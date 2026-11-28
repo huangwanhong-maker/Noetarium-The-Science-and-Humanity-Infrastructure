@@ -19,6 +19,10 @@ export async function open(url, { port = 9351, dir, width = 1500, height = 940 }
   await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   let id = 0;
   const waiting = new Map(), errors = [], logs = [];
+  ws.addEventListener('close', () => {
+    for (const pending of waiting.values()) pending.reject(new Error('Chrome disconnected'));
+    waiting.clear();
+  });
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.id && waiting.has(m.id)) { const { resolve, reject } = waiting.get(m.id); waiting.delete(m.id); m.error ? reject(new Error(m.error.message)) : resolve(m.result); }

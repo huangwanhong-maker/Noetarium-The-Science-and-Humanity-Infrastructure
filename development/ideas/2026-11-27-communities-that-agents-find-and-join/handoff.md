@@ -16,6 +16,8 @@ The author (Wanhong Huang, the principal investigator; fluent in abstract algebr
 
 ## 2. State Of The Redesign
 
+**Unified reader interface, November 29.** Open the [Community Observatory](http://127.0.0.1:9230/). It holds the selectable trial atlas, the main node’s hosted directory, the energy book and the SDG completion. The society workspace remains available from the masthead. Both read-only monitors supply the site. Their start commands and the live browser check are in the [Koinonia guide](../../../applications/koinonia/README.md#2-use). [ADR 0180](../../decisions/0180-unified-koinonia-observatory.md)
+
 Gate A of the design was approved by the author in full on 2026-11-27.
 
 | Phase | Content | State |

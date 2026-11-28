@@ -2,16 +2,17 @@
 
 import argparse
 from collections import Counter, deque
-import ctypes
 from datetime import datetime, timedelta, timezone
+import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-import os
 from pathlib import Path
 import re
-from threading import Lock
+from threading import Lock, Thread
 import time
 from urllib.parse import urlsplit
+
+from koinonia.dispatch_waits import host_alive
 
 
 APP = Path(__file__).resolve().parent
@@ -78,33 +79,6 @@ def read_io(run_dir, row):
             row['application'] = entry['state']
         if path:
             row['lastRequest'] = {'path': safe_text(path), 'status': status, 'at': entry.get('at')}
-
-
-def host_alive(pid):
-    if not isinstance(pid, int) or pid <= 0:
-        return False
-    if os.name == 'nt':
-        from ctypes import wintypes
-        api = ctypes.WinDLL('kernel32', use_last_error=True)
-        api.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
-        api.OpenProcess.restype = wintypes.HANDLE
-        api.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
-        api.CloseHandle.argtypes = [wintypes.HANDLE]
-        handle = api.OpenProcess(0x1000, False, pid)
-        if not handle:
-            return False
-        try:
-            code = wintypes.DWORD()
-            return bool(api.GetExitCodeProcess(handle, ctypes.byref(code))) and code.value == 259
-        finally:
-            api.CloseHandle(handle)
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-    return True
 
 
 def session(run, wait, live):
@@ -183,24 +157,102 @@ def build(run_dir, node_file):
     return {'asOf':datetime.now(JST).isoformat(timespec='seconds'),'counts':counts,'agents':list(rows.values())}
 
 
-def snapshot(run_dir, node_file):
+def board_counts(work):
+    """Count current work items using their states and latest checks as returned by the community fold."""
+    kinds = {kind:Counter() for kind in ('section','review','overview')}
+    pending_checks = 0
+    for item in work:
+        kind, state = item['kind'], item['state']
+        if kind not in kinds:
+            continue
+        kinds[kind][state] += 1
+        if kind == 'section' and state == 'delivered' and item.get('deliveries'):
+            pending_checks += item['deliveries'][-1].get('check') == 'pending'
+    return {'states':{kind:dict(counts) for kind,counts in kinds.items()}, 'sectionsPendingCheck':pending_checks}
+
+
+def read_board(port, previous, timeout):
+    connection = http.client.HTTPConnection('127.0.0.1',port,timeout=timeout)
+    try:
+        connection.request('GET','/c/completion/work',headers={'Accept':'application/json'})
+        response = connection.getresponse()
+        if response.status in (408,429,504):
+            raise TimeoutError('The work board is busy.')
+        if response.status != 200:
+            raise ValueError('The work board is unavailable.')
+        work = json.loads(response.read())['work']
+        if not isinstance(work,list):
+            raise ValueError('Invalid work board response.')
+        return {'status':'current', 'available':True, 'asOf':datetime.now(JST).isoformat(timespec='seconds'), **board_counts(work)}
+    except TimeoutError:
+        return {**previous, 'status':'delayed', 'available':None}
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError):
+        return {**previous, 'status':'unavailable', 'available':False}
+    finally:
+        connection.close()
+
+
+class BoardMonitor:
+    """One board request at a time, independent of reads of the dispatcher records."""
+
+    def __init__(self, port, timeout=20, delay_notice=3):
+        self.port, self.timeout, self.delay_notice = port, timeout, delay_notice
+        self.lock = Lock()
+        self.last = {'status':'refreshing','available':None,'asOf':None}
+        self.started = None
+        self.next_refresh = 0
+
+    def refresh(self):
+        with self.lock:
+            now = time.monotonic()
+            if self.started is None and now >= self.next_refresh:
+                self.started = now
+                Thread(target=self.fetch,args=(self.last,),daemon=True).start()
+
+    def fetch(self, previous):
+        value = read_board(self.port,previous,self.timeout)
+        with self.lock:
+            self.last = value
+            self.started = None
+            self.next_refresh = time.monotonic() + 10
+
+    def status(self):
+        with self.lock:
+            if self.started is not None and time.monotonic() - self.started >= self.delay_notice:
+                return {**self.last, 'status':'delayed', 'available':None}
+            return self.last
+
+
+def snapshot(run_dir, node_file, board):
     global CACHED, UPDATED
+    board.refresh()
     with LOCK:
         if CACHED is None or time.monotonic() - UPDATED >= 5:
-            value = build(run_dir, node_file)
-            CACHED = json.dumps(value, ensure_ascii=False).encode()
+            CACHED = build(run_dir, node_file)
             UPDATED = time.monotonic()
-        return CACHED
+        data = CACHED
+    return json.dumps({**data, 'bookProgress':board.status()}, ensure_ascii=False).encode()
 
 
 class Handler(BaseHTTPRequestHandler):
+    def end_headers(self):
+        if self.command == 'GET' and urlsplit(self.path).path == '/api/status':
+            self.send_header('Vary', 'Origin')
+            origin = self.headers.get('Origin')
+            if origin in ('http://127.0.0.1:9230', 'http://localhost:9230'):
+                self.send_header('Access-Control-Allow-Origin', origin)
+        super().end_headers()
+
     def do_GET(self):
         path = urlsplit(self.path).path
         if path in ('/','/index.html'):
-            self.serve((APP/'book-dashboard.html').read_bytes(), 'text/html; charset=utf-8')
+            page = 'energy-dashboard.html' if getattr(self.server, 'energy', None) else 'book-dashboard.html'
+            self.serve((APP/page).read_bytes(), 'text/html; charset=utf-8')
         elif path == '/api/status':
             try:
-                self.serve(snapshot(self.server.run_dir, self.server.node_file), 'application/json; charset=utf-8')
+                body = (self.server.energy.read() if getattr(self.server, 'energy', None)
+                        else snapshot(self.server.run_dir, self.server.node_file, self.server.board))
+                self.serve(body, 'application/json; charset=utf-8')
             except (OSError, ValueError, KeyError):
                 self.send_error(503, 'Snapshot temporarily unavailable')
         else:
@@ -221,12 +273,26 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('run_dir', type=Path, help='existing dispatcher run directory')
-    parser.add_argument('--node-store', type=Path, default=CACHE / 'node')
-    parser.add_argument('--port', type=int, default=9234)
+    parser.add_argument('run_dir', type=Path, nargs='?', help='existing dispatcher run directory')
+    parser.add_argument('--energy', action='store_true', help='show the eight registered Book 2 trial cohorts')
+    parser.add_argument('--node-store', type=Path, help='node store, or parent of the eight Book 2 stores in energy mode')
+    parser.add_argument('--port', type=int)
+    parser.add_argument('--node-port', type=int, default=9230, help='Loopback port serving the current work board')
     args = parser.parse_args()
-    node_file = args.node_store / 'communities' / 'completion' / 'hosted.json'
-    build(args.run_dir, node_file)
-    with ThreadingHTTPServer(('127.0.0.1', args.port), Handler) as server:
-        server.run_dir, server.node_file = args.run_dir, node_file
+    if not args.energy and args.run_dir is None:
+        parser.error('the SDG dashboard requires an existing dispatcher run directory')
+    port = args.port if args.port is not None else (9430 if args.energy else 9234)
+    with ThreadingHTTPServer(('127.0.0.1', port), Handler) as server:
+        if args.energy:
+            from energy_dashboard import EnergyMonitor
+            from science import communities
+            communities.ENGINE.keep(1)
+            server.energy = EnergyMonitor(args.run_dir or CACHE.parent / 'koinonia-energy-dispatch',
+                                          args.node_store or CACHE.parent / 'koinonia-energy-nodes')
+        else:
+            node_file = (args.node_store or CACHE / 'node') / 'communities' / 'completion' / 'hosted.json'
+            build(args.run_dir, node_file)
+            server.run_dir, server.node_file = args.run_dir, node_file
+            server.board = BoardMonitor(args.node_port)
+            server.board.refresh()
         server.serve_forever()

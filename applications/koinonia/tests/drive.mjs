@@ -1,7 +1,7 @@
 // Koinonia's page driven as a person would use it, in headless Chrome (not in the suite): a society opened, its rounds drawn with
 // seats, agents and commitments, an agent's card, a community's card, an entry's card, the page by night. Pictures go to the folder.
 //
-//   node applications/koinonia/tests/drive.mjs [http://127.0.0.1:9230/] [society] [folder for pictures]
+//   node applications/koinonia/tests/drive.mjs [http://127.0.0.1:9230/society.html] [society] [folder for pictures]
 
 import { open } from './cdp.mjs';
 import { mkdirSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
-const BASE = args[0] || 'http://127.0.0.1:9230/';
+const BASE = args[0] || 'http://127.0.0.1:9230/society.html';
 const NAME = args[1] || 'first-two';
 const OUT = args[2] || join(tmpdir(), 'koinonia-drive');
 mkdirSync(OUT, { recursive: true });

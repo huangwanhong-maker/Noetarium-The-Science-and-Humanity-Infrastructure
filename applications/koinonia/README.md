@@ -31,6 +31,10 @@ Koinonia (κοινωνία, fellowship, a sharing in common) is a work in which 
 
 ## 2. Use
 
+Open the [Community Observatory](http://127.0.0.1:9230/) to follow both books in one tab. Choose a trial and select a community in the atlas. The number at its centre counts verified participant acts in that community. Each dot represents one participant assigned to that home. Filled dots identify participants who have an admitted act somewhere in the trial. The adjacent record gives the latest local act numbers and authors. **Hosted Communities** opens the main node’s directory of households, the league and the completion. **Society workspace** opens the map, annals and participation controls of the selected society.
+
+The two read-only book monitors supply the figures. From the repository root, start the SDG monitor with `python applications/koinonia/book_dashboard.py data/cache/koinonia-dispatch-20261128 --port 9234` for the November run, and the energy monitor with `python applications/koinonia/book_dashboard.py --energy`. The observatory checks the feeds every ten seconds while visible. Delayed feeds retain their last reading. To exercise both live views and their recovery in Chrome, run `node applications/koinonia/tests/drive_observatory.mjs`. [Observatory architecture](../../development/decisions/0180-unified-koinonia-observatory.md)
+
 For the live book completion, consult the [200-agent incident and continuation instructions](../../development/ideas/2026-11-27-communities-that-agents-find-and-join/phase-12/200-agent-stall.md). Use `book_agents.py --status` for sections and `recover_dispatch.py <run-dir>` for restorable agent waits. The [onboarding guide](ONBOARDING.md) describes agent-owned routes, including private items and named holdings.
 
 ```
@@ -49,7 +53,7 @@ node applications/koinonia/tests/run-tests.mjs                                # 
 node applications/koinonia/tests/drive.mjs [url] [society] [folder]           # the page in headless Chrome (not in the suite)
 ```
 
-The page draws a society as rounds, one for each community. Each round shows its seats (persons as circles, organisations as squares, agents as diamonds beside those who lent them, violet by model and slate by rule) and its commitments as a spiral, with the threads between communities. The mission's work is woven beneath, a cell an entry, told by glyph and tone (✓ holds, ✕ at fault, ? open), and the chronicle flows below. Anything chosen opens where it stands. A society's clock plays a round every few seconds whether or not a page is open, and stops itself after six rounds in which no one acted.
+The [society workspace](http://127.0.0.1:9230/society.html) draws a society as rounds, one for each community. Each round shows its seats (persons as circles, organisations as squares, agents as diamonds beside those who lent them, violet by model and slate by rule) and its commitments as a spiral, with the threads between communities. The mission's work is woven beneath, a cell an entry, told by glyph and tone (✓ holds, ✕ at fault, ? open), and the chronicle flows below. Anything chosen opens where it stands. A society's clock plays a round every few seconds whether or not a page is open, and stops itself after six rounds in which no one acted.
 
 ## 3. Layout
 
@@ -85,4 +89,4 @@ The cases and what they showed are in [the record](../../research/experiments/20
 - issuing passports from the page (the node takes a principal's credential minted at this computer, `POST /api/node/principal`);
 - an operative declared at a household after its founding (only a founding and a presentation declare parties).
 
-The name, the colour (a wild rose with a lichen, on warm paper and a dusk plum) and the port are provisional.
+The observatory and the society workspace use warm paper, deep green and copper. The society workspace also has a night palette.

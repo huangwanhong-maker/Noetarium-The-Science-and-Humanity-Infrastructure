@@ -16,9 +16,10 @@ const read = (path) => readFileSync(join(APP, path), 'utf8');
 const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 
 {
-  const page = read('index.html'), app = read('src/app.js'), serve = read('serve.py');
-  const local = [...page.matchAll(/(?:href|src)="([^"#:]+)"/g)].map((m) => m[1]).filter((p) => !p.startsWith('data'));
+  const page = read('society.html'), observatory = read('index.html'), app = read('src/app.js'), serve = read('serve.py');
+  const local = [...(page + observatory).matchAll(/(?:href|src)="([^"#:]+\.(?:js|css|svg))"/g)].map(m => m[1]);
   assert('the page\'s style sheet and script exist', local.length >= 2 && local.every((p) => existsSync(join(APP, p))), local.join(', '));
+  assert('the observatory and society link to one another and both book views', ['#energy', '#sdg', 'society.html'].every(href => observatory.includes(`href="${href}"`)) && page.includes('href="/"'));
   const ids = [...new Set([...app.matchAll(/\$\("([a-z-]+)"\)/g)].map((m) => m[1]))];
   assert('every element the page\'s script asks for is on the page', ids.length > 10 && ids.every((i) => page.includes(`id="${i}"`)), ids.filter((i) => !page.includes(`id="${i}"`)).join(', '));
   assert('the server names its port, 9230, and takes changes only from this computer', /default=9230/.test(serve) && /changes are taken only from this computer/.test(serve));
@@ -56,7 +57,7 @@ assert('check_book.py ran to the end', book.status === 0 && toldBook > 0, (book.
 // the node's gateway and the archive of conduct (Phase 10 of the design of 2026-11-27): check_gateway.py and check_archive.py; the
 // completion re-founded at a node, on a copy of the first attempt (Phase 12): check_completion.py
 for (const script of ['check_gateway.py', 'check_archive.py', 'check_completion.py', 'check_book_passports.py',
-  'check_dispatch_waits.py', 'check_book_dashboard.py']) {
+  'check_dispatch_waits.py', 'check_book_dashboard.py', 'check_energy_dashboard.py']) {
   const r = spawnSync(python, [join(APP, 'tests', script)],
     { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
   let n = 0;

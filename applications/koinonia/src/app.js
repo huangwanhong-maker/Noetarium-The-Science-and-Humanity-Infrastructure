@@ -55,6 +55,11 @@ function focusName() {
 function drawSociety() {
   const svg = $("rounds"); svg.innerHTML = "";
   const v = S.view, w = svg.clientWidth || 900, h = svg.clientHeight || 520;
+  const viewport = svg.parentElement;
+  if (viewport.clientWidth !== S.mapWidth) {
+    S.mapWidth = viewport.clientWidth;
+    viewport.scrollLeft = Math.max(0, (w - S.mapWidth) / 2);
+  }
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   if (!v) { el("text", { class: "empty", x: w / 2, y: h / 2 }, svg).textContent = "Begin a society with New society."; $("focus-head").innerHTML = ""; return; }
   if (!v.communities.length) { el("text", { class: "empty", x: w / 2, y: h / 2 }, svg).textContent = "This society has no community yet: found one."; return; }
@@ -62,7 +67,7 @@ function drawSociety() {
   el("path", { d: "M0 0 L10 5 L0 10 z", fill: "var(--rose)" }, mk);
   const focus = focusName(), c = v.communities.find((x) => x.name === focus);
   const others = v.communities.filter((x) => x.name !== focus);
-  const rowY = h - 44, bigR = Math.max(90, Math.min(w * 0.3, (h - 150) * 0.42)), cx = w / 2, cy = (h - 92) / 2 + 16;
+  const rowY = h - 62, bigR = Math.max(82, Math.min(w * 0.27, (h - 150) * 0.4)), cx = w / 2, cy = (h - 92) / 2 + 13;
   const at = { [focus]: { x: cx, y: cy, r: bigR } };
   others.forEach((o, i) => { at[o.name] = { x: w * (i + 1) / (others.length + 1), y: rowY, r: 26 }; });
   // what passed between communities, from the league's account
@@ -91,7 +96,7 @@ function drawSociety() {
     glyph("community", 7.5, el("g", { class: "seat community" }, g));
     const t = el("text", { class: "small-name", y: p.r + 17 }, g); t.textContent = o.name;
     el("text", { class: "small-sub", y: p.r + 31 }, g).textContent = `${o.acts} acts`;
-    for (const n of [ring, t]) n.addEventListener("click", () => { S.focus = o.name; S.chosen = null; $("card").hidden = true; render(); });
+    mapButton(g, `Show ${o.name}`, () => { S.focus = o.name; S.chosen = null; $("card").hidden = true; render(); });
     el("title", {}, ring).textContent = `${o.name}: ${ORDERS[o.preset] || o.preset}. Choose to bring it into focus.`;
   }
   // the community in focus
@@ -125,6 +130,18 @@ function drawSociety() {
     seat(g, { id: s0.party, kind: p.kind, label: p.label, sub: s0.positions.join(" · "), cls: "" }, sx, sy, a, `${p.label}: ${s0.positions.join(", ")}`);
   });
 }
+function mapButton(node, name, activate) {
+  node.setAttribute("role", "button");
+  node.setAttribute("aria-label", name);
+  node.setAttribute("tabindex", "0");
+  node.addEventListener("click", activate);
+  node.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    const bounds = node.getBoundingClientRect();
+    activate({clientX: bounds.left + bounds.width / 2, clientY: bounds.top + bounds.height / 2});
+  });
+}
 function seat(g, s0, x, y, a, title) {
   const chosen = S.chosen && S.chosen.id === s0.id;
   const node = el("g", { class: `seat ${s0.kind} ${s0.cls}${chosen ? " chosen" : ""}${S.fresh.has(s0.id) ? " acted" : ""}`, transform: `translate(${x.toFixed(1)},${y.toFixed(1)})`, tabindex: 0 }, g);
@@ -134,13 +151,13 @@ function seat(g, s0, x, y, a, title) {
   el("text", { class: "label", x: dx, y: s0.sub ? 0 : 4.5, "text-anchor": anchor }, node).textContent = s0.label;
   if (s0.sub) el("text", { class: "sub", x: dx, y: 15, "text-anchor": anchor }, node).textContent = s0.sub;
   el("title", {}, node).textContent = title;
-  node.addEventListener("click", (e) => open({ type: s0.kind === "operative" ? "agent" : "party", id: s0.id }, e));
+  mapButton(node, title, (e) => open({ type: s0.kind === "operative" ? "agent" : "party", id: s0.id }, e));
 }
 function focusHead() {
   const v = S.view, c = v?.communities.find((x) => x.name === focusName());
   if (!c) { $("focus-head").innerHTML = ""; $("plate-caption").innerHTML = ""; return; }
   const circ = v.circulation && c.preset.includes("league") ? `, keeping services by ${esc(v.circulation["in force"])} with ${v.circulation["debts outstanding"]} debts outstanding` : "";
-  $("focus-head").innerHTML = `<h2>${esc(c.name)}</h2><span class="order">${esc(ORDERS[c.preset] || c.preset)}${circ}</span><p class="mission">${esc(c.mission)}</p>`;
+  $("focus-head").innerHTML = `<h2><button type="button" aria-label="Read the community record for ${esc(c.name)}">${esc(c.name)}</button></h2><span class="order">${esc(ORDERS[c.preset] || c.preset)}${circ}</span><p class="mission">${esc(c.mission)}</p>`;
   $("focus-head").querySelector("h2").onclick = (e) => open({ type: "community", id: c.name }, e);
   const others = v.communities.filter((x) => x.name !== c.name).map((x) => x.name);
   $("plate-caption").innerHTML = `<b>Plate.</b> The ${esc(c.name)} at round ${v.turn}: its seats on the ring, the agents beside those who lent them, its commitments spiralling inward.`
@@ -517,8 +534,9 @@ function store(k, val) { try { if (val === undefined) return localStorage.getIte
 async function loadSocieties(pick) {
   S.state = await api("/api/state");
   $("society").innerHTML = options(S.state.societies, (s) => [s.name, s.name]);
-  const name = pick || store("society") || S.state.societies[0]?.name || "";
-  if (name && S.state.societies.find((s) => s.name === name)) { $("society").value = name; await choose(name); } else { S.view = null; render(); }
+  const preferred = pick || store("society");
+  const name = S.state.societies.find((s) => s.name === preferred)?.name || S.state.societies[0]?.name;
+  if (name) { $("society").value = name; await choose(name); } else { S.view = null; render(); }
   budget();
 }
 async function choose(name) { S.name = name; S.focus = ""; S.who = ""; S.verified = null; S.seenUpTo = Infinity; store("society", name); await refresh(); S.seenUpTo = S.view?.events.at(-1)?.n ?? 0; if (!S.polling) poll(); }
@@ -544,16 +562,21 @@ async function poll() {
 function budget() { const b = S.state?.budget; if (b) $("budget").textContent = `$${b.spent_usd.toFixed(2)} of $${b.stop_at_usd.toFixed(0)} spent`; }
 function tab(name) {
   S.tab = name;
-  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.tab === name));
+  document.querySelectorAll(".tab").forEach((t) => {
+    const selected = t.dataset.tab === name;
+    t.classList.toggle("on", selected);
+    t.setAttribute("aria-pressed", selected);
+  });
   $("story").hidden = name !== "story"; $("chips").hidden = name !== "story"; $("journal").hidden = name !== "journal";
   if (name === "journal") journal();
 }
 function render() {
   const v = S.view;
   $("turn").textContent = v ? `round ${v.turn}` : "";
-  $("clock").textContent = v?.clock.running ? "pause" : "begin";
+  $("clock").textContent = v?.clock.running ? "Pause" : "Begin";
   $("clock").classList.toggle("on", !!v?.clock.running);
-  $("models").textContent = v?.clock.models ? "Claude" : "stand-in";
+  $("clock").setAttribute("aria-pressed", !!v?.clock.running);
+  $("models").textContent = v?.clock.models ? "Claude" : "Stand-in";
   $("models").setAttribute("aria-pressed", v?.clock.models ? "true" : "false");
   focusHead(); drawSociety(); weave(); chips(); story();
 }
@@ -574,13 +597,25 @@ $("models").onclick = async () => {
   if (on && !S.state.key.kept) return say("No key is kept for Claude in the settings folder.");
   try { S.view = await api(`/api/societies/${S.name}/clock`, { action: "models", on }); render(); say(on ? "Agents by model now ask Claude, within the budget." : "Agents by model ask the stand-in; nothing is spent."); } catch (e) { say(e.message); }
 };
+const darkPreference = matchMedia("(prefers-color-scheme: dark)");
+function usingDarkTheme() { return document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : darkPreference.matches; }
+function themeLabel() {
+  const next = usingDarkTheme() ? "Day" : "Night";
+  $("theme").textContent = `${next} mode`;
+  $("theme").setAttribute("aria-label", `Switch to ${next.toLowerCase()} mode`);
+}
 $("theme").onclick = () => {
-  const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.theme = dark ? "light" : "dark"; store("theme", document.documentElement.dataset.theme);
-  $("theme").textContent = dark ? "night" : "day";
+  document.documentElement.dataset.theme = usingDarkTheme() ? "light" : "dark";
+  store("theme", document.documentElement.dataset.theme); themeLabel();
 };
 document.addEventListener("click", (e) => { if (!$("card").hidden && !$("card").contains(e.target) && !e.target.closest(".seat,.cell,.focus-head h2")) close(); });
 window.addEventListener("resize", () => drawSociety());
-const theme = store("theme"); if (theme) { document.documentElement.dataset.theme = theme; $("theme").textContent = theme === "dark" ? "day" : "night"; }
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!$("sheet").hidden) $("sheet").hidden = true;
+  else if (!$("card").hidden) close();
+});
+const theme = store("theme"); if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+themeLabel(); darkPreference.addEventListener("change", themeLabel);
 legend();
 loadSocieties().catch((e) => say(e.message));

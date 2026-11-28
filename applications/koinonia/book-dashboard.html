@@ -20,6 +20,10 @@ h1 { font:normal clamp(35px,6vw,65px)/1 Georgia,serif; letter-spacing:-.055em; m
 .stat { background:var(--white); padding:13px 16px}
 .stat b { display:block; font-size:27px; font-variant-numeric:tabular-nums; line-height:1.1}
 .stat span { color:var(--muted); font-size:13px}
+.section-title { font:normal 23px Georgia,serif; margin:22px 0 8px}
+.board { display:grid; grid-template-columns:2fr 1fr 1fr; gap:18px; border-block:1px solid var(--border); padding:10px 0}
+.board h3 { font-size:14px; margin:0 0 3px}
+.board p { margin:3px 0; color:var(--muted)}
 .filters { display:flex; align-items:end; gap:9px; flex-wrap:wrap}
 .filters label { display:flex; flex-direction:column; gap:3px; color:var(--muted); font-size:12px}
 .filters input,.filters select { border:1px solid #aabbb2; border-radius:5px; min-height:39px; padding:8px; background:var(--white); color:var(--ink); font:inherit; font-size:14px}
@@ -49,6 +53,7 @@ dialog li { border-top:1px solid var(--border); padding:5px 0; font-size:13px}
 .up { color:var(--muted); font-size:13px}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible { outline:3px solid #267e6a; outline-offset:3px}
 @media(max-width:650px) { main { padding-top:15px}
+.board { grid-template-columns:1fr; gap:8px}
 .stats { grid-template-columns:repeat(3,1fr)}
 .stat { padding:10px}
 .stat b { font-size:21px}
@@ -64,7 +69,7 @@ th,td { padding:7px 9px}
   <main>
    <header>
     <strong>
-     Koinonia
+     <a href="http://127.0.0.1:9230/">Koinonia Observatory</a>
     </strong>
     <a href="http://127.0.0.1:9230/c/completion/work" rel="noreferrer" target="_blank">
      Community work board ↗
@@ -79,6 +84,10 @@ th,td { padding:7px 9px}
     </i>
     · Completion community
    </p>
+   <h2 class="section-title">Completion Work</h2>
+   <div class="board" id="board"></div>
+   <p class="info" id="board-status" role="status">Connecting to the work board.</p>
+   <h2 class="section-title">Agent Activity</h2>
    <div class="stats" id="stats">
    </div>
    <div class="filters">
@@ -193,6 +202,37 @@ function model(agent) {
   return agent.model + ' ? ' + agent.effort
 }
 
+function showBoard(progress) {
+  const board = el('board')
+  const status = el('board-status')
+  board.replaceChildren()
+  const message = {refreshing:'Fetching the community work board.', delayed:'Work-board refresh delayed.',
+                   unavailable:'The community work board is unavailable.'}[progress?.status]
+  if (!progress?.states) {
+    status.textContent = message || 'Fetching the community work board.'
+    return
+  }
+  const stamp = new Date(progress.asOf).toLocaleString('en-GB', {timeZone:'Asia/Tokyo'}) + ' JST'
+  status.textContent = message ? message + ' Last confirmed counts from ' + stamp : 'Work board updated ' + stamp
+  function group(title, counts, defaults, empty) {
+    const total = Object.values(counts).reduce((sum,n) => sum + n,0)
+    const section = make('div')
+    section.append(make('h3', title + ' (' + total + ')'))
+    const states = [...new Set([...defaults, ...Object.keys(counts)])]
+    section.append(make('p', total ? states.map(state => (counts[state] || 0) + ' ' + state).join(' · ') : empty))
+    board.append(section)
+    return section
+  }
+  const {section,review,overview} = progress.states
+  const sections = group('Sections',section,['open','taken','delivered','reviewed','accepted'],'No sections posted.')
+  if (section.delivered) {
+    const n = progress.sectionsPendingCheck
+    sections.append(make('p', n + ' of ' + section.delivered + ' delivered ' + (n === 1 ? 'awaits' : 'await') + ' a steward check.'))
+  }
+  group('Review Items',review,[], 'No reviews posted.')
+  group('Overview',overview,[], 'No overview posted.')
+}
+
 function showDetails() {
   const agent = data.agents.find(row => row.id === selected)
   if (!agent) return
@@ -267,9 +307,10 @@ async function refresh() {
     if (!response.ok) throw Error(response.status)
     data = await response.json()
     const c = data.counts
+    showBoard(data.bookProgress)
     const metrics = [['Agents', c.total], ['Running sessions', c.running], ['Waiting sessions', c.waiting],
                      ['Unowned saved waits', c.unownedWaits], ['Passports presented', c.presented],
-                     ['Agents with deliveries', c.delivered]]
+                     ['Agents who ever delivered', c.delivered]]
     el('stats').replaceChildren(...metrics.map(([label, value]) => {
       const card = make('div', undefined, 'stat')
       card.append(make('b', value), make('span', label))
@@ -285,7 +326,7 @@ async function refresh() {
   } catch {
     el('live').textContent = data ? 'Connection interrupted ? Last update ' + time(data.asOf) : 'Waiting for the local monitor?'
   } finally {
-    setTimeout(refresh, 10000)
+    setTimeout(refresh, data?.bookProgress?.status === 'refreshing' ? 1500 : 10000)
   }
 }
 

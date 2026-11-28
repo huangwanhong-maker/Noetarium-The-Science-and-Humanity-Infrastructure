@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Society Workspace · Koinonia</title>
+  <meta name="description" content="Communities founded on constitutions, agents and persons acting in them, every act put to the community's own rules and every behaviour recorded.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23203d39' stroke-width='1.7'%3E%3Ccircle cx='12' cy='13' r='7'/%3E%3Ccircle cx='20' cy='13' r='7'/%3E%3Ccircle cx='16' cy='20' r='7' stroke='%23ad613c'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body class="workspace">
+  <a class="skip-link" href="#society-pane">Skip to the society</a>
+  <header class="masthead">
+    <a href="/" class="brand" aria-label="Koinonia Observatory">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="20" cy="13" r="7"/><circle class="copper-ring" cx="16" cy="20" r="7"/></svg>
+      <span class="name">Koinonia</span>
+    </a>
+    <nav class="site-nav" aria-label="Koinonia">
+      <a href="/">Observatory</a><a href="/#energy">Energy &amp; Climate</a><a href="/#sdg">SDG Book</a><a href="/society.html" aria-current="page">Society Workspace</a>
+    </nav>
+    <button id="theme" class="theme-switch" type="button" aria-label="Switch to night mode">Night mode</button>
+  </header>
+  <section class="workspace-heading" aria-labelledby="workspace-title">
+    <h1 id="workspace-title">Society Workspace</h1>
+    <div class="title-block">
+      <label for="society">Selected Society</label>
+      <select id="society" class="society"></select>
+    </div>
+  </section>
+  <div class="controls" role="group" aria-label="Society controls">
+    <div class="control-group">
+      <span id="turn" class="turn" role="status"></span>
+      <button id="clock" class="link" type="button" aria-pressed="false">Begin</button>
+      <button id="step" class="link" type="button">One round</button>
+      <label class="link quiet">Pace <select id="pace" aria-label="Seconds between rounds"><option value="1">1 s</option><option value="3" selected>3 s</option><option value="10">10 s</option><option value="30">30 s</option></select></label>
+    </div>
+    <div class="control-group">
+      <button id="models" class="link" type="button" aria-pressed="false" title="Switch between the stand-in and Claude for this society">Stand-in</button>
+      <span id="budget" class="budget"></span>
+    </div>
+    <div class="control-group participation">
+      <button id="take-part" class="link strong" type="button">Take part</button>
+      <button id="found" class="link" type="button">Found a community</button>
+      <button id="lend" class="link" type="button">Lend an agent</button>
+      <button id="new-society" class="link" type="button">New society</button>
+    </div>
+  </div>
+  <main aria-label="Society workspace">
+    <section id="society-pane" tabindex="-1" aria-label="The society">
+      <div id="focus-head" class="focus-head"></div>
+      <figure class="plate">
+        <div class="plate-scroll" tabindex="0" aria-label="Community map"><svg id="rounds" aria-label="The communities, their members and what passes between them"></svg></div>
+        <figcaption id="plate-caption" class="plate-caption"></figcaption>
+      </figure>
+      <div id="legend" class="legend" aria-label="Key"></div>
+      <section id="weave" aria-label="The mission's work"></section>
+    </section>
+    <section id="story-pane" aria-label="What happened">
+      <nav class="tabs" aria-label="Society records">
+        <button class="tab on" type="button" data-tab="story" aria-controls="story" aria-pressed="true">Annals</button>
+        <button class="tab" type="button" data-tab="journal" aria-controls="journal" aria-pressed="false">Behaviour Ledger</button>
+        <span id="story-who" class="who"></span>
+      </nav>
+      <div id="chips" class="chips"></div>
+      <div id="story" class="story"></div>
+      <div id="journal" class="journal" hidden></div>
+    </section>
+    <div id="card" class="card" hidden></div>
+    <aside id="sheet" class="sheet" hidden></aside>
+    <div id="say" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
