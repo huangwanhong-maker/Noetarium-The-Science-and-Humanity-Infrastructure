@@ -1,0 +1,20 @@
+{
+  "name": "legislation",
+  "kind": "bridge",
+  "status": "planned",
+  "depends": [
+    "law",
+    "policy"
+  ],
+  "foundations": [
+    "calx",
+    "morphe",
+    "apodeixis",
+    "kategoria",
+    "archeion",
+    "tekmerion",
+    "thesmos",
+    "heuresis",
+    "hermeneia"
+  ]
+}

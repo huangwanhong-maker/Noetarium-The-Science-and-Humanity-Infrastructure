@@ -7,3 +7,5 @@ export { layers, ordered, layoutCategory, textWidth } from './layout.js';
 export { layoutStrings, svgStrings, htmlEquation } from './strings.js';
 export { DRAWN, GLYPH, HUES, svgCategory, htmlCategory, htmlFunctor, htmlTransformation, htmlAdjunction, htmlCone, svgSets, htmlSets, htmlDerivation, htmlTable, htmlComposition,
          htmlTheory, htmlLaws, render } from './draw.js';
+export { svgFactorizationSquare, htmlFactorizationSquare, svgRivalFunctors, htmlRivalFunctors,
+         svgSheafGluing, htmlSheafGluing, svgProceduralPaths, htmlProceduralPaths } from './proofs.js';

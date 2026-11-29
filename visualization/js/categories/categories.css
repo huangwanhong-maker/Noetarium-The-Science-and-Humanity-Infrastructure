@@ -97,3 +97,20 @@
 .k-law .k-glyph { display: inline-block; width: 16px; }
 .k-law.holds h5 { color: var(--k-holds, #5e7f5a); }
 .k-law.fails h5 { color: var(--k-fails, #b0406f); }
+
+/* Categorical proof diagrams (factorization squares, rival functors, sheaf obstructions, procedural paths). */
+.k-proof-card { margin-top: 8px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 60%, transparent); }
+.k-proof-card h5 { margin: 0 0 4px; font-size: 12px; font-weight: 600; }
+.k-proof-card h5 em { margin-left: 8px; font-weight: 400; }
+.k-proof-card.holds h5 { color: var(--k-holds, #5e7f5a); }
+.k-proof-card.fails h5 { color: var(--k-fails, #b0406f); }
+.k-proof-card.undecided h5 { color: var(--k-accent, #8a5fae); }
+.k-commute-sign { font-size: 20px; font-weight: 700; fill: var(--k-ink, #3f2d44); }
+.k-commute-sign.holds { fill: var(--k-holds, #5e7f5a); }
+.k-commute-sign.fails { fill: var(--k-fails, #b0406f); }
+.k-row-label { font-size: 13px; font-style: italic; font-weight: 600; fill: var(--k-faint, #a493ab); }
+.k-category .k-arrow.obstruction .k-shaft, .k-category .k-arrow.obstruction .k-head { stroke: var(--k-fails, #b0406f); stroke-width: 1.8; }
+.k-category .k-arrow.obstruction .k-name { fill: var(--k-fails, #b0406f); font-weight: 600; }
+.k-category .k-obj.obstruction ellipse { stroke: var(--k-fails, #b0406f); stroke-width: 1.5; fill: color-mix(in srgb, var(--k-fails, #b0406f) 11%, var(--k-ground, #fbf8fc)); }
+.k-category .k-obj.obstruction text { fill: var(--k-fails, #b0406f); font-weight: 600; }
+.k-obstruction-note { color: var(--k-fails, #b0406f); font-style: normal; }

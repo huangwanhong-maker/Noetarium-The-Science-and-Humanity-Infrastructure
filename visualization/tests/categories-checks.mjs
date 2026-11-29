@@ -96,5 +96,50 @@ export function categoriesChecks({ assert, check }) {
       K.render(null) === '' && K.render({ type: 'unknown' }) === '' && /None/.test(K.render({ type: 'table', columns: ['a'], rows: [] })));
     const laws = K.htmlLaws({ type: 'laws', laws: [{ name: 'unit', status: 'fails', reason: 'the two sides differ', left: { words: 'x', wires: ['x'], boxes: [], inputs: [0], outputs: [0] }, right: { words: 'x', wires: ['x'], boxes: [], inputs: [0], outputs: [0] } }] });
     assert('views: a law that fails is told by a glyph and a word as well as a colour, with its reason and an unequal sign', laws.includes(K.GLYPH.fails) && /<em>fails<\/em>/.test(laws) && laws.includes('≠') && laws.includes('the two sides differ'));
+
+    // ---- categorical proof diagrams (factorization squares, rival functors, sheaf gluing, procedural paths) ----
+    const sqFail = K.render({
+      type: 'update_square', title: 'Three-state update square', status: 'fails',
+      topLeft: 'H', topRight: 'H', bottomLeft: 'R', bottomRight: 'R',
+      topArrow: 'T', leftArrow: 'q', rightArrow: 'q', bottomArrow: 'T̄',
+      counterexample: { h1: 'a', h2: 'b', mergedAt: '0', left: '0', right: '1' },
+      spurious: ['0', '0', '1'],
+    });
+    assert('proof views: failing update square renders SVG with ≠, counterexample pair, and spurious trajectory',
+      /<svg/.test(sqFail) && sqFail.includes('≠') && sqFail.includes('a and b merge at 0') && sqFail.includes('0 → 0 → 1') && sqFail.includes(K.GLYPH.fails));
+
+    const triOk = K.svgFactorizationSquare({
+      type: 'factorization', title: 'Recoverability', status: 'holds',
+      topLeft: 'H', bottomLeft: 'S', bottomRight: 'R', leftArrow: 'e', diagonalArrow: 'q', bottomArrow: 'd',
+    });
+    assert('proof views: factorization triangle renders 3 objects, 3 arrows, and = sign',
+      count(triOk, 'class="k-obj ') === 3 && count(triOk, 'class="k-shaft"') === 3 && triOk.includes('='));
+
+    const rival = K.render({
+      type: 'rival_functors', title: 'Rival readings', status: 'fails',
+      functorA: 'Tribunal_A', functorB: 'State_B',
+      contexts: ['Art121', 'VCLT31'], imagesA: ['rock', 'strict'], imagesB: ['island', 'broad'],
+      components: [{ label: 'η_1', status: 'holds' }, { label: 'η_2', status: 'fails' }],
+      breakage: { arrow: 'u0', from: 0, to: 1, reason: 'naturality square fails' },
+    });
+    assert('proof views: rival functors diagram marks naturality breakage and both functors',
+      /<svg/.test(rival) && rival.includes('Tribunal_A') && rival.includes('State_B') && rival.includes('≠') && rival.includes('naturality square fails'));
+
+    const sheaf = K.render({
+      type: 'sheaf_gluing', title: '4-patch circle obstruction', status: 'fails',
+      obstructionKind: 'cech_h1', holonomy: 1,
+      patches: [{ name: 'U0' }, { name: 'U1' }, { name: 'U2' }, { name: 'U3' }],
+      overlaps: [{ from: 0, to: 1, label: 'c=1', obstructed: true }, { from: 1, to: 2, label: 'c=0' }, { from: 2, to: 3, label: 'c=0' }, { from: 0, to: 3, label: 'c=0' }],
+    });
+    assert('proof views: sheaf gluing diagram draws patches, overlaps, and H¹ obstruction badge',
+      /<svg/.test(sheaf) && count(sheaf, 'class="k-dot"') === 4 && sheaf.includes('H¹ ≠ 0 (1)') && sheaf.includes('k-arrow obstruction'));
+
+    const proc = K.render({
+      type: 'procedural_paths', title: 'Deduct vs cap order', status: 'fails',
+      startState: 'Claim', endState: 'Claim', pathA: 'C ∘ D', pathB: 'D ∘ C',
+      witness: { input: '100', outA: '80', outB: '70' },
+    });
+    assert('proof views: procedural paths diagram displays noncommutativity witness 80 ≠ 70',
+      /<svg/.test(proc) && proc.includes('C ∘ D') && proc.includes('D ∘ C') && proc.includes('80') && proc.includes('70') && proc.includes('≠'));
   }
 }

@@ -92,6 +92,11 @@ add_subdirectory(foundations/kybernesis)
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/foundations/thesmos/CMakeLists.txt)
   add_subdirectory(foundations/thesmos)
 endif()
+# hermeneia (space-agnostic semantic spaces, contextual syntax-tree meta-reasoning, auditable interpretation packages,
+# and Lean 4 verification bridge) uses calx, morphe, kategoria, apodeixis and archeion (ADR 0185).
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/foundations/hermeneia/CMakeLists.txt)
+  add_subdirectory(foundations/hermeneia)
+endif()
 
 # The domains with C++, in the order of the domains.
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/domains/neuroscience/CMakeLists.txt)

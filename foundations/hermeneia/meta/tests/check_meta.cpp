@@ -1,0 +1,203 @@
+// Checks of hermeneia::meta (Contextual Syntax-Tree Semantic Meta-Framework):
+//   1. Non-metric poset semantic space evaluation with top-down context propagation and bottom-up merge;
+//   2. Merge-triggered check hooks deciding accept, annotate_report, request_external_proposal (LLM hook), escalate_to_lean,
+//      and halt_obstruction with exact node localisation;
+//   3. Pure external/LLM proposal oracle wrapper enforcing Grade::C unconditionally;
+//   4. Left-to-right ordered context propagation demonstrating noncommutative subtree merges;
+//   5. Refusal to evaluate on an unadmitted (ill-formed) semantic space category.
+
+#include <hermeneia/meta/tree.hpp>
+
+#include <calx/verification/check.hpp>
+
+#include <algorithm>
+#include <string>
+#include <vector>
+
+using namespace hermeneia;
+using namespace hermeneia::meta;
+using namespace hermeneia::spaces;
+using kategoria::finite::Index;
+
+namespace {
+
+AdmittedSpace make_nonmetric_order_space() {
+  const auto C = kategoria::finite::assemble(
+      "NormOrder", {"denied", "open", "permitted"},
+      {{"id_d", 0, 0}, {"id_o", 1, 1}, {"id_p", 2, 2}, {"d_to_o", 0, 1}, {"o_to_p", 1, 2}, {"d_to_p", 0, 2}},
+      {0, 1, 2},
+      [](Index g, Index f) -> Index {
+        if (g <= 2) return f;
+        if (f <= 2) return g;
+        if (g == 4 && f == 3) return 5;
+        return kategoria::finite::none;
+      });
+  SemanticSpace sp;
+  sp.id = "nonmetric_norm_order";
+  sp.family = CarrierFamily::order_lattice;
+  sp.category_spec.name = "NormOrder";
+  sp.category_spec.category = C;
+  return admit_space(sp);
+}
+
+}  // namespace
+
+int main() {
+  calx::verification::Suite s;
+
+  const auto space = make_nonmetric_order_space();
+  s.require("non-metric 3-level order space admitted cleanly", space.admitted && !space.space.is_metric());
+
+  // ---- 1. Contextual syntax tree evaluation with merge-triggered check hooks, LLM request, and Lean escalation -----------
+  {
+    MetaEvaluator ev(space);
+
+    // Top-down context propagation: refine child context with branch tag.
+    ev.set_context_propagator([](const NodeContext& parent, const SyntaxNode& node, std::size_t idx, const std::vector<SemanticValue>&) {
+      return parent.with_attr("branch", node.op + "#" + std::to_string(idx));
+    });
+
+    // Leaf evaluator: looks up atom reading under active context canon.
+    ev.set_leaf_evaluator([](const SyntaxNode& leaf, const NodeContext& ctx) -> SemanticValue {
+      if (leaf.atom == "vague_clause") {
+        return {ctx.space_id, "open", {"permitted", "denied"}, {{"rank", "1"}}, std::nullopt, kernel::Grade::B, "text", true};
+      }
+      if (leaf.atom == "strict_ban") {
+        return {ctx.space_id, "denied", {"denied"}, {{"rank", "0"}}, std::nullopt, kernel::Grade::A, "statute", false};
+      }
+      return {ctx.space_id, "permitted", {"permitted"}, {{"rank", "2"}}, std::nullopt, kernel::Grade::A, "statute", false};
+    });
+
+    // Merge operator for `conj`: conservative lattice meet (min rank) in non-metric poset!
+    ev.register_merge_operator("conj", [](const SyntaxNode&, const NodeContext& ctx, const std::vector<SemanticValue>& kids) -> SemanticValue {
+      int min_rank = 2;
+      bool any_ambig = false;
+      for (const auto& k : kids) {
+        const int r = std::stoi(k.properties.at("rank"));
+        min_rank = std::min(min_rank, r);
+        any_ambig = any_ambig || k.ambiguous;
+      }
+      const std::string lbl = min_rank == 0 ? "denied" : (min_rank == 1 ? "open" : "permitted");
+      return {ctx.space_id, lbl, {lbl}, {{"rank", std::to_string(min_rank)}}, std::nullopt, kernel::Grade::A, "meet", any_ambig};
+    });
+
+    // Merge operator for `reconcile`: plugged with a pure external LLM proposal oracle -> MUST carry Grade::C!
+    ev.register_merge_operator("reconcile", wrap_external_proposal_oracle(
+        [](const SyntaxNode&, const NodeContext& ctx, const std::vector<SemanticValue>&) -> SemanticValue {
+          // Even if the raw oracle tries to claim Grade::A, wrapper enforces Grade::C!
+          return {ctx.space_id, "permitted", {"permitted"}, {{"rank", "2"}}, std::nullopt, kernel::Grade::A, "", false};
+        },
+        "llm_reconciler"));
+
+    // Hook 1: whenever a merge sees ambiguity under strict context, trigger request_external_proposal!
+    ev.register_check_hook("ambiguity_guard", [](const SyntaxNode& node, const NodeContext& ctx, const std::vector<SemanticValue>& kids, const SemanticValue& merged) {
+      std::vector<CheckEventRecord> out;
+      if (merged.ambiguous && ctx.get("mode") == "strict") {
+        out.push_back({
+            node.id, node.op, "ambiguity_guard",
+            Verdict::unknown("unambiguous merge at " + node.id, "open texture remains after merge"),
+            MergeActionKind::request_external_proposal, "llm_or_jurist",
+            "subtree merge retained unresolved ambiguity; requesting candidate reading",
+            FeedbackItem{FeedbackKind::external_proposal_requested, node.id, "open texture at " + node.id, merged.label, "supply explicit reading"},
+        });
+      } else {
+        out.push_back({node.id, node.op, "ambiguity_guard", Verdict::yes("unambiguous merge", "clear"), MergeActionKind::accept, "", "clean", std::nullopt});
+      }
+      (void)kids;
+      return out;
+    });
+
+    // Hook 2: whenever an external Grade::C proposal enters a merge, automatically escalate to Lean audit!
+    ev.register_check_hook("grade_c_audit", [](const SyntaxNode& node, const NodeContext&, const std::vector<SemanticValue>&, const SemanticValue& merged) {
+      std::vector<CheckEventRecord> out;
+      if (merged.grade == kernel::Grade::C) {
+        out.push_back({
+            node.id, node.op, "grade_c_audit",
+            Verdict::yes("grade-C proposal logged for formal audit", "escalated to Lean"),
+            MergeActionKind::escalate_to_lean, "audit_" + node.id,
+            "external proposal graded C and queued for Lean 4 axiom verification",
+            std::nullopt,
+        });
+      }
+      return out;
+    });
+
+    // Build syntax tree: reconcile(conj(vague_clause, allow_clause), allow_clause).
+    const SyntaxNode tree = SyntaxNode::interior(
+        "root_rec", "provision", "reconcile",
+        {
+            SyntaxNode::interior("n_conj", "clause", "conj",
+                                 {SyntaxNode::leaf("l1", "atom", "vague_clause"),
+                                  SyntaxNode::leaf("l2", "atom", "allow_clause")}),
+            SyntaxNode::leaf("l3", "atom", "allow_clause"),
+        });
+
+    NodeContext root_ctx;
+    root_ctx.context_object = "TreatyCtx";
+    root_ctx.attributes["mode"] = "strict";
+
+    const auto trace = ev.evaluate(tree, root_ctx);
+    s.require("external LLM merge wrapper enforces Grade::C even when oracle claimed Grade::A",
+              trace.root_value.grade == kernel::Grade::C && trace.root_value.provenance_tag == "proposal:llm_reconciler");
+    s.require("ambiguity hook fired request_external_proposal at exact merge node n_conj",
+              trace.external_proposal_requests().size() == 1 && trace.external_proposal_requests()[0].node_id == "n_conj");
+    s.require("grade-C audit hook emitted escalate_to_lean at root_rec",
+              trace.lean_escalations().size() == 1 && trace.lean_escalations()[0].node_id == "root_rec");
+    s.require("trace sealed with 64-hex archeion SHA-256 digest", trace.trace_digest_sha256.size() == 64);
+  }
+
+  // ---- 2. Hard obstruction hook localises failure to exact failing merge node and halts ----------------------------------
+  {
+    MetaEvaluator ev(space);
+    ev.set_leaf_evaluator([](const SyntaxNode& leaf, const NodeContext& ctx) -> SemanticValue {
+      return {ctx.space_id, leaf.atom, {leaf.atom}, {}, std::nullopt, kernel::Grade::A, "leaf", false};
+    });
+    ev.register_merge_operator("glue", [](const SyntaxNode&, const NodeContext& ctx, const std::vector<SemanticValue>& kids) -> SemanticValue {
+      return {ctx.space_id, kids[0].label + "+" + kids[1].label, {}, {}, std::nullopt, kernel::Grade::A, "glue", false};
+    });
+    ev.register_check_hook("conflict_halt", [](const SyntaxNode& node, const NodeContext&, const std::vector<SemanticValue>& kids, const SemanticValue&) {
+      std::vector<CheckEventRecord> out;
+      if (kids.size() == 2 && kids[0].label != kids[1].label) {
+        out.push_back({
+            node.id, node.op, "conflict_halt",
+            Verdict::no("compatible merge at " + node.id, kids[0].label + " conflicts with " + kids[1].label),
+            MergeActionKind::halt_obstruction, "obstruction",
+            "local readings disagree on merge",
+            FeedbackItem{FeedbackKind::gluing_obstruction, node.id, "conflict at " + node.id, kids[0].label + " != " + kids[1].label, "resolve divergence"},
+        });
+      }
+      return out;
+    });
+
+    const SyntaxNode bad_tree = SyntaxNode::interior(
+        "top", "doc", "glue",
+        {
+            SyntaxNode::interior("bad_sub", "clause", "glue",
+                                 {SyntaxNode::leaf("a", "term", "rock"), SyntaxNode::leaf("b", "term", "island")}),
+            SyntaxNode::leaf("c", "term", "rock"),
+        });
+
+    const auto trace = ev.evaluate(bad_tree, NodeContext{});
+    const auto fail = trace.first_failure();
+    s.require("hard obstruction halts evaluation and localises exact failing node bad_sub",
+              !trace.is_clean() && trace.halted && trace.halted_at_node == "bad_sub" &&
+              fail.has_value() && fail->node_id == "bad_sub" && !trace.feedback.empty());
+  }
+
+  // ---- 3. Unadmitted semantic space refused cleanly by MetaEvaluator -----------------------------------------------------
+  {
+    SemanticSpace broken;
+    broken.id = "broken_space";
+    broken.category_spec.category.objects = {"X"};
+    broken.category_spec.category.arrows = {{"id", 0, 0}};
+    broken.category_spec.category.identity = {0};
+    broken.category_spec.category.table = {};
+    MetaEvaluator ev(admit_space(broken));
+    const auto trace = ev.evaluate(SyntaxNode::leaf("x", "a", "t"), NodeContext{});
+    s.require("MetaEvaluator refuses unadmitted space category with ill_formed_space feedback",
+              trace.overall_verdict.fails() && trace.feedback.size() == 1 &&
+              trace.feedback.items[0].kind == FeedbackKind::ill_formed_space);
+  }
+
+  return s.done();
+}

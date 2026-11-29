@@ -9,6 +9,7 @@
 
 import { MAPS } from '../../styles/palettes.js';
 import { layoutCategory, textWidth } from './layout.js';
+import { htmlFactorizationSquare, htmlProceduralPaths, htmlRivalFunctors, htmlSheafGluing } from './proofs.js';
 import { htmlEquation, svgStrings } from './strings.js';
 
 export const HUES = MAPS['categorical-apart'].stops;
@@ -244,6 +245,11 @@ export function render(view) {
     case 'theory': return htmlTheory(view);
     case 'laws': return htmlLaws(view);
     case 'table': return htmlTable(view);
+    case 'factorization':
+    case 'update_square': return htmlFactorizationSquare(view);
+    case 'rival_functors': return htmlRivalFunctors(view);
+    case 'sheaf_gluing': return htmlSheafGluing(view);
+    case 'procedural_paths': return htmlProceduralPaths(view);
     default: return '';
   }
 }

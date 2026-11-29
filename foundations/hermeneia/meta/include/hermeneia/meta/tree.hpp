@@ -1,0 +1,378 @@
+// Contextual Syntax-Tree Semantic Meta-Framework (hermeneia::meta).
+//
+// Realises formal-language-style compositional semantics over ANY admitted semantic space category (non-metric or metric):
+//   - Multi-branching typed syntax trees (`SyntaxNode`)
+//   - Inherited context (`NodeContext`) flowing top-down via `ContextPropagator` (also supporting left-to-right sibling
+//     context updates for noncommutative procedural merges!)
+//   - Synthesised semantic values (`SemanticValue`) flowing bottom-up via pluggable `MergeOperator`s (deterministic algebra,
+//     relational Rel, order/Heyting lattice, sheaf gluing, apodeixis deduction, or pure external/LLM proposal oracles
+//     strictly graded C)
+//   - Merge-triggered check hooks (`MergeCheckHook`) firing at every subtree merge to inspect `(node, ctx, children, merged)`
+//     and decide typed actions (`accept`, `annotate_report`, `request_revision`, `request_external_proposal`,
+//     `escalate_to_lean`, `halt_obstruction`) and emit structured reports & bidirectional feedback.
+//
+// Corresponds directly to the machine-checked theorems in `formal/lean/Noetarium/Semantics/MetaTree.lean`:
+//   - `evalTree_natural` (context homomorphism naturality)
+//   - `evalTreeWithChecks_fst_eq_evalTree` (check hooks never corrupt pure semantics)
+//   - `sound_hook_implies_trace_clean` (inductive merge soundness)
+//   - `failure_localizes_to_event` (exact node-level obstruction localisation).
+
+#pragma once
+
+#include <hermeneia/kernel/package.hpp>
+#include <hermeneia/spaces/space.hpp>
+
+#include <archeion/fixity/sha256.hpp>
+
+#include <cstddef>
+#include <functional>
+#include <map>
+#include <optional>
+#include <sstream>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+namespace hermeneia::meta {
+
+using kernel::FeedbackItem;
+using kernel::FeedbackKind;
+using kernel::FeedbackReport;
+using kernel::Grade;
+using kernel::Status;
+using kernel::Verdict;
+using spaces::AdmittedSpace;
+
+// ---- 1. Typed Multi-Branching Syntax Tree ---------------------------------------------------------------------------------
+
+struct SyntaxNode {
+  std::string id;                // unique node identifier for localisation & reports
+  std::string sort;              // syntactic sort (e.g. "clause", "term", "conjunction", "treaty", "step")
+  std::string op;                // merge operator name for interior nodes (empty for leaf)
+  std::string atom;              // leaf token / identifier / literal
+  std::string source_id;         // optional grounding reference into InterpretationPackage
+  std::map<std::string, std::string> annotations;
+  std::vector<SyntaxNode> children;
+
+  bool is_leaf() const { return children.empty() && op.empty(); }
+
+  static SyntaxNode leaf(std::string id, std::string sort, std::string atom, std::string source_id = {}) {
+    return {std::move(id), std::move(sort), "", std::move(atom), std::move(source_id), {}, {}};
+  }
+  static SyntaxNode interior(std::string id, std::string sort, std::string op, std::vector<SyntaxNode> children, std::string source_id = {}) {
+    return {std::move(id), std::move(sort), std::move(op), "", std::move(source_id), {}, std::move(children)};
+  }
+};
+
+// ---- 2. Inherited Context & Space-Agnostic Synthesised Semantic Value -----------------------------------------------------
+
+struct NodeContext {
+  std::string space_id;                           // admitted SemanticSpace identifier
+  std::string context_object;                     // object in context category (e.g. "VCLT_31", "Jurisdiction_A")
+  std::string active_package_id;                  // active InterpretationPackage id
+  std::map<std::string, std::string> attributes;  // inherited contextual bindings (authority, canon, scope, language, ...)
+  std::vector<std::string> active_assumptions;    // explicit assumptions in force at this node
+
+  std::string get(const std::string& key, std::string fallback = {}) const {
+    auto it = attributes.find(key);
+    return it == attributes.end() ? std::move(fallback) : it->second;
+  }
+  NodeContext with_attr(std::string key, std::string val) const {
+    NodeContext next = *this;
+    next.attributes[std::move(key)] = std::move(val);
+    return next;
+  }
+};
+
+struct SemanticValue {
+  std::string space_id;
+  std::string label;                              // canonical human-readable semantic label
+  std::vector<std::string> elements;              // supports multi-valued / relational (Rel) & set semantics
+  std::map<std::string, std::string> properties;  // order rank, sheaf patch, formula, etc.
+  std::optional<std::pair<double, double>> numeric_interval;  // opt-in for metric/Lipschitz spaces ONLY
+  Grade grade = Grade::A;                         // external LLM proposals MUST carry Grade::C
+  std::string provenance_tag;
+  bool ambiguous = false;                         // true when multiple reconstructions remain open
+};
+
+// ---- 3. Merge-Triggered Check Events, Actions, and Reports ----------------------------------------------------------------
+
+enum class MergeActionKind {
+  accept,
+  annotate_report,
+  request_revision,
+  request_external_proposal,  // e.g. request an LLM or human interpreter on this subtree + context
+  escalate_to_lean,           // emit a Lean 4 proof obligation for this merge node
+  halt_obstruction,           // refuse silent merge on hard algebraic/gluing/consistency failure
+};
+
+inline std::string_view word(MergeActionKind a) {
+  switch (a) {
+    case MergeActionKind::accept: return "accept";
+    case MergeActionKind::annotate_report: return "annotate_report";
+    case MergeActionKind::request_revision: return "request_revision";
+    case MergeActionKind::request_external_proposal: return "request_external_proposal";
+    case MergeActionKind::escalate_to_lean: return "escalate_to_lean";
+    case MergeActionKind::halt_obstruction: return "halt_obstruction";
+  }
+  return "accept";
+}
+
+struct CheckEventRecord {
+  std::string node_id;
+  std::string op;
+  std::string check_name;
+  Verdict verdict;
+  MergeActionKind action = MergeActionKind::accept;
+  std::string action_target;  // e.g. model hint for LLM proposal, Lean obligation name, or revision reason
+  std::string report;
+  std::optional<FeedbackItem> feedback;
+};
+
+struct AnnotatedNodeTrace {
+  std::string node_id;
+  std::string sort;
+  std::string op_or_atom;
+  NodeContext inherited_context;
+  SemanticValue synthesized_value;
+  std::vector<CheckEventRecord> events_here;
+  std::vector<AnnotatedNodeTrace> children;
+};
+
+struct MetaEvaluationTrace {
+  Verdict overall_verdict;
+  bool halted = false;
+  std::string halted_at_node;
+  SemanticValue root_value;
+  AnnotatedNodeTrace annotated_tree;
+  std::vector<CheckEventRecord> all_events;
+  FeedbackReport feedback;
+  std::string trace_digest_sha256;
+
+  bool is_clean() const {
+    for (const auto& e : all_events)
+      if (e.verdict.fails()) return false;
+    return overall_verdict.holds() && !halted;
+  }
+
+  // Obstruction localisation (matching Lean's `failure_localizes_to_event`).
+  std::optional<CheckEventRecord> first_failure() const {
+    for (const auto& e : all_events)
+      if (e.verdict.fails()) return e;
+    return std::nullopt;
+  }
+
+  std::vector<CheckEventRecord> external_proposal_requests() const {
+    std::vector<CheckEventRecord> out;
+    for (const auto& e : all_events)
+      if (e.action == MergeActionKind::request_external_proposal) out.push_back(e);
+    return out;
+  }
+
+  std::vector<CheckEventRecord> lean_escalations() const {
+    std::vector<CheckEventRecord> out;
+    for (const auto& e : all_events)
+      if (e.action == MergeActionKind::escalate_to_lean) out.push_back(e);
+    return out;
+  }
+};
+
+// ---- 4. Pluggable Contextual Algebra & Merge-Triggered Check Hooks --------------------------------------------------------
+
+// Top-down context propagation: receives parent context, current merge node, child index, and already-evaluated left
+// sibling semantic values (enabling both parallel and ordered left-to-right noncommutative semantics).
+using ContextPropagator = std::function<NodeContext(
+    const NodeContext& parent_ctx,
+    const SyntaxNode& parent_node,
+    std::size_t child_index,
+    const std::vector<SemanticValue>& left_siblings)>;
+
+// Leaf evaluator: assigns a SemanticValue to a leaf atom under its inherited context.
+using LeafEvaluator = std::function<SemanticValue(const SyntaxNode& leaf, const NodeContext& ctx)>;
+
+// Bottom-up merge operator: combines child semantic values at an interior node under its inherited context.
+// May be algebraic, relational, order/Heyting, sheaf gluing, deductive, OR backed by a pure LLM proposal callback!
+using MergeOperator = std::function<SemanticValue(
+    const SyntaxNode& node,
+    const NodeContext& ctx,
+    const std::vector<SemanticValue>& child_values)>;
+
+// Merge-triggered check hook: fires at every subtree merge to inspect context, children, and merged value,
+// emitting CheckEventRecords that decide actions and populate the report.
+using MergeCheckHook = std::function<std::vector<CheckEventRecord>(
+    const SyntaxNode& node,
+    const NodeContext& ctx,
+    const std::vector<SemanticValue>& child_values,
+    const SemanticValue& merged_value)>;
+
+// Pure external proposal oracle interface (e.g. an LLM or human interpreter plugged in without side effects in core).
+// Automatically enforces Grade::C on every proposed SemanticValue!
+using ExternalProposalOracle = std::function<SemanticValue(
+    const SyntaxNode& node,
+    const NodeContext& ctx,
+    const std::vector<SemanticValue>& child_values)>;
+
+inline MergeOperator wrap_external_proposal_oracle(ExternalProposalOracle oracle, std::string oracle_name) {
+  return [fn = std::move(oracle), name = std::move(oracle_name)](
+             const SyntaxNode& node,
+             const NodeContext& ctx,
+             const std::vector<SemanticValue>& children) -> SemanticValue {
+    SemanticValue v = fn(node, ctx, children);
+    // Epistemic invariant: external/LLM proposal is ALWAYS tagged Grade::C!
+    v.grade = Grade::C;
+    if (v.provenance_tag.empty()) v.provenance_tag = "proposal:" + name;
+    return v;
+  };
+}
+
+// ---- 5. The Space-Agnostic Contextual Syntax-Tree Meta-Evaluator ----------------------------------------------------------
+
+class MetaEvaluator {
+ public:
+  explicit MetaEvaluator(AdmittedSpace space) : space_(std::move(space)) {}
+
+  void set_context_propagator(ContextPropagator fn) { push_ctx_ = std::move(fn); }
+  void set_leaf_evaluator(LeafEvaluator fn) { eval_leaf_ = std::move(fn); }
+  void set_default_merge(MergeOperator fn) { default_merge_ = std::move(fn); }
+  void register_merge_operator(std::string op_name, MergeOperator fn) { op_merges_[std::move(op_name)] = std::move(fn); }
+  void register_check_hook(std::string hook_name, MergeCheckHook fn) { hooks_.push_back({std::move(hook_name), std::move(fn)}); }
+
+  const AdmittedSpace& space() const { return space_; }
+
+  MetaEvaluationTrace evaluate(const SyntaxNode& root, NodeContext root_ctx) const {
+    MetaEvaluationTrace trace;
+    const std::string claim = "contextual semantic tree evaluation in " + space_.space.id;
+
+    // Invariant 5: refuse to reason unless the semantic space category passed kategoria admission!
+    if (!space_.admitted) {
+      trace.overall_verdict = Verdict::no(claim, "semantic space " + space_.space.id + " is not categorically admitted: " + space_.admission_verdict.reason);
+      trace.halted = true;
+      trace.halted_at_node = root.id;
+      trace.feedback.add({FeedbackKind::ill_formed_space, root.id, trace.overall_verdict.reason, "", "repair space category axioms before reasoning"});
+      return trace;
+    }
+    if (!eval_leaf_) {
+      trace.overall_verdict = Verdict::no(claim, "no LeafEvaluator registered on MetaEvaluator");
+      return trace;
+    }
+
+    root_ctx.space_id = space_.space.id;
+    bool halted = false;
+    std::string halted_node;
+    trace.annotated_tree = eval_rec(root, root_ctx, trace.all_events, trace.feedback, halted, halted_node);
+    trace.root_value = trace.annotated_tree.synthesized_value;
+    trace.halted = halted;
+    trace.halted_at_node = halted_node;
+
+    // Compute overall verdict & seal full trace with archeion SHA-256 digest.
+    std::size_t fails = 0, undecided = 0;
+    std::string first_fail_reason;
+    for (const auto& ev : trace.all_events) {
+      if (ev.verdict.fails()) {
+        if (fails == 0) first_fail_reason = ev.node_id + " [" + ev.check_name + "]: " + ev.report;
+        fails++;
+      } else if (ev.verdict.undecided()) {
+        undecided++;
+      }
+    }
+
+    if (halted || fails > 0) {
+      trace.overall_verdict = Verdict::no(claim, "obstruction at " + first_fail_reason, trace.all_events.size())
+                                  .with("failed_checks", std::to_string(fails));
+      if (halted) trace.overall_verdict.with("halted_at", halted_node);
+    } else if (undecided > 0) {
+      trace.overall_verdict = Verdict::unknown(claim, std::to_string(undecided) + " check event(s) require further resolution or external proposal", trace.all_events.size());
+    } else {
+      trace.overall_verdict = Verdict::yes(claim, "all " + std::to_string(trace.all_events.size()) + " merge check event(s) clean in " + space_.space.id, trace.all_events.size())
+                                  .with("root_value", trace.root_value.label);
+    }
+
+    std::ostringstream digest_buf;
+    digest_buf << space_.space.id << "|" << root.id << "|" << trace.root_value.label << "|" << word(trace.root_value.grade) << "\n";
+    for (const auto& ev : trace.all_events) {
+      digest_buf << ev.node_id << "|" << ev.check_name << "|" << apodeixis::kernel::word(ev.verdict.status)
+                 << "|" << word(ev.action) << "|" << ev.report << "\n";
+    }
+    trace.trace_digest_sha256 = archeion::fixity::sha256_hex(digest_buf.str());
+    trace.overall_verdict.with("trace_digest", trace.trace_digest_sha256);
+    return trace;
+  }
+
+ private:
+  struct NamedHook {
+    std::string name;
+    MergeCheckHook fn;
+  };
+
+  AnnotatedNodeTrace eval_rec(
+      const SyntaxNode& node,
+      const NodeContext& ctx,
+      std::vector<CheckEventRecord>& all_events,
+      FeedbackReport& feedback,
+      bool& halted,
+      std::string& halted_node) const {
+    AnnotatedNodeTrace out;
+    out.node_id = node.id;
+    out.sort = node.sort;
+    out.op_or_atom = node.is_leaf() ? node.atom : node.op;
+    out.inherited_context = ctx;
+
+    if (node.is_leaf()) {
+      out.synthesized_value = eval_leaf_(node, ctx);
+      if (out.synthesized_value.space_id.empty()) out.synthesized_value.space_id = space_.space.id;
+      return out;
+    }
+
+    std::vector<SemanticValue> child_vals;
+    child_vals.reserve(node.children.size());
+    for (std::size_t i = 0; i < node.children.size(); i++) {
+      NodeContext child_ctx = push_ctx_ ? push_ctx_(ctx, node, i, child_vals) : ctx;
+      child_ctx.space_id = space_.space.id;
+      auto child_trace = eval_rec(node.children[i], child_ctx, all_events, feedback, halted, halted_node);
+      child_vals.push_back(child_trace.synthesized_value);
+      out.children.push_back(std::move(child_trace));
+      if (halted) return out;
+    }
+
+    // Select operator-specific merge or default merge.
+    auto it = op_merges_.find(node.op);
+    if (it != op_merges_.end()) {
+      out.synthesized_value = it->second(node, ctx, child_vals);
+    } else if (default_merge_) {
+      out.synthesized_value = default_merge_(node, ctx, child_vals);
+    } else {
+      out.synthesized_value = {space_.space.id, node.op + "(...)", {}, {}, std::nullopt, Grade::A, "default", false};
+    }
+    if (out.synthesized_value.space_id.empty()) out.synthesized_value.space_id = space_.space.id;
+
+    // Fire all registered merge-triggered check hooks!
+    for (const auto& h : hooks_) {
+      auto fired = h.fn(node, ctx, child_vals, out.synthesized_value);
+      for (auto& ev : fired) {
+        if (ev.node_id.empty()) ev.node_id = node.id;
+        if (ev.op.empty()) ev.op = node.op;
+        if (ev.check_name.empty()) ev.check_name = h.name;
+        if (ev.feedback.has_value()) feedback.add(*ev.feedback);
+        if (ev.action == MergeActionKind::halt_obstruction) {
+          halted = true;
+          halted_node = ev.node_id;
+        }
+        out.events_here.push_back(ev);
+        all_events.push_back(std::move(ev));
+      }
+      if (halted) break;
+    }
+
+    return out;
+  }
+
+  AdmittedSpace space_;
+  ContextPropagator push_ctx_;
+  LeafEvaluator eval_leaf_;
+  MergeOperator default_merge_;
+  std::map<std::string, MergeOperator> op_merges_;
+  std::vector<NamedHook> hooks_;
+};
+
+}  // namespace hermeneia::meta
