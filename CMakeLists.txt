@@ -31,6 +31,7 @@ set(APODEIXIS_CHECKS ${SCIENCE_CHECKS})
 set(TEKMERION_CHECKS ${SCIENCE_CHECKS})
 set(ARCHEION_CHECKS ${SCIENCE_CHECKS})
 set(LAW_CHECKS ${SCIENCE_CHECKS})
+set(LEGISLATION_CHECKS ${SCIENCE_CHECKS})
 set(NEUROSCIENCE_CHECKS ${SCIENCE_CHECKS})
 set(METROLOGY_CHECKS ${SCIENCE_CHECKS})
 set(GEODESY_CHECKS ${SCIENCE_CHECKS})
@@ -123,6 +124,11 @@ add_subdirectory(domains/policy)
 # diplomacy (ADR 0132): multilateral relations among parties of every kind, a bridge over law and policy, on kybernesis, archeion,
 # nomos, tyche, apodeixis and morphe.
 add_subdirectory(domains/diplomacy)
+# legislation (ADR 0185): multilingual treaty interpretation (UNCLOS/VCLT) and legislative drafting impact analysis,
+# a height-1 bridge over law and policy on hermeneia, kategoria, apodeixis and archeion.
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/domains/legislation/CMakeLists.txt)
+  add_subdirectory(domains/legislation)
+endif()
 # needs (ADR 0125): the evolutionary exploration and validation of needs, on heuresis, tyche, peira, nomos, apodeixis and archeion.
 add_subdirectory(domains/needs)
 add_subdirectory(domains/sociology)

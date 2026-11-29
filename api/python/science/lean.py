@@ -141,8 +141,8 @@ for p in wanted:
     if not target.exists() or target.read_bytes() != raw:
         target.write_bytes(raw)
 
-# Prune deleted .lean files inside Noetarium/ and Tests/ mirrors.
-for sub in ("Noetarium", "Tests"):
+# Prune deleted .lean files inside Noetarium/, CaseStudies/, and Tests/ mirrors.
+for sub in ("Noetarium", "CaseStudies", "Tests"):
     sub_dst = dst / sub
     if sub_dst.exists():
         for existing in list(sub_dst.rglob("*.lean")):

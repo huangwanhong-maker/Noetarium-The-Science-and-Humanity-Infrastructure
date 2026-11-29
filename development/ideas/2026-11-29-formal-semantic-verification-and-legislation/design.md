@@ -221,19 +221,23 @@ The five pure C++20 modules of `foundations/hermeneia` are:
 
 ---
 
-## 7. Continuation Blueprint for Steps 4, 5, and 6 (For Future Sessions)
+## 7. Implementation Status (Steps 4 and 5 Complete) and Roadmap for Step 6
 
-Steps 1–3 establish the verified foundation. Future sessions should proceed cleanly in order:
+Steps 1–5 are now implemented and verified across C++20, Lean 4 + Mathlib4, offline local neural/LLM edge reasoners, and standalone SVG proof diagrams ([ADR 0185](../../decisions/0185-lean-categorical-verification-and-hermeneia.md), [ADR 0187](../../decisions/0187-multi-space-reasoners-and-legislation-activation.md)):
 
-- **Step 4 (Concrete Multi-Space Semantic Reasoners):**
-  - Build two rich domain-ready reasoner adapters on `hermeneia::reasoner::SemanticReasoner`:
-    1. A **Non-Metric Relational / Sheaf / Argumentation Reasoner** combining `apodeixis::argumentation` (ASPIC+), `tekmerion::construal`, and `kategoria::sheaves` for competing qualitative/normative interpretations;
-    2. A **Coupled Dynamical / Attractor Reasoner** bridging `kinesis` (open dynamical systems, basins, criticality) and optional LLM embedding adapters (`science.models`) via `OpenSystemCarrier` + `LipschitzEnclosureReasoner`.
-- **Step 5 (International Law Case Study — UNCLOS Art. 121(3) & VCLT Arts. 31–33):**
-  - **Juridical reasoning:** Encode UNCLOS Art. 121(3) and VCLT Arts. 31–33 in `domains/law` (referencing authentic English, French, and Chinese texts as a Grothendieck site in `kategoria::sheaves`); represent divergent tribunal/state readings (e.g., 2016 South China Sea Arbitration vs. rival doctrinal readings) as `hermeneia::InterpretationPackage`s; verify functoriality, natural transformations (incommensurability witnesses), sufficiency, update commutation under new historical/geographical facts, and multilingual gluing obstructions—checked by both C++ and Lean 4.
-  - **Legislation / treaty drafting:** Implement `domains/law`'s planned `drafting` module to model treaty amendments, protocols, and interpretive declarations as versioned commits with automated structural, categorical, and Lean-verified impact reports showing disturbed interpretive axioms and opened/closed obstructions.
-- **Step 6 (Humanist Evolutionary Legislation):**
-  - Connect `domains/law`'s `drafting` module with `heuresis::evolution` (MAP-Elites archives indexed by humanist evaluative criteria), `thesmos` (sealed chronicles, constitutions, compacts), and `hermeneia` + Lean 4 verification gating every evolved legislative proposal so humans deliberate over explicit trade-offs, disturbed axioms, and verified counterexamples.
+- **Step 4 — Concrete Multi-Space Semantic Reasoners (Complete):**
+  1. **Three non-metric pure C++20 adapters (`foundations/hermeneia/reasoner/include/hermeneia/reasoner/adapters.hpp`):**
+     - `QualitativeSheafReasoner` (`site_sheaf`, metric-free): FinSet presheaf gluing, `overlap_mismatch` obstruction halting, exact abelian Čech $\check{H}^1$ holonomy cycles with Lean escalation, and ordered patch consultation `ReasoningTrajectory` traces;
+     - `RelationalProceduralReasoner` (`relational`, metric-free): procedural path noncommutativity, update commutation vs minimal `Rel` lifting, spurious trajectory detection, automatic coarsest stable refinement ($H/{\sim}$), and joint realisable archives;
+     - `DynamicalAttractorReasoner` (`open_dynamical`, metric-free): exact relational reachability over `OpenSystemSpec` $(\Delta, \Omega, A)$, absorbing basins, arrival-order bifurcation, and channel-filtering voice-silencing audits.
+  2. **Real offline neural-network and local small-LLM edge reasoners (`api/python/science/neural_reasoner.py`):**
+     - `LocalEmbeddingLipschitzReasoner` running real cached transformer encoders (`all-MiniLM-L6-v2` and `thenlper/gte-small`, `local_files_only=True`) on the unit sphere $\mathbb{S}^{383}$ with provable Cauchy–Schwarz Lipschitz constant $L = \|w_+ - w_-\|_2 \le 2$, cross-model readout comparison, `Grade::C` clamping, and machine-checked Lean 4 real-number threshold certificates (`lipschitz_threshold_certificate` / `lipschitz_enclosure_certificate`);
+     - `LocalSmallLLMReasoner` running a real locally cached small LLM (`t5-small`) under a `science.models`-compatible provider interface, enforcing `Grade::C` clamping, anti-silent-repair (catching omitted statutory disjuncts and routing to `needs_review`), and SHA-256 request-bound verification (`check_provider_submission`).
+- **Step 5 — International Law Case Study: UNCLOS Art. 121(3) and VCLT Arts. 31–33 (Complete):**
+  - Activated `domains/legislation` (`status: draft`, height-1 bridge over `domains/law` and `domains/policy`) with pure C++20 modules `legislation::treaties` (juridical reasoning across 4 maritime feature profiles, rival 7-component packages, EN/FR/ZH Grothendieck site, 4-forum Čech $\check{H}^1$ obstruction, survey-vs-reclamation noncommutativity & $H/{\sim}$ refinement, joint realisable archive, epistemic voice-silencing trajectories, and Lean obligation export) and `legislation::drafting` (multi-dimensional amendment impact analysis across three UNCLOS drafting protocols `P1`, `P2`, `P3` bridging `law` and `policy::change`).
+  - Verified 12 domain-specific theorems in `formal/lean/CaseStudies/UNCLOS121.lean` (separate `CaseStudies` Lean library keeping `Noetarium/` domain-independent; zero `sorry`, standard axioms only), exposed through `api/cpp/engines/legislation/main.cpp` and `api/python/science/legislation.py` with standalone SVG proof diagrams.
+- **Step 6 — Humanist Evolutionary Legislation (Deferred Future Task):**
+  - Connect `domains/legislation/drafting` with `heuresis::evolution` (MAP-Elites archives indexed by plural, non-collapsed humanist evaluative criteria), `thesmos` (sealed chronicles, constitutions, compacts), and `hermeneia` + Lean 4 verification gating every evolved legislative proposal so humans deliberate over explicit trade-offs, disturbed axioms, stakeholder voice trajectories, and verified counterexamples.
 
 ---
 

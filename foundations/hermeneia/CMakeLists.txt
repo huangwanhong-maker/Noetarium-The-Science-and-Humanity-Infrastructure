@@ -1,5 +1,5 @@
 # hermeneia: space-agnostic semantic spaces, contextual syntax-tree semantic reasoning, and auditable interpretation
-# packages (ADR 0184). Header-only C++20 depending only on calx, morphe, kategoria, apodeixis, and archeion.
+# packages (ADR 0185). Header-only C++20 depending only on calx, morphe, kategoria, apodeixis, and archeion.
 
 cmake_minimum_required(VERSION 3.20)
 project(hermeneia VERSION 0.1.0 LANGUAGES CXX)
@@ -55,5 +55,5 @@ endfunction()
 hermeneia_module(kernel LIBRARIES apodeixis::kernel kategoria::kernel archeion::fixity)
 hermeneia_module(spaces LIBRARIES hermeneia::kernel kategoria::spaces kategoria::factorization kategoria::procedural)
 hermeneia_module(meta LIBRARIES hermeneia::spaces apodeixis::interpretation)
-hermeneia_module(reasoner LIBRARIES hermeneia::meta apodeixis::interpretation kategoria::functors)
+hermeneia_module(reasoner LIBRARIES hermeneia::meta apodeixis::interpretation kategoria::functors kategoria::sheaves)
 hermeneia_module(lean_bridge LIBRARIES hermeneia::reasoner apodeixis::lean kategoria::lean)
