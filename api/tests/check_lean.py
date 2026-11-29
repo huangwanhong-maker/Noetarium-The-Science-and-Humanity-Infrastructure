@@ -54,15 +54,27 @@ def main() -> int:
         build_cert["raw_output"][:500],
     )
 
-    # ---- 2. Exhaustive #print axioms audit across all 22 core theorems ---------------------------------------------
+    # ---- 2. Exhaustive #print axioms audit across all 50 core theorems ---------------------------------------------
     audit_src = (ROOT / "formal" / "lean" / "Tests" / "AuditAll.lean").read_text(encoding="utf-8")
     audit_cert = lean.check_source(audit_src, filename="AuditAll.lean")
     assert_(
-        "AuditAll.lean certifies all 22 exported Noetarium theorems with standard axioms only",
+        "AuditAll.lean certifies all 50 exported Noetarium theorems with standard axioms only",
         bool(audit_cert["ok"])
-        and len(audit_cert["audits"]) == 22
+        and len(audit_cert["audits"]) == 50
         and all(not a["uses_sorry"] and not a["undeclared_axioms"] for a in audit_cert["audits"]),
         f"ok={audit_cert['ok']}, count={len(audit_cert['audits'])}",
+    )
+
+    # ---- 2b. Proof-carrying Lean 4 diagram JSON -> standalone SVG --------------------------------------------------
+    lean_diag_view = semantics.export_lean_proof_diagram_json()
+    lean_diag_svg = semantics.render_proof_svg(lean_diag_view)
+    assert_(
+        "proof-carrying Lean 4 Diagram.threeStateProofJson exports fails status and renders standalone SVG",
+        lean_diag_view.get("status") == "fails"
+        and lean_diag_view.get("type") == "update_square"
+        and lean_diag_svg.startswith("<svg ")
+        and lean_diag_svg.endswith("</svg>"),
+        lean_diag_view,
     )
 
     # ---- 3. C++ semantics engine build -----------------------------------------------------------------------------
@@ -281,12 +293,98 @@ end Noetarium.EndToEnd.Sneaky
         proc,
     )
 
-    # Render all four C++ views directly into standalone SVGs via visualization/js/categories/proofs.js.
+    # ---- 6b. C++ coarsest stable refinement & joint realisable archive ---------------------------------------------
+    ref = semantics.ask(
+        "stable_refinement",
+        H={"name": "H", "elements": ["a", "b", "c"]},
+        B={"name": "R", "elements": ["0", "1"]},
+        readout={"name": "q", "image": [0, 0, 1]},
+        generators=[{"name": "T", "image": [0, 2, 2]}],
+        pair_a=0,
+        pair_b=1,
+    )
+    assert_(
+        "C++ stable_refinement splits 3-state counterexample into 3 stable classes with separating path ['T']",
+        ref["verdict"]["status"] == "holds"
+        and ref["classes"] == 3
+        and ref["rounds"] == 1
+        and ref["separating_path"] == ["T"],
+        ref,
+    )
+
+    ja = semantics.ask(
+        "joint_archive",
+        S={"name": "S", "elements": ["x0", "x1"]},
+        A={"name": "R1", "elements": ["no", "yes"]},
+        B={"name": "R2", "elements": ["no", "yes"]},
+        a={"name": "r1", "image": [0, 1]},
+        b={"name": "r2", "image": [0, 1]},
+    )
+    assert_(
+        "C++ joint_archive retains 2 realisable diagonal pairs out of 4 Cartesian combinations",
+        ja["verdict"]["status"] == "holds" and ja["realisable"] == 2 and ja["cartesian"] == 4,
+        ja,
+    )
+
+    # ---- 6c. Deterministic request-bound external provider checking (4 dispositions + empty support) ---------------
+    snap = {"model": "demo_abstract", "revision": 1}
+    req_mix = semantics.make_provider_request(
+        snap,
+        reading="r_a",
+        case_id="mixed",
+        support=["c0", "c1"],
+        question="criterion applies?",
+        true_means="criterion holds",
+    )
+    judge_fn = lambda cid: cid == "c1"
+    rid = req_mix["request_sha256"]
+    chk_ok = semantics.check_provider_submission(
+        req_mix,
+        {"provider": "stub-llm", "request_sha256": rid, "kind": "answer", "status": "both", "false_witnesses": ["c0"], "true_witnesses": ["c1"]},
+        judge_fn,
+    )
+    chk_swap = semantics.check_provider_submission(
+        req_mix,
+        {"provider": "stub-llm", "request_sha256": rid, "kind": "answer", "status": "both", "false_witnesses": ["c1"], "true_witnesses": ["c0"]},
+        judge_fn,
+    )
+    chk_dup = semantics.check_provider_submission(
+        req_mix,
+        {"provider": "stub-llm", "request_sha256": rid, "kind": "answer", "status": "both", "false_witnesses": ["c0", "c0"], "true_witnesses": ["c1"]},
+        judge_fn,
+    )
+    chk_rev = semantics.check_provider_submission(
+        req_mix,
+        {"provider": "stub-llm", "request_sha256": rid, "kind": "needs_review", "reason": "ambiguous evidence"},
+        judge_fn,
+    )
+    chk_miss = semantics.check_provider_submission(req_mix, None, judge_fn)
+    req_empty = semantics.make_provider_request(
+        snap, reading="r_a", case_id="empty", support=[], question="criterion applies?", true_means="criterion holds"
+    )
+    chk_empty = semantics.check_provider_submission(
+        req_empty,
+        {"provider": "stub-llm", "request_sha256": req_empty["request_sha256"], "kind": "answer", "status": "noSupport", "false_witnesses": [], "true_witnesses": []},
+        judge_fn,
+    )
+    assert_(
+        "request-bound provider checker certifies accepted(C), rejected(swapped/dup), needs_review, missing, and empty noSupport",
+        chk_ok["disposition"] == "accepted" and chk_ok["grade"] == "C"
+        and chk_swap["disposition"] == "rejected"
+        and chk_dup["disposition"] == "rejected"
+        and chk_rev["disposition"] == "needs_review"
+        and chk_miss["disposition"] == "missing"
+        and chk_empty["disposition"] == "accepted" and chk_empty["status"] == "noSupport",
+        {"ok": chk_ok, "swap": chk_swap, "dup": chk_dup, "rev": chk_rev, "miss": chk_miss, "empty": chk_empty},
+    )
+
+    # Render all four C++ views + Lean proof-carrying diagram into standalone SVGs via visualization/js/categories/proofs.js.
     svgs = {
         "factorization_fail.svg": semantics.render_proof_svg(fact_fail["view"]),
         "update_square_counter.svg": semantics.render_proof_svg(upd_counter["view"]),
         "cech_h1_ring.svg": semantics.render_proof_svg(cech["view"]),
         "procedural_noncomm.svg": semantics.render_proof_svg(proc["view"]),
+        "lean_proof_diagram.svg": lean_diag_svg,
     }
     for fname, svg in svgs.items():
         assert_(

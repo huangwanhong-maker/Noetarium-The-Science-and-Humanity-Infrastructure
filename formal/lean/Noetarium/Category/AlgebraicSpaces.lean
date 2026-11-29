@@ -56,6 +56,124 @@ structure SemanticAlignment (S₁ : Type u) (S₂ : Type u₂)
   map : S₁ ⥤ S₂
   preservesDistinctions : Prop := ∀ {a b : S₁} (f g : a ⟶ b), map.map f = map.map g → f = g
 
+/-! ## 1b. Readout-Preserving Relational Comparisons Across Heterogeneous Spaces -/
+
+/-- Relational composition `R ∘ T` on heterogeneous semantic spaces. -/
+def RelComp {A : Type u} {B : Type v} {C : Type u₂}
+    (R : A → B → Prop) (T : B → C → Prop) (x : A) (z : C) : Prop :=
+  ∃ y, R x y ∧ T y z
+
+/-- A relation `R ⊆ A × B` preserves a declared shared distinction `K` when related
+    candidates always carry equal readouts `r x = s y`. -/
+def PreservesReadout {A : Type u} {B : Type v} {K : Type u₂}
+    (r : A → K) (s : B → K) (R : A → B → Prop) : Prop :=
+  ∀ x y, R x y → r x = s y
+
+theorem preservesReadout_id {A : Type u} {K : Type u₂} (r : A → K) :
+    PreservesReadout r r Eq :=
+  fun _ _ h => congrArg r h
+
+theorem preservesReadout_comp {A : Type u} {B : Type v} {C : Type u₂} {K : Type v₂}
+    {r : A → K} {s : B → K} {t : C → K} {R : A → B → Prop} {T : B → C → Prop}
+    (hR : PreservesReadout r s R) (hT : PreservesReadout s t T) :
+    PreservesReadout r t (RelComp R T) := by
+  rintro x z ⟨y, hxy, hyz⟩
+  exact (hR x y hxy).trans (hT y z hyz)
+
+/-- Direct relational image `R[P]`. -/
+def RelImage {A : Type u} {B : Type v} (R : A → B → Prop) (P : A → Prop) (b : B) : Prop :=
+  ∃ a, P a ∧ R a b
+
+theorem image_preserved {A : Type u} {B : Type v} {K : Type u₂}
+    {r : A → K} {s : B → K} {R : A → B → Prop} (hr : PreservesReadout r s R)
+    (P : A → Prop) (k : K) :
+    RelImage (fun y d => s y = d) (RelImage R P) k → RelImage (fun x d => r x = d) P k := by
+  rintro ⟨y, ⟨x, hx, hxy⟩, hy⟩
+  exact ⟨x, hx, (hr x y hxy).trans hy⟩
+
+/-- Preservation plus candidate coverage yields exact readout-image equality. -/
+theorem image_covered {A : Type u} {B : Type v} {K : Type u₂}
+    {r : A → K} {s : B → K} {R : A → B → Prop} (hr : PreservesReadout r s R)
+    (P : A → Prop) (cov : ∀ x, P x → ∃ y, R x y) (k : K) :
+    RelImage (fun y d => s y = d) (RelImage R P) k ↔ RelImage (fun x d => r x = d) P k := by
+  constructor
+  · exact image_preserved hr P k
+  · rintro ⟨x, hx, hk⟩
+    obtain ⟨y, hxy⟩ := cov x hx
+    exact ⟨y, ⟨x, hx, hxy⟩, (hr x y hxy).symm.trans hk⟩
+
+/-! ## 1c. Support Envelopes & 4-Valued Partial-Identification Lattice -/
+
+/-- Possible outcomes `M(B)`: admitted by some supported branch. -/
+def PossibleOutcome {B : Type u} {D : Type v} (allowed : B → Prop)
+    (judge : B → D → Prop) (d : D) : Prop :=
+  ∃ b, allowed b ∧ judge b d
+
+/-- Common outcomes `G(B)`: permitted by every supported branch. -/
+def CommonOutcome {B : Type u} {D : Type v} (allowed : B → Prop)
+    (judge : B → D → Prop) (d : D) : Prop :=
+  ∀ b, allowed b → judge b d
+
+/-- **Sound Overapproximation Envelope Theorem:** enlarging support enlarges `PossibleOutcome`
+    and shrinks `CommonOutcome`. -/
+theorem envelope_mono {B : Type u} {D : Type v} {small large : B → Prop}
+    (judge : B → D → Prop) (covers : ∀ b, small b → large b) (d : D) :
+    (PossibleOutcome small judge d → PossibleOutcome large judge d) ∧
+    (CommonOutcome large judge d → CommonOutcome small judge d) :=
+  ⟨fun ⟨b, hb, hd⟩ => ⟨b, covers b hb, hd⟩,
+   fun hall b hb => hall b (covers b hb)⟩
+
+/-- If every small branch is inhabited and the larger envelope admits at most one value `d`,
+    then every small branch admits `d` uniquely. -/
+theorem singleton_transfer {B : Type u} {D : Type v} {small large : B → Prop}
+    (judge : B → D → Prop) (covers : ∀ x, small x → large x)
+    (inh : ∀ x, small x → ∃ d, judge x d) (d : D)
+    (single : ∀ e, PossibleOutcome large judge e → e = d) :
+    ∀ x, small x → ∀ e, judge x e ↔ e = d := by
+  intro x hx e
+  constructor
+  · intro he
+    exact single e ⟨x, covers x hx, he⟩
+  · intro he
+    obtain ⟨f, hf⟩ := inh x hx
+    exact ((single f ⟨x, covers x hx, hf⟩).trans he.symm) ▸ hf
+
+/-- Exact 4-valued partial-identification status lattice distinguishing empty support
+    (`noSupport`, preventing vacuous universal truth) from definite and ambiguous support. -/
+inductive SupportStatus : Type where
+  | noSupport : SupportStatus
+  | onlyFalse : SupportStatus
+  | onlyTrue : SupportStatus
+  | both : SupportStatus
+  deriving DecidableEq, Repr
+
+namespace SupportStatus
+
+def allows : SupportStatus → Bool → Prop
+  | .noSupport, _ => False
+  | .onlyFalse, b => b = false
+  | .onlyTrue, b => b = true
+  | .both, _ => True
+
+def join : SupportStatus → SupportStatus → SupportStatus
+  | .noSupport, t => t
+  | s, .noSupport => s
+  | .onlyFalse, .onlyFalse => .onlyFalse
+  | .onlyTrue, .onlyTrue => .onlyTrue
+  | _, _ => .both
+
+def included (s t : SupportStatus) : Prop := ∀ b, s.allows b → t.allows b
+
+theorem join_lub (s t v : SupportStatus) :
+    included (join s t) v ↔ included s v ∧ included t v := by
+  cases s <;> cases t <;> cases v <;> constructor <;> intro h
+  all_goals first
+    | exact ⟨fun b hb => h b (by cases b <;> simp_all [join, allows]),
+             fun b hb => h b (by cases b <;> simp_all [join, allows])⟩
+    | exact fun b hb => by cases b <;> simp_all [join, allows, included]
+
+end SupportStatus
+
 /-! ## 2. Open Dynamical Interpreter Interface (Equations 2–3 of `discussion.md`) -/
 
 /-- General heterogeneous interpreter interface separating:

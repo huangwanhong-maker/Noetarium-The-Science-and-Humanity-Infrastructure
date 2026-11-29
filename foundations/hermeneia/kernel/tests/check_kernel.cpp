@@ -50,5 +50,29 @@ int main() {
   r1.merge(r2);
   s.require("feedback report merges items cleanly", r1.size() == 2 && r1.items[1].kind == FeedbackKind::spurious_trajectory);
 
+  // Adoption record separation & validation.
+  InterpretationPackage bad_adopt = pkg;
+  bad_adopt.adoption = AdoptionRecord{"", "case_7", "2026-11-29", "missing authority"};
+  s.require("adoption record lacking authority is refused", validate_package(bad_adopt).fails());
+  bad_adopt.adoption->authority = "Tribunal Panel A";
+  s.require("valid adoption record passes and alters package digest",
+            validate_package(bad_adopt).holds() && package_digest(bad_adopt) != package_digest(pkg));
+
+  // 4-valued SupportStatus & RelationReport distinguish empty support from supported rule gaps!
+  const std::vector<int> empty_sup;
+  const std::vector<int> mix_sup = {0, 1};
+  s.require("empty support yields noSupport (never vacuous onlyTrue)",
+            evaluate_support_status(empty_sup, [](int x) { return x > 0; }) == SupportStatus::no_support);
+  s.require("mixed support yields both",
+            evaluate_support_status(mix_sup, [](int x) { return x > 0; }) == SupportStatus::both);
+  const auto rep_gap = query_relation<int, std::string>(
+      {0, 1}, [](int x) -> std::vector<std::string> { return x == 1 ? std::vector<std::string>{"admit"} : std::vector<std::string>{}; });
+  const auto rep_empty = query_relation<int, std::string>(
+      {}, [](int) -> std::vector<std::string> { return {}; });
+  s.require("RelationReport distinguishes supported rule gap from empty support",
+            rep_gap.has_support() && rep_gap.has_gaps() && rep_gap.gaps == std::vector<int>{0} &&
+            rep_gap.possible == std::vector<std::string>{"admit"} &&
+            !rep_empty.has_support() && !rep_empty.has_gaps());
+
   return s.done();
 }

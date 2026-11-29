@@ -375,4 +375,164 @@ class MetaEvaluator {
   std::vector<NamedHook> hooks_;
 };
 
+// ---- 6. Many-Sorted Static Signature & Anti-Silent-Repair Sort Checker ----------------------------------------------------
+
+struct OpSortRule {
+  std::string output_sort;
+  std::vector<std::string> input_sorts;
+};
+
+struct SortSignature {
+  std::map<std::string, std::string> leaf_sorts;  // atom or wildcard "*" -> required sort (empty = allow any declared sort)
+  std::map<std::string, OpSortRule> op_rules;
+};
+
+inline std::string canonical_raw_tree(const SyntaxNode& n) {
+  if (n.is_leaf()) return "leaf(" + n.id + ":" + n.sort + "=" + n.atom + ")";
+  std::string s = "node(" + n.id + ":" + n.sort + "/" + n.op + "[";
+  for (std::size_t i = 0; i < n.children.size(); i++) {
+    if (i) s += ",";
+    s += canonical_raw_tree(n.children[i]);
+  }
+  return s + "])";
+}
+
+// Statically check a raw submitted syntax tree against a many-sorted signature without ever silently repairing it!
+inline Verdict check_tree_sorts(const SortSignature& sig, const SyntaxNode& root) {
+  const std::string claim = "syntax tree " + root.id + " is well-sorted";
+  std::size_t examined = 0;
+  std::function<std::optional<Verdict>(const SyntaxNode&)> check_rec = [&](const SyntaxNode& n) -> std::optional<Verdict> {
+    examined++;
+    if (n.is_leaf()) {
+      auto it = sig.leaf_sorts.find(n.atom);
+      if (it != sig.leaf_sorts.end() && it->second != n.sort) {
+        return Verdict::no(claim, "leaf " + n.id + " (" + n.atom + ") has sort " + n.sort + ", expected " + it->second, examined)
+            .with("node", n.id);
+      }
+      return std::nullopt;
+    }
+    auto it = sig.op_rules.find(n.op);
+    if (it == sig.op_rules.end()) {
+      return Verdict::no(claim, "undeclared operator " + n.op + " at node " + n.id, examined).with("node", n.id);
+    }
+    const auto& rule = it->second;
+    if (n.sort != rule.output_sort) {
+      return Verdict::no(claim, "node " + n.id + " (" + n.op + ") has output sort " + n.sort + ", expected " + rule.output_sort, examined)
+          .with("node", n.id);
+    }
+    if (n.children.size() != rule.input_sorts.size()) {
+      return Verdict::no(claim, "node " + n.id + " (" + n.op + ") has arity " + std::to_string(n.children.size()) +
+                                    ", expected " + std::to_string(rule.input_sorts.size()),
+                         examined)
+          .with("node", n.id);
+    }
+    for (std::size_t i = 0; i < n.children.size(); i++) {
+      if (n.children[i].sort != rule.input_sorts[i]) {
+        return Verdict::no(claim, "node " + n.id + " child " + std::to_string(i) + " (" + n.children[i].id + ") has sort " +
+                                      n.children[i].sort + ", expected " + rule.input_sorts[i],
+                           examined)
+            .with("node", n.id)
+            .with("child", n.children[i].id);
+      }
+      if (auto err = check_rec(n.children[i]); err.has_value()) return err;
+    }
+    return std::nullopt;
+  };
+  if (auto err = check_rec(root); err.has_value()) return *err;
+  return Verdict::yes(claim, "all nodes satisfy many-sorted signature (preserved verbatim without repair)", examined)
+      .with("raw_digest", archeion::fixity::sha256_hex(canonical_raw_tree(root)));
+}
+
+// ---- 7. Typed Occurrence Path, Context Focus, and Contextual Substitution -------------------------------------------------
+
+using OccurrencePath = std::vector<std::size_t>;
+
+// Compute the exact inherited NodeContext reaching the occurrence at `path` (matches `Sorted.focus`).
+inline std::optional<NodeContext> focus_context(
+    const SyntaxNode& root,
+    const OccurrencePath& path,
+    const NodeContext& root_ctx,
+    const ContextPropagator& push_ctx) {
+  const SyntaxNode* cur = &root;
+  NodeContext ctx = root_ctx;
+  for (std::size_t idx : path) {
+    if (idx >= cur->children.size()) return std::nullopt;
+    if (push_ctx) ctx = push_ctx(ctx, *cur, idx, {});
+    cur = &cur->children[idx];
+  }
+  return ctx;
+}
+
+// Replace the subterm at `path` with `replacement`, leaving all other branches untouched (matches `Sorted.fill`).
+inline std::optional<SyntaxNode> substitute_at(
+    const SyntaxNode& root,
+    const OccurrencePath& path,
+    const SyntaxNode& replacement,
+    std::size_t depth = 0) {
+  if (depth == path.size()) return replacement;
+  const std::size_t idx = path[depth];
+  if (idx >= root.children.size()) return std::nullopt;
+  auto sub = substitute_at(root.children[idx], path, replacement, depth + 1);
+  if (!sub.has_value()) return std::nullopt;
+  SyntaxNode out = root;
+  out.children[idx] = std::move(*sub);
+  return out;
+}
+
+// ---- 8. Pure Trace-to-Authorized-Action Gate (Scheduling vs Authorized Revision Transition) -------------------------------
+
+enum class ActorRole { reviewer, observer };
+
+enum class GateDisposition { wrong_role, stale_revision, already_permitted, no_queued_request, granted };
+
+inline std::string_view word(GateDisposition d) {
+  switch (d) {
+    case GateDisposition::wrong_role: return "wrong_role";
+    case GateDisposition::stale_revision: return "stale_revision";
+    case GateDisposition::already_permitted: return "already_permitted";
+    case GateDisposition::no_queued_request: return "no_queued_request";
+    case GateDisposition::granted: return "granted";
+  }
+  return "wrong_role";
+}
+
+struct DocketState {
+  NodeContext context;
+  std::size_t revision = 0;
+  bool queued = false;
+};
+
+struct ApprovalEvent {
+  ActorRole role = ActorRole::observer;
+  std::size_t revision = 0;
+};
+
+struct GateDecision {
+  DocketState docket;
+  GateDisposition disposition = GateDisposition::wrong_role;
+};
+
+// Idempotent queueing of a review recommendation without mutating context or revision.
+inline DocketState schedule_review(const DocketState& d, bool needs_review) {
+  if (!needs_review) return d;
+  DocketState next = d;
+  next.queued = true;
+  return next;
+}
+
+// Pure authorized context transition gate matching `AuthorizedGate.authorize` in MetaTree.lean:
+// enforces reviewer role, exact revision match, not-yet-permitted, and queued request; increments
+// revision on grant so immediate replay returns `stale_revision`.
+inline GateDecision authorize_transition(
+    const DocketState& d,
+    const ApprovalEvent& ev,
+    const std::function<bool(const NodeContext&)>& is_permitted,
+    const std::function<NodeContext(const NodeContext&)>& grant_context) {
+  if (ev.role != ActorRole::reviewer) return {d, GateDisposition::wrong_role};
+  if (ev.revision != d.revision) return {d, GateDisposition::stale_revision};
+  if (is_permitted(d.context)) return {d, GateDisposition::already_permitted};
+  if (!d.queued) return {d, GateDisposition::no_queued_request};
+  return {DocketState{grant_context(d.context), d.revision + 1, false}, GateDisposition::granted};
+}
+
 }  // namespace hermeneia::meta

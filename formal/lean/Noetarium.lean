@@ -4,6 +4,7 @@ import Noetarium.Category.Factorization
 import Noetarium.Category.Sheaf
 import Noetarium.Category.Procedural
 import Noetarium.Category.AlgebraicSpaces
+import Noetarium.Category.Diagram
 import Noetarium.Semantics.MetaTree
 import Noetarium.Semantics.Framework
 

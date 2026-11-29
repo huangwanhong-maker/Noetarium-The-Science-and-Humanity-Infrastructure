@@ -199,5 +199,75 @@ int main() {
               trace.feedback.items[0].kind == FeedbackKind::ill_formed_space);
   }
 
+  // ---- 4. Many-sorted static sort checker (anti-silent-repair), contextual substitution, and authorized action gate -------
+  {
+    SortSignature sig;
+    sig.leaf_sorts["src_reg"] = "packet";
+    sig.leaf_sorts["src_desk"] = "packet";
+    sig.op_rules["merge"] = {"packet", {"packet", "packet"}};
+    sig.op_rules["contains"] = {"claim", {"packet"}};
+    sig.op_rules["conj"] = {"claim", {"claim", "claim"}};
+
+    const SyntaxNode good = SyntaxNode::interior(
+        "c1", "claim", "contains",
+        {SyntaxNode::interior("m1", "packet", "merge",
+                              {SyntaxNode::leaf("r", "packet", "src_reg"), SyntaxNode::leaf("d", "packet", "src_desk")})});
+    const SyntaxNode bad = SyntaxNode::interior(
+        "bad_conj", "claim", "conj",
+        {SyntaxNode::leaf("r", "packet", "src_reg"), SyntaxNode::leaf("d", "packet", "src_desk")});
+
+    s.require("well-sorted packet/claim tree passes static sort checker with verbatim digest",
+              check_tree_sorts(sig, good).holds() && check_tree_sorts(sig, good).piece("raw_digest").size() == 64);
+    s.require("ill-sorted conj(packet, packet) rejected without silent repair at exact node bad_conj",
+              check_tree_sorts(sig, bad).fails() && check_tree_sorts(sig, bad).piece("node") == "bad_conj");
+
+    // Contextual substitution: two subterms agree ONLY in the restricted scope reaching occurrence [0, 1]
+    // (where scope="restricted"), yet disagree in scope="open". Replacing at [0, 1] preserves root evaluation!
+    MetaEvaluator ev(space);
+    ContextPropagator prop = [](const NodeContext& ctx, const SyntaxNode&, std::size_t idx, const std::vector<SemanticValue>&) {
+      return idx == 1 ? ctx.with_attr("scope", "restricted") : ctx;
+    };
+    ev.set_context_propagator(prop);
+    ev.set_leaf_evaluator([](const SyntaxNode& leaf, const NodeContext& ctx) -> SemanticValue {
+      if (leaf.atom == "t_alt") {
+        const std::string v = ctx.get("scope") == "restricted" ? "src_desk" : "different_in_open";
+        return {ctx.space_id, v, {v}, {}, std::nullopt, kernel::Grade::A, "leaf", false};
+      }
+      return {ctx.space_id, leaf.atom, {leaf.atom}, {}, std::nullopt, kernel::Grade::A, "leaf", false};
+    });
+    ev.register_merge_operator("merge", [](const SyntaxNode&, const NodeContext& ctx, const std::vector<SemanticValue>& kids) -> SemanticValue {
+      return {ctx.space_id, kids[0].label + "+" + kids[1].label, {}, {}, std::nullopt, kernel::Grade::A, "merge", false};
+    });
+    ev.register_merge_operator("contains", [](const SyntaxNode&, const NodeContext& ctx, const std::vector<SemanticValue>& kids) -> SemanticValue {
+      return {ctx.space_id, "has(" + kids[0].label + ")", {}, {}, std::nullopt, kernel::Grade::A, "contains", false};
+    });
+
+    const NodeContext root_ctx = NodeContext{}.with_attr("scope", "open");
+    const auto focused = focus_context(good, {0, 1}, root_ctx, prop);
+    const auto replaced = substitute_at(good, {0, 1}, SyntaxNode::leaf("d2", "packet", "t_alt"));
+    s.require("focus_context threads inherited scope to occurrence [0,1] and contextual substitution preserves root value",
+              focused.has_value() && focused->get("scope") == "restricted" &&
+              replaced.has_value() &&
+              ev.evaluate(good, root_ctx).root_value.label == ev.evaluate(*replaced, root_ctx).root_value.label);
+
+    // Pure Trace-to-Authorized-Action Gate: idempotent scheduling, role/queue/revision checks, and anti-replay!
+    auto is_perm = [](const NodeContext& c) { return c.get("cross_merge") == "yes"; };
+    auto grant = [](const NodeContext& c) { return c.with_attr("cross_merge", "yes"); };
+    const DocketState init{NodeContext{}.with_attr("cross_merge", "no"), 0, false};
+    const DocketState q1 = schedule_review(init, true);
+    const DocketState q2 = schedule_review(q1, true);
+    s.require("schedule_review is idempotent and leaves context and revision unchanged",
+              q1.queued && q2.queued && q1.revision == 0 && q2.revision == 0 && !is_perm(q1.context));
+    s.require("observer approval refused with wrong_role; unqueued approval refused with no_queued_request",
+              authorize_transition(q1, {ActorRole::observer, 0}, is_perm, grant).disposition == GateDisposition::wrong_role &&
+              authorize_transition(init, {ActorRole::reviewer, 0}, is_perm, grant).disposition == GateDisposition::no_queued_request);
+    const auto granted = authorize_transition(q1, {ActorRole::reviewer, 0}, is_perm, grant);
+    const auto replayed = authorize_transition(granted.docket, {ActorRole::reviewer, 0}, is_perm, grant);
+    s.require("authorized reviewer grants transition, increments revision, and immediate replay returns stale_revision",
+              granted.disposition == GateDisposition::granted && is_perm(granted.docket.context) &&
+              granted.docket.revision == 1 && !granted.docket.queued &&
+              replayed.disposition == GateDisposition::stale_revision && replayed.docket.revision == 1);
+  }
+
   return s.done();
 }

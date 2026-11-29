@@ -9,6 +9,7 @@
 
 #include <cstddef>
 #include <map>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -107,7 +108,22 @@ struct VerificationObligation {
   std::map<std::string, std::string> parameters;
 };
 
-// Complete 7-component Interpretation Package (design record §6.2 / discussion.md §4).
+// Review lifecycle status and institutional adoption kept strictly separate from submission/proposal.
+enum class ReviewStatus { submitted, under_review, reviewed };
+
+inline std::string_view word(ReviewStatus r) {
+  return r == ReviewStatus::submitted ? "submitted" : r == ReviewStatus::under_review ? "under_review" : "reviewed";
+}
+
+struct AdoptionRecord {
+  std::string authority;      // institutional body or decision maker adopting the reading
+  std::string scope;          // scope of adoption (e.g. case, jurisdiction, guidance)
+  std::string decision_date;  // ISO date
+  std::string reasons;        // explicit stated reasons
+};
+
+// Complete 7-component Interpretation Package (design record §6.2 / ADR 0185),
+// keeping polarity (`true_means`), review lifecycle, and optional institutional `adoption` explicit.
 struct InterpretationPackage {
   std::string package_id;
   std::string space_id;  // admitted SemanticSpace identifier
@@ -120,6 +136,9 @@ struct InterpretationPackage {
   std::vector<std::string> unresolved_uncertainties;
   Provenance provenance;
   std::vector<VerificationObligation> obligations;
+  std::string true_means;                     // optional explicit polarity statement for Boolean queries
+  ReviewStatus review_status = ReviewStatus::submitted;
+  std::optional<AdoptionRecord> adoption;     // strictly separate from submission/proposal
 
   // Enforce epistemic safety: an LLM/neural interpreter may never self-certify above Grade C.
   bool epistemic_grade_valid() const {
@@ -131,6 +150,11 @@ struct InterpretationPackage {
 inline std::string canonical_representation(const InterpretationPackage& p) {
   std::ostringstream ss;
   ss << "pkg:" << p.package_id << "|space:" << p.space_id << "|cand:" << p.candidate_reading << "\n";
+  if (!p.true_means.empty()) ss << "polarity:" << p.true_means << "\n";
+  if (p.review_status != ReviewStatus::submitted) ss << "review:" << word(p.review_status) << "\n";
+  if (p.adoption.has_value()) {
+    ss << "adopt:" << p.adoption->authority << "|" << p.adoption->scope << "|" << p.adoption->decision_date << "|" << p.adoption->reasons << "\n";
+  }
   for (const auto& g : p.grounding) {
     ss << "src:" << g.source_id << "|" << g.locator << "|" << g.version << "|" << g.digest_sha256 << "|" << g.date_iso << "\n";
   }
@@ -168,11 +192,81 @@ inline Verdict validate_package(const InterpretationPackage& p) {
         .with("interpreter", p.provenance.interpreter_id)
         .with("grade", std::string(word(p.provenance.grade)));
   }
+  if (p.adoption.has_value() && (p.adoption->authority.empty() || p.adoption->scope.empty())) {
+    return Verdict::no(claim, "adoption record must explicitly declare authority and scope");
+  }
   for (const auto& a : p.assumptions) {
     if (a.id.empty() || a.statement.empty()) return Verdict::no(claim, "every explicit assumption needs an id and statement");
   }
   return Verdict::yes(claim, "7-component package validated and sealed", p.grounding.size() + p.assumptions.size() + p.obligations.size())
       .with("digest", package_digest(p));
+}
+
+// ---- Partial-Identification 4-Valued Support Status & Relational Gap Reports ----------------------------------------------
+
+// Explicitly distinguishes empty support (`no_support`, preventing vacuous universal truth)
+// from definite (`only_false`, `only_true`) and ambiguous (`both`) outcomes.
+enum class SupportStatus { no_support, only_false, only_true, both };
+
+inline std::string_view word(SupportStatus s) {
+  switch (s) {
+    case SupportStatus::no_support: return "noSupport";
+    case SupportStatus::only_false: return "onlyFalse";
+    case SupportStatus::only_true: return "onlyTrue";
+    case SupportStatus::both: return "both";
+  }
+  return "noSupport";
+}
+
+inline bool allows(SupportStatus s, bool b) {
+  if (s == SupportStatus::no_support) return false;
+  if (s == SupportStatus::both) return true;
+  return b ? (s == SupportStatus::only_true) : (s == SupportStatus::only_false);
+}
+
+inline SupportStatus join_status(SupportStatus a, SupportStatus b) {
+  const bool has_f = allows(a, false) || allows(b, false);
+  const bool has_t = allows(a, true) || allows(b, true);
+  if (!has_f && !has_t) return SupportStatus::no_support;
+  if (has_f && !has_t) return SupportStatus::only_false;
+  if (!has_f && has_t) return SupportStatus::only_true;
+  return SupportStatus::both;
+}
+
+template <class CaseT, class JudgeFn>
+inline SupportStatus evaluate_support_status(const std::vector<CaseT>& support, JudgeFn&& judge) {
+  SupportStatus st = SupportStatus::no_support;
+  for (const auto& c : support) {
+    st = join_status(st, judge(c) ? SupportStatus::only_true : SupportStatus::only_false);
+  }
+  return st;
+}
+
+// General relational query report explicitly distinguishing missing support (`admitted.empty()`)
+// from supported rule gaps (`!gaps.empty()`).
+template <class CaseT, class OutT>
+struct RelationReport {
+  std::vector<CaseT> admitted;
+  std::vector<OutT> possible;
+  std::vector<CaseT> gaps;
+
+  bool has_support() const { return !admitted.empty(); }
+  bool has_gaps() const { return !gaps.empty(); }
+};
+
+template <class CaseT, class OutT, class JudgeFn>
+inline RelationReport<CaseT, OutT> query_relation(const std::vector<CaseT>& support, JudgeFn&& judge) {
+  RelationReport<CaseT, OutT> rep;
+  rep.admitted = support;
+  for (const auto& c : support) {
+    const std::vector<OutT> outs = judge(c);
+    if (outs.empty()) {
+      rep.gaps.push_back(c);
+    } else {
+      for (const auto& o : outs) rep.possible.push_back(o);
+    }
+  }
+  return rep;
 }
 
 // ---- Bidirectional Counterexample Feedback --------------------------------------------------------------------------------

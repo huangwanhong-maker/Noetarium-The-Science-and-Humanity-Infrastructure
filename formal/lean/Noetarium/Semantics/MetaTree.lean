@@ -1,4 +1,5 @@
 import Noetarium.Kernel.Verdict
+import Mathlib.CategoryTheory.Functor.Basic
 
 /-!
 # Noetarium.Semantics.MetaTree
@@ -6,22 +7,26 @@ import Noetarium.Kernel.Verdict
 Formal algebraic foundation of the **Contextual Syntax-Tree Semantic Meta-Framework**
 (`hermeneia::meta` in Lean 4).
 
-Models syntax-directed contextual semantics over ANY well-formed semantic space
-(non-metric or metric alike):
-  - Multi-branching syntax trees (`SyntaxTree Op Atom` / `SyntaxForest Op Atom`)
-  - Top-down inherited context propagation `pushCtx : Ctx → Op → Nat → Ctx`
-  - Bottom-up semantic merge `merge : Ctx → Op → List Sem → Sem`
-  - Merge-triggered check events, actions, and structured reports (`MergeCheckHook`)
-
-Machine-checked soundness theorems:
-  1. `evalTree_node` — compositional initial-algebra evaluation law
-  2. `evalTree_natural` — transforming context commutes with evaluating the entire tree
-  3. `evalTreeWithChecks_fst_eq_evalTree` — check hooks never distort pure semantic values
-  4. `sound_hook_implies_trace_clean` — local merge checks inductively guarantee global soundness
-  5. `failure_localizes_to_event` — any global verification failure localises to an explicit failing merge node!
+Provides both:
+  - **Part A (Hooked Multi-Branching Trees):** `SyntaxTree`/`SyntaxForest`,
+    `ContextualAlgebra`, `MergeCheckHook`, observational purity
+    (`evalTreeWithChecks_fst_eq_evalTree`), inductive soundness
+    (`sound_hook_implies_trace_clean`), and failure localisation
+    (`failure_localizes_to_event`).
+  - **Part B (Many-Sorted Dependent-Arity Signatures, Transport, Substitution,
+    Category-Valued Functorial Semantics, Anti-Silent-Repair Sort Checking, and
+    Authorized Action Gates):**
+    - `Sorted.Signature I`, `Sorted.Term S s`, `Sorted.Interpretation S`, `Sorted.eval_unique`
+    - Two-law `Sorted.Comparison` (`slotLaw` + `resultLaw`) and `Sorted.eval_transport`
+    - Typed `Sorted.Occurrence`, `Sorted.fill`, `Sorted.focus`, and `Sorted.eval_substitute`
+    - Machine-checked Mathlib functor construction `Sorted.CatInterpretation.evalFunctor`
+    - Static sort-checker anti-silent-repair contract `Sorted.SortChecker`
+    - `AuthorizedGate` (`schedule_idempotent`, `changed_requires_gate`, `replay_stale`)
+      and `unresolved_erasure_refutes_update` (proving why erasing unresolved trace reasons
+      breaks deterministic update descent!).
 -/
 
-universe u₁ u₂ u₃ u₄ u₅ u₆
+universe u₁ u₂ u₃ u₄ u₅ u₆ u₇ u₈
 
 namespace Noetarium.Semantics
 
@@ -249,5 +254,332 @@ theorem sound_hook_implies_forest_clean {Op : Type u₁} {Atom : Type u₂} {Ctx
       · exact sound_hook_implies_trace_clean alg hook hSound (alg.pushCtx ctx op idx) t e h1
       · exact sound_hook_implies_forest_clean alg hook hSound ctx op (idx + 1) ts e h2
 end
+
+/-! ## Part B. Many-Sorted Contextual Signatures, Transport, Substitution, and Functorial Semantics -/
+
+namespace Sorted
+
+/-- A finite-arity many-sorted syntax signature over sort index type `I`.
+    Nullary constructors (`arity o = 0`) act uniformly as context-sensitive leaves. -/
+structure Signature (I : Type u₁) where
+  Op : I → Type u₂
+  arity : {s : I} → Op s → Nat
+  slot : {s : I} → (o : Op s) → Fin (arity o) → I
+
+/-- Well-sorted syntax trees indexed by their output sort `s : I`. -/
+inductive Term {I : Type u₁} (S : Signature.{u₁, u₂} I) : I → Type (max u₁ u₂) where
+  | node {s : I} (o : S.Op s) (child : (i : Fin (S.arity o)) → Term S (S.slot o i)) :
+      Term S s
+
+/-- Sort-indexed contextual interpretation: inherited contexts `K s` flow downward via
+    `slotMap`, and synthesised values `V s` combine upward via `combine`. No metric assumed. -/
+structure Interpretation {I : Type u₁} (S : Signature.{u₁, u₂} I) where
+  K : I → Type u₃
+  V : I → Type u₄
+  slotMap : {s : I} → (o : S.Op s) → (i : Fin (S.arity o)) → K s → K (S.slot o i)
+  combine : {s : I} → (o : S.Op s) → K s → ((i : Fin (S.arity o)) → V (S.slot o i)) → V s
+
+/-- Structural evaluation of a many-sorted tree under inherited context `ctx`. -/
+def eval {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : Interpretation.{u₁, u₂, u₃, u₄} S) {s : I} (t : Term S s) : A.K s → A.V s :=
+  match t with
+  | .node o child => fun ctx =>
+      A.combine o ctx (fun i => eval A (child i) (A.slotMap o i ctx))
+termination_by structural t
+
+theorem eval_node {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : Interpretation.{u₁, u₂, u₃, u₄} S) {s : I} (o : S.Op s)
+    (child : (i : Fin (S.arity o)) → Term S (S.slot o i)) (ctx : A.K s) :
+    eval A (.node o child) ctx =
+      A.combine o ctx (fun i => eval A (child i) (A.slotMap o i ctx)) := rfl
+
+/-- **Pointwise Uniqueness of Contextual Evaluation:** any function satisfying the
+    local recursion law coincides pointwise with `eval A`. -/
+theorem eval_unique {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : Interpretation.{u₁, u₂, u₃, u₄} S)
+    (F : (s : I) → Term S s → A.K s → A.V s)
+    (recLaw : ∀ (s : I) (o : S.Op s) (child : (i : Fin (S.arity o)) → Term S (S.slot o i))
+      (ctx : A.K s), F s (.node o child) ctx =
+        A.combine o ctx (fun i => F _ (child i) (A.slotMap o i ctx)))
+    {s : I} (t : Term S s) (ctx : A.K s) : F s t ctx = eval A t ctx := by
+  induction t with
+  | node o child ih =>
+    rw [recLaw, eval_node]
+    apply congrArg (A.combine o ctx)
+    funext i
+    exact ih i (A.slotMap o i ctx)
+
+/-- **Two-Law Contextual Comparison** between rival interpretations `A` and `B` of the same
+    signature `S`: separates inherited-context compatibility (`slotLaw`) from local merge
+    compatibility (`resultLaw`). -/
+structure Comparison {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : Interpretation.{u₁, u₂, u₃, u₄} S)
+    (B : Interpretation.{u₁, u₂, u₅, u₆} S) where
+  onContext : (s : I) → A.K s → B.K s
+  onValue : (s : I) → A.V s → B.V s
+  slotLaw : ∀ {s : I} (o : S.Op s) (i : Fin (S.arity o)) (ctx : A.K s),
+    onContext (S.slot o i) (A.slotMap o i ctx) = B.slotMap o i (onContext s ctx)
+  resultLaw : ∀ {s : I} (o : S.Op s) (ctx : A.K s) (vs : (i : Fin (S.arity o)) → A.V (S.slot o i)),
+    onValue s (A.combine o ctx vs) =
+      B.combine o (onContext s ctx) (fun i => onValue (S.slot o i) (vs i))
+
+/-- **Compositional Transport Theorem:** any two-law comparison commutes with whole-tree
+    evaluation at every sort, term, and inherited context. -/
+theorem eval_transport {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    {A : Interpretation.{u₁, u₂, u₃, u₄} S}
+    {B : Interpretation.{u₁, u₂, u₅, u₆} S}
+    (h : Comparison A B) {s : I} (t : Term S s) (ctx : A.K s) :
+    h.onValue s (eval A t ctx) = eval B t (h.onContext s ctx) := by
+  induction t with
+  | node o child ih =>
+    rw [eval_node, eval_node, h.resultLaw]
+    apply congrArg (B.combine o (h.onContext _ ctx))
+    funext i
+    exact (ih i (A.slotMap o i ctx)).trans (congrArg (eval B (child i)) (h.slotLaw o i ctx))
+
+/-- One-hole typed occurrence (zipper context) inside a many-sorted term. -/
+inductive Occurrence {I : Type u₁} (S : Signature.{u₁, u₂} I) (hole : I) :
+    I → Type (max u₁ u₂) where
+  | here : Occurrence S hole hole
+  | slotIn {s : I} (o : S.Op s) (i : Fin (S.arity o))
+      (siblings : (j : Fin (S.arity o)) → Term S (S.slot o j))
+      (inner : Occurrence S hole (S.slot o i)) : Occurrence S hole s
+
+private def replaceAt {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    {s : I} (o : S.Op s) (i : Fin (S.arity o))
+    (siblings : (j : Fin (S.arity o)) → Term S (S.slot o j))
+    (u : Term S (S.slot o i)) (j : Fin (S.arity o)) : Term S (S.slot o j) :=
+  if h : i = j then h ▸ u else siblings j
+
+def fill {I : Type u₁} {S : Signature.{u₁, u₂} I} {hole s : I}
+    (frame : Occurrence S hole s) (t : Term S hole) : Term S s :=
+  match frame with
+  | .here => t
+  | .slotIn o i siblings inner => .node o (replaceAt o i siblings (fill inner t))
+
+/-- Follow the occurrence path downward to compute the exact inherited context at the hole. -/
+def focus {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : Interpretation.{u₁, u₂, u₃, u₄} S) {hole s : I}
+    (frame : Occurrence S hole s) : A.K s → A.K hole :=
+  match frame with
+  | .here => fun ctx => ctx
+  | .slotIn o i _ inner => fun ctx => focus A inner (A.slotMap o i ctx)
+
+/-- **Contextual Substitution Theorem:** substituting `t'` for `t` at a typed occurrence
+    preserves the root evaluation whenever `t` and `t'` agree at the single inherited
+    context `focus A frame ctx` actually reaching that occurrence. -/
+theorem eval_substitute {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : Interpretation.{u₁, u₂, u₃, u₄} S) {hole s : I}
+    (frame : Occurrence S hole s) (t t' : Term S hole) (ctx : A.K s)
+    (agree : eval A t (focus A frame ctx) = eval A t' (focus A frame ctx)) :
+    eval A (fill frame t) ctx = eval A (fill frame t') ctx := by
+  induction frame with
+  | here => exact agree
+  | slotIn o i siblings inner ih =>
+    simp only [fill, eval_node]
+    apply congrArg (A.combine o ctx)
+    funext j
+    by_cases h : i = j
+    · subst j
+      simpa [replaceAt] using ih (A.slotMap o i ctx) agree
+    · simp [replaceAt, h]
+
+/-- **Anti-Silent-Repair Static Sort-Checker Contract:** any raw external/LLM tree
+    accepted by `check` MUST erase back identically to the submitted raw tree. -/
+structure SortChecker {I : Type u₁} (S : Signature.{u₁, u₂} I) (Raw : Type u₃) where
+  erase : {s : I} → Term S s → Raw
+  check : Raw → Option ((s : I) × Term S s)
+  check_erase : ∀ {s : I} (t : Term S s), check (erase t) = some ⟨s, t⟩
+  checked_source : ∀ (raw : Raw) {s : I} {t : Term S s},
+    check raw = some ⟨s, t⟩ → erase t = raw
+
+/-! ### Category-Valued Functorial Contextual Semantics (Machine-Checked over Mathlib!) -/
+
+open CategoryTheory in
+/-- A category-valued contextual interpretation: each sort carries a context category `K s`
+    and a semantic value category `V s`; each downward slot map is a functor; and each
+    `combine` acts functorially on both context morphisms and child-value morphism tuples. -/
+structure CategoryInterpretation {I : Type u₁} (S : Signature.{u₁, u₂} I) where
+  K : I → Type u₃
+  [instK : ∀ s, Category.{u₄} (K s)]
+  V : I → Type u₅
+  [instV : ∀ s, Category.{u₆} (V s)]
+  slotFunctor : {s : I} → (o : S.Op s) → (i : Fin (S.arity o)) → K s ⥤ K (S.slot o i)
+  combineObj : {s : I} → (o : S.Op s) → K s → ((i : Fin (S.arity o)) → V (S.slot o i)) → V s
+  combineMap : {s : I} → (o : S.Op s) → {k₁ k₂ : K s} → (f : k₁ ⟶ k₂) →
+    {vs₁ vs₂ : (i : Fin (S.arity o)) → V (S.slot o i)} →
+    (gs : ∀ i, vs₁ i ⟶ vs₂ i) →
+    combineObj o k₁ vs₁ ⟶ combineObj o k₂ vs₂
+  combine_id : ∀ {s : I} (o : S.Op s) (k : K s) (vs : (i : Fin (S.arity o)) → V (S.slot o i)),
+    combineMap o (𝟙 k) (fun i => 𝟙 (vs i)) = 𝟙 (combineObj o k vs)
+  combine_comp : ∀ {s : I} (o : S.Op s) {k₁ k₂ k₃ : K s} (f₁ : k₁ ⟶ k₂) (f₂ : k₂ ⟶ k₃)
+    {vs₁ vs₂ vs₃ : (i : Fin (S.arity o)) → V (S.slot o i)}
+    (gs₁ : ∀ i, vs₁ i ⟶ vs₂ i) (gs₂ : ∀ i, vs₂ i ⟶ vs₃ i),
+    combineMap o (f₁ ≫ f₂) (fun i => gs₁ i ≫ gs₂ i) =
+      combineMap o f₁ gs₁ ≫ combineMap o f₂ gs₂
+
+attribute [instance] CategoryInterpretation.instK CategoryInterpretation.instV
+
+open CategoryTheory in
+def CategoryInterpretation.evalObj {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : CategoryInterpretation.{u₁, u₂, u₃, u₄, u₅, u₆} S)
+    {s : I} (t : Term S s) (k : A.K s) : A.V s :=
+  match t with
+  | .node o child =>
+      A.combineObj o k (fun i => A.evalObj (child i) ((A.slotFunctor o i).obj k))
+termination_by structural t
+
+open CategoryTheory in
+def CategoryInterpretation.evalMap {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : CategoryInterpretation.{u₁, u₂, u₃, u₄, u₅, u₆} S)
+    {s : I} (t : Term S s) {k₁ k₂ : A.K s} (f : k₁ ⟶ k₂) :
+    A.evalObj t k₁ ⟶ A.evalObj t k₂ :=
+  match t with
+  | .node o child =>
+      A.combineMap o f (fun i => A.evalMap (child i) ((A.slotFunctor o i).map f))
+termination_by structural t
+
+open CategoryTheory in
+theorem CategoryInterpretation.evalMap_id {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : CategoryInterpretation.{u₁, u₂, u₃, u₄, u₅, u₆} S)
+    {s : I} (t : Term S s) (k : A.K s) :
+    A.evalMap t (𝟙 k) = 𝟙 (A.evalObj t k) := by
+  induction t with
+  | node o child ih =>
+    change A.combineMap o (𝟙 k) (fun i => A.evalMap (child i) ((A.slotFunctor o i).map (𝟙 k))) = _
+    have hChild : (fun i => A.evalMap (child i) ((A.slotFunctor o i).map (𝟙 k))) =
+        (fun i => 𝟙 (A.evalObj (child i) ((A.slotFunctor o i).obj k))) := by
+      funext i
+      rw [(A.slotFunctor o i).map_id, ih i]
+    rw [hChild]
+    exact A.combine_id o k _
+
+open CategoryTheory in
+theorem CategoryInterpretation.evalMap_comp {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : CategoryInterpretation.{u₁, u₂, u₃, u₄, u₅, u₆} S)
+    {s : I} (t : Term S s) {k₁ k₂ k₃ : A.K s} (f₁ : k₁ ⟶ k₂) (f₂ : k₂ ⟶ k₃) :
+    A.evalMap t (f₁ ≫ f₂) = A.evalMap t f₁ ≫ A.evalMap t f₂ := by
+  induction t with
+  | node o child ih =>
+    change A.combineMap o (f₁ ≫ f₂) (fun i => A.evalMap (child i) ((A.slotFunctor o i).map (f₁ ≫ f₂))) = _
+    have hChild : (fun i => A.evalMap (child i) ((A.slotFunctor o i).map (f₁ ≫ f₂))) =
+        (fun i => A.evalMap (child i) ((A.slotFunctor o i).map f₁) ≫
+                  A.evalMap (child i) ((A.slotFunctor o i).map f₂)) := by
+      funext i
+      rw [(A.slotFunctor o i).map_comp, ih i]
+    rw [hChild]
+    exact A.combine_comp o f₁ f₂ _ _
+
+open CategoryTheory in
+/-- **Machine-Checked Functoriality of Contextual Evaluation:** every fixed well-sorted
+    term `t : Term S s` induces a genuine Mathlib functor `A.K s ⥤ A.V s`. -/
+def CategoryInterpretation.evalFunctor {I : Type u₁} {S : Signature.{u₁, u₂} I}
+    (A : CategoryInterpretation.{u₁, u₂, u₃, u₄, u₅, u₆} S)
+    {s : I} (t : Term S s) : A.K s ⥤ A.V s where
+  obj := A.evalObj t
+  map := A.evalMap t
+  map_id := A.evalMap_id t
+  map_comp := A.evalMap_comp t
+
+end Sorted
+
+/-! ## Part C. Trace-to-Authorized-Action Gate & Unresolved-Reason Preservation Theorem -/
+
+namespace AuthorizedGate
+
+/-- Separation between trace recommendations and authorized revision transitions. -/
+structure Docket (Ctx : Type u₁) where
+  context : Ctx
+  revision : Nat
+  queued : Bool
+  deriving DecidableEq, Repr
+
+inductive ActorRole : Type where
+  | reviewer : ActorRole
+  | observer : ActorRole
+  deriving DecidableEq, Repr
+
+structure ApprovalEvent where
+  role : ActorRole
+  revision : Nat
+  deriving DecidableEq, Repr
+
+inductive GateDisposition : Type where
+  | wrongRole : GateDisposition
+  | staleRevision : GateDisposition
+  | alreadyPermitted : GateDisposition
+  | noQueuedRequest : GateDisposition
+  | granted : GateDisposition
+  deriving DecidableEq, Repr
+
+/-- Queueing a review request from a trace predicate never mutates `context` or `revision`. -/
+def schedule {Ctx : Type u₁} (needsReview : Ctx → Bool) (d : Docket Ctx) : Docket Ctx :=
+  if needsReview d.context then { d with queued := true } else d
+
+/-- Scheduling twice is identically equal to scheduling once. -/
+theorem schedule_idempotent {Ctx : Type u₁} (needsReview : Ctx → Bool) (d : Docket Ctx) :
+    schedule needsReview (schedule needsReview d) = schedule needsReview d := by
+  unfold schedule
+  cases h : needsReview d.context <;> simp [h]
+
+/-- Pure authorized context transition gate: enforces role, revision match, not-yet-permitted,
+    and queued request before mutating context and incrementing revision. -/
+def authorize {Ctx : Type u₁}
+    (isPermitted : Ctx → Bool) (grantContext : Ctx → Ctx)
+    (d : Docket Ctx) (ev : ApprovalEvent) : Docket Ctx × GateDisposition :=
+  if ev.role ≠ .reviewer then (d, .wrongRole)
+  else if ev.revision ≠ d.revision then (d, .staleRevision)
+  else if isPermitted d.context then (d, .alreadyPermitted)
+  else if !d.queued then (d, .noQueuedRequest)
+  else ({ context := grantContext d.context, revision := d.revision + 1, queued := false }, .granted)
+
+/-- **Gate Safety Theorem:** any state change by `authorize` requires a reviewer event
+    targeting the exact current revision on a queued, not-yet-permitted docket. -/
+theorem changed_requires_gate {Ctx : Type u₁}
+    (isPermitted : Ctx → Bool) (grantContext : Ctx → Ctx)
+    (d : Docket Ctx) (ev : ApprovalEvent)
+    (hChanged : (authorize isPermitted grantContext d ev).1 ≠ d) :
+    ev.role = .reviewer ∧ ev.revision = d.revision ∧
+      isPermitted d.context = false ∧ d.queued = true := by
+  by_cases hr : ev.role = .reviewer
+  · by_cases hv : ev.revision = d.revision
+    · cases hp : isPermitted d.context <;> cases hq : d.queued <;>
+        simp_all [authorize]
+    · simp [authorize, hr, hv] at hChanged
+  · simp [authorize, hr] at hChanged
+
+/-- **Anti-Replay Theorem:** replaying an approval event immediately after it succeeds
+    always returns `staleRevision` and leaves the docket unchanged. -/
+theorem replay_stale {Ctx : Type u₁}
+    (isPermitted : Ctx → Bool) (grantContext : Ctx → Ctx)
+    (d : Docket Ctx) (ev : ApprovalEvent)
+    (hGrant : (authorize isPermitted grantContext d ev).2 = .granted) :
+    (authorize isPermitted grantContext (authorize isPermitted grantContext d ev).1 ev).2 = .staleRevision ∧
+    (authorize isPermitted grantContext (authorize isPermitted grantContext d ev).1 ev).1 =
+      (authorize isPermitted grantContext d ev).1 := by
+  by_cases hr : ev.role = .reviewer
+  · by_cases hv : ev.revision = d.revision
+    · cases hp : isPermitted d.context <;> cases hq : d.queued <;>
+        simp_all [authorize]
+    · simp [authorize, hr, hv] at hGrant
+  · simp [authorize, hr] at hGrant
+
+/-- **Unresolved-Reason Preservation Theorem:** if two dockets `d₁, d₂` both yield an erased
+    root answer `none`, yet a fixed continuation `advance` resolves `d₁` to `some v` while
+    leaving `d₂` unresolved (`none`), then NO update function `Option α → Option α` can
+    predict post-continuation outcomes from erased root answers alone! -/
+theorem unresolved_erasure_refutes_update {D : Type u₁} {α : Type u₂}
+    (rootAnswer : D → Option α) (advance : D → D)
+    (d₁ d₂ : D) (v : α)
+    (h1 : rootAnswer d₁ = none) (h2 : rootAnswer d₂ = none)
+    (h1' : rootAnswer (advance d₁) = some v) (h2' : rootAnswer (advance d₂) = none) :
+    ¬ ∃ u : Option α → Option α, ∀ d, u (rootAnswer d) = rootAnswer (advance d) := by
+  rintro ⟨u, hu⟩
+  have e1 : u none = some v := (congrArg u h1.symm).trans ((hu d₁).trans h1')
+  have e2 : u none = none := (congrArg u h2.symm).trans ((hu d₂).trans h2')
+  have hImp : some v = none := e1.symm.trans e2
+  cases hImp
+
+end AuthorizedGate
 
 end Noetarium.Semantics

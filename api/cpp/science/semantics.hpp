@@ -5,6 +5,8 @@
 //
 //   factorization     verify recoverability/sufficiency q = d ∘ e and emit a visualization view + optional Lean source
 //   update_square     verify update commutation q ∘ T = T̄ ∘ q, relational soundness, trajectory realisability + Lean source
+//   stable_refinement compute universal coarsest stable refinement quotient H/~ and shortest separating paths
+//   joint_archive     build realisable common-witness joint archive eliminating spurious cross-combinations
 //   cech_h1           verify abelian Čech H¹ coboundary vs holonomy obstruction + visualization view
 //   procedural_order  verify procedural path commutativity/noncommutativity + visualization view
 //   export_package    export a 7-component InterpretationPackage + sequent goal to Lean 4 (with #print axioms)
@@ -157,6 +159,67 @@ inline Json answer(const Json& req) {
       out.set("lean_source", kategoria::lean::export_update_square_obligation(req["lean_namespace"].text("Noetarium.API.Update"), q, T));
     }
     return out;
+  }
+
+  if (op == "stable_refinement") {
+    const auto H = parse_fset(req["H"], "H");
+    const auto B = parse_fset(req["B"], "B");
+    const auto readout = parse_fmap(req["readout"], H, B, "b");
+    std::vector<kategoria::factorization::FiniteMap> gens;
+    if (req["generators"].is_array()) {
+      for (const auto& gj : req["generators"].as_array()) {
+        gens.push_back(parse_fmap(gj, H, H, "T"));
+      }
+    }
+    const auto res = kategoria::factorization::coarsest_stable_refinement(H, gens, readout, req["quotient_name"].text("S_stable"));
+    Json q_elems = Json::array();
+    for (const auto& el : res.quotient_set.elements) q_elems.push(el);
+    Json q_map = Json::array();
+    for (auto idx : res.quotient_map.image) q_map.push(static_cast<double>(idx));
+    Json out = Json::object({
+        {"verdict", verdict_json(res.verdict)},
+        {"classes", static_cast<double>(res.quotient_set.size())},
+        {"initial_classes", static_cast<double>(res.initial_classes)},
+        {"rounds", static_cast<double>(res.rounds)},
+        {"quotient_elements", std::move(q_elems)},
+        {"quotient_map", std::move(q_map)},
+    });
+    if (req.has("pair_a") && req.has("pair_b")) {
+      const auto a = static_cast<kategoria::finite::Index>(req["pair_a"].as_number());
+      const auto b = static_cast<kategoria::finite::Index>(req["pair_b"].as_number());
+      const auto sep = res.separating_path(a, b, gens);
+      if (sep.has_value()) {
+        Json sp = Json::array();
+        for (auto g : *sep) sp.push(gens[g].name);
+        out.set("separating_path", std::move(sp));
+      } else {
+        out.set("separating_path", Json(nullptr));
+      }
+    }
+    return out;
+  }
+
+  if (op == "joint_archive") {
+    const auto S = parse_fset(req["S"], "S");
+    const auto A = parse_fset(req["A"], "A");
+    const auto B = parse_fset(req["B"], "B");
+    const auto a = parse_fmap(req["a"], S, A, "a");
+    const auto b = parse_fmap(req["b"], S, B, "b");
+    const auto res = kategoria::factorization::build_joint_archive(a, b, req["archive_name"].text("Joint"));
+    Json pairs = Json::array();
+    for (std::size_t i = 0; i < res.pairs.size(); i++) {
+      pairs.push(Json::object({
+          {"left", A.label(res.pairs[i].first)},
+          {"right", B.label(res.pairs[i].second)},
+          {"witness", S.label(res.witnesses[i])},
+      }));
+    }
+    return Json::object({
+        {"verdict", verdict_json(res.verdict)},
+        {"realisable", static_cast<double>(res.pairs.size())},
+        {"cartesian", static_cast<double>(A.size() * B.size())},
+        {"pairs", std::move(pairs)},
+    });
   }
 
   if (op == "cech_h1") {

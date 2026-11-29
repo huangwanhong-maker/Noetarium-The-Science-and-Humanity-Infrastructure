@@ -56,7 +56,24 @@ structure ExplicitAssumption where
   sourceId : String
   deriving DecidableEq, Repr
 
-/-- Seven-component auditable Interpretation Package matching `hermeneia::kernel`. -/
+/-- Review lifecycle status of an interpretation submission. -/
+inductive ReviewStatus : Type where
+  | submitted : ReviewStatus
+  | underReview : ReviewStatus
+  | reviewed : ReviewStatus
+  deriving DecidableEq, Repr
+
+/-- Institutional adoption record kept strictly distinct from submission/proposal. -/
+structure AdoptionRecord where
+  authority : String
+  scope : String
+  decisionDate : String
+  reasons : String
+  deriving DecidableEq, Repr
+
+/-- Seven-component auditable Interpretation Package matching `hermeneia::kernel`,
+    keeping polarity (`trueMeans`), review lifecycle, and optional institutional
+    `adoption` strictly separated from the submitted proposal. -/
 structure InterpretationPackage (Candidate : Type*) where
   packageId : String
   grounding : List SourceGrounding
@@ -65,6 +82,31 @@ structure InterpretationPackage (Candidate : Type*) where
   assumptions : List ExplicitAssumption
   provenance : InterpretationTag
   obligations : List String
+  trueMeans : String := ""
+  reviewStatus : ReviewStatus := .submitted
+  adoption : Option AdoptionRecord := none
+
+/-- Finite relational query report explicitly distinguishing empty support (`admitted = []`,
+    preventing vacuous universal truth) from supported rule gaps (`gaps ≠ []`). -/
+structure RelationReport (A : Type u) (D : Type v) where
+  admitted : List A
+  possible : List D
+  gaps : List A
+
+def queryRelation {A : Type u} {D : Type v} (judge : A → List D) (support : List A) :
+    RelationReport A D :=
+  ⟨support, support.flatMap judge, support.filter (fun a => (judge a).isEmpty)⟩
+
+theorem relationReport_possible_iff {A : Type u} {D : Type v}
+    (judge : A → List D) (support : List A) (d : D) :
+    d ∈ (queryRelation judge support).possible ↔ ∃ a, a ∈ support ∧ d ∈ judge a :=
+  List.mem_flatMap
+
+theorem relationReport_gap_iff {A : Type u} {D : Type v}
+    (judge : A → List D) (support : List A) (a : A) :
+    a ∈ (queryRelation judge support).gaps ↔ a ∈ support ∧ judge a = [] := by
+  change a ∈ support.filter _ ↔ _
+  rw [List.mem_filter, List.isEmpty_iff]
 
 /-! ## 2. Category-Parametric Semantic Reasoner Interface (Metric-Free!) -/
 

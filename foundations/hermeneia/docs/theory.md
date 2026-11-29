@@ -14,20 +14,23 @@ Capabilities layer monotonically:
 - **Metric / Lipschitz (opt-in):** carrier metric $d$ and $L$-Lipschitz maps supporting numerical-to-formal enclosure certificates (`Noetarium.Category.lipschitz_enclosure_certificate`):
   $$d(z, \hat{z}) \le \varepsilon \;\land\; f(\hat{z}) \in [a, b] \implies f(z) \in [a - L\varepsilon,\; b + L\varepsilon].$$
 
-## 2. Contextual Syntax-Tree Semantic Meta-Framework
+## 2. Many-Sorted Contextual Syntax-Tree Semantic Meta-Framework
 
-Given a multi-sorted syntax signature $(\mathrm{Op}, \mathrm{Atom})$, a **bidirectional contextual algebra** $(\mathrm{pushCtx}, \mathrm{evalAtom}, \mathrm{merge})$ carries an inherited context $\Gamma_\downarrow \in \mathrm{Ctx}$ top-down to sub-syntax trees and synthesises semantic values $\llbracket v \rrbracket_\uparrow \in \mathrm{Sem}$ bottom-up as subtrees merge:
+Given a many-sorted finite-arity syntax signature $S = (I, \mathrm{Op}, \mathrm{arity}, \mathrm{slot})$, a **contextual interpretation** assigns sort-indexed inherited contexts $K_s$ and synthesised semantic domains $V_s$ (requiring no metric), with downward slot maps $p_{\sigma, i} : K_s \to K_{s_i}$ and bottom-up combining operations $m_\sigma : K_s \times \prod_i V_{s_i} \to V_s$:
 
-$$\llbracket \mathrm{node}(\mathrm{op}, [t_0, \dots, t_{k-1}]) \rrbracket_{\Gamma} = \mathrm{merge}\big(\Gamma, \mathrm{op}, [\llbracket t_i \rrbracket_{\mathrm{pushCtx}(\Gamma, \mathrm{op}, i)}]_{i=0}^{k-1}\big).$$
+$$E_s\big(\sigma(t_1, \dots, t_n), k\big) = m_\sigma\big(k, (E_{s_i}(t_i, p_{\sigma, i}(k)))_{i=1}^n\big).$$
 
-Merge-triggered **check hooks** observe $(\mathrm{nodeId}, \Gamma, \mathrm{op}, [\llbracket t_i \rrbracket], \llbracket v \rrbracket)$ at every merge and emit pure `CheckEventRecord`s carrying a `Verdict`, a typed `MergeAction` (`accept`, `annotate_report`, `request_revision`, `request_external_proposal`, `escalate_to_lean`, `halt_obstruction`), and a human-readable report.
+Merge-triggered **check hooks** observe $(\mathrm{nodeId}, \Gamma, \mathrm{op}, [\llbracket t_i \rrbracket], \llbracket v \rrbracket)$ at every merge and emit pure `CheckEventRecord`s carrying a `Verdict`, a typed `MergeAction`, and a human-readable report. Any raw external/LLM tree passes through a static **anti-silent-repair sort checker** (`check_tree_sorts` / `Sorted.SortChecker`: accepted trees erase verbatim back to the submitted raw syntax; ill-sorted trees are rejected, never silently repaired). Recommendations from traces are kept strictly separated from authorized context mutations via `AuthorizedTransitionGate` (`schedule` vs `authorize`).
 
-Machine-checked invariants (`formal/lean/Noetarium/Semantics/MetaTree.lean`):
-1. **Context Naturality (`evalTree_natural`):** every context-and-semantics homomorphism $(f_{\mathrm{Ctx}}, f_{\mathrm{Sem}})$ commutes with evaluating arbitrary syntax trees.
-2. **Non-Interference (`evalTreeWithChecks_fst_eq_evalTree`):** check hooks never corrupt the pure synthesised semantic value.
-3. **Inductive Merge Soundness (`sound_hook_implies_trace_clean`):** locally sound merge hooks guarantee global trace cleanliness across the entire tree.
-4. **Obstruction Localisation (`failure_localizes_to_event`):** any global verification failure localises to an explicit merge node, check name, action, and report.
+Machine-checked theorems (`formal/lean/Noetarium/Semantics/MetaTree.lean`):
+1. **Existence, Uniqueness & Context Naturality (`Sorted.eval_unique`, `evalTree_natural`, `Sorted.eval_transport`):** evaluation is uniquely determined by local recursion; any two-law comparison satisfying both `slotLaw` (context propagation) and `resultLaw` (local merge) commutes with whole-tree evaluation.
+2. **Contextual Substitution (`Sorted.eval_substitute`):** replacing $t$ by $t'$ at a typed occurrence preserves the root value whenever $t$ and $t'$ agree at the single inherited context `focus A frame ctx` reaching that occurrence.
+3. **Category-Valued Functorial Semantics (`Sorted.CategoryInterpretation.evalFunctor`):** when $K_s, V_s$ are categories and slot/merge operations are functors, every fixed well-sorted term $t : \mathrm{Term}\ S\ s$ induces a Mathlib functor $K_s \⥤ V_s$.
+4. **Non-Interference, Inductive Soundness & Obstruction Localisation (`evalTreeWithChecks_fst_eq_evalTree`, `sound_hook_implies_trace_clean`, `failure_localizes_to_event`):** observational check hooks never alter synthesised values, sound hooks guarantee clean traces, and every failure localises to an explicit merge event.
+5. **Authorized Action Gate & Unresolved-Reason Preservation (`schedule_idempotent`, `changed_requires_gate`, `replay_stale`, `unresolved_erasure_refutes_update`):** queueing a review recommendation is idempotent and side-effect-free; context mutation requires an authorized reviewer event matching the exact revision with anti-replay incrementing; and erasing the trace reason behind an unresolved (`none`) root answer can make deterministic update descent impossible even for a single fixed continuation.
 
-## 3. Auditable Interpretation Packages and Epistemic Standing
+## 3. Auditable Interpretation Packages, Institutional Adoption, and Partial Support
 
-An `InterpretationPackage` records all seven components required by the design record (source grounding, candidate reading and retained rivals, relational reconstruction, formal content, explicit assumptions and uncertainty, interpreter provenance with grades `A`/`B`/`C`, and verification obligations) sealed by an `archeion` SHA-256 digest. Proposals from language models or unverified heuristics always carry grade `C` and are never silently promoted to established truth.
+An `InterpretationPackage` records all seven components required by the design record (source grounding, candidate reading and retained rivals, relational reconstruction, formal content, explicit assumptions and uncertainty, interpreter provenance with grades `A`/`B`/`C`, and verification obligations) plus explicit Boolean polarity (`true_means`), review status, and an optional institutional `AdoptionRecord` (`authority`, `scope`, `decision_date`, `reasons`) kept strictly separate from submission/proposal, all sealed by an `archeion` SHA-256 digest.
+
+Partial-identification queries over supported branches use the 4-valued `SupportStatus` lattice (`noSupport`, `onlyFalse`, `onlyTrue`, `both`) and `RelationReport` (`admitted`, `possible`, `gaps`), explicitly separating **empty support** (`noSupport`, preventing vacuous universal truth) from **supported rule gaps** (`!gaps.empty()`). Proposals from language models or unverified heuristics always carry grade `C` and are verified against canonical SHA-256 request digests before acceptance.

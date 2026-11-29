@@ -9,10 +9,11 @@ Composes three Noetarium layers cleanly:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Mapping, Sequence
 
 from . import lean
 from .engines import ROOT, Engine, EngineError  # noqa: F401
@@ -170,3 +171,149 @@ process.stdout.write(fn(view));
     if proc.returncode != 0:
         raise RuntimeError(f"render_proof_svg failed: {proc.stderr or proc.stdout}")
     return proc.stdout
+
+
+# ---- Deterministic Request-Bound External Provider Checking (ADR 0185 / Prop. exact-witness) -----------------------
+
+
+def canonical_sha256(value: Any) -> str:
+    """Deterministic SHA-256 over canonical ASCII JSON (rejecting NaN/Infinity)."""
+    raw = json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("ascii")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def make_provider_request(
+    package_snapshot: Mapping[str, Any],
+    *,
+    reading: str,
+    case_id: str,
+    support: Sequence[str],
+    question: str,
+    true_means: str,
+    source_reference: str = "",
+) -> dict[str, Any]:
+    """Bind an external/LLM provider query to exact local inputs and SHA-256 digests."""
+    body = {
+        "protocol": "noetarium-provider/1",
+        "operation": "partition",
+        "snapshot_sha256": canonical_sha256(package_snapshot),
+        "reading": reading,
+        "case": case_id,
+        "question": question,
+        "true_means": true_means,
+        "source_reference": source_reference,
+        "support": list(support),
+    }
+    return {"request_sha256": canonical_sha256(body), "request": body}
+
+
+def evaluate_support_partition(
+    support: Sequence[str],
+    judge: Callable[[str], bool],
+) -> dict[str, Any]:
+    """Compute exact 4-valued SupportStatus (`noSupport`, `onlyFalse`, `onlyTrue`, `both`) and witness sets."""
+    false_w: set[str] = set()
+    true_w: set[str] = set()
+    for branch in support:
+        if judge(branch):
+            true_w.add(branch)
+        else:
+            false_w.add(branch)
+    if not false_w and not true_w:
+        status = "noSupport"
+    elif false_w and not true_w:
+        status = "onlyFalse"
+    elif true_w and not false_w:
+        status = "onlyTrue"
+    else:
+        status = "both"
+    return {
+        "status": status,
+        "false_witnesses": sorted(false_w),
+        "true_witnesses": sorted(true_w),
+    }
+
+
+def check_provider_submission(
+    request_envelope: Mapping[str, Any],
+    submission: Mapping[str, Any] | None,
+    judge: Callable[[str], bool],
+) -> dict[str, Any]:
+    """Independently verify a recorded external/LLM provider answer against local evaluation.
+
+    Distinguishes four dispositions cleanly:
+      - `missing`:      no submission provided;
+      - `needs_review`: provider explicitly referred the case for human review;
+      - `accepted`:     exact request_sha256 match, duplicate-free witnesses, exact status & witness-set match;
+      - `rejected`:     digest mismatch, malformed payload, duplicate witness, status mismatch, or misplaced witness.
+    """
+    request_id = str(request_envelope["request_sha256"])
+    support = list(request_envelope["request"]["support"])
+    record: dict[str, Any] = {"request_sha256": request_id}
+    if submission is None:
+        return {**record, "disposition": "missing"}
+    if not isinstance(submission, Mapping):
+        return {**record, "disposition": "rejected", "reason": "submission must be a JSON object"}
+
+    kind = submission.get("kind")
+    provider = submission.get("provider")
+    if not isinstance(provider, str) or not provider.strip():
+        return {**record, "disposition": "rejected", "reason": "provider name must be a non-empty string"}
+    record["provider"] = provider
+    if submission.get("request_sha256") != request_id:
+        return {**record, "disposition": "rejected", "reason": "request_sha256 does not match locally constructed request"}
+
+    if kind == "needs_review":
+        reason = submission.get("reason")
+        if not isinstance(reason, str) or not reason.strip():
+            return {**record, "disposition": "rejected", "reason": "needs_review submission requires a non-empty reason"}
+        return {**record, "disposition": "needs_review", "reason": reason}
+
+    if kind != "answer":
+        return {**record, "disposition": "rejected", "reason": "submission kind must be 'answer' or 'needs_review'"}
+
+    expected = evaluate_support_partition(support, judge)
+    if submission.get("status") != expected["status"]:
+        return {
+            **record,
+            "disposition": "rejected",
+            "reason": f"status mismatch: got {submission.get('status')!r}, expected {expected['status']!r}",
+        }
+
+    for side in ("false_witnesses", "true_witnesses"):
+        raw_list = submission.get(side)
+        if not isinstance(raw_list, list) or not all(isinstance(x, str) for x in raw_list):
+            return {**record, "disposition": "rejected", "reason": f"{side} must be a list of strings"}
+        received = set(raw_list)
+        if len(received) != len(raw_list):
+            return {**record, "disposition": "rejected", "reason": f"duplicate branch in {side}"}
+        correct = set(expected[side])
+        if received != correct:
+            return {
+                **record,
+                "disposition": "rejected",
+                "reason": f"{side} mismatch: missing {sorted(correct - received)!r}, unexpected {sorted(received - correct)!r}",
+            }
+
+    return {
+        **record,
+        "disposition": "accepted",
+        "grade": "C",
+        "status": expected["status"],
+        "false_witnesses": expected["false_witnesses"],
+        "true_witnesses": expected["true_witnesses"],
+    }
+
+
+def export_lean_proof_diagram_json(lean_expr: str = "Noetarium.Category.Diagram.threeStateProofJson") -> dict[str, Any]:
+    """Evaluate a proof-carrying Lean 4 diagram JSON string in `Noetarium.Category.Diagram` and parse it."""
+    src = f"import Noetarium.Category.Diagram\n#eval IO.println {lean_expr}\n"
+    res = lean.check_source(src, filename="_DiagramExport.lean")
+    if not res["ok"]:
+        raise RuntimeError(f"Lean diagram export failed: {res['raw_output']}")
+    for line in res["raw_output"].splitlines():
+        line = line.strip()
+        if line.startswith("{") and line.endswith("}"):
+            return json.loads(line)
+    raise RuntimeError(f"No JSON diagram line found in Lean output: {res['raw_output']}")
+
