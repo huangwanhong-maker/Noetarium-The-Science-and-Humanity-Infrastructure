@@ -269,5 +269,55 @@ int main() {
               replayed.disposition == GateDisposition::stale_revision && replayed.docket.revision == 1);
   }
 
+  // ---- 5. ReasoningTrajectory recording & epistemic procedural justice comparison -----------------------------------------
+  {
+    // Same commutative semantic structure (admitting testimony from two parties P_resident and P_agency),
+    // evaluated under two different syntax trees (order reversed) and one procedure that blocks P_resident!
+    MetaEvaluator ev(space);
+    ev.set_leaf_evaluator([](const SyntaxNode& leaf, const NodeContext& ctx) -> SemanticValue {
+      if (ctx.get("block_" + leaf.atom) == "yes") {
+        SemanticValue v{ctx.space_id, "blocked", {}, {{"blocked", "true"}}, std::nullopt, kernel::Grade::B, "leaf", false};
+        return v;
+      }
+      return {ctx.space_id, "admitted", {leaf.atom}, {}, std::nullopt, kernel::Grade::B, "leaf", false};
+    });
+    ev.register_merge_operator("combine_any", [](const SyntaxNode&, const NodeContext& ctx, const std::vector<SemanticValue>& kids) -> SemanticValue {
+      const bool ok = kids[0].label == "admitted" || kids[1].label == "admitted";
+      return {ctx.space_id, ok ? "admitted" : "denied", {}, {}, std::nullopt, kernel::Grade::B, "merge", false};
+    });
+
+    const SyntaxNode tree_res_first = SyntaxNode::interior(
+        "t1", "claim", "combine_any",
+        {SyntaxNode::leaf("l1", "evidence", "resident", "voice:resident"),
+         SyntaxNode::leaf("l2", "evidence", "agency", "voice:agency")});
+    const SyntaxNode tree_ag_first = SyntaxNode::interior(
+        "t2", "claim", "combine_any",
+        {SyntaxNode::leaf("l2", "evidence", "agency", "voice:agency"),
+         SyntaxNode::leaf("l1", "evidence", "resident", "voice:resident")});
+
+    const auto tr1 = ev.evaluate(tree_res_first, NodeContext{});
+    const auto tr2 = ev.evaluate(tree_ag_first, NodeContext{});
+    const auto tr_blocked = ev.evaluate(tree_res_first, NodeContext{}.with_attr("block_resident", "yes"));
+
+    s.require("reasoning trajectory is recorded with 64-hex SHA-256 digest and exact consultation order",
+              tr1.trajectory.trajectory_digest_sha256.size() == 64 &&
+              tr1.trajectory.consultation_order() == std::vector<std::string>{"voice:resident", "voice:agency"});
+
+    // Reversed syntax tree yields the EXACT SAME terminal value ("admitted") and same consulted set,
+    // yet consultation order diverges — flagged explicitly as undecided (procedural divergence)!
+    const auto cmp_order = compare_trajectories(tr1.trajectory, tr2.trajectory);
+    s.require("reordered syntax tree yields identical terminal value yet flags procedural consultation-order divergence",
+              cmp_order.same_terminal_value && cmp_order.same_consulted_sources &&
+              !cmp_order.same_consultation_order && cmp_order.verdict.undecided());
+
+    // Blocking voice:resident STILL yields the exact same terminal value ("admitted" via agency),
+    // yet epistemic trajectory comparison catches that voice:resident was excluded/silenced!
+    const auto cmp_silenced = compare_trajectories(tr1.trajectory, tr_blocked.trajectory);
+    s.require("silenced voice yields same terminal value yet compare_trajectories catches exact excluded source voice:resident",
+              cmp_silenced.same_terminal_value && !cmp_silenced.same_consulted_sources &&
+              !cmp_silenced.same_blocked_sources && cmp_silenced.verdict.undecided() &&
+              cmp_silenced.blocked_only_in_right == std::vector<std::string>{"voice:resident"});
+  }
+
   return s.done();
 }

@@ -582,4 +582,97 @@ theorem unresolved_erasure_refutes_update {D : Type u₁} {α : Type u₂}
 
 end AuthorizedGate
 
+/-! ## Part D. Reasoning Trajectories & Epistemic Procedural Separation -/
+
+namespace Trajectory
+
+inductive Phase : Type where
+  | leafConsult : Phase
+  | mergeEval : Phase
+  deriving DecidableEq, Repr
+
+/-- One step of a recorded reasoning trajectory carrying its epistemic/participatory footprint. -/
+structure Step where
+  phase : Phase
+  nodeId : String
+  sourcesConsulted : List String
+  sourcesBlocked : List String
+  deriving DecidableEq, Repr
+
+abbrev ReasoningTrajectory := List Step
+
+mutual
+/-- Evaluate a syntax tree while recording the ordered reasoning trajectory (consulted vs blocked sources). -/
+def evalTreeWithTrajectory {Op : Type u₁} {Atom : Type u₂} {Ctx : Type u₃} {Sem : Type u₄}
+    (alg : ContextualAlgebra Op Atom Ctx Sem)
+    (leafFootprint : Ctx → Atom → List String × List String)
+    (ctx : Ctx) : SyntaxTree Op Atom → Sem × ReasoningTrajectory
+  | .leaf nid a =>
+      let fp := leafFootprint ctx a
+      (alg.evalAtom ctx a, [{ phase := .leafConsult, nodeId := nid, sourcesConsulted := fp.1, sourcesBlocked := fp.2 }])
+  | .node nid op children =>
+      let res := evalForestWithTrajectory alg leafFootprint ctx op 0 children
+      let merged := alg.merge ctx op res.1
+      (merged, res.2 ++ [{ phase := .mergeEval, nodeId := nid, sourcesConsulted := [], sourcesBlocked := [] }])
+
+def evalForestWithTrajectory {Op : Type u₁} {Atom : Type u₂} {Ctx : Type u₃} {Sem : Type u₄}
+    (alg : ContextualAlgebra Op Atom Ctx Sem)
+    (leafFootprint : Ctx → Atom → List String × List String)
+    (ctx : Ctx) (op : Op) (idx : Nat) : SyntaxForest Op Atom → List Sem × ReasoningTrajectory
+  | .nil => ([], [])
+  | .cons t ts =>
+      let r1 := evalTreeWithTrajectory alg leafFootprint (alg.pushCtx ctx op idx) t
+      let r2 := evalForestWithTrajectory alg leafFootprint ctx op (idx + 1) ts
+      (r1.1 :: r2.1, r1.2 ++ r2.2)
+end
+
+mutual
+/-- **Trajectory Recording Purity:** recording the full reasoning trajectory never alters
+    the underlying denotational semantic value. -/
+theorem evalTreeWithTrajectory_fst_eq_evalTree
+    {Op : Type u₁} {Atom : Type u₂} {Ctx : Type u₃} {Sem : Type u₄}
+    (alg : ContextualAlgebra Op Atom Ctx Sem)
+    (leafFootprint : Ctx → Atom → List String × List String)
+    (ctx : Ctx) :
+    ∀ (t : SyntaxTree Op Atom), (evalTreeWithTrajectory alg leafFootprint ctx t).1 = evalTree alg ctx t
+  | .leaf _ _ => by simp [evalTreeWithTrajectory, evalTree]
+  | .node _ op children => by
+      simp only [evalTreeWithTrajectory, evalTree]
+      rw [evalForestWithTrajectory_fst_eq_evalForest alg leafFootprint ctx op 0 children]
+
+theorem evalForestWithTrajectory_fst_eq_evalForest
+    {Op : Type u₁} {Atom : Type u₂} {Ctx : Type u₃} {Sem : Type u₄}
+    (alg : ContextualAlgebra Op Atom Ctx Sem)
+    (leafFootprint : Ctx → Atom → List String × List String)
+    (ctx : Ctx) (op : Op) (idx : Nat) :
+    ∀ (ts : SyntaxForest Op Atom), (evalForestWithTrajectory alg leafFootprint ctx op idx ts).1 = evalForest alg ctx op idx ts
+  | .nil => by simp [evalForestWithTrajectory, evalForest]
+  | .cons t ts => by
+      simp only [evalForestWithTrajectory, evalForest]
+      rw [evalTreeWithTrajectory_fst_eq_evalTree alg leafFootprint (alg.pushCtx ctx op idx) t,
+          evalForestWithTrajectory_fst_eq_evalForest alg leafFootprint ctx op (idx + 1) ts]
+end
+
+/-- **Epistemic Procedural Separation Theorem:** two syntax trees over the exact same
+    commutative semantic algebra and context can produce the **identical terminal semantic value**
+    while generating **provably distinct reasoning trajectories** (differing in which voice is
+    consulted first or excluded), proving formally that epistemic procedural justice is strictly
+    finer than terminal disposition equivalence. -/
+theorem same_value_distinct_trajectory_possible :
+    let alg : ContextualAlgebra Unit String Unit Bool := {
+      pushCtx := fun _ _ _ => ()
+      evalAtom := fun _ _ => true
+      merge := fun _ _ xs => xs.foldl (· || ·) false
+    }
+    let fp : Unit → String → List String × List String := fun _ s => ([s], [])
+    let t₁ : SyntaxTree Unit String :=
+      .node "m" () (.cons (.leaf "l1" "voice_A") (.cons (.leaf "l2" "voice_B") .nil))
+    let t₂ : SyntaxTree Unit String :=
+      .node "m" () (.cons (.leaf "l2" "voice_B") (.cons (.leaf "l1" "voice_A") .nil))
+    (evalTreeWithTrajectory alg fp () t₁).1 = (evalTreeWithTrajectory alg fp () t₂).1 ∧
+    (evalTreeWithTrajectory alg fp () t₁).2 ≠ (evalTreeWithTrajectory alg fp () t₂).2 := by
+  simp [evalTreeWithTrajectory, evalForestWithTrajectory]
+
+end Trajectory
+
 end Noetarium.Semantics

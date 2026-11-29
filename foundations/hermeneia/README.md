@@ -15,13 +15,13 @@
 |---|---|---|
 | [kernel](kernel/README.md) | 7-component `InterpretationPackage` (with separate `AdoptionRecord`, `ReviewStatus`, `true_means` polarity), grades `A`/`B`/`C`, assumptions, `archeion` SHA-256 digest, 4-valued `SupportStatus` & `RelationReport` (distinguishing empty support from rule gaps), bidirectional `FeedbackReport` | draft: 11 checks |
 | [spaces](spaces/README.md) | `SemanticSpace`, `admit_space` (categorical gate via `kategoria::spaces`), non-metric & opt-in metric/open-system carriers, Lipschitz enclosure certificate | draft: 8 checks |
-| [meta](meta/README.md) | Many-sorted static sort checker (`check_tree_sorts`, anti-silent-repair), typed syntax trees (`SyntaxNode`), inherited context propagation, contextual substitution (`focus_context`, `substitute_at`), pluggable merge operators, external/LLM proposal adapters (grade `C`), merge-triggered check hooks, traces, and pure `AuthorizedTransitionGate` (`schedule_review`, `authorize_transition`) | draft: 13 checks |
+| [meta](meta/README.md) | Many-sorted static sort checker (`check_tree_sorts`, anti-silent-repair), typed syntax trees (`SyntaxNode`), inherited context propagation, contextual substitution (`focus_context`, `substitute_at`), pluggable merge operators, external/LLM proposal adapters (grade `C`), merge-triggered check hooks, first-class SHA-256-sealed `ReasoningTrajectory` recording & `compare_trajectories` (for epistemic procedural justice analysis), and pure `AuthorizedTransitionGate` (`schedule_review`, `authorize_transition`) | draft: 16 checks |
 | [reasoner](reasoner/README.md) | Capability-gated `ReasonerRegistry`, built-in deductive, opt-in Lipschitz, and contextual tree adapters, cross-interpreter alignment & incommensurability comparison | draft: 5 checks |
 | [lean_bridge](lean_bridge/README.md) | Pure Lean 4 obligation emitter targeting `Noetarium.*` and `apodeixis::lean::Certificate` auditor with feedback generation | draft: 5 checks |
 
 ## 3. Checks
 
-`node development/tools/run-cpp.mjs foundations/hermeneia foundations/hermeneia` builds and runs all 42 checks across the five modules.
+`node development/tools/run-cpp.mjs foundations/hermeneia foundations/hermeneia` builds and runs all 45 checks across the five modules.
 
 ## 4. Dependencies
 

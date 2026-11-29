@@ -54,6 +54,8 @@ can machine-verify zero `sorryAx` and zero custom axioms.
 #print axioms Noetarium.Semantics.AuthorizedGate.changed_requires_gate
 #print axioms Noetarium.Semantics.AuthorizedGate.replay_stale
 #print axioms Noetarium.Semantics.AuthorizedGate.unresolved_erasure_refutes_update
+#print axioms Noetarium.Semantics.Trajectory.evalTreeWithTrajectory_fst_eq_evalTree
+#print axioms Noetarium.Semantics.Trajectory.same_value_distinct_trajectory_possible
 #print axioms Noetarium.Semantics.relationReport_possible_iff
 #print axioms Noetarium.Semantics.relationReport_gap_iff
 #print axioms Noetarium.Semantics.NonMetricDemo.restrictive_to_permissive_aligned

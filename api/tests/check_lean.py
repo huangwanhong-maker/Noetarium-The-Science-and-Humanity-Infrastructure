@@ -54,13 +54,13 @@ def main() -> int:
         build_cert["raw_output"][:500],
     )
 
-    # ---- 2. Exhaustive #print axioms audit across all 50 core theorems ---------------------------------------------
+    # ---- 2. Exhaustive #print axioms audit across all 52 core theorems ---------------------------------------------
     audit_src = (ROOT / "formal" / "lean" / "Tests" / "AuditAll.lean").read_text(encoding="utf-8")
     audit_cert = lean.check_source(audit_src, filename="AuditAll.lean")
     assert_(
-        "AuditAll.lean certifies all 50 exported Noetarium theorems with standard axioms only",
+        "AuditAll.lean certifies all 52 exported Noetarium theorems with standard axioms only",
         bool(audit_cert["ok"])
-        and len(audit_cert["audits"]) == 50
+        and len(audit_cert["audits"]) == 52
         and all(not a["uses_sorry"] and not a["undeclared_axioms"] for a in audit_cert["audits"]),
         f"ok={audit_cert['ok']}, count={len(audit_cert['audits'])}",
     )

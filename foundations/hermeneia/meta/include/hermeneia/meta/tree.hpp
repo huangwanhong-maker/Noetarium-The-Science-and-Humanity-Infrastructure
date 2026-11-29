@@ -28,6 +28,7 @@
 #include <functional>
 #include <map>
 #include <optional>
+#include <set>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -176,7 +177,148 @@ struct MetaEvaluationTrace {
       if (e.action == MergeActionKind::escalate_to_lean) out.push_back(e);
     return out;
   }
+
+  // ---- 3b. First-Class Reasoning Trajectory (for Epistemic Procedural Justice Analysis) -----------------------------------
+  struct TrajectoryStep {
+    std::size_t step_index = 0;
+    std::string phase;                               // "context_push" | "leaf_consult" | "merge_eval" | "check_event" | "halt"
+    std::string node_id;
+    std::string sort;
+    std::string op_or_atom;
+    std::string context_object;
+    std::map<std::string, std::string> context_attributes;
+    std::vector<std::string> sources_consulted;      // voices / sources actually examined at this step
+    std::vector<std::string> sources_blocked;        // voices / channels blocked or excluded at this step
+    std::vector<std::string> rivals_retained;        // alternative readings kept open at this step
+    std::string value_label;
+    Grade grade = Grade::A;
+    std::string action;
+    std::string detail;
+  };
+
+  struct ReasoningTrajectory {
+    std::string space_id;
+    std::string root_id;
+    std::string terminal_value_label;
+    std::vector<TrajectoryStep> steps;
+    std::string trajectory_digest_sha256;
+
+    std::vector<std::string> consultation_order() const {
+      std::vector<std::string> out;
+      for (const auto& st : steps) {
+        if (st.phase == "leaf_consult") {
+          for (const auto& src : st.sources_consulted) out.push_back(src);
+        }
+      }
+      return out;
+    }
+
+    std::set<std::string> consulted_sources() const {
+      std::set<std::string> out;
+      for (const auto& st : steps)
+        for (const auto& src : st.sources_consulted) out.insert(src);
+      return out;
+    }
+
+    std::set<std::string> blocked_sources() const {
+      std::set<std::string> out;
+      for (const auto& st : steps)
+        for (const auto& src : st.sources_blocked) out.insert(src);
+      return out;
+    }
+
+    std::set<std::string> retained_rivals() const {
+      std::set<std::string> out;
+      for (const auto& st : steps)
+        for (const auto& r : st.rivals_retained) out.insert(r);
+      return out;
+    }
+  };
+
+  ReasoningTrajectory trajectory;
 };
+
+struct TrajectoryComparison {
+  Verdict verdict;  // holds: identical outcome + trajectory; undecided: SAME outcome, DIFFERENT trajectory; fails: different outcome
+  bool same_terminal_value = false;
+  bool same_step_sequence = false;
+  bool same_consultation_order = false;
+  bool same_consulted_sources = false;
+  bool same_blocked_sources = false;
+  bool same_retained_rivals = false;
+  std::optional<std::size_t> first_diverging_step;
+  std::vector<std::string> consulted_only_in_left;
+  std::vector<std::string> consulted_only_in_right;
+  std::vector<std::string> blocked_only_in_left;
+  std::vector<std::string> blocked_only_in_right;
+};
+
+// Compare two recorded ReasoningTrajectories to detect epistemic procedural divergence even when two
+// syntax trees or reasoning procedures produce the exact same terminal semantic value.
+inline TrajectoryComparison compare_trajectories(
+    const MetaEvaluationTrace::ReasoningTrajectory& left,
+    const MetaEvaluationTrace::ReasoningTrajectory& right) {
+  TrajectoryComparison out;
+  const std::string claim = "reasoning trajectories (" + left.root_id + " vs " + right.root_id + ") are procedurally equivalent";
+  out.same_terminal_value = (left.terminal_value_label == right.terminal_value_label);
+  out.same_consultation_order = (left.consultation_order() == right.consultation_order());
+
+  const auto lc = left.consulted_sources(), rc = right.consulted_sources();
+  const auto lb = left.blocked_sources(), rb = right.blocked_sources();
+  const auto lr = left.retained_rivals(), rr = right.retained_rivals();
+  out.same_consulted_sources = (lc == rc);
+  out.same_blocked_sources = (lb == rb);
+  out.same_retained_rivals = (lr == rr);
+
+  for (const auto& x : lc) if (!rc.count(x)) out.consulted_only_in_left.push_back(x);
+  for (const auto& x : rc) if (!lc.count(x)) out.consulted_only_in_right.push_back(x);
+  for (const auto& x : lb) if (!rb.count(x)) out.blocked_only_in_left.push_back(x);
+  for (const auto& x : rb) if (!lb.count(x)) out.blocked_only_in_right.push_back(x);
+
+  auto step_eq = [](const MetaEvaluationTrace::TrajectoryStep& a, const MetaEvaluationTrace::TrajectoryStep& b) {
+    return a.phase == b.phase && a.sort == b.sort && a.op_or_atom == b.op_or_atom &&
+           a.sources_consulted == b.sources_consulted && a.sources_blocked == b.sources_blocked &&
+           a.rivals_retained == b.rivals_retained && a.value_label == b.value_label &&
+           a.grade == b.grade && a.action == b.action;
+  };
+  const std::size_t n = std::min(left.steps.size(), right.steps.size());
+  out.same_step_sequence = (left.steps.size() == right.steps.size());
+  for (std::size_t i = 0; i < n; i++) {
+    if (!step_eq(left.steps[i], right.steps[i])) {
+      out.same_step_sequence = false;
+      out.first_diverging_step = i;
+      break;
+    }
+  }
+  if (!out.same_step_sequence && !out.first_diverging_step.has_value()) {
+    out.first_diverging_step = n;
+  }
+
+  const std::size_t examined = left.steps.size() + right.steps.size();
+  if (!out.same_terminal_value) {
+    out.verdict = Verdict::no(claim,
+                              "terminal semantic values diverge: " + left.terminal_value_label + " ≠ " + right.terminal_value_label,
+                              examined)
+                      .with("left_value", left.terminal_value_label)
+                      .with("right_value", right.terminal_value_label);
+  } else if (!out.same_step_sequence || !out.same_consultation_order || !out.same_consulted_sources || !out.same_blocked_sources) {
+    out.verdict = Verdict::unknown(claim,
+                                   "same terminal value (" + left.terminal_value_label +
+                                       "), yet reasoning trajectories diverge procedurally/epistemically",
+                                   examined)
+                      .with("terminal_value", left.terminal_value_label)
+                      .with("same_consultation_order", out.same_consultation_order ? "yes" : "no")
+                      .with("same_consulted_sources", out.same_consulted_sources ? "yes" : "no")
+                      .with("same_blocked_sources", out.same_blocked_sources ? "yes" : "no");
+    if (out.first_diverging_step.has_value()) {
+      out.verdict.with("first_diverging_step", std::to_string(*out.first_diverging_step));
+    }
+  } else {
+    out.verdict = Verdict::yes(claim, "terminal value and full reasoning trajectory match step-for-step", examined)
+                      .with("terminal_value", left.terminal_value_label);
+  }
+  return out;
+}
 
 // ---- 4. Pluggable Contextual Algebra & Merge-Triggered Check Hooks --------------------------------------------------------
 
@@ -258,10 +400,13 @@ class MetaEvaluator {
     }
 
     root_ctx.space_id = space_.space.id;
+    trace.trajectory.space_id = space_.space.id;
+    trace.trajectory.root_id = root.id;
     bool halted = false;
     std::string halted_node;
-    trace.annotated_tree = eval_rec(root, root_ctx, trace.all_events, trace.feedback, halted, halted_node);
+    trace.annotated_tree = eval_rec(root, root_ctx, trace.all_events, trace.trajectory.steps, trace.feedback, halted, halted_node);
     trace.root_value = trace.annotated_tree.synthesized_value;
+    trace.trajectory.terminal_value_label = trace.root_value.label;
     trace.halted = halted;
     trace.halted_at_node = halted_node;
 
@@ -296,6 +441,14 @@ class MetaEvaluator {
     }
     trace.trace_digest_sha256 = archeion::fixity::sha256_hex(digest_buf.str());
     trace.overall_verdict.with("trace_digest", trace.trace_digest_sha256);
+
+    std::ostringstream traj_buf;
+    traj_buf << trace.trajectory.space_id << "|" << trace.trajectory.root_id << "|" << trace.trajectory.terminal_value_label << "\n";
+    for (const auto& st : trace.trajectory.steps) {
+      traj_buf << st.step_index << "|" << st.phase << "|" << st.node_id << "|" << st.op_or_atom << "|" << st.value_label << "|" << word(st.grade) << "|" << st.action << "\n";
+    }
+    trace.trajectory.trajectory_digest_sha256 = archeion::fixity::sha256_hex(traj_buf.str());
+    trace.overall_verdict.with("trajectory_digest", trace.trajectory.trajectory_digest_sha256);
     return trace;
   }
 
@@ -309,6 +462,7 @@ class MetaEvaluator {
       const SyntaxNode& node,
       const NodeContext& ctx,
       std::vector<CheckEventRecord>& all_events,
+      std::vector<MetaEvaluationTrace::TrajectoryStep>& traj_steps,
       FeedbackReport& feedback,
       bool& halted,
       std::string& halted_node) const {
@@ -321,6 +475,24 @@ class MetaEvaluator {
     if (node.is_leaf()) {
       out.synthesized_value = eval_leaf_(node, ctx);
       if (out.synthesized_value.space_id.empty()) out.synthesized_value.space_id = space_.space.id;
+
+      MetaEvaluationTrace::TrajectoryStep step;
+      step.step_index = traj_steps.size();
+      step.phase = "leaf_consult";
+      step.node_id = node.id;
+      step.sort = node.sort;
+      step.op_or_atom = node.atom;
+      step.context_object = ctx.context_object;
+      step.context_attributes = ctx.attributes;
+      step.value_label = out.synthesized_value.label;
+      step.grade = out.synthesized_value.grade;
+      const std::string src_label = node.source_id.empty() ? node.atom : node.source_id;
+      const bool blocked = (out.synthesized_value.properties.count("blocked") && out.synthesized_value.properties.at("blocked") == "true") ||
+                           out.synthesized_value.label == "blocked";
+      if (blocked) step.sources_blocked.push_back(src_label);
+      else step.sources_consulted.push_back(src_label);
+      if (out.synthesized_value.ambiguous) step.rivals_retained = out.synthesized_value.elements;
+      traj_steps.push_back(std::move(step));
       return out;
     }
 
@@ -329,7 +501,18 @@ class MetaEvaluator {
     for (std::size_t i = 0; i < node.children.size(); i++) {
       NodeContext child_ctx = push_ctx_ ? push_ctx_(ctx, node, i, child_vals) : ctx;
       child_ctx.space_id = space_.space.id;
-      auto child_trace = eval_rec(node.children[i], child_ctx, all_events, feedback, halted, halted_node);
+
+      MetaEvaluationTrace::TrajectoryStep push_step;
+      push_step.step_index = traj_steps.size();
+      push_step.phase = "context_push";
+      push_step.node_id = node.id + "->" + node.children[i].id;
+      push_step.sort = node.children[i].sort;
+      push_step.op_or_atom = node.op + "[" + std::to_string(i) + "]";
+      push_step.context_object = child_ctx.context_object;
+      push_step.context_attributes = child_ctx.attributes;
+      traj_steps.push_back(std::move(push_step));
+
+      auto child_trace = eval_rec(node.children[i], child_ctx, all_events, traj_steps, feedback, halted, halted_node);
       child_vals.push_back(child_trace.synthesized_value);
       out.children.push_back(std::move(child_trace));
       if (halted) return out;
@@ -346,6 +529,22 @@ class MetaEvaluator {
     }
     if (out.synthesized_value.space_id.empty()) out.synthesized_value.space_id = space_.space.id;
 
+    {
+      MetaEvaluationTrace::TrajectoryStep merge_step;
+      merge_step.step_index = traj_steps.size();
+      merge_step.phase = "merge_eval";
+      merge_step.node_id = node.id;
+      merge_step.sort = node.sort;
+      merge_step.op_or_atom = node.op;
+      merge_step.context_object = ctx.context_object;
+      merge_step.context_attributes = ctx.attributes;
+      merge_step.value_label = out.synthesized_value.label;
+      merge_step.grade = out.synthesized_value.grade;
+      if (out.synthesized_value.ambiguous) merge_step.rivals_retained = out.synthesized_value.elements;
+      if (!node.source_id.empty()) merge_step.sources_consulted.push_back(node.source_id);
+      traj_steps.push_back(std::move(merge_step));
+    }
+
     // Fire all registered merge-triggered check hooks!
     for (const auto& h : hooks_) {
       auto fired = h.fn(node, ctx, child_vals, out.synthesized_value);
@@ -354,6 +553,20 @@ class MetaEvaluator {
         if (ev.op.empty()) ev.op = node.op;
         if (ev.check_name.empty()) ev.check_name = h.name;
         if (ev.feedback.has_value()) feedback.add(*ev.feedback);
+
+        MetaEvaluationTrace::TrajectoryStep chk_step;
+        chk_step.step_index = traj_steps.size();
+        chk_step.phase = ev.action == MergeActionKind::halt_obstruction ? "halt" : "check_event";
+        chk_step.node_id = ev.node_id;
+        chk_step.sort = node.sort;
+        chk_step.op_or_atom = ev.check_name;
+        chk_step.context_object = ctx.context_object;
+        chk_step.value_label = out.synthesized_value.label;
+        chk_step.grade = out.synthesized_value.grade;
+        chk_step.action = std::string(word(ev.action));
+        chk_step.detail = ev.report;
+        traj_steps.push_back(std::move(chk_step));
+
         if (ev.action == MergeActionKind::halt_obstruction) {
           halted = true;
           halted_node = ev.node_id;
