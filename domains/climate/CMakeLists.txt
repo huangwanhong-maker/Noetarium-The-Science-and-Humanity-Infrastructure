@@ -73,3 +73,11 @@ climate_add_module(geochem_sphere)
 climate_add_module(memory_lag LIBRARIES klimax::memory)
 climate_add_module(renormalization LIBRARIES klimax::rg)
 climate_add_module(predictability LIBRARIES calx::linalg calx::transforms)
+
+# Wave 3 climate modules (ADR 0197): coupled tipping cascades & snowball loops,
+# rate-induced tipping (R-tipping), optimal fingerprinting & AR(1) ToE attribution,
+# and socio-ecological adaptation-lag dynamics with Neutrality Declaration s3.6 guardrail.
+climate_add_module(cascades LIBRARIES klimax::cycles)
+climate_add_module(rtipping)
+climate_add_module(attribution)
+climate_add_module(adaptation)

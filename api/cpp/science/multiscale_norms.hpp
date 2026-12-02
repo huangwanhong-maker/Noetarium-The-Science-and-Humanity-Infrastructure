@@ -37,6 +37,7 @@
 
 #include "json.hpp"
 
+#include <klimax/cycles.hpp>
 #include <klimax/fock.hpp>
 #include <klimax/induce.hpp>
 #include <klimax/manifold.hpp>
@@ -967,6 +968,475 @@ inline Json recognition_gate_report_json(const klimax::registers::RecognitionGat
       {"r2_b_series", return_series ? Json(r.r2_b_series) : Json::array()},
       {"y_series", return_series ? matrix_json(r.y_series) : Json::array()},
   });
+}
+
+// ============================================================================
+// Snowball-Cycle Holonomy & Empirical Trajectory Parsers/Serializers
+// (klimax::cycles, ADR 0197)
+// ============================================================================
+
+inline Json finite_or_null(double x) {
+  return std::isfinite(x) ? Json(x) : Json(nullptr);
+}
+
+inline double finite_or_zero(double x) {
+  return std::isfinite(x) ? x : 0.0;
+}
+
+inline Json vec_json(const std::vector<double>& v) {
+  Json arr = Json::array();
+  for (double x : v) arr.push(finite_or_zero(x));
+  return arr;
+}
+
+inline Json int_vec_json(const std::vector<int>& v) {
+  Json arr = Json::array();
+  for (int x : v) arr.push(Json(x));
+  return arr;
+}
+
+inline Json safe_matrix_json(const std::vector<std::vector<double>>& mat) {
+  Json arr = Json::array();
+  for (const auto& row : mat) arr.push(vec_json(row));
+  return arr;
+}
+
+inline std::string snowball_verdict_str(klimax::cycles::SnowballVerdict v) {
+  switch (v) {
+    case klimax::cycles::SnowballVerdict::ReversibleOrNull: return "ReversibleOrNull";
+    case klimax::cycles::SnowballVerdict::OscillatoryNoRatchet: return "OscillatoryNoRatchet";
+    case klimax::cycles::SnowballVerdict::TransientAmplifying: return "TransientAmplifying";
+    case klimax::cycles::SnowballVerdict::ConfirmedSnowballRatchet:
+      return "ConfirmedSnowballRatchet";
+  }
+  return "ReversibleOrNull";
+}
+
+inline std::string intervention_feasibility_str(klimax::cycles::InterventionFeasibility f) {
+  switch (f) {
+    case klimax::cycles::InterventionFeasibility::NotEvaluated: return "NotEvaluated";
+    case klimax::cycles::InterventionFeasibility::AlreadyStable: return "AlreadyStable";
+    case klimax::cycles::InterventionFeasibility::FeasibleBeforeIrreversibility:
+      return "FeasibleBeforeIrreversibility";
+    case klimax::cycles::InterventionFeasibility::InsufficientRunway: return "InsufficientRunway";
+    case klimax::cycles::InterventionFeasibility::CannotStabilize: return "CannotStabilize";
+  }
+  return "NotEvaluated";
+}
+
+inline std::vector<double> parse_flat_matrix_or_vec(const Json& j, const char* field_name) {
+  if (!j.is_array()) {
+    throw std::invalid_argument(
+        std::string("science::multiscale_norms: expected array for '") + field_name + "'");
+  }
+  std::vector<double> out;
+  if (j.size() > 0 && j.as_array()[0].is_array()) {
+    const auto mat = parse_double_matrix(j, field_name);
+    const std::size_t rows = mat.size();
+    for (const auto& r : mat) {
+      if (r.size() != rows) {
+        throw std::invalid_argument(
+            std::string("science::multiscale_norms: matrix '") + field_name + "' must be square");
+      }
+      out.insert(out.end(), r.begin(), r.end());
+    }
+    return out;
+  }
+  return parse_double_vec(j, field_name);
+}
+
+inline Json cycle_circulation_json(const klimax::cycles::CycleCirculationReport& rep) {
+  Json cyc_arr = Json::array();
+  for (const auto& c : rep.cycles) {
+    cyc_arr.push(Json::object({
+        {"vertices", int_vec_json(c.vertices)},
+        {"edge_indices", int_vec_json(c.edge_indices)},
+        {"edge_signs", int_vec_json(c.edge_signs)},
+        {"length", Json(c.length)},
+        {"circulation", Json(finite_or_zero(c.circulation))},
+        {"mean_edge_pumping", Json(finite_or_zero(c.mean_edge_pumping))},
+        {"is_directed_cycle", Json(c.is_directed_cycle)},
+        {"is_snowball_cycle", Json(c.is_snowball_cycle)},
+    }));
+  }
+  Json curl_arr = Json::array();
+  for (const auto& tc : rep.two_cell_curls) {
+    curl_arr.push(Json::object({
+        {"vertices", int_vec_json(tc.vertices)},
+        {"stokes_curl", Json(finite_or_zero(tc.stokes_curl))},
+        {"boundary_complete", Json(tc.boundary_complete)},
+    }));
+  }
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("circulation")},
+      {"used_exact_johnson", Json(rep.used_exact_johnson)},
+      {"truncated", Json(rep.truncated)},
+      {"n_vertices", Json(rep.n_vertices)},
+      {"n_edges", Json(rep.n_edges)},
+      {"n_components", Json(rep.n_components)},
+      {"first_betti_number", Json(rep.first_betti_number)},
+      {"scalar_potential", vec_json(rep.scalar_potential)},
+      {"gradient_component", vec_json(rep.gradient_component)},
+      {"non_gradient_component", vec_json(rep.non_gradient_component)},
+      {"total_omega_norm", Json(finite_or_zero(rep.total_omega_norm))},
+      {"gradient_norm", Json(finite_or_zero(rep.gradient_norm))},
+      {"non_gradient_norm", Json(finite_or_zero(rep.non_gradient_norm))},
+      {"non_conservative_fraction", Json(finite_or_zero(rep.non_conservative_fraction))},
+      {"orthogonality_residual", Json(finite_or_zero(rep.orthogonality_residual))},
+      {"n_snowball_cycles", Json(rep.n_snowball_cycles)},
+      {"max_circulation", Json(finite_or_zero(rep.max_circulation))},
+      {"max_abs_curl", Json(finite_or_zero(rep.max_abs_curl))},
+      {"dominant_cycle_index", Json(rep.dominant_cycle_index)},
+      {"cycles", std::move(cyc_arr)},
+      {"two_cell_curls", std::move(curl_arr)},
+  });
+}
+
+inline Json complex_json(const std::complex<double>& z) {
+  return Json::object({
+      {"real", Json(finite_or_zero(z.real()))},
+      {"imag", Json(finite_or_zero(z.imag()))},
+      {"abs", Json(finite_or_zero(std::abs(z)))},
+      {"arg", Json(finite_or_zero(std::arg(z)))},
+  });
+}
+
+inline Json nonhermitian_holonomy_json(const klimax::cycles::NonHermitianHolonomyReport& rep) {
+  std::vector<double> m_real, m_imag;
+  m_real.reserve(rep.monodromy_matrix.size());
+  m_imag.reserve(rep.monodromy_matrix.size());
+  for (const auto& z : rep.monodromy_matrix) {
+    m_real.push_back(finite_or_zero(z.real()));
+    m_imag.push_back(finite_or_zero(z.imag()));
+  }
+  Json eigs = Json::array();
+  for (const auto& z : rep.eigenvalues) eigs.push(complex_json(z));
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("holonomy")},
+      {"dim", Json(rep.dim)},
+      {"cycle_length", Json(rep.cycle_length)},
+      {"monodromy_real", vec_json(m_real)},
+      {"monodromy_imag", vec_json(m_imag)},
+      {"eigenvalues", std::move(eigs)},
+      {"leading_eigenvalue", complex_json(rep.leading_eigenvalue)},
+      {"spectral_radius", Json(finite_or_zero(rep.spectral_radius))},
+      {"floquet_exponent", finite_or_null(rep.floquet_exponent)},
+      {"is_exponential_snowball", Json(rep.is_exponential_snowball)},
+      {"monodromy_phase", Json(finite_or_zero(rep.monodromy_phase))},
+      {"pancharatnam_phase", Json(finite_or_zero(rep.pancharatnam_phase))},
+      {"pancharatnam_visibility", Json(finite_or_zero(rep.pancharatnam_visibility))},
+      {"pancharatnam_well_defined", Json(rep.pancharatnam_well_defined)},
+      {"petermann_factor", finite_or_null(rep.petermann_factor)},
+      {"near_exceptional_point", Json(rep.near_exceptional_point)},
+      {"normality_defect", Json(finite_or_zero(rep.normality_defect))},
+      {"transient_power_norms", vec_json(rep.transient_power_norms)},
+      {"max_transient_norm", Json(finite_or_zero(rep.max_transient_norm))},
+      {"peak_transient_power", Json(rep.peak_transient_power)},
+      {"transient_snowball_risk", Json(rep.transient_snowball_risk)},
+  });
+}
+
+inline Json schnakenberg_json(const klimax::cycles::SchnakenbergReport& rep) {
+  Json cyc_arr = Json::array();
+  for (const auto& c : rep.cycles) {
+    cyc_arr.push(Json::object({
+        {"vertices", int_vec_json(c.vertices)},
+        {"affinity", Json(finite_or_zero(c.affinity))},
+        {"net_current", Json(finite_or_zero(c.net_current))},
+        {"entropy_production_rate", Json(finite_or_zero(c.entropy_production_rate))},
+        {"is_driven_ratchet", Json(c.is_driven_ratchet)},
+    }));
+  }
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("schnakenberg")},
+      {"n_states", Json(rep.n_states)},
+      {"n_bidirectional_edges", Json(rep.n_bidirectional_edges)},
+      {"stationary_distribution", vec_json(rep.stationary_distribution)},
+      {"stationarity_residual", Json(finite_or_zero(rep.stationarity_residual))},
+      {"total_entropy_production_rate", Json(finite_or_zero(rep.total_entropy_production_rate))},
+      {"cycle_sum_entropy_production", Json(finite_or_zero(rep.cycle_sum_entropy_production))},
+      {"schnakenberg_identity_residual", Json(finite_or_zero(rep.schnakenberg_identity_residual))},
+      {"detailed_balance_violation", Json(finite_or_zero(rep.detailed_balance_violation))},
+      {"max_abs_affinity", Json(finite_or_zero(rep.max_abs_affinity))},
+      {"satisfies_detailed_balance", Json(rep.satisfies_detailed_balance)},
+      {"cycles", std::move(cyc_arr)},
+  });
+}
+
+inline Json early_intervention_json(const klimax::cycles::EarlyInterventionReport& rep) {
+  Json edges = Json::array();
+  for (const auto& e : rep.ranked_edges) {
+    edges.push(Json::object({
+        {"edge_index", Json(e.edge_index)},
+        {"from", Json(e.from)},
+        {"to", Json(e.to)},
+        {"intervention_cost", Json(finite_or_zero(e.intervention_cost))},
+        {"total_cycle_participation", Json(e.total_cycle_participation)},
+        {"snowball_cycle_participation", Json(e.snowball_cycle_participation)},
+        {"cycle_gain_elasticity", Json(finite_or_zero(e.cycle_gain_elasticity))},
+        {"total_excess_reduction", Json(finite_or_zero(e.total_excess_reduction))},
+        {"damping_leverage_per_cost", Json(finite_or_zero(e.damping_leverage_per_cost))},
+        {"selected_for_intervention", Json(e.selected_for_intervention)},
+    }));
+  }
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("intervention")},
+      {"used_exact_subset_search", Json(rep.used_exact_subset_search)},
+      {"all_cycles_stabilized", Json(rep.all_cycles_stabilized)},
+      {"n_cycles_total", Json(rep.n_cycles_total)},
+      {"n_snowball_cycles_before", Json(rep.n_snowball_cycles_before)},
+      {"n_snowball_cycles_after", Json(rep.n_snowball_cycles_after)},
+      {"max_cycle_gain_before", Json(finite_or_zero(rep.max_cycle_gain_before))},
+      {"max_cycle_gain_after", Json(finite_or_zero(rep.max_cycle_gain_after))},
+      {"max_circulation_before", Json(finite_or_zero(rep.max_circulation_before))},
+      {"max_circulation_after", Json(finite_or_zero(rep.max_circulation_after))},
+      {"ranked_edges", std::move(edges)},
+      {"selected_edge_indices", int_vec_json(rep.selected_edge_indices)},
+      {"total_intervention_cost", Json(finite_or_zero(rep.total_intervention_cost))},
+      {"runway_margin", Json(finite_or_zero(rep.runway_margin))},
+      {"feasibility", Json(intervention_feasibility_str(rep.feasibility))},
+  });
+}
+
+inline Json trajectory_snowball_json(const klimax::cycles::TrajectorySnowballReport& rep) {
+  Json loops = Json::array();
+  for (const auto& lp : rep.loops) {
+    loops.push(Json::object({
+        {"start_index", Json(lp.start_index)},
+        {"end_index", Json(lp.end_index)},
+        {"length", Json(lp.length)},
+        {"duration", Json(finite_or_zero(lp.duration))},
+        {"closure_distance", Json(finite_or_zero(lp.closure_distance))},
+        {"secular_damage_delta", Json(finite_or_zero(lp.secular_damage_delta))},
+        {"loop_levy_frobenius", Json(finite_or_zero(lp.loop_levy_frobenius))},
+        {"dominant_plane_area", Json(finite_or_zero(lp.dominant_plane_area))},
+        {"amplification_ratio", Json(finite_or_zero(lp.amplification_ratio))},
+    }));
+  }
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"n_samples", Json(rep.n_samples)},
+      {"dim", Json(rep.dim)},
+      {"levy_area_matrix", safe_matrix_json(rep.levy_area_matrix)},
+      {"circulation_frobenius", Json(finite_or_zero(rep.circulation_frobenius))},
+      {"dominant_plane_i", Json(rep.dominant_plane_i)},
+      {"dominant_plane_j", Json(rep.dominant_plane_j)},
+      {"dominant_plane_area", Json(finite_or_zero(rep.dominant_plane_area))},
+      {"dominant_winding_angle", Json(finite_or_zero(rep.dominant_winding_angle))},
+      {"recurrence_radius_used", Json(finite_or_zero(rep.recurrence_radius_used))},
+      {"n_loops", Json(rep.n_loops)},
+      {"loops", std::move(loops)},
+      {"mean_loop_duration", Json(finite_or_zero(rep.mean_loop_duration))},
+      {"mean_loop_damage_delta", Json(finite_or_zero(rep.mean_loop_damage_delta))},
+      {"mean_loop_amplification", Json(finite_or_zero(rep.mean_loop_amplification))},
+      {"max_loop_amplification", Json(finite_or_zero(rep.max_loop_amplification))},
+      {"damage_rate_per_time", Json(finite_or_zero(rep.damage_rate_per_time))},
+      {"p_value_circulation", Json(finite_or_zero(rep.p_value_circulation))},
+      {"p_value_secular_drift", Json(finite_or_zero(rep.p_value_secular_drift))},
+      {"verdict", Json(snowball_verdict_str(rep.verdict))},
+      {"already_irreversible", Json(rep.already_irreversible)},
+      {"has_finite_lead_time", Json(rep.has_finite_lead_time)},
+      {"remaining_cycles_to_crit",
+       rep.remaining_cycles_to_crit.has_value() ? finite_or_null(*rep.remaining_cycles_to_crit)
+                                                : Json(nullptr)},
+      {"time_to_irreversibility",
+       rep.time_to_irreversibility.has_value() ? finite_or_null(*rep.time_to_irreversibility)
+                                               : Json(nullptr)},
+  });
+}
+
+inline klimax::cycles::CycleCirculationConfig parse_cycle_circulation_config(const Json& co) {
+  klimax::cycles::CycleCirculationConfig cfg;
+  cfg.n_vertices = json_required_int(co, "n_vertices");
+  cfg.snowball_threshold = json_double(co, "snowball_threshold", cfg.snowball_threshold);
+  cfg.max_cycle_length = json_int(co, "max_cycle_length", cfg.max_cycle_length);
+  cfg.max_cycles = json_int(co, "max_cycles", cfg.max_cycles);
+  cfg.exact_johnson_vertex_limit =
+      json_int(co, "exact_johnson_vertex_limit", cfg.exact_johnson_vertex_limit);
+  if (cfg.n_vertices <= 0 || cfg.max_cycle_length < 0 || cfg.max_cycles <= 0 ||
+      cfg.exact_johnson_vertex_limit <= 0) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: invalid circulation graph bounds");
+  }
+
+  const Json* ej = co.find("edges");
+  if (!ej || !ej->is_array()) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: circulation requires array 'edges'");
+  }
+  cfg.edges.reserve(ej->size());
+  for (const auto& item : ej->as_array()) {
+    klimax::cycles::DirectedEdge e;
+    if (item.is_object()) {
+      e.from = json_required_int(item, "from");
+      e.to = json_required_int(item, "to");
+      e.weight = json_double(item, "weight", 0.0);
+    } else if (item.is_array() && item.size() >= 2 && item.size() <= 3) {
+      e.from = parse_exact_int(item.as_array()[0].as_number(), "edges[i][0]");
+      e.to = parse_exact_int(item.as_array()[1].as_number(), "edges[i][1]");
+      e.weight = (item.size() == 3)
+                     ? require_finite(item.as_array()[2].as_number(), "edges[i][2]")
+                     : 1.0;
+    } else {
+      throw std::invalid_argument(
+          "science::multiscale_norms::detect_snowball_cycles: each edge must be {from, to, weight} or [from, to, weight]");
+    }
+    cfg.edges.push_back(e);
+  }
+
+  if (const Json* tcj = co.find("two_cells"); tcj && !tcj->is_null()) {
+    if (!tcj->is_array()) {
+      throw std::invalid_argument(
+          "science::multiscale_norms::detect_snowball_cycles: 'two_cells' must be an array");
+    }
+    for (const auto& cell : tcj->as_array()) {
+      klimax::cycles::TwoCell tc;
+      if (cell.is_object()) {
+        const Json* vj = cell.find("vertices");
+        if (!vj) {
+          throw std::invalid_argument(
+              "science::multiscale_norms::detect_snowball_cycles: two_cell object requires 'vertices'");
+        }
+        tc.vertices = parse_int_vec(*vj, "two_cells.vertices");
+      } else {
+        tc.vertices = parse_int_vec(cell, "two_cells");
+      }
+      cfg.two_cells.push_back(std::move(tc));
+    }
+  }
+  return cfg;
+}
+
+inline klimax::cycles::NonHermitianHolonomyConfig parse_holonomy_config(const Json& ho) {
+  klimax::cycles::NonHermitianHolonomyConfig cfg;
+  const Json* ej = ho.find("edges");
+  if (!ej) ej = ho.find("transfer_matrices");
+  if (!ej) ej = ho.find("edge_matrices");
+  if (!ej || !ej->is_array() || ej->size() == 0) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: holonomy requires non-empty array 'edges'");
+  }
+
+  cfg.cycle_period = json_double(ho, "cycle_period", cfg.cycle_period);
+  cfg.max_transient_powers = json_int(ho, "max_transient_powers", cfg.max_transient_powers);
+  cfg.transient_surge_threshold =
+      json_double(ho, "transient_surge_threshold", cfg.transient_surge_threshold);
+  if (cfg.cycle_period <= 0.0 || cfg.max_transient_powers <= 0 ||
+      cfg.transient_surge_threshold < 0.0) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: invalid holonomy parameters");
+  }
+
+  cfg.edges.reserve(ej->size());
+  for (const auto& item : ej->as_array()) {
+    klimax::cycles::EdgeTransferMatrix mat;
+    if (item.is_object()) {
+      const Json* rj = item.find("real_data");
+      if (!rj) rj = item.find("real");
+      if (!rj) {
+        throw std::invalid_argument(
+            "science::multiscale_norms::detect_snowball_cycles: holonomy edge object requires 'real_data'");
+      }
+      mat.real_data = parse_flat_matrix_or_vec(*rj, "real_data");
+      const Json* ij = item.find("imag_data");
+      if (!ij) ij = item.find("imag");
+      if (ij && !ij->is_null()) {
+        mat.imag_data = parse_flat_matrix_or_vec(*ij, "imag_data");
+      }
+    } else if (item.is_array()) {
+      mat.real_data = parse_flat_matrix_or_vec(item, "edges[i]");
+    } else {
+      throw std::invalid_argument(
+          "science::multiscale_norms::detect_snowball_cycles: invalid holonomy edge specification");
+    }
+    cfg.edges.push_back(std::move(mat));
+  }
+
+  if (const Json* dj = ho.find("dim"); dj) {
+    cfg.dim = parse_exact_int(dj->as_number(), "dim");
+  } else {
+    const std::size_t dd = cfg.edges.front().real_data.size();
+    const int d_est = static_cast<int>(std::llround(std::sqrt(static_cast<double>(dd))));
+    if (d_est <= 0 || static_cast<std::size_t>(d_est * d_est) != dd) {
+      throw std::invalid_argument(
+          "science::multiscale_norms::detect_snowball_cycles: could not infer square matrix 'dim'");
+    }
+    cfg.dim = d_est;
+  }
+  return cfg;
+}
+
+inline klimax::cycles::SchnakenbergConfig parse_schnakenberg_config(const Json& so) {
+  klimax::cycles::SchnakenbergConfig cfg;
+  const Json* rj = so.find("rates");
+  if (!rj || rj->is_null()) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: schnakenberg requires matrix 'rates'");
+  }
+  cfg.rates = parse_double_matrix(*rj, "rates");
+  const int inferred_n = static_cast<int>(cfg.rates.size());
+  cfg.n_states = json_int(so, "n_states", inferred_n);
+  if (cfg.n_states <= 0 || cfg.n_states != inferred_n) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: 'n_states' must match 'rates' rows");
+  }
+  if (const Json* pj = so.find("stationary_distribution"); pj && !pj->is_null()) {
+    cfg.stationary_distribution = parse_double_vec(*pj, "stationary_distribution");
+  }
+  cfg.rate_epsilon = json_double(so, "rate_epsilon", cfg.rate_epsilon);
+  cfg.max_cycles = json_int(so, "max_cycles", cfg.max_cycles);
+  if (cfg.rate_epsilon < 0.0 || cfg.max_cycles <= 0) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: invalid schnakenberg config");
+  }
+  return cfg;
+}
+
+inline klimax::cycles::EarlyInterventionConfig parse_early_intervention_config(const Json& io) {
+  klimax::cycles::EarlyInterventionConfig cfg;
+  cfg.n_vertices = json_required_int(io, "n_vertices");
+  cfg.target_gain_threshold = json_double(io, "target_gain_threshold", cfg.target_gain_threshold);
+  cfg.target_circulation_threshold =
+      json_double(io, "target_circulation_threshold", cfg.target_circulation_threshold);
+  cfg.intervention_time = json_double(io, "intervention_time", cfg.intervention_time);
+  cfg.time_to_irreversibility =
+      json_double(io, "time_to_irreversibility", cfg.time_to_irreversibility);
+  cfg.exact_subset_edge_limit =
+      json_int(io, "exact_subset_edge_limit", cfg.exact_subset_edge_limit);
+  cfg.exact_johnson_vertex_limit =
+      json_int(io, "exact_johnson_vertex_limit", cfg.exact_johnson_vertex_limit);
+  cfg.max_cycles = json_int(io, "max_cycles", cfg.max_cycles);
+  if (cfg.n_vertices <= 0 || cfg.target_gain_threshold <= 0.0 || cfg.max_cycles <= 0) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: invalid early_intervention bounds");
+  }
+
+  const Json* ej = io.find("edges");
+  if (!ej || !ej->is_array()) {
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: intervention requires array 'edges'");
+  }
+  cfg.edges.reserve(ej->size());
+  for (const auto& item : ej->as_array()) {
+    if (!item.is_object()) {
+      throw std::invalid_argument(
+          "science::multiscale_norms::detect_snowball_cycles: each intervention edge must be an object");
+    }
+    klimax::cycles::FeedbackEdgeSpec e;
+    e.from = json_required_int(item, "from");
+    e.to = json_required_int(item, "to");
+    e.gain = json_double(item, "gain", e.gain);
+    e.damage_weight = json_double(item, "damage_weight", e.damage_weight);
+    e.intervention_cost = json_double(item, "intervention_cost", e.intervention_cost);
+    e.damped_gain_factor = json_double(item, "damped_gain_factor", e.damped_gain_factor);
+    e.damped_damage_factor = json_double(item, "damped_damage_factor", e.damped_damage_factor);
+    cfg.edges.push_back(e);
+  }
+  return cfg;
 }
 
 }  // namespace detail
@@ -2261,6 +2731,140 @@ inline Json answer(const Json& req) {
 
     const auto rep = klimax::registers::evaluate_recognition_equivalence_gate(cfg);
     return detail::recognition_gate_report_json(rep, cfg.return_series);
+  }
+
+  // --------------------------------------------------------------------------
+  // 20. detect_snowball_cycles (klimax::cycles, ADR 0197)
+  // --------------------------------------------------------------------------
+  if (op == "detect_snowball_cycles") {
+    const Json& p = (req.has("params") && req["params"].is_object()) ? req["params"] : req;
+    std::string mode = detail::lower_copy(detail::json_string(p, "mode", ""));
+    const bool has_circ = p.has("circulation") && p["circulation"].is_object();
+    const bool has_hol = p.has("holonomy") && p["holonomy"].is_object();
+    const bool has_sch = p.has("schnakenberg") && p["schnakenberg"].is_object();
+    const bool has_int = p.has("intervention") && p["intervention"].is_object();
+
+    if (mode.empty()) {
+      const int n_sub = static_cast<int>(has_circ) + static_cast<int>(has_hol) +
+                        static_cast<int>(has_sch) + static_cast<int>(has_int);
+      if (n_sub > 1) mode = "all";
+      else if (has_circ) mode = "circulation";
+      else if (has_hol) mode = "holonomy";
+      else if (has_sch) mode = "schnakenberg";
+      else if (has_int) mode = "intervention";
+      else if (p.has("rates")) mode = "schnakenberg";
+      else if (p.has("transfer_matrices") || p.has("edge_matrices")) mode = "holonomy";
+      else mode = "circulation";
+    }
+
+    auto run_circulation = [&](const Json& co) -> Json {
+      const auto cfg = detail::parse_cycle_circulation_config(co);
+      const auto rep = klimax::cycles::analyze_cycle_circulation(cfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::multiscale_norms::detect_snowball_cycles: analyze_cycle_circulation failed");
+      }
+      return detail::cycle_circulation_json(rep);
+    };
+
+    auto run_holonomy = [&](const Json& ho) -> Json {
+      const auto cfg = detail::parse_holonomy_config(ho);
+      const auto rep = klimax::cycles::analyze_nonhermitian_holonomy(cfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::multiscale_norms::detect_snowball_cycles: analyze_nonhermitian_holonomy failed");
+      }
+      return detail::nonhermitian_holonomy_json(rep);
+    };
+
+    auto run_schnakenberg = [&](const Json& so) -> Json {
+      const auto cfg = detail::parse_schnakenberg_config(so);
+      const auto rep = klimax::cycles::analyze_schnakenberg_affinity(cfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::multiscale_norms::detect_snowball_cycles: analyze_schnakenberg_affinity failed");
+      }
+      return detail::schnakenberg_json(rep);
+    };
+
+    auto run_intervention = [&](const Json& io) -> Json {
+      const auto cfg = detail::parse_early_intervention_config(io);
+      const auto rep = klimax::cycles::plan_early_intervention(cfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::multiscale_norms::detect_snowball_cycles: plan_early_intervention failed");
+      }
+      return detail::early_intervention_json(rep);
+    };
+
+    if (mode == "circulation") return run_circulation(has_circ ? p["circulation"] : p);
+    if (mode == "holonomy") return run_holonomy(has_hol ? p["holonomy"] : p);
+    if (mode == "schnakenberg") return run_schnakenberg(has_sch ? p["schnakenberg"] : p);
+    if (mode == "intervention") return run_intervention(has_int ? p["intervention"] : p);
+    if (mode == "all") {
+      if (!has_circ && !has_hol && !has_sch && !has_int) {
+        throw std::invalid_argument(
+            "science::multiscale_norms::detect_snowball_cycles: mode 'all' requires at least one of 'circulation', 'holonomy', 'schnakenberg', or 'intervention'");
+      }
+      Json out = Json::object({{"ok", Json(true)}, {"mode", Json("all")}});
+      if (has_circ) out.set("circulation", run_circulation(p["circulation"]));
+      if (has_hol) out.set("holonomy", run_holonomy(p["holonomy"]));
+      if (has_sch) out.set("schnakenberg", run_schnakenberg(p["schnakenberg"]));
+      if (has_int) out.set("intervention", run_intervention(p["intervention"]));
+      return out;
+    }
+
+    throw std::invalid_argument(
+        "science::multiscale_norms::detect_snowball_cycles: unknown mode '" + mode +
+        "' (expected 'circulation', 'holonomy', 'schnakenberg', 'intervention', or 'all')");
+  }
+
+  // --------------------------------------------------------------------------
+  // 21. analyze_trajectory_snowball (klimax::cycles, ADR 0197)
+  // --------------------------------------------------------------------------
+  if (op == "analyze_trajectory_snowball") {
+    const Json& p = (req.has("params") && req["params"].is_object()) ? req["params"] : req;
+    const Json* xj = p.find("X");
+    if (!xj) xj = p.find("trajectory");
+    const Json* dj = p.find("D");
+    if (!dj) dj = p.find("damage_series");
+    if (!xj || xj->is_null() || !dj || dj->is_null()) {
+      throw std::invalid_argument(
+          "science::multiscale_norms::analyze_trajectory_snowball: requires 'X' (N x d) and 'D' (length N)");
+    }
+    const auto X = detail::parse_double_matrix(*xj, "X");
+    const auto D = detail::parse_double_vec(*dj, "D");
+
+    klimax::cycles::TrajectorySnowballConfig cfg;
+    cfg.dt = detail::json_double(p, "dt", cfg.dt);
+    cfg.recurrence_radius = detail::json_double(p, "recurrence_radius", cfg.recurrence_radius);
+    cfg.recurrence_percentile =
+        detail::json_double(p, "recurrence_percentile", cfg.recurrence_percentile);
+    cfg.min_loop_length = detail::json_int(p, "min_loop_length", cfg.min_loop_length);
+    cfg.max_loop_length = detail::json_int(p, "max_loop_length", cfg.max_loop_length);
+    cfg.n_surrogates = detail::json_int(p, "n_surrogates", cfg.n_surrogates);
+    if (p.has("seed")) {
+      cfg.seed = detail::json_u64(p, "seed", cfg.seed);
+    }
+    if (const Json* dtj = p.find("damage_threshold"); dtj) {
+      cfg.damage_threshold = detail::require_finite(dtj->as_number(), "damage_threshold");
+    }
+    cfg.significance_alpha = detail::json_double(p, "significance_alpha", cfg.significance_alpha);
+    cfg.transient_ratio_threshold =
+        detail::json_double(p, "transient_ratio_threshold", cfg.transient_ratio_threshold);
+
+    if (cfg.n_surrogates < 0 || cfg.min_loop_length < 2 || cfg.max_loop_length < 0 ||
+        cfg.transient_ratio_threshold <= 0.0) {
+      throw std::invalid_argument(
+          "science::multiscale_norms::analyze_trajectory_snowball: invalid configuration parameters");
+    }
+
+    const auto rep = klimax::cycles::detect_trajectory_snowball(X, D, cfg);
+    if (!rep.ok) {
+      throw std::invalid_argument(
+          "science::multiscale_norms::analyze_trajectory_snowball: trajectory detection failed (require N >= 16, d >= 2, matching finite X and D, dt > 0, alpha in (0, 1))");
+    }
+    return detail::trajectory_snowball_json(rep);
   }
 
   throw std::invalid_argument("science::multiscale_norms: unknown operation '" + op + "'");

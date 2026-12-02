@@ -1,12 +1,14 @@
-// Climate-Geometry-Chemistry-Memory-Renormalization & Weather Predictability
-// for the Noetarium API (Wave 2, ADR 0195).
+// Climate-Geometry-Chemistry-Memory-Renormalization, Weather Predictability,
+// Snowball-Cycle Holonomy, Tipping Cascades, Rate-Induced Tipping, Optimal
+// Fingerprinting Attribution & Adaptation Resilience for the Noetarium API
+// (Wave 2, ADR 0195; Wave 3, ADR 0197).
 //
-// Composes `foundations/klimax/memory` and all five Wave 2 `domains/climate`
-// header-only C++20 modules (`landscape`, `geochem_sphere`, `memory_lag`,
-// `renormalization`, `predictability`) behind one strictly validated,
-// NaN/Inf-sanitized JSON request/response interface
-// (`science::climate_dynamics::answer`), driven from Python by
-// `api/python/science/climate_dynamics.py`:
+// Composes `foundations/klimax/{memory,cycles}` and all nine Wave 2-3
+// `domains/climate` header-only C++20 modules (`landscape`, `geochem_sphere`,
+// `memory_lag`, `renormalization`, `predictability`, `cascades`, `rtipping`,
+// `attribution`, `adaptation`) behind one strictly validated, NaN/Inf-sanitized
+// JSON request/response interface (`science::climate_dynamics::answer`), driven
+// from Python by `api/python/science/climate_dynamics.py`:
 //
 //   1. solve_dde_memory                    (klimax::memory)
 //   2. extract_mori_zwanzig_kernel         (klimax::memory)
@@ -20,16 +22,27 @@
 //  10. analyze_field_spatial_rg            (climate::renormalization)
 //  11. analyze_spectral_climate_rg         (climate::renormalization)
 //  12. evaluate_predictability_and_subgrid (climate::predictability)
+//  13. detect_snowball_cycles              (klimax::cycles, ADR 0197)
+//  14. analyze_trajectory_snowball         (klimax::cycles, ADR 0197)
+//  15. analyze_tipping_cascades            (climate::cascades + klimax::cycles, ADR 0197)
+//  16. analyze_rate_induced_tipping        (climate::rtipping, ADR 0197)
+//  17. attribute_climate_fingerprint       (climate::attribution, ADR 0197)
+//  18. evaluate_adaptation_resilience      (climate::adaptation, ADR 0197)
 
 #pragma once
 
 #include "json.hpp"
 
+#include <climate/adaptation/adaptation.hpp>
+#include <climate/attribution/attribution.hpp>
+#include <climate/cascades/cascades.hpp>
 #include <climate/geochem_sphere/geochem_sphere.hpp>
 #include <climate/landscape/landscape.hpp>
 #include <climate/memory_lag/memory_lag.hpp>
 #include <climate/predictability/predictability.hpp>
 #include <climate/renormalization/renormalization.hpp>
+#include <climate/rtipping/rtipping.hpp>
+#include <klimax/cycles.hpp>
 #include <klimax/memory.hpp>
 
 #include <algorithm>
@@ -582,6 +595,731 @@ inline Json delayed_feedback_json(const climate::memory_lag::DelayedFeedbackRepo
   if (return_series) {
     out.set("t", vec_json(r.t));
     out.set("state", vec_json(r.state));
+  }
+  return out;
+}
+
+// ============================================================================
+// Wave 3 (ADR 0197) Parsers & Serializers:
+// klimax::cycles, climate::cascades, climate::rtipping, climate::attribution,
+// climate::adaptation
+// ============================================================================
+
+inline Json str_vec_json(const std::vector<std::string>& v) {
+  Json arr = Json::array();
+  for (const auto& s : v) arr.push(Json(s));
+  return arr;
+}
+
+inline std::vector<std::string> parse_string_vec(const Json& j, const char* field_name) {
+  if (!j.is_array()) {
+    throw std::invalid_argument(
+        std::string("science::climate_dynamics: expected string array for '") + field_name + "'");
+  }
+  std::vector<std::string> out;
+  out.reserve(j.size());
+  for (const auto& el : j.as_array()) {
+    if (!el.is_string()) {
+      throw std::invalid_argument(
+          std::string("science::climate_dynamics: expected string entry in '") + field_name + "'");
+    }
+    out.push_back(el.as_string());
+  }
+  return out;
+}
+
+inline int json_required_int(const Json& obj, const char* key) {
+  const Json* v = obj.find(key);
+  if (!v) {
+    throw std::invalid_argument(
+        std::string("science::climate_dynamics: missing required integer '") + key + "'");
+  }
+  return parse_exact_int(v->as_number(), key);
+}
+
+inline std::string snowball_verdict_str(klimax::cycles::SnowballVerdict v) {
+  switch (v) {
+    case klimax::cycles::SnowballVerdict::ReversibleOrNull: return "ReversibleOrNull";
+    case klimax::cycles::SnowballVerdict::OscillatoryNoRatchet: return "OscillatoryNoRatchet";
+    case klimax::cycles::SnowballVerdict::TransientAmplifying: return "TransientAmplifying";
+    case klimax::cycles::SnowballVerdict::ConfirmedSnowballRatchet:
+      return "ConfirmedSnowballRatchet";
+  }
+  return "ReversibleOrNull";
+}
+
+inline std::string intervention_feasibility_str(klimax::cycles::InterventionFeasibility f) {
+  switch (f) {
+    case klimax::cycles::InterventionFeasibility::NotEvaluated: return "NotEvaluated";
+    case klimax::cycles::InterventionFeasibility::AlreadyStable: return "AlreadyStable";
+    case klimax::cycles::InterventionFeasibility::FeasibleBeforeIrreversibility:
+      return "FeasibleBeforeIrreversibility";
+    case klimax::cycles::InterventionFeasibility::InsufficientRunway: return "InsufficientRunway";
+    case klimax::cycles::InterventionFeasibility::CannotStabilize: return "CannotStabilize";
+  }
+  return "NotEvaluated";
+}
+
+inline std::string rtipping_model_str(climate::rtipping::RateTippingModel m) {
+  switch (m) {
+    case climate::rtipping::RateTippingModel::CompostBomb: return "compost_bomb";
+    case climate::rtipping::RateTippingModel::ShiftedDoubleWell: return "shifted_double_well";
+    case climate::rtipping::RateTippingModel::ShiftedQuadraticBasin:
+      return "shifted_quadratic_basin";
+    case climate::rtipping::RateTippingModel::AmocRateRamp: return "amoc_rate_ramp";
+  }
+  return "compost_bomb";
+}
+
+inline std::string rtipping_status_str(climate::rtipping::RateTippingStatus s) {
+  switch (s) {
+    case climate::rtipping::RateTippingStatus::SafeTracking: return "SafeTracking";
+    case climate::rtipping::RateTippingStatus::NearRateThreshold: return "NearRateThreshold";
+    case climate::rtipping::RateTippingStatus::RateTipped: return "RateTipped";
+  }
+  return "SafeTracking";
+}
+
+inline std::string attribution_verdict_str(climate::attribution::AttributionVerdict v) {
+  switch (v) {
+    case climate::attribution::AttributionVerdict::NotDetected: return "NotDetected";
+    case climate::attribution::AttributionVerdict::DetectedUnderestimated:
+      return "DetectedUnderestimated";
+    case climate::attribution::AttributionVerdict::DetectedAndAttributed:
+      return "DetectedAndAttributed";
+    case climate::attribution::AttributionVerdict::DetectedOverestimated:
+      return "DetectedOverestimated";
+  }
+  return "NotDetected";
+}
+
+inline std::string emergence_status_str(climate::attribution::EmergenceStatus s) {
+  switch (s) {
+    case climate::attribution::EmergenceStatus::NotEmerged: return "NotEmerged";
+    case climate::attribution::EmergenceStatus::Unusual_SN1: return "Unusual_SN1";
+    case climate::attribution::EmergenceStatus::Unfamiliar_SN2: return "Unfamiliar_SN2";
+    case climate::attribution::EmergenceStatus::Unknown_SN3: return "Unknown_SN3";
+  }
+  return "NotEmerged";
+}
+
+inline std::string resilience_regime_str(climate::adaptation::ResilienceRegime r) {
+  switch (r) {
+    case climate::adaptation::ResilienceRegime::ProactiveBuffer: return "ProactiveBuffer";
+    case climate::adaptation::ResilienceRegime::MarginalTracking: return "MarginalTracking";
+    case climate::adaptation::ResilienceRegime::AdaptationLagLockIn: return "AdaptationLagLockIn";
+    case climate::adaptation::ResilienceRegime::IrreversibleRunawayGap:
+      return "IrreversibleRunawayGap";
+  }
+  return "ProactiveBuffer";
+}
+
+inline std::string snowball_risk_tier_str(climate::adaptation::SnowballRiskTier t) {
+  switch (t) {
+    case climate::adaptation::SnowballRiskTier::LowProactive: return "LowProactive";
+    case climate::adaptation::SnowballRiskTier::ModerateWatch: return "ModerateWatch";
+    case climate::adaptation::SnowballRiskTier::HighAdaptationLag: return "HighAdaptationLag";
+    case climate::adaptation::SnowballRiskTier::CriticalSnowballTrap: return "CriticalSnowballTrap";
+  }
+  return "LowProactive";
+}
+
+inline std::string ranking_purpose_str(climate::adaptation::RankingPurposeMode m) {
+  switch (m) {
+    case climate::adaptation::RankingPurposeMode::PreventiveResilienceSupport:
+      return "preventive_resilience_support";
+    case climate::adaptation::RankingPurposeMode::AdaptationFinancePrioritization:
+      return "adaptation_finance_prioritization";
+    case climate::adaptation::RankingPurposeMode::DiagnosticVulnerabilityAudit:
+      return "diagnostic_vulnerability_audit";
+    case climate::adaptation::RankingPurposeMode::PunitiveExclusion:
+      return "punitive_exclusion";
+    case climate::adaptation::RankingPurposeMode::RiskRedlining:
+      return "risk_redlining";
+    case climate::adaptation::RankingPurposeMode::InsuranceOrCreditDenial:
+      return "insurance_or_credit_denial";
+    case climate::adaptation::RankingPurposeMode::CoerciveRiskScoring:
+      return "coercive_risk_scoring";
+  }
+  return "preventive_resilience_support";
+}
+
+inline climate::adaptation::RankingPurposeMode parse_ranking_purpose(const std::string& raw) {
+  const std::string s = lower_copy(raw);
+  if (s == "preventive_resilience_support" || s == "preventiveresiliencesupport") {
+    return climate::adaptation::RankingPurposeMode::PreventiveResilienceSupport;
+  }
+  if (s == "adaptation_finance_prioritization" || s == "adaptationfinanceprioritization") {
+    return climate::adaptation::RankingPurposeMode::AdaptationFinancePrioritization;
+  }
+  if (s == "diagnostic_vulnerability_audit" || s == "diagnosticvulnerabilityaudit") {
+    return climate::adaptation::RankingPurposeMode::DiagnosticVulnerabilityAudit;
+  }
+  if (s == "punitive_exclusion" || s == "punitiveexclusion") {
+    return climate::adaptation::RankingPurposeMode::PunitiveExclusion;
+  }
+  if (s == "risk_redlining" || s == "riskredlining") {
+    return climate::adaptation::RankingPurposeMode::RiskRedlining;
+  }
+  if (s == "insurance_or_credit_denial" || s == "insuranceorcreditdenial") {
+    return climate::adaptation::RankingPurposeMode::InsuranceOrCreditDenial;
+  }
+  if (s == "coercive_risk_scoring" || s == "coerciveriskscoring") {
+    return climate::adaptation::RankingPurposeMode::CoerciveRiskScoring;
+  }
+  throw std::invalid_argument(
+      "science::climate_dynamics::evaluate_adaptation_resilience: unknown purpose_mode '" + raw +
+      "'");
+}
+
+inline std::string firewall_verdict_str(climate::adaptation::FirewallVerdict v) {
+  switch (v) {
+    case climate::adaptation::FirewallVerdict::Admitted: return "Admitted";
+    case climate::adaptation::FirewallVerdict::RejectedProhibitedUse:
+      return "RejectedProhibitedUse";
+  }
+  return "RejectedProhibitedUse";
+}
+
+inline std::vector<double> parse_flat_matrix_or_vec(const Json& j, const char* field_name) {
+  if (!j.is_array()) {
+    throw std::invalid_argument(
+        std::string("science::climate_dynamics: expected array for '") + field_name + "'");
+  }
+  std::vector<double> out;
+  if (j.size() > 0 && j.as_array()[0].is_array()) {
+    const auto mat = parse_double_matrix(j, field_name);
+    const std::size_t rows = mat.size();
+    for (const auto& r : mat) {
+      if (r.size() != rows) {
+        throw std::invalid_argument(
+            std::string("science::climate_dynamics: matrix '") + field_name + "' must be square");
+      }
+      out.insert(out.end(), r.begin(), r.end());
+    }
+    return out;
+  }
+  return parse_double_vec(j, field_name);
+}
+
+inline Json cycle_circulation_json(const klimax::cycles::CycleCirculationReport& rep) {
+  Json cyc_arr = Json::array();
+  for (const auto& c : rep.cycles) {
+    cyc_arr.push(Json::object({
+        {"vertices", int_vec_json(c.vertices)},
+        {"edge_indices", int_vec_json(c.edge_indices)},
+        {"edge_signs", int_vec_json(c.edge_signs)},
+        {"length", Json(c.length)},
+        {"circulation", Json(finite_or_zero(c.circulation))},
+        {"mean_edge_pumping", Json(finite_or_zero(c.mean_edge_pumping))},
+        {"is_directed_cycle", Json(c.is_directed_cycle)},
+        {"is_snowball_cycle", Json(c.is_snowball_cycle)},
+    }));
+  }
+  Json curl_arr = Json::array();
+  for (const auto& tc : rep.two_cell_curls) {
+    curl_arr.push(Json::object({
+        {"vertices", int_vec_json(tc.vertices)},
+        {"stokes_curl", Json(finite_or_zero(tc.stokes_curl))},
+        {"boundary_complete", Json(tc.boundary_complete)},
+    }));
+  }
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("circulation")},
+      {"used_exact_johnson", Json(rep.used_exact_johnson)},
+      {"truncated", Json(rep.truncated)},
+      {"n_vertices", Json(rep.n_vertices)},
+      {"n_edges", Json(rep.n_edges)},
+      {"n_components", Json(rep.n_components)},
+      {"first_betti_number", Json(rep.first_betti_number)},
+      {"scalar_potential", vec_json(rep.scalar_potential)},
+      {"gradient_component", vec_json(rep.gradient_component)},
+      {"non_gradient_component", vec_json(rep.non_gradient_component)},
+      {"total_omega_norm", Json(finite_or_zero(rep.total_omega_norm))},
+      {"gradient_norm", Json(finite_or_zero(rep.gradient_norm))},
+      {"non_gradient_norm", Json(finite_or_zero(rep.non_gradient_norm))},
+      {"non_conservative_fraction", Json(finite_or_zero(rep.non_conservative_fraction))},
+      {"orthogonality_residual", Json(finite_or_zero(rep.orthogonality_residual))},
+      {"n_snowball_cycles", Json(rep.n_snowball_cycles)},
+      {"max_circulation", Json(finite_or_zero(rep.max_circulation))},
+      {"max_abs_curl", Json(finite_or_zero(rep.max_abs_curl))},
+      {"dominant_cycle_index", Json(rep.dominant_cycle_index)},
+      {"cycles", std::move(cyc_arr)},
+      {"two_cell_curls", std::move(curl_arr)},
+  });
+}
+
+inline Json complex_json(const std::complex<double>& z) {
+  return Json::object({
+      {"real", Json(finite_or_zero(z.real()))},
+      {"imag", Json(finite_or_zero(z.imag()))},
+      {"abs", Json(finite_or_zero(std::abs(z)))},
+      {"arg", Json(finite_or_zero(std::arg(z)))},
+  });
+}
+
+inline Json nonhermitian_holonomy_json(const klimax::cycles::NonHermitianHolonomyReport& rep) {
+  std::vector<double> m_real, m_imag;
+  m_real.reserve(rep.monodromy_matrix.size());
+  m_imag.reserve(rep.monodromy_matrix.size());
+  for (const auto& z : rep.monodromy_matrix) {
+    m_real.push_back(finite_or_zero(z.real()));
+    m_imag.push_back(finite_or_zero(z.imag()));
+  }
+  Json eigs = Json::array();
+  for (const auto& z : rep.eigenvalues) eigs.push(complex_json(z));
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("holonomy")},
+      {"dim", Json(rep.dim)},
+      {"cycle_length", Json(rep.cycle_length)},
+      {"monodromy_real", vec_json(m_real)},
+      {"monodromy_imag", vec_json(m_imag)},
+      {"eigenvalues", std::move(eigs)},
+      {"leading_eigenvalue", complex_json(rep.leading_eigenvalue)},
+      {"spectral_radius", Json(finite_or_zero(rep.spectral_radius))},
+      {"floquet_exponent", finite_or_null(rep.floquet_exponent)},
+      {"is_exponential_snowball", Json(rep.is_exponential_snowball)},
+      {"monodromy_phase", Json(finite_or_zero(rep.monodromy_phase))},
+      {"pancharatnam_phase", Json(finite_or_zero(rep.pancharatnam_phase))},
+      {"pancharatnam_visibility", Json(finite_or_zero(rep.pancharatnam_visibility))},
+      {"pancharatnam_well_defined", Json(rep.pancharatnam_well_defined)},
+      {"petermann_factor", finite_or_null(rep.petermann_factor)},
+      {"near_exceptional_point", Json(rep.near_exceptional_point)},
+      {"normality_defect", Json(finite_or_zero(rep.normality_defect))},
+      {"transient_power_norms", vec_json(rep.transient_power_norms)},
+      {"max_transient_norm", Json(finite_or_zero(rep.max_transient_norm))},
+      {"peak_transient_power", Json(rep.peak_transient_power)},
+      {"transient_snowball_risk", Json(rep.transient_snowball_risk)},
+  });
+}
+
+inline Json schnakenberg_json(const klimax::cycles::SchnakenbergReport& rep) {
+  Json cyc_arr = Json::array();
+  for (const auto& c : rep.cycles) {
+    cyc_arr.push(Json::object({
+        {"vertices", int_vec_json(c.vertices)},
+        {"affinity", Json(finite_or_zero(c.affinity))},
+        {"net_current", Json(finite_or_zero(c.net_current))},
+        {"entropy_production_rate", Json(finite_or_zero(c.entropy_production_rate))},
+        {"is_driven_ratchet", Json(c.is_driven_ratchet)},
+    }));
+  }
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("schnakenberg")},
+      {"n_states", Json(rep.n_states)},
+      {"n_bidirectional_edges", Json(rep.n_bidirectional_edges)},
+      {"stationary_distribution", vec_json(rep.stationary_distribution)},
+      {"stationarity_residual", Json(finite_or_zero(rep.stationarity_residual))},
+      {"total_entropy_production_rate", Json(finite_or_zero(rep.total_entropy_production_rate))},
+      {"cycle_sum_entropy_production", Json(finite_or_zero(rep.cycle_sum_entropy_production))},
+      {"schnakenberg_identity_residual", Json(finite_or_zero(rep.schnakenberg_identity_residual))},
+      {"detailed_balance_violation", Json(finite_or_zero(rep.detailed_balance_violation))},
+      {"max_abs_affinity", Json(finite_or_zero(rep.max_abs_affinity))},
+      {"satisfies_detailed_balance", Json(rep.satisfies_detailed_balance)},
+      {"cycles", std::move(cyc_arr)},
+  });
+}
+
+inline Json early_intervention_json(const klimax::cycles::EarlyInterventionReport& rep) {
+  Json edges = Json::array();
+  for (const auto& e : rep.ranked_edges) {
+    edges.push(Json::object({
+        {"edge_index", Json(e.edge_index)},
+        {"from", Json(e.from)},
+        {"to", Json(e.to)},
+        {"intervention_cost", Json(finite_or_zero(e.intervention_cost))},
+        {"total_cycle_participation", Json(e.total_cycle_participation)},
+        {"snowball_cycle_participation", Json(e.snowball_cycle_participation)},
+        {"cycle_gain_elasticity", Json(finite_or_zero(e.cycle_gain_elasticity))},
+        {"total_excess_reduction", Json(finite_or_zero(e.total_excess_reduction))},
+        {"damping_leverage_per_cost", Json(finite_or_zero(e.damping_leverage_per_cost))},
+        {"selected_for_intervention", Json(e.selected_for_intervention)},
+    }));
+  }
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("intervention")},
+      {"used_exact_subset_search", Json(rep.used_exact_subset_search)},
+      {"all_cycles_stabilized", Json(rep.all_cycles_stabilized)},
+      {"n_cycles_total", Json(rep.n_cycles_total)},
+      {"n_snowball_cycles_before", Json(rep.n_snowball_cycles_before)},
+      {"n_snowball_cycles_after", Json(rep.n_snowball_cycles_after)},
+      {"max_cycle_gain_before", Json(finite_or_zero(rep.max_cycle_gain_before))},
+      {"max_cycle_gain_after", Json(finite_or_zero(rep.max_cycle_gain_after))},
+      {"max_circulation_before", Json(finite_or_zero(rep.max_circulation_before))},
+      {"max_circulation_after", Json(finite_or_zero(rep.max_circulation_after))},
+      {"ranked_edges", std::move(edges)},
+      {"selected_edge_indices", int_vec_json(rep.selected_edge_indices)},
+      {"total_intervention_cost", Json(finite_or_zero(rep.total_intervention_cost))},
+      {"runway_margin", Json(finite_or_zero(rep.runway_margin))},
+      {"feasibility", Json(intervention_feasibility_str(rep.feasibility))},
+  });
+}
+
+inline Json trajectory_snowball_json(const klimax::cycles::TrajectorySnowballReport& rep) {
+  Json loops = Json::array();
+  for (const auto& lp : rep.loops) {
+    loops.push(Json::object({
+        {"start_index", Json(lp.start_index)},
+        {"end_index", Json(lp.end_index)},
+        {"length", Json(lp.length)},
+        {"duration", Json(finite_or_zero(lp.duration))},
+        {"closure_distance", Json(finite_or_zero(lp.closure_distance))},
+        {"secular_damage_delta", Json(finite_or_zero(lp.secular_damage_delta))},
+        {"loop_levy_frobenius", Json(finite_or_zero(lp.loop_levy_frobenius))},
+        {"dominant_plane_area", Json(finite_or_zero(lp.dominant_plane_area))},
+        {"amplification_ratio", Json(finite_or_zero(lp.amplification_ratio))},
+    }));
+  }
+  return Json::object({
+      {"ok", Json(rep.ok)},
+      {"n_samples", Json(rep.n_samples)},
+      {"dim", Json(rep.dim)},
+      {"levy_area_matrix", matrix_json(rep.levy_area_matrix)},
+      {"circulation_frobenius", Json(finite_or_zero(rep.circulation_frobenius))},
+      {"dominant_plane_i", Json(rep.dominant_plane_i)},
+      {"dominant_plane_j", Json(rep.dominant_plane_j)},
+      {"dominant_plane_area", Json(finite_or_zero(rep.dominant_plane_area))},
+      {"dominant_winding_angle", Json(finite_or_zero(rep.dominant_winding_angle))},
+      {"recurrence_radius_used", Json(finite_or_zero(rep.recurrence_radius_used))},
+      {"n_loops", Json(rep.n_loops)},
+      {"loops", std::move(loops)},
+      {"mean_loop_duration", Json(finite_or_zero(rep.mean_loop_duration))},
+      {"mean_loop_damage_delta", Json(finite_or_zero(rep.mean_loop_damage_delta))},
+      {"mean_loop_amplification", Json(finite_or_zero(rep.mean_loop_amplification))},
+      {"max_loop_amplification", Json(finite_or_zero(rep.max_loop_amplification))},
+      {"damage_rate_per_time", Json(finite_or_zero(rep.damage_rate_per_time))},
+      {"p_value_circulation", Json(finite_or_zero(rep.p_value_circulation))},
+      {"p_value_secular_drift", Json(finite_or_zero(rep.p_value_secular_drift))},
+      {"verdict", Json(snowball_verdict_str(rep.verdict))},
+      {"already_irreversible", Json(rep.already_irreversible)},
+      {"has_finite_lead_time", Json(rep.has_finite_lead_time)},
+      {"remaining_cycles_to_crit",
+       rep.remaining_cycles_to_crit.has_value() ? finite_or_null(*rep.remaining_cycles_to_crit)
+                                                : Json(nullptr)},
+      {"time_to_irreversibility",
+       rep.time_to_irreversibility.has_value() ? finite_or_null(*rep.time_to_irreversibility)
+                                               : Json(nullptr)},
+  });
+}
+
+inline klimax::cycles::CycleCirculationConfig parse_cycle_circulation_config(const Json& co) {
+  klimax::cycles::CycleCirculationConfig cfg;
+  cfg.n_vertices = json_required_int(co, "n_vertices");
+  cfg.snowball_threshold = json_double(co, "snowball_threshold", cfg.snowball_threshold);
+  cfg.max_cycle_length = json_int(co, "max_cycle_length", cfg.max_cycle_length);
+  cfg.max_cycles = json_int(co, "max_cycles", cfg.max_cycles);
+  cfg.exact_johnson_vertex_limit =
+      json_int(co, "exact_johnson_vertex_limit", cfg.exact_johnson_vertex_limit);
+  if (cfg.n_vertices <= 0 || cfg.max_cycle_length < 0 || cfg.max_cycles <= 0 ||
+      cfg.exact_johnson_vertex_limit <= 0) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: invalid circulation graph bounds");
+  }
+
+  const Json* ej = co.find("edges");
+  if (!ej || !ej->is_array()) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: circulation requires array 'edges'");
+  }
+  cfg.edges.reserve(ej->size());
+  for (const auto& item : ej->as_array()) {
+    klimax::cycles::DirectedEdge e;
+    if (item.is_object()) {
+      e.from = json_required_int(item, "from");
+      e.to = json_required_int(item, "to");
+      e.weight = json_double(item, "weight", 0.0);
+    } else if (item.is_array() && item.size() >= 2 && item.size() <= 3) {
+      e.from = parse_exact_int(item.as_array()[0].as_number(), "edges[i][0]");
+      e.to = parse_exact_int(item.as_array()[1].as_number(), "edges[i][1]");
+      e.weight = (item.size() == 3)
+                     ? require_finite(item.as_array()[2].as_number(), "edges[i][2]")
+                     : 1.0;
+    } else {
+      throw std::invalid_argument(
+          "science::climate_dynamics::detect_snowball_cycles: each edge must be {from, to, weight} or [from, to, weight]");
+    }
+    cfg.edges.push_back(e);
+  }
+
+  if (const Json* tcj = co.find("two_cells"); tcj && !tcj->is_null()) {
+    if (!tcj->is_array()) {
+      throw std::invalid_argument(
+          "science::climate_dynamics::detect_snowball_cycles: 'two_cells' must be an array");
+    }
+    for (const auto& cell : tcj->as_array()) {
+      klimax::cycles::TwoCell tc;
+      if (cell.is_object()) {
+        const Json* vj = cell.find("vertices");
+        if (!vj) {
+          throw std::invalid_argument(
+              "science::climate_dynamics::detect_snowball_cycles: two_cell object requires 'vertices'");
+        }
+        tc.vertices = parse_int_vec(*vj, "two_cells.vertices");
+      } else {
+        tc.vertices = parse_int_vec(cell, "two_cells");
+      }
+      cfg.two_cells.push_back(std::move(tc));
+    }
+  }
+  return cfg;
+}
+
+inline klimax::cycles::NonHermitianHolonomyConfig parse_holonomy_config(const Json& ho) {
+  klimax::cycles::NonHermitianHolonomyConfig cfg;
+  const Json* ej = ho.find("edges");
+  if (!ej) ej = ho.find("transfer_matrices");
+  if (!ej) ej = ho.find("edge_matrices");
+  if (!ej || !ej->is_array() || ej->size() == 0) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: holonomy requires non-empty array 'edges'");
+  }
+
+  cfg.cycle_period = json_double(ho, "cycle_period", cfg.cycle_period);
+  cfg.max_transient_powers = json_int(ho, "max_transient_powers", cfg.max_transient_powers);
+  cfg.transient_surge_threshold =
+      json_double(ho, "transient_surge_threshold", cfg.transient_surge_threshold);
+  if (cfg.cycle_period <= 0.0 || cfg.max_transient_powers <= 0 ||
+      cfg.transient_surge_threshold < 0.0) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: invalid holonomy parameters");
+  }
+
+  cfg.edges.reserve(ej->size());
+  for (const auto& item : ej->as_array()) {
+    klimax::cycles::EdgeTransferMatrix mat;
+    if (item.is_object()) {
+      const Json* rj = item.find("real_data");
+      if (!rj) rj = item.find("real");
+      if (!rj) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::detect_snowball_cycles: holonomy edge object requires 'real_data'");
+      }
+      mat.real_data = parse_flat_matrix_or_vec(*rj, "real_data");
+      const Json* ij = item.find("imag_data");
+      if (!ij) ij = item.find("imag");
+      if (ij && !ij->is_null()) {
+        mat.imag_data = parse_flat_matrix_or_vec(*ij, "imag_data");
+      }
+    } else if (item.is_array()) {
+      mat.real_data = parse_flat_matrix_or_vec(item, "edges[i]");
+    } else {
+      throw std::invalid_argument(
+          "science::climate_dynamics::detect_snowball_cycles: invalid holonomy edge specification");
+    }
+    cfg.edges.push_back(std::move(mat));
+  }
+
+  if (const Json* dj = ho.find("dim"); dj) {
+    cfg.dim = parse_exact_int(dj->as_number(), "dim");
+  } else {
+    const std::size_t dd = cfg.edges.front().real_data.size();
+    const int d_est = static_cast<int>(std::llround(std::sqrt(static_cast<double>(dd))));
+    if (d_est <= 0 || static_cast<std::size_t>(d_est * d_est) != dd) {
+      throw std::invalid_argument(
+          "science::climate_dynamics::detect_snowball_cycles: could not infer square matrix 'dim'");
+    }
+    cfg.dim = d_est;
+  }
+  return cfg;
+}
+
+inline klimax::cycles::SchnakenbergConfig parse_schnakenberg_config(const Json& so) {
+  klimax::cycles::SchnakenbergConfig cfg;
+  const Json* rj = so.find("rates");
+  if (!rj || rj->is_null()) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: schnakenberg requires matrix 'rates'");
+  }
+  cfg.rates = parse_double_matrix(*rj, "rates");
+  const int inferred_n = static_cast<int>(cfg.rates.size());
+  cfg.n_states = json_int(so, "n_states", inferred_n);
+  if (cfg.n_states <= 0 || cfg.n_states != inferred_n) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: 'n_states' must match 'rates' rows");
+  }
+  if (const Json* pj = so.find("stationary_distribution"); pj && !pj->is_null()) {
+    cfg.stationary_distribution = parse_double_vec(*pj, "stationary_distribution");
+  }
+  cfg.rate_epsilon = json_double(so, "rate_epsilon", cfg.rate_epsilon);
+  cfg.max_cycles = json_int(so, "max_cycles", cfg.max_cycles);
+  if (cfg.rate_epsilon < 0.0 || cfg.max_cycles <= 0) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: invalid schnakenberg config");
+  }
+  return cfg;
+}
+
+inline klimax::cycles::EarlyInterventionConfig parse_early_intervention_config(const Json& io) {
+  klimax::cycles::EarlyInterventionConfig cfg;
+  cfg.n_vertices = json_required_int(io, "n_vertices");
+  cfg.target_gain_threshold = json_double(io, "target_gain_threshold", cfg.target_gain_threshold);
+  cfg.target_circulation_threshold =
+      json_double(io, "target_circulation_threshold", cfg.target_circulation_threshold);
+  cfg.intervention_time = json_double(io, "intervention_time", cfg.intervention_time);
+  cfg.time_to_irreversibility =
+      json_double(io, "time_to_irreversibility", cfg.time_to_irreversibility);
+  cfg.exact_subset_edge_limit =
+      json_int(io, "exact_subset_edge_limit", cfg.exact_subset_edge_limit);
+  cfg.exact_johnson_vertex_limit =
+      json_int(io, "exact_johnson_vertex_limit", cfg.exact_johnson_vertex_limit);
+  cfg.max_cycles = json_int(io, "max_cycles", cfg.max_cycles);
+  if (cfg.n_vertices <= 0 || cfg.target_gain_threshold <= 0.0 || cfg.max_cycles <= 0) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: invalid early_intervention bounds");
+  }
+
+  const Json* ej = io.find("edges");
+  if (!ej || !ej->is_array()) {
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: intervention requires array 'edges'");
+  }
+  cfg.edges.reserve(ej->size());
+  for (const auto& item : ej->as_array()) {
+    if (!item.is_object()) {
+      throw std::invalid_argument(
+          "science::climate_dynamics::detect_snowball_cycles: each intervention edge must be an object");
+    }
+    klimax::cycles::FeedbackEdgeSpec e;
+    e.from = json_required_int(item, "from");
+    e.to = json_required_int(item, "to");
+    e.gain = json_double(item, "gain", e.gain);
+    e.damage_weight = json_double(item, "damage_weight", e.damage_weight);
+    e.intervention_cost = json_double(item, "intervention_cost", e.intervention_cost);
+    e.damped_gain_factor = json_double(item, "damped_gain_factor", e.damped_gain_factor);
+    e.damped_damage_factor = json_double(item, "damped_damage_factor", e.damped_damage_factor);
+    cfg.edges.push_back(e);
+  }
+  return cfg;
+}
+
+inline Json regularized_cov_json(const climate::attribution::RegularizedCovarianceReport& cov,
+                                 bool return_matrices) {
+  Json out = Json::object({
+      {"ok", Json(cov.ok)},
+      {"p", Json(cov.p)},
+      {"n_control_samples", Json(cov.n_control_samples)},
+      {"rank_empirical", Json(cov.rank_empirical)},
+      {"k_eof_used", Json(cov.k_eof_used)},
+      {"shrinkage_intensity", Json(finite_or_zero(cov.shrinkage_intensity))},
+      {"target_mu", Json(finite_or_zero(cov.target_mu))},
+      {"empirical_distance_sq", Json(finite_or_zero(cov.empirical_distance_sq))},
+      {"variance_estimate_b2", Json(finite_or_zero(cov.variance_estimate_b2))},
+      {"condition_number", finite_or_null(cov.condition_number)},
+      {"effective_dof", Json(finite_or_zero(cov.effective_dof))},
+      {"strictly_spd", Json(cov.strictly_spd)},
+      {"sample_mean", vec_json(cov.sample_mean)},
+      {"eigenvalues", vec_json(cov.eigenvalues)},
+  });
+  if (return_matrices) {
+    out.set("empirical_cov", matrix_json(cov.empirical_cov));
+    out.set("regularized_cov", matrix_json(cov.regularized_cov));
+    out.set("eigenvectors", matrix_json(cov.eigenvectors));
+  }
+  return out;
+}
+
+inline Json signal_attribution_json(const climate::attribution::SignalAttributionResult& sr) {
+  return Json::object({
+      {"signal_name", Json(sr.signal_name)},
+      {"beta_hat", Json(finite_or_zero(sr.beta_hat))},
+      {"standard_error", Json(finite_or_zero(sr.standard_error))},
+      {"beta_lo_90", Json(finite_or_zero(sr.beta_lo_90))},
+      {"beta_hi_90", Json(finite_or_zero(sr.beta_hi_90))},
+      {"beta_lo_95", Json(finite_or_zero(sr.beta_lo_95))},
+      {"beta_hi_95", Json(finite_or_zero(sr.beta_hi_95))},
+      {"ci90_bounded", Json(sr.ci90_bounded)},
+      {"ci95_bounded", Json(sr.ci95_bounded)},
+      {"detected", Json(sr.detected)},
+      {"consistent_with_forced_model", Json(sr.consistent_with_forced_model)},
+      {"verdict", Json(attribution_verdict_str(sr.verdict))},
+  });
+}
+
+inline climate::adaptation::AdaptationRatchetParams parse_ratchet_params(const Json& ro) {
+  climate::adaptation::AdaptationRatchetParams p;
+  p.H0 = json_double(ro, "H0", p.H0);
+  p.hazard_rate = json_double(ro, "hazard_rate", p.hazard_rate);
+  p.cycle_amplitude = json_double(ro, "cycle_amplitude", p.cycle_amplitude);
+  p.cycle_period = json_double(ro, "cycle_period", p.cycle_period);
+  p.cycle_phase = json_double(ro, "cycle_phase", p.cycle_phase);
+  p.H_prot_base = json_double(ro, "H_prot_base", p.H_prot_base);
+  p.H_prot_gain = json_double(ro, "H_prot_gain", p.H_prot_gain);
+  p.damage_exponent = json_double(ro, "damage_exponent", p.damage_exponent);
+  p.tau_recognition = json_double(ro, "tau_recognition", p.tau_recognition);
+  p.tau_governance = json_double(ro, "tau_governance", p.tau_governance);
+  p.tau_build = json_double(ro, "tau_build", p.tau_build);
+  p.eps_buffer = json_double(ro, "eps_buffer", p.eps_buffer);
+  p.buffer_exponent = json_double(ro, "buffer_exponent", p.buffer_exponent);
+  p.u_inv_max = json_double(ro, "u_inv_max", p.u_inv_max);
+  p.buffer_half_sat = json_double(ro, "buffer_half_sat", p.buffer_half_sat);
+  p.gamma_deg = json_double(ro, "gamma_deg", p.gamma_deg);
+  p.B_eq = json_double(ro, "B_eq", p.B_eq);
+  p.tau_recov = json_double(ro, "tau_recov", p.tau_recov);
+  p.kappa_loss = json_double(ro, "kappa_loss", p.kappa_loss);
+  p.c_inv = json_double(ro, "c_inv", p.c_inv);
+  p.B_floor = json_double(ro, "B_floor", p.B_floor);
+  p.A0 = json_double(ro, "A0", p.A0);
+  p.B0 = json_double(ro, "B0", p.B0);
+  p.t_end = json_double(ro, "t_end", p.t_end);
+  p.dt = json_double(ro, "dt", p.dt);
+  p.output_stride = json_int(ro, "output_stride", p.output_stride);
+  return p;
+}
+
+inline Json adaptation_ratchet_json(const climate::adaptation::AdaptationRatchetReport& rep,
+                                    bool return_series) {
+  Json cyc_arr = Json::array();
+  for (const auto& c : rep.cycles) {
+    cyc_arr.push(Json::object({
+        {"cycle_index", Json(c.cycle_index)},
+        {"t_start", Json(finite_or_zero(c.t_start))},
+        {"t_end", Json(finite_or_zero(c.t_end))},
+        {"damage_integral", Json(finite_or_zero(c.damage_integral))},
+        {"buffer_start", Json(finite_or_zero(c.buffer_start))},
+        {"buffer_end", Json(finite_or_zero(c.buffer_end))},
+        {"buffer_drain", Json(finite_or_zero(c.buffer_drain))},
+        {"adaptation_end", Json(finite_or_zero(c.adaptation_end))},
+        {"peak_hazard", Json(finite_or_zero(c.peak_hazard))},
+        {"peak_damage", Json(finite_or_zero(c.peak_damage))},
+        {"amplification_ratio", Json(finite_or_zero(c.amplification_ratio))},
+        {"levy_circulation_HB", Json(finite_or_zero(c.levy_circulation_HB))},
+        {"levy_circulation_AB", Json(finite_or_zero(c.levy_circulation_AB))},
+    }));
+  }
+  Json out = Json::object({
+      {"ok", Json(rep.ok)},
+      {"mode", Json("ratchet")},
+      {"dt_used", Json(finite_or_zero(rep.dt_used))},
+      {"n_steps", Json(rep.n_steps)},
+      {"n_complete_cycles", Json(rep.n_complete_cycles)},
+      {"total_cumulative_damage", Json(finite_or_zero(rep.total_cumulative_damage))},
+      {"total_investment_cost", Json(finite_or_zero(rep.total_investment_cost))},
+      {"final_A", Json(finite_or_zero(rep.final_A))},
+      {"final_B", Json(finite_or_zero(rep.final_B))},
+      {"min_B", Json(finite_or_zero(rep.min_B))},
+      {"max_L", Json(finite_or_zero(rep.max_L))},
+      {"mean_ratchet_ratio", Json(finite_or_zero(rep.mean_ratchet_ratio))},
+      {"max_ratchet_ratio", Json(finite_or_zero(rep.max_ratchet_ratio))},
+      {"max_consecutive_drain_cycles", Json(rep.max_consecutive_drain_cycles)},
+      {"levy_circulation_HB", Json(finite_or_zero(rep.levy_circulation_HB))},
+      {"levy_circulation_AB", Json(finite_or_zero(rep.levy_circulation_AB))},
+      {"entered_snowball_trap", Json(rep.entered_snowball_trap)},
+      {"buffer_exhausted", Json(rep.buffer_exhausted)},
+      {"time_to_buffer_exhaustion",
+       rep.buffer_exhausted ? finite_or_null(rep.time_to_buffer_exhaustion) : Json(nullptr)},
+      {"cycles", std::move(cyc_arr)},
+  });
+  if (return_series) {
+    out.set("t", vec_json(rep.t));
+    out.set("H", vec_json(rep.H));
+    out.set("A", vec_json(rep.A));
+    out.set("B", vec_json(rep.B));
+    out.set("L", vec_json(rep.L));
+    out.set("cumulative_damage_series", vec_json(rep.cumulative_damage_series));
   }
   return out;
 }
@@ -2416,6 +3154,1072 @@ inline Json answer(const Json& req) {
     throw std::invalid_argument(
         "science::climate_dynamics::evaluate_predictability_and_subgrid: unknown mode '" + mode +
         "' (expected 'ensemble_skill', 'brier_murphy', 'lorenz_growth', 'chaotic_lorenz96', 'spectral_cascade_1d', 'spectral_cascade_2d', or 'subgrid_closure')");
+  }
+
+  // --------------------------------------------------------------------------
+  // 13. detect_snowball_cycles (klimax::cycles, ADR 0197)
+  // --------------------------------------------------------------------------
+  if (op == "detect_snowball_cycles") {
+    std::string mode = detail::lower_copy(detail::json_string(p, "mode", ""));
+    const bool has_circ = p.has("circulation") && p["circulation"].is_object();
+    const bool has_hol = p.has("holonomy") && p["holonomy"].is_object();
+    const bool has_sch = p.has("schnakenberg") && p["schnakenberg"].is_object();
+    const bool has_int = p.has("intervention") && p["intervention"].is_object();
+
+    if (mode.empty()) {
+      const int n_sub = static_cast<int>(has_circ) + static_cast<int>(has_hol) +
+                        static_cast<int>(has_sch) + static_cast<int>(has_int);
+      if (n_sub > 1) mode = "all";
+      else if (has_circ) mode = "circulation";
+      else if (has_hol) mode = "holonomy";
+      else if (has_sch) mode = "schnakenberg";
+      else if (has_int) mode = "intervention";
+      else if (p.has("rates")) mode = "schnakenberg";
+      else if (p.has("transfer_matrices") || p.has("edge_matrices")) mode = "holonomy";
+      else mode = "circulation";
+    }
+
+    auto run_circulation = [&](const Json& co) -> Json {
+      const auto cfg = detail::parse_cycle_circulation_config(co);
+      const auto rep = klimax::cycles::analyze_cycle_circulation(cfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::detect_snowball_cycles: analyze_cycle_circulation failed (check vertex bounds and weights)");
+      }
+      return detail::cycle_circulation_json(rep);
+    };
+
+    auto run_holonomy = [&](const Json& ho) -> Json {
+      const auto cfg = detail::parse_holonomy_config(ho);
+      const auto rep = klimax::cycles::analyze_nonhermitian_holonomy(cfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::detect_snowball_cycles: analyze_nonhermitian_holonomy failed (check dimensions and finite entries)");
+      }
+      return detail::nonhermitian_holonomy_json(rep);
+    };
+
+    auto run_schnakenberg = [&](const Json& so) -> Json {
+      const auto cfg = detail::parse_schnakenberg_config(so);
+      const auto rep = klimax::cycles::analyze_schnakenberg_affinity(cfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::detect_snowball_cycles: analyze_schnakenberg_affinity failed (check non-negative finite rates)");
+      }
+      return detail::schnakenberg_json(rep);
+    };
+
+    auto run_intervention = [&](const Json& io) -> Json {
+      const auto cfg = detail::parse_early_intervention_config(io);
+      const auto rep = klimax::cycles::plan_early_intervention(cfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::detect_snowball_cycles: plan_early_intervention failed (check positive costs and edge bounds)");
+      }
+      return detail::early_intervention_json(rep);
+    };
+
+    if (mode == "circulation") {
+      return run_circulation(has_circ ? p["circulation"] : p);
+    }
+    if (mode == "holonomy") {
+      return run_holonomy(has_hol ? p["holonomy"] : p);
+    }
+    if (mode == "schnakenberg") {
+      return run_schnakenberg(has_sch ? p["schnakenberg"] : p);
+    }
+    if (mode == "intervention") {
+      return run_intervention(has_int ? p["intervention"] : p);
+    }
+    if (mode == "all") {
+      if (!has_circ && !has_hol && !has_sch && !has_int) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::detect_snowball_cycles: mode 'all' requires at least one of 'circulation', 'holonomy', 'schnakenberg', or 'intervention'");
+      }
+      Json out = Json::object({{"ok", Json(true)}, {"mode", Json("all")}});
+      if (has_circ) out.set("circulation", run_circulation(p["circulation"]));
+      if (has_hol) out.set("holonomy", run_holonomy(p["holonomy"]));
+      if (has_sch) out.set("schnakenberg", run_schnakenberg(p["schnakenberg"]));
+      if (has_int) out.set("intervention", run_intervention(p["intervention"]));
+      return out;
+    }
+
+    throw std::invalid_argument(
+        "science::climate_dynamics::detect_snowball_cycles: unknown mode '" + mode +
+        "' (expected 'circulation', 'holonomy', 'schnakenberg', 'intervention', or 'all')");
+  }
+
+  // --------------------------------------------------------------------------
+  // 14. analyze_trajectory_snowball (klimax::cycles, ADR 0197)
+  // --------------------------------------------------------------------------
+  if (op == "analyze_trajectory_snowball") {
+    const Json* xj = p.find("X");
+    if (!xj) xj = p.find("trajectory");
+    const Json* dj = p.find("D");
+    if (!dj) dj = p.find("damage_series");
+    if (!xj || xj->is_null() || !dj || dj->is_null()) {
+      throw std::invalid_argument(
+          "science::climate_dynamics::analyze_trajectory_snowball: requires 'X' (N x d) and 'D' (length N)");
+    }
+    const auto X = detail::parse_double_matrix(*xj, "X");
+    const auto D = detail::parse_double_vec(*dj, "D");
+
+    klimax::cycles::TrajectorySnowballConfig cfg;
+    cfg.dt = detail::json_double(p, "dt", cfg.dt);
+    cfg.recurrence_radius = detail::json_double(p, "recurrence_radius", cfg.recurrence_radius);
+    cfg.recurrence_percentile =
+        detail::json_double(p, "recurrence_percentile", cfg.recurrence_percentile);
+    cfg.min_loop_length = detail::json_int(p, "min_loop_length", cfg.min_loop_length);
+    cfg.max_loop_length = detail::json_int(p, "max_loop_length", cfg.max_loop_length);
+    cfg.n_surrogates = detail::json_int(p, "n_surrogates", cfg.n_surrogates);
+    if (p.has("seed")) {
+      cfg.seed = detail::json_u64(p, "seed", cfg.seed);
+    }
+    if (const Json* dtj = p.find("damage_threshold"); dtj) {
+      cfg.damage_threshold = detail::require_finite(dtj->as_number(), "damage_threshold");
+    }
+    cfg.significance_alpha = detail::json_double(p, "significance_alpha", cfg.significance_alpha);
+    cfg.transient_ratio_threshold =
+        detail::json_double(p, "transient_ratio_threshold", cfg.transient_ratio_threshold);
+
+    if (cfg.n_surrogates < 0 || cfg.min_loop_length < 2 || cfg.max_loop_length < 0 ||
+        cfg.transient_ratio_threshold <= 0.0) {
+      throw std::invalid_argument(
+          "science::climate_dynamics::analyze_trajectory_snowball: invalid configuration parameters");
+    }
+
+    const auto rep = klimax::cycles::detect_trajectory_snowball(X, D, cfg);
+    if (!rep.ok) {
+      throw std::invalid_argument(
+          "science::climate_dynamics::analyze_trajectory_snowball: trajectory detection failed (require N >= 16, d >= 2, matching finite X and D, dt > 0, alpha in (0, 1))");
+    }
+    return detail::trajectory_snowball_json(rep);
+  }
+
+  // --------------------------------------------------------------------------
+  // 15. analyze_tipping_cascades (climate::cascades + klimax::cycles, ADR 0197)
+  // --------------------------------------------------------------------------
+  if (op == "analyze_tipping_cascades") {
+    const std::string mode = detail::lower_copy(detail::json_string(p, "mode", "all"));
+    if (mode != "domino" && mode != "simulate" && mode != "loops" && mode != "all") {
+      throw std::invalid_argument(
+          "science::climate_dynamics::analyze_tipping_cascades: unknown mode '" + mode +
+          "' (expected 'domino', 'simulate', 'loops', or 'all')");
+    }
+
+    climate::cascades::CascadeNetworkConfig net;
+    const bool has_custom_elements = p.has("elements") && !p["elements"].is_null();
+    const std::string preset = detail::lower_copy(
+        detail::json_string(p, "preset", has_custom_elements ? "custom" : "earth_system_6"));
+
+    if (preset == "earth_system_6" && !has_custom_elements) {
+      net = climate::cascades::earth_system_6_preset();
+      net.T_base_C = detail::json_double(p, "T_base_C", net.T_base_C);
+      const double coupling_scale = detail::json_double(p, "coupling_scale", 1.0);
+      if (coupling_scale != 1.0) {
+        for (auto& c : net.couplings) c.strength *= coupling_scale;
+      }
+    } else if (preset == "custom" || has_custom_elements) {
+      net.T_base_C = detail::json_double(p, "T_base_C", net.T_base_C);
+      const Json* elj = p.find("elements");
+      if (!elj || !elj->is_array() || elj->size() == 0) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::analyze_tipping_cascades: custom network requires non-empty 'elements'");
+      }
+      for (std::size_t i = 0; i < elj->size(); ++i) {
+        const auto& item = elj->as_array()[i];
+        if (!item.is_object()) {
+          throw std::invalid_argument(
+              "science::climate_dynamics::analyze_tipping_cascades: each element must be an object");
+        }
+        climate::cascades::TippingElementSpec el;
+        el.id = detail::json_string(item, "id", ("E" + std::to_string(i)).c_str());
+        el.name = detail::json_string(item, "name", el.id.c_str());
+        el.T_crit_C = detail::json_required_double(item, "T_crit_C");
+        el.T_crit_min_C = detail::json_double(item, "T_crit_min_C", el.T_crit_C);
+        el.T_crit_max_C = detail::json_double(item, "T_crit_max_C", el.T_crit_C);
+        el.tau_yr = detail::json_double(item, "tau_yr", el.tau_yr);
+        el.initial_state = detail::json_double(item, "initial_state", el.initial_state);
+        net.elements.push_back(std::move(el));
+      }
+      if (const Json* cj = p.find("couplings"); cj && !cj->is_null()) {
+        if (!cj->is_array()) {
+          throw std::invalid_argument(
+              "science::climate_dynamics::analyze_tipping_cascades: 'couplings' must be an array");
+        }
+        for (const auto& item : cj->as_array()) {
+          if (!item.is_object()) {
+            throw std::invalid_argument(
+                "science::climate_dynamics::analyze_tipping_cascades: each coupling must be an object");
+          }
+          climate::cascades::CascadeCoupling c;
+          c.from = detail::json_required_int(item, "from");
+          c.to = detail::json_required_int(item, "to");
+          c.strength = detail::json_required_double(item, "strength");
+          c.intervention_cost = detail::json_double(item, "intervention_cost", c.intervention_cost);
+          c.damped_gain_factor =
+              detail::json_double(item, "damped_gain_factor", c.damped_gain_factor);
+          net.couplings.push_back(c);
+        }
+      }
+    } else {
+      throw std::invalid_argument(
+          "science::climate_dynamics::analyze_tipping_cascades: unknown preset '" + preset +
+          "' (expected 'earth_system_6' or 'custom')");
+    }
+
+    std::vector<std::string> elem_ids;
+    elem_ids.reserve(net.elements.size());
+    for (const auto& el : net.elements) elem_ids.push_back(el.id);
+
+    Json out = Json::object({
+        {"ok", Json(true)},
+        {"mode", Json(mode)},
+        {"preset", Json(preset)},
+        {"n_elements", Json(static_cast<int>(net.elements.size()))},
+        {"n_couplings", Json(static_cast<int>(net.couplings.size()))},
+        {"element_ids", detail::str_vec_json(elem_ids)},
+    });
+
+    if (mode == "domino" || mode == "all") {
+      const Json& d_obj = (p.has("domino") && p["domino"].is_object()) ? p["domino"] : p;
+      climate::cascades::DominoThresholdConfig dcfg;
+      dcfg.T_scan_min_C = detail::json_double(d_obj, "T_scan_min_C", dcfg.T_scan_min_C);
+      dcfg.T_scan_max_C = detail::json_double(d_obj, "T_scan_max_C", dcfg.T_scan_max_C);
+      dcfg.n_coarse_grid = detail::json_int(d_obj, "n_coarse_grid", dcfg.n_coarse_grid);
+      dcfg.bisection_iters = detail::json_int(d_obj, "bisection_iters", dcfg.bisection_iters);
+      dcfg.relax_factor = detail::json_double(d_obj, "relax_factor", dcfg.relax_factor);
+      if (dcfg.n_coarse_grid <= 0 || dcfg.bisection_iters <= 0) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::analyze_tipping_cascades: invalid domino grid parameters");
+      }
+      const auto drep = climate::cascades::compute_domino_thresholds(net, dcfg);
+      if (!drep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::analyze_tipping_cascades: compute_domino_thresholds failed");
+      }
+      Json els = Json::array();
+      for (const auto& el : drep.elements) {
+        els.push(Json::object({
+            {"index", Json(el.index)},
+            {"id", Json(el.id)},
+            {"T_crit_isolated_C", Json(detail::finite_or_zero(el.T_crit_isolated_C))},
+            {"T_crit_coupled_C", Json(detail::finite_or_zero(el.T_crit_coupled_C))},
+            {"domino_shift_C", Json(detail::finite_or_zero(el.domino_shift_C))},
+            {"bracketed", Json(el.bracketed)},
+        }));
+      }
+      out.set("domino",
+              Json::object({
+                  {"ok", Json(drep.ok)},
+                  {"min_isolated_T_crit_C", Json(detail::finite_or_zero(drep.min_isolated_T_crit_C))},
+                  {"min_coupled_T_crit_C", Json(detail::finite_or_zero(drep.min_coupled_T_crit_C))},
+                  {"max_destabilizing_shift_C",
+                   Json(detail::finite_or_zero(drep.max_destabilizing_shift_C))},
+                  {"max_stabilizing_shift_C",
+                   Json(detail::finite_or_zero(drep.max_stabilizing_shift_C))},
+                  {"first_element_to_tip", Json(drep.first_element_to_tip)},
+                  {"elements", std::move(els)},
+              }));
+    }
+
+    climate::cascades::CascadeSimulationReport sim_rep;
+    bool ran_sim = false;
+    if (mode == "simulate" || mode == "all") {
+      const Json& f_obj = (p.has("forcing") && p["forcing"].is_object()) ? p["forcing"] : p;
+      climate::cascades::ForcingTrajectoryConfig fcfg;
+      const std::string prof =
+          detail::lower_copy(detail::json_string(f_obj, "profile", "linear_ramp"));
+      if (prof == "constant") {
+        fcfg.profile = climate::cascades::ForcingProfile::Constant;
+      } else if (prof == "linear_ramp" || prof == "linearramp" || prof == "ramp") {
+        fcfg.profile = climate::cascades::ForcingProfile::LinearRamp;
+      } else if (prof == "overshoot_and_decline" || prof == "overshootanddecline" ||
+                 prof == "overshoot") {
+        fcfg.profile = climate::cascades::ForcingProfile::OvershootAndDecline;
+      } else {
+        throw std::invalid_argument(
+            "science::climate_dynamics::analyze_tipping_cascades: unknown forcing profile '" +
+            prof + "' (expected 'constant', 'linear_ramp', or 'overshoot_and_decline')");
+      }
+      fcfg.T_start_C = detail::json_double(f_obj, "T_start_C", fcfg.T_start_C);
+      fcfg.T_peak_C = detail::json_double(f_obj, "T_peak_C", fcfg.T_peak_C);
+      fcfg.T_final_C = detail::json_double(f_obj, "T_final_C", fcfg.T_final_C);
+      fcfg.t_peak_yr = detail::json_double(f_obj, "t_peak_yr", fcfg.t_peak_yr);
+      fcfg.t_dwell_yr = detail::json_double(f_obj, "t_dwell_yr", fcfg.t_dwell_yr);
+      fcfg.t_return_yr = detail::json_double(f_obj, "t_return_yr", fcfg.t_return_yr);
+      fcfg.t_end_yr = detail::json_double(f_obj, "t_end_yr", fcfg.t_end_yr);
+      fcfg.dt_yr = detail::json_double(f_obj, "dt_yr", fcfg.dt_yr);
+      fcfg.tipping_threshold_x =
+          detail::json_double(f_obj, "tipping_threshold_x", fcfg.tipping_threshold_x);
+      const bool include_couplings = detail::json_bool(f_obj, "include_couplings", true);
+      const bool ret_series = detail::json_bool(
+          f_obj, "return_series", detail::json_bool(p, "return_series", false));
+
+      sim_rep = climate::cascades::simulate_tipping_cascade(net, fcfg, include_couplings);
+      if (!sim_rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::analyze_tipping_cascades: simulate_tipping_cascade failed");
+      }
+      ran_sim = true;
+
+      Json outcomes = Json::array();
+      for (const auto& o : sim_rep.outcomes) {
+        outcomes.push(Json::object({
+            {"index", Json(o.index)},
+            {"id", Json(o.id)},
+            {"tipped", Json(o.tipped)},
+            {"tipping_time_yr",
+             o.tipping_time_yr.has_value() ? detail::finite_or_null(*o.tipping_time_yr)
+                                           : Json(nullptr)},
+            {"peak_state", Json(detail::finite_or_zero(o.peak_state))},
+            {"final_state", Json(detail::finite_or_zero(o.final_state))},
+        }));
+      }
+      Json sim_json = Json::object({
+          {"ok", Json(sim_rep.ok)},
+          {"n_elements", Json(sim_rep.n_elements)},
+          {"avalanche_size", Json(sim_rep.avalanche_size)},
+          {"cascade_fraction", Json(detail::finite_or_zero(sim_rep.cascade_fraction))},
+          {"initiator_index", Json(sim_rep.initiator_index)},
+          {"initiator_id", Json(sim_rep.initiator_id)},
+          {"cascade_order", detail::int_vec_json(sim_rep.cascade_order)},
+          {"outcomes", std::move(outcomes)},
+      });
+      if (ret_series) {
+        sim_json.set("t_yr", detail::vec_json(sim_rep.t_yr));
+        sim_json.set("T_forcing_C", detail::vec_json(sim_rep.T_forcing_C));
+        sim_json.set("states", detail::matrix_json(sim_rep.states));
+      }
+      out.set("simulation", std::move(sim_json));
+    }
+
+    if (mode == "loops" || mode == "all") {
+      const Json& l_obj = (p.has("loops") && p["loops"].is_object()) ? p["loops"] : p;
+      climate::cascades::CascadeLoopAnalysisConfig lcfg;
+      lcfg.stiffness_floor = detail::json_double(l_obj, "stiffness_floor", lcfg.stiffness_floor);
+      lcfg.target_gain_threshold =
+          detail::json_double(l_obj, "target_gain_threshold", lcfg.target_gain_threshold);
+      lcfg.target_circulation_threshold = detail::json_double(
+          l_obj, "target_circulation_threshold", lcfg.target_circulation_threshold);
+      lcfg.intervention_time_yr =
+          detail::json_double(l_obj, "intervention_time_yr", lcfg.intervention_time_yr);
+      lcfg.time_to_irreversibility_yr =
+          detail::json_double(l_obj, "time_to_irreversibility_yr", lcfg.time_to_irreversibility_yr);
+      lcfg.nonnormal_shear_scale =
+          detail::json_double(l_obj, "nonnormal_shear_scale", lcfg.nonnormal_shear_scale);
+
+      climate::cascades::CascadeLoopAnalysisReport lrep;
+      const Json* sxj = l_obj.find("state_x");
+      if (!sxj) sxj = p.find("state_x");
+      if (sxj && !sxj->is_null()) {
+        const auto sx = detail::parse_double_vec(*sxj, "state_x");
+        lrep = climate::cascades::analyze_cascade_snowball_loops(net, sx, lcfg);
+      } else if (ran_sim) {
+        lrep = climate::cascades::analyze_cascade_snowball_loops(net, sim_rep, lcfg);
+      } else {
+        std::vector<double> sx;
+        sx.reserve(net.elements.size());
+        for (const auto& el : net.elements) sx.push_back(el.initial_state);
+        lrep = climate::cascades::analyze_cascade_snowball_loops(net, sx, lcfg);
+      }
+      if (!lrep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::analyze_tipping_cascades: analyze_cascade_snowball_loops failed");
+      }
+
+      Json loops_json = Json::object({
+          {"ok", Json(lrep.ok)},
+          {"evaluated_state", detail::vec_json(lrep.evaluated_state)},
+          {"local_stiffness", detail::vec_json(lrep.local_stiffness)},
+          {"linearized_edge_gains", detail::vec_json(lrep.linearized_edge_gains)},
+          {"has_dominant_loop", Json(lrep.has_dominant_loop)},
+          {"dominant_loop_ids", detail::str_vec_json(lrep.dominant_loop_ids)},
+          {"dominant_loop_gain", Json(detail::finite_or_zero(lrep.dominant_loop_gain))},
+          {"dominant_loop_phase", Json(detail::finite_or_zero(lrep.dominant_loop_phase))},
+          {"dominant_loop_petermann", detail::finite_or_null(lrep.dominant_loop_petermann)},
+          {"highest_leverage_coupling_index", Json(lrep.highest_leverage_coupling_index)},
+          {"highest_leverage_from_id", Json(lrep.highest_leverage_from_id)},
+          {"highest_leverage_to_id", Json(lrep.highest_leverage_to_id)},
+          {"circulation", detail::cycle_circulation_json(lrep.circulation)},
+          {"dominant_loop_holonomy",
+           lrep.has_dominant_loop ? detail::nonhermitian_holonomy_json(lrep.dominant_loop_holonomy)
+                                  : Json(nullptr)},
+          {"intervention", detail::early_intervention_json(lrep.intervention)},
+      });
+      out.set("snowball_loops", std::move(loops_json));
+    }
+
+    return out;
+  }
+
+  // --------------------------------------------------------------------------
+  // 16. analyze_rate_induced_tipping (climate::rtipping, ADR 0197)
+  // --------------------------------------------------------------------------
+  if (op == "analyze_rate_induced_tipping") {
+    const std::string mode = detail::lower_copy(detail::json_string(p, "mode", "analyze"));
+    if (mode != "analyze" && mode != "critical_rate") {
+      throw std::invalid_argument(
+          "science::climate_dynamics::analyze_rate_induced_tipping: unknown mode '" + mode +
+          "' (expected 'analyze' or 'critical_rate')");
+    }
+
+    climate::rtipping::RateTippingConfig cfg;
+    const std::string mstr = detail::lower_copy(detail::json_string(p, "model", "compost_bomb"));
+    if (mstr == "compost_bomb" || mstr == "compostbomb") {
+      cfg.model = climate::rtipping::RateTippingModel::CompostBomb;
+    } else if (mstr == "shifted_double_well" || mstr == "shifteddoublewell" ||
+               mstr == "double_well") {
+      cfg.model = climate::rtipping::RateTippingModel::ShiftedDoubleWell;
+    } else if (mstr == "shifted_quadratic_basin" || mstr == "shiftedquadraticbasin" ||
+               mstr == "quadratic_basin") {
+      cfg.model = climate::rtipping::RateTippingModel::ShiftedQuadraticBasin;
+    } else if (mstr == "amoc_rate_ramp" || mstr == "amocrateramp" || mstr == "amoc") {
+      cfg.model = climate::rtipping::RateTippingModel::AmocRateRamp;
+    } else {
+      throw std::invalid_argument(
+          "science::climate_dynamics::analyze_rate_induced_tipping: unknown model '" + mstr +
+          "' (expected 'compost_bomb', 'shifted_double_well', 'shifted_quadratic_basin', or 'amoc_rate_ramp')");
+    }
+
+    cfg.ramp_rate = detail::json_double(p, "ramp_rate", cfg.ramp_rate);
+    cfg.lambda_start = detail::json_double(p, "lambda_start", cfg.lambda_start);
+    cfg.lambda_end = detail::json_double(
+        p, "lambda_end",
+        (cfg.model == climate::rtipping::RateTippingModel::AmocRateRamp) ? 1.0 : cfg.lambda_end);
+
+    cfg.cb_epsilon = detail::json_double(p, "cb_epsilon", cfg.cb_epsilon);
+    cfg.cb_alpha = detail::json_double(p, "cb_alpha", cfg.cb_alpha);
+    cfg.cb_pi = detail::json_double(p, "cb_pi", cfg.cb_pi);
+    cfg.cb_r0 = detail::json_double(p, "cb_r0", cfg.cb_r0);
+    cfg.cb_kappa = detail::json_double(p, "cb_kappa", cfg.cb_kappa);
+    cfg.cb_escape_lag_T = detail::json_double(p, "cb_escape_lag_T", cfg.cb_escape_lag_T);
+
+    cfg.dw_tau = detail::json_double(p, "dw_tau", cfg.dw_tau);
+    cfg.dw_mu0 = detail::json_double(p, "dw_mu0", cfg.dw_mu0);
+
+    cfg.qb_tau = detail::json_double(p, "qb_tau", cfg.qb_tau);
+    cfg.qb_alpha = detail::json_double(p, "qb_alpha", cfg.qb_alpha);
+
+    cfg.amoc_eta1_start = detail::json_double(p, "amoc_eta1_start", cfg.amoc_eta1_start);
+    cfg.amoc_eta1_end = detail::json_double(p, "amoc_eta1_end", cfg.amoc_eta1_end);
+    cfg.amoc_eta2_start = detail::json_double(p, "amoc_eta2_start", cfg.amoc_eta2_start);
+    cfg.amoc_eta2_end = detail::json_double(p, "amoc_eta2_end", cfg.amoc_eta2_end);
+    cfg.amoc_eta3 = detail::json_double(p, "amoc_eta3", cfg.amoc_eta3);
+    cfg.amoc_tau_S = detail::json_double(p, "amoc_tau_S", cfg.amoc_tau_S);
+    cfg.amoc_escape_q = detail::json_double(p, "amoc_escape_q", cfg.amoc_escape_q);
+
+    cfg.dt = detail::json_double(p, "dt", cfg.dt);
+    cfg.post_ramp_relax_time =
+        detail::json_double(p, "post_ramp_relax_time", cfg.post_ramp_relax_time);
+    cfg.max_steps = detail::json_int(p, "max_steps", cfg.max_steps);
+    cfg.max_recorded_points = detail::json_int(p, "max_recorded_points", cfg.max_recorded_points);
+    cfg.physical_relaxation_tau =
+        detail::json_double(p, "physical_relaxation_tau", cfg.physical_relaxation_tau);
+
+    const double rel_tol = detail::json_double(p, "rel_tol", 1e-7);
+    const double r_min_hint = detail::json_double(p, "r_min_hint", 1e-3);
+    const double r_max_hint = detail::json_double(p, "r_max_hint", 2.0);
+    const bool return_series = detail::json_bool(p, "return_series", false);
+
+    double exact_r_crit = std::numeric_limits<double>::quiet_NaN();
+    double exact_steady_lag = std::numeric_limits<double>::quiet_NaN();
+    if (cfg.model == climate::rtipping::RateTippingModel::ShiftedDoubleWell) {
+      exact_r_crit =
+          climate::rtipping::compute_exact_double_well_r_crit_infinite(cfg.dw_tau, cfg.dw_mu0);
+    } else if (cfg.model == climate::rtipping::RateTippingModel::ShiftedQuadraticBasin) {
+      exact_r_crit = climate::rtipping::compute_exact_quadratic_r_crit(
+          cfg.qb_alpha, cfg.qb_tau, cfg.lambda_end - cfg.lambda_start);
+      exact_steady_lag = climate::rtipping::compute_exact_quadratic_steady_lag(
+          cfg.qb_alpha, cfg.qb_tau, cfg.ramp_rate);
+    }
+
+    if (mode == "critical_rate") {
+      const auto rep =
+          climate::rtipping::find_critical_ramp_rate(cfg, rel_tol, r_min_hint, r_max_hint);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::analyze_rate_induced_tipping: find_critical_ramp_rate failed (check model parameters)");
+      }
+      return Json::object({
+          {"ok", Json(rep.ok)},
+          {"mode", Json("critical_rate")},
+          {"model", Json(detail::rtipping_model_str(cfg.model))},
+          {"has_critical_rate", Json(rep.has_critical_rate)},
+          {"r_crit", detail::finite_or_null(rep.r_crit)},
+          {"r_lower_safe", detail::finite_or_null(rep.r_lower_safe)},
+          {"r_upper_tipped", detail::finite_or_null(rep.r_upper_tipped)},
+          {"relative_bracket_width", Json(detail::finite_or_zero(rep.relative_bracket_width))},
+          {"bisection_iterations", Json(rep.bisection_iterations)},
+          {"total_simulations", Json(rep.total_simulations)},
+          {"zero_static_bifurcation_verified", Json(rep.zero_static_bifurcation_verified)},
+          {"r_crit_exact", detail::finite_or_null(exact_r_crit)},
+      });
+    }
+
+    const auto rep = climate::rtipping::analyze_rate_induced_tipping(cfg, rel_tol);
+    if (!rep.ok) {
+      throw std::invalid_argument(
+          "science::climate_dynamics::analyze_rate_induced_tipping: invalid R-tipping config or parameters");
+    }
+
+    Json out = Json::object({
+        {"ok", Json(rep.ok)},
+        {"mode", Json("analyze")},
+        {"model", Json(detail::rtipping_model_str(rep.model))},
+        {"ramp_rate", Json(detail::finite_or_zero(rep.ramp_rate))},
+        {"has_critical_rate", Json(rep.has_critical_rate)},
+        {"r_crit", detail::finite_or_null(rep.r_crit)},
+        {"safety_margin", Json(detail::finite_or_zero(rep.safety_margin_ratio))},
+        {"safety_margin_ratio", Json(detail::finite_or_zero(rep.safety_margin_ratio))},
+        {"status", Json(detail::rtipping_status_str(rep.status))},
+        {"tipped", Json(rep.tipped)},
+        {"zero_static_bifurcation_verified", Json(rep.zero_static_bifurcation_verified)},
+        {"escape_time",
+         rep.escape_time.has_value() ? detail::finite_or_null(*rep.escape_time) : Json(nullptr)},
+        {"peak_pullback_lag", Json(detail::finite_or_zero(rep.peak_pullback_lag))},
+        {"peak_lag_time", Json(detail::finite_or_zero(rep.peak_lag_time))},
+        {"final_pullback_lag", Json(detail::finite_or_zero(rep.final_pullback_lag))},
+        {"model_relaxation_tau", Json(detail::finite_or_zero(rep.model_relaxation_tau))},
+        {"max_safe_forcing_rate", detail::finite_or_null(rep.max_safe_forcing_rate)},
+        {"r_crit_exact", detail::finite_or_null(exact_r_crit)},
+        {"steady_lag_exact", detail::finite_or_null(exact_steady_lag)},
+        {"n_points", Json(static_cast<int>(rep.t.size()))},
+    });
+    if (return_series) {
+      out.set("t", detail::vec_json(rep.t));
+      out.set("lambda_series", detail::vec_json(rep.lambda_series));
+      out.set("state_series", detail::matrix_json(rep.state_series));
+      out.set("quasistatic_series", detail::matrix_json(rep.quasistatic_series));
+      out.set("pullback_lag_series", detail::vec_json(rep.pullback_lag_series));
+    }
+    return out;
+  }
+
+  // --------------------------------------------------------------------------
+  // 17. attribute_climate_fingerprint (climate::attribution, ADR 0197)
+  // --------------------------------------------------------------------------
+  if (op == "attribute_climate_fingerprint") {
+    std::string mode = detail::lower_copy(detail::json_string(p, "mode", ""));
+    const bool has_fp_sub = p.has("fingerprint") && p["fingerprint"].is_object();
+    const bool has_toe_sub = p.has("toe") && p["toe"].is_object();
+    if (mode.empty()) {
+      const bool has_fp = has_fp_sub || p.has("y_obs");
+      const bool has_toe = has_toe_sub || (p.has("years") && p.has("series"));
+      if (has_fp && has_toe) mode = "both";
+      else if (has_toe) mode = "toe";
+      else if (!has_fp && (p.has("control_samples") || p.has("sigma0") || p.has("covariance_matrix")))
+        mode = "covariance";
+      else mode = "fingerprint";
+    }
+    if (mode != "fingerprint" && mode != "toe" && mode != "both" && mode != "covariance") {
+      throw std::invalid_argument(
+          "science::climate_dynamics::attribute_climate_fingerprint: unknown mode '" + mode +
+          "' (expected 'fingerprint', 'toe', 'both', or 'covariance')");
+    }
+
+    auto parse_cov_cfg = [](const Json& co) {
+      climate::attribution::RegularizedCovarianceConfig ccfg;
+      ccfg.center_samples = detail::json_bool(co, "center_samples", ccfg.center_samples);
+      ccfg.k_eof = detail::json_int(co, "k_eof", ccfg.k_eof);
+      ccfg.shrinkage_override =
+          detail::json_double(co, "shrinkage_override", ccfg.shrinkage_override);
+      ccfg.min_eigenvalue_floor =
+          detail::json_double(co, "min_eigenvalue_floor", ccfg.min_eigenvalue_floor);
+      return ccfg;
+    };
+
+    auto build_cov_report = [&](const Json& co) {
+      const auto ccfg = parse_cov_cfg(co);
+      const Json* csj = co.find("control_samples");
+      const Json* s0j = co.find("sigma0");
+      if (!s0j) s0j = co.find("covariance_matrix");
+      if (csj && !csj->is_null()) {
+        const auto cs = detail::parse_double_matrix(*csj, "control_samples");
+        return climate::attribution::estimate_regularized_covariance(cs, ccfg);
+      }
+      if (s0j && !s0j->is_null()) {
+        const auto s0 = detail::parse_double_matrix(*s0j, "sigma0");
+        return climate::attribution::estimate_regularized_covariance_from_matrix(s0, ccfg);
+      }
+      throw std::invalid_argument(
+          "science::climate_dynamics::attribute_climate_fingerprint: requires 'control_samples' or 'sigma0'");
+    };
+
+    if (mode == "covariance") {
+      const bool ret_mats = detail::json_bool(p, "return_matrices", false);
+      const auto cov_rep = build_cov_report(p);
+      if (!cov_rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::attribute_climate_fingerprint: regularized covariance estimation failed");
+      }
+      Json out = detail::regularized_cov_json(cov_rep, ret_mats);
+      out.set("mode", Json("covariance"));
+      return out;
+    }
+
+    auto run_fingerprint = [&](const Json& fo) -> Json {
+      const Json* yj = fo.find("y_obs");
+      if (!yj || yj->is_null()) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::attribute_climate_fingerprint: fingerprint mode requires 'y_obs'");
+      }
+      const auto y_obs = detail::parse_double_vec(*yj, "y_obs");
+
+      std::vector<std::vector<double>> X_sig;
+      if (const Json* xj = fo.find("X_signals"); xj && !xj->is_null()) {
+        X_sig = detail::parse_double_matrix(*xj, "X_signals");
+      } else if (const Json* scj = fo.find("signal_columns"); scj && !scj->is_null()) {
+        X_sig = climate::attribution::signals_from_columns(
+            detail::parse_double_matrix(*scj, "signal_columns"));
+      } else {
+        throw std::invalid_argument(
+            "science::climate_dynamics::attribute_climate_fingerprint: fingerprint mode requires 'X_signals' or 'signal_columns'");
+      }
+
+      const auto cov_rep = build_cov_report(fo);
+      if (!cov_rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::attribute_climate_fingerprint: regularized covariance estimation failed");
+      }
+
+      climate::attribution::FingerprintAttributionConfig fcfg;
+      fcfg.cov_config = parse_cov_cfg(fo);
+      if (const Json* ej = fo.find("ensemble_sizes"); ej && !ej->is_null()) {
+        fcfg.ensemble_sizes = detail::parse_double_vec(*ej, "ensemble_sizes");
+      }
+      if (const Json* nj = fo.find("signal_names"); nj && !nj->is_null()) {
+        fcfg.signal_names = detail::parse_string_vec(*nj, "signal_names");
+      }
+      fcfg.k_eof = detail::json_int(fo, "k_eof", fcfg.k_eof);
+      fcfg.residual_alpha = detail::json_double(fo, "residual_alpha", fcfg.residual_alpha);
+      fcfg.two_sided_residual_test =
+          detail::json_bool(fo, "two_sided_residual_test", fcfg.two_sided_residual_test);
+      fcfg.use_90pct_for_verdict =
+          detail::json_bool(fo, "use_90pct_for_verdict", fcfg.use_90pct_for_verdict);
+
+      const bool ret_whitened = detail::json_bool(fo, "return_whitened", false);
+      const bool ret_mats = detail::json_bool(fo, "return_matrices", false);
+
+      const auto rep =
+          climate::attribution::attribute_climate_fingerprint(y_obs, X_sig, cov_rep, fcfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::attribute_climate_fingerprint: GLS/TLS attribution failed (check dimensions, ensemble_sizes > 0, and non-collinear signals)");
+      }
+
+      Json gls_arr = Json::array();
+      for (const auto& s : rep.gls_results) gls_arr.push(detail::signal_attribution_json(s));
+      Json tls_arr = Json::array();
+      for (const auto& s : rep.tls_results) tls_arr.push(detail::signal_attribution_json(s));
+
+      Json out = Json::object({
+          {"ok", Json(rep.ok)},
+          {"mode", Json("fingerprint")},
+          {"p", Json(rep.p)},
+          {"k_effective", Json(rep.k_effective)},
+          {"n_signals", Json(rep.n_signals)},
+          {"residual_dof", Json(rep.residual_dof)},
+          {"gls_results", std::move(gls_arr)},
+          {"gls_covariance", detail::matrix_json(rep.gls_covariance)},
+          {"gls_residual_ss", Json(detail::finite_or_zero(rep.gls_residual_ss))},
+          {"gls_residual_p_value", Json(detail::finite_or_zero(rep.gls_residual_p_value))},
+          {"gls_wilson_hilferty_z", Json(detail::finite_or_zero(rep.gls_wilson_hilferty_z))},
+          {"gls_residual_consistent", Json(rep.gls_residual_consistent)},
+          {"gls_residual_consistent_two_sided", Json(rep.gls_residual_consistent_two_sided)},
+          {"tls_results", std::move(tls_arr)},
+          {"tls_covariance", detail::matrix_json(rep.tls_covariance)},
+          {"tls_residual_ss", Json(detail::finite_or_zero(rep.tls_residual_ss))},
+          {"tls_residual_p_value", Json(detail::finite_or_zero(rep.tls_residual_p_value))},
+          {"tls_wilson_hilferty_z", Json(detail::finite_or_zero(rep.tls_wilson_hilferty_z))},
+          {"tls_residual_consistent", Json(rep.tls_residual_consistent)},
+          {"tls_residual_consistent_two_sided", Json(rep.tls_residual_consistent_two_sided)},
+          {"tls_singular_values", detail::vec_json(rep.tls_singular_values)},
+          {"covariance", detail::regularized_cov_json(rep.covariance, ret_mats)},
+      });
+      if (ret_whitened) {
+        out.set("whitened_y", detail::vec_json(rep.whitened_y));
+        out.set("whitened_residuals_gls", detail::vec_json(rep.whitened_residuals_gls));
+        out.set("whitened_residuals_tls", detail::vec_json(rep.whitened_residuals_tls));
+      }
+      return out;
+    };
+
+    auto run_toe = [&](const Json& to) -> Json {
+      const Json* yrj = to.find("years");
+      const Json* srj = to.find("series");
+      if (!yrj || yrj->is_null() || !srj || srj->is_null()) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::attribute_climate_fingerprint: toe mode requires 'years' and 'series'");
+      }
+      const auto years = detail::parse_double_vec(*yrj, "years");
+      const auto series = detail::parse_double_vec(*srj, "series");
+
+      climate::attribution::TimeOfEmergenceConfig tcfg;
+      if (const Json* bs = to.find("baseline_start"); bs) {
+        tcfg.baseline_start = detail::require_finite(bs->as_number(), "baseline_start");
+      }
+      if (const Json* be = to.find("baseline_end"); be) {
+        tcfg.baseline_end = detail::require_finite(be->as_number(), "baseline_end");
+      }
+      tcfg.default_baseline_length =
+          detail::json_int(to, "default_baseline_length", tcfg.default_baseline_length);
+      const std::string sm = detail::lower_copy(detail::json_string(to, "smoothing", "loess"));
+      if (sm == "loess") {
+        tcfg.smoothing = climate::attribution::SignalSmoothingMethod::Loess;
+      } else if (sm == "polynomial" || sm == "poly") {
+        tcfg.smoothing = climate::attribution::SignalSmoothingMethod::Polynomial;
+      } else if (sm == "rolling_mean" || sm == "rollingmean" || sm == "rolling") {
+        tcfg.smoothing = climate::attribution::SignalSmoothingMethod::RollingMean;
+      } else {
+        throw std::invalid_argument(
+            "science::climate_dynamics::attribute_climate_fingerprint: unknown smoothing '" + sm +
+            "' (expected 'loess', 'polynomial', or 'rolling_mean')");
+      }
+      tcfg.loess_span = detail::json_double(to, "loess_span", tcfg.loess_span);
+      tcfg.poly_degree = detail::json_int(to, "poly_degree", tcfg.poly_degree);
+      tcfg.rolling_window = detail::json_int(to, "rolling_window", tcfg.rolling_window);
+      tcfg.detrend_baseline_noise =
+          detail::json_bool(to, "detrend_baseline_noise", tcfg.detrend_baseline_noise);
+      tcfg.ar1_adjustment = detail::json_bool(to, "ar1_adjustment", tcfg.ar1_adjustment);
+      tcfg.two_sided = detail::json_bool(to, "two_sided", tcfg.two_sided);
+      tcfg.expected_sign = detail::json_double(to, "expected_sign", tcfg.expected_sign);
+      tcfg.threshold_sn1 = detail::json_double(to, "threshold_sn1", tcfg.threshold_sn1);
+      tcfg.threshold_sn2 = detail::json_double(to, "threshold_sn2", tcfg.threshold_sn2);
+      tcfg.threshold_sn3 = detail::json_double(to, "threshold_sn3", tcfg.threshold_sn3);
+      const bool ret_series = detail::json_bool(
+          to, "return_series", detail::json_bool(p, "return_series", true));
+
+      const auto rep = climate::attribution::compute_time_of_emergence(years, series, tcfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::attribute_climate_fingerprint: compute_time_of_emergence failed (need >=6 strictly increasing years and non-constant baseline)");
+      }
+      Json out = Json::object({
+          {"ok", Json(rep.ok)},
+          {"mode", Json("toe")},
+          {"n_points", Json(rep.n_points)},
+          {"baseline_count", Json(rep.baseline_count)},
+          {"baseline_start_used", Json(detail::finite_or_zero(rep.baseline_start_used))},
+          {"baseline_end_used", Json(detail::finite_or_zero(rep.baseline_end_used))},
+          {"baseline_mean", Json(detail::finite_or_zero(rep.baseline_mean))},
+          {"sigma_nat", Json(detail::finite_or_zero(rep.sigma_nat))},
+          {"ar1_phi", Json(detail::finite_or_zero(rep.ar1_phi))},
+          {"ar1_inflation_factor", Json(detail::finite_or_zero(rep.ar1_inflation_factor))},
+          {"sigma_eff", Json(detail::finite_or_zero(rep.sigma_eff))},
+          {"terminal_snr", Json(detail::finite_or_zero(rep.terminal_snr))},
+          {"max_abs_snr", Json(detail::finite_or_zero(rep.max_abs_snr))},
+          {"emerged_sn1", Json(rep.emerged_sn1)},
+          {"emerged_sn2", Json(rep.emerged_sn2)},
+          {"emerged_sn3", Json(rep.emerged_sn3)},
+          {"toe_year_sn1",
+           rep.emerged_sn1 ? detail::finite_or_null(rep.toe_year_sn1) : Json(nullptr)},
+          {"toe_year_sn2",
+           rep.emerged_sn2 ? detail::finite_or_null(rep.toe_year_sn2) : Json(nullptr)},
+          {"toe_year_sn3",
+           rep.emerged_sn3 ? detail::finite_or_null(rep.toe_year_sn3) : Json(nullptr)},
+          {"toe_interpolated_sn1",
+           rep.emerged_sn1 ? detail::finite_or_null(rep.toe_interpolated_sn1) : Json(nullptr)},
+          {"toe_interpolated_sn2",
+           rep.emerged_sn2 ? detail::finite_or_null(rep.toe_interpolated_sn2) : Json(nullptr)},
+          {"toe_interpolated_sn3",
+           rep.emerged_sn3 ? detail::finite_or_null(rep.toe_interpolated_sn3) : Json(nullptr)},
+          {"status", Json(detail::emergence_status_str(rep.status))},
+      });
+      if (ret_series) {
+        out.set("years", detail::vec_json(rep.years));
+        out.set("smoothed_series", detail::vec_json(rep.smoothed_series));
+        out.set("signal_anomaly", detail::vec_json(rep.signal_anomaly));
+        out.set("snr_series", detail::vec_json(rep.snr_series));
+      }
+      return out;
+    };
+
+    if (mode == "fingerprint") {
+      return run_fingerprint(has_fp_sub ? p["fingerprint"] : p);
+    }
+    if (mode == "toe") {
+      return run_toe(has_toe_sub ? p["toe"] : p);
+    }
+    return Json::object({
+        {"ok", Json(true)},
+        {"mode", Json("both")},
+        {"fingerprint", run_fingerprint(has_fp_sub ? p["fingerprint"] : p)},
+        {"toe", run_toe(has_toe_sub ? p["toe"] : p)},
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 18. evaluate_adaptation_resilience (climate::adaptation, ADR 0197)
+  // --------------------------------------------------------------------------
+  if (op == "evaluate_adaptation_resilience") {
+    const std::string mode = detail::lower_copy(detail::json_string(p, "mode", "timescales"));
+    if (mode != "timescales" && mode != "ratchet" && mode != "sweep" && mode != "rank" &&
+        mode != "all") {
+      throw std::invalid_argument(
+          "science::climate_dynamics::evaluate_adaptation_resilience: unknown mode '" + mode +
+          "' (expected 'timescales', 'ratchet', 'sweep', 'rank', or 'all')");
+    }
+
+    auto run_timescales = [&](const Json& to) -> Json {
+      climate::adaptation::AdaptationTimescaleParams tp;
+      tp.hazard_rate = detail::json_double(to, "hazard_rate", tp.hazard_rate);
+      tp.phase_transition_distance =
+          detail::json_double(to, "phase_transition_distance", tp.phase_transition_distance);
+      tp.tau_recognition = detail::json_double(to, "tau_recognition", tp.tau_recognition);
+      tp.tau_governance = detail::json_double(to, "tau_governance", tp.tau_governance);
+      tp.tau_build = detail::json_double(to, "tau_build", tp.tau_build);
+      tp.r_safe = detail::json_double(to, "r_safe", tp.r_safe);
+      tp.hazard_rate_floor = detail::json_double(to, "hazard_rate_floor", tp.hazard_rate_floor);
+      tp.exponential_growth_rate =
+          detail::json_double(to, "exponential_growth_rate", tp.exponential_growth_rate);
+
+      const auto rep = climate::adaptation::evaluate_adaptation_timescales(tp);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::evaluate_adaptation_resilience: invalid adaptation timescale parameters");
+      }
+      return Json::object({
+          {"ok", Json(rep.ok)},
+          {"mode", Json("timescales")},
+          {"tau_adapt", Json(detail::finite_or_zero(rep.tau_adapt))},
+          {"tau_phase", detail::finite_or_null(rep.tau_phase)},
+          {"adaptation_lag_ratio", Json(detail::finite_or_zero(rep.adaptation_lag_ratio))},
+          {"tracking_deficit", Json(detail::finite_or_zero(rep.tracking_deficit))},
+          {"normalized_tracking_deficit",
+           Json(detail::finite_or_zero(rep.normalized_tracking_deficit))},
+          {"exponential_relative_lag", Json(detail::finite_or_zero(rep.exponential_relative_lag))},
+          {"regime", Json(detail::resilience_regime_str(rep.regime))},
+          {"r_safe_used", Json(detail::finite_or_zero(rep.r_safe_used))},
+          {"tau_adapt_safe_ceiling", detail::finite_or_null(rep.tau_adapt_safe_ceiling)},
+          {"required_tau_reduction", Json(detail::finite_or_zero(rep.required_tau_reduction))},
+          {"required_tau_compression_fraction",
+           Json(detail::finite_or_zero(rep.required_tau_compression_fraction))},
+          {"required_forcing_slowdown_factor",
+           Json(detail::finite_or_zero(rep.required_forcing_slowdown_factor))},
+          {"required_forcing_reduction_fraction",
+           Json(detail::finite_or_zero(rep.required_forcing_reduction_fraction))},
+          {"recognition_share", Json(detail::finite_or_zero(rep.recognition_share))},
+          {"governance_share", Json(detail::finite_or_zero(rep.governance_share))},
+          {"build_share", Json(detail::finite_or_zero(rep.build_share))},
+      });
+    };
+
+    auto run_ratchet = [&](const Json& ro) -> Json {
+      const auto rp = detail::parse_ratchet_params(ro);
+      const bool ret_series = detail::json_bool(
+          ro, "return_series", detail::json_bool(p, "return_series", false));
+      const auto rep = climate::adaptation::simulate_adaptation_ratchet(rp);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::evaluate_adaptation_resilience: invalid adaptation ratchet parameters");
+      }
+      return detail::adaptation_ratchet_json(rep, ret_series);
+    };
+
+    auto run_sweep = [&](const Json& so) -> Json {
+      const Json& base_src =
+          (so.has("base_params") && so["base_params"].is_object())
+              ? so["base_params"]
+              : ((p.has("ratchet") && p["ratchet"].is_object()) ? p["ratchet"] : so);
+      const auto rp = detail::parse_ratchet_params(base_src);
+
+      climate::adaptation::EarlyInterventionSweepConfig scfg;
+      if (const Json* trj = so.find("tau_recognition_reductions"); trj && !trj->is_null()) {
+        scfg.tau_recognition_reductions =
+            detail::parse_double_vec(*trj, "tau_recognition_reductions");
+      }
+      if (const Json* bij = so.find("buffer_injections"); bij && !bij->is_null()) {
+        scfg.buffer_injections = detail::parse_double_vec(*bij, "buffer_injections");
+      }
+      scfg.buffer_eq_boost_fraction =
+          detail::json_double(so, "buffer_eq_boost_fraction", scfg.buffer_eq_boost_fraction);
+      scfg.cost_per_year_tau_reduction =
+          detail::json_double(so, "cost_per_year_tau_reduction", scfg.cost_per_year_tau_reduction);
+      scfg.cost_per_unit_buffer_injection = detail::json_double(
+          so, "cost_per_unit_buffer_injection", scfg.cost_per_unit_buffer_injection);
+      scfg.damage_valuation_scale =
+          detail::json_double(so, "damage_valuation_scale", scfg.damage_valuation_scale);
+
+      const auto rep = climate::adaptation::evaluate_early_intervention_sweep(rp, scfg);
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::evaluate_adaptation_resilience: early-intervention sweep failed");
+      }
+      Json sc_arr = Json::array();
+      for (const auto& pt : rep.scenarios) {
+        sc_arr.push(Json::object({
+            {"tau_recognition_reduction", Json(detail::finite_or_zero(pt.tau_recognition_reduction))},
+            {"buffer_injection", Json(detail::finite_or_zero(pt.buffer_injection))},
+            {"effective_tau_recognition", Json(detail::finite_or_zero(pt.effective_tau_recognition))},
+            {"effective_B0", Json(detail::finite_or_zero(pt.effective_B0))},
+            {"entered_snowball_trap", Json(pt.entered_snowball_trap)},
+            {"escaped_snowball_trap", Json(pt.escaped_snowball_trap)},
+            {"buffer_exhausted", Json(pt.buffer_exhausted)},
+            {"min_B", Json(detail::finite_or_zero(pt.min_B))},
+            {"cumulative_damage", Json(detail::finite_or_zero(pt.cumulative_damage))},
+            {"avoided_cumulative_loss", Json(detail::finite_or_zero(pt.avoided_cumulative_loss))},
+            {"intervention_cost", Json(detail::finite_or_zero(pt.intervention_cost))},
+            {"benefit_to_cost_ratio", Json(detail::finite_or_zero(pt.benefit_to_cost_ratio))},
+            {"mean_ratchet_ratio", Json(detail::finite_or_zero(pt.mean_ratchet_ratio))},
+        }));
+      }
+      return Json::object({
+          {"ok", Json(rep.ok)},
+          {"mode", Json("sweep")},
+          {"baseline", detail::adaptation_ratchet_json(rep.baseline, false)},
+          {"any_escaped_snowball_trap", Json(rep.any_escaped_snowball_trap)},
+          {"best_bcr_index", Json(rep.best_bcr_index)},
+          {"minimal_cost_escape_index", Json(rep.minimal_cost_escape_index)},
+          {"scenarios", std::move(sc_arr)},
+      });
+    };
+
+    auto run_rank = [&](const Json& ko) -> Json {
+      climate::adaptation::TerritoryRankingConfig rcfg;
+      const std::string pm_str =
+          detail::json_string(ko, "purpose_mode", "preventive_resilience_support");
+      rcfg.purpose_mode = detail::parse_ranking_purpose(pm_str);
+      rcfg.r_safe = detail::json_double(ko, "r_safe", rcfg.r_safe);
+      rcfg.tau_rec_min = detail::json_double(ko, "tau_rec_min", rcfg.tau_rec_min);
+      rcfg.tau_rec_span = detail::json_double(ko, "tau_rec_span", rcfg.tau_rec_span);
+      rcfg.tau_gov_min = detail::json_double(ko, "tau_gov_min", rcfg.tau_gov_min);
+      rcfg.tau_gov_span = detail::json_double(ko, "tau_gov_span", rcfg.tau_gov_span);
+      rcfg.tau_build_min = detail::json_double(ko, "tau_build_min", rcfg.tau_build_min);
+      rcfg.tau_build_buffer_span =
+          detail::json_double(ko, "tau_build_buffer_span", rcfg.tau_build_buffer_span);
+      rcfg.tau_build_vuln_span =
+          detail::json_double(ko, "tau_build_vuln_span", rcfg.tau_build_vuln_span);
+      rcfg.vulnerability_margin_penalty = detail::json_double(
+          ko, "vulnerability_margin_penalty", rcfg.vulnerability_margin_penalty);
+      rcfg.depletion_weight = detail::json_double(ko, "depletion_weight", rcfg.depletion_weight);
+
+      std::vector<climate::adaptation::TerritoryAdaptationInput> territories;
+      if (const Json* tj = ko.find("territories"); tj && !tj->is_null()) {
+        if (!tj->is_array()) {
+          throw std::invalid_argument(
+              "science::climate_dynamics::evaluate_adaptation_resilience: 'territories' must be an array");
+        }
+        territories.reserve(tj->size());
+        for (std::size_t i = 0; i < tj->size(); ++i) {
+          const auto& item = tj->as_array()[i];
+          if (!item.is_object()) {
+            throw std::invalid_argument(
+                "science::climate_dynamics::evaluate_adaptation_resilience: each territory must be an object");
+          }
+          climate::adaptation::TerritoryAdaptationInput ti;
+          ti.territory_id =
+              detail::json_string(item, "territory_id", ("T" + std::to_string(i)).c_str());
+          ti.territory_name =
+              detail::json_string(item, "territory_name", ti.territory_id.c_str());
+          ti.hazard_rate = detail::json_double(item, "hazard_rate", ti.hazard_rate);
+          ti.phase_transition_distance = detail::json_double(
+              item, "phase_transition_distance", ti.phase_transition_distance);
+          ti.ndgain_readiness = detail::json_double(item, "ndgain_readiness", ti.ndgain_readiness);
+          ti.ndgain_vulnerability =
+              detail::json_double(item, "ndgain_vulnerability", ti.ndgain_vulnerability);
+          ti.disaster_loss_rate =
+              detail::json_double(item, "disaster_loss_rate", ti.disaster_loss_rate);
+          ti.fiscal_buffer_ratio =
+              detail::json_double(item, "fiscal_buffer_ratio", ti.fiscal_buffer_ratio);
+          territories.push_back(std::move(ti));
+        }
+      }
+
+      const auto rep = climate::adaptation::rank_territories_adaptation_lag(territories, rcfg);
+
+      // Neutrality Declaration s3.6 Care-Ethics Firewall refusal returns a structured verdict!
+      if (!rep.admitted) {
+        return Json::object({
+            {"ok", Json(false)},
+            {"mode", Json("rank")},
+            {"care_ethics_guardrail_passed", Json(false)},
+            {"admitted", Json(false)},
+            {"purpose_mode", Json(detail::ranking_purpose_str(rep.purpose_mode))},
+            {"firewall_verdict", Json(detail::firewall_verdict_str(rep.firewall_verdict))},
+            {"neutrality_citation", Json(rep.neutrality_citation)},
+            {"refusal_reason", Json(rep.refusal_reason)},
+            {"n_territories", Json(0)},
+            {"ranked_territories", Json::array()},
+        });
+      }
+
+      if (!rep.ok) {
+        throw std::invalid_argument(
+            "science::climate_dynamics::evaluate_adaptation_resilience: invalid territories or ranking parameters");
+      }
+
+      Json ranked = Json::array();
+      for (const auto& e : rep.ranked_territories) {
+        ranked.push(Json::object({
+            {"rank", Json(e.rank)},
+            {"territory_id", Json(e.territory_id)},
+            {"territory_name", Json(e.territory_name)},
+            {"tau_recognition", Json(detail::finite_or_zero(e.tau_recognition))},
+            {"tau_governance", Json(detail::finite_or_zero(e.tau_governance))},
+            {"tau_build", Json(detail::finite_or_zero(e.tau_build))},
+            {"tau_adapt", Json(detail::finite_or_zero(e.tau_adapt))},
+            {"tau_phase", detail::finite_or_null(e.tau_phase)},
+            {"adaptation_lag_ratio", Json(detail::finite_or_zero(e.adaptation_lag_ratio))},
+            {"tracking_deficit", Json(detail::finite_or_zero(e.tracking_deficit))},
+            {"required_tau_reduction", Json(detail::finite_or_zero(e.required_tau_reduction))},
+            {"disaster_depletion_pressure",
+             Json(detail::finite_or_zero(e.disaster_depletion_pressure))},
+            {"preventive_support_priority_score",
+             Json(detail::finite_or_zero(e.preventive_support_priority_score))},
+            {"resilience_regime", Json(detail::resilience_regime_str(e.resilience_regime))},
+            {"snowball_risk_tier", Json(detail::snowball_risk_tier_str(e.snowball_risk_tier))},
+        }));
+      }
+      return Json::object({
+          {"ok", Json(rep.ok)},
+          {"mode", Json("rank")},
+          {"care_ethics_guardrail_passed", Json(rep.care_ethics_guardrail_passed)},
+          {"admitted", Json(rep.admitted)},
+          {"purpose_mode", Json(detail::ranking_purpose_str(rep.purpose_mode))},
+          {"firewall_verdict", Json(detail::firewall_verdict_str(rep.firewall_verdict))},
+          {"neutrality_citation", Json(rep.neutrality_citation)},
+          {"refusal_reason", Json(rep.refusal_reason)},
+          {"n_territories", Json(rep.n_territories)},
+          {"mean_adaptation_lag_ratio", Json(detail::finite_or_zero(rep.mean_adaptation_lag_ratio))},
+          {"median_adaptation_lag_ratio",
+           Json(detail::finite_or_zero(rep.median_adaptation_lag_ratio))},
+          {"count_proactive", Json(rep.count_proactive)},
+          {"count_marginal", Json(rep.count_marginal)},
+          {"count_lock_in", Json(rep.count_lock_in)},
+          {"count_runaway", Json(rep.count_runaway)},
+          {"count_critical_snowball", Json(rep.count_critical_snowball)},
+          {"ranked_territories", std::move(ranked)},
+      });
+    };
+
+    if (mode == "timescales") {
+      return run_timescales(
+          (p.has("timescales") && p["timescales"].is_object()) ? p["timescales"] : p);
+    }
+    if (mode == "ratchet") {
+      return run_ratchet((p.has("ratchet") && p["ratchet"].is_object()) ? p["ratchet"] : p);
+    }
+    if (mode == "sweep") {
+      return run_sweep((p.has("sweep") && p["sweep"].is_object()) ? p["sweep"] : p);
+    }
+    if (mode == "rank") {
+      return run_rank((p.has("rank") && p["rank"].is_object()) ? p["rank"] : p);
+    }
+
+    Json out = Json::object({
+        {"ok", Json(true)},
+        {"mode", Json("all")},
+        {"timescales",
+         run_timescales((p.has("timescales") && p["timescales"].is_object()) ? p["timescales"] : p)},
+        {"ratchet",
+         run_ratchet((p.has("ratchet") && p["ratchet"].is_object()) ? p["ratchet"] : p)},
+        {"sweep", run_sweep((p.has("sweep") && p["sweep"].is_object()) ? p["sweep"] : p)},
+    });
+    if ((p.has("rank") && p["rank"].is_object()) || p.has("territories")) {
+      out.set("rank", run_rank((p.has("rank") && p["rank"].is_object()) ? p["rank"] : p));
+    }
+    return out;
   }
 
   throw std::invalid_argument("science::climate_dynamics: unknown operation '" + op + "'");

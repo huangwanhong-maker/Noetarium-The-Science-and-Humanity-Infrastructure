@@ -1,12 +1,14 @@
-"""Climate-Geometry-Chemistry-Memory-Renormalization & Weather Predictability
-(Wave 2, ADR 0195).
+"""Climate-Geometry-Chemistry-Memory-Renormalization, Weather Predictability,
+Snowball-Cycle Holonomy, Tipping Cascades, Rate-Induced Tipping, Optimal
+Fingerprinting Attribution & Adaptation Resilience (Wave 2, ADR 0195; Wave 3, ADR 0197).
 
 Drives the pure C++20 compiled engine (`api/cpp/engines/climate-dynamics/main.cpp`
 wrapping `api/cpp/science/climate_dynamics.hpp`) through `science.engines.Engine`.
 
-Exposes all 12 compiled operations across `klimax::memory` and all five Wave 2
-`domains/climate` modules (`landscape`, `geochem_sphere`, `memory_lag`,
-`renormalization`, `predictability`):
+Exposes all 18 compiled operations across `klimax::{memory,cycles}` and all nine
+Wave 2-3 `domains/climate` modules (`landscape`, `geochem_sphere`, `memory_lag`,
+`renormalization`, `predictability`, `cascades`, `rtipping`, `attribution`,
+`adaptation`):
   1. `solve_dde_memory`                    - Multi-lag DDE + multi-exponential Volterra lifting
   2. `extract_mori_zwanzig_kernel`         - Exact linear MZ projection + empirical Volterra GLE
   3. `reconstruct_climate_potential`       - Radiative-chemical EBM potential + empirical KDE quasi-potential
@@ -19,6 +21,12 @@ Exposes all 12 compiled operations across `klimax::memory` and all five Wave 2
  10. `analyze_field_spatial_rg`            - cos(phi) 2D block-spin spatial RG, DPI & teleconnection LRG
  11. `analyze_spectral_climate_rg`         - One-loop momentum-shell spectral RG & Wilson-Fisher cross-check
  12. `evaluate_predictability_and_subgrid` - CRPS, Murphy Brier, Lorenz T_pred, L96 Lyapunov/BV, FFT cascade & closure
+ 13. `detect_snowball_cycles`              - Helmholtz-Hodge circulation, non-Hermitian holonomy, Schnakenberg & early cut
+ 14. `analyze_trajectory_snowball`         - Multivariate Levy area, recurrent loops, surrogate null & T_crit lead time
+ 15. `analyze_tipping_cascades`            - Earth-system/custom domino thresholds, RK4 cascade & live snowball loops
+ 16. `analyze_rate_induced_tipping`        - R-tipping critical ramp rate r_crit, pullback lag & safety margin (4 models)
+ 17. `attribute_climate_fingerprint`       - Ledoit-Wolf/Ribes covariance, GLS/Allen-Stott TLS attribution & AR(1) ToE
+ 18. `evaluate_adaptation_resilience`      - Adaptation-lag ratio, depletion ratchet, sweep & s3.6-guarded territory rank
 """
 
 from __future__ import annotations
@@ -51,6 +59,16 @@ def _ensure_built() -> None:
 
 def _to_plain(x: Any) -> Any:
     return x.tolist() if hasattr(x, "tolist") else x
+
+
+def _plain_deep(x: Any) -> Any:
+    if hasattr(x, "tolist"):
+        return x.tolist()
+    if isinstance(x, Mapping):
+        return {str(k): _plain_deep(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_plain_deep(v) for v in x]
+    return x
 
 
 def _normalize_request(op_or_request: str | Mapping[str, Any], kwargs: Mapping[str, Any]) -> tuple[str, dict[str, Any]]:
@@ -185,6 +203,24 @@ class ClimateDynamicsSession:
 
     def evaluate_predictability_and_subgrid(self, **kwargs: Any) -> dict[str, Any]:
         return evaluate_predictability_and_subgrid(_caller=self.ask, **kwargs)
+
+    def detect_snowball_cycles(self, **kwargs: Any) -> dict[str, Any]:
+        return detect_snowball_cycles(_caller=self.ask, **kwargs)
+
+    def analyze_trajectory_snowball(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        return analyze_trajectory_snowball(*args, _caller=self.ask, **kwargs)
+
+    def analyze_tipping_cascades(self, **kwargs: Any) -> dict[str, Any]:
+        return analyze_tipping_cascades(_caller=self.ask, **kwargs)
+
+    def analyze_rate_induced_tipping(self, **kwargs: Any) -> dict[str, Any]:
+        return analyze_rate_induced_tipping(_caller=self.ask, **kwargs)
+
+    def attribute_climate_fingerprint(self, **kwargs: Any) -> dict[str, Any]:
+        return attribute_climate_fingerprint(_caller=self.ask, **kwargs)
+
+    def evaluate_adaptation_resilience(self, **kwargs: Any) -> dict[str, Any]:
+        return evaluate_adaptation_resilience(_caller=self.ask, **kwargs)
 
 
 @contextmanager
@@ -626,3 +662,234 @@ def evaluate_predictability_and_subgrid(
     payload["mode"] = str(mode)
     call = _caller or ask
     return call("evaluate_predictability_and_subgrid", **payload)
+
+
+# ============================================================================
+# 13. detect_snowball_cycles (klimax::cycles, ADR 0197)
+# ============================================================================
+
+def detect_snowball_cycles(
+    *,
+    mode: str | None = None,
+    circulation: Mapping[str, Any] | None = None,
+    holonomy: Mapping[str, Any] | None = None,
+    schnakenberg: Mapping[str, Any] | None = None,
+    intervention: Mapping[str, Any] | None = None,
+    _caller=None,
+    **params: Any,
+) -> dict[str, Any]:
+    """Detect directed snowball cycles, Helmholtz-Hodge circulation, non-Hermitian loop holonomy,
+    Schnakenberg stochastic affinities, and minimal-cost early-intervention edge cuts."""
+    payload: dict[str, Any] = {k: _plain_deep(v) for k, v in params.items()}
+    if mode is not None:
+        payload["mode"] = str(mode)
+    if circulation is not None:
+        payload["circulation"] = _plain_deep(circulation)
+    if holonomy is not None:
+        payload["holonomy"] = _plain_deep(holonomy)
+    if schnakenberg is not None:
+        payload["schnakenberg"] = _plain_deep(schnakenberg)
+    if intervention is not None:
+        payload["intervention"] = _plain_deep(intervention)
+    call = _caller or ask
+    return call("detect_snowball_cycles", **payload)
+
+
+# ============================================================================
+# 14. analyze_trajectory_snowball (klimax::cycles, ADR 0197)
+# ============================================================================
+
+def analyze_trajectory_snowball(
+    X: Sequence[Sequence[float]],
+    D: Sequence[float],
+    *,
+    dt: float = 1.0,
+    recurrence_radius: float = 0.0,
+    recurrence_percentile: float = 0.08,
+    min_loop_length: int = 8,
+    max_loop_length: int = 0,
+    n_surrogates: int = 200,
+    seed: int | None = None,
+    damage_threshold: float | None = None,
+    significance_alpha: float = 0.05,
+    transient_ratio_threshold: float = 1.25,
+    _caller=None,
+) -> dict[str, Any]:
+    """Detect empirical multivariate trajectory snowball loops, Signed Levy Area circulation,
+    loop-conditioned secular damage drift, surrogate null p-values, and lead time T_crit."""
+    payload: dict[str, Any] = {
+        "X": _to_plain(X),
+        "D": _to_plain(D),
+        "dt": float(dt),
+        "recurrence_radius": float(recurrence_radius),
+        "recurrence_percentile": float(recurrence_percentile),
+        "min_loop_length": int(min_loop_length),
+        "max_loop_length": int(max_loop_length),
+        "n_surrogates": int(n_surrogates),
+        "significance_alpha": float(significance_alpha),
+        "transient_ratio_threshold": float(transient_ratio_threshold),
+    }
+    if seed is not None:
+        payload["seed"] = int(seed)
+    if damage_threshold is not None:
+        payload["damage_threshold"] = float(damage_threshold)
+    call = _caller or ask
+    return call("analyze_trajectory_snowball", **payload)
+
+
+# ============================================================================
+# 15. analyze_tipping_cascades (climate::cascades + klimax::cycles, ADR 0197)
+# ============================================================================
+
+def analyze_tipping_cascades(
+    *,
+    mode: str = "all",
+    preset: str | None = None,
+    elements: Sequence[Mapping[str, Any]] | None = None,
+    couplings: Sequence[Mapping[str, Any]] | None = None,
+    domino: Mapping[str, Any] | None = None,
+    forcing: Mapping[str, Any] | None = None,
+    loops: Mapping[str, Any] | None = None,
+    state_x: Sequence[float] | None = None,
+    return_series: bool = False,
+    _caller=None,
+    **params: Any,
+) -> dict[str, Any]:
+    """Analyze coupled Earth-system or custom tipping cascades: isolated vs. domino thresholds,
+    RK4 trajectory propagation (Constant/LinearRamp/OvershootAndDecline), and live snowball loops."""
+    payload: dict[str, Any] = {k: _plain_deep(v) for k, v in params.items()}
+    payload["mode"] = str(mode)
+    payload["return_series"] = bool(return_series)
+    if preset is not None:
+        payload["preset"] = str(preset)
+    if elements is not None:
+        payload["elements"] = _plain_deep(elements)
+    if couplings is not None:
+        payload["couplings"] = _plain_deep(couplings)
+    if domino is not None:
+        payload["domino"] = _plain_deep(domino)
+    if forcing is not None:
+        payload["forcing"] = _plain_deep(forcing)
+    if loops is not None:
+        payload["loops"] = _plain_deep(loops)
+    if state_x is not None:
+        payload["state_x"] = _to_plain(state_x)
+    call = _caller or ask
+    return call("analyze_tipping_cascades", **payload)
+
+
+# ============================================================================
+# 16. analyze_rate_induced_tipping (climate::rtipping, ADR 0197)
+# ============================================================================
+
+def analyze_rate_induced_tipping(
+    *,
+    model: str = "compost_bomb",
+    mode: str = "analyze",
+    ramp_rate: float = 0.2,
+    rel_tol: float = 1e-7,
+    return_series: bool = False,
+    _caller=None,
+    **params: Any,
+) -> dict[str, Any]:
+    """Compute critical ramp rate r_crit, zero-static-bifurcation verification, pullback tracking lag,
+    escape time, and R-tipping safety margin across compost_bomb, shifted_double_well,
+    shifted_quadratic_basin, and amoc_rate_ramp."""
+    payload: dict[str, Any] = {k: _plain_deep(v) for k, v in params.items()}
+    payload["model"] = str(model)
+    payload["mode"] = str(mode)
+    payload["ramp_rate"] = float(ramp_rate)
+    payload["rel_tol"] = float(rel_tol)
+    payload["return_series"] = bool(return_series)
+    call = _caller or ask
+    return call("analyze_rate_induced_tipping", **payload)
+
+
+# ============================================================================
+# 17. attribute_climate_fingerprint (climate::attribution, ADR 0197)
+# ============================================================================
+
+def attribute_climate_fingerprint(
+    *,
+    mode: str | None = None,
+    y_obs: Sequence[float] | None = None,
+    X_signals: Sequence[Sequence[float]] | None = None,
+    signal_columns: Sequence[Sequence[float]] | None = None,
+    control_samples: Sequence[Sequence[float]] | None = None,
+    sigma0: Sequence[Sequence[float]] | None = None,
+    ensemble_sizes: Sequence[float] | None = None,
+    signal_names: Sequence[str] | None = None,
+    years: Sequence[float] | None = None,
+    series: Sequence[float] | None = None,
+    fingerprint: Mapping[str, Any] | None = None,
+    toe: Mapping[str, Any] | None = None,
+    _caller=None,
+    **params: Any,
+) -> dict[str, Any]:
+    """Run Ledoit-Wolf/Ribes regularized covariance, GLS & Allen-Stott TLS optimal fingerprinting
+    with residual consistency chi-square tests, and/or AR(1)-corrected Signal-to-Noise Time of Emergence."""
+    payload: dict[str, Any] = {k: _plain_deep(v) for k, v in params.items()}
+    if mode is not None:
+        payload["mode"] = str(mode)
+    if y_obs is not None:
+        payload["y_obs"] = _to_plain(y_obs)
+    if X_signals is not None:
+        payload["X_signals"] = _to_plain(X_signals)
+    if signal_columns is not None:
+        payload["signal_columns"] = _to_plain(signal_columns)
+    if control_samples is not None:
+        payload["control_samples"] = _to_plain(control_samples)
+    if sigma0 is not None:
+        payload["sigma0"] = _to_plain(sigma0)
+    if ensemble_sizes is not None:
+        payload["ensemble_sizes"] = _to_plain(ensemble_sizes)
+    if signal_names is not None:
+        payload["signal_names"] = [str(s) for s in signal_names]
+    if years is not None:
+        payload["years"] = _to_plain(years)
+    if series is not None:
+        payload["series"] = _to_plain(series)
+    if fingerprint is not None:
+        payload["fingerprint"] = _plain_deep(fingerprint)
+    if toe is not None:
+        payload["toe"] = _plain_deep(toe)
+    call = _caller or ask
+    return call("attribute_climate_fingerprint", **payload)
+
+
+# ============================================================================
+# 18. evaluate_adaptation_resilience (climate::adaptation, ADR 0197)
+# ============================================================================
+
+def evaluate_adaptation_resilience(
+    *,
+    mode: str = "timescales",
+    timescales: Mapping[str, Any] | None = None,
+    ratchet: Mapping[str, Any] | None = None,
+    sweep: Mapping[str, Any] | None = None,
+    rank: Mapping[str, Any] | None = None,
+    territories: Sequence[Mapping[str, Any]] | None = None,
+    purpose_mode: str | None = None,
+    return_series: bool = False,
+    _caller=None,
+    **params: Any,
+) -> dict[str, Any]:
+    """Evaluate adaptation timescales (R_adapt = tau_adapt / tau_phase), multi-cycle disaster-depletion
+    ratchet, early-intervention counterfactual sweep, and Neutrality Declaration s3.6-guarded territory ranking."""
+    payload: dict[str, Any] = {k: _plain_deep(v) for k, v in params.items()}
+    payload["mode"] = str(mode)
+    payload["return_series"] = bool(return_series)
+    if timescales is not None:
+        payload["timescales"] = _plain_deep(timescales)
+    if ratchet is not None:
+        payload["ratchet"] = _plain_deep(ratchet)
+    if sweep is not None:
+        payload["sweep"] = _plain_deep(sweep)
+    if rank is not None:
+        payload["rank"] = _plain_deep(rank)
+    if territories is not None:
+        payload["territories"] = _plain_deep(territories)
+    if purpose_mode is not None:
+        payload["purpose_mode"] = str(purpose_mode)
+    call = _caller or ask
+    return call("evaluate_adaptation_resilience", **payload)

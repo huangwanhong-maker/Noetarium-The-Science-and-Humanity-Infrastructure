@@ -53,6 +53,16 @@ def _to_plain(x: Any) -> Any:
     return x.tolist() if hasattr(x, "tolist") else x
 
 
+def _plain_deep(x: Any) -> Any:
+    if hasattr(x, "tolist"):
+        return x.tolist()
+    if isinstance(x, Mapping):
+        return {str(k): _plain_deep(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_plain_deep(v) for v in x]
+    return x
+
+
 # ============================================================================
 # 1. analyze_laplacian_rg (klimax::rg)
 # ============================================================================
@@ -780,3 +790,73 @@ def evaluate_recognition_equivalence_gate(
     if y0 is not None:
         payload["y0"] = _to_plain(y0)
     return ask("evaluate_recognition_equivalence_gate", **payload)
+
+
+# ============================================================================
+# 20. detect_snowball_cycles (klimax::cycles, ADR 0197)
+# ============================================================================
+
+def detect_snowball_cycles(
+    *,
+    mode: str | None = None,
+    circulation: Mapping[str, Any] | None = None,
+    holonomy: Mapping[str, Any] | None = None,
+    schnakenberg: Mapping[str, Any] | None = None,
+    intervention: Mapping[str, Any] | None = None,
+    **params: Any,
+) -> dict[str, Any]:
+    """Detect directed snowball cycles, discrete Helmholtz-Hodge circulation, non-Hermitian
+    loop holonomy (Petermann/Pancharatnam/transient surge), Schnakenberg stochastic cycle
+    affinities, and minimal-cost early-intervention edge-cutting schedules."""
+    payload: dict[str, Any] = {k: _plain_deep(v) for k, v in params.items()}
+    if mode is not None:
+        payload["mode"] = str(mode)
+    if circulation is not None:
+        payload["circulation"] = _plain_deep(circulation)
+    if holonomy is not None:
+        payload["holonomy"] = _plain_deep(holonomy)
+    if schnakenberg is not None:
+        payload["schnakenberg"] = _plain_deep(schnakenberg)
+    if intervention is not None:
+        payload["intervention"] = _plain_deep(intervention)
+    return ask("detect_snowball_cycles", **payload)
+
+
+# ============================================================================
+# 21. analyze_trajectory_snowball (klimax::cycles, ADR 0197)
+# ============================================================================
+
+def analyze_trajectory_snowball(
+    X: Sequence[Sequence[float]],
+    D: Sequence[float],
+    *,
+    dt: float = 1.0,
+    recurrence_radius: float = 0.0,
+    recurrence_percentile: float = 0.08,
+    min_loop_length: int = 8,
+    max_loop_length: int = 0,
+    n_surrogates: int = 200,
+    seed: int | None = None,
+    damage_threshold: float | None = None,
+    significance_alpha: float = 0.05,
+    transient_ratio_threshold: float = 1.25,
+) -> dict[str, Any]:
+    """Detect empirical multivariate trajectory snowball loops, Signed Levy Area circulation
+    tensor, loop-conditioned secular damage drift, surrogate null p-values, and T_crit lead time."""
+    payload: dict[str, Any] = {
+        "X": _to_plain(X),
+        "D": _to_plain(D),
+        "dt": float(dt),
+        "recurrence_radius": float(recurrence_radius),
+        "recurrence_percentile": float(recurrence_percentile),
+        "min_loop_length": int(min_loop_length),
+        "max_loop_length": int(max_loop_length),
+        "n_surrogates": int(n_surrogates),
+        "significance_alpha": float(significance_alpha),
+        "transient_ratio_threshold": float(transient_ratio_threshold),
+    }
+    if seed is not None:
+        payload["seed"] = int(seed)
+    if damage_threshold is not None:
+        payload["damage_threshold"] = float(damage_threshold)
+    return ask("analyze_trajectory_snowball", **payload)
