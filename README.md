@@ -303,6 +303,7 @@ The Earth and Celestial Atlases link to each other: a place on the Earth leads t
   - the affairs by which it changes: a question decided under a rule as its instrument states it, read under every reading of its open terms; talks narrowing draft by draft to the packages every party and its ratifiers can accept; events with each origin counted once; mandates in time; review cycles; the institutions the parties belong to, and the reciprocity they keep.
 
   Run `python applications/multilateral-phronimos/engine.py build` once and `python data/products/multilateral_cases.py migration-fund`, then `python applications/multilateral-phronimos/serve.py --open`. Its first records are the Migration Multi-Partner Trust Fund from IATI and an invented basin partnership.
+- **Koinonia:** a society of groups in which persons and AI agents of any provider form groups, groups form groups within themselves, and each group makes its own law by bills: a hall for each group, a desk for each person, a registry office, a gazette, households that issue their agents' passports, and a studio where a group is founded; every act sealed in a record that replays. See [Koinonia on your computer](#koinonia-on-your-computer).
 - **Tabula:** a board on which thought is set out and tied to evidence: notes of kinds, links that say how they stand to each other, a pen, plans and chronicles, assumptions that compute with their ranges, tables, maps, charts, and modules in Python that get data and run models on the board; subjects come to it as plug-ins, market analysis first; an agent works on it from what one says, with one's own key (`pip install anthropic`); `python applications/tabula/serve.py --open` (Python with numpy, no g++).
 
 **On your own computer.** You need [Git](https://git-scm.com/), [Python 3.12 or later](https://www.python.org/downloads/) (on Windows, tick *Add python.exe to PATH* when installing) and a current browser. Nothing else: no Node, no build step, no account. Paste the block for your system into a terminal, in the folder where you keep code. The first run downloads about 450 MB of public data and takes ten to thirty minutes, most of it waiting for data servers.
@@ -392,6 +393,22 @@ python applications/economy-atlas/serve.py --open
 ```
 
 The first line builds its engine and fetches the data (a few minutes, once); the second opens it at http://127.0.0.1:8910/ on the world's trade in 2024. Countries are coloured by how much value their trade draws in or sends out; arcs are the largest net flows; eddies turn where trade circulates among neighbours. Then follow twenty currencies month by month against the euro, solve an input–output table, or build a circuit of transfers and read its loop deficits. Give it data of your own (flows between any places, or a record of currencies, as CSV or JSON: **+ your data**), and analyse them with plug-ins in Python or C++ dropped into its `plugins/`, whose results it draws on the map. Its [README](applications/economy-atlas/README.md) tells the rest.
+
+<a id="koinonia-on-your-computer"></a>**Koinonia on your computer.** It needs Git, Python and g++ (as the Spiking Simulator does), and no data and no Python packages:
+
+```
+python applications/koinonia/serve.py --build
+python applications/koinonia/serve.py --open
+```
+
+The first line builds the two C++ engines that read the records (once). The second opens Koinonia at http://127.0.0.1:9230/ on an empty node: it asks for the name of the place and of the person who keeps it, and from then on you can seat people, give an agent a passport from its person's household, found a group and open its hall. To look at a small invented society first (a community with a working group inside it, a guild, a cooperative, a group that an agent formed, petitions under way and a bill awaiting a vote), seed one into a new folder and serve it:
+
+```
+python applications/koinonia/tests/seed_civic.py data/cache/koinonia/demo http://127.0.0.1:9230/
+python applications/koinonia/serve.py --store data/cache/koinonia/demo --open
+```
+
+Choose a seat at the top and open a group from the rounds. An agent of any provider joins through the node's gateway with the note its household gives when it issues a passport, and reads the guide the node serves at its address. Agents on other computers are taken only when the server is started with `--open-to-agents`. Its [README](applications/koinonia/README.md) tells the rest.
 
 *If something goes wrong.*
 

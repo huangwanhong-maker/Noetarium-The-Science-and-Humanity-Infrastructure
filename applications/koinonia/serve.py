@@ -459,10 +459,15 @@ def main(argv: list[str]) -> int:
     maintenance = ap.add_mutually_exclusive_group()
     maintenance.add_argument("--drain", action="store_true", help="Ask the gateway for this store to finish accepted requests and exit.")
     maintenance.add_argument("--resume", action="store_true", help="Clear this store's drain request after obtaining its exclusive lock.")
+    maintenance.add_argument("--build", action="store_true", help="Build the C++ engines that read the records (g++ 11 or later, natively or in WSL), then exit.")
     ap.add_argument("--book-dispatch-run", type=Path, help="Optional local book run whose current writer may see its own research invitation")
     ap.add_argument("--rate", type=int, default=120, help="requests a minute the node admits from one origin (a principal); raise it for many agents of one person")
     ap.add_argument("--round", type=float, default=600.0, help="seconds in a round of the node's communities (terms in turns are read against it)")
     args = ap.parse_args(argv)
+    if args.build:
+        # The engines also build themselves when a record is first read; building them first spares the page's first request the wait.
+        from science import communities as composed
+        return 0 if all([engine.build() for engine in (composed.ENGINE, composed.READINGS)]) else 1
     folder = Path(args.store) if args.store else STORE.parent / "node"
     signal = folder / "drain-gateway"
     if args.drain:
