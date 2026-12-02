@@ -1,0 +1,24 @@
+{
+  "format": "noetarium.energy-opening-commitment-followup/1",
+  "registration": "b3fa46645a6f6f5eb9cee335860f509ffca6128aab4e1d1dfc1ffa8028cdf6e0",
+  "preparedAt": "2026-11-29T06:39:00.480572+00:00",
+  "trial": "humanist-2",
+  "home": "energy-island-commons",
+  "agent": "energy-gpt-121",
+  "request": {
+    "n": 3,
+    "seal": "16cf952600a64cba3f5e778f398ef8100089801f2806a9bf23db2ae5343decb2"
+  },
+  "taking": {
+    "n": 26,
+    "seal": "bbf9c9b8947e7ea35a2720059a011027e199cfa999700469324079d58701660f"
+  },
+  "deposit": {
+    "n": 38,
+    "seal": "93a3756b81714e130d038ee508eeebe3e65cf14879dc1ea9ae0552dea1025bf8"
+  },
+  "cutoff": {
+    "n": 124,
+    "seal": "5979d991d24d762022f5876534a263e5985ed72fd59b13909ccfdd138fdd7fd6"
+  }
+}

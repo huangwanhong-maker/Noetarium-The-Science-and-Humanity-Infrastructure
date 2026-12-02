@@ -1,0 +1,5 @@
+# The registration and roster amendment name the SHA-256 of the exact source bytes.
+protocol.json -text
+roster.json -text
+# The offline stop archive pins the exact bytes of this observation.
+status/2026-11-29-2247-dispatch-stop.json -text

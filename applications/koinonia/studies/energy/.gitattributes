@@ -1,0 +1,5 @@
+# Records made while the study ran name the SHA-256 of these exact source bytes: the baseline of the charter-origin round
+# (research/experiments/2026-11-28-urban-energy-climate/status/2026-11-29-charter-origin-1-baseline.json) and the working
+# trajectory. They are kept byte for byte, with no conversion of line endings.
+energy_charter_round.py -text
+energy_home_enquiry_work.py -text

@@ -54,7 +54,7 @@ def principal_credential(node, home: str, person: str) -> str:
     return token
 
 
-def issue(node, home: str, principal: str, body: dict, address: str = "local") -> dict:
+def issue(node, home: str, principal: str, body: dict, address: str = "local", *, holder_digest: str | None = None) -> dict:
     """Issues a passport at a household for one of its operatives: {"operative", "provider", "model", "kinds", "matters", "communities",
     "allowance", "slice", "term": {"since", "until", "from", "to"}, "parent"}. Answers {passport, credential, mandate, head}: the
     credential shown once. Raises ValueError with the household's reason when it refuses."""
@@ -71,7 +71,13 @@ def issue(node, home: str, principal: str, body: dict, address: str = "local") -
         raise ValueError("a passport names the communities in which it may be used")
     term = body.get("term") or {}
     n = 1 + sum(1 for m in st.get("mandates", []) if m["holder"] == operative)
-    token, digest = api.credential()
+    if holder_digest is None:
+        token, digest = api.credential()
+    else:
+        # A principal service may already have delivered a distinct bearer into the holder's private custody.
+        if len(holder_digest) != 64 or any(c not in '0123456789abcdef' for c in holder_digest):
+            raise ValueError('The holder credential digest is malformed.')
+        token, digest = None, holder_digest
     grant = {"id": str(body.get("id") or f"m-{operative.replace('/', '-')}-{n}"), "principal": principal, "holder": operative,
              "kinds": list(body.get("kinds") or KINDS), "matters": list(body.get("matters") or []), "allowance": dict(body.get("allowance") or {}),
              "slice": dict(body.get("slice") or {}), "from": int(term.get("from", 0)), "to": int(term.get("to", 100000)), "communities": communities,
@@ -84,14 +90,20 @@ def issue(node, home: str, principal: str, body: dict, address: str = "local") -
     o = node.step(home, [act])["outcomes"][0]
     if not o.get("admitted"):
         raise ValueError(f"the household refused the mandate: {o['reason']}")
-    p = node.session(home).ask("passport.issue", mandate=grant["id"], home=home, at=node.now(), model=str(body.get("model", "")),
+    passport, head = passport_document(node, home, grant['id'], operative, body)
+    return {"passport": passport, "credential": token, "mandate": grant["id"], "head": head}
+
+
+def passport_document(node, home, ident, operative, body):
+    """Witness the current household proof of an existing mandate without issuing another grant."""
+    p = node.session(home).ask("passport.issue", mandate=ident, home=home, at=node.now(), model=str(body.get("model", "")),
                                label=str(body.get("label", operative)), node=node.url)
     if not p["admitted"]:
-        raise ValueError(f"no passport for {grant['id']}: {p['reason']}")
+        raise ValueError(f"no passport for {ident}: {p['reason']}")
     passport = p["passport"]
     if node.notary:
         passport["issuer"]["witnesses"] = [node.witness({"community": home, "size": p["head"]["size"], "root": p["head"]["root"]})]
-    return {"passport": passport, "credential": token, "mandate": grant["id"], "head": p["head"]}
+    return passport, p['head']
 
 
 def revoke(node, home: str, principal: str, mandate: str, address: str = "local") -> dict:

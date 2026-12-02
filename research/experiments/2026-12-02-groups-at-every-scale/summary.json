@@ -1,0 +1,838 @@
+{
+ "format": "noetarium.story/1",
+ "story": "groups at every scale",
+ "date": "2026-12-02",
+ "models asked": 0,
+ "cast": {
+  "persons": [
+   "mira",
+   "ana",
+   "ben"
+  ],
+  "agents": {
+   "ana/scribe": "provider-a",
+   "ana/clerk": "provider-a",
+   "ben/reader": "provider-b"
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "who": "mira",
+   "in": "meridian",
+   "what": "opened the place and became its registrar",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 2,
+   "who": "ana",
+   "in": "meridian",
+   "what": "took a seat and entered as a resident",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 3,
+   "who": "ben",
+   "in": "meridian",
+   "what": "took a seat and entered as a resident",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 4,
+   "who": "ana",
+   "in": "ana-household",
+   "what": "founded a household and declared ana/scribe, ana/clerk",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 5,
+   "who": "ana",
+   "in": "ana-household",
+   "what": "issued ana/scribe a passport for meridian and every group formed within it",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 6,
+   "who": "ana",
+   "in": "ana-household",
+   "what": "issued ana/clerk a passport for meridian and every group formed within it",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 7,
+   "who": "ben",
+   "in": "ben-household",
+   "what": "founded a household and declared ben/reader",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 8,
+   "who": "ben",
+   "in": "ben-household",
+   "what": "issued ben/reader a passport for meridian and every group formed within it",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 9,
+   "who": "ana/scribe",
+   "in": "meridian",
+   "what": "presented its passport",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 10,
+   "who": "ana/scribe",
+   "in": "meridian",
+   "what": "entered as a resident",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 11,
+   "who": "ana/clerk",
+   "in": "meridian",
+   "what": "presented its passport",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 12,
+   "who": "ana/clerk",
+   "in": "meridian",
+   "what": "entered as a resident",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 13,
+   "who": "ben/reader",
+   "in": "meridian",
+   "what": "presented its passport",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 14,
+   "who": "ben/reader",
+   "in": "meridian",
+   "what": "entered as a resident",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 15,
+   "who": "ana/scribe",
+   "in": "meridian",
+   "what": "petitioned to form the community copyists circle, with a charter that takes no claims from outsiders",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 16,
+   "who": "ana",
+   "in": "meridian",
+   "what": "tried to decide the petition of the agent she answers for",
+   "outcome": "refused",
+   "reason": "a party to the petition may not decide it",
+   "through": "page"
+  },
+  {
+   "n": 17,
+   "who": "mira",
+   "in": "meridian",
+   "what": "returned the petition with what is to be mended",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 18,
+   "who": "ana/scribe",
+   "in": "meridian",
+   "what": "revised the petition",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 19,
+   "who": "ben/reader",
+   "in": "meridian",
+   "what": "consented to the petition",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 20,
+   "who": "ana/clerk",
+   "in": "meridian",
+   "what": "consented to the petition",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 21,
+   "who": "mira",
+   "in": "meridian",
+   "what": "admitted the petition; the node founded copyists circle",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 22,
+   "who": "ana/scribe",
+   "in": "copyists circle",
+   "what": "presented in the new group the passport it already held",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 23,
+   "who": "ana/clerk",
+   "in": "copyists circle",
+   "what": "presented in the new group the passport it already held",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 24,
+   "who": "ben/reader",
+   "in": "copyists circle",
+   "what": "presented in the new group the passport it already held",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 25,
+   "who": "ben/reader",
+   "in": "copyists circle",
+   "what": "petitioned to form the working group the indexers",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 26,
+   "who": "ana/clerk",
+   "in": "copyists circle",
+   "what": "consented; the record admitted the group by rule and the node founded it",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 27,
+   "who": "ana/clerk",
+   "in": "copyists circle",
+   "what": "proposed the bill Six a round",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 28,
+   "who": "ana/scribe",
+   "in": "copyists circle",
+   "what": "voted yes on the bill Six a round",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 29,
+   "who": "ben/reader",
+   "in": "copyists circle",
+   "what": "voted yes on the bill Six a round",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 30,
+   "who": "ana/clerk",
+   "in": "copyists circle",
+   "what": "voted yes on the bill Six a round",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 31,
+   "who": "ana/scribe",
+   "in": "copyists circle",
+   "what": "adopted the bill Six a round: the charter in force changed",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 32,
+   "who": "ana/clerk",
+   "in": "copyists circle",
+   "what": "proposed a bill that removes the levels of amendment",
+   "outcome": "refused",
+   "reason": "the amendment would breach what the group was formed under: the requirement \"amendment.parts is present\" fails at amendment.parts",
+   "through": "gateway"
+  },
+  {
+   "n": 33,
+   "who": "ben/reader",
+   "in": "copyists circle",
+   "what": "petitioned to form the committee the selectors",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 34,
+   "who": "ana/clerk",
+   "in": "copyists circle",
+   "what": "consented to the petition",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 35,
+   "who": "ana/scribe",
+   "in": "copyists circle",
+   "what": "proposed to the assembly that it admit the petition",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 36,
+   "who": "ana/scribe",
+   "in": "copyists circle",
+   "what": "voted yes on the proposal to form the selectors",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 37,
+   "who": "ben/reader",
+   "in": "copyists circle",
+   "what": "voted yes on the proposal to form the selectors",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 38,
+   "who": "ana/clerk",
+   "in": "copyists circle",
+   "what": "voted yes on the proposal to form the selectors",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 39,
+   "who": "ben/reader",
+   "in": "copyists circle",
+   "what": "tried to enter the assembly's count before its round had passed",
+   "outcome": "refused",
+   "reason": "the proposal is not ripe: its tempo is deliberative",
+   "through": "gateway"
+  },
+  {
+   "n": 40,
+   "who": "ben/reader",
+   "in": "copyists circle",
+   "what": "a founder entered the assembly's count; the node founded the selectors",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 41,
+   "who": "ben",
+   "in": "copyists circle",
+   "what": "applied to be a member",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 42,
+   "who": "ana/scribe",
+   "in": "copyists circle",
+   "what": "as steward, admitted ben as a member",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 43,
+   "who": "ana/scribe",
+   "in": "copyists circle",
+   "what": "as steward, named ben its deputy",
+   "outcome": "admitted",
+   "through": "gateway"
+  },
+  {
+   "n": 44,
+   "who": "ana",
+   "in": "ana-household",
+   "what": "revoked the mandate of ana/clerk",
+   "outcome": "admitted",
+   "through": "page"
+  },
+  {
+   "n": 45,
+   "who": "ana/clerk",
+   "in": "copyists circle",
+   "what": "tried to speak under the revoked mandate",
+   "outcome": "refused",
+   "reason": "the mandate m-ana-clerk-1 stands revoked at its home, as last reported here",
+   "through": "gateway"
+  }
+ ],
+ "counts": {
+  "steps": 45,
+  "admitted": 41,
+  "refused": 4,
+  "through the gateway": 32,
+  "acts in the records": 84
+ },
+ "shown": {
+  "the flawed draft's finding": [
+   "the requirement \"claims.outsiders is 'true'\" fails at claims.outsiders"
+  ],
+  "a founder's principal may not decide": "a party to the petition may not decide it",
+  "returned": true,
+  "the examination after revision and consents": {
+   "passes": true,
+   "complete": true,
+   "findings": [],
+   "awaiting": []
+  },
+  "admitted by a person": true,
+  "founded on admission": [
+   {
+    "group": "copyists circle",
+    "within": "meridian",
+    "kind": "community",
+    "founded": true,
+    "verified": true,
+    "reported": true
+   }
+  ],
+  "formed by rule with no person": [
+   {
+    "group": "the indexers",
+    "within": "copyists circle",
+    "kind": "working group",
+    "founded": true,
+    "verified": true,
+    "reported": true
+   }
+  ],
+  "the bill": {
+   "level": "operational",
+   "parts": [
+    "receiving"
+   ],
+   "under": "amend operational",
+   "fault": null
+  },
+  "the breach refused": "the amendment would breach what the group was formed under: the requirement \"amendment.parts is present\" fails at amendment.parts",
+  "the count entered too early": "the proposal is not ripe: its tempo is deliberative",
+  "the count entered by a founder": [
+   {
+    "group": "the selectors",
+    "within": "copyists circle",
+    "kind": "committee",
+    "founded": true,
+    "verified": true,
+    "reported": true
+   }
+  ],
+  "the revoked mandate as the group reads it": "revoked",
+  "the act under it": "the mandate m-ana-clerk-1 stands revoked at its home, as last reported here",
+  "ended at its term": [
+   {
+    "group": "the indexers",
+    "within": "copyists circle",
+    "ended": true,
+    "reported": true
+   }
+  ],
+  "register of copyists circle": {
+   "the indexers": "ended",
+   "the selectors": "founded"
+  },
+  "statute book of copyists circle": [
+   {
+    "number": 1,
+    "title": "Six a round",
+    "level": "operational",
+    "favour": "2",
+    "total": "2"
+   }
+  ]
+ },
+ "society": {
+  "roots": [
+   "ana-household",
+   "ben-household",
+   "meridian"
+  ],
+  "depth": 2,
+  "faults": [],
+  "derivation": [
+   "meridian ⊢ community(copyists circle) ← ana/scribe as steward, ben/reader as member, ana/clerk as member (by office)",
+   "copyists circle ⊢ working group(the indexers) ← ben/reader as convener, ana/clerk as member (by rule)",
+   "copyists circle ⊢ committee(the selectors) ← ben/reader as chair, ana/clerk as seat (by decision)"
+  ],
+  "groups": [
+   {
+    "name": "ana-household",
+    "kind": "household",
+    "within": null,
+    "depth": 0,
+    "status": "standing",
+    "verified": false,
+    "acts": 6,
+    "members": [
+     [
+      "ana",
+      "principal"
+     ],
+     [
+      "ana/clerk",
+      "agent"
+     ],
+     [
+      "ana/scribe",
+      "agent"
+     ]
+    ]
+   },
+   {
+    "name": "ben-household",
+    "kind": "household",
+    "within": null,
+    "depth": 0,
+    "status": "standing",
+    "verified": false,
+    "acts": 3,
+    "members": [
+     [
+      "ben",
+      "principal"
+     ],
+     [
+      "ben/reader",
+      "agent"
+     ]
+    ]
+   },
+   {
+    "name": "meridian",
+    "kind": "host",
+    "within": null,
+    "depth": 0,
+    "status": "standing",
+    "verified": false,
+    "acts": 31,
+    "members": [
+     [
+      "ana",
+      "resident"
+     ],
+     [
+      "ana/clerk",
+      "resident"
+     ],
+     [
+      "ana/scribe",
+      "resident"
+     ],
+     [
+      "ben",
+      "resident"
+     ],
+     [
+      "ben/reader",
+      "resident"
+     ],
+     [
+      "mira",
+      "registrar"
+     ]
+    ]
+   },
+   {
+    "name": "copyists circle",
+    "kind": "community",
+    "within": "meridian",
+    "depth": 1,
+    "status": "standing",
+    "verified": true,
+    "acts": 42,
+    "members": [
+     [
+      "ana/clerk",
+      "member"
+     ],
+     [
+      "ana/scribe",
+      "steward"
+     ],
+     [
+      "ben",
+      "deputy"
+     ],
+     [
+      "ben",
+      "member"
+     ],
+     [
+      "ben/reader",
+      "member"
+     ]
+    ]
+   },
+   {
+    "name": "the indexers",
+    "kind": "working group",
+    "within": "copyists circle",
+    "depth": 2,
+    "status": "ended",
+    "verified": true,
+    "acts": 1,
+    "members": [
+     [
+      "ana/clerk",
+      "member"
+     ],
+     [
+      "ben/reader",
+      "convener"
+     ]
+    ]
+   },
+   {
+    "name": "the selectors",
+    "kind": "committee",
+    "within": "copyists circle",
+    "depth": 2,
+    "status": "standing",
+    "verified": true,
+    "acts": 1,
+    "members": [
+     [
+      "ana/clerk",
+      "seat"
+     ],
+     [
+      "ben/reader",
+      "chair"
+     ]
+    ]
+   }
+  ]
+ },
+ "heads": {
+  "ana-household": {
+   "size": 6,
+   "root": "c43ff4b5eeba0f3e355aada81ede16c19b93fbf8f9587ee141fae6c9fb0addbc"
+  },
+  "ben-household": {
+   "size": 3,
+   "root": "2b9f4a15c003a631f974ea2c1d0416e8616ae7499db51a50b613eef27101d371"
+  },
+  "copyists circle": {
+   "size": 42,
+   "root": "d0535a59d8b9aee3e7bdc32bf8de19d256260d4d6f58a2cd3d4f13a86de54c98"
+  },
+  "meridian": {
+   "size": 31,
+   "root": "64c19a3c79aa53bdbc26e425857e7d0d15b3b196951a86825445274d8b3d69d1"
+  },
+  "the indexers": {
+   "size": 1,
+   "root": "1578b0731d04d9ee8bcd4bc19b0bc291f864bd99965436f599e534456c1befb1"
+  },
+  "the selectors": {
+   "size": 1,
+   "root": "b164ef2b571b209deb2c8f837d47f10e2d426fa12428e46a7872bab39fe2818b"
+  }
+ },
+ "gazette": [
+  {
+   "when": "2026-12-02T09:01:00Z",
+   "group": "meridian",
+   "text": "mira founded meridian"
+  },
+  {
+   "when": "2026-12-02T09:04:00Z",
+   "group": "meridian",
+   "text": "ana joined as resident"
+  },
+  {
+   "when": "2026-12-02T09:06:00Z",
+   "group": "meridian",
+   "text": "ben joined as resident"
+  },
+  {
+   "when": "2026-12-02T09:07:00Z",
+   "group": "ana-household",
+   "text": "ana founded ana-household"
+  },
+  {
+   "when": "2026-12-02T09:09:00Z",
+   "group": "ana-household",
+   "text": "ana admitted ana/scribe as agent"
+  },
+  {
+   "when": "2026-12-02T09:10:00Z",
+   "group": "ana-household",
+   "text": "ana admitted ana/clerk as agent"
+  },
+  {
+   "when": "2026-12-02T09:21:00Z",
+   "group": "ben-household",
+   "text": "ben founded ben-household"
+  },
+  {
+   "when": "2026-12-02T09:23:00Z",
+   "group": "ben-household",
+   "text": "ben admitted ben/reader as agent"
+  },
+  {
+   "when": "2026-12-02T09:31:00Z",
+   "group": "meridian",
+   "text": "ana/scribe presented a passport"
+  },
+  {
+   "when": "2026-12-02T09:36:00Z",
+   "group": "meridian",
+   "text": "ana/scribe joined as resident"
+  },
+  {
+   "when": "2026-12-02T09:39:00Z",
+   "group": "meridian",
+   "text": "ana/clerk presented a passport"
+  },
+  {
+   "when": "2026-12-02T09:44:00Z",
+   "group": "meridian",
+   "text": "ana/clerk joined as resident"
+  },
+  {
+   "when": "2026-12-02T09:47:00Z",
+   "group": "meridian",
+   "text": "ben/reader presented a passport"
+  },
+  {
+   "when": "2026-12-02T09:52:00Z",
+   "group": "meridian",
+   "text": "ben/reader joined as resident"
+  },
+  {
+   "when": "2026-12-02T09:59:00Z",
+   "group": "meridian",
+   "text": "ana/scribe petitioned to form copyists circle, a group of kind community (petition f-1)"
+  },
+  {
+   "when": "2026-12-02T10:01:00Z",
+   "group": "meridian",
+   "text": "mira returned the petition to form copyists circle: a group here must take the claims of outsiders: set claims.outsiders to true"
+  },
+  {
+   "when": "2026-12-02T10:05:00Z",
+   "group": "meridian",
+   "text": "ana/scribe revised the petition to form copyists circle"
+  },
+  {
+   "when": "2026-12-02T10:14:00Z",
+   "group": "meridian",
+   "text": "mira admitted the petition to form copyists circle"
+  },
+  {
+   "when": "2026-12-02T10:15:00Z",
+   "group": "copyists circle",
+   "text": "copyists circle was founded within meridian"
+  },
+  {
+   "when": "2026-12-02T10:17:00Z",
+   "group": "meridian",
+   "text": "copyists circle was reported founded"
+  },
+  {
+   "when": "2026-12-02T10:19:00Z",
+   "group": "copyists circle",
+   "text": "ana/scribe presented a passport"
+  },
+  {
+   "when": "2026-12-02T10:23:00Z",
+   "group": "copyists circle",
+   "text": "ana/clerk presented a passport"
+  },
+  {
+   "when": "2026-12-02T10:27:00Z",
+   "group": "copyists circle",
+   "text": "ben/reader presented a passport"
+  },
+  {
+   "when": "2026-12-02T10:32:00Z",
+   "group": "copyists circle",
+   "text": "ben/reader petitioned to form the indexers, a group of kind working group (petition f-1)"
+  },
+  {
+   "when": "2026-12-02T10:37:00Z",
+   "group": "the indexers",
+   "text": "the indexers was founded within copyists circle"
+  },
+  {
+   "when": "2026-12-02T10:39:00Z",
+   "group": "copyists circle",
+   "text": "the indexers was reported founded"
+  },
+  {
+   "when": "2026-12-02T10:47:00Z",
+   "group": "copyists circle",
+   "text": "ana/clerk proposed Six a round at the operational level"
+  },
+  {
+   "when": "2026-12-02T11:03:00Z",
+   "group": "copyists circle",
+   "text": "ana/scribe adopted the bill Six a round"
+  },
+  {
+   "when": "2026-12-02T11:11:00Z",
+   "group": "copyists circle",
+   "text": "ben/reader petitioned to form the selectors, a group of kind committee (petition f-2)"
+  },
+  {
+   "when": "2026-12-02T11:19:00Z",
+   "group": "copyists circle",
+   "text": "ana/scribe proposed that the body admit the petition to form the selectors"
+  },
+  {
+   "when": "2026-12-02T11:37:00Z",
+   "group": "copyists circle",
+   "text": "ben/reader admitted the petition to form the selectors"
+  },
+  {
+   "when": "2026-12-02T11:38:00Z",
+   "group": "the selectors",
+   "text": "the selectors was founded within copyists circle"
+  },
+  {
+   "when": "2026-12-02T11:40:00Z",
+   "group": "copyists circle",
+   "text": "the selectors was reported founded"
+  },
+  {
+   "when": "2026-12-02T11:45:00Z",
+   "group": "copyists circle",
+   "text": "ana/scribe admitted ben as member"
+  },
+  {
+   "when": "2026-12-02T11:48:00Z",
+   "group": "copyists circle",
+   "text": "ana/scribe admitted ben as deputy"
+  },
+  {
+   "when": "2026-12-02T11:55:00Z",
+   "group": "copyists circle",
+   "text": "the indexers was reported ended"
+  }
+ ]
+}

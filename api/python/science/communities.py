@@ -34,6 +34,22 @@ the registries.
     communities.reading(s, "share of decisions", act="answer", field="outcome", kinds="adopted, returned")
     communities.power(s, "tenure by office", position="steward"); communities.listing(s, node, "notary", "2026-12-01")
 
+Groups at every scale (thesmos's decisions 0016 to 0019): a group is formed within another by a petition examined against the upstream
+group's formation rule, founded in a record of its own from its certificate, and legislates for itself by bills, which are JSON Patches
+on its charter; the forms are the domain's catalogue of kinds, each with a template charter.
+
+    communities.forms(); communities.charter_from("community", "readers circle", purpose); communities.first_holders("community", "ana", ["ben"])
+    host.examine("community", name, charter, holders, "ana", trial=True)   # {passes, complete, findings, awaiting, rule, draft, would admit}
+    host.step([{"author": "ana", "kind": "request", "turn": 2, "holders": holders,
+                "fields": {"type": "formation", "id": "f-1", "kind": "community", "name": name, "charter": charter}}])
+    host.petition("f-1"); host.formation(); host.certificate(name)       # the petition, the rules and the register, the certificate
+    f = communities.founding_within(host, name, parties)                 # {constitution, act, certificate}
+    born = communities.Session(f["constitution"], [], [f["act"]]); communities.verify_birth(host, born)
+    communities.society([host, born])                                    # {groups, roots, memberships, faults, depth, derivation}
+    b = born.bill(charter=edited)                                        # {patch, applies, parts, places, level, decisions, under, fault, charter}
+    born.charter(); born.legislation("ana"); born.decisions(); born.continuity(); born.tally("c-1")
+    communities.viability(charter, holders); communities.requirement(text, charter); communities.tell("instant runoff", ballots)
+
 The computations are composed in ``api/cpp/science/communities.hpp``, which documents the shapes of parties, acts and ballots.
 """
 
@@ -44,8 +60,10 @@ import json
 import secrets
 import subprocess
 import threading
+from functools import wraps
 from pathlib import Path
 
+from . import archive
 from .engines import Engine, EngineError, clean  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -225,6 +243,7 @@ class Host:
         self.proc: subprocess.Popen | None = None
         self.generation = 0
         self.stamp: int | None = None
+        self.session_heads: dict[str, tuple[tuple[int, str], tuple[int, str]]] = {}
 
     def alive(self) -> bool:
         if self.proc is None or self.proc.poll() is not None:
@@ -242,12 +261,25 @@ class Host:
         self.stamp = self.engine.program.stat().st_mtime_ns
         self.generation += 1
 
-    def ask(self, op: str, timeout: float = 600.0, **request) -> dict:
-        payload = (json.dumps(clean({"op": f"communities.{op}", **request}), allow_nan=False) + "\n").encode("utf-8")
+    def ask(self, op: str, timeout: float = 600.0, *, _generation: int | None = None, _journal=None, _chronicle=None, **request) -> dict:
         with self.lock:
             if not self.alive():
                 self.close()
                 self._start()
+            if _generation is not None and _generation != self.generation:
+                if op == "open":
+                    # A new native process can reuse session numbers from the old one.
+                    request.pop("replaces", None)
+                else:
+                    raise Lost("the session belongs to an earlier engine process")
+            ident = request.get("replaces" if op == "open" else "session", "")
+            confirmed = self.session_heads.get(ident)
+            if confirmed:
+                if _journal is not None and confirmed[0] != _journal:
+                    raise Stale("the behaviour journal is stale: another step moved it first")
+                if _chronicle is not None and confirmed[1] != _chronicle:
+                    raise Stale("the chronicle is stale: another step moved it first")
+            payload = (json.dumps(clean({"op": f"communities.{op}", **request}), allow_nan=False) + "\n").encode("utf-8")
             proc = self.proc
             watchdog = threading.Timer(timeout, proc.kill)
             watchdog.start()
@@ -262,13 +294,22 @@ class Host:
             if not line.strip():
                 self.close()
                 raise Lost(f"the engine's process for sessions ended while asked {op}")
-        answer = json.loads(line.decode("utf-8", errors="replace"))
-        if not answer.get("ok"):
-            raise EngineError(str(answer.get("error", "the engine failed")))
-        return answer["result"]
+            answer = json.loads(line)
+            if not answer.get("ok"):
+                raise EngineError(str(answer.get("error", "the engine failed")))
+            result = answer["result"]
+            if op == "open":
+                self.session_heads.pop(request.get("replaces", ""), None)
+            if op in ("open", "step") and "journal" in result:
+                journal, head = result["journal"], result["head"]
+                self.session_heads[result.get("session", ident)] = (journal["size"], journal["seal"]), (head["size"], head["root"])
+            if op == "close":
+                self.session_heads.pop(ident, None)
+            return result
 
     def close(self) -> None:
         with self.lock:
+            self.session_heads.clear()
             if self.proc is not None:
                 try:
                     self.proc.kill()
@@ -288,6 +329,15 @@ def host() -> Host:
         if _HOST is None:
             _HOST = Host()
         return _HOST
+
+
+def _session_operation(method):
+    """Keep the native command, generation and the matching Python record update under one lock."""
+    @wraps(method)
+    def locked(self, *args, **kwargs):
+        with self.host.lock:
+            return method(self, *args, **kwargs)
+    return locked
 
 
 class Session:
@@ -323,8 +373,9 @@ class Session:
             request["brief"] = brief
         return request
 
+    @_session_operation
     def _open(self, acts: list[dict], seals: list[str] | None = None, state: bool = False, brief: list | None = None) -> dict:
-        r = self.host.ask("open", **self._request(acts, seals, state, brief))
+        r = self.host.ask("open", _generation=self.generation, **self._request(acts, seals, state, brief))
         refused = {x["n"] for x in r["refused"]}
         self.record = [a for k, a in enumerate(acts, 1) if k not in refused]
         self.seals = list(r["seals"])
@@ -336,13 +387,16 @@ class Session:
         self.head = {"size": r["head"]["size"], "root": r["head"]["root"]}
         self.digest, self.community = r["digest"], r["head"].get("community", self.community)
 
+    @_session_operation
     def reopen(self, parties: list[dict] | None = None, state: bool = False, brief: list | None = None) -> dict:
         """Opens the session again from its record (with the parties given, if any). With the same parties the record must replay as it
         was sealed; with others, it is folded again as the full fold would fold it, and what it admits is the record."""
         same = parties is None or [dict(p) for p in parties] == self.parties
         if parties is not None:
             self.parties = [dict(p) for p in parties]
-        r = self.host.ask("open", **self._request(self.record, self.seals if same else None, state, brief))
+        prior = len(self.journal), self.journal[-1]["seal"] if self.journal else archive.GENESIS
+        r = self.host.ask("open", _generation=self.generation, _journal=prior, _chronicle=(self.head["size"], self.head["root"]),
+                          **self._request(self.record, self.seals if same else None, state, brief))
         if same and (r["refused"] or r.get("replays") is False):
             raise EngineError(f"the session's record does not replay as it was sealed (it differs at {r.get('differs_at')}; {len(r['refused'])} acts refused)")
         refused = {x["n"] for x in r["refused"]}
@@ -352,13 +406,14 @@ class Session:
         self._took(r)
         return r
 
+    @_session_operation
     def ask(self, op: str, **request) -> dict:
         """An operation on this session, opening it again once if the engine lost it."""
         for attempt in (0, 1):
             if self.generation != self.host.generation or not self.host.alive():
                 self.reopen()
             try:
-                return self.host.ask(op, session=self.id, **request)
+                return self.host.ask(op, session=self.id, _generation=self.generation, **request)
             except Lost:
                 if attempt:
                     raise
@@ -368,6 +423,7 @@ class Session:
                 self.generation = -1
         raise Lost("the session could not be asked")
 
+    @_session_operation
     def step(self, acts: list[dict], brief: list | None = None, state: bool = False) -> dict:
         """Puts acts to the community's rules on the session's state; answers each act's outcome (and, for an act carrying "conduct",
         the episode's entry in the journal), the seals, the new heads, the journal's new entries, and the state and briefings if asked.
@@ -377,9 +433,25 @@ class Session:
             request["brief"] = brief
         if state:
             request["state"] = True
-        r = self.ask("step", **request)
-        if r.get("stale"):
-            raise Stale(r["reason"])
+        before = len(self.journal), self.journal[-1]["seal"] if self.journal else archive.GENESIS
+        try:
+            r = self.ask("step", _journal=before, **request)
+            if r.get("stale"):
+                raise Stale(r["reason"])
+            journal = r["journal"]
+            added = journal["entries"]
+            if (journal["size"] != before[0] + len(added) or
+                journal["seal"] != (added[-1]["seal"] if added else before[1]) or
+                archive.first_journal_fault(added, before[1]) is not None):
+                raise EngineError("the returned behaviour journal does not extend the previously confirmed head")
+        except Stale:
+            raise
+        except (EngineError, ValueError, KeyError):
+            # A native batch can fail after recording its first observation. Discard that session;
+            # the next request reopens from the last fully checked record and journal.
+            self.close()
+            self.generation = -1
+            raise
         for item, o in zip(acts, r["outcomes"]):
             if o.get("admitted"):
                 a = {k: v for k, v in item.items() if k != "conduct"}
@@ -440,9 +512,66 @@ class Session:
             raise ValueError(f"no passport for {issued['id']}: {p['reason']}")
         return {"passport": p["passport"], "credential": token, "head": p["head"]}
 
+    # ---- Groups at every scale (thesmos's decisions 0016 to 0019) -------------------------------------------------------------------
+    def charter(self) -> dict:
+        """The charter in force as a document, its digest, the level of each part and the rules of amendment."""
+        return self.view("charter")
+
+    def legislation(self, reader: str | None = None) -> dict:
+        """The bills open and the statute book as a reader may see them, the other open proposals, and every decision."""
+        return self.view("legislation", reader)
+
+    def formation(self) -> dict:
+        """The formation rules, the register of groups formed within, the petitions with their examinations, and this group's origin."""
+        return self.view("formation")
+
+    def petition(self, id: str) -> dict:
+        return self.view("petition", id=id)
+
+    def certificate(self, group: str) -> dict:
+        """The certificate of a group formed within this one: {certificate, text, within, status, heads, charter}."""
+        return self.view("certificate", group=group)
+
+    def continuity(self) -> dict:
+        """The stalls of the state with their remedies, who acts in what, and the viability of the charter in force."""
+        return self.view("continuity")
+
+    def decisions(self) -> dict:
+        return self.view("decisions")
+
+    def examine(self, kind: str, name: str, charter: dict | str, holders: list, party: str, bearer: str = "", trial: bool = False, mandate: str = "",
+                when: str = "", revises: str = "") -> dict:
+        """The examination a petition to form a group would meet now: {passes, complete, findings, awaiting, rule, draft}; with ``trial``,
+        whether the fold would admit the petition (at the instant ``when``, else at the last act's). With ``revises``, the draft is
+        examined in the place of that petition, which keeps its kind and name, and is tried as its revision: {.., would admit, reason}."""
+        request = {"kind": kind, "name": name, "charter": charter, "holders": holders, "as": party}
+        if revises:
+            request["revises"] = revises
+        if when:
+            request["when"] = when
+        if bearer:
+            request["bearer"] = bearer
+        if mandate:
+            request["mandate"] = mandate
+        if trial:
+            request["try"] = True
+        return self.ask("examine", **request)
+
+    def bill(self, charter: dict | str | None = None, patch: list | str | None = None) -> dict:
+        """A bill drafted from an edited charter (a guarded JSON Patch), or a patch judged: {patch, applies, why, parts, places, level,
+        decisions, under, fault, charter}."""
+        if (charter is None) == (patch is None):
+            raise ValueError("a bill is drafted from an edited charter or judged from a patch, one of the two")
+        return self.ask("bill", **({"charter": charter} if patch is None else {"patch": patch}))
+
+    def tally(self, proposal: str, method: str = "") -> dict:
+        """What a teller counts of a proposal's ballots as written, by the decision's method or another, beside what was attested."""
+        return self.ask("tell", proposal=proposal, **({"method": method} if method else {}))
+
+    @_session_operation
     def close(self) -> None:
         try:
-            self.host.ask("close", session=self.id)
+            self.host.ask("close", session=self.id, _generation=self.generation)
         except EngineError:
             pass
 
@@ -641,3 +770,99 @@ def registry(do: str, **request) -> dict:
 def registry_entries(source, holding: str) -> dict:
     """The entries of a registry kept as a holding of the keeper's record, with what is wrong with its record."""
     return _on(source, "registry", do="entries", registry=holding)
+
+
+# ---- Groups at every scale (thesmos's decisions 0016 to 0019; the design of 2026-12-02) ------------------------------------------------
+#
+# A group is formed within one upstream group: a founder petitions with a draft charter, the founders consent, the record examines the
+# petition against the formation rule of its kind, and the record itself, an office or a body decides. The forms are the domain's
+# catalogue of kinds, each with a template charter. A bill is a JSON Patch on the charter in force.
+
+FORMS = ROOT / "domains" / "communities"
+
+
+def forms() -> list[dict]:
+    """The catalogue of forms: each kind of group the domain keeps a template for, {kind, title, note, charter, founder, others, root}."""
+    return json.loads((FORMS / "forms" / "data" / "catalogue.json").read_text(encoding="utf-8"))["forms"]
+
+
+def form(kind: str) -> dict:
+    """A form with its template charter under "template"."""
+    for f in forms():
+        if f["kind"] == kind:
+            return {**f, "template": json.loads((FORMS / f["charter"]).read_text(encoding="utf-8"))}
+    raise ValueError(f"no form for the kind {kind!r}; the forms are {', '.join(f['kind'] for f in forms())}")
+
+
+def charter_from(kind: str, name: str, purpose: str = "") -> dict:
+    """The charter of a new group from a form's template, under its own name and, where given, its own purpose."""
+    c = form(kind)["template"]
+    c["name"] = name
+    if purpose:
+        c["purpose"] = purpose
+    return c
+
+
+def first_holders(kind: str, petitioner: str, others: list[str] | tuple = ()) -> list[list[str]]:
+    """The first holders a form gives: the petitioner in the founder's position, every other founder in the others'."""
+    f = form(kind)
+    return [[petitioner, f["founder"]]] + [[p, f.get("others") or f["founder"]] for p in others if p != petitioner]
+
+
+def viability(constitution: dict | str, holders: list) -> dict:
+    """Whether a charter with its first holders can keep itself staffed: {viable, findings, fillable}."""
+    return ask("viability", constitution=constitution, holders=holders)
+
+
+def requirement(text: str, document: dict | str | None = None) -> dict:
+    """Whether a requirement reads and, given a charter, whether it holds of it and where it fails."""
+    return ask("requirement", text=text, **({"document": document} if document is not None else {}))
+
+
+def tell(method: str, ballots: dict[str, str]) -> dict:
+    """The tally a teller gives of ballots as written, by a named method (plurality, approval, borda, instant runoff, condorcet)."""
+    return ask("tell", method=method, ballots=ballots)
+
+
+def _together(sessions: list[Session]) -> Host:
+    """The one host on which these sessions live, each opened again if the engine lost it."""
+    if not sessions:
+        raise ValueError("no sessions are given")
+    h = sessions[0].host
+    for s in sessions:
+        if s.host is not h:
+            raise ValueError("the sessions live in different engine processes")
+        s.view("head")
+    return h
+
+
+def society(sessions: list[Session], turns: list[int | None] | None = None) -> dict:
+    """The forest of groups across the records of these sessions: {groups, roots, memberships, faults, depth, derivation}. With
+    ``turns``, one beside each session, a record is read at its turn where that is later than its last act's: rounds pass with no act,
+    and a group formed for a term reads as ended once its term has passed."""
+    h = _together(sessions)
+    if turns is None:
+        return h.ask("society", sessions=[s.id for s in sessions])
+    if len(turns) != len(sessions):
+        raise ValueError("a society read at turns names one turn beside each session")
+    return h.ask("society", sessions=[s.id for s in sessions], turns=list(turns))
+
+
+def verify_birth(upstream: Session, born: Session) -> dict:
+    """Whether the founding of ``born`` is the birth its certificate names in ``upstream``: {holds, claim, reason}."""
+    h = _together([upstream, born])
+    return h.ask("birth", upstream=upstream.id, born=born.id)
+
+
+def founding_within(upstream: Session, group: str, parties: list[dict], when: str = "") -> dict:
+    """What founds a group that ``upstream`` has admitted: its charter (the petition's draft) and its founding act, authored by the
+    upstream group, carrying the certificate, the heads the upstream record knows and the parties declared. {constitution, act}"""
+    c = upstream.certificate(group)
+    cert = c["certificate"]
+    fields = {"community": group, "formed within": c["within"], "certificate": c["text"], "parties": parties}
+    if c.get("heads"):
+        fields["heads"] = c["heads"]
+    act = {"author": c["within"], "kind": "found", "turn": 0, "holders": [[h["party"], h["position"]] for h in cert["holders"]], "fields": fields}
+    if when:
+        act["when"] = when
+    return {"constitution": c["charter"], "act": act, "certificate": cert}

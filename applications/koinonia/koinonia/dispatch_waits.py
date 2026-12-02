@@ -50,12 +50,12 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def item_path(item):
+def item_path(item, base="/c/completion"):
     if not isinstance(item, str) or not 1 <= len(item) <= 160 or item in {".", ".."}:
         raise ValueError("Invalid community item ID")
     if not all(c.isalnum() or c in "-_~. " for c in item):
         raise ValueError("Invalid character in a community item ID")
-    return "/c/completion/items/" + quote(item, safe="")
+    return base + "/items/" + quote(item, safe="")
 
 
 def observe(state, status, value):
@@ -116,6 +116,10 @@ def owner_transport(transport, public_read):
     """Adapt the campaign transport. Authenticated reads never overwrite a model's @last view."""
 
     class OwnerTransport(transport):
+        @property
+        def owner_base(self):
+            return self.target.base if hasattr(self, "target") else "/c/completion"
+
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
             self.owner_heads = SharedHead(self.read_head, self.poll_seconds)
@@ -127,11 +131,12 @@ def owner_transport(transport, public_read):
             super().save_wait(identity, state)
 
         async def read_head(self):
-            reply = await self.bounded(public_read, "/c/completion/head", self.logs)
+            port = (self.target.port,) if hasattr(self, "target") else ()
+            reply = await self.bounded(public_read, self.owner_base + "/head", self.logs, *port)
             return reply["head"]["root"]
 
         async def read_item(self, identity, item):
-            path = item_path(item)
+            path = item_path(item, self.owner_base)
             async with self.owner_lane:
                 status, _, value = await self.bounded(self.client(identity).request, "GET", path, path, None)
             return status, value
@@ -221,10 +226,10 @@ def saved_waits(run, roster):
 
 
 @contextmanager
-def dispatcher_locks(run):
+def dispatcher_locks(run, slots=("cohort", "recovery")):
     """A replacement owns both original slots. A probe never opens either lock."""
     with ExitStack() as stack:
-        for name in ("cohort", "recovery"):
+        for name in slots:
             handle = stack.enter_context((run / (name + ".lock")).open("a+b"))
             handle.seek(0)
             try:

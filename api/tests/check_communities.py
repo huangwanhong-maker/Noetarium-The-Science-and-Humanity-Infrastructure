@@ -390,7 +390,7 @@ working["work"] = {"kinds": {"entry": {"posted by": ["steward"], "taken by": "co
 WORK_PARTIES = PARTIES + [{"id": "writer", "kind": "person"}, {"id": "critic", "kind": "person"}]
 WORK = ACTS[:1] + [
     {"author": "writer", "kind": "join", "turn": 1, "fields": {"position": "contributor"}},
-    {"author": "steward", "kind": "request", "turn": 1, "fields": {"id": "e1", "work": "entry", "matter": "an index"}},
+    {"author": "steward", "kind": "request", "turn": 1, "fields": {"id": "e1", "work": "entry", "matter": "an index", "spec": "shelf"}},
     {"author": "writer", "kind": "commit", "turn": 2, "fields": {"id": "c1", "item": "e1"}},
     {"author": "writer", "kind": "deliver", "turn": 2, "fields": {"id": "c1", "artefact": "a definition"}},
     {"author": "writer", "kind": "assess", "turn": 3, "fields": {"object": "e1", "criterion": "review", "value": "adopt"}},
@@ -398,6 +398,8 @@ WORK = ACTS[:1] + [
     {"author": "steward", "kind": "accept", "turn": 3, "fields": {"id": "c1"}}]
 worked = communities.run(working, WORK_PARTIES, WORK)
 posted = {w["id"]: w for w in worked["state"].get("work", [])}
+assert_("the posted work carries its original specification and the destination declared for its deliverable",
+        posted.get("e1", {}).get("spec") == "shelf" and posted["e1"].get("deliver within") == "", posted.get("e1"))
 listed = communities.profile(working, WORK_PARTIES, WORK).get("posted work", [])
 assert_("posted work at the edge: an entry posted, taken by a contributor's commitment, delivered, its review refused from the writer's own origin and admitted from "
         "another provider, then accepted by the steward; the state and the profile show it accepted",

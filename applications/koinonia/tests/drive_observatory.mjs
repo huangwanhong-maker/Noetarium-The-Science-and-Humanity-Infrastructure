@@ -37,6 +37,28 @@ try {
   await page.eval("document.querySelector('[data-route=energy]').click()");
   await page.until("document.querySelector('#book-detail input[type=search]')");
   await check('energy view exposes a working participant directory', "document.querySelector('#book-detail .bv-identity').textContent.startsWith('energy-')");
+  await check('book status distinguishes an idle chartering trial, a founded conference and an incomplete record', `(async () => {
+    const {renderBookDetail} = await import('/src/book-views.js');
+    const container = document.createElement('div');
+    const homes = ['energy-delta-polity', 'energy-coal-cooperative', 'energy-grid-guild', 'energy-island-commons', 'energy-residents-forum'];
+    const trial = {id:'humanist-1', people:[], registered:5, faults:0, missing:0, study:{status:'active',phase:4},
+      communities:homes.map(id => ({id, status:'verified'}))};
+    const dispatcher = {fresh:true, state:'No eligible model assignments. Household petitions remain open'};
+    const data = {bookAvailable:false, faults:0, dispatcher, agents:[], trials:[trial]};
+    function status() {
+      renderBookDetail(container,'energy',data);
+      return container.textContent.includes('Provision drafting awaits a conference charter in 1 trial.');
+    }
+    if (!status()) return false;
+    dispatcher.fresh = false;
+    if (status()) return false;
+    dispatcher.fresh = true;
+    trial.communities[0].status = 'unverified';
+    if (status()) return false;
+    trial.communities[0].status = 'verified';
+    trial.communities.push({id:'energy-climate-conference',status:'verified'});
+    return !status();
+  })()`);
   await page.eval("document.querySelector('[data-route=sdg]').click()");
   await page.until("document.querySelector('#book-detail a[href=\"/c/completion/work\"]')");
   await check('SDG completion is accessible in the same tab', "document.querySelector('#main-content h1').textContent==='Sustainable Development Goals' && location.hash==='#sdg'");

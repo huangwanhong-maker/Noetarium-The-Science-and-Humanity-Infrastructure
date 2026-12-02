@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from ..dispatch_waits import owner_transport
-from .client import BASE, ID, TOOLS, Community, clean, dumps, gateway_path
+from .client import COMPLETION, ID, PUBLISHED_CHARTERS, TOOLS, VIEWS, Community, clean, dumps, gateway_path
 
 
 WAIT = {
@@ -47,13 +47,13 @@ def result(value, ok=True):
 
 
 class LoggedCommunity(Community):
-    def __init__(self, identity, logs):
-        super().__init__(identity, logs.parent)
+    def __init__(self, identity, logs, target=COMPLETION):
+        super().__init__(identity, logs.parent, target)
         self.logs = logs
 
     def exchange(self, method, path, route, wire, headers, body):
         event = {"method": method, "path": route.replace(self.bearer, "[withheld]"), "status": None, "directContact": True, "authenticated": "Authorization" in headers}
-        if method == "POST" and path == BASE + "/acts" and isinstance(body, dict):
+        if method == "POST" and path == self.target.base + "/acts" and isinstance(body, dict):
             kind = body.get("kind")
             if isinstance(kind, str) and len(kind) < 50:
                 event["kind"] = kind.replace(self.bearer, "[withheld]")
@@ -73,8 +73,8 @@ class LoggedCommunity(Community):
             audit(self.logs, self.identity, event)
 
 
-def public_read(path, logs):
-    connection = http.client.HTTPConnection("127.0.0.1", 9230, timeout=100)
+def public_read(path, logs, port=9230):
+    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=100)
     status = None
     try:
         connection.request("GET", path, headers={"Accept": "application/json"})
@@ -88,19 +88,19 @@ def public_read(path, logs):
         audit(logs, "shared-monitor", {"method": "GET", "path": path, "status": status})
 
 
-def work_snapshot(work):
+def work_snapshot(work, provider="openai"):
     items = {item["id"]: item for item in work if isinstance(item, dict) and "id" in item}
     eligible = {"writer": [], "reviewer": []}
     for name, item in items.items():
         if item.get("state") != "open":
             continue
-        if item.get("kind") in ("section", "overview"):
+        if item.get("kind") in ("section", "overview", "provision"):
             eligible["writer"].append(name)
         elif item.get("kind") == "review":
             parent = items.get(item.get("of"), {})
             deliveries = parent.get("deliveries") or []
-            provider = deliveries[-1].get("provider") if deliveries else None
-            if provider and provider.lower() != "openai":
+            writer_provider = deliveries[-1].get("provider") if deliveries else None
+            if writer_provider and writer_provider.lower() != provider:
                 eligible["reviewer"].append(name)
     for group in eligible.values():
         group.sort()
@@ -110,8 +110,10 @@ def work_snapshot(work):
 class CampaignTransport:
     """Allocate one instance per dispatcher. All public snapshots are shared among pending waits."""
 
-    def __init__(self, directory, concurrency=4, poll_seconds=25, request_window=20, park_window=10, public_ttl=30):
+    def __init__(self, directory, concurrency=4, poll_seconds=25, request_window=20, park_window=10, public_ttl=30,
+                 *, target=COMPLETION, provider="openai", roles=None):
         self.directory = Path(directory)
+        self.target, self.provider, self.roles = target, provider, roles or {}
         self.logs = self.directory / "io-log"
         self.waits = self.directory / "wait-state"
         self.logs.mkdir(parents=True, exist_ok=True)
@@ -174,10 +176,10 @@ class CampaignTransport:
         delay = self.poll_seconds
         while not self.closed and self.pending:
             try:
-                public = await self.bounded(public_read, BASE + "/work", self.logs)
-                new = work_snapshot(public["work"])
+                public = await self.bounded(public_read, self.target.base + "/work", self.logs, self.target.port)
+                new = work_snapshot(public["work"], self.provider)
                 if "community_change" in self.pending.values():
-                    data = await self.bounded(public_read, BASE + "/head", self.logs)
+                    data = await self.bounded(public_read, self.target.base + "/head", self.logs, self.target.port)
                     head = data["head"]
                     new["head"] = {"size": head["size"], "root": head["root"]}
                 self.snapshot = new
@@ -193,6 +195,9 @@ class CampaignTransport:
         if set(arguments) - {"until", "item"}:
             raise ValueError("Invalid wait arguments.")
         until = arguments.get("until", "eligible")
+        role = self.roles.get(identity) or identity.split("-")[1]
+        if until == "eligible" and role not in {"writer", "reviewer"}:
+            until = "community_change"
         item = arguments.get("item")
         if until not in {"eligible", "work_change", "community_change"}:
             raise ValueError("Unknown wait condition.")
@@ -218,7 +223,6 @@ class CampaignTransport:
                     if self.revision > register_revision and snap is not None and (until != "community_change" or "head" in snap):
                         details = {}
                         if until == "eligible":
-                            role = identity.split("-")[1]
                             candidates = snap["eligible"][role]
                             key = signature(candidates)
                             ready = bool(candidates) and key != state["lastSignal"]
@@ -256,7 +260,7 @@ class CampaignTransport:
 
     def client(self, identity):
         if identity not in self.clients:
-            self.clients[identity] = LoggedCommunity(identity, self.logs)
+            self.clients[identity] = LoggedCommunity(identity, self.logs, self.target)
         return self.clients[identity]
 
     def discovery_route(self, raw):
@@ -273,7 +277,7 @@ class CampaignTransport:
             path = path.rstrip("/") or "/"
         else:
             return None
-        return gateway_path("GET", url._replace(path=path).geturl())[1]
+        return gateway_path("GET", url._replace(path=path).geturl(), self.target)[1]
 
     async def public_view(self, identity, client, route, arguments):
         async def fetch():
@@ -316,15 +320,19 @@ class CampaignTransport:
                 if route:
                     output = await self.public_view(identity, client, route, arguments)
                 elif tool_name == "community_read" and arguments.get("path") == "@last":
-                    output = client.call(tool_name, arguments)
+                    if client.last and client.last[0] == PUBLISHED_CHARTERS:
+                        output = await self.bounded(client.call, tool_name, arguments)
+                    else:
+                        output = client.call(tool_name, arguments)
                     receipt = getattr(client, "last_public", None)
                     if receipt:
                         output["publicReceipt"] = {**receipt, "source": "local-view", "directContact": False}
                 else:
                     events = False
                     if tool_name == "community_read":
-                        path, route = gateway_path("GET", arguments.get("path"))
-                        events = path == BASE + "/events" and int(parse_qs(urlsplit(route).query).get("wait", ["0"])[0]) > 0
+                        if arguments.get("path") not in ("@coordination", "@phase-input", "@conference-instrument", PUBLISHED_CHARTERS):
+                            path, route = gateway_path("GET", arguments.get("path"), self.target)
+                            events = path == self.target.base + "/events" and int(parse_qs(urlsplit(route).query).get("wait", ["0"])[0]) > 0
                     client.last_public = None
                     output = await self.bounded(client.call, tool_name, arguments, events=events)
                 return result(output, output["status"] < 400), client.last, getattr(client, "last_public", None)
@@ -345,7 +353,10 @@ class CampaignTransport:
         path.parent.mkdir(exist_ok=True)
         data = {"request_id": op["id"], "fingerprint": op["key"], "started": op["started"], "host": os.getpid(),
                 "tool": op["tool"], "complete": outcome is not None}
-        if outcome is not None:
+        if outcome is not None and outcome[1] and outcome[1][0] == PUBLISHED_CHARTERS:
+            # A long-running read can be collected after departure or phase closure. Keep a locator only.
+            data["shelfView"] = op["view"]
+        elif outcome is not None:
             data["response"], data["last"], data["publicReceipt"] = outcome
         temp = path.with_suffix("." + str(os.getpid()) + ".tmp")
         temp.write_text(dumps(data), encoding="utf-8")
@@ -368,6 +379,8 @@ class CampaignTransport:
             data = json.loads(path.read_bytes())
             if not data["complete"]:
                 return result({"request_id": rid, "outcome": "unconfirmed", "message": "A previous dispatcher owned this request. Check your community record before any additional act. You can collect this ID again if that host is still running."}, False)
+            if "shelfView" in data:
+                return (await self.execute(identity, "community_read", {**data["shelfView"], "path": PUBLISHED_CHARTERS}))[0]
             outcome = data["response"], data["last"], data["publicReceipt"]
         else:
             done, _ = await asyncio.wait({op["job"]}, timeout=self.request_window)
@@ -387,6 +400,8 @@ class CampaignTransport:
         if marker.is_file() and marker.read_text(encoding="ascii") == rid:
             marker.unlink(missing_ok=True)
         response, snapshot, public_receipt = outcome
+        if restore and op and snapshot and snapshot[0] == PUBLISHED_CHARTERS:
+            return (await self.execute(identity, "community_read", {**op["view"], "path": PUBLISHED_CHARTERS}))[0]
         if restore and snapshot is not None and not self.locks[identity].locked():
             client = self.client(identity)
             client.last = tuple(snapshot)
@@ -405,7 +420,8 @@ class CampaignTransport:
                 return await self.collect(identity, marker.read_text(encoding="ascii"), restore=True)
         rid = uuid.uuid4().hex
         job = asyncio.create_task(self.execute(identity, tool_name, arguments))
-        op = {"identity": identity, "id": rid, "key": key, "started": now(), "tool": tool_name, "job": job, "durable": False}
+        op = {"identity": identity, "id": rid, "key": key, "started": now(), "tool": tool_name, "job": job, "durable": False,
+              "view": {k: arguments[k] for k in VIEWS if k in arguments}}
         self.operations[identity, key] = rid
         self.requests[identity, rid] = op
         def completed(task):

@@ -1,0 +1,82 @@
+{
+  "observed": "2026-11-29T13:07:10.838770+00:00",
+  "manifestSha256": "0332ba30d71d8f1aba63c54a0b073c56f7160078bfe7ebb88b9403221b9f6dd9",
+  "turns": {
+    "completed": 1353,
+    "subscription refused": 23,
+    "submitted": 2
+  },
+  "participantActs": 3314,
+  "monitorFaults": 0,
+  "supervisor": {
+    "observed": "2026-11-29T13:07:01.004470+00:00",
+    "state": "working",
+    "activeAssignments": [
+      "energy-gpt-083",
+      "energy-gpt-177"
+    ],
+    "liveSubmitted": 0,
+    "plannerFaults": {},
+    "unreconciled": [],
+    "subscription": {
+      "slots": 4
+    }
+  },
+  "guardState": "dispatcher owns its singleton",
+  "administrativeNotices": {
+    "completed": 15,
+    "submitted": 1
+  },
+  "firstSourceConsultation": {
+    "completed": 9,
+    "recorded say": 14,
+    "recorded propose": 3,
+    "recorded vote": 1,
+    "submitted": 1
+  },
+  "consultationHomes": [
+    "energy-coal-cooperative",
+    "energy-delta-polity",
+    "energy-grid-guild",
+    "energy-island-commons",
+    "energy-residents-forum"
+  ],
+  "nativeVerifiedRequests": [
+    {
+      "trial": "permuted-history-1",
+      "home": "energy-grid-guild",
+      "author": "energy-gpt-082",
+      "charter": "fd656e754781e57ef6ab3c50e0b240f9aa1d08f214e54e3fb89ec0a9a413f17a",
+      "request": {
+        "n": 92,
+        "seal": "2f6dda4c367f67fab16a5d4981638d4205415475923bef58aac24431c37c2735",
+        "when": "2026-11-29T13:04:02Z"
+      }
+    }
+  ],
+  "nativeVerifiedProposals": [
+    {
+      "home": "energy-grid-guild",
+      "n": 96,
+      "seal": "6ed86cf1f13e2d1ec0f5a82b4211468fd7eb226a5d21608837a86e96d3a24c82",
+      "author": "author/energy-gpt-181",
+      "when": "2026-11-29T13:05:13Z",
+      "nomination": "recommend a candidate",
+      "candidate": "energy-gpt-181"
+    },
+    {
+      "home": "energy-island-commons",
+      "n": 112,
+      "seal": "375b71a715007c733dba68ab069aded2d2527362d646f6257dc9deb372fdf84c",
+      "author": "author/energy-gpt-184",
+      "when": "2026-11-29T13:05:43Z",
+      "nomination": "recommend a candidate",
+      "candidate": "energy-gpt-183"
+    }
+  ],
+  "detachedChecks": {
+    "conference": 97,
+    "scheduler": 58,
+    "failures": 0
+  }
+}

@@ -3,7 +3,7 @@
 
 A tool is a pure function in a declared language, ``restricted python 1`` first (``Restricted``: ``def tool(data, params)`` in a
 subset of Python, run in a separate interpreter with a time limit, at most two at once, the bound WSL bears after the first attempt's
-semaphore). A run is three acts of the requesting party put to the community's rules in one step (``use`` of the tool, ``use`` of the
+semaphore). A run is three acts of the requesting party put to the community's rules (``use`` of the tool, ``use`` of the
 capacity it draws, charged along the party's mandate, and the ``deposit`` of the result as a new holding within its container, with the
 result's digest), each constituted by the host's episode of the run (operation ``run tool``, its duration, the digests of its inputs
 and output). The deposit is checked against the party's briefing before anything is stepped, so that a run whose result could not be
@@ -147,40 +147,79 @@ def run(node, community: str, party: str, mandate: str, name: str, params: dict,
     the code run on the content of the holdings it reads; the result kept as a payload and deposited as a new holding within ``into``.
     Answers {admitted, outcomes, result?, digest?, refused?, norm?}."""
     from .behaviour import episode
+    from . import book_bench
     h = node.hosted(community)
-    tool = h.tools.get(name)
+    tool = h.tools.get(name) or book_bench.instruments(h).get(name)
     if tool is None:
         return {"admitted": False, "missing": True, "refused": f"no tool {name} is declared in {community}"}
+    if not isinstance(params, dict):
+        return {"admitted": False, "refused": "tool parameters must be a JSON object"}
     brief = node.session(community).briefing(party, mandate=mandate)
     allowed = [e for e in brief.get("entries", []) if e.get("aim") == "deposit" and (e.get("holding") == into or e.get("within") == into)]
     if not allowed or not allowed[0]["decision"]["permitted"]:
         reason = allowed[0]["decision"]["reason"] if allowed else f"no norm lets {party} deposit within {into}"
         return {"admitted": False, "refused": "the result could not be kept: " + reason, "norm": (allowed[0]["decision"].get("norm") if allowed else "")}
+    if not allowed[0].get("covered", True):
+        return {"admitted": False, "refused": "the result could not be kept: the mandate does not cover a deposit"}
+    if tool["language"] == book_bench.LANGUAGE:
+        for holding in tool["reads"]:
+            entry = next((e for e in brief.get("entries", []) if e.get("aim") == "consult" and e.get("holding") == holding), {})
+            decision = entry.get("decision", {})
+            if not decision.get("permitted"):
+                return {"admitted": False, "refused": decision.get("reason", f"no norm permits reading {holding}")}
+            if not entry.get("covered", True):
+                return {"admitted": False, "refused": f"the mandate does not cover a consult of {holding}"}
     began = node.now()
     base = dict(episode_fields or {})
-    uses = [node.act(party, "use", {"holding": tool["holding"], "purpose": f"run {name}"}, mandate=mandate),
+    transmit = {"transmit": base["provider"]} if base.get("provider") else {}
+    uses = [node.act(party, "use", {"holding": tool["holding"], "purpose": f"run {name}", **transmit}, mandate=mandate),
             node.act(party, "use", {"holding": tool["draws"], "amount": 1}, mandate=mandate)]
     for u in uses:
         u["conduct"] = episode(party, "run tool", community=community, node=node.name, begun=began, holdings=[tool["holding"], tool["draws"]],
                                items=[item] if item else [], inputs=[tool["digest"]], tool=name, **base)
-    stepped = node.step(community, uses)
-    if not all(o.get("admitted") for o in stepped["outcomes"]):
-        bad = next(o for o in stepped["outcomes"] if not o.get("admitted"))
-        return {"admitted": False, "outcomes": stepped["outcomes"], "refused": bad["reason"]}
-    data = {r: h.content.get(r) for r in tool["reads"]}
+    outcomes = []
+    with h.lock:
+        for use in uses:
+            outcome = node.step(community, [use])["outcomes"][0]
+            outcomes.append(outcome)
+            if not outcome.get("admitted"):
+                return {"admitted": False, "outcomes": outcomes, "refused": outcome["reason"]}
     t0 = time.time()
-    result = Restricted.execute(tool["code"], data, params)
+    if tool["language"] == book_bench.LANGUAGE:
+        result, inputs = book_bench.execute(tool, params)
+    else:
+        data = {r: h.content.get(r) for r in tool["reads"]}
+        result = Restricted.execute(tool["code"], data, params)
+        inputs = {r: digest_of(v) for r, v in data.items()}
     ms = int((time.time() - t0) * 1000)
     if "refused" in result:
         node.observe(community, episode(party, "run tool", community=community, node=node.name, begun=began, ended=node.now(), inputs=[tool["digest"]],
                                         tool=name, status="failed", reason=result["refused"][:200], ms=ms, **base))
-        return {"admitted": False, "outcomes": stepped["outcomes"], "refused": result["refused"]}
-    kept = {"tool": name, "language": LANGUAGE, "code": tool["digest"], "params": params, "inputs": {r: digest_of(v) for r, v in data.items()}, "result": result}
-    d = h.payloads.put(kept, "constitutive episode", party, node.now())
-    deposit = node.act(party, "deposit", {"holding": f"{name} {d[:12]}", "within": into, "digest": d, "kind": "result", "source": f"the tool {name}"}, mandate=mandate)
-    deposit["conduct"] = episode(party, "run tool", community=community, node=node.name, begun=began, ended=node.now(), inputs=[tool["digest"], *kept["inputs"].values()],
+        return {"admitted": False, "outcomes": outcomes, "refused": result["refused"]}
+    kept = {"tool": name, "language": tool["language"], "code": tool["digest"], "params": params, "inputs": inputs, "result": result}
+    with h.lock:
+        d = h.payloads.put(kept, "constitutive episode", party, node.now())
+    holding = f"{name} {outcomes[-1]['seal'][:16]}"
+    deposit = node.act(party, "deposit", {"holding": holding, "within": into, "digest": d, "kind": "result", "source": f"the tool {name}"}, mandate=mandate)
+    deposit["conduct"] = episode(party, "run tool", community=community, node=node.name, begun=began, ended=node.now(), inputs=[tool["digest"], digest_of(params), *inputs.values()],
                                  outputs=[d], holdings=[into], items=[item] if item else [], resources={"bench runs": 1}, tool=name, ms=ms, **base)
     out = node.step(community, [deposit])
     o = out["outcomes"][0]
-    return {"admitted": bool(o.get("admitted")), "outcomes": stepped["outcomes"] + out["outcomes"], "result": result, "digest": d,
-            **({} if o.get("admitted") else {"refused": o["reason"]})}
+    return {"admitted": bool(o.get("admitted")), "outcomes": outcomes + out["outcomes"],
+            **({"result": result, "digest": d, "holding": holding} if o.get("admitted") else {"refused": o["reason"]})}
+
+
+def result_content(hosted, act: dict) -> dict:
+    """Open only a result the host deposited under this act's constitutive episode."""
+    from .behaviour import fields_of
+    fields = act.get("fields", {})
+    if fields.get("kind") != "result" or act["kind"] != "deposit":
+        return {}
+    entry = next((e for e in reversed(hosted.journal) if e["seal"] == fields.get("episode")), None)
+    if not entry or entry["what"] != "episode" or fields_of(entry["about"]).get("operation") != "run tool":
+        return {}
+    digest = fields.get("digest")
+    value = hosted.payloads.get(digest)
+    if value is None or digest_of(value) != digest:
+        return {"content": None, "content status": "the result is missing or differs from its deposit"}
+    return {"content": value, "source sha256": digest}

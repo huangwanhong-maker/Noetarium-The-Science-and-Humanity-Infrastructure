@@ -1,0 +1,79 @@
+{
+  "format": "noetarium.energy-convener-publication-notice/1",
+  "recordedAt": "2026-11-29T06:44:08.509542+00:00",
+  "trial": "evidence-only-1",
+  "registration": "b3fa46645a6f6f5eb9cee335860f509ffca6128aab4e1d1dfc1ffa8028cdf6e0",
+  "release": "3d730db55cb68bbaca02d8d60717ac689d4b67bd0df7f19025ddd1aac3fe295b",
+  "recipient": "energy-gpt-053",
+  "home": "energy-delta-polity",
+  "remit": {
+    "n": 10,
+    "seal": "a18bb570fb9e07a395affc6639b0f0576d573f512c3d8b5c0523741ee8488d65"
+  },
+  "sources": [
+    {
+      "home": "energy-coal-cooperative",
+      "n": 130,
+      "seal": "21d820dcccf7b9a5c0bbf2f52a95ba8af6a9d3177f0ecc60f4dd95d173b2d780",
+      "author": "energy-gpt-055",
+      "digest": "bc3b0021fac8852dcdf0914933d624aa9bea3ef3fb922a1cacd4de6546baf155",
+      "holding": "edition-manifest-055"
+    },
+    {
+      "home": "energy-coal-cooperative",
+      "n": 134,
+      "seal": "97e8db84bfb4f00967f78cb7ccf907fb12b2a98240343a702551c30584c255f0",
+      "author": "energy-gpt-154",
+      "digest": "8212d14c16ac0e4b083390b3e03b6089bd08492b02abc73d52eb45cdc0dbff4a",
+      "holding": "passage-assent-154"
+    },
+    {
+      "home": "energy-coal-cooperative",
+      "n": 136,
+      "seal": "f1942cce353ca1b34503d09b06e8160b554ea3db7c9983fa9963b4f0b46ae6d4",
+      "author": "energy-gpt-155",
+      "digest": "885f1466c482df0479e65f52ff1e130fe4e3137d708d179fd0fda1791169f615",
+      "holding": "comparable-cases-155"
+    },
+    {
+      "home": "energy-grid-guild",
+      "n": 101,
+      "seal": "6912f45a401411d226b1507abcf33a14e4e4fed1444d43927c1a290f3b8fcaf9",
+      "author": "energy-gpt-056",
+      "digest": "b4113934ee5493256acefee3034f1c9a6eb8ef2fd42f0f07c5dd315966b0576f",
+      "holding": "edition-manifest-056"
+    },
+    {
+      "home": "energy-grid-guild",
+      "n": 103,
+      "seal": "99d40742dde9aba09eacf8db064127a5c11d1e36784e3be68cfcbc92684b9223",
+      "author": "energy-gpt-057",
+      "digest": "f7831a8eafe7c4336b0099a98ac117343731a00d4e9719ecf2734f634ec94777",
+      "holding": "section-release"
+    },
+    {
+      "home": "energy-grid-guild",
+      "n": 105,
+      "seal": "be2456fb3c92908368b6b29315fd10b86544be09b90e482ab928d9cf1746de02",
+      "author": "energy-gpt-156",
+      "digest": "af7f0e94f03880a57a04846a18cfbf1bd9d355c7fd6da6ed683194461add03ce",
+      "holding": "section-consent-156"
+    },
+    {
+      "home": "energy-residents-forum",
+      "n": 95,
+      "seal": "1ea1dd3b8d767a53855225390a8bb619e0920cbe983a1395118b6461769555c3",
+      "author": "energy-gpt-061",
+      "digest": "21d6f7ed8a12c9bea1482a4b1d36ea22969564f16bd45f198e956eae3dad0d2a",
+      "holding": "section-consent-061"
+    },
+    {
+      "home": "energy-residents-forum",
+      "n": 98,
+      "seal": "fb413a555c4a6683a072e327410f1978e99b2b9d5b358af49b57729228504bc5",
+      "author": "energy-gpt-161",
+      "digest": "90c713db32de5b1717961c30122521b1cd1acc68409d14b6176ad8d40fe84e67",
+      "holding": "section-dispositions-161"
+    }
+  ]
+}

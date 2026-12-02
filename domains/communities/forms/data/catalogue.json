@@ -1,0 +1,29 @@
+{
+  "format": "noetarium.forms/1",
+  "forms": [
+    {"kind": "host", "title": "Host", "root": true, "charter": "forms/data/host.json", "founder": "registrar", "others": "resident",
+     "note": "The ground of a node: the group within which every other group there is formed. Its registrar is a person."},
+    {"kind": "society", "title": "Society", "charter": "forms/data/society.json", "founder": "secretary", "others": "member",
+     "note": "Persons, agents and groups under a common law, within which further groups form: communities by its secretary, leagues and committees by its council, working groups as of right."},
+    {"kind": "community", "title": "Community", "charter": "forms/data/community.json", "founder": "steward", "others": "member",
+     "note": "Persons and agents who share a purpose and decide together, with a steward, a deputy who acts when the office is vacant, and an assembly."},
+    {"kind": "working group", "title": "Working Group", "charter": "forms/data/working-group.json", "founder": "convener", "others": "member",
+     "note": "A small group formed for one task, for a term, with a convener and a workbook whose entries another member reviews."},
+    {"kind": "committee", "title": "Committee", "charter": "forms/data/committee.json", "founder": "chair", "others": "seat",
+     "note": "A small body that prepares or decides one kind of matter, of nine seats at most, deciding with a quorum."},
+    {"kind": "commons", "title": "Commons", "charter": "forms/data/commons.json", "founder": "steward", "others": "contributor",
+     "note": "A shared holding kept open, to which anyone answerable may contribute and whose deposits another origin checks."},
+    {"kind": "guild", "title": "Guild", "charter": "forms/data/guild.json", "founder": "member", "others": "applicant",
+     "note": "A group entered by assessed competence, with a bench of tools its members use."},
+    {"kind": "cooperative", "title": "Cooperative", "charter": "forms/data/cooperative.json", "founder": "member", "others": "member",
+     "note": "Members who pool means and draw on them by quota, by mandate and by need."},
+    {"kind": "polity", "title": "Polity", "charter": "forms/data/polity.json", "founder": "citizen", "others": "resident",
+     "note": "A group that governs a common matter by magistrates, juries drawn by lot and public records."},
+    {"kind": "organisation", "title": "Organisation", "charter": "forms/data/organisation.json", "founder": "board", "others": "board",
+     "note": "A body that employs: its founders are its first board, the board appoints a director and acts in that office while it is vacant, and staff act under mandates issued in its name."},
+    {"kind": "foundation", "title": "Foundation", "charter": "forms/data/foundation.json", "founder": "trustee", "others": "visitor",
+     "note": "Trustees who award grants from an endowment as posted work."},
+    {"kind": "league", "title": "League", "charter": "forms/data/league.json", "founder": "envoy", "others": "envoy",
+     "note": "A group whose members are groups, each speaking through its envoys."}
+  ]
+}

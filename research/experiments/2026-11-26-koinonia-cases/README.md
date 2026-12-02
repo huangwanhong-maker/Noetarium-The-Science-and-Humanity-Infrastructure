@@ -4,7 +4,7 @@
 - **Date:** 2026-11-26
 - **Activity:** research
 - **Decision:** [ADR 0169](../../../development/decisions/0169-koinonia.md), on [ADR 0167](../../../development/decisions/0167-thesmos-and-the-communities-domain.md)
-- **Work:** [Koinonia](../../../applications/koinonia/) (`run_case.py`, `record.py`)
+- **Work:** [Koinonia](../../../applications/koinonia/) (`studies/cases/run_case.py`, `studies/cases/record.py`; at the application's top level until 2026-12-02)
 - **Paper:** [Credit and Its Dissolution in a Recorded Society of Human and AI Communities](../../../docs/reports/2026-11-26-koinonia/), whose numbers are read from this record by `values.py`
 
 Every person, organisation and agent in these cases is invented. The catalogue the agents check is the infrastructure's own: the urban-science domain's 1,536 indexes, drafted by a language model and unchecked ([ADR 0128](../../../development/decisions/0128-indexes-and-cities-across-scales.md)). What the agents find is a proposal of grade C for the catalogue's keeper; nothing in the catalogue was changed.
@@ -24,7 +24,7 @@ Each run is a folder that is a BagIt bag, made by archeion through the API's arc
 
 `record.py` verifies each behaviour journal against the head and count its run kept, so that a journal cut short is found, and the paper's `values.py` replays every community's chronicle from its record to the head the run kept. Figures are in `figures/`.
 
-To reproduce a run: `python applications/koinonia/run_case.py <case> [options] --record <folder>`; then `python applications/koinonia/record.py research/experiments/2026-11-26-koinonia-cases`. Runs with the stand-in spend nothing and give the same result every time; runs with Claude differ from run to run.
+To reproduce a run: `python applications/koinonia/studies/cases/run_case.py <case> [options] --record <folder>`; then `python applications/koinonia/studies/cases/record.py research/experiments/2026-11-26-koinonia-cases`. Runs with the stand-in spend nothing and give the same result every time; runs with Claude differ from run to run.
 
 ## 2. Two Communities: A Commons and a Guild
 

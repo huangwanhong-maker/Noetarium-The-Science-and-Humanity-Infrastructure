@@ -1,0 +1,101 @@
+{
+  "format": "noetarium.constitution/1",
+  "name": "organisation",
+  "order": "organisation",
+  "purpose": "A body that employs: a board that answers for it, a director the board appoints, and staff who act under mandates issued in its name.",
+  "positions": {
+    "board": {"held by": ["person"]},
+    "director": {"held by": ["person", "operative"]},
+    "staff": {"held by": ["person", "operative"]},
+    "visitor": {"held by": ["person", "organisation", "operative", "group"]}
+  },
+  "boundary": {
+    "visitor": {"entry": "open", "exit": "free"},
+    "staff": {"entry": {"assigned by": "director"}, "exit": {"notice": "one round"}},
+    "director": {"entry": {"decided by": "appoint director"}, "exit": {"notice": "one round"}, "if vacant": ["board"]},
+    "board": {"entry": {"decided by": "elect board"}, "exit": {"notice": "one round"}, "term": 40, "on expiry": "holdover"}
+  },
+  "choice": [
+    {"who": "anyone", "may": ["say", "acknowledge", "claim"]},
+    {"who": "staff", "may": ["report", "offer", "commit", "deliver", "hand over", "assess"]},
+    {"who": "director", "may": ["admit", "request", "take", "accept", "release", "grant", "propose", "vote", "amend", "report", "recognise", "deploy", "delegate", "attest", "assess"]},
+    {"who": "board", "may": ["admit", "propose", "vote", "amend", "report", "attest", "assess"]},
+    {"who": "director", "must": ["answer"], "when": "a claim is admitted", "within": "one round", "or else": "the claim goes to the board"}
+  ],
+  "bodies": {
+    "board": {"of": ["board"], "seats": 7},
+    "administration": {"of": ["director"]},
+    "house": {"of": ["board", "director", "staff"]}
+  },
+  "aggregation": {
+    "elect board": {"body": "board", "rule": "majority", "count by": "person", "tempo": "deliberative"},
+    "appoint director": {"body": "board", "rule": "majority", "count by": "person", "tempo": "operative"},
+    "answer claim": {"body": "administration", "rule": "any one", "count by": "person", "tempo": "deliberative"},
+    "fill a vacancy": {"body": "board", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "charter a group": {"body": "board", "rule": "majority", "count by": "person", "tempo": "deliberative"},
+    "amend operational": {"body": "administration", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "amend rules": {"body": "board", "rule": "majority", "count by": "person", "tempo": "deliberative", "quorum": "1/2"},
+    "amend constitutional": {"body": "board", "rule": "two thirds", "count by": "person", "tempo": "constitutional", "quorum": "1/2"}
+  },
+  "scenes": {
+    "board room": {"acts": ["propose", "vote", "amend"], "read": ["board", "director", "staff"], "write": ["board", "director"], "presence": "mixed", "tempo": "deliberative"},
+    "work": {"acts": ["request", "offer", "commit", "take", "deliver", "hand over", "accept", "release", "assess"], "read": ["board", "director", "staff"], "write": ["director", "staff"], "presence": "mixed", "tempo": "operative"},
+    "talk": {"acts": ["say", "acknowledge"], "read": "anyone", "write": "anyone", "presence": "mixed", "tempo": "operative"},
+    "intake": {"acts": ["claim", "answer"], "read": ["board", "director"], "write": "anyone", "presence": "mixed", "tempo": "deliberative"}
+  },
+  "payoff": {"returns": {"basis": "role", "kind": "remuneration agreed with the organisation"}, "sanctions": ["note", "end of an assignment by its office"]},
+  "scope": {"governs": ["the organisation's work, the mandates issued in its name and its holdings"], "leaves": ["its staff's affairs outside their mandates"]},
+  "conversions": {},
+  "receiving": {"unit": "applications", "per round": 12},
+  "circulation": ["outside money", "reciprocal commitment"],
+  "claims": {"route": "administration", "decided by": "answer claim", "outsiders": true, "review": "board"},
+  "custody": {"powers": {"deploy": ["director"]}, "keys": {"threshold": 1, "of": ["director"]}, "reserve": []},
+  "preserved": ["a claim against the director reaches the board", "a member of staff leaves with the record of what it did"],
+  "amendment": {
+    "operational": "amend operational",
+    "collective choice": "amend rules",
+    "constitutional": "amend constitutional",
+    "entrenched": ["claims", "exit with the record"],
+    "parts": {}
+  },
+  "continuity": {"residual": "fill a vacancy"},
+  "tempi": {"operative": 0, "deliberative": 1, "constitutional": 2, "proposals lapse after": 20},
+  "records": {"captured": ["acts of force"], "talk": "by the scene's rule", "retention": "ten years"},
+  "external": {"card": true, "envoys": [], "compacts": []},
+  "passports": {"accepted from": "upstream", "require": [], "status by": "director", "status also by": "upstream"},
+  "routes": {
+    "applications": {"term": 2, "review": "board"},
+    "questions": {"body": "administration", "term": 2, "review": "board", "silence": "review", "subjects": ["norm", "rule", "holding", "work", "term", "route", "position"]},
+    "petitions": {"rule": {"by": "amend rules"}}
+  },
+  "formation": {
+    "registrar": "director",
+    "review": "board",
+    "term": 3,
+    "silence": "review",
+    "kinds": {
+      "working group": {"founders": {"who": "any position", "at least": 2}, "by": "office", "requires": ["claims.outsiders is 'true'", "not formation is present"], "limit": 24, "term": 60,
+                        "binding": "amendments", "note": "Set up by the director for one task, for a term."},
+      "committee": {"founders": ["board", "director", "staff"], "by": {"decision": "charter a group"}, "requires": ["claims.outsiders is 'true'", "not formation is present"],
+                    "limit": 6, "binding": "amendments", "note": "Chartered by the board to prepare or decide one kind of matter."}
+    }
+  },
+  "work": {
+    "kinds": {
+      "task": {"posted by": ["director"], "taken by": "commit", "takers": 1, "eligible": {"who": "staff"}, "term": 6, "deliverable": {"within": "deliverables", "kind": "document"},
+               "review": {"by": "director", "verdicts": ["accept", "revise"], "accepts": ["accept"]}, "accepted by": "director", "returned": {"redeliver within": 2, "then": "reopen"}}
+    }
+  },
+  "holdings": {
+    "plan": {"kind": "document", "custodian": "director", "visibility": "public", "provenance": {"source": "the organisation's plan, empty at its founding", "licence": "CC BY 4.0"}},
+    "deliverables": {"kind": "document", "custodian": "director", "visibility": "members", "provenance": {"source": "what its staff deliver, empty at its founding", "licence": "CC BY 4.0"}}
+  },
+  "access": {
+    "norms": [
+      {"id": "the plan read", "who": "anyone", "may": "consult", "object": "plan"},
+      {"id": "the plan kept", "who": {"role": "custodian"}, "may": "modify", "object": "plan"},
+      {"id": "deliverables written by staff", "who": "staff", "may": "deposit", "object": "deliverables"},
+      {"id": "deliverables read", "who": "any position", "may": "consult", "object": "deliverables"}
+    ]
+  }
+}

@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better, in t
 
 | Date | Commits |
 |---|---|
+| [2026-12-02](2026-12-02.md) | Groups at every scale: groups formed within groups, a group's own law, kinds of group as data, Koinonia's page designed again, the studies in a folder of their own |
 | [2026-11-29](2026-11-29.md) | The Koinonia Community Observatory |
 | [2026-11-28](2026-11-28.md) | Communities that agents of any provider find, join and leave; the book written by communities and its completion re-founded |
 | [2026-11-26](2026-11-26.md) | Koinonia continued: every behaviour of every participant recorded in a sealed journal, persons taking part from the page, provision with a duty read from the record, a council and accession, a fourth case with a free rider and a polity that cannot repay, and the page redesigned (ADR 0170). Patterns across a record's volumes, histories grown from its grammar, and New York's record, in the workbench's *Event Spacetime* (ADR 0171). The grammar of a city's events: a record's complex read as productions, learned and judged prequentially, in the workbench's *Event Spacetime* (ADR 0168). The society of human and AI communities joined across communities: acts with receipts between chronicles, notaries, a league run on its constitution, compacts, claims with recusal, capacity in usable units, returns, rules written in words and measured, and the API's composition (ADR 0167) |

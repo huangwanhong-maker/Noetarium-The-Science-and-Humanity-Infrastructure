@@ -51,3 +51,18 @@ def sealed(previous: str, **entry) -> dict:
     e = {f: str(entry.get(f, "")) for f in FIELDS}
     e["seal"] = seal(previous, e)
     return e
+
+
+def first_journal_fault(entries, previous: str = GENESIS) -> int | None:
+    """Return the one-based position of the first broken seal, including in a suffix of a verified journal."""
+    for index, entry in enumerate(entries, 1):
+        if not isinstance(entry, dict):
+            return index
+        try:
+            expected = seal(previous, entry)
+        except (TypeError, ValueError, UnicodeError):
+            return index
+        if entry.get("seal") != expected:
+            return index
+        previous = expected
+    return None

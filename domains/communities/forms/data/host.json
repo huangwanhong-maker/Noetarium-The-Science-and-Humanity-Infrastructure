@@ -1,0 +1,100 @@
+{
+  "format": "noetarium.constitution/1",
+  "name": "host",
+  "order": "host",
+  "purpose": "The ground of a node: the group within which every other group here is formed. Its registrar is a person, who answers for what is admitted.",
+  "positions": {
+    "registrar": {"held by": ["person"]},
+    "deputy": {"held by": ["person"]},
+    "resident": {"held by": ["person", "organisation", "operative", "group"]}
+  },
+  "boundary": {
+    "resident": {"entry": "open", "exit": "free"},
+    "deputy": {"entry": {"assigned by": "registrar"}, "exit": "free"},
+    "registrar": {"entry": {"decided by": "appoint registrar"}, "exit": {"notice": "one round"}, "if vacant": ["deputy"]}
+  },
+  "choice": [
+    {"who": "anyone", "may": ["say", "acknowledge", "claim"]},
+    {"who": "resident", "may": ["report"]},
+    {"who": "deputy", "may": ["propose", "vote", "report", "attest"]},
+    {"who": "registrar", "may": ["admit", "propose", "vote", "amend", "report", "recognise", "attest", "grant", "deploy", "accept", "assess"]},
+    {"who": "registrar", "must": ["answer"], "when": "a claim is admitted", "within": "one round", "or else": "the claim stands as unanswered in the gazette"}
+  ],
+  "bodies": {
+    "registry": {"of": ["registrar", "deputy"]},
+    "residents": {"of": ["registrar", "deputy", "resident"]}
+  },
+  "aggregation": {
+    "appoint registrar": {"body": "registry", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "answer claim": {"body": "registry", "rule": "any one", "count by": "person", "tempo": "deliberative"},
+    "amend operational": {"body": "registry", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "amend rules": {"body": "registry", "rule": "any one", "count by": "person", "tempo": "deliberative"},
+    "amend constitutional": {"body": "registry", "rule": "unanimity", "count by": "person", "tempo": "constitutional"}
+  },
+  "scenes": {
+    "hall": {"acts": ["say", "acknowledge", "propose", "vote", "amend", "report"], "read": "anyone", "write": "anyone", "presence": "mixed", "tempo": "operative"},
+    "intake": {"acts": ["claim", "answer"], "read": ["registrar", "deputy"], "write": "anyone", "presence": "persons", "tempo": "deliberative"}
+  },
+  "payoff": {"returns": {"basis": "acknowledgement"}, "sanctions": ["note", "suspension"]},
+  "scope": {"governs": ["the formation of groups at this node, and their register"], "leaves": ["the internal order of every group formed here, within what it was formed under"]},
+  "conversions": {},
+  "receiving": {"unit": "petitions", "per round": 24},
+  "circulation": ["gift"],
+  "claims": {"route": "registry", "decided by": "answer claim", "outsiders": true, "review": "registry"},
+  "custody": {"powers": {"deploy": ["registrar"]}, "keys": {"threshold": 1, "of": ["registrar"]}, "reserve": []},
+  "preserved": ["anyone here may petition to form a group and reach the office that decides, with the findings of its examination before it"],
+  "amendment": {
+    "operational": "amend operational",
+    "collective choice": "amend rules",
+    "constitutional": "amend constitutional",
+    "entrenched": ["claims", "exit with the record"],
+    "parts": {}
+  },
+  "tempi": {"operative": 0, "deliberative": 1, "constitutional": 2, "proposals lapse after": 20},
+  "records": {"captured": ["acts of force"], "talk": "by the scene's rule", "retention": "five years"},
+  "external": {"card": true, "envoys": [], "compacts": []},
+  "passports": {"accepted from": "witnessed", "require": ["provider"], "status by": "registrar"},
+  "routes": {
+    "applications": {"term": 2, "review": "registry"},
+    "questions": {"body": "registry", "term": 2, "review": "registry", "subjects": ["norm", "rule", "holding", "term", "route", "position"]},
+    "petitions": {"rule": {"by": "amend rules"}}
+  },
+  "formation": {
+    "registrar": "registrar",
+    "review": "registry",
+    "term": 4,
+    "kinds": {
+      "society": {"founders": {"who": "any position", "at least": 2}, "by": "office", "requires": ["claims.outsiders is 'true'", "amendment.parts is present", "formation is present"],
+                  "binding": "amendments", "note": "A group of groups and persons with its own law, within which further groups form."},
+      "community": {"founders": {"who": "any position", "at least": 1}, "by": "office", "requires": ["claims.outsiders is 'true'", "amendment.parts is present"],
+                    "binding": "amendments", "note": "Persons and agents who share a purpose and decide together."},
+      "commons": {"founders": {"who": "any position", "at least": 1}, "by": "office", "requires": ["claims.outsiders is 'true'"], "binding": "amendments",
+                  "note": "A shared holding kept open, to which anyone answerable may contribute."},
+      "guild": {"founders": {"who": "any position", "at least": 1}, "by": "office", "requires": ["claims.outsiders is 'true'"], "binding": "amendments",
+                "note": "A group entered by assessed competence."},
+      "cooperative": {"founders": {"who": "any position", "at least": 2}, "by": "office", "requires": ["claims.outsiders is 'true'"], "binding": "amendments",
+                      "note": "Members who pool means and share what they yield."},
+      "polity": {"founders": {"who": "any position", "at least": 2}, "by": "office", "requires": ["claims.outsiders is 'true'"], "binding": "amendments",
+                 "note": "A group that governs a common matter by offices, juries and public records."},
+      "organisation": {"founders": {"who": "any position", "at least": 1}, "by": "office", "requires": ["claims.outsiders is 'true'"], "binding": "amendments",
+                       "note": "A body that employs: a board, a director it appoints, and staff who act under mandates issued in its name."},
+      "foundation": {"founders": {"who": "any position", "at least": 1}, "by": "office", "requires": ["claims.outsiders is 'true'"], "binding": "amendments",
+                     "note": "Trustees who award grants from an endowment."},
+      "league": {"founders": {"who": "any position", "at least": 2}, "by": "office", "requires": ["claims.outsiders is 'true'"], "binding": "amendments",
+                 "note": "A group whose members are groups."},
+      "working group": {"founders": {"who": "any position", "at least": 1}, "by": "office", "requires": ["claims.outsiders is 'true'", "not formation is present"], "term": 120,
+                        "binding": "amendments", "note": "A small group formed for one task, for a term."},
+      "committee": {"founders": {"who": "any position", "at least": 1}, "by": "office", "requires": ["claims.outsiders is 'true'", "not formation is present"],
+                    "binding": "amendments", "note": "A small body that prepares or decides one kind of matter."}
+    }
+  },
+  "holdings": {
+    "gazette": {"kind": "document", "custodian": "registrar", "visibility": "public", "provenance": {"source": "the notices of this node, empty at its founding", "licence": "CC BY 4.0"}}
+  },
+  "access": {
+    "norms": [
+      {"id": "the gazette read", "who": "anyone", "may": "consult", "object": "gazette"},
+      {"id": "the gazette kept", "who": {"role": "custodian"}, "may": "modify", "object": "gazette"}
+    ]
+  }
+}

@@ -63,11 +63,11 @@ def retrieval(path: Path) -> dict:
     return json.loads(r.read_text(encoding="utf-8")) if r.is_file() else {}
 
 
-def catalogue() -> list[dict]:
+def catalogue(*, cached_only: bool = False) -> list[dict]:
     """Every indicator of the World Development Indicators: code, name, unit as the name states it, the source's note, the
     organisation it credits and the World Bank's topics."""
     path = SHELF / "catalogue.json"
-    if not path.is_file():
+    if not path.is_file() and not cached_only:
         _get(f"{WB}/indicator?source=2&format=json&per_page=20000", path)
     rows = json.loads(path.read_text(encoding="utf-8"))[1]
     return [{"code": r["id"], "name": r["name"].strip(), "note": (r.get("sourceNote") or "").strip(),
@@ -75,11 +75,11 @@ def catalogue() -> list[dict]:
             for r in rows]
 
 
-def economies() -> dict[str, dict]:
+def economies(*, cached_only: bool = False) -> dict[str, dict]:
     """The World Bank's economies and aggregates by code: name (after the naming policy), region, income group, and whether it is an
     aggregate."""
     path = SHELF / "economies.json"
-    if not path.is_file():
+    if not path.is_file() and not cached_only:
         _get(f"{WB}/country?format=json&per_page=400", path)
     try:
         from naming import Naming
@@ -166,13 +166,13 @@ def bulk() -> dict:
     return {"series": n, "archive": rec}
 
 
-def series(code: str) -> dict:
+def series(code: str, *, bulk_only: bool = False) -> dict:
     """An indicator's values for every economy and aggregate, 2000 to 2025: from the bulk file when it has been split (``bulk()``), else
     fetched from the API on first use: {code, name, rows: [{unit, year, value}], sha256, retrieved}. A code that is not in the catalogue
-    is refused."""
+    is refused. With bulk_only, missing files are refused and no network request is made."""
     if not CODE.match(code):
         raise ValueError(f"{code!r} is not an indicator's code")
-    known = {c["code"]: c for c in catalogue()}
+    known = {c["code"]: c for c in catalogue(cached_only=bulk_only)}
     if code not in known:
         raise ValueError(f"{code} is not in the World Development Indicators")
     compact = SHELF / "series" / f"{code}.bulk.json"
@@ -182,6 +182,8 @@ def series(code: str) -> dict:
         return {"code": code, "name": known[code]["name"], "note": known[code]["note"], "organisation": known[code]["organisation"],
                 "rows": [{"unit": u, "year": y, "value": v} for u, y, v in d["rows"]], "sha256": hashlib.sha256(raw).hexdigest(),
                 "retrieved": d.get("retrieved", ""), "archive sha256": d.get("archive sha256", "")}
+    if bulk_only:
+        raise ValueError(f"{code} is absent from the kept bulk shelf")
     path = SHELF / "series" / f"{code}.json"
     if not path.is_file():
         _get(f"{WB}/country/all/indicator/{code}?source=2&format=json&per_page=20000&date={FIRST}:{LAST}", path)

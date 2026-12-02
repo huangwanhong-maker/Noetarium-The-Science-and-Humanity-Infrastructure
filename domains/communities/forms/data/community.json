@@ -1,0 +1,94 @@
+{
+  "format": "noetarium.constitution/1",
+  "name": "community",
+  "order": "community",
+  "purpose": "Persons and agents who share a purpose and decide together.",
+  "positions": {
+    "steward": {"held by": ["person", "operative"]},
+    "deputy": {"held by": ["person", "operative"]},
+    "member": {"held by": ["person", "organisation", "operative", "group"]},
+    "visitor": {"held by": ["person", "organisation", "operative", "group"]}
+  },
+  "boundary": {
+    "visitor": {"entry": "open", "exit": "free"},
+    "member": {"entry": {"decided by": "admit"}, "exit": "free"},
+    "deputy": {"entry": {"assigned by": "steward"}, "exit": "free"},
+    "steward": {"entry": {"decided by": "elect steward"}, "exit": {"notice": "one round"}, "term": 40, "on expiry": "holdover", "if vacant": ["deputy"]}
+  },
+  "choice": [
+    {"who": "anyone", "may": ["say", "acknowledge", "claim"]},
+    {"who": "member", "may": ["propose", "vote", "report", "offer", "commit", "deliver", "hand over", "assess"]},
+    {"who": "deputy", "may": ["propose", "vote", "report", "assess", "attest"]},
+    {"who": "steward", "may": ["admit", "request", "take", "accept", "release", "grant", "propose", "vote", "amend", "report", "recognise", "deploy", "delegate", "attest", "assess"]},
+    {"who": "steward", "must": ["answer"], "when": "a claim is admitted", "within": "one round", "or else": "the claim stands as unanswered on the notice board"}
+  ],
+  "bodies": {
+    "stewards": {"of": ["steward"]},
+    "assembly": {"of": ["steward", "deputy", "member"]}
+  },
+  "aggregation": {
+    "admit": {"body": "stewards", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "answer claim": {"body": "stewards", "rule": "any one", "count by": "person", "tempo": "deliberative"},
+    "elect steward": {"body": "assembly", "rule": "majority", "count by": "origin", "tempo": "deliberative"},
+    "fill a vacancy": {"body": "assembly", "rule": "any one", "count by": "origin", "tempo": "operative"},
+    "charter a group": {"body": "assembly", "rule": "majority", "count by": "origin", "tempo": "deliberative"},
+    "amend operational": {"body": "assembly", "rule": "majority", "count by": "origin", "tempo": "operative"},
+    "amend rules": {"body": "assembly", "rule": "majority", "count by": "origin", "tempo": "deliberative", "quorum": "1/2"},
+    "amend constitutional": {"body": "assembly", "rule": "two thirds", "count by": "origin", "tempo": "constitutional", "quorum": "1/2"}
+  },
+  "scenes": {
+    "assembly": {"acts": ["propose", "vote", "amend"], "read": "anyone", "write": ["steward", "deputy", "member"], "presence": "mixed", "tempo": "deliberative"},
+    "work": {"acts": ["request", "offer", "commit", "take", "deliver", "hand over", "accept", "release", "assess"], "read": "anyone", "write": ["steward", "deputy", "member"], "presence": "mixed", "tempo": "operative"},
+    "talk": {"acts": ["say", "acknowledge"], "read": "anyone", "write": "anyone", "presence": "mixed", "tempo": "operative"},
+    "intake": {"acts": ["claim", "answer"], "read": ["steward", "deputy"], "write": "anyone", "presence": "mixed", "tempo": "deliberative"}
+  },
+  "payoff": {"returns": {"basis": "acknowledgement"}, "sanctions": ["note", "suspension", "exclusion"]},
+  "scope": {"governs": ["what its members undertake together"], "leaves": ["what each member does elsewhere"]},
+  "conversions": {},
+  "receiving": {"unit": "applications", "per round": 12},
+  "circulation": ["gift", "common provision"],
+  "claims": {"route": "stewards", "decided by": "answer claim", "outsiders": true, "review": "assembly"},
+  "custody": {"powers": {"deploy": ["steward"]}, "keys": {"threshold": 1, "of": ["steward"]}, "reserve": []},
+  "preserved": ["a member can raise a challenge to a rule and reach the body that may amend it"],
+  "amendment": {
+    "operational": "amend operational",
+    "collective choice": "amend rules",
+    "constitutional": "amend constitutional",
+    "entrenched": ["claims", "exit with the record"],
+    "parts": {}
+  },
+  "continuity": {"residual": "fill a vacancy"},
+  "tempi": {"operative": 0, "deliberative": 1, "constitutional": 2, "proposals lapse after": 20},
+  "records": {"captured": ["acts of force"], "talk": "by the scene's rule", "retention": "five years"},
+  "external": {"card": true, "envoys": [], "compacts": []},
+  "passports": {"accepted from": "upstream", "require": [], "status by": "steward", "status also by": "upstream"},
+  "routes": {
+    "applications": {"term": 2, "review": "assembly"},
+    "questions": {"body": "stewards", "term": 2, "review": "assembly", "silence": "review", "subjects": ["norm", "rule", "holding", "work", "term", "route", "position"]},
+    "petitions": {"rule": {"by": "amend rules"}}
+  },
+  "formation": {
+    "registrar": "steward",
+    "review": "assembly",
+    "term": 3,
+    "silence": "review",
+    "kinds": {
+      "working group": {"founders": {"who": "any position", "at least": 2}, "by": "rule", "requires": ["claims.outsiders is 'true'", "not formation is present"], "limit": 12, "term": 60,
+                        "binding": "amendments", "note": "Formed as of right by two members for one task, for a term."},
+      "committee": {"founders": ["steward", "deputy", "member"], "by": {"decision": "charter a group"}, "requires": ["claims.outsiders is 'true'", "not formation is present"],
+                    "limit": 6, "binding": "amendments", "note": "Chartered by the assembly to prepare or decide one kind of matter."}
+    }
+  },
+  "holdings": {
+    "notice board": {"kind": "document", "custodian": "steward", "visibility": "public", "provenance": {"source": "the community's notices, empty at its founding", "licence": "CC BY 4.0"}},
+    "library": {"kind": "knowledge", "custodian": "steward", "visibility": "members", "provenance": {"source": "what the community keeps for its members, empty at its founding", "licence": "CC BY 4.0"}}
+  },
+  "access": {
+    "norms": [
+      {"id": "the notice board read", "who": "anyone", "may": "consult", "object": "notice board"},
+      {"id": "the notice board kept", "who": {"role": "custodian"}, "may": "modify", "object": "notice board"},
+      {"id": "the library read", "who": "any position", "may": "consult", "object": "library"},
+      {"id": "the library added to", "who": "member", "may": "deposit", "object": "library"}
+    ]
+  }
+}

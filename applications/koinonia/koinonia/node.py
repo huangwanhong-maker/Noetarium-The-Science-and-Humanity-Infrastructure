@@ -100,15 +100,16 @@ class Node:
     # ---- time -------------------------------------------------------------------------------------------------------------------
     def now(self) -> str:
         """The node's instant, in UTC to the second, never earlier than the last it gave (acts in a chronicle are in order of instant)."""
-        t = iso(self.clock())
-        self.last = max(self.last, t)
-        return self.last
+        with self.lock:
+            self.last = max(self.last, iso(self.clock()))
+            return self.last
 
     # ---- persistence ------------------------------------------------------------------------------------------------------------
     def load(self) -> None:
         meta = self.folder / "node.json"
         if meta.is_file():
             m = json.loads(meta.read_text(encoding="utf-8"))
+            self.name = m.get("name", self.name)
             self.principals, self.notary, self.last = m.get("principals", {}), m.get("notary", ""), m.get("last", "")
         for f in sorted((self.folder / "communities").glob("*/hosted.json")):
             d = json.loads(f.read_text(encoding="utf-8"))
@@ -117,9 +118,8 @@ class Node:
                                                  d.get("exits"), folder=f.parent)
 
     def save(self, community: str | None = None) -> None:
-        """Writes the node's file and the hosted communities' files, each to a temporary file of its own and then into place. Saves are
-        serialised (requests to several communities run at once), and a replacement Windows refuses for a moment, because another program
-        (an indexer, a scanner, an editor) holds the file open, is retried."""
+        """Writes metadata and each community snapshot atomically. The community lock covers its record,
+        seals and journal together through replacement, including for a node-wide maintenance save."""
         if self.folder is None:
             return
         with self.saving:
@@ -127,8 +127,9 @@ class Node:
             write_into(self.folder / "node.json", json.dumps({"format": "noetarium.node-store/1", "name": self.name, "url": self.url,
                                                               "principals": self.principals, "notary": self.notary, "last": self.last},
                                                              ensure_ascii=False))
-            for name in ([community] if community else list(self.communities)):
-                h = self.communities[name]
+        for name in ([community] if community else list(self.communities)):
+            h = self.communities[name]
+            with h.lock:
                 d = self.folder / "communities" / name
                 d.mkdir(parents=True, exist_ok=True)
                 write_into(d / "hosted.json", json.dumps(h.to_json(), ensure_ascii=False))
@@ -145,14 +146,18 @@ class Node:
         h = self.hosted(name)
         with h.lock:
             if h.session is None:
-                h.session = api.Session(h.constitution, [], h.record, seals=h.seals or None, journal=h.journal or None)
-                if h.session.opened.get("replays") is False or h.session.opened["refused"]:
-                    raise ValueError(f"the record of {name} does not replay as sealed (it differs at {h.session.opened.get('differs_at')})")
+                opened = api.Session(h.constitution, [], h.record, seals=h.seals or None, journal=h.journal or None)
+                if opened.opened.get("replays") is False or opened.opened["refused"]:
+                    opened.close()
+                    raise ValueError(f"the record of {name} does not replay as sealed (it differs at {opened.opened.get('differs_at')})")
+                h.session = opened
             return h.session
 
     def found(self, name: str, preset: str, founder: str, holders: list[list[str]], parties: list[dict], office: str = "",
-              constitution: dict | None = None, mission: str = "") -> dict:
-        """Founds a community at the node on a preset (or a constitution given), its founding naming it and declaring its parties."""
+              constitution: dict | None = None, mission: str = "", *, evidence: dict | None = None, fields: dict | None = None) -> dict:
+        """Founds a community at the node on a preset (or a constitution given), its founding naming it and declaring its parties.
+        ``fields`` are further fields of the founding: for a group formed within another, the group it was formed within, the
+        certificate of its admission and the heads it starts by trusting (thesmos's decision 0017)."""
         if name in self.communities:
             raise ValueError(f"a community named {name} is hosted here")
         c = copy.deepcopy(constitution or api.preset(preset))
@@ -168,6 +173,10 @@ class Node:
         self.communities[name] = h
         act = {"author": founder, "kind": "found", "turn": 0, "when": self.now(), "holders": holders, "fields": {"community": name, "parties": parties},
                "conduct": episode(founder, "act", community=name, node=self.name, route="found", address="local")}
+        if evidence is not None:
+            act["fields"]["founding evidence"] = copy.deepcopy(evidence)
+        if fields:
+            act["fields"].update(copy.deepcopy(fields))
         h.session = api.Session(c, [], [])
         r = self.step(name, [act])
         if not r["outcomes"][0].get("admitted"):
@@ -206,8 +215,9 @@ class Node:
                         i["conduct"]["begun"] = i["when"]
             for i in items:
                 if "observe" in i:
-                    i["observe"].setdefault("community", name)
-                    i["observe"].setdefault("node", self.name)
+                    i.setdefault("at", self.now())
+                    i["observe"]["community"] = i["observe"].get("community") or name
+                    i["observe"]["node"] = i["observe"].get("node") or self.name
                     i["observe"].setdefault("turn", h.turn)
             r = s.step(items, state=state, brief=brief)
             h.record, h.seals, h.journal = s.record, s.seals, s.journal

@@ -55,6 +55,22 @@ def sha256_file(p: Path) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def delivery_act(record: list[dict], work: dict, number: int):
+    """Resolve the numbered folded delivery to its zero-based place in the sealed record."""
+    deliveries = work.get("deliveries", [])
+    if not 1 <= number <= len(deliveries):
+        return None
+    delivery = deliveries[number - 1]
+    commitment = delivery["commitment"]
+    occurrence = sum(d["commitment"] == commitment for d in deliveries[:number])
+    for index, act in enumerate(record):
+        if act["kind"] == "deliver" and act["fields"].get("id") == commitment:
+            occurrence -= 1
+            if occurrence == 0:
+                return (index, act) if act["author"] == delivery["by"] and act["turn"] == delivery["turn"] else None
+    return None
+
+
 def carried_content(store: Path, fields: dict) -> dict:
     """Resolve an admitted consult of a carried JSON holding from this store's first-attempt bag.
 

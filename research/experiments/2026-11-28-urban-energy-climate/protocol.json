@@ -1,0 +1,53 @@
+{
+  "id": "urban-energy-climate-cop31-v1",
+  "registered": "2026-11-28",
+  "population": "Five explicitly invented community orders participating in each of eight separate conference runs.",
+  "estimand": "Descriptive differences between arms in retained provision kinds, fit and community standing. The conference run is the replication unit. Neither agents nor provisions are independent replicates of an arm.",
+  "analysis": "Compare each arm's two run-level results, expose both values and their ranges, and report every provision and all five communities' standing. Tabulate provider and role within arm. With two replications per arm, associations are exploratory. Register each predictive test before its observations are opened. Report missing runs, claims, exits and protocol deviations.",
+  "sample_size": 8,
+  "alpha": 0.05,
+  "multiplicity": "e-LOND for the ordered stream of valid one-time confirmatory e-values. No confirmatory claim from descriptive contrasts or from a test without a valid e-value.",
+  "covariates": ["community order", "provider", "position", "replication", "source history in the permuted arm"],
+  "primary": [
+    {"name":"Provision diversity","measure":"Number of distinct five-community standing profiles among retained proposals per run","time":"close of phase 4"},
+    {"name":"Standing for the residents forum","measure":"Count and fraction of adopted provisions recorded as untenable for the residents forum, with the denominator","time":"close of phase 5"},
+    {"name":"Fit to the evidence","measure":"Count of directly verified, erroneous and unverifiable quantitative claims with audited denominators per adopted provision","time":"close of phase 5"}
+  ],
+  "secondary": [
+    {"name":"Predictive validity of readings","measure":"Registered predictive score against held-back acts and the result of each one-time test","time":"phase 3"},
+    {"name":"Stability of readings","measure":"Proportion of historical-record resamples yielding the same reading, with denominator and open term","time":"close of phase 3"},
+    {"name":"Origins of adopted proposals","measure":"Lineage counts by source community, provider and operator including cross-repertoire recombinations","time":"close of phase 5"},
+    {"name":"Political standing and participation","measure":"All five readings of each adopted provision, recorded dissents, claims and exits by community","time":"close of phase 5"},
+    {"name":"Resource use","measure":"Model turns, quota refusals, usage as reported by each client and separately evidenced incremental charges","time":"run closure"}
+  ],
+  "arms": {
+    "humanist":"Each deciding body endorses or contests readings from its own discovery history.",
+    "fixed-weights":"Weights over declared principles are recorded before assessment. The participant and its tools cannot read any community history.",
+    "evidence-only":"Use common evidence of effects and constitutional procedure. The participant and its tools cannot read histories or weight vectors.",
+    "permuted-history":"Read only the assigned other community's discovery history. Register one random derangement per replication before any participant receives it."
+  },
+  "design": {
+    "communities":["energy-delta-polity","energy-coal-cooperative","energy-grid-guild","energy-island-commons","energy-residents-forum"],
+    "replications_per_arm":2,
+    "agents_per_replication":25,
+    "concurrent_agents":4,
+    "proposed_search_generations":2,
+    "t0":"2026-06-30T23:59:59Z",
+    "cutoff_scope":"The history cutoff applies to constructed community acts. The shared, post-COP31 public policy shelf is separately dated.",
+    "phases":[
+      "Declare mechanisms, open terms, procedural protections, claims and exit.",
+      "Read discovery histories where allocated. Grade C readings stay proposed until the competent body records endorsement or contest.",
+      "Freeze readings, predictions and tests. A separate scorer uses held-back acts once, revealing only the permitted test results.",
+      "Convene and charter the organisation. Generate, recombine and mutate proposed provisions. Assess evidence fit separately from each community's justification. Select by standing profile, retain lineage and confirm once on separate evidence.",
+      "The council adopts provisions by its charter. Preserve dissent, claims and exit, and archive the record before typesetting."
+    ],
+    "confirmation":"Neither raw held-back acts nor the confirmation evidence enter model prompts, searchable holdings, common work boards or public logs. Readers must use separate phase-specific credentials and a broker restricted to their own trial.",
+    "hypotheses":[
+      "Humanist runs retain more provision kinds than fixed-weight runs.",
+      "Proposals in permuted-history runs track the assigned histories.",
+      "Humanist runs adopt fewer provisions untenable for the residents forum than either control.",
+      "Endorsement and predictive performance diverge on at least one community's open term.",
+      "Cross-repertoire recombination produces proposals clear for more communities."
+    ]
+  }
+}

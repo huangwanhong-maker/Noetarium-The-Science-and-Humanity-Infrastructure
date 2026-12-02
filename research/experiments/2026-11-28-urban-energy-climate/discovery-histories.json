@@ -1,0 +1,31 @@
+{
+  "scope": "Five invented histories for the registered experiment. Every entry below is a constructed grade B instrument or minute. These records do not describe actual residents, governments, associations or disasters. Only the discovery prefix is included. Public statistics and COP decisions have independent provenance in common-evidence.json.",
+  "cutoff": "2026-06-30T23:59:59Z",
+  "histories": {
+    "energy-delta-polity": [
+      {"id":"delta-charter","date":"2017-04-10","source":"Constructed charter, article 4","grade":"B","text":"Neighbourhood budgeting assemblies can propose flood and heat investments. The council publishes its reasons, the distribution by district and dissents. Residents facing displacement may bring a claim."},
+      {"id":"delta-resolution","date":"2021-05-18","source":"Constructed council minutes, item 3","grade":"B","text":"The council retained a neighbourhood cooling-room proposal for a second hearing. Upstream delegates requested a comparison with drainage work; tenants requested evidence of access during outages."},
+      {"id":"delta-assembly","date":"2024-09-05","source":"Constructed budget assembly minutes, item 2","grade":"B","text":"Low-lying districts asked for an evacuation route before agreeing to flood works. Some delegates preferred immediate repairs in the districts that flooded most recently."}
+    ],
+    "energy-coal-cooperative": [
+      {"id":"coal-charter","date":"2016-07-08","source":"Constructed cooperative charter, article 3","grade":"B","text":"Members may move amendments at the general meeting. Each member has a vote. Moves that change ownership or employment terms are recorded with a statement from affected workers."},
+      {"id":"coal-meeting","date":"2020-02-19","source":"Constructed general meeting minutes, item 5","grade":"B","text":"After a pit closed, members asked for retraining before allocating wind revenues. Members with insecure energy supplies asked for a hardship tariff and challenged the timetable."},
+      {"id":"coal-ownership","date":"2023-10-12","source":"Constructed general meeting minutes, item 4","grade":"B","text":"The meeting requested a comparison between cooperative wind ownership and a leased installation. Several workers supported the lease if it guaranteed pay during training."}
+    ],
+    "energy-grid-guild": [
+      {"id":"grid-charter","date":"2018-03-20","source":"Constructed guild charter, article 7","grade":"B","text":"A reliability standard must give its operating conditions, responsible engineer and test for reproduction. A member may record a minority technical opinion."},
+      {"id":"grid-outage","date":"2022-06-09","source":"Constructed outage inquiry minutes, finding 2","grade":"B","text":"The inquiry requested an independent replay when two instruments disagreed about the outage. Operators asked to record the uncertainty in estimated interruption duration."},
+      {"id":"grid-standard","date":"2025-02-12","source":"Constructed standards committee minutes, item 6","grade":"B","text":"Members provisionally retained a backup-power rule after separate teams reproduced the peak-load test. One team asked for a heatwave case before permanent adoption."}
+    ],
+    "energy-island-commons": [
+      {"id":"island-charter","date":"2015-08-11","source":"Constructed mutual aid charter, article 2","grade":"B","text":"Island assemblies issue joint statements on assistance. An assembly may record dissent or withdraw. The order of fuel deliveries is open to challenge by a member island."},
+      {"id":"island-fuel","date":"2019-11-04","source":"Constructed inter-island statement, passage 4","grade":"B","text":"After a delayed fuel shipment the assemblies asked for a shared reserve. Smaller islands asked for the first emergency allocation; a port community asked how it would restore the reserve."},
+      {"id":"island-loss","date":"2024-07-24","source":"Constructed inter-island statement, passage 2","grade":"B","text":"Delegates asked to record losses beyond damaged capital and proposed publishing assistance requests in each island's language. Some assemblies disputed the measure of loss."}
+    ],
+    "energy-residents-forum": [
+      {"id":"forum-charter","date":"2017-01-30","source":"Constructed residents forum charter, article 5","grade":"B","text":"Residents may petition in person or through a neighbourhood delegate. Participation in a hearing does not depend on title to a dwelling or on a billed electricity connection."},
+      {"id":"forum-petition","date":"2021-08-17","source":"Constructed residents petition, passage 3","grade":"B","text":"Residents asked the planner to count households sharing a service connection. Delegates documented how a bill-based sample omitted some occupants from the consultation."},
+      {"id":"forum-assembly","date":"2025-04-09","source":"Constructed residents assembly minutes, item 1","grade":"B","text":"The assembly requested a hearing on heat safety before feeder upgrades. A dissent asked for near-term fire protection for existing self-built connections."}
+    ]
+  }
+}

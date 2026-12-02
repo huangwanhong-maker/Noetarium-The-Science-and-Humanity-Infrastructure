@@ -13,6 +13,14 @@
 #                 a witnessed head, stale and faulty listings, delisting with reasons, search across several registries (ADR 0173)
 #   organisations a treaty organisation's accounts read from its record: calls for contributions under a scale, payments, arrears,
 #                 core against earmarked, staff by origin, withdrawal (ADR 0173)
+#   forms         kinds of group as data: a catalogue of twelve forms, each a template charter with the positions it gives its founders
+#                 (the host of a node, a society, a community, an organisation, a working group and a committee written for the design of
+#                 2026-12-02; a commons, a guild, a cooperative, a polity, a foundation and a league made from the presets by
+#                 forms/tests/make_forms.py with the parts a group formed within another needs), and the grammar of formation read from a charter
+#   tellers       tallies of ballots kept as written, by named methods (plurality, approval, borda, instant runoff, condorcet), on
+#                 nomos's social choice, for decisions attested by an office (thesmos's decision 0019)
+#   society       the forest of groups read across records: each group with its kind, upstream chain, standing and members, its
+#                 birth verified against its upstream record, memberships as a graph, and the records read as a derivation
 #   trajectories  facts about conduct recognised with their criteria, reports of one origin counted once (tekmerion), contribution
 #                 over the graph of provenance (archeion), the measures of power as declared mechanisms (nomos) (ADR 0173)
 # and in the subdomain human-ai/ (the society of human and AI communities):
@@ -92,6 +100,9 @@ communities_module("" federation LIBRARIES thesmos::crossings)
 communities_module("" claims LIBRARIES thesmos::chronicle)
 communities_module("" registries LIBRARIES thesmos::crossings)
 communities_module("" organisations LIBRARIES thesmos::chronicle nomos::measurement morphe::arithmetic)
+communities_module("" forms LIBRARIES thesmos::chronicle)       # kinds of group as data, each with a template charter (the design of 2026-12-02)
+communities_module("" tellers LIBRARIES nomos::choice)           # tallies by named methods, for decisions attested by an office
+communities_module("" society LIBRARIES thesmos::crossings communities::forms)  # the forest of groups read across records
 communities_module("" trajectories LIBRARIES thesmos::crossings thesmos::statements archeion::provenance nomos::games nomos::measurement tekmerion::evidence morphe::arithmetic)
 communities_module("human-ai/" capacity LIBRARIES thesmos::kernel)
 communities_module("human-ai/" lending LIBRARIES thesmos::chronicle)

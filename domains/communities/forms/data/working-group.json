@@ -1,0 +1,73 @@
+{
+  "format": "noetarium.constitution/1",
+  "name": "working group",
+  "order": "working group",
+  "purpose": "A small group formed for one task, for a term.",
+  "positions": {
+    "convener": {"held by": ["person", "operative"]},
+    "member": {"held by": ["person", "organisation", "operative"]}
+  },
+  "boundary": {
+    "member": {"entry": {"decided by": "admit"}, "exit": "free"},
+    "convener": {"entry": {"decided by": "choose convener"}, "exit": "free", "if vacant": ["member"]}
+  },
+  "choice": [
+    {"who": "anyone", "may": ["say", "acknowledge", "claim"]},
+    {"who": "member", "may": ["propose", "vote", "report", "offer", "commit", "deliver", "hand over", "assess"]},
+    {"who": "convener", "may": ["admit", "request", "take", "accept", "release", "propose", "vote", "amend", "report", "attest", "assess", "deploy"]},
+    {"who": "convener", "must": ["answer"], "when": "a claim is admitted", "within": "one round", "or else": "the claim goes to the group's whole body"}
+  ],
+  "bodies": {
+    "conveners": {"of": ["convener"]},
+    "group": {"of": ["convener", "member"]}
+  },
+  "aggregation": {
+    "admit": {"body": "conveners", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "answer claim": {"body": "conveners", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "choose convener": {"body": "group", "rule": "majority", "count by": "origin", "tempo": "operative"},
+    "amend operational": {"body": "group", "rule": "majority", "count by": "origin", "tempo": "operative"},
+    "amend constitutional": {"body": "group", "rule": "two thirds", "count by": "origin", "tempo": "deliberative"}
+  },
+  "scenes": {
+    "work": {"acts": ["request", "offer", "commit", "take", "deliver", "hand over", "accept", "release", "assess", "propose", "vote", "amend"], "read": "anyone", "write": ["convener", "member"], "presence": "mixed", "tempo": "operative"},
+    "talk": {"acts": ["say", "acknowledge"], "read": "anyone", "write": "anyone", "presence": "mixed", "tempo": "operative"},
+    "intake": {"acts": ["claim", "answer"], "read": ["convener"], "write": "anyone", "presence": "mixed", "tempo": "operative"}
+  },
+  "payoff": {"returns": {"basis": "acknowledgement"}, "sanctions": ["note", "exclusion"]},
+  "scope": {"governs": ["the task it was formed for"], "leaves": ["everything else"]},
+  "conversions": {},
+  "receiving": {"unit": "deliveries", "per round": 12},
+  "circulation": ["gift"],
+  "claims": {"route": "conveners", "decided by": "answer claim", "outsiders": true, "review": "group"},
+  "custody": {"powers": {"deploy": ["convener"]}, "keys": {"threshold": 1, "of": ["convener"]}, "reserve": []},
+  "preserved": ["a member can raise a challenge to how the task is done and reach the whole group"],
+  "amendment": {
+    "operational": "amend operational",
+    "collective choice": "amend operational",
+    "constitutional": "amend constitutional",
+    "entrenched": ["claims", "exit with the record"],
+    "parts": {}
+  },
+  "tempi": {"operative": 0, "deliberative": 1, "constitutional": 2, "proposals lapse after": 12},
+  "records": {"captured": ["acts of force"], "talk": "by the scene's rule", "retention": "five years"},
+  "external": {"card": true, "envoys": [], "compacts": []},
+  "passports": {"accepted from": "upstream", "require": [], "status by": "convener", "status also by": "upstream"},
+  "routes": {
+    "applications": {"term": 2, "review": "group"},
+    "questions": {"body": "conveners", "term": 2, "review": "group", "silence": "review", "subjects": ["norm", "rule", "holding", "work", "term"]},
+    "petitions": {"rule": {"by": "amend operational"}}
+  },
+  "work": {"kinds": {"task": {"posted by": ["convener"], "taken by": "commit", "takers": 1, "eligible": {"who": "member"}, "term": 8,
+                              "deliverable": {"within": "workbook", "kind": "document"}, "review": {"by": "another origin", "verdicts": ["agree", "revise"], "accepts": ["agree"]},
+                              "accepted by": "convener", "returned": {"redeliver within": 2, "then": "reopen"}}}},
+  "holdings": {
+    "workbook": {"kind": "document", "custodian": "convener", "review": "another origin", "visibility": "public", "provenance": {"source": "what the group produces, empty at its founding", "licence": "CC BY 4.0"}}
+  },
+  "access": {
+    "norms": [
+      {"id": "the workbook read", "who": "anyone", "may": "consult", "object": "workbook"},
+      {"id": "the workbook added to", "who": "member", "may": "deposit", "object": "workbook"},
+      {"id": "the workbook kept", "who": {"role": "custodian"}, "may": "modify", "object": "workbook"}
+    ]
+  }
+}

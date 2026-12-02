@@ -42,13 +42,27 @@
 //                                                                 constitutes it; {"observe": episode}; {"disclose": epistemic}), the
 //                                                                 new heads and the journal's new entries; {stale, head, reason} when
 //                                                                 the head named is not the session's
-//   communities.view    {session, what, as?, mandate?, purpose?, from?}   what: state, profile, briefing, items, work, mandate,
-//                                                                 behaviour, exit (noetarium.exit/1), provenance, holdings, head, journal
+//   communities.view    {session, what, as?, mandate?, purpose?, from?, turn?}   what: state, profile, briefing, items, work, mandate,
+//                                                                 behaviour, exit (noetarium.exit/1), provenance, holdings, head, journal;
+//                                                                 with a turn later than the last act's, read as of that turn
 //   communities.close   {session}
 //   communities.join.verify {session, journal?} | {constitution, parties, acts, journal}   the join of the chronicle and the journal
 //                                                                 in both directions, failing where it breaks
 //   communities.exit.verify {package, chronicle?: {size, root}, journal?: {size, root}}    an exit package against the heads known
 //   communities.registry {do: profile | listing | read | verify | entries | faults | search, ...}   the domain's registries
+//
+// Groups at every scale (thesmos's decisions 0016 to 0019; the section of that name below says each in full):
+//
+//   communities.view    what: charter, legislation, formation, petition (id), certificate (group), continuity, decisions
+//   communities.examine {session, kind, name, charter, holders, as, bearer?, try?, revises?}   the examination a petition would meet now
+//   communities.bill    {session, charter | patch}             a bill drafted from an edited charter, or a patch judged
+//   communities.viability {constitution, holders}              whether a charter with its first holders can keep itself staffed
+//   communities.requirement {text, document?}                  whether a requirement reads, and whether it holds of a charter
+//   communities.tell    {method, ballots} | {session, proposal}   a teller's count of ballots as written, by a named method
+//   communities.society {sessions, turns?}                     the forest of groups across records, each birth verified, and the
+//                                                              records read as a derivation of the grammar of formation; each
+//                                                              record read at the turn given beside it, where that is later
+//   communities.birth   {upstream, born}                       whether a founding is the birth its certificate names
 //
 // Measures of power and value readings rest on nomos and tekmerion through the domain's trajectories, and are answered by an engine of
 // their own (science/community_readings.hpp), so that this one stays small.
@@ -101,9 +115,12 @@
 // a last turn (until).
 #pragma once
 
+#include <communities/forms/forms.hpp>
 #include <communities/jar/jar.hpp>
 #include <communities/presets/presets.hpp>
 #include <communities/registries/registries.hpp>
+#include <communities/society/society.hpp>
+#include <communities/tellers/tellers.hpp>
 #include <communities/trajectories/episodes.hpp>
 
 #include <thesmos/chronicle/briefing.hpp>
@@ -112,6 +129,8 @@
 #include <thesmos/chronicle/profile.hpp>
 #include <thesmos/crossings/crossings.hpp>
 #include <thesmos/statements/statements.hpp>
+
+#include <symploke/jsonld/patch.hpp>
 
 #include <science/json.hpp>
 
@@ -237,7 +256,7 @@ inline Json act_json(const thesmos::acts::Act& a) {
 
 namespace hd = thesmos::holdings;
 
-inline long long turn_of(const ch::State& s, const Json& q) { return q["turn"].is_number() ? whole(q["turn"]) : (s.acts.empty() ? 0 : s.acts.back().turn); }
+inline long long turn_of(const ch::State& s, const Json& q) { return q["turn"].is_number() ? whole(q["turn"]) : ch::reading_turn(s); }
 
 inline Json holding_json(const ch::State& s, const hd::Holding& h, long long turn) {
   Json j = Json::object({{"id", h.id}, {"kind", h.kind}, {"custodian", h.custodian}, {"office", h.office}, {"within", h.within}, {"review", h.review},
@@ -328,7 +347,8 @@ inline Json briefing_json(const ch::Briefing& b) {
                         }()},
                        {"rulings", strings(b.rulings)},
                        // decision 0013: what the party's readings reach, the counts-as rules in force, the compacts that stand for the community
-                       {"reaches", b.reaches.empty() ? Json() : Json(b.reaches)}, {"counts as", strings(b.counts_as)}, {"compacts", strings(b.compacts)}});
+                       {"reaches", b.reaches.empty() ? Json() : Json(b.reaches)}, {"counts as", strings(b.counts_as)}, {"compacts", strings(b.compacts)},
+                       {"acting", strings(b.acting)}});  // decision 0018: the offices it acts in while they are vacant
 }
 
 // A decision in force, with its weights when it declares them (decision 0013).
@@ -419,6 +439,9 @@ inline Json access_op(const Json& q) {
   return out;
 }
 
+inline void groups_profile(Json& out, const ch::State& s, const ch::Profile& p);
+inline void groups_state(Json& out, const ch::State& s);
+inline void groups_proposal(Json& one, const ch::State& s, const ch::Proposal& p);
 // The profile of a community for a reader (none: the public profile). Each part of the constitution the reader is shown is written in
 // the shape of its written form; the parts kept from the reader are named.
 inline Json profile_json(const ch::State& s, const std::string& reader) {
@@ -511,7 +534,7 @@ inline Json profile_json(const ch::State& s, const std::string& reader) {
     out.set("amendment", Json::object({{"levels", levels}, {"entrenched", strings(c.amendment.entrenched)}}));
   }
   if (p.shown.count("external")) {  // the compacts that stand, and each with its reservations (decision 0013)
-    const long long turn = s.acts.empty() ? 0 : s.acts.back().turn;
+    const long long turn = ch::reading_turn(s);
     out.set("compacts", strings(thesmos::constitutions::compact_ids(c, turn)));
     Json records = Json::array();
     for (const auto& r : c.compacts) records.push(compact_json(r, turn));
@@ -529,7 +552,7 @@ inline Json profile_json(const ch::State& s, const std::string& reader) {
   }
   if (p.shown.count("holdings")) {
     Json held = Json::array();
-    const long long turn = s.acts.empty() ? 0 : s.acts.back().turn;
+    const long long turn = ch::reading_turn(s);
     for (const auto& h : p.holdings) held.push(holding_json(s, h, turn));
     out.set("holdings", held);
   }
@@ -538,6 +561,7 @@ inline Json profile_json(const ch::State& s, const std::string& reader) {
     for (const auto& n : c.holdings.norms) norms.push(norm_json(n));
     out.set("norms", norms);
   }
+  groups_profile(out, s, p);  // legislation, formation and continuity (thesmos's decisions 0016 to 0019)
   return out;
 }
 
@@ -581,18 +605,20 @@ inline Json state_json(const ch::State& s) {
         if (r->form == thesmos::procedures::Rule::Form::double_majority) shares.set("members", tally.members.share().str());
       }
     }
-    proposals.push(Json::object({{"id", id}, {"decision", p.decision}, {"status", p.status}, {"votes", votes}, {"shares", shares},
-                                 {"passes", passes}, {"rule", rule}, {"count by", count_by}, {"author", p.author}, {"opened", static_cast<double>(p.opened)}}));
+    Json one = Json::object({{"id", id}, {"decision", p.decision}, {"status", p.status}, {"votes", votes}, {"shares", shares},
+                             {"passes", passes}, {"rule", rule}, {"count by", count_by}, {"author", p.author}, {"opened", static_cast<double>(p.opened)}});
+    groups_proposal(one, s, p);
+    proposals.push(one);
   }
   Json out = Json::object({{"positions", positions}, {"mandates", mandates}, {"commitments", commitments}, {"claims", claims}, {"proposals", proposals},
-                           {"compacts", strings(thesmos::constitutions::compact_ids(s.rules, s.acts.empty() ? 0 : s.acts.back().turn))},
+                           {"compacts", strings(thesmos::constitutions::compact_ids(s.rules, ch::reading_turn(s)))},
                            {"assessments", static_cast<double>(s.assessments.size())}, {"aggregation", aggregation}});
   {  // every compact the community has ratified, with its reservations and withdrawal (decision 0013), only when there is one
     Json records = Json::array();
-    for (const auto& r : s.rules.compacts) records.push(compact_json(r, s.acts.empty() ? 0 : s.acts.back().turn));
+    for (const auto& r : s.rules.compacts) records.push(compact_json(r, ch::reading_turn(s)));
     if (!s.rules.compacts.empty()) out.set("compact records", records);
   }
-  const Json held = holdings_part(s, s.acts.empty() ? 0 : s.acts.back().turn);  // what it holds, the norms of access, the accesses admitted
+  const Json held = holdings_part(s, ch::reading_turn(s));  // what it holds, the norms of access, the accesses admitted
   for (const char* k : {"holdings", "norms", "open", "accesses", "access_count"}) out.set(k, held[k]);
   // Presentation and recognition (thesmos's decision 0009): the community's name, the parties its acts declared, its recognitions, the
   // heads of other communities its office of status reported, the mandates of other communities presented here, the passports presented.
@@ -626,7 +652,7 @@ inline Json state_json(const ch::State& s) {
   // Disclosure agreements (thesmos's decision 0010): each with its principal, the digest of the terms both sides ratified, its record,
   // when it stands in force and ends, whether it is in force at the record's last turn, and the uses its record admits.
   Json agreements = Json::array();
-  const long long now = s.acts.empty() ? 0 : s.acts.back().turn;
+  const long long now = ch::reading_turn(s);
   auto turn_or_null = [](long long t) { return t < 0 ? Json() : Json(static_cast<double>(t)); };
   for (const auto& [id, g] : s.agreements)
     agreements.push(Json::object({{"id", id}, {"principal", g.terms.principal}, {"digest", g.digest}, {"record", g.terms.holding},
@@ -650,6 +676,7 @@ inline Json state_json(const ch::State& s) {
   out.set("order", s.rules.order);
   out.set("terms", terms);
   out.set("seats", seats);
+  groups_state(out, s);  // the statute book, the register, petitions, origin and end (thesmos's decisions 0016 to 0019)
   return out;
 }
 
@@ -666,7 +693,7 @@ inline Json work_json(const ch::State& s, long long now) {
     for (const auto& r : i.reviews)
       reviews.push(Json::object({{"by", r.by}, {"provider", r.provider}, {"verdict", r.verdict}, {"turn", static_cast<double>(r.turn)}, {"delivery", static_cast<double>(r.delivery)}}));
     posted.push(Json::object({{"id", id}, {"kind", i.kind}, {"state", ch::work_state(s, i, now)}, {"poster", i.poster}, {"matter", i.matter}, {"of", i.of},
-                              {"posted", static_cast<double>(i.posted)}, {"due", i.due < 0 ? Json() : Json(static_cast<double>(i.due))},
+                              {"spec", i.spec}, {"deliver within", i.life.within}, {"posted", static_cast<double>(i.posted)}, {"due", i.due < 0 ? Json() : Json(static_cast<double>(i.due))},
                               {"overdue", thesmos::work::overdue(i.life, i, now)}, {"takings", takings}, {"deliveries", deliveries}, {"reviews", reviews}}));
   }
   return posted;
@@ -813,7 +840,7 @@ inline Json passport_witness_op(const Json& q) {
   const std::string notary = q["notary"].text(s.community);
   const cr::Head witnessed = head_of(q["head"], {});
   if (witnessed.community.empty()) throw std::invalid_argument("communities: the head witnessed names its community");
-  const long long turn = q["turn"].is_number() ? whole(q["turn"]) : (s.acts.empty() ? 0 : s.acts.back().turn);
+  const long long turn = q["turn"].is_number() ? whole(q["turn"]) : ch::reading_turn(s);
   const auto w = cr::witness(s, notary, q["attester"].text(), turn, witnessed, q["when"].text(), q["mandate"].text());
   Json out = Json::object({{"admitted", w.admitted}, {"reason", w.reason}, {"head", named_head_json(cr::head(notary, s))}});
   if (w.admitted) {
@@ -1066,7 +1093,7 @@ inline Json step_op(const Json& q) {
   return out;
 }
 
-inline long long last_turn(const ch::State& s) { return s.acts.empty() ? 0 : s.acts.back().turn; }
+inline long long last_turn(const ch::State& s) { return ch::reading_turn(s); }
 
 // The items with who answers each; for a party, which are its own and which it may answer.
 inline Json items_view(const ch::State& s, const std::string& who) {
@@ -1276,10 +1303,461 @@ inline Json provenance_view(const Session& x) {
   return Json::object({{"community", s.community}, {"agents", agents}, {"delegations", delegations}, {"episodes", episodes}, {"acts", acts}, {"holdings", holdings}});
 }
 
+// ---- Groups at every scale (thesmos's decisions 0016 to 0019; the design of 2026-12-02, *Groups At Every Scale*) ---------------------
+//
+//   communities.view    what: charter      the charter in force as a document, its digest, the level of each part, the rules of amendment
+//                             legislation  the bills open and the statute book, as the reader may see them, with the decisions that amend
+//                             formation    the formation rules, the register of groups formed within, the petitions not yet closed with
+//                                          their examinations, and what this group was itself formed within
+//                             petition     one petition (id) with its draft charter, first holders, consents and examination
+//                             certificate  the certificate of a group formed within (group), as an object and as its canonical text
+//                             continuity   the stalls of the state with their remedies, who acts, the viability of the charter in force
+//                             decisions    every decision with its body's members now, its rule, quorum, tempo and what it amends
+//   communities.examine {session, kind, name, charter, holders, as, bearer?, try?, when?, revises?}   the examination a petition of
+//                                          this draft would meet now, with the formation rule of its kind; with try, whether the fold
+//                                          would admit the petition (at the instant given, else at the last act's); with revises, the
+//                                          draft examined in the place of that petition and tried as its revision
+//   communities.bill    {session, charter | patch}   a bill drafted from an edited charter (a guarded JSON Patch), or a patch judged: the
+//                                          parts and places it changes, the level they ask, the decisions that may adopt it, and what the
+//                                          fold would say of it under the lowest of them
+//   communities.viability {constitution, holders}    whether a charter with its first holders can keep itself staffed
+//   communities.birth   {upstream, born}   whether the founding of one session is the birth its certificate names in the other
+//   communities.tell    {method, ballots} | {session, proposal}   the tally a teller gives by a named method, for a decision attested by
+//                                          an office; from a session, the ballots as the proposal keeps them, beside what was attested
+//   communities.society {sessions, turns?} the forest of groups across the records of these sessions, each birth verified, the
+//                                          memberships, and the records read as a derivation in the grammar of formation; with turns,
+//                                          one beside each session, a record is read on a copy settled to its turn where that is later
+//   communities.requirement {text, document}   whether a requirement reads, and whether it holds of a charter, with where it fails
+
+namespace sj = symploke::jsonld;
+
+inline Json from_symploke(const sj::Json& j) { return Json::parse(sj::dump(j)); }
+inline std::string document_text(const Json& j) { return j.is_string() ? j.text() : j.dump(); }
+inline Json turn_json(long long t) { return t < 0 ? Json() : Json(static_cast<double>(t)); }
+inline Json holders_json(const std::vector<std::pair<std::string, std::string>>& h) {
+  Json out = Json::array();
+  for (const auto& [party, position] : h) out.push(Json::object({{"party", party}, {"position", position}}));
+  return out;
+}
+inline std::vector<std::pair<std::string, std::string>> holders_of(const Json& j) {
+  std::vector<std::pair<std::string, std::string>> out;
+  for (const auto& h : list(j)) {
+    if (h.is_array() && h.as_array().size() == 2) out.push_back({h.as_array()[0].text(), h.as_array()[1].text()});
+    else if (h.is_object()) out.push_back({h["party"].text(), h["position"].text()});
+  }
+  return out;
+}
+
+inline Json enactment_json(const ch::Enactment& e) {
+  return Json::object({{"number", static_cast<double>(e.number)}, {"turn", static_cast<double>(e.turn)}, {"place", static_cast<double>(e.place)}, {"proposal", e.proposal},
+                       {"title", e.title}, {"decision", e.decision}, {"level", e.level}, {"by", e.by}, {"parts", strings(e.parts)}, {"by patch", e.by_patch},
+                       {"change", e.change.empty() ? Json() : (e.by_patch ? Json::parse(e.change) : Json(e.change))}, {"favour", e.favour}, {"total", e.total},
+                       {"counted", static_cast<double>(e.counted)}, {"charter", e.charter}});
+}
+inline Json bill_json(const ch::Profile::Bill& b) {
+  Json change = Json();
+  if (!b.change.empty()) change = b.by_patch ? Json::parse(b.change) : Json(b.change);
+  return Json::object({{"id", b.id}, {"title", b.title}, {"decision", b.decision}, {"level", b.level}, {"author", b.author}, {"parts", strings(b.parts)},
+                       {"by patch", b.by_patch}, {"change", change}, {"opened", static_cast<double>(b.opened)}, {"ripe", static_cast<double>(b.ripe)}, {"lapses", turn_json(b.lapses)},
+                       {"favour", b.favour}, {"total", b.total}, {"passing", b.passing}, {"fault", b.fault.empty() ? Json() : Json(b.fault)},
+                       {"abstained", static_cast<double>(b.abstained)}, {"cast", static_cast<double>(b.cast)}, {"quorum", b.quorum.empty() ? Json() : Json(b.quorum)},
+                       {"present", b.present}, {"members", b.members}, {"attested", b.attested.empty() ? Json() : Json(b.attested)},
+                       {"method", b.method.empty() ? Json() : Json(b.method)}, {"tally", b.tally.empty() ? Json() : Json(b.tally)}});
+}
+inline Json examination_json(const ch::Examination& ex) {
+  return Json::object({{"passes", ex.passes()}, {"complete", ex.complete()}, {"findings", strings(ex.findings)}, {"awaiting", strings(ex.awaiting)}});
+}
+inline Json stall_json(const ch::Stall& x) { return Json::object({{"matter", x.matter}, {"id", x.id}, {"waits", x.waits}, {"remedy", x.remedy}}); }
+
+// A formation rule as the page shows it.
+inline Json rule_json(const thesmos::formation::Rule& r) {
+  Json who = r.anyone ? Json("anyone") : r.any_position ? Json("any position") : strings(r.founders);
+  Json members = Json();
+  if (r.members_declared) {
+    members = Json::object();
+    auto bound = [](const thesmos::formation::Bound& b) { return Json::object({{"at least", static_cast<double>(b.least)}, {"at most", turn_json(b.greatest)}}); };
+    for (const auto& [kind, b] : r.members) members.set(ch::kind_word(kind), bound(b));
+    if (r.members_all.least > 0 || r.members_all.greatest >= 0) members.set("all", bound(r.members_all));
+  }
+  Json asks = Json::array();
+  for (const auto& q : r.asks) asks.push(q.text);
+  return Json::object({{"kind", r.kind}, {"founders", Json::object({{"who", who}, {"at least", static_cast<double>(r.founders_least)}})}, {"members", members}, {"by", r.by},
+                       {"office", r.office.empty() ? Json() : Json(r.office)}, {"decision", r.decision.empty() ? Json() : Json(r.decision)}, {"requires", asks},
+                       {"limit", turn_json(r.limit)}, {"term", turn_json(r.term)}, {"binding", r.binding}, {"note", r.note},
+                       {"production", thesmos::formation::production(r)}});
+}
+inline Json formation_rules_json(const thesmos::constitutions::Constitution& c) {
+  Json kinds = Json::object();
+  for (const auto& [kind, r] : c.formation.kinds) kinds.set(kind, rule_json(r));
+  return Json::object({{"declared", c.formation.declared}, {"registrar", c.formation.registrar}, {"review", c.formation.review}, {"term", c.formation.term},
+                       {"silence", c.formation.silence}, {"kinds", kinds}});
+}
+inline std::string decided_by(const ch::State& s, const ch::Item& item, const ch::State::Petition& p) {
+  const auto r = s.rules.formation.kinds.find(p.kind);
+  if (r == s.rules.formation.kinds.end()) return {};
+  if (item.status == "review") return s.rules.formation.review;
+  if (r->second.by == "rule") return "rule";
+  if (r->second.by == "office") return r->second.office.empty() ? s.rules.formation.registrar : r->second.office;
+  return r->second.decision;
+}
+inline Json petition_json(const ch::State& s, const std::string& id, bool with_charter) {
+  const auto p = s.petitions.find(id);
+  const auto i = s.items.find(id);
+  if (p == s.petitions.end() || i == s.items.end()) throw std::invalid_argument("communities: no petition \"" + id + "\"");
+  const long long now = ch::reading_turn(s);
+  Json out = item_json(i->second, now);
+  out.set("kind", p->second.kind), out.set("name", p->second.name), out.set("digest", p->second.digest), out.set("holders", holders_json(p->second.holders));
+  out.set("founders", strings(ch::founders(p->second))), out.set("consents", strings_of(p->second.consents)), out.set("revisions", static_cast<double>(p->second.revisions));
+  out.set("decided by", decided_by(s, i->second, p->second));
+  const bool live = i->second.status == "open" || i->second.status == "returned" || i->second.status == "review";
+  if (live) out.set("examination", examination_json(ch::examine(s, i->second, p->second)));
+  if (with_charter) out.set("charter", Json::parse(p->second.charter));
+  return out;
+}
+inline Json formed_json(const ch::State::Formed& f) {
+  Json requirements = Json::array();
+  for (const auto& [text, binding] : f.requirements) requirements.push(Json::object({{"text", text}, {"binding", binding}}));
+  return Json::object({{"name", f.name}, {"kind", f.kind}, {"item", f.item}, {"charter", f.digest}, {"holders", holders_json(f.holders)}, {"requirements", requirements},
+                       {"turn", static_cast<double>(f.turn)}, {"term", turn_json(f.term)}, {"place", static_cast<double>(f.place)}, {"by", f.by}, {"status", f.status},
+                       {"reported", turn_json(f.reported)}, {"appointments", strings(f.appointments)}});
+}
+inline Json origin_json(const ch::State& s) {
+  if (!s.origin.formed) return Json();
+  Json requirements = Json::array(), descending = Json::array();
+  for (const auto& q : s.origin.requirements) requirements.push(q.text);
+  for (const auto& q : s.origin.descending) descending.push(q.text);
+  return Json::object({{"within", s.origin.within}, {"kind", s.origin.kind}, {"item", s.origin.item}, {"charter", s.origin.charter}, {"seal", s.origin.seal},
+                       {"place", static_cast<double>(s.origin.place)}, {"lineage", strings(s.origin.lineage)}, {"requirements", requirements}, {"descending", descending},
+                       {"term", turn_json(s.origin.term)}, {"founded", static_cast<double>(s.origin.founded)}, {"homes", strings_of(s.origin.homes)}});
+}
+
+inline Json charter_view(const ch::State& s) {
+  const auto& c = s.rules;
+  Json levels = Json::object(), by_level = Json::object(), declared = Json::object();
+  if (c.source.is_object())
+    for (const auto& [part, v] : c.source.members) levels.set(part, thesmos::constitutions::level_of_part(c, part));
+  for (const auto& [level, decision] : c.amendment.by_level) by_level.set(level, decision);
+  for (const auto& [part, level] : c.amendment.parts) declared.set(part, level);
+  return Json::object({{"charter", c.source.is_object() ? from_symploke(c.source) : Json()}, {"digest", ch::charter_digest(c)}, {"levels", levels}, {"by level", by_level},
+                       {"declared", declared}, {"binding", c.amendment.parts_declared}, {"entrenched", strings(c.amendment.entrenched)},
+                       {"enactments", static_cast<double>(s.enactments.size())}});
+}
+inline Json decisions_view(const ch::State& s) {
+  Json out = Json::object();
+  for (const auto& [name, d] : s.rules.aggregation) {
+    Json members = Json::array(), amends = Json::array();
+    for (const auto& [id, party] : s.parties.all())
+      if (s.member(id, d.body)) members.push(id);
+    for (const auto& [level, decision] : s.rules.amendment.by_level)
+      if (decision == name) amends.push(level);
+    Json one = decision_part(d, true);
+    one.set("members", members), one.set("amends", amends);
+    if (d.has_quorum) one.set("quorum", d.quorum.str());
+    if (!d.attested_by.empty()) one.set("attested by", d.attested_by), one.set("method", d.method);
+    out.set(name, one);
+  }
+  return out;
+}
+inline Json legislation_view(const ch::State& s, const std::string& reader) {
+  const ch::Profile p = ch::profile(s, reader);
+  Json bills = Json::array(), enactments = Json::array();
+  for (const auto& b : p.bills) bills.push(bill_json(b));
+  for (const auto& e : p.enactments) enactments.push(enactment_json(e));
+  Json other = Json::array();  // the open proposals that amend nothing: admissions, formations, vacancies
+  for (const auto& [id, pr] : s.proposals) {
+    if (pr.status != "open" || thesmos::constitutions::decides_at(s.rules, pr.decision) >= 0) continue;
+    Json change = Json::object();
+    for (const auto& [k, v] : pr.change) change.set(k, v);
+    other.push(Json::object({{"id", id}, {"decision", pr.decision}, {"author", pr.author}, {"opened", static_cast<double>(pr.opened)}, {"change", change},
+                             {"votes", static_cast<double>(pr.votes.size() + pr.cast.size())}, {"abstained", static_cast<double>(pr.abstained.size())},
+                             {"decidable", ch::detail::decidable(s, pr, ch::reading_turn(s)).empty()}}));
+  }
+  return Json::object({{"bills", bills}, {"enactments", enactments}, {"proposals", other}, {"decisions", decisions_view(s)}});
+}
+inline Json formation_view(const ch::State& s) {
+  Json formed = Json::array(), petitions = Json::array(), closed = Json::array();
+  for (const auto& [name, f] : s.formed) formed.push(formed_json(f));
+  for (const auto& [id, p] : s.petitions) {
+    const auto i = s.items.find(id);
+    if (i == s.items.end()) continue;
+    const bool live = i->second.status == "open" || i->second.status == "returned" || i->second.status == "review";
+    (live ? petitions : closed).push(petition_json(s, id, false));
+  }
+  return Json::object({{"rules", formation_rules_json(s.rules)}, {"register", formed}, {"petitions", petitions}, {"closed", closed}, {"origin", origin_json(s)},
+                       {"ends", turn_json(ch::ended_at(s))}});
+}
+inline Json continuity_view(const ch::State& s, long long turn) {
+  Json stalls = Json::array(), acting = Json::array(), vacant = Json::array();
+  for (const auto& x : ch::stalls(s, turn)) stalls.push(stall_json(x));
+  for (const auto& [position, b] : s.rules.boundary) {
+    if (s.vacant(position)) vacant.push(position);
+    if (!b.if_vacant.empty() && s.vacant(position))
+      for (const auto& [id, party] : s.parties.all())
+        if (s.acts_in(id, position)) acting.push(Json::object({{"position", position}, {"party", id}, {"how", "acting"}}));
+    if (b.term > 0)
+      for (const auto& [key, since] : s.positions)
+        if (key.second == position && turn > since + b.term) acting.push(Json::object({{"position", position}, {"party", key.first}, {"how", "held over"}}));
+  }
+  for (const auto& [party, position] : s.caretakers) acting.push(Json::object({{"position", position}, {"party", party}, {"how", "caretaker"}}));
+  std::vector<std::pair<std::string, std::string>> holders;
+  for (const auto& [key, since] : s.positions) holders.push_back(key);
+  const auto v = thesmos::constitutions::viability(s.rules, holders);
+  return Json::object({{"stalls", stalls}, {"acting", acting}, {"vacant", vacant}, {"viable", v.viable()}, {"findings", strings(v.findings)},
+                       {"residual", s.rules.continuity.residual.empty() ? Json() : Json(s.rules.continuity.residual)}, {"ends", turn_json(ch::ended_at(s))},
+                       {"ended", ch::ended(s, turn)}});
+}
+inline Json certificate_view(const ch::State& s, const std::string& group) {
+  const auto c = ch::certificate(s, group);
+  if (!c) throw std::invalid_argument("communities: no group named \"" + group + "\" was formed here");
+  const std::string text = ch::written(*c);
+  const auto f = s.formed.find(group);
+  // The heads this group's record knows, which a founding may declare as those the new group starts by trusting.
+  Json heads = Json::array();
+  for (const auto& [community, known] : s.heads)
+    for (const auto& h : known) heads.push(Json::object({{"community", community}, {"size", static_cast<double>(h.size)}, {"root", archeion::fixity::hex(h.root)}}));
+  const auto p = s.petitions.find(f->second.item);
+  return Json::object({{"certificate", Json::parse(text)}, {"text", text}, {"within", s.community}, {"status", f->second.status}, {"heads", heads},
+                       {"charter", p == s.petitions.end() ? Json() : Json::parse(p->second.charter)}});
+}
+
+// communities.examine {session | constitution.., kind, name, charter, holders, as, bearer?, try?, revises?}
+inline Json examine_op(const Json& q) {
+  std::optional<ch::State> kept;
+  const ch::State& s = state_of(q, kept);
+  const std::string charter = document_text(q["charter"]), who = q["as"].text(), bearer = q["bearer"].text();
+  const std::string revises = q.has("revises") ? q["revises"].text() : std::string();
+  std::string kind = q["kind"].text(), name = q["name"].text();
+  const auto holders = holders_of(q["holders"]);
+  // The act a petition of this draft would be, tried on a copy of the state: a new petition, or the revision of one already made.
+  thesmos::acts::Act a;
+  a.author = who, a.kind = "request", a.turn = turn_of(s, q), a.mandate = q["mandate"].text(), a.holders = holders;
+  // The instant given, else the last act's: a record whose acts name their instants takes none that names an earlier one or none.
+  a.when = q.has("when") ? q["when"].text() : (s.acts.empty() ? std::string() : s.acts.back().when);
+  Json out;
+  if (!revises.empty()) {
+    // A revision keeps its petition's kind and name. Examined as a new draft it would be found to ask for a name its own petition
+    // asks for: it is examined in the petition's place, as the fold would leave it, its earlier consents lapsed.
+    const auto it = s.items.find(revises);
+    if (it == s.items.end() || it->second.type != "formation" || !s.petitions.count(revises))
+      throw std::invalid_argument("communities: the draft revises no petition to form a group here: " + revises);
+    kind = s.petitions.at(revises).kind, name = s.petitions.at(revises).name;
+    a.fields = {{"type", "formation"}, {"revises", revises}, {"charter", charter}};
+    ch::State trial = s;
+    const auto o = ch::step(trial, a);
+    if (o.admitted)
+      out = examination_json(ch::examine(trial, trial.items.at(revises), trial.petitions.at(revises)));
+    else {
+      ch::State::Petition p = s.petitions.at(revises);
+      p.charter = charter, p.holders = holders, p.consents.clear();
+      out = examination_json(ch::examine(s, it->second, p));
+    }
+    out.set("would admit", o.admitted), out.set("reason", o.reason), out.set("revises", revises);
+  } else
+    out = examination_json(ch::examine_draft(s, kind, name, charter, holders, who, bearer));
+  if (const auto r = s.rules.formation.kinds.find(kind); r != s.rules.formation.kinds.end()) out.set("rule", rule_json(r->second));
+  else out.set("rule", Json());
+  try {  // the draft on its own: what admission and viability say of it
+    const auto c = thesmos::constitutions::read(charter);
+    Json faults = Json::array();
+    for (const auto& f : thesmos::constitutions::admission(c)) faults.push(Json::object({{"condition", static_cast<double>(f.condition)}, {"reason", f.reason}}));
+    const auto v = thesmos::constitutions::viability(c, holders);
+    Json positions = Json::object();
+    for (const auto& [position, kinds] : c.positions) positions.set(position, strings(kinds));
+    out.set("draft", Json::object({{"reads", true}, {"name", c.name}, {"order", c.order}, {"faults", faults}, {"viable", v.viable()}, {"findings", strings(v.findings)},
+                                   {"positions", positions}, {"digest", ch::charter_digest(c)}, {"productions", strings(::communities::forms::productions(c))}}));
+  } catch (const std::exception& e) {
+    out.set("draft", Json::object({{"reads", false}, {"error", std::string(e.what())}}));
+  }
+  if (revises.empty() && q["try"].is_bool() && q["try"].as_bool()) {  // whether the fold would admit the petition now, on a copy of the state
+    ch::State trial = s;
+    a.fields = {{"type", "formation"}, {"id", q["id"].text("a petition not yet made")}, {"kind", kind}, {"name", name}, {"charter", charter}};
+    const auto o = ch::step(trial, a);
+    out.set("would admit", o.admitted), out.set("reason", o.reason);
+  }
+  return out;
+}
+
+// communities.bill {session | constitution.., charter | patch}
+inline Json bill_op(const Json& q) {
+  std::optional<ch::State> kept;
+  const ch::State& s = state_of(q, kept);
+  if (!s.rules.source.is_object()) throw std::invalid_argument("communities: the charter in force is kept as no document here");
+  std::string patch;
+  if (q.has("patch")) patch = document_text(q["patch"]);
+  else patch = sj::dump(sj::diff(s.rules.source, sj::parse(document_text(q["charter"])), true));
+  const auto am = thesmos::constitutions::amended(s.rules, patch);
+  Json out = Json::object({{"patch", Json::parse(patch)}, {"applies", am.ok}, {"why", am.ok ? Json() : Json(am.why)}, {"parts", strings(am.parts)}, {"places", strings(am.places)},
+                           {"level", am.level}});
+  Json decisions = Json::array();
+  std::string lowest;
+  int lowest_rank = 99;
+  for (const std::string level : {"operational", "collective choice", "constitutional"}) {  // the lowest that may adopt it first
+    const auto by = s.rules.amendment.by_level.find(level);
+    if (by == s.rules.amendment.by_level.end()) continue;
+    const std::string& decision = by->second;
+    const int rank = thesmos::constitutions::level_rank(level);
+    if (!am.ok || rank < thesmos::constitutions::level_rank(am.level)) continue;
+    const auto d = s.rules.aggregation.find(decision);
+    Json one = Json::object({{"level", level}, {"decision", decision}});
+    if (d != s.rules.aggregation.end()) {
+      one.set("rule", d->second.rule), one.set("body", d->second.body), one.set("tempo", d->second.tempo), one.set("count by", d->second.count_by);
+      one.set("wait", static_cast<double>(thesmos::constitutions::wait(s.rules, d->second.tempo)));
+      if (d->second.has_quorum) one.set("quorum", d->second.quorum.str());
+    }
+    decisions.push(one);
+    if (rank < lowest_rank) lowest_rank = rank, lowest = decision;
+  }
+  out.set("decisions", decisions);
+  if (am.ok && !lowest.empty()) {
+    thesmos::constitutions::Amended again;
+    const std::string fault = ch::detail::bill_fault(s, patch, lowest, {}, again);
+    out.set("under", lowest), out.set("fault", fault.empty() ? Json() : Json(fault));
+    out.set("charter", from_symploke(again.next.source.is_object() ? again.next.source : am.next.source));
+  }
+  return out;
+}
+
+// communities.viability {constitution, holders}
+inline Json viability_op(const Json& q) {
+  const auto c = constitution_of(q["constitution"]);
+  const auto v = thesmos::constitutions::viability(c, holders_of(q["holders"]));
+  return Json::object({{"viable", v.viable()}, {"findings", strings(v.findings)}, {"fillable", strings_of(v.fillable)}});
+}
+
+// communities.requirement {text, document}
+inline Json requirement_op(const Json& q) {
+  const auto r = thesmos::formation::read_requirement(q["text"].text());
+  Json out = Json::object({{"reads", r.ok()}, {"error", r.ok() ? Json() : Json(r.error)}});
+  if (r.ok() && !q["document"].is_null()) {
+    const auto doc = sj::parse(document_text(q["document"]));
+    const std::string why = thesmos::formation::why(r, doc);
+    out.set("holds", why.empty()), out.set("why", why.empty() ? Json() : Json(why));
+  }
+  return out;
+}
+
+// communities.tell {method, ballots: {voter: ballot}} or {session, proposal}
+inline Json tell_op(const Json& q) {
+  std::map<std::string, std::string> ballots;
+  std::string method = q["method"].text();
+  Json attested = Json();
+  if (q.has("session")) {
+    const ch::State& s = session_of(q).s;
+    const auto p = s.proposals.find(q["proposal"].text());
+    if (p == s.proposals.end()) throw std::invalid_argument("communities: no proposal \"" + q["proposal"].text() + "\"");
+    ballots = p->second.cast;
+    if (const auto d = s.rules.aggregation.find(p->second.decision); method.empty() && d != s.rules.aggregation.end()) method = d->second.method;
+    if (!p->second.attested.empty())
+      attested = Json::object({{"outcome", p->second.attested}, {"by", p->second.attested_by}, {"method", p->second.method}, {"tally", p->second.tally}});
+  } else if (q["ballots"].is_object())
+    for (const auto& [voter, ballot] : q["ballots"].as_object()) ballots[voter] = scalar(ballot);
+  const auto t = ::communities::tellers::tell(method, ballots);
+  Json scores = Json::object();
+  for (std::size_t k = 0; k < t.options.size() && k < t.scores.size(); k++) scores.set(t.options[k], t.scores[k]);
+  return Json::object({{"ok", t.ok}, {"method", t.method}, {"reason", t.reason.empty() ? Json() : Json(t.reason)}, {"options", strings(t.options)}, {"scores", scores},
+                       {"winners", strings(t.winners)}, {"spoiled", strings(t.spoiled)}, {"counted", static_cast<double>(t.counted)}, {"text", t.text},
+                       {"methods", strings_of(::communities::tellers::methods())}, {"attested", attested}});
+}
+
+// communities.society {sessions: [id], turns?: [turn | null]}
+inline Json society_op(const Json& q) {
+  // Rounds pass with no act: a society read between acts is read at the turns its records stand at, each on a copy settled to its turn
+  // (thesmos's `settled`), so that a group whose term has passed reads as ended. The sessions themselves are untouched.
+  const bool timed = q["turns"].is_array();
+  if (timed && list(q["turns"]).size() != list(q["sessions"]).size()) throw std::invalid_argument("communities: a society read at turns names one turn beside each session");
+  std::vector<std::unique_ptr<ch::State>> later;
+  std::vector<const ch::State*> records;
+  std::size_t k = 0;
+  for (const auto& id : list(q["sessions"])) {
+    const auto it = sessions().find(id.text());
+    if (it == sessions().end()) throw std::invalid_argument("communities: no session \"" + id.text() + "\": open it again from its record");
+    const ch::State& s = it->second->s;
+    const Json turn = timed ? list(q["turns"])[k] : Json();
+    k++;
+    if (turn.is_number() && whole(turn) > ch::reading_turn(s)) {
+      later.push_back(std::make_unique<ch::State>(ch::settled(s, whole(turn))));
+      records.push_back(later.back().get());
+    } else
+      records.push_back(&s);
+  }
+  const auto so = ::communities::society::read(records);
+  Json groups = Json::array(), memberships = Json::array();
+  for (const auto& g : so.groups)
+    groups.push(Json::object({{"name", g.name}, {"kind", g.kind}, {"within", g.within.empty() ? Json() : Json(g.within)}, {"lineage", strings(g.lineage)},
+                              {"depth", static_cast<double>(g.depth())}, {"status", g.status}, {"recorded", g.recorded}, {"verified", g.verified},
+                              {"fault", g.fault.empty() ? Json() : Json(g.fault)}, {"members", holders_json(g.members)}, {"formed", strings(g.formed)},
+                              {"acts", static_cast<double>(g.acts)}, {"open petitions", static_cast<double>(g.open_petitions)}, {"stalls", static_cast<double>(g.stalls)}}));
+  for (const auto& m : so.memberships) memberships.push(Json::object({{"party", m.party}, {"group", m.group}, {"position", m.position}, {"of group", m.of_group}}));
+  return Json::object({{"groups", groups}, {"roots", strings(so.roots)}, {"memberships", memberships}, {"faults", strings(so.faults)}, {"depth", static_cast<double>(so.depth)},
+                       {"derivation", strings(::communities::society::derivation(so, records))}});
+}
+
+// communities.birth {upstream, born}: two sessions
+inline Json birth_op(const Json& q) {
+  const auto up = sessions().find(q["upstream"].text()), born = sessions().find(q["born"].text());
+  if (up == sessions().end() || born == sessions().end()) throw std::invalid_argument("communities: a birth is verified between two open sessions");
+  const auto v = cr::verify_birth(up->second->s, born->second->s);
+  return Json::object({{"holds", v.holds()}, {"claim", v.claim}, {"reason", v.reason}});
+}
+
+// What the profile shows of legislation, formation and continuity: to every reader, the text of a change only where its parts are shown.
+inline void groups_profile(Json& out, const ch::State& s, const ch::Profile& p) {
+  Json bills = Json::array(), enactments = Json::array(), groups = Json::array(), petitions = Json::array(), stalls = Json::array(), acting = Json::array();
+  for (const auto& b : p.bills) bills.push(bill_json(b));
+  for (const auto& e : p.enactments) enactments.push(enactment_json(e));
+  for (const auto& g : p.groups)
+    groups.push(Json::object({{"name", g.name}, {"kind", g.kind}, {"status", g.status}, {"by", g.by}, {"turn", static_cast<double>(g.turn)}, {"term", turn_json(g.term)}}));
+  for (const auto& a : p.petitions)
+    petitions.push(Json::object({{"id", a.id}, {"kind", a.kind}, {"name", a.name}, {"status", a.status}, {"petitioner", a.petitioner}, {"decided by", a.decided_by},
+                                 {"finding", a.finding.empty() ? Json() : Json(a.finding)}, {"opened", static_cast<double>(a.opened)}, {"due", turn_json(a.due)},
+                                 {"overdue", a.overdue}, {"revisions", static_cast<double>(a.revisions)}, {"founders", strings(a.founders)}, {"awaiting", strings(a.awaiting)},
+                                 {"findings", strings(a.findings)}}));
+  for (const auto& x : p.stalls) stalls.push(stall_json(x));
+  for (const auto& a : p.acting) acting.push(Json::object({{"position", a.position}, {"party", a.party}, {"how", a.how}}));
+  out.set("bills", bills), out.set("enactments", enactments), out.set("groups", groups), out.set("petitions", petitions), out.set("stalls", stalls), out.set("acting", acting);
+  out.set("formation", formation_rules_json(s.rules));
+  out.set("formed within", p.formed_within.empty() ? Json() : Json(p.formed_within)), out.set("formed as", p.formed_as.empty() ? Json() : Json(p.formed_as));
+  out.set("lineage", strings(p.lineage)), out.set("ends", turn_json(p.ends)), out.set("charter digest", ch::charter_digest(s.rules));
+}
+// What the state gains: the statute book, the register and the petitions, what the group was formed within, its end and its caretakers.
+inline void groups_state(Json& out, const ch::State& s) {
+  Json enactments = Json::array(), formed = Json::array(), petitions = Json::array(), caretakers = Json::array();
+  for (const auto& e : s.enactments) enactments.push(enactment_json(e));
+  for (const auto& [name, f] : s.formed) formed.push(formed_json(f));
+  for (const auto& [id, p] : s.petitions) petitions.push(petition_json(s, id, false));
+  for (const auto& [party, position] : s.caretakers) caretakers.push(Json::object({{"party", party}, {"position", position}}));
+  out.set("enactments", enactments), out.set("formed", formed), out.set("petitions", petitions), out.set("origin", origin_json(s));
+  out.set("ends", turn_json(ch::ended_at(s))), out.set("caretakers", caretakers), out.set("charter digest", ch::charter_digest(s.rules));
+}
+// A proposal's parts that decisions 0016 and 0019 add.
+inline void groups_proposal(Json& one, const ch::State& s, const ch::Proposal& p) {
+  Json change = Json::object(), cast = Json::object();
+  for (const auto& [k, v] : p.change) {
+    if (k == "patch") {
+      try {
+        change.set(k, Json::parse(v));
+        continue;
+      } catch (const std::exception&) {
+      }
+    }
+    change.set(k, v);
+  }
+  for (const auto& [voter, ballot] : p.cast) cast.set(voter, ballot);
+  one.set("title", p.title), one.set("level", p.level), one.set("change", change), one.set("abstained", strings_of(p.abstained)), one.set("cast", cast);
+  one.set("attested", p.attested.empty() ? Json() : Json::object({{"outcome", p.attested}, {"by", p.attested_by}, {"method", p.method}, {"tally", p.tally}}));
+  one.set("lapses", turn_json(ch::lapses_after(s.rules, p)));
+  const std::string why = p.status == "open" ? ch::detail::decidable(s, p, ch::reading_turn(s)) : std::string();
+  one.set("decidable", p.status == "open" && why.empty()), one.set("awaits", why.empty() ? Json() : Json(why));
+}
+
 // communities.view {session, what, as?, mandate?, purpose?, turn?, from?}
 inline Json view_op(const Json& q) {
   Session& x = session_of(q);
-  const ch::State& s = x.s;
+  // A view asked at a turn later than the last act's is read on a copy settled to that turn (thesmos's `settled`): rounds that pass with
+  // no act change no record, and a reading still tells what is ripe, overdue, lapsed, held over or ended as of the turn asked.
+  std::optional<ch::State> later;
+  if (q["turn"].is_number() && whole(q["turn"]) > ch::reading_turn(x.s)) later = ch::settled(x.s, whole(q["turn"]));
+  const ch::State& s = later ? *later : x.s;
   const std::string what = q["what"].text("state"), who = q["as"].text();
   if (what == "state") return state_json(s);
   if (what == "profile") return profile_json(s, who);
@@ -1294,6 +1772,14 @@ inline Json view_op(const Json& q) {
   if (what == "exit") return exit_view(x, who);
   if (what == "provenance") return provenance_view(x);
   if (what == "holdings") return holdings_part(s, turn_of(s, q));
+  // Groups at every scale (thesmos's decisions 0016 to 0019).
+  if (what == "charter") return charter_view(s);
+  if (what == "legislation") return legislation_view(s, who);
+  if (what == "formation") return formation_view(s);
+  if (what == "petition") return petition_json(s, q["id"].text(), true);
+  if (what == "certificate") return certificate_view(s, q["group"].text());
+  if (what == "continuity") return continuity_view(s, turn_of(s, q));
+  if (what == "decisions") return decisions_view(s);
   if (what == "head") {  // the two heads, with a proof of consistency of the chronicle from an earlier size when asked
     Json out = Json::object({{"head", named_head_json(cr::head(s.community, s))}, {"journal", journal_head(x.conduct)}});
     if (q["from"].is_number()) {
@@ -1445,6 +1931,13 @@ inline Json run(const Json& q) {
   if (op == "communities.passport.issue") return passport_issue_op(q);
   if (op == "communities.passport.witness") return passport_witness_op(q);
   if (op == "communities.passport.verify") return passport_verify_op(q);
+  if (op == "communities.examine") return examine_op(q);
+  if (op == "communities.bill") return bill_op(q);
+  if (op == "communities.viability") return viability_op(q);
+  if (op == "communities.requirement") return requirement_op(q);
+  if (op == "communities.tell") return tell_op(q);
+  if (op == "communities.society") return society_op(q);
+  if (op == "communities.birth") return birth_op(q);
   throw std::invalid_argument("communities: no operation \"" + op + "\"");
 }
 

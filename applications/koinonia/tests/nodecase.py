@@ -40,7 +40,7 @@ class Clock:
 class Case:
     """The node, its gateway, and the credentials the checks hold."""
 
-    def __init__(self, folder: Path | None):
+    def __init__(self, folder: Path | None, *, constitution: dict | None = None, steward: str = "keeper"):
         self.clock = Clock()
         self.node = Node(folder, name="test-node", url="http://127.0.0.1:9231/", clock=self.clock, operator="keeper")
         self.gateway = Gateway(self.node)
@@ -50,12 +50,12 @@ class Case:
         self.home_a = passports.found_household(n, "author", [{"id": "author/codex", "provider": "openai"}, {"id": "author/gem", "provider": "google"},
                                                               {"id": "author/far", "provider": "openai"}])
         self.home_b = passports.found_household(n, "bea", [{"id": "bea/claude", "provider": "anthropic"}, {"id": "bea/late", "provider": "anthropic"}])
-        n.found("completion", "completion", "author", [["author", "principal"], ["keeper", "steward"]],
-                [{"id": "author", "kind": "person"}, {"id": "keeper", "kind": "person"}])
+        n.found("completion", "completion", "author", [["author", "principal"], [steward, "steward"]],
+                [{"id": "author", "kind": "person"}, {"id": steward, "kind": "person"}], constitution=constitution)
         n.found("atelier", "commons", "ria", [["ria", "steward"]], [{"id": "ria", "kind": "person"}])
-        self.local("completion", "keeper", "recognise", {"of": "notary", "level": "evidence"})
+        self.local("completion", steward, "recognise", {"of": "notary", "level": "evidence"})
         for sid in ("s-1", "s-2"):
-            self.local("completion", "keeper", "request", {"id": sid, "work": "section", "spec": "plan", "matter": "the book"})
+            self.local("completion", steward, "request", {"id": sid, "work": "section", "spec": "plan", "matter": "the book"})
         n.hosted("completion").content["shelf"] = [3, 4, 5, 8]
         n.hosted("completion").content["plan"] = {"sections": ["s-1", "s-2"]}
         self.principal_a = passports.principal_credential(n, self.home_a, "author")

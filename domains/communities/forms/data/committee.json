@@ -1,0 +1,69 @@
+{
+  "format": "noetarium.constitution/1",
+  "name": "committee",
+  "order": "committee",
+  "purpose": "A small body that prepares or decides one kind of matter for the group it sits within.",
+  "positions": {
+    "chair": {"held by": ["person", "operative"]},
+    "seat": {"held by": ["person", "operative", "group"]}
+  },
+  "boundary": {
+    "seat": {"entry": {"assigned by": "chair"}, "exit": "free"},
+    "chair": {"entry": {"decided by": "choose chair"}, "exit": "free", "term": 30, "on expiry": "holdover", "if vacant": ["seat"]}
+  },
+  "choice": [
+    {"who": "anyone", "may": ["say", "acknowledge", "claim"]},
+    {"who": "seat", "may": ["propose", "vote", "report", "assess"]},
+    {"who": "chair", "may": ["admit", "propose", "vote", "amend", "report", "attest", "assess", "request", "accept", "deploy"]},
+    {"who": "chair", "must": ["answer"], "when": "a claim is admitted", "within": "one round", "or else": "the claim goes to the whole committee"}
+  ],
+  "bodies": {
+    "chairs": {"of": ["chair"]},
+    "committee": {"of": ["chair", "seat"], "seats": 9}
+  },
+  "aggregation": {
+    "answer claim": {"body": "chairs", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "choose chair": {"body": "committee", "rule": "majority", "count by": "origin", "tempo": "operative"},
+    "resolve": {"body": "committee", "rule": "majority", "count by": "origin", "tempo": "operative", "quorum": "1/2"},
+    "amend operational": {"body": "committee", "rule": "majority", "count by": "origin", "tempo": "operative"},
+    "amend constitutional": {"body": "committee", "rule": "two thirds", "count by": "origin", "tempo": "deliberative", "quorum": "1/2"}
+  },
+  "scenes": {
+    "table": {"acts": ["propose", "vote", "amend", "assess", "report"], "read": "anyone", "write": ["chair", "seat"], "presence": "mixed", "tempo": "operative"},
+    "talk": {"acts": ["say", "acknowledge"], "read": "anyone", "write": "anyone", "presence": "mixed", "tempo": "operative"},
+    "intake": {"acts": ["claim", "answer"], "read": ["chair"], "write": "anyone", "presence": "mixed", "tempo": "operative"}
+  },
+  "payoff": {"returns": {"basis": "acknowledgement"}, "sanctions": ["note"]},
+  "scope": {"governs": ["the matter it was chartered for"], "leaves": ["everything else"]},
+  "conversions": {},
+  "receiving": {"unit": "questions", "per round": 12},
+  "circulation": ["gift"],
+  "claims": {"route": "chairs", "decided by": "answer claim", "outsiders": true, "review": "committee"},
+  "custody": {"powers": {"deploy": ["chair"]}, "keys": {"threshold": 1, "of": ["chair"]}, "reserve": []},
+  "preserved": ["whoever is affected by a resolution can claim against it and reach the whole committee"],
+  "amendment": {
+    "operational": "amend operational",
+    "collective choice": "amend operational",
+    "constitutional": "amend constitutional",
+    "entrenched": ["claims", "exit with the record"],
+    "parts": {}
+  },
+  "tempi": {"operative": 0, "deliberative": 1, "constitutional": 2, "proposals lapse after": 12},
+  "records": {"captured": ["acts of force"], "talk": "by the scene's rule", "retention": "five years"},
+  "external": {"card": true, "envoys": [], "compacts": []},
+  "passports": {"accepted from": "upstream", "require": [], "status by": "chair", "status also by": "upstream"},
+  "routes": {
+    "applications": {"term": 2, "review": "committee"},
+    "questions": {"body": "chairs", "term": 2, "review": "committee", "silence": "review", "subjects": ["norm", "rule", "term"]},
+    "petitions": {"rule": {"by": "resolve"}}
+  },
+  "holdings": {
+    "minutes": {"kind": "document", "custodian": "chair", "visibility": "public", "provenance": {"source": "the committee's minutes, empty at its founding", "licence": "CC BY 4.0"}}
+  },
+  "access": {
+    "norms": [
+      {"id": "the minutes read", "who": "anyone", "may": "consult", "object": "minutes"},
+      {"id": "the minutes kept", "who": {"role": "custodian"}, "may": "modify", "object": "minutes"}
+    ]
+  }
+}

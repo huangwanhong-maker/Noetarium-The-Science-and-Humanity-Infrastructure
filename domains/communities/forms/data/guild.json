@@ -1,0 +1,100 @@
+{
+  "format": "noetarium.constitution/1",
+  "name": "guild",
+  "order": "guild",
+  "purpose": "Specialists in one method: entered by assessed competence, with a bench of tools its members use.",
+  "positions": {
+    "applicant": {"held by": ["person", "organisation"]},
+    "member": {"held by": ["person", "organisation"]},
+    "aide": {"held by": ["operative"]},
+    "reviewer": {"held by": ["person"]},
+    "steward": {"held by": ["person"]}
+  },
+  "boundary": {
+    "applicant": {"entry": "open", "exit": "free"},
+    "member": {"entry": {"after": "assessed competence"}, "exit": "free"},
+    "aide": {"entry": {"sponsored by": "member"}, "exit": "free"},
+    "reviewer": {"entry": {"decided by": "appoint reviewer"}, "exit": "free"},
+    "steward": {"entry": {"decided by": "appoint steward"}, "exit": {"notice": "one round"}, "if vacant": ["reviewer"]}
+  },
+  "choice": [
+    {"who": "anyone", "may": ["say", "claim"]},
+    {"who": "applicant", "may": ["offer", "deliver"], "in": ["trials"]},
+    {"who": "member", "may": ["offer", "commit", "take", "deliver", "accept", "propose", "vote"]},
+    {"who": "aide", "may": ["deliver", "hand over", "report"], "in": ["work"]},
+    {"who": "reviewer", "may": ["assess", "convert", "sign for the community"], "in": ["review", "trials"]},
+    {"who": "steward", "may": ["grant", "deploy", "sign for the community", "report", "recognise"]},
+    {"who": "steward", "must": ["answer"], "when": "a claim is admitted", "within": "one round", "or else": "the claim goes to the reviewers"},
+    {"who": "reviewer", "must never": ["grant"]}
+  ],
+  "bodies": {"members": {"of": ["member"]}, "reviewers": {"of": ["reviewer"]}, "stewards": {"of": ["steward"]}},
+  "aggregation": {
+    "admit member": {"body": "reviewers", "rule": "majority", "count by": "person", "tempo": "deliberative"},
+    "appoint reviewer": {"body": "members", "rule": "majority", "count by": "origin", "tempo": "deliberative"},
+    "appoint steward": {"body": "members", "rule": "majority", "count by": "origin", "tempo": "deliberative"},
+    "allocate resources": {"body": "stewards", "rule": "any one", "count by": "person", "tempo": "operative"},
+    "answer claim": {"body": "stewards", "rule": "any one", "count by": "person", "tempo": "deliberative"},
+    "amend operational": {"body": "reviewers", "rule": "majority", "count by": "person", "tempo": "deliberative"},
+    "amend constitutional": {"body": "members", "rule": "two thirds", "count by": "origin", "tempo": "constitutional"},
+    "fill a vacancy": {"body": "members", "rule": "any one", "count by": "origin", "tempo": "operative"},
+    "charter a group": {"body": "members", "rule": "majority", "count by": "origin", "tempo": "deliberative"}
+  },
+  "scenes": {
+    "trials": {"acts": ["offer", "deliver", "assess"], "read": ["applicant", "reviewer"], "write": ["applicant", "reviewer"], "presence": "mixed", "tempo": "deliberative"},
+    "work": {"acts": ["offer", "take", "deliver", "hand over", "accept", "report"], "read": ["member", "aide", "reviewer", "steward"], "write": ["member", "aide"], "presence": "mixed", "tempo": "operative"},
+    "review": {"acts": ["assess", "say"], "read": ["member", "reviewer"], "write": ["reviewer"], "presence": "persons", "tempo": "deliberative"},
+    "assembly": {"acts": ["propose", "vote", "amend"], "read": ["member", "reviewer", "steward"], "write": ["member"], "presence": "persons", "tempo": "deliberative"},
+    "intake": {"acts": ["claim", "answer"], "read": ["steward", "reviewer"], "write": "anyone", "presence": "persons", "tempo": "deliberative"}
+  },
+  "payoff": {"returns": {"basis": "role", "kind": "standing within the method"}, "sanctions": ["note", "requalification", "exclusion"]},
+  "scope": {"governs": ["work in the declared method"], "leaves": ["a member's work outside the method", "conditions of use set by a source"]},
+  "conversions": {"assessed competence": {"from": "assessments of trial work under the method", "at least": 2, "to position": "member", "decided by": "admit member"}},
+  "receiving": {"unit": "hours of review", "per round": 12},
+  "circulation": ["reciprocal commitment"],
+  "claims": {"route": "stewards", "decided by": "answer claim", "outsiders": true, "review": "reviewers"},
+  "custody": {
+    "powers": {"deploy": ["steward"], "sign for the community": ["steward", "reviewer"]},
+    "keys": {"threshold": 2, "of": ["steward", "reviewer"]},
+    "reserve": []
+  },
+  "preserved": ["a member can raise a challenge to a criterion of assessment and reach a body that may revise it"],
+  "amendment": {
+    "operational": "amend operational",
+    "collective choice": "amend constitutional",
+    "constitutional": "amend constitutional",
+    "entrenched": ["claims", "exit with the record"],
+    "parts": {}
+  },
+  "records": {
+    "captured": ["acts of force", "assessments with their criterion and its version"],
+    "talk": "by the scene's rule",
+    "retention": "ten years",
+    "personal data": "holdings outside the chronicle",
+    "visibility": {"holders": "members"}
+  },
+  "external": {"card": true, "envoys": [], "compacts": []},
+  "passports": {"accepted from": "upstream", "require": [], "status by": "steward", "status also by": "upstream"},
+  "routes": {
+    "applications": {"term": 2, "review": "reviewers"},
+    "questions": {"body": "reviewers", "term": 2, "review": "members", "subjects": ["norm", "rule", "holding", "work", "term"]},
+    "petitions": {"tool": {"by": "deposit", "within": "bench"}, "rule": {"by": "amend operational"}, "criterion": {"by": "amend constitutional"}}
+  },
+  "work": {
+    "kinds": {"trial": {"posted by": ["steward"], "taken by": "commit", "takers": 1, "eligible": {"who": "applicant"}, "term": 4, "review": {"by": "reviewer", "verdicts": ["pass", "fail"], "accepts": ["pass"]}, "accepted by": "steward"}, "analysis": {"posted by": ["steward"], "taken by": "award", "takers": 1, "eligible": {"who": "member"}, "term": 6, "review": {"by": "another origin", "verdicts": ["replicated", "not replicated"], "accepts": ["replicated"]}, "accepted by": "steward"}}
+  },
+  "holdings": {
+    "bench": {"kind": "tool", "custodian": "steward", "review": "another origin", "visibility": "members", "provenance": {"source": "the guild's bench of tools of its method", "licence": "the guild's own"}}
+  },
+  "access": {
+    "norms": [{"id": "the bench used", "who": "member", "may": "use", "object": "bench", "for": ["analysis", "replication"]}, {"id": "the bench used by aides", "who": "aide", "may": "use", "object": "bench", "for": ["replication"], "or else": "the replication is not counted"}, {"id": "the bench shown", "who": "any position", "may": "consult", "object": "bench"}, {"id": "a tool added", "who": "member", "may": "deposit", "object": "bench"}, {"id": "a tool improved", "who": {"role": "depositor"}, "may": "modify", "object": "bench"}, {"id": "a tool retired", "who": {"role": "custodian"}, "may": "withdraw", "object": "bench"}]
+  },
+  "tempi": {"operative": 0, "deliberative": 1, "constitutional": 2, "proposals lapse after": 20},
+  "continuity": {"residual": "fill a vacancy"},
+  "formation": {
+    "registrar": "steward",
+    "review": "members",
+    "term": 3,
+    "silence": "review",
+    "kinds": {"working group": {"founders": {"who": "any position", "at least": 2}, "by": "rule", "requires": ["claims.outsiders is 'true'", "not formation is present"], "limit": 12, "term": 60, "binding": "amendments", "note": "Formed as of right by two holders for one task, for a term."}, "committee": {"founders": ["member", "reviewer", "steward"], "by": {"decision": "charter a group"}, "requires": ["claims.outsiders is 'true'", "not formation is present"], "limit": 6, "binding": "amendments", "note": "Chartered by a count of the members to prepare or decide one kind of matter."}}
+  }
+}

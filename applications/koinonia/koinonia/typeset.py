@@ -146,7 +146,7 @@ def adopted(b: dict, sid: str) -> bool:
     return b["sections"][sid].get("adopted") in b["versions"]
 
 
-def section_tex(b: dict, sid: str) -> str:
+def section_tex(b: dict, sid: str, credit: dict | None = None) -> str:
     x = b["sections"][sid]
     head = r"\section{" + arg(title_case(presented(x["title"]))) + "}\n"
     if x.get("withdrawn") or not x.get("adopted") or x["adopted"] not in b["versions"]:
@@ -165,6 +165,10 @@ def section_tex(b: dict, sid: str) -> str:
         parts.append(r"\paragraph{Errata Of The Audit.} " + esc("; ".join(f"{w['claim'].get('value')} (cited as {w['claim'].get('fact')}): {w['why']}" for w in x["errata"])))
     reviews = [r for r in b["reviews"].values() if r["version"] == x["adopted"]]
     analysts = sorted({r.get("by", "") for r in b["results"].values() if r.get("section") == sid})
+    if credit:
+        parts.append(r"\begin{provenance}" + esc(f"Series: {', '.join(x.get('series', []))}. Analyses by {', '.join(analysts)}. "
+                                                + original_credit_text(credit)) + r"\end{provenance}")
+        return "\n\n".join(p for p in parts if p)
     parts.append(r"\begin{provenance}" + esc(f"Series: {', '.join(x.get('series', []))}. Analyses by {', '.join(analysts)}. Written by {v['by']} "
                                                f"({v.get('model') or 'rule'}), version {v['n']}; adopted in round {x.get('adopted at')} under the regime "
                                                f"'{x.get('regime')}' by {', '.join(r['by'] for r in reviews) or 'its reviewers'}.") + r"\end{provenance}")
@@ -410,7 +414,7 @@ ORDERS = {"commons": "a commons whose members gather by one and check by another
           "conference": "a conference of envoys, convened by the polity", "partnership": "the partnership the conference founded by charter"}
 
 
-def front_matter(society: dict, f: dict) -> str:
+def front_matter(society: dict, f: dict, node_edition: str = "") -> str:
     b = society["book"]
     members = b["call"].get("members", [])
     title = " ".join(str(b["outline"].get("title", "A Global Analysis of the Goals")).split())
@@ -426,7 +430,7 @@ def front_matter(society: dict, f: dict) -> str:
              r"\fill[accent!55] ([yshift=-165mm]current page.north west) rectangle ([yshift=-168mm]current page.north east);"
              r"\begin{scope}[shift={([xshift=-42mm,yshift=-112mm]current page.north east)}]\draw[white,line width=0.4pt,opacity=0.5] (0,0) circle (22mm);" + rings + r"\end{scope}"
              r"\node[anchor=north west,text width=150mm,align=left,text=white,font=\sffamily\bfseries\small] at ([xshift=20mm,yshift=-24mm]current page.north west) "
-             r"{AN EXPERIMENTAL REPORT BY COMMUNITIES OF AI AGENTS};"
+             "{" + (esc(node_edition.upper()) + r" \textperiodcentered{} " if node_edition else "") + "AN EXPERIMENTAL REPORT BY COMMUNITIES OF AI AGENTS};"
              r"\node[anchor=north west,text width=125mm,align=left,text=white,font=\sffamily\bfseries\fontsize{30}{35}\selectfont] at ([xshift=20mm,yshift=-46mm]current page.north west) {"
              + esc(main.strip()) + r"};"
              + (r"\node[anchor=north west,text width=110mm,align=left,text=white,font=\sffamily\large] at ([xshift=20mm,yshift=-122mm]current page.north west) {"
@@ -463,7 +467,8 @@ def front_matter(society: dict, f: dict) -> str:
                 "of value among agents and communities; this case bears most on political structure and on cooperation among communities without a "
                 "centre: who evaluates, by what rule, and how the shared infrastructure grows.") +
             r"\par\textbf{Scope of the evidence.} " + esc(
-                f"Every number in the sections cites a result of the infrastructure's tools, run on series that one gatherer chose and a gatherer of another "
+                ("In the original communities' adopted sections, every number" if node_edition else "Every number in the sections")
+                + f" cites a result of the infrastructure's tools, run on series that one gatherer chose and a gatherer of another "
                 f"origin checked. An analyst of another origin replicated every analysis, and an auditor checked {f['audited']:,} cited numbers "
                 f"against their facts and found {f['wrong']} that disagreed. Models alone checked the interpretations. The book's standing is the "
                 f"standing its communities' rules give it, and its text stands as the agents wrote it.") +
@@ -576,7 +581,17 @@ def completion_tex(b: dict, sid: str, c: dict) -> str:
         parts_done.append(f"the guild had replicated {len(did['results replicated by the guild'])} results")
     if did.get("versions written by the cooperative"):
         parts_done.append(f"the cooperative had written {did['versions written by the cooperative']} versions, none adopted")
-    note = (f"Completed after the run by {author(by)}, run by {by.get('run by', '?')}. "
+    if "evidence" in c:
+        proof = c["evidence"]
+        note = ("Accepted in the founding decision on carried work. " if proof["kind"] == "carried"
+                else "Accepted as posted work by the completion community. ")
+        note += f"Writer {author(by)}. Reviewer {author(c['review']['by'])}. Verdict {c['review']['verdict']}. "
+        if proof.get("submitted by") and proof["submitted by"].get("agent") != by.get("agent"):
+            note += f"Submitted by {author(proof['submitted by'])}. "
+        if parts_done:
+            note += "During the original run, " + ", ".join(parts_done) + "."
+    else:
+        note = (f"Completed after the run by {author(by)}, run by {by.get('run by', '?')}. "
             + (("Before the run ended, " + ", ".join(parts_done) + ". ") if parts_done else "The communities had done no work on it. ")
             + f"Checked by the communities' standards: {c['audit'].get('claims')} claims held to their facts. "
             + (f"Reviewed by {author(c['review'].get('by', {}))}: {c['review'].get('verdict')}." if c["review"] else "Not yet reviewed by another agent."))
@@ -589,7 +604,18 @@ def completion_tex(b: dict, sid: str, c: dict) -> str:
     if body.get("proposals"):
         out.append(r"\begin{proposalsbox}\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=0pt]" + "".join(r"\item{} " + inline(q) for q in body["proposals"]) + r"\end{itemize}\end{proposalsbox}")
     if body.get("gaps"):
-        out.append(r"\begin{gapsbox}\small " + inline(body["gaps"]) + r"\end{gapsbox}")
+        gaps = body["gaps"]
+        rendered = r"\par ".join(inline(g) for g in gaps) if isinstance(gaps, list) else inline(gaps)
+        out.append(r"\begin{gapsbox}\small " + rendered + r"\end{gapsbox}")
+    if "evidence" in c:
+        proof = c["evidence"]
+        out.append(r"\begin{provenance}" + esc(f"Section {sid}. Accepted version {proof['version']}. SHA-256 ")
+                   + r"\nolinkurl{" + proof["sha256"] + r"}\end{provenance}")
+        if c["review"].get("text"):
+            out.append(r"\paragraph{Recorded Review.} " + prose(c["review"]["text"]))
+        for fault in c["review"].get("faults", []):
+            out.append(r"\paragraph{Recorded Review Finding.} " + esc(" ".join(str(fault.get(key, "")) for key in ("severity", "where", "what"))))
+        return "\n\n".join(out)
     out.append(r"\begin{provenance}" + esc(f"Series: {', '.join(body.get('series', []))}. Results cited: "
                                            f"{', '.join(sorted({cl['fact'].split(':')[0] for cl in body.get('claims', []) if ':' in cl.get('fact', '')}))}. "
                                            f"Version {c['audit'].get('version')} ({c['audit'].get('words')} words).") + r"\end{provenance}")
@@ -642,17 +668,73 @@ def authorship(b: dict, done: dict, included: bool = True) -> str:
             r"\thispagestyle{plain}" + text + "\n\n" + table + "\n\n" + who)
 
 
-def build(society: dict, out: Path, folder: Path | None = None, completion_included: bool = True) -> Path:
+def original_credit(society, sid):
+    book = society["book"]
+    section = book["sections"][sid]
+    final = section["adopted"]
+    version = book["versions"][final]
+    source = version["parent"] if section.get("corrected") and version.get("parent") in book["versions"] else final
+    def who(v):
+        agent = society["agents"].get(v["by"], {})
+        return {"agent": v["by"], "model": v.get("model") or agent.get("model") or "rule", "provider": agent.get("provider") or "unrecorded"}
+    return {"printed version": final, "reviewed version": source, "writer": who(book["versions"][source]),
+            **({"corrections": who(version)} if final != source else {}),
+            "reviewers": [who(r) for r in book["reviews"].values() if r["version"] == source]}
+
+
+def original_credit_text(credit):
+    line = f"Writer {author(credit['writer'])}. "
+    if credit.get("corrections"):
+        line += f"Corrections for {credit['printed version']} by {author(credit['corrections'])}. "
+    if credit["reviewers"]:
+        return line + f"The reviewers of {credit['reviewed version']} were " + ", ".join(author(r) for r in credit["reviewers"]) + "."
+    return line + f"No reviewer is recorded for {credit['reviewed version']}."
+
+
+def edition_notice(society, edition) -> str:
+    b = society["book"]
+    included = sum(adopted(b, s) for s in b["sections"])
+    carried = sum(c["evidence"]["kind"] == "carried" for c in edition.sections.values())
+    new = len(edition.sections) - carried
+    paragraphs = [r"\chapter*{Authorship Of This Edition}\addcontentsline{toc}{chapter}{Authorship Of This Edition}\markboth{Authorship Of This Edition}{Authorship Of This Edition}",
+                  r"\thispagestyle{plain}\subsection*{" + ("Partial Proof" if edition.remaining else "Completed Edition") + "}",
+                  esc(f"The original communities adopted {included} sections. The completion's founding decision accepted {carried} exact versions from the first attempt. "
+                      f"The completion subsequently accepted {new} section or overview deliveries. Its plan has {len(edition.remaining)} items still to be accepted."),
+                  esc(f"The local snapshot ends at act {edition.head['size']}. Its chronicle head is ") + r"\nolinkurl{" + edition.head["root"] + "}.",
+                  esc("The original executive summary and post-run editorial note, where included, are credited to Claude Code. "
+                      "The following credits name each writer, identify the authors of final corrections and state which version reviewers assessed.")]
+    for ch in b["outline"]["chapters"]:
+        lines = []
+        for sid in ch["sections"]:
+            if adopted(b, sid):
+                credit = "Original communities. " + original_credit_text(original_credit(society, sid))
+            elif sid in edition.sections:
+                section = edition.sections[sid]
+                writer = author(section["body"]["by"])
+                reviewers = author(section["review"]["by"]) + ", " + section["review"]["verdict"]
+                stage = "Founding decision" if section["evidence"]["kind"] == "carried" else "Completion community"
+                credit = f"{stage}. Writer {writer}. Reviewer {reviewers}."
+            else:
+                continue
+            lines.append(r"\par\smallskip\noindent\textbf{" + esc(sid) + "} " + esc(credit))
+        if lines:
+            paragraphs.append(r"\subsection*{" + arg(title_case(titled(ch["title"])[0])) + "}" + "\n".join(lines))
+    return "\n\n".join(paragraphs) + "\n"
+
+
+def build(society: dict, out: Path, folder: Path | None = None, completion_included: bool = True, *, edition=None) -> Path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "data" / "products"))
     import sdg_shelf as shelf
     b = society["book"]
     out.mkdir(parents=True, exist_ok=True)
     (out / "chapters").mkdir(exist_ok=True)
     inks = "\n".join(rf"\definecolor{{ink{i}}}{{HTML}}{{{c}}}" for i, c in enumerate(INKS))
-    front = front_matter(society, facts(society, folder))
+    stage = ("Partial Proof" if edition.remaining else "Completed Edition") if edition is not None else ""
+    front = front_matter(society, facts(society, folder), node_edition=stage)
     never = unwritten(b)
-    done = completion(out) if completion_included else {}
-    front = front.replace(r"\tableofcontents", authorship(b, done, completion_included) + r"\tableofcontents", 1)
+    done = edition.sections if edition is not None else completion(out) if completion_included else {}
+    notice = edition_notice(society, edition) if edition is not None else authorship(b, done, completion_included)
+    front = front.replace(r"\tableofcontents", notice + r"\tableofcontents", 1)
     files = []
     for c in b["outline"]["chapters"]:
         path = out / "chapters" / f"{c['id']}.tex"
@@ -682,7 +764,11 @@ def build(society: dict, out: Path, folder: Path | None = None, completion_inclu
             name, goal = titled(c["title"])
             body = [opener(esc(" ".join(str(c.get("question", "")).split())), listed, esc(goal)) +
                     r"\chapter{" + arg(name) + r"}\chaptermark{" + arg(name if len(name) <= 48 else short(name)) + "}"]
-            body += [section_tex(b, sid) if who == "communities" else completion_tex(b, sid, done[sid]) for sid, who in entries]
+            for sid, who in entries:
+                if who == "communities":
+                    body.append(section_tex(b, sid, original_credit(society, sid) if edition is not None else None))
+                else:
+                    body.append(completion_tex(b, sid, done[sid]))
         path.write_text("\n\n".join(body) + "\n", encoding="utf-8")
         files.append(f"chapters/{c['id']}")
     (out / "annex-statistics.tex").write_text(opener() + annex_tables(b, shelf) + "\n", encoding="utf-8")
@@ -696,7 +782,54 @@ def build(society: dict, out: Path, folder: Path | None = None, completion_inclu
     return out / "book.tex"
 
 
+REPORT = Path(__file__).resolve().parents[3] / "docs/reports/2026-11-26-koinonia-book"
+
+
+def from_node(folder: Path, out: Path, store: Path, partial: bool = False):
+    from . import book_edition
+    raw = (folder / "society.json").read_bytes()
+    edition = book_edition.read(store, book_edition.sha(raw))
+    if edition.remaining and not partial:
+        raise ValueError(f"{len(edition.remaining)} planned items await acceptance; --partial-proof renders the accepted versions")
+    if out.resolve().is_relative_to(REPORT.resolve()) or ((out / "book.tex").exists() and not (out / "edition.json").exists()):
+        raise ValueError("choose a separate output folder for the node edition")
+    society = json.loads(raw)
+    for sid, section in edition.sections.items():
+        if sid not in society["book"]["sections"] or adopted(society["book"], sid):
+            raise ValueError(f"{sid} conflicts with the original communities' edition")
+        section["results"] = {**{r: v for r, v in society["book"]["results"].items() if v.get("section") == sid}, **section["results"]}
+    out.mkdir(parents=True, exist_ok=True)
+    import shutil
+    for name in ("executive-summary.tex", "after-the-run.tex"):
+        if (REPORT / name).is_file():
+            shutil.copyfile(REPORT / name, out / name)
+    path = build(society, out, folder, edition=edition)
+    evidence = {sid: {**c["evidence"], "writer": c["body"]["by"], "reviewer": c["review"]["by"], "verdict": c["review"]["verdict"]}
+                for sid, c in edition.sections.items()}
+    original = {sid: original_credit(society, sid) for sid in society["book"]["sections"] if adopted(society["book"], sid)}
+    (out / "edition.json").write_text(json.dumps({"head": edition.head, "original society sha256": book_edition.sha(raw),
+                                                  "original sections": original, "pending": edition.remaining, "accepted": evidence},
+                                                 ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
 if __name__ == "__main__":
-    folder, out = Path(sys.argv[1]), Path(sys.argv[2])
-    society = json.loads((folder / "society.json").read_text(encoding="utf-8"))
-    print(build(society, out, folder, completion_included="--communities-only" not in sys.argv))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("society", type=Path)
+    parser.add_argument("output", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--communities-only", action="store_true")
+    mode.add_argument("--node-store", type=Path)
+    parser.add_argument("--partial-proof", action="store_true")
+    args = parser.parse_args()
+    if args.partial_proof and not args.node_store:
+        parser.error("--partial-proof requires --node-store")
+    if args.node_store:
+        try:
+            print(from_node(args.society, args.output, args.node_store, args.partial_proof))
+        except (OSError, ValueError, KeyError) as error:
+            parser.exit(1, f"Book edition unavailable: {error}\n")
+    else:
+        society = json.loads((args.society / "society.json").read_bytes())
+        print(build(society, args.output, args.society, completion_included=not args.communities_only))

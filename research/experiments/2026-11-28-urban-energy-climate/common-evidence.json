@@ -1,0 +1,153 @@
+{
+  "scope": "Context for all arms. The five invented communities have no claim of representation of the named places.",
+  "indicators": [
+    {
+      "grade": "A",
+      "provider": "World Bank",
+      "indicator": {
+        "id": "EG.ELC.ACCS.ZS",
+        "value": "Access to electricity (% of population)"
+      },
+      "year": 2020,
+      "economies": {
+        "BGD": 96.2,
+        "FJI": 97.1,
+        "PHL": 96.4,
+        "POL": 100,
+        "ZAF": 90
+      },
+      "scope": "country-level contextual comparisons",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?format=json&date=2000:2024&per_page=20000",
+      "source sha256": "7d098c3250f2d28da1d6201b7e4d7e6d6f985cce968470daa91c390cffd9950e"
+    },
+    {
+      "grade": "A",
+      "provider": "World Bank",
+      "indicator": {
+        "id": "EN.GHG.CO2.PC.CE.AR5",
+        "value": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)"
+      },
+      "year": 2020,
+      "economies": {
+        "BGD": 0.626122292349066,
+        "FJI": 1.17414583977713,
+        "PHL": 1.21683584867494,
+        "POL": 7.91347409626485,
+        "ZAF": 7.4445834618028
+      },
+      "scope": "country-level contextual comparisons",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/EN.GHG.CO2.PC.CE.AR5?format=json&date=2000:2024&per_page=20000",
+      "source sha256": "d5339a090f32a16fd3f1d4a8c5d0523832e747c78006ff7249b3e10c9c477d75"
+    },
+    {
+      "grade": "A",
+      "provider": "World Bank",
+      "indicator": {
+        "id": "EN.GHG.ALL.PC.CE.AR5",
+        "value": "Total greenhouse gas emissions excluding LULUCF per capita (t CO2e/capita)"
+      },
+      "year": 2020,
+      "economies": {
+        "BGD": 1.21915399307451,
+        "FJI": 2.34752662129507,
+        "PHL": 2.00876481906914,
+        "POL": 10.012445973355,
+        "ZAF": 9.52734998975684
+      },
+      "scope": "country-level contextual comparisons",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/EN.GHG.ALL.PC.CE.AR5?format=json&date=2000:2024&per_page=20000",
+      "source sha256": "096f273fdf8c038e3ec90e16e66b22a5c02a90a3fd4f479f7b594f6485a997f4"
+    },
+    {
+      "grade": "A",
+      "provider": "World Bank",
+      "indicator": {
+        "id": "SP.URB.TOTL.IN.ZS",
+        "value": "Urban population (% of total population)"
+      },
+      "year": 2020,
+      "economies": {
+        "BGD": 31.1168927321524,
+        "FJI": 57.186684691874,
+        "PHL": 54.1077719895977,
+        "POL": 59.8738141138092,
+        "ZAF": 63.4373088310982
+      },
+      "scope": "country-level contextual comparisons",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?format=json&date=2000:2024&per_page=20000",
+      "source sha256": "a438d959d548397a3e150a64742d7f1b1da53db13186a23a66df3bf743190450"
+    }
+  ],
+  "flood risk": {
+    "grade": "A",
+    "title": "Freetown, Sierra Leone Flood Risk Assessment: 1 m flood maps at return periods of 20 to 1500 years, 153,436 modelled buildings, and the event loss tables",
+    "credit": "Freetown Flood Risk Assessment, World Bank, JBA Risk Management, CC BY 4.0",
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0066934/DR0095924/2023s0512_Freetown_Probabilistic_Analysis_Results.zip",
+    "member": "2023s0512_Freetown_Probabilistic_Analysis_Results/2023s0512_SLE_Freetown_03_gul_S1_aalcalc.csv",
+    "source sha256": "83653ca4ba7fc7cfb5ed295079797bc158347a0429c7039987487ff7f3e87167",
+    "rows": [
+      {
+        "occupancycode": "1050",
+        "loss": "797344.9062"
+      },
+      {
+        "occupancycode": "1150",
+        "loss": "313.609385"
+      },
+      {
+        "occupancycode": "1100",
+        "loss": "11246.95466"
+      }
+    ],
+    "interpretation": "A modelled loss table. Units and occupancy classes require the study codebook."
+  },
+  "COP records": [
+    {
+      "grade": "A",
+      "governing body and agenda": "CMA 8, item 5",
+      "document page": "https://unfccc.int/documents/665900",
+      "url": "https://unfccc.int/sites/default/files/resource/UAEJTWP_DT_SB65_final.pdf",
+      "version": "advance unedited version",
+      "locator": "paragraph 7(d)-(e)",
+      "reading of passage": "The decision records the role of worker participation in industrial policy and of planning for skills and job losses.",
+      "reading grade": "C",
+      "excerpt": "including through the involvement of workers and trade unions in shaping industrial policies and transition measures from the planning stage onward",
+      "source sha256": "026b2a0938204108f2b5e222b659216ea329fb32555645108403874b7e08049f",
+      "source hash scope": "UTF-8 excerpt with whitespace normalized; the separate PDF hash requires a local copy",
+      "local status": "source linked; PDF retrieval pending"
+    },
+    {
+      "grade": "A",
+      "governing body and agenda": "COP 31, item 8(e)",
+      "document page": "https://unfccc.int/documents/665889",
+      "url": "https://unfccc.int/sites/default/files/resource/COP31_8e_FRLD.pdf",
+      "version": "advance unedited version",
+      "locator": "paragraphs 8(d), 12",
+      "reading of passage": "The decision records a direct budget-support access route through national governments and invites engagement with affected communities.",
+      "reading grade": "C",
+      "excerpt": "including direct access via direct budget support through national Governments",
+      "source sha256": "74d265c4dbca6000c65d6df71e8e7a57da4b8f4c1d190d526ca0ee8d89e41727",
+      "source hash scope": "UTF-8 excerpt with whitespace normalized; the separate PDF hash requires a local copy",
+      "local status": "source linked; PDF retrieval pending"
+    },
+    {
+      "grade": "A",
+      "governing body and agenda": "COP 31, item 9(a)",
+      "document page": "https://unfccc.int/documents/665760",
+      "url": "https://unfccc.int/sites/default/files/resource/COP31_9a_decision_COP31_Tech_JAR_dt_sb64_AUV.pdf",
+      "version": "advance unedited version",
+      "locator": "paragraphs 4, 9",
+      "reading of passage": "The decision calls for continued regional forums and invites better monitoring and feedback from national designated entities.",
+      "reading grade": "C",
+      "excerpt": "continue organizing the regional national designated entity forums",
+      "source sha256": "e5bab419da338a2175462d3e1efaa339211ff0fa45dc8acc29754dc45575383b",
+      "source hash scope": "UTF-8 excerpt with whitespace normalized; the separate PDF hash requires a local copy",
+      "local status": "source linked; PDF retrieval pending"
+    }
+  ],
+  "UNFCCC index": "https://unfccc.int/cop31/auvs",
+  "background reports": [
+    "https://doi.org/10.17613/dv4ym-0bf33",
+    "https://huang-wanhong.com/pdfs/energy-and-climate-action-for-cities.pdf"
+  ]
+}

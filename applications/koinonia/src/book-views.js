@@ -20,8 +20,28 @@ const homeName = key => ({
   'energy-climate-conference': 'Energy and Climate Conference',
 })[key] || key;
 const trialName = id => title(String(id || '').replace(/-(\d+)$/, ' · $1').replaceAll('-', ' '));
+const phases = [
+  null,
+  ['Home Declarations', 'The five homes are deciding how to read their values, protect claims and handle exit. Manuscript work opens in phase 4.'],
+  ['Evidence and Values', 'Each home is assessing the evidence permitted for its study arm. These readings precede the manuscript.'],
+  ['Assessment of Predictions', 'The homes are deciding how to proceed from the frozen predictions and available evidence. Drafting awaits the phase 4 release.'],
+  ['Charter and Manuscript', 'The participants can charter their conference, draft provisions and seek peer review. Publication follows the council’s decisions.'],
+  ['Council Decisions', 'The conference is recording its final decisions on the reviewed provisions. The volume is assembled after all trial outcomes are recorded.'],
+];
+function phaseLabel(key) {
+  return ({ closed: 'Closed', withheld: 'Closed without publication', unverified: 'Unverified' })[key] || 'Phase ' + key;
+}
+function awaitingConference(trial) {
+  return trial.study?.status === 'active' && trial.study.phase === 4 &&
+    trial.faults === 0 && trial.missing === 0 && trial.registered === 5 &&
+    trial.communities?.length === 5 && trial.communities.every(community =>
+      community.status === 'verified' && community.id !== 'energy-climate-conference');
+}
 const turnState = agent => title(agent.lastTurn) || (agent.acts ? 'No turn receipt' : 'No turn recorded');
 const timeFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tokyo' });
+const viewerTime = new Intl.DateTimeFormat(undefined, {
+  year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+});
 function time(value) {
   const date = new Date(value);
   return value && Number.isFinite(date.getTime()) ? timeFormat.format(date) + ' JST' : '';
@@ -114,8 +134,93 @@ function participation(data, energy) {
     if (data.faults) notices.push(count(data.faults) + ' verification faults');
     if (turns['needs reconciliation']) notices.push(count(turns['needs reconciliation']) + ' unresolved submissions');
     if (turns['preflight failed']) notices.push(count(turns['preflight failed']) + ' preflight failures');
+    if (turns['subscription refused']) {
+      const refusals = turns['subscription refused'];
+      notices.push(count(refusals) + (refusals === 1 ? ' turn refused by the subscription' : ' turns refused by the subscription'));
+    }
     section.append(el('p', count(data.actors) + ' participants have acts in the verified community records. A submitted turn awaits a provider result.', 'bv-note'));
     if (notices.length) section.append(el('p', notices.join(' · '), 'bv-warning'));
+    const dispatcher = data.dispatcher;
+    if (dispatcher) {
+      section.append(el('h3', 'Community Dispatcher'));
+      if (data.bookAvailable) section.append(link('Read the published climate book ↗', 'http://127.0.0.1:9430/book.pdf'));
+      else if (data.bookAvailable === false) {
+        const pending = (data.trials || []).filter(awaitingConference).length;
+        const idle = dispatcher.fresh && dispatcher.state?.startsWith('No eligible') && data.faults === 0;
+        const status = idle && pending
+          ? 'Provision drafting awaits a conference charter in ' + count(pending) + (pending === 1 ? ' trial.' : ' trials.')
+          : 'Awaiting a verified edition.';
+        section.append(el('p', 'Publication status · ' + status, 'bv-note'));
+      }
+      const waiting = dispatcher.state === 'waiting for subscription capacity';
+      const stated = dispatcher.fresh ? title(dispatcher.state) :
+        (waiting ? 'Dispatcher heartbeat delayed. Last reported state · Waiting for subscription capacity' : 'Dispatcher heartbeat delayed');
+      section.append(el('p', stated +
+        '. Last check ' + time(dispatcher.observed) + '.', dispatcher.fresh ? 'bv-note' : 'bv-warning'));
+      if (waiting && dispatcher.subscription?.nextCheck) {
+        const date = new Date(dispatcher.subscription.nextCheck);
+        if (Number.isFinite(date.getTime())) {
+          const item = el('p', null, 'bv-note');
+          const label = date.getTime() < Date.now() ? 'Scheduled capacity check' : 'Next capacity check';
+          const instant = el('time', viewerTime.format(date));
+          instant.dateTime = date.toISOString();
+          item.append(label + ' · ', instant);
+          section.append(item);
+        }
+      }
+      section.append(facts([['People with verified acts', count(data.actors)],
+        ['Started turns without a terminal receipt', count(data.providerLifecycle?.started || 0)],
+        ['Ended turns awaiting community reconciliation', count(data.providerLifecycle?.ended || 0)],
+        ['Unverified turn states', count(data.providerLifecycle?.unverified || 0)]]));
+      const charterRound = dispatcher.charterOriginRound;
+      if (charterRound) {
+        section.append(el('h3', 'Optional Charter Round'));
+        section.append(facts([
+          ['Members eligible for an invitation', count(charterRound.eligibleNow)],
+          ['Completed invitation turns', count(charterRound.completedOpportunities)],
+          ['Trials in the chartering phase', count(charterRound.phaseFourTrials)],
+        ]));
+        if (charterRound.verifiedTrials < 8) {
+          section.append(el('p', count(charterRound.verifiedTrials) + ' of 8 trials verified at the last check.', 'bv-warning'));
+        }
+      }
+      const petitions = dispatcher.householdPetitions;
+      if (petitions) {
+        section.append(el('h3', 'Household Petitions'));
+        const labels = {
+          awaitingIssuance: 'Awaiting household issuance', awaitingHandoff: 'Issued, awaiting holder handoff',
+          awaitingPresentation: 'Issued, awaiting presentation', receivingOfficeBlocked: 'Waiting for the receiving office',
+          presented: 'Presented', unverified: 'Verification unavailable',
+        };
+        const rows = [];
+        for (const [trial, reading] of Object.entries(petitions.trials)) {
+          for (const item of reading.petitions) {
+            if (item.state === 'presented') continue;
+            const state = labels[item.state] + (item.handoff === 'unverified' ? '. Private handoff unverified' : '');
+            rows.push([title(trial), title(item.home.replace(/^energy-/, '')), item.agent + ' · act ' + item.act, state]);
+          }
+          if (reading.coverage === 'unavailable') rows.push([title(trial), '—', '—', 'Trial records unavailable']);
+        }
+        let total = 'Outstanding total unavailable';
+        if (petitions.outstanding !== null) total = count(petitions.outstanding) + ' outstanding';
+        else if (petitions.verifiedOutstanding > 0) total = 'At least ' + count(petitions.verifiedOutstanding) + ' outstanding';
+        section.append(el('p', total + ' · ' + count(petitions.issued) + ' issued among the observed petitions.', 'bv-note'));
+        if (rows.length) section.append(table(['Trial', 'Home', 'Petitioner', 'Status'], rows, 'Open household petition records'));
+      }
+    }
+    const watch = data.overnight;
+    if (watch) {
+      section.append(el('h3', 'Unattended Monitoring'));
+      const last = 'Last check ' + time(watch.observed) + '.';
+      section.append(el('p', (watch.fresh ? watch.state + '. ' : 'Monitor update delayed. ') + last, watch.fresh ? 'bv-note' : 'bv-warning'));
+      if (watch.fresh && watch.state !== 'Observation incomplete') {
+        if (watch.completion === 'unfinished: no conference founded') section.append(el('p', 'The book is unfinished. None of the eight trials has founded its conference.', 'bv-note'));
+        else if (Number.isInteger(watch.conferencesObserved)) section.append(el('p', count(watch.conferencesObserved) + ' trial conferences observed. Book closure awaits verification.', 'bv-note'));
+        section.append(facts([['Pending OpenAI invitations', count(watch.pendingInvitations?.openai)],
+          ['Pending Claude invitations', count(watch.pendingInvitations?.anthropic)],
+          ['Recoverable presentations', count(watch.recoverablePresentations)]]));
+      }
+    }
   } else {
     const info = [];
     const providers = new Map();
@@ -160,6 +265,8 @@ function workBoard(progress) {
 
 function makeTrials() {
   const section = block('Trial Records');
+  const distribution = el('p', null, 'bv-note');
+  section.append(distribution);
   const picker = field(section, 'Trial', el('select'));
   const body = el('div', null, 'bv-trial');
   section.append(body);
@@ -172,9 +279,23 @@ function makeTrials() {
     }
     const summary = [count(t.people?.length) + ' assigned', count(t.registered) + ' founded communities', count(t.acts) + ' verified acts'];
     const parts = [el('p', summary.join(' · '), 'bv-note')];
+    if (t.study) {
+      const {status, phase} = t.study;
+      const milestone = phases[phase];
+      const heading = status === 'active' && milestone ? 'Phase ' + phase + ' · ' + milestone[0] : phaseLabel(status);
+      const reason = status === 'withheld' ? 'The trial recorded a sealed decision to withhold its contribution.' :
+        status === 'closed' ? 'The council’s final closure is recorded. The publication link appears when the edition is verified.' :
+        awaitingConference(t) ? 'The five homes have yet to form their conference. A charter author can ask the homes to consider nominations. Provision drafting follows conference formation.' :
+        milestone ? milestone[1] : 'A registered release for this trial could not be verified.';
+      parts.push(el('h3', heading), el('p', reason, 'bv-note'));
+      const verified = (t.communities || []).filter(c => c.status === 'verified').length;
+      if (verified) parts.push(el('p', count(t.proposals) + ' proposal acts and ' + count(t.votes) +
+        ' vote acts across ' + count(verified) + ' verified community records.', 'bv-note'));
+    }
     if (Array.isArray(t.communities)) {
       parts.push(table(['Community', 'People with acts', 'Verified acts', 'Record'], t.communities.map(c => [
-        homeName(c.id), count(c.actors), count(c.acts), title(c.status),
+        homeName(c.id), count(c.actors), count(c.acts), c.firstJournalFault
+          ? 'Acts verified. Journal fault at entry ' + count(c.firstJournalFault) : title(c.status),
       ]), 'Community records in ' + trialName(t.id)));
     } else {
       parts.push(el('p', 'Community-level counts are unavailable for this reading.', 'bv-note'));
@@ -188,6 +309,9 @@ function makeTrials() {
   picker.addEventListener('change', update);
   return { section, read(data) {
     trials = data.trials || [];
+    distribution.textContent = Object.entries(data.phaseCounts || {}).map(([key, total]) =>
+      phaseLabel(key) + ' · ' + count(total) + (total === 1 ? ' trial' : ' trials')).join('   /   ');
+    distribution.hidden = !distribution.textContent;
     options(picker, trials.map(t => [t.id, trialName(t.id)]));
     update();
   } };

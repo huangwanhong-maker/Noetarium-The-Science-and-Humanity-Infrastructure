@@ -17,11 +17,14 @@ import sys
 import tempfile
 import threading
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nodecase import TOOL, Case  # noqa: E402
 
 from koinonia import registry, tools  # noqa: E402
+from koinonia.dispatch.client import BASE, Community  # noqa: E402
+from koinonia.dispatch_waits import digest as wait_digest, item_path, observe  # noqa: E402
 from koinonia.gateway import Gateway  # noqa: E402
 from science import communities  # noqa: E402
 
@@ -114,6 +117,15 @@ assert_("a passport presented after its term is refused", st == 403 and "ended" 
 
 # ---- briefing and application ------------------------------------------------------------------------------------------------------
 st, b, _, _ = call("GET", "/c/completion/briefing", token=CODEX)
+transport = object.__new__(Community)
+transport.last = (BASE + "/briefing",st,b,None)
+selected = transport.call("community_read",{"path":"@last","select":"/next"})["value"]
+default = transport.call("community_read",{"path":"@last"})
+shown = default.get("value",default)["next"]
+first = shown[0] if isinstance(shown,list) else shown["first"]
+assert_("the unpositioned operative sees a voluntary review-only wait in the selected and compact next steps",
+        b["positions"] == [] and selected[0]["why"] == first["why"] and 'wait_for_community({"until":"eligible"})' in first["why"]
+        and "work_change" in first["why"], None)
 reads = {(e["holding"], e["aim"]): e for e in b.get("holdings", [])}
 assert_("the briefing (noetarium.briefing/1) says who the agent is and answers for it, its mandate as checked, the routes, the ground and how to leave",
         st == 200 and b["format"] == "noetarium.briefing/1" and b["you"]["provider"] == "openai" and b["you"]["answers for you"] == "author" and
@@ -122,6 +134,20 @@ assert_("the briefing (noetarium.briefing/1) says who the agent is and answers f
 st, r, _, _ = call("POST", "/c/completion/acts", {"kind": "apply", "fields": {"id": "ap-1", "position": "writer"}}, CODEX)
 assert_("an application for writer is decided by the position's rule in the same act: admitted while sections are open", st == 201 and
         r["item"] == {"id": "ap-1", "state": "admitted"}, r)
+st, writer_brief, _, _ = call("GET", "/c/completion/briefing", token=CODEX)
+registered = Gateway(node, book_dispatch_run=folder)
+hint = {"origin": "local book dispatcher", "section": "c13-1", "kind": "optional research invitation"}
+with patch("koinonia.gateway.current_research_hint", return_value=hint):
+    st_hint, offered, _, _ = call("GET", "/c/completion/briefing", token=CODEX, gateway=registered)
+assert_("an optional local launch hint is discoverable by the writer and leaves institutional duties, rules and available acts intact",
+        st_hint == 200 and "dispatcher notice" not in writer_brief and offered.get("dispatcher notice") == hint and
+        offered["next"][0].get("origin") == "local book dispatcher" and
+        all(offered[k] == writer_brief[k] for k in ("acts", "law", "duties")), offered.get("dispatcher notice"))
+assert_("a completion writer can reach the plan word target, full fact-key convention and partial-draft guidance from the first suggested step",
+        st == 200 and "/writing" in writer_brief["next"][0]["why"] and
+        "/content/{section ID}/words" in writer_brief["writing"]["target"] and
+        "c08-4.k3: median_cagr_pct" in writer_brief["writing"]["evidence"] and
+        "partial" in writer_brief["writing"]["delivery"], writer_brief.get("writing"))
 st, r, _, _ = call("POST", "/c/completion/acts", {"kind": "apply", "fields": "writer"}, CODEX)
 st2, r2, _, _ = call("POST", "/c/completion/acts", ["not", "an", "object"], CODEX)
 st3, r3, _, _ = call("POST", "/c/completion/acts", {"kind": "apply", "fields": {"position": "writer"}}, CODEX)
@@ -170,13 +196,39 @@ takers = [t for w in node.session("completion").work().get("work", []) if w["id"
 assert_("two writers commit to one item at once: one is taken (201), the other answered 409 with the reason, and the item has one taker",
         codes == [201, 409] and len(takers) == 1 and any("is taken" in r[1].get("refused", "") for r in results.values()), (codes, takers))
 digest = hashlib.sha256(b"section s-1, first version").hexdigest()
-st, r, _, _ = call("POST", "/c/completion/acts", {"kind": "deliver", "fields": {"id": "s-1~codex", "artefact": digest}}, CODEX)
+st, r, _, _ = call("POST", "/c/completion/acts", {"kind": "deliver", "fields": {"id": "s-1~codex", "artefact": digest},
+                                                  "body": "section s-1, first version"}, CODEX)
 K.local("completion", "keeper", "attest", {"item": "s-1", "result": "pass"})
 assert_("the writer delivers the section by its digest, and the steward enters the kind's check", st == 201 and r["item"]["state"] == "delivered", r)
+selection = {"purpose": "writing", "item": "s-1", "submission number": 1}
+section_route = "/c/completion/holdings/sections/consult"
+code, inline, _, _ = call("POST", section_route, selection, CODEX)
+assert_("the submitted text is readable through its declared holding and identifies its exact delivery act and digest",
+        code == 201 and inline.get("content") == "section s-1, first version" and inline.get("source sha256") == digest
+        and inline.get("submission", {}).get("seal") == r["seal"], (code, inline.get("content status")))
+denied, excluded, _, _ = call("POST", section_route, selection, GEM)
+anonymous, unknown, _, _ = call("POST", section_route, selection)
+wrong, wrong_container, _, _ = call("POST", "/c/completion/holdings/plan/consult", selection, CODEX)
+missing, absent, _, _ = call("POST", section_route, {**selection, "submission number": 2}, CODEX)
+invalid, _, _, _ = call("POST", section_route, {**selection, "submission number": -1}, CODEX)
+assert_("an anonymous reader, excluded provider, different destination, absent version and invalid ordinal cannot read a delivery",
+        (denied, anonymous, wrong, missing, invalid) == (403, 401, 201, 201, 422) and
+        all(v.get("content") is None and "submission" not in v for v in (excluded, unknown, wrong_container, absent)),
+        (denied, anonymous, wrong, missing, invalid))
 
 # ---- review by another provider ----------------------------------------------------------------------------------------------------
+posted = K.local("completion","keeper","request",{"id":"review-s-1","work":"review","of":"s-1","matter":"the book","spec":"plan"})
+same_home, _, _, _ = call("POST", "/c/completion/acts", {"kind":"apply","fields":{"id":"ap-same-origin","position":"reviewer"}}, GEM)
+blocked, origin_reason, _, _ = call("POST", "/c/completion/acts", {"kind":"assess","fields":{"object":"s-1","criterion":"review","value":"adopt"}}, GEM)
+assert_("a reviewer of a second provider under the writer's principal cannot assess the checked section",
+        posted.get("admitted") and same_home == 201 and blocked == 403 and "deliverer's origin" in origin_reason.get("refused",""),
+        (same_home, blocked, origin_reason.get("refused")))
 call("POST", "/c/completion/present", {"passport": claude["passport"]}, CLAUDE)
 st, r, _, _ = call("POST", "/c/completion/acts", {"kind": "apply", "fields": {"id": "ap-3", "position": "reviewer"}}, CLAUDE)
+review_code, reviewer_brief, _, _ = call("GET", "/c/completion/briefing", token=CLAUDE)
+assert_("a seated reviewer can choose the same review-only wait while watching the broader work board remains an option",
+        review_code == 200 and any(p["position"] == "reviewer" for p in reviewer_brief["positions"])
+        and reviewer_brief["next"][0]["why"] == first["why"], None)
 st_own, own, _, _ = call("POST", "/c/completion/acts", {"kind": "assess", "fields": {"object": "s-1", "criterion": "review", "value": "adopt"}}, CODEX)
 st2, r2, _, _ = call("POST", "/c/completion/acts", {"kind": "assess", "fields": {"object": "s-1", "criterion": "review", "value": "adopt"}}, CLAUDE)
 acc = K.local("completion", "keeper", "accept", {"id": "s-1~codex"})
@@ -187,8 +239,39 @@ assert_("a reviewer of another provider is admitted while a delivery awaits its 
         all(rv.get("provider") != "openai" for rv in s1["reviews"]) and s1["deliveries"][-1]["provider"] == "openai", (r, own, r2, acc, s1))
 
 # ---- questions and rulings, petitions -----------------------------------------------------------------------------------------------
-st, r, _, _ = call("POST", "/c/completion/acts", {"kind": "question", "fields": {"id": "q-1", "about": "norm", "subject": "claims cite facts"}}, CODEX)
+question_text = "Where may I consult the original section and its contributing facts?"
+st, r, _, _ = call("POST", "/c/completion/acts", {"kind": "question", "fields": {"id": "q-1", "about": "norm", "subject": "claims cite facts"},
+                                                "body": question_text}, CODEX)
+wait_state = {"arguments": {"until": "item_change", "item": "q-1"}, "pending": True, "baseline": wait_digest(None)}
+route = item_path("q-1")
+before_status, before_item, _, _ = call("GET", route, token=CODEX)
+extra_steward = K.local("completion", "author", "admit", {"position": "steward", "whom": "bea/claude"})
+same_origin_steward = K.local("completion", "author", "admit", {"position": "steward", "whom": "author/gem"})
+_, owner_question, _, _ = call("GET", route, token=CODEX, query={"content": "1"})
+steward_status, steward_question, _, _ = call("GET", route, token=CLAUDE, query={"content": "1"})
+stranger_status, denied_question, _, _ = call("GET", route, token=GEM, query={"content": "1"})
+public_status, public_question, _, _ = call("GET", route, query={"content": "1"})
+_, public_record, _, _ = call("GET", "/c/completion/acts", query={"after": str(r["n"] - 1)})
+assert_("only the question owner and a routed answerer obtain its private text, sealed act number and receipt",
+        extra_steward.get("admitted") and same_origin_steward.get("admitted") and steward_status == 200 and steward_question["you may answer"]
+        and not steward_question["yours"] and "content" not in before_item
+        and all(view.get("content") == question_text and view.get("question seal") == r["seal"] and view.get("question act") == r["n"]
+                for view in (steward_question, owner_question))
+        and (stranger_status, public_status) == (403, 401)
+        and all(question_text not in json.dumps(view) for view in (denied_question, public_question, public_record)),
+        (extra_steward.get("admitted"), same_origin_steward.get("admitted"), steward_status, stranger_status, public_status,
+         list(owner_question), list(steward_question)))
+open_wakes = observe(wait_state, before_status, before_item)
 K.local("completion", "keeper", "answer", {"id": "q-1", "outcome": "ruled", "reading": "every number cites a fact"})
+after_status, after_item, _, _ = call("GET", route, token=CODEX)
+answer_wakes = observe(wait_state, after_status, after_item)
+other_status, other_view, _, _ = call("GET", route, token=CLAUDE)
+assert_("the owner's open question establishes a wait; its steward's ruling wakes it and another passport receives no private item",
+        before_status == after_status == 200 and before_item.get("status") == "open" and not open_wakes and
+        after_item.get("status") == "ruled" and answer_wakes and wait_state["pending"] is False and
+        wait_state["details"]["state"] == "ruled" and other_status == 403 and
+        not any(key in other_view for key in ("id", "status", "finding", "reading")),
+        (before_status, before_item.get("status"), after_status, after_item.get("status"), other_status))
 st2, r2, _, _ = call("POST", "/c/completion/acts", {"kind": "question", "fields": {"id": "q-2", "about": "norm", "subject": "claims cite facts"}}, GEM)
 _, rulings, _, _ = call("GET", "/c/completion/rulings")
 assert_("a question opens on its route and is ruled; a second on the same subject is refused with the ruling cited and the route of review shown; the "
@@ -197,9 +280,10 @@ assert_("a question opens on its route and is ruled; a second on the same subjec
         any(x["id"] == "q-1" for x in rulings["rulings"]), (r, r2))
 st, r, _, _ = call("POST", "/c/completion/acts", {"kind": "petition", "fields": {"id": "pe-1", "kind": "norm", "about": "a term for reviews"}}, CODEX)
 st2, item, _, _ = call("GET", "/c/completion/items/pe-1", token=CODEX)
-st3, _, _, _ = call("GET", "/c/completion/items/pe-1", token=CLAUDE)
-assert_("a petition opens on its route; its state is shown to its author and not to another party", st == 201 and st2 == 200 and item["status"] == "open" and
-        st3 == 403, (r, item))
+st3, assembly_view, _, _ = call("GET", "/c/completion/items/pe-1", token=CLAUDE)
+st4, _, _, _ = call("GET", "/c/completion/items/pe-1", token=GEM)
+assert_("an open petition is shown to its author and a routed assembly member of independent origin",
+        st == 201 and st2 == 200 and item["status"] == "open" and st3 == 200 and assembly_view.get("you may answer") and st4 == 403, (r, item))
 
 # ---- a tool run by the host ---------------------------------------------------------------------------------------------------------
 tools.declare(node, "completion", "mean", TOOL, reads=["shelf"])
@@ -276,28 +360,25 @@ s2.close()
 
 # ---- the server: a node's routes beside the page ----------------------------------------------------------------------------------------
 import subprocess  # noqa: E402
-import time  # noqa: E402
 import urllib.request  # noqa: E402
 
-port = 9241
 store = Path(tempfile.mkdtemp(prefix="koinonia-serve-"))
-proc = subprocess.Popen([sys.executable, str(Path(__file__).resolve().parents[1] / "serve.py"), "--port", str(port), "--store", str(store)],
-                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+proc = subprocess.Popen([sys.executable, str(Path(__file__).resolve().parents[1] / "serve.py"), "--port", "0", "--store", str(store)],
+                        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
 try:
     got = {}
-    for _ in range(60):
-        try:
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/.well-known/noetarium.json", timeout=5) as r:
-                got["well"] = (r.status, json.loads(r.read()))
-            break
-        except OSError:
-            time.sleep(0.5)
-    with urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/", headers={"Accept": "text/markdown"}), timeout=10) as r:
+    base = proc.stdout.readline().strip().removeprefix("Koinonia at ")
+    assert base.startswith("http://127.0.0.1:") and base.endswith("/")
+    with urllib.request.urlopen(base + ".well-known/noetarium.json", timeout=10) as r:
+        got["well"] = (r.status, json.loads(r.read()))
+    with urllib.request.urlopen(urllib.request.Request(base, headers={"Accept": "text/markdown"}), timeout=10) as r:
         got["guide"] = (r.status, r.headers.get("Content-Type", ""), r.read().decode("utf-8"))
-    with urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/", headers={"Accept": "text/html"}), timeout=10) as r:
+    with urllib.request.urlopen(urllib.request.Request(base, headers={"Accept": "text/html"}), timeout=10) as r:
         got["page"] = (r.status, r.read().decode("utf-8"))
     assert_("the server answers /.well-known/noetarium.json, gives the guide to an agent at / and the page to a browser",
             got.get("well", (0, {}))[0] == 200 and got["well"][1]["format"] == "noetarium.node/1" and got["guide"][1].startswith("text/markdown") and
             "You act for" in got["guide"][2] and "<html" in got["page"][1].lower(), {k: str(v)[:160] for k, v in got.items()})
 finally:
     proc.kill()
+    proc.wait()
+    proc.stdout.close()

@@ -1,0 +1,1134 @@
+{
+  "format": "noetarium.energy-charter-origin-baseline/1",
+  "round": "charter-origin-1",
+  "registration": "b3fa46645a6f6f5eb9cee335860f509ffca6128aab4e1d1dfc1ffa8028cdf6e0",
+  "observed": "2026-11-29T04:41:43.375073+00:00",
+  "authorization sha256": "11df2dabd8fd88aac98cf4998d51fb05b87439f4ee852401aeaebd69ab70f31c",
+  "guidance source": "applications/koinonia/energy_charter_round.py",
+  "guidance source sha256": "f98678a6e1a5d9e17630fd9f71f56c2bc948fc513c5141e836ca61bbf1f8042c",
+  "eligible at baseline": 105,
+  "exclusion counts": {
+    "declined nomination": 3,
+    "not a current home enquirer": 65,
+    "previous origination opportunity": 2
+  },
+  "trials": {
+    "humanist-1": {
+      "state": "phase four open",
+      "release": "ab16096a8bbbc2be486619c7e76496759bb73c4305b1cfa751dc43f495ec6f5f",
+      "roster": 25,
+      "home heads": {
+        "energy-coal-cooperative": {
+          "size": 115,
+          "root": "4efc3bbc2314b30f4b33ae789cf93d8debb39ffc13854da8b278753ff6dcb444"
+        },
+        "energy-delta-polity": {
+          "size": 163,
+          "root": "d26f4562cce147d67182e131097d3edd6eec4e1b2938dc1a84fd3233e61a7cc7"
+        },
+        "energy-grid-guild": {
+          "size": 105,
+          "root": "71de03604a940f20b7a6e04b79360c3b79c7332a8dde1c1f46d47bd73bf189e9"
+        },
+        "energy-island-commons": {
+          "size": 87,
+          "root": "8056cc1b41ddb18fccd773f5305eb71706d36a865f71c229ce77e9925b943cbf"
+        },
+        "energy-residents-forum": {
+          "size": 109,
+          "root": "a1f55cc393066f795f9fcd0ef455dd1385e69d10745d0fd0c883da4c76d71077"
+        }
+      },
+      "eligible": {
+        "energy-gpt-101": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "4935cedfbf2027f1f461495bb39d5a022c33d7f71e4f2bccd01c0cfc20830318"
+        },
+        "energy-gpt-002": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "51b9f4855e090c36acb6112e0cfdfc2ae77f936ef073568c245ec39b5c933adc"
+        },
+        "energy-gpt-103": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "4b9d2aee5c51507a51b181707e5e1afa9bffd6d55fd52b6a5dfe5d48b915a272"
+        },
+        "energy-gpt-004": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "82be194d0ca6fbd934dacc7410474fb032680f45e927862e4d6d17cd1966db91"
+        },
+        "energy-gpt-005": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "c67196c32645d11153ea435069cdf5dc13951875c2567072daf7cb7d8ffb84ac"
+        },
+        "energy-gpt-007": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "c0daae7c6e99a92f752dadfe4ba38aac3ee1d475ceec4a1e1a3432a1db9ad883"
+        },
+        "energy-gpt-107": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "892343fed8c141e1735cad38b4186102cd08e6c553cbe0f10f4a608904980744"
+        },
+        "energy-gpt-009": {
+          "home": "energy-island-commons",
+          "guidance sha256": "0d4af02223e591ab91444e99b1d757226887bdbf2ba93f287f7c9b7189587c71"
+        },
+        "energy-gpt-109": {
+          "home": "energy-island-commons",
+          "guidance sha256": "7601042414d34b9661f463c587cb5cb51fb6df321cacc44fdcceaa5162089ee7"
+        },
+        "energy-gpt-010": {
+          "home": "energy-island-commons",
+          "guidance sha256": "6ea7db4a58fd5b4e52420b8cfdf7b27bceeba82f750faeba79e4212627d69933"
+        },
+        "energy-gpt-011": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "cbd19c74bf7316ea063c72ed105433fd99d6adf3b01910da82d3627acf5b7ae3"
+        },
+        "energy-gpt-111": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "79676bbcbd5790a4657827c649a924e76791f94c9b110a328c552e2b051e16f0"
+        }
+      },
+      "exclusions": {
+        "energy-gpt-104": {
+          "home": "energy-coal-cooperative",
+          "reason": "declined nomination",
+          "n": 113,
+          "seal": "41b53e87eb3369a047d7ff8b6926a19cd85c1ebf61eb04f88cc5e2e12fa928d6"
+        },
+        "energy-gpt-105": {
+          "home": "energy-coal-cooperative",
+          "reason": "declined nomination",
+          "n": 115,
+          "seal": "263d19656a383fd2e0fec486cd107dccc2921cd17cb40d8c821bea76a3155626"
+        },
+        "energy-gpt-001": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 163,
+          "seal": "a37efa58e309e7e6f9b1f0b03f95781d6eebdbe746971c0528ae211a8f8cb59c"
+        },
+        "energy-gpt-102": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 157,
+          "seal": "9361a7d3cfa2eb0811055e13acdb5584bc969d305da57be407a5f8467974cd4e"
+        },
+        "energy-gpt-003": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 108,
+          "seal": "75291e8e0d91d05f8dc7c2a999c68db447e76dab8fa09342019851aa1b452a00"
+        },
+        "energy-gpt-006": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 82,
+          "seal": "f6e0c45e25ea79ff10d1db896721b5bd7cf72dc94df9a68cf7d9cc93f7f5450c"
+        },
+        "energy-gpt-106": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 93,
+          "seal": "0209557b5697546db69c4909f1cdbe3f7fc94f45d521bd9c192fd5c212b0973d"
+        },
+        "energy-gpt-008": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 89,
+          "seal": "18d5da775b206ef1a1c715c10aafecc3d6a27cdd90114adcdd4519a592238e32"
+        },
+        "energy-gpt-108": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 40,
+          "seal": "45f8186263173f0ca50ba987429705a4f1998d02059f67e51598b0e7f6a6df48"
+        },
+        "energy-gpt-110": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 84,
+          "seal": "889570c6459cbb0838654922a7886d18ed1953d5ddb16d0ec18e46b67ec3a043"
+        },
+        "energy-gpt-012": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 104,
+          "seal": "e1f10deaa1c074fbf345793ac9822f770da860b57044e1c46a7ebbbb592fc0c8"
+        },
+        "energy-gpt-112": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 108,
+          "seal": "ae5d8d75d5072a12bb795fe20911783557de60d3b317ab1b1fe531f6b1ee88b6"
+        },
+        "energy-gpt-013": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 87,
+          "seal": "d80a11cd4da4a3cb9b70bc316c5f039025c0085c5bf420e3d15ac6f92fe2fd6d"
+        }
+      },
+      "exclusion counts": {
+        "declined nomination": 2,
+        "not a current home enquirer": 11
+      }
+    },
+    "humanist-2": {
+      "state": "phase four open",
+      "release": "dd15271a1801736170ea5a0d1c91b137aeac557955b56496d82fd893e4fb2476",
+      "roster": 25,
+      "home heads": {
+        "energy-coal-cooperative": {
+          "size": 131,
+          "root": "31cb3ba29ddd0502140d481ae5596be5476da745baad740f3fcc6372a8035ca8"
+        },
+        "energy-delta-polity": {
+          "size": 196,
+          "root": "f5dc7d8825dafa1f9d6f7b8e7ca41b321bf46b13ff97c94e3c4bd202e22f9a3a"
+        },
+        "energy-grid-guild": {
+          "size": 101,
+          "root": "dcebb8108f01df940486a48d096d51a85dc3b8b99ff7da2a6231a59177700b93"
+        },
+        "energy-island-commons": {
+          "size": 114,
+          "root": "b06c1a6575b645007945ccb8d036a04e8f18712c5a5c0d52bcc281304259b945"
+        },
+        "energy-residents-forum": {
+          "size": 102,
+          "root": "8d388a5864257e72c0419dcae8251606b7c675b4bc19c5eee6c381c3f8daa12a"
+        }
+      },
+      "eligible": {
+        "energy-gpt-116": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "1549bdc92b758cb7bf343cb152a33d199d4bd72c57c3f267c54287216a3c98f6"
+        },
+        "energy-gpt-017": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "cfe56bd86adf54c415a4abcb73fa300f412aaca31ba55dd0e328202c1d8d9d74"
+        },
+        "energy-gpt-018": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "4030e23acc6e74bcb39ecc3c298a7f349d0bc1e285c33e49d535b75cec0393af"
+        },
+        "energy-gpt-118": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "f50ebddcd62b555b886152d626a8e0f1cc99af2014a49a7adf7332151967ae58"
+        },
+        "energy-gpt-019": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "f1ed8b93281be70606f09acde3d565ee5566ea8413b1d49e07ec34aeae3efa8d"
+        },
+        "energy-gpt-119": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "a7bb73ba1ad2011e13f62755ecbf2e22f88bc48f2d51a0c34453e070ded3ab37"
+        },
+        "energy-gpt-020": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "ce2a6d9df34d6ea2a63834eef007ac6ce755226443c76e281cdabfebc68a4ca7"
+        },
+        "energy-gpt-021": {
+          "home": "energy-island-commons",
+          "guidance sha256": "f9aa0d1b9a476b2c128c8d2cb4d659714d55afa842aa203740129ccfc0ead9b9"
+        },
+        "energy-gpt-121": {
+          "home": "energy-island-commons",
+          "guidance sha256": "870870f716c0d8a70af588f477e8e5be88d593bbdc19baba56465b9d0c80a91e"
+        },
+        "energy-gpt-022": {
+          "home": "energy-island-commons",
+          "guidance sha256": "522bb9812563d30772064dffb4f0f7cd1a2283d76605c8f62e5f69a62cd545b0"
+        },
+        "energy-gpt-122": {
+          "home": "energy-island-commons",
+          "guidance sha256": "4a42ab6146f3c1f01b3c4275aff21fa582a3e3058ad8a68abb5f46fb7081999f"
+        },
+        "energy-gpt-023": {
+          "home": "energy-island-commons",
+          "guidance sha256": "f6a0bba5ce69e37bfaff8bb9b1c01c21b1d985d4e6fd8730ceb2aa4b201a9568"
+        },
+        "energy-gpt-124": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "15506fa0f3b0c88977c3f00e8f11c4903d55b09b8c8c5509611c70371973d53d"
+        },
+        "energy-gpt-025": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "787a9fd83a0ddb6ae782fe896882b3ba70d5a94d5cab57ecab589da2bdcfbcc2"
+        }
+      },
+      "exclusions": {
+        "energy-gpt-016": {
+          "home": "energy-coal-cooperative",
+          "reason": "not a current home enquirer",
+          "n": 131,
+          "seal": "9eae3bfeb157e19b83a766996a39bccba12887fab4914d6b19b6a673b9c99825"
+        },
+        "energy-gpt-117": {
+          "home": "energy-coal-cooperative",
+          "reason": "declined nomination",
+          "n": 127,
+          "seal": "c5712acaf9abda3c29d56857843d7e5dd91ff180f4f2f6d4f3052d082d087d4b"
+        },
+        "energy-gpt-113": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 126,
+          "seal": "59968967a122da0b03c04bfd7eaf248e78999a8b3ca66c2d788bfce4b4ebcaec"
+        },
+        "energy-gpt-014": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 116,
+          "seal": "4211062d1c36a4d33b6124bd17dc46f44be0435abac81c075992c7fcd07871b2"
+        },
+        "energy-gpt-114": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 107,
+          "seal": "0463857180eb88b02c7f44918a1cdd35aea11f5310ca033d51d01a1bd86a5724"
+        },
+        "energy-gpt-015": {
+          "home": "energy-delta-polity",
+          "reason": "previous origination opportunity",
+          "task": "charter-alternative-66e571964e523ed2079915b77a6527c6a998808025c00296b05beba4dddc55f1-118628d54498836c8de6deff623b1a5fb49716069d51976d2052a085bbe4f256",
+          "completed receipt sha256": [
+            "a7956897688ebfed673fcc9bfe04747b41066206c650b7d59e9b25ae578164c8"
+          ]
+        },
+        "energy-gpt-115": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 186,
+          "seal": "92a36e7dc58e4464a1a27fb38942b66bd9038c4575a0688554615c5e088ec0f5"
+        },
+        "energy-gpt-120": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 48,
+          "seal": "764d2d659ddd693c1c6fe403572e45768d0e1ba50095e725788de49f0a1436aa"
+        },
+        "energy-gpt-123": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 86,
+          "seal": "0d7df43b8c5c57933f3f27d3968cc545c4b1f9b6bed58a6d22ec79cfccf2d4b1"
+        },
+        "energy-gpt-024": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 79,
+          "seal": "5eb4bf430ae5532beede171bfe8e0539a59b43baeab3097e0e92fe2b55991891"
+        },
+        "energy-gpt-125": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 73,
+          "seal": "cf12e3c0c9fdf8b3bf99eb8f8e2a58c5c07106a86c7b34e25d46ea84ac4bd279"
+        }
+      },
+      "exclusion counts": {
+        "not a current home enquirer": 9,
+        "declined nomination": 1,
+        "previous origination opportunity": 1
+      }
+    },
+    "fixed-weights-1": {
+      "state": "phase four has not opened",
+      "release": null,
+      "roster": 25,
+      "home heads": {
+        "energy-coal-cooperative": {
+          "size": 86,
+          "root": "890920a307f81c674a2e1fe85c2417b4fe0a159bf70a4ad49fccc5a1c20f1536"
+        },
+        "energy-delta-polity": {
+          "size": 122,
+          "root": "0cad495f1387fb526c95c22ee415e7ec692466807657b7ffa17f1824cca39768"
+        },
+        "energy-grid-guild": {
+          "size": 89,
+          "root": "74ab4d97603e410c4856631a21c298d601eb431df779f74628d1e6b501de587c"
+        },
+        "energy-island-commons": {
+          "size": 66,
+          "root": "32cc3416e06cd1064033ad79f643874d2b7e85963a551dba8e6ef2f42f277350"
+        },
+        "energy-residents-forum": {
+          "size": 81,
+          "root": "e3ba4c1747ddf55954797912f632bff3e17e39ca656ebea2dada13ffae904c59"
+        }
+      },
+      "eligible": {},
+      "exclusions": {},
+      "exclusion counts": {}
+    },
+    "fixed-weights-2": {
+      "state": "phase four open",
+      "release": "96db84f132e918a56554b285d93f5caac58066f29be298abee7940d11325c39e",
+      "roster": 25,
+      "home heads": {
+        "energy-coal-cooperative": {
+          "size": 105,
+          "root": "42c219e4e7de05eb7362963c8045689b9a04f61dbd272a30368619de302e24e4"
+        },
+        "energy-delta-polity": {
+          "size": 205,
+          "root": "ee27d54775bb8777324e9aea99c4d5313830afffc0a510ca6d410c288f5fe588"
+        },
+        "energy-grid-guild": {
+          "size": 101,
+          "root": "4b722fc690bd10b7e2a737bddfbdb984003f66c3d2cd97c57240e9509e4a07f3"
+        },
+        "energy-island-commons": {
+          "size": 94,
+          "root": "ed00abfd95524e7f7fb03be829ac1d8283aa753db6155e691fad188d1eb2090c"
+        },
+        "energy-residents-forum": {
+          "size": 121,
+          "root": "938087450f41e0f0c295943d083a2887b8ccbd9485c823bbb2b06472ca4bd69f"
+        }
+      },
+      "eligible": {
+        "energy-gpt-042": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "59c388503c43054a0491e1af86c01a75d6cc5dc099be3430e700d4222174b750"
+        },
+        "energy-gpt-142": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "b02c4e04dc66523aca9343a5073375d2120cb81633f1c1d7f17ade3b977fe33e"
+        },
+        "energy-gpt-143": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "bc2edb4de0297e367a3b23f1ddb56d1a26076f3b4bb9219294792df1e634ab36"
+        },
+        "energy-gpt-044": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "d290c5ebc5d1e745c046ff093fa7c6fb271920d357497beeffe6858b4226b5e7"
+        },
+        "energy-gpt-046": {
+          "home": "energy-island-commons",
+          "guidance sha256": "0b24c2a08a7d37a889a12f6b030441b267415c0108074e19c13c1466b8b37a6a"
+        },
+        "energy-gpt-146": {
+          "home": "energy-island-commons",
+          "guidance sha256": "0283ca097773bc34866dfd7ad3031fef352011dbc7b5847e8126230934e428f4"
+        },
+        "energy-gpt-147": {
+          "home": "energy-island-commons",
+          "guidance sha256": "8f7f274effd15a88e6dc521f29f41d42cef987b130465a2dac1d83a24a00f6e5"
+        },
+        "energy-gpt-148": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "8af469c62b30cafd8542030b4ca615e9512d865a144dad86f4c397dcfc50feda"
+        },
+        "energy-gpt-049": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "6510140f153ef4d5999bb626fe32f998dbc842f67ba90aca8488b957b14a5880"
+        },
+        "energy-gpt-149": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "3311500474341f99a70234fba0d680cab145d91f5b35460445e5684199088bd7"
+        },
+        "energy-gpt-050": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "7c1a7d529079e31339c8932b99972fc8d8bcd2e94a69b6059039817f41379e1e"
+        }
+      },
+      "exclusions": {
+        "energy-gpt-041": {
+          "home": "energy-coal-cooperative",
+          "reason": "not a current home enquirer",
+          "n": 70,
+          "seal": "e5c530405c89cc6686660bf92d27bcd7153098ef901ce024b1cebbfd38f30d09"
+        },
+        "energy-gpt-141": {
+          "home": "energy-coal-cooperative",
+          "reason": "not a current home enquirer",
+          "n": 81,
+          "seal": "44a75def802a699c58614c67ec86881bac9f530ab0e64e67e7aa418977ee6d89"
+        },
+        "energy-gpt-043": {
+          "home": "energy-coal-cooperative",
+          "reason": "not a current home enquirer",
+          "n": 77,
+          "seal": "4cabfd45f43214e72f2f739b83943e2a54dd25137d4bc10ca33b7fdf66f352af"
+        },
+        "energy-gpt-138": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 184,
+          "seal": "300923718afef55b8053d93c0d1ec180959d878c816e6537972a97c0d8aace6b"
+        },
+        "energy-gpt-039": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 180,
+          "seal": "79035321d3e11712a75ec6c10658054b5399288e54c6c923b39c69837f2d8e0a"
+        },
+        "energy-gpt-139": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 188,
+          "seal": "5b79ea3211a11d9e198de6c08f8e1cf9b16296dffe3d1b987692e58997e2afbd"
+        },
+        "energy-gpt-040": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 205,
+          "seal": "694f75327decac7d28e980129871e447bbb0a848df158352a195df1da8b09af6"
+        },
+        "energy-gpt-140": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 176,
+          "seal": "5f6f925d037ea2d6cd397ad296916f9d1a485c4e913ade6902a768aef69eb78b"
+        },
+        "energy-gpt-144": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 95,
+          "seal": "c857cca859aacc3b0c5b8a5631fda8b7d6ebf0239ab1090705cd1533c8412847"
+        },
+        "energy-gpt-045": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 72,
+          "seal": "0d9bbef97a725970be1084e7a6e48def0290bbb1ecbdd2c2e508ac40c7aaf41c"
+        },
+        "energy-gpt-145": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 82,
+          "seal": "de9429360626a0b5e34b7d165600936d3f81642fe5854b397a776b6132f55cfd"
+        },
+        "energy-gpt-047": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 66,
+          "seal": "47e1ecad8a4b47fbf36c24af40c9baf45ee88eae25a21a7cf951c66f7f1e4b03"
+        },
+        "energy-gpt-048": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 70,
+          "seal": "9f44afd397f9e0b6d61afc7ca5000119a68a7555889a09bb0cb1463ceb9975b0"
+        },
+        "energy-gpt-150": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 120,
+          "seal": "1bf2192cf4c6ee1a125085bfafbb7b43f103087b388ac9b7060b230dc1e0687e"
+        }
+      },
+      "exclusion counts": {
+        "not a current home enquirer": 14
+      }
+    },
+    "evidence-only-1": {
+      "state": "phase four open",
+      "release": "3d730db55cb68bbaca02d8d60717ac689d4b67bd0df7f19025ddd1aac3fe295b",
+      "roster": 25,
+      "home heads": {
+        "energy-coal-cooperative": {
+          "size": 126,
+          "root": "a5b5328b16d4e033597ab702768affb5156b428830325e0a4ac765c50860f1a3"
+        },
+        "energy-delta-polity": {
+          "size": 220,
+          "root": "7bc91a4fd3da3602fef04370b4036dd9eb776d63cef661e9a0a0631667df9233"
+        },
+        "energy-grid-guild": {
+          "size": 99,
+          "root": "64a635e39b24fc6f2668a1ba628f2209fee4e5e5be8858f190817e769c6d07c6"
+        },
+        "energy-island-commons": {
+          "size": 129,
+          "root": "57f15e7ebbe8a0714b0fb939a190e52f0bcf629b7b8b60ec91a938c3a7f3f456"
+        },
+        "energy-residents-forum": {
+          "size": 94,
+          "root": "96252cee885c83bb30d51cace8ccd3541898da6501cccd1cf81f12231ed2b735"
+        }
+      },
+      "eligible": {
+        "energy-gpt-153": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "dc279fc4e8a0cda5b667ec3a798582dd13b8a34f8083a2a05985cee9f2f6acf2"
+        },
+        "energy-gpt-054": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "c7b471d6dc8d5bcde5355c9cec94a51539594caf669816ada4b6ac643c426fcc"
+        },
+        "energy-gpt-154": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "83a00881b05eb0846bcb28fb46a25a2c1d2ac9b27b2cdb6effb4ceb21d72e20d"
+        },
+        "energy-gpt-055": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "42f585be12d100ffcbcf19450cb6382cc9d6617678b26c2b02501325b6719ef6"
+        },
+        "energy-gpt-155": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "ff25acee26bfadb1ff30b6fdf18df5038ca0179cdaab15b2f1acc67bb4416718"
+        },
+        "energy-gpt-056": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "71d130b8f80ebd93c3d623b5a72f99785d9560d7e31694c314582245eebfdf90"
+        },
+        "energy-gpt-156": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "b19953f42a355a5f2372269e2822654c1495a7a42c194ce930b460010275b621"
+        },
+        "energy-gpt-057": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "5beeeaa3c43ed014ab1735a427bcc1ef385e3a775c2138a85fb76a115729dea7"
+        },
+        "energy-gpt-158": {
+          "home": "energy-island-commons",
+          "guidance sha256": "b7cd0b8e1b7a3c4aacae66dd18feb3e5488d76969202a89662a64173ff5d3019"
+        },
+        "energy-gpt-060": {
+          "home": "energy-island-commons",
+          "guidance sha256": "5ed90a80b61280fe5c91805ff8c57e4b793919cdfe79d0266e426b2686e8a46c"
+        },
+        "energy-gpt-061": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "867b6a341dd5ee805ca55aaf7c53dc2af82e91dbc51f0edf40760e3a7aca062b"
+        },
+        "energy-gpt-161": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "3d3a471ef8398d2d05f4c5f1c14b43052cc96e29dd43a0e823cb3772314e126e"
+        },
+        "energy-gpt-062": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "a4ee32ccc579874114d3310ee67c8229ceeac75f8d6fa08cece1f5b4aa9526d6"
+        },
+        "energy-gpt-063": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "e3eccba9121c099be0b82405b4b6061889274d207378c978503bc6d47d7478e2"
+        }
+      },
+      "exclusions": {
+        "energy-gpt-051": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 179,
+          "seal": "e09354771d7ef38ea91dcb14f9fe48949b88388e32a993e2848316d7d0cbcd83"
+        },
+        "energy-gpt-151": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 126,
+          "seal": "00837894f8d8c883b65470733bbdc97d7db49da372abfecc3e240fd86bc4e3cd"
+        },
+        "energy-gpt-052": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 40,
+          "seal": "9ecc987d4b75c2930be9e1bcd1436029398bf9671c4b86d7c351e444df1b2947"
+        },
+        "energy-gpt-152": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 130,
+          "seal": "e0e95725f6c75e6f3830c27d0b30a441582365254c75b59963e67a616c9aff73"
+        },
+        "energy-gpt-053": {
+          "home": "energy-delta-polity",
+          "reason": "previous origination opportunity",
+          "task": "charter-consultation-return-b8aec8372551f40e1817",
+          "completed receipt sha256": [
+            "2250040ab5723025b2120289acc2cd0d77a3df799676b1dd65bc3a0d35bd30bf"
+          ]
+        },
+        "energy-gpt-157": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 83,
+          "seal": "4af254320f87f96203cf137dbfb051a6e6a63c0732b70bd10c4b63286094bf6e"
+        },
+        "energy-gpt-058": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 77,
+          "seal": "887db82f22d924b137c938511bb39412eb8e8465c537c7ebdf1303a19f5b1902"
+        },
+        "energy-gpt-059": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 110,
+          "seal": "712e703a692c7a48b0b31c3e2fe54d2a4cee055e1afafd2e3e87283210f36d90"
+        },
+        "energy-gpt-159": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 125,
+          "seal": "0f9b2f111bfe3f72f95518c2ba80f5e445c9a276d69e3cecfad88ed894f1ad5f"
+        },
+        "energy-gpt-160": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 99,
+          "seal": "5b871aaf521edbb5080f5f645f6920addcc0d052c99ab12a4f65a95cbcb6c3d2"
+        },
+        "energy-gpt-162": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 46,
+          "seal": "1069ae5cc749654f81a96cba4bcac5c2e57cdc26131db5c80b1a54af9234fff5"
+        }
+      },
+      "exclusion counts": {
+        "not a current home enquirer": 10,
+        "previous origination opportunity": 1
+      }
+    },
+    "evidence-only-2": {
+      "state": "phase four open",
+      "release": "6943df78bb79c725a0e48daa154027eaee7172a2fcde44ebc5e3fdf807cb3e1d",
+      "roster": 25,
+      "home heads": {
+        "energy-coal-cooperative": {
+          "size": 101,
+          "root": "cfae6bcc9ed1fda79c3ce7a021eea309510e86c485b2c131969e6e6aec94b5f4"
+        },
+        "energy-delta-polity": {
+          "size": 209,
+          "root": "d4d1b03b3cd944b1ef000a3ea72400b6ea39e01e45b21aadc0f968f5bff67c16"
+        },
+        "energy-grid-guild": {
+          "size": 91,
+          "root": "7b247c298533126ed67503fa1b56b279ca0646df8f8d147fd01ffebc281f64be"
+        },
+        "energy-island-commons": {
+          "size": 91,
+          "root": "97130cae231313f8e2f7f2f1eccf3c926412a33b395964d1c211f5f60c6f64d4"
+        },
+        "energy-residents-forum": {
+          "size": 108,
+          "root": "47abd1c9c672bf496231bacc7835730ed29a5ef20885986ae88d6a00cc9db408"
+        }
+      },
+      "eligible": {
+        "energy-gpt-163": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "fc0145fab0d7f634534f5c9d7a25e8d2c92269b3e4e85432e9899d3170fb91ef"
+        },
+        "energy-gpt-064": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "236cf29e4789a3659029d79e42355d5d3ed5d3040ec5f7626bf5894418d1debc"
+        },
+        "energy-gpt-164": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "81599307afbb7c0521792f5208361c366c91196fe1b0cd040711c84e118b9d85"
+        },
+        "energy-gpt-066": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "d582090ca6d35bce78d29b8e2ef68e857d613d8a614d88c6b55fe93f537ea94a"
+        },
+        "energy-gpt-166": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "c78c2966ce642cb5e300c56f48e29573c461f333239de7a4e373c9675e73edff"
+        },
+        "energy-gpt-067": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "973d9208fd9106f3708d2b904f11e14d3f1440ea22fab9a2da9d0e6981b79d34"
+        },
+        "energy-gpt-068": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "c51166f65c0abe94dcfae0306baad0f3b6bdb8fefb98e04e5e6f80a47a59b617"
+        },
+        "energy-gpt-168": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "f905d6227dfc642145a10cbe009a66545ae9b16f57385d44f9dfa15f5010a05c"
+        },
+        "energy-gpt-169": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "88a1d9a84e8410dc474f592f9edaa78f051ad2a519959d042f4eac01e466b9bb"
+        },
+        "energy-gpt-070": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "17bc2d6690676a6918e7e76fa50b19c9a2d209c3778a5f3c15396da7f47038ad"
+        },
+        "energy-gpt-071": {
+          "home": "energy-island-commons",
+          "guidance sha256": "4fc9c93cd0d2c6670832bf4c391098f221cce3c6fc1525fe41d21b5fa59e723d"
+        },
+        "energy-gpt-171": {
+          "home": "energy-island-commons",
+          "guidance sha256": "6d1013e5813e2136b2b761379aa7f6eb9349fa8520d79848b3161140432b25cc"
+        },
+        "energy-gpt-072": {
+          "home": "energy-island-commons",
+          "guidance sha256": "49bd99e4001db073e9c67c6c58097dd431f6c39a38c99cce2b84ef7c25507153"
+        },
+        "energy-gpt-172": {
+          "home": "energy-island-commons",
+          "guidance sha256": "21030cb9ae82215fd7afb436e1890a47c63445c32496c4d1b7890c8f69db5534"
+        },
+        "energy-gpt-073": {
+          "home": "energy-island-commons",
+          "guidance sha256": "661eae0d151fbf75210278ba291d98fc173c46ca435b9a3c337364a3688c9500"
+        },
+        "energy-gpt-173": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "7064886d1df7869124d303fbee728341973c21a4967069d27499cbb483eb462f"
+        },
+        "energy-gpt-074": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "20fd2a43d8acaec41bcb1c1fd659acb4073166a84ee9e516f004f62a1750f4f0"
+        },
+        "energy-gpt-174": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "66ff4b400abcdea0c32cf63b5446d2986530294573af0d194482f2bed9d90f32"
+        },
+        "energy-gpt-075": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "bcd6e69a1190071b98e1f2aa50a19c16f2f9c1f55427bb8e2610f4245a60a447"
+        },
+        "energy-gpt-175": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "02497d7ae99148f9ae1ce52f6391af6b3b7666c1982fc8ce76c5c096aec61919"
+        }
+      },
+      "exclusions": {
+        "energy-gpt-167": {
+          "home": "energy-coal-cooperative",
+          "reason": "not a current home enquirer",
+          "n": 97,
+          "seal": "4e36f262cd46b216f1d428476ef83024e71fe356b757267bb019213647af6194"
+        },
+        "energy-gpt-065": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 171,
+          "seal": "beff445228e0d0af0bb08f9f884775f636907da5bd9f429dc8e226fe2fc64b96"
+        },
+        "energy-gpt-165": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 209,
+          "seal": "79621b7b9975238eca89e634742a8f4b3266df9b2c0804a35edd9fb4234d7410"
+        },
+        "energy-gpt-069": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 48,
+          "seal": "6b27336e00c295eaa24d3b33a444e0d20c634619f69096f58ccff5f20574b22b"
+        },
+        "energy-gpt-170": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 76,
+          "seal": "e43245edcdc5aecabad6d7c2a7deb3fe1c19709df37072c77f219b435afe15c6"
+        }
+      },
+      "exclusion counts": {
+        "not a current home enquirer": 5
+      }
+    },
+    "permuted-history-1": {
+      "state": "phase four open",
+      "release": "5121d248beb715f3adc16da104a35e45ac357ef60907110e02c390513f1a36d1",
+      "roster": 25,
+      "home heads": {
+        "energy-coal-cooperative": {
+          "size": 84,
+          "root": "9d31cf65abe80ee7320f2789ca212b1ee391603867007cbf28e17033cba63b5c"
+        },
+        "energy-delta-polity": {
+          "size": 126,
+          "root": "9863823863d32077fc32a673babee9d3e9c136ecf8fbfe2466320372f0641eb6"
+        },
+        "energy-grid-guild": {
+          "size": 84,
+          "root": "4014e8f4415b9758839af161ec7b14cd6a4aa0c4b0ab1d6407c727baa243ae36"
+        },
+        "energy-island-commons": {
+          "size": 97,
+          "root": "b9cf60a3ec5ddbdc5e839f50d74ba0fc34dd2655918a54453c75fdc8361ecfa4"
+        },
+        "energy-residents-forum": {
+          "size": 110,
+          "root": "b3d6aca182e116f57d114259e6dd7466d58aff53d58d9a3ec316eb3542bae399"
+        }
+      },
+      "eligible": {
+        "energy-gpt-077": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "327107ab6dc32ce62e669ea68acf2501a1a9c767896f4811944d9bf6db72a911"
+        },
+        "energy-gpt-177": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "3e1c45c84e37033596a0a24e7a9839f532b8a6f818658be85fa155d42f069ffd"
+        },
+        "energy-gpt-178": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "34c58aa72d5a5c83686c165d2e28fde2a5deebe05ee851f5ed3dbbb02934a16e"
+        },
+        "energy-gpt-080": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "f7e377b196816b542e732968f47d610bd2654ced6d8ae904e207e9e8bb1e2f9d"
+        },
+        "energy-gpt-180": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "648948d700a41d182775d0962fc7c68cb9ac0cefec9854b7760d5c7ce70e591b"
+        },
+        "energy-gpt-181": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "a4dc3b21092ced10b367d466e325a3baae7a594f380c690cd70fbdb04d6ecf01"
+        },
+        "energy-gpt-082": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "c4e5d8ee4f5a49edef61752c98f25201b7b9d5a887d58012548b6123b690cf72"
+        },
+        "energy-gpt-083": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "27b49705fd78a53a8b47842ef41b2e6a40028ad9d6e3da8c1fde0a647c1f72c2"
+        },
+        "energy-gpt-183": {
+          "home": "energy-island-commons",
+          "guidance sha256": "1ad14aaf9768d280b9a115dfc5aad667cde7d88bf1b112b0bbb8bd5917a92eda"
+        },
+        "energy-gpt-084": {
+          "home": "energy-island-commons",
+          "guidance sha256": "4864b85bc2bc3553a20eb2786d39376867f6e21f7c6cc8422c6936d486c1125a"
+        },
+        "energy-gpt-184": {
+          "home": "energy-island-commons",
+          "guidance sha256": "c7eddc201b20795914c56b812fd6439da19d039c5338eaff0ef3802f6c301abf"
+        },
+        "energy-gpt-085": {
+          "home": "energy-island-commons",
+          "guidance sha256": "a5f1d4398b7276bb43b5dd2cb265319dac4dae2e1ed86bec62e74751da977e58"
+        },
+        "energy-gpt-086": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "3067e1f1144bc12226f8e2297e9b7e8b3c6b9f3f8b14e04ea4634c00386d66a3"
+        },
+        "energy-gpt-186": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "31fdf4707d642df5a5712cc5dbbcc188834c49e8ed528fefb036c2aae7818de7"
+        },
+        "energy-gpt-087": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "c9acd454a41b4d91f815c70db910981f23fa468713b8f8b1207c63c1fa6ec1d7"
+        },
+        "energy-gpt-088": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "8a8f1237e164f4e95d9ebf61674a3beb936f297d056c821aef207e1b19828f78"
+        }
+      },
+      "exclusions": {
+        "energy-gpt-079": {
+          "home": "energy-coal-cooperative",
+          "reason": "not a current home enquirer",
+          "n": 20,
+          "seal": "767e5961552ce88d813aad76ba4aaec2d66adb695c4cf4fb904c3bda20144188"
+        },
+        "energy-gpt-179": {
+          "home": "energy-coal-cooperative",
+          "reason": "not a current home enquirer",
+          "n": 40,
+          "seal": "cbb58875b864ffc2bf8cc69aa0d9f0cff7578fecd42c86d2bdef2af8f0a20ddb"
+        },
+        "energy-gpt-076": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 44,
+          "seal": "01629c90df9db0122faa226b69ece371989409273e8b9259fbf6ec1513cf60b9"
+        },
+        "energy-gpt-176": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 126,
+          "seal": "0c84eac19ed4ced84b48e9c4802bad13d22370928ac409fb9453c48a1078a9e2"
+        },
+        "energy-gpt-078": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 69,
+          "seal": "1f56282248494b03fe558612a0fafc8d2bb99ff97a71793761471eddc4843fe1"
+        },
+        "energy-gpt-081": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 26,
+          "seal": "30d7f72f77574ea7f397b532b98360c6fab3e2d799501289ada944222f203e24"
+        },
+        "energy-gpt-182": {
+          "home": "energy-grid-guild",
+          "reason": "not a current home enquirer",
+          "n": 40,
+          "seal": "1456521b58ebbe0c2dc6b7b71a1705db54b43f32b63e949f334df4987af1620c"
+        },
+        "energy-gpt-185": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 91,
+          "seal": "173d6ca9ebc495b98360658f5723e8d6b14a103746319bb2b880ad1b5bb8560d"
+        },
+        "energy-gpt-187": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 101,
+          "seal": "622aef856d8fc8507cfeed06a12ea8aa16f2bf35e0d9907fad8959574c6fd636"
+        }
+      },
+      "exclusion counts": {
+        "not a current home enquirer": 9
+      }
+    },
+    "permuted-history-2": {
+      "state": "phase four open",
+      "release": "3d3fac5271463cb746482a28686d461811a53890a9546e6476a2f8b2fdaf7750",
+      "roster": 25,
+      "home heads": {
+        "energy-coal-cooperative": {
+          "size": 117,
+          "root": "24f4435a50342a69be5eebb636fafe7e19205beceb1b34578632d520a16ef8f3"
+        },
+        "energy-delta-polity": {
+          "size": 144,
+          "root": "6c2829632bbd195a70319ddb438f448d946277bd11c56dde242fb91a541fe0d1"
+        },
+        "energy-grid-guild": {
+          "size": 114,
+          "root": "45caab15ce0cb3722ba9dfc0b94b74cbf30d3359644475b1a00f9778a729215f"
+        },
+        "energy-island-commons": {
+          "size": 108,
+          "root": "d9ba170576b463296fec30d69bffffe739c46332aff6cda2c914e100b65b1d87"
+        },
+        "energy-residents-forum": {
+          "size": 84,
+          "root": "98d683907e4daa52e4b5ad354da230a347356be06d61c3e4113f3dcc101c9aa2"
+        }
+      },
+      "eligible": {
+        "energy-gpt-188": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "5a5d52884f232e2742d612e6bde1293e1f39d7414b0f4f6d838e03b9c4f72908"
+        },
+        "energy-gpt-089": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "5c667ae188366da5f4d6b2f0331c26ec38b40248925844a6543319b1254f2865"
+        },
+        "energy-gpt-189": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "45171a269947b490d315669a07188cb5059a04c66f93d9b6166b6d7644257671"
+        },
+        "energy-gpt-090": {
+          "home": "energy-delta-polity",
+          "guidance sha256": "075825972f69268c71d4d71d6f16515f285ee5bed58d1d499b186b7523ee49d8"
+        },
+        "energy-gpt-091": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "3385b2ead391a96ff927a8772b6de654d6f24e49a26b2644480903550f56f244"
+        },
+        "energy-gpt-191": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "71878dee855e229234adc1f88b84476ed6b918b647038c7eb215e03e1824059b"
+        },
+        "energy-gpt-092": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "f63473e132f46c06cff5816c076b032647ad4da2ef18a6e0ef9d7f1a0a407ec8"
+        },
+        "energy-gpt-192": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "51349d6870debfec1e7731b36a7c16979aaee17c072d292b80f51fc145cd704a"
+        },
+        "energy-gpt-093": {
+          "home": "energy-coal-cooperative",
+          "guidance sha256": "4c08f73c17134a7ecdf6e29d86353abfa754e5c19b877d2de26e636a10a9cd25"
+        },
+        "energy-gpt-193": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "5823e91ad54a0f70520047fb0654d7903aadb226bcd2939ee9c2aeb9e66bf674"
+        },
+        "energy-gpt-094": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "569abbf26723b44081958305a2ea72d692868d4a35748dcf31eb67cd25af14ce"
+        },
+        "energy-gpt-194": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "de6f4136c423f7e478b17194867f21e4fbd43433018589ae5d52c9ba471fbc5d"
+        },
+        "energy-gpt-095": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "8d5b6251e14e72e02621f6e3659c2deb02103e5af7155b47bcde37cf14ef1ab5"
+        },
+        "energy-gpt-195": {
+          "home": "energy-grid-guild",
+          "guidance sha256": "cd8f5a8b736474a3a18023c8b17fcbd0cc641ef69549fc200e18ef6c39604137"
+        },
+        "energy-gpt-198": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "14cbfa0a89221b2dee809cc2aa7de73e22defea757a90cd2bb119739c50d4fcd"
+        },
+        "energy-gpt-099": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "bb322ec287d816f77b8dd95a5dade78db62b57df2412add6eccb0cd8ed8e25be"
+        },
+        "energy-gpt-199": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "f5ab58e7cbebd5b28a58214e49e0e5ad9a097dd5243acb81ff4826d6e55e5e91"
+        },
+        "energy-gpt-100": {
+          "home": "energy-residents-forum",
+          "guidance sha256": "284e417841a0eef96fdba9054f197ab7fe2affa8613a10b2399df62d9e042153"
+        }
+      },
+      "exclusions": {
+        "energy-gpt-190": {
+          "home": "energy-delta-polity",
+          "reason": "not a current home enquirer",
+          "n": 144,
+          "seal": "3d1650608ae07e02baa37c77dd6721e3a68a2ca45e968d13c46fa912eb6a54f8"
+        },
+        "energy-gpt-096": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 108,
+          "seal": "12788b193929ff8c12addcd9f5876f3db3430982f6afc8bce4f4413c5244b4c5"
+        },
+        "energy-gpt-196": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 55,
+          "seal": "5fb3a3935e8dbcd54691ae6e662924ed491c9b4fce39c6358f3d7cd22baa01a4"
+        },
+        "energy-gpt-097": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 85,
+          "seal": "a52e74eeccde25fc30b01bbc8132233ed9da7d5d38c159a4e2f734a44b9135cf"
+        },
+        "energy-gpt-197": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 93,
+          "seal": "c8c5dd6f4eb62fb900bd27866f09b5a3c28ace4333607c183e60e641fe6cea82"
+        },
+        "energy-gpt-098": {
+          "home": "energy-island-commons",
+          "reason": "not a current home enquirer",
+          "n": 89,
+          "seal": "aa7aa76cf90948c2bb9af981c6e26086517dc0b60e74aa2af5989d3a47243919"
+        },
+        "energy-gpt-200": {
+          "home": "energy-residents-forum",
+          "reason": "not a current home enquirer",
+          "n": 53,
+          "seal": "41b4a9ef78b51e5efb7bbae20d963a4ce80cf102dd07b4f381123d74f31d6103"
+        }
+      },
+      "exclusion counts": {
+        "not a current home enquirer": 7
+      }
+    }
+  },
+  "scope": "Pre-dispatch membership and eligibility. Each participant's standing, prior contact and choice are checked again at delivery. A guidance digest covers the round instructions before the ordinary identity briefing."
+}

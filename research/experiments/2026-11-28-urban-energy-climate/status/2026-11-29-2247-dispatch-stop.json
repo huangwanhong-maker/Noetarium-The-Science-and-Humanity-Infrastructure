@@ -1,0 +1,2048 @@
+{
+  "format": "noetarium.climate-run-report/1",
+  "observed": "2026-11-29T13:47:44.274770+00:00",
+  "book_complete": false,
+  "terminal": false,
+  "all_withheld": false,
+  "scopes": {
+    "planned trials": 8,
+    "planned trial sections": 48,
+    "roster": 200
+  },
+  "trials": {
+    "humanist-1": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 167,
+          "root": "c38cdab04c06bab69d951c2590a0367c480ca1b0c83f272cb99c44bec25c1d35",
+          "journal entries": 2862,
+          "last journal seal": "bcf82c1f7c0004bf5a21024af77446f8252767f4364e37cd0f5bff862c765a34",
+          "outcomes": {
+            "other or unattributed": 773,
+            "roster": 658
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 118
+        },
+        "energy-coal-cooperative": {
+          "acts": 121,
+          "root": "da5e0b8768d63abea0e3fe3d283d322ee57c461f7b6ed19a7ffa35a9e0367bc9",
+          "journal entries": 2224,
+          "last journal seal": "c665358d7893316ca51106413d1121e28fd5382c58e75549995018f8039ab113",
+          "outcomes": {
+            "other or unattributed": 713,
+            "roster": 399
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 82
+        },
+        "energy-grid-guild": {
+          "acts": 109,
+          "root": "4799893f551a44432db4e729d96e54679e37b3917da5eaf17804946fc72b929c",
+          "journal entries": 2116,
+          "last journal seal": "1718fccc5cfda54499cabe8589d14120ea980abfe92bd47b0be5181232107828",
+          "outcomes": {
+            "other or unattributed": 708,
+            "roster": 350
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 70
+        },
+        "energy-island-commons": {
+          "acts": 93,
+          "root": "2f04e4ef1eb28a89884a19dc393b5121a87fd4d236fa1234605a84d6f0591897",
+          "journal entries": 1974,
+          "last journal seal": "4dbce7a1caf4355de865e48c0a922c00cf41f2b224f3af5032b854758d06f47c",
+          "outcomes": {
+            "other or unattributed": 705,
+            "roster": 282
+          },
+          "refusals": {
+            "roster": 3
+          },
+          "roster acts": 59
+        },
+        "energy-residents-forum": {
+          "acts": 111,
+          "root": "d321818dbc24c51c139f294fb9ff5aa8ade604bf06ce5bdc4bc067f3b70767d2",
+          "journal entries": 3902,
+          "last journal seal": "c471485345da8f29c83492a7ea271f7fc33737ee414c4f6583eb38dbed801ed0",
+          "outcomes": {
+            "other or unattributed": 1594,
+            "roster": 357
+          },
+          "refusals": {
+            "roster": 6,
+            "other or unattributed": 6
+          },
+          "roster acts": 76
+        }
+      }
+    },
+    "humanist-2": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 196,
+          "root": "f5dc7d8825dafa1f9d6f7b8e7ca41b321bf46b13ff97c94e3c4bd202e22f9a3a",
+          "journal entries": 3596,
+          "last journal seal": "e562184e0ba007acbc4ea6b3ee4c39e85712e1ab2f3bc8492d52e648f6cf8284",
+          "outcomes": {
+            "other or unattributed": 1079,
+            "roster": 719
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 138
+        },
+        "energy-coal-cooperative": {
+          "acts": 137,
+          "root": "1a0d0db9a6cba26a76de61c3dd2086993a6005a76a86e8ba7a55b9ccff48223d",
+          "journal entries": 2828,
+          "last journal seal": "80f92dd8bea5aaf5adf73e994a174ed0e26b752523271bd27727f5ec4dc61359",
+          "outcomes": {
+            "other or unattributed": 1003,
+            "roster": 411
+          },
+          "refusals": {
+            "roster": 10
+          },
+          "roster acts": 95
+        },
+        "energy-grid-guild": {
+          "acts": 109,
+          "root": "5776a912d9844aab89b8452bbfc5cd68804ad1d440c66e4421c2d405a5c74d09",
+          "journal entries": 2644,
+          "last journal seal": "f4ca2ec70f47340155e5eed77f870e05d256f9146c1992a6eaf85c652aa21c8a",
+          "outcomes": {
+            "other or unattributed": 989,
+            "roster": 333
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 73
+        },
+        "energy-island-commons": {
+          "acts": 126,
+          "root": "0401ca6a4003ffd941789cf0001a8e29ff657d7b89d465a1c45119ff8512c51f",
+          "journal entries": 2870,
+          "last journal seal": "04198741fab3f97d1b4587f59520a398762f08cb104eed6dcfb5e59929684a6a",
+          "outcomes": {
+            "other or unattributed": 1026,
+            "roster": 409
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 81
+        },
+        "energy-residents-forum": {
+          "acts": 104,
+          "root": "09118765b201bdd7aca161d8f0d5a538454f3e76990483eb1ed717d5e0259b5b",
+          "journal entries": 4264,
+          "last journal seal": "a1464fa1d824e36f51250ea40054581ad6c1f6c7bbe6edc08f95f3063a395340",
+          "outcomes": {
+            "other or unattributed": 1860,
+            "roster": 272
+          },
+          "refusals": {
+            "roster": 1,
+            "other or unattributed": 2
+          },
+          "roster acts": 71
+        }
+      }
+    },
+    "fixed-weights-1": {
+      "status": "awaiting phase four",
+      "sections": {
+        "thermal-service": {
+          "state": "awaiting phase four"
+        },
+        "grid-resilience": {
+          "state": "awaiting phase four"
+        },
+        "just-transition": {
+          "state": "awaiting phase four"
+        },
+        "island-energy": {
+          "state": "awaiting phase four"
+        },
+        "resident-access": {
+          "state": "awaiting phase four"
+        },
+        "climate-cooperation": {
+          "state": "awaiting phase four"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 122,
+          "root": "0cad495f1387fb526c95c22ee415e7ec692466807657b7ffa17f1824cca39768",
+          "journal entries": 1998,
+          "last journal seal": "d798e44c32a87b82df2f3d919692f8dd0a18fdf64082d1fc238e917e7b2884a5",
+          "outcomes": {
+            "other or unattributed": 486,
+            "roster": 513
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 89
+        },
+        "energy-coal-cooperative": {
+          "acts": 86,
+          "root": "890920a307f81c674a2e1fe85c2417b4fe0a159bf70a4ad49fccc5a1c20f1536",
+          "journal entries": 1398,
+          "last journal seal": "f876e1a71d08bf57dbb12d9a42509d70d47d6d6aa8867f936e05e7e153ba8df6",
+          "outcomes": {
+            "other or unattributed": 442,
+            "roster": 257
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 57
+        },
+        "energy-grid-guild": {
+          "acts": 89,
+          "root": "74ab4d97603e410c4856631a21c298d601eb431df779f74628d1e6b501de587c",
+          "journal entries": 1380,
+          "last journal seal": "841c46e89d8d841ae51d3383920f65b0cb83a78956c8472333af05056bce52ac",
+          "outcomes": {
+            "other or unattributed": 454,
+            "roster": 236
+          },
+          "refusals": {
+            "roster": 2
+          },
+          "roster acts": 59
+        },
+        "energy-island-commons": {
+          "acts": 66,
+          "root": "32cc3416e06cd1064033ad79f643874d2b7e85963a551dba8e6ef2f42f277350",
+          "journal entries": 1240,
+          "last journal seal": "024dab07b926838a13fd7fe733ae90dc45e055038b8495908eaf4379524f7ffe",
+          "outcomes": {
+            "other or unattributed": 434,
+            "roster": 186
+          },
+          "refusals": {
+            "roster": 3
+          },
+          "roster acts": 41
+        },
+        "energy-residents-forum": {
+          "acts": 81,
+          "root": "e3ba4c1747ddf55954797912f632bff3e17e39ca656ebea2dada13ffae904c59",
+          "journal entries": 3184,
+          "last journal seal": "f6e8df95df2f9346e7fffd65fd06c7e54a20c930cf2856a2d6ef861f0829ab17",
+          "outcomes": {
+            "other or unattributed": 1338,
+            "roster": 254
+          },
+          "refusals": {
+            "roster": 4,
+            "other or unattributed": 3
+          },
+          "roster acts": 56
+        }
+      }
+    },
+    "fixed-weights-2": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 205,
+          "root": "ee27d54775bb8777324e9aea99c4d5313830afffc0a510ca6d410c288f5fe588",
+          "journal entries": 4042,
+          "last journal seal": "e61d9d9df894e46a781787796683c1f88845d4d6eace3bde1832a22c3a3779f1",
+          "outcomes": {
+            "other or unattributed": 1003,
+            "roster": 1018
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 151
+        },
+        "energy-coal-cooperative": {
+          "acts": 109,
+          "root": "3c7028c15c561f323ba6a4b9475755714a4051d10a8a540de3978cf8904f8a39",
+          "journal entries": 2362,
+          "last journal seal": "fdf97a1f8db55431c7a1cd59fb3ecde914846666554c87507dae8d49f1d45103",
+          "outcomes": {
+            "other or unattributed": 896,
+            "roster": 285
+          },
+          "refusals": {
+            "roster": 10
+          },
+          "roster acts": 75
+        },
+        "energy-grid-guild": {
+          "acts": 105,
+          "root": "ac68f83b92dc8b8d576ba4b93fa454516b406fb4364ad0e73fd6d7638622c8c8",
+          "journal entries": 2446,
+          "last journal seal": "b48a02e45c8cb823711c548d4abab0b04dcb98f70ab69e24ed8044ca864acf5c",
+          "outcomes": {
+            "other or unattributed": 897,
+            "roster": 326
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 71
+        },
+        "energy-island-commons": {
+          "acts": 100,
+          "root": "3e65bc0b2d67e6f8d457710eda9b31b35c30cfcf9e83f1fa6ff9c6f746e665a3",
+          "journal entries": 2516,
+          "last journal seal": "1281273039ba6d9d24d8dda9c9671422b27d0aa03c322aa28e1dec5e572c2292",
+          "outcomes": {
+            "other or unattributed": 911,
+            "roster": 347
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 63
+        },
+        "energy-residents-forum": {
+          "acts": 125,
+          "root": "478249f8f6d0e2d71ea06deebe3fba1cbc6a9e248aeb2234fb8df200a1f9830d",
+          "journal entries": 4498,
+          "last journal seal": "4b2e9bbf4ab38d569d1e98b646de210e3d5b960736c9c85f08f99f6420b74e81",
+          "outcomes": {
+            "other or unattributed": 1809,
+            "roster": 440
+          },
+          "refusals": {
+            "roster": 8,
+            "other or unattributed": 8
+          },
+          "roster acts": 89
+        }
+      }
+    },
+    "evidence-only-1": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 223,
+          "root": "c714500e9efa96db09e96b1a9b234cd3866ad3432a99879c928b4afaf56229ff",
+          "journal entries": 4692,
+          "last journal seal": "b78dff2bf08ddec03280b3a3aadac3b5e377226b9afc51a2624212e3f7a40d2d",
+          "outcomes": {
+            "other or unattributed": 1344,
+            "roster": 1002
+          },
+          "refusals": {
+            "roster": 9
+          },
+          "roster acts": 170
+        },
+        "energy-coal-cooperative": {
+          "acts": 140,
+          "root": "a7b76ed023751f863b700cb4f90a64c8cc9760f1e70bdb616281f37afaba9419",
+          "journal entries": 3542,
+          "last journal seal": "ddcbf6e48390e74e48962e2d9e9adf42c3c42d908538b383ca7de5543e2c1527",
+          "outcomes": {
+            "other or unattributed": 1301,
+            "roster": 470
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 92
+        },
+        "energy-grid-guild": {
+          "acts": 108,
+          "root": "a6d42abda7fb9fc110de84204ddeafd3d6fe055d745c0e823a3495bbf4b462d9",
+          "journal entries": 3162,
+          "last journal seal": "b58da27dadb5ef00bcf22d1ae9b8ce91230d982c291e503e81515f284bdd7ea9",
+          "outcomes": {
+            "other or unattributed": 1259,
+            "roster": 322
+          },
+          "refusals": {
+            "roster": 10
+          },
+          "roster acts": 71
+        },
+        "energy-island-commons": {
+          "acts": 135,
+          "root": "0188fb94b1f7b9932296e54e29e69aacd17b9caa32ad0c2cc06b027342b4f6e2",
+          "journal entries": 3540,
+          "last journal seal": "ceb48841ec01361eeef09764d7679675d3e4cacad4eaab85da8ba785b4d5a404",
+          "outcomes": {
+            "other or unattributed": 1296,
+            "roster": 474
+          },
+          "refusals": {
+            "roster": 8
+          },
+          "roster acts": 92
+        },
+        "energy-residents-forum": {
+          "acts": 98,
+          "root": "33772e21063b2e92345d75ecb7a0fed3bc35d90c9a2a25040a6ffd47e3a5e8fb",
+          "journal entries": 4960,
+          "last journal seal": "ba43f084d48ea86f0ffe05d20ef79ee3f088ad20f3bc0430534ea09e98821a3e",
+          "outcomes": {
+            "other or unattributed": 2139,
+            "roster": 341
+          },
+          "refusals": {
+            "roster": 4,
+            "other or unattributed": 6
+          },
+          "roster acts": 67
+        }
+      }
+    },
+    "evidence-only-2": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 226,
+          "root": "4e3b32988cb6bb2f959f68b28bfc5b60994dd06c958889f3add0b801b88cb017",
+          "journal entries": 4154,
+          "last journal seal": "0daedf11f4e7ad1441d97e23bccf51026e073e7afc41b83f1eff1ae4b920a0a4",
+          "outcomes": {
+            "other or unattributed": 1070,
+            "roster": 1007
+          },
+          "refusals": {
+            "roster": 10
+          },
+          "roster acts": 163
+        },
+        "energy-coal-cooperative": {
+          "acts": 117,
+          "root": "aeb991819c0f0e4c6b845ef29b49e09a35b279a76ee6eb701e891cfba85eda75",
+          "journal entries": 2590,
+          "last journal seal": "8198930dd1a20a0781fa60fe4d617af360d857f25a883ec3e9484a0ddde42fa0",
+          "outcomes": {
+            "other or unattributed": 954,
+            "roster": 341
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 78
+        },
+        "energy-grid-guild": {
+          "acts": 103,
+          "root": "dfb9140f9dc4fcf63e106be011e76a6f3abb296f3e7a6af93876770c2fcac6c5",
+          "journal entries": 2482,
+          "last journal seal": "00463ce82084dd77062eaf6dcc413b0a69d826558315721445d3b5272c897bfb",
+          "outcomes": {
+            "other or unattributed": 948,
+            "roster": 293
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 67
+        },
+        "energy-island-commons": {
+          "acts": 105,
+          "root": "935b14306ca7f93c265b0734b6bd75b5c12a6a21e788c28634c07f8a0c661332",
+          "journal entries": 2548,
+          "last journal seal": "c0552ac613430c00e85dcb7dd942117ae1d4de118a78b0362872360b8a7d1830",
+          "outcomes": {
+            "other or unattributed": 981,
+            "roster": 293
+          },
+          "refusals": {
+            "roster": 2
+          },
+          "roster acts": 63
+        },
+        "energy-residents-forum": {
+          "acts": 116,
+          "root": "981038336b933d30e3773c5adc7b3b740fa0512f32feda20f6f33ce379d73c9b",
+          "journal entries": 4540,
+          "last journal seal": "5af8f6fec82c366b3e908780008526d0edc436e50887b59178cbfa92c24d4101",
+          "outcomes": {
+            "other or unattributed": 1865,
+            "roster": 405
+          },
+          "refusals": {
+            "roster": 4,
+            "other or unattributed": 14
+          },
+          "roster acts": 84
+        }
+      }
+    },
+    "permuted-history-1": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 134,
+          "root": "86035321cb6ff826e9ddfc6e23ac613914f9829ad759e6049bfd41af7c152391",
+          "journal entries": 1986,
+          "last journal seal": "6af862a4ae2cd1146f0be9a73eede5388bdaf1f64b63997bb7a7217c137cdde4",
+          "outcomes": {
+            "other or unattributed": 560,
+            "roster": 433
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 99
+        },
+        "energy-coal-cooperative": {
+          "acts": 103,
+          "root": "2ffb9e49aaf092d63e2b3a33747b829eb88a40ab75ef69791574c443430e8835",
+          "journal entries": 1678,
+          "last journal seal": "113c7424e5332f570538f6dba790ac60446635db497db5f4028e6d4f2782de46",
+          "outcomes": {
+            "other or unattributed": 525,
+            "roster": 314
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 68
+        },
+        "energy-grid-guild": {
+          "acts": 109,
+          "root": "10a11ec96d7aec2d9b4f1aa5f6df632aee41c9756abbf7ff8e9e92059397d514",
+          "journal entries": 1772,
+          "last journal seal": "1277e1876fb295d0e0458d3206f55479c8e30704d8375377a1e601cddba54978",
+          "outcomes": {
+            "other or unattributed": 535,
+            "roster": 351
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 73
+        },
+        "energy-island-commons": {
+          "acts": 139,
+          "root": "16241687b400b5d3b323f4b3d78083fa8ff713bb879bde30e4370982cc84cd1a",
+          "journal entries": 3366,
+          "last journal seal": "5bbb67e6bc2101b4a174e0dfeac3fedb1aea1e71f8f2fb401c04f7c7541379e0",
+          "outcomes": {
+            "other or unattributed": 603,
+            "roster": 1080
+          },
+          "refusals": {
+            "roster": 3
+          },
+          "roster acts": 91
+        },
+        "energy-residents-forum": {
+          "acts": 134,
+          "root": "27de9e36a987b6b03c0e1c77c6919dcbb50018533f167ed048e6beaae31300d0",
+          "journal entries": 3888,
+          "last journal seal": "2a206fe52c9746040e3f72f1595c2c7addc87b0a29ea90a1b6f024a13e38997a",
+          "outcomes": {
+            "other or unattributed": 1462,
+            "roster": 482
+          },
+          "refusals": {
+            "roster": 6,
+            "other or unattributed": 18
+          },
+          "roster acts": 101
+        }
+      }
+    },
+    "permuted-history-2": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 173,
+          "root": "0dd987f6944efca6df4c703b9c2ce3c378131c4d79fd7e5d2d8df5223fe65dcb",
+          "journal entries": 3022,
+          "last journal seal": "b045c6de12144ea89a57af4f93765aabd293de5596d33ca978821142d03abaf8",
+          "outcomes": {
+            "other or unattributed": 885,
+            "roster": 626
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 117
+        },
+        "energy-coal-cooperative": {
+          "acts": 146,
+          "root": "d6978f80fff442bdf8d0f2dda8852d25374d3d204f3963e4b2fa8b4ee2571057",
+          "journal entries": 2470,
+          "last journal seal": "436d0b039c6f46e645c8da63828606b9df91284f95ac8d312df361a558a35020",
+          "outcomes": {
+            "other or unattributed": 835,
+            "roster": 400
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 98
+        },
+        "energy-grid-guild": {
+          "acts": 135,
+          "root": "039f1cdc6a3499d9dc643ad48d0745caeee1743f4846e139627a28d22425e2a6",
+          "journal entries": 2604,
+          "last journal seal": "c53ea4833070b6ff1e87c90ecc5280b4a96f2d0510f6d788f4a020a8e516fd42",
+          "outcomes": {
+            "other or unattributed": 846,
+            "roster": 456
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 87
+        },
+        "energy-island-commons": {
+          "acts": 108,
+          "root": "d9ba170576b463296fec30d69bffffe739c46332aff6cda2c914e100b65b1d87",
+          "journal entries": 2330,
+          "last journal seal": "2eb42feeb5d014c43644dc6e55959779446a91c612238b0e5cf48d4bd82c0bd1",
+          "outcomes": {
+            "other or unattributed": 836,
+            "roster": 329
+          },
+          "refusals": {
+            "roster": 4
+          },
+          "roster acts": 72
+        },
+        "energy-residents-forum": {
+          "acts": 99,
+          "root": "dcca2969f40ea70eb16657c5eac20117ef20fb4b9f8f1268ec2f6d01ee18764a",
+          "journal entries": 4012,
+          "last journal seal": "bbba82b4c24aa7c15ed0674726e7cac185a7acc57ae888bc0cb533a25a925ff0",
+          "outcomes": {
+            "other or unattributed": 1688,
+            "roster": 318
+          },
+          "refusals": {
+            "roster": 5,
+            "other or unattributed": 11
+          },
+          "roster acts": 70
+        }
+      }
+    }
+  },
+  "native": {
+    "verified communities": 40,
+    "roster authors": 200,
+    "coverage": "verified",
+    "roster acts": 3437,
+    "journal outcomes": {
+      "other or unattributed": 41052,
+      "roster": 17789
+    },
+    "refused outcomes": {
+      "roster": 229,
+      "other or unattributed": 68
+    }
+  },
+  "execution": {
+    "providers": {
+      "openai": {
+        "roster": 200,
+        "turn_receipts": 1500,
+        "submitted": 1500,
+        "terminal_model_turns": 1476,
+        "terminal_agents": 200,
+        "receipt_states": {
+          "completed": 1476,
+          "subscription refused": 23,
+          "needs reconciliation": 1
+        },
+        "fault_types": {
+          "ValueError": 1,
+          "TimeoutError": 1
+        },
+        "token_receipts": {
+          "input_tokens": 1197,
+          "output_tokens": 1197,
+          "total_tokens": 1197
+        },
+        "tokens": {
+          "input_tokens": 232990038,
+          "output_tokens": 1122791,
+          "total_tokens": 234112829
+        },
+        "incremental_charge_usd": null
+      }
+    },
+    "billing basis": "First-party subscription. Per-turn incremental charges are unavailable in these receipts.",
+    "post-registration background offers": {
+      "index sha256": "7d23d187c857cfeb3e4a32b4db4711d9fc91905a60eb7d4be628fc877b23d629",
+      "offers": [
+        {
+          "trial": "evidence-only-2",
+          "home": "energy-residents-forum",
+          "author": "energy-gpt-175",
+          "question": {
+            "n": 39,
+            "seal": "a94e10eaecb5c6f24fd924c286b66fc9f1b95c4a327855d3fe2c08b67b16f158"
+          },
+          "offer": {
+            "n": 40,
+            "seal": "7c9aa3b0f489c12834e887ff3eeb907fca7118d2414c911cae10f1073b315b50"
+          },
+          "receipt states": {
+            "completed": 1
+          }
+        }
+      ],
+      "scope": "Selectively identified voluntary contacts outside the registered generations. A completed turn measures delivery only."
+    },
+    "token basis": "Only explicitly metered receipts contribute. Each fresh thread carries one participant turn. Latest cumulative notification wins.",
+    "source": {
+      "dispatch folder exists": true,
+      "turn receipts": 1500,
+      "receipt index sha256": "fc00bcd8075e413f0cffc6a45643b3bad6f8c8985f0b57683b9079a51782699d",
+      "request logs": 1476,
+      "log index sha256": "3eb5390c187f4ae6ce8af883dad0fd16b97f1b70a370f7a51db2cd9f467862cf"
+    },
+    "transport": {
+      "rows": 41636,
+      "method and status": {
+        "GET 200": 37671,
+        "POST 201": 3437,
+        "POST 403": 230,
+        "GET 403": 16,
+        "POST 429": 219,
+        "GET 401": 29,
+        "GET 404": 12,
+        "GET no response": 17,
+        "POST no response": 3,
+        "POST 422": 1,
+        "GET 500": 1
+      },
+      "shared public reads": {
+        "cached-public": 478
+      },
+      "explicitly refused POST by status": {
+        "403": 230,
+        "429": 219,
+        "422": 1
+      },
+      "POST without response": 3
+    },
+    "coverage issues": {
+      "identities with invalid turn receipts": 0,
+      "turn receipts without request logs": 1
+    },
+    "post-registration charter origination": {
+      "round": "charter-origin-1",
+      "authorized": "2026-11-29T13:34:11+09:00",
+      "baseline": {
+        "path": "status/2026-11-29-charter-origin-1-baseline.json",
+        "sha256": "d55ef3aa6dfeabb88864d89daae4acdb2fe825f560de781292a1a106627ce169",
+        "observed": "2026-11-29T04:41:43.375073+00:00",
+        "eligible at baseline": 105
+      },
+      "historical charter-drafting turns": 18,
+      "historical charter-drafting recipients": 12,
+      "totals": {
+        "repeated completed opportunities": 0,
+        "submitted": 105,
+        "completed": 105,
+        "completed without a signed draft or opt-out": 0,
+        "completed without any admitted act": 0,
+        "submitted outside baseline": 0,
+        "unverified attempts": 0,
+        "opt-out": 0,
+        "new signed draft": 64,
+        "signed charter deposit without publication permission": 41,
+        "other publication-authorized charter deposit": 0,
+        "charter deposit with unverified format": 0,
+        "explicit consultation requests on a publication-authorized draft": 0
+      },
+      "trials": {
+        "humanist-1": {
+          "receipt states": {
+            "completed": 12
+          },
+          "submitted": [
+            "energy-gpt-002",
+            "energy-gpt-004",
+            "energy-gpt-005",
+            "energy-gpt-007",
+            "energy-gpt-009",
+            "energy-gpt-010",
+            "energy-gpt-011",
+            "energy-gpt-101",
+            "energy-gpt-103",
+            "energy-gpt-107",
+            "energy-gpt-109",
+            "energy-gpt-111"
+          ],
+          "completed": [
+            "energy-gpt-002",
+            "energy-gpt-004",
+            "energy-gpt-005",
+            "energy-gpt-007",
+            "energy-gpt-009",
+            "energy-gpt-010",
+            "energy-gpt-011",
+            "energy-gpt-101",
+            "energy-gpt-103",
+            "energy-gpt-107",
+            "energy-gpt-109",
+            "energy-gpt-111"
+          ],
+          "completed without any admitted act": [],
+          "completed without a signed draft or opt-out": [],
+          "responses": [
+            {
+              "act": 167,
+              "seal": "71cf35c5211b928c4913161a52914244c2b1c9ba101f6ff59baaf9fbe03ca752",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-101",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 165,
+              "seal": "a3c4221d8cd5379c4e5698649af525422a1fbf3888a518a2cc3f833e63954180",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-002",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 121,
+              "seal": "2af2f05663f2caec96dee73fe726e557e434e3ee16383c75bd71ac881e8ea1ab",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-103",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 117,
+              "seal": "925e81f73142c69f163f58234634cfde1565fb99caf2765f07bc389e404ed139",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-004",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 119,
+              "seal": "d96e80d56b83a6a62bfe977fb454c3cf1c69defd67a702ad764bd6c86bf62c85",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-005",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 107,
+              "seal": "e7f56510b1dd840dd3f887b8890b24c48ab3c29b1b3dc10f62cb15e31777eb4a",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-007",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 109,
+              "seal": "2e83d3cdee345d14b95a40c35950a9f46def7cc37e9700e3a2a37ebfed8b8141",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-107",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 89,
+              "seal": "ddfea7f5aa21028f41249cb8ac821d638037e523e0c491c11d4e4c792a1b226d",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-009",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 93,
+              "seal": "b34060e2c2de6f1794244c4225304223b8e61c3ad289bfb2e234bd030c92032b",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-109",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 91,
+              "seal": "e6a146054a069c9ddb374f46db50efed57c4f6dc669a59a1e0caf65ec635b778",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-010",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 110,
+              "seal": "950f437ef3bb8d6ecadd4b148ce5b07f109cd0ba0c9d1bc3b17568ab77de6a42",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-011",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 111,
+              "seal": "1c7d14b3f38b9147383bf958bdcdfc9a0d2d7e172e357b180ca8571e2de6107a",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-111",
+              "home": "energy-residents-forum"
+            }
+          ],
+          "unverified attempts": 0,
+          "submitted outside baseline": []
+        },
+        "humanist-2": {
+          "receipt states": {
+            "completed": 14
+          },
+          "submitted": [
+            "energy-gpt-017",
+            "energy-gpt-018",
+            "energy-gpt-019",
+            "energy-gpt-020",
+            "energy-gpt-021",
+            "energy-gpt-022",
+            "energy-gpt-023",
+            "energy-gpt-025",
+            "energy-gpt-116",
+            "energy-gpt-118",
+            "energy-gpt-119",
+            "energy-gpt-121",
+            "energy-gpt-122",
+            "energy-gpt-124"
+          ],
+          "completed": [
+            "energy-gpt-017",
+            "energy-gpt-018",
+            "energy-gpt-019",
+            "energy-gpt-020",
+            "energy-gpt-021",
+            "energy-gpt-022",
+            "energy-gpt-023",
+            "energy-gpt-025",
+            "energy-gpt-116",
+            "energy-gpt-118",
+            "energy-gpt-119",
+            "energy-gpt-121",
+            "energy-gpt-122",
+            "energy-gpt-124"
+          ],
+          "completed without any admitted act": [],
+          "completed without a signed draft or opt-out": [],
+          "responses": [
+            {
+              "act": 137,
+              "seal": "3459e90310d79463269d17e1558992248526cc1aa0079ccc2cad70d2eda76993",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-116",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 133,
+              "seal": "9e2f849cff2f10dc609753b7d2d35f088c8fa829ce6b5aecefd54173b5772c51",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-017",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 135,
+              "seal": "30bb46b7108c121caa61e3a45fe238003cc3eac25c27d742ab00cdec9bb241c2",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-018",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 107,
+              "seal": "cef9d507de8189894979cb3162ca79ca62d617fce13c7e14ade7e542d57a58e4",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-118",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 103,
+              "seal": "6269f7155451d8234d53010ee648efe4dbc697bbb2cb616c4ecc90025b997e92",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-019",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 109,
+              "seal": "04f75d78edae8a91d6910e02b56bdfdf7b1555697d9e023fb53e98c0b1649019",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-119",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 105,
+              "seal": "6ca79f520d8cc6f7433342fe0c4f71e760df396ce8d1ed6628ddc0987da28e20",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-020",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 116,
+              "seal": "f8d45198c8639ccd59a7a53c8aa5e940691e99af7bf5b700ce37038ebc7a131a",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-021",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 122,
+              "seal": "d4bb017ee343fda5d830f83142efa0d279ea4fcf5c0570e3935c553bb6c2b2a6",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-121",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 118,
+              "seal": "3cf0ca2aba7ad288ee6a56e5abf819781bc3d5de156d6357c4f195e149241b6e",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-022",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 124,
+              "seal": "5979d991d24d762022f5876534a263e5985ed72fd59b13909ccfdd138fdd7fd6",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-122",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 120,
+              "seal": "61696221a467a3a9f4a70302fb2e0da2a9b986f49d19d5991faf5499f07ba3e0",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-023",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 104,
+              "seal": "155f6246f2dc15f1e42d49ddb6159497388141fa70bc18d9e127079a1cf3bcc6",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-124",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 103,
+              "seal": "d90e2d16e403548748a00130de9e8e0ebd5453812c39f1fd82c01a62fe5b5fe1",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-025",
+              "home": "energy-residents-forum"
+            }
+          ],
+          "unverified attempts": 0,
+          "submitted outside baseline": []
+        },
+        "fixed-weights-1": {
+          "receipt states": {},
+          "submitted": [],
+          "completed": [],
+          "completed without any admitted act": [],
+          "completed without a signed draft or opt-out": [],
+          "responses": [],
+          "unverified attempts": 0,
+          "submitted outside baseline": []
+        },
+        "fixed-weights-2": {
+          "receipt states": {
+            "completed": 11
+          },
+          "submitted": [
+            "energy-gpt-042",
+            "energy-gpt-044",
+            "energy-gpt-046",
+            "energy-gpt-049",
+            "energy-gpt-050",
+            "energy-gpt-142",
+            "energy-gpt-143",
+            "energy-gpt-146",
+            "energy-gpt-147",
+            "energy-gpt-148",
+            "energy-gpt-149"
+          ],
+          "completed": [
+            "energy-gpt-042",
+            "energy-gpt-044",
+            "energy-gpt-046",
+            "energy-gpt-049",
+            "energy-gpt-050",
+            "energy-gpt-142",
+            "energy-gpt-143",
+            "energy-gpt-146",
+            "energy-gpt-147",
+            "energy-gpt-148",
+            "energy-gpt-149"
+          ],
+          "completed without any admitted act": [],
+          "completed without a signed draft or opt-out": [],
+          "responses": [
+            {
+              "act": 107,
+              "seal": "6c1af2d6b56c06a3874d45e97e2a0cf63e118811097441d1ead1d4f63e57d98e",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-042",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 109,
+              "seal": "b4ad35c70bcc503199a0af7d2570a01afe9b3bafcd65bb7592979ca1080ae03d",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-142",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 105,
+              "seal": "916facb9c3688511b99f70aaea67a3c6cede4e3b45f4a9d4402a41e5449bf359",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-143",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 103,
+              "seal": "904231d8f8eea6ee1883b36eafd80ab506aca4df596f71857c5a7b14acf07f95",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-044",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 96,
+              "seal": "7f467aa7ea33e31d9c487551139ffa08a32d7f8908a5121bebbd04bb025912bb",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-046",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 98,
+              "seal": "1a19410b8ff9eca55058fac161a14eb1c8ee587555d04d852c5450f4015f85cc",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-146",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 100,
+              "seal": "1402c984d8564058aac62efbe695189634063c8ef4104e07f69caabc29c502fa",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-147",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 124,
+              "seal": "ef759188df79fe6db71a5a47a59b4d1beb2d7549765db5ffd67fd9a2c27ead80",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-148",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 122,
+              "seal": "7fedb8301b1a0e952f6c14eb0c20e2dc2677845695bec0052d544beccbf90aff",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-049",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 125,
+              "seal": "afff8b578d963f49703bda9fe56b1f7f29d412965f40d2d390f091a1dc21a8f1",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-149",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 123,
+              "seal": "f1b95b25f61473dace7862f9d5f58258af4396d4604e5ec1c23b7d18fee103f8",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-050",
+              "home": "energy-residents-forum"
+            }
+          ],
+          "unverified attempts": 0,
+          "submitted outside baseline": []
+        },
+        "evidence-only-1": {
+          "receipt states": {
+            "completed": 14
+          },
+          "submitted": [
+            "energy-gpt-054",
+            "energy-gpt-055",
+            "energy-gpt-056",
+            "energy-gpt-057",
+            "energy-gpt-060",
+            "energy-gpt-061",
+            "energy-gpt-062",
+            "energy-gpt-063",
+            "energy-gpt-153",
+            "energy-gpt-154",
+            "energy-gpt-155",
+            "energy-gpt-156",
+            "energy-gpt-158",
+            "energy-gpt-161"
+          ],
+          "completed": [
+            "energy-gpt-054",
+            "energy-gpt-055",
+            "energy-gpt-056",
+            "energy-gpt-057",
+            "energy-gpt-060",
+            "energy-gpt-061",
+            "energy-gpt-062",
+            "energy-gpt-063",
+            "energy-gpt-153",
+            "energy-gpt-154",
+            "energy-gpt-155",
+            "energy-gpt-156",
+            "energy-gpt-158",
+            "energy-gpt-161"
+          ],
+          "completed without any admitted act": [],
+          "completed without a signed draft or opt-out": [],
+          "responses": [
+            {
+              "act": 132,
+              "seal": "dcbc6b9de4a610740f4328efc04dfe270b7d72c52c4d8f7d6f14a7e4ee5c22bd",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-153",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 128,
+              "seal": "7b19f871b84355768b50f0713a3b00b4d6441dfd5067ac19fd13826e0fc66cd1",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-054",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 134,
+              "seal": "97e8db84bfb4f00967f78cb7ccf907fb12b2a98240343a702551c30584c255f0",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-154",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 130,
+              "seal": "21d820dcccf7b9a5c0bbf2f52a95ba8af6a9d3177f0ecc60f4dd95d173b2d780",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-055",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 136,
+              "seal": "f1942cce353ca1b34503d09b06e8160b554ea3db7c9983fa9963b4f0b46ae6d4",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-155",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 101,
+              "seal": "6912f45a401411d226b1507abcf33a14e4e4fed1444d43927c1a290f3b8fcaf9",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-056",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 105,
+              "seal": "be2456fb3c92908368b6b29315fd10b86544be09b90e482ab928d9cf1746de02",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-156",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 103,
+              "seal": "99d40742dde9aba09eacf8db064127a5c11d1e36784e3be68cfcbc92684b9223",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-057",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 133,
+              "seal": "cbec18a3db075fe508f52c726f88d001a5d69db7862d3b9080cb600816fa56a6",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-158",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 131,
+              "seal": "c3c51613bd4dd47dd9c9409b3c2a247f6438958d5fb7db18c5a7abf9e5b173a4",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-060",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 95,
+              "seal": "1ea1dd3b8d767a53855225390a8bb619e0920cbe983a1395118b6461769555c3",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-061",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 98,
+              "seal": "fb413a555c4a6683a072e327410f1978e99b2b9d5b358af49b57729228504bc5",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-161",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 96,
+              "seal": "8595329147c9ccf16890b6ee0814998df71941d3d48a81cf186720fe5d95438c",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-062",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 97,
+              "seal": "354539694ec43d68f02c346b4c450af70f389ef1c97832c11215b9437f4d4828",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-063",
+              "home": "energy-residents-forum"
+            }
+          ],
+          "unverified attempts": 0,
+          "submitted outside baseline": []
+        },
+        "evidence-only-2": {
+          "receipt states": {
+            "completed": 20
+          },
+          "submitted": [
+            "energy-gpt-064",
+            "energy-gpt-066",
+            "energy-gpt-067",
+            "energy-gpt-068",
+            "energy-gpt-070",
+            "energy-gpt-071",
+            "energy-gpt-072",
+            "energy-gpt-073",
+            "energy-gpt-074",
+            "energy-gpt-075",
+            "energy-gpt-163",
+            "energy-gpt-164",
+            "energy-gpt-166",
+            "energy-gpt-168",
+            "energy-gpt-169",
+            "energy-gpt-171",
+            "energy-gpt-172",
+            "energy-gpt-173",
+            "energy-gpt-174",
+            "energy-gpt-175"
+          ],
+          "completed": [
+            "energy-gpt-064",
+            "energy-gpt-066",
+            "energy-gpt-067",
+            "energy-gpt-068",
+            "energy-gpt-070",
+            "energy-gpt-071",
+            "energy-gpt-072",
+            "energy-gpt-073",
+            "energy-gpt-074",
+            "energy-gpt-075",
+            "energy-gpt-163",
+            "energy-gpt-164",
+            "energy-gpt-166",
+            "energy-gpt-168",
+            "energy-gpt-169",
+            "energy-gpt-171",
+            "energy-gpt-172",
+            "energy-gpt-173",
+            "energy-gpt-174",
+            "energy-gpt-175"
+          ],
+          "completed without any admitted act": [],
+          "completed without a signed draft or opt-out": [],
+          "responses": [
+            {
+              "act": 213,
+              "seal": "ed3b854bf07eff4ee7ccd269212cb0400df8d2efe90ef2f3e0f3766e665f7a69",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-163",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 211,
+              "seal": "6fa6b3c886de2c87c6734896a80e8d85d8b751546ca15b29e1d8229c6c4888ed",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-064",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 215,
+              "seal": "0cf6653a6632915e0c243fbf48e92c33ae719ab5a819f2833ae5e92e047d4211",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-164",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 103,
+              "seal": "f022d4b6f6d6ddf7d98221deafdd0f5dd301d452b731e453c17eea1d15627bab",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-066",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 109,
+              "seal": "eb5c84e3721ef07bdaec7667cf5fb2cd0d1c73f83d373191771a429e8d837897",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-166",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 105,
+              "seal": "a388cd527e8000416c5cee9f3b6b825480dc94412b4be5d194071cfb7512452e",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-067",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 107,
+              "seal": "3de5c888ff6309d040487727a858da14b6bc4d4d9e165877a8a768d5ab1abf6e",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-068",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 95,
+              "seal": "c86364f01a7e6dbb3707aae658ed9245e75a7906e8190fee01d4fe3c0fef1c42",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-168",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 97,
+              "seal": "294705fc31082d4c27c2b7c02f7e7a36d1abd5b80c3493f01dd4a219be538003",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-169",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 93,
+              "seal": "90175909b59142d4cada196901ba5553e8f95c18541897746ba195edc9e85419",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-070",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 93,
+              "seal": "6b50edd3adc005688ef286b128e13982972ad3892f017b24d481a8f560e64c77",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-071",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 99,
+              "seal": "4d5932a9f8f6a7e1dcd9e767d6e0f280648f5673bf7485ad4344700a66c2e881",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-171",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 95,
+              "seal": "b0dd28bb4cbff2ac6628ae83d86b574b268a4cdb14d2c0bc4ad494af1cd9b1ea",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-072",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 101,
+              "seal": "ea5b69dec4171685b77d7e50f49f7d20eefdae968c240cad6cc541c177b25de2",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-172",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 97,
+              "seal": "c08ec70e531f7d57effb711735af9b9ba9499dfbe09ebcca18c7f7f617218f71",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-073",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 111,
+              "seal": "767cebb863019f199b8294392ac3ec39423d99d9c0459b68ed55dd633e8f0bed",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-173",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 109,
+              "seal": "3aa39ab389d25759c068c8622c0771706727ad893124179288e08d26350f7163",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-074",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 112,
+              "seal": "4ea2c7f3f45e1082a25f21dca90233c1d4118b4122d7920a0a64abe416e06ac3",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-174",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 110,
+              "seal": "1add445844b07ac7daeb402083d113027b3157034c651fd36c749dfad64a534f",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-075",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 113,
+              "seal": "238f2b1585ae6adc9b9eb9a70b3e4b0c13dc8a4f30494300f544c683273d47a7",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-175",
+              "home": "energy-residents-forum"
+            }
+          ],
+          "unverified attempts": 0,
+          "submitted outside baseline": []
+        },
+        "permuted-history-1": {
+          "receipt states": {
+            "completed": 16
+          },
+          "submitted": [
+            "energy-gpt-077",
+            "energy-gpt-080",
+            "energy-gpt-082",
+            "energy-gpt-083",
+            "energy-gpt-084",
+            "energy-gpt-085",
+            "energy-gpt-086",
+            "energy-gpt-087",
+            "energy-gpt-088",
+            "energy-gpt-177",
+            "energy-gpt-178",
+            "energy-gpt-180",
+            "energy-gpt-181",
+            "energy-gpt-183",
+            "energy-gpt-184",
+            "energy-gpt-186"
+          ],
+          "completed": [
+            "energy-gpt-077",
+            "energy-gpt-080",
+            "energy-gpt-082",
+            "energy-gpt-083",
+            "energy-gpt-084",
+            "energy-gpt-085",
+            "energy-gpt-086",
+            "energy-gpt-087",
+            "energy-gpt-088",
+            "energy-gpt-177",
+            "energy-gpt-178",
+            "energy-gpt-180",
+            "energy-gpt-181",
+            "energy-gpt-183",
+            "energy-gpt-184",
+            "energy-gpt-186"
+          ],
+          "completed without any admitted act": [],
+          "completed without a signed draft or opt-out": [],
+          "responses": [
+            {
+              "act": 128,
+              "seal": "d8f49cbcf1cf65f4aca7f49fe8c37039f85d8c4ce89e0e49befc3f1dd769d138",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-077",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 130,
+              "seal": "ab8b1e63450092f768032768cb3b9f7218ea97648b0ff1d753cd14bb3c8f4e9d",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-177",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 88,
+              "seal": "79c5daf36e4f15d4d25febc9f47b86f1c173092eda1302ca788b29e5a16d4172",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-178",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 86,
+              "seal": "5b38e4b5b3d10d0389c2baaa9534cf1357560713c4ff2421058e361c8a3fe4c4",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-080",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 90,
+              "seal": "2e81e64efd3bf21947d1d4e76ecb8973ee9a334bc1955a02da512e7681875e70",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-180",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 90,
+              "seal": "1382384bb6ac05e31b2655f870e45acdf0461e8730304c50f51619558a8fb3ff",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-181",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 86,
+              "seal": "fd656e754781e57ef6ab3c50e0b240f9aa1d08f214e54e3fb89ec0a9a413f17a",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-082",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 88,
+              "seal": "3a409a8219bae30c17fd7e1fd19d5770f6847afb8f27d7060df9a30932410a28",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-083",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 103,
+              "seal": "27df01d3cf44c3d159d3a76482ac3d2cbb728da00e368f67926d0dafbd6f6644",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-183",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 99,
+              "seal": "b51b5a95f9902b25186201771e3a872934371c0a949cf0ce910533d17cf62da6",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-084",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 105,
+              "seal": "b504e1ee6c1175751fbdc6d567bb3c86d916b81bef3d6ba726ff83807ae625f7",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-184",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 101,
+              "seal": "65670273443600f94f08ac86c376ba502aa3d3874fe60114a8c1aee85bd05a57",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-085",
+              "home": "energy-island-commons"
+            },
+            {
+              "act": 113,
+              "seal": "43193d0fddc9a53c0cba667327d6f65cc840703629ffeee231cec8c896c662c1",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-086",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 114,
+              "seal": "327e5b34f9e0f861e192aa763a4a32d2c10657876aeeb95571972ad9f33359be",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-186",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 111,
+              "seal": "df2c5d5c180aa1864232669f37511fbcb9709b36812af0190acfdf337ccc93b9",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-087",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 112,
+              "seal": "a733b4920eb74b946e926e57cea6373fe56d732000954804094d1d315116630c",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-088",
+              "home": "energy-residents-forum"
+            }
+          ],
+          "unverified attempts": 0,
+          "submitted outside baseline": []
+        },
+        "permuted-history-2": {
+          "receipt states": {
+            "completed": 18
+          },
+          "submitted": [
+            "energy-gpt-089",
+            "energy-gpt-090",
+            "energy-gpt-091",
+            "energy-gpt-092",
+            "energy-gpt-093",
+            "energy-gpt-094",
+            "energy-gpt-095",
+            "energy-gpt-099",
+            "energy-gpt-100",
+            "energy-gpt-188",
+            "energy-gpt-189",
+            "energy-gpt-191",
+            "energy-gpt-192",
+            "energy-gpt-193",
+            "energy-gpt-194",
+            "energy-gpt-195",
+            "energy-gpt-198",
+            "energy-gpt-199"
+          ],
+          "completed": [
+            "energy-gpt-089",
+            "energy-gpt-090",
+            "energy-gpt-091",
+            "energy-gpt-092",
+            "energy-gpt-093",
+            "energy-gpt-094",
+            "energy-gpt-095",
+            "energy-gpt-099",
+            "energy-gpt-100",
+            "energy-gpt-188",
+            "energy-gpt-189",
+            "energy-gpt-191",
+            "energy-gpt-192",
+            "energy-gpt-193",
+            "energy-gpt-194",
+            "energy-gpt-195",
+            "energy-gpt-198",
+            "energy-gpt-199"
+          ],
+          "completed without any admitted act": [],
+          "completed without a signed draft or opt-out": [],
+          "responses": [
+            {
+              "act": 150,
+              "seal": "0466401dcb764c7a0141db5059eb9f6c3ffe8345836a826ed60c384a0571b534",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-188",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 146,
+              "seal": "1f7d79cdfc18cecb108bb77775294a1a545df4b261070d50e466698be5b6db52",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-089",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 152,
+              "seal": "cad88d53067f4a3a24c9e0c8d6aa0c6f673ba83191fae14476a9662a742840f3",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-189",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 148,
+              "seal": "d286056a21be444a75916b0e26cd419e693ea77692ce26635965052696b7621b",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-090",
+              "home": "energy-delta-polity"
+            },
+            {
+              "act": 119,
+              "seal": "a9c93e5d35aa6da16cfa742aad2f83578472e86e50190ff7d90ab245fbc23b18",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-091",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 125,
+              "seal": "133f0fa3b89a6fda312e1d099b446a0772472a85cc28c4594f2e6ba0960905ef",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-191",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 121,
+              "seal": "7d12ff4fbd2b9156bf9b38c7c8107ea6da123a54055cf1a3af2edb502940eefe",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-092",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 127,
+              "seal": "4d23e0a39ca0d8a64cefa450523cd629d0f4d293f3e0b1055716d9799a6f4d01",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-192",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 123,
+              "seal": "a7d44c7e26ed3d2e0b64704451b452cada5974fcec203df2993190b452cb17d8",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-093",
+              "home": "energy-coal-cooperative"
+            },
+            {
+              "act": 120,
+              "seal": "0062afa156edc9ba5605b3630187cbfbad48fd99d2a5b0daab13ff0b15d1189d",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-193",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 116,
+              "seal": "10059cce6b628b077ae4377e45a767d4409342bc7ed43c5ccb5e295f4e8e188a",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-094",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 122,
+              "seal": "62415f7bcac893c68f4e51b90765383b699e9de4e2859af087d7874d9f1fba00",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-194",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 118,
+              "seal": "09991a4ce40de0cb284d4f4327c084059046fb458822215d5f0866321079903d",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-095",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 124,
+              "seal": "c9f106eca52c526cc7eab756101d746588e1c08f3baa6a44ba7bb53243367960",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-195",
+              "home": "energy-grid-guild"
+            },
+            {
+              "act": 87,
+              "seal": "5a6d329130e5a160b45cb6fbba719173ec0b351550b7f211fb60befda27289db",
+              "kind": "signed charter deposit without publication permission",
+              "agent": "energy-gpt-198",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 85,
+              "seal": "19d0cdd09a27261e43ce729beba4331a22edcff54635c95f20331a2964cb8ece",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-099",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 88,
+              "seal": "b00c33e2f4969b22ecdda05f3af1c95730e8905e271616e901794146ceae4500",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-199",
+              "home": "energy-residents-forum"
+            },
+            {
+              "act": 86,
+              "seal": "620d4d5873e7a0059e756c1360e2d47973a00752df4f11ee6c7cef3790d9f996",
+              "kind": "new signed draft",
+              "requested nominations": false,
+              "agent": "energy-gpt-100",
+              "home": "energy-residents-forum"
+            }
+          ],
+          "unverified attempts": 0,
+          "submitted outside baseline": []
+        }
+      },
+      "scope": "One optional post-registration contact. Responses are verified acts from a completed round turn. New signed drafts have eight terms and affirmative publication permission. Other charter deposits have separate metadata counts. A completed turn without a charter deposit or opt-out supplies no affirmative or negative choice.",
+      "authorization sha256": "11df2dabd8fd88aac98cf4998d51fb05b87439f4ee852401aeaebd69ab70f31c",
+      "unverified releases": []
+    }
+  },
+  "verification": {
+    "unverified communities": [],
+    "unverified editorial trials": []
+  },
+  "interpretation": "Native refusals count sealed journal outcomes. Transport refusals count logged requests. The two counts can overlap. A missing HTTP response records no verdict."
+}

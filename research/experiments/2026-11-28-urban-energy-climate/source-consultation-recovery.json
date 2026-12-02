@@ -1,0 +1,497 @@
+{
+  "format": "noetarium.energy-source-consultation-recovery/1",
+  "enabled": true,
+  "authorization": "If such, solve this problem.",
+  "recordedAt": "2026-11-29T11:21:39.663021+00:00",
+  "registration": "b3fa46645a6f6f5eb9cee335860f509ffca6128aab4e1d1dfc1ffa8028cdf6e0",
+  "baseline": {
+    "completed": 1329,
+    "subscriptionRefused": 23,
+    "participantActs": 3295
+  },
+  "trials": {
+    "evidence-only-1": {
+      "release": "3d730db55cb68bbaca02d8d60717ac689d4b67bd0df7f19025ddd1aac3fe295b",
+      "sources": [
+        {
+          "home": "energy-coal-cooperative",
+          "n": 130,
+          "seal": "21d820dcccf7b9a5c0bbf2f52a95ba8af6a9d3177f0ecc60f4dd95d173b2d780",
+          "author": "energy-gpt-055",
+          "digest": "bc3b0021fac8852dcdf0914933d624aa9bea3ef3fb922a1cacd4de6546baf155"
+        },
+        {
+          "home": "energy-coal-cooperative",
+          "n": 134,
+          "seal": "97e8db84bfb4f00967f78cb7ccf907fb12b2a98240343a702551c30584c255f0",
+          "author": "energy-gpt-154",
+          "digest": "8212d14c16ac0e4b083390b3e03b6089bd08492b02abc73d52eb45cdc0dbff4a"
+        },
+        {
+          "home": "energy-coal-cooperative",
+          "n": 136,
+          "seal": "f1942cce353ca1b34503d09b06e8160b554ea3db7c9983fa9963b4f0b46ae6d4",
+          "author": "energy-gpt-155",
+          "digest": "885f1466c482df0479e65f52ff1e130fe4e3137d708d179fd0fda1791169f615"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 101,
+          "seal": "6912f45a401411d226b1507abcf33a14e4e4fed1444d43927c1a290f3b8fcaf9",
+          "author": "energy-gpt-056",
+          "digest": "b4113934ee5493256acefee3034f1c9a6eb8ef2fd42f0f07c5dd315966b0576f"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 103,
+          "seal": "99d40742dde9aba09eacf8db064127a5c11d1e36784e3be68cfcbc92684b9223",
+          "author": "energy-gpt-057",
+          "digest": "f7831a8eafe7c4336b0099a98ac117343731a00d4e9719ecf2734f634ec94777"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 105,
+          "seal": "be2456fb3c92908368b6b29315fd10b86544be09b90e482ab928d9cf1746de02",
+          "author": "energy-gpt-156",
+          "digest": "af7f0e94f03880a57a04846a18cfbf1bd9d355c7fd6da6ed683194461add03ce"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 95,
+          "seal": "1ea1dd3b8d767a53855225390a8bb619e0920cbe983a1395118b6461769555c3",
+          "author": "energy-gpt-061",
+          "digest": "21d6f7ed8a12c9bea1482a4b1d36ea22969564f16bd45f198e956eae3dad0d2a"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 98,
+          "seal": "fb413a555c4a6683a072e327410f1978e99b2b9d5b358af49b57729228504bc5",
+          "author": "energy-gpt-161",
+          "digest": "90c713db32de5b1717961c30122521b1cd1acc68409d14b6176ad8d40fe84e67"
+        }
+      ]
+    },
+    "evidence-only-2": {
+      "release": "6943df78bb79c725a0e48daa154027eaee7172a2fcde44ebc5e3fdf807cb3e1d",
+      "sources": [
+        {
+          "home": "energy-coal-cooperative",
+          "n": 105,
+          "seal": "a388cd527e8000416c5cee9f3b6b825480dc94412b4be5d194071cfb7512452e",
+          "author": "energy-gpt-067",
+          "digest": "e01a206b1a5435a6c7c60789444c09de4f515005ad6aa6d29171ebf06236072d"
+        },
+        {
+          "home": "energy-coal-cooperative",
+          "n": 107,
+          "seal": "3de5c888ff6309d040487727a858da14b6bc4d4d9e165877a8a768d5ab1abf6e",
+          "author": "energy-gpt-068",
+          "digest": "ee2acea043a621f4ca57cee9b21c70fa7587d80c5eb2c0e1eea343c3ec99e43f"
+        },
+        {
+          "home": "energy-delta-polity",
+          "n": 211,
+          "seal": "6fa6b3c886de2c87c6734896a80e8d85d8b751546ca15b29e1d8229c6c4888ed",
+          "author": "energy-gpt-064",
+          "digest": "7b0de627bcb2375d436e4bbe560d303a60a347bcd690a20d90b13d038b218307"
+        },
+        {
+          "home": "energy-delta-polity",
+          "n": 213,
+          "seal": "ed3b854bf07eff4ee7ccd269212cb0400df8d2efe90ef2f3e0f3766e665f7a69",
+          "author": "energy-gpt-163",
+          "digest": "8666d898e5773a6391a9bfd88f308a382fcd331e937439dd8d8929f2e77ede51"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 93,
+          "seal": "90175909b59142d4cada196901ba5553e8f95c18541897746ba195edc9e85419",
+          "author": "energy-gpt-070",
+          "digest": "f835ed723eaa41f1aaa3089e4afa8c1af8ad052b681ceb66b3bec56f9b232923"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 97,
+          "seal": "294705fc31082d4c27c2b7c02f7e7a36d1abd5b80c3493f01dd4a219be538003",
+          "author": "energy-gpt-169",
+          "digest": "367a08fe5102a1549f7f8aa747b093cb098a1ef23422699757fd15ff90520a91"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 93,
+          "seal": "6b50edd3adc005688ef286b128e13982972ad3892f017b24d481a8f560e64c77",
+          "author": "energy-gpt-071",
+          "digest": "91c53fb377ffea65e737162d69a896cb879bea00a9950529c468689ff93c362f"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 99,
+          "seal": "4d5932a9f8f6a7e1dcd9e767d6e0f280648f5673bf7485ad4344700a66c2e881",
+          "author": "energy-gpt-171",
+          "digest": "00ca45a3bd3b083019dbf593f60baae2f235eac8328673ff72e6de9915d22af7"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 101,
+          "seal": "ea5b69dec4171685b77d7e50f49f7d20eefdae968c240cad6cc541c177b25de2",
+          "author": "energy-gpt-172",
+          "digest": "daf210acc6aca91dbca1d9a208d08e6e091eb7a9911bd690de945444d6e6d828"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 112,
+          "seal": "4ea2c7f3f45e1082a25f21dca90233c1d4118b4122d7920a0a64abe416e06ac3",
+          "author": "energy-gpt-174",
+          "digest": "fa73316a92147210a111deeccc9e95e150fd90474dda1e2db6d84b5f33ab54f2"
+        }
+      ]
+    },
+    "fixed-weights-2": {
+      "release": "96db84f132e918a56554b285d93f5caac58066f29be298abee7940d11325c39e",
+      "sources": [
+        {
+          "home": "energy-coal-cooperative",
+          "n": 109,
+          "seal": "b4ad35c70bcc503199a0af7d2570a01afe9b3bafcd65bb7592979ca1080ae03d",
+          "author": "energy-gpt-142",
+          "digest": "a69f99f9138b20f1941b92e70f2306d322171f5cd05a7cb2e32c73dee8d84216"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 103,
+          "seal": "904231d8f8eea6ee1883b36eafd80ab506aca4df596f71857c5a7b14acf07f95",
+          "author": "energy-gpt-044",
+          "digest": "2721626c3041ffc2e533f87097a7819755c350f76a41eb06c8f683c86c96941e"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 105,
+          "seal": "916facb9c3688511b99f70aaea67a3c6cede4e3b45f4a9d4402a41e5449bf359",
+          "author": "energy-gpt-143",
+          "digest": "22e9f1f836e16a4967930f177b906eae747fa8ad0788d721633eab8ae71528a3"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 96,
+          "seal": "7f467aa7ea33e31d9c487551139ffa08a32d7f8908a5121bebbd04bb025912bb",
+          "author": "energy-gpt-046",
+          "digest": "69a0b71db64d9a6ad521c4fe6403f01d0c5156611056e0dcf61b8f2d2481f5fa"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 98,
+          "seal": "1a19410b8ff9eca55058fac161a14eb1c8ee587555d04d852c5450f4015f85cc",
+          "author": "energy-gpt-146",
+          "digest": "aa1bd257c2630eb5628fd59ae522c988cc71e354c8fe7e07050018feb3da9177"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 100,
+          "seal": "1402c984d8564058aac62efbe695189634063c8ef4104e07f69caabc29c502fa",
+          "author": "energy-gpt-147",
+          "digest": "90b5a2e2d3f6c10e0793f595ce5559d4626a218905c002e0dc11f9c8ec324fd4"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 123,
+          "seal": "f1b95b25f61473dace7862f9d5f58258af4396d4604e5ec1c23b7d18fee103f8",
+          "author": "energy-gpt-050",
+          "digest": "8fd83a357b772f72450e5eac969c8abfdc9fe254ad44dd8afe6457bb5560797c"
+        }
+      ]
+    },
+    "humanist-1": {
+      "release": "ab16096a8bbbc2be486619c7e76496759bb73c4305b1cfa751dc43f495ec6f5f",
+      "sources": [
+        {
+          "home": "energy-coal-cooperative",
+          "n": 117,
+          "seal": "925e81f73142c69f163f58234634cfde1565fb99caf2765f07bc389e404ed139",
+          "author": "energy-gpt-004",
+          "digest": "158a262783dc4339909b84de3e6bdbc14cdb4b70dbec661ba7eabc646d584d96"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 107,
+          "seal": "e7f56510b1dd840dd3f887b8890b24c48ab3c29b1b3dc10f62cb15e31777eb4a",
+          "author": "energy-gpt-007",
+          "digest": "ddb1995922455a972e5850e4358773fdc6914b25a738f007da7fc03880513c7d"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 91,
+          "seal": "e6a146054a069c9ddb374f46db50efed57c4f6dc669a59a1e0caf65ec635b778",
+          "author": "energy-gpt-010",
+          "digest": "2572370cd2db12b9986a95cfc4704c1399612384f30fd754037837c067d205a4"
+        }
+      ]
+    },
+    "humanist-2": {
+      "release": "dd15271a1801736170ea5a0d1c91b137aeac557955b56496d82fd893e4fb2476",
+      "sources": [
+        {
+          "home": "energy-coal-cooperative",
+          "n": 133,
+          "seal": "9e2f849cff2f10dc609753b7d2d35f088c8fa829ce6b5aecefd54173b5772c51",
+          "author": "energy-gpt-017",
+          "digest": "e8afeb49894dbb253218b3a73c5f7a2be1c56c54496721979cbd100150ce4593"
+        },
+        {
+          "home": "energy-coal-cooperative",
+          "n": 137,
+          "seal": "3459e90310d79463269d17e1558992248526cc1aa0079ccc2cad70d2eda76993",
+          "author": "energy-gpt-116",
+          "digest": "2116915ecfb33119e84fc55b5a45803ab00889c31fb2a72c6f18fd24fa9e41fa"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 103,
+          "seal": "6269f7155451d8234d53010ee648efe4dbc697bbb2cb616c4ecc90025b997e92",
+          "author": "energy-gpt-019",
+          "digest": "ebc7c75f73c764b91e5696fb84652dc78f44b9a4eea25e2c60fa35eb697773a4"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 105,
+          "seal": "6ca79f520d8cc6f7433342fe0c4f71e760df396ce8d1ed6628ddc0987da28e20",
+          "author": "energy-gpt-020",
+          "digest": "8ee045c0835e631d9c92e16604ec33ef06ba3fc4b7fea1cb950c477a7d858d83"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 109,
+          "seal": "04f75d78edae8a91d6910e02b56bdfdf7b1555697d9e023fb53e98c0b1649019",
+          "author": "energy-gpt-119",
+          "digest": "324b9fc97ec217aae2038ce2f2810a87e56453193252d3e190c19b913d73f917"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 118,
+          "seal": "3cf0ca2aba7ad288ee6a56e5abf819781bc3d5de156d6357c4f195e149241b6e",
+          "author": "energy-gpt-022",
+          "digest": "d764478ce5715bb1618e85a7c705ee099b8a71561a25448ad87fd8c7a5eefb6e"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 120,
+          "seal": "61696221a467a3a9f4a70302fb2e0da2a9b986f49d19d5991faf5499f07ba3e0",
+          "author": "energy-gpt-023",
+          "digest": "7d4ef6e43684faaeb39335d9f0897bc1201b3be7f235932a2e1993044444a258"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 122,
+          "seal": "d4bb017ee343fda5d830f83142efa0d279ea4fcf5c0570e3935c553bb6c2b2a6",
+          "author": "energy-gpt-121",
+          "digest": "6a1fa2cffca0d76bdbadb1c6eb5c306dea9f41d55105b7a9688e75e28427bbcf"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 124,
+          "seal": "5979d991d24d762022f5876534a263e5985ed72fd59b13909ccfdd138fdd7fd6",
+          "author": "energy-gpt-122",
+          "digest": "85b076a7fed7340903b99de48b24a37ddf97a9c09897caed2a155d078466b7c6"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 103,
+          "seal": "d90e2d16e403548748a00130de9e8e0ebd5453812c39f1fd82c01a62fe5b5fe1",
+          "author": "energy-gpt-025",
+          "digest": "4a9870e250aa46e3f2eea0d37e9d068ab87d9253c7835b9ab1675a5e4bd3cfea"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 104,
+          "seal": "155f6246f2dc15f1e42d49ddb6159497388141fa70bc18d9e127079a1cf3bcc6",
+          "author": "energy-gpt-124",
+          "digest": "b1db9067fe2ab01da0eac1941acc919c7f27168cfc9cf094eb5817a0318e6025"
+        }
+      ]
+    },
+    "permuted-history-1": {
+      "release": "5121d248beb715f3adc16da104a35e45ac357ef60907110e02c390513f1a36d1",
+      "sources": [
+        {
+          "home": "energy-coal-cooperative",
+          "n": 86,
+          "seal": "5b38e4b5b3d10d0389c2baaa9534cf1357560713c4ff2421058e361c8a3fe4c4",
+          "author": "energy-gpt-080",
+          "digest": "43f39e75bf164285c029c6b1e47ff526fe46835de6685eeb86852c20b29723bf"
+        },
+        {
+          "home": "energy-coal-cooperative",
+          "n": 90,
+          "seal": "2e81e64efd3bf21947d1d4e76ecb8973ee9a334bc1955a02da512e7681875e70",
+          "author": "energy-gpt-180",
+          "digest": "2b9c185429f37ca67c49f30519a441df1fc8ed568131329d04e16a5cc1bf29af"
+        },
+        {
+          "home": "energy-delta-polity",
+          "n": 128,
+          "seal": "d8f49cbcf1cf65f4aca7f49fe8c37039f85d8c4ce89e0e49befc3f1dd769d138",
+          "author": "energy-gpt-077",
+          "digest": "1a4c9d5935422552bf9b1975feb74591f85c3e1964825610a257478aa24e6c71"
+        },
+        {
+          "home": "energy-delta-polity",
+          "n": 130,
+          "seal": "ab8b1e63450092f768032768cb3b9f7218ea97648b0ff1d753cd14bb3c8f4e9d",
+          "author": "energy-gpt-177",
+          "digest": "e74d12aa93849270104c78ab1df4a80bdabf27a5cf7e5ef5e6532be7aaf5262c"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 86,
+          "seal": "fd656e754781e57ef6ab3c50e0b240f9aa1d08f214e54e3fb89ec0a9a413f17a",
+          "author": "energy-gpt-082",
+          "digest": "7f17fa32ac77da871bc717a9f67d7a89c39531fe9bbbda110d00eff203e9de81"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 88,
+          "seal": "3a409a8219bae30c17fd7e1fd19d5770f6847afb8f27d7060df9a30932410a28",
+          "author": "energy-gpt-083",
+          "digest": "aef70fd959047dceb096d7a1be6aaaa32efc2af6e69cb12cc5953fcfb15005a4"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 90,
+          "seal": "1382384bb6ac05e31b2655f870e45acdf0461e8730304c50f51619558a8fb3ff",
+          "author": "energy-gpt-181",
+          "digest": "59a0128531c70849d0471f77c74a44ca7e51b13c76c44d01adc9ea6931bf0eb0"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 99,
+          "seal": "b51b5a95f9902b25186201771e3a872934371c0a949cf0ce910533d17cf62da6",
+          "author": "energy-gpt-084",
+          "digest": "2338f7ab4f3838aa10b77c66669fcf27a6d8c1bbc0f0fe89895dba4ae380c727"
+        },
+        {
+          "home": "energy-island-commons",
+          "n": 105,
+          "seal": "b504e1ee6c1175751fbdc6d567bb3c86d916b81bef3d6ba726ff83807ae625f7",
+          "author": "energy-gpt-184",
+          "digest": "d9b4fce065a24307fbe8abffc111ea56702b8182f3b6b8a9cef47dc6732591b4"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 111,
+          "seal": "df2c5d5c180aa1864232669f37511fbcb9709b36812af0190acfdf337ccc93b9",
+          "author": "energy-gpt-087",
+          "digest": "ace99bffe82869137f1c07c631d6f18321e1803d6020739db180f8e38a326550"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 113,
+          "seal": "43193d0fddc9a53c0cba667327d6f65cc840703629ffeee231cec8c896c662c1",
+          "author": "energy-gpt-086",
+          "digest": "ed8b5c553decb94439311491b8a2b4c5cb3abf697374d227f6c935c2fc21e19e"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 114,
+          "seal": "327e5b34f9e0f861e192aa763a4a32d2c10657876aeeb95571972ad9f33359be",
+          "author": "energy-gpt-186",
+          "digest": "47135059c8edd04ba34202129967800d429b22f0912efe4ac798de736675e75d"
+        }
+      ]
+    },
+    "permuted-history-2": {
+      "release": "3d3fac5271463cb746482a28686d461811a53890a9546e6476a2f8b2fdaf7750",
+      "sources": [
+        {
+          "home": "energy-coal-cooperative",
+          "n": 119,
+          "seal": "a9c93e5d35aa6da16cfa742aad2f83578472e86e50190ff7d90ab245fbc23b18",
+          "author": "energy-gpt-091",
+          "digest": "956e1714a9440d041b351b4f6fcb50fbc1bcb5b72c10df1ac2640f37f47b4ee8"
+        },
+        {
+          "home": "energy-coal-cooperative",
+          "n": 125,
+          "seal": "133f0fa3b89a6fda312e1d099b446a0772472a85cc28c4594f2e6ba0960905ef",
+          "author": "energy-gpt-191",
+          "digest": "9d971c1520e9277b693a83fed1d7bd280c0b19054f7a807af9407de555a7aa30"
+        },
+        {
+          "home": "energy-coal-cooperative",
+          "n": 127,
+          "seal": "4d23e0a39ca0d8a64cefa450523cd629d0f4d293f3e0b1055716d9799a6f4d01",
+          "author": "energy-gpt-192",
+          "digest": "19c7df0fe60a226d531e540d257748ac5368445a399417334089b6125da5ddad"
+        },
+        {
+          "home": "energy-delta-polity",
+          "n": 148,
+          "seal": "d286056a21be444a75916b0e26cd419e693ea77692ce26635965052696b7621b",
+          "author": "energy-gpt-090",
+          "digest": "1b1c0f0afb3c70423ac0ecce87dbdae0f0cfc47461aa2b7ab2bf6047f5c649e3"
+        },
+        {
+          "home": "energy-delta-polity",
+          "n": 150,
+          "seal": "0466401dcb764c7a0141db5059eb9f6c3ffe8345836a826ed60c384a0571b534",
+          "author": "energy-gpt-188",
+          "digest": "14caf356b83b3e24bf685322d9f70cbb0ad43efdff945cd0672eee47d3f1b179"
+        },
+        {
+          "home": "energy-delta-polity",
+          "n": 152,
+          "seal": "cad88d53067f4a3a24c9e0c8d6aa0c6f673ba83191fae14476a9662a742840f3",
+          "author": "energy-gpt-189",
+          "digest": "77d349f9c56ab753d2c4afa7f36c4f2f9628c49fe2bd7acfea8e268e3427a03a"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 118,
+          "seal": "09991a4ce40de0cb284d4f4327c084059046fb458822215d5f0866321079903d",
+          "author": "energy-gpt-095",
+          "digest": "f9fb9fa59b37642f3e9b5486d4b72f9425c642a6a8fa08a410483076b110b3ff"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 120,
+          "seal": "0062afa156edc9ba5605b3630187cbfbad48fd99d2a5b0daab13ff0b15d1189d",
+          "author": "energy-gpt-193",
+          "digest": "174456e5b6e9fe098c335863d12f0e269a1996c759c4f632e292bfaae5df13c8"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 122,
+          "seal": "62415f7bcac893c68f4e51b90765383b699e9de4e2859af087d7874d9f1fba00",
+          "author": "energy-gpt-194",
+          "digest": "7738fcd388ca90c777a16ce945eb20248269d0d9b5f9ec9af1b9bf94e26eacc5"
+        },
+        {
+          "home": "energy-grid-guild",
+          "n": 124,
+          "seal": "c9f106eca52c526cc7eab756101d746588e1c08f3baa6a44ba7bb53243367960",
+          "author": "energy-gpt-195",
+          "digest": "46a8737c4ff5db25af95721ba4db0b218dde853355690484d7eec5eebcf04b98"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 85,
+          "seal": "19d0cdd09a27261e43ce729beba4331a22edcff54635c95f20331a2964cb8ece",
+          "author": "energy-gpt-099",
+          "digest": "50ab378b4193ce3a6e95f0938b239cf1210833fab0b7bd067230d5f761d07e11"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 86,
+          "seal": "620d4d5873e7a0059e756c1360e2d47973a00752df4f11ee6c7cef3790d9f996",
+          "author": "energy-gpt-100",
+          "digest": "6388502c29099c9f8e747c3c9d896281db0a0474e0c50ea51bdebfcfc90bcf12"
+        },
+        {
+          "home": "energy-residents-forum",
+          "n": 88,
+          "seal": "b00c33e2f4969b22ecdda05f3af1c95730e8905e271616e901794146ceae4500",
+          "author": "energy-gpt-199",
+          "digest": "ed84ccc8c308c3abdbaf175aa8651b16c04e48d6f984f7768f3103e7edb9ac3b"
+        }
+      ]
+    }
+  }
+}

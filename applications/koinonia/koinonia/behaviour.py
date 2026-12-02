@@ -213,6 +213,13 @@ def prove(data: list[str], index: int) -> dict:
 
 def included(datum: str, proof: dict, root: str) -> bool:
     """Whether the proof shows the datum under the root (RFC 6962, §2.1.1, read upward)."""
+    return included_hash(_h(b"\x00" + datum.encode("utf-8")), proof, root)
+
+
+def included_hash(h: bytes, proof: dict, root: str) -> bool:
+    """Check an already hashed leaf when its content is under a private access rule."""
+    if len(h) != 32:
+        return False
     n, i = proof["size"], proof["leaf"]
     if not 0 <= i < n:
         return False
@@ -227,7 +234,6 @@ def included(datum: str, proof: dict, root: str) -> bool:
             i, n = i - k, n - k
     if len(right) != len(proof["path"]):
         return False
-    h = _h(b"\x00" + datum.encode("utf-8"))
     for s, sibling in enumerate(proof["path"]):
         sib = bytes.fromhex(sibling)
         h = _h(b"\x01" + sib + h) if right[len(right) - 1 - s] else _h(b"\x01" + h + sib)

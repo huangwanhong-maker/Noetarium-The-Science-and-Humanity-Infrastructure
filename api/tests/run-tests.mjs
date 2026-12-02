@@ -702,6 +702,23 @@ if (!python) {
   }
   assert('api: check_communities.py ran to the end', cmn.status === 0 && told_cmn > 0, (cmn.stderr || '').trim().split('\n').slice(-4).join(' | '));
 
+  // Groups at every scale at the edge (check_groups.py; thesmos's decisions 0016 to 0019): the catalogue of forms, a draft examined, a
+  // petition consented to and admitted, the group founded from its certificate and its birth verified, groups formed within it by rule
+  // and by the assembly's count, the forest and its derivation, a bill drafted, adopted and kept in the statute book, a quorum with an
+  // abstention, holdover, and a decision attested by an office with a teller's recount; the API's own engine.
+  const grp = spawnSync(python, [resolve(HERE, 'check_groups.py')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  let told_grp = 0;
+  for (const line of (grp.stdout || '').split('\n')) {
+    if (!line.startsWith('{')) continue;
+    let rec;
+    try { rec = JSON.parse(line); } catch { continue; }
+    told_grp++;
+    if (rec.kind === 'assert') assert(rec.name, rec.ok, rec.detail || '');
+    else if (rec.kind === 'skip') skip(rec.name);
+  }
+  assert('api: check_groups.py ran to the end', grp.status === 0 && told_grp > 0, (grp.stderr || '').trim().split('\n').slice(-4).join(' | '));
+
   // A community's greenhouse gas inventory and its mitigation at the edge (check_emissions.py, ADR 0147): declarations refused, and,
   // where the Urban Studio's materials plug-in has built its engine, a town's levels, measures that overlap, a pathway, values by hand.
   const ems = spawnSync(python, [resolve(HERE, 'check_emissions.py')],

@@ -49,12 +49,15 @@ Started 2026-11-28 from the design's Phase 12 row, Sections 7.9.10, 11 and 15, A
   410 with `http://127.0.0.1:9230/c/completion/profile`. The completion's head: 425 acts.
 - The server on port 9230 was started before the store existed: it serves the completion once restarted.
 
+## Subsequent Book Recovery
+
+- The live gateway hosts all seven built-in analyses and three instruments admitted by the original society. Writers can consult the WDI catalogue and submit analyses through their own mandates. [Recovery record](200-agent-stall.md)
+- The node edition reader can build a dated proof from accepted manuscripts and their recorded reviews. It records the exact head and the remaining plan items in the edition manifest. [Edition commands](../../../../applications/koinonia/README.md)
+
 ## Not Built
 
 - Phase 11: the league's docket, releases, conformance holding and offices by its assembly (the author is registrar meanwhile), the
   completion's accession and its steward's accreditation as envoy (the completion acts in the league as a community).
-- The bench at the node: the seven built-in tools and the three the society admitted are not hosted, so writers cannot yet compute
-  results through the gateway; `shelf` stays declared by reference.
 - The journal's chain attested by a reviewer of another provider (no such party is present yet).
 - Reviews of carried sections by another provider than their first writer's are asked in the items' notes and left to the steward's
   acceptance: the fold compares a review with the deliverer in the community's own chronicle.

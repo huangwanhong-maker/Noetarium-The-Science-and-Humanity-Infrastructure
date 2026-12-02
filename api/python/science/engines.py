@@ -27,6 +27,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -190,6 +191,19 @@ class Engine:
         except (OSError, ValueError):
             return None
 
+    def execution_toolchain(self) -> str:
+        kind = (self.record() or {}).get("toolchain", "native")
+        # A mounted checkout can also be built directly by Linux. Preserve the recorded
+        # build provenance while choosing the launcher for this host and these program bytes.
+        if (os.name == "nt" and kind == "native") or (sys.platform == "linux" and kind == "wsl"):
+            try:
+                with self.program.open("rb") as executable:
+                    if executable.read(4) == b"\x7fELF":
+                        return "wsl" if os.name == "nt" else "native"
+            except OSError:
+                pass
+        return kind
+
     def status(self) -> dict:
         b = self.record()
         built = b is not None and self.program.exists()
@@ -205,26 +219,35 @@ class Engine:
             log("No C++ compiler: install g++ 11 or later (on Windows, in WSL).")
             return False
         self.out.mkdir(parents=True, exist_ok=True)
-        stamp = self.digest()
         path = (lambda p: wsl_path(p)) if kind == "wsl" else (lambda p: str(p))
         args = ["g++", "-std=c++20", "-O2", "-DNDEBUG", "-pthread"]
         # The include directories go in a response file that g++ reads (@file): one flag a line, quoted, since there are more of them
         # than a Windows command line holds once the libraries have many modules (ADR 0158).
         flags = [f"-I{path(d)}" for d in include_dirs(self.extra)]
         rsp = self.out / "includes.rsp"
-        rsp.write_text("".join('"' + f.replace("\\", "\\\\").replace('"', '\\"') + '"\n' for f in flags), encoding="utf-8")
         args += [f"@{path(rsp)}"]
-        args += [path(self.source), "-o", path(self.out / "engine")]
-        log(f"Compiling the engine {self.name} with g++ ({kind}); a minute or more.")
         t0 = time.time()
         with wsl_lock(kind, self.name, log):
-            r = subprocess.run((["wsl", "--exec"] if kind == "wsl" else []) + args, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r.returncode != 0:
-            log(r.stderr[-6000:])
-            log(f"The engine {self.name} did not compile.")
-            return False
-        rec = {"sources": stamp, "toolchain": kind, "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": round(time.time() - t0, 1)}
-        (self.out / "build.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+            if kind == "wsl" and not force and self.status()["current"]:
+                return True
+            stamp = self.digest()
+            rsp.write_text("".join('"' + f.replace("\\", "\\\\").replace('"', '\\"') + '"\n' for f in flags), encoding="utf-8")
+            log(f"Compiling the engine {self.name} with g++ ({kind}); a minute or more.")
+            with tempfile.TemporaryDirectory(dir=self.out) as staging:
+                # Keep the previous executable readable while a new WSL build is linking.
+                built = (Path(staging) if kind == "wsl" else self.out) / "engine"
+                command = (["wsl", "--exec"] if kind == "wsl" else []) + args + [path(self.source), "-o", path(built)]
+                r = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                if r.returncode != 0:
+                    log(r.stderr[-6000:])
+                    log(f"The engine {self.name} did not compile.")
+                    return False
+                if kind == "wsl":
+                    os.replace(built, self.out / "engine")
+                rec = {"sources": stamp, "toolchain": kind, "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": round(time.time() - t0, 1)}
+                receipt = Path(staging) / "build.json"
+                receipt.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+                os.replace(receipt, self.out / "build.json")
         log(f"Built in {rec['seconds']} s: {self.out / 'engine'}")
         return True
 
@@ -232,11 +255,11 @@ class Engine:
 
     def path(self, p) -> str:
         """A file's path as the engine reads it: in WSL's own form when the engine was built there (ADR 0120)."""
-        kind = (self.record() or {}).get("toolchain") or "native"
+        kind = self.execution_toolchain()
         return wsl_path(Path(p)) if kind == "wsl" else str(Path(p).resolve())
 
     def _args(self) -> tuple[list[str], str]:
-        kind = (self.record() or {}).get("toolchain") or "native"
+        kind = self.execution_toolchain()
         args = [wsl_path(self.program) if kind == "wsl" else str(self.program), "--data", wsl_path(PRODUCTS) if kind == "wsl" else str(PRODUCTS)]
         if kind == "wsl":
             if not shutil.which("wsl"):

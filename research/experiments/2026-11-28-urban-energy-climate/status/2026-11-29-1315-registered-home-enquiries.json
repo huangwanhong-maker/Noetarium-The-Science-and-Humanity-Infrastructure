@@ -1,0 +1,888 @@
+{
+  "format": "noetarium.climate-run-report/1",
+  "observed": "2026-11-29T04:15:00.423265+00:00",
+  "book_complete": false,
+  "terminal": false,
+  "all_withheld": false,
+  "scopes": {
+    "planned trials": 8,
+    "planned trial sections": 48,
+    "roster": 200
+  },
+  "trials": {
+    "humanist-1": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 163,
+          "root": "d26f4562cce147d67182e131097d3edd6eec4e1b2938dc1a84fd3233e61a7cc7",
+          "journal entries": 2786,
+          "last journal seal": "05b4e518203ab0109ff2035f3f48b1bf441ec9a819390b4704076d2e40cdb541",
+          "outcomes": {
+            "other or unattributed": 749,
+            "roster": 644
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 116
+        },
+        "energy-coal-cooperative": {
+          "acts": 115,
+          "root": "4efc3bbc2314b30f4b33ae789cf93d8debb39ffc13854da8b278753ff6dcb444",
+          "journal entries": 2140,
+          "last journal seal": "47888907f7e76abcf1375616420fa61f701c7afe6d72259f0c6515441f5323d1",
+          "outcomes": {
+            "other or unattributed": 683,
+            "roster": 387
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 79
+        },
+        "energy-grid-guild": {
+          "acts": 105,
+          "root": "71de03604a940f20b7a6e04b79360c3b79c7332a8dde1c1f46d47bd73bf189e9",
+          "journal entries": 2046,
+          "last journal seal": "651ef4cc57f0cc9049de8733a237e03921be6645270cbe7278e18c582dca9cd2",
+          "outcomes": {
+            "other or unattributed": 683,
+            "roster": 340
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 68
+        },
+        "energy-island-commons": {
+          "acts": 87,
+          "root": "8056cc1b41ddb18fccd773f5305eb71706d36a865f71c229ce77e9925b943cbf",
+          "journal entries": 1892,
+          "last journal seal": "593a154efe53db08bf94173554997712d36e4d0b3b25a907727e23d02ce2e592",
+          "outcomes": {
+            "other or unattributed": 677,
+            "roster": 269
+          },
+          "refusals": {
+            "roster": 3
+          },
+          "roster acts": 56
+        },
+        "energy-residents-forum": {
+          "acts": 109,
+          "root": "a1f55cc393066f795f9fcd0ef455dd1385e69d10745d0fd0c883da4c76d71077",
+          "journal entries": 3208,
+          "last journal seal": "299806a7278dbcb2ab0b0380a0322fd4246b514043b3181be62660bb686caf22",
+          "outcomes": {
+            "other or unattributed": 1254,
+            "roster": 350
+          },
+          "refusals": {
+            "roster": 6,
+            "other or unattributed": 4
+          },
+          "roster acts": 74
+        }
+      }
+    },
+    "humanist-2": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 196,
+          "root": "f5dc7d8825dafa1f9d6f7b8e7ca41b321bf46b13ff97c94e3c4bd202e22f9a3a",
+          "journal entries": 3572,
+          "last journal seal": "314c4e9e65d7fb2e92b7b5e4691f23c0530c26f104739632dc6bd455eb7b2897",
+          "outcomes": {
+            "other or unattributed": 1067,
+            "roster": 719
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 138
+        },
+        "energy-coal-cooperative": {
+          "acts": 131,
+          "root": "31cb3ba29ddd0502140d481ae5596be5476da745baad740f3fcc6372a8035ca8",
+          "journal entries": 2730,
+          "last journal seal": "bdaba8e21809c1c5ad3a173079a2642fd94a36dd55f21ed6399ecb1fa5d12dd5",
+          "outcomes": {
+            "other or unattributed": 976,
+            "roster": 389
+          },
+          "refusals": {
+            "roster": 10
+          },
+          "roster acts": 92
+        },
+        "energy-grid-guild": {
+          "acts": 101,
+          "root": "dcebb8108f01df940486a48d096d51a85dc3b8b99ff7da2a6231a59177700b93",
+          "journal entries": 2550,
+          "last journal seal": "d24caf188d62d3cb463ad3ac00d73abad58ee1e364156216237b09f23933be59",
+          "outcomes": {
+            "other or unattributed": 957,
+            "roster": 318
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 69
+        },
+        "energy-island-commons": {
+          "acts": 114,
+          "root": "b06c1a6575b645007945ccb8d036a04e8f18712c5a5c0d52bcc281304259b945",
+          "journal entries": 2702,
+          "last journal seal": "1f2a23e7c426b6a9b642ced44fe22a8e71fb5d1dc16682206e9895b3a5dbcb76",
+          "outcomes": {
+            "other or unattributed": 987,
+            "roster": 364
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 75
+        },
+        "energy-residents-forum": {
+          "acts": 102,
+          "root": "8d388a5864257e72c0419dcae8251606b7c675b4bc19c5eee6c381c3f8daa12a",
+          "journal entries": 3558,
+          "last journal seal": "f2e2ac9880a63570f677dec8ccc674fb328d5fd84d53e870eacd9e2b5058cc47",
+          "outcomes": {
+            "other or unattributed": 1519,
+            "roster": 260
+          },
+          "refusals": {
+            "roster": 1
+          },
+          "roster acts": 69
+        }
+      }
+    },
+    "fixed-weights-1": {
+      "status": "awaiting phase four",
+      "sections": {
+        "thermal-service": {
+          "state": "awaiting phase four"
+        },
+        "grid-resilience": {
+          "state": "awaiting phase four"
+        },
+        "just-transition": {
+          "state": "awaiting phase four"
+        },
+        "island-energy": {
+          "state": "awaiting phase four"
+        },
+        "resident-access": {
+          "state": "awaiting phase four"
+        },
+        "climate-cooperation": {
+          "state": "awaiting phase four"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 122,
+          "root": "0cad495f1387fb526c95c22ee415e7ec692466807657b7ffa17f1824cca39768",
+          "journal entries": 1996,
+          "last journal seal": "f6aa0e86e4c71350c9c496f4d539f81352578b1939f5843419ba34af92dd83ba",
+          "outcomes": {
+            "other or unattributed": 485,
+            "roster": 513
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 89
+        },
+        "energy-coal-cooperative": {
+          "acts": 86,
+          "root": "890920a307f81c674a2e1fe85c2417b4fe0a159bf70a4ad49fccc5a1c20f1536",
+          "journal entries": 1396,
+          "last journal seal": "0d9c2e95bcf62097c2046616cda8d5b48921cc351234871301ffda993dd71932",
+          "outcomes": {
+            "other or unattributed": 441,
+            "roster": 257
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 57
+        },
+        "energy-grid-guild": {
+          "acts": 89,
+          "root": "74ab4d97603e410c4856631a21c298d601eb431df779f74628d1e6b501de587c",
+          "journal entries": 1378,
+          "last journal seal": "90c674a9d15a3e8c800c80b3207370f6a1a8c6f036eb6e1662641ba2590518c7",
+          "outcomes": {
+            "other or unattributed": 453,
+            "roster": 236
+          },
+          "refusals": {
+            "roster": 2
+          },
+          "roster acts": 59
+        },
+        "energy-island-commons": {
+          "acts": 66,
+          "root": "32cc3416e06cd1064033ad79f643874d2b7e85963a551dba8e6ef2f42f277350",
+          "journal entries": 1238,
+          "last journal seal": "85968e66f66bd7be3ac0cc269b1c937372f85067367920ee15bfa338815ec0cc",
+          "outcomes": {
+            "other or unattributed": 433,
+            "roster": 186
+          },
+          "refusals": {
+            "roster": 3
+          },
+          "roster acts": 41
+        },
+        "energy-residents-forum": {
+          "acts": 81,
+          "root": "e3ba4c1747ddf55954797912f632bff3e17e39ca656ebea2dada13ffae904c59",
+          "journal entries": 2508,
+          "last journal seal": "0811fc9dff1a5c1217c898da613bb85da6c5cac02b32c2b25742da04ec037432",
+          "outcomes": {
+            "other or unattributed": 1000,
+            "roster": 254
+          },
+          "refusals": {
+            "roster": 4,
+            "other or unattributed": 3
+          },
+          "roster acts": 56
+        }
+      }
+    },
+    "fixed-weights-2": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 205,
+          "root": "ee27d54775bb8777324e9aea99c4d5313830afffc0a510ca6d410c288f5fe588",
+          "journal entries": 4006,
+          "last journal seal": "5c23fdece4c87d1e9bebf1db6f862045cbc9cad32178c08995cc85ee186091fc",
+          "outcomes": {
+            "other or unattributed": 985,
+            "roster": 1018
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 151
+        },
+        "energy-coal-cooperative": {
+          "acts": 105,
+          "root": "42c219e4e7de05eb7362963c8045689b9a04f61dbd272a30368619de302e24e4",
+          "journal entries": 2306,
+          "last journal seal": "194d8c3deaad8e51b3e70a97f77f93e0fc60cea3e38f08d93320eaa3bda67e19",
+          "outcomes": {
+            "other or unattributed": 875,
+            "roster": 278
+          },
+          "refusals": {
+            "roster": 10
+          },
+          "roster acts": 73
+        },
+        "energy-grid-guild": {
+          "acts": 101,
+          "root": "4b722fc690bd10b7e2a737bddfbdb984003f66c3d2cd97c57240e9509e4a07f3",
+          "journal entries": 2372,
+          "last journal seal": "d7c4c32f7bdfa5d209633e0a6e513376ec4337cfa9ea000cc23d17604e66ccef",
+          "outcomes": {
+            "other or unattributed": 873,
+            "roster": 313
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 69
+        },
+        "energy-island-commons": {
+          "acts": 94,
+          "root": "ed00abfd95524e7f7fb03be829ac1d8283aa753db6155e691fad188d1eb2090c",
+          "journal entries": 2438,
+          "last journal seal": "91f2cf4887f08611347b42928f114140261a8eee0e2cd0209798da64ce28a0fe",
+          "outcomes": {
+            "other or unattributed": 884,
+            "roster": 335
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 60
+        },
+        "energy-residents-forum": {
+          "acts": 121,
+          "root": "938087450f41e0f0c295943d083a2887b8ccbd9485c823bbb2b06472ca4bd69f",
+          "journal entries": 3774,
+          "last journal seal": "7df47d9136b099f3817b02757705d3218dbdc29f187dbbbf38ad464cc8dd5e6b",
+          "outcomes": {
+            "other or unattributed": 1464,
+            "roster": 423
+          },
+          "refusals": {
+            "roster": 8,
+            "other or unattributed": 4
+          },
+          "roster acts": 85
+        }
+      }
+    },
+    "evidence-only-1": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 220,
+          "root": "7bc91a4fd3da3602fef04370b4036dd9eb776d63cef661e9a0a0631667df9233",
+          "journal entries": 4600,
+          "last journal seal": "d663eeff468b721938fc967e134342baf8618c41711c20c04ba0ccde94a4cca0",
+          "outcomes": {
+            "other or unattributed": 1313,
+            "roster": 987
+          },
+          "refusals": {
+            "roster": 9
+          },
+          "roster acts": 168
+        },
+        "energy-coal-cooperative": {
+          "acts": 126,
+          "root": "a5b5328b16d4e033597ab702768affb5156b428830325e0a4ac765c50860f1a3",
+          "journal entries": 3332,
+          "last journal seal": "c693a4cdfb6a8eff7527ced16565ce8f69ad4d660a43fbd5398c02cc73d71f26",
+          "outcomes": {
+            "other or unattributed": 1242,
+            "roster": 424
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 85
+        },
+        "energy-grid-guild": {
+          "acts": 99,
+          "root": "64a635e39b24fc6f2668a1ba628f2209fee4e5e5be8858f190817e769c6d07c6",
+          "journal entries": 3006,
+          "last journal seal": "fbe69348efd83104710ca1702b744c6c6e7a65a64182dec3fc28dc149cebebe7",
+          "outcomes": {
+            "other or unattributed": 1211,
+            "roster": 292
+          },
+          "refusals": {
+            "roster": 10
+          },
+          "roster acts": 66
+        },
+        "energy-island-commons": {
+          "acts": 129,
+          "root": "57f15e7ebbe8a0714b0fb939a190e52f0bcf629b7b8b60ec91a938c3a7f3f456",
+          "journal entries": 3446,
+          "last journal seal": "258155f58900b8b6376da910783dde1486656b0f1f2833d101521c0c16e63985",
+          "outcomes": {
+            "other or unattributed": 1260,
+            "roster": 463
+          },
+          "refusals": {
+            "roster": 8
+          },
+          "roster acts": 89
+        },
+        "energy-residents-forum": {
+          "acts": 94,
+          "root": "96252cee885c83bb30d51cace8ccd3541898da6501cccd1cf81f12231ed2b735",
+          "journal entries": 4174,
+          "last journal seal": "20b25297061e38ee01ad0587640979a758cc17a7ad1ea282d8d1691195495701",
+          "outcomes": {
+            "other or unattributed": 1775,
+            "roster": 312
+          },
+          "refusals": {
+            "roster": 4,
+            "other or unattributed": 2
+          },
+          "roster acts": 63
+        }
+      }
+    },
+    "evidence-only-2": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 209,
+          "root": "d4d1b03b3cd944b1ef000a3ea72400b6ea39e01e45b21aadc0f968f5bff67c16",
+          "journal entries": 3868,
+          "last journal seal": "41642bf9f7097210924998d9dc158ec5f6739d1bd2cd443b7e6fd60e435726c2",
+          "outcomes": {
+            "other or unattributed": 980,
+            "roster": 954
+          },
+          "refusals": {
+            "roster": 10
+          },
+          "roster acts": 152
+        },
+        "energy-coal-cooperative": {
+          "acts": 101,
+          "root": "cfae6bcc9ed1fda79c3ce7a021eea309510e86c485b2c131969e6e6aec94b5f4",
+          "journal entries": 2306,
+          "last journal seal": "4ebb4c5abec828b59a331df6137e0f1203dfe2de54c07d1f5db30f81fb89701e",
+          "outcomes": {
+            "other or unattributed": 865,
+            "roster": 288
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 69
+        },
+        "energy-grid-guild": {
+          "acts": 91,
+          "root": "7b247c298533126ed67503fa1b56b279ca0646df8f8d147fd01ffebc281f64be",
+          "journal entries": 2248,
+          "last journal seal": "43bb98bf9228445aadce43ce6062e1a46370d763fd425b853f47acaffe504f60",
+          "outcomes": {
+            "other or unattributed": 863,
+            "roster": 261
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 60
+        },
+        "energy-island-commons": {
+          "acts": 91,
+          "root": "97130cae231313f8e2f7f2f1eccf3c926412a33b395964d1c211f5f60c6f64d4",
+          "journal entries": 2262,
+          "last journal seal": "16a234637ed1e22c6410268b8f559aca38c43e858b493c3152a72cda8c1d01d7",
+          "outcomes": {
+            "other or unattributed": 884,
+            "roster": 247
+          },
+          "refusals": {
+            "roster": 2
+          },
+          "roster acts": 56
+        },
+        "energy-residents-forum": {
+          "acts": 108,
+          "root": "47abd1c9c672bf496231bacc7835730ed29a5ef20885986ae88d6a00cc9db408",
+          "journal entries": 3592,
+          "last journal seal": "afbfea79af04b3a0ec99843cdeb4addc40fd7cf8e4fd0cf86f4c2f18d6e5c44e",
+          "outcomes": {
+            "other or unattributed": 1456,
+            "roster": 340
+          },
+          "refusals": {
+            "roster": 4,
+            "other or unattributed": 6
+          },
+          "roster acts": 76
+        }
+      }
+    },
+    "permuted-history-1": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 126,
+          "root": "9863823863d32077fc32a673babee9d3e9c136ecf8fbfe2466320372f0641eb6",
+          "journal entries": 1744,
+          "last journal seal": "b80ffec5f4c6b98c737089d5c287723105e9f635d0bfde5d3d64804a99de197e",
+          "outcomes": {
+            "other or unattributed": 471,
+            "roster": 401
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 94
+        },
+        "energy-coal-cooperative": {
+          "acts": 84,
+          "root": "9d31cf65abe80ee7320f2789ca212b1ee391603867007cbf28e17033cba63b5c",
+          "journal entries": 1330,
+          "last journal seal": "e423f5fc713f961ad83a95af0c15a55e504fcb153feed537613d08a961d77d6d",
+          "outcomes": {
+            "other or unattributed": 424,
+            "roster": 241
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 57
+        },
+        "energy-grid-guild": {
+          "acts": 84,
+          "root": "4014e8f4415b9758839af161ec7b14cd6a4aa0c4b0ab1d6407c727baa243ae36",
+          "journal entries": 1320,
+          "last journal seal": "3d22c5fb9dcec9e2d07eb3e8475c27576e4d0f147a4d5a94380ab13eac7d977c",
+          "outcomes": {
+            "other or unattributed": 426,
+            "roster": 234
+          },
+          "refusals": {
+            "roster": 6
+          },
+          "roster acts": 56
+        },
+        "energy-island-commons": {
+          "acts": 97,
+          "root": "b9cf60a3ec5ddbdc5e839f50d74ba0fc34dd2655918a54453c75fdc8361ecfa4",
+          "journal entries": 1596,
+          "last journal seal": "94680d9b06b0f58802023cf7995fb84b7f6a5676eab7adc4519fef865795069e",
+          "outcomes": {
+            "other or unattributed": 460,
+            "roster": 338
+          },
+          "refusals": {
+            "roster": 3
+          },
+          "roster acts": 64
+        },
+        "energy-residents-forum": {
+          "acts": 110,
+          "root": "b3d6aca182e116f57d114259e6dd7466d58aff53d58d9a3ec316eb3542bae399",
+          "journal entries": 2678,
+          "last journal seal": "3ab3c071feb7fbad2e6a2224e3d64a5307566b71942d8288efe6a714d9aef5ae",
+          "outcomes": {
+            "other or unattributed": 1019,
+            "roster": 320
+          },
+          "refusals": {
+            "roster": 6,
+            "other or unattributed": 5
+          },
+          "roster acts": 77
+        }
+      }
+    },
+    "permuted-history-2": {
+      "status": "conference charter deliberation",
+      "sections": {
+        "thermal-service": {
+          "state": "conference charter deliberation"
+        },
+        "grid-resilience": {
+          "state": "conference charter deliberation"
+        },
+        "just-transition": {
+          "state": "conference charter deliberation"
+        },
+        "island-energy": {
+          "state": "conference charter deliberation"
+        },
+        "resident-access": {
+          "state": "conference charter deliberation"
+        },
+        "climate-cooperation": {
+          "state": "conference charter deliberation"
+        }
+      },
+      "anchors": {
+        "energy-delta-polity": {
+          "acts": 144,
+          "root": "6c2829632bbd195a70319ddb438f448d946277bd11c56dde242fb91a541fe0d1",
+          "journal entries": 2654,
+          "last journal seal": "321187906a7b48bc505d572744cc6ae189fc0415a4210197de211241f9fe7f8a",
+          "outcomes": {
+            "other or unattributed": 782,
+            "roster": 545
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 98
+        },
+        "energy-coal-cooperative": {
+          "acts": 117,
+          "root": "24f4435a50342a69be5eebb636fafe7e19205beceb1b34578632d520a16ef8f3",
+          "journal entries": 2076,
+          "last journal seal": "d3730b3fff2b743bad845f0097a388748615e3b68aa4e9f5b4e51c90c88f842c",
+          "outcomes": {
+            "other or unattributed": 728,
+            "roster": 310
+          },
+          "refusals": {
+            "roster": 5
+          },
+          "roster acts": 80
+        },
+        "energy-grid-guild": {
+          "acts": 114,
+          "root": "45caab15ce0cb3722ba9dfc0b94b74cbf30d3359644475b1a00f9778a729215f",
+          "journal entries": 2210,
+          "last journal seal": "170d052a0d16d6fdd105b57284ebc23c7de38b73d283117a3a2522a102c93b16",
+          "outcomes": {
+            "other or unattributed": 740,
+            "roster": 365
+          },
+          "refusals": {
+            "roster": 7
+          },
+          "roster acts": 76
+        },
+        "energy-island-commons": {
+          "acts": 106,
+          "root": "b4cddc182d0bdb797006bdfa21da45b127a8a93864232482f160996f18874c32",
+          "journal entries": 2180,
+          "last journal seal": "9e54a8e1205033f7d680834c434111e219f8d9d1f71aeca1ec0268a606d1d63c",
+          "outcomes": {
+            "other or unattributed": 762,
+            "roster": 328
+          },
+          "refusals": {
+            "roster": 4
+          },
+          "roster acts": 71
+        },
+        "energy-residents-forum": {
+          "acts": 84,
+          "root": "98d683907e4daa52e4b5ad354da230a347356be06d61c3e4113f3dcc101c9aa2",
+          "journal entries": 2986,
+          "last journal seal": "dbaf93b604f12235f01e94e33a04080839c60c0b926c8d8babd68e7645568d29",
+          "outcomes": {
+            "other or unattributed": 1268,
+            "roster": 225
+          },
+          "refusals": {
+            "roster": 5,
+            "other or unattributed": 2
+          },
+          "roster acts": 55
+        }
+      }
+    }
+  },
+  "native": {
+    "verified communities": 40,
+    "roster authors": 200,
+    "coverage": "verified",
+    "roster acts": 3188,
+    "journal outcomes": {
+      "other or unattributed": 36374,
+      "roster": 15728
+    },
+    "refused outcomes": {
+      "roster": 229,
+      "other or unattributed": 26
+    }
+  },
+  "execution": {
+    "providers": {
+      "openai": {
+        "roster": 200,
+        "turn_receipts": 1244,
+        "submitted": 1244,
+        "terminal_model_turns": 1221,
+        "terminal_agents": 200,
+        "receipt_states": {
+          "completed": 1221,
+          "subscription refused": 23
+        },
+        "fault_types": {
+          "TimeoutError": 1
+        },
+        "token_receipts": {
+          "input_tokens": 942,
+          "output_tokens": 942,
+          "total_tokens": 942
+        },
+        "tokens": {
+          "input_tokens": 201800419,
+          "output_tokens": 912446,
+          "total_tokens": 202712865
+        },
+        "incremental_charge_usd": null
+      }
+    },
+    "billing basis": "First-party subscription. Per-turn incremental charges are unavailable in these receipts.",
+    "post-registration background offers": {
+      "index sha256": "7d23d187c857cfeb3e4a32b4db4711d9fc91905a60eb7d4be628fc877b23d629",
+      "offers": [
+        {
+          "trial": "evidence-only-2",
+          "home": "energy-residents-forum",
+          "author": "energy-gpt-175",
+          "question": {
+            "n": 39,
+            "seal": "a94e10eaecb5c6f24fd924c286b66fc9f1b95c4a327855d3fe2c08b67b16f158"
+          },
+          "offer": {
+            "n": 40,
+            "seal": "7c9aa3b0f489c12834e887ff3eeb907fca7118d2414c911cae10f1073b315b50"
+          },
+          "receipt states": {
+            "completed": 1
+          }
+        }
+      ],
+      "scope": "Selectively identified voluntary contacts outside the registered generations. A completed turn measures delivery only."
+    },
+    "token basis": "Only explicitly metered receipts contribute. Each fresh thread carries one participant turn. Latest cumulative notification wins.",
+    "source": {
+      "dispatch folder exists": true,
+      "turn receipts": 1244,
+      "receipt index sha256": "3e2faeb72a13d26386e1df3e53342e2283212038047c01e5f1c920600057a98f",
+      "request logs": 1221,
+      "log index sha256": "872dcd360188a39db071ca71aeddcbd81562c1e31efcb076cbf9fe3508ef4017"
+    },
+    "transport": {
+      "rows": 38553,
+      "method and status": {
+        "GET 200": 34849,
+        "POST 201": 3188,
+        "POST 403": 230,
+        "GET 403": 16,
+        "POST 429": 208,
+        "GET 401": 29,
+        "GET 404": 11,
+        "GET no response": 17,
+        "POST no response": 3,
+        "POST 422": 1,
+        "GET 500": 1
+      },
+      "shared public reads": {
+        "cached-public": 374
+      },
+      "explicitly refused POST by status": {
+        "403": 230,
+        "429": 208,
+        "422": 1
+      },
+      "POST without response": 3
+    },
+    "coverage issues": {
+      "identities with invalid turn receipts": 0
+    }
+  },
+  "verification": {
+    "unverified communities": [],
+    "unverified editorial trials": []
+  },
+  "interpretation": "Native refusals count sealed journal outcomes. Transport refusals count logged requests. The two counts can overlap. A missing HTTP response records no verdict."
+}
