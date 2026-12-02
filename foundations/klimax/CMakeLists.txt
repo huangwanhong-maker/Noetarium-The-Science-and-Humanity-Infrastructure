@@ -82,3 +82,6 @@ klimax_module(memory
   LIBRARIES calx::linalg)
 
 klimax_module(cycles)
+
+klimax_module(psr
+  LIBRARIES klimax::cycles)
