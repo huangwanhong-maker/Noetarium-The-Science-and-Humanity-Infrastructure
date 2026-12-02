@@ -1,0 +1,320 @@
+\section[Three-Register Formal Theory]{Three-Register Formal Theory of the Gift as Generative Wealth}
+\label{sec:formalism}
+
+To unify interpersonal care, institutional partnerships, and multilateral diplomacy within a single analytical engine, we embed gift circulation inside the Three-Register $(O, R, M)$ operator formalism of the \GR{} programme \citep{huang2026three_register,huang2026relationalwealth}. Consider two or more heterogeneous GR subjects (persons, civic associations, municipalities, sovereign jurisdictions, international agencies, or human--AI collectives) situated on a historical complexed spacetime $\Ksp$. Each partner $k \in \{A, B\}$ carries an endogenous interpretive and manifestation operator $\OpPi_k[\Ksp_{\le t}, \theta_k]$ parameterized by an interpretive orientation $\theta_k$, a capacity activation barrier $K_k > 0$, and an autonomous generative capacity functional $\Gamma_k : \mathcal{G} \to \mathbb{R}_{\ge 0}$ measuring the breadth of self-authored futures reachable from state $G \in \mathcal{G}$.
+
+\subsection{Three-Register Ontology, Four-Regime Transfer Quadruple, and Non-Substitutability}
+\label{sec:transfer-quadruple}
+
+Every diplomatic or relational gift traverses three coupled ontological registers (visualized in Figure~\ref{fig:gift-arch}):
+\begin{enumerate}
+  \item \textbf{Register $O$ (Openness / Generative Wealth $\GW$):} The unfinished meta-offering transferred between partners, quantified by its open generative capacity $g(t) \in [0, 1]$, material vehicle $x_{\mathrm{mat}} \ge 0$, debt or conditionality encumbrance $b_0 \ge 0$, and donor control share $\alpha_{\mathrm{ctrl}} \in [0, 1]$.
+  \item \textbf{Register $R$ (Relation / Relational Wealth $\RW$):} The non-depletable attractor landscape residing in the ``between'' of the partners, represented by bilateral relational wealth $r(t) \ge 0$ (and, in coupled multi-party settings, the autonomous capacities $r_A(t), r_B(t)$ together with shared between-commons capacity $r_{AB}(t)$).
+  \item \textbf{Register $M$ (Manifesture / Institutional Crystallization):} Publicly legible treaties, trust-fund charters, IATI disclosures, ceremonial counter-gifts, and governance rules $m(t) \in \mathbb{R}$ that record, stabilize, or, when decoupled from $R$, ossify past encounters.
+\end{enumerate}
+
+Before introducing the dynamical equations, we fix two foundational mathematical primitives used throughout the treatise. First, for any positive capacity barrier $K > 0$ and relational state $r \ge 0$, define the Hill co-experience response function
+\begin{equation}
+  \mathcal{C}_K(r) := \frac{r^2}{K^2 + r^2}, \qquad
+  K_{\mathrm{eff}} := \sqrt{K_A K_B}, \qquad
+  \mathcal{C}(r) := \mathcal{C}_{K_{\mathrm{eff}}}(r) = \frac{r^2}{K_{\mathrm{eff}}^2 + r^2}.
+  \label{eq:hill-def}
+\end{equation}
+Quadratic saturation $\mathcal{C}_K(r)$ captures two empirical regularities of relational encounter: near zero shared history ($r \ll K$), small unassisted offerings exhibit negligible marginal conversion ($\mathcal{C}_K'(0) = 0$, creating a genuine activation barrier), whereas once co-experience crosses the characteristic threshold $r \sim K$, conversion rises rapidly toward saturation $\mathcal{C}_K(r) \to 1$.
+
+Second, we replace informal binary distinctions between ``market'' and ``gift'' with an exhaustive four-regime partition that explicitly closes the intermediate gray zone of conditional and tied assistance.
+
+\begin{definition}[Four-Regime Transfer Quadruple and the Gift as Generative Wealth]
+\label{def:gift-quadruple}
+A relational or diplomatic transfer from $A$ to $B$ transitioning state $G \to G'$ is represented by the dimensionless quadruple
+\begin{equation}
+  \gamma = (x_{\mathrm{mat}},\, g_0,\, b_0,\, \alpha_{\mathrm{ctrl}}) \;\in\; \mathbb{R}_{\ge 0} \times [0, 1] \times \mathbb{R}_{\ge 0} \times [0, 1],
+  \label{eq:transfer-quadruple}
+\end{equation}
+where $x_{\mathrm{mat}} \ge 0$ is finished material utility, $g_0 \in [0, 1]$ is dimensionless normalized open generative capacity left underdetermined for joint actualization, $b_0 \ge 0$ is dimensionless obligatory debt or policy-conditionality encumbrance normalized on the same scale as $g_0$ restricting $B$'s action cone, and $\alpha_{\mathrm{ctrl}} \in [0, 1]$ is the fraction of expenditure control retained by donor $A$. Relative to the coupled operational colonization threshold $\alpha_{\mathrm{crit}}(b_0) \in [0, 1]$ formally defined in Theorem~\ref{thm:trojan}, transfers partition $\mathbb{R}_{\ge 0} \times [0, 1] \times \mathbb{R}_{\ge 0} \times [0, 1]$ disjointly and exhaustively into four mutually exclusive structural regimes:
+\begin{enumerate}
+  \item \textbf{Spot Commodity Exchange:} $g_0 = 0$ and $b_0 = 0$, accompanied by contemporaneous price clearing leaving $\Delta \RW = 0$ and terminating relational obligation upon settlement.
+  \item \textbf{Conditional / Tied-Aid Hybrid:} $g_0 > 0$, $0 < b_0 \le g_0$, $\alpha_{\mathrm{ctrl}} < \alpha_{\mathrm{crit}}(b_0)$, and $\Gamma_B(G') \ge \Gamma_B(G)$. Open potential coexists with bounded structural drag; whether such hybrids foster durable autonomy or concealed cash-dependent patronage cannot be read from nominal volume $x_{\mathrm{mat}}$ and must be adjudicated operationally by Huang's Fading Test (Theorem~\ref{thm:trojan}).
+  \item \textbf{Coercive / Patronage Debt-Gift:} $(g_0 > 0 \text{ or } b_0 > 0)$ together with at least one coercive violation: $b_0 > g_0$, or $\alpha_{\mathrm{ctrl}} \ge \alpha_{\mathrm{crit}}(b_0)$, or $\Gamma_B(G') < \Gamma_B(G)$, turning apparent generosity into symbolic domination \citep{Bourdieu1977} or generativity colonization \citep{huang2026colonisation}.
+  \item \textbf{Gift as Generative Wealth ($\GW$):} $g_0 > 0$, $b_0 = 0$, $\alpha_{\mathrm{ctrl}} < \alpha_{\mathrm{crit}}(0)$, and $\Gamma_B(G') \ge \Gamma_B(G)$, an \emph{unfinished meta-offering} whose value is incomplete at transfer and is realized only through aligned \emph{co-experience}, \emph{co-existence}, or \emph{co-creation}, converting open potential into non-depletable Relational Wealth ($\RW$) in the ``between.''
+\end{enumerate}
+\end{definition}
+
+\begin{axiom}[Non-Substitutability and Non-Commodification]
+\label{ax:non-substitutability}
+Let $\mathcal{G}_{\mathrm{open}}$ denote the space of unfinished relational meta-offerings endowed with joint co-experience composition $\oplus_{\mathrm{co}}$. There exists no additive cash-equivalence homomorphism $\Phi : (\mathcal{G}_{\mathrm{open}}, \oplus_{\mathrm{co}}) \to (\mathbb{R}_{\ge 0}, +)$ that commutes with co-experience realization while holding interpretive alignment $\psi$ invariant. Replacing a fraction $\lambda_{\mathrm{com}} \in (0, 1]$ of open relational commitment with price-clearing compensation simultaneously contracts open capacity $g_{\mathrm{eff}}(\lambda_{\mathrm{com}}) = (1 - \lambda_{\mathrm{com}})g_0$ and erodes interpretive alignment $\psi(\lambda_{\mathrm{com}}) = \psi_0 e^{-\gamma_{\mathrm{com}}\lambda_{\mathrm{com}}}$ ($\gamma_{\mathrm{com}} > 0$), formalizing the non-substitutability theses of \citet{Titmuss1970}, \citet{Zelizer1994}, and \citet{huang2026gift_diplomacy}.
+\end{axiom}
+
+\input{figures/fig_gift_architecture.tex}
+
+\subsection{Theorem 1: Coupled Alignment--Capacity Activation, Finite-Time Scaffolding, and Dynamic Operator Rotation}
+\label{sec:thm-alignment}
+
+Offering an unencumbered gift ($g > 0, b_0 = 0$) does not guarantee that relational wealth will emerge. Two coupled preconditions govern conversion in Register~$R$: (i) \emph{interpretive alignment} $\psi := \cos(\theta_A - \theta_B) \in [-1, 1]$ between the partners' manifestation operators $\OpPi_A$ and $\OpPi_B$, ensuring that partner~$B$ decodes the offering as an open invitation rather than condescension, hidden debt, or geopolitical threat \citep{huang2026commonlanguage,huang2026rethinking_gift}; and (ii) sufficient joint capacity to clear the effective institutional barrier $K_{\mathrm{eff}} = \sqrt{K_A K_B}$. Under conversion efficiency $\eta > 0$, relational attrition $\delta_r > 0$, and optional time-limited co-activation scaffolding $s_{\mathrm{co}}(t) \ge 0$ (such as neutral facilitation, translation commons, or joint preparatory workshops), bilateral relational wealth obeys
+\begin{equation}
+  \dot{r} = f(r; \psi) + s_{\mathrm{co}}(t) := \eta\,\max(0, \psi)\,g\,\mathcal{C}(r) - \delta_r r + s_{\mathrm{co}}(t).
+  \label{eq:bilateral-coexp}
+\end{equation}
+Because interpretive postures themselves evolve through encounter or suspicion, we also couple Equation~\eqref{eq:bilateral-coexp} to endogenous interpretive-angle rotation $\theta(t) := \theta_B(t) - \theta_A(t) \in [0, \pi/2]$ driven by lived relational warmth ($\lambda_r r$) against manifest institutional suspicion ($\lambda_m m_{\mathrm{susp}}$):
+\begin{equation}
+  \tau_\theta\,\dot{\theta} = -\lambda_r\,r\,\sin\theta + \lambda_m\,m_{\mathrm{susp}}\,\sin\!\left(\tfrac{\pi}{2} - \theta\right),
+  \qquad \psi(t) = \cos\theta(t),
+  \label{eq:coupled-angle}
+\end{equation}
+with relaxation timescale $\tau_\theta > 0$ \citep{huang2026three_register}.
+
+\begin{theorem}[Coupled Alignment--Capacity Activation, Finite-Time Scaffolding, and Operator Rotation]
+\label{thm:alignment}
+Consider Equation~\eqref{eq:bilateral-coexp} on $r \ge 0$ with $g, \eta, \delta_r, K_A, K_B > 0$ and $\mathcal{C}(r) = r^2 / (K_{\mathrm{eff}}^2 + r^2)$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact alignment--capacity fold.} At $s_{\mathrm{co}} \equiv 0$, positive relational wealth equilibria exist if and only if interpretive alignment satisfies
+  \begin{equation}
+    \psi \;\ge\; \psi_{\mathrm{crit}} := \frac{2\,\delta_r\,\sqrt{K_A K_B}}{\eta\,g}.
+    \label{eq:psi-crit}
+  \end{equation}
+  Whenever $\psi < \psi_{\mathrm{crit}}$ (including every hostile or orthogonal reading $\psi \le 0$), $r = 0$ is globally asymptotically stable: even a maximally open offering ($g = 1$) remains completely inert. Equivalently, for fixed $\psi \in (0, 1]$, raising partner $B$'s institutional barrier above $K_B^{\max}(\psi) := (\eta \psi g)^2 / (4 \delta_r^2 K_A)$ annihilates the positive equilibrium altogether.
+  \item[\textup{(b)}] \textbf{Bistability and exact finite-time scaffolding threshold.} For $\psi > \psi_{\mathrm{crit}}$, at $s_{\mathrm{co}} = 0$, Equation~\eqref{eq:bilateral-coexp} is bistable with a locally asymptotically stable vacuum $r = 0$, an unstable separatrix $r_-^* \in (0, K_{\mathrm{eff}})$, and a locally asymptotically stable upper relational basin $r_+^* > K_{\mathrm{eff}}$, where $r_{\pm}^* = (\eta\psi g \pm \sqrt{(\eta\psi g)^2 - 4\delta_r^2 K_{\mathrm{eff}}^2})/(2\delta_r)$, and the open interval $(r_-^*, \infty)$ is positively invariant (forming the exact basin of attraction of $r_+^*$). Starting from zero prior relation $r(0) = 0$, a temporary constant scaffold $s_{\mathrm{co}}(t) = s_0 \mathbf{1}_{[0, T]}(t)$ activates the self-sustaining upper basin $r_+^*$ after withdrawal ($t > T$) if and only if both intensity exceeds the exact saddle-node barrier
+  \begin{equation}
+    s_0 \;>\; s_{\mathrm{crit}} := \max_{r \in [0, r_-^*]}\bigl[\delta_r r - \eta\psi g\,\mathcal{C}(r)\bigr] \;>\; 0
+    \label{eq:s-crit}
+  \end{equation}
+  and duration satisfies the exact finite-time crossing integral
+  \begin{equation}
+    T \;>\; T_{\min}(s_0) := \int_{0}^{r_-^*} \frac{dr}{s_0 + f(r; \psi)} \;<\; \infty.
+    \label{eq:t-min-scaf}
+  \end{equation}
+  Any subcritical intensity ($s_0 \le s_{\mathrm{crit}}$) or premature withdrawal ($T < T_{\min}(s_0)$) collapses back to $r \to 0$ once scaffolding ends.
+  \item[\textup{(c)}] \textbf{Endogenous operator rotation (awakening vs.\ distrust capture).} In the coupled system~\eqref{eq:bilateral-coexp}--\eqref{eq:coupled-angle} with $\tau_\theta, \lambda_r > 0$, $\lambda_m, m_{\mathrm{susp}} \ge 0$, and constant scaffold $s_{\mathrm{co}} \ge 0$, the interval $[0, \pi/2]$ is positively invariant. Any upper equilibrium $(r^*, \theta^*)$ with $r^* > K_{\mathrm{eff}}$ satisfies $\theta^* = \arctan\!\bigl(\lambda_m m_{\mathrm{susp}}/(\lambda_r r^*)\bigr)$; in the strong-reciprocity limit $\lambda_r r^* \gg \lambda_m m_{\mathrm{susp}}$, $\theta^* \to 0$ ($\psi^* \to 1$, horizon-shift awakening, with exact $\theta^* = 0$ when $\lambda_m m_{\mathrm{susp}} = 0$) and the coupled $(r, \theta)$ awakening equilibrium is locally asymptotically stable ($\tr J < 0$, $\det J > 0$). Conversely, strong manifest suspicion ($\lambda_m m_{\mathrm{susp}} \gg \lambda_r r$) rotates $\theta \to \pi/2$ ($\psi \to 0$, interpretive capture), quenching conversion even when $g_0 = 1$ remains nominally open.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm1}.
+\end{proof}
+
+\noindent\textbf{Modeled ODE/MC verification and Computed C++20 checks (Grade~A).} Setting $\eta = 2.0$, $\delta_r = 0.45$, $g = 1.0$, and $K_A = 0.80$ in \file{code/simulate_gift_gw.py} (\file{data/metrics.json}; \emph{Modeled}) yields $\psi_{\mathrm{crit}} = 0.360$ for a balanced pair ($K_B = 0.80 \Rightarrow K_{\mathrm{eff}} = 0.80$) versus $\psi_{\mathrm{crit}} = 0.5970$ for an asymmetric pair ($K_B = 2.20 \Rightarrow K_{\mathrm{eff}} = 1.3266$). At moderate alignment $\psi = 0.50$, the balanced pair exhibits separatrix $r_-^* = 0.3400$, upper basin $r_+^* = 1.8822$, and exact critical scaffolding $s_{\mathrm{crit}} = 0.033569$ attained at $r_{\mathrm{peak}} = 0.1550$. Integrating Equation~\eqref{eq:bilateral-coexp} from $r(0) = 0$ confirms Theorem~\ref{thm:alignment}(b) sharply: subcritical scaffolding ($0.85\,s_{\mathrm{crit}}$ for $T = 25$) decays to $2.42 \times 10^{-12}$; supercritical but prematurely withdrawn scaffolding ($1.35\,s_{\mathrm{crit}}$ for $T = 12 < T_{\min}$) still collapses to $3.10 \times 10^{-14}$; whereas sustained supercritical scaffolding ($1.60\,s_{\mathrm{crit}}$ for $T = 18 > T_{\min}$) locks permanently into $r_+^* = 1.8822$ after complete withdrawal ($s_{\mathrm{co}} = 0$). Across $500$ Monte Carlo stochastic realizations ($\sigma = 0.055$, $T_{\mathrm{scaf}} = 20$), activation probability rises steeply from $2.6\%$ at $s_{\mathrm{co}} = 0$, through $49.0\%$ at $s_{\mathrm{co}} = s_{\mathrm{crit}}$, to $99.2\%$ at $s_{\mathrm{co}} = 2\,s_{\mathrm{crit}}$ (Figure~\ref{fig:gift-align}a, inset). Under coupled angle rotation~\eqref{eq:coupled-angle} initialized at $(r_0, \theta_0) = (0.35, 1.32)$ with constant mobilization scaffold $s_{\mathrm{co}} \equiv 0.06 > s_{\mathrm{crit}}$ and $\tau_\theta = 3.5$, relational dominance $(\lambda_r, \lambda_m, m_{\mathrm{susp}}) = (0.90, 0.15, 0.50)$ converges to awakening $(r, \cos\theta) = (4.437, 0.9998)$, whereas suspicion dominance $(0.20, 1.10, 1.40)$ locks into capture $(0.136, 0.0176)$. Live execution of the C++20 engine \texttt{klimax::registers} (\emph{Computed}, Grade~A) reproduces the exact three-regime operator split (Figure~\ref{fig:gift-align}b): \file{HORIZON_SHIFT_CRYSTALLIZED} ($t_{\mathrm{hor}} = 3.956$, $\theta_{\mathrm{cryst}} = 1.257$, terminal $m = 1.429$), \file{ATTUNED_ZOMBIE_BREAKTHROUGH} ($\chi_{\mathrm{cap}} = 0.588 < 1$, kernel blindness $3.73 \times 10^{-5}$), and \file{ECHO_CHAMBER_CAPTURE} ($\chi_{\mathrm{cap}} = 2.351 > 1$, kernel blindness $1.000$).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gift_alignment.pdf}
+\caption{Verification of Theorems~\ref{thm:alignment} and~\ref{thm:non-commodification} (\file{data/metrics.json}). \textbf{(a)} Bilateral alignment folds $\psi_{\mathrm{crit}} = 0.360$ (balanced $K_{\mathrm{eff}} = 0.80$) vs.\ $0.597$ (asymmetric $K_{\mathrm{eff}} = 1.327$) with 500-seed stochastic Monte Carlo 10th--90th percentile band; inset shows the 500-seed scaffolding activation probability climbing from $2.6\%$ ($s_{\mathrm{co}}=0$) through $49.0\%$ ($s_{\mathrm{crit}} = 0.033569$) to $99.2\%$ ($2\,s_{\mathrm{crit}}$). \textbf{(b)} Live C++20 \texttt{klimax::registers} endogenous operator rotation contrasting horizon-shift awakening ($t_{\mathrm{hor}} = 3.956$) and attuned breakthrough ($\chi_{\mathrm{cap}} = 0.588$) against echo-chamber capture ($\chi_{\mathrm{cap}} = 2.351$). \textbf{(c)} Non-commodification crowding-out fold at $\lambda_{\mathrm{com}}^{\mathrm{crit}} = 0.3346$ (Theorem~\ref{thm:non-commodification}): forward monetization drops discontinuously from the analytical fold limit $K_{\mathrm{eff}} = 0.800$ (last discrete grid sample $0.8944$ at $\lambda_{\mathrm{com}} = 0.3324$) to $0$, and reverse de-monetization exhibits irreversible hysteresis trapped at $r = 0$ without fresh scaffolding.}
+\label{fig:gift-align}
+\end{figure}
+
+\subsection{Theorem 2: Discrete--Continuous Reciprocity Helix, Relaxation Interval, and Zombie-Ritual Hysteresis}
+\label{sec:thm-helix}
+
+Sustaining a continuing diplomatic or personal gift exchange requires avoiding both Derrida's circular economic cancellation and decay into hollow ceremony. Consider an alternating discrete historical sequence of offerings $G_0 \xrightarrow{e_0} G_1 \xrightarrow{e_1} G_2 \xrightarrow{e_2} \cdots$ in $(\mathcal{G}, \preceq_{\mathrm{gen}})$, separated by return intervals $\Delta t_k > 0$. As observed by \citet{Bourdieu1977} and formalized in \citet{huang2026gift_diplomacy}, genuine reciprocity requires a non-degenerate \emph{relaxation-time interval} $\Delta t_k \in [\tau_{\min}, \tau_{\max}]$: instant return ($\Delta t_k \to 0$) collapses the gift into synchronous quid-pro-quo market settlement, whereas indefinite delay ($\Delta t_k \to \infty$) allows natural relational attrition $\delta_r$ and openness decay $\delta_g$ to extinguish the bond.
+
+Between successive offerings, openness $g(t) \in [0, 1]$ and relational wealth $r(t) \ge 0$ co-evolve under the continuous renewal system
+\begin{equation}
+  \dot{g} = \mu\,r(1 - g) - \phi\,\kappa\,g\,\mathcal{C}(r) - \delta_g g, \qquad
+  \dot{r} = \eta\,\psi\,g\,\mathcal{C}(r) - \delta_r r,
+  \label{eq:gift-helix}
+\end{equation}
+where $\mu > 0$ measures how accumulated Relational Wealth inspires fresh unfinished offerings, $\phi \in [0, 1]$ is the \emph{ritualization / ossification fraction} converting open capacity into rigid ceremonial script at rate $\kappa > 0$, and $\delta_g > 0$ is natural openness decay. Sampling the flow $\Phi_t$ of System~\eqref{eq:gift-helix} across each return cycle $\Delta t \in [\tau_{\min}, \tau_{\max}]$ defines the discrete stroboscopic reciprocity map $(g_{k+1}, r_{k+1}) = \mathcal{P}_{\Delta t}(g_k, r_k) := \Phi_{\Delta t}(g_k, r_k)$, directly bridging discrete historical gifts $G_k$ with continuous $(g, r)$ renewal. Define the nullcline maps
+\begin{equation}
+  h_\phi(r) := \frac{\mu r}{\mu r + \delta_g + \phi\kappa\,\mathcal{C}(r)}, \qquad
+  g_{\mathrm{rel}}(r; \psi) := \frac{\delta_r}{\eta\psi}\left(r + \frac{K_{\mathrm{eff}}^2}{r}\right),
+  \label{eq:helix-nullclines}
+\end{equation}
+and let $\sim_{\mathrm{bis}}$ denote stratified coinductive generative bisimulation on $(\mathcal{G}, \to, \vec{\Gamma})$ \citep{Sangiorgi2012}.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Discrete--Continuous Reciprocity Helix, Return-Interval Relaxation, and Zombie-Ritual Hysteresis]
+\label{thm:gift-helix}
+For System~\eqref{eq:gift-helix} on $[0, 1] \times [0, \infty)$ with $\mu \ge 0$, $\phi \in [0, 1]$, $\kappa, \delta_g, \eta, \psi, \delta_r, K_{\mathrm{eff}} > 0$, and $\mathcal{C}(r) = r^2 / (K_{\mathrm{eff}}^2 + r^2)$, let $F_\phi(r) := h_\phi(r) - g_{\mathrm{rel}}(r; \psi)$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Acyclic helix resolution of Derrida's aporia.} Any alternating sequence of non-trivial isogenerative gifts ($G_{k+1} \sim_{\mathrm{bis}} G_k$) with return intervals $\Delta t_k \in [\tau_{\min}, \tau_{\max}]$ advances strictly along the acyclic historical generation order $G_0 \prec_{\mathrm{gen}} G_1 \prec_{\mathrm{gen}} G_2 \prec_{\mathrm{gen}} \cdots$ while remaining stationary in the generative equivalence quotient $[G_k]_{\sim_{\mathrm{bis}}} = [G_0]_{\sim_{\mathrm{bis}}}$. Unlike closed utility clearing, no cycle returns to the origin or cancels net value to zero: relational wealth accumulates in the ``between'' while generative openness is preserved across iterations.
+  \item[\textup{(b)}] \textbf{Self-sustaining helix vs.\ zombie-ritual fold.} Whenever $\mu > 0$ and the sufficient interior peak-nullcline condition
+  \begin{equation}
+    \frac{\mu K_{\mathrm{eff}}}{\mu K_{\mathrm{eff}} + \delta_g + \tfrac{1}{2}\phi\kappa} \;>\; \frac{2\,\delta_r\,K_{\mathrm{eff}}}{\eta\,\psi}
+    \label{eq:gift-helix-cond}
+  \end{equation}
+  holds (strictly stronger than $\max_{r>0} F_\phi(r) > 0$), there exists a \emph{unique} equilibrium $r_+^* \in (K_{\mathrm{eff}}, \infty)$ above $K_{\mathrm{eff}}$ (with $g_+^* = g_{\mathrm{rel}}(r_+^*; \psi) \in (0, 1)$), which is strictly simple ($g_{\mathrm{rel}}'(r_+^*; \psi) > h_\phi'(r_+^*)$ everywhere~\eqref{eq:gift-helix-cond} holds) and locally asymptotically stable under both the continuous flow~\eqref{eq:gift-helix} and the discrete return map $\mathcal{P}_{\Delta t}$. Under the existence domain condition $\max_{r>0} F_0(r) > 0 > \max_{r>0} F_1(r)$, there exists a unique critical ossification fold $\phi_{\mathrm{crit}}(\psi) \in (0, 1)$ solving $\max_{r>0} F_\phi(r) = 0$; whenever $\phi > \phi_{\mathrm{crit}}(\psi)$ or $\mu = 0$, $(0, 0)$ is the unique equilibrium and is globally asymptotically stable on $[0, 1] \times [0, \infty)$.
+  \item[\textup{(c)}] \textbf{Retentive Three-Register zombie-treaty hysteresis and Hopf contestation.} In the coupled Three-Register $(R, M)$ dynamics of \citet{huang2026three_register} with sextic retention forcing $F_M(m) = (-\kappa_m + c_m m^2 - b_m m^4)m$ ($c_m^2 > 4 b_m \kappa_m$), collapsing relational life ($\mu_r < 0$, $\gamma_{mr} = h_m = 0$) does not erase formal treaties; instead, the system locks into the locally asymptotically stable \emph{decoupled zombie equilibrium} $(r^*, m^*) = (0, m_s)$ with $m_s = \sqrt{(c_m + \sqrt{c_m^2 - 4 b_m \kappa_m})/(2b_m)} > 0$. Under antagonistic $R \leftrightarrow M$ feedback across $\mu_r = \mu_H := (\tau_r/\tau_m)\kappa_m$ ($\beta\gamma > \mu_H\kappa_m$, $c_m\gamma/\tau_m^2 < b_r\beta/\tau_r^2$), the origin undergoes a supercritical Hopf bifurcation ($\ell_1 < 0$) into a stable periodic treaty--relation contestation cycle.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm2}.
+\end{proof}
+
+\noindent\textbf{Modeled helix integration and Computed C++20 verification (Grade~A).} With $\mu = 0.72$, $\kappa = 1.85$, $\delta_g = 0.16$, $\eta = 2.2$, $\psi = 0.90$, $\delta_r = 0.42$, and $K_{\mathrm{eff}} = 1.0$ (\emph{Modeled}), the exact ossification fold is $\phi_{\mathrm{crit}} = 0.8971$ (while Condition~\eqref{eq:gift-helix-cond} holds on $\phi < 0.8834$). At low ritualization ($\phi = 0.12 < \phi_{\mathrm{crit}}$), trajectories stabilize rapidly to the self-sustaining reciprocity helix $(g_+^*, r_+^*) = (0.8844, 3.9137)$ (terminal numerical error $4.93 \times 10^{-7}$), whereas over-ritualization ($\phi = 1.00 > \phi_{\mathrm{crit}}$) decays monotonically toward $(0, 0)$. In the live Three-Register C++20 engine \texttt{klimax::registers} (\emph{Computed}, Grade~A; Figure~\ref{fig:gift-helix}a), relational collapse at $t = 10$ drives relational life to $r = 1.52 \times 10^{-9}$ while pinning formal treaty manifesture at the zombie attractor $m^* = 1.3715$ (distance $1.05 \times 10^{-10}$ from the theoretical hysteresis branch $m_s$); under contested feedback, the same engine verifies a supercritical Hopf limit cycle ($\mu_H = 0.80$, $\omega_0 = 1.536$, first Lyapunov coefficient $\ell_1 = -2.197 < 0$, amplitude $0.776$, estimated period $T = 4.272$).
+
+\subsection{Theorem 3: Coupled 3D Trojan-Horse Colonization and Huang's Fading Test}
+\label{sec:thm-trojan}
+
+In diplomatic practice, the sharpest failure mode of gift-giving is not outright refusal but \emph{Trojan-horse colonization} and \emph{cash-dependent patronage}: transfers that appear materially generous while funding flows, yet quietly hollow out the recipient's autonomous generative capacity \citep{Bourdieu1977,FarrellNewman2019,huang2026colonisation,huang2026aid_dependency}. To capture genuine interdependence rather than decoupled unilateral dynamics, we model the coupled three-dimensional state $(r_A(t), r_B(t), r_{AB}(t)) \in \mathbb{R}_{\ge 0}^3$, representing donor autonomous capacity ($r_A$), recipient autonomous capacity ($r_B$), and shared between-commons capacity ($r_{AB}$):
+\begin{align}
+  \dot{r}_A &= \bigl(\eta_A \alpha_{\mathrm{ctrl}} g(t) + \sigma_A \mathcal{C}_{K_S}(r_{AB})\bigr)\mathcal{C}_{K_A}(r_A)
+               + \beta_{\mathrm{ext}}\alpha_{\mathrm{ctrl}}\frac{r_A r_B}{1 + r_A} - \delta_A r_A, \label{eq:trojan-3d-a}\\
+  \dot{r}_B &= \bigl(\eta_B (1 - \alpha_{\mathrm{ctrl}}) g(t) + \sigma_B \mathcal{C}_{K_S}(r_{AB})\bigr)\mathcal{C}_{K_B}(r_B)
+               - \beta_{\mathrm{ext}}\alpha_{\mathrm{ctrl}}\frac{r_A r_B}{1 + r_A} - (\delta_B + \xi_B b_0)r_B, \label{eq:trojan-3d-b}\\
+  \dot{r}_{AB} &= \Bigl(\eta_{AB}\psi\,2\sqrt{\alpha_{\mathrm{ctrl}}(1 - \alpha_{\mathrm{ctrl}})}\,g(t) + \sigma_{AB}\mathcal{C}_{K_C}(r_{AB})\Bigr)\frac{r_A r_B}{K_{AB}^2 + r_A r_B}
+               - (\delta_{AB} + \xi_{AB} b_0)r_{AB}. \label{eq:trojan-3d-ab}
+\end{align}
+Three structural mechanisms couple Equations~\eqref{eq:trojan-3d-a}--\eqref{eq:trojan-3d-ab}: (i) the symmetric co-control factor, given by $2\sqrt{\alpha_{\mathrm{ctrl}}(1 - \alpha_{\mathrm{ctrl}})} \in [0, 1]$, peaks at parity ($\alpha_{\mathrm{ctrl}} = 1/2$) and vanishes under unilateral control ($\alpha_{\mathrm{ctrl}} \in \{0, 1\}$), encoding the fact that shared between-commons $r_{AB}$ requires joint authorship; (ii) saturated between-commons return $\sigma_k \mathcal{C}_{K_S}(r_{AB})$ feeds autonomous resilience back to both partners even after external disbursement ceases; and (iii) asymmetric extractive cross-coupling $\pm \beta_{\mathrm{ext}}\alpha_{\mathrm{ctrl}} r_A r_B / (1 + r_A)$ transfers relational leverage from $B$ to $A$ proportionally to donor control $\alpha_{\mathrm{ctrl}}$.
+
+Following \citet{huang2026aid_dependency} and instructional scaffolding theory \citep{WoodBrunerRoss1976}, we formalize \textbf{Huang's Fading Test} by setting active external gift flow $g(t) = g_0 > 0$ on $[0, T_{\mathrm{fade}})$ and withdrawing it cleanly to $g(t) = 0$ for $t \ge T_{\mathrm{fade}}$.
+
+\begin{theorem}[Coupled 3D Trojan-Horse Colonization and Huang's Fading Test]
+\label{thm:trojan}
+Consider System~\eqref{eq:trojan-3d-a}--\eqref{eq:trojan-3d-ab} on $\mathbb{R}_{\ge 0}^3$ with strictly positive rates and barriers, $\psi \ge 0$, $g_0 > 0$, $\alpha_{\mathrm{ctrl}} \in [0, 1]$, and $b_0 \ge 0$. Then $\mathbb{R}_{\ge 0}^3$ is positively invariant and every trajectory is uniformly bounded by $(M_A, M_B, M_{AB}) < \infty$. For fixed upper-basin initialization $(r_A(0), r_B(0), r_{AB}(0)) \in \mathbb{R}_{>0}^3$, define the operational colonization threshold $\alpha_{\mathrm{crit}}(b_0) := \inf\{\alpha_{\mathrm{ctrl}} \in [0, 1] : r_B(t) \to 0 \text{ as } t \to \infty \text{ under } g(t) \equiv g_0\}$ (with $\inf\emptyset = 1$). Then:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Immediate Trojan-horse colonization boundary.} In the uncoupled baseline ($\sigma_B = \beta_{\mathrm{ext}} = 0$), recipient $B$ admits a positive autonomous equilibrium during active disbursement ($g(t) \equiv g_0$) if and only if
+  \begin{equation}
+    \alpha_{\mathrm{ctrl}} \;\le\; \alpha_{\mathrm{crit}}^{0}(b_0) := 1 - \frac{2(\delta_B + \xi_B b_0)K_B}{\eta_B g_0},
+    \label{eq:trojan-uncoupled}
+  \end{equation}
+  so $\alpha_{\mathrm{crit}}(b_0) = \max\bigl(0, \alpha_{\mathrm{crit}}^{0}(b_0)\bigr)$ identically. In the full coupled system ($\sigma_B, \beta_{\mathrm{ext}} > 0$), because $\mathcal{C}_{K_S}(r_{AB}) < 1$ and the extractive drain is non-negative, defining
+  \begin{equation}
+    \alpha_{\mathrm{upper}}(b_0) := 1 - \frac{2(\delta_B + \xi_B b_0)K_B - \sigma_B}{\eta_B g_0},
+    \label{eq:trojan-coupled-upper}
+  \end{equation}
+  we have $\alpha_{\mathrm{crit}}(b_0) \le \min\bigl(1, \max(0, \alpha_{\mathrm{upper}}(b_0))\bigr)$: whenever $\alpha_{\mathrm{ctrl}} > \alpha_{\mathrm{upper}}(b_0)$, $\dot{r}_B \le -\epsilon_B r_B < 0$ holds strictly on $r_B > 0$, forcing $r_B(t) \to 0$ and consequently $r_{AB}(t) \to 0$ globally even while active disbursement $g_0 > 0$ continues. Meanwhile, whenever $\eta_A \alpha_{\mathrm{ctrl}} g_0 > 2\delta_A K_A$ and donor initialization exceeds the uncoupled separatrix $r_A(0) > r_{A,-}^* := (\eta_A\alpha_{\mathrm{ctrl}} g_0 - \sqrt{(\eta_A\alpha_{\mathrm{ctrl}} g_0)^2 - 4\delta_A^2 K_A^2})/(2\delta_A)$, donor leverage converges to $r_A(t) \to r_{A,+}^* > K_A$.
+  \item[\textup{(b)}] \textbf{Huang's Fading Test ($g(t) \to 0$ for $t \ge T_{\mathrm{fade}}$).} After external disbursement ceases ($g(t) \equiv 0$):
+  \begin{enumerate}
+    \item[\textup{(i)}] \emph{Necessary autonomous-equilibrium conditions:} Any strictly positive autonomous generative equilibrium $(r_A^{\mathrm{aut}}, r_B^{\mathrm{aut}}, r_{AB}^{\mathrm{aut}}) \in \mathbb{R}_{>0}^3$ must satisfy both
+    \begin{equation}
+      \sigma_{AB} \;>\; 2(\delta_{AB} + \xi_{AB} b_0)K_C
+      \qquad \text{and} \qquad
+      \sigma_B \;>\; 2\!\left(\delta_B + \xi_B b_0 + \beta_{\mathrm{ext}}\alpha_{\mathrm{ctrl}}\frac{r_A^{\mathrm{aut}}}{1 + r_A^{\mathrm{aut}}}\right)K_B.
+      \label{eq:fading-necessary}
+    \end{equation}
+    \item[\textup{(ii)}] \emph{Parameter-only sufficient collapse conditions:} Whenever $\sigma_{AB} \le 2(\delta_{AB} + \xi_{AB} b_0)K_C$ or $\sigma_B \le 2(\delta_B + \xi_B b_0)K_B$, every post-withdrawal trajectory collapses globally and exponentially to $r_B(t) \to 0$ and $r_{AB}(t) \to 0$, exposing \emph{cash-dependent patronage} even if $r_B(T_{\mathrm{fade}}^-)$ appeared robust during active disbursement.
+  \end{enumerate}
+  \item[\textup{(c)}] \textbf{Three-regime operational phase partition.} Fix an upper-basin initial state $(r_A(0), r_B(0), r_{AB}(0)) \in \mathbb{R}_{>0}^3$, finite withdrawal horizon $T_{\mathrm{fade}} > 0$, and donor-viable parameters satisfying $\eta_A \alpha_{\mathrm{ctrl}} g_0 > 2\delta_A K_A$. Joint evaluation before and after $T_{\mathrm{fade}}$ partitions $(b_0, \alpha_{\mathrm{ctrl}})$ into three operational regimes: (I) \emph{Autonomous Generative Gift} ($r_B(T_{\mathrm{fade}}^-) > r_{\mathrm{thr}}$ and $\lim_{t\to\infty} r_B(t) = r_B^{\mathrm{aut}} > 0$, whose non-emptiness for the baseline parameterization is certified numerically via DOP853 below); (II) \emph{Cash-Dependent Patronage} ($r_B(T_{\mathrm{fade}}^-) > r_{\mathrm{thr}}$ yet $\lim_{t\to\infty} r_B(t) = 0$); and (III) \emph{Immediate Trojan-Horse Colonization} ($r_B(T_{\mathrm{fade}}^-) \le r_{\mathrm{thr}}$ while $r_A(T_{\mathrm{fade}}^-) > K_A$). In the degenerate low-control corner $\eta_A \alpha_{\mathrm{ctrl}} g_0 \le 2\delta_A K_A$, donor leverage cannot self-sustain independently of $r_{AB}$, so loss of $r_B$ produces mutual extinction rather than asymmetric donor capture.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm3}.
+\end{proof}
+
+\noindent\textbf{Modeled numerical verification (Grade~A).} Evaluating System~\eqref{eq:trojan-3d-a}--\eqref{eq:trojan-3d-ab} over an $81 \times 81$ grid in $(b_0, \alpha_{\mathrm{ctrl}}) \in [0, 1] \times [0.05, 0.95]$ with withdrawal at $T_{\mathrm{fade}} = 45$ (\emph{Modeled}; parameters recorded verbatim in \file{data/metrics.json}) reveals a striking diagnostic result (Figure~\ref{fig:gift-helix}b--c): only \textbf{$23.72\%$} of the parameter domain sustains an autonomous generative gift, whereas \textbf{$59.43\%$} falls into cash-dependent patronage (deceptively healthy while cash flows, collapsing completely upon exit) and \textbf{$16.86\%$} triggers immediate Trojan-horse colonization. Three exact DOP853 trajectories illustrate the sharp separation:
+\begin{itemize}
+  \item \emph{Autonomous Generative Gift} ($\alpha_{\mathrm{ctrl}} = 0.38$, $b_0 = 0.05$): pre-fade state $(r_A, r_B, r_{AB}) = (7.145, 4.365, 6.751)$ transitions cleanly upon gift withdrawal ($g \to 0$) to the self-sustaining autonomous equilibrium $(3.798, 1.916, 3.094)$, retaining \textbf{$43.89\%$} of recipient capacity and a thriving shared commons without external subsidy.
+  \item \emph{Cash-Dependent Patronage} ($\alpha_{\mathrm{ctrl}} = 0.48, b_0 = 0.40$): pre-fade capacity looks misleadingly healthy at $(7.204, 2.664, 4.877)$, yet withdrawing disbursement triggers total systemic collapse to $(1.62 \times 10^{-7}, 9.27 \times 10^{-14}, 5.81 \times 10^{-12})$, a retention ratio of $3.48 \times 10^{-14}$.
+  \item \emph{Immediate Trojan-Horse Colonization} ($\alpha_{\mathrm{ctrl}} = 0.84, b_0 = 0.60$): recipient capacity and shared commons are extinguished \emph{before} withdrawal ($r_B = 9.64 \times 10^{-18}$, $r_{AB} = 2.92 \times 10^{-10}$) while donor leverage swells to $r_A = 4.271$.
+\end{itemize}
+Notice how Theorem~\ref{thm:trojan} directly validates \citet{huang2026aid_dependency}'s central thesis: two assistance packages with identical disbursement volume $g_0 = 1$ can appear nearly indistinguishable in cross-sectional pre-withdrawal snapshots while belonging to opposite dynamical universes under the Fading Test.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gift_helix_colonization.pdf}
+\caption{Verification of Theorems~\ref{thm:gift-helix} and~\ref{thm:trojan} and live C++20 \texttt{klimax::registers} invariants (\file{data/metrics.json}). \textbf{(a)} Reciprocity helix ($\phi=0.12 < \phi_{\mathrm{crit}} = 0.8971$) vs.\ C++20 decoupled zombie treaty ($r \to 1.52 \times 10^{-9}$, $m \to m_s = 1.3715$) and supercritical Hopf contestation cycle ($T = 4.272$). \textbf{(b)} Coupled 3D Trojan-horse phase diagram partitioning $(b_0, \alpha_{\mathrm{ctrl}})$ into Autonomous Generative ($23.7\%$), Cash-Dependent Patronage ($59.4\%$), and Immediate Colonization ($16.9\%$), compared against the uncoupled bound. \textbf{(c)} Huang's Fading Test ($g \to 0$ at $T_{\mathrm{fade}}=45$): autonomous retention ($43.89\%$) vs.\ patronage collapse ($3.48 \times 10^{-14}$) and Trojan-horse annihilation. \textbf{(d)} Exact C++20 2-cell procedural holonomy ($\|\Omega\|=1$), 4-party sheaf frustration ($0.000$ consensus vs.\ $0.3825$ divergent), and 25-clone anti-cloning invariance ($89.29\%$ raw vs.\ $25.00\%$ principal-weighted).}
+\label{fig:gift-helix}
+\end{figure}
+
+\subsection{Theorem 4: Non-Commodification and Ledger-Homomorphism Crowding-Out Hysteresis}
+\label{sec:thm-commodification}
+
+We now formalize why attempting to ``scale'' or ``incentivize'' gifts through monetary pricing or strict transactional scorekeeping frequently backfires \citep{Titmuss1970,FreyOberholzerGee1997,GneezyRustichini2000,Bowles2008}. Under Axiom~\ref{ax:non-substitutability}, introducing a commodification or ledger-monetization fraction $\lambda_{\mathrm{com}} \in [0, 1]$ transforms the bilateral co-experience equation~\eqref{eq:bilateral-coexp} into
+\begin{equation}
+  \dot{r} = \eta\,\Psi_{\mathrm{eff}}(\lambda_{\mathrm{com}})\,\mathcal{C}(r) - \delta_r r,
+  \qquad
+  \Psi_{\mathrm{eff}}(\lambda_{\mathrm{com}}) := \psi_0\,e^{-\gamma_{\mathrm{com}}\lambda_{\mathrm{com}}}\,(1 - \lambda_{\mathrm{com}})\,g_0,
+  \label{eq:commodification-ode}
+\end{equation}
+where $\psi_0 \in (0, 1]$ is baseline unmonetized alignment and $\gamma_{\mathrm{com}} > 0$ measures motivational crowding-out sensitivity.
+
+\begin{theorem}[Non-Commodification Crowding-Out Fold and De-Monetization Hysteresis]
+\label{thm:non-commodification}
+Consider Equation~\eqref{eq:commodification-ode} with $\eta, \delta_r, K_{\mathrm{eff}}, \gamma_{\mathrm{com}} > 0$ and baseline alignment above activation ($\psi_0 g_0 > 2\delta_r K_{\mathrm{eff}}/\eta$):
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Unique crowding-out fold.} The effective co-experience gain $\Psi_{\mathrm{eff}}(\lambda_{\mathrm{com}})$ is strictly decreasing on $[0, 1]$ from $\psi_0 g_0$ to $0$. Consequently, there exists a unique critical commodification threshold $\lambda_{\mathrm{com}}^{\mathrm{crit}} \in (0, 1)$ solving
+  \begin{equation}
+    \psi_0\,e^{-\gamma_{\mathrm{com}}\lambda_{\mathrm{com}}^{\mathrm{crit}}}\,(1 - \lambda_{\mathrm{com}}^{\mathrm{crit}})\,g_0
+    \;=\; \frac{2\,\delta_r\,K_{\mathrm{eff}}}{\eta}.
+    \label{eq:lambda-com-crit}
+  \end{equation}
+  Increasing monetization past $\lambda_{\mathrm{com}}^{\mathrm{crit}}$ triggers a discontinuous saddle-node collapse from the strictly positive upper relational state $r_+^*(\lambda_{\mathrm{com}}^{\mathrm{crit}}) = K_{\mathrm{eff}}$ directly to $r = 0$.
+  \item[\textup{(b)}] \textbf{Irreversible de-monetization hysteresis.} Because $r = 0$ remains locally asymptotically stable with strictly negative eigenvalue $-\delta_r < 0$ for every $\lambda_{\mathrm{com}} \in [0, 1]$ (with basin $[0, r_-^*(\lambda_{\mathrm{com}}))$), once a gift system collapses past $\lambda_{\mathrm{com}}^{\mathrm{crit}}$, merely removing the monetary price ($\lambda_{\mathrm{com}} \to 0$) cannot restore relational wealth under any perturbation smaller than $r_-^*(0)$. Recovery requires fresh non-monetized co-experience scaffolding ($s_{\mathrm{co}} > s_{\mathrm{crit}}$ for $T > T_{\min}$ as in Theorem~\ref{thm:alignment}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm4}.
+\end{proof}
+
+\noindent\textbf{Modeled numerical verification (Grade~A).} For $\psi_0 = 0.85$, $\gamma_{\mathrm{com}} = 1.35$, $\eta = 2.0$, $\delta_r = 0.45$, $K_{\mathrm{eff}} = 0.80$, and $g_0 = 1.0$ (\emph{Modeled}), Equation~\eqref{eq:lambda-com-crit} yields the exact fold $\lambda_{\mathrm{com}}^{\mathrm{crit}} = 0.3346$ (Figure~\ref{fig:gift-align}c). Unmonetized relational wealth begins at $r_+^*(0) = 3.600$, declines continuously to the analytical fold limit $K_{\mathrm{eff}} = 0.800$ (last discrete grid sample $0.8944$ at $\lambda_{\mathrm{com}} = 0.3324$), and then drops discontinuously to $0.0$ across $\lambda_{\mathrm{com}}^{\mathrm{crit}}$. Sweeping $\lambda_{\mathrm{com}}$ back down to $0.0$ even with a $+0.02$ baseline perturbation leaves relational wealth trapped identically at $0.0$, mathematically reproducing the post-fine persistence observed by \citet{GneezyRustichini2000} and validating Titmuss's warning that marketization inflicts path-dependent structural damage on civic gift ecosystems.
+
+\subsection{Theorem 5: Hegemonic Equivalence Capture, Cooperative Power Amplification, Multilateral Pooling Caps, and Anti-Cloning}
+\label{sec:thm-pooling}
+
+In international diplomacy, evaluating whether an exchange is ``reciprocal'' requires a shared equivalence gauge $\sim_t \in \Eq(\mathcal{G}; \Ksp_{\le t})$ stabilized through second-order convention equilibria ($\sim^*$; \citealp{Tarski1955}) and weighted across stakeholders by meta-power vector $\mathbf{p} = (p_1, \dots, p_N) \in \Delta^{N-1}$:
+\begin{equation}
+  \Deff(x, y) := \sum_{k=1}^{N} p_k\,D^{(k)}(x, y), \qquad \sum_{k=1}^{N} p_k = 1.
+  \label{eq:deff-def}
+\end{equation}
+A foundational error in conventional development governance is assuming that pooling contributions $c_1, \dots, c_D > 0$ ($C_{\mathrm{tot}} = \sum_{d=1}^D c_d$, funding shares $s_d := c_d / C_{\mathrm{tot}}$) sets each donor's governance power equal to its share ($p_d = s_d$). In any collective decision board operating as a weighted voting simple game $[q; w_1, \dots, w_N]$ with normalized weights $\sum_k w_k = 1$ and strict quota $q \in [1/2, 1)$, a coalition $S$ wins iff $\sum_{k \in S} w_k > q$, and actor $k$'s actual voting power is given by its \emph{Shapley--Shubik index} $\phi_k^{\mathrm{SS}}$ \citep{ShapleyShubik1954} or normalized \emph{Banzhaf index} $\beta_k$ \citep{Banzhaf1965,FelsenthalMachover1998}, where
+\begin{equation}
+  \phi_k^{\mathrm{SS}} := \sum_{\substack{S \subseteq \{1,\dots,N\}:\; k \in S \\ S \text{ wins},\; S\setminus\{k\} \text{ loses}}} \frac{(|S|-1)!\,(N-|S|)!}{N!},
+  \qquad
+  \beta_k := \frac{\eta_k}{\sum_{j=1}^{N} \eta_j},
+  \label{eq:ss-bz-def}
+\end{equation}
+with $\eta_k$ counting the swings in which $k$ is pivotal. Let $\HHI(\mathbf{w}) := \sum_{k=1}^N w_k^2$ and define the effective actor count strictly as $\Neff(\mathbf{w}) := 1/\HHI(\mathbf{w})$ (never conflated with dissimilarity $\Deff$).
+
+\begin{theorem}[Hegemonic Capture, Cooperative Power Amplification, Pooling Caps, and Anti-Cloning]
+\label{thm:pooling-power}
+Consider a multilateral governance charter with power-mediated equivalence dissimilarity $\Deff$ (Equation~\eqref{eq:deff-def}) and weighted voting game $[q; \mathbf{w}]$ ($q \in [1/2, 1)$):
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Hegemonic equivalence capture and nonlinear power amplification.} Suppose a transition $G \to G'$ leaves coalition $S$'s gauge undisturbed ($D^{(k)}(G, G') = 0$ for all $k \in S$), reduces host autonomy by $\Gamma_B(G) - \Gamma_B(G') \ge \Delta_{\mathrm{aut}} > \varepsilon$ with $D^{(B)}(G, G') = \Delta_{\mathrm{aut}}$, and satisfies $D^{(j)}(G, G') \le \Delta_{\mathrm{aut}}$ for every non-coalition stakeholder $j \notin S$ (in particular when $S = \{1, \dots, N\} \setminus \{B\}$). Then $\Deff(G, G') \le (1 - p_S)\Delta_{\mathrm{aut}} < \varepsilon$, falsely certifying clientelism as ``equivalent mutual partnership,'' whenever combined voting power satisfies $p_S := \sum_{k \in S} p_k > p_{\mathrm{crit}} := 1 - \varepsilon/\Delta_{\mathrm{aut}}$. Under uncapped dollar-weighted voting ($w_d = s_d$):
+  \begin{enumerate}
+    \item[\textup{(i)}] If $\max_d s_d > q$, the lead donor becomes an exact \emph{dictator} ($\phi_{\max}^{\mathrm{SS}} = \beta_{\max} = 1$, while every other contributor has exact zero voting power), triggering unilateral capture for every $\varepsilon > 0$ even if $\max_d s_d$ barely exceeds $1/2$.
+    \item[\textup{(ii)}] If $1 - q < \max_d s_d \le q$, the lead donor acquires \emph{unilateral veto power} (appearing in every winning coalition and blocking all other donors acting alone). In concentrated donor pools, unilateral veto power amplifies pivotal voting power strictly above raw funding share at intermediate supermajorities (such as $q = 2/3$), whereas stringent supermajorities approaching unanimity (such as $q = 3/4$) compress individual Shapley--Shubik and Banzhaf indices even as unilateral blocking power persists.
+  \end{enumerate}
+  \item[\textup{(b)}] \textbf{Mutual autonomy floor, iterative pooling caps, and dual-chamber parity.}
+  \begin{enumerate}
+    \item[\textup{(i)}] Enforcing the \emph{mutual autonomy floor}
+    \begin{equation}
+      \Daut(x, y) := \max\!\left(\Deff(x, y),\; \max_{k} \max\bigl(0,\; \Gamma_k(x) - \Gamma_k(y)\bigr)\right)
+      \label{eq:d-aut}
+    \end{equation}
+    guarantees $\Daut(G, G') \ge \Delta_{\mathrm{aut}} > \varepsilon$ for every power vector $\mathbf{p} \in \Delta^{N-1}$, blocking both single-donor and coalition equivalence capture.
+    \item[\textup{(ii)}] Applying iterative weight capping $w_d \le \bar{w}$ with $\bar{w} \in [1/D, \min(q, 1 - q))$ guarantees zero dictators and zero unilateral vetoes, bounds concentration $\HHI(\mathbf{w}) \le \bar{w}$ (hence $\Neff(\mathbf{w}) \ge 1/\bar{w}$), and forces minimum winning coalition size $c_{\min} \ge \lfloor q/\bar{w} \rfloor + 1$.
+    \item[\textup{(iii)}] Combining a donor-chamber cap $\bar{w} \in [1/D, \min(q_D, 1 - q_D))$ with a \emph{Dual-Chamber 50/50 Parity} rule (requiring concurrent approval from both the capped donor chamber at quota $q_D$ and an equal-vote recipient chamber of $n_R$ hosts at strict quota $q_R < 1 - 1/n_R$, with $n_R \ge 3$ whenever $q_R \ge 1/2$) eliminates all unilateral vetoes across both chambers and raises minimum capture coalition size to $c_{\min} \ge (\lfloor q_D / \bar{w} \rfloor + 1) + (\lfloor n_R q_R \rfloor + 1)$. By contrast, Dual-Chamber parity \emph{without} a donor-chamber cap preserves a unilateral anchor-donor veto whenever $\max_d s_d > 1 - q_D$.
+  \end{enumerate}
+  \item[\textup{(c)}] \textbf{Principal-weighted anti-cloning invariance.} In human--AI or proxy-agency committees where a finite set of distinct principals $U$ instantiate multiplicities $m_u \ge 1$ ($I_u$ indexing principal $u$'s instances), raw instance-weighted voting allows a single principal to seize unbounded share $m_u / \sum_{v \in U} m_v \to 1$ as $m_u \to \infty$. By contrast, principal-weighted aggregation
+  \begin{equation}
+    \bar{s}_{\mathrm{princ}} := \frac{1}{|U|} \sum_{u \in U} \frac{1}{m_u} \sum_{i \in I_u} s_i
+    \label{eq:principal-invariance}
+  \end{equation}
+  is identically invariant to arbitrary cloning multiplicities $(m_u)_{u \in U}$ whenever clones echo their principal's signal ($s_i = \tilde{s}_u$ for $i \in I_u$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm5}.
+\end{proof}
+
+Theorem~\ref{thm:pooling-power} corrects a pervasive blind spot in multilateral aid reform: pooling money into a single account without capping voting weights or instituting bicameral host representation does not automatically neutralize bilateral hegemony. As Section~\ref{sec:mptf-case} demonstrates verbatim on the real UN Migration MPTF archive, a $50.22\%$ lead-donor share turns a $14$-donor pool into an exact $100.0\%$ dictatorship under simple majority, whereas the Dual-Chamber 50/50 + 20\% Cap architecture of Theorem~\ref{thm:pooling-power}(b)(iii) cuts maximum single-actor Shapley--Shubik power to $8.65\%$ and raises $\Neff$ from $3.24$ to $17.41$.
+
+\subsection{Proposition 6: Care-Ethics Constitutional \S3.6 Refusal Firewall and Four-Condition Anti-Hierarchy Screening}
+\label{sec:prop-care}
+
+Scalar welfare optimization invites a well-known diplomatic hazard: a donor package carrying hidden biometric surveillance, population value-steering, or debt-trap conditionality can achieve high aggregate funding scores ($F(P) \approx 1$) while violating recipient dignity and silencing persistent minorities. Grounding institutional admissibility in political care ethics \citep{Tronto1993,Tronto2013,Held2006,Fraser2009}, Dignity Constraint~8.5, and the anti-manipulation architecture of \citet{huang2026humanist} and \citet{huang2026multilateral_phronimos}, we formulate a non-scalar constitutional firewall.
+
+Let $\mathcal{P}$ be a finite set of candidate diplomatic transfer packages evaluated across $M$ distinct social attractors $\{A_1, \dots, A_M\}$, each characterized by population weight $w_m > 0$ ($\sum_m w_m = 1$) and persistence barrier depth $B_m > 0$. Each package $P \in \mathcal{P}$ carries a categorical standing profile $\sigma(P) = (\sigma_1(P), \dots, \sigma_M(P)) \in \{\mathrm{Untenable}, \mathrm{Arguable}, \mathrm{Clear}\}^M$ (ordered $\mathrm{Clear} \succ \mathrm{Arguable} \succ \mathrm{Untenable}$), reading robustness $\rho(P) \in [0, 1]$, nominal fit score $F(P) \in [0, 1]$, and an explicit anti-manipulation predicate $\mathrm{steer}(P) \in \{\mathrm{false}, \mathrm{true}\}$ indicating whether $P$ conditions support on targeted population value-shift, algorithmic behavioral steering, or coercive biometric data capture.
+
+\begin{proposition}[Constitutional \S3.6 Refusal Firewall and Four-Condition Anti-Hierarchy Screen]
+\label{prop:care-refusal}
+Define the constitutional admissibility gate $\mathcal{A} : \mathcal{P} \to \{\mathrm{Admitted}, \mathrm{Refused}\}$ by $\mathcal{A}(P) = \mathrm{Refused}$ iff $\mathrm{steer}(P) = \mathrm{true}$, and let $\mathcal{P}_{\mathrm{adm}} := \{P \in \mathcal{P} : \mathcal{A}(P) = \mathrm{Admitted}\}$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Lexicographic non-scalar refusal (\S3.6 firewall).} For every package $P$ with $\mathrm{steer}(P) = \mathrm{true}$, $\mathcal{A}(P) = \mathrm{Refused}$ holds deterministically regardless of nominal fit $F(P)$, reading robustness $\rho(P)$, or majority standing. No continuous scalar utility trade-off can override the refusal boundary, upholding Dignity Constraint~8.5.
+  \item[\textup{(b)}] \textbf{Ordinal persistent-minority protection and leximin bridging.} Fix a persistent-minority barrier floor $B_{\min} > 0$ ($B_{\min} = 0.5$ in Section~\ref{sec:cpp-phainein}). Over $\mathcal{P}_{\mathrm{adm}}$, define the persistent-minority harm set $H_{\mathrm{min}}(P) := \{A_m : B_m \ge B_{\min} \text{ and } \sigma_m(P) = \mathrm{Untenable}\}$. Evaluating packages on their vector standing profile without cross-dimension scalar collapse ensures that: (i) every package harming a persistent minority ($H_{\mathrm{min}}(P) \neq \emptyset$) carries an explicit named harm flag rather than being averaged away by majority mass; and (ii) the Pareto-undominated frontier and leximin-bridging ordering over $\mathcal{P}_{\mathrm{adm}}$ prioritize packages achieving full threshold coverage ($\sigma_m(P) \succeq \mathrm{Arguable}$ for all $m$).
+  \item[\textup{(c)}] \textbf{Four-condition anti-hierarchy certification definition.} We certify a transfer $\gamma$ as \emph{non-hierarchical generative diplomacy} when it jointly satisfies four auditable criteria, each independently necessary to block a distinct structural failure mode established in Theorems~\ref{thm:alignment}--\ref{thm:pooling-power} and Part~\textup{(a)}:
+  \begin{enumerate}
+    \item[\textup{(i)}] \emph{Opening:} $g_0 > 0$ and $\psi > \psi_{\mathrm{crit}}$ (Theorem~\ref{thm:alignment}), with $\lambda_{\mathrm{com}} < \lambda_{\mathrm{com}}^{\mathrm{crit}}$ (Theorem~\ref{thm:non-commodification});
+    \item[\textup{(ii)}] \emph{Path:} procedural consent precedes allocation (zero 2-cell procedural holonomy $\Omega = 0$; \citealp{huang2026procedural});
+    \item[\textup{(iii)}] \emph{Boundary:} survival under Huang's Fading Test (Theorem~\ref{thm:trojan}), binding mutual autonomy floor $\Daut$ and veto-free pooling cap (Theorem~\ref{thm:pooling-power}), and \S3.6 admissibility $\mathcal{A}(P) = \mathrm{Admitted}$;
+    \item[\textup{(iv)}] \emph{Foreseeability:} explicit accounting of foreseeable third-party externalities (\S3.5 discipline, implemented in Section~\ref{sec:third-party}).
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-prop6}.
+\end{proof}

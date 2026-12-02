@@ -1,0 +1,82 @@
+\begin{figure}[!t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=10mm and 14mm]
+  % Top-left: Generative Wealth / Meta-Structure S (Register \mathcal{O} + Pacing Layers)
+  \node[regbox, fill=lichenpale, draw=lichen, text width=6.4cm, minimum height=2.0cm] (GW) at (0, 8.0) {%
+    \textbf{Generative Wealth ($\GW$, Register $\mathcal{O}$)}\\[2pt]
+    Meta-structure $S \in \mathcal{G}$ on 2-complex $\Ksp = (V,E,F)$\\
+    Pacing $\Ksp_{\mathrm{slow}} \times \Ksp_{\mathrm{fast}}$ ($\nu_f \gg \nu_s$, $\phi_f \ll \phi_s$)\\
+    Stratified capacity $\vec{\Gamma}(S) \in \mathbb{R}_{\ge 0}^M$
+  };
+
+  % Top-right: Relational Wealth R_W (Register \mathcal{R})
+  \node[regbox, fill=slatepale, draw=slate, text width=6.4cm, minimum height=2.0cm] (RW) at (13.8, 8.0) {%
+    \textbf{Relational Wealth ($\RW$, Register $\mathcal{R}$)}\\[2pt]
+    Non-depletable value in the ``between'' of ties\\
+    Hill-$n$ conversion $\mathcal{C}_n(r)$; separatrix $r_-(g)$\\
+    Kramers resilience vs.\ exclusion trap
+  };
+
+  % Center bridge: Symbolic / Zoning Register \mathcal{M} & Interpretive Operators
+  \node[regbox, fill=sandpale, draw=sand, text width=9.0cm, minimum height=1.55cm] (RegM) at (6.9, 4.0) {%
+    \textbf{Symbolic \& Zoning Register ($\mathcal{M}$) and Operators $\OpPi_\alpha$}\\[2pt]
+    Codes, CLT charters, budgets, equivalence $\sim_t \in \Eq(\mathcal{G};\Ksp_{\le t})$\\
+    Crystallization vs.\ zombie hysteresis \& echo capture ($\chi_{\mathrm{cap}}>1$)
+  };
+
+  % Bottom-left: Generation Order & Dynamic Equivalence
+  \node[regbox, fill=plumpale, draw=plum, text width=6.4cm, minimum height=2.0cm] (Helix) at (0, 0.0) {%
+    \textbf{Generation Order \& Equivalence}\\[2pt]
+    Acyclic chain $S \prec_{\mathrm{gen}} A \prec_{\mathrm{gen}} A' \prec_{\mathrm{gen}} A''$\\
+    Paige--Tarjan $\sim_{\mathrm{bis}}$; margin-$\eta$ core $\mathcal{C}_\eta$\\
+    Helix $[A'']_{\sim_t} = [A]_{\sim_t}$ vs.\ Sorites erosion
+  };
+
+  % Bottom-right: Political Economy, Allocation & Anti-Manipulation Scope Firewall
+  \node[regbox, fill=amberpale, draw=amber, text width=6.4cm, minimum height=2.0cm] (Power) at (13.8, 0.0) {%
+    \textbf{Political Economy \& Scope Firewall}\\[2pt]
+    Power $\Deff = \sum_{\alpha} p_\alpha D^{(\alpha)}$ vs.\ veto $\Dcum$\\
+    Reserves $\theta_{\mathrm{res}}$ ($g_1{+}g_2\le 1$), scaffolding $s_i$, MES\\
+    \textcolor{rose}{\textbf{Decl.\ \S 3.6 Firewall:}} refuses steering
+  };
+
+  % Top circulation: GW <-> RW
+  \draw[uparr] ($(GW.east)+(0,0.52)$) -- ($(RW.west)+(0,0.52)$)
+    node[midway, above=2.5pt, lab, text=lichen] {Co-creation expenditure $\mathcal{C}_n(r)$};
+  \node[lab, text=muted] at (6.9, 8.00) {\scriptsize expends $\phi\kappa g\,\mathcal{C}_n(r)$; generates $\eta g\,\mathcal{C}_n(r)$};
+  \draw[slatearr] ($(RW.west)+(0,-0.52)$) -- ($(GW.east)+(0,-0.52)$)
+    node[midway, below=2.5pt, lab, text=slate] {Meta-reinvestment $\mu r(1-g)$ \& Hodge flux};
+
+  % Connections into central Register M (clean spacious vertical corridors)
+  \draw[arr, draw=ink] ($(GW.south)+(1.85,0)$) -- ($(RegM.north)+(-2.1,0)$)
+    node[midway, right=4pt, lab, text=ink, fill=white, inner sep=1.2pt] {zoning \& 2-complex $F$};
+  \draw[slatearr] ($(RW.south)+(-1.85,0)$) -- ($(RegM.north)+(2.1,0)$)
+    node[midway, left=4pt, lab, text=slate, fill=white, inner sep=1.2pt] {recognition gate ($\OpPi_\alpha$)};
+  \draw[metaarr] ($(RegM.south)+(-2.1,0)$) -- ($(Helix.north)+(1.85,0)$)
+    node[midway, right=4pt, lab, text=plum, fill=white, inner sep=1.2pt] {codifies $\sim_t$};
+  \draw[amberarr] ($(RegM.south)+(2.1,0)$) -- ($(Power.north)+(-1.85,0)$)
+    node[midway, left=4pt, lab, text=amber, fill=white, inner sep=1.2pt] {enforces veto \& Firewall};
+
+  % Outer vertical left: GW <-> Helix
+  \draw[dnarr] ($(GW.south)+(-1.55,0)$) -- ($(Helix.north)+(-1.55,0)$)
+    node[midway, left=4pt, lab, text=rose] {actualization\\$S\to A\to A''$};
+  \draw[metaarr] ($(Helix.north)+(-0.35,0)$) -- ($(GW.south)+(-0.35,0)$)
+    node[midway, right=3pt, lab, text=plum] {isogenerative\\preservation\\($\phi_{\mathrm{eff}}<\phi_{\mathrm{crit}}$)};
+
+  % Outer vertical right: Power <-> RW
+  \draw[amberarr] ($(Power.north)+(0.35,0)$) -- ($(RW.south)+(0.35,0)$)
+    node[midway, left=3pt, lab, text=amber] {scaffolding $s_i$\\\& reserves\\($g_1+g_2\le 1$)};
+  \draw[dnarr] ($(RW.south)+(1.55,0)$) -- ($(Power.north)+(1.55,0)$)
+    node[midway, right=4pt, lab, text=rose] {Matthew-effect\\exclusion\\($r<r_-$)};
+
+  % Bottom horizontal: Power <-> Helix
+  \draw[metaarr] ($(Power.west)+(0,0.34)$) -- ($(Helix.east)+(0,0.34)$)
+    node[midway, above=2.5pt, lab, text=plum] {mediates $\Deff$, $[D]_{\equiv_{\varepsilon,\mathcal{C}_\eta}}$, and $D^*$};
+  \draw[arr, draw=ink, densely dotted] ($(Helix.east)+(0,-0.34)$) -- ($(Power.west)+(0,-0.34)$)
+    node[midway, below=2.5pt, lab, text=ink] {cumulative baseline audit $\Dcum(A_k; A_0)$};
+\end{tikzpicture}%
+}
+\caption{Three-register $(\mathcal{O}, \mathcal{R}, \mathcal{M})$ and generative-wealth circulation architecture of urban meta-structures. Open spatial--institutional capacity $\GW$ (Register~$\mathcal{O}$) on a layered urban 2-complex $\Ksp = (V,E,F)$ is expended via co-creation $\mathcal{C}_n(r)$ to generate non-depletable Relational Wealth $\RW$ (Register~$\mathcal{R}$), which must reinvest in meta-reproduction ($\mu r(1-g)$) or operate across decoupled pacing layers ($\phi_{\mathrm{eff}} < \phi_{\mathrm{crit}}$) to sustain a bistable urban helix. The symbolic and zoning register ($\mathcal{M}$) couples physical substrates and lived ties through stratum-indexed interpretive operators $\OpPi_\alpha$, exposing risks of zombie-code hysteresis, echo-chamber capture, and Sorites creeping enclosure that are arrested by cumulative stratified vetoes ($\Dcum$), land-conserving reserves ($g_1 + g_2 \le 1$), joint space--scaffolding budgets, and the Constitutional Anti-Manipulation Scope Firewall (Neutrality Declaration, \S 3.6).}
+\label{fig:urban-arch}
+\end{figure}

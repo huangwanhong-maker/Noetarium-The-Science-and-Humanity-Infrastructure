@@ -1,0 +1,106 @@
+\section{Political Economy of Municipal Allocation}
+\label{sec:allocation}
+
+Because well-located urban land, unencumbered civic shells, flexible zoning rights, and municipal capital budgets are strictly scarce, treating urban meta-structures as Generative Wealth turns urban design into an explicit problem of \emph{nonconvex resource allocation and spatial political economy}.
+
+\subsection{The Four Political-Economy Axes of Generative Expenditure}
+\label{sec:pe-axes}
+
+Expending $\GW$ to generate $\RW$ inside real cities is never politically neutral. Every urban meta-structure activates four interlocking power asymmetries extending \citet{Arnstein1969}, \citet{Hirschman1970}, \citet{Smith1979}, \citet{Marcuse1985}, \citet{Harvey2012}, and \citet{huang2026metapower}:
+\begin{enumerate}
+  \item \textbf{Access rights (differential conversion):} Formal legal openness (``open to the public'') masks deep inequality whenever time poverty, unpaid care loads, permit fees, liability hurdles, or sparse civic networks hold marginalized households below $r_-(g)$ (Theorem~\ref{thm:poverty}; \citet{Sen1999,Tronto2013}).
+  \item \textbf{Directional control (first-mover lock-in):} Multiple incompatible actualizations $A_1, A_2$ compete over any open meta-structure $S$. Whichever coalition acts first locks in sunk physical and commercial configurations that depress shared openness below rival strata's fold thresholds (Theorem~\ref{thm:exclusion}).
+  \item \textbf{Interpretive valuation (equivalence capture and variance creep):} Concentrated meta-power ($p_{\mathrm{dom}} \ge 1 - \varepsilon/\bar{\Delta}_{-\mathrm{dom}}$) enables dominant coalitions to declare speculative displacement value-preserving (Theorem~\ref{thm:capture}), inflicting hermeneutical erasure \citep{Fricker2007}, while unanchored step-wise reviews permit Sorites creeping enclosure (Corollary~\ref{cor:sorites}).
+  \item \textbf{Spacetime surplus circulation (rent-gap colonization):} When resident co-creation elevates neighbourhood relational vitality, unregulated land and short-term rental markets capitalize that collective relational surplus into private ground rent \citep{Rosen1974,Smith1979,WachsmuthWeisler2018}, displacing its creators in the urban manifestation of \emph{generativity colonization} \citep{Polanyi2001,LeesSlaterWyly2008,huang2026colonisation}.
+\end{enumerate}
+
+\subsection{Continuous Scaffolding Production and Exact Nonconvex Allocation}
+\label{sec:nonconvex-allocation}
+
+Consider a municipality allocating a scarce civic budget $B > 0$ across $N \ge 2$ heterogeneous urban districts $i \in \{1, \dots, N\}$ with welfare or population weights $w_i > 0$, initial relational endowments $r_{i,0} > 0$, and baseline participation barriers $K_{i,0} > 0$. Each district receives an open meta-structural spatial allocation $g_i \ge 0$ and an optional relational scaffolding outlay $s_i \ge 0$ subject to the strict municipal budget constraint
+\begin{equation}
+  \sum_{i=1}^N (g_i + s_i) \;\le\; B, \qquad g_i \ge 0,\quad s_i \ge 0.
+  \label{eq:budget-constraint}
+\end{equation}
+Local spatial openness exhibits diminishing marginal absorption due to finite resident time, street frontage, and walkable catchment:
+\begin{equation}
+  g_{\mathrm{eff}}(g_i) \;:=\; \frac{g_i}{1 + \lambda g_i}, \qquad \lambda > 0.
+  \label{eq:spatial-sat}
+\end{equation}
+Rather than treating scaffolding as an exogenous binary jump, we model \emph{continuous diminishing-returns scaffolding production} \citep{WoodBrunerRoss1976}, where outlay $s_i \ge 0$ lowers District~$i$'s participation barrier smoothly toward an irreducible institutional floor $K_{i,\min} = \rho_{\min} K_{i,0}$ ($\rho_{\min} \in (0, 1)$) while seeding initial organizational capacity:
+\begin{equation}
+  K_i(s_i) \;=\; K_{i,\min} + \bigl(K_{i,0} - K_{i,\min}\bigr)\,e^{-\gamma_K s_i}, \qquad
+  r_{i,0}^{\mathrm{eff}}(s_i) \;=\; r_{i,0} + r_{\mathrm{seed}}^{\max}\bigl(1 - e^{-\gamma_r s_i}\bigr),
+  \label{eq:scaf-prod}
+\end{equation}
+with $\gamma_K, \gamma_r > 0$ and $r_{\mathrm{seed}}^{\max} > 0$. By Theorem~\ref{thm:poverty}(b), District~$i$'s long-run relational wealth $r_i^*(g_i, s_i)$ equals the upper stable equilibrium $r_{i,+}\bigl(g_{\mathrm{eff}}(g_i); K_i(s_i)\bigr)$ whenever $g_{\mathrm{eff}}(g_i) > g_{\mathrm{fold}}(K_i(s_i))$ and $r_{i,0}^{\mathrm{eff}}(s_i) > r_{i,-}\bigl(g_{\mathrm{eff}}(g_i); K_i(s_i)\bigr)$, and $0$ otherwise. The planner maximizes aggregate weighted relational wealth $W_{\mathrm{tot}}(\mathbf{g}, \mathbf{s}) := \sum_{i=1}^N w_i\,r_i^*(g_i, s_i)$.
+
+\begin{theorem}[Nonconvex Municipal Allocation Under Continuous Scaffolding Production]
+\label{thm:allocation}
+Consider the municipal optimization problem $\max_{\mathbf{g},\mathbf{s} \ge 0} \sum_{i=1}^N w_i r_i^*(g_i, s_i)$ subject to~\eqref{eq:budget-constraint}--\eqref{eq:scaf-prod}:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Corner-concentration trap under pure spatial allocation ($s_i \equiv 0$).} For $N = 2$ with $w_1 = w_2 = 1$, suppose District~2 cannot activate under pure spatial funding even at the full budget (either $g_{\mathrm{eff}}(B) \le g_{\mathrm{fold}}(K_{2,0})$, or $g_{\mathrm{eff}}(B) > g_{\mathrm{fold}}(K_{2,0})$ with $r_{2,0} < r_{2,-}(g_{\mathrm{eff}}(B); K_{2,0})$), while District~1 is activatable ($g_{\mathrm{eff}}(x) > g_{\mathrm{fold}}(K_{1,0})$ and $r_{1,0} > r_{1,-}(g_{\mathrm{eff}}(x); K_{1,0})$ for some $x \in (0, B]$). Then $r_2^*(B - x, 0) \equiv 0$ for every $x \in [0, B]$, forcing the pure spatial maximizer uniquely to the polar corner $(g_1, g_2) = (B, 0)$ that concentrates $100\%$ of scarce meta-structures in District~1 and leaves District~2 permanently inactive. More generally, for $N \ge 2$ heterogeneous districts with at least one pure-space-activatable district, every district $j$ satisfying either $g_{\mathrm{eff}}(B) \le g_{\mathrm{fold}}(K_{j,0})$ or $r_{j,0} < r_{j,-}(g_{\mathrm{eff}}(B); K_{j,0})$ receives $g_j = 0$ under any pure-space utilitarian optimum.
+  \item[\textup{(b)}] \textbf{Strict Pareto-aggregate dominance and coupled KKT characterization.} Suppose a feasible joint allocation $(\mathbf{g}, \mathbf{s})$ with active set $\mathcal{I}_+ := \{i \mid r_i^*(g_i, s_i) > 0\}$ activates at least one previously trapped district ($j \in \mathcal{I}_+$ with $s_j > 0$) whose unlocked unsaturated relational yield exceeds the diminishing marginal loss in saturated core districts:
+  \begin{equation}
+    \sum_{j \in \mathcal{I}_+ \setminus \mathcal{I}_{\mathrm{pure}}} w_j\,r_{j,+}\bigl(g_{\mathrm{eff}}(g_j); K_j(s_j)\bigr)
+    \;>\; \sum_{i \in \mathcal{I}_{\mathrm{pure}}} w_i\!\Bigl[r_{i,+}\bigl(g_{\mathrm{eff}}(g_i^{\mathrm{pure}}); K_{i,0}\bigr) - r_{i,+}\bigl(g_{\mathrm{eff}}(g_i); K_i(s_i)\bigr)\Bigr].
+    \label{eq:joint-dominance}
+  \end{equation}
+  Then joint space--scaffolding allocation strictly dominates \emph{every} pure spatial allocation on both aggregate citywide $\RW$ and cross-district inclusion. Moreover, partition $\mathcal{I}_+ = \mathcal{I}_+^{\mathrm{free}} \cup \mathcal{I}_+^{\mathrm{bind}}$ into active districts whose activation separatrix is strictly slack ($\nu_i = 0$) versus binding ($\nu_j > 0$, $r_{j,0}^{\mathrm{eff}}(s_j^*) = r_{j,-}(g_{\mathrm{eff}}(g_j^*); K_j(s_j^*))^+$). At any differentiable interior optimum on $\mathcal{I}_+$, the Karush--Kuhn--Tucker (KKT) conditions equalize marginal spatial return across all non-binding active districts,
+  \begin{equation}
+    w_i\,\frac{\partial r_{i,+}}{\partial g_{\mathrm{eff}}}\,g_{\mathrm{eff}}'(g_i^*) \;=\; \Lambda \qquad \forall i \in \mathcal{I}_+^{\mathrm{free}},
+    \label{eq:kkt-g}
+  \end{equation}
+  (with $w_i\,\frac{\partial r_{i,+}}{\partial K_i} K_i'(s_i^*) = \Lambda$ whenever $s_i^* > 0$ on $\mathcal{I}_+^{\mathrm{free}}$), while every binding-separatrix district $j \in \mathcal{I}_+^{\mathrm{bind}}$ obeys the coupled optimality conditions
+  \begin{equation}
+  \begin{aligned}
+    w_j\,\frac{\partial r_{j,+}}{\partial g_{\mathrm{eff}}}\,g_{\mathrm{eff}}'(g_j^*) - \nu_j\,\frac{\partial r_{j,-}}{\partial g_{\mathrm{eff}}}\,g_{\mathrm{eff}}'(g_j^*) &\;=\; \Lambda, \\
+    w_j\,\frac{\partial r_{j,+}}{\partial K_j} K_j'(s_j^*) + \nu_j\!\left((r_{j,0}^{\mathrm{eff}})'(s_j^*) - \frac{\partial r_{j,-}}{\partial K_j} K_j'(s_j^*)\right) &\;=\; \Lambda.
+  \end{aligned}
+    \label{eq:kkt-bind}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm7}.
+\end{proof}
+
+\subsection{\texorpdfstring{$N = 2$}{N = 2} KKT Optimum, \texorpdfstring{$N = 12$}{N = 12} Heterogeneous Districts, and the Bridge to MES}
+\label{sec:allocation-audit}
+
+Suite~5 verifies Theorem~\ref{thm:allocation} at production parameters $\eta = 4.20$, $\delta_r = 0.45$, $\lambda = 1.50$, $\gamma_K = \gamma_r = 6.50$, $\rho_{\min} = 0.275$, and $r_{\mathrm{seed}}^{\max} = 0.77$ (calibrated so that $s = 0.18$ reduces $K_2 = 1.00 \to 0.50$ and seeds $r_{2,0} = 0.12 \to 0.65$).
+
+In the two-district continuous KKT benchmark ($B = 1.00$, $K_1 = 0.65, r_{1,0} = 1.60$, $K_2 = 1.00, r_{2,0} = 0.12$), pure open-space allocation collapses to the polar corner $g_1 = 1.0000$, yielding $W_{\mathrm{pure}} = 3.6165$ with District~2 permanently at $r_2^* = 0$. Solving the continuous KKT optimum jointly over $(g_1, g_2, s_2)$ reveals a striking leverage effect: devoting just \textbf{$s_2^* = 0.0396$} ($3.96\%$ of the municipal budget) to relational scaffolding lowers District~2's barrier to $K_2(s_2^*) = 0.8355$ and unlocks a balanced spatial split $(g_1^*, g_2^*) = (0.4615, 0.4989)$, lifting equilibrium relational wealth to $(r_1^*, r_2^*) = (2.3669, 2.3686)$ and total citywide output to \textbf{$W_{\mathrm{joint}} = 4.7354$}, a \textbf{$+30.94\%$} aggregate surplus gain alongside near-perfect equity (Figure~\ref{fig:allocation}(a)). Verifying~\eqref{eq:kkt-g}--\eqref{eq:kkt-bind} explicitly confirms that District~1 sits in the unconstrained interior ($\nu_1 = 0$, shadow budget price $\Lambda = 3.5249$) while District~2 sits tightly on its binding activation separatrix (gap $8.57 \times 10^{-10}$, explaining why $g_2^* > g_1^*$ because extra spatial allocation eases $r_{2,-}$ via $\partial r_{2,-}/\partial g_{\mathrm{eff}} < 0$), with exact matching shadow multiplier $\nu_2 = 0.0866$ across both $\partial\mathcal{L}/\partial g_2 = 0$ ($\nu_2 = 0.086610$) and $\partial\mathcal{L}/\partial s_2 = 0$ ($\nu_2 = 0.086619$). Across the 2D parameter sweep $(B, K_2/K_1) \in [0.55, 1.80] \times [1.00, 2.30]$, joint allocation delivers a \textbf{median surplus gain of $+34.67\%$} and a \textbf{maximum gain of $+54.27\%$} (Figure~\ref{fig:allocation}(b)).
+
+To test scalability beyond stylized two-district settings, Suite~5 solves the exact global optimum via dynamic programming ($\Delta b = 0.02$, $300$ budget quanta) across an \textbf{$N = 12$ heterogeneous urban district city} ($B_{\mathrm{city}} = 6.00$) spanning four Advantaged Core districts (D01--D04: $K_0 \in [0.56, 0.70]$, $r_0 \in [1.20, 1.65]$), four Transitional Middle districts (D05--D08: $K_0 \in [0.80, 0.96]$, $r_0 \in [0.20, 0.42]$), and four Underserved Periphery districts (D09--D12: $K_0 \in [1.02, 1.28]$, $r_0 \in [0.07, 0.14]$). Table~\ref{tab:allocation-ndistrict} and Figure~\ref{fig:allocation}(c) compare four realistic municipal budgeting regimes.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\caption{Exact $N = 12$ Heterogeneous District Allocation Benchmark ($B_{\mathrm{city}} = 6.00$, Exact DP $\Delta b = 0.02$, Suite~5, Grade~A).}
+\label{tab:allocation-ndistrict}
+\begin{tabularx}{\linewidth}{@{}L{0.25\linewidth}R{0.13\linewidth}C{0.11\linewidth}R{0.11\linewidth}R{0.12\linewidth}Y@{}}
+\toprule
+Municipal Policy & Total Weighted $\RW$ & Active Districts & District Gini & Scaffolding Share & Distributional Mechanism \\
+\midrule
+Pure-Space Utilitarian & $24.4737$ & $7 / 12$ & $0.4411$ & $0.00\%$ & Concentrates all $B$ in D01--D07; D08--D12 completely excluded ($r_i^*=0$). \\
+\addlinespace[2.5pt]
+Uniform Space-Only & $15.6641$ & $6 / 12$ & $0.5207$ & $0.00\%$ & Equal spatial split ($g_i=0.50$) wastes half of $B$ below thresholds; pushes D07 inactive. \\
+\addlinespace[2.5pt]
+Fixed-Split Space+Scaf & $26.4001$ & $12 / 12$ & $0.0460$ & $22.00\%$ & Activates all districts ($+7.87\%$ vs.\ pure) but overspends $s_i$ on already-active Core. \\
+\addlinespace[2.5pt]
+\textbf{Optimal Joint Space+Scaf} & $\mathbf{28.6840}$ & $\mathbf{12 / 12}$ & $\mathbf{0.0512}$ & $\mathbf{4.67\%}$ & \textbf{$+17.20\%$ surplus vs.\ pure space}; targets $s_i > 0$ exclusively to D07--D12 ($s_i = 0$ on D01--D06). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:allocation-ndistrict} exposes two critical lessons for municipal finance. First, naive spatial egalitarianism (\emph{Uniform Space-Only}) is strictly inferior to utilitarian concentration on \emph{both} efficiency ($15.66$ vs.\ $24.47$) and Gini equality ($0.5207$ vs.\ $0.4411$) because dividing physical space thinly without lowering participation thresholds wastes half the capital budget inside inert Allee traps. Second, targeted joint optimization (\emph{Optimal Joint Space+Scaf}) requires only \textbf{$4.67\%$} of the citywide budget in scaffolding, directed strictly to borderline and underserved districts D07--D12 ($s_i = 0$ on Core D01--D06), to achieve \textbf{$12/12$ full district activation}, cut Gini inequality by nearly ninefold ($0.4411 \to 0.0512$), and raise citywide relational wealth by \textbf{$+17.20\%$}. This continuous mechanism directly parallels the discrete proportional participatory budgeting result of \citet{PetersPierczynskiSkowron2021} and \citet{Faliszewski2023}: as verified empirically on Warsaw's 2023 participatory budget in Companion Paper~1B \citep{huang2026testing_urban_gw}, replacing greedy majoritarian allocation with the Method of Equal Shares triples funded civic projects ($22 \to 77$) and cuts voter exclusion by $42.7\%$ without adding a single unit of municipal funds.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_urban_allocation.pdf}
+\caption{Grade~A verification of Theorem~\ref{thm:allocation} (Suite~5, $\eta=4.20$, $\delta_r=0.45$, $\lambda=1.50$). \textbf{(a)} Continuous scaffolding production $K_2(s_2)$ and exact $N=2$ joint optimization ($B=1.00$): allocating only $s_2^* = 0.0396$ ($3.96\%$ of $B$) lifts total $\RW$ from pure-space max $3.6165$ ($r_2^*=0$) to $4.7354$ ($+30.94\%$, $r_1^*=2.3669$, $r_2^*=2.3686$). \textbf{(b)} 2D $(B, K_2/K_1)$ surplus-gain heatmap across $[0.55, 1.80] \times [1.00, 2.30]$ showing median gain $+34.67\%$ and maximum $+54.27\%$. \textbf{(c)} Exact $N=12$ heterogeneous district activation profile ($B_{\mathrm{city}}=6.00$): Pure-Space Utilitarian excludes five peripheral districts (Gini $0.4411$, total $24.47$), whereas Optimal Joint Space+Scaffolding activates all $12/12$ districts ($28.68$, $+17.20\%$, Gini $0.0512$) using only $4.67\%$ scaffolding share.}
+\label{fig:allocation}
+\end{figure}

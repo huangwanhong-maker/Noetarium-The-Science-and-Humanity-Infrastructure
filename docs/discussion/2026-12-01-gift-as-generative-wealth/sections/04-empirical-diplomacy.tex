@@ -1,0 +1,185 @@
+\section[Empirical Diplomatic Audits]{Empirical Diplomatic Audits Across Four Real-World Archives}
+\label{sec:empirical}
+
+To test Theorems~\ref{thm:alignment}--\ref{thm:pooling-power} against real diplomatic practice rather than stylized examples alone, \file{code/simulate_gift_gw.py} executes three reproducible empirical experiments (Experiments~E1--E3; Grade~B, \emph{Computed}, with exact cooperative-game power indices dual-verified across Python and C++20 to Grade~A) spanning four official global archives: (i) the International Aid Transparency Initiative (IATI) database and raw XML feed of the UN Migration Multi-Partner Trust Fund; (ii) a $1{,}000$-project World Bank IBRD/IDA portfolio paired with a $7{,}429$-PDF global UN and World Bank policy caveat audit; (iii) $26$ years of UN OCHA Financial Tracking Service humanitarian flows ($2000$--$2025$); and (iv) a cross-merged four-dataset diplomatic panel covering $G = 171$ UN~M49 economies across $2000$--$2020$. All statistics reported below match \file{data/metrics.json} verbatim.
+
+\subsection{Experiment E1: UN Migration Multi-Partner Trust Fund (Exact Cooperative-Game Power, Raw XML Disclosure, and Live Diplomatic Diagnostics)}
+\label{sec:mptf-case}
+
+The \textbf{UN Migration Multi-Partner Trust Fund} (\file{XI-IATI-UNPF-MPTF00193}, administered by the UN Multi-Partner Trust Fund Office) offers an ideal live testbed for Theorem~\ref{thm:pooling-power} because it was explicitly created as a pooled, multi-donor, multi-agency instrument implementing the Global Compact for Safe, Orderly and Regular Migration. Auditing the cached ODC-PDDL IATI archive confirms \textbf{$14$ contributing sovereign donors}, \textbf{$25$ incoming contributions totaling \$28,154,006.63}, \textbf{$15$ joint programmes} executed across \textbf{$12$ UN organizations} and \textbf{$14$ recipient jurisdictions}, forming a typed multilateral graph of \textbf{$56$ participants} and \textbf{$87$ institutional ties}.
+
+\subsubsection{Share-to-Power Amplification and Six Counterfactual Governance Rules}
+
+Evaluating raw contribution shares alone yields a deceptively reassuring picture: the largest contributor, Germany's BMZ (\texttt{DE-1}, \$14,139,412.22), accounts for $50.22\%$ of pooled funds, followed by the United Kingdom's FCDO (\texttt{GB-GOV-1}, \$4,849,972.94, $17.23\%$), Norway's Ministry of Foreign Affairs (\texttt{NO-4}, \$3,740,548.37, $13.29\%$), Denmark's Danida (\texttt{XM-DAC-3-1}, \$2,234,244.44, $7.94\%$), Sweden's Sida (\texttt{SE-0}, \$938,159.03, $3.33\%$), France (\texttt{FR-6}, $2.51\%$), Spain (\texttt{ES-5}, $2.12\%$), Portugal (\texttt{PT-GOV-1}, $1.59\%$), Mexico (\texttt{MX-GOV-1}, $1.24\%$), Ireland (\texttt{IE-GOV-1}, $0.20\%$), the Philippines (\texttt{PH-GOV-1}, $0.09\%$), Thailand (\texttt{TH-GOV-1}, $0.09\%$), Cyprus (\texttt{CY-GOV-1}, $0.08\%$), and T\"urkiye (\texttt{TR-GOV-1}, $0.07\%$). While donor concentration is substantial ($\HHI = 0.3085$, effective donor count $\Neff = 3.24$, top-three coalition share $80.73\%$), naive share accounting suggests that no single donor approaches $75\%$ unilateral control.
+
+To measure \emph{latent contribution-proportional leverage} under weighted-governance charters (analogous to Bretton Woods or replenishment-weighted boards, rather than asserting that the UN Migration MPTF Steering Committee literally casts dollar-weighted votes, as UN MPTF boards formally operate by consensus where anchor-donor exit leverage nonetheless shapes agenda setting), we compute exact cooperative-game voting power over all $2^{14} = 16{,}384$ donor coalitions (Equation~\eqref{eq:ss-bz-def}; Figure~\ref{fig:mptf}a and Table~\ref{tab:mptf-power-counterfactuals}), with every power index independently cross-verified against the live C++20 engine \texttt{multilateral-phronimos} to maximum error $\le 3.0 \times 10^{-14}$:
+\begin{itemize}
+  \item \textbf{Simple majority ($q > 50\%$):} Because \texttt{DE-1}'s share ($50.22\%$) exceeds $50\%$ by merely $0.22$ percentage points, Theorem~\ref{thm:pooling-power}(a)(i) activates with full force: \texttt{DE-1} becomes an exact \textbf{dictator} with Shapley--Shubik index $\phi_1^{\mathrm{SS}} = 100.0\%$ and Banzhaf index $\beta_1 = 100.0\%$, reducing the combined voting power of all $13$ remaining sovereign donors to exact \textbf{$0.00\%$} (C++20 cross-check error $2.40 \times 10^{-14}$).
+  \item \textbf{Two-thirds supermajority ($q > 66.67\%$):} Raising the quota eliminates dictatorship but leaves \texttt{DE-1} as the sole \textbf{unilateral veto player}, amplifying its Shapley--Shubik power to \textbf{$64.68\%$} (Banzhaf $53.78\%$), nearly $14.5$ percentage points above its funding share, while all $13$ co-donors share the residual $35.32\%$ (C++20 cross-check error $3.00 \times 10^{-14}$).
+  \item \textbf{Three-quarters supermajority ($q > 75\%$):} Even at a stringent $75\%$ quota, \texttt{DE-1} retains its sole unilateral veto ($\phi_1^{\mathrm{SS}} = 50.17\%$, $\beta_1 = 36.84\%$, C++20 error $1.35 \times 10^{-15}$), illustrating Theorem~\ref{thm:pooling-power}(a)(ii)'s compression of individual pivotal indices slightly below raw share ($50.22\%$) without removing unilateral blocking power.
+\end{itemize}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Exact Cooperative-Game Power Indices Across Six Counterfactual Governance Rules (Plus Uncapped Dual-Chamber Diagnostic) on the UN Migration MPTF (\file{XI-IATI-UNPF-MPTF00193}; $14$ Donors, $14$ Recipient Jurisdictions). Computed over all $2^{14}$ donor coalitions and exact $N = 28$ bicameral combinatorics.}
+\label{tab:mptf-power-counterfactuals}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrrr@{}}
+\toprule
+Governance Rule & $\HHI$ & $\Neff$ & \multicolumn{4}{c}{Simple Majority ($q > 50\%$)} & \multicolumn{2}{c}{$q > 66.7\%$} \\
+\cmidrule(lr){4-7} \cmidrule(lr){8-9}
+ & & & Max SS & Max BZ & Vetoes & $c_{\min}$ & Max SS & $c_{\min}$ \\
+\midrule
+1. Uncapped Dollar-Weighted & $0.3085$ & $3.24$ & $100.00\%$ & $100.00\%$ & $1$ & $1$ & $64.68\%$ & $2$ \\
+2. Iterative $25\%$ Cap & $0.1877$ & $5.33$ & $29.14\%$ & $28.11\%$ & $0$ & $3$ & $24.54\%$ & $3$ \\
+3. Iterative $20\%$ Cap & $0.1584$ & $6.31$ & $19.65\%$ & $19.10\%$ & $0$ & $3$ & $21.11\%$ & $4$ \\
+4. Iterative $15\%$ Cap & $0.1225$ & $8.16$ & $15.63\%$ & $15.48\%$ & $0$ & $4$ & $15.18\%$ & $5$ \\
+5. Quadratic ($\sqrt{c_d}$) & $0.1420$ & $7.04$ & $31.87\%$ & $32.60\%$ & $0$ & $3$ & $31.35\%$ & $4$ \\
+6. Dual-Chamber 50/50 + $20\%$ Cap & $0.0575$ & $17.41$ & $\mathbf{8.65\%}$ & $\mathbf{6.98\%}$ & $\mathbf{0}$ & $\mathbf{11}$ & $\mathbf{10.10\%}$ & $\mathbf{14}$ \\
+\midrule
+\emph{Diag.: Dual-Chamber (Uncapped)} & $0.0950$ & $10.53$ & $46.67\%$ & $21.23\%$ & $1$ & $9$ & $32.07\%$ & $12$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:mptf-power-counterfactuals} and Figure~\ref{fig:mptf}b evaluate six counterfactual governance rules alongside an uncapped dual-chamber diagnostic, yielding two institutional surprises with immediate diplomatic significance:
+\begin{enumerate}
+  \item \textbf{The quadratic-voting pivotal-power surprise:} Square-root weighting ($w_d \propto \sqrt{c_d}$; \citealp{LalleyWeyl2018}) reduces raw weight concentration ($\HHI = 0.1420$, $\Neff = 7.04$) below even the $20\%$ cap ($\Neff = 6.31$). Yet because the $14$-donor distribution has an ultra-long tail (five small donors giving \$20,000--\$55,569), \texttt{DE-1}'s square-root weight remains far larger than individual tail weights, driving its exact pivotal power to \textbf{$31.87\%$ Shapley--Shubik} ($32.60\%$ Banzhaf) at $q > 50\%$ and $31.35\%$ at $q > 66.7\%$, substantially \emph{higher} than both the $20\%$ cap ($19.65\%$) and the $25\%$ cap ($29.14\%$). Evaluating reforms solely by $\HHI$ rather than exact cooperative voting power would misrank quadratic voting above explicit caps.
+  \item \textbf{Necessity of pairing dual-chamber parity with a donor cap:} Installing a Dual-Chamber 50/50 Parity board ($14$ donors + $14$ recipient jurisdictions, $N = 28$, where dual donor--recipients Mexico and the Philippines hold distinct ministry-level donor and host-jurisdiction chamber seats coordinated by charter recusal on self-allocations and zero within-chamber double-counting) \emph{without} capping donor weights reduces \texttt{DE-1}'s power only to $46.67\%$ at $q > 50\%$ and leaves its \textbf{unilateral veto intact} ($1$ veto), because \texttt{DE-1} still dictates the donor chamber alone. Pairing Dual-Chamber 50/50 Parity with a $20\%$ donor cap (Rule~6) eliminates every veto ($0$), slashes maximum single-actor Shapley--Shubik power from $100.0\%$ to \textbf{$8.65\%$} (Banzhaf $6.98\%$), lifts effective actor count $\Neff$ from $3.24$ to \textbf{$17.41$}, raises minimum winning coalition size from $c_{\min} = 1$ to \textbf{$c_{\min} = 11$} ($14$ at $q > 66.7\%$), and balances total chamber power across donors ($43.93\%$) and recipients ($56.07\%$).
+\end{enumerate}
+
+\subsubsection{Empirical South--South Dual Reciprocity, Raw XML Visibility Gap, and Live C++20 Audit}
+
+Beyond donor concentration, inspecting all $14$ contributors and all $16$ raw IATI XML files ($1$ parent fund + $15$ child programmes; Table~\ref{tab:mptf-programmes}) uncovers three structural patterns central to the GR theory of the gift:
+\begin{enumerate}
+  \item \textbf{Empirical South--South dual donor--recipients:} Two jurisdictions, \textbf{Mexico} (\texttt{MX-GOV-1} / \texttt{MEX}, contributing \$350,000 or $1.24\%$) and \textbf{the Philippines} (\texttt{PH-GOV-1} / \texttt{PHL}, contributing \$25,000 or $0.09\%$), appear simultaneously as financial contributors and programme recipients within the very same trust fund, joined by three additional emerging and South--South donors: Thailand (\texttt{TH-GOV-1}, \$25,000), Cyprus (\texttt{CY-GOV-1}, \$23,220.37), and T\"urkiye (\texttt{TR-GOV-1}, \$20,000). Under uncapped dollar weighting these five contributors receive exact $0.00\%$ simple-majority power (and under $q > 66.7\%$ combine for less than $1.2\%$ Shapley power), illustrating how uncapped ledgers silence incipient horizontal reciprocity helices even when developing partners actively co-fund the commons.
+  \item \textbf{Total manifesture--relation visibility gap across all 16 raw XML files:} Auditing the raw IATI XML schema directly reveals \textbf{$0/16$ \texttt{<result>} tags}, \textbf{$0/16$ \texttt{<location>} tags}, \textbf{$0/16$ \texttt{<document-link>} tags}, and \textbf{$0/16$ \texttt{<conditions>} tags}, while \textbf{$15/15$ ($100\%$)} child programmes repeat their title verbatim as their entire \texttt{<description>} narrative. Every dollar is accounted to the cent in financial transactions, whereas relational outcomes, local geographic targeting, governance conditions, and host autonomy trajectories remain completely unmanifested in the public archive, a textbook empirical witness to hermeneutical invisibility \citep{Fricker2007}. Meanwhile, implementing UN agency dispersion spans $1$ to $5$ organizations (mean \textbf{$3.07$}), showing genuine polycentric co-execution in $13$ programmes (e.g., $5$ UN agencies in South Africa) alongside two \textbf{single-agency bottlenecks} in the Parrot's Beak borderland (\file{XI-IATI-UNPF-00124693} in Liberia and \file{XI-IATI-UNPF-00124694} in Sierra Leone) and one regional IGAD programme (\file{XI-IATI-UNPF-00126022}) carrying no recipient country tag.
+  \item \textbf{Live C++20 \texttt{multilateral-phronimos} diagnostic audit:} Passing the exact MPTF undertaking and partnership graphs to the live C++20 \texttt{domains/diplomacy} engine (evaluated against the cached IATI snapshot at reference date \texttt{2026-11-19}) flags \textbf{$12$ succession single-point-of-failure (SPOF) links} centered on vertex \texttt{participant migration-mptf}, \textbf{$5$ thinly observed relation layers} (observed tie density ranging from $0.032\%$ on \texttt{administers} to $1.49\%$ on \texttt{implements}), and \textbf{$18$ partnership failure signs}: \textbf{$15$ accountability gaps}, \textbf{$1$ paper-partnership staleness warning} ($1{,}784$ days between the last recorded IATI transaction on \texttt{2021-12-31} and snapshot reference date \texttt{2026-11-19}, which should be read as a cached-archive staleness diagnostic rather than proof of operational inactivity outside the feed), \textbf{$1$ contribution-drift warning} ($25/25$ contributions tied to no declared goal), and \textbf{$1$ goal-capture warning} (UNDP, \texttt{XM-DAC-41114}, set $1$ of $1$ declared goal while all $25$ other donors and agencies set none), returning an overall mutual-benefit verdict of \textbf{\texttt{undecided}} across all $26$ evaluated parties.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Complete Raw IATI XML Disclosure and Implementing-Agency Audit Across All 15 UN Migration MPTF Programmes (Parent Fund \file{XI-IATI-UNPF-MPTF00193} Also Carries $0$ \texttt{<result>}, \texttt{<location>}, \texttt{<document-link>}, and \texttt{<conditions>} Tags).}
+\label{tab:mptf-programmes}
+\begin{tabularx}{\linewidth}{@{}L{0.15\linewidth}C{0.085\linewidth}C{0.075\linewidth}C{0.098\linewidth}C{0.077\linewidth}Y@{}}
+\toprule
+Activity ID & Host & Role-4 Orgs & \texttt{<result>} / \texttt{<loc>} & Desc $=$ Title & Programme Title (Abbreviated from Official IATI XML) \\
+\midrule
+\texttt{UNPF-00124506} & TJ & $4$ & $0 / 0$ & Yes & Empowerment of `Families left behind' in Khatlon, Tajikistan \\
+\texttt{UNPF-00124507} & PH$^\dagger$ & $3$ & $0 / 0$ & Yes & Bridging Recruitment to Reintegration in Migration Governance (BRIDGE) \\
+\texttt{UNPF-00124541} & MK & $3$ & $0 / 0$ & Yes & Evidence-based migration policy planning and discourse in North Macedonia \\
+\texttt{UNPF-00124542} & ZA & $5$ & $0 / 0$ & Yes & Migrant integration, social cohesion, and countering anti-migrant narratives \\
+\texttt{UNPF-00124692} & GN & $4$ & $0 / 0$ & Yes & Border management, social cohesion, and security: Parrot's Beak (Guinea) \\
+\texttt{UNPF-00124693} & LR & $\mathbf{1}^*$ & $0 / 0$ & Yes & Border management, social cohesion, and security: Parrot's Beak (Liberia) \\
+\texttt{UNPF-00124694} & SL & $\mathbf{1}^*$ & $0 / 0$ & Yes & Border management, social cohesion, and security: Parrot's Beak (Sierra Leone) \\
+\texttt{UNPF-00124740} & MX$^\dagger$ & $3$ & $0 / 0$ & Yes & Local-government capacity in Santiago and Mexico City: decent work (Mexico) \\
+\texttt{UNPF-00124741} & CL & $3$ & $0 / 0$ & Yes & Local-government capacity in Santiago and Mexico City: decent work (Chile) \\
+\texttt{UNPF-00126022} & REG & $4$ & $0 / 0$ & Yes & Safe, orderly migration in disasters and climate change (IGAD Region) \\
+\texttt{UNPF-00127691} & AF & $2$ & $0 / 0$ & Yes & Managing health risks linked to migration in Afghanistan (IHR) \\
+\texttt{UNPF-00127692} & TT & $3$ & $0 / 0$ & Yes & Access, Support and Coordination (ASC) for human-trafficking survivors \\
+\texttt{UNPF-00129727} & EC & $3$ & $0 / 0$ & Yes & Socio-economic integration of migrants and hosts in Imbabura \& Sucumb\'ios \\
+\texttt{UNPF-00129728} & ID & $3$ & $0 / 0$ & Yes & Indonesia migration governance \\
+\texttt{UNPF-00129729} & GM & $4$ & $0 / 0$ & Yes & Gambia migration vulnerability \\
+\midrule
+\textbf{Total / Summary} & $14+$REG & Mean $3.07$ & $0/15$ & $15/15$ & $^\dagger$Dual donor--recipient in same fund; $^*$Single-agency execution bottleneck \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gift_mptf_pooling.pdf}
+\caption{Experiment~E1 audit of the UN Migration Multi-Partner Trust Fund (\file{XI-IATI-UNPF-MPTF00193}; \$28.15\,M, $14$ donors, $15$ programmes; \file{data/metrics.json}). \textbf{(a)} All $14$ donors showing \texttt{DE-1}'s nonlinear share-to-power amplification ($50.22\%$ share $\to 100.0\%$ dictator at $q > 50\%$, $64.68\%$ Shapley veto at $q > 66.7\%$) and South--South dual donor--recipients (\texttt{MX-GOV-1}, \texttt{PH-GOV-1}). \textbf{(b)} Exact voting power across six counterfactual pooling rules, highlighting the quadratic-voting pivotal-power surprise ($31.87\%$) and Dual-Chamber 50/50 + $20\%$ Cap ($8.65\%$, $\Neff = 17.41$, $c_{\min} = 11$, $0$ vetoes) vs.\ uncapped dual-chamber ($46.67\%$, $1$ veto). \textbf{(c)} Implementing-agency dispersion across all $15$ programmes (mean $3.07$, single-agency Liberia/Sierra Leone) alongside raw XML and live C++20 \texttt{multilateral-phronimos} audit counts.}
+\label{fig:mptf}
+\end{figure}
+
+\subsection{Experiment E2: World Bank 1,000-Project Portfolio and 7,429-PDF Global IO Caveat-Omission Audit}
+\label{sec:wb-audit}
+
+To verify whether the structural tensions identified inside a \$28.15\,million trust fund scale to planetary development finance, Experiment~E2 audits two complementary multilateral archives: (i) a $1{,}000$-project portfolio of World Bank IBRD and IDA operations approved between \texttt{2022-04-15} and \texttt{2024-12-20} ($928$ Active, $72$ Closed; $15$-field cached API export) totaling \textbf{\$194.58\,billion} (\$96.05\,billion IBRD market-rate lending; \$98.53\,billion IDA concessional financing; $593$ IDA-only, $333$ IBRD-only, $29$ blend, and $45$ zero/grant operations), with $1{,}000$-replication bootstrap $95\%$ confidence intervals; and (ii) a corpus-level audit of \textbf{$7{,}429$ published international-organization policy PDFs} ($620$ UN documents and $6{,}809$ World Bank documents).
+
+Mapping World Bank lending instruments onto Definition~\ref{def:gift-quadruple}'s four-regime quadruple reveals how scale and conditionality covary systematically (Figure~\ref{fig:wb-ocha}a):
+\begin{itemize}
+  \item \textbf{Investment Project Financing (IPF):} $703$ projects totaling \textbf{\$103.59\,billion} ($53.24\%$ of portfolio; \$60.98\,billion IDA, \$42.61\,billion IBRD), with mean commitment \$147.35\,million (bootstrap $95\%$ CI $[\$135.50\text{M}, \$160.57\text{M}]$) and median \$89.21\,million ($[\$75.00\text{M}, \$100.00\text{M}]$). IPF funds discrete physical and institutional infrastructure, spanning the boundary between spot capital transfer and project-level scaffolding.
+  \item \textbf{Development Policy Lending (DPL, policy-conditioned budget support):} $169$ operations totaling \textbf{\$52.62\,billion} ($27.04\%$ share; \$33.62\,billion IBRD, \$19.00\,billion IDA), with mean commitment \textbf{\$311.37\,million} ($[\$263.00\text{M}, \$363.99\text{M}]$) and median \textbf{\$160.00\,million} ($[\$124.88\text{M}, \$263.82\text{M}]$), nearly double the IPF median. Because DPL disburses directly against prior policy actions ($b_0 > 0, \alpha_{\mathrm{ctrl}} > 0$), it sits squarely inside Definition~\ref{def:gift-quadruple}'s Conditional / Tied-Aid Hybrid and Patronage zone, demanding Fading Test scrutiny (Theorem~\ref{thm:trojan}).
+  \item \textbf{Program-for-Results Financing (PforR, outcome-pooled disbursement):} $128$ operations totaling \textbf{\$38.37\,billion} ($19.72\%$ share; \$19.82\,billion IBRD, \$18.55\,billion IDA), exhibiting the largest median ticket size at \textbf{\$250.00\,million} ([\$221.00M, \$300.00M]; mean \$299.78\,million, [\$248.12M, \$365.76M]). PforR routes financing through host systems rather than parallel ring-fenced units, aligning structurally with Theorem~\ref{thm:trojan}'s shared-commons feedback ($\sigma_B, \sigma_{AB} > 0$) whenever verification indicators are co-authored rather than unilaterally imposed.
+\end{itemize}
+Geographically, the $1{,}000$-project portfolio is well diversified across regions ($\HHI = 0.1575$, $\Neff = 6.35$) and recipient jurisdictions ($\HHI = 0.0247$, $\Neff = 40.52$).
+
+Yet the \textbf{manifesture--relation visibility gap} discovered in the UN Migration MPTF replicates at planetary scale across both genuinely queried World Bank operational metadata and $7{,}429$ published policy documents (Figure~\ref{fig:wb-ocha}c):
+\begin{enumerate}
+  \item Among the $1{,}000$ World Bank project records ($2022$--$2024$ approvals; $928$ Active, $72$ Closed), \textbf{$36.3\%$ ($363/1{,}000$)} omit a primary sector name (\texttt{sector1.Name}), \textbf{$33.1\%$ ($331/1{,}000$)} omit a project abstract (\texttt{project\_abstract}), and \textbf{$17.4\%$ ($174/1{,}000$}, all Active) lack a recorded closing date (\texttt{closingdate}). (Methodological note: the World Bank retired its legacy Safeguards \texttt{envassesmentcategorycode} field in October $2018$ upon adopting the Environmental and Social Framework (ESF), and the $15$-field cached API export neither queried that legacy code nor populated \texttt{theme1} beyond the API sentinel \texttt{!\$!0}; both are therefore excluded from this missingness audit.)
+  \item Across the \textbf{$7{,}429$-PDF global IO corpus}, \textbf{$57.18\%$ ($4{,}248/7{,}429$)} of documents omit any explicit data-gap or analytical-limitation caveat: \textbf{$64.84\%$ ($402/620$)} in the UN corpus and \textbf{$56.48\%$ ($3{,}846/6{,}809$)} in the World Bank corpus, even while \textbf{$38.75\%$} of all documents deploy composite scalar indices to rank or prescribe policy.
+\end{enumerate}
+This cross-institutional convergence confirms that Register-$M$ epistemic opacity is not a quirk of one small trust fund. International assistance systematically over-manifests financial amounts and scalar indices while under-manifesting uncertainty, sectoral and narrative context, and host relational outcomes.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gift_wb_ocha_macro.pdf}
+\caption{Experiments~E2 and~E3a across planetary development and humanitarian archives (\file{data/metrics.json}). \textbf{(a)} World Bank $1{,}000$-project portfolio (\$194.58\,B; $2022$--$2024$ approvals) disaggregated by instrument (IPF, DPL, PforR) and IDA concessional vs.\ IBRD market financing, with median ticket sizes. \textbf{(b)} UN OCHA FTS $26$-year global humanitarian concentration ($2000$--$2025$, \$397.55\,B sovereign flows), tracking peak concentration in $2003$ ($\HHI = 0.375$), the $2022$ surge ($\HHI = 0.244$), and diversification in $2025$ ($\HHI = 0.076$, $\Neff = 13.08$) relative to MPTF ($\HHI = 0.308$). \textbf{(c)} Cross-institutional manifesture--relation visibility gap across MPTF XMLs, genuinely queried metadata fields of $1{,}000$ World Bank projects, and $7{,}429$ UN/World Bank policy PDFs.}
+\label{fig:wb-ocha}
+\end{figure}
+
+\subsection{Experiment E3: UN OCHA FTS 26-Year Humanitarian Concentration and 4-Dataset Diplomatic Panel (\texorpdfstring{$N = 3{,}091$, $G = 171$}{N = 3,091, G = 171})}
+\label{sec:ocha-panel}
+
+Experiment~E3 evaluates donor concentration and relational diversification longitudinally across two linked planetary records: (a) $26$ years of annual UN OCHA Financial Tracking Service (FTS) humanitarian flows ($2000$--$2025$, totaling \textbf{\$397.55\,billion} in identified sovereign ISO3 contributions and \textbf{\$477.27\,billion} in global reported humanitarian funding); and (b) a cross-merged four-dataset panel linking OCHA FTS humanitarian inflows, UN General Assembly (UNGA) ideal-point voting alignment \citep{BaileyStrezhnevVoeten2017}, CEPII Gravity bilateral trade and regional trade agreement (RTA) networks \citep{ConteCotterlazMayer2022}, and World Bank Worldwide Governance Indicators (WGI; \citealp{KaufmannKraayMastruzzi2011}) across \textbf{$N = 3{,}091$ economy-years} and \textbf{$G = 171$ UN~M49 economies} ($2000$--$2020$, $T = 20$ annual waves because WGI was published biennially prior to $2002$, omitting $2001$; $N = 2{,}999$, $G = 170$ with GDP controls).
+
+\subsubsection{26-Year Humanitarian Concentration Trajectory (2000--2025)}
+
+Over the quarter century from $2000$ to $2025$, global sovereign humanitarian giving displays striking concentration swings (Figure~\ref{fig:wb-ocha}b). Mean annual donor concentration sits at $\HHI = 0.1669$ (mean $\Neff = 6.64$), with the United States ranking as top sovereign contributor in every single year. Concentration spiked sharply in \textbf{$2003$} ($\HHI = 0.3753$, $\Neff = 2.66$, top-1 share $60.22\%$, top-3 share $72.28\%$), moderated through $2004$--$2013$ ($\HHI \approx 0.115$--$0.154$), rose again to a secondary peak during the $2022$ global crisis surge ($\HHI = 0.2437$, $\Neff = 4.10$, top-1 share $46.38\%$, top-3 share $64.58\%$ out of \$37.07\,billion sovereign / \$43.19\,billion global funding), and then underwent a historic structural diversification in \textbf{$2025$}: across $109$ sovereign donors contributing \$23.67\,billion (\$28.31\,billion global), top-1 share fell to $17.11\%$, top-3 share fell to $36.41\%$, and concentration dropped to $\HHI = 0.0764$ ($\Neff = \mathbf{13.08}$). Comparing Figure~\ref{fig:wb-ocha}b against Experiment~E1 shows that the UN Migration MPTF ($\HHI = 0.3085$, $\Neff = 3.24$) is over four times ($4.04\times$) more concentrated than the $2025$ global humanitarian donor pool, confirming why targeted thematic trust funds remain uniquely vulnerable to anchor-donor capture (Theorem~\ref{thm:pooling-power}).
+
+\subsubsection{Cross-Sectional Patterns vs.\ Two-Way Fixed-Effects Panel Identification}
+
+To distinguish durable cross-economy structural associations from within-economy dynamic changes, we estimate both between-economy correlations ($G = 171$) and standardized Two-Way Fixed-Effects (TWFE) regressions absorbing economy fixed effects ($\alpha_i$) and year fixed effects ($\tau_t$):
+\begin{equation}
+  Y_{it} = \alpha_i + \tau_t + \beta_1\,\HHI^{\mathrm{exp}}_{it} + \beta_2\,\ln(1 + N^{\mathrm{RTA}}_{it}) + \beta_3\,\ln(1 + N^{\mathrm{trade}}_{it}) + \beta_4\,\ln(1 + \mathrm{Aid}_{it}) \;[+\; \beta_5\,\ln\mathrm{GDP}_{it}] + \epsilon_{it},
+  \label{eq:twfe-spec}
+\end{equation}
+computing CR1 economy-clustered standard errors (with finite-cluster $t_{G-1, 0.975}$ critical values for clustered $95\%$ CIs) alongside $999$-draw Rademacher wild-cluster bootstrap $95\%$ confidence intervals \citep{CameronGelbachMiller2008}. Table~\ref{tab:wb-ocha-panel} and Figure~\ref{fig:unga-panel} report the complete results, highlighting three sharply distinct empirical findings:
+
+\begin{enumerate}
+  \item \textbf{Cross-sectional relational geometry ($G = 171$, Figure~\ref{fig:unga-panel}a--b):} Across economies, bilateral export concentration (top-1 partner share) correlates negatively with WGI Government Effectiveness ($r = -0.387$, $p = 1.68 \times 10^{-7}$; Spearman $\rho = -0.457$), Rule of Law ($r = -0.330$, $p = 1.03 \times 10^{-5}$), and Voice and Accountability ($r = -0.232$, $p = 0.0023$), and positively with UNGA ideal-point volatility ($r = +0.178$, $p = 0.020$). Conversely, polycentric RTA breadth ($\ln(1 + N_{\mathrm{RTA}})$) exhibits strong positive structural associations with Government Effectiveness ($r = +0.584$, $p = 4.91 \times 10^{-17}$), Rule of Law ($r = +0.572$, $p = 2.90 \times 10^{-16}$), and Voice ($r = +0.556$, $p = 2.80 \times 10^{-15}$), alongside lower diplomatic volatility ($r = -0.374$, $p = 4.61 \times 10^{-7}$). Trade-partner breadth ($\ln(1 + N_{\mathrm{trade}})$) aligns even more strongly with Government Effectiveness ($r = +0.615$, Spearman $\rho = +0.700$, $p = 1.85 \times 10^{-26}$).
+  \item \textbf{Within-economy TWFE diversification gains (supported, $p < 0.05$, Figure~\ref{fig:unga-panel}c):} Even after removing all time-invariant economy characteristics and global annual shocks, expanding an economy's bilateral trade-partner breadth ($\ln(1 + N_{\mathrm{trade}})$) significantly reduces single-hegemon UNGA voting lock-in (\texttt{us\_agree}: $\hat{\beta} = -0.120$, clustered $SE = 0.039$, $p = 0.0027$, $999$-draw wild-cluster bootstrap CI $[-0.186, -0.049]$), an effect that persists robustly when controlling for log GDP ($\hat{\beta} = -0.087$, $p = 0.0176$). Simultaneously, expanding polycentric RTA membership ($\ln(1 + N_{\mathrm{RTA}})$) significantly improves within-economy WGI Rule of Law ($\hat{\beta} = +0.047$, $SE = 0.022$, $p = 0.0335$, wild boot CI $[+0.008, +0.091]$; strengthening with GDP control to $\hat{\beta} = +0.049$, $p = 0.0243$), alongside a marginal positive shift in China UNGA agreement ($\hat{\beta} = +0.059$, $p = 0.0563$). Both estimates provide within-economy empirical backing for the GR thesis that polycentric relational diversification strengthens institutional autonomy and reduces unilateral diplomatic lock-in.
+  \item \textbf{Crisis-selection negative humanitarian coefficients and honest TWFE nulls:} Two methodological disciplines must be stated transparently. First, within-economy humanitarian inflows ($\ln(1 + \mathrm{Aid})$) exhibit highly significant negative TWFE coefficients on Government Effectiveness ($\hat{\beta} = -0.042$, $p = 0.00014$; $-0.029$ with GDP), Rule of Law ($\hat{\beta} = -0.040$, $p = 0.00019$; $-0.030$ with GDP), China UNGA agreement ($\hat{\beta} = -0.031$, $p = 0.0111$), and absolute ideal-point distance ($\hat{\beta} = -0.085$, $p = 0.0028$). Rather than proving that emergency food or medical aid causes governance collapse, these negative within-economy coefficients capture \emph{reverse-causal crisis selection}: OCHA humanitarian disbursements surge precisely when wars, climate shocks, or fiscal breakdowns impair domestic institutions. Second, within-economy changes in raw export concentration ($\HHI^{\mathrm{exp}}$) produce \textbf{honest TWFE nulls} across every outcome (\texttt{us\_agree} $p = 0.267$, \texttt{chn\_agree} $p = 0.320$, \texttt{rus\_agree} $p = 0.890$, \texttt{va} $p = 0.191$, \texttt{ge} $p = 0.843$, \texttt{rl} $p = 0.862$, \texttt{abs\_ip} $p = 0.768$). Export-basket concentration evolves primarily across multi-decade structural horizons absorbed by economy fixed effects, whereas institutional and partner-network breadth ($\ln(1 + N_{\mathrm{RTA}})$, $\ln(1 + N_{\mathrm{trade}})$) registers measurable within-economy effects over the $2000$--$2020$ window.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\caption{Experiment~E3b Diplomatic Panel Estimates Across $G = 171$ UN~M49 Economies ($2000$--$2020$, $T = 20$ Annual Waves): Cross-Sectional Correlations vs.\ Two-Way Fixed-Effects (Economy + Year FE) Standardized Coefficients with CR1 Clustered SEs and $999$-Draw Wild-Cluster Bootstrap 95\% CIs (\file{data/metrics.json}).}
+\label{tab:wb-ocha-panel}
+\begin{tabularx}{\linewidth}{@{}L{0.21\linewidth}L{0.11\linewidth}R{0.09\linewidth}R{0.09\linewidth}R{0.08\linewidth}L{0.18\linewidth}Y@{}}
+\toprule
+Predictor $\to$ Outcome & Cross-Sec. $r$ ($G=171$) & TWFE Base $\hat{\beta}$ ($N=3{,}091$) & Clustered $SE$ & $p$-value & Wild Boot 95\% CI & TWFE + GDP $\hat{\beta}$ ($N=2{,}999$) / Status \\
+\midrule
+$\ln(1+N_{\mathrm{trade}}) \to$ US agree & $+0.405$ & $\mathbf{-0.120}$ & $0.039$ & $0.0027$ & $[-0.186, -0.049]$ & $-0.087$ ($p=0.0176$); \textbf{Supported} \\
+$\ln(1+N_{\mathrm{RTA}}) \to$ Rule of Law & $+0.572$ & $\mathbf{+0.047}$ & $0.022$ & $0.0335$ & $[+0.008, +0.091]$ & $+0.049$ ($p=0.0243$); \textbf{Supported} \\
+$\ln(1+N_{\mathrm{RTA}}) \to$ CHN agree & $-0.463$ & $+0.059$ & $0.030$ & $0.0563$ & $[+0.003, +0.114]$ & $+0.053$ ($p=0.0787$); Marginal \\
+\midrule
+$\ln(1+\mathrm{Aid}) \to$ Gov.\ Eff. & $-0.814$ & $-0.042$ & $0.011$ & $0.0001$ & $[-0.063, -0.021]$ & $-0.029$ ($p=0.0027$); Crisis selection \\
+$\ln(1+\mathrm{Aid}) \to$ Rule of Law & $-0.820$ & $-0.040$ & $0.011$ & $0.0002$ & $[-0.062, -0.021]$ & $-0.030$ ($p=0.0003$); Crisis selection \\
+$\ln(1+\mathrm{Aid}) \to$ $|\text{Ideal Pt}|$ & $+0.332^\dagger$ & $-0.085$ & $0.028$ & $0.0028$ & $[-0.133, -0.031]$ & $-0.088$ ($p=0.0006$); Crisis selection \\
+$\ln(1+\mathrm{Aid}) \to$ CHN agree & $+0.595$ & $-0.031$ & $0.012$ & $0.0111$ & $[-0.053, -0.008]$ & $-0.031$ ($p=0.0084$); Crisis selection \\
+\midrule
+Export $\HHI \to$ US agree & $-0.207$ & $-0.017$ & $0.015$ & $0.2665$ & $[-0.045, +0.011]$ & $-0.009$ ($p=0.5640$); Honest null \\
+Export $\HHI \to$ Voice \& Acc. & $-0.229$ & $+0.018$ & $0.014$ & $0.1906$ & $[-0.008, +0.043]$ & $+0.011$ ($p=0.4731$); Honest null \\
+Export $\HHI \to$ Gov.\ Eff. & $-0.368$ & $-0.004$ & $0.020$ & $0.8427$ & $[-0.039, +0.033]$ & $-0.023$ ($p=0.2777$); Honest null \\
+Export $\HHI \to$ Rule of Law & $-0.307$ & $-0.003$ & $0.016$ & $0.8624$ & $[-0.032, +0.026]$ & $-0.005$ ($p=0.7790$); Honest null \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\emph{Note:} $^\dagger$Cross-sectional entry reports Pearson $r$ against UNGA ideal-point volatility $\sigma(\mathrm{IP})$; TWFE models predict $|\mathrm{IP}_{it}|$.}
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gift_unga_cepii_panel.pdf}
+\caption{Experiment~E3b cross-merged four-dataset diplomatic panel ($N = 3{,}091$ economy-years, $G = 171$ UN~M49 economies, $2000$--$2020$, $T = 20$ waves; \file{data/metrics.json}). \textbf{(a)} Cross-sectional bilateral export concentration (Top-1 partner share) vs.\ WGI Government Effectiveness ($r = -0.39$, $p = 1.7 \times 10^{-7}$), coloured by UNGA US voting agreement. \textbf{(b)} Cross-sectional polycentric RTA breadth $\ln(1 + N_{\mathrm{RTA}})$ vs.\ WGI Rule of Law ($r = +0.57$) and Voice and Accountability ($r = +0.56$). \textbf{(c)} Two-Way Fixed-Effects standardized coefficient forest plot (Economy + Year FE, $95\%$ CR1 $t_{G-1, 0.975}$ clustered CIs) separating supported diversification gains, crisis-selection humanitarian terms, and honest TWFE nulls on export $\HHI$.}
+\label{fig:unga-panel}
+\end{figure}

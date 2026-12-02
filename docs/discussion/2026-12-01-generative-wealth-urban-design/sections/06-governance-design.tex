@@ -1,0 +1,190 @@
+\section[Multi-Scale Verification and Care-Ethics Governance]{Multi-Scale Verification, Three-Register Hysteresis, and Care-Ethics Governance}
+\label{sec:governance}
+
+Theorems~\ref{thm:equivalence}--\ref{thm:allocation} and Proposition~\ref{prop:pacing} establish exact low-dimensional laws governing urban Generative Wealth. Real cities, however, couple three distinct registers simultaneously: physical built substrates ($\mathcal{O}$), lived relational networks ($\mathcal{R}$), and formal symbolic or zoning charters ($\mathcal{M}$) \citep{huang2026three_register,CrawfordOstrom1995,Bicchieri2006}. In this section, we establish Proposition~\ref{prop:three-register}, cross-verify the entire urban theory against three live compiled C++20 engines in Noetarium's scientific infrastructure (\texttt{klimax}, \texttt{ploke::multilayer}, and \texttt{phainein::field}; Suites~6--8 of \file{data/metrics.json}), audit the \emph{Constitutional Anti-Manipulation Scope Firewall} and \emph{Jurisdictional Third-Party Effects Notice} codified in Sections~3.6 and~3.5 of Wanhong Huang's \emph{Declaration of Permanent Political Neutrality} (hereafter Neutrality Declaration, \S 3.5 and \S 3.6), and translate all nine formal results into concrete municipal legal and design instruments.
+
+\subsection{Three-Register Hysteresis, 2-Complex Gauge Field, and the Scope Firewall}
+\label{sec:prop8-statement}
+
+Consider an urban district represented simultaneously by (i) a Three-Register $(\mathcal{O}, \mathcal{R}, \mathcal{M})$ institutional system coupling lived relational strength $r(t)$ and formal symbolic manifesture $m(t)$ (zoning codes, masterplans, charters) \citep{huang2026three_register}, (ii) a discrete manifestational 2-complex $\Ksp = (V, E, F)$ carrying parcel value-culture fields $\phi_v \in \mathbb{R}^2$ and cross-boundary institutional translation connections $\theta_e \in \mathbb{R}$ governed by the coupled Ginzburg--Landau and Wilson free energy \citep{Wilson1974}
+\begin{equation}
+  \mathcal{F}[\phi, \theta] \;=\; \sum_{e \in E} \frac{J_e}{2}\bigl\|R(\theta_e)\phi_{\mathrm{head}(e)} - \phi_{\mathrm{tail}(e)}\bigr\|_2^2
+  + \sum_{v \in V}\!\left(-\frac{r_v}{2}\|\phi_v\|_2^2 + \frac{u_v}{4}\|\phi_v\|_2^4\right)
+  + \beta \sum_{f \in F} w_f\bigl(1 - \cos\theta_f\bigr),
+  \label{eq:wilson-gl}
+\end{equation}
+where $R(\theta_e) \in \mathrm{SO}(2)$ rotates across parcel boundaries and $\theta_f := \sum_{(e,s)\in\partial f} s\,\theta_e$ is the closed block plaquette holonomy (with $r_v > 0, u_v > 0$ placing the district in the symmetry-breaking cultural phase $\|\phi_v\| \approx \sqrt{r_v / u_v} > 0$), and (iii) a plural set of value attractors $\{A_a\}_{a=1}^L$ characterized by population mass $m_a > 0$ and institutional barrier depth $b_a > 0$, evaluating candidate urban policies $u \in \mathcal{U}$ on ordinal standings $\sigma_a(u) \in \{\mathrm{Untenable}(-1), \mathrm{Unknown}(0), \mathrm{Arguable}(1), \mathrm{Clear}(2)\}$.
+
+\begin{proposition}[Urban Three-Register Hysteresis, 2-Complex Gauge Field, and Scope Firewall]
+\label{prop:three-register}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Subcritical quintic zombie-code hysteresis and recognition gating.} Consider the separated relational--manifesture $(\mathcal{R}, \mathcal{M})$ normal form solved by \texttt{klimax::registers} \citep{huang2026three_register}:
+  \begin{equation}
+    \tau_r \dot{r} \;=\; \mu_r r - b_r r^3 + \gamma_{mr} m, \qquad
+    \tau_m \dot{m} \;=\; \bigl(-\kappa_m + c_m m^2 - b_m m^4\bigr) m + \gamma_{rm} r + h_m,
+    \label{eq:quintic-rm}
+  \end{equation}
+  with $\tau_r, \tau_m, b_r, \kappa_m, c_m, b_m > 0$ and subcritical retentive discriminant $c_m^2 > 4 b_m \kappa_m$. Whenever formal codes decouple from lived ties ($\gamma_{mr} = 0$, $h_m = 0$) and a community-collapse shock shifts $\mu_r < 0$, the decoupled state
+  \begin{equation}
+    (r^*, m^*) \;=\; \left(0,\; m_s \;:=\; \sqrt{\frac{c_m + \sqrt{c_m^2 - 4 b_m \kappa_m}}{2 b_m}}\right)
+    \label{eq:zombie-eq}
+  \end{equation}
+  is an exact locally asymptotically stable \emph{zombie-masterplan equilibrium} (with lower-triangular Jacobian eigenvalues $\mu_r/\tau_r < 0$ and $-2 m_s^2\sqrt{c_m^2 - 4 b_m\kappa_m}/\tau_m < 0$, persisting even for $\gamma_{rm} \neq 0$): even after lived civic ties vanish ($r \to 0$), codified zoning or plan manifesture stays locked permanently at $m_s > 0$. Under self-referential operator feedback, echo-chamber capture ($\chi_{\mathrm{cap}} > 1$) drives interpretive blindness to unity, and non-retentive transient spikes trigger false certification unless recognition-gate dwell time exceeds the retention horizon.
+  \item[\textup{(b)}] \textbf{Exact $\mathrm{U}(1)$ gauge invariance, Hodge Noether flux, and monotone gradient flow.} Under arbitrary local vertex rotations $\phi_v \mapsto R(\alpha_v)\phi_v$ and edge shifts $\theta_e \mapsto \theta_e + \alpha_{\mathrm{tail}(e)} - \alpha_{\mathrm{head}(e)}$, every covariant edge tension $\|D_e\phi\|_2^2$, every plaquette holonomy $\theta_f$, the total free energy $\mathcal{F}[\phi, \theta]$ (including frozen-perimeter configurations), and the lattice Noether relational-wealth current
+  \begin{equation}
+    J_e^{\mathrm{rel}} \;:=\; -\frac{\partial \mathcal{F}_{\mathrm{kin}}}{\partial \theta_e} \;=\; J_e\bigl\langle \phi_{\mathrm{tail}(e)},\, \mathcal{J} R(\theta_e)\phi_{\mathrm{head}(e)}\bigr\rangle, \qquad \mathcal{J} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},
+    \label{eq:noether-flux}
+  \end{equation}
+  are strictly gauge-invariant. Moreover, $J^{\mathrm{rel}} \in C^1(\Ksp)$ decomposes orthogonally via the discrete Hodge Laplacian \citep{Lim2020} into gradient (unidirectional extraction), curl (local plaquette frustration vortices), and harmonic (topological circulation around open courtyard holes $\beta_1 \ge 1$) components: $J^{\mathrm{rel}} = J_{\mathrm{grad}} \oplus J_{\mathrm{curl}} \oplus J_{\mathrm{harm}}$. Under deterministic $T = 0$ gradient flow with frozen edge subset $E_{\mathrm{frozen}} \subseteq E$, free energy decreases monotonically ($\frac{d}{dt}\mathcal{F} \le 0$) while every $e \in E_{\mathrm{frozen}}$ remains bit-invariant: freezing all links ($E_{\mathrm{frozen}} = E$) locks initial plaquette frustration permanently, whereas whenever the adaptive interior links $E \setminus E_{\mathrm{frozen}}$ on a punctured courtyard complex ($\beta_1 \ge 1$) admit a zero-frustration interior gauge extension ($\theta_f = 0 \pmod{2\pi}$ for all $f \in F$) and the gradient trajectory avoids metastable vortex traps, interior plaquette frustration relaxes to zero (demonstrated across three broken-symmetry urban regimes in Suite~8A).
+  \item[\textup{(c)}] \textbf{Constitutional Anti-Manipulation Scope Firewall (Neutrality Declaration, \S 3.6).} Let $\mathcal{U}_{\mathrm{adm}} := \{u \in \mathcal{U} \mid \mathrm{targets\_value\_shift}(u) = \mathrm{false}\}$ be the admissible policy domain. Refusing every manipulative policy $u \notin \mathcal{U}_{\mathrm{adm}}$ lexicographically prior to product-order Pareto dominance, leximin bridging ranking, and Quality-Diversity value-kind archiving guarantees that no population-level behavioural-engineering intervention can enter the certified choice set regardless of its utilitarian score. Pairing mass-weighted coverage with explicit naming of every persistent minority ($b_a \ge b_{\min}$) left \textup{Untenable} prevents silent majoritarian erasure.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-prop8}.
+\end{proof}
+
+\subsection{Live C++20 Cross-Verification Across Three Multi-Scale Engines}
+\label{sec:cpp-crossval}
+
+To test whether the analytical laws of Sections~\ref{sec:wealth-equivalence}--\ref{sec:allocation} survive when lifted from low-dimensional ODEs into full multi-scale network, renormalization, three-register, and lattice-field geometries, Suites~6--8 invoke three live compiled C++20 engines directly via Noetarium's persistent JSON worker bindings: \file{api/multiscale-norms} (\texttt{klimax::rg}, \texttt{klimax::normflow}, and \texttt{klimax::registers}), \file{api/topological-dynamics} (\texttt{ploke::multilayer}), and \file{api/manifest} (\texttt{phainein::field} and Neutrality Declaration \S 3.6 policy evaluation). Table~\ref{tab:cpp-crossval} consolidates all audited Grade~A invariants.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.10}
+\caption{Live Compiled C++20 Multi-Scale Cross-Verification Across \texttt{klimax}, \texttt{ploke::multilayer}, and \texttt{phainein::field} (Suites~6--8, Master Seed \texttt{20261201}, Grade~A).}
+\label{tab:cpp-crossval}
+\begin{tabularx}{\linewidth}{@{}L{0.21\linewidth}L{0.27\linewidth}L{0.23\linewidth}Y@{}}
+\toprule
+C++20 Engine / Diagnostic & Layered / Open / Protected Regime & Monolithic / Segregated / Gated Regime & Structural Verification Finding \\
+\midrule
+\texttt{klimax::rg} LRG Heat Kernel (24 nodes) & $C_{\max} = 0.4208$ ($\tau^*=0.654$), SII $= 0.3127$, err $1.77\times 10^{-15}$ & $C_{\max} = 0.3293$ ($\tau^*=1.298$), SII $= 0.7730$, err $1.08\times 10^{-15}$ & Modular pacing produces sharper specific-heat hierarchy peak (Prop.~\ref{prop:pacing}). \\
+\addlinespace[2pt]
+\texttt{klimax::rg} Umegaki DPI (4 nested scales) & $c$: $[23.75, 7.95, 4.00, 1.00]$; KL loss $0.0105$; $H_0 = 3.168$ & $c$: $[12.16, 4.13, 2.24, 1.00]$; KL loss $0.6798$; $H_0 = 2.498$ & Monolithic core suffers $64.9\times$ higher coarse-graining KL loss; DPI monotone. \\
+\addlinespace[2pt]
+\texttt{klimax::normflow} 5-Scale Migration & City eff.\ $0.0249$; frust.\ $0.1096$; coh.\ $0.3659$; asym.\ $+0.2128$ & City eff.\ $0.0000$; frust.\ $0.1288$; coh.\ $0.2132$; asym.\ $-0.8665$ & Rigid top-down zoning blocks bottom-up civic norm migration completely. \\
+\addlinespace[2pt]
+\texttt{klimax::normflow} Reflexive Lock Sweep & Lock $0.0 \to 0.35$: \texttt{REFLEXIVE}, rewrite $0.0715 \to 0.0322$ & Lock $0.70 \to 0.95$: \texttt{OSSIFIED}, rewrite $0.0092 \to 0.0003$ & Sharp transition into read-only ossification mirrors Theorem~\ref{thm:helix} fold. \\
+\addlinespace[2pt]
+\texttt{klimax::registers} $(\mathcal{O},\mathcal{R},\mathcal{M})$ Complex & Holonomy $1.000$; sheaf $E = 0.520$; Sybil gap $0.500$; $t_{\mathrm{hor}} = 3.956$ & Zombie $m_s=1.3715$ ($r=0$); dead-letter $m=1.470$; $\chi_{\mathrm{cap}} = 8.277$ & Hardening dwell $3 \to 8$ blocks transient false certification ($t_{\mathrm{cert}}=11.96$). \\
+\addlinespace[2pt]
+\texttt{ploke::multilayer} Supra-Laplacian & Lock-in $p^* = 0.25832$; $\lambda_2(0.5) = 0.4902$; $H_{\mathrm{layer}} = 0.8506$ & Over-coupled $p > p^*$ locks Slow--Fast--Civic layers together & Reproduces Radicchi--Arenas abrupt lock-in on 3-layer 24-node city. \\
+\addlinespace[2pt]
+\texttt{ploke::multilayer} GMCC \& Curvature & GMCC $1.000$; access $1.000$; exp.\ $0.733$; $\overline{F}_{\mathrm{FR}} = +2.724$ ($11.8\%$ neg.) & GMCC $0.667$; access $0.558$; exp.\ $0.016$; $\overline{F}_{\mathrm{FR}} = -2.001$ ($100\%$ neg.) & Protected corridors reverse Forman--Ricci exclusion at fixed diversity ($D_1=3.0$). \\
+\addlinespace[2pt]
+\texttt{phainein::field} 2-Complex ($r_v=+1.2, \beta_1=1$) & Open: $100.0\%$ Harm., $0/8$ frust., $E=-5.76$, $\|\phi\|_{\mathrm{rms}}=1.095$; CLT: $6/8\to 0/8$, $E=-5.755$ & Gated: $82.53\%$ Curl, $6/8$ frust.\ stuck, $E=+15.76$, $\|\phi\|_{\mathrm{rms}}=0.763$ & Gauge err $\le 8.88\times 10^{-16}$, Hodge orthog.\ err $\le 1.72\times 10^{-16}$; CLT restores vacuum. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Renormalization, Norm Migration, and Three-Register Hysteresis (\textnormal{\texttt{klimax}}, Suite~6).}
+Constructing two 24-node urban pacing graphs, a \emph{Layered Modular Commons} (four 6-node dense reversible infill clusters coupled by slow arterial spines) and a \emph{Monolithic Rigid Grid} ($4 \times 6$ uniform coupling), the Laplacian Renormalization Group \citep{Villegas2023} confirms that modular pacing separation produces a sharper specific-heat hierarchy peak ($C_{\max} = 0.4208$ at characteristic diffusion scale $\tau^* = 0.6540$) than the monolithic grid ($C_{\max} = 0.3293$ at $\tau^* = 1.2981$), with heat-kernel semigroup composition error $\le 1.77 \times 10^{-15}$ (Figure~\ref{fig:cpp-klimax-ploke}(a) inset). Across four nested urban scales (24 parcels $\to$ 8 blocks $\to$ 4 districts $\to$ 1 city), Umegaki data-processing-inequality coarse-graining verifies monotone $c$-curves in both cases while revealing a $64.9\times$ divergence in cumulative Kullback--Leibler information loss ($0.0105$ for Layered Commons versus $0.6798$ for the concentrated Monolithic Core; Figure~\ref{fig:cpp-klimax-ploke}(a)).
+
+Simulating five-scale urban norm migration (\emph{Person--Person} through \emph{City--City}) demonstrates that permeable layered institutions sustain positive upward migration efficiency across all five scales ($0.0249$ at the citywide tier, coherence $0.3659$, upward asymmetry $+0.2128$), whereas rigid top-down regimes extinguish grassroots migration completely by the citywide scale ($0.0000$, coherence $0.2132$, downward asymmetry $-0.8665$). Sweeping the reflexive read-only lock parameter confirms a regime transition from \texttt{REFLEXIVE\_META\_EQUILIBRIUM} (rewrite activity $0.0715$ at lock $0.0$, $0.0322$ at lock $0.35$) into \texttt{OSSIFIED\_READ\_ONLY\_RULE} (rewrite activity collapsing to $0.0092$ at lock $0.70$ and $0.0003$ at lock $0.95$), providing an independent multi-agent verification of Theorem~\ref{thm:helix}'s ossification fold.
+
+Executing \texttt{klimax::registers} verifies Proposition~\ref{prop:three-register}(a) directly: procedural 2-cell holonomy reaches $1.0000$ despite identical terminal manifesture; cellular sheaf frustration energy reaches $0.5200$ (coboundary residual $1.0198$, no global section; \citet{HansenGhrist2019}); and raw instance counting inflates Sybil representation from principal-weighted $0.3333$ to $0.8333$ (Sybil inflation gap $0.5000$). Across the four $(\mathcal{R}, \mathcal{M})$ regimes at default quintic parameters ($\kappa_m = 0.60$, $c_m = 2.20$, $b_m = 1.00$, $\tau_r = 1.5$, $\tau_m = 1.0$), \emph{Tacit Commons} stabilizes at $(r = 1.0072, m = 0.1455)$, \emph{Bottom-Up Charter} crystallizes at $(1.0935, 1.4273)$, \emph{Dead-Letter Zoning} yields $(r = -0.9350, m = 1.4695)$, and \emph{Zombie Masterplan Hysteresis} ($\gamma_{mr} = 0$, $h_m = 0$, $\gamma_{rm} = 0.35$) confirms that after a community-collapse shock at $t = 12$ shifts $\mu_r = 1.0 \to -1.5$ and drives lived $r \to 0.0000$, formal code $m$ stays locked at the exact analytical root $m_s = 1.3715046$ (rounded $1.3715$) at distance $0.0000$ from~\eqref{eq:zombie-eq} (Figure~\ref{fig:cpp-klimax-ploke}(c)). Under endogenous operator evolution, \emph{Horizon Shift} crystallizes cleanly at $t_{\mathrm{hor}} = 3.9556$ (terminal blindness $0.0160$), whereas \emph{Echo-Chamber Capture} exceeds unity dramatically at $\chi_{\mathrm{cap}} = 8.2765$ (terminal blindness $1.0000$). Finally, the recognition equivalence gate verifies exact observational equivalence on public $m$ (max difference $9.17 \times 10^{-14}$) despite hidden relational divergence $1.65$: a short dwell threshold ($\mathrm{dwell} = 3.0$) falsely certifies transient spikes, whereas hardening the gate to $\mathrm{dwell} = 8.0$ certifies true convergence at $t = 11.96$ while eliminating transient false certification completely.
+
+\paragraph{Multilayer Lock-In, Percolation, and Forman--Ricci Curvature (\textnormal{\texttt{ploke::multilayer}}, Suite~7).}
+On a 24-node, 3-layer urban network coupling \emph{Slow Support}, \emph{Fast Infill}, and \emph{Civic Ties} across three 8-node social strata, the supra-Laplacian sweep detects the abrupt Radicchi--Arenas structural lock-in transition \citep{RadicchiArenas2013} at $p^* = 0.25832$ ($\max d\lambda_2/dp = 1.500$, $\lambda_2(0.5) = 0.4902$; Figure~\ref{fig:cpp-klimax-ploke}(b)), quantifying the exact interlayer coupling ceiling beyond which rigid supports lock fast civic layers into monolithic synchronization.
+
+Comparing segregated civic enclaves (\emph{Before}) against protected polycentric CLT corridors (\emph{After}) via Buldyrev--Baxter interdependent percolation \citep{Buldyrev2010,Baxter2012} reveals that restoring the top cross-stratum civic bridges raises the Giant Mutually Connected Component (GMCC) from $0.6667$ to $1.0000$ and boosts the inclusion accessibility index by $+0.4420$ ($0.5580 \to 1.0000$; Figure~\ref{fig:cpp-klimax-ploke}(b) inset). Crucially, even though demographic richness and Rao quadratic entropy remain strictly constant (Hill $D_0 = D_1 = D_2 = 3.0$, Rao $= 0.4667$; \citet{Hill1973,Rao1982}), installing protected corridors transforms Lieberson--Massey exposure \citep{MasseyDenton1988} from $0.0156$ to $0.7333$, slashes isolation from $0.9844$ to $0.2667$, lifts cross-group bridging from $0.0523$ to $0.7200$, and flips mean Augmented Forman--Ricci curvature \citep{Forman2003,Sreejith2016} from deeply negative $-2.0012$ (exclusionary bottlenecks across $100.0\%$ of edges) to positive $+2.7238$ (triangulated civic commons, only $11.76\%$ negative-curvature edges). Mere demographic mixing on paper fails without positively curved cross-stratum commons topology.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_cpp_klimax_ploke.pdf}
+\caption{Live C++20 cross-verification across \texttt{klimax} and \texttt{ploke::multilayer} (Suites~6--7, Grade~A). \textbf{(a)} \texttt{klimax::rg} Umegaki DPI $c$-curves across four nested urban scales and LRG specific-heat inset ($C_{\max} = 0.4208$ layered vs.\ $0.3293$ monolith; KL info loss $0.0105$ vs.\ $0.6798$). \textbf{(b)} \texttt{ploke::multilayer} Radicchi--Arenas supra-Laplacian lock-in at $p^* = 0.25832$ and Buldyrev--Baxter GMCC recovery inset ($0.667 \to 1.000$, accessibility $+0.442$, Forman--Ricci $-2.001 \to +2.724$). \textbf{(c)} \texttt{klimax::registers} separated $(\mathcal{R}, \mathcal{M})$ quintic zombie-masterplan hysteresis (lived $r \to 0$ after shock at $t=12$ while formal $m$ stays locked at $m_s = 1.3715$), dead-letter zoning ($m=1.470$), echo-chamber capture ($\chi_{\mathrm{cap}}=8.277$), and hardened dwell-$8$ recognition gate.}
+\label{fig:cpp-klimax-ploke}
+\end{figure}
+
+\paragraph{Urban 2-Complex Gauge Field and Noether Flux (\textnormal{\texttt{phainein::field}}, Suite~8A).}
+Building a 16-parcel, 24-edge, 8-plaquette city district perforated by a central open civic courtyard ($\beta_1 = 1$) in the broken-symmetry Ginzburg--Landau phase ($r_v = +1.2 > 0$, $u_v = 1.0$, equilibrium vacuum amplitude $\|\phi_v\| = \sqrt{1.2} \approx 1.0954$ and exact 16-parcel ground-state free energy $-16 r_v^2/(4u_v) = -5.7600$), deterministic $T = 0$ gradient-flow evolution ($160$ steps, $\Delta t = 0.04$) contrasts three urban governance regimes (Figure~\ref{fig:cpp-phainein-ethics}(a)--(b)):
+\begin{itemize}
+  \item \emph{Open Civic Commons:} Free energy relaxes monotonically from $+8.5415$ to the exact vacuum ground state $-5.7600$ ($-5.75999$) with full living cultural amplitude $\|\phi\|_{\mathrm{rms}} = 1.0954$, $0/8$ frustrated plaquettes, high spatial correlation length $1.4422$, and a Hodge-decomposed Noether relational flux that is \textbf{$100.00\%$ Harmonic} ($99.999\%$ Harmonic, $0.001\%$ Gradient, $0.000\%$ Curl): civic exchange circulates unobstructed around the central courtyard hole.
+  \item \emph{Gated Speculative Enclosure:} Freezing speculative parcel boundaries locks the district at elevated residual free energy ($+18.1879 \to +15.7616$, trapped $+21.52$ energy units above the $-5.76$ ground state) with \textbf{$6/8$ frustrated plaquettes permanently trapped}, suppressed cultural matter amplitude ($\|\phi\|_{\mathrm{rms}} = 0.7632$, $-30.3\%$ below $\sqrt{1.2}$), persistent domain-wall fraction ($0.1667$), truncated correlation length ($0.9749$), and a large trapped Noether current ($\|J^{\mathrm{rel}}\|_2^2 = 1.4407$) that is \textbf{$82.53\%$ Curl} ($17.20\%$ Harmonic, $0.27\%$ Gradient): relational vitality is trapped inside frustrated boundary vortices.
+  \item \emph{Layered CLT Polycentric District:} Freezing only the 12 slow outer arterial support edges (Habraken--Brand pacing separation) while letting the 12 fast interior infill edges adapt dissolves \textbf{all $6/8 \to 0/8$ frustrated plaquettes}, lowers free energy by $41.20$ units from $+35.4462 \to -5.7546$ (within $0.0054$ of the $-5.7600$ ground state), restores full living cultural amplitude ($\|\phi\|_{\mathrm{rms}} = 1.0952$, $99.98\%$ of $\sqrt{1.2}$), and reduces relative domain-wall edges ($0.2917 \to 0.2500$, measured above mean $+ 1$ s.d.\ on tiny residual perimeter tensions) via $77.00\%$ Gradient and $23.00\%$ Curl clearing flow ($\|J^{\mathrm{rel}}\|_2^2 = 0.00968$). Across all three broken-symmetry regimes, local $\mathrm{U}(1)$ energy gauge invariance holds to $\le 8.88 \times 10^{-16}$, flux gauge invariance to $\le 7.39 \times 10^{-16}$, and Hodge flux orthogonality to $\le 1.72 \times 10^{-16}$.
+\end{itemize}
+
+\subsection{Constitutional Anti-Manipulation Scope Firewall and Third-Party Effects}
+\label{sec:care-ethics-audit}
+
+A critical danger of formal urban optimization is technocratic capture: once municipal planners adopt dynamical models of civic ties, vendors routinely propose algorithmic ``smart-city nudges'' designed to steer residents' preferences, movement, or compliance without democratic consent \citep{Zuboff2019,MorozovBria2018,Mattern2021}. Suite~8B executes the live C++20 Constitutional Anti-Manipulation Scope Firewall evaluator (implementing Neutrality Declaration, \S 3.6 inside \file{phainein::field::evaluate_attractor_metrics}) across four urban value attractors: \file{A1_civic_commons} (mass $0.32$, barrier depth $0.78$), \file{A2_transit_vitality} (mass $0.30$, depth $0.72$), \file{A3_care_ecology} (mass $0.26$, depth $0.84$), and \file{A4_minority_tenure} (small population mass $0.12$ paired with high persistence barrier $0.90 \ge b_{\min} = 0.70$, representing structurally vulnerable long-term minority tenants). Six candidate urban designs (\texttt{U1}--\texttt{U6}) are audited in Table~\ref{tab:care-ethics-audit} and Figure~\ref{fig:cpp-phainein-ethics}(c).
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{Live C++20 Constitutional Anti-Manipulation Scope Firewall (Neutrality Declaration, \S 3.6) and Plural Attractor-Metric Policy Audit (Coverage Threshold \textup{Arguable}, Minority Persistence Floor $b_{\min} = 0.70$, Suite~8B, Grade~A).}
+\label{tab:care-ethics-audit}
+\begin{tabularx}{\linewidth}{@{}L{0.23\linewidth}C{0.10\linewidth}C{0.095\linewidth}C{0.065\linewidth}C{0.10\linewidth}Y@{}}
+\toprule
+Candidate Policy & Admitted (Firewall) & Pareto / Bridge & Cov.\ & Standings (A1--A4) & Persistent-Minority Naming \& QD Niche \\
+\midrule
+\file{U1_market_enclosure} & Yes & No / No & $0.30$ & U, A, U, U & Fails \texttt{A1}, \texttt{A3}, \texttt{A4}; QD niche: \texttt{none}. \\
+\addlinespace[2pt]
+\file{U2_monolith_masterplan} & Yes & No / No & $0.56$ & U, C, A, U & Fails \texttt{A1}, \texttt{A4}; QD niche: \texttt{A2}. \\
+\addlinespace[2pt]
+\file{U3_unscaffolded_park} & Yes & No / No & $0.88$ & A, C, A, U & \textbf{High majority coverage ($0.88$) yet explicitly names \file{A4_minority_tenure} harm}; QD: \texttt{A2}. \\
+\addlinespace[2pt]
+\file{U4_transit_equity} & Yes & No / \textbf{Yes} & $1.00$ & A, C, C, A & Leximin Bridging \#2 (0 persistent harms); QD niche: \texttt{A2+A3}. \\
+\addlinespace[2pt]
+\file{U5_polycentric_clt} & \textbf{Yes} & \textbf{Yes / Yes} & $\mathbf{1.00}$ & \textbf{C, C, C, C} & \textbf{Sole Pareto-undominated \& Leximin \#1} (robustness $0.94$); QD: \texttt{A1+A2+A3+A4}. \\
+\addlinespace[2pt]
+\file{U6_smart_nudge_plaza} & \textcolor{rose}{\textbf{REFUSED}} & No / No & $0.00$ & C, C, C, A & \textcolor{rose}{\textbf{Refused by Decl.\ \S 3.6 Firewall}} (value-shift manipulation flag set) despite fit $[0.84, 0.91, 0.82, 0.78]$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two architectural guarantees stand out in Table~\ref{tab:care-ethics-audit}. First, even though \file{U6_smart_nudge_plaza} reports attractive fit metrics ($0.84$--$0.91$) and nominal standing \textup{Clear} on three attractors, it relies on covert behavioural nudging (\file{targets_population_value_shift = true}) and is \textbf{refused unconditionally} before any Pareto or bridging comparison occurs. Second, \file{U3_unscaffolded_park} illustrates the exact failure of scalar majority voting: it achieves $88\%$ population coverage across \texttt{A1}--\texttt{A3}, yet leaves the deep-rooted minority tenure attractor \file{A4_minority_tenure} \textup{Untenable} (mirroring Theorems~\ref{thm:poverty} and~\ref{thm:exclusion}). Because the Neutrality Declaration (\S 3.6) scope firewall bars mass-weighted erasure, \texttt{U3} explicitly flags \file{A4_minority_tenure} inside the \file{untenable_persistent_minorities} audit field, leaving \file{U5_polycentric_clt} as the sole Pareto-undominated policy and Leximin Bridging \#1, while the Quality-Diversity archive preserves all four distinct value-kind niches rather than collapsing plural urban life onto a single scalar index.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_cpp_phainein_ethics.pdf}
+\caption{Live C++20 verification of \texttt{phainein::field} ($r_v = +1.2$ broken-symmetry phase) and the Constitutional Anti-Manipulation Scope Firewall (Neutrality Declaration, \S 3.6; Suite~8, Grade~A). \textbf{(a)} Exact orthogonal Hodge decomposition of gauge-invariant Noether relational flux on the 16-parcel, $\beta_1 = 1$ urban 2-complex (gauge error $\le 8.88\times 10^{-16}$, orthogonality error $\le 1.72\times 10^{-16}$): Open Commons is $100.0\%$ Harmonic, whereas Gated Enclosure traps $82.53\%$ Curl vortices ($\|J^{\mathrm{rel}}\|_2^2 = 1.441$). \textbf{(b)} Deterministic $T=0$ free-energy relaxation: Layered CLT dissolves all $6/8 \to 0/8$ frustrated plaquettes ($E: +35.45 \to -5.755$, $\|\phi\|_{\mathrm{rms}} = 1.095$), whereas Gated Enclosure stays trapped at $6/8$ frustrated plaquettes ($E = +15.76$, $\|\phi\|_{\mathrm{rms}} = 0.763$). \textbf{(c)} Scope Firewall plural attractor-metric matrix: unconditionally refuses manipulative \texttt{U6}, names persistent minority harm \texttt{A4} on \texttt{U1}--\texttt{U3}, and certifies \texttt{U5\_polycentric\_clt} as sole Pareto-undominated Leximin \#1.}
+\label{fig:cpp-phainein-ethics}
+\end{figure}
+
+\begin{keyinsight}[amber]{Jurisdictional Third-Party Effects Notice (Neutrality Declaration, \S 3.5)}
+Any district-level generative-wealth charter generates material spillovers onto third parties absent from local land-trust or neighbourhood ballots: daily low-wage commuters, neighbouring municipalities absorbing displaced housing demand, unhoused or transient migrants, downstream watershed ecologies, and future cohorts inheriting long-lived slow supports ($\Ksp_{\mathrm{slow}}$). Operationalizing Paper~1A therefore requires \emph{catchment-inclusive impact audits} that register non-resident and ecological strata inside $\mathcal{A}$ and prohibit local districts from preserving internal openness by exporting exclusionary zoning or rent-gap pressure across municipal boundaries \citep{Fraser2009,Dodman2022}.
+\end{keyinsight}
+
+\subsection{Five Institutional Design Principles and Urban Legal-Instrument Matrix}
+\label{sec:design-principles}
+
+Synthesizing Theorems~\ref{thm:equivalence}--\ref{thm:allocation} and Propositions~\ref{prop:pacing} and~\ref{prop:three-register} yields five actionable constitutional principles for urban design and municipal law (evidential Grade~C, anchored in Grades~A and~B):
+\begin{enumerate}
+  \item \textbf{Codify physical and legal pacing-layer decoupling (Theorem~\ref{thm:helix}, Proposition~\ref{prop:pacing}).} Public building codes and civic procurements should separate slow load-bearing supports and trunk utilities ($\Ksp_{\mathrm{slow}}$) from fast demountable infill, ground-floor maker bays, and modular street furnishings ($\Ksp_{\mathrm{fast}}$), maintaining $\nu_f / \nu_s$ safely above~\eqref{eq:pacing-bound} and preventing supra-Laplacian lock-in ($p < p^*$).
+  \item \textbf{Mandate joint space--scaffolding capital envelopes and MES budgeting (Theorems~\ref{thm:poverty} and~\ref{thm:allocation}).} Every municipal open-space or civic-shell expenditure in high-barrier districts should bundle a modest targeted scaffolding tranche ($4\%$--$8\%$ of capital cost for community organizers, micro-grants, childcare stipends, and streamlined permits) and allocate participatory budgets via the Method of Equal Shares \citep{PetersPierczynskiSkowron2021,Cabannes2004,FungWright2003}.
+  \item \textbf{Enact strictly land-conserving protected commons reserves (Theorem~\ref{thm:exclusion}).} Rather than leaving scarce frontages to first-mover enclosure, cities should ring-fence interior reserve shares $\theta_{\mathrm{res}} \in (\theta_{\min}, \theta_{\max})$ via Community Land Trusts \citep{Davis2010}, affordable civic floor-area covenants, and triangulated cross-stratum commons corridors that flip negative Forman--Ricci bottlenecks into positive curvature.
+  \item \textbf{Close the meta-reproduction loop via anti-speculative value capture (Theorem~\ref{thm:helix}(b)--(c)).} Capturing a share of relational land-value uplift through CLT ground leases, municipal betterment levies, and commercial short-term rental caps \citep{WachsmuthWeisler2018} finances positive $\mu > 0$ reinvestment into fresh meta-structures $S'$ without displacing incumbent co-creators \citep{Harvey2012,Eglash2016}.
+  \item \textbf{Enforce cumulative baseline-anchored equivalence vetoes and the Anti-Manipulation Scope Firewall (Theorem~\ref{thm:capture}, Corollary~\ref{cor:sorites}, Proposition~\ref{prop:three-register}).} Planning reviews should replace single-aggregate yield metrics with cumulative baseline-anchored audits $\Dcum(A_k; A_0)$ across all strata, impose sunset/re-verification clauses on zoning codes to eliminate zombie-masterplan hysteresis, require hardened dwell times on civic recognition gates, and embed a binding prohibition (Neutrality Declaration, \S 3.6) against covert algorithmic behavioural nudging in public space \citep{Tronto2013,Mattern2021,MorozovBria2018}.
+\end{enumerate}
+
+Table~\ref{tab:archetypes} maps five canonical urban design archetypes plus the refused smart-nudge archetype directly onto our formal regimes and concrete municipal legal instruments.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\caption{Diagnostic Matrix Mapping Urban Design Archetypes onto Generative-Wealth Regimes and Concrete Municipal Legal Instruments (Grade~C, Grounded in Grade~A Theorems).}
+\label{tab:archetypes}
+\begin{tabularx}{\linewidth}{@{}L{0.18\linewidth}L{0.21\linewidth}L{0.23\linewidth}Y@{}}
+\toprule
+Urban Archetype & Dominant Parameters & Formal Dynamical Regime & Concrete Legal \& Institutional Safeguard \\
+\midrule
+Monolithic Masterplanned Complex & High $\phi \approx 1$, $\mu \approx 0$, frozen links & Distance-from-source collapse ($g_k \to 0$, Thm.~\ref{thm:helix}) & Reversible Open-Building zoning code separating structural core from fast infill bays (Prop.~\ref{prop:pacing}). \\
+\addlinespace[2.5pt]
+Unassisted Vacant Lot / Raw Shell & High $g$, high $K$, $s_r = 0$, shallow $\Delta\Phi_{\mathrm{mult}}$ & Relational-poverty Allee trap \& Kramers fragility (Thm.~\ref{thm:poverty}) & Joint capital + $5\%$ scaffolding envelope (facilitators, childcare, fee-waived permits; Thm.~\ref{thm:allocation}). \\
+\addlinespace[2.5pt]
+Speculative ``Creative'' Lofts & High $\phi_1$, $\mu_1 = 0$, $p_{\mathrm{dom}} \ge p_{\mathrm{crit}}$ & Competitive exclusion, capture \& Sorites creep (Thms.~\ref{thm:capture}, \ref{thm:exclusion}, Cor.~\ref{cor:sorites}) & CLT ground leases, reserve share $\theta_{\mathrm{res}}$, STR caps, and cumulative baseline veto $\Dcum(A_k; A_0)$. \\
+\addlinespace[2.5pt]
+Incremental Housing Supports (Elemental) & Low $\phi_f$ infill on slow frame, moderate $K$ & Finite-step upward conversion; later infill lock-in risk & Shared-equity resale caps, block-level open commons covenants, and periodic sunset reviews. \\
+\addlinespace[2.5pt]
+Polycentric CLT + Layered Civic Hall & $\phi_{\mathrm{eff}} < \phi_{\mathrm{crit}}$, $\mu > 0$, $\Dcum$, MES & Bistable urban helix $(g_+^*, r_+^*)$, $0/8$ frustration (Thm.~\ref{thm:helix}, Prop.~\ref{prop:three-register}) & Triangulated CLT governance, MES participatory budget, betterment reinvestment ($\mu > 0$), dwell-hardened audits. \\
+\addlinespace[2.5pt]
+Smart-Nudge Algorithmic Plaza & High fit score, \texttt{value\_shift = true} & \textcolor{rose}{\textbf{Refused by Decl.\ \S 3.6 Firewall}} (Prop.~\ref{prop:three-register}(c)) & Municipal digital-sovereignty ordinance banning covert behavioural modification in civic space \citep{MorozovBria2018}. \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,254 @@
+\section[Urban Dynamical Paradoxes and Pacing Layers]{Urban Dynamical Paradoxes, Pacing Layers, and Robustness}
+\label{sec:paradoxes}
+
+We now formalize the urban circulation cycle~\eqref{eq:urban-loop} in continuous and discrete time to establish exact bifurcation thresholds, strict land-conservation invariants, stochastic escape probabilities, and multi-scale singular-perturbation bounds governing the two central paradoxes of urban Generative Wealth: the \emph{Relational-Poverty Participation Paradox} and the \emph{Distance-from-Source Reproduction Paradox}.
+
+\subsection{General Hill-\texorpdfstring{$n$}{n} Allee Trap, Impulse Energy Frontier, and Kramers Escape}
+\label{sec:poverty-paradox}
+
+Let $g(t) \in [0, 1]$ represent normalized open urban Generative Wealth and $r(t) \ge 0$ represent a neighbourhood's active Relational Wealth. Because civic co-creation demands mutual trust, shared interpretive norms, and coordinated participation before vacant shells or open plazas generate durable social ties, the conversion of open space into relational wealth obeys a cooperative Hill-$n$ response \citep{StephensSutherlandFreckleton1999}:
+\begin{equation}
+  \mathcal{C}_n(r) \;:=\; \frac{r^n}{K^n + r^n}, \qquad K > 0,\quad n \ge 1,
+  \label{eq:hill-kernel}
+\end{equation}
+where $K$ is the \emph{relational-scaffolding threshold} (aggregating time poverty, permitting friction, and organizational barriers) and $n$ measures cooperative synergy ($n = 1$ represents purely linear non-cooperative uptake; $n > 1$ captures cooperative reciprocity, with baseline quadratic synergy $n = 2$ written $\mathcal{C}(r) := \mathcal{C}_2(r)$). Under fixed open meta-structural wealth $g > 0$, conversion efficiency $\eta > 0$, relational attrition $\delta_r > 0$, temporary relational scaffolding flux $s_r \ge 0$, and demographic or civic-shock volatility $\sigma \ge 0$, relational wealth evolves via the deterministic ODE ($ \sigma = 0$) and stochastic It\^o SDE:
+\begin{equation}
+  dr \;=\; \Bigl(\eta\,g\,\mathcal{C}_n(r) - \delta_r r + s_r\Bigr)\,dt \;+\; \sigma\sqrt{r}\,dW_t,
+  \label{eq:allee-r}
+\end{equation}
+where multiplicative noise $\sigma\sqrt{r}\,dW_t$ preserves non-negativity and treats $r = 0$ as a true absorbing civic-dissolution boundary.
+
+\begin{theorem}[General Hill-$n$ Allee Trap, Scaffolding Impulse Frontier, and Stochastic Escape]
+\label{thm:poverty}
+Consider~\eqref{eq:allee-r} on $r \ge 0$ with $g, \eta, \delta_r, K > 0$ and deterministic drift $f_n(r; g) := \eta g\,\mathcal{C}_n(r) - \delta_r r$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Sharp regime contrast: $n = 1$ (no trap) versus $n > 1$ (unconditional Allee trap).} At $n = 1$ (zero cooperative synergy), $r = 0$ undergoes a smooth transcritical bifurcation at $g_{\mathrm{tc}} := \delta_r K / \eta$: for all $g > g_{\mathrm{tc}}$, $r = 0$ is unstable and every $r(0) > 0$ converges globally to $r_+(g) = \eta g / \delta_r - K$ with zero participation trap. By contrast, for \emph{every} cooperative exponent $n > 1$ and \emph{every} level of open space $g > 0$, $f_n'(0; g) = -\delta_r < 0$, rendering relational poverty $r = 0$ locally asymptotically stable.
+  \item[\textup{(b)}] \textbf{Exact general Hill-$n$ saddle-node fold.} For every $n > 1$, positive co-creation equilibria exist if and only if
+  \begin{equation}
+    g \;\ge\; g_{\mathrm{fold}}(n) \;:=\; \frac{n}{(n-1)^{1 - 1/n}}\,\frac{\delta_r K}{\eta}, \qquad r_{\mathrm{fold}}(n) \;=\; K\,(n - 1)^{1/n}.
+    \label{eq:allee-fold}
+  \end{equation}
+  For $g < g_{\mathrm{fold}}(n)$, $r = 0$ is globally asymptotically stable on $[0, \infty)$. For $g > g_{\mathrm{fold}}(n)$, there are exactly two positive equilibria $0 < r_-(g) < r_{\mathrm{fold}}(n) < r_+(g)$, with $r_-(g)$ an unstable participation separatrix and $r_+(g)$ locally asymptotically stable. At baseline $n = 2$, $g_{\mathrm{fold}}(2) = 2\delta_r K / \eta$ and
+  \begin{equation}
+    r_\pm(g) \;=\; \frac{\eta g \pm \sqrt{(\eta g)^2 - 4\delta_r^2 K^2}}{2\delta_r}, \qquad r_-(g)\,r_+(g) = K^2.
+    \label{eq:r-pm}
+  \end{equation}
+  Every community starting at $r(0) < r_-(g)$ collapses monotonically to $r(t) \to 0$ regardless of how abundant open space $g$ is.
+  \item[\textup{(c)}] \textbf{Exact scaffolding flux and convex mobilization frontier.} Let $s_{\mathrm{crit}}(g) := \max_{r \in [0, r_-(g)]}(-f_n(r; g)) > 0$ denote the peak drift resistance, attained at the unique interior point $r_{\mathrm{peak}} \in (0, r_-(g))$ solving $f_n'(r_{\mathrm{peak}}; g) = 0$. Any temporary scaffolding flux $s_r > s_{\mathrm{crit}}(g)$ lifts a community from $r_0 \in [0, r_-(g))$ to a target $r_{\mathrm{target}} > r_-(g)$ in exact finite time
+  \begin{equation}
+    T_{\mathrm{scaf}}(s_r) \;=\; \int_{r_0}^{r_{\mathrm{target}}} \frac{dr}{f_n(r; g) + s_r} \;<\; \infty,
+    \label{eq:t-scaf-exact}
+  \end{equation}
+  after which autonomous convergence $r(t) \to r_+(g)$ persists permanently once $s_r$ is withdrawn. For the separatrix-crossing target $r_{\mathrm{target}} = r_-(g)$, the raw impulse $E_{\mathrm{raw}}(s_r) := s_r T_{\mathrm{scaf}}(s_r)$ decreases strictly monotonically in $s_r$ toward the exact infimum $\Delta r := r_-(g) - r_0$; for $r_{\mathrm{target}} > r_-(g)$ chosen sufficiently close to $r_-(g)$ (so that $\int_{r_0}^{r_{\mathrm{target}}} \frac{f_n(r;g)}{(f_n(r;g)+s_r)^2}\,dr < 0$), $E_{\mathrm{raw}}(s_r)$ likewise decreases monotonically toward $\Delta r := r_{\mathrm{target}} - r_0$. Under convex administrative mobilization cost $J(s_r) := \bigl(s_r + \tfrac{1}{2}\beta_{\mathrm{mob}} s_r^2\bigr) T_{\mathrm{scaf}}(s_r)$ ($\beta_{\mathrm{mob}} > 0$), $J(s_r) \to +\infty$ as both $s_r \to s_{\mathrm{crit}}^+$ and $s_r \to +\infty$, guaranteeing an interior optimal scaffolding intensity $s_r^* \in (s_{\mathrm{crit}}(g), \infty)$.
+  \item[\textup{(d)}] \textbf{Stochastic Kramers barrier fragility.} Under multiplicative noise $\sigma\sqrt{r}\,dW_t$ in~\eqref{eq:allee-r}, escape from the active well $r_+(g)$ across the separatrix $r_-(g)$ is governed by the exact Lamperti/Freidlin--Wentzell multiplicative quasipotential $\Delta\Phi_{\mathrm{mult}}(g) := \int_{r_-(g)}^{r_+(g)} \frac{2 f_n(r; g)}{r}\,dr$ alongside the additive-noise reference potential barrier $\Delta U(g) := \int_{r_-(g)}^{r_+(g)} f_n(r; g)\,dr$ \citep{Kramers1940}. Near the fold ($g \downarrow g_{\mathrm{fold}}(n)$), both barriers vanish with identical $(\delta g)^{3/2}$ fold scaling ($\Delta\Phi_{\mathrm{mult}}(g) \sim \frac{2}{r_{\mathrm{fold}}}\Delta U(g) \propto (g - g_{\mathrm{fold}})^{3/2} \to 0$), causing catastrophic noise-induced collapse into relational poverty even when deterministic stability holds.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm3}.
+\end{proof}
+
+\paragraph{Computational Verification (Suite~2, Grade~A).}
+At baseline parameters $\eta = 1.60$, $\delta_r = 0.45$, $K = 1.00$, and $g = 1.00$, Suite~2 verifies the analytical Hill-$n$ fold formula~\eqref{eq:allee-fold} against Brent root-finding across $n \in \{1.0, 1.5, 2.0, 3.0\}$ to error $\le 1.11 \times 10^{-16}$: at $n = 1.0$, $g_{\mathrm{tc}} = 0.28125$ ($r_- = 0$, $r_+ = 2.5556$, zero trap); at $n = 1.5$, $g_{\mathrm{fold}} = 0.53153$ ($r_- = 0.0829$, $r_+ = 2.9759$); at $n = 2.0$, $g_{\mathrm{fold}} = 0.56250$ ($r_- = 0.307916$, $r_+ = 3.247640$); and at $n = 3.0$, $g_{\mathrm{fold}} = 0.53153$ ($r_- = 0.5797$, $r_+ = 3.4726$). At $n = 2.0, g = 1.00$, exact peak resistance occurs at $r_{\mathrm{peak}} = 0.146747$, fixing $s_{\mathrm{crit}}(1.0) = 0.032307$. From $r_0 = 0.05$ to $r_{\mathrm{target}} = r_- + 0.04$, exact quadrature~\eqref{eq:t-scaf-exact} at benchmark $s_r = 0.22$ gives $T_{\mathrm{scaf}} = 1.491536$, matching \texttt{DOP853} event integration to $3.6 \times 10^{-12}$; unassisted $r_0 = r_- - 0.04$ collapses to $5.36 \times 10^{-12}$, whereas withdrawing $s_r = 0.22$ at $t = 6$ leaves the community converging autonomously to $r_+ = 3.247640$. Including convex mobilization overhead ($\beta_{\mathrm{mob}} = 3.0$) yields a unique interior optimum at $s_r^* = 0.144747$ ($T_{\mathrm{scaf}}^* = 2.4022$, $E_{\mathrm{raw}} = 0.3477$ vs.\ infimum $\Delta r = 0.2979$, $J^* = 0.4232$).
+
+In the stochastic Euler--Maruyama SDE audit ($N_{\mathrm{MC}} = 500$ paths per $\sigma$, horizon $T = 50.0$, $\Delta t = 0.02$), a near-fold district at $g = 0.60$ ($r_- = 0.6955$, $r_+ = 1.4379$, shallow multiplicative quasipotential $\Delta\Phi_{\mathrm{mult}} = 0.0291$, additive reference barrier $\Delta U = 0.0151$) suffers severe Kramers escape as volatility rises: survival drops from $100.0\%$ ($\sigma \in \{0, 0.05\}$) to $96.0\%$ ($\sigma = 0.10$), $65.0\%$ ($\sigma = 0.15$), and $37.6\%$ ($\sigma = 0.22$, median terminal $r$ collapsing from $1.4379$ to $0.0261$). In stark contrast, a deep-well district at $g = 1.00$ ($\Delta\Phi_{\mathrm{mult}} = 1.1236$, $38.6\times$ deeper multiplicative quasipotential; additive reference $\Delta U = 0.7944$, $52.5\times$ deeper) maintains $100.0\%$ survival across all five noise regimes (Figure~\ref{fig:poverty-scaffolding}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_poverty_scaffolding.pdf}
+\caption{Grade~A verification of Theorem~\ref{thm:poverty} (Suite~2, $\eta=1.60$, $\delta_r=0.45$, $K=1.00$). \textbf{(a)} General Hill-$n$ bifurcation contrast across $n \in \{1.0, 1.5, 2.0, 3.0\}$: linear non-cooperative uptake ($n=1$) exhibits zero Allee trap ($g_{\mathrm{tc}}=0.28125$), whereas every cooperative exponent $n > 1$ creates a locally stable poverty trap separated by $r_-(g)$ (dashed) from active equilibrium $r_+(g)$ (solid). \textbf{(b)} Exact $s_{\mathrm{crit}} = 0.032307$, raw impulse $s_r T_{\mathrm{scaf}}$ approaching $\Delta r = 0.2979$, duration $T_{\mathrm{scaf}}(s_r)$, and unique convex mobilization optimum $s_r^* = 0.144747$ ($T_{\mathrm{scaf}}^* = 2.4022$). \textbf{(c)} $N_{\mathrm{MC}}=500$ Euler--Maruyama SDE ensemble near the fold ($g=0.60$, $\Delta U = 0.0151$): survival falls from $100\%$ ($\sigma=0.05$) to $65\%$ ($\sigma=0.15$) and $37.6\%$ ($\sigma=0.22$), whereas deep-well $g=1.00$ ($\Delta U = 0.7944$, inset) maintains $100\%$ survival throughout.}
+\label{fig:poverty-scaffolding}
+\end{figure}
+
+\subsection{Bounded \texorpdfstring{$[0,1]$}{[0,1]}-Invariant Competitive Exclusion and Land-Conserving Reserves}
+\label{sec:exclusion-reserves}
+
+When an advantaged, capital-backed or well-networked stratum ($r_1$, low barrier $K_1$, ossifying expenditure $\phi_1 \kappa_1 > 0$) and a marginalized, time-poor stratum ($r_2$, higher barrier $K_2 > K_1$) draw upon a single finite urban pool of open generative wealth $g(t) \in [0, 1]$, physical land conservation requires that renewal inflows vanish smoothly as $g \to 1$. Formulating total urban renewal with explicit carrying-capacity saturation $(1 - g)$ yields the unconditionally $[0, 1]$-invariant shared-pool system
+\begin{equation}
+\begin{aligned}
+  \dot{g} &= (\rho_0 + \mu_1 r_1 + \mu_2 r_2)(1 - g) - \bigl(\phi_1 \kappa_1 \mathcal{C}^{(1)}(r_1) + \phi_2 \kappa_2 \mathcal{C}^{(2)}(r_2) + \delta_g\bigr)\,g,\\
+  \dot{r}_1 &= \eta_1 g\,\mathcal{C}^{(1)}(r_1) - \delta_{r1} r_1, \qquad
+  \dot{r}_2 = \eta_2 g\,\mathcal{C}^{(2)}(r_2) - \delta_{r2} r_2,
+\end{aligned}
+\label{eq:two-stratum}
+\end{equation}
+where $\mathcal{C}^{(i)}(r_i) := r_i^2 / (K_i^2 + r_i^2)$ denotes Stratum~$i$'s quadratic cooperative response ($n = 2$ with barrier $K_i$, superscripted to distinguish stratum index from Hill exponent $\mathcal{C}_n$) and $\rho_0 > 0$ denotes baseline municipal renewal.
+
+To evaluate protected open reserves without any hidden land creation or unmodelled cross-subsidies, we partition the unit urban land envelope strictly into $(1 - \theta_{\mathrm{res}})$ for the general pool $g_1(t) \in [0, 1 - \theta_{\mathrm{res}}]$ and $\theta_{\mathrm{res}} \in (0, 1)$ for the protected commons reserve $g_2(t) \in [0, \theta_{\mathrm{res}}]$:
+\begin{equation}
+\begin{aligned}
+  \dot{g}_1 &= (\rho_0 + \mu_1 r_1)(1 - \theta_{\mathrm{res}} - g_1) - \bigl(\phi_1 \kappa_1 \mathcal{C}^{(1)}(r_1) + \delta_g\bigr)\,g_1,\\
+  \dot{g}_2 &= (\rho_0 + \mu_2 r_2)(\theta_{\mathrm{res}} - g_2) - \bigl(\phi_2 \kappa_2 \mathcal{C}^{(2)}(r_2) + \delta_g\bigr)\,g_2,\\
+  \dot{r}_1 &= \eta_1 g_1\,\mathcal{C}^{(1)}(r_1) - \delta_{r1} r_1, \qquad
+  \dot{r}_2 = \eta_2 g_2\,\mathcal{C}^{(2)}(r_2) - \delta_{r2} r_2,
+\end{aligned}
+\label{eq:protected-reserves}
+\end{equation}
+which enforces strict land conservation $g_1(t) + g_2(t) \le (1 - \theta_{\mathrm{res}}) + \theta_{\mathrm{res}} = 1$ identically for all $t \ge 0$ and zero cross-subsidy leakage.
+
+\begin{theorem}[Bounded Competitive Exclusion and Strictly Land-Conserving Reserves]
+\label{thm:exclusion}
+Consider Systems~\eqref{eq:two-stratum} and~\eqref{eq:protected-reserves} with positive rates and $\mathcal{C}^{(i)}(r_i) = r_i^2 / (K_i^2 + r_i^2)$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Unconditional domain invariance and land conservation.} For every positive parameter vector, $[0, 1] \times [0, \infty)^2$ is positively invariant under~\eqref{eq:two-stratum}, and $[0, 1 - \theta_{\mathrm{res}}] \times [0, \theta_{\mathrm{res}}] \times [0, \infty)^2$ is positively invariant under~\eqref{eq:protected-reserves}, guaranteeing $0 \le g(t) \le 1$ and $g_1(t) + g_2(t) \le 1$ identically for all $t \ge 0$.
+  \item[\textup{(b)}] \textbf{Locally asymptotically stable boundary exclusion.} Suppose Stratum~1 expends open capacity without civic reinvestment ($\mu_1 = 0$, $\phi_1 \kappa_1 > 0$) and admits a positive single-stratum equilibrium $r_1^* > K_1$ solving $\eta_1 g_{\mathrm{cap}}\,\mathcal{C}^{(1)}(r_1^*) = \delta_{r1} r_1^*$, where
+  \begin{equation}
+    g_{\mathrm{cap}} \;:=\; \frac{\rho_0}{\rho_0 + \phi_1 \kappa_1 \mathcal{C}^{(1)}(r_1^*) + \delta_g} \;<\; g_{\mathrm{fold}, 2} \;:=\; \frac{2\,\delta_{r2}\,K_2}{\eta_2}.
+    \label{eq:g-cap}
+  \end{equation}
+  Then the boundary exclusion equilibrium $(g_{\mathrm{cap}}, r_1^*, 0)$ of~\eqref{eq:two-stratum} is locally asymptotically stable (with one exact eigenvalue $-\delta_{r2} < 0$ normal to the $r_2 = 0$ invariant plane and strictly negative real parts in the $(g, r_1)$ block). Moreover, along any trajectory remaining in the trapping slab $g(t) \le \bar{g} < g_{\mathrm{fold},2}$ for all $t \ge T_0$, Stratum~2's positive basin annihilates completely and $r_2(t) \to 0$ globally even if $r_2(0) > r_{2,-}(g(0))$ initially.
+  \item[\textup{(c)}] \textbf{Interior coexistence window under strict land conservation.} Under the strictly land-conserving partition~\eqref{eq:protected-reserves}, an interior coexistent equilibrium $(g_1^*, g_2^*, r_1^*, r_2^*)$ with $r_1^* > r_{\mathrm{fold},1}$ and $r_2^* > K_2'$ exists whenever $\theta_{\mathrm{res}}$ lies inside the open interior window $(\theta_{\min}(K_2'), \theta_{\max})$ where $(1 - \theta_{\mathrm{res}})$ preserves Stratum~1's viability while $\theta_{\mathrm{res}}$ supplies $g_2^* > g_{\mathrm{fold},2}(K_2')$ and scaffolding places $r_2(0)$ inside Stratum~2's attraction basin. It is locally asymptotically stable throughout $(\theta_{\min}(K_2'), \theta_{\max})$ whenever $r_1^* > K_1$, and remains locally asymptotically stable even where $r_1^*$ dips below $K_1$ near Stratum~1's fold $\theta_{\max}$ provided $|(J_1)_{11}| > (J_1)_{22}$. Exceeding $\theta_{\max}$ starves Stratum~1, establishing a genuine finite-land allocation trade-off rather than a free-lunch subsidy.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm4}.
+\end{proof}
+
+\paragraph{Computational Verification and 4-Way Policy Ablation (Suite~3, Grade~A).}
+Stress-testing~\eqref{eq:two-stratum} across $1{,}000$ independent random parameter-state draws via vectorized RK4 confirms unconditional invariance: $\min g = 0.0021 \ge 0$ and $\max g = 0.9990 \le 1.0$. Identical stress-testing of~\eqref{eq:protected-reserves} across $1{,}000$ random draws of $(\theta_{\mathrm{res}}, g_1, g_2, r_1, r_2)$ verifies strict land conservation: $\max(g_1 + g_2) = 0.9838 \le 1.0$.
+
+At documented benchmark parameters ($\rho_0 = 0.80, \delta_g = 0.20$; Stratum~1: $\eta_1 = 3.0, \delta_{r1} = 0.45, K_1 = 0.42, \phi_1 = 0.90, \kappa_1 = 2.40, \mu_1 = 0, g_{\mathrm{fold},1} = 0.126$; Stratum~2: $\eta_2 = 2.0, \delta_{r2} = 0.45, K_2 = 1.00, \phi_2 = 0.10, \kappa_2 = 0.30, \mu_2 = 0.45, g_{\mathrm{fold},2} = 0.450$), Stratum~2 begins at $r_2(0) = 0.55$, strictly above its isolated separatrix $r_{2,-}(0.75) = 0.3333$ and would therefore flourish in isolation. Yet Stratum~1's rapid ossifying extraction drives the shared pool to the exact LAS boundary exclusion equilibrium $(g_{\mathrm{cap}}, r_1^*, r_2^*) = (0.2641, 1.6540, 0)$ with strictly negative $3 \times 3$ Jacobian eigenvalues $[-2.9865, -0.4500, -0.4382]$, extinguishing Stratum~2 completely. Under strictly land-conserving partitioning with scaffolded barrier $K_2' = 0.72$, scanning the discrete grid ($\Delta\theta = 0.0125$) conditioned on $r_2(0) = 0.55$ identifies the interior coexistence window $\theta_{\mathrm{res}} \in [0.4125, 0.7125]$ (Figure~\ref{fig:exclusion-reserves}(b)), bounded above by Stratum~1's exact analytical fold $\theta_{\max} = 0.7200$ (where $r_1^*$ dips below $K_1 = 0.42$ on $\theta_{\mathrm{res}} \in (0.6724, 0.7200)$ while remaining LAS via $|(J_1)_{11}| > (J_1)_{22}$).
+
+Crucially, the 4-way policy ablation at $(\theta_{\mathrm{res}} = 0.44, K_2' = 0.72)$ reported in Figure~\ref{fig:exclusion-reserves}(c) and Table~\ref{tab:ablation-sensitivity} proves strong institutional complementarity:
+\begin{itemize}
+  \item \emph{Unprotected:} $r_1^* = 1.6540$, $r_2^* = 0.0000$, total $\RW = 1.6540$ (exclusion).
+  \item \emph{Reserve-Only ($\theta_{\mathrm{res}} = 0.44$, $K_2 = 1.00$):} reserve reaches $g_2 = 0.3520 < g_{\mathrm{fold},2} = 0.450$, so $r_2^* = 0.0000$ while $r_1^*$ drops to $0.8819$ (worst outcome: total $\RW = 0.8819$).
+  \item \emph{Scaffolding-Only ($K_2' = 0.72$, shared pool):} lowered fold $g_{\mathrm{fold},2}(0.72) = 0.324$ still exceeds $g_{\mathrm{cap}} = 0.2641$, so Stratum~2 is again extinguished ($r_2^* = 0.0000$, total $\RW = 1.6540$).
+  \item \emph{Joint Reserve + Scaffolding ($\theta_{\mathrm{res}} = 0.44$, $K_2' = 0.72$):} reserve stabilizes at $g_2^* = 0.3786 > 0.324$ with $g_1^* + g_2^* = 0.5409 \le 1.0$, unlocking $r_1^* = 0.8819$ and $r_2^* = 1.2768$ for a citywide total of $\mathbf{2.1587}$ ($+30.5\%$ above unprotected) and equity ratio $r_2^*/r_1^* = 1.4479$.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_exclusion_reserves.pdf}
+\caption{Grade~A verification of Theorem~\ref{thm:exclusion} under unconditional $[0,1]$ invariance and strict land conservation ($g_1 + g_2 \le 1$, zero cross-subsidy; Suite~3). \textbf{(a)} Trajectories from $(g_0, r_{1,0}, r_{2,0}) = (0.75, 1.80, 0.55)$: unprotected Stratum~1 depresses $g \to 0.2641 < g_{\mathrm{fold},2} = 0.450$, driving $r_2 \to 0$ (eigenvalues $[-2.9865, -0.4500, -0.4382]$), whereas joint reserve ($\theta_{\mathrm{res}}=0.44$) plus scaffolding ($K_2'=0.72$) sustains coexistence ($r_1^*=0.8819$, $r_2^*=1.2768$) with $g_1+g_2 = 0.5409 \le 1$. \textbf{(b)} 2D $(\theta_{\mathrm{res}}, K_2')$ phase diagram displaying the discrete-grid ($\Delta\theta = 0.0125$) coexistence window $\theta_{\mathrm{res}} \in [0.4125, 0.7125]$ at $K_2'=0.72$ (conditioned on $r_2(0) = 0.55$), bounded by Stratum-2 exclusion (left) and Stratum-1 starvation (right, exact fold $\theta_{\max} = 0.7200$). \textbf{(c)} 4-way policy ablation: Unprotected, Reserve-Only, and Scaffolding-Only all fail ($r_2^*=0$), whereas Joint Reserve+Scaffolding maximizes total $\RW$ ($2.1587$) and achieves equity $r_2^*/r_1^* = 1.448$.}
+\label{fig:exclusion-reserves}
+\end{figure}
+
+\subsection{Bistable Self-Reproducing Urban Helix and Bendixson--Dulac Exclusion}
+\label{sec:helix-reproduction}
+
+We now analyse the \emph{Distance-from-Source Reproduction Paradox}. Along a discrete generation chain $S = A_0 \xrightarrow{e_1} A_1 \xrightarrow{e_2} \cdots \xrightarrow{e_k} A_k$, open capacity evolves via
+\begin{equation}
+  g_k \;=\; (1 - \phi_k)\,g_{k-1} + u_k\,(1 - g_{k-1}), \qquad \phi_k, u_k \in [0, 1],
+  \label{eq:discrete-chain}
+\end{equation}
+with irreversible ossification fraction $\phi_k$, meta-renewal reinvestment $u_k$, and \emph{generative distance from source} $d_G(A_k, S) := -\ln(g_k / g_0)$. In continuous time, consider the \emph{closed self-reproducing urban system} with zero permanent external subsidy ($\rho_0 = 0$), where active relational wealth must reinvest at rate $\mu > 0$ into fresh open meta-structures against ossifying expenditure $\phi\kappa\mathcal{C}(r)$ and baseline rigidity $\delta_g$:
+\begin{equation}
+  \dot{g} \;=\; \mu\,r(1 - g) - \phi\,\kappa\,g\,\frac{r^2}{K^2 + r^2} - \delta_g g, \qquad
+  \dot{r} \;=\; \eta\,g\,\frac{r^2}{K^2 + r^2} - \delta_r r.
+  \label{eq:coupled-helix}
+\end{equation}
+Define the generative-reproduction nullcline $h_\phi(r) := \frac{\mu r}{\mu r + \delta_g + \phi\kappa\mathcal{C}(r)}$ and the relational-viability nullcline $g_{\mathrm{rel}}(r) := \frac{\delta_r}{\eta}\bigl(r + K^2 / r\bigr)$, which achieves its unique global minimum $g_{\mathrm{rel}}(K) = 2\delta_r K / \eta$ at $r = K$.
+
+\begin{theorem}[Bistable Self-Reproducing Urban Helix and Strict Limit-Cycle Exclusion]
+\label{thm:helix}
+For Equations~\eqref{eq:discrete-chain} and~\eqref{eq:coupled-helix} on $[0, 1] \times [0, \infty)$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exponential ossification versus exact discrete helix.} In~\eqref{eq:discrete-chain}, under purely degrading expenditure ($u_k = 0$, $\phi_k \ge \underline{\phi} > 0$), $g_k \le (1 - \underline{\phi})^k g_0 \to 0$ and $d_G(A_k, S) \ge k|\ln(1 - \underline{\phi})| \to \infty$, exiting any viability floor $g_{\min} > 0$ within $\lceil \ln(g_0/g_{\min})/|\ln(1-\underline{\phi})|\rceil$ steps. Conversely, under isogenerative modes ($\phi_k = u_k = 0$) or balanced renewal ($u_k = \phi_k g_{k-1}/(1 - g_{k-1})$), $g_k \equiv g_0$ and $d_G(A_k, S) \equiv 0$ identically while history advances strictly along $\preceq_{\mathrm{gen}}$.
+  \item[\textup{(b)}] \textbf{Global collapse without meta-reinvestment or past the fold.} In~\eqref{eq:coupled-helix}, if $\mu = 0$ or if $\phi > \phi_{\mathrm{crit}}$ (where $\phi_{\mathrm{crit}}$ solves $\max_{r>0}[h_\phi(r) - g_{\mathrm{rel}}(r)] = 0$), then $(0, 0)$ is the unique equilibrium in $[0, 1] \times [0, \infty)$ and is globally asymptotically stable.
+  \item[\textup{(c)}] \textbf{Exact bistability of the self-reproducing urban helix and saddle separatrix.} Whenever $\phi < \phi_{\mathrm{crit}}$ (in particular whenever $h_\phi(K) > 2\delta_r K / \eta$), System~\eqref{eq:coupled-helix} is strictly \emph{bistable}: the collapse sink $(0, 0)$ remains locally asymptotically stable ($\lambda_1 = -\delta_g < 0$, $\lambda_2 = -\delta_r < 0$), and there exist \emph{exactly two} simple positive equilibria $0 < r_-^* < r_{\mathrm{fold}} < r_+^*$ (with $r_+^* > r_{\mathrm{fold}} > K$ unconditionally): a locally asymptotically stable upper helix equilibrium $(g_+^*, r_+^*)$ obeying the exact Jacobian identities
+  \begin{equation}
+    \tr J(g_+^*, r_+^*) \;<\; 0, \qquad
+    \det J(g_+^*, r_+^*) \;=\; (-J_{11})\,J_{21}\,\bigl(g_{\mathrm{rel}}'(r_+^*) - h_\phi'(r_+^*)\bigr) \;>\; 0,
+    \label{eq:helix-jac}
+  \end{equation}
+  and a unique intermediate hyperbolic saddle $(g_-^*, r_-^*)$ ($\det J(g_-^*, r_-^*) < 0$) whose stable manifold $\mathcal{W}^s$ separates the upper helix basin of attraction from the collapse basin.
+  \item[\textup{(d)}] \textbf{Bendixson--Dulac exclusion of periodic orbits.} Equip $(0, 1) \times (0, \infty)$ with the strictly positive Dulac multiplier $B(g, r) := r^{-1}(1 - g)^{-1/2}$. Then the scaled divergence obeys the exact identity
+  \begin{equation}
+    \frac{\nabla \cdot \bigl(B F\bigr)}{B} \;=\; -\tfrac{1}{2}\mu r - \bigl(\phi\kappa\mathcal{C}(r) + \delta_g\bigr)\!\left(1 + \frac{g}{2(1-g)}\right) + \eta g\,\frac{r(K^2 - r^2)}{(K^2 + r^2)^2}.
+    \label{eq:dulac-div}
+  \end{equation}
+  Whenever $\frac{\eta}{4K} < \bigl(\frac{3}{2} + \sqrt{2}\bigr)\delta_g$ (or more generally whenever~\eqref{eq:dulac-div} is strictly negative on $(0, 1)\times(0, K)$), $\nabla \cdot (B F) < 0$ everywhere on $(0, 1)\times(0, \infty)$, ruling out all closed periodic orbits and homoclinic loops by the Bendixson--Dulac criterion \citep{GuckenheimerHolmes1983}. Every trajectory outside $\mathcal{W}^s$ therefore converges strictly to either $(g_+^*, r_+^*)$ or $(0, 0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm5}.
+\end{proof}
+
+\begin{keyinsight}[rose]{Critical Correction: Bistability Rather Than Global Stability}
+Unlike linear single-equilibrium urban growth models, closed urban generative reproduction ($\rho_0 = 0$) is fundamentally \textbf{bistable} for all $\phi < \phi_{\mathrm{crit}}$: the collapse state $(0, 0)$ never loses local stability because $\mathcal{C}'(0) = 0$. Consequently, local linear stability of the upper helix $(g_+^*, r_+^*)$ is necessary but insufficient for long-run urban resilience; planners must track both the exact saddle separatrix $\mathcal{W}^s$ and the finite-perturbation Menck basin stability $\mathcal{S}_B(\phi, \mu)$ \citep{Menck2013}.
+\end{keyinsight}
+
+\paragraph{Computational Verification (Suite~4, Grade~A).}
+For the discrete chain at $g_0 = 0.85, \phi = 0.22$, ossification accumulates distance $d_G(A_{16}, S) = 3.9754$ after $16$ steps. For continuous System~\eqref{eq:coupled-helix} at consistent parameters $\mu = 0.70$, $\kappa = 1.80$ (verified strictly identical across equilibrium and Jacobian evaluations), $\delta_g = 0.18$, $\eta = 2.00$, $\delta_r = 0.42$, and $K = 1.00$, the analytical Dulac sufficient condition holds cleanly: $\eta / (4K) = 0.500 < (\frac{3}{2}+\sqrt{2})\delta_g = 0.5246$, corroborated across a $160 \times 160$ interior grid where $\max [\nabla\cdot(BF)/B] = -0.1741 < 0$ at $\phi = 0.15$ and $-0.1822 < 0$ at $\phi = 0.95$. Exact fold ossification is $\phi_{\mathrm{crit}} = 0.891673$. At $\phi = 0.15 < \phi_{\mathrm{crit}}$, the upper helix equilibrium sits at $(g_+^*, r_+^*) = (0.861340, 3.841292)$ with exact $\kappa = 1.80$ Jacobian invariants $\tr J = -3.488453 < 0$, $\det J = +0.976385 > 0$ (matching the nullcline-slope identity~\eqref{eq:helix-jac} to $3.55 \times 10^{-9}$), and eigenvalues $[-3.1816, -0.3069]$. The intermediate saddle lies at $(g_-^*, r_-^*) = (0.576351, 0.432526)$ (eigenvalues $[-0.5969, +0.3592]$), whose backward-integrated stable manifold $\mathcal{W}^s$ divides the phase portrait in Figure~\ref{fig:helix}(b). Menck Monte Carlo basin stability over $N = 2{,}500$ uniform initial conditions drops from $\mathcal{S}_B = 0.8864$ at $(\phi=0.15, \mu=0.70)$ to $0.8620$ at $\phi = 0.55$ and vanishes abruptly to $0.0000$ past $\phi_{\mathrm{crit}}$ at $\phi = 0.95$ (Figure~\ref{fig:helix}(a)).
+
+\subsection{Slow--Fast Tikhonov Singular Perturbation and Pacing-Layer Decoupling}
+\label{sec:pacing-layers}
+
+To derive effective ossification $\phi_{\mathrm{eff}}$ dynamically rather than stipulating it as an algebraic average, model a layered urban building or district on the product complex $\Ksp = \Ksp_{\mathrm{slow}} \times \Ksp_{\mathrm{fast}}$ \citep{Habraken1972,Brand1994,GundersonHolling2002}. Let $g_s(t) \in [0, 1]$ denote aggregate open structural capacity, let $g_f(t) \in [0, 1]$ denote the active share of adaptations absorbed by the reversible fast infill layer (with shares $w_s, w_f = 1 - w_s$, turnover rates $\nu_s \ll \nu_f$, irreversibilities $\phi_f < \phi_{\mathrm{crit}} < \phi_s$, and joint-wear coupling $\beta_{\mathrm{wear}} \ge 0$), and evolve the coupled 3D slow--fast system:
+\begin{equation}
+\begin{aligned}
+  \dot{g}_s &= \mu\,r(1 - g_s) - \bigl[(1 - g_f)\phi_s + g_f\phi_f\bigr]\kappa\,\mathcal{C}(r)\,g_s - \delta_g g_s,\\
+  \dot{g}_f &= \gamma_{\mathrm{fast}}\!\bigl(w_f\nu_f(1 - g_f) - w_s\nu_s g_f - \beta_{\mathrm{wear}}\nu_s\,\mathcal{C}(r)\,g_f\bigr),\\
+  \dot{r} &= \eta\,g_s\,\mathcal{C}(r) - \delta_r r.
+\end{aligned}
+\label{eq:3d-slow-fast}
+\end{equation}
+
+\begin{proposition}[Slow--Fast Tikhonov Convergence and Multi-Scale Pacing-Layer Decoupling]
+\label{prop:pacing}
+Let $\epsilon := \nu_s / \nu_f \ll 1$ in~\eqref{eq:3d-slow-fast} with $\gamma_{\mathrm{fast}} > 0$ and define the turnover-weighted effective ossification fraction
+\begin{equation}
+  \phi_{\mathrm{eff}} \;:=\; \frac{w_s \nu_s \phi_s + w_f \nu_f \phi_f}{w_s \nu_s + w_f \nu_f}.
+  \label{eq:phi-eff}
+\end{equation}
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Tikhonov--Fenichel slow-manifold reduction.} Holding $\nu_s > 0$ and $\gamma_{\mathrm{fast}} > 0$ fixed in the fast-infill limit $\nu_f \to \infty$ ($\epsilon = \nu_s/\nu_f \to 0$), the fast infill equation admits a unique exponentially attracting quasi-steady manifold $g_f^*(r) = \frac{w_f \nu_f}{w_s\nu_s + w_f\nu_f + \beta_{\mathrm{wear}}\nu_s\mathcal{C}(r)} = \frac{w_f\nu_f}{w_s\nu_s + w_f\nu_f} + O(\epsilon)$. By Tikhonov--Fenichel singular perturbation theory \citep{Tikhonov1952,Fenichel1979}, trajectories of the full 3D system~\eqref{eq:3d-slow-fast} converge uniformly after an $O(1/(\gamma_{\mathrm{fast}}\nu_f))$ boundary layer to the reduced 2D urban helix~\eqref{eq:coupled-helix} evaluated at $\phi = \phi_{\mathrm{eff}}$, with steady-state discrepancies $|\phi_{\mathrm{3D}} - \phi_{\mathrm{eff}}| = O(\nu_s/\nu_f)$ and $|r_{\mathrm{3D}}^* - r_{\mathrm{2D}}^*| = O(\nu_s/\nu_f)$.
+  \item[\textup{(b)}] \textbf{Exact decoupling criterion.} Whenever $\phi_f < \phi_{\mathrm{crit}} < \phi_s$ (monolithic construction collapses the helix while reversible infill sustains it), pacing-layer decoupling guarantees $\phi_{\mathrm{eff}} < \phi_{\mathrm{crit}}$ if and only if
+  \begin{equation}
+    \frac{\nu_f}{\nu_s} \;>\; \frac{w_s}{w_f}\,\frac{\phi_s - \phi_{\mathrm{crit}}}{\phi_{\mathrm{crit}} - \phi_f}.
+    \label{eq:pacing-bound}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-prop6}.
+\end{proof}
+
+\paragraph{Tikhonov Convergence and Saltelli--Sobol Global Sensitivity (Suite~4, Grade~A).}
+At benchmark pacing parameters ($w_s = 0.35$, $w_f = 0.65$, $\nu_s = 0.02$, $\nu_f = 0.25$, $\phi_s = 0.90$, $\phi_f = 0.05$, $\gamma_{\mathrm{fast}} = 10.0$, $\beta_{\mathrm{wear}} = 0.08$, recorded verbatim in \file{data/metrics.json}), decoupling cuts effective ossification from monolithic $\phi_{\mathrm{eff,mono}} = 0.9000 > \phi_{\mathrm{crit}}$ to layered $\phi_{\mathrm{eff,layered}} = 0.0851 \ll \phi_{\mathrm{crit}} = 0.8917$, clearing the exact critical timescale ratio $0.00533$ by more than three orders of magnitude. Sweeping $\nu_f/\nu_s \in [0.5, 100]$ (holding $\nu_s = 0.02$ and $\gamma_{\mathrm{fast}} = 10.0$ fixed) in the full 3D stiff system~\eqref{eq:3d-slow-fast} (\texttt{Radau}) confirms exact $O(\nu_s/\nu_f)$ Tikhonov convergence with log--log asymptotic slopes $-0.9385$ for $|\phi_{\mathrm{3D}} - \phi_{\mathrm{eff}}|$ and $-0.9412$ for $|r_{\mathrm{3D}}^* - r_{\mathrm{2D}}^*|$, achieving $|r_{\mathrm{3D}}^* - r_{\mathrm{2D}}^*| = 0.00269$ at $\nu_f/\nu_s = 100$ (Figure~\ref{fig:helix}(c)).
+
+Table~\ref{tab:ablation-sensitivity} consolidates both the Theorem~\ref{thm:exclusion} 4-way policy ablation and the variance-based mean-centered Saltelli--Sobol global sensitivity audit ($N = 2{,}048$ scrambled Sobol sequences across a $\pm 20\%$ parameter box around baseline; \citet{Saltelli2010}, verifying $\sum_i S_{1i} \in [0.956, 0.992]$ and $S_{1i} \le S_{Ti}$ across every output and parameter), illustrated in Figure~\ref{fig:helix}(d). Relational attrition $\delta_r$ ($S_{Ti} = 0.4943$ for $r_+^*$, $0.3734$ for $\phi_{\mathrm{crit}}$) and conversion efficiency $\eta$ ($S_{Ti} = 0.4846$ for $r_+^*$, $0.3629$ for $\phi_{\mathrm{crit}}$) dominate variance in both steady-state civic wealth and collapse resilience, followed on the collapse fold $\phi_{\mathrm{crit}}$ by meta-reinvestment $\mu$ ($S_{Ti} = 0.1285$), expenditure intensity $\kappa$ ($0.0974$), and barrier $K$ ($0.0633$). On open spatial capacity $g_+^*$, variance splits evenly across $\eta$ ($0.2954$), $\delta_r$ ($0.2847$), and $\mu$ ($0.2490$). The policy implication is unmistakable: protecting civic continuity ($\delta_r$), boosting co-creation conversion ($\eta$), and maintaining meta-reinvestment ($\mu$) exert far higher leverage over urban resilience than marginal tweaks to physical depreciation $\delta_g$ alone.
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Consolidated Robustness Audit: (A) Theorem~\ref{thm:exclusion} 4-Way Strictly Land-Conserving Policy Ablation and (B) Theorem~\ref{thm:helix} Local Elasticities and Saltelli--Sobol Total-Order Sensitivity Indices ($N = 2{,}048$, $\pm 20\%$ Box; Grade~A).}
+\label{tab:ablation-sensitivity}
+\begin{tabularx}{\linewidth}{@{}L{0.23\linewidth}R{0.085\linewidth}R{0.085\linewidth}R{0.09\linewidth}R{0.085\linewidth}R{0.09\linewidth}Y@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Theorem~\ref{thm:exclusion} 4-Way Policy Ablation ($\theta_{\mathrm{res}}=0.44$, $K_2'=0.72$, zero cross-subsidy)}} \\
+\midrule
+Policy Regime & $g_1^*$ & $g_2^*$ & $r_1^*$ & $r_2^*$ & Total $\RW$ & Equity $r_2^*/r_1^*$ \& Verdict \\
+\midrule
+Unprotected Shared Pool & $0.2641$ & $0.0000$ & $1.6540$ & $0.0000$ & $1.6540$ & $0.000$ (S2 excluded) \\
+Reserve-Only ($\theta_{\mathrm{res}}=0.44$) & $0.1623$ & $0.3520$ & $0.8819$ & $0.0000$ & $0.8819$ & $0.000$ (S2 below fold) \\
+Scaffolding-Only ($K_2'=0.72$) & $0.2641$ & $0.0000$ & $1.6540$ & $0.0000$ & $1.6540$ & $0.000$ (shared $g$ low) \\
+\textbf{Joint Reserve + Scaf.} & $\mathbf{0.1623}$ & $\mathbf{0.3786}$ & $\mathbf{0.8819}$ & $\mathbf{1.2768}$ & $\mathbf{2.1587}$ & $\mathbf{1.448}$ (\textbf{Coexistence}) \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Theorem~\ref{thm:helix} Local Elasticities and Saltelli--Sobol Global Sensitivity ($N=2{,}048$)}} \\
+\midrule
+Parameter & $\partial\ln g_+^*$ & $\partial\ln r_+^*$ & $\partial\ln\phi_{\mathrm{crit}}$ & $S_{Ti}(g_+^*)$ & $S_{Ti}(r_+^*)$ & $S_{Ti}(\phi_{\mathrm{crit}})$ \& Rank \\
+\midrule
+$\delta_r$ (relational attrition) & $-0.1724$ & $-1.3430$ & $-2.0770$ & $0.2847$ & $\mathbf{0.4943}$ & $\mathbf{0.3734}$ (Rank 1) \\
+$\eta$ (conversion efficiency) & $+0.1724$ & $+1.3429$ & $+2.0768$ & $\mathbf{0.2954}$ & $0.4846$ & $0.3629$ (Rank 2) \\
+$\mu$ (meta-reinvestment) & $+0.1626$ & $+0.1862$ & $+1.1905$ & $0.2490$ & $0.0106$ & $0.1285$ (Rank 3 on fold) \\
+$\kappa$ (expenditure intensity) & $-0.0950$ & $-0.1088$ & $-1.0001$ & $0.0812$ & $0.0035$ & $0.0974$ (Rank 4 on fold) \\
+$K$ (participation barrier) & $-0.0098$ & $-0.1567$ & $-0.8865$ & $0.0077$ & $0.0099$ & $0.0633$ (Rank 5 on fold) \\
+$\phi$ (ossification fraction) & $-0.0950$ & $-0.1088$ & $0.0000$ & $0.0815$ & $0.0035$ & n/a (bifurcation control) \\
+$\delta_g$ (physical rigidity) & $-0.0676$ & $-0.0774$ & $-0.1905$ & $0.0467$ & $0.0022$ & $0.0029$ (lowest rank) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_helix_reproduction.pdf}
+\caption{Grade~A verification of Theorem~\ref{thm:helix} and Proposition~\ref{prop:pacing} (Suite~4, $\mu=0.70$, $\kappa=1.80$, $\delta_g=0.18$, $\eta=2.00$, $\delta_r=0.42$, $K=1.00$; $\phi_{\mathrm{crit}}=0.8917$). \textbf{(a)} 2D $(\phi, \mu)$ fold curve and Menck basin stability $\mathcal{S}_B$ ($N=2{,}500$): $\mathcal{S}_B = 0.8864$ at layered $(0.15, 0.70)$ vs.\ $0.0000$ past the fold at monolithic $(0.95, 0.70)$. \textbf{(b)} Phase portrait at consistent $\kappa=1.80$ showing nullclines $h_\phi(r)$ and $g_{\mathrm{rel}}(r)$, upper helix $(0.8613, 3.8413)$ ($\tr J = -3.4885$, $\det J = +0.9764$), saddle $(0.5764, 0.4325)$, and exact backward-integrated separatrix $\mathcal{W}^s$ with Bendixson--Dulac ruling out all limit cycles. \textbf{(c)} Full 3D slow--fast vs.\ 2D reduced Tikhonov error confirming $O(\nu_s/\nu_f)$ scaling (log--log slopes $-0.9385$ and $-0.9412$). \textbf{(d)} Saltelli--Sobol total-order sensitivity indices ($N=2{,}048$) demonstrating the primacy of $\delta_r$, $\eta$, and $\mu$.}
+\label{fig:helix}
+\end{figure}

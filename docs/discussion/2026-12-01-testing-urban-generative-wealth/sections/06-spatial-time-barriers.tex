@@ -1,0 +1,123 @@
+\section{Multi-Dimensional Spatial and Temporal Participation Barriers}
+\sectionmark{Spatial and Temporal Barriers}
+\label{sec:barriers}
+
+Theorem~3 of Paper~1A formalizes the \emph{Relational-Poverty Participation Paradox}: formal legal openness cannot equalize civic co-creation whenever deprivation clusters intensely inside municipal jurisdictions, care needs decouple spatially from civic and clinical floorspace, and asymmetric unpaid-care loads shrink daily discretionary time below the participation threshold $K_i$ \citep{Arnstein1969,Sen1999,Putnam2000,Folbre2006}. Suite~3 tests all three barrier dimensions across England's $33{,}755$ neighbourhoods, Melbourne's $329$ small-area census tracts, and twenty-two European harmonized time-use economies (Hypotheses~H05, H06, and~H07).
+
+\subsection{England IoD 2025: Within-District Dispersion and Urban--Rural Barrier Splitting}
+\label{sec:england-iod}
+
+Across all $33{,}755$ Lower-layer Super Output Areas (LSOAs) nested inside England's $296$ Local Authority Districts (LADs) in the $2025$ English Indices of Deprivation, municipal-average deprivation exhibits substantial spread: mean LAD IMD score is $20.08$ (SD $7.92$, range $5.91$ in Hart to $43.47$ in Blackpool, $p90/p10 = 3.02\times$), and the concentration of bottom-decile deprived neighbourhoods displays a sharp clustering Gini of $\mathbf{0.667}$. Fully $104$ LADs ($35.1\%$) contain zero bottom-decile LSOAs (such as Hart, Wokingham, Rushcliffe, Epsom and Ewell, and Surrey Heath), whereas $18$ post-industrial and coastal authorities hold $30\%$--$50\%$ of their neighbourhoods in the bottom decile, led by Middlesbrough ($50.0\%$), Birmingham ($42.8\%$), Manchester ($40.7\%$), Blackpool ($40.4\%$), and Burnley ($40.0\%$).
+
+Yet auditing the full $33{,}755$-LSOA micro-data uncovers two structural properties invisible in municipal-level summaries (Figure~\ref{fig:barriers}(a)--(b) and Table~\ref{tab:england-iod}):
+\begin{enumerate}
+  \item \textbf{Majority within-LAD inequality and Umegaki coarse-graining loss:} Applying the exact additive Theil~$T$ decomposition \citep{Theil1967,Shorrocks1980} to population-weighted LSOA IMD scores yields total England-wide inequality $T = 0.2404$, of which $\mathbf{70.71\%}$ ($0.1700$) lies \emph{within} Local Authority Districts and only $29.29\%$ ($0.0704$) lies between them (unweighted: $71.94\%$ within; population-weighted variance: $72.90\%$ within; Income domain: $73.15\%$ within). Within-district dispersion peaks at $\mathbf{90.35\%}$ inside England's $36$ Metropolitan Districts (where deprived inner-city wards sit kilometres from affluent suburbs under a single authority), followed by Unitary Authorities ($75.28\%$), London Boroughs ($73.57\%$), and Shire Districts ($70.99\%$). Cross-verifying this spatial hierarchy in the live C++20 \texttt{klimax} engine confirms a strictly monotonic Umegaki Kullback--Leibler coarse-graining loss of $\mathbf{0.1853}$\,nats upon collapsing $33{,}755$ LSOAs into $296$ LAD averages, representing $\mathbf{74.31\%}$ of total available spatial information ($0.2494$\,nats across the full LSOA $\to$ LAD $\to$ tier $\to$ England-wide chain) and compressing effective degrees of freedom from $26{,}304.8$ to $213.5$ \citep{Openshaw1984}.
+  \item \textbf{Urban--rural bifurcation of housing versus geographical barriers:} Auditing the $10 \times 10$ Spearman correlation matrix across all seven IoD domains and two Barriers sub-domains (Figure~\ref{fig:barriers}(a)) exposes an acute orthogonal split. While Income, Employment, Education, Health, and Crime co-move tightly ($\rho \in [0.69, 0.94]$), \emph{Geographical Barriers} (physical road distance to primary schools, shops, post offices, and GP surgeries) correlates strongly and \emph{negatively} with Income deprivation ($\rho = \mathbf{-0.415}$) and overall IMD ($\rho = -0.336$), peaking in Shire Districts ($43.49$ vs.\ $15.60$ in London Boroughs). Conversely, \emph{Wider Barriers} (housing affordability, homelessness, and household overcrowding) correlates strongly and \emph{positively} with Income deprivation ($\rho = \mathbf{+0.571}$, IMD $\rho = +0.550$; Geo vs.\ Wider $\rho = -0.585$), soaring to $+3.49$ in London Boroughs versus $-1.19$ in Shire Districts. Relational-poverty barriers are therefore genuinely multi-dimensional: rural shires suffer physical service distance, whereas dense metropolitan cores suffer acute housing-cost exclusion. Hypothesis~H05 is decisively supported.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{England IoD 2025 Micro-Level Deprivation, Barrier Bifurcation, and Within-LAD Theil~$T$ Decomposition by Local Governance Tier ($N = 33{,}755$ LSOAs Across $296$ LADs; Bootstrap 95\% CIs).}
+\label{tab:england-iod}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+Governance Tier & LADs / LSOAs & Mean IMD [95\% CI] & Bot.-Dec.\ (\%) & Geo.\ Barr. & Wider Barr. & Within $T$ (\%) \\
+\midrule
+London Borough & 33 / 4,994 & 21.80 [19.67, 24.10] & 3.79 & 15.60 & +3.49 & 73.57 \\
+Metropolitan District & 36 / 7,335 & 29.05 [27.22, 30.81] & 22.27 & 30.48 & $-0.21$ & \textbf{90.35} \\
+Unitary Authority & 63 / 9,864 & 21.88 [19.88, 24.01] & 10.99 & 39.34 & $-0.52$ & 75.28 \\
+Shire District & 164 / 11,562 & 17.07 [16.01, 18.09] & 4.15 & 43.49 & $-1.19$ & 70.99 \\
+\midrule
+\textbf{England Overall} & \textbf{296 / 33,755} & \textbf{20.08} (SD 7.92) & \textbf{10.00} (Gini 0.667) & -- & -- & \textbf{70.71} ($T=0.240$) \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize\emph{Notes:} Across all $33{,}755$ LSOAs, Income deprivation correlates negatively with Geographical Barriers ($\rho = -0.415$) and positively with Wider Housing Barriers ($\rho = +0.571$; Geo vs.\ Wider $\rho = -0.585$). Collapsing LSOAs to $296$ LADs loses $0.1853$\,nats ($74.31\%$) of Umegaki KL information.}
+\end{table}
+
+\subsection{Melbourne SA1 Census Micro-Geographies: Resolving a Student-Age Simpson's Paradox}
+\label{sec:melbourne-sa1}
+
+Turning to fine-grained urban micro-geographies, we link Australia's $2021$ Census SA1 tables to City of Melbourne CLUE care-facility floorspace across $N = 329$ valid SA1 tracts nested inside $14$ SA2 districts ($149{,}049$ residents, $2{,}237$ requiring core self-care, mobility, or communication assistance; median SA1 need $0.56\%$, $p90 = 3.66\%$; $58$ care facilities within $800$\,m). Raw rank correlations reproduce a puzzling anomaly often misread in ecological spatial audits: core assistance need exhibits a \emph{positive} bivariate Spearman correlation with median household income ($\rho = \mathbf{+0.139}$, $p = 0.0115$), alongside strong positive correlation with social housing ($\rho = +0.429$, $p = 3.44\times 10^{-16}$) and negative correlation with nearby commercial care floorspace ($\rho = -0.175$, $p = 0.0015$).
+
+Disaggregating resident age profiles immediately resolves this anomaly as a textbook \citet{Simpson1951} paradox (Hypothesis~H06). Melbourne's inner-CBD high-rise tracts concentrate tens of thousands of young tertiary students aged $15$--$24$ who report low current household incomes ($\rho(\text{income}, \text{age 15--24}) = \mathbf{-0.635}$, $p = 1.75\times 10^{-38}$) alongside minimal disability care needs ($\rho(\text{need}, \text{age 15--24}) = -0.268$, $p = 8.01\times 10^{-7}$), whereas disability need concentrates overwhelmingly among older adults ($\rho(\text{need}, \text{age 65+}) = \mathbf{+0.517}$, $p = 7.33\times 10^{-24}$) and social-housing estates. Table~\ref{tab:melbourne-sa1} and Figure~\ref{fig:barriers}(d) trace a four-stage standardized OLS ladder across $N = 329$ valid SA1s ($14$ SA2 districts) in M1--M3 and $N = 328$ non-singleton SA1s ($13$ effective SA2 clusters, $\mathrm{df} = 12$) in M4 after excluding the singleton SA2 \emph{Flemington Racecourse} ($n = 1$ SA1, which contributes zero within-district variance). Because cluster-robust CR1 standard errors can be downward-biased with only $13$ clusters \citep{CameronGelbachMiller2008}, Table~\ref{tab:melbourne-sa1} reports three inference regimes transparently for M4: CR1 SA2-clustered SEs, $1{,}000$-draw null-imposed Rademacher wild-cluster bootstrap $p$-values ($p_{\mathrm{WCR}}$), and MacKinnon--White HC3 $p$-values ($p_{\mathrm{HC3}}$). Once age composition (M3) and SA2 fixed effects (M4) enter, explained variance surges from $R^2 = 0.010$ (M1) and $0.305$ (M2) to $\mathbf{0.699}$ (M4, adj.\ $R^2 = 0.679$), and the income gradient flips decisively negative ($\hat{\beta}_{\text{income}} = \mathbf{-0.221}$, CR1 SE $= 0.092$, $p_{\mathrm{CR1}} = 0.034$, $p_{\mathrm{WCR}} = 0.044$), alongside elderly concentration ($\hat{\beta}_{\text{age 65+}} = \mathbf{+0.965}$, $p_{\mathrm{CR1}} = 0.005$, $p_{\mathrm{WCR}} = 0.006$) and social housing ($\hat{\beta}_{\text{social}} = \mathbf{+0.113}$, $p_{\mathrm{CR1}} = 0.033$, $p_{\mathrm{WCR}} = 0.032$). Transparently, point-leverage HC3 standard errors are wider under small-cluster spatial concentration ($p_{\mathrm{HC3}} = 0.094$ for income, $0.057$ for age~65+, and $0.361$ for social housing), tempering over-precision claims while preserving the robust sign reversal from M1 to M3--M4; meanwhile, nearby commercial care floorspace remains statistically decoupled from actual resident need across every estimator ($\hat{\beta}_{\text{care m}^2} = +0.020$, $p_{\mathrm{CR1}} = 0.659$, $p_{\mathrm{WCR}} = 0.695$, $p_{\mathrm{HC3}} = 0.538$). Live C++20 \texttt{ploke} geodesic GIS auditing (Figure~\ref{fig:barriers}(c)) confirms significant spatial clustering of assistance need (Moran's $I = \mathbf{0.1336}$, $z = 5.43$, $p = 5.55\times 10^{-8}$, identifying $24$ Getis--Ord $G_i^*$ hotspots at $p < 0.05$ and zero coldspots), while \texttt{klimax} quantifies an Umegaki coarse-graining loss of $0.8395$ out of $1.0513$\,nats ($\mathbf{79.85\%}$) when SA1 tracts are collapsed into SA2 district averages. Hypothesis~H06 is cleanly supported: municipal care and participatory scaffolding must target multi-dimensional micro-area capability profiles rather than crude area income or district averages \citep{Sen1999,Fricker2007}.
+
+\begin{table}[!tp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\caption{Melbourne SA1 Standardized OLS Ladder Resolving the Income--Care Simpson's Paradox (M1--M3: $N = 329$, $14$ SA2s; M4: $N = 328$, $13$ Non-Singleton SA2s, $\mathrm{df} = 12$; CR1 SEs in Parentheses, Plus M4 Wild-Cluster and HC3 $p$-Values).}
+\label{tab:melbourne-sa1}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Standardized Predictor & M1: Bivariate & M2: Housing/Care & M3: + Age Demo. & M4: + SA2 FE (CR1) & M4: $p_{\mathrm{WCR}}$ / $p_{\mathrm{HC3}}$ \\
+\midrule
+Median household income & $-0.098$ (0.091) & $-0.479$ (0.305) & $-0.324^{**}$ (0.101) & $\mathbf{-0.221^{*}}$ (0.092) & \textbf{0.044} / 0.094 \\
+Social housing share & -- & $+0.322^{***}$ (0.051) & $+0.206^{**}$ (0.050) & $\mathbf{+0.113^{*}}$ (0.047) & \textbf{0.032} / 0.361 \\
+Care floorspace within 800\,m & -- & $-0.015$ (0.028) & $+0.026$ (0.040) & $+0.020$ (0.044) & 0.695 / 0.538 \\
+Flats / apartment share & -- & $+0.001$ (0.055) & $-0.179^{**}$ (0.052) & $-0.059$ (0.063) & 0.368 / 0.402 \\
+Renting share & -- & $-0.564$ (0.416) & $-0.071$ (0.101) & $+0.064$ (0.089) & 0.470 / 0.466 \\
+Informal carer share & -- & $-0.019$ (0.089) & $-0.261$ (0.126) & $-0.216$ (0.107) & 0.126 / 0.228 \\
+Youth / student share (15--24) & -- & -- & $-0.129^{**}$ (0.038) & $-0.067$ (0.038) & 0.102 / 0.274 \\
+Elderly share (65+) & -- & -- & $+0.841^{**}$ (0.271) & $\mathbf{+0.965^{**}}$ (0.282) & \textbf{0.006} / 0.057 \\
+\midrule
+Observations / SA2 clusters & 329 / 14 & 329 / 14 & 329 / 14 & 328 / 13 (FE) & 1,000 WCR draws \\
+$R^2$ / Adjusted $R^2$ & 0.010 / 0.007 & 0.305 / 0.290 & 0.651 / 0.641 & \textbf{0.699 / 0.679} & -- \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize\emph{Notes:} Dependent variable is standardized SA1 share of residents needing core assistance (full-sample $N=329$ SD units across M1--M4). M4 excludes singleton SA2 \emph{Flemington Racecourse} ($n=1$ SA1), leaving $N=328$ across $13$ non-singleton SA2 clusters ($\mathrm{df}=12$). M2--M4 also control for 1-year residential mobility (\texttt{moved\_pct}). Stars denote two-sided CR1 significance ($^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$); rightmost column pairs $1{,}000$-draw null-imposed Rademacher wild-cluster $p_{\mathrm{WCR}}$ with MacKinnon--White $p_{\mathrm{HC3}}$. Raw bivariate Spearman $\rho(\text{need, income}) = +0.139$ ($p = 0.0115$).}
+\end{table}
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_spatial_time_barriers.pdf}
+\caption{Spatial participation barriers in England IoD 2025 and Melbourne 2021 Census SA1s. \textbf{(a)} Eight-domain Spearman correlation heatmap across $33{,}755$ English LSOAs, exposing the orthogonal split between Geographical Barriers ($\rho = -0.415$ with Income) and Wider Housing Barriers ($\rho = +0.571$). \textbf{(b)} Within- versus between-LAD Theil~$T$ shares across four governance tiers ($70.7\%$ within-LAD overall; $90.3\%$ in Metropolitan Districts; \texttt{klimax} KL loss $0.185$\,nats). \textbf{(c)} Live \texttt{ploke} geodesic Getis--Ord $G_i^*$ care-need hotspot map across $329$ Melbourne SA1s ($I = 0.134$, $z = 5.43$, $24$ hotspots). \textbf{(d)} Standardized OLS ladder resolving Melbourne's raw positive income--care correlation ($\rho = +0.139$) into a negative conditional association ($\hat{\beta} = -0.221$, CR1 $p = 0.034$, $p_{\mathrm{WCR}} = 0.044$, $p_{\mathrm{HC3}} = 0.094$ across $13$ non-singleton SA2 clusters) once age and SA2 fixed effects are included.}
+\label{fig:barriers}
+\end{figure}
+
+\subsection{Eurostat HETUS Time-Use Panels: Gendered Care Squeeze and Civic Scarcity}
+\label{sec:hetus}
+
+Spatial proximity alone cannot equalize urban co-creation if everyday time budgets leave caregivers with negligible free margins for civic life \citep{Gershuny2000,Folbre2006,GimenezNadalSevilla2012,Tronto2013}. Auditing all $\mathbf{22}$ harmonized European economies in the Eurostat HETUS archive ($18$ wave-2010 economies: AT, BE, DE, EE, EL, ES, FI, FR, HU, IT, LU, NL, NO, PL, RO, RS, TR, UK; plus $4$ wave-2000-only economies: BG, LT, LV, SI) confirms acute structural time asymmetry (Table~\ref{tab:hetus-panel} and Figure~\ref{fig:hetus}, Hypothesis~H07). Across the full $22$-economy TOTAL adult population, women average $\mathbf{248.3}$\,min/day of unpaid household and family care (95\% CI $[235.6, 260.9]$) versus $126.0$\,min/day for men ($[115.6, 135.1]$), a $\mathbf{+122.3}$\,min/day female care gap (95\% CI $[106.1, 139.7]$, paired permutation $p = 0.0001$). Although men log $+79.2$\,min/day more paid work and commuting ($211.5$ vs.\ $132.3$\,min/day, $p = 0.0001$), combining paid work and unpaid care imposes a total obligated daily load of $\mathbf{380.5}$\,min/day on women versus $337.5$\,min/day on men, a net female excess burden of $\mathbf{+43.0}$\,min/day (95\% CI $[31.9, 54.4]$, $p = 0.0001$). Meanwhile, organizational, participatory, and informal mutual-aid civic activity averages just $\mathbf{15.7}$\,min/day ($\mathbf{1.09\%}$ of the $24$-hour day: $16.3$\,min for women, $14.8$\,min for men; $p = 0.198$). Pooling the four wave-2000-only economies (BG, LT, LV, SI) alongside the eighteen wave-2010 economies introduces a ten-year period lag for those four observations; restricting strictly to the $18$ contemporaneous wave-2010 economies for working-age adults (Y20--74) confirms that this pooling does not inflate our finding, yielding an even wider unpaid-care gap ($+129.0$\,min/day, $+40.3$\,min/day obligated gap, $16.6$\,min/day civic time or $1.15\%$ of the day).
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{Eurostat HETUS Harmonized Time Budgets Across $22$ Economies, Five Lifecycle Brackets ($18$ Wave-2010 Economies), and Ten-Economy Decadal Shifts ($2000 \to 2010$; Minutes per Day).}
+\label{tab:hetus-panel}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+Panel Slice / Age Bracket & Women Care & Men Care & Care Gap (F$-$M) & Oblig.\ Gap & Women Civic & Men Civic \\
+\midrule
+22 Economies (TOTAL, harmonized) & 248.3 & 126.0 & \textbf{+122.3}$^{***}$ & \textbf{+43.0}$^{***}$ & 16.3 & 14.8 \\
+18 Economies (Wave 2010, Y20--74) & 256.9 & 127.9 & \textbf{+129.0}$^{***}$ & \textbf{+40.3}$^{***}$ & 17.6 & 15.5 \\
+\midrule
+Lifecycle Y15--20 (Wave 2010, $N=18$) & 88.2 & 42.7 & +45.6 & +27.7 & 9.6 & 7.2 \\
+Lifecycle Y20--24 (Wave 2010, $N=18$) & 138.5 & 64.9 & +73.6 & +18.5 & 10.7 & 10.3 \\
+\textbf{Lifecycle Y25--44 (Peak Squeeze)} & \textbf{266.4} & \textbf{117.2} & \textbf{+149.2} & \textbf{+36.2} & \textbf{10.4} & \textbf{11.8} \\
+Lifecycle Y45--64 (Wave 2010, $N=18$) & 261.7 & 137.2 & +124.4 & +40.3 & 22.8 & 17.4 \\
+Lifecycle Y65+ (Wave 2010, $N=18$) & 260.2 & 172.7 & +87.5 & +71.2 & 27.7 & 25.4 \\
+\midrule
+Decadal $\Delta$ 2000$\to$2010 (TOTAL, $N=10$) & $-35.0$ & $-1.6$ & \textbf{$-33.4$}$^{**}$ & -- & \multicolumn{2}{c}{Total civic $\Delta = -1.9$ ($p=0.102$)} \\
+Decadal $\Delta$ 2000$\to$2010 (Y25--44, $N=10$) & $-12.4$ & $+9.1$ & \textbf{$-21.5$}$^{**}$ & -- & \multicolumn{2}{c}{Total civic $\Delta = -1.9$ ($p=0.115$)} \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize\emph{Notes:} Paired permutation tests ($10{,}000$ flips): $^{**}p < 0.01$, $^{***}p < 0.001$. Ten two-wave longitudinal economies: BE, DE, EE, ES, FI, FR, IT, NO, PL, UK. Wave-2000 Y65--74 ($N=14$) confirms $+110.2$\,min/day care gap.}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_hetus_lifecycle.pdf}
+\caption{Gendered time poverty, lifecycle care squeeze, and decadal persistence across Eurostat HETUS economies. \textbf{(a)} Full $22$-economy harmonized daily minutes by gender with 95\% bootstrap CIs and paired permutation significance ($+122.3$\,min/day care gap, $+43.0$\,min/day total obligated gap, $15.7$\,min/day civic margin). \textbf{(b)} Lifecycle care-squeeze trajectory across $18$ wave-2010 economies (plus $14$-economy wave-2000 Y65--74 benchmark), peaking at $+149.2$\,min/day among adults aged $25$--$44$. \textbf{(c)} Ten-economy decadal shift ($2000 \to 2010$): the unpaid-care gap narrowed by $-33.4$\,min/day ($p = 0.0016$), yet daily civic participation still drifted downward by $-1.9$\,min/day.}
+\label{fig:hetus}
+\end{figure}
+
+Decomposing the time budget across the adult lifecycle (Figure~\ref{fig:hetus}(b)) reveals the exact demographic choke point of urban civic participation. During prime parenting and career-building years (\textbf{Y25--44}), women's unpaid care jumps to $266.4$\,min/day while their total obligated workload hits $\mathbf{450.3}$\,min/day ($7.5$ hours every calendar day including weekends), widening the female-minus-male unpaid-care gap to its lifecycle peak of $\mathbf{+149.2}$\,min/day and compressing women's civic time to just $10.4$\,min/day (below men's $11.8$\,min/day). Only after retirement (Y65+), when paid employment drops away, does civic participation expand above $25$\,min/day ($27.7$ F, $25.4$ M), explaining why a within-economy age-by-sex panel regression ($n = 180$ cells, $18$ economy fixed effects) displays a positive co-movement between log household tasks and log civic time ($\hat{\beta} = +0.565$, $p_{\mathrm{cl}} < 0.001$) even while cross-economy care-burden and civic-time rankings remain negatively associated ($\rho = -0.248$). Finally, tracking the ten economies observed in both $2000$ and $2010$ (Figure~\ref{fig:hetus}(c)) demonstrates a sobering policy lesson: although women's unpaid care declined and narrowed the TOTAL care gap by $\mathbf{-33.4}$\,min/day (95\% CI $[-41.4, -25.9]$, $p = 0.0016$; and $-21.5$\,min/day in Y25--44 with men adding $+9.1$\,min/day, $p = 0.0016$), aggregate civic participation still edged downward by $\mathbf{-1.9}$\,min/day ($p = 0.102$). Gradual cultural shifts in domestic labour do not automatically produce democratic urban co-creation; municipalities must actively lower the temporal barrier $K_i$ via paid participation stipends, on-site childcare, asynchronous digital-plus-neighbourhood assemblies, and hyper-local street-level facilitation. Hypothesis~H07 is strongly supported.
+\FloatBarrier

@@ -1,7 +1,9 @@
 # Build outputs
 build/
+.build/
 out/
 cmake-build-*/
+knowlege-dissimulation-space/
 *.o
 *.obj
 *.a

@@ -1,0 +1,186 @@
+% Generative Wealth and Meta-Structure in Urban Design (Paper 1A)
+% Formal theoretical treatise presenting the Generative Relational formalism of urban generative wealth,
+% dynamic equivalence, co-creation paradoxes, nonconvex municipal allocation, and C++20 cross-verification.
+% Compiles cleanly under WSL LuaLaTeX + BibTeX (0/0/0/0/0/0 log audit).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf}{%
+\setmainfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusRoman-Regular.otf,BoldFont=NimbusRoman-Bold.otf,ItalicFont=NimbusRoman-Italic.otf,BoldItalicFont=NimbusRoman-BoldItalic.otf]{NimbusRoman}%
+}{\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf}{%
+\setsansfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusSans-Regular.otf,BoldFont=NimbusSans-Bold.otf,ItalicFont=NimbusSans-Italic.otf,BoldItalicFont=NimbusSans-BoldItalic.otf]{NimbusSans}%
+}{\setsansfont{Latin Modern Sans}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=0.86]{DejaVu Sans Mono}}{\setmonofont[Scale=0.86]{Latin Modern Mono}}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array,multirow,longtable,needspace}
+\usepackage{float,flafter}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\usepackage[authoryear,round,sort]{natbib}
+\setlength{\bibsep}{2pt plus .5pt minus .5pt}
+\renewcommand{\bibfont}{\small}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .3ex minus .2ex}{.6ex}
+\captionsetup{labelfont=bf,font=small,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\lefthyphenmin=2\righthyphenmin=3}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlist{nosep,leftmargin=1.6em,topsep=4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Citation & URL colour (#983765) plus subtle box and TikZ figure palette
+\definecolor{citation}{HTML}{983765}
+\definecolor{boxbg}{HTML}{F7F7F7}
+\definecolor{boxrule}{HTML}{B8B8B8}
+\definecolor{ink}{HTML}{24292E}
+\definecolor{muted}{HTML}{5C636A}
+\definecolor{rulecol}{HTML}{D4D0C8}
+\definecolor{rose}{HTML}{9E3B4D}
+\definecolor{rosepale}{HTML}{F5E2E6}
+\definecolor{lichen}{HTML}{2F6D59}
+\definecolor{lichenpale}{HTML}{E0EFE9}
+\definecolor{amber}{HTML}{B5651D}
+\definecolor{amberpale}{HTML}{F7E9DA}
+\definecolor{slate}{HTML}{2C5E8A}
+\definecolor{slatepale}{HTML}{E0EBF4}
+\definecolor{plum}{HTML}{6B5B95}
+\definecolor{plumpale}{HTML}{ECE8F5}
+\definecolor{sand}{HTML}{C8B89A}
+\definecolor{sandpale}{HTML}{F5F0E6}
+\definecolor{paperfill}{HTML}{FBF9F6}
+
+\tikzset{
+  box/.style={draw=ink, rounded corners=2.5pt, fill=paperfill, align=center, font=\footnotesize, inner sep=5pt, line width=0.72pt},
+  regbox/.style={draw=ink, rounded corners=3pt, fill=paperfill, align=center, font=\footnotesize, inner sep=5.5pt, line width=0.8pt},
+  gatebox/.style={draw=rose, rounded corners=2.5pt, fill=rosepale, align=center, font=\scriptsize, inner sep=4.5pt, line width=0.8pt},
+  lab/.style={font=\scriptsize, text=ink, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, draw=ink, line width=0.78pt},
+  uparr/.style={-{Stealth[length=2.1mm]}, draw=lichen, line width=0.88pt},
+  dnarr/.style={-{Stealth[length=2.1mm]}, draw=rose, line width=0.82pt, densely dashed},
+  metaarr/.style={-{Stealth[length=2.1mm]}, draw=plum, line width=0.82pt, dash dot},
+  slatearr/.style={-{Stealth[length=2.1mm]}, draw=slate, line width=0.82pt},
+  amberarr/.style={-{Stealth[length=2.1mm]}, draw=amber, line width=0.82pt}
+}
+
+% Understated neutral callout boxes harmonious with the clean template
+\newtcolorbox{keyinsight}[2][]{%
+  colback=boxbg,
+  colframe=boxrule,
+  coltitle=black,
+  colbacktitle=boxbg,
+  titlerule=0.4pt,
+  boxrule=0.5pt,
+  arc=1.5pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  toptitle=4pt, bottomtitle=3pt,
+  fonttitle=\normalfont\bfseries\small,
+  title={#2},
+  before skip=8pt, after skip=8pt,
+  breakable
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}[definition]{Example}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+
+% Paper-local notation macros (strict symbol hygiene: S = urban meta-structure, M = number of social strata, calligraphic O/R/M = Three Registers)
+\providecommand{\symbf}[1]{\boldsymbol{#1}}
+\newcommand{\GR}{Generative Relational}
+\newcommand{\Ksp}{\mathcal{K}}
+\newcommand{\GW}{G_W}
+\newcommand{\RW}{R_W}
+\newcommand{\MW}{M_W}
+\newcommand{\Eq}{\mathrm{Eq}}
+\newcommand{\Part}{\mathrm{Part}}
+\newcommand{\OpPi}{\widehat{\Pi}}
+\newcommand{\Deff}{D_{\mathrm{eff}}}
+\newcommand{\Djust}{D_{\mathrm{just}}}
+\newcommand{\Dcum}{D_{\mathrm{just}}^{\mathrm{cum}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\pagestyle{plain}
+\raggedbottom
+\date{}
+
+\title{\fontsize{15.4pt}{19.4pt}\selectfont Generative Wealth and Meta-Structure in Urban Design}
+\author{Wanhong HUANG\\[3pt]\small\href{mailto:huangwanhong@serendip.ngo}{\texttt{huangwanhong@serendip.ngo}}}
+\hypersetup{
+  colorlinks=true,
+  citecolor=citation,
+  urlcolor=citation,
+  linkcolor=black,
+  pdftitle={Generative Wealth and Meta-Structure in Urban Design},
+  pdfauthor={Wanhong Huang},
+  pdfdisplaydoctitle=true,
+  pdfsubject={Formal theoretical treatise on urban generative wealth, meta-structures, dynamic equivalence, co-creation paradoxes, and political economy},
+  pdfkeywords={generative wealth, urban meta-structure, co-creation, relational wealth, generative equivalence, pacing layers, care ethics, civic commons}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords:} generative wealth; urban meta-structure; co-creation; relational wealth; dynamic generative equivalence; pacing layers; nonconvex municipal allocation; three-register hysteresis; care-ethics scope firewall\par}
+
+\clearpage
+\input{sections/00-front.tex}
+\clearpage
+
+{\small\setlength{\parskip}{0pt}\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\input{sections/01-introduction.tex}
+\input{sections/02-related-research.tex}
+\input{sections/03-wealth-equivalence.tex}
+\input{sections/04-paradoxes-dynamics.tex}
+\input{sections/05-political-economy-allocation.tex}
+\input{sections/06-governance-design.tex}
+\input{sections/07-conclusion.tex}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/appendix-proofs.tex}
+
+\end{document}

@@ -1,0 +1,141 @@
+% Testing Urban Generative Wealth Across Comparative City Cases (Paper 1B)
+% Comparative empirical audit, quasi-experimental street-activation panels,
+% strictly bounded counterfactuals, and live C++20 cross-verification.
+% Compiles cleanly under WSL LuaLaTeX + BibTeX (0/0/0/0/0/0 log audit).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf}{%
+\setmainfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusRoman-Regular.otf,BoldFont=NimbusRoman-Bold.otf,ItalicFont=NimbusRoman-Italic.otf,BoldItalicFont=NimbusRoman-BoldItalic.otf]{NimbusRoman}%
+}{\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf}{%
+\setsansfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusSans-Regular.otf,BoldFont=NimbusSans-Bold.otf,ItalicFont=NimbusSans-Italic.otf,BoldItalicFont=NimbusSans-BoldItalic.otf]{NimbusSans}%
+}{\setsansfont{Latin Modern Sans}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=0.86]{DejaVu Sans Mono}}{\setmonofont[Scale=0.86]{Latin Modern Mono}}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array,multirow,longtable,needspace}
+\usepackage{float,flafter,placeins}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[authoryear,round,sort]{natbib}
+\setlength{\bibsep}{2pt plus .5pt minus .5pt}
+\renewcommand{\bibfont}{\small}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .3ex minus .2ex}{.6ex}
+\captionsetup{labelfont=bf,font=small,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\lefthyphenmin=2\righthyphenmin=3}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlist{nosep,leftmargin=1.6em,topsep=4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Citation & URL colour (#983765) plus subtle neutral callout palette
+\definecolor{citation}{HTML}{983765}
+\definecolor{boxbg}{HTML}{F7F7F7}
+\definecolor{boxrule}{HTML}{B8B8B8}
+
+% Understated neutral callout boxes harmonious with the clean template
+\newtcolorbox{keyinsight}[2][]{%
+  colback=boxbg,
+  colframe=boxrule,
+  coltitle=black,
+  colbacktitle=boxbg,
+  titlerule=0.4pt,
+  boxrule=0.5pt,
+  arc=1.5pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  toptitle=4pt, bottomtitle=3pt,
+  fonttitle=\normalfont\bfseries\small,
+  title={#2},
+  before skip=8pt, after skip=8pt,
+  breakable
+}
+
+% Paper-local notation macros (aligned verbatim with Paper 1A)
+\newcommand{\GR}{Generative Relational}
+\newcommand{\GW}{G_W}
+\newcommand{\RW}{R_W}
+\newcommand{\MW}{M_W}
+\newcommand{\HHI}{\mathrm{HHI}}
+\newcommand{\Deff}{D_{\mathrm{eff}}}
+\newcommand{\Djust}{D_{\mathrm{just}}}
+\newcommand{\Dcum}{D_{\mathrm{just}}^{\mathrm{cum}}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\pagestyle{plain}
+\raggedbottom
+\date{}
+
+\title{\fontsize{15.4pt}{19.4pt}\selectfont Testing Urban Generative Wealth Across Comparative City Cases}
+\author{Wanhong HUANG\\[3pt]\small\href{mailto:huangwanhong@serendip.ngo}{\texttt{huangwanhong@serendip.ngo}}}
+\hypersetup{
+  colorlinks=true,
+  citecolor=citation,
+  urlcolor=citation,
+  linkcolor=black,
+  pdftitle={Testing Urban Generative Wealth Across Comparative City Cases},
+  pdfauthor={Wanhong Huang},
+  pdfdisplaydoctitle=true,
+  pdfsubject={Comparative empirical test of urban generative wealth, pacing layers, participatory budgeting, spatial-temporal participation barriers, platform enclosure, hedonic capitalization, and street-activation panels},
+  pdfkeywords={urban generative wealth, pacing-layer turnover, participatory budgeting, spatial deprivation, time poverty, short-term rental enclosure, hedonic capitalization, difference-in-differences}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords:} urban generative wealth; pacing-layer turnover; participatory budgeting; spatial deprivation; gendered time poverty; short-term rental enclosure; spatial hedonic capitalization; quasi-experimental street activation\par}
+
+\clearpage
+\input{sections/00-front.tex}
+\clearpage
+
+{\small\setlength{\parskip}{0pt}\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\input{sections/01-introduction.tex}
+\input{sections/02-literature.tex}
+\input{sections/03-data-methods.tex}
+\input{sections/04-pacing-layers.tex}
+\input{sections/05-warsaw-pb.tex}
+\input{sections/06-spatial-time-barriers.tex}
+\input{sections/07-enclosure-capitalization.tex}
+\input{sections/08-counterfactuals-cpp.tex}
+\input{sections/09-falsification-policy.tex}
+\input{sections/10-conclusion.tex}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/appendix-data.tex}
+
+\end{document}

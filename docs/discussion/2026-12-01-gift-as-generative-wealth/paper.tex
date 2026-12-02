@@ -1,0 +1,163 @@
+% !TEX program = lualatex
+% The Gift as Generative Wealth in Relations and Diplomacy
+% Formal theoretical, empirical, and computational treatise within the
+% Generative Relational (GR) research programme.
+% Compiles cleanly under LuaLaTeX + BibTeX (zero warnings, zero overfull/underfull boxes).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf}{%
+\setmainfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusRoman-Regular.otf,BoldFont=NimbusRoman-Bold.otf,ItalicFont=NimbusRoman-Italic.otf,BoldItalicFont=NimbusRoman-BoldItalic.otf]{NimbusRoman}%
+}{\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf}{%
+\setsansfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusSans-Regular.otf,BoldFont=NimbusSans-Bold.otf,ItalicFont=NimbusSans-Italic.otf,BoldItalicFont=NimbusSans-BoldItalic.otf]{NimbusSans}%
+}{\setsansfont{Latin Modern Sans}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=0.86]{DejaVu Sans Mono}}{\setmonofont[Scale=0.86]{Latin Modern Mono}}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array,multirow,longtable,needspace}
+\usepackage{float,flafter,placeins}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\usepackage[authoryear,round]{natbib}
+\setlength{\bibsep}{2pt plus .5pt minus .5pt}
+\renewcommand{\bibfont}{\small}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .3ex minus .2ex}{.6ex}
+\captionsetup{labelfont=bf,font=small,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\lefthyphenmin=2\righthyphenmin=3}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlist{nosep,leftmargin=1.6em,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\pagestyle{plain}
+\raggedbottom
+\date{}
+
+% Citation / URL link color (exact Legal Interpretation Meta-Framework template)
+\definecolor{citation}{HTML}{983765}
+\hypersetup{
+  colorlinks=true,
+  citecolor=citation,
+  urlcolor=citation,
+  linkcolor=black,
+  pdftitle={The Gift as Generative Wealth in Relations and Diplomacy},
+  pdfauthor={Wanhong Huang},
+  pdfdisplaydoctitle=true,
+  pdfsubject={Three-register formal theory, multi-archive empirical audit, and C++20 verification of the gift as generative wealth in relations and diplomacy},
+  pdfkeywords={gift as generative wealth, relational wealth, three-register formalism, fading test, non-commodification, multilateral pooling, care ethics, diplomacy}
+}
+
+% Diagram palette (used strictly inside TikZ architecture figure)
+\definecolor{ink}{HTML}{24292E}
+\definecolor{rose}{HTML}{9E3B4D}
+\definecolor{rosepale}{HTML}{F5E2E6}
+\definecolor{lichen}{HTML}{2F6D59}
+\definecolor{lichenpale}{HTML}{E0EFE9}
+\definecolor{amber}{HTML}{B5651D}
+\definecolor{amberpale}{HTML}{F7E9D7}
+\definecolor{slate}{HTML}{2C5E8A}
+\definecolor{slatepale}{HTML}{DFECF5}
+\definecolor{plum}{HTML}{6B5B95}
+\definecolor{plumpale}{HTML}{EAE6F4}
+\definecolor{sand}{HTML}{C8B89A}
+\definecolor{sandpale}{HTML}{F5F1E9}
+\definecolor{paperfill}{HTML}{FBF9F6}
+
+\tikzset{
+  box/.style={draw=ink, rounded corners=2.5pt, fill=paperfill, align=center, font=\footnotesize, inner sep=5pt, line width=0.72pt},
+  regbox/.style={draw=ink, rounded corners=3pt, fill=paperfill, align=center, font=\footnotesize, inner sep=5.5pt, line width=0.8pt},
+  gatebox/.style={draw=rose, rounded corners=2.5pt, fill=rosepale, align=center, font=\scriptsize, inner sep=4.5pt, line width=0.8pt},
+  lab/.style={font=\scriptsize, text=ink, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, draw=ink, line width=0.78pt},
+  uparr/.style={-{Stealth[length=2.1mm]}, draw=lichen, line width=0.88pt},
+  dnarr/.style={-{Stealth[length=2.1mm]}, draw=rose, line width=0.82pt, densely dashed},
+  metaarr/.style={-{Stealth[length=2.1mm]}, draw=plum, line width=0.82pt, dash dot},
+  slatearr/.style={-{Stealth[length=2.1mm]}, draw=slate, line width=0.82pt}
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}[definition]{Axiom}
+\newtheorem{example}[definition]{Example}
+\newtheorem{remark}[definition]{Remark}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+% Paper-local notation macros (strict notation hygiene)
+\newcommand{\GR}{Generative Relational}
+\newcommand{\Ksp}{\mathcal{K}}
+\newcommand{\GW}{G_W}
+\newcommand{\RW}{R_W}
+\newcommand{\MW}{M_W}
+\newcommand{\Eq}{\mathrm{Eq}}
+\newcommand{\OpPi}{\widehat{\Pi}}
+\newcommand{\HHI}{\mathrm{HHI}}
+\newcommand{\Neff}{N_{\mathrm{eff}}}
+\newcommand{\Deff}{D_{\mathrm{eff}}}
+\newcommand{\Daut}{D_{\mathrm{aut}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\title{\fontsize{15.4pt}{19.4pt}\selectfont The Gift as Generative Wealth in Relations and Diplomacy}
+\author{Wanhong HUANG\\[3pt]\small\href{mailto:huangwanhong@serendip.ngo}{\texttt{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords:} gift as generative wealth; relational wealth; three-register formalism; fading test; non-commodification; multilateral pooling; cooperative voting power; care ethics; diplomacy.\par}
+
+\clearpage
+{\small
+\input{sections/00-front.tex}
+\par}
+\clearpage
+
+{\footnotesize\setlength{\parskip}{0pt}\linespread{1.05}\selectfont\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\input{sections/01-introduction.tex}
+\input{sections/02-related-research.tex}
+\input{sections/03-gift-formalism.tex}
+\input{sections/04-empirical-diplomacy.tex}
+\input{sections/05-cpp-verification.tex}
+\input{sections/06-diplomacy-applications.tex}
+\input{sections/07-conclusion.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/appendix-proofs.tex}
+
+\end{document}

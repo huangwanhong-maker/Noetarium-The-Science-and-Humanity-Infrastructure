@@ -1,0 +1,1190 @@
+{
+  "paper": "Generative Wealth and Meta-Structure in Urban Design",
+  "schema_version": "2.0-paper1a-revised-8suites",
+  "master_seed": 20261201,
+  "scope": "Dimensionless verification of Theorems 1-5, Proposition 6, Theorem 7, Corollary 2.1, and Proposition 8, cross-validated against live compiled C++20 engines (klimax, ploke::multilayer, phainein::field).",
+  "numbering_alignment": {
+    "Theorem 1": "Helix Quotient, Second-Order Stabilization, and Endogenous Attracting Equivalence",
+    "Theorem 2": "Power-Mediated Equivalence Capture and Stratified Veto Guarantee",
+    "Corollary 2.1": "Sorites Creeping-Enclosure Audit and Cumulative Baseline-Anchored Veto",
+    "Theorem 3": "Relational-Poverty Participation Paradox, General Hill-n, Impulse Frontier & SDE Escape",
+    "Theorem 4": "Competitive Generative Exclusion and Strictly Land-Conserving Protected Reserves",
+    "Theorem 5": "Distance-from-Source Ossification vs. Self-Reproducing Urban Helix",
+    "Proposition 6": "Pacing-Layer Decoupling and 3D Slow-Fast Tikhonov Convergence",
+    "Theorem 7": "Nonconvex Municipal Allocation Under Continuous Scaffolding Production (N=2 & N=12)",
+    "Proposition 8": "Three-Register Hysteresis, Urban 2-Complex Gauge Field & Section 3.6 Scope Firewall"
+  },
+  "software": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "suite1_theorems1_2_cor21_equivalence": {
+    "theorem_alignment": "Theorems 1 & 2 and Corollary 2.1",
+    "gts_24state_3stratum": {
+      "n_states": 24,
+      "n_strata": 3,
+      "n_edges": 54,
+      "discount_gamma": 0.6,
+      "paige_tarjan_exact_quotient_classes": 12,
+      "paige_tarjan_exact_iterations": 4,
+      "paige_tarjan_coarse_iterations": 4,
+      "paige_tarjan_coarse_block_history": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "helix_class_0_1_2_stationary": true,
+      "ambiguous_state_5_split_from_helix": true,
+      "representative_gamma_norm": {
+        "Open Helix": [
+          0.9646,
+          0.9033,
+          0.9033
+        ],
+        "Fragile Open": [
+          0.9617,
+          0.8756,
+          0.8756
+        ],
+        "CLT Commons": [
+          0.8881,
+          1.0,
+          1.0
+        ],
+        "Partial CLT": [
+          0.8881,
+          1.0,
+          0.9033
+        ],
+        "Expropriative": [
+          0.8736,
+          0.5242,
+          0.0
+        ],
+        "Ossified": [
+          0.5242,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "endogenous_kernel_contraction": {
+      "alpha_step": 0.45,
+      "feedback_lipschitz_L": 0.55,
+      "empirical_max_lipschitz": 0.335484,
+      "contraction_rate_q": 0.7975,
+      "fixed_point_residual": 4.440892098500626e-16,
+      "kernel_final_err_1": 1.0382912678741363e-05,
+      "kernel_final_err_2": 7.987875119908061e-06,
+      "second_order_margin_eta": 0.05,
+      "core_pairs_count": 14,
+      "verdict_flips_in_eta_band_over_200_draws": 0
+    },
+    "theorem2_capture_boundary": {
+      "capture_eps": 0.15,
+      "grid_shape": [
+        85,
+        121
+      ],
+      "numerical_vs_analytical_mismatch_count": 0,
+      "ref_delta_loss": 0.75,
+      "capture_p_crit": 0.8,
+      "D_eff_at_p085": 0.11250000000000002,
+      "D_just_min": 0.75
+    },
+    "corollary21_sorites_audit": {
+      "n_steps": 10,
+      "per_step_erosion_delta": 0.09,
+      "tolerance_eps": 0.15,
+      "initial_gamma_vul": 1.0,
+      "terminal_gamma_vul_unvetoed": 0.1,
+      "total_cumulative_erosion": 0.9,
+      "stepwise_d_just_passed_count": 10,
+      "cumulative_d_just_veto_step": 2,
+      "cumulative_loss_at_veto": 0.18
+    }
+  },
+  "suite2_theorem3_poverty_scaffolding": {
+    "theorem_alignment": "Theorem 3 (General Hill-n, Scaffolding Impulse & SDE Escape)",
+    "baseline_params": {
+      "eta": 1.6,
+      "delta_r": 0.45,
+      "K": 1.0,
+      "g_fixed": 1.0
+    },
+    "r_minus_separatrix": 0.3079159382974497,
+    "r_plus_equilibrium": 3.247639617258106,
+    "g_fold_threshold": 0.5625,
+    "hill_n_bifurcation": {
+      "n_1p0": {
+        "n": 1.0,
+        "has_allee_trap": false,
+        "g_fold_analytical": 0.28125,
+        "g_fold_numerical": 0.28125,
+        "fold_abs_error": 0.0,
+        "r_minus_at_g1": 0.0,
+        "r_plus_at_g1": 2.555556
+      },
+      "n_1p5": {
+        "n": 1.5,
+        "has_allee_trap": true,
+        "g_fold_analytical": 0.53152919,
+        "g_fold_numerical": 0.53152919,
+        "fold_abs_error": 1.1102230246251565e-16,
+        "r_minus_at_g1": 0.082924,
+        "r_plus_at_g1": 2.975869
+      },
+      "n_2p0": {
+        "n": 2.0,
+        "has_allee_trap": true,
+        "g_fold_analytical": 0.5625,
+        "g_fold_numerical": 0.5625,
+        "fold_abs_error": 0.0,
+        "r_minus_at_g1": 0.307916,
+        "r_plus_at_g1": 3.24764
+      },
+      "n_3p0": {
+        "n": 3.0,
+        "has_allee_trap": true,
+        "g_fold_analytical": 0.53152919,
+        "g_fold_numerical": 0.53152919,
+        "fold_abs_error": 0.0,
+        "r_minus_at_g1": 0.579686,
+        "r_plus_at_g1": 3.472631
+      }
+    },
+    "exact_scaffolding_frontier": {
+      "r_peak_scrit": 0.14674682866038122,
+      "s_crit_exact_brentq": 0.032307005193485894,
+      "benchmark_s_r": 0.22,
+      "benchmark_T_scaf_quad": 1.4915359984037273,
+      "benchmark_T_scaf_ode": 1.491535998407312,
+      "below_terminal_r": 5.356927579152165e-12,
+      "scaffolded_terminal_r": 3.2476396160312704,
+      "raw_impulse_infimum_delta_r": 0.29791593829744967,
+      "mobilization_beta": 3.0,
+      "optimal_s_r_mobilized": 0.1447465516273082,
+      "optimal_T_scaf_mobilized": 2.402222843226223,
+      "optimal_raw_impulse_at_s_opt": 0.3477134727973436,
+      "optimal_mobilized_cost": 0.42320896201000063
+    },
+    "sde_kramers_escape": {
+      "n_mc_paths_per_sigma": 500,
+      "horizon_T": 50.0,
+      "dt": 0.02,
+      "near_fold_g": 0.6,
+      "near_fold_r_minus": 0.695482375811332,
+      "near_fold_r_plus": 1.437850957522001,
+      "near_fold_barrier_delta_U": 0.015132565598506825,
+      "deep_well_g": 1.0,
+      "deep_well_barrier_delta_U": 0.7943550869292506,
+      "additive_barrier_ratio": 52.493,
+      "near_fold_quasipotential_mult": 0.029115524308297842,
+      "deep_well_quasipotential_mult": 1.1236197637058483,
+      "quasipotential_mult_ratio": 38.592,
+      "by_sigma": [
+        {
+          "sigma": 0.0,
+          "near_fold_survival_prob": 1.0,
+          "near_fold_terminal_median_r": 1.4379,
+          "deep_well_survival_prob": 1.0,
+          "deep_well_terminal_median_r": 3.2476
+        },
+        {
+          "sigma": 0.05,
+          "near_fold_survival_prob": 1.0,
+          "near_fold_terminal_median_r": 1.4306,
+          "deep_well_survival_prob": 1.0,
+          "deep_well_terminal_median_r": 3.2373
+        },
+        {
+          "sigma": 0.1,
+          "near_fold_survival_prob": 0.96,
+          "near_fold_terminal_median_r": 1.387,
+          "deep_well_survival_prob": 1.0,
+          "deep_well_terminal_median_r": 3.228
+        },
+        {
+          "sigma": 0.15,
+          "near_fold_survival_prob": 0.65,
+          "near_fold_terminal_median_r": 1.1344,
+          "deep_well_survival_prob": 1.0,
+          "deep_well_terminal_median_r": 3.2324
+        },
+        {
+          "sigma": 0.22,
+          "near_fold_survival_prob": 0.376,
+          "near_fold_terminal_median_r": 0.0261,
+          "deep_well_survival_prob": 1.0,
+          "deep_well_terminal_median_r": 3.2341
+        }
+      ]
+    }
+  },
+  "suite3_theorem4_exclusion_reserves": {
+    "theorem_alignment": "Theorem 4 (Fixed [0,1]-Invariant & Land-Conserving Reserves)",
+    "parameters": {
+      "rho0": 0.8,
+      "delta_g": 0.2,
+      "eta1": 3.0,
+      "dr1": 0.45,
+      "K1": 0.42,
+      "phi1": 0.9,
+      "kappa1": 2.4,
+      "mu1": 0.0,
+      "eta2": 2.0,
+      "dr2": 0.45,
+      "K2": 1.0,
+      "phi2": 0.1,
+      "kappa2": 0.3,
+      "mu2": 0.45,
+      "theta_res": 0.44,
+      "K2_scaffolded": 0.72,
+      "hidden_cross_subsidy_factor": 0.0
+    },
+    "invariance_stress_test_1000_draws": {
+      "n_draws": 1000,
+      "unprotected_min_g": 0.0021287811659640443,
+      "unprotected_max_g": 0.9990261126192479,
+      "unprotected_g_in_0_1_verified": true,
+      "protected_max_g1_plus_g2": 0.98382489807688,
+      "land_conservation_verified": true
+    },
+    "boundary_exclusion_equilibrium": {
+      "g_fold1": 0.126,
+      "g_fold2": 0.45,
+      "r2_isolated_separatrix_at_g0": 0.333333,
+      "g_cap_exact": 0.26409952136655634,
+      "r1_cap_exact": 1.654013822942727,
+      "r2_cap_exact": 0.0,
+      "jacobian_eigenvalues_real": [
+        -2.986466,
+        -0.45,
+        -0.438179
+      ],
+      "locally_asymptotically_stable": true
+    },
+    "coexistence_window_at_K2_scaf": {
+      "theta_min_coex": 0.4125,
+      "theta_max_coex": 0.7125,
+      "theta_max_s1_viability": 0.7125
+    },
+    "policy_ablation_4way": {
+      "unprotected": {
+        "policy": "Unprotected",
+        "g1_terminal": 0.2641,
+        "g2_terminal": 0.0,
+        "g_total_terminal": 0.2641,
+        "r1_terminal": 1.65401,
+        "r2_terminal": 0.0,
+        "total_rw": 1.65401,
+        "equity_ratio_r2_over_r1": 0.0,
+        "coexistence": false
+      },
+      "reserve_only": {
+        "policy": "Reserve-Only",
+        "g1_terminal": 0.16228,
+        "g2_terminal": 0.352,
+        "g_total_terminal": 0.51428,
+        "r1_terminal": 0.88185,
+        "r2_terminal": 0.0,
+        "total_rw": 0.88185,
+        "equity_ratio_r2_over_r1": 0.0,
+        "coexistence": false
+      },
+      "scaffolding_only": {
+        "policy": "Scaffolding-Only",
+        "g1_terminal": 0.2641,
+        "g2_terminal": 0.0,
+        "g_total_terminal": 0.2641,
+        "r1_terminal": 1.65401,
+        "r2_terminal": 0.0,
+        "total_rw": 1.65401,
+        "equity_ratio_r2_over_r1": 0.0,
+        "coexistence": false
+      },
+      "joint_reserve_scaffolding": {
+        "policy": "Joint Reserve+Scaffolding",
+        "g1_terminal": 0.16228,
+        "g2_terminal": 0.37864,
+        "g_total_terminal": 0.54092,
+        "r1_terminal": 0.88185,
+        "r2_terminal": 1.27681,
+        "total_rw": 2.15866,
+        "equity_ratio_r2_over_r1": 1.44789,
+        "coexistence": true
+      }
+    }
+  },
+  "suite4_theorem5_prop6_helix_pacing": {
+    "theorem_alignment": "Theorem 5 (Self-Reproducing Helix) & Proposition 6 (Pacing Layers)",
+    "discrete_d_oss_step16": 3.9753817487759937,
+    "parameters": {
+      "mu": 0.7,
+      "kappa": 1.8,
+      "delta_g": 0.18,
+      "eta": 2.0,
+      "delta_r": 0.42,
+      "K": 1.0,
+      "phi_low": 0.15,
+      "phi_high": 0.95
+    },
+    "phi_crit_fold": 0.8916729409724765,
+    "helix_upper_eq_g_r": [
+      0.8613403529642263,
+      3.8412916262952717
+    ],
+    "helix_lower_saddle_g_r": [
+      0.5763508454042614,
+      0.4325255180588545
+    ],
+    "jacobian_bug_fix_audit": {
+      "equilibrium_kappa": 1.8,
+      "jacobian_kappa": 1.8,
+      "exact_kappa_equality_verified": true,
+      "helix_jacobian_trace": -3.488452645576906,
+      "helix_jacobian_det": 0.9763851375519893,
+      "helix_jacobian_det_identity_error": 3.547721783014879e-09,
+      "helix_eigenvalues": [
+        -3.1815642536718407,
+        -0.30688839190506495
+      ],
+      "saddle_eigenvalues": [
+        -0.5969485874921532,
+        0.3592496059613817
+      ]
+    },
+    "trajectory_verification": {
+      "helix_terminal_error": 5.767863536939958e-11,
+      "collapse_terminal_norm": 5.891585581100369e-06
+    },
+    "bendixson_dulac_verification": {
+      "dulac_multiplier": "B(g, r) = 1 / (r * sqrt(1 - g))",
+      "max_div_over_B_phi_0p15": -0.17405500304334487,
+      "max_div_over_B_phi_0p95": -0.1821951213970282,
+      "periodic_orbits_excluded": true
+    },
+    "menck_basin_stability": {
+      "n_initial_points": 2500,
+      "S_B_at_phi_0p15_mu_0p70": 0.8864,
+      "S_B_at_phi_0p55_mu_0p70": 0.862,
+      "S_B_at_phi_0p95_mu_0p70": 0.0
+    },
+    "proposition6_pacing_layers": {
+      "w_s": 0.35,
+      "w_f": 0.65,
+      "nu_s": 0.02,
+      "nu_f": 0.25,
+      "phi_s": 0.9,
+      "phi_f": 0.05,
+      "gamma_fast": 10.0,
+      "beta_wear": 0.08,
+      "pacing_layer_phi_eff": 0.08510324483775811,
+      "monolithic_phi_eff": 0.9,
+      "critical_timescale_ratio": 0.005327248621821829,
+      "tikhonov_loglog_slope_phi": -0.9385,
+      "tikhonov_loglog_slope_r": -0.9412,
+      "tikhonov_ratio_100_r_error": 0.0026888662405486485
+    },
+    "sensitivity_analysis": {
+      "sobol_n_samples": 2048,
+      "local_elasticities": {
+        "mu": {
+          "dln_g_star": 0.1626,
+          "dln_r_star": 0.1862,
+          "dln_phi_crit": 1.1905
+        },
+        "kappa": {
+          "dln_g_star": -0.095,
+          "dln_r_star": -0.1088,
+          "dln_phi_crit": -1.0001
+        },
+        "phi": {
+          "dln_g_star": -0.095,
+          "dln_r_star": -0.1088,
+          "dln_phi_crit": 0.0
+        },
+        "delta_g": {
+          "dln_g_star": -0.0676,
+          "dln_r_star": -0.0774,
+          "dln_phi_crit": -0.1905
+        },
+        "eta": {
+          "dln_g_star": 0.1724,
+          "dln_r_star": 1.3429,
+          "dln_phi_crit": 2.0768
+        },
+        "K": {
+          "dln_g_star": -0.0098,
+          "dln_r_star": -0.1567,
+          "dln_phi_crit": -0.8865
+        },
+        "delta_r": {
+          "dln_g_star": -0.1724,
+          "dln_r_star": -1.343,
+          "dln_phi_crit": -2.077
+        }
+      },
+      "sobol_g_star": {
+        "mu": {
+          "S1": 0.2345,
+          "ST": 0.249
+        },
+        "kappa": {
+          "S1": 0.0758,
+          "ST": 0.0812
+        },
+        "phi": {
+          "S1": 0.0741,
+          "ST": 0.0815
+        },
+        "delta_g": {
+          "S1": 0.0388,
+          "ST": 0.0467
+        },
+        "eta": {
+          "S1": 0.2748,
+          "ST": 0.2954
+        },
+        "K": {
+          "S1": 0.0033,
+          "ST": 0.0077
+        },
+        "delta_r": {
+          "S1": 0.2551,
+          "ST": 0.2847
+        }
+      },
+      "sobol_r_star": {
+        "mu": {
+          "S1": 0.0106,
+          "ST": 0.0106
+        },
+        "kappa": {
+          "S1": 0.0032,
+          "ST": 0.0035
+        },
+        "phi": {
+          "S1": 0.0033,
+          "ST": 0.0035
+        },
+        "delta_g": {
+          "S1": 0.0011,
+          "ST": 0.0022
+        },
+        "eta": {
+          "S1": 0.478,
+          "ST": 0.4846
+        },
+        "K": {
+          "S1": 0.0074,
+          "ST": 0.0099
+        },
+        "delta_r": {
+          "S1": 0.4879,
+          "ST": 0.4943
+        }
+      },
+      "sobol_phi_crit": {
+        "mu": {
+          "S1": 0.1158,
+          "ST": 0.1285
+        },
+        "kappa": {
+          "S1": 0.0846,
+          "ST": 0.0974
+        },
+        "delta_g": {
+          "S1": 0.0027,
+          "ST": 0.0029
+        },
+        "eta": {
+          "S1": 0.3484,
+          "ST": 0.3629
+        },
+        "K": {
+          "S1": 0.0602,
+          "ST": 0.0633
+        },
+        "delta_r": {
+          "S1": 0.3596,
+          "ST": 0.3734
+        }
+      }
+    }
+  },
+  "suite5_theorem7_urban_allocation": {
+    "theorem_alignment": "Theorem 7 (Continuous Scaffolding Production & N=12 Nonconvex Allocation)",
+    "production_params": {
+      "eta": 4.2,
+      "delta_r": 0.45,
+      "lam_sat": 1.5,
+      "gamma_K": 6.5,
+      "gamma_r": 6.5,
+      "K_min_ratio": 0.275,
+      "r_seed_max": 0.77
+    },
+    "n2_continuous_kkt": {
+      "B": 1.0,
+      "K1": 0.65,
+      "K2": 1.0,
+      "r1_0": 1.6,
+      "r2_0": 0.12,
+      "best_pure_space_x1": 0.999994,
+      "best_pure_space_total": 3.616499,
+      "optimal_s_star": 0.039592,
+      "optimal_K2_at_s_star": 0.835496,
+      "best_joint_g1_g2": [
+        0.461516,
+        0.498891
+      ],
+      "best_joint_r1_r2": [
+        2.366878,
+        2.368569
+      ],
+      "best_joint_total": 4.735447,
+      "joint_surplus_gain_pct": 30.94,
+      "optimal_scaffolding_share": 0.0396,
+      "kkt_lambda": 3.524923,
+      "kkt_nu2_from_g2": 0.08661,
+      "kkt_nu2_from_s2": 0.086619,
+      "kkt_separatrix_gap": 8.567526132985392e-10
+    },
+    "n2_heatmap_summary": {
+      "B_range": [
+        0.55,
+        1.8
+      ],
+      "K2_over_K1_range": [
+        1.0,
+        2.3
+      ],
+      "max_surplus_gain_pct": 54.265,
+      "median_surplus_gain_pct": 34.673
+    },
+    "n12_heterogeneous_districts": {
+      "n_districts": 12,
+      "total_budget_B_city": 6.0,
+      "dp_quantum_db": 0.02,
+      "surplus_gain_optimal_vs_pure_pct": 17.203,
+      "policies": {
+        "pure_space_utilitarian": {
+          "policy": "Pure-Space Utilitarian",
+          "total_weighted_rw": 24.4737,
+          "active_districts": 7,
+          "gini_district_rw": 0.4411,
+          "scaffolding_budget_share": 0.0,
+          "per_district_weighted_rw": [
+            4.0071,
+            3.7391,
+            3.5098,
+            3.2827,
+            3.4774,
+            3.2408,
+            3.2167,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_district_g": [
+            0.9,
+            0.86,
+            0.84,
+            0.82,
+            0.86,
+            0.84,
+            0.88,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_district_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "uniform_space_only": {
+          "policy": "Uniform Space-Only",
+          "total_weighted_rw": 15.6641,
+          "active_districts": 6,
+          "gini_district_rw": 0.5207,
+          "scaffolding_budget_share": 0.0,
+          "per_district_weighted_rw": [
+            2.9249,
+            2.7764,
+            2.6224,
+            2.4681,
+            2.52,
+            2.3522,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_district_g": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_district_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "fixed_split_space_scaf": {
+          "policy": "Fixed-Split Space+Scaf",
+          "total_weighted_rw": 26.4001,
+          "active_districts": 12,
+          "gini_district_rw": 0.046,
+          "scaffolding_budget_share": 0.22,
+          "per_district_weighted_rw": [
+            2.5772,
+            2.4559,
+            2.3322,
+            2.2086,
+            2.2891,
+            2.1608,
+            2.0969,
+            2.0183,
+            2.2051,
+            2.1054,
+            2.0237,
+            1.9268
+          ],
+          "per_district_g": [
+            0.39,
+            0.39,
+            0.39,
+            0.39,
+            0.39,
+            0.39,
+            0.39,
+            0.39,
+            0.39,
+            0.39,
+            0.39,
+            0.39
+          ],
+          "per_district_s": [
+            0.11,
+            0.11,
+            0.11,
+            0.11,
+            0.11,
+            0.11,
+            0.11,
+            0.11,
+            0.11,
+            0.11,
+            0.11,
+            0.11
+          ]
+        },
+        "optimal_joint_space_scaf": {
+          "policy": "Optimal Joint Space+Scaf",
+          "total_weighted_rw": 28.684,
+          "active_districts": 12,
+          "gini_district_rw": 0.0512,
+          "scaffolding_budget_share": 0.0467,
+          "per_district_weighted_rw": [
+            2.9249,
+            2.704,
+            2.4796,
+            2.2568,
+            2.4465,
+            2.2803,
+            2.1812,
+            2.079,
+            2.478,
+            2.3456,
+            2.3128,
+            2.1953
+          ],
+          "per_district_g": [
+            0.5,
+            0.48,
+            0.46,
+            0.44,
+            0.48,
+            0.48,
+            0.464,
+            0.452,
+            0.5,
+            0.488,
+            0.496,
+            0.48
+          ],
+          "per_district_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.016,
+            0.028,
+            0.04,
+            0.052,
+            0.064,
+            0.08
+          ]
+        }
+      }
+    }
+  },
+  "suite6_cpp20_klimax": {
+    "engine": "api/multiscale-norms (live C++20 foundations/klimax + klimax::registers)",
+    "laplacian_rg_24node": {
+      "layered_commons": {
+        "max_specific_heat": 0.42083,
+        "characteristic_tau": 0.65395,
+        "scale_invariance_index": 0.31268,
+        "semigroup_composition_error": 1.7659968642538122e-15
+      },
+      "monolithic_grid": {
+        "max_specific_heat": 0.32933,
+        "characteristic_tau": 1.29806,
+        "scale_invariance_index": 0.77296,
+        "semigroup_composition_error": 1.0849813281699236e-15
+      }
+    },
+    "umegaki_dpi_coarse_graining": {
+      "layered_commons": {
+        "dpi_monotone_ok": true,
+        "c_curve_by_scale": [
+          23.74981,
+          7.95146,
+          3.9984,
+          1.0
+        ],
+        "info_loss_curve": [
+          0.0,
+          0.00439,
+          0.01008,
+          0.01048
+        ],
+        "micro_entropy": 3.16757
+      },
+      "monolithic_core": {
+        "dpi_monotone_ok": true,
+        "c_curve_by_scale": [
+          12.1607,
+          4.13491,
+          2.23634,
+          1.0
+        ],
+        "info_loss_curve": [
+          0.0,
+          0.01987,
+          0.09839,
+          0.67984
+        ],
+        "micro_entropy": 2.49821
+      }
+    },
+    "urban_5scale_norm_migration": {
+      "scale_names": [
+        "Person-Person",
+        "Community-Person",
+        "Community-Community",
+        "City-Person",
+        "City-City"
+      ],
+      "layered_permeable": {
+        "migration_efficiency_by_scale": [
+          1.0,
+          0.51375,
+          0.20896,
+          0.08162,
+          0.02493
+        ],
+        "city_scale_migration_efficiency": 0.02493,
+        "cross_scale_frustration_index": 0.10955,
+        "overall_norm_coherence": 0.36585,
+        "rg_effective_scaling_exponent_by_scale": [
+          -0.66602,
+          -0.78281,
+          -0.91981,
+          -1.06307,
+          -1.18614
+        ],
+        "upward_vs_downward_asymmetry": 0.21279
+      },
+      "rigid_top_down": {
+        "migration_efficiency_by_scale": [
+          1.0,
+          0.06299,
+          0.00283,
+          0.00011,
+          0.0
+        ],
+        "city_scale_migration_efficiency": 0.0,
+        "cross_scale_frustration_index": 0.12881,
+        "overall_norm_coherence": 0.21319,
+        "rg_effective_scaling_exponent_by_scale": [
+          -2.76481,
+          -2.93356,
+          -3.17882,
+          -3.34953,
+          -3.44373
+        ],
+        "upward_vs_downward_asymmetry": -0.86648
+      }
+    },
+    "reflexive_meta_norm_ossification_sweep": {
+      "lock_0p0": {
+        "read_only_lock": 0.0,
+        "reflexive_regime": "REFLEXIVE_META_EQUILIBRIUM",
+        "meta_structure_emerged": true,
+        "ossification_lock_index": 0.1898,
+        "rule_rewrite_activity": 0.0715,
+        "unified_coherence": 0.6263
+      },
+      "lock_0p35": {
+        "read_only_lock": 0.35,
+        "reflexive_regime": "REFLEXIVE_META_EQUILIBRIUM",
+        "meta_structure_emerged": true,
+        "ossification_lock_index": 0.4737,
+        "rule_rewrite_activity": 0.0322,
+        "unified_coherence": 0.7498
+      },
+      "lock_0p7": {
+        "read_only_lock": 0.7,
+        "reflexive_regime": "OSSIFIED_READ_ONLY_RULE",
+        "meta_structure_emerged": true,
+        "ossification_lock_index": 0.7551,
+        "rule_rewrite_activity": 0.0092,
+        "unified_coherence": 0.5004
+      },
+      "lock_0p95": {
+        "read_only_lock": 0.95,
+        "reflexive_regime": "OSSIFIED_READ_ONLY_RULE",
+        "meta_structure_emerged": true,
+        "ossification_lock_index": 0.9586,
+        "rule_rewrite_activity": 0.0003,
+        "unified_coherence": 0.5001
+      }
+    },
+    "klimax_registers_proposition8": {
+      "three_register_complex": {
+        "holonomy_commutator_norm": 1.0,
+        "identical_terminal_manifesture": true,
+        "sheaf_frustration_energy": 0.52,
+        "sheaf_coboundary_residual_norm": 1.019804,
+        "sheaf_is_global_section": false,
+        "interpreter_commutator_norm": 0.029047,
+        "raw_sybil_instance_share": 0.8333,
+        "principal_weighted_score": 0.3333,
+        "sybil_inflation_gap": 0.5
+      },
+      "separated_rm_regimes": {
+        "tacit_commons": {
+          "class": "TACIT_EQUILIBRIUM",
+          "r_end": 1.0072,
+          "m_end": 0.1455
+        },
+        "bottom_up_charter": {
+          "class": "BOTTOM_UP_CRYSTALLIZATION",
+          "r_end": 1.0935,
+          "m_end": 1.4273
+        },
+        "dead_letter_zoning": {
+          "class": "DEAD_LETTER_NORM",
+          "r_end": -0.935,
+          "m_end": 1.4695
+        },
+        "zombie_masterplan_hysteresis": {
+          "class": "DECOUPLED_ZOMBIE_HYSTERESIS",
+          "r_end": 0.0,
+          "m_end": 1.3715,
+          "zombie_distance_from_ms": 0.0
+        }
+      },
+      "endogenous_operator_dynamics": {
+        "horizon_shift": {
+          "class": "HORIZON_SHIFT_CRYSTALLIZED",
+          "t_hor_exact": 3.9556,
+          "terminal_m": 1.4294,
+          "kernel_blindness_terminal": 0.016
+        },
+        "echo_chamber_capture": {
+          "class": "ECHO_CHAMBER_CAPTURE",
+          "chi_cap": 8.2765,
+          "terminal_m": 1.3715,
+          "kernel_blindness_terminal": 1.0
+        }
+      },
+      "recognition_equivalence_gate": {
+        "observational_equivalence_holds": true,
+        "max_public_m_difference": 9.170442183403793e-14,
+        "max_hidden_r2_difference": 1.65,
+        "short_dwell_3p0_certified": true,
+        "short_dwell_3p0_transient_false_certified": true,
+        "hardened_dwell_8p0_certified": true,
+        "hardened_dwell_8p0_t_certified": 11.96,
+        "hardened_dwell_8p0_transient_false_certified": false
+      }
+    }
+  },
+  "suite7_cpp20_ploke_multilayer": {
+    "engine": "api/topological-dynamics (live C++20 foundations/ploke::multilayer)",
+    "network_spec": {
+      "n_nodes": 24,
+      "n_layers": 3,
+      "layer_names": [
+        "Slow Support",
+        "Fast Infill",
+        "Civic Ties"
+      ]
+    },
+    "supra_laplacian_radicchi_arenas": {
+      "p_critical_est": 0.25832,
+      "max_dlambda2_dp": 1.5,
+      "fiedler_lambda2_at_0p5": 0.49018,
+      "regime_at_0p5": "NEAR_CRITICAL_COUPLED",
+      "layer_participation_entropy": 0.85061,
+      "spectral_gap_ratio": 0.05282
+    },
+    "multilayer_percolation_gmcc": {
+      "before_bridges": {
+        "gmcc_fraction": 0.66667,
+        "critical_threshold_est": 0.66667,
+        "inclusion_accessibility_index": 0.55797,
+        "mean_layer_gcc_fraction": 0.88889,
+        "n_top_bridges_identified": 10
+      },
+      "after_protected_corridors": {
+        "gmcc_fraction": 1.0,
+        "critical_threshold_est": 0.66667,
+        "inclusion_accessibility_index": 1.0,
+        "mean_layer_gcc_fraction": 1.0,
+        "accessibility_gain": 0.44203
+      }
+    },
+    "relational_diversity_and_forman_ricci": {
+      "before_reserve_scaf": {
+        "hill_d0_richness": 3.0,
+        "hill_d1_shannon": 3.0,
+        "hill_d2_simpson": 3.0,
+        "rao_quadratic_entropy": 0.4667,
+        "exposure_index": 0.0156,
+        "isolation_index": 0.9844,
+        "cross_group_bridging_ratio": 0.0523,
+        "mean_forman_ricci": -2.0012,
+        "min_forman_ricci": -6.3386,
+        "negative_curvature_fraction": 1.0
+      },
+      "after_reserve_scaf": {
+        "hill_d0_richness": 3.0,
+        "hill_d1_shannon": 3.0,
+        "hill_d2_simpson": 3.0,
+        "rao_quadratic_entropy": 0.4667,
+        "exposure_index": 0.7333,
+        "isolation_index": 0.2667,
+        "cross_group_bridging_ratio": 0.72,
+        "mean_forman_ricci": 2.7238,
+        "min_forman_ricci": -10.9545,
+        "negative_curvature_fraction": 0.1176
+      }
+    }
+  },
+  "suite8_cpp20_phainein_ethics": {
+    "engine": "api/manifest (live C++20 foundations/phainein::field & Section 3.6 Care-Ethics)",
+    "theorem_alignment": "Proposition 8 (Urban 2-Complex Field & Section 3.6 Scope Firewall)",
+    "urban_2complex_spec": {
+      "n_parcels": 16,
+      "n_edges": 24,
+      "n_plaquettes": 8,
+      "first_betti_number_courtyard": 1
+    },
+    "field_regimes": {
+      "open_civic_commons": {
+        "label": "Open Civic Commons",
+        "initial_free_energy": 8.54148,
+        "final_free_energy": -5.75999,
+        "rms_field_amplitude": 1.09544,
+        "flux_total_squared_norm": 5e-05,
+        "initial_domain_wall_fraction": 0.16667,
+        "final_domain_wall_fraction": 0.16667,
+        "initial_frustrated_plaquettes": 0,
+        "final_frustrated_plaquettes": 0,
+        "n_plaquettes": 8,
+        "cultural_correlation_length": 1.44221,
+        "gauge_invariance_error": 0.0,
+        "flux_gauge_invariance_error": 5.196581012723023e-16,
+        "flux_orthogonality_error": 1.1890721305449773e-23,
+        "hodge_gradient_share": 1e-05,
+        "hodge_curl_share": 0.0,
+        "hodge_harmonic_share": 0.99999
+      },
+      "gated_speculative_enclosure": {
+        "label": "Gated Enclosure",
+        "initial_free_energy": 18.18793,
+        "final_free_energy": 15.76159,
+        "rms_field_amplitude": 0.76315,
+        "flux_total_squared_norm": 1.440742,
+        "initial_domain_wall_fraction": 0.20833,
+        "final_domain_wall_fraction": 0.16667,
+        "initial_frustrated_plaquettes": 6,
+        "final_frustrated_plaquettes": 6,
+        "n_plaquettes": 8,
+        "cultural_correlation_length": 0.97492,
+        "gauge_invariance_error": 0.0,
+        "flux_gauge_invariance_error": 2.220446049250313e-16,
+        "flux_orthogonality_error": 1.717376241217039e-16,
+        "hodge_gradient_share": 0.00267,
+        "hodge_curl_share": 0.8253,
+        "hodge_harmonic_share": 0.17203
+      },
+      "layered_clt_polycentric": {
+        "label": "Layered CLT District",
+        "initial_free_energy": 35.4462,
+        "final_free_energy": -5.75458,
+        "rms_field_amplitude": 1.0952,
+        "flux_total_squared_norm": 0.00968,
+        "initial_domain_wall_fraction": 0.29167,
+        "final_domain_wall_fraction": 0.25,
+        "initial_frustrated_plaquettes": 6,
+        "final_frustrated_plaquettes": 0,
+        "n_plaquettes": 8,
+        "cultural_correlation_length": 0.2331,
+        "gauge_invariance_error": 8.881784197001252e-16,
+        "flux_gauge_invariance_error": 7.389922007661198e-16,
+        "flux_orthogonality_error": 1.0154866246394993e-18,
+        "hodge_gradient_share": 0.77002,
+        "hodge_curl_share": 0.22997,
+        "hodge_harmonic_share": 1e-05
+      }
+    },
+    "section36_plural_attractor_audit": {
+      "coverage_threshold": "Arguable",
+      "minority_persistence_floor": 0.7,
+      "refused_manipulation_ids": [
+        "U6_smart_nudge_plaza"
+      ],
+      "pareto_undominated_ids": [
+        "U5_polycentric_clt"
+      ],
+      "leximin_bridging_ranking": [
+        "U5_polycentric_clt",
+        "U4_transit_equity"
+      ],
+      "quality_diversity_archive": {
+        "A1_civic_commons+A2_transit_vitality+A3_care_ecology+A4_minority_tenure": [
+          "U5_polycentric_clt"
+        ],
+        "A2_transit_vitality": [
+          "U3_unscaffolded_park",
+          "U2_monolith_masterplan"
+        ],
+        "A2_transit_vitality+A3_care_ecology": [
+          "U4_transit_equity"
+        ],
+        "none": [
+          "U1_market_enclosure"
+        ]
+      },
+      "option_verdicts": {
+        "U1_market_enclosure": {
+          "admitted": true,
+          "pareto_undominated": false,
+          "is_bridging": false,
+          "threshold_coverage": 0.3,
+          "untenable_persistent_minorities": [
+            "A1_civic_commons",
+            "A3_care_ecology",
+            "A4_minority_tenure"
+          ]
+        },
+        "U2_monolith_masterplan": {
+          "admitted": true,
+          "pareto_undominated": false,
+          "is_bridging": false,
+          "threshold_coverage": 0.56,
+          "untenable_persistent_minorities": [
+            "A1_civic_commons",
+            "A4_minority_tenure"
+          ]
+        },
+        "U3_unscaffolded_park": {
+          "admitted": true,
+          "pareto_undominated": false,
+          "is_bridging": false,
+          "threshold_coverage": 0.88,
+          "untenable_persistent_minorities": [
+            "A4_minority_tenure"
+          ]
+        },
+        "U4_transit_equity": {
+          "admitted": true,
+          "pareto_undominated": false,
+          "is_bridging": true,
+          "threshold_coverage": 1.0,
+          "untenable_persistent_minorities": []
+        },
+        "U5_polycentric_clt": {
+          "admitted": true,
+          "pareto_undominated": true,
+          "is_bridging": true,
+          "threshold_coverage": 1.0,
+          "untenable_persistent_minorities": []
+        },
+        "U6_smart_nudge_plaza": {
+          "admitted": false,
+          "pareto_undominated": false,
+          "is_bridging": false,
+          "threshold_coverage": 0.0,
+          "untenable_persistent_minorities": []
+        }
+      }
+    }
+  },
+  "figure_sha256": {
+    "fig_equivalence_capture.pdf": "29ef1159d19cdaa91802b11060c98193bf4e9b2b79c165aaa59edc5f05a8e834",
+    "fig_poverty_scaffolding.pdf": "8a4f011e46ec5b582507e7ff1ad2033a18dc0224d2accc89b63dea40b5f6a416",
+    "fig_exclusion_reserves.pdf": "f2b9f870e99a4ce649302e4cf1d9efe9b853fe0cd76df2563fc11335bd6d853c",
+    "fig_helix_reproduction.pdf": "6013e6a3aa471ee79cbfeb61dde9cf02a743d20ec4fa92742017b33de3fe226f",
+    "fig_urban_allocation.pdf": "a9fedcd44556597c51e4c6d69ada84e38f69c47b9ce3e12726dd1b225680094e",
+    "fig_cpp_klimax_ploke.pdf": "df133bc75b2aeefac330d4a2a1c3608c0e9767ccac8f35da9e6c6e8a6f4b2535",
+    "fig_cpp_phainein_ethics.pdf": "1d917b91ef0d99d48c97740a922e5a5daf7c3572f62f945171dcbf1f97286a29"
+  },
+  "all_checks_passed": true
+}

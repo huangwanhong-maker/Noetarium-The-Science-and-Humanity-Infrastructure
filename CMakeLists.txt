@@ -30,6 +30,9 @@ set(KINESIS_CHECKS ${SCIENCE_CHECKS})
 set(APODEIXIS_CHECKS ${SCIENCE_CHECKS})
 set(TEKMERION_CHECKS ${SCIENCE_CHECKS})
 set(ARCHEION_CHECKS ${SCIENCE_CHECKS})
+set(PHAINEIN_CHECKS ${SCIENCE_CHECKS})
+set(PLOKE_CHECKS ${SCIENCE_CHECKS})
+set(KLIMAX_CHECKS ${SCIENCE_CHECKS})
 set(LAW_CHECKS ${SCIENCE_CHECKS})
 set(LEGISLATION_CHECKS ${SCIENCE_CHECKS})
 set(NEUROSCIENCE_CHECKS ${SCIENCE_CHECKS})
@@ -77,6 +80,22 @@ add_subdirectory(foundations/apodeixis)
 add_subdirectory(foundations/tekmerion)
 # archeion (archives: fixity, arrangement, provenance, custody, retention, access) uses apodeixis, morphe and calx (ADR 0113).
 add_subdirectory(foundations/archeion)
+# phainein (GR manifestational intermediate representation, representation-theory layer, optional adapters/compilers,
+# model-free system markers, and generativity reconstruction / value-attractor oracle tomography) uses calx, morphe,
+# physis, tyche, syntaxis, apodeixis and archeion (ADR 0188).
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/foundations/phainein/CMakeLists.txt)
+  add_subdirectory(foundations/phainein)
+endif()
+# ploke (topological algebra, operator-algebraic dynamics, topologizing dynamical systems, and dynamical triangulation)
+# uses calx, morphe, physis, tyche, kinesis and phainein (ADR 0191).
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/foundations/ploke/CMakeLists.txt)
+  add_subdirectory(foundations/ploke)
+endif()
+# klimax (multi-scale renormalization group, smooth-manifold relational equilibration, graded symbolic Fock spaces,
+# coupled dual-layer/reflexive norm dynamics, and empirical norm induction) uses calx (ADR 0193).
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/foundations/klimax/CMakeLists.txt)
+  add_subdirectory(foundations/klimax)
+endif()
 # zetesis (case-oriented inquiry: sets of cases, QCA, the coding of qualitative data, concepts, case selection, process
 # tracing) uses apodeixis, tekmerion, nomos, tyche, morphe and through them peira, physis and calx (ADR 0117).
 add_subdirectory(foundations/zetesis)

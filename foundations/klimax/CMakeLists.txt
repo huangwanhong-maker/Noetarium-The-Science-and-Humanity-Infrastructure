@@ -1,0 +1,82 @@
+# klimax: κλῖμαξ (ladder, scale, gradation) — Multi-Scale Renormalization Group,
+# Smooth-Manifold Relational Equilibration, Graded Symbolic Fock Spaces, Coupled
+# Dual-Layer & Reflexive Norm Dynamics, and Empirical Norm Induction (ADR 0193).
+#
+# Header-only C++20, strictly pure (zero file/network/stdout I/O inside headers).
+# Every module is a target klimax::<module>.
+
+cmake_minimum_required(VERSION 3.20)
+project(klimax VERSION 0.1.0 LANGUAGES CXX)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  set(KLIMAX_TOP_LEVEL ON)
+else()
+  set(KLIMAX_TOP_LEVEL OFF)
+endif()
+option(KLIMAX_CHECKS "Build klimax's checks" ${KLIMAX_TOP_LEVEL})
+
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 20)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+endif()
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+function(klimax_sibling directory target)
+  if(NOT TARGET ${target})
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../${directory}/CMakeLists.txt)
+      add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../${directory} ${CMAKE_BINARY_DIR}/${directory})
+    else()
+      message(FATAL_ERROR "klimax needs ${directory}: build it inside the infrastructure (foundations/${directory}).")
+    endif()
+  endif()
+endfunction()
+
+klimax_sibling(calx calx::linalg)
+
+if(KLIMAX_CHECKS)
+  enable_testing()
+endif()
+
+# klimax_module(<name> [LIBRARIES ...] [OPTIONAL_LIBRARIES ...] [CHECK_LIBRARIES ...]):
+# Conditionally registers klimax::<name> only when <name>/include exists, so modules can be
+# developed and verified independently and auto-enable seamlessly as sibling directories appear.
+function(klimax_module name)
+  if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${name}/include)
+    return()
+  endif()
+  cmake_parse_arguments(ARG "" "" "LIBRARIES;OPTIONAL_LIBRARIES;CHECK_LIBRARIES" ${ARGN})
+  add_library(klimax_${name} INTERFACE)
+  add_library(klimax::${name} ALIAS klimax_${name})
+  target_include_directories(klimax_${name} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/${name}/include)
+  target_compile_features(klimax_${name} INTERFACE cxx_std_20)
+  target_link_libraries(klimax_${name} INTERFACE ${ARG_LIBRARIES})
+  foreach(opt_lib ${ARG_OPTIONAL_LIBRARIES})
+    if(TARGET ${opt_lib})
+      target_link_libraries(klimax_${name} INTERFACE ${opt_lib})
+    endif()
+  endforeach()
+  if(KLIMAX_CHECKS AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${name}/tests/check_${name}.cpp)
+    calx_add_check(check_klimax_${name} SOURCES ${name}/tests/check_${name}.cpp LIBRARIES klimax::${name} ${ARG_CHECK_LIBRARIES})
+  endif()
+endfunction()
+
+klimax_module(rg
+  LIBRARIES calx::linalg)
+
+klimax_module(manifold
+  LIBRARIES calx::linalg)
+
+klimax_module(fock)
+
+klimax_module(normflow)
+
+klimax_module(induce
+  LIBRARIES calx::linalg)
+
+klimax_module(registers)
+
+klimax_module(memory
+  LIBRARIES calx::linalg)

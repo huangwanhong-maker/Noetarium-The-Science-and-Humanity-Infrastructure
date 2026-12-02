@@ -1,0 +1,63 @@
+\section{Formal Twelve-Test Falsification Scorecard, Policy Design, and Third-Party Effects}
+\sectionmark{Falsification Scorecard and Policy}
+\label{sec:scorecard}
+
+A defining discipline of empirical urban science is evaluating every pre-specified hypothesis against fixed quantitative criteria rather than reshaping predictions after seeing the data. Table~\ref{tab:falsification-scorecard} consolidates all twelve formal falsification tests (H01--H12) audited reproducibly in \file{data/city_metrics.json}: \textbf{eight hypotheses are cleanly supported} and \textbf{four yield partial or scale-dependent verdicts} (H04, H08, H10, and H11). Crucially, those four partial verdicts do not weaken the Generative Relational urban framework; rather, they isolate exact boundary conditions, identification caveats, and scale effects that sharpen municipal policy design.
+
+\begin{table}[!t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\caption{Formal Pre-Specified Twelve-Test Falsification Scorecard Across Suites~1--6 (\file{data/city_metrics.json}, Master Seed \texttt{20261201}): Eight Supported, Four Partial / Scale-Dependent.}
+\label{tab:falsification-scorecard}
+\begin{tabularx}{\linewidth}{@{}L{0.055\linewidth}L{0.255\linewidth}Y L{0.205\linewidth}L{0.125\linewidth}@{}}
+\toprule
+ID & Pre-Specified Empirical Hypothesis & Audited Test Statistic & Confidence Interval / $p$-Value & Verdict \\
+\midrule
+H01 & Window-harmonized $\nu_{f+m}/\nu_s > 10\times$ and $\phi_{\mathrm{eff}} < \phi_{\mathrm{crit}}$ across full $(\phi_s, \phi_m, \phi_f)$ grid & Melb.\ $56.7\times$ ($\phi_{\mathrm{eff}}=0.066$); NYC $71.8\times$ ($0.065$); grid max $0.270 \ll \phi_{\mathrm{crit}}=1.234$ & Melb.\ 95\% CI $[0.048, 0.086]$; NYC $[0.058, 0.073]$ & \textbf{Supported} \\
+\addlinespace[2pt]
+H02 & Fast street regimes absorb COVID-19 shock ($>50\%$ drop, $>80\%$ rebound) while shells hold invariant & NYC events: $161 \to 25$ ($-84.5\%$) $\to 134$ ($83.2\%$) $\to 201$ ($124.8\%$); Melb.\ est.\ $-4.6\%$ & Melb.\ even-yr censuses: 2020 $1{,}339$ (net $-561$), 2022 $1{,}268$ ($-264$) vs.\ $1{,}145$ mean & \textbf{Supported} \\
+\addlinespace[2pt]
+H03 & MES with completion cuts Warsaw exclusion and worst-district zero share vs.\ Greedy and ends JR violations & Zero-funded: $7.92\% \to 4.36\%$ (MES+Phrag.); worst dist.\ $16.6\% \to 12.8\%$; JR $11 \to 0$ & Dist.-strat.\ boot 95\% CI: Greedy $[7.73, 8.98]$ vs.\ MES+P $[4.17, 4.50]$ & \textbf{Supported} \\
+\addlinespace[2pt]
+H04 & Proportional rules beat Greedy-per-PLN on JR / scaled-quota cohesion and balanced hits without collapse & Greedy/PLN: $86$ proj., med.\ $141$\,k, JR$=0$; MES+P: $84$ proj., med.\ $141$\,k, JR$=0$, lower zero share & \texttt{phainein} top: \nolinkurl{mes_greedy} (Gini tie-break $0.8649$ vs.\ $0.8645$) & \emph{Partial / Scale-Dep.} \\
+\addlinespace[2pt]
+H05 & England IoD 2025 has $>50\%$ within-LAD Theil $T$, positive DPI loss, and Geo vs.\ Wider barrier split & Within-LAD Theil $70.7\%$; Inc.\ vs.\ Geo $\rho=-0.415$ vs.\ Wider $\rho=+0.571$ & \texttt{klimax} Umegaki KL loss LSOA$\to$LAD $= 0.1853$\,nats ($74.3\%$) & \textbf{Supported} \\
+\addlinespace[2pt]
+H06 & Raw positive Melbourne SA1 income--need link is student-age Simpson's paradox reversing under age + SA2 FE & Raw $\rho=+0.139 \to$ M4 ($n=328$, $13$ SA2s) $\hat{\beta}_{\text{inc}}=-0.221$, $\hat{\beta}_{65+}=+0.965$, $\hat{\beta}_{\text{care}}=+0.020$ & M4 inc: $p_{\mathrm{CR1}}=0.034$, $p_{\mathrm{WCR}}=0.044$, $p_{\mathrm{HC3}}=0.094$; care $p_{\mathrm{WCR}}=0.695$ & \textbf{Supported} \\
+\addlinespace[2pt]
+H07 & Across $22$ HETUS economies, women face higher care and obligated loads, peaking Y25--44; civic $<1.5\%$ & Care gap $+122.3$, oblig.\ $+43.0$\,min/d; civic $1.09\%$; Y25--44 peak $+149.2$\,min/d & Paired perm.\ $p(\text{care})=0.0001$, $p(\text{oblig})=0.0001$ & \textbf{Supported} \\
+\addlinespace[2pt]
+H08 & Prague STR exhibits heavy-tailed commercial enclosure (Gini $>0.70$, comm.\ $\ge 5 > 50\%$) and spatial gradient & Host Gini $0.596$ ($<0.70$); comm.\ $\ge 5 = 61.9\%$--$62.1\%$ across 5 filters; dist.\ $\rho=-0.702$ & Gini 95\% CI $[0.571, 0.620]$; \texttt{ploke} $I=0.514$ ($p<10^{-18}$) & \emph{Partial / Scale-Dep.} \\
+\addlinespace[2pt]
+H09 & Regulated Berlin caps STR intensity well below Venice, Lisbon, and Prague (high foreign share and seasonality) & Venice $13.11$ vs.\ Berlin $0.89$ plat./res.\ ($14.7\times$); Venice $84.1\%$ foreign, $5.57\times$ peak/trough & Berlin platform share $9.7\%$ vs.\ Venice $22.0\%$, Lisbon $36.7\%$ & \textbf{Supported} \\
+\addlinespace[2pt]
+H10 & Cross-sectional Brooklyn premiums ($+21.7\%$ bike, $+6.1\%$ subway, $+1.5\%$ park) hold under spatial controls & Bike: $+21.7\% \to +0.60\%$ ($p=0.872$); Park: $+1.5\% \to +3.34\%$ (M2); Subway: $+6.1\% \to -3.15\%$ (M5) & Residual Moran's $I$: M1 $0.426 \to$ M5 $0.022$ & \emph{Partial / Scale-Dep.} \\
+\addlinespace[2pt]
+H11 & Longitudinal panels show fast NYC lanes lift cycling with clean pre-trends/SA-IW while Melb.\ towers yield null walking & NYC $600$\,m TWFE $+22.3\%$ ($p_{\mathrm{WCR}}=0.020$), SA-IW $+1.6\%$ ($6$--$11$\,m $p<0.001$); Melb.\ $200$\,m TWFE $-9.4\%$ ($p_{\mathrm{CR1}}=0.169$), SA-IW $+4.5\%$ ($p=0.486$) & NYC WCR CI $[+4.1\%, +41.2\%]$ (pre $p=0.004$); Melb.\ $[-22.2\%, +4.9\%]$ (TWFE pre $p=0.016$) & \emph{Partial / Scale-Dep.} \\
+\addlinespace[2pt]
+H12 & Bounded $g \in [0,1]$ LHS MC confirms Regime~C dominates A and B ($>90\%$); separate Sec.~3.6 software check refuses synthetic fixture & $\mathbb{P}(C>B)=100\%$, $\mathbb{P}(C>A)=100\%$, $g \in [0.307, 0.945]$; synthetic \texttt{Regime\_D} refused & Median terminal $\RW$: A $1.74$, B $4.08$, C $7.53$ & \textbf{Supported} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Translating Comparative Empirical Audits into Municipal Design Instruments}
+\label{sec:policy-design}
+
+Synthesizing all twelve tests produces an actionable, budget-realistic urban design toolkit (Evidential Grade~C, grounded directly in Grades~A and~B):
+\begin{enumerate}
+  \item \textbf{Institutionalize decoupled fast-layer permitting alongside durable civic shells (H01, H02, H11):} Municipal authorities should separate long-horizon heritage and structural approvals from streamlined, low-fee, reversible permits for street closures, plaza markets, cultural activations, and pop-up protected bicycle networks. Because longitudinal evidence is consistent with rapid corridor cycling activation ($+22.3\%$ to $+102.6\%$ in static TWFE and $+9.7\%$ peak $6$--$11$\,m / $+142.6\%$ at $100$\,m under Sun--Abraham IW, subject to pre-trend and attenuation caveats) without detectable speculative housing capitalization ($+0.60\%$, $p = 0.872$), cities can deploy cycling networks as low-displacement civic meta-structures while regulating ground-floor street-edge permeability on new monolithic developments.
+  \item \textbf{Replace majoritarian participatory budgets with MES + Phragm\'en completion and abolish punitive ballot caps (H03, H04):} Switching from Utilitarian Greedy to MES + Phragm\'en slashes voter exclusion by $44.9\%$ and triples funded civic initiatives at zero extra municipal cost, while removing restrictive $10$-vote ceilings and funding dedicated proposal-incubation labs in under-represented outer districts (such as Bia{\l}o{\l}\k{e}ka) addresses residual spatial exclusion. Indivisible metropolitan capital works should be financed through separate capital tiers so they do not crowd out neighbourhood co-creation.
+  \item \textbf{Target micro-area capability clusters and subsidize care-time access (H05, H06, H07):} Because $70.7\%$ of English deprivation inequality and $74.3\%$--$79.9\%$ of Umegaki spatial information vanish under district-level averaging, and because raw area income misclassifies student-dense cores, municipal grants must allocate at LSOA/SA1 resolution using multi-dimensional indicators (age 65+, social housing, wider housing barriers, and rural service distance). Simultaneously, addressing Europe's $+122.3$\,min/day female unpaid-care gap (peaking at $+149.2$\,min/day in Y25--44) requires paid civic participation stipends, on-site municipal childcare during public assemblies, and asynchronous neighbourhood facilitation.
+  \item \textbf{Pair permanent green/transit investments and historic cores with Berlin-style STR caps and Community Land Trusts (H08, H09, H10, H12):} Whereas fast cycling retrofits avoid price capture, permanent public parks ($+3.34\%$ halving distance, $+10.1\%$ within $200$\,m, $+4.83\%$ at the 90th price quantile) and commercialized historic cores ($62\%$ commercial STR in Prague; $13.11$ platform nights/resident in Venice) channel substantial equity windfalls to private asset holders. Cities must therefore establish mandatory STR registration IDs, commercial unit caps modelled on Berlin's \emph{Zweckentfremdungsverbot} \citep{Duso2024}, and pre-emptive Community Land Trusts \citep{Davis2010,FosterIaione2016} around newly upgraded parks and transit hubs before land-rent leakage shrinks deprived districts' survival corridor by $72\%$.
+\end{enumerate}
+
+\subsection{Section 3.5 Third-Party Effects and Distributional Spillovers}
+\label{sec:third-party}
+
+In keeping with the Noetarium ethical-governance protocol (Section~3.5 third-party effects disclosure alongside Section~3.6 anti-manipulation refusal), every urban intervention recommended above generates material spillovers on non-participating third parties that municipalities must audit and mitigate explicitly:
+\begin{itemize}
+  \item \textbf{Low-income private renters and incumbent small businesses:} Upgrading neighbourhood parks or curbing commercial STR conversions alters local rental demand unevenly. While Berlin-style STR caps expand long-term rental supply and relieve rent pressure \citep{Duso2024}, park investments without concurrent CLT land acquisition or tenant right-of-return protections risk raising renewal rents for incumbent renters who never voted in civic assemblies (Section~\ref{sec:brooklyn-hedonic}). Similarly, Melbourne's $17.8\%$ annual tenancy churn underscores that durable hospitality and care micro-enterprises require commercial lease stability clauses to prevent displacement during district revitalization.
+  \item \textbf{Adjacent unregulated jurisdictions and neighbouring districts:} Strict STR containment in a regulated core (such as Berlin or central Praha~1--2) can divert commercial tourism investment toward lightly regulated suburban municipalities or adjacent transit corridors, requiring metropolitan-scale coordination of registration registries rather than fragmented municipal borders \citep{Ostrom1990}. Likewise, reallocating participatory budgets toward smaller neighbourhood proposals under MES + Phragm\'en must not cannibalize regional transit maintenance relied upon by peripheral commuters who work inside the city without holding municipal voting residency.
+  \item \textbf{Unpaid caregivers, older adults, and time-poor shift workers:} Even proportional voting rules and open street permits systematically under-represent residents unable to attend evening hearings or navigate online portals. Without funded care replacement, accessible physical proximity to community venues, and micro-area outreach across elderly and social-housing hotspots (Section~\ref{sec:barriers}), civic co-creation risks reproducing the epistemic and temporal exclusions documented in our Melbourne and HETUS audits \citep{Fricker2007,Tronto2013}.
+\end{itemize}

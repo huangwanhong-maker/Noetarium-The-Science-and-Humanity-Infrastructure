@@ -1,0 +1,286 @@
+\section[Mathematical Proofs and Provenance Ledger]{Complete Mathematical Proofs and Reproducible Provenance Ledger}
+\label{app:proofs}
+
+This appendix provides complete, self-contained proofs of Theorems~\ref{thm:alignment}--\ref{thm:pooling-power} and Proposition~\ref{prop:care-refusal} (Grade~A), followed by the audited numerical, empirical, live C++20, and SHA-256 cryptographic provenance ledger (Table~\ref{tab:gift-verification}). Throughout, recall Equation~\eqref{eq:hill-def}: $\mathcal{C}_K(r) := r^2 / (K^2 + r^2)$, $K_{\mathrm{eff}} := \sqrt{K_A K_B}$, and $\mathcal{C}(r) := \mathcal{C}_{K_{\mathrm{eff}}}(r)$.
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:alignment} (Alignment Fold, Finite-Time Scaffolding, and Operator Rotation)}
+\label{app:proof-thm1}
+
+\begin{proof}
+Set $\tilde{\psi} := \max(0, \psi) \ge 0$ and write Equation~\eqref{eq:bilateral-coexp} at $s_{\mathrm{co}} \equiv 0$ as
+\[
+  \dot{r} = f(r; \psi) := \eta\,\tilde{\psi}\,g\,\mathcal{C}(r) - \delta_r r
+  = \eta\,\tilde{\psi}\,g\,\frac{r^2}{K_{\mathrm{eff}}^2 + r^2} - \delta_r r.
+\]
+
+\emph{Part \textup{(a)}.} Direct evaluation gives $f(0; \psi) = 0$ and $f'(0; \psi) = -\delta_r < 0$. If $\psi \le 0$, then $\tilde{\psi} = 0$, so $\dot{r} = -\delta_r r$ and $r(t) = r(0)e^{-\delta_r t} \to 0$ globally on $[0, \infty)$. For $\psi > 0$, positive equilibria solve $f(r; \psi) = 0$, which reduces to the quadratic equation
+\[
+  \delta_r r^2 - \eta\psi g r + \delta_r K_{\mathrm{eff}}^2 = 0,
+\]
+with discriminant $\Delta_\psi := (\eta\psi g)^2 - 4\delta_r^2 K_{\mathrm{eff}}^2 = (\eta\psi g)^2 - 4\delta_r^2 K_A K_B$. Real positive roots exist if and only if $\Delta_\psi \ge 0$, equivalently $\eta\psi g \ge 2\delta_r\sqrt{K_A K_B}$, i.e., $\psi \ge \psi_{\mathrm{crit}} := 2\delta_r\sqrt{K_A K_B}/(\eta g)$. Whenever $\psi < \psi_{\mathrm{crit}}$, $\Delta_\psi < 0$, so $f(r; \psi) < 0$ strictly for all $r > 0$ and $r = 0$ is globally asymptotically stable. Solving $\Delta_\psi < 0$ for $K_B$ yields $K_B > K_B^{\max}(\psi) := (\eta\psi g)^2 / (4\delta_r^2 K_A)$.
+
+\emph{Part \textup{(b)}.} For $\psi > \psi_{\mathrm{crit}}$ ($\Delta_\psi > 0$), Vieta's formulas give two strictly positive equilibria $0 < r_-^* < K_{\mathrm{eff}} < r_+^*$ with $r_-^* r_+^* = K_{\mathrm{eff}}^2$ and $r_{\pm}^* = (\eta\psi g \pm \sqrt{\Delta_\psi})/(2\delta_r)$. Differentiating $f$ and substituting $\eta\psi g = \delta_r(K_{\mathrm{eff}}^2 + (r^*)^2)/r^*$ yields
+\[
+  f'(r^*; \psi) = \eta\psi g\,\frac{2 K_{\mathrm{eff}}^2 r^*}{(K_{\mathrm{eff}}^2 + (r^*)^2)^2} - \delta_r
+  = \delta_r\,\frac{K_{\mathrm{eff}}^2 - (r^*)^2}{K_{\mathrm{eff}}^2 + (r^*)^2}.
+\]
+Thus $f'(r_-^*; \psi) > 0$ (unstable separatrix) and $f'(r_+^*; \psi) < 0$ (locally asymptotically stable upper basin), while $f'(0; \psi) = -\delta_r < 0$ (locally asymptotically stable vacuum). On $[0, r_-^*]$, $-f(r; \psi) \ge 0$ vanishes only at the endpoints $0$ and $r_-^*$, so $s_{\mathrm{crit}} := \max_{r \in [0, r_-^*]} (-f(r; \psi)) > 0$ is attained at an interior point $r_{\mathrm{peak}} \in (0, r_-^*)$. Under constant scaffolding $s_{\mathrm{co}}(t) = s_0 \mathbf{1}_{[0, T]}(t)$ starting from $r(0) = 0$:
+\begin{itemize}
+  \item If $s_0 \le s_{\mathrm{crit}}$, then $s_0 + f(r_{\mathrm{peak}}; \psi) \le 0$. By uniqueness of solutions to scalar autonomous ODEs, $r(t) \le r_{\mathrm{peak}} < r_-^*$ for all $t \in [0, T]$. Upon withdrawal at $t = T$, $r(T) \in [0, r_-^*)$ lies strictly inside the basin of attraction of $r = 0$, so $r(t) \to 0$ as $t \to \infty$.
+  \item If $s_0 > s_{\mathrm{crit}}$, then $s_0 + f(r; \psi) \ge s_0 - s_{\mathrm{crit}} > 0$ uniformly on $[0, r_-^*]$. Separating variables gives the exact time required to reach $r_-^*$ from $0$:
+  \[
+    T_{\min}(s_0) = \int_{0}^{r_-^*} \frac{dr}{s_0 + f(r; \psi)} \;\le\; \frac{r_-^*}{s_0 - s_{\mathrm{crit}}} \;<\; \infty.
+  \]
+  Because $f(r_-^*; \psi) = 0$, $f(r; \psi) > 0$ on $(r_-^*, r_+^*)$, and $f(r; \psi) < 0$ on $(r_+^*, \infty)$, uniqueness of solutions renders the open interval $(r_-^*, \infty)$ positively invariant under $s_{\mathrm{co}} = 0$ and the exact basin of attraction of $r_+^*$. Since $r(t)$ is strictly increasing on $[0, T_{\min}(s_0)]$, we have $r(T) > r_-^*$ if and only if $T > T_{\min}(s_0)$. When $T > T_{\min}(s_0)$, withdrawal at $t = T$ leaves $r(T) \in (r_-^*, \infty)$, so $r(t) \to r_+^*$ permanently; when $T < T_{\min}(s_0)$, $r(T) < r_-^*$ and $r(t) \to 0$.
+\end{itemize}
+
+\emph{Part \textup{(c)}.} Assume $\tau_\theta, \lambda_r > 0$, $\lambda_m, m_{\mathrm{susp}} \ge 0$, and constant scaffold $s_{\mathrm{co}} \ge 0$. In Equation~\eqref{eq:coupled-angle}, at $\theta = 0$ we have $\tau_\theta \dot{\theta} = \lambda_m m_{\mathrm{susp}} \ge 0$, and at $\theta = \pi/2$ we have $\tau_\theta \dot{\theta} = -\lambda_r r \le 0$, so $[0, \pi/2]$ is positively invariant. At any upper coupled equilibrium $(r^*, \theta^*)$ with $r^* > K_{\mathrm{eff}}$ and $\theta^* \in [0, \pi/2)$, setting $\dot{\theta} = 0$ gives $\tan\theta^* = \rho := \lambda_m m_{\mathrm{susp}} / (\lambda_r r^*) \ge 0$, so $\theta^* = \arctan\rho$ (exact $\theta^* = 0$ when $\lambda_m m_{\mathrm{susp}} = 0$, and $\theta^* \to 0$, $\psi^* = \cos\theta^* \to 1$ in the strong-reciprocity limit $\rho \to 0^+$). Using $\eta g \cos\theta^*\,\mathcal{C}(r^*) = \delta_r r^* - s_{\mathrm{co}}$ and $\cos\theta^* = (1+\rho^2)^{-1/2}$, the $2 \times 2$ Jacobian $J(r^*, \theta^*)$ of System~\eqref{eq:bilateral-coexp}--\eqref{eq:coupled-angle} has entries
+\begin{align*}
+  J_{11} &= \delta_r\,\frac{K_{\mathrm{eff}}^2 - (r^*)^2}{K_{\mathrm{eff}}^2 + (r^*)^2} - s_{\mathrm{co}}\,\frac{2 K_{\mathrm{eff}}^2}{r^*(K_{\mathrm{eff}}^2 + (r^*)^2)} < 0,
+  \qquad J_{12} = -\eta g \sin\theta^*\,\mathcal{C}(r^*) \le 0, \\
+  J_{21} &= -\frac{\lambda_r}{\tau_\theta}\sin\theta^* \le 0,
+  \qquad J_{22} = -\frac{1}{\tau_\theta}\bigl(\lambda_r r^*\cos\theta^* + \lambda_m m_{\mathrm{susp}}\sin\theta^*\bigr) = -\frac{\lambda_r r^*}{\tau_\theta}\sqrt{1+\rho^2} < 0.
+\end{align*}
+Thus $\tr J = J_{11} + J_{22} < 0$ strictly, while substituting $\eta g\,\mathcal{C}(r^*) = (\delta_r r^* - s_{\mathrm{co}})\sqrt{1+\rho^2}$ yields
+\[
+  \det J = J_{11} J_{22} - J_{12} J_{21}
+  = \frac{\lambda_r}{\tau_\theta}\sqrt{1+\rho^2}\!\left[(-J_{11})r^* - (\delta_r r^* - s_{\mathrm{co}})\frac{\rho^2}{1+\rho^2}\right].
+\]
+When $\lambda_m m_{\mathrm{susp}} = 0$ ($\rho = 0$), $\det J = (\lambda_r r^*/\tau_\theta)(-J_{11}) > 0$ identically; by continuity, $\det J > 0$ throughout the strong-reciprocity regime $\rho^2/(1+\rho^2) < (-J_{11})r^*/(\delta_r r^* - s_{\mathrm{co}})$, proving local asymptotic stability of $(r^*, \theta^*)$ by Routh--Hurwitz. Conversely, under strong manifest suspicion ($\lambda_m m_{\mathrm{susp}} \gg \lambda_r r$), Equation~\eqref{eq:coupled-angle} drives $\theta \to \pi/2$ ($\psi \to 0 < \psi_{\mathrm{crit}}$, interpretive capture), quenching Equation~\eqref{eq:bilateral-coexp}.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:gift-helix} (Reciprocity Helix, Return Map, and Zombie Hysteresis)}
+\label{app:proof-thm2}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} By the coinductive bisimulation theorem \citep{Sangiorgi2012}, the union $\sim_{\mathrm{bis}}$ of all stratified generative bisimulations on $(\mathcal{G}, \to, \vec{\Gamma})$ is an equivalence relation. Along any alternating sequence of non-trivial isogenerative gifts $G_0 \xrightarrow{e_0} G_1 \xrightarrow{e_1} G_2 \cdots$ with return intervals $\Delta t_k \in [\tau_{\min}, \tau_{\max}]$ and $G_{k+1} \sim_{\mathrm{bis}} G_k$, causal acyclicity of historical complexed spacetime $\Ksp$ guarantees strict progression $G_0 \prec_{\mathrm{gen}} G_1 \prec_{\mathrm{gen}} G_2 \prec_{\mathrm{gen}} \cdots$ while transitivity of $\sim_{\mathrm{bis}}$ yields $[G_k]_{\sim_{\mathrm{bis}}} = [G_0]_{\sim_{\mathrm{bis}}}$ in $\mathcal{G}/\!{\sim_{\mathrm{bis}}}$ for all $k \ge 0$. Because historical ordering is strictly acyclic, alternating offerings form an open helix rather than a closed zero-sum circle.
+
+\emph{Part \textup{(b)}.} Consider System~\eqref{eq:gift-helix} on $\mathcal{D} := [0, 1] \times [0, \infty)$ with $\mu \ge 0$, $\phi \in [0, 1]$, and $\kappa, \delta_g, \eta, \psi, \delta_r, K_{\mathrm{eff}} > 0$. Along boundaries, $\dot{g}|_{g=0} = \mu r \ge 0$, $\dot{g}|_{g=1} = -\phi\kappa\mathcal{C}(r) - \delta_g < 0$, $\dot{r}|_{r=0} = 0$, and $\dot{r} \le \eta\psi - \delta_r r < 0$ for all $r > R_{\max} := \eta\psi/\delta_r$. Thus the compact rectangle $[0, 1] \times [0, R_{\max}]$ is positively invariant and globally absorbing.
+
+Set $K := K_{\mathrm{eff}}$ and $a := \delta_r / (\eta\psi) > 0$. Positive equilibria $(g^*, r^*) \in (0, 1) \times (0, \infty)$ satisfy $g^* = h_\phi(r^*) = g_{\mathrm{rel}}(r^*; \psi)$, equivalently $F_\phi(r^*) := h_\phi(r^*) - g_{\mathrm{rel}}(r^*; \psi) = 0$. Clearing denominators in $F_\phi(r)$ reveals a common positive factor $(K^2 + r^2)$:
+\[
+  F_\phi(r)
+  = \frac{\mu r(K^2 + r^2)}{D_\phi(r)} - \frac{a(K^2 + r^2)}{r}
+  = -\frac{(K^2 + r^2)\,P_\phi(r)}{r\,D_\phi(r)},
+\]
+where $D_\phi(r) := (\mu r + \delta_g)(K^2 + r^2) + \phi\kappa r^2 > 0$ on $r > 0$ and the cleared cubic polynomial is
+\[
+  P_\phi(r) := a\mu\,r^3 + \bigl(a(\delta_g + \phi\kappa) - \mu\bigr)r^2 + a\mu K^2\,r + a\delta_g K^2.
+\]
+For $\mu > 0$, the coefficients $c_3 = a\mu > 0$, $c_1 = a\mu K^2 > 0$, and $c_0 = a\delta_g K^2 > 0$ are strictly positive; hence the coefficient sequence $(c_3, c_2, c_1, c_0)$ exhibits either $0$ sign changes (if $c_2 \ge 0$) or exactly $2$ sign changes (if $c_2 < 0$). By \emph{Descartes' rule of signs}, $P_\phi(r)$ has at most two positive real roots counted with multiplicity.
+
+Condition~\eqref{eq:gift-helix-cond} states exactly $F_\phi(K) > 0$, equivalently $P_\phi(K) < 0$ (which is a sufficient interior condition strictly stronger than $\max_{r>0} F_\phi(r) > 0$, since the maximum of $F_\phi$ may occur at $r \neq K$). Because $P_\phi(0) = a\delta_g K^2 > 0$, $P_\phi(K) < 0$, and $\lim_{r\to\infty} P_\phi(r) = +\infty$, the Intermediate Value Theorem produces at least one root $r_-^* \in (0, K)$ and at least one root $r_+^* \in (K, \infty)$. Since at most two positive roots exist counted with multiplicity, $r_-^* \in (0, K)$ and $r_+^* \in (K, \infty)$ are the \emph{unique} positive roots of $P_\phi$ and both are \emph{strictly simple}. In particular, $P_\phi'(r_+^*) > 0$ strictly everywhere Condition~\eqref{eq:gift-helix-cond} holds, giving strict transversality without exception:
+\[
+  F_\phi'(r_+^*) = -\frac{(K^2 + (r_+^*)^2)\,P_\phi'(r_+^*)}{r_+^*\,D_\phi(r_+^*)} \;<\; 0
+  \quad\Longleftrightarrow\quad
+  g_{\mathrm{rel}}'(r_+^*; \psi) \;>\; h_\phi'(r_+^*).
+\]
+Computing the Jacobian $J$ of System~\eqref{eq:gift-helix} at $(g_+^*, r_+^*)$ yields
+\[
+  J_{11} = -\bigl(\mu r_+^* + \phi\kappa\mathcal{C}(r_+^*) + \delta_g\bigr) < 0, \qquad
+  J_{21} = \eta\psi\,\mathcal{C}(r_+^*) > 0, \qquad
+  J_{22} = \delta_r\,\frac{K^2 - (r_+^*)^2}{K^2 + (r_+^*)^2} < 0,
+\]
+using $r_+^* > K$ for $J_{22} < 0$. By implicit differentiation of the nullclines, $h_\phi'(r_+^*) = -J_{12}/J_{11}$ and $g_{\mathrm{rel}}'(r_+^*; \psi) = -J_{22}/J_{21}$, whence
+\[
+  \tr J = J_{11} + J_{22} < 0,
+  \qquad
+  \det J = J_{11} J_{22} - J_{12} J_{21} = (-J_{11})\,J_{21}\,\bigl(g_{\mathrm{rel}}'(r_+^*; \psi) - h_\phi'(r_+^*)\bigr) > 0.
+\]
+By Routh--Hurwitz, both eigenvalues of $J$ have strictly negative real part, proving local asymptotic stability of $(g_+^*, r_+^*)$ under the continuous flow $\Phi_t$; the linearized discrete return map $D\mathcal{P}_{\Delta t}(g_+^*, r_+^*) = e^{\Delta t J}$ ($\Delta t \in [\tau_{\min}, \tau_{\max}]$) consequently has spectral radius strictly less than $1$.
+
+For the ossification fold, note that $F_\phi(r) \to -\infty$ as $r \to 0^+$ and $r \to \infty$ uniformly in $\phi \in [0, 1]$, so $M(\phi) := \max_{r>0} F_\phi(r)$ is attained on a $\phi$-independent compact interval $[r_{\min}, r_{\max}] \subset (0, \infty)$ and is continuous and strictly decreasing in $\phi$ ($\partial F_\phi/\partial\phi < 0$). Under the explicit existence domain condition $\max_{r>0} F_0(r) > 0 > \max_{r>0} F_1(r)$, the Intermediate Value Theorem yields a unique fold $\phi_{\mathrm{crit}}(\psi) \in (0, 1)$ solving $M(\phi_{\mathrm{crit}}) = 0$. If $\mu = 0$, then $\dot{g} \le -\delta_g g \implies g(t) \to 0$ and $\dot{r} \le \eta\psi g(t) - \delta_r r \implies r(t) \to 0$ globally. For $\mu > 0$ and $\phi > \phi_{\mathrm{crit}}(\psi)$, $F_\phi(r) < 0$ for all $r > 0$, leaving $(0, 0)$ as the sole equilibrium in $[0, 1] \times [0, R_{\max}]$. At $(0, 0)$, the upper-triangular Jacobian
+\[
+  J(0, 0) = \begin{pmatrix} -\delta_g & \mu \\ 0 & -\delta_r \end{pmatrix}
+\]
+has strictly negative eigenvalues $-\delta_g, -\delta_r < 0$, so $(0, 0)$ is a locally asymptotically stable sink possessing an open basin of attraction in $\mathcal{D}$; hence no trajectory can have $(0, 0)$ as an $\alpha$-limit point, ruling out any homoclinic orbit to $(0, 0)$. By index theory, no interior periodic orbit can exist without enclosing an interior equilibrium \citep{Strogatz2015}; the Poincar\'e--Bendixson theorem therefore guarantees global convergence $(g(t), r(t)) \to (0, 0)$.
+
+\emph{Part \textup{(c)}.} Following the Three-Register $(R, M)$ formalism of \citet{huang2026three_register} (verified live by \texttt{klimax::registers}), the retentive manifesture system obeys
+\[
+  \tau_r \dot{r} = \mu_r r - b_r r^3 + \gamma_{mr} m, \quad
+  \tau_m \dot{m} = F_M(m) + \gamma_{rm} r + h_m, \quad
+  F_M(m) := (-\kappa_m + c_m m^2 - b_m m^4)\,m,
+\]
+with $\tau_r, \tau_m, b_r, \kappa_m, c_m, b_m > 0$ and retentive threshold $c_m^2 > 4 b_m \kappa_m$. After relational collapse ($\mu_r < 0$, $\gamma_{mr} = h_m = 0$), solving $F_M(m_s) = 0$ yields the positive hysteresis branch
+\[
+  m_s = \sqrt{\frac{c_m + \sqrt{c_m^2 - 4 b_m \kappa_m}}{2 b_m}} > 0.
+\]
+Evaluating the lower-triangular Jacobian at $(0, m_s)$ gives
+\begin{gather*}
+  J(0, m_s) = \begin{pmatrix} \mu_r/\tau_r & 0 \\ \gamma_{rm}/\tau_m & F_M'(m_s)/\tau_m \end{pmatrix}, \\
+  F_M'(m_s) = 2 m_s^2(c_m - 2 b_m m_s^2) = -2 m_s^2\sqrt{c_m^2 - 4 b_m \kappa_m} < 0,
+\end{gather*}
+proving that $(r^*, m^*) = (0, m_s)$ is a locally asymptotically stable decoupled zombie equilibrium. Under antagonistic contestation feedback,
+\[
+  \tau_r \dot{r} = \mu_r r - b_r r^3 - \beta m, \qquad
+  \tau_m \dot{m} = F_M(m) + \gamma r \qquad (\beta, \gamma > 0),
+\]
+the Jacobian at $(0, 0)$ satisfies $\tr J(0, 0) = \mu_r/\tau_r - \kappa_m/\tau_m$ and $\det J(0, 0) = (\beta\gamma - \mu_r\kappa_m)/(\tau_r\tau_m)$. Crossing $\mu_r = \mu_H := (\tau_r/\tau_m)\kappa_m$ under $\beta\gamma > \mu_H\kappa_m$ yields purely imaginary eigenvalues $\pm i\omega_0$ ($\omega_0 = \sqrt{(\beta\gamma - \mu_H\kappa_m)/(\tau_r\tau_m)}$) with positive transversality $\frac{d}{d\mu_r}\mathrm{Re}\,\lambda(\mu_H) = \frac{1}{2\tau_r} > 0$. By the three-register Hopf normal-form theorem of \citet{huang2026three_register} (verified live in Section~\ref{sec:cpp-klimax}), the exact first Lyapunov coefficient is $\ell_1 = \frac{3\beta}{2\omega_0\tau_r}\bigl(\frac{c_m\gamma}{\tau_m^2} - \frac{b_r\beta}{\tau_r^2}\bigr)$, which is strictly negative whenever $c_m\gamma/\tau_m^2 < b_r\beta/\tau_r^2$ (in particular for $c_m = 0$), establishing a supercritical Hopf bifurcation into a stable periodic contestation cycle of period $T \approx 2\pi/\omega_0$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:trojan} (Coupled 3D Trojan-Horse Colonization and Fading Test)}
+\label{app:proof-thm3}
+
+\begin{proof}
+First verify positive invariance and uniform boundedness of System~\eqref{eq:trojan-3d-a}--\eqref{eq:trojan-3d-ab} on $\mathbb{R}_{\ge 0}^3$. Along coordinate planes, $\dot{r}_A|_{r_A=0} = 0$, $\dot{r}_B|_{r_B=0} = 0$, and because $\psi \ge 0$ and $g(t) \ge 0$,
+\[
+  \dot{r}_{AB}\big|_{r_{AB}=0}
+  = \eta_{AB}\psi\,2\sqrt{\alpha_{\mathrm{ctrl}}(1-\alpha_{\mathrm{ctrl}})}\,g(t)\,\frac{r_A r_B}{K_{AB}^2 + r_A r_B} \;\ge\; 0,
+\]
+proving positive invariance of $\mathbb{R}_{\ge 0}^3$. Since $\mathcal{C}_K(\cdot) < 1$ and $r_A/(1+r_A) < 1$ on $\mathbb{R}_{\ge 0}^3$, Equations~\eqref{eq:trojan-3d-b}, \eqref{eq:trojan-3d-a}, and~\eqref{eq:trojan-3d-ab} yield in turn $\dot{r}_B \le (\eta_B g_0 + \sigma_B) - \delta_B r_B$, $\dot{r}_A \le (\eta_A g_0 + \sigma_A + \beta_{\mathrm{ext}} M_B) - \delta_A r_A$, and $\dot{r}_{AB} \le (\eta_{AB}\psi g_0 + \sigma_{AB}) - \delta_{AB} r_{AB}$, establishing the uniform trajectory bounds for all $t \ge 0$:
+\begin{align*}
+  r_B(t) &\le M_B := \max\!\bigl(r_B(0),\, (\eta_B g_0 + \sigma_B)/\delta_B\bigr), \\
+  r_A(t) &\le M_A := \max\!\bigl(r_A(0),\, (\eta_A g_0 + \sigma_A + \beta_{\mathrm{ext}} M_B)/\delta_A\bigr), \\
+  r_{AB}(t) &\le M_{AB} := \max\!\bigl(r_{AB}(0),\, (\eta_{AB}\psi g_0 + \sigma_{AB})/\delta_{AB}\bigr).
+\end{align*}
+
+\emph{Part \textup{(a)}.} Setting $\sigma_B = \beta_{\mathrm{ext}} = 0$ decouples Equation~\eqref{eq:trojan-3d-b} into $\dot{r}_B = \eta_B(1 - \alpha_{\mathrm{ctrl}})g_0 \mathcal{C}_{K_B}(r_B) - (\delta_B + \xi_B b_0)r_B$. Applying Theorem~\ref{thm:alignment}(a) with effective gain $\eta_B(1 - \alpha_{\mathrm{ctrl}})g_0$ and attrition $\delta_B + \xi_B b_0$ yields the exact uncoupled viability condition $\alpha_{\mathrm{ctrl}} \le \alpha_{\mathrm{crit}}^0(b_0) = 1 - 2(\delta_B + \xi_B b_0)K_B/(\eta_B g_0)$, so $\alpha_{\mathrm{crit}}(b_0) = \max\bigl(0, \alpha_{\mathrm{crit}}^0(b_0)\bigr)$ identically.
+
+In the full coupled system ($\sigma_B, \beta_{\mathrm{ext}} > 0$), because $\mathcal{C}_{K_S}(r_{AB}) < 1$ and $\beta_{\mathrm{ext}}\alpha_{\mathrm{ctrl}} r_A r_B / (1 + r_A) \ge 0$ everywhere on $\mathbb{R}_{\ge 0}^3$, Equation~\eqref{eq:trojan-3d-b} satisfies
+\[
+  \dot{r}_B \;\le\; \bigl(\eta_B(1 - \alpha_{\mathrm{ctrl}})g_0 + \sigma_B\bigr)\,\mathcal{C}_{K_B}(r_B) - (\delta_B + \xi_B b_0)r_B.
+\]
+By AM--GM ($K_B^2 + r_B^2 \ge 2 K_B r_B$), $\mathcal{C}_{K_B}(r_B) \le r_B / (2K_B)$. Whenever $\alpha_{\mathrm{ctrl}} > \alpha_{\mathrm{upper}}(b_0)$, i.e., $\eta_B(1 - \alpha_{\mathrm{ctrl}})g_0 + \sigma_B < 2(\delta_B + \xi_B b_0)K_B$, setting $\epsilon_B := (\delta_B + \xi_B b_0) - (\eta_B(1-\alpha_{\mathrm{ctrl}})g_0 + \sigma_B)/(2K_B) > 0$ gives $\dot{r}_B \le -\epsilon_B r_B$, forcing exponential collapse $r_B(t) \le r_B(0)e^{-\epsilon_B t} \to 0$. Hence every $\alpha_{\mathrm{ctrl}} \in [0, 1] \cap (\alpha_{\mathrm{upper}}(b_0), 1]$ produces $r_B(t) \to 0$, proving $\alpha_{\mathrm{crit}}(b_0) \le \min\bigl(1, \max(0, \alpha_{\mathrm{upper}}(b_0))\bigr)$. Using the uniform bound $r_A(t) \le M_A$, we obtain $p_{AB}(t) := \frac{r_A(t) r_B(t)}{K_{AB}^2 + r_A(t) r_B(t)} \le \frac{M_A}{K_{AB}^2} r_B(t) \to 0$ exponentially, so Equation~\eqref{eq:trojan-3d-ab} satisfies $\dot{r}_{AB} \le (\eta_{AB}\psi g_0 + \sigma_{AB})p_{AB}(t) - (\delta_{AB} + \xi_{AB} b_0)r_{AB}$, forcing $r_{AB}(t) \to 0$ globally.
+
+To prove donor convergence $r_A(t) \to r_{A,+}^*$ whenever $\eta_A \alpha_{\mathrm{ctrl}} g_0 > 2\delta_A K_A$ and $r_A(0) > r_{A,-}^*$, write Equation~\eqref{eq:trojan-3d-a} as $\dot{r}_A = h_A(r_A) + \varepsilon_A(t)$ with $h_A(u) := \eta_A \alpha_{\mathrm{ctrl}} g_0 \mathcal{C}_{K_A}(u) - \delta_A u$ and
+\[
+  \varepsilon_A(t) := \sigma_A \mathcal{C}_{K_S}(r_{AB}(t))\mathcal{C}_{K_A}(r_A(t)) + \beta_{\mathrm{ext}}\alpha_{\mathrm{ctrl}}\frac{r_A(t) r_B(t)}{1+r_A(t)} \;\ge\; 0.
+\]
+Because $\varepsilon_A(t) \ge 0$, scalar differential comparison against $\dot{u} = h_A(u)$ with $u(0) = r_A(0) > r_{A,-}^*$ yields $r_A(t) \ge u(t)$ for all $t \ge 0$; since $u(t) \to r_{A,+}^* > K_A$ by Theorem~\ref{thm:alignment}(b), $\liminf_{t\to\infty} r_A(t) \ge r_{A,+}^*$. Conversely, since $r_B(t) \to 0$ and $r_{AB}(t) \to 0$, we have $\varepsilon_A(t) \le \sigma_A \mathcal{C}_{K_S}(r_{AB}(t)) + \beta_{\mathrm{ext}}\alpha_{\mathrm{ctrl}} r_B(t) \to 0$. For any $\delta > 0$, pick $T_\delta$ such that $\varepsilon_A(t) \le \delta$ for all $t \ge T_\delta$; then $\dot{r}_A \le h_A(r_A) + \delta$ for $t \ge T_\delta$, forcing $\limsup_{t\to\infty} r_A(t) \le r_{A,+}^*(\delta)$, where $r_{A,+}^*(\delta)$ is the unique upper root of $h_A(u) + \delta = 0$. Since $h_A'(r_{A,+}^*) < 0$, $r_{A,+}^*(\delta) \to r_{A,+}^*$ as $\delta \to 0^+$. Combining $\liminf$ and $\limsup$ proves $r_A(t) \to r_{A,+}^*$.
+
+\emph{Part \textup{(b)}.} Under Huang's Fading Test ($g(t) \equiv 0$ for $t \ge T_{\mathrm{fade}}$):
+\begin{enumerate}
+  \item[\textup{(i)}] Suppose $(r_A^{\mathrm{aut}}, r_B^{\mathrm{aut}}, r_{AB}^{\mathrm{aut}}) \in \mathbb{R}_{>0}^3$ is a strictly positive autonomous equilibrium. Setting $\dot{r}_{AB} = 0$ in~\eqref{eq:trojan-3d-ab} with $g = 0$ gives
+  \[
+    (\delta_{AB} + \xi_{AB} b_0)\,r_{AB}^{\mathrm{aut}}
+    = \sigma_{AB}\,\mathcal{C}_{K_C}(r_{AB}^{\mathrm{aut}})\,\frac{r_A^{\mathrm{aut}} r_B^{\mathrm{aut}}}{K_{AB}^2 + r_A^{\mathrm{aut}} r_B^{\mathrm{aut}}}
+    \;<\; \sigma_{AB}\,\mathcal{C}_{K_C}(r_{AB}^{\mathrm{aut}})
+    \;\le\; \sigma_{AB}\,\frac{r_{AB}^{\mathrm{aut}}}{2K_C}.
+  \]
+  Dividing by $r_{AB}^{\mathrm{aut}} > 0$ yields the first necessary inequality $\sigma_{AB} > 2(\delta_{AB} + \xi_{AB} b_0)K_C$. Similarly, setting $\dot{r}_B = 0$ in~\eqref{eq:trojan-3d-b} with $g = 0$ and using $\mathcal{C}_{K_S}(r_{AB}^{\mathrm{aut}}) < 1$ and $\mathcal{C}_{K_B}(r_B^{\mathrm{aut}}) \le r_B^{\mathrm{aut}}/(2K_B)$ gives
+  \[
+    \left(\delta_B + \xi_B b_0 + \beta_{\mathrm{ext}}\alpha_{\mathrm{ctrl}}\frac{r_A^{\mathrm{aut}}}{1 + r_A^{\mathrm{aut}}}\right)r_B^{\mathrm{aut}}
+    = \sigma_B\,\mathcal{C}_{K_S}(r_{AB}^{\mathrm{aut}})\,\mathcal{C}_{K_B}(r_B^{\mathrm{aut}})
+    \;<\; \sigma_B\,\frac{r_B^{\mathrm{aut}}}{2K_B},
+  \]
+  yielding the second necessary inequality in~\eqref{eq:fading-necessary}.
+  \item[\textup{(ii)}] For the parameter-only sufficient collapse conditions, invoke the uniform trajectory bounds $(M_A,\allowbreak M_B,\allowbreak M_{AB})$ established above. First, if $\sigma_{AB} \le 2(\delta_{AB} + \xi_{AB} b_0)K_C$, then $\frac{r_A(t) r_B(t)}{K_{AB}^2 + r_A(t) r_B(t)} \le \rho_{\max} := \frac{M_A M_B}{K_{AB}^2 + M_A M_B} < 1$ uniformly for all $t \ge T_{\mathrm{fade}}$, and AM--GM gives
+  \[
+    \dot{r}_{AB} \;\le\; \left(\frac{\sigma_{AB}}{2 K_C}\rho_{\max} - (\delta_{AB} + \xi_{AB} b_0)\right)r_{AB}
+    \;\le\; -(1 - \rho_{\max})(\delta_{AB} + \xi_{AB} b_0)\,r_{AB},
+  \]
+  driving $r_{AB}(t) \to 0$ exponentially (even at boundary equality). Consequently $\mathcal{C}_{K_S}(r_{AB}(t)) \to 0$ exponentially, and Equation~\eqref{eq:trojan-3d-b} satisfies $\dot{r}_B \le \sigma_B \mathcal{C}_{K_S}(r_{AB}(t)) - (\delta_B + \xi_B b_0)r_B$, forcing $r_B(t) \to 0$ exponentially. Second, if $\sigma_B \le 2(\delta_B + \xi_B b_0)K_B$, then $\mathcal{C}_{K_S}(r_{AB}(t)) \le \gamma_{\max} := \frac{M_{AB}^2}{K_S^2 + M_{AB}^2} < 1$ uniformly for all $t \ge T_{\mathrm{fade}}$, so Equation~\eqref{eq:trojan-3d-b} satisfies
+  \[
+    \dot{r}_B \;\le\; \left(\frac{\sigma_B}{2 K_B}\gamma_{\max} - (\delta_B + \xi_B b_0)\right)r_B
+    \;\le\; -(1 - \gamma_{\max})(\delta_B + \xi_B b_0)\,r_B,
+  \]
+  driving $r_B(t) \to 0$ exponentially; hence $p_{AB}(t) \le \frac{M_A}{K_{AB}^2}r_B(t) \to 0$ exponentially, and Equation~\eqref{eq:trojan-3d-ab} forces $r_{AB}(t) \to 0$ globally.
+\end{enumerate}
+
+\emph{Part \textup{(c)}.} Fix an upper-basin initialization $(r_A(0), r_B(0), r_{AB}(0)) \in \mathbb{R}_{>0}^3$, finite withdrawal horizon $T_{\mathrm{fade}} > 0$, separation threshold $r_{\mathrm{thr}} > 0$, and donor-viable parameters $\eta_A \alpha_{\mathrm{ctrl}} g_0 > 2\delta_A K_A$. Every point $(b_0, \alpha_{\mathrm{ctrl}})$ satisfies either $r_B(T_{\mathrm{fade}}^-) \le r_{\mathrm{thr}}$ (Regime~III, where $r_A(T_{\mathrm{fade}}^-) > K_A$ by Part~(a) when $r_A(0) > r_{A,-}^*$) or $r_B(T_{\mathrm{fade}}^-) > r_{\mathrm{thr}}$, which subdivides disjointly by $\lim_{t\to\infty} r_B(t) > 0$ (Regime~I, certified non-empty by DOP853 in Section~\ref{sec:thm-trojan}) versus $\lim_{t\to\infty} r_B(t) = 0$ (Regime~II). When instead $\eta_A \alpha_{\mathrm{ctrl}} g_0 \le 2\delta_A K_A$, Equation~\eqref{eq:trojan-3d-a} has no positive uncoupled donor equilibrium, so collapse of $r_B$ and $r_{AB}$ leaves $r_A(t) \to 0$ (degenerate mutual extinction).
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:non-commodification} (Non-Commodification Crowding-Out Hysteresis)}
+\label{app:proof-thm4}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} Differentiating $\Psi_{\mathrm{eff}}(\lambda) = \psi_0 e^{-\gamma_{\mathrm{com}}\lambda}(1 - \lambda)g_0$ on $[0, 1]$ gives
+\[
+  \Psi_{\mathrm{eff}}'(\lambda) = -\psi_0 g_0\,e^{-\gamma_{\mathrm{com}}\lambda}\bigl[1 + \gamma_{\mathrm{com}}(1 - \lambda)\bigr] \;<\; 0
+\]
+for every $\lambda \in [0, 1]$. Thus $\Psi_{\mathrm{eff}}$ decreases strictly and continuously from $\Psi_{\mathrm{eff}}(0) = \psi_0 g_0 > 2\delta_r K_{\mathrm{eff}}/\eta$ to $\Psi_{\mathrm{eff}}(1) = 0$. By the Intermediate Value Theorem, there exists a unique $\lambda_{\mathrm{com}}^{\mathrm{crit}} \in (0, 1)$ solving Equation~\eqref{eq:lambda-com-crit}. By Theorem~\ref{thm:alignment}(a), for $\lambda_{\mathrm{com}} \in [0, \lambda_{\mathrm{com}}^{\mathrm{crit}})$, Equation~\eqref{eq:commodification-ode} possesses two positive equilibria $0 < r_-^*(\lambda_{\mathrm{com}}) < K_{\mathrm{eff}} < r_+^*(\lambda_{\mathrm{com}})$, which coalesce at $r_+^*(\lambda_{\mathrm{com}}^{\mathrm{crit}}) = r_-^*(\lambda_{\mathrm{com}}^{\mathrm{crit}}) = K_{\mathrm{eff}} > 0$ in a saddle-node bifurcation. For any $\lambda_{\mathrm{com}} > \lambda_{\mathrm{com}}^{\mathrm{crit}}$, $\Psi_{\mathrm{eff}}(\lambda_{\mathrm{com}}) < 2\delta_r K_{\mathrm{eff}}/\eta$, eliminating all positive equilibria and causing a discontinuous jump from $K_{\mathrm{eff}}$ to the globally stable state $r = 0$.
+
+\emph{Part \textup{(b)}.} At $r = 0$, the linearization of Equation~\eqref{eq:commodification-ode} is $\partial\dot{r}/\partial r|_{r=0} = -\delta_r < 0$ identically for all $\lambda_{\mathrm{com}} \in [0, 1]$. After forward collapse into $r = 0$, decreasing $\lambda_{\mathrm{com}}$ back toward $0$ keeps $r(t)$ inside $[0, r_-^*(0))$ under any perturbation $0 \le r_0 < r_-^*(0)$, where $\dot{r} < 0$ strictly; hence $r(t) \to 0$ permanently unless fresh scaffolding $s_{\mathrm{co}} > s_{\mathrm{crit}}$ is sustained for $T > T_{\min}(s_{\mathrm{co}})$ per Theorem~\ref{thm:alignment}(b).
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:pooling-power} (Capture, Cooperative Power Amplification, Pooling Caps, and Anti-Cloning)}
+\label{app:proof-thm5}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} Under Equation~\eqref{eq:deff-def} with $D^{(k)}(G, G') = 0$ for all $k \in S$ and $D^{(j)}(G, G') \le \Delta_{\mathrm{aut}}$ for every non-coalition stakeholder $j \notin S$ (with equality when $S = \{1, \dots, N\} \setminus \{B\}$), we obtain
+\[
+  \Deff(G, G') = \sum_{j \notin S} p_j\,D^{(j)}(G, G') \;\le\; (1 - p_S)\Delta_{\mathrm{aut}}.
+\]
+Hence $p_S > p_{\mathrm{crit}} := 1 - \varepsilon/\Delta_{\mathrm{aut}}$ implies $(1 - p_S)\Delta_{\mathrm{aut}} < \varepsilon$, yielding $\Deff(G, G') < \varepsilon$.
+
+Now consider the weighted voting game $[q; s_1, \dots, s_D]$ with $s_1 = \max_d s_d$, $\sum_{d=1}^D s_d = 1$, and $q \in [1/2, 1)$:
+\begin{enumerate}
+  \item[(i)] If $s_1 > q$, then the singleton $\{1\}$ wins ($\sum_{d \in \{1\}} s_d = s_1 > q$). Meanwhile, any coalition $T \subseteq \{2, \dots, D\}$ excluding donor~$1$ has total weight $\sum_{d \in T} s_d \le 1 - s_1 < 1 - q \le q$ (since $q \ge 1/2$), so $T$ loses. Consequently, a coalition $S$ wins if and only if $1 \in S$. Donor~$1$ is therefore the unique pivotal player in every permutation ($D!$ out of $D!$) and every swing ($2^{D-1}$ swings vs.\ $0$ for every other donor), proving $\phi_1^{\mathrm{SS}} = \beta_1 = 1$ and $\phi_d^{\mathrm{SS}} = \beta_d = 0$ for all $d \ge 2$.
+  \item[(ii)] If $1 - q < s_1 \le q$, then for every coalition $T \not\ni 1$, $\sum_{d \in T} s_d \le 1 - s_1 < q$, so no coalition can win without donor~$1$. Thus donor~$1$ holds a unilateral veto and lies in every winning coalition (with exact pivotal power depending nonlinearly on $q$ and the co-donor weight distribution, amplifying above $s_1$ at intermediate supermajorities such as $q = 2/3$ and compressing as $q$ approaches unanimity, as verified in Experiment~E1).
+\end{enumerate}
+
+\emph{Part \textup{(b)}.}
+\begin{enumerate}
+  \item[(i)] By Equation~\eqref{eq:d-aut}, $\Daut(G, G') \ge \max(0, \Gamma_B(G) - \Gamma_B(G')) \ge \Delta_{\mathrm{aut}} > \varepsilon$ independently of $\mathbf{p} \in \Delta^{N-1}$.
+  \item[(ii)] Whenever $\bar{w} \ge 1/D$, iterative weight capping fixes at least one previously uncapped donor at $\bar{w}$ in each iteration while conserving total weight $\sum_{d=1}^D w_d = 1$; because $\sum_d w_d = 1 \le D\bar{w}$ cannot leave all $D$ donors strictly above $\bar{w}$, the algorithm terminates in at most $D$ steps at a unique capped distribution satisfying $w_d \le \bar{w}$ for all $d$. For $\bar{w} < \min(q, 1 - q)$, no single donor satisfies $w_d > q$ (zero dictators), and for every donor $j$, the complementary coalition satisfies $\sum_{d \neq j} w_d = 1 - w_j \ge 1 - \bar{w} > q$, so $\{1, \dots, D\} \setminus \{j\}$ wins without $j$ (zero unilateral vetoes). Concentration satisfies
+  \[
+    \HHI(\mathbf{w}) = \sum_{d=1}^{D} w_d^2 \;\le\; \bar{w}\sum_{d=1}^{D} w_d = \bar{w}
+    \implies \Neff(\mathbf{w}) = \frac{1}{\HHI(\mathbf{w})} \;\ge\; \frac{1}{\bar{w}}.
+  \]
+  Finally, any winning coalition $S$ must satisfy $|S|\bar{w} \ge \sum_{d \in S} w_d > q$, whence $|S| > q/\bar{w}$ and therefore $c_{\min} \ge \lfloor q/\bar{w} \rfloor + 1$.
+  \item[(iii)] In the Dual-Chamber product game, a coalition $S = S_D \cup S_R$ wins iff $S_D$ wins in the donor chamber ($[q_D; \mathbf{w}_D]$) and $S_R$ wins in the equal-vote recipient chamber ($|S_R| \ge q_R^* := \lfloor n_R q_R \rfloor + 1$ out of $n_R$ hosts). An actor $k$ holds a global veto iff it holds a veto in its own chamber. Capping donors at $\bar{w} \in [1/D, \min(q_D, 1 - q_D))$ eliminates all donor-chamber vetoes. In the recipient chamber, no recipient holds a veto iff $q_R^* < n_R$, equivalently $\lfloor n_R q_R \rfloor \le n_R - 2 \iff n_R q_R < n_R - 1 \iff q_R < 1 - 1/n_R$ (requiring $n_R \ge 3$ whenever $q_R \ge 1/2$, since $q_R \in [1 - 1/n_R, 1)$ gives unanimity $q_R^* = n_R$). Jointly, these conditions guarantee zero vetoes globally, and every winning coalition satisfies $|S_D| \ge \lfloor q_D/\bar{w} \rfloor + 1$ and $|S_R| \ge \lfloor n_R q_R \rfloor + 1$, giving $c_{\min} \ge (\lfloor q_D/\bar{w} \rfloor + 1) + (\lfloor n_R q_R \rfloor + 1)$. Conversely, without capping the donor chamber, $\max_d s_d > 1 - q_D$ leaves the lead donor with a donor-chamber veto and therefore a global bicameral veto.
+\end{enumerate}
+
+\emph{Part \textup{(c)}.} If every instance $i \in I_u$ of principal $u \in U$ emits signal $s_i = \tilde{s}_u$, then $\frac{1}{m_u}\sum_{i \in I_u} s_i = \frac{m_u \tilde{s}_u}{m_u} = \tilde{s}_u$, so Equation~\eqref{eq:principal-invariance} reduces identically to $\bar{s}_{\mathrm{princ}} = \frac{1}{|U|}\sum_{u \in U} \tilde{s}_u$, completely invariant to arbitrary cloning multiplicities $(m_u)_{u \in U} \in \mathbb{Z}_{\ge 1}^{|U|}$. By contrast, raw instance-weighted share for principal $u$ is $m_u / (m_u + \sum_{v \neq u} m_v) \to 1$ as $m_u \to \infty$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:care-refusal} (Constitutional \S3.6 Refusal Firewall and Anti-Hierarchy Screen)}
+\label{app:proof-prop6}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} Because the refusal gate $\mathcal{A}$ acts lexicographically prior to any scoring or ranking function defined on $\mathcal{P}_{\mathrm{adm}}$, any package $P$ with $\mathrm{steer}(P) = \mathrm{true}$ satisfies $P \notin \mathcal{P}_{\mathrm{adm}}$ identically for all $(F(P), \rho(P), \sigma(P)) \in [0, 1]^2 \times \{\mathrm{Untenable}, \mathrm{Arguable}, \mathrm{Clear}\}^M$. Thus no finite or continuous scalar weight on $F(P)$ or majority standing can admit a value-steering package.
+
+\emph{Part \textup{(b)}.} Equipping $\{\mathrm{Untenable}, \mathrm{Arguable}, \mathrm{Clear}\}^M$ with the product partial order induced by $\mathrm{Clear} \succ \mathrm{Arguable} \succ \mathrm{Untenable}$ avoids cross-attractor scalar trade-offs. For any declared persistence floor $B_{\min} > 0$, because $H_{\mathrm{min}}(P) = \{A_m : B_m \ge B_{\min} \text{ and } \sigma_m(P) = \mathrm{Untenable}\}$ evaluates each persistent minority coordinate independently, $A_m \in H_{\mathrm{min}}(P)$ holds regardless of how small $w_m > 0$ is relative to majority mass $1 - w_m$. On any finite non-empty $\mathcal{P}_{\mathrm{adm}}$, the Pareto-undominated subset is guaranteed non-empty, and the leximin ordering over sorted standing tuples strictly ranks full-coverage packages ($\min_m \sigma_m(P) \succeq \mathrm{Arguable}$) above any package with $H_{\mathrm{min}}(P) \neq \emptyset$.
+
+\emph{Part \textup{(c)}.} Each criterion in the four-condition certification definition closes an independent structural pathway to hierarchy established in prior results: Opening precludes alignment inertness (Theorem~\ref{thm:alignment}) and monetization collapse (Theorem~\ref{thm:non-commodification}); Path precludes noncommutative procedural holonomy ($\Omega \neq 0$; Section~\ref{sec:cpp-klimax}); Boundary precludes Trojan-horse colonization and patronage exit collapse (Theorem~\ref{thm:trojan}), voting-power capture (Theorem~\ref{thm:pooling-power}), and value-steering manipulation (Part~(a)); and Foreseeability enforces non-dyadic third-party accountability (Section~\ref{sec:third-party}). Omitting any single criterion leaves an unguarded structural pathway to domination, establishing the joint necessity of all four criteria.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Audited Verification Invariants and SHA-256 Cryptographic Provenance Ledger}
+\label{app:verification}
+
+Table~\ref{tab:gift-verification} records the complete audited numerical, empirical, live C++20, and cryptographic SHA-256 provenance ledger produced deterministically by \file{code/simulate_gift_gw.py} (master seed \texttt{20261201}; Python \texttt{3.12.10}, NumPy \texttt{2.3.5}, SciPy \texttt{1.18.1}, Matplotlib \texttt{3.11.2}; \texttt{all\_checks\_passed = true}; $100\%$ finite JSON; timestamp-free deterministic PDF figures).
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.01}
+\caption{Complete Audited Verification Invariants and SHA-256 Cryptographic Provenance Ledger (\file{data/metrics.json} and Six 300-DPI Deterministic Vector PDF Figures).}
+\label{tab:gift-verification}
+\begin{tabularx}{\linewidth}{@{}L{0.23\linewidth}L{0.31\linewidth}Y@{}}
+\toprule
+Suite / Artifact & Checked Invariant / Provenance Scope & Audited Value / Exact SHA-256 Digest \\
+\midrule
+Theorem~\ref{thm:alignment} \newline (Alignment \& Scaffolding) & $\psi_{\mathrm{crit}}$ (bal./asym.); $s_{\mathrm{crit}}$ at $\psi=0.50$; premature vs.\ sustained scaffold; 500-seed MC; angle ODE & $0.360$ vs.\ $0.5970$; $s_{\mathrm{crit}}=0.033569$; $3.10\times 10^{-14}$ vs.\ $1.8822$; MC $2.6\% \to 49.0\% \to 99.2\%$; awake $(4.437, 0.9998)$ vs.\ cap.\ $(0.136, 0.0176)$ \\
+\addlinespace[2pt]
+Theorem~\ref{thm:gift-helix} \newline (Helix, Zombie \& Hopf) & $\phi_{\mathrm{crit}}$; helix $(g_+^*, r_+^*)$ err; C++20 zombie $m_s$ dist.\ \& Hopf $(T, \ell_1)$ & $\phi_{\mathrm{crit}}=0.8971$; $(0.8844, 3.9137)$, err $4.93\times 10^{-7}$; zombie $m=1.3715$ (dist.\ $1.05\times 10^{-10}$, $r=1.52\times 10^{-9}$); Hopf $T=4.272$, $\ell_1=-2.197$ \\
+\addlinespace[2pt]
+Theorem~\ref{thm:trojan} \newline (Coupled 3D \& Fading Test) & $81\times 81$ phase fractions (Gen./Pat./Col.); post-fade $r_B$ retention ($T_{\mathrm{fade}}=45$) & $23.72\%$ / $59.43\%$ / $16.86\%$; generative $43.89\%$ ($4.365 \to 1.916$) vs.\ patronage $3.48\times 10^{-14}$ vs.\ Trojan $0.0\%$ \\
+\addlinespace[2pt]
+Theorem~\ref{thm:non-commodification} \newline (Non-Commodification) & Crowding-out fold $\lambda_{\mathrm{com}}^{\mathrm{crit}}$; fold jump; fwd.\ \& rev.\ hysteresis & $\lambda_{\mathrm{com}}^{\mathrm{crit}}=0.3346$; $3.600 \to K_{\mathrm{eff}}=0.800$ (grid $0.8944$ at $\lambda_{\mathrm{com}}=0.3324$) $\to 0.0$; reverse sweep trapped at $0.0$ \\
+\addlinespace[2pt]
+Experiment~E1 \newline (UN Migration MPTF) & $14$ donors, \$28.15\,M, $15$ progs; exact $2^{14}$ power (C++20 err $\le 3.0\times 10^{-14}$); 6 rules; 16 XMLs & \texttt{DE-1} $50.22\% \to 100.0\%$ ($q>50\%$) / $64.68\%$ ($q>66.7\%$); Dual+20\% Cap: max SS $8.65\%$, $\Neff=17.41$, $c_{\min}=11$; $0/16$ \texttt{<result>}, $15/15$ desc$=$title \\
+\addlinespace[2pt]
+Experiment~E2 \newline (WB 1,000 + 7,429 PDFs) & WB portfolio ($2022$--$2024$, $928$ Active/$72$ Closed, \$194.58\,B); queried gaps; 7,429 PDFs & IPF \$103.59\,B ($703$), DPL \$52.62\,B ($169$), PforR \$38.37\,B ($128$); $36.3\%$ sector / $33.1\%$ abstract / $17.4\%$ closingdate missing; $57.18\%$ no caveat \\
+\addlinespace[2pt]
+Experiment~E3 \newline (OCHA FTS + Panel) & OCHA 2000--2025 (\$397.55\,B); TWFE panel ($N=3{,}091, G=171, T=20$, 999 boot) & OCHA $\HHI$ $0.3753$ (2003) $\to 0.2437$ (2022) $\to 0.0764$ ($\Neff=13.08$, 2025); \texttt{log\_ntrade} $\to$ \texttt{us\_agree} $-0.120$ ($p=0.0027$); \texttt{log\_nrta} $\to$ \texttt{rl} $+0.047$ ($p=0.0335$); HHI nulls \\
+\addlinespace[2pt]
+Experiment~C2 \newline (4 Live C++20 Engines) & \texttt{klimax::registers}, \texttt{phainein}, \texttt{ploke}, \texttt{domains/diplomacy}; 50-seed MC & Holonomy $\|\Omega\|=1$; sheaf $0.3825$; 25-clone err $0.0$ ($\theta_{\mathrm{gate}}=0.5$); \S3.6 $100\%$ refusal (\texttt{P5}/\texttt{P6}); \texttt{ploke} GMCC $1.000$ vs.\ $0.091$, curv.\ $+3.74$ vs.\ $-8.00$ \\
+\midrule
+{\fontsize{6.6}{7.8}\selectfont\texttt{data/metrics.json}} & $83{,}683$\,B; $100\%$ finite; \texttt{all\_checks\_passed = true} & \texttt{a46de364ac6a28cbb2c9c19a9643f8dc}\newline\texttt{cf10e6d3f9d935dbed92090e2a17dd89} \\
+{\fontsize{6.6}{7.8}\selectfont\texttt{fig\_gift\_alignment.pdf}} & $53{,}026$\,B; 300-DPI vector (Figure~\ref{fig:gift-align}) & \texttt{764beae87a62104375dd42d2f6313572}\newline\texttt{773f9e5ea8d45291fe2a6f3cf586e74e} \\
+{\fontsize{6.6}{7.8}\selectfont\texttt{fig\_gift\_helix\_}\newline\texttt{colonization.pdf}} & $55{,}017$\,B; 300-DPI vector (Figure~\ref{fig:gift-helix}) & \texttt{36e080975b54a5075a85ed9278f4e2d4}\newline\texttt{16a2948e2c24cca4f7cf3c3cdc574727} \\
+{\fontsize{6.6}{7.8}\selectfont\texttt{fig\_gift\_mptf\_pooling.pdf}} & $48{,}567$\,B; 300-DPI vector (Figure~\ref{fig:mptf}) & \texttt{3f7c31ac6613fd8049641bd951519c3f}\newline\texttt{0bf3c524662755017a532813df814053} \\
+{\fontsize{6.6}{7.8}\selectfont\texttt{fig\_gift\_wb\_ocha\_}\newline\texttt{macro.pdf}} & $40{,}232$\,B; 300-DPI vector (Figure~\ref{fig:wb-ocha}) & \texttt{899b65ce2b2aae8c2f68af382a101e0a}\newline\texttt{45eff50b49a9ed3d4ae671af57d34725} \\
+{\fontsize{6.6}{7.8}\selectfont\texttt{fig\_gift\_unga\_cepii\_}\newline\texttt{panel.pdf}} & $61{,}871$\,B; 300-DPI vector (Figure~\ref{fig:unga-panel}) & \texttt{e70c0bbb3d08bf42481df9545ccfeba5}\newline\texttt{8cb3999ed6bcb7e03586f288ac1b5f7e} \\
+{\fontsize{6.6}{7.8}\selectfont\texttt{fig\_gift\_network\_care\_}\newline\texttt{refusal.pdf}} & $42{,}858$\,B; 300-DPI vector (Figure~\ref{fig:net-care}) & \texttt{e5b80bc68373c9774fd6935961fdf631}\newline\texttt{453ca534bf7fe7c285571b4a2370c139} \\
+\bottomrule
+\end{tabularx}
+\end{table}

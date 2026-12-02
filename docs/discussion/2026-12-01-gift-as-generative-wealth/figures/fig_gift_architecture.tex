@@ -1,0 +1,99 @@
+\begin{figure}[!t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=10mm and 12mm]
+  % Background bands for the Three Registers (O, R, M) with generous vertical clearance
+  \begin{scope}[on background layer]
+    \node[draw=sand, dashed, rounded corners=4pt, fill=sandpale!55,
+          minimum width=19.2cm, minimum height=2.65cm, anchor=north west] (bandO) at (-2.75, 9.75) {};
+    \node[draw=lichen!65, dashed, rounded corners=4pt, fill=lichenpale!45,
+          minimum width=19.2cm, minimum height=2.95cm, anchor=north west] (bandR) at (-2.75, 6.20) {};
+    \node[draw=plum!65, dashed, rounded corners=4pt, fill=plumpale!45,
+          minimum width=19.2cm, minimum height=2.55cm, anchor=north west] (bandM) at (-2.75, 2.30) {};
+  \end{scope}
+
+  % Left vertical register badges (cleanly inside each band, zero overlap)
+  \node[font=\scriptsize\bfseries\sffamily, text=amber, rotate=90] at (-2.30, 8.42) {REG.\ $O$: OPENNESS};
+  \node[font=\scriptsize\bfseries\sffamily, text=lichen, rotate=90] at (-2.30, 4.72) {REG.\ $R$: RELATION};
+  \node[font=\scriptsize\bfseries\sffamily, text=plum, rotate=90] at (-2.30, 1.02) {REG.\ $M$: MANIFESTURE};
+
+  % ---- REGISTER O: Partner A, Transfer Quadruple, Partner B (generous horizontal gaps) ----
+  \node[regbox, fill=slatepale, draw=slate, text width=4.05cm, align=center, minimum height=1.80cm] (A) at (0.15, 8.42) {%
+    \textbf{Partner / Giver $A$}\\[2pt]
+    Barrier $K_A$; operator $\OpPi_A(\theta_A)$\\
+    Control $\alpha_{\mathrm{ctrl}}$; power $p_A(\mathbf{s}, q)$
+  };
+
+  \node[regbox, fill=lichenpale, draw=lichen, text width=5.65cm, align=center, minimum height=1.90cm] (Gift) at (6.95, 8.42) {%
+    \textbf{Transfer Quadruple $\gamma = (x_{\mathrm{mat}}, g_0, b_0, \alpha_{\mathrm{ctrl}})$}\\[2pt]
+    Generative gift: $g_0 > 0, b_0 = 0, \alpha_{\mathrm{ctrl}} < \alpha_{\mathrm{crit}}$\\
+    Non-substitutable ($\lambda_{\mathrm{com}} < \lambda_{\mathrm{com}}^{\mathrm{crit}}$)
+  };
+
+  \node[regbox, fill=amberpale, draw=amber, text width=4.05cm, align=center, minimum height=1.80cm] (B) at (13.85, 8.42) {%
+    \textbf{Partner / Receiver $B$}\\[2pt]
+    Barrier $K_B$; operator $\OpPi_B(\theta_B)$\\
+    Autonomy $\Gamma_B$; floor $\Daut$
+  };
+
+  % ---- REGISTER R: Co-Experience Between Commons & Fading Test Gate ----
+  \node[regbox, fill=paperfill, draw=lichen, text width=6.45cm, align=center, minimum height=2.05cm] (RW) at (3.65, 4.72) {%
+    \textbf{Relational Wealth ($\RW$) in the ``Between''}\\[2pt]
+    Coupled 3D basin $(r_A, r_B, r_{AB})$ with $\mathcal{C}(r) = \frac{r^2}{K_{\mathrm{eff}}^2+r^2}$\\
+    Activation fold $\psi = \cos(\theta_A-\theta_B) > \psi_{\mathrm{crit}}$;\\
+    scaffolding $s_{\mathrm{co}} > s_{\mathrm{crit}}$ ($T > T_{\min}$)
+  };
+
+  \node[regbox, fill=amberpale!85, draw=amber, text width=5.45cm, align=center, minimum height=2.05cm] (Fade) at (12.10, 4.72) {%
+    \textbf{Huang's Fading Test ($g \to 0$)}\\[2pt]
+    Autonomous retention $r_B(t) \to r_B^{\mathrm{aut}} > 0$\\
+    vs.\ cash-dependent patronage ($r_B \to 0$)\\
+    vs.\ Trojan-horse colonization ($\alpha_{\mathrm{ctrl}} > \alpha_{\mathrm{crit}}$)
+  };
+
+  % ---- REGISTER M: Reciprocity Helix & Constitutional Sec 3.6 Refusal Firewall ----
+  \node[regbox, fill=plumpale!90, draw=plum, text width=6.45cm, align=center, minimum height=1.78cm] (Helix) at (3.65, 1.02) {%
+    \textbf{Reciprocity Helix \& Charter Manifesture}\\[2pt]
+    $G_0 \prec_{\mathrm{gen}} G_1 \prec_{\mathrm{gen}} \cdots$ in $[G_0]_{\sim_{\mathrm{bis}}}$ ($\phi < \phi_{\mathrm{crit}}$)\\
+    Pooling cap $\bar{w}$, Dual-Chamber 50/50, anti-cloning
+  };
+
+  \node[gatebox, text width=5.45cm, align=center, minimum height=1.78cm] (Gate) at (12.10, 1.02) {%
+    \textbf{Constitutional \S3.6 Refusal Firewall}\\[2pt]
+    Deterministic rejection of value-steering /\\
+    biometric coercion ($\mathrm{steer}(P)=\mathrm{true}$);\\
+    persistent-minority harm flag \& \S3.5 audit
+  };
+
+  % ---- Horizontal top arrows: A -> Gift -> B ----
+  \draw[uparr] (A.east) -- (Gift.west) node[midway, above=3pt, lab, text=lichen] {offers $g_0$};
+  \draw[uparr] (Gift.east) -- (B.west) node[midway, above=3pt, lab, text=lichen] {invites co-use};
+
+  % ---- Register O -> Register R (three crisp vertical connectors, zero backtracking) ----
+  \draw[slatearr] ($(A.south)+(0.95,0)$) -- ($(RW.north)+(-2.55,0)$)
+    node[midway, left=4pt, lab, text=slate] {$\OpPi_A, p_A$};
+  \draw[uparr] ($(Gift.south)+(-1.35,0)$) -- ($(RW.north)+(1.95,0)$)
+    node[midway, left=4pt, lab, text=lichen] {co-experience\\expends $g$};
+  \draw[dnarr] (B.south) -- ($(Fade.north)+(1.75,0)$)
+    node[midway, right=4pt, lab, text=rose] {$\OpPi_B, \Gamma_B$};
+
+  % ---- Register R <-> Register R (Fading Test) ----
+  \draw[arr, draw=amber] (RW.east) -- (Fade.west)
+    node[midway, above=3pt, lab, text=amber] {test $g \to 0$};
+
+  % ---- Register R <-> Register M ----
+  \draw[metaarr] ($(RW.south)+(-0.95,0)$) -- ($(Helix.north)+(-0.95,0)$)
+    node[midway, left=4pt, lab, text=plum] {crystallizes\\($\phi < \phi_{\mathrm{crit}}$)};
+  \draw[uparr] ($(Helix.north)+(0.95,0)$) -- ($(RW.south)+(0.95,0)$)
+    node[midway, right=4pt, lab, text=lichen] {renews\\$\mu r(1-g)$};
+
+  % ---- Gate enforcing Register M and Register R admissibility ----
+  \draw[dnarr] (Gate.west) -- (Helix.east)
+    node[midway, above=3pt, lab, text=rose] {blocks capture};
+  \draw[dnarr] (Gate.north) -- (Fade.south)
+    node[midway, right=4pt, lab, text=rose] {admissibility\\firewall};
+\end{tikzpicture}%
+}
+\caption{Three-register $(O, R, M)$ architecture of the gift as Generative Wealth ($\GW$) in relations and diplomacy. Openness register $O$ encodes the transfer quadruple $\gamma=(x_{\mathrm{mat}}, g_0, b_0, \alpha_{\mathrm{ctrl}})$ and partner interpretive operators $(\OpPi_A, \OpPi_B)$. Relational register $R$ governs bilateral co-experience activation ($\psi > \psi_{\mathrm{crit}}$, scaffolding $s_{\mathrm{co}} > s_{\mathrm{crit}}$), coupled three-dimensional autonomy $(r_A, r_B, r_{AB})$, and Huang's operational Fading Test ($g \to 0$). Manifesture register $M$ encodes the non-degrading reciprocity helix ($G_0 \prec_{\mathrm{gen}} G_1 \prec_{\mathrm{gen}} \cdots$), multilateral pooling caps, principal-weighted anti-cloning, and the deterministic constitutional \S3.6 refusal firewall.}
+\label{fig:gift-arch}
+\end{figure}

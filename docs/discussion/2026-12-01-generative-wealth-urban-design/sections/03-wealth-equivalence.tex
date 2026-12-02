@@ -1,0 +1,204 @@
+\section[Generative Wealth and Dynamic Equivalence]{Generative Wealth, Equivalence, and Stratified Veto}
+\label{sec:wealth-equivalence}
+
+\subsection{Three-Way Taxonomy of Urban Wealth and Meta-Structures}
+\label{sec:wealth-taxonomy}
+
+Standard urban economics conflates durable physical capital with open capacity for future co-creation, whereas relational sociology rarely formalizes the scarce spatial and legal substrates that catalyse civic ties. Within the \GR{} (GR) programme \citep{huang2026relationalwealth,huang2026urbanwealth}, urban wealth divides rigorously into three irreducible yet dynamically coupled categories summarized in Table~\ref{tab:wealth-taxonomy}.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\caption{Three-Way Ontological, Economic, and Diagnostic Taxonomy of Urban Wealth.}
+\label{tab:wealth-taxonomy}
+\begin{tabularx}{\linewidth}{@{}L{0.17\linewidth}L{0.21\linewidth}L{0.21\linewidth}L{0.20\linewidth}Y@{}}
+\toprule
+Wealth Category & Primary Carrier / Locus & Effect of Co-Use & Characteristic Pathology & Empirical Proxy (1B/1C) \\
+\midrule
+Material / Capital Wealth ($\MW$) & Finished buildings, private title, fixed dedicated utilities & Consumes, depreciates, or extracts rent & Enclosure, financialization, speculative rent gaps \citep{Smith1979} & Real residential property prices, mortgage debt ratios \\
+\addlinespace[2.5pt]
+Generative Wealth ($\GW$) & Open urban \emph{meta-structures} $S$ (adaptable shells, open zoning, CLTs) & \textbf{Expends} open degrees of freedom ($S \to A \to A'$) unless isogenerative & Ossification ($A''' \to 0$), scarcity capture, inertness under relational poverty & Infill-to-structure turnover $\nu_f/\nu_s$, civic space share, CLT land \\
+\addlinespace[2.5pt]
+Relational Wealth ($\RW$) & The ``between'' of civic ties, mutual trust, and shared attractors & \textbf{Augments} through active co-creation and co-use & Relational poverty ($r < r_-$), displacement pressure, uncompensated extraction & Participatory turnout, civic associations, cross-stratum exposure \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+To anchor $\GW$ mathematically without importing an external God's-eye measure of urban quality, we define urban configurations over an explicit causal 2-complex $\Ksp = (V, E, F)$ \citep{Lamport1978,Lim2020}, where $0$-cells $V$ represent situated urban parcels and civic occasions, $1$-cells $E$ represent physical, legal, or relational adjacency links, and $2$-cells $F$ represent closed city-block coupling plaquettes whose boundary holonomies and non-contractible courtyard holes ($\beta_1 \ge 1$) govern higher-order circulation in Section~\ref{sec:governance}. Throughout this treatise, $M \in \mathbb{N}_{\ge 2}$ denotes the number of urban social strata $\mathcal{A} = \{1, \dots, M\}$, reserving $S \in \mathcal{G}$ exclusively for an urban meta-structure.
+
+\begin{definition}[Urban Generative Transition System, Type Graph vs.\ Historical Unfolding, and Meta-Structure]
+\label{def:urban-gts}
+An \emph{urban generative transition system} (GTS) on a causal urban 2-complex $\Ksp = (V, E, F)$ consists of a configuration-type graph $(\mathcal{G}_{\mathrm{type}}, \mathcal{E}, \to_{\mathrm{type}}, \mathcal{A}, \{\mathcal{E}_\alpha\}_{\alpha=1}^M, \vec{\Gamma})$ together with its countable acyclic historical unfolding $(\mathcal{G}_{\mathrm{hist}}, \preceq_{\mathrm{gen}})$, where:
+\begin{enumerate}
+  \item $\mathcal{G}_{\mathrm{type}}$ is a finite (or countably infinite with uniformly bounded out-degree $\sup_{x \in \mathcal{G}_{\mathrm{type}}} |\mathcal{E}_\alpha(x)| < \infty$ for every $\alpha \in \mathcal{A}$) set of spatial--institutional configuration types on $\Ksp$, and $\mathcal{E}$ is the set of admissible co-creative expenditure modes (modular infill assembly, scaffolding upgrades, CLT charter enactments, speculative enclosures, monolithic lock-ins), writing $x \xrightarrow{e} y$ when expending type $x$ via mode $e \in \mathcal{E}$ yields type $y$;
+  \item $\mathcal{G}_{\mathrm{hist}} \subseteq \mathcal{G}_{\mathrm{type}} \times \mathbb{N}$ is the countable acyclic \emph{historical unfolding} with canonical type projection $\pi_{\mathrm{type}}(x, k) := x$, equipped with the strict historical \emph{generation partial order} $\preceq_{\mathrm{gen}}$ induced by $(x, k) \xrightarrow{e} (y, k+1)$ whenever $x \xrightarrow{e} y$ in $\mathcal{G}_{\mathrm{type}}$: every non-trivial co-creative transition advances historical generation strictly ($(x, k) \prec_{\mathrm{gen}} (y, k+1)$) so urban time never rewinds even when structural configuration types recur along cycles in $\mathcal{G}_{\mathrm{type}}$ (we write $\mathcal{G}$ when statements apply to $\mathcal{G}_{\mathrm{type}}$ or its lifted unfolding $\mathcal{G}_{\mathrm{hist}}$);
+  \item $\mathcal{A} = \{1, \dots, M\}$ ($M \ge 2$) indexes urban social strata (differentiated by tenure security, income, care-time budget, and civic voice). For each configuration type $x \in \mathcal{G}_{\mathrm{type}}$ and stratum $\alpha \in \mathcal{A}$, the \emph{stratum-admissible transition set} $\mathcal{E}_\alpha(x) \subseteq \{x \xrightarrow{e} y\}$ comprises those transitions accessible to stratum $\alpha$ under its situated legal, temporal, and interpretive operator $\OpPi_\alpha[\Ksp_{\le t}, z_\alpha]$;
+  \item Fixing a continuation discount factor $\gamma \in (0, 1)$, define the bounded immediate local branching diversity $\omega_\alpha(x) := \log_2\!\bigl(1 + |\mathcal{E}_\alpha(x)|\bigr)$ and the uniform-branching Markov transition kernel $P_\alpha(x, y) := |\mathcal{E}_\alpha(x)|^{-1}\mathbf{1}\{x \to y \in \mathcal{E}_\alpha(x)\}$ (with row zero if $\mathcal{E}_\alpha(x) = \emptyset$). The \emph{stratified discounted branching-capacity functional} $\vec{\Gamma}(x) = (\Gamma_1(x), \dots, \Gamma_M(x)) \in \mathbb{R}_{\ge 0}^M$ solves the unique Bellman fixed point in $\ell^\infty(\mathcal{G}_{\mathrm{type}})$,
+  \begin{equation}
+    \Gamma_\alpha(x) \;=\; \omega_\alpha(x) + \gamma \sum_{y \in \mathcal{G}_{\mathrm{type}}} P_\alpha(x, y)\,\Gamma_\alpha(y), \qquad \alpha \in \mathcal{A},
+    \label{eq:bellman-gamma}
+  \end{equation}
+  guaranteed to exist and be unique because $\|\omega_\alpha\|_\infty < \infty$ and $\gamma P_\alpha$ is a strict $\|\cdot\|_\infty$-contraction of factor $\gamma < 1$ (and lifted to $\mathcal{G}_{\mathrm{hist}}$ via $\vec{\Gamma}(A) := \vec{\Gamma}(\pi_{\mathrm{type}}(A))$). When comparing heterogeneous systems, we normalize $\Gamma_\alpha(x)$ by $\max_{u,\beta}\Gamma_\beta(u)$ onto $[0, 1]^M$.
+\end{enumerate}
+A configuration $x \in \mathcal{G}$ embodies \emph{urban Generative Wealth} ($\GW$) relative to a viability floor $\underline{\gamma} > 0$ when $\Gamma_{\mathrm{agg}}(x) := \sum_{\alpha=1}^M \Gamma_\alpha(x) \ge \underline{\gamma}$. An \emph{urban meta-structure} $S \in \mathcal{G}_{\mathrm{hist}}$ is a configuration situated on or near the minimal frontier of $(\mathcal{G}_{\mathrm{hist}}, \preceq_{\mathrm{gen}})$ that satisfies both high aggregate capacity ($\Gamma_{\mathrm{agg}}(S) \ge \underline{\gamma}$) and a strictly positive multi-stratum access floor ($\min_{\alpha \in \mathcal{A}} \Gamma_\alpha(S) > 0$).
+\end{definition}
+
+Equation~\eqref{eq:bellman-gamma} captures a critical urban reality missed by static floor-area ratios or instantaneous land-use counts: an urban configuration $x$ can look open at step~$0$ (identical immediate transition degree $|\mathcal{E}_\alpha(x)|$) yet sit one step away from irreversible monolithic lock-in, which immediately depresses its discounted continuation capacity $\Gamma_\alpha(x)$. Figure~\ref{fig:urban-arch} displays the unified Three-Register $(\mathcal{O}, \mathcal{R}, \mathcal{M})$ and Generative-Wealth circulation architecture linking $\GW$, $\RW$, the symbolic/zoning register $\mathcal{M}$, dynamic equivalence $\sim_t$, and the constitutional governance safeguards developed across this paper.
+
+\input{figures/fig_urban_architecture.tex}
+
+\subsection{Non-Degrading Expenditure and the Four Expenditure Regimes}
+\label{sec:expenditure-modes}
+
+A widespread assumption in both architectural conservation and real-estate economics holds that every concrete adaptation along a historical chain $S \prec_{\mathrm{gen}} A \prec_{\mathrm{gen}} A' \prec_{\mathrm{gen}} A''$ inevitably consumes openness until the urban fabric ossifies. Definition~\ref{def:urban-gts} reveals that how an adaptation transforms $\vec{\Gamma}$ depends qualitatively on the \emph{expenditure mode} $e \in \mathcal{E}$. Table~\ref{tab:expenditure-modes} classifies the four exhaustive structural regimes and pairs each with exact normalized capacity profiles computed on our 24-state, 3-stratum, 54-edge reference Urban GTS ($\gamma = 0.60$, strata: Affluent/Capital $\alpha=1$, Middle/Civic $\alpha=2$, Vulnerable/Time-Poor $\alpha=3$; Suite~1 of \file{data/metrics.json}).
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\caption{Four Structural Modes of Urban Generative-Wealth Expenditure and Computed Capacity Profiles on the 24-State, 3-Stratum Urban GTS ($\gamma = 0.60$, Normalized $\vec{\Gamma} \in [0,1]^3$, Grade~A).}
+\label{tab:expenditure-modes}
+\begin{tabularx}{\linewidth}{@{}L{0.19\linewidth}L{0.23\linewidth}L{0.24\linewidth}Y@{}}
+\toprule
+Expenditure Regime & Formal Capacity Signature & GTS Representative $\vec{\Gamma} = (\Gamma_1, \Gamma_2, \Gamma_3)$ & Urban Design Mechanism \\
+\midrule
+1. Degrading / Ossifying & $\Gamma_{\mathrm{agg}}(A') < \Gamma_{\mathrm{agg}}(A)$ across strata & Ossified monolith: $(0.5242,\, 0.0000,\, 0.0000)$ & Pouring load-bearing partitions, single-use rigid title, irreversible concrete infill. \\
+\addlinespace[2.5pt]
+2. Isogenerative (Helix) & $A' \sim_{\mathrm{bis}} A$ with $\vec{\Gamma}(A') = \vec{\Gamma}(A)$ despite $A \prec_{\mathrm{gen}} A'$ & Open Helix: $(0.9646,\, 0.9033,\, 0.9033)$ & Demountable infill bays, modular market frames, reversible open-use charters. \\
+\addlinespace[2.5pt]
+3. Super-Generative (Scaffolding) & $\vec{\Gamma}(A') \ge \vec{\Gamma}(A)$, strict gain for $\ge 1$ stratum & CLT Commons: $(0.8881,\, 1.0000,\, 1.0000)$ & Shared utilities, civic facilitation, CLT charters expanding vulnerable capacity ($0.9033 \to 1.0000$). \\
+\addlinespace[2.5pt]
+4. Expropriative Pseudo-Equivalence & $\Gamma_{\mathrm{agg}}$ or $\Gamma_1$ high while $\Gamma_{\mathrm{vul}}(A') \ll \Gamma_{\mathrm{vul}}(A)$ & Expropriative district: $(0.8736,\, 0.5242,\, 0.0000)$ & High-rent speculative redevelopment erasing vulnerable access ($0.9033 \to 0.0000$) while preserving capital yield. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two subtleties stand out in Table~\ref{tab:expenditure-modes}. First, the \emph{Fragile Open} corridor in our 24-state GTS carries normalized capacity vector $(0.9617, 0.8756, 0.8756)$, nearly indistinguishable from the \emph{Open Helix} profile $(0.9646, 0.9033, 0.9033)$ at one-step inspection because both share identical immediate action counts $(3, 2, 2)$ across the three strata; only multi-step coinductive unfolding exposes the hidden leak into monolithic lock-in. Second, the \emph{Expropriative} district preserves $90.6\%$ of the affluent stratum's normalized capacity ($0.8736$ vs.\ $0.9646$) while driving the vulnerable stratum completely to zero ($0.0000$). That asymmetry creates the structural precondition for power-mediated equivalence capture analysed in Section~\ref{sec:power-capture}.
+
+\subsection{Dynamic Generative Equivalence, Second-Order Cores, and Endogenous Contraction}
+\label{sec:dynamic-equivalence}
+
+Crucially, no timeless, apolitical external judge decides when two urban configurations $A$ and $A''$ are ``generatively equivalent''. Structural engineers judge equivalence by span and load reserve, ecologists by canopy permeability, incumbent tenants by affordable everyday access, and developers by capitalized rent yield. Within GR theory, the equivalence kernel $\sim_t \in \Eq(\mathcal{G}; \Ksp_{\le t})$ is itself a historically situated institutional object emerging inside $\Ksp_{\le t}$. Stabilizing inter-temporal comparability without smuggling in an arbitrary external standard requires distinguishing exact structural bisimulation, non-transitive tolerance balls, and true second-order equivalence on decision-margin cores.
+
+\needspace{7\baselineskip}
+\begin{definition}[Stratum-Labelled Probabilistic Bisimulation, Tolerance Balls, and Second-Order Equivalence]
+\label{def:bisim-kernel}
+\leavevmode
+\begin{enumerate}
+  \item An equivalence relation $\mathcal{B} \subseteq \mathcal{G}_{\mathrm{type}} \times \mathcal{G}_{\mathrm{type}}$ is a \emph{stratum-labelled probabilistic generative bisimulation} (exact Markov lumpability; \citet{LarsenSkou1991,Sangiorgi2012}) if $(x, y) \in \mathcal{B}$ implies (i) $\vec{\omega}(x) = \vec{\omega}(y)$ and (ii) for every stratum $\alpha \in \mathcal{A}$ and every equivalence class $C \in \mathcal{G}_{\mathrm{type}}/\mathcal{B}$, the total stratum-transition probabilities match:
+  \begin{equation}
+    P_\alpha(x, C) \;:=\; \sum_{z \in C} P_\alpha(x, z) \;=\; \sum_{z \in C} P_\alpha(y, z) \;=:\; P_\alpha(y, C).
+    \label{eq:prob-bisim}
+  \end{equation}
+  Let $\sim_{\mathrm{bis}}$ denote the coarsest stratum-labelled probabilistic generative bisimulation on $\mathcal{G}_{\mathrm{type}}$ (lifted to $\mathcal{G}_{\mathrm{hist}}$ by $A \sim_{\mathrm{bis}} B \iff \pi_{\mathrm{type}}(A) \sim_{\mathrm{bis}} \pi_{\mathrm{type}}(B)$).
+  \item Let $\mathcal{D}(\mathcal{G})$ denote the complete metric space (under the supremum norm $\|\cdot\|_\infty$) of bounded symmetric dissimilarity kernels $D : \mathcal{G}\times\mathcal{G} \to [0, \bar{D}]$ satisfying $D(x, x) = 0$. Write $\Eq(\mathcal{G}; \Ksp_{\le t}) \subseteq \mathcal{D}(\mathcal{G})$ for the family of historically situated equivalence kernels enacted within $\Ksp_{\le t}$. At tolerance $\varepsilon > 0$, a kernel $D$ defines the pairwise certification verdict $v_{D,\varepsilon}(x, y) := \mathbf{1}\{D(x, y) \le \varepsilon\}$.
+  \item Fix a declared comparison set $\mathcal{C} \subseteq \mathcal{G}\times\mathcal{G}$ and perturbation radius $\eta > 0$. The \emph{$\eta$-tolerance ball} around $D_1 \in \mathcal{D}(\mathcal{G})$ is
+  \begin{equation}
+    B_\eta(D_1) \;:=\; \Bigl\{ D_2 \in \mathcal{D}(\mathcal{G}) \;\Big|\; \sup_{(x,y)\in\mathcal{C}} \bigl|D_1(x, y) - D_2(x, y)\bigr| \le \eta \Bigr\},
+    \label{eq:eta-ball}
+  \end{equation}
+  which is reflexive and symmetric but \emph{not} transitive in general. Define the \emph{margin-$\eta$ core} of $D_1$ at threshold $\varepsilon$ by $\mathcal{C}_\eta(D_1) := \{(x, y) \in \mathcal{C} \mid |D_1(x, y) - \varepsilon| > \eta\}$. On any fixed core $\mathcal{C}_0 \subseteq \mathcal{C}$, the \emph{second-order equivalence relation} $\equiv_{\varepsilon,\mathcal{C}_0}$ is defined by
+  \begin{equation}
+    D_1 \equiv_{\varepsilon,\mathcal{C}_0} D_2 \quad \Longleftrightarrow \quad v_{D_1,\varepsilon}(x, y) = v_{D_2,\varepsilon}(x, y) \quad \forall (x, y) \in \mathcal{C}_0,
+    \label{eq:second-order-eq}
+  \end{equation}
+  which is a genuine equivalence relation (reflexive, symmetric, and transitive) whose quotient classes $[D]_{\equiv_{\varepsilon,\mathcal{C}_0}}$ partition $\mathcal{D}(\mathcal{G})$ cleanly.
+\end{enumerate}
+\end{definition}
+
+Separating the non-transitive $\eta$-tolerance ball $B_\eta(D_1)$ from the true second-order equivalence $\equiv_{\varepsilon,\mathcal{C}_\eta(D_1)}$ eliminates the logical gap of treating approximate metric proximity as transitive. Even though chaining $\eta$-balls can drift across thresholds, every kernel inside $B_\eta(D_1)$ belongs to the exact equivalence class $[D_1]_{\equiv_{\varepsilon,\mathcal{C}_\eta(D_1)}}$.
+
+\begin{theorem}[Probabilistic Bisimulation, Endogenous Consensus Contraction, and Margin-$\eta$ Stability]
+\label{thm:equivalence}
+On an urban generative transition system with configuration-type graph $\mathcal{G}_{\mathrm{type}}$ and historical unfolding $\mathcal{G}_{\mathrm{hist}}$ (Definition~\ref{def:urban-gts}):
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Probabilistic Bisimulation, Paige--Tarjan Convergence, and Helix Lemma.} The relation $\sim_{\mathrm{bis}}$ is the unique coarsest stratum-labelled probabilistic generative bisimulation (exact Markov lumpability) on $\mathcal{G}_{\mathrm{type}}$ and unconditionally enforces exact equality of infinite-horizon discounted capacities $\vec{\Gamma}(x) = \vec{\Gamma}(y)$ whenever $x \sim_{\mathrm{bis}} y$. On any finite $\mathcal{G}_{\mathrm{type}}$, stratum-labelled Paige--Tarjan partition refinement initialized at immediate observable blocks $\vec{\omega}(x)$ converges in at most $|\mathcal{G}_{\mathrm{type}}| - 1$ rounds to $\mathcal{G}_{\mathrm{type}}/\!{\sim_{\mathrm{bis}}}$. In the historical unfolding $\mathcal{G}_{\mathrm{hist}}$, any infinite chain $A_0 \xrightarrow{e_0} A_1 \xrightarrow{e_1} \cdots$ of non-trivial isogenerative transitions ($A_{k+1} \sim_{\mathrm{bis}} A_k$) advances strictly in historical order ($A_0 \prec_{\mathrm{gen}} A_1 \prec_{\mathrm{gen}} \cdots$) while its quotient projection remains stationary: $[A_k]_{\sim_{\mathrm{bis}}} = [A_0]_{\sim_{\mathrm{bis}}}$ for all $k \ge 0$.
+  \item[\textup{(b)}] \textbf{Second-Order Quotient Stability on Margin-$\eta$ Cores.} For every $D_1 \in \mathcal{D}(\mathcal{G})$ and every perturbed kernel $D_2 \in B_\eta(D_1)$, all pairwise verdicts on the margin-$\eta$ core $\mathcal{C}_\eta(D_1)$ are strictly invariant: $B_\eta(D_1) \subseteq [D_1]_{\equiv_{\varepsilon,\mathcal{C}_\eta(D_1)}}$.
+  \item[\textup{(c)}] \textbf{Lattice Fixed Points and Endogenous Multi-Coalition Contraction.}
+  \begin{itemize}
+    \item \emph{Tarski lattice equilibria:} Every order-preserving coarsening/refinement operator $\mathcal{T} : \Part(\mathcal{G}_{\mathrm{type}}) \to \Part(\mathcal{G}_{\mathrm{type}})$ on the complete lattice of partitions of $\mathcal{G}_{\mathrm{type}}$ possesses a nonempty complete lattice of fixed-point equivalences $\sim^* = \mathcal{T}(\sim^*)$ \citep{Tarski1955}.
+    \item \emph{Endogenous consensus-feedback contraction:} Let $\bar{D}_{\mathrm{obs}} := \sum_{\alpha=1}^M w_\alpha D_{\mathrm{obs}}^{(\alpha)} \in \mathcal{D}(\mathcal{G})$ be the weighted empirical dissimilarity derived from coalition capacities and transition cones, let $W$ be any row-stochastic peer-similarity matrix, and define the zero-diagonal-projected endogenous consensus operator $\Phi : \mathcal{D}(\mathcal{G}) \to \mathcal{D}(\mathcal{G})$ entrywise by
+    \begin{equation}
+      \bigl[\Phi(D)\bigr]_{ij} \;:=\; (1 - \delta_{ij})\!\left[(1 - L)\,\bigl(\bar{D}_{\mathrm{obs}}\bigr)_{ij} + \frac{L}{2}\bigl(W D + D W^\top\bigr)_{ij}\right], \qquad L \in [0, 1).
+      \label{eq:endog-phi}
+    \end{equation}
+    Then $\Phi$ is a self-map on $\mathcal{D}(\mathcal{G})$ and a strict $\|\cdot\|_\infty$-contraction with $\Lip_\infty(\Phi) \le L < 1$, and relaxed institutional adaptation $D_{t+1} = (1-\omega_{\mathrm{step}})D_t + \omega_{\mathrm{step}}\Phi(D_t)$ ($\omega_{\mathrm{step}} \in (0, 1]$) converges geometrically from every initial kernel $D_0 \in \mathcal{D}(\mathcal{G})$ to a unique endogenous equilibrium $D^* = \Phi(D^*)$ obeying $\|D_t - D^*\|_\infty \le q^t \|D_0 - D^*\|_\infty$ with $q := 1 - \omega_{\mathrm{step}}(1-L) \in [0, 1)$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm1}.
+\end{proof}
+
+\paragraph{Computational Verification (Suite~1, Grade~A).}
+On our explicit 24-state, 3-stratum, 54-edge Urban GTS ($\gamma = 0.60$), stratum-labelled probabilistic Paige--Tarjan partition refinement \citep{PaigeTarjan1987,LarsenSkou1991} initialized from immediate atomic observables $\vec{\omega}(x)$ (8 initial blocks) converges in exactly $4$ rounds (block counts $8 \to 10 \to 11 \to 12$) to $12$ exact lumpable quotient classes. The three-state \emph{Open Helix} cycle $\{0, 1, 2\}$ in $\mathcal{G}_{\mathrm{type}}$ collapses into one stationary bisimulation class (unfolding into an infinite isogenerative helix in $\mathcal{G}_{\mathrm{hist}}$); crucially, ambiguous state~$5$, which shares identical immediate degrees $(3, 2, 2)$ with $\{0, 1, 2\}$ yet retains a hidden leak into monolithic lock-in (state~$18$), is split out at round~$1$, propagating backward to separate state~$4$ at round~$2$ and state~$3$ at round~$3$, with maximum capacity discrepancy $< 10^{-12}$ inside every quotient class.
+
+Constructing coalition empirical gauges $D_{\mathrm{obs}}^{(\alpha)}$ directly from GTS capacities and Jaccard reachability cones across six canonical quotient representatives (\emph{Open Helix}, \emph{Fragile Open}, \emph{CLT Commons}, \emph{Partial CLT}, \emph{Expropriative}, and \emph{Ossified}) with balanced weights $w = (0.30, 0.35, 0.35)$ and row-stochastic similarity matrix $W_{ij} \propto \exp(-2\bar{D}_{\mathrm{obs},ij})$ yields an entirely endogenous operator $\Phi$ (with zero hardcoded target kernel). Over $250$ random symmetric kernel pairs, the empirical maximum Lipschitz ratio satisfies $\Lip_\infty(\Phi) = 0.3355 \le L = 0.55$, the fixed-point residual achieves $\|\Phi(D^*) - D^*\|_\infty = 4.44 \times 10^{-16}$, and at relaxation step $\omega_{\mathrm{step}} = 0.45$ ($q = 0.7975$), trajectories from divergent high and low initializations contract to $1.04 \times 10^{-5}$ and $7.99 \times 10^{-6}$ by $t = 40$ (Figure~\ref{fig:equiv-capture}(a)). Auditing Theorem~\ref{thm:equivalence}(b) at $\varepsilon = 0.15$ and $\eta = 0.05$ identifies $14$ margin-$\eta$ core pairs in $\mathcal{C}_\eta(D^*)$ and verifies \textbf{$0$ verdict flips} across $200$ independent random perturbations in $B_\eta(D^*)$.
+
+\subsection{Power-Mediated Equivalence Capture and Sorites Creeping Enclosure}
+\label{sec:power-capture}
+
+In actual municipalities, equivalence kernels are rarely shaped by balanced multi-coalition consensus; they are mediated by asymmetric relational \emph{meta-power} \citep{huang2026metapower}. When $M$ urban coalitions hold dissimilarity gauges $D^{(\alpha)} \in \mathcal{D}(\mathcal{G})$ and exercise institutional weights $p = (p_1, \dots, p_M) \in \Delta^{M-1}$ ($\sum_{\alpha=1}^M p_\alpha = 1$), the enacted municipal equivalence kernel is
+\begin{equation}
+  \Deff(x, y) \;:=\; \sum_{\alpha=1}^M p_\alpha\,D^{(\alpha)}(x, y).
+  \label{eq:power-kernel}
+\end{equation}
+For any designated dominant coalition $\mathrm{dom} \in \mathcal{A}$ with $p_{\mathrm{dom}} \in [0, 1)$, define the non-dominant power-weighted mean dissimilarity on a proposed redevelopment $A \to A'$ as
+\begin{equation}
+  \bar{\Delta}_{-\mathrm{dom}}(A, A') \;:=\; \frac{1}{1 - p_{\mathrm{dom}}} \sum_{\beta \neq \mathrm{dom}} p_\beta\,D^{(\beta)}(A, A').
+  \label{eq:delta-bar}
+\end{equation}
+
+\begin{theorem}[Exact Multi-Stratum Equivalence Capture and Directed Stratified Veto Quasi-Gauge]
+\label{thm:capture}
+Consider a redevelopment $A \to A'$ certified as zero-loss under a dominant coalition's gauge ($D^{(\mathrm{dom})}(A, A') = 0$, e.g., capitalized floor area or ground-rent yield maintained) while inflicting a vulnerable-stratum generative capacity loss $\Gamma_{\mathrm{vul}}(A) - \Gamma_{\mathrm{vul}}(A') \ge \Delta_{\mathrm{loss}} > \varepsilon$ with non-dominant mean loss $\bar{\Delta}_{-\mathrm{dom}} := \bar{\Delta}_{-\mathrm{dom}}(A, A') > \varepsilon$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact Multi-Stratum Capture Boundary.} Under~\eqref{eq:power-kernel} and Definition~\ref{def:bisim-kernel}(2), the institution certifies equivalence $v_{\Deff,\varepsilon}(A, A') = 1$ (i.e., $\Deff(A, A') \le \varepsilon$, declaring $A'$ ``generatively equivalent'' to $A$ and erasing the vulnerable stratum's displacement) if and only if dominant meta-power satisfies
+  \begin{equation}
+    p_{\mathrm{dom}} \;\ge\; p_{\mathrm{crit}} \;:=\; 1 - \frac{\varepsilon}{\bar{\Delta}_{-\mathrm{dom}}} \;\in\; (0, 1),
+    \label{eq:p-crit}
+  \end{equation}
+  with strict interior capture $\Deff(A, A') < \varepsilon \iff p_{\mathrm{dom}} > p_{\mathrm{crit}}$. In particular, whenever $D^{(\beta)}(A, A') \le \Delta_{\mathrm{loss}}$ for every $\beta \neq \mathrm{dom}$, capture is guaranteed whenever $p_{\mathrm{dom}} \ge 1 - \varepsilon/\Delta_{\mathrm{loss}}$.
+  \item[\textup{(b)}] \textbf{Directed Non-Regression Stratified Quasi-Gauge ($\Djust$).} Define the asymmetric directed quasi-gauge
+  \begin{equation}
+    \Djust(x \to y) \;:=\; \max\!\left(\Deff(x, y),\; \max_{\alpha \in \mathcal{A}} \max\bigl(0,\; \Gamma_\alpha(x) - \Gamma_\alpha(y)\bigr)\right).
+    \label{eq:d-just}
+  \end{equation}
+  Because $\max(0, \Gamma_\alpha(x) - \Gamma_\alpha(y))$ vanishes whenever $\Gamma_\alpha(y) \ge \Gamma_\alpha(x)$, $\Djust$ is intentionally non-symmetric: it imposes \emph{zero} non-regression penalty on super-generative scaffolding upgrades while guaranteeing $\Djust(A \to A') \ge \Delta_{\mathrm{loss}} > \varepsilon$ for \emph{every} meta-power vector $p \in \Delta^{M-1}$, rendering single-step expropriative pseudo-equivalence impossible.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm2}.
+\end{proof}
+
+Careful typing of $\Djust$ as a \emph{directed quasi-gauge} rather than a symmetric metric solves an essential design tension: a symmetric worst-stratum distance $\max_\alpha |\Gamma_\alpha(x) - \Gamma_\alpha(y)|$ would erroneously veto a Community Land Trust upgrade that lifts vulnerable capacity from $0.9033$ to $1.0000$ (\emph{Open Helix} $\to$ \emph{CLT Commons}). Yet Theorem~\ref{thm:capture}(b) still exposes a subtle temporal vulnerability well known to municipal zoning lawyers: \emph{creeping enclosure} (a Sorites paradox of incremental variances).
+
+\begin{corollary}[Sorites Creeping-Enclosure Impossibility and Cumulative Baseline-Anchored Veto]
+\label{cor:sorites}
+Consider a $K$-step sequence of incremental urban modifications $A_0 \to A_1 \to \dots \to A_K$ where each individual step erodes a vulnerable stratum's capacity by $\Gamma_{\mathrm{vul}}(A_{k-1}) - \Gamma_{\mathrm{vul}}(A_k) = \delta_{\mathrm{step}} \in (0, \varepsilon]$ with $K \delta_{\mathrm{step}} > \varepsilon$, no other stratum loses more than $\delta_{\mathrm{step}}$ at any step ($\Gamma_\alpha(A_{k-1}) - \Gamma_\alpha(A_k) \le \delta_{\mathrm{step}}$ for all $\alpha \in \mathcal{A}$), and $\Deff(A_{k-1}, A_k) \le \varepsilon$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Step-wise Sorites vulnerability.} Evaluating the single-step quasi-gauge $\Djust(A_{k-1} \to A_k)$ permits all $K$ steps ($\Djust(A_{k-1} \to A_k) \le \varepsilon$ for every $k = 1, \dots, K$), even though terminal vulnerable capacity suffers arbitrary cumulative destruction $\Gamma_{\mathrm{vul}}(A_0) - \Gamma_{\mathrm{vul}}(A_K) = K \delta_{\mathrm{step}}$.
+  \item[\textup{(b)}] \textbf{Cumulative baseline-anchored veto ($\Dcum$).} Define the baseline-anchored cumulative quasi-gauge relative to charter baseline $A_0$:
+  \begin{equation}
+    \Dcum(A_k; A_0) \;:=\; \max\!\left(\Deff(A_0, A_k),\; \max_{\alpha \in \mathcal{A}} \max\bigl(0,\; \Gamma_\alpha(A_0) - \Gamma_\alpha(A_k)\bigr)\right).
+    \label{eq:d-cum}
+  \end{equation}
+  Enforcing $\Dcum(A_k; A_0) \le \varepsilon$ at every step guarantees that total cumulative erosion of every stratum remains bounded by $\varepsilon$ over arbitrary horizons, triggering a veto at step $k_{\mathrm{veto}} \le \lfloor \varepsilon / \delta_{\mathrm{step}} \rfloor + 1$ (with equality $k_{\mathrm{veto}} = \lfloor \varepsilon / \delta_{\mathrm{step}} \rfloor + 1$ whenever $\Deff(A_0, A_k) \le k\,\delta_{\mathrm{step}}$ for all $k \le \lfloor \varepsilon/\delta_{\mathrm{step}}\rfloor$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+See Appendix~\ref{app:proof-cor21}.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_equivalence_capture.pdf}
+\caption{Grade~A verification of Theorems~\ref{thm:equivalence}--\ref{thm:capture} and Corollary~\ref{cor:sorites} (Suite~1, Master Seed \texttt{20261201}). \textbf{(a)} Endogenous consensus-feedback contraction ($\omega_{\mathrm{step}}=0.45$, $L=0.55$, empirical $\Lip_\infty(\Phi)=0.3355$, $q=0.7975$) on the 24-state, 3-stratum GTS ($12$ probabilistic Paige--Tarjan quotient classes in $4$ rounds): divergent initial kernels contract to $1.04\times 10^{-5}$ and $7.99\times 10^{-6}$ at $t=40$ with $0$ verdict flips across $200$ perturbations inside the $\eta=0.05$ band on all $14$ margin-$\eta$ core pairs. \textbf{(b)} Exact 2D multi-stratum capture phase boundary $p_{\mathrm{crit}} = 1 - \varepsilon/\bar{\Delta}_{-\mathrm{dom}}$ at $\varepsilon=0.15$ ($0$ numerical vs.\ analytical mismatches across the $85\times 121$ grid; benchmark $(0.80, 0.75)$ marked; $\Deff(0.85)=0.1125 \le 0.15$ vs.\ $\Djust \ge 0.75$). \textbf{(c)} Corollary~\ref{cor:sorites} 10-step Sorites audit ($\delta_{\mathrm{step}}=0.09 < \varepsilon=0.15$): step-wise $\Djust$ passes $10/10$ steps while erasing $90\%$ of $\Gamma_{\mathrm{vul}}$ ($1.00 \to 0.10$), whereas cumulative $\Dcum(A_k; A_0)$ triggers an immediate veto at step $k = 2$ (loss $0.18 > 0.15$).}
+\label{fig:equiv-capture}
+\end{figure}
+
+Figure~\ref{fig:equiv-capture} confirms all three results across Suite~1. On the $85 \times 121$ grid over $(\bar{\Delta}_{-\mathrm{dom}}, p_{\mathrm{dom}})$, numerical capture verdicts agree with the analytical curve~\eqref{eq:p-crit} with \textbf{$0$ mismatches} (Figure~\ref{fig:equiv-capture}(b)): at reference parameters $\varepsilon = 0.15, \Delta_{\mathrm{loss}} = 0.75$, capture activates above $p_{\mathrm{crit}} = 0.80$ (yielding $\Deff = 0.1125 < 0.15$ at $p_{\mathrm{dom}} = 0.85$), whereas $\Djust$ remains pinned at $0.75$. In Panel~(c), ten successive ``minor'' variances of $\delta_{\mathrm{step}} = 0.09 < 0.15$ pass $10/10$ step-wise checks while destroying $90\%$ of vulnerable capacity; anchoring the charter to $\Dcum(A_k; A_0)$ halts enclosure immediately at step $k = 2$ (cumulative loss $0.18 > 0.15$). In institutional terms, Theorem~\ref{thm:capture} and Corollary~\ref{cor:sorites} explain why gentrification and generativity colonization \citep{Smith1979,Marcuse1985,huang2026colonisation} rarely announce themselves as a single dramatic expropriation: they proceed either by capturing the equivalence gauge at one stroke or by slicing displacement below the per-permit materiality threshold unless cumulative baseline accounting is constitutionally enforced.

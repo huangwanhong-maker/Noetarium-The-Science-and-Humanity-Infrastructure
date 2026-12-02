@@ -1,0 +1,66 @@
+\section{Nonconvex Allocation and Six-Mechanism Participatory Budgeting in Warsaw}
+\sectionmark{Warsaw Participatory Budgeting}
+\label{sec:warsaw-pb}
+
+Even when an urban meta-structure is legally open to resident initiative, the municipal aggregation rule governing finite public budgets determines whose civic proposals convert into realized projects (Theorems~4 and~7 of Paper~1A; \citealp{huang2026urban_gw_1a}). Warsaw's $2023$ city-wide participatory budget \citep{Faliszewski2023} provides an exceptionally clean natural laboratory: $N = 78{,}904$ residents across $18$ municipal districts cast approval ballots (mean $8.22$ approvals per ballot; district turnout Gini $= 0.305$, ranging from $1{,}050$ voters in Rembert\'ow and $1{,}053$ in Weso{\l}a to $8{,}531$ in Bia{\l}o{\l}\k{e}ka and $9{,}347$ in Mokot\'ow) over $138$ citizen-proposed civic projects competing for an official citywide budget of $B = 30{,}339{,}246$\,PLN ($30.34$\,M PLN).
+
+\subsection{Six-Mechanism Counterfactual Benchmark and Representation Axioms}
+\label{sec:warsaw-six-rules}
+
+Holding all $78{,}904$ real approval ballots and $138$ project costs strictly fixed (Level~2 exact counterfactual identification), we benchmark Warsaw's actual \emph{Utilitarian Greedy} rule (sorting by raw approval votes) against five alternative mechanisms from computational social choice \citep{Aziz2017,Brill2017Phragmen,PetersPierczynskiSkowron2021,LosChristoffGrossi2022,Brill2023PB,LacknerSkowron2023}:
+\begin{enumerate}
+  \item \textbf{Utilitarian Greedy (\texttt{greedy\_votes}, actual Warsaw rule):} Selects affordable projects in descending order of total approval votes $|S_p|$.
+  \item \textbf{Cost-Normalized Greedy (\texttt{greedy\_per\_pln}):} Selects affordable projects in descending order of approvals per z{\l}oty ($|S_p|/c_p$), testing whether proportional gains are merely a mechanical small-project cost-efficiency artefact (Hypothesis~H04).
+  \item \textbf{Sequential Phragm\'en (\texttt{seq\_phragmen}):} Continuously accrues uniform virtual budget flow across all voters until some unselected project's supporters accumulate $c_p$, then resets those supporters' balances to zero, balancing load across overlapping coalitions.
+  \item \textbf{Method of Equal Shares Core (\texttt{mes\_core}):} Endows each voter with $b_i = B/N = 384.51$\,PLN and iteratively funds the affordable project minimizing the maximum per-supporter payment $\rho_p$ satisfying $\sum_{i \in S_p} \min(b_i, \rho_p) = c_p$ without post-core residual completion.
+  \item \textbf{MES + Greedy Completion (\texttt{mes\_greedy\_completion}):} Runs \texttt{mes\_core} and allocates unspent residual funds to remaining affordable projects in descending raw vote order.
+  \item \textbf{MES + Phragm\'en Completion (\texttt{mes\_phragmen\_completion}):} Runs \texttt{mes\_core} and completes unspent residuals via Sequential Phragm\'en load balancing, preserving proportional protection across the full budget.
+\end{enumerate}
+To quantify finite-sample uncertainty and coalition fairness, we run $300$-replicate \textbf{18-district-stratified voter bootstraps} (resampling voters with replacement within each of Warsaw's $18$ districts plus the $609$ district-unassigned ballots so every district's exact turnout share is preserved) and audit exact Justified Representation (JR) across every unselected project $p \notin W$ ($|\{i \in S_p : |W \cap A_i| = 0\}| \ge N c_p / B$), supplemented by a \textbf{scaled-quota multi-threshold representation check} ($\mathrm{SQ}\text{-}\ell$ for $\ell \in \{1, 2, 3\}$: $|\{i \in S_p : |W \cap A_i| \le \ell - 1\}| \ge \ell N c_p / B$). We distinguish this tractable single-project multi-threshold diagnostic explicitly from full combinatorial EJR-1 over arbitrary project subsets \citep{PetersPierczynskiSkowron2021,Brill2023PB}.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{Six-Mechanism Counterfactual Benchmark on Warsaw 2023 Participatory Budgeting Ballots ($N = 78{,}904$ Voters, $138$ Projects, Budget $30.34$\,M PLN; $300$-Replicate 18-District-Stratified Bootstrap 95\% CIs).}
+\label{tab:warsaw-summary}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrr@{}}
+\toprule
+Aggregation Mechanism & Proj.\ & Util.\ & Med.\ Cost & Mean Hits & Zero-Funded (\%) & Worst Dist.\ & JR / SQ-$\ell$ \\
+ & ($n$) & (\%) & (k PLN) & [95\% CI] & [95\% CI] & Zero (\%) & Viol.\ / Gini \\
+\midrule
+Utilitarian Greedy (Actual) & 22 & 99.99 & 296.5 & 3.69 [3.56, 3.70] & 7.92 [7.73, 8.98] & 16.55 & 11 / 25 \ (0.339) \\
+Greedy-per-PLN ($|S_p|/c_p$) & 86 & 99.91 & 141.2 & 4.97 [4.96, 4.99] & 5.78 [5.62, 5.93] & 14.78 & 0 / 0 \ (0.299) \\
+Sequential Phragm\'en & 84 & 99.93 & 141.2 & 4.95 [4.93, 4.98] & 4.36 [4.20, 5.81] & 12.85 & 0 / 0 \ (0.285) \\
+MES Core (Uncompleted) & 73 & 57.32 & 113.5 & 4.09 [3.98, 4.29] & 7.66 [7.00, 8.20] & 17.22 & 0 / 0 \ (0.325) \\
+MES + Greedy Completion & 77 & 99.67 & 123.0 & 4.88 [4.85, 4.97] & 4.54 [4.31, 5.92] & 13.19 & 0 / 0 \ (0.284) \\
+\textbf{MES + Phragm\'en Comp.} & \textbf{84} & \textbf{99.93} & \textbf{141.2} & \textbf{4.95} [4.93, 4.96] & \textbf{4.36} [4.17, 4.50] & \textbf{12.85} & \textbf{0 / 0} \ (\textbf{0.285}) \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize\emph{Notes:} JR audits exact unselected-project entitlement $|\{i \in S_p : |W \cap A_i| = 0\}| \ge N c_p / B$; SQ-$\ell$ denotes our single-project scaled-quota multi-threshold check for $\ell \in \{1, 2, 3\}$ (distinct from full combinatorial EJR-1). Bootstrap preserves exact turnout across all $18$ districts plus the $609$ unassigned ballots.}
+\end{table}
+
+Table~\ref{tab:warsaw-summary} and Figure~\ref{fig:warsaw} deliver two clear findings, one confirming H03 decisively and one adding an important empirical nuance for H04:
+\begin{itemize}
+  \item \textbf{Decisive elimination of greedy exclusion and JR / scaled-quota violations (H03 supported):} Under Warsaw's actual Utilitarian Greedy rule, three multi-million-z{\l}oty flagship proposals absorb a large share of the $30.34$\,M PLN budget (red squares in Figure~\ref{fig:warsaw}(d)), capping the city at just $22$ winning initiatives, committing $\mathbf{11}$ Justified Representation violations (maximum cohesive ratio $6.18\times$ the JR threshold) and $\mathbf{25}$ scaled-quota multi-threshold ($\mathrm{SQ}\text{-}\ell$) violations (maximum ratio $12.13\times$), and leaving $7.92\%$ of voters citywide (95\% CI $[7.73\%, 8.98\%]$) and $\mathbf{16.55\%}$ of peripheral Bia{\l}o{\l}\k{e}ka voters with zero funded approvals. Switching to \textbf{MES + Phragm\'en completion} (which on Warsaw's 2023 instance selects the exact same $84$-project winning bundle as Sequential Phragm\'en, while achieving a substantially tighter bootstrap CI on exclusion) expands funded civic initiatives $3.8\times$ to $\mathbf{84}$ projects ($99.93\%$ budget utilization), raises mean funded approvals per voter by $\mathbf{+34.2\%}$ (from $3.69$ to $4.95$), eliminates all $11$ JR and $25$ $\mathrm{SQ}\text{-}\ell$ violations, lowers voter-satisfaction Gini from $0.339$ to $\mathbf{0.285}$ (Figure~\ref{fig:warsaw}(c)), cuts worst-district exclusion in Bia{\l}o{\l}\k{e}ka to $12.85\%$ (95\% CI $[11.92\%, 13.65\%]$), and slashes citywide unrepresented voters by $\mathbf{44.9\%}$ to $\mathbf{4.36\%}$ (95\% CI $[4.17\%, 4.50\%]$). Crucially, MES + Phragm\'en retains $19$ of Greedy's $22$ flagship winners while unlocking $65$ diverse neighbourhood initiatives across previously shut-out domains (culture rises from $0$ to $12$ projects, education from $7$ to $38$, welfare from $7$ to $30$, and health from $2$ to $5$).
+  \item \textbf{Honest benchmark against Greedy-per-PLN (H04 partial / scale-dependent):} Benchmarking against cost-minimizing \texttt{greedy\_per\_pln} prevents overstating the contrast. Because Warsaw's smaller neighbourhood proposals happen to draw broad cross-district approval, Greedy-per-PLN already funds $86$ projects (identical median cost $141.2$\,k PLN), achieves the highest raw mean hits ($4.97$), and also records $0$ JR and $0$ $\mathrm{SQ}\text{-}\ell$ violations on this specific ballot profile. Yet Greedy-per-PLN leaves $\mathbf{5.78\%}$ of voters completely unrepresented (95\% CI $[5.62\%, 5.93\%]$) and $14.78\%$ unrepresented in Bia{\l}o{\l}\k{e}ka, with higher voter-satisfaction inequality (Gini $0.299$). MES + Phragm\'en therefore outperforms Greedy-per-PLN cleanly on minority inclusion, with strictly non-overlapping 95\% district-stratified bootstrap confidence intervals on zero-funded voters ($[4.17\%, 4.50\%]$ vs.\ $[5.62\%, 5.93\%]$), while trading less than $0.03$ mean hits per voter. Because JR and scaled-quota separation did not require proportionality over Greedy-per-PLN on this particular instance, H04 receives an honest \emph{Partial / Scale-Dependent} verdict.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_warsaw_pb_allocation.pdf}
+\caption{Six-mechanism counterfactual benchmark on Warsaw's 2023 participatory budget ($N = 78{,}904$ voters, $138$ projects, $30.34$\,M PLN). \textbf{(a)} Citywide and worst-district (Bia{\l}o{\l}\k{e}ka) zero-funded voter shares with $300$-replicate 18-district-stratified bootstrap 95\% CIs and exact JR violation counts. \textbf{(b)} Representation curves across a $0.25\times$--$1.50\times$ budget-cap sweep, highlighting MES + Phragm\'en's protective floor under fiscal austerity. \textbf{(c)} Voter satisfaction Lorenz curves (Gini dropping from $0.339$ under Greedy to $0.285$ under MES + Phragm\'en). \textbf{(d)} Project cost versus approval scatter ($N = 138$): Greedy spends the budget on three multi-million-PLN flagships (red squares), whereas MES + Phragm\'en retains $19$ overlapping winners while unlocking $65$ neighbourhood projects (green triangles).}
+\label{fig:warsaw}
+\end{figure}
+
+\subsection{Ballot-Cap Truncation and Fiscal-Austerity Budget Sweeps}
+\label{sec:warsaw-cap-sweep}
+
+Two institutional diagnostics rarely audited in applied urban participatory-budgeting reports clarify how voting rules interact with participation inequalities:
+\begin{enumerate}
+  \item \textbf{Warsaw's 10-approval ballot ceiling amplifies exclusion of focused voters:} Warsaw's ballot interface caps each citizen at at most $10$ citywide approvals. Fully $\mathbf{53{,}220}$ voters ($\mathbf{67.45\%}$ of the electorate) hit the $10$-approval cap, while $25{,}684$ voters ($32.55\%$) submit fewer than $10$ approvals (reflecting localized or single-issue civic engagement). Under Utilitarian Greedy, capped voters enjoy $98.74\%$ representation ($4.51$ mean hits), whereas uncapped voters suffer a staggering $\mathbf{21.71\%}$ exclusion rate ($78.29\%$ represented, $1.97$ mean hits). Switching to MES + Phragm\'en raises uncapped representation by $+8.53$ percentage points to $86.82\%$ ($2.71$ mean hits) and lifts capped representation to $99.89\%$ ($6.03$ mean hits), outperforming Greedy-per-PLN ($82.80\%$ uncapped) by $+4.02$ percentage points among focused minority voters.
+  \item \textbf{Proportional equal-shares rules act as fiscal-stress shock absorbers:} Sweeping Warsaw's municipal budget across six multipliers ($0.25\times$, $0.50\times$, $0.75\times$, $1.00\times$, $1.25\times$, and $1.50\times$ the actual $30.34$\,M PLN; Figure~\ref{fig:warsaw}(b)) reveals that Greedy's exclusion worsens dramatically under fiscal contraction. At $0.25\times$ budget ($7.58$\,M PLN), Utilitarian Greedy funds only $10$ projects and leaves $25.51\%$ of voters unrepresented ($74.49\%$ represented), and at $0.75\times$ ($22.75$\,M PLN) Greedy actually funds \emph{fewer} projects ($11$ vs.\ $12$ at $0.50\times$) because an expensive flagship suddenly becomes affordable and crowds out smaller proposals (a classic nonconvex budget-monotonicity anomaly). By contrast, MES + Phragm\'en funds $52$ projects and already represents $\mathbf{88.56\%}$ of all voters at just $0.25\times$ budget, scaling smoothly to $91.81\%$ ($0.50\times$), $93.35\%$ ($0.75\times$), $95.64\%$ ($1.00\times$), $96.51\%$ ($1.25\times$), and $96.91\%$ ($1.50\times$).
+\end{enumerate}
+
+Even under optimal proportional aggregation, however, $12.85\%$ of Bia{\l}o{\l}\k{e}ka voters still receive zero funded projects because citywide ballots cannot manufacture local proposals where district organizing capacity is thin, motivating our direct audit of spatial and temporal participation barriers next.

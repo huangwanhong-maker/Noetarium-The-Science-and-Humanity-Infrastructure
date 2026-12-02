@@ -7,6 +7,8 @@
 #   drafting  versioned legislative/treaty amendment proposals and multi-dimensional impact analysis (normative standing
 #             diffs, disturbed interpretive assumptions, legacy record sufficiency & H/~ schema impact, multilingual sheaf
 #             gluing shifts, stakeholder voice trajectory diffs, and policy::change causal chain appraisal)
+#   humanitarian  pure C++20 humanitarian-law, survival-margin, epistemic-bias, compound-harm 2-complex, regional-historical
+#                 meta-legislation, and Paper 4E urban empathy field formalism with §3.6 Care-Ethics Firewall (ADR 0196)
 #
 # Height-1 bridge over domains `law` and `policy` (module.json), standing on the pure C++20 foundations.
 
@@ -78,3 +80,4 @@ endfunction()
 
 legislation_module(treaties LIBRARIES law::norms law::sources law::facts hermeneia::lean_bridge hermeneia::reasoner)
 legislation_module(drafting LIBRARIES legislation::treaties policy::change)
+legislation_module(humanitarian)

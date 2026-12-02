@@ -1,0 +1,176 @@
+\section{Dataset Provenance, Econometric Details, ODE Wiring, and Cryptographic Audit}
+\sectionmark{Data Provenance and Audit}
+\label{app:data}
+
+Every statistic, econometric estimate, voting counterfactual, dynamical trajectory, and live C++20 invariant reported in this manuscript is generated deterministically under Master Seed \texttt{20261201} by \file{code/analyze_cities.py}, persisted in \file{data/city_metrics.json} ($932{,}908$ bytes), and plotted by \file{code/plot_figures.py} into eight 300-DPI vector PDF figures.
+
+\subsection{Complete Provenance and Licences for All Ten Empirical Datasets}
+\label{app:provenance}
+
+All cached public datasets reside under \file{data/cache/products/} in the Noetarium repository:
+\begin{enumerate}
+  \item \textbf{Melbourne CLUE and City Events} (\file{city-events-melbourne.json}): City of Melbourne Census of Land Use and Employment (CLUE) Buildings and Establishments ($2002$--$2024$, biennial full censuses in even years from $2012$ onward), Development Activity Monitor, City of Melbourne Event Permits ($2014$--$2018$), and Victorian Heritage Register, covering $573$ Hoddle Grid properties, $12{,}794$ building-year records, $95{,}400$ establishment-years, $1{,}435$ total lifecycle events, $635$ harmonized $2014$--$2018$ events, and $12{,}920$ uncensored entrant survival spells (Creative Commons Attribution 4.0).
+  \item \textbf{New York City Financial District Events} (\file{city-events-new-york.json}): NYC Open Data Building Footprints, Certificates of Occupancy (DOB and DOB NOW), NYC Landmarks Preservation Commission designations, NYC Permitted Event Information ($2013$--$2024$), and Film Permits ($2023$--$2024$) covering Community District~1 ($1{,}930$ total events; $1{,}674$ harmonized $2013$--$2024$ excluding film permits; NYC Open Data public terms).
+  \item \textbf{Warsaw 2023 Participatory Budget} (\file{allocation/pabulib-Poland_Warszawa_2023.json}): Pabulib open benchmark repository \citep{Faliszewski2023}, Warsaw $2023$ city-wide election ($138$ projects, $78{,}904$ approval ballots across $18$ districts plus $609$ district-unassigned ballots, official budget $30{,}339{,}246$\,PLN; Pabulib open academic licence).
+  \item \textbf{England Indices of Deprivation 2025} (\file{allocation/england-iod2025.json} and \file{allocation/raw/iod2025_file7.csv}): UK Ministry of Housing, Communities and Local Government (MHCLG) English Indices of Deprivation $2025$ ($296$ Local Authority Districts, $33{,}755$ Lower-layer Super Output Areas, $7$ core domains plus $2$ Barriers sub-domains; Open Government Licence v3.0).
+  \item \textbf{Melbourne 2021 Census Assistance and Care Needs} (\file{needs/melbourne-assistance.json} and \file{needs/melbourne-assistance-areas.csv}): Australian Bureau of Statistics $2021$ Census SA1 micro-tables linked to City of Melbourne CLUE care floorspace suppliers ($329$ valid SA1s across $14$ SA2 districts in M1--M3; $328$ SA1s across $13$ non-singleton SA2s in M4 excluding singleton Flemington Racecourse; $149{,}049$ residents, $2{,}237$ needing core assistance, $58$ care facilities within $800$\,m; CC BY 4.0).
+  \item \textbf{Eurostat HETUS Time-Use Survey} (\file{time-and-care/time-use.csv}): Harmonised European Time Use Surveys ($2000$ and $2010$ waves; $22$ harmonized European economies: $18$ wave-2010 economies, $4$ wave-2000-only economies, and $10$ two-wave longitudinal economies across paid work \texttt{AC1\_TR}, unpaid care \texttt{AC3}, civic/voluntary \texttt{AC41--43}, and social life \texttt{AC51A--B}; Eurostat reuse licence).
+  \item \textbf{Prague Inside Airbnb Snapshot} (\file{platform-rentals/prague-2026-09-20.json}): Inside Airbnb Prague archive ($20$ September $2026$; $11{,}804$ listings across $53$ municipal districts, $3{,}645$ unique hosts, $10{,}342$ priced listings, $10{,}339$ complete-covariate regression observations after trimming extreme nightly prices outside $(100, 500{,}000)$\,CZK; CC BY 4.0).
+  \item \textbf{Eurostat Six European City-Regions Tourism and STR} (\file{visitors/european-cities-2024.json}): Eurostat $2024$ monthly NUTS-2/NUTS-3 registered hotel nights (\file{tour_occ_nin2m}), collaborative-economy platform nights (\file{tour_ce_omn12}), and resident populations (\file{demo_r_pjanaggr3}) across Venice (ITH35), Grande Lisboa (PT1A), Prague (CZ01), Vienna (AT13), Brussels-Capital (BE10), and Berlin (DE30).
+  \item \textbf{Brooklyn 2025 Residential Home Sales} (\file{home-prices/brooklyn-homes.json}): NYC Department of Finance $2025$ Annualized Property Sales joined to MTA Subway Stations, NYC Parks polygons, and NYC DOT protected bicycle lane networks ($N = 5{,}473$ arms-length sales, median price $\$1{,}190{,}448.50$; NYC Open Data public terms).
+  \item \textbf{Quasi-Experimental Longitudinal Street-Sensor Panels} (\file{street-changes/newyork-lanes.json} and \file{street-changes/melbourne-developments.json}): NYC DOT Automated Bicycle Counts linked to timestamped protected bike-lane openings ($56$ sensors, $4{,}677$ sensor-months across a $162$-month calendar span with $151$ observed sensor-months, $5{,}735$ segments; NYC Open Data) and City of Melbourne Pedestrian Counting System linked to Development Activity Monitor major completions ($35$ sensors, $262$ sensor-years across $2009$--$2019$, $87$ completed developments; CC BY 4.0).
+\end{enumerate}
+
+\FloatBarrier
+\subsection{Supplementary Econometric Tables (Brooklyn, Street Panels, and Prague)}
+\label{app:econometrics}
+
+Table~\ref{tab:app-street-twfe} details all radius and exposure specifications for the Level~4 quasi-experimental TWFE street-sensor panels alongside \citet{SunAbraham2021} cohort-interaction-weighted (IW) staggered-DiD checks summarized in Section~\ref{sec:street-panels}, while Tables~\ref{tab:app-brooklyn-quant} and~\ref{tab:app-prague-price} report the full Brooklyn M2 quantile capitalization profile ($\tau = 0.10$--$0.90$, $300$-draw warm-started IRLS bootstrap) and Prague district-FE nightly price hedonic estimates ($N = 10{,}339$).
+
+\begin{table}[!htp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Full Quasi-Experimental Street-Activation Panel Estimates: Static TWFE ($1{,}000$-Draw Null-Imposed Rademacher WCR Bootstrap $p$-Values and Test-Inversion 95\% CIs) and \citet{SunAbraham2021} Cohort-Interaction-Weighted (IW) Staggered-DiD Robustness.}
+\label{tab:app-street-twfe}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrr@{}}
+\toprule
+Panel / Exposure Specification & Radius & Switch.\ & $\hat{\theta}$ & Cl.\ SE & $p_{\mathrm{CR1}}$ & $p_{\mathrm{WCR}}$ & Implied \% [95\% CI] \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Panel A: Static Two-Way Fixed Effects (WCR 1,000-Draw Test-Inversion 95\% CIs)}} \\
+NYC DOT: Binary post-protected lane & 100\,m & 11 / 56 & $+0.7061$ & 0.3665 & 0.0592 & 0.0589 & \textbf{+102.6\%} [$-2.2\%$, +390.1\%] \\
+NYC DOT: New-in-window lane & 100\,m & 11 / 56 & $+0.6979$ & 0.3443 & 0.0475 & 0.0240 & \textbf{+101.0\%} [+4.5\%, +344.0\%] \\
+NYC DOT: Binary post-protected lane & 600\,m & 20 / 56 & $+0.2014$ & 0.0835 & 0.0193 & 0.0200 & \textbf{+22.3\%} [+4.1\%, +41.2\%] \\
+NYC DOT: New-in-window lane & 600\,m & 20 / 56 & $+0.2333$ & 0.1166 & 0.0503 & 0.0240 & \textbf{+26.3\%} [+2.1\%, +58.3\%] \\
+NYC DOT: Continuous $\ln(1 + \text{lane km})$ & 600\,m & 20 / 56 & $+0.3195$ & 0.2114 & 0.1363 & 0.1508 & +37.6\% [$-13.5\%$, +111.2\%] \\
+NYC DOT: Binary post-protected lane & 1,500\,m & 18 / 56 & $+0.2004$ & 0.1529 & 0.1954 & 0.2428 & +22.2\% [$-13.8\%$, +66.3\%] \\
+Melbourne: Binary major completion & 200\,m & 11 / 35 & $-0.0992$ & 0.0707 & 0.1695 & 0.1499 & \textbf{$-9.4\%$} [$-22.2\%$, +4.9\%] \\
+Melbourne: Continuous non-res.\ ($10^3$\,m$^2$) & 200\,m & 11 / 35 & $+0.0087$ & 0.0299 & 0.7719 & 0.7722 & +0.9\% [$-5.1\%$, +7.2\%] \\
+Melbourne: Continuous dwellings ($10^2$) & 200\,m & 11 / 35 & $-0.0676$ & 0.0887 & 0.4514 & 0.6983 & $-6.5\%$ [$-36.1\%$, +14.1\%] \\
+Melbourne: Binary major completion & 600\,m & 14 / 35 & $-0.0406$ & 0.1107 & 0.7160 & 0.7263 & $-4.0\%$ [$-21.1\%$, +29.1\%] \\
+Melbourne: Continuous non-res.\ ($10^3$\,m$^2$) & 600\,m & 14 / 35 & $+0.0463$ & 0.0227 & 0.0490 & 0.0290 & +4.7\% [+0.4\%, +9.6\%] \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Panel B: Sun--Abraham (2021) Saturated Cohort-IW Staggered-DiD Robustness (Always-Treated Dropped; Analytic CR1 95\% CIs)}} \\
+NYC DOT SA-IW (never + last cohort) & 600\,m & 6 coh.\ / 21 & $+0.0154$ & 0.0258 & 0.5568 & -- & +1.6\% [$-3.5\%$, +6.8\%] \\
+NYC DOT SA-IW (16 never-treated ctrl) & 100\,m & 5 coh.\ / 27 & $+0.8864$ & 0.4360 & 0.0524 & -- & \textbf{+142.6\%} [+3.2\%, +470.3\%] \\
+Melbourne SA-IW (19 never-treated ctrl) & 200\,m & 5 coh.\ / 30 & $+0.0444$ & 0.0629 & 0.4860 & -- & +4.5\% [$-7.6\%$, +18.3\%] \\
+Melbourne SA-IW (3 never-treated ctrl) & 600\,m & 4 coh.\ / 17 & $+0.1097$ & 0.0834 & 0.2070 & -- & +11.6\% [$-5.2\%$, +31.4\%] \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize\emph{Notes:} Panel~A reports zero-ridge sensor-clustered CR1 SEs alongside $1{,}000$-draw null-imposed Rademacher wild-cluster restricted ($p_{\mathrm{WCR}}$) $p$-values and test-inversion 95\% CIs \citep{CameronGelbachMiller2008}. Dynamic TWFE pre-trend diagnostics: NYC $600$\,m $\min p_{\mathrm{pre}} = 0.0041$ ($-12$ to $-7$\,m $= -0.182$; $24+$\,m attenuation $= +0.042$); Melbourne $200$\,m $\min p_{\mathrm{pre}} = 0.0159$ (pre-construction years $-3/-2$ sit $\sim 20\%$ above disruption year $-1$). In Panel~B, NYC $600$\,m SA-IW peaks at $+5.15\%$ ($0$--$5$\,m, $p=0.019$) and $+9.66\%$ ($6$--$11$\,m, $p=0.0007$) before attenuating; Melbourne $200$\,m SA-IW removes the pre-trend ($\min p_{\mathrm{pre}} = 0.335$) and confirms a clean null.}
+\end{table}
+
+\begin{table}[!htp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.07}
+\caption{Brooklyn M2 Quantile Regression Capitalization Profile Across Sale-Price Deciles ($\tau = 0.10$--$0.90$, $N = 5{,}473$; $300$-Draw $1$\,km Spatial-Block Warm-Started IRLS Bootstrap 95\% CIs).}
+\label{tab:app-brooklyn-quant}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Sale-Price Quantile (M2 Cubic Controls) & Halve Park Dist.\ (\%) & Halve Subway Dist.\ (\%) & Protected Bike Lane $\le 300$\,m (\%) \\
+\midrule
+10th Percentile ($\tau = 0.10$) & +1.98 [$-0.97$, +5.02] & +0.27 [$-3.25$, +3.91] & $-1.38$ [$-9.22$, +7.13] \\
+25th Percentile ($\tau = 0.25$) & +1.94 [$-0.23$, +4.15] & +1.09 [$-1.03$, +3.25] & $-2.19$ [$-7.89$, +3.86] \\
+50th Percentile ($\tau = 0.50$) & \textbf{+2.50} [+0.38, +4.67] & \textbf{+2.90} [+0.81, +5.03] & $-1.85$ [$-7.36$, +3.98] \\
+75th Percentile ($\tau = 0.75$) & \textbf{+3.23} [+0.72, +5.81] & \textbf{+4.19} [+1.98, +6.44] & +0.38 [$-5.58$, +6.71] \\
+90th Percentile ($\tau = 0.90$) & \textbf{+4.83} [+1.44, +8.33] & \textbf{+5.59} [+2.89, +8.35] & +4.61 [$-1.87$, +11.52] \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize\emph{Notes:} Point estimates solved via exact Dual HiGHS LP \citep{KoenkerBassett1978}; confidence intervals computed via $300$-draw $1$\,km spatial-block bootstrap ($182$ cells) using warm-started MM/IRLS initialized at each Dual LP solution. M2 OLS structural controls ($R^2 = 0.5532$, adj.\ $R^2 = 0.5508$): $\ln(\text{Floor area}) = +0.5254$ (cl.\ SE $0.0286$), $\ln(\text{Land area}) = +0.2945$ ($0.0328$), building age $-0.0280$ ($0.0343$).}
+\end{table}
+
+\begin{table}[!htp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.07}
+\caption{Prague Inside Airbnb Nightly Log-Price Hedonic Regression ($N = 10{,}339$ Trimmed Complete Priced Listings Across $51$ Districts; District-Clustered SEs).}
+\label{tab:app-prague-price}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Explanatory Variable & Pooled $\hat{\beta}$ & Cl.\ SE & District-FE $\hat{\beta}$ & Cl.\ SE & District-FE $p_{\mathrm{cl}}$ \\
+\midrule
+Entire home / apartment (+94.3\% FE) & $+0.6631$ & 0.0453 & $\mathbf{+0.6640}$ & 0.0436 & $<10^{-15}$ \\
+Multi-listing host (2--4 listings) & $+0.0123$ & 0.0260 & $+0.0143$ & 0.0228 & 0.5347 \\
+Commercial host (5--9 listings) & $+0.0179$ & 0.0264 & $+0.0225$ & 0.0236 & 0.3456 \\
+Mega-operator ($\ge 10$ listings) & $-0.0146$ & 0.0198 & $-0.0025$ & 0.0233 & 0.9156 \\
+$\ln(\text{dist\_km} + 0.25)$ to Old Town Square & $-0.1595$ & 0.0146 & $\mathbf{-0.1038}$ & 0.0272 & 0.0004 \\
+$\ln(\text{reviews\_ltm} + 1)$ & $-0.1055$ & 0.0058 & $-0.1053$ & 0.0050 & $<10^{-15}$ \\
+Annual availability share (0--1) & $+0.2435$ & 0.0260 & $\mathbf{+0.2355}$ & 0.0246 & $<10^{-12}$ \\
+\midrule
+$R^2$ / Adjusted $R^2$ / RMSE & \multicolumn{2}{r}{0.2085 / 0.2080 / 0.550} & \multicolumn{3}{r}{0.2213 / 0.2170 / 0.547} \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize\emph{Notes:} Sample trims three extreme nightly-price outliers outside $100 < \text{price} < 500{,}000$\,CZK from the $10{,}342$ priced listings, yielding $N = 10{,}339$ listings with complete coordinates across $51$ districts. Distance uses offset $\ln(\text{dist\_km} + 0.25)$ and recent reviews use $\ln(\text{reviews\_ltm} + 1)$ to retain zero-review listings.}
+\end{table}
+
+\FloatBarrier
+\subsection{Strictly Bounded ODE Empirical Wiring and Saltelli--Sobol Sensitivity Table}
+\label{app:ode-wiring}
+
+All Suite~5 empirical parameters are computed programmatically inside \file{code/analyze_cities.py} directly from Suites~1--4:
+\begin{align*}
+  \phi_{\mathrm{layered}} &= \tfrac{1}{2}\bigl(\phi_{\mathrm{eff}}^{\mathrm{Melb,14\text{--}18}} + \phi_{\mathrm{eff}}^{\mathrm{NYC,13\text{--}24}}\bigr) = \tfrac{1}{2}(0.06581 + 0.06524) = 0.06552, \\
+  K_2 / K_1 &= \sqrt{\sqrt{\mathrm{IoD}_{p90/p10}} \cdot \bigl(\mathrm{Care}_F / \mathrm{Care}_M\bigr)} = \sqrt{\sqrt{3.0180} \times 1.9704} = 1.8502, \\
+  r_2(0) &= \operatorname{clip}\bigl(1.40 \times 0.6726 \times (1 - 0.1655),\, 0.20,\, 0.45\bigr) = \operatorname{clip}(0.7858,\, 0.20,\, 0.45) = 0.45, \\
+  \lambda_{\mathrm{cap}} &= 0.28 \, f_{\mathrm{comm}\ge 5}^{\mathrm{Prague}} + 1.50 \, \gamma_{\mathrm{park,M2}}^{\mathrm{Brooklyn}} = 0.28(0.6191) + 1.50(0.0334) = 0.2234.
+\end{align*}
+Auditing the unclipped initial tie level $r_2(0) = 0.7858$ directly confirms the identical qualitative and terminal outcome: Regime~B still collapses to $r_2^* = 2.6 \times 10^{-6}$ (total $\RW = 4.141$) while Regime~C converges to $r_2^* = 3.518$ ($\RW = 7.656$), because the unshielded Regime~B separatrix lies well above at $r_{2,\mathrm{sep}} = 1.068$. Table~\ref{tab:app-sobol} reports the exact Latin Hypercube uncertainty intervals and Saltelli--Sobol first-order ($S_1$) and total-order ($S_T$) sensitivity indices across all $4{,}608$ model evaluations ($512$ base quasi-random points) for both terminal deprived Relational Wealth $r_2^*(C)$ and policy welfare gain $(C - B)/B$.
+
+\begin{table}[!htp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.07}
+\caption{Bounded ODE Parameter Uncertainty Priors ($1{,}000$ LHS Draws) and Global Saltelli--Sobol Variance Indices ($4{,}608$ Evaluations; \citealp{Saltelli2010}).}
+\label{tab:app-sobol}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+Model Parameter & Baseline & LHS Bounds & $S_1\bigl(r_2^*(C)\bigr)$ & $S_T\bigl(r_2^*(C)\bigr)$ & $S_1\bigl(\Delta_{C/B}\bigr)$ & $S_T\bigl(\Delta_{C/B}\bigr)$ \\
+\midrule
+Civic conversion productivity $\eta$ & 2.0000 & [1.7600, 2.2400] & \textbf{0.4490} & \textbf{0.4519} & 0.2194 & 0.3009 \\
+Baseline relational attrition $\delta_r$ & 0.4200 & [0.3696, 0.4704] & \textbf{0.4221} & \textbf{0.4226} & 0.1613 & 0.2665 \\
+Barrier asymmetry $K_2/K_1$ & 1.8502 & [1.5726, 2.1277] & 0.0602 & 0.0628 & \textbf{0.3575} & \textbf{0.4772} \\
+Layered effective ossification $\phi_{\mathrm{layered}}$ & 0.0655 & [0.0328, 0.1310] & 0.0300 & 0.0369 & 0.0036 & 0.0444 \\
+Meta-reproduction reinvestment $\mu$ & 0.5500 & [0.4400, 0.6600] & 0.0184 & 0.0176 & 0.0211 & 0.0234 \\
+Endogenous rent leakage $\lambda_{\mathrm{cap}}$ & 0.2234 & [0.1564, 0.2904] & 0.0048 & 0.0045 & 0.0270 & 0.0279 \\
+Open-space natural decay $\delta_g$ & 0.1600 & [0.1280, 0.1920] & 0.0000 & 0.0081 & 0.0000 & 0.0267 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize\emph{Notes:} Computed via the Jansen (1999) variance estimator over $512$ scrambled Sobol base points; finite-sample Monte Carlo variance in this estimator can yield $S_1$ exceeding $S_T$ slightly for near-zero main effects (e.g., $\mu$ and $\lambda_{\mathrm{cap}}$ on $r_2^*(C)$).}
+\end{table}
+
+\FloatBarrier
+\subsection{Cryptographic Reproducibility and SHA-256 Verification Ledger}
+\label{app:sha256}
+
+Table~\ref{tab:1b-audit} seals the exact byte sizes and SHA-256 cryptographic digests of the audited metrics bundle (\file{data/city_metrics.json}) and all eight 300-DPI vector PDF figures embedded in this manuscript, verified under Master Seed \texttt{20261201} with $100\%$ finite numeric payloads (\texttt{all\_checks\_passed = true}).
+
+\begin{table}[!htp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\caption{Cryptographic SHA-256 Audit Ledger of Sealed Data Bundle and All Eight 300-DPI Vector PDF Figures (Master Seed \texttt{20261201}).}
+\label{tab:1b-audit}
+\begin{tabularx}{\linewidth}{@{}L{0.34\linewidth}R{0.095\linewidth}Y@{}}
+\toprule
+Audited Artifact File & Bytes & SHA-256 Digest (Hexadecimal) \\
+\midrule
+\file{data/city_metrics.json} & 932,908 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily c1cb765dfa5bb65782a310da9e8b20a90fadfecb4bb62265d8476e09d86fd41e} \\
+\midrule
+\file{figures/fig_city_pacing_layers.pdf} & 48,334 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily cd321442b018f9e6ae8d362568d2064d3e31e2c55c6e9bab45a85ee55a3effad} \\
+\file{figures/fig_warsaw_pb_allocation.pdf} & 41,414 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily 70c8164e948a5be1db2e45686fc8356bf038beb23a4f3497942c67e58e239d8f} \\
+\file{figures/fig_spatial_time_barriers.pdf} & 112,808 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily e2fd99c33b213f48c1b8abb623ca1e5b8f28f03c7e6c9ab4c311375ce179a3bd} \\
+\file{figures/fig_hetus_lifecycle.pdf} & 35,575 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily 43abc105d4b0183e5bc9957c31854d51a6889465822bee6d8c58d66515258b68} \\
+\file{figures/fig_enclosure_capitalization.pdf} & 53,681 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily c0c2ca38ebf1009407664a7252b7c6c3c17d9a3319a16245478daf51b8c1e4e7} \\
+\file{figures/fig_brooklyn_multiscale_hedonic.pdf} & 61,332 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily 6d22d8afb2bd84edd302b291affdc99a87b0b14a9a976e7abcb7e5019ce2bf12} \\
+\file{figures/fig_street_changes_panels.pdf} & 35,454 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily aabeea44ea9d137990a88720d8bd73d9ed6295bf2d713d736f6680f9a1d79ace} \\
+\file{figures/fig_calibrated_counterfactuals.pdf} & 71,330 & {\fontsize{6.4pt}{7.6pt}\selectfont\ttfamily 9f8c79f7fb2952ec4c9aab6894e4b3e4d6fc7b34373f3494dc1834e27c48f822} \\
+\bottomrule
+\end{tabularx}
+\end{table}
