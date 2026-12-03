@@ -1,6 +1,6 @@
 # 0206. Value Made Together
 
-- **Status:** Proposed, built and awaiting the user's review
+- **Status:** Proposed, built and awaiting the user's review; amended by [ADR 0209](0209-ventures-paid-as-acts.md), which pays the division as acts
 - **Date:** 2026-12-03
 - **Amends:** [ADR 0199](0199-groups-at-every-scale.md)
 - **Decided by:** Claude, at the user's word on 2026-12-03 ("continue implement and add features to the AI-Human communities domain, foundation and application. We want it really can become a large society than, various human and AI agent can recursively build group, and norm/laws/goverance structegy etc, and co-create value together"); every choice here is open to the user's revision

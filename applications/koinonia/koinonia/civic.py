@@ -757,6 +757,104 @@ class Civic:
         d["shown as members"] = sorted(hidden)
         return d
 
+    def fund(self, group: str) -> dict:
+        """What a group's charter declares of value (ADR 0209): its fund, the fund's unit and what it holds now, the method by which it
+        carries shares into whole units, and the ventures it hosts with their methods."""
+        payoff = self.charter(group)["charter"].get("payoff") or {}
+        payoff = payoff if isinstance(payoff, dict) else {}
+        fund = payoff.get("fund") if isinstance(payoff.get("fund"), str) else ""
+        held = next((h for h in self.reading(group).state().get("holdings", []) if h.get("id") == fund), {}) if fund else {}
+        ventures = payoff.get("ventures") if isinstance(payoff.get("ventures"), dict) else {}
+        return {"fund": fund or None, "unit": held.get("unit", ""), "quantity": held.get("quantity"), "apportion": payoff.get("apportion") or "hamilton",
+                "ventures": [{"id": k, "method": (v or {}).get("method", "proportional") if isinstance(v, dict) else "", "retain": (v or {}).get("retain", "0") if isinstance(v, dict) else ""}
+                             for k, v in sorted(ventures.items())]}
+
+    def ledger(self, group: str, reader: str = "") -> dict:
+        """Value made together realised, divided and paid as acts (ADR 0209), as it concerns ``group``: the ledger read from every hosted
+        group's record (the API's communities.ventures.ledger), and of it the tranches the group hosts or takes part in, the arrivals it
+        divided, what it owes and has paid, what was paid to it and not yet recorded, and every departure. Where a group shows its holders
+        to no outsider and the reader holds no position in it, what it pays to persons is shown as paid to "members of" it."""
+        if group not in self.node.communities:
+            raise Refused(f"no group named {group} is hosted here")
+        if reader:
+            self.seated(reader)
+        names = sorted(self.node.communities)
+        whole = api.venture_ledger([self.node.session(n) for n in names])
+        groups = set(names)
+        hidden = set()
+        for n in names:
+            r = self.reading(n)
+            if "holders" in set(r.profile().get("withheld", [])) and not (reader and any(p["party"] == reader for p in r.state().get("positions", []))):
+                hidden.add(n)
+
+        def shown(payer: str, payee: str) -> str:
+            return f"members of {payer}" if payer in hidden and payee not in groups else payee
+
+        tranches = ({w["tranche"] for w in whole["standing"] if w["host"] == group} | {x["tranche"] for x in whole["arrivals"] if x["group"] == group} |
+                    {p["tranche"] for p in whole["payments"] if group in (p["group"], p["to"])})
+        arrivals = []
+        for x in whole["arrivals"]:
+            if x["group"] != group:
+                continue
+            parts: dict[str, int] = {}
+            for payee, n in x["parts"].items():
+                parts[shown(group, payee)] = parts.get(shown(group, payee), 0) + n
+            arrivals.append({**x, "parts": parts, "quota": {} if group in hidden else x["quota"], "tied": [] if group in hidden else x["tied"]})
+        dues = [{**d, "payee": shown(d["payer"], d["payee"])} for d in whole["dues"] if d["payer"] == group or d["payee"] == group]
+        payments = [{**p, "to": shown(p["group"], p["to"])} for p in whole["payments"] if group in (p["group"], p["to"])]
+        standing = []
+        for w in whole["standing"]:
+            if w["tranche"] not in tranches:
+                continue
+            parties: dict[str, int] = {}
+            for p in whole["payments"]:
+                if p["tranche"] == w["tranche"] and p["to"] not in groups:
+                    who = shown(p["group"], p["to"])
+                    parties[who] = parties.get(who, 0) + p["amount"]
+            standing.append({**w, "parties": parties})
+        seals = {x["seal"] for x in whole["arrivals"]} | {p["seal"] for p in whole["payments"]} | {r["seal"] for r in whole["receipts"]}
+        faults = [f for f in whole["faults"] if f["group"] == group or (f.get("seal") in seals and f.get("seal") in {x["seal"] for x in arrivals} | {p["seal"] for p in payments})]
+        labels = {k: self.label(k) for k in {d["payee"] for d in dues} | {d["payer"] for d in dues} | {p["to"] for p in payments} | {p["group"] for p in payments} |
+                  {w["host"] for w in standing} if k in groups or k in self.seats}
+        return {"group": group, "fund": self.fund(group), "standing": standing, "arrivals": arrivals, "dues": dues, "payments": payments,
+                "owed": [d for d in dues if d["payer"] == group and d["due"] > d["paid"]],
+                "to receive": [p for p in payments if p["to"] == group and p["status"] == "in transit"],
+                "faults": faults, "notes": whole["notes"], "replayed": whole["replayed"], "labels": labels, "shown as members": sorted(hidden)}
+
+    def realise(self, group: str, who: str, venture: str, amount, via: dict | None = None) -> dict:
+        """A value made together realised (ADR 0209): ``who`` deposits ``amount`` into the group's fund naming the venture, an act put to
+        the group's norms of access like any other. {admitted, reason, seal, followed}"""
+        f = self.fund(group)
+        if not f["fund"]:
+            raise Refused(f"{group} declares no fund in its payoff part, so a value cannot be realised there")
+        return self.act(group, who, "deposit", {"holding": f["fund"], "amount": str(int(amount)), "venture": venture}, via=via)
+
+    def pay(self, group: str, who: str, via: dict | None = None) -> dict:
+        """The division a group owes paid (ADR 0209): for each due the ledger finds outstanding from ``group``, ``who`` withdraws the units
+        owed from the group's fund to the payee, naming the tranche, for the purpose "division". Each withdrawal is put to the group's norms
+        of access, which say who may pay. {paid: [{to, amount, tranche, admitted, reason, seal}]}"""
+        f = self.fund(group)
+        out = []
+        for d in self.ledger(group).get("owed", []):
+            if d["payee"].startswith("members of "):
+                continue
+            o = self.act(group, who, "withdraw", {"holding": f["fund"] or "", "amount": str(d["due"] - d["paid"]), "to": d["payee"], "purpose": "division",
+                                                 "realised": d["tranche"]}, via=via)
+            out.append({"to": d["payee"], "amount": d["due"] - d["paid"], "tranche": d["tranche"], **o})
+        return {"paid": out}
+
+    def receive(self, group: str, who: str, via: dict | None = None) -> dict:
+        """What was paid to a group recorded (ADR 0209): for each payment to ``group`` that it has not yet recorded, ``who`` deposits it
+        into the group's fund naming the payer and the payment's seal. {received: [{from, amount, admitted, reason, seal}]}"""
+        f = self.fund(group)
+        if not f["fund"]:
+            raise Refused(f"{group} declares no fund in its payoff part, so it records no payment")
+        out = []
+        for p in self.ledger(group).get("to receive", []):
+            o = self.act(group, who, "deposit", {"holding": f["fund"], "amount": str(p["amount"]), "from": p["group"], "paid": p["seal"]}, via=via)
+            out.append({"from": p["group"], "amount": p["amount"], **o})
+        return {"received": out}
+
     @staticmethod
     def division(charter: dict, withheld: set) -> dict:
         """The division a group's charter declares in its payoff part, as shown to the reader: the declaration, or None where the
@@ -1055,6 +1153,24 @@ def petitions_named(record: list[dict]) -> dict[str, str]:
     return out
 
 
+def with_fund(charter: dict, unit: str, fund: str = "fund", office: str = "", ventures: dict | None = None) -> dict:
+    """A charter given a fund for value made together (ADR 0209): a metered holding in ``unit`` kept by ``office`` (the first position the
+    charter names, unless one is given), norms by which any position deposits into it and the office withdraws from it for the purpose
+    "division", and its payoff part naming the fund and the ventures it hosts. The charter is changed in place and returned."""
+    office = office or next(iter(charter.get("positions") or {}), "")
+    charter.setdefault("holdings", {})[fund] = {"kind": "fund", "unit": unit, "quantity": 0, "custodian": office, "visibility": "members",
+                                                "provenance": {"source": "value made together, empty at its founding", "licence": "the group's own"}}
+    norms = charter.setdefault("access", {}).setdefault("norms", [])
+    norms += [{"id": f"the {fund} deposited into", "who": "any position", "may": "deposit", "object": fund},
+              {"id": f"the {fund} consulted", "who": "any position", "may": "consult", "object": fund},
+              {"id": f"the division paid from the {fund}", "who": office, "may": "withdraw", "object": fund, "for": ["division"]}]
+    payoff = charter.setdefault("payoff", {})
+    payoff["fund"] = fund
+    if ventures:
+        payoff["ventures"] = ventures
+    return charter
+
+
 def tell(a: dict, group: str = "", named: dict[str, str] | None = None) -> str:
     """An act of a record in a sentence, for a reader who knows no field names; ``named`` gives the petitions of the record their
     words."""
@@ -1141,6 +1257,13 @@ def tell(a: dict, group: str = "", named: dict[str, str] | None = None) -> str:
     if kind == "say":
         text = (a.get("body") or "").strip()
         return f"{who} said" + (f": {text[:160]}" if text else " something")
+    if kind == "deposit" and f.get("paid"):
+        return f"{who} recorded {f.get('amount', '')} paid by {f.get('from', 'a payer')} into the {f.get('holding', 'fund')}, a share of a value made together"
+    if kind == "deposit" and f.get("venture"):
+        return f"{who} realised {f.get('amount', '')} of the venture {f['venture']} into the {f.get('holding', 'fund')}"
+    if kind == "withdraw" and f.get("realised"):
+        return f"{who} paid {f.get('to', 'a payee')} {f.get('amount', '')} from the {f.get('holding', 'fund')}, the division of a value made together"
     if kind in ("consult", "use", "deposit", "modify", "lend", "withdraw"):
-        return f"{who} {'consulted' if kind == 'consult' else 'used' if kind == 'use' else kind + 'ed' if not kind.endswith('e') else kind + 'd'} {f.get('holding', 'a holding')}"
+        done = {"consult": "consulted", "use": "used", "deposit": "deposited", "modify": "modified", "lend": "lent", "withdraw": "withdrew"}[kind]
+        return f"{who} {done} {f.get('holding', 'a holding')}"
     return f"{who}: {kind}" + (f" {f.get('id')}" if f.get("id") else "")

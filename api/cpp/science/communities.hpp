@@ -60,6 +60,9 @@
 //   communities.requirement {text, document?}                  whether a requirement reads, and whether it holds of a charter
 //   communities.ventures {venture, sessions?, turns?, from?}    value made together divided at the venture and down the groups, each
 //                                                                 by its own charter's payoff division (ADR 0206)
+//   communities.ventures.ledger {sessions}                     value made together realised, divided and paid as acts in whole units,
+//                                                              read back from the groups' records: tranches, arrivals, dues, payments,
+//                                                              receipts, where each tranche's units stand, and every departure (ADR 0209)
 //   communities.events  {sessions, who?, group?, kind?, from?, to?, offset?, limit?}   the society's record of events: every session's
 //                                                              chronicle and behaviour journal read as one record in the order of the
 //                                                              node's instants, sealed, a selection of it returned (ADR 0207)
@@ -131,6 +134,7 @@
 #include <communities/society/society.hpp>
 #include <communities/tellers/tellers.hpp>
 #include <communities/trajectories/episodes.hpp>
+#include <communities/ventures/record.hpp>
 #include <communities/ventures/ventures.hpp>
 
 #include <thesmos/chronicle/briefing.hpp>
@@ -1803,6 +1807,58 @@ inline Json ventures_op(const Json& q) {
                        {"conserved", d.ok() && d.settled() == venture.value}});
 }
 
+// communities.ventures.ledger {sessions}: the ventures the sessions' groups host, realised and paid as acts (the domain's ventures/record.hpp):
+// each tranche (a deposit into a host's fund naming its venture) and each receipt (a deposit naming the payment it receives) apportioned in
+// whole units by the law in force before it; the dues against the payments made (withdrawals naming their tranche, payee and amount); each
+// payment received, in transit or paid to a party whose record is not given; where each tranche's units stand (W1); and every departure,
+// with its kind. Every session is replayed from its parties and its founding constitution.
+inline Json ventures_ledger_op(const Json& q) {
+  namespace vn = ::communities::ventures;
+  std::vector<vn::Book> books;
+  for (const auto& id : list(q["sessions"])) {
+    const auto it = sessions().find(id.text());
+    if (it == sessions().end()) throw std::invalid_argument("communities: no session \"" + id.text() + "\": open it again from its record");
+    books.push_back({&it->second->s, &it->second->parties, &it->second->founding});
+  }
+  if (books.empty()) throw std::invalid_argument("communities: a ledger of ventures is read from the sessions of its groups (sessions)");
+  const vn::Ledger l = vn::ledger(books);
+  auto n = [](long long x) { return Json(static_cast<double>(x)); };
+  auto counts = [&](const std::map<std::string, long long>& m) {
+    Json out = Json::object();
+    for (const auto& [k, v] : m) out.set(k, n(v));
+    return out;
+  };
+  Json arrivals = Json::array(), dues = Json::array(), payments = Json::array(), receipts = Json::array(), standing = Json::array(), faults = Json::array();
+  for (const auto& x : l.arrivals) {
+    Json parts = Json::object(), quota = Json::object();
+    for (const auto& [p, u] : x.parts) parts.set(p, n(u));
+    for (const auto& [p, r] : x.quota) quota.set(p, r.str());
+    arrivals.push(Json::object({{"group", x.group}, {"venture", x.venture}, {"tranche", x.tranche}, {"seal", x.seal}, {"from", x.from.empty() ? Json() : Json(x.from)},
+                                {"place", n(static_cast<long long>(x.place))}, {"turn", n(x.turn)}, {"amount", n(x.amount)}, {"kept", n(x.kept)},
+                                {"kept quota", x.kept_quota.str()}, {"unit", x.unit}, {"method", x.method}, {"rule", x.rule}, {"parts", parts}, {"quota", quota},
+                                {"tied", strings(x.tied)}, {"fault", x.fault.empty() ? Json() : Json(x.fault)}}));
+  }
+  for (const auto& d : l.dues)
+    dues.push(Json::object({{"venture", d.venture}, {"tranche", d.tranche}, {"payer", d.payer}, {"payee", d.payee}, {"due", n(d.due)}, {"paid", n(d.paid)},
+                            {"status", d.status}, {"payee record", d.payee_record}}));
+  for (const auto& p : l.payments)
+    payments.push(Json::object({{"group", p.group}, {"seal", p.seal}, {"venture", p.venture}, {"tranche", p.tranche}, {"to", p.to}, {"unit", p.unit},
+                                {"place", n(static_cast<long long>(p.place))}, {"turn", n(p.turn)}, {"amount", n(p.amount)},
+                                {"receipt", p.receipt.empty() ? Json() : Json(p.receipt)}, {"status", p.status}}));
+  for (const auto& r : l.receipts)
+    receipts.push(Json::object({{"group", r.group}, {"seal", r.seal}, {"from", r.from}, {"paid", r.paid}, {"tranche", r.tranche}, {"venture", r.venture},
+                                {"place", n(static_cast<long long>(r.place))}, {"turn", n(r.turn)}, {"amount", n(r.amount)}}));
+  for (const auto& w : l.standing)
+    standing.push(Json::object({{"venture", w.venture}, {"tranche", w.tranche}, {"host", w.host}, {"unit", w.unit}, {"amount", n(w.amount)}, {"kept", n(w.kept)},
+                                {"with parties", n(w.with_parties)}, {"in transit", n(w.in_transit)}, {"owed", n(w.owed)}, {"excess", n(w.excess)},
+                                {"discrepancy", n(w.discrepancy)}, {"kept by", counts(w.kept_by)}, {"parties", counts(w.parties)}, {"balanced", w.balanced()},
+                                {"settled", w.settled()}}));
+  for (const auto& f : l.faults)
+    faults.push(Json::object({{"kind", f.kind}, {"group", f.group}, {"seal", f.seal.empty() ? Json() : Json(f.seal)}, {"text", f.text}}));
+  return Json::object({{"format", "noetarium.venture-ledger/1"}, {"arrivals", arrivals}, {"dues", dues}, {"payments", payments}, {"receipts", receipts},
+                       {"standing", standing}, {"faults", faults}, {"notes", strings(l.notes)}, {"replayed", l.replayed}, {"clean", l.clean()}});
+}
+
 // ---- The society's record of events and its spacetime (ADR 0207) ------------------------------------------------------------------------
 //
 // communities.events {sessions, who?, group?, kind?, from?, to?, offset?, limit?}: the sessions' chronicles and behaviour journals read as
@@ -2179,6 +2235,7 @@ inline Json run(const Json& q) {
   if (op == "communities.society") return society_op(q);
   if (op == "communities.birth") return birth_op(q);
   if (op == "communities.ventures") return ventures_op(q);
+  if (op == "communities.ventures.ledger") return ventures_ledger_op(q);
   if (op == "communities.events") return events_op(q);
   if (op == "communities.spacetime") return spacetime_op(q);
   throw std::invalid_argument("communities: no operation \"" + op + "\"");

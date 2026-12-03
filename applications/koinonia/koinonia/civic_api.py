@@ -1,9 +1,10 @@
 """The civic layer's routes for the page (``/api/civic/...``), served by ``serve.py``. Each handler answers (body, status).
 
     GET  state | society | forms | gazette | desk?as= | registry?as= | household?as= | draft?kind=&name=&purpose=&as=&others= | pulse
-         groups/<group>?as= | groups/<group>/petitions/<id> | groups/<group>/tally/<proposal>?method=
+         groups/<group>?as= | groups/<group>/petitions/<id> | groups/<group>/tally/<proposal>?method= | groups/<group>/ventures?value=…
+         groups/<group>/ledger?as=
     POST open | persons | act | examine | petition | bill | consult | keep | households | agents | passports | revoke | works | labels | tick
-         keys | keys/take | keys/mine
+         keys | keys/take | keys/mine | ventures/realise | ventures/pay | ventures/receive
 
 Who asks is a ``Caller``: whether the request came from this computer's own address, and the person whose key it carried. Public
 readings (the society, the gazette, a hall read as a stranger) are answered to anyone the server lets in. What is read or done as a
@@ -160,6 +161,9 @@ def get(civic: Civic, parts: list[str], query: dict, caller: Caller = HERE) -> t
                 given.append({"party": party.strip(), "measure": measure.strip() or "1"})
             return civic.ventures(parts[1], one(query, "value", "100") or "100", one(query, "method", "proportional"), one(query, "unit"), given,
                                   one(query, "work") in ("1", "yes", "true"), reader), 200
+        if len(parts) == 3 and parts[0] == "groups" and parts[2] == "ledger":
+            # Value made together realised, divided and paid as acts (ADR 0209), as it concerns the group.
+            return civic.ledger(parts[1], reader), 200
         if len(parts) == 4 and parts[0] == "groups" and parts[2] in ("petitions", "tally"):
             if parts[1] not in civic.node.communities:
                 return {"error": f"no group named {parts[1]} is hosted here"}, 404
@@ -176,7 +180,7 @@ def get(civic: Civic, parts: list[str], query: dict, caller: Caller = HERE) -> t
 
 KEEPERS = (["open"], ["persons"], ["keys"], ["keys", "take"], ["works"], ["labels"], ["tick"])   # the keeper's own changes, from this computer alone
 AS_PERSON = (["act"], ["examine"], ["petition"], ["consult"], ["keep"], ["households"], ["agents"], ["passports"], ["revoke"], ["keys", "mine"],
-             ["agents", "start"], ["agents", "stop"], ["agents", "wake"])
+             ["agents", "start"], ["agents", "stop"], ["agents", "wake"], ["ventures", "realise"], ["ventures", "pay"], ["ventures", "receive"])
 
 
 def post(civic: Civic, parts: list[str], body: dict, caller: Caller = HERE) -> tuple[dict, int]:
@@ -219,6 +223,21 @@ def post(civic: Civic, parts: list[str], body: dict, caller: Caller = HERE) -> t
             out = civic.act(text("group"), text("as"), text("kind"), fields, body=str(body.get("body", "") or ""), holders=body.get("holders") or None,
                             mandate=text("mandate"), via=via)
             return out, 201 if out["admitted"] else 200
+        if parts == ["ventures", "realise"]:
+            # A value made together realised: a deposit into the group's fund naming the venture (ADR 0209).
+            amount = text("amount")
+            if not amount.isdigit() or int(amount) <= 0:
+                return {"error": "a value realised is a whole number of the fund's units, more than nought"}, 400
+            out = civic.realise(text("group"), text("as"), text("venture"), int(amount), via=via)
+            return out, 201 if out["admitted"] else 200
+        if parts == ["ventures", "pay"]:
+            # What the group owes of the division paid, each due a withdrawal its norms of access decide.
+            out = civic.pay(text("group"), text("as"), via=via)
+            return out, 201 if any(p["admitted"] for p in out["paid"]) else 200
+        if parts == ["ventures", "receive"]:
+            # What was paid to the group recorded in its fund, each payment a deposit naming its seal.
+            out = civic.receive(text("group"), text("as"), via=via)
+            return out, 201 if any(p["admitted"] for p in out["received"]) else 200
         if parts == ["examine"]:
             return civic.examine(text("group"), text("as"), text("kind"), text("name"), body.get("charter") or {}, list(body.get("holders") or []),
                                  revises=text("revises")), 200

@@ -1,4 +1,4 @@
-"""The gallery's pictures of the record and of value made together (docs/gallery.md §57.3; not in the suite), taken in headless Chrome
+"""The gallery's pictures of the record and of value made together, read and paid (docs/gallery.md §57.3; not in the suite), taken in headless Chrome
 over the DevTools protocol at 1600 × 1000 pixels as JPEG, from a fresh profile, over the society of tests/seed_civic.py and
 tests/seed_record.py served at an address. Chidi's view is read with a key of Chidi's own, asked of the node from this computer. Needs
 google-chrome and the Python package websocket-client.
@@ -80,10 +80,12 @@ try:
     ev("""(() => { const s = document.getElementById('value'), ins = s.querySelectorAll('input[type=text]');
         [['100', 0], ['loaves', 1], ['the bakery:3, Chidi:1', 2]].forEach(([v, i]) => { ins[i].value = v; ins[i].dispatchEvent(new Event('input')); });
         [...s.querySelectorAll('button')].find((b) => b.textContent.includes('Read')).click(); })()""")
-    until("!!document.querySelector('#value table')")
+    until("!!document.querySelector('#value .card table')")
     ev("document.querySelector('#value details').open = true"); time.sleep(0.4)
     ev("window.scrollTo(0, document.getElementById('value').getBoundingClientRect().top + window.scrollY - 84)"); time.sleep(0.6)
     shot("koinonia-25-value-made-together.jpg")
+    ev("window.scrollTo(0, document.querySelector('#value .ledger').getBoundingClientRect().top + window.scrollY - 84)"); time.sleep(0.6)
+    shot("koinonia-28-value-paid.jpg")
 
     # The page reads its key when it loads: the key is held, and the page loaded again.
     ev(f"localStorage.setItem('koinonia.key', {json.dumps(key)})")

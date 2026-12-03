@@ -3,8 +3,8 @@
 // it forms and what was formed within it; what keeps it going; and its record, act by act, with seals.
 
 import * as api from './api.js';
-import { S, href, act } from './app.js';
-import { h, who, mark, levelTag, plural, pretty, short, when, cap, list, fill } from './ui.js';
+import { S, href, act, changed } from './app.js';
+import { h, who, mark, levelTag, plural, pretty, short, when, cap, list, fill, toast } from './ui.js';
 import { officeWords, partWords, partsOf, partTitle, ruleWords, workWords, REACHED } from './words.js';
 import { workRow, workButtons, billEditor, patchView, enterButtons, sayDialog, leaveDialog, seatDialog, petitionDialog, fillDialog, dissolveDialog,
   consultDialog, keepDialog, postWorkDialog, actDialog, recogniseDialog } from './actions.js';
@@ -20,6 +20,10 @@ export async function show(root, r) {
   let data = await api.get(api.group(name), { as: S.me });
   let open = new Set();   // the articles and enactments a reader has opened, kept across refreshes
   let venture = { value: '100', unit: '', method: 'proportional', with: '', work: false, result: null, error: '' };   // the last reading of value made together
+  let ledger = null;                                // value made together realised, divided and paid as acts, as it concerns this group (ADR 0209)
+  const realising = { venture: '', amount: '' };
+  const loadLedger = async () => { try { ledger = await api.get(`${api.group(name)}/ledger`, { as: S.me }); } catch (e) { ledger = { error: e.message }; } };
+  await loadLedger();
 
   function draw() {
     const d = data, me = d.you || {};
@@ -212,6 +216,46 @@ export async function show(root, r) {
       const y = window.scrollY; draw(); window.scrollTo(0, y); spy();
     };
     const field = (label, input) => h('label', { class: 'field' }, h('span', { class: 'caps' }, label), input);
+    // What was realised with this group and paid as acts, read from the records; each button asks for acts that the group's norms decide.
+    const L = ledger || {}, F = L.fund || {};
+    const units = (n) => `${n} ${F.unit || 'units'}`;
+    const payee = (p) => (p.startsWith('members of ') ? h('span', { class: 'muted' }, p) : who(p, S.parties, S.me));
+    const ventureAct = async (path, body, said) => {
+      try {
+        const out = await api.post(path, { group: name, as: S.me, ...body });
+        const outs = out.paid || out.received || [out];
+        const ok = outs.filter((o) => o.admitted).length, refused = outs.filter((o) => !o.admitted);
+        if (!outs.length) toast('Nothing awaits here now.');
+        else if (ok) toast(`${said}: ${plural(ok, 'act')} admitted${refused.length ? `; ${refused.length} refused: ${refused[0].reason}` : ''}.`, 'admitted');
+        else toast(`Refused: ${refused[0].reason}`, 'refused');
+      } catch (e) { toast(e.message, 'refused'); }
+      await changed();
+    };
+    const standingMark = (w) => (w.excess || w.discrepancy ? mark('fails', 'departs') : w.settled ? mark('holds', 'settled') : w.owed ? mark('awaits', `${w.owed} owed`) : mark('awaits', `${w['in transit']} in transit`));
+    const paid = !ledger ? null : ledger.error ? h('p', { class: 'small' }, mark('fails', 'not read'), ' ', ledger.error) : h('div', { class: 'ledger', style: 'margin-top:18px' },
+      h('h3', {}, 'Realised And Paid'),
+      h('p', { class: 'small' }, F.fund
+        ? [F.fund === 'fund' ? 'It keeps a fund' : `It keeps a fund, the ${F.fund}`, F.quantity !== null && F.quantity !== undefined ? `, now holding ${units(F.quantity)}` : '', `. Shares are carried into whole ${F.unit || 'units'} by ${cap(F.apportion)}’s method`,
+          (F.ventures || []).length ? `; it hosts the venture${F.ventures.length > 1 ? 's' : ''} ${list(F.ventures.map((v) => `${v.id} (by ${v.method}${v.retain && v.retain !== '0' ? `, keeping ${v.retain}` : ''})`))}.` : '; it hosts no venture.']
+        : 'Its charter declares no fund: a value made with it cannot be paid here until a bill on its payoff part declares one.'),
+      F.fund && (F.ventures || []).length && S.me ? h('div', { class: 'row', style: 'margin-top:8px; align-items:flex-end; flex-wrap:wrap; gap:10px' },
+        field('Venture', h('select', { onchange: (e) => { realising.venture = e.target.value; } }, F.ventures.map((v) => h('option', { value: v.id, selected: (realising.venture || F.ventures[0].id) === v.id }, v.id)))),
+        field(`Realised, in ${F.unit || 'units'}`, h('input', { type: 'text', value: realising.amount, size: 6, inputmode: 'numeric', oninput: (e) => { realising.amount = e.target.value; } })),
+        h('button', { class: 'button small', type: 'button', onclick: () => ventureAct('ventures/realise', { venture: realising.venture || F.ventures[0].id, amount: realising.amount }, 'Realised') }, 'Realise a value')) : null,
+      (L.standing || []).length ? h('table', { class: 'plain ledger', style: 'margin-top:12px' },
+        h('thead', {}, h('tr', {}, ['Venture', 'Realised', 'Kept', 'With persons', 'In transit', 'Owed', ''].map((x) => h('th', { class: x && x !== 'Venture' ? 'num' : '' }, x)))),
+        h('tbody', {}, L.standing.map((w) => h('tr', { title: `tranche ${w.tranche}` }, h('td', {}, w.venture, w.host !== name ? h('span', { class: 'muted' }, ` at ${w.host}`) : null),
+          ...[w.amount, w.kept, w['with parties'], w['in transit'], w.owed].map((n) => h('td', { class: 'num' }, String(n))), h('td', {}, standingMark(w)))))) : null,
+      (L.owed || []).length ? h('div', { class: 'card', style: 'margin-top:12px' }, h('div', { class: 'caps' }, 'It owes'),
+        h('ul', { class: 'plain small' }, L.owed.map((d) => h('li', {}, payee(d.payee), ` ${units(d.due - d.paid)}`, h('span', { class: 'muted' }, ` of ${d.venture}${d.paid ? `, ${d.paid} paid` : ''}`)))),
+        S.me ? h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'button small', type: 'button', onclick: () => ventureAct('ventures/pay', {}, 'Paid') }, 'Pay the division')) : null) : null,
+      (L['to receive'] || []).length ? h('div', { class: 'card', style: 'margin-top:12px' }, h('div', { class: 'caps' }, 'Paid to it, not yet recorded'),
+        h('ul', { class: 'plain small' }, L['to receive'].map((p) => h('li', {}, groupLink(p.group, L.labels?.[p.group]), ` ${units(p.amount)}`, h('span', { class: 'muted' }, ` of ${p.venture} · payment ${short(p.seal, 10)}`)))),
+        S.me ? h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'button small', type: 'button', onclick: () => ventureAct('ventures/receive', {}, 'Recorded') }, 'Record what was paid')) : null) : null,
+      (L.faults || []).map((f) => h('p', { class: 'small' }, mark('fails', f.kind), ' ', f.text)),
+      (L.payments || []).length ? h('details', { style: 'margin-top:8px' }, h('summary', { class: 'small' }, `Every payment (${L.payments.length})`),
+        h('ol', { class: 'small' }, L.payments.map((p) => h('li', {}, S.parties[p.group]?.label || p.group, ' → ', payee(p.to), `: ${p.amount} ${p.unit}`, h('span', { class: 'muted' }, ` · ${p.status} · ${short(p.seal, 10)}`))))) : null,
+      L.replayed === false ? h('p', { class: 'small muted' }, 'Some records were read under the law at their end, not replayed.') : null);
     const value = h('section', { id: 'value' }, h('h2', {}, 'Value Made Together', h('span', { class: 'count' }, dv ? 'a division declared' : 'kept in common')),
       h('p', { class: 'small' }, divisionWords),
       h('div', { class: 'row venture-form', style: 'margin-top:12px; align-items:flex-end; flex-wrap:wrap; gap:10px' },
@@ -233,7 +277,8 @@ export async function show(root, r) {
           ranked(vr.held).map(([g, a]) => h('tr', {}, h('td', {}, g, h('span', { class: 'muted' }, ' held: its record is not here')), h('td', { class: 'num' }, amountText(a)))))),
         (vr.notes || []).map((x) => h('p', { class: 'small muted' }, x)),
         h('details', { style: 'margin-top:8px' }, h('summary', { class: 'small' }, `How it flows (${plural((vr.hops || []).length, 'step')})`),
-          h('ol', { class: 'small' }, (vr.hops || []).map((s) => h('li', {}, `${s.from.startsWith('venture ') ? 'the venture' : S.parties[s.from]?.label || s.from} → ${s.from === s.to ? 'its common fund' : S.parties[s.to]?.label || s.to}: ${amountText(s.amount)}`, h('span', { class: 'muted' }, ` · ${s.why}`)))))) : null);
+          h('ol', { class: 'small' }, (vr.hops || []).map((s) => h('li', {}, `${s.from.startsWith('venture ') ? 'the venture' : S.parties[s.from]?.label || s.from} → ${s.from === s.to ? 'its common fund' : S.parties[s.to]?.label || s.to}: ${amountText(s.amount)}`, h('span', { class: 'muted' }, ` · ${s.why}`)))))) : null,
+      paid);
 
     // ---- continuity ----
     const k = d.continuity;
@@ -292,6 +337,7 @@ export async function show(root, r) {
     refresh: async () => {
       if (!root.isConnected) { window.removeEventListener('scroll', spy); return; }
       data = await api.get(api.group(name), { as: S.me });
+      await loadLedger();
       const y = draw();
       window.scrollTo(0, y);
       spy();

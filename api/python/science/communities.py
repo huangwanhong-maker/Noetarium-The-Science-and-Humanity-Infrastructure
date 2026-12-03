@@ -869,6 +869,18 @@ def ventures(venture: dict, sessions: list[Session] | None = None, turns: list[i
     return h.ask("ventures", **request)
 
 
+def venture_ledger(sessions: list[Session]) -> dict:
+    """Value made together realised, divided and paid as acts in whole units (the communities domain's ventures/record.hpp, ADR 0209),
+    read back from the groups' records. A tranche is a deposit into a host's fund naming its venture; a payment a withdrawal from a fund
+    naming the tranche it pays from (``realised``), its payee (``to``) and its amount; a receipt a deposit into the payee group's fund
+    naming the payment's seal (``paid``) and its payer (``from``). Each tranche and receipt is apportioned in whole units by the law in
+    force before it. {format, arrivals, dues, payments, receipts, standing, faults, notes, replayed, clean}: each tranche's standing says
+    where its units are (kept, with parties, in transit, owed) and whether they balance (Proposition W1); every departure is a fault with
+    its kind."""
+    h = _together(sessions)
+    return h.ask("ventures.ledger", sessions=[s.id for s in sessions])
+
+
 def events(sessions: list[Session], who: str | None = None, group: str | None = None, kind: str | None = None, turns_from: int | None = None,
            turns_to: int | None = None, offset: int = 0, limit: int | None = None, sources: list[str] | None = None,
            authors: list[str] | None = None, hidden: list[str] | None = None) -> dict:

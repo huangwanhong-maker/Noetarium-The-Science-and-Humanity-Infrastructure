@@ -7,8 +7,12 @@ as a member, the studio an operative whose controller is one of its persons. A p
 accepted in the studio, and a venture's contributions are read from that record together with a group's own contribution. The value is
 divided at the venture and down the groups: exact amounts, each operative's part to the person who answers for it, the studio's common
 fund, the rules each group declares, conservation. A group passed a value its charter divides by a bill that changes its division
-divides it by the new rule after the bill is adopted. A closed class of groups is refused. One JSON object a line, as check_client.py
-reports.
+divides it by the new rule after the bill is adopted. A closed class of groups is refused.
+
+Ventures paid as acts (communities.ventures.ledger, venture_ledger; ADR 0209): a bakery and its ovens, each with a fund in loaves, the
+bakery hosting a venture by shares. A tranche of 100 loaves is apportioned in whole loaves. It is paid by the bakery's steward,
+received by the ovens and paid on by theirs, and so settled. A loaf paid beyond a due is named. One JSON object a line, as
+check_client.py reports.
 
     python api/tests/check_ventures.py
 """
@@ -125,3 +129,47 @@ except communities.EngineError as e:
 assert_("two groups passing all they receive to each other are refused, the class named; a value given as a decimal number asks for an exact rational",
         not closed["ok"] and "alpha" in closed["refused"] and "beta" in closed["refused"] and not closed["conserved"] and
         "exact rational" in decimal, [closed.get("refused"), decimal])
+
+# ---- Ventures paid as acts (ADR 0209): a tranche realised, apportioned in whole loaves, paid, received and paid on ----
+
+
+def funded(name: str, payoff: dict, holders: list, groups: tuple = ()) -> communities.Session:
+    c = communities.charter_from("community", name, "To bake together and share what it yields.")
+    c["payoff"] = {"returns": {"basis": "acknowledgement"}, "fund": "till", **payoff}
+    c["holdings"]["till"] = {"kind": "fund", "unit": "loaves", "quantity": 0, "custodian": "steward"}
+    c["access"]["norms"] += [{"id": "value deposited", "who": "any position", "may": "deposit", "object": "till"},
+                             {"id": "the division paid", "who": "steward", "may": "withdraw", "object": "till", "for": ["division"]}]
+    parties = PEOPLE + [{"id": name, "kind": "group"}] + [{"id": g, "kind": "group"} for g in groups]
+    return communities.Session(c, acts=[act(holders[0][0], "found", 0, {"community": name, "parties": parties}, holders)])
+
+
+def seal(out: dict) -> str:
+    return out["outcomes"][0].get("seal") or ""
+
+
+bakery = funded("the bakery", {"ventures": {"loaves": {"method": "shares", "shares": {"ana": 1, "bot": 1, "the ovens": 2}, "retain": "1/10"}}},
+                [["ana", "steward"], ["ben", "member"], ["bot", "member"], ["the ovens", "member"]], groups=("the ovens",))
+ovens = funded("the ovens", {"division": {"by": "equal"}}, [["cy", "steward"], ["dee", "member"]])
+t1 = seal(bakery.step([act("ana", "deposit", 1, {"holding": "till", "amount": "100", "venture": "loaves"})]))
+first = communities.venture_ledger([bakery, ovens])
+arrival = first["arrivals"][0] if first["arrivals"] else {}
+assert_("a tranche of 100 loaves deposited into the bakery's till naming its venture is apportioned by Hamilton in whole loaves: 10 kept, 45 to the ovens, "
+        "23 to ana and 22 to ben (the operative's quarter), the tie named, 90 owed and the units standing",
+        t1 and arrival.get("parts") == {"ana": 23, "ben": 22, "the ovens": 45} and arrival.get("kept") == 10 and len(arrival.get("tied", [])) == 2 and
+        first["standing"][0]["owed"] == 90 and first["standing"][0]["balanced"] and first["clean"], first)
+paid = bakery.step([act("ana", "withdraw", 2, {"holding": "till", "amount": str(n), "to": to, "purpose": "division", "realised": t1})
+                    for to, n in (("ana", 23), ("ben", 22), ("the ovens", 45))])
+to_ovens = paid["outcomes"][2].get("seal") or ""
+ovens.step([act("cy", "deposit", 1, {"holding": "till", "amount": "45", "from": "the bakery", "paid": to_ovens})])
+ovens.step([act("cy", "withdraw", 2, {"holding": "till", "amount": str(n), "to": to, "purpose": "division", "realised": t1}) for to, n in (("cy", 23), ("dee", 22))])
+done = communities.venture_ledger([bakery, ovens])
+w = done["standing"][0] if done["standing"] else {}
+assert_("paid by the bakery's steward, received by the ovens and paid on by theirs, the tranche is settled: 10 kept, ana 23, ben 22, cy 23, dee 22, every payment "
+        "received or paid, the ledger clean and replayed",
+        all(o["admitted"] for o in paid["outcomes"]) and w.get("settled") and w.get("balanced") and w.get("parties") == {"ana": 23, "ben": 22, "cy": 23, "dee": 22} and
+        w.get("kept by") == {"the bakery": 10} and done["clean"] and done["replayed"] and
+        {p["status"] for p in done["payments"]} == {"received", "paid"}, done)
+bakery.step([act("ana", "withdraw", 3, {"holding": "till", "amount": "1", "to": "ana", "purpose": "division", "realised": t1})])
+over = communities.venture_ledger([bakery, ovens])
+assert_("a loaf paid to ana beyond her due is named as an overpayment, and the units still stand with its excess counted",
+        [f["kind"] for f in over["faults"]] == ["overpaid"] and over["standing"][0]["excess"] == 1 and over["standing"][0]["balanced"], over["faults"])
