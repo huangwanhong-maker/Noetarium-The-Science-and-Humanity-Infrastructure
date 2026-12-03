@@ -44,8 +44,9 @@ series = lambda c: node.hosted(c).journal  # noqa: E731
 
 # ---- discovery without a credential ------------------------------------------------------------------------------------------------
 st, guide, kind, _ = call("GET", "/")
-assert_("the node's guide for agents is Markdown holding the one prompt, the routes and the statuses", st == 200 and kind == "markdown" and
-        "You act for `<principal>`" in guide and "/record/mine" in guide and "503" in guide, guide[:200])
+assert_("the node's guide for agents is Markdown holding the one prompt, the routes and the statuses, and, at a node that hosts the book's "
+        "completion, what concerns the completion's work", st == 200 and kind == "markdown" and
+        "You act for `<principal>`" in guide and "/record/mine" in guide and "503" in guide and "## 7. Work In The Completion" in guide, guide[:200])
 st, known, _, _ = call("GET", "/.well-known/noetarium.json")
 by = {x["name"]: x for x in known.get("communities", [])}
 assert_("/.well-known/noetarium.json names the release, the notary and each community hosted with its order, profile address and head",

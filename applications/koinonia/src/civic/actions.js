@@ -14,10 +14,13 @@ export function workRow(group, w) {
   const [glyph, verb] = WORK[w.kind] || ['·', ''];
   return h('div', { class: 'todo' },
     h('span', { class: 'glyph', 'aria-hidden': 'true' }, glyph),
-    h('div', { class: 'what' }, sentence(w.what), h('small', {}, h('a', { href: href('g', group) }, S.parties[group]?.label || group), verb ? ` · ${verb.toLowerCase()}` : '')),
+    h('div', { class: 'what' }, sentence(yours(w.what)), h('small', {}, h('a', { href: href('g', group) }, S.parties[group]?.label || group), verb ? ` · ${verb.toLowerCase()}` : '')),
     h('div', { class: 'row acts' }, workButtons(group, w)));
 }
 const sentence = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.') : '');
+// The record names the reader as it names anyone ("awaits the consent of ana"); on the reader's own desk it says "your".
+const literal = (s) => s.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
+const yours = (t) => (t && S.me ? t.replace(new RegExp('\\bthe (\\w+) of ' + literal(S.me) + '(?=[.,;]?$)'), 'your $1') : t);
 
 export function workButtons(group, w) {
   const b = (label, run, tone = '') => h('button', { class: `button small ${tone}`, type: 'button', onclick: run }, label);
@@ -52,9 +55,8 @@ export function consultDialog(group, holding) {
   dialog({
     wide: true, title: 'A Consultation',
     body: h('div', { class: 'stack' },
-      h('p', {}, 'You consult ', h('b', {}, holding), ' in ', h('b', {}, labelOf(group)), '.'),
-      h('p', { class: 'muted small' }, 'A consultation is an act of the group’s record: its norms of access admit or refuse it, and what the holding keeps is shown only once it is admitted.'),
-      field('For what purpose', purpose, 'some norms admit a consultation only for a stated purpose'), out),
+      h('p', {}, h('b', {}, holding), ' in ', h('b', {}, labelOf(group))),
+      field('Purpose', purpose, 'some holdings ask for one'), out),
     actions: [{ label: 'Consult', run: async () => {
       let r;
       try { r = await api.post('consult', { group, as: S.me, holding, purpose: purpose.value.trim() }); } catch (error) { toast(error.message, 'refused'); return false; }
@@ -78,9 +80,7 @@ export function keepDialog(group, holding, within = '', kind = 'holding') {
   dialog({
     wide: true, title: fresh ? 'A Deposit' : 'A New Version',
     body: h('div', { class: 'stack' },
-      fresh ? h('p', {}, `You deposit a new ${kind} within `, h('b', {}, within), ' in ', h('b', {}, labelOf(group)), '.') : h('p', {}, 'You keep a new version of ', h('b', {}, holding), ' in ', h('b', {}, labelOf(group)), '.'),
-      h('p', { class: 'muted small' }, 'The act names the SHA-256 of the text and carries the text, so that a later reading is held to it. ',
-        fresh ? 'Where the container asks it, a deposit awaits a check by a party of another origin before it is used.' : 'The earlier versions stay in the record.'),
+      fresh ? h('p', {}, `A new ${kind} within `, h('b', {}, within), ' in ', h('b', {}, labelOf(group))) : h('p', {}, 'A new version of ', h('b', {}, holding), ' in ', h('b', {}, labelOf(group)), h('span', { class: 'muted' }, ' · earlier versions are kept')),
       fresh ? field('Its name', name, 'lower-case letters, digits, spaces and hyphens') : null, field('The text', text)),
     actions: [{ label: fresh ? 'Deposit it' : 'Keep it', run: async () => {
       const id = fresh ? name.value.trim() : holding;
@@ -111,8 +111,7 @@ export async function postWorkDialog(group) {
   tell();
   dialog({
     title: 'An Item Of Work',
-    body: h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Posting an item is an act of the record. Its life is the one its kind declares, and every step of it is an act.'),
-      field('Kind', kind), said, field('The matter', matter)),
+    body: h('div', { class: 'stack' }, field('Kind', kind), said, field('The matter', matter)),
     actions: [{ label: 'Post it', run: async () => {
       if (!matter.value.trim()) { toast('Say what is to be done.', 'refused'); return false; }
       return (await act(group, 'request', { id: here.next.w, work: kind.value, matter: matter.value.trim() }, { said: 'Posted: whoever may take it sees it on their desk.' })).admitted;
@@ -141,8 +140,7 @@ export async function deliverDialog(group, commitment) {
   dialog({
     wide: true, title: 'A Delivery',
     body: h('div', { class: 'stack' },
-      h('p', {}, 'You deliver ', h('b', {}, item.id), item.matter ? ` (${item.matter})` : '', ' in ', h('b', {}, labelOf(group)), '.'),
-      h('p', { class: 'muted small' }, within ? `Its kind is delivered within the ${within}: the text is deposited there under the name below, and the delivery names it.` : 'The delivery names its artefact, and the text is carried with the act.'),
+      h('p', {}, h('b', {}, item.id), item.matter ? ` (${item.matter})` : '', ' in ', h('b', {}, labelOf(group)), within ? h('span', { class: 'muted' }, ` · deposited within the ${within}`) : null),
       field(within ? 'The deposit’s name' : 'The artefact’s name', name, 'lower-case letters, digits, spaces and hyphens'), field('The text', text)),
     actions: [{ label: 'Deliver', run: async () => {
       const artefact = name.value.trim();
@@ -190,15 +188,15 @@ export function actDialog(group, kinds, preset = null) {
   const offered = [...new Set([...kinds, ...(preset ? [preset.kind] : [])])].sort();
   const kind = h('select', {}, offered.map((k) => h('option', { value: k, selected: Boolean(preset) && preset.kind === k }, k)));
   const fields = h('textarea', { class: 'mono', spellcheck: 'false', style: 'min-height:8rem' });
-  const body = h('textarea', { placeholder: 'Words carried with the act, where it has any. The rules read the fields and never these.' });
+  const body = h('textarea', { placeholder: 'Words carried with the act, if any.' });
   const offer = () => { fields.value = pretty(preset && preset.kind === kind.value ? preset.fields : (FIELDS[kind.value] || {})); };
   kind.addEventListener('change', offer);
   offer();
   dialog({
     wide: true, title: 'Another Act',
     body: h('div', { class: 'stack' },
-      h('p', { class: 'muted' }, 'The page has a control for the acts it knows. Your positions here permit others, and a charter may declare kinds of its own: write the act as the record keeps it, a kind with its fields. The group’s own rules admit it or refuse it, and say why.'),
-      field('Kind', kind), field('Fields', fields, 'a JSON object: each kind reads the fields its rule names'), field('Body', body)),
+      h('p', { class: 'muted small' }, 'Any act your positions permit, written as the record keeps it.'),
+      field('Kind', kind), field('Fields', fields, 'a JSON object'), field('Body', body)),
     actions: [{ label: 'Put it to the rules', run: async () => {
       let f;
       try {
@@ -217,7 +215,7 @@ export function voteButtons(group, id) {
     h('button', { class: 'button small plain', type: 'button', onclick: () => cast('abstain'), title: 'Counted toward the quorum and for no side' }, 'Abstain'),
     h('button', { class: 'button small plain', type: 'button', title: 'A ballot of another form, for a decision whose outcome an office attests', onclick: () => {
       const ballot = h('input', { placeholder: 'a > b > c' });
-      dialog({ title: 'A Ballot As Written', body: h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Where a decision is attested by an office, a ballot is any text, kept as written: a ranking, a list of approvals, a single choice.'), field('Your ballot', ballot)),
+      dialog({ title: 'A Ballot As Written', body: field('Your ballot', ballot, 'a ranking, a list of approvals or one choice'),
         actions: [{ label: 'Cast it', run: async () => { if (!ballot.value.trim()) return false; await cast(ballot.value.trim()); } }] });
     } }, 'Other…')];
 }
@@ -263,7 +261,7 @@ export async function petitionDialog(group, id) {
     body: h('div', { class: 'stack' },
       h('div', { class: 'row' }, mark(open ? 'awaits' : p.status === 'admitted' ? 'holds' : 'closed', p.status), h('span', { class: 'kind' }, `a ${p.kind}`), h('span', { class: 'muted' }, `within ${group}`),
         h('span', { class: 'muted' }, `petition ${p.id}, by `), who(p.author, S.parties, S.me), p.due !== null && p.due !== undefined && open ? h('span', { class: 'muted' }, `· to be decided by round ${p.due}`) : null),
-      rule ? h('div', { class: 'card' }, h('div', { class: 'caps' }, 'The rule it is examined against'), h('ul', { class: 'stack small', style: 'gap:4px;margin-top:6px' }, ruleWords(rule).map((s) => h('li', {}, s)))) : null,
+      rule ? h('details', { class: 'card' }, h('summary', { class: 'caps', style: 'cursor:pointer' }, 'The rule it is examined against'), h('ul', { class: 'stack small', style: 'gap:4px;margin-top:6px' }, ruleWords(rule).map((s) => h('li', {}, s)))) : null,
       h('div', { class: 'card' }, h('div', { class: 'caps' }, 'Its first holders'),
         h('div', { class: 'row', style: 'margin-top:8px' }, (p.holders || []).map((x) => h('span', { class: `chip${x.party === S.me ? ' me' : ''}` }, who(x.party, S.parties, S.me), h('span', { class: 'muted' }, x.position),
           (p.consents || []).includes(x.party) || x.party === p.author ? mark('holds', 'consents') : mark('awaits', 'awaited'))))),
@@ -277,12 +275,12 @@ export async function petitionDialog(group, id) {
 }
 
 export function examination(ex, extra = []) {
-  const rows = [...(ex.findings || []).map((f) => ['fails', f]), ...extra.map((f) => ['fails', f]), ...(ex.awaiting || []).map((a) => ['awaits', `The consent of ${S.parties[a]?.label || a} is awaited.`])];
+  const rows = [...(ex.findings || []).map((f) => ['fails', f]), ...extra.map((f) => ['fails', f]), ...(ex.awaiting || []).map((a) => ['awaits', a === S.me ? 'Your consent is awaited.' : `The consent of ${S.parties[a]?.label || a} is awaited.`])];
   const passes = ex.passes && !extra.length;
   return h('div', { class: 'card' },
     h('div', { class: 'row' }, h('div', { class: 'caps' }, 'Its examination'), passes ? (ex.complete ? mark('holds', 'passes') : mark('awaits', 'passes, consents awaited')) : mark('fails', plural((ex.findings || []).length + extra.length, 'finding'))),
     rows.length ? h('ul', { class: 'findings', style: 'margin-top:10px' }, rows.map(([tone, text]) => h('li', { class: tone }, h('span', {}, text))))
-      : h('p', { class: 'small muted', style: 'margin-top:8px' }, 'Nothing is found against it, and every founder has consented.'));
+      : h('p', { class: 'small muted', style: 'margin-top:8px' }, 'No findings; every founder has consented.'));
 }
 
 // ---- answering an application, filling a vacancy, entering an election, attesting --------------------------------------------------
@@ -306,7 +304,7 @@ export async function fillDialog(group, position) {
   const office = here.offices.find((o) => o.position === position) || { 'held by': ['person'] };
   const whom = h('select', {}, partyOptions(here.parties, office['held by']));
   dialog({ title: `The Vacant Office Of ${position}`, body: h('div', { class: 'stack' },
-    h('p', { class: 'muted' }, `No ordinary rule can fill this office now. The residual decision “${here.continuity.residual}” fills it: a member of its body names the party.`), field('Who is to hold it', whom)),
+    h('p', { class: 'muted small' }, `Filled by the residual decision “${here.continuity.residual}”.`), field('Who is to hold it', whom)),
     actions: [{ label: 'Fill it', run: async () => (await act(group, 'admit', { position, whom: whom.value, residual: 'yes' })).admitted }] });
 }
 
@@ -325,7 +323,6 @@ export async function attestDialog(group, id) {
   const tally = h('textarea', {}, t.text || '');
   tally.value = t.text || '';
   dialog({ title: 'The Outcome Of A Decision', body: h('div', { class: 'stack' },
-    h('p', { class: 'muted' }, 'The ballots are kept as written and counted by no rule of the ground. A teller recounts them by the declared method; you attest what the outcome is and state the tally.'),
     h('div', { class: 'card' }, h('div', { class: 'caps' }, `The teller’s recount${t.method ? ` by ${t.method}` : ''}`),
       t.ok ? h('p', { style: 'margin-top:6px' }, t.text || 'No ballots are cast.') : h('p', { style: 'margin-top:6px' }, mark('fails', 'no recount'), ' ', t.reason || ''),
       (t.spoiled || []).length ? h('p', { class: 'small muted' }, `Set aside as spoiled: ${list(t.spoiled)}.`) : null),
@@ -352,14 +349,28 @@ export function enterButtons(group, here) {
 }
 
 export function sayDialog(group) {
-  const text = h('textarea', { placeholder: 'What you say is kept in the group’s record.' });
+  const text = h('textarea', { placeholder: 'Kept in the group’s record.' });
   dialog({ title: `Say Something In ${S.parties[group]?.label || group}`, body: field('Your words', text),
     actions: [{ label: 'Say it', run: async () => { if (!text.value.trim()) return false; return (await act(group, 'say', {}, { body: text.value.trim(), said: 'Said.' })).admitted; } }] });
 }
 
+// A recognition of another group at a level, generally or for a matter: made by an office the group's choice rules empower to recognise.
+export function recogniseDialog(group, levels) {
+  const others = (S.society?.groups || []).filter((g) => g.hosted !== false && g.name !== group && !g.home);
+  const of = h('select', {}, others.map((g) => h('option', { value: g.name }, g.label || g.name)));
+  const level = h('select', {}, (levels || ['none', 'exists', 'evidence', 'undertakings', 'decisions']).map((l) => h('option', { value: l, selected: l === 'evidence' }, l)));
+  const matter = h('input', { placeholder: 'every matter' });
+  dialog({ title: `${S.parties[group]?.label || group} Recognises`, body: h('div', { class: 'stack' }, h('div', { class: 'grid-2' }, field('The group', of), field('At the level', level)),
+    field('For a matter', matter, 'left empty, the recognition holds for every matter')),
+    actions: [{ label: 'Recognise', run: async () => {
+      if (!of.value) return false;
+      return (await act(group, 'recognise', { of: of.value, level: level.value, ...(matter.value.trim() ? { matter: matter.value.trim() } : {}) }, { said: 'The recognition is recorded.' })).admitted;
+    } }] });
+}
+
 export function leaveDialog(group, positions) {
   const which = h('select', {}, positions.map((p) => h('option', { value: p }, p)), positions.length > 1 ? h('option', { value: 'all' }, 'every position') : null);
-  dialog({ title: `Leave ${S.parties[group]?.label || group}`, body: h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'You leave with your record: what you did here stays in the group’s record, and yours to take.'), field('The position you leave', which)),
+  dialog({ title: `Leave ${S.parties[group]?.label || group}`, body: field('The position you leave', which),
     actions: [{ label: 'Leave', run: async () => (await act(group, 'leave', { position: which.value })).admitted }] });
 }
 
@@ -367,7 +378,7 @@ export function leaveDialog(group, positions) {
 export function dissolveDialog(group, here) {
   const reason = h('textarea', { placeholder: 'Why the group should end.' });
   dialog({ title: `To Dissolve ${S.parties[group]?.label || group}`, body: h('div', { class: 'stack' },
-    h('p', { class: 'muted' }, `A dissolution is proposed with its reason and adopted by “${here.charter['by level'].constitutional || 'the constitutional rule'}”. From its adoption the group takes only the acts that wind it up; its record stays.`),
+    h('p', { class: 'muted small' }, `Adopted by “${here.charter['by level'].constitutional || 'the constitutional rule'}”; the record stays.`),
     field('The reason', reason)),
     actions: [{ label: 'Propose the dissolution', run: async () => { if (!reason.value.trim()) return false;
       return (await act(group, 'propose', { id: here.next.p, level: 'constitutional', title: 'The dissolution of the group', 'change.dissolve': reason.value.trim() }, { said: 'The dissolution is proposed.' })).admitted; } }] });
@@ -379,9 +390,9 @@ export function seatDialog(group, here, office) {
   const e = office.entry || {};
   const decision = e['decided by'] ? here.decisions[e['decided by']] : null;
   const counted = decision && decision.rule !== 'any one';
-  const note = e['assigned by'] ? `The ${e['assigned by']} assigns this position.` : counted ? `This position is entered by the decision “${e['decided by']}”: the ${decision.body} votes on a proposal that names the party.`
-    : decision ? `Any one member of the ${decision.body} admits to this position.` : 'This position is entered by its own rule.';
-  dialog({ title: `The Position Of ${office.position}`, body: h('div', { class: 'stack' }, h('p', { class: 'muted' }, note), field('Who', whom, 'Only parties this group already knows are listed; a person enters first as a visitor or applies.')),
+  const note = e['assigned by'] ? `Assigned by the ${e['assigned by']}.` : counted ? `The ${decision.body} votes by “${e['decided by']}”.`
+    : decision ? `Any one member of the ${decision.body} admits.` : 'Entered by its own rule.';
+  dialog({ title: `The Position Of ${office.position}`, body: h('div', { class: 'stack' }, h('p', { class: 'muted small' }, note), field('Who', whom, 'parties this group knows')),
     actions: [{ label: counted ? 'Propose' : 'Admit', run: async () => (counted
       ? await act(group, 'propose', { id: here.next.p, decision: e['decided by'], 'change.admit': whom.value, 'change.position': office.position }, { said: 'Proposed: the body now votes.' })
       : await act(group, 'admit', { position: office.position, whom: whom.value })).admitted }] });
@@ -393,7 +404,7 @@ export function billEditor(group, here) {
   const edited = JSON.parse(JSON.stringify(original));
   const parts = partsOf(original);
   let part = parts.includes('purpose') ? 'purpose' : parts[0], judged = null, timer = 0;
-  const title = h('input', { placeholder: 'A short title, as the statute book will keep it' });
+  const title = h('input', { placeholder: 'A short title' });
   const editor = h('textarea', { class: 'mono', spellcheck: 'false' });
   const verdict = h('div', { class: 'stack' });
   const select = h('select', { onchange: () => { if (!take()) { select.value = part; return; } part = select.value; lay(); } },
@@ -407,7 +418,7 @@ export function billEditor(group, here) {
     if (!take()) { judged = null; return; }
     try { judged = await api.post('bill', { group, charter: edited }); } catch (error) { judged = null; fill(verdict, h('p', {}, mark('fails', 'refused'), ' ', error.message)); return; }
     clear(verdict);
-    if (!judged.patch.length) { put(verdict, h('p', { class: 'muted' }, 'Nothing is changed yet. Edit a part of the charter; the bill is the difference.')); return; }
+    if (!judged.patch.length) { put(verdict, h('p', { class: 'muted' }, 'Nothing changed yet.')); return; }
     if (!judged.applies) { put(verdict, h('p', {}, mark('fails', 'does not apply'), ' ', judged.why)); return; }
     put(verdict, 
       h('div', { class: 'row' }, judged.fault ? mark('fails', 'would be refused') : mark('holds', 'may be proposed'), levelTag(judged.level), h('span', { class: 'muted small' }, `changes ${list(judged.parts.map(partTitle))}`)),
@@ -420,9 +431,9 @@ export function billEditor(group, here) {
   judge();
   dialog({ wide: true, title: `A Bill For ${S.parties[group]?.label || group}`,
     body: h('div', { class: 'stack' },
-      h('p', { class: 'muted' }, 'A bill is the difference between the charter in force and the charter as you edit it. It is judged as you write: which parts it changes, the level they ask, and whether the group’s own law or the law it was formed under refuses it.'),
-      h('div', { class: 'grid-2' }, field('Title', title), field('The part you edit', select)),
-      field('The part, as the charter writes it', editor, 'Text for the purpose; JSON for the other parts.'),
+      h('p', { class: 'muted small' }, 'The bill is what you change, judged as you write.'),
+      h('div', { class: 'grid-2' }, field('Title', title), field('Part', select)),
+      field('As written', editor, 'text for the purpose, JSON for the other parts'),
       h('div', { class: 'card' }, h('div', { class: 'caps' }, 'As judged now'), h('div', { style: 'margin-top:8px' }, verdict))),
     actions: [{ label: 'Propose the bill', run: async () => {
       clearTimeout(timer);

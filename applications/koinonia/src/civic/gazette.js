@@ -14,8 +14,7 @@ export async function show(root) {
     const shown = data.notices.filter((n) => !only || n.group === only);
     fill(root, 
       h('div', { class: 'lede' },
-        h('h1', {}, 'The ', h('em', {}, 'gazette')),
-        h('p', {}, 'Foundings, petitions and their decisions, bills and their adoption, arrivals and departures: what each group did in public, in the order it was done.')),
+        h('h1', {}, 'The ', h('em', {}, 'gazette'))),
       h('div', { class: 'row', style: 'margin-bottom:14px' },
         h('label', { class: 'field', style: 'grid-auto-flow:column;align-items:center;gap:10px' }, h('span', {}, 'Show'),
           h('select', { onchange: (e) => { only = e.target.value; draw(); } }, h('option', { value: '' }, 'every group'), groups.map((g) => h('option', { value: g, selected: g === only }, S.parties[g]?.label || g)))),
@@ -24,7 +23,7 @@ export async function show(root) {
         h('time', { datetime: n.when }, when(n.when) || `round ${n.turn}`),
         h('span', { class: 'where' }, h('a', { href: href('g', n.group) }, S.parties[n.group]?.label || n.group)),
         h('span', {}, n.text.charAt(0).toUpperCase() + n.text.slice(1) + (/[.!?]$/.test(n.text) ? '' : '.'), ' ', h('span', { class: 'mono faint', title: `seal ${n.seal}, act ${n.n} of its record` }, short(n.seal, 8))))))
-        : h('div', { class: 'empty' }, h('strong', {}, 'Nothing has been done in public yet.')));
+        : h('p', { class: 'none' }, 'No notices yet.'));
   }
   draw();
   return { title: 'The Gazette', refresh: async () => { if (!root.isConnected) return; data = await api.get('gazette', { limit: 240 }); draw(); } };

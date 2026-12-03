@@ -37,8 +37,14 @@ export function exitWords(x) {
   return JSON.stringify(x);
 }
 
+// How a position is entered, as a phrase that stands on its own: "open to anyone", "entered by the decision …".
+export function entering(e) {
+  const phrase = entryWords(e);
+  return /^(open|assigned|sponsored|on application)/.test(phrase) ? phrase : `entered ${phrase}`;
+}
+
 export function officeWords(o) {
-  const out = [`Held by ${heldBy(o['held by'])}; entered ${entryWords(o.entry)}; ${exitWords(o.exit)}.`];
+  const out = [[`held by ${heldBy(o['held by'])}`, entering(o.entry), exitWords(o.exit)].filter(Boolean).map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(' · ')];
   if (o.term) out.push(`A term of ${o.term} rounds${o['on expiry'] === 'holdover' ? ', held over until a successor enters' : ''}.`);
   if ((o['if vacant'] || []).length) out.push(`While it is vacant, ${list(o['if vacant'].map(the), 'or')} acts in it.`);
   return out;
@@ -81,7 +87,7 @@ export function partWords(name, v) {
   if (v === null || v === undefined) return [];
   try {
     if (name === 'positions') return Object.entries(v).map(([p, o]) => `${p}: held by ${heldBy(o['held by'])}.`);
-    if (name === 'boundary') return Object.entries(v).map(([p, o]) => `${p}: entered ${entryWords(o.entry)}; ${exitWords(o.exit)}${o.term ? `; a term of ${o.term} rounds${o['on expiry'] === 'holdover' ? ', held over' : ''}` : ''}${(o['if vacant'] || []).length ? `; while vacant ${list(o['if vacant'].map(the), 'or')} acts` : ''}.`);
+    if (name === 'boundary') return Object.entries(v).map(([p, o]) => `${p}: ${entering(o.entry)}; ${exitWords(o.exit)}${o.term ? `; a term of ${o.term} rounds${o['on expiry'] === 'holdover' ? ', held over' : ''}` : ''}${(o['if vacant'] || []).length ? `; while vacant ${list(o['if vacant'].map(the), 'or')} acts` : ''}.`);
     if (name === 'choice') {
       return v.map((r) => {
         const whoIs = r.who === 'anyone' ? 'Anyone' : `The ${r.who}`;

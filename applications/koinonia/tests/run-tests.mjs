@@ -77,7 +77,7 @@ assert('check_book.py ran to the end', book.status === 0 && toldBook > 0, (book.
 const BOOK = new Set(['check_completion.py', 'check_book_passports.py', 'check_book_bench.py', 'check_book_edition.py', 'check_dispatch_waits.py', 'check_book_dashboard.py',
   'check_book_appointment.py', 'check_book_final.py', 'check_finish_book.py']);
 const folderOf = (script) => (script.startsWith('check_energy_') ? join('studies', 'energy', 'tests') : BOOK.has(script) ? join('studies', 'book', 'tests') : 'tests');
-for (const script of ['check_gateway.py', 'check_civic.py', 'check_groups_story.py', 'check_read_receipts.py', 'check_session_journals.py', 'check_archive.py', 'check_completion.py', 'check_book_passports.py', 'check_book_bench.py', 'check_book_edition.py',
+for (const script of ['check_gateway.py', 'check_civic.py', 'check_page_keys.py', 'check_runner.py', 'check_ventures.py', 'check_events.py', 'check_groups_story.py', 'check_read_receipts.py', 'check_session_journals.py', 'check_archive.py', 'check_completion.py', 'check_book_passports.py', 'check_book_bench.py', 'check_book_edition.py',
   'check_dispatch_waits.py', 'check_book_dashboard.py', 'check_book_appointment.py', 'check_book_final.py', 'check_finish_book.py',
   'check_energy_ground.py', 'check_energy_roster.py', 'check_energy_dashboard.py', 'check_energy_watch.py',
   'check_energy_phase_access.py', 'check_energy_deliberation.py', 'check_energy_home_open_commitment.py', 'check_energy_scoring.py', 'check_energy_sponsor_passport.py', 'check_energy_sponsor_witness.py', 'check_energy_run.py',

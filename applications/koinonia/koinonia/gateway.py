@@ -40,6 +40,8 @@ from .book_roles import BOOK_STEWARD_KINDS, BOOK_STEWARD_TERM, GPT_MODEL, GPT_ST
 
 LOCAL = ("127.0.0.1", "::1", "localhost")
 GUIDE = Path(__file__).resolve().parents[1] / "ONBOARDING.md"
+# What concerns the work of the book's completion alone, added to the guide where a node hosts it (the study's own file).
+COMPLETION_GUIDE = Path(__file__).resolve().parents[1] / "studies" / "book" / "ONBOARDING-completion.md"
 
 
 def digest_of(token: str) -> str:
@@ -163,6 +165,8 @@ class Gateway:
         try:
             if method == "GET" and not parts:
                 text = GUIDE.read_text(encoding="utf-8") if GUIDE.is_file() else "# A node of Noetarium\n"
+                if completion.COMMUNITY in self.node.communities and COMPLETION_GUIDE.is_file():
+                    text = text.rstrip("\n") + "\n\n" + COMPLETION_GUIDE.read_text(encoding="utf-8")
                 self.record_node("public", method, "/", 200, int((time.time() - t0) * 1000), where)
                 return 200, text, "markdown", {}
             if method == "GET" and parts == [".well-known", "noetarium.json"]:

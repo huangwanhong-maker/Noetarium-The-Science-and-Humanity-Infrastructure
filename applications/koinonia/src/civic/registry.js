@@ -27,13 +27,12 @@ export async function show(root) {
     const registers = data.groups.filter((g) => g.register.length || g.closed.length);
     fill(root, 
       h('div', { class: 'lede' },
-        h('h1', {}, 'The ', h('em', {}, 'registry'), ' office'),
-        h('p', {}, 'A group is formed within another by a petition: a whole draft charter and its first holders, examined by the upstream group’s own record against the rule of its kind, and decided by that record, by an office or by a body. What is admitted here the node founds.')),
+        h('h1', {}, 'The ', h('em', {}, 'registry'), ' office')),
       h('div', { class: 'split' },
         h('div', { class: 'stack' },
           h('div', {}, h('div', { class: 'caps' }, `Asked of you · ${yours.length}`),
             yours.length ? h('div', { class: 'stack', style: 'margin-top:8px' }, yours.map(([g, p]) => petition(g, p)))
-              : h('div', { class: 'empty', style: 'margin-top:8px' }, h('strong', {}, 'No petition awaits you.'), 'A petition comes to you when your consent is asked, or when you hold the office or sit on the body that decides it.')),
+              : h('p', { class: 'none' }, 'No petition awaits you.')),
           others.length ? h('div', {}, h('div', { class: 'caps' }, `Other petitions open · ${others.length}`), h('div', { class: 'stack', style: 'margin-top:8px' }, others.map(([g, p]) => petition(g, p)))) : null,
           registers.map((g) => h('div', { class: 'card' },
             h('div', { class: 'row', style: 'justify-content:space-between' }, h('h3', {}, 'The register of ', h('a', { href: href('g', g.group), style: 'text-decoration:none' }, g.label)),
@@ -43,19 +42,17 @@ export async function show(root) {
                 h('td', {}, S.society.groups.some((y) => y.name === x.name && y.hosted !== false) ? h('a', { href: href('g', x.name) }, x.name) : x.name), h('td', { class: 'kind' }, x.kind),
                 h('td', {}, `round ${x.turn}, by ${x.by === 'rule' ? 'rule' : x.by === 'office' ? 'its registrar' : x.by === 'decision' ? 'the body’s count' : x.by}`),
                 h('td', {}, x.status === 'founded' ? mark('holds', 'founded') : x.status === 'ended' ? mark('closed', 'ended') : mark('awaits', 'admitted, not yet founded')))))) : null,
-            g.closed.length ? h('p', { class: 'small muted', style: 'margin-top:10px' }, 'Lately closed: ', g.closed.map((c, i) => [i ? '; ' : '', `${c.name} (${c.status})`])) : null))),
+            // What closed without entering the register (declined, withdrawn, lapsed); what was admitted is in the register above.
+            g.closed.filter((c) => c.status !== 'admitted').length ? h('p', { class: 'small muted', style: 'margin-top:10px' }, 'Closed: ', g.closed.filter((c) => c.status !== 'admitted').map((c, i) => [i ? '; ' : '', `${c.name} (${c.status})`])) : null))),
         h('div', { class: 'stack' },
-          data['you keep the place'] ? keeper() : h('div', { class: 'card' }, h('div', { class: 'caps' }, 'The place'), h('p', { class: 'small', style: 'margin-top:6px' }, `${S.boot.root} is kept by `, who(data.keeper, S.parties, S.me), ', its registrar.')),
-          (data.notes || []).length ? h('div', { class: 'card' }, h('div', { class: 'caps' }, 'What the node could not do'),
+          data['you keep the place'] ? keeper() : h('div', { class: 'card' }, h('div', { class: 'caps' }, 'The place'), h('p', { class: 'small', style: 'margin-top:6px' }, `${S.boot.root} · registrar `, who(data.keeper, S.parties, S.me))),
+          (data.notes || []).length ? h('div', { class: 'card' }, h('div', { class: 'caps' }, 'Not done'),
             h('ul', { class: 'stack small', style: 'gap:8px;margin-top:8px' }, [...data.notes].reverse().slice(0, 8).map((n) => h('li', {}, h('b', {}, `${n.group}, ${n.about}: `), n.why, h('div', { class: 'faint' }, when(n.at)))))) : null)));
   }
 
   function keeper() {
     return h('div', { class: 'card stack' }, h('div', { class: 'caps' }, 'You keep the place'),
-      h('p', { class: 'small muted' }, `As registrar of ${S.boot.root} you decide the petitions made in it, and you give other people a seat at this computer (use the seat at the top right).`),
-      h('hr', { class: 'hair' }),
-      h('div', { class: 'caps' }, 'The clock of rounds'),
-      h('p', { class: 'small muted' }, 'Terms and waits are counted in rounds. The node advances every group’s round on its own clock; you may advance it by hand.'),
+      h('p', { class: 'small muted' }, `You are the registrar of ${S.boot.root}. Terms are counted in rounds, which the node advances on its own clock.`),
       h('div', { class: 'row' }, h('button', { class: 'button small quiet', type: 'button', onclick: async () => {
         try { await api.post('tick', {}); toast('Every group is one round on.', 'admitted'); await changed(); } catch (error) { toast(error.message, 'refused'); }
       } }, 'Advance every group one round')));

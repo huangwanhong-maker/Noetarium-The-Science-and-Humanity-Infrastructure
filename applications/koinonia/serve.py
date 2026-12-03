@@ -15,8 +15,9 @@ Usage::
 
     python applications/koinonia/serve.py [--host 127.0.0.1] [--port 9230] [--open] [--open-to-agents] [--node-url URL] [--store DIR]
 
-Societies are kept under data/cache/koinonia/societies/, the node's communities under data/cache/koinonia/node/. Changes are taken only from
-this computer's own address.
+Societies are kept under data/cache/koinonia/societies/, the node's communities under data/cache/koinonia/node/. Changes are taken from
+this computer's own address, asked for by one of its own names and through no proxy; and, on the civic page, from a person given a key
+of their own, from any address, acting for that person alone (``koinonia.civic_api``).
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ import argparse
 import http.server
 import json
 import mimetypes
+import os
 import re
 import socket
 import sys
@@ -45,6 +47,7 @@ from koinonia.civic import Civic  # noqa: E402
 from koinonia.dispatch_waits import dispatcher_locks  # noqa: E402
 from koinonia.gateway import Gateway  # noqa: E402
 from koinonia.node import Node  # noqa: E402
+from koinonia.runner import EFFORT, Runner  # noqa: E402
 from koinonia.society import Society  # noqa: E402
 from science import communities  # noqa: E402
 from science.models import Stub, kept_key  # noqa: E402
@@ -241,7 +244,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
         pass
 
     def local(self) -> bool:
-        return self.client_address[0] in ("127.0.0.1", "::1")
+        """The request came from this computer, asked for by one of this computer's own names, and through no proxy. A site whose name
+        was made to point at this computer (DNS rebinding) is asked for by its own name; a proxy on this computer passes requests from
+        anywhere and says so in the headers it adds."""
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            return False
+        if any(self.headers.get(h) for h in ("X-Forwarded-For", "Forwarded", "X-Real-IP", "X-Forwarded-Host")):
+            return False
+        host = (self.headers.get("Host") or "").strip().lower()
+        name = host[1:host.index("]")] if host.startswith("[") and "]" in host else host.rsplit(":", 1)[0] if host.count(":") == 1 else host
+        return name in ("127.0.0.1", "localhost", "::1", "")
 
     def same_page(self) -> bool:
         """A change comes as JSON from this work's own page: a page of another site can send a simple request to this computer's
@@ -250,7 +262,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return False
         origin = self.headers.get("Origin")
         host = self.headers.get("Host", "")
-        return origin is None or origin in (f"http://{host}", f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}")
+        return origin is None or origin in (f"http://{host}", f"https://{host}", f"http://127.0.0.1:{self.server.server_port}",
+                                            f"http://localhost:{self.server.server_port}")
+
+    def caller(self) -> "civic_api.Caller":
+        """Who asks the civic routes: from this computer or not, and the person whose key the request carries (``Authorization: Bearer``)."""
+        auth = (self.headers.get("Authorization") or "").strip()
+        key = auth[7:].strip() if auth[:7].lower() == "bearer " else ""
+        person = CIVIC.bearer(key) if key and CIVIC is not None else ""
+        return civic_api.Caller(local=self.local(), person=person, unknown=bool(key) and not person)
 
     def gateway(self, method: str) -> bool:
         """Serves the node's routes (``/.well-known/noetarium.json``, ``/c/...``; ``/`` for anyone but a browser) through the gateway."""
@@ -268,7 +288,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             except ValueError:
                 body = None
         query = {k: v[0] for k, v in parse_qs(url.query).items()}
-        status, out, kind, headers = GATEWAY.handle(method, path, query, dict(self.headers.items()), body, self.client_address[0])
+        # A request through a proxy, or for a name not this computer's, comes from elsewhere whatever address it arrives from.
+        address = self.client_address[0] if self.local() or self.client_address[0] not in ("127.0.0.1", "::1") else "proxied"
+        status, out, kind, headers = GATEWAY.handle(method, path, query, dict(self.headers.items()), body, address)
         if kind == "json":
             data, ctype = json.dumps(out, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8"
         elif kind == "markdown":
@@ -330,7 +352,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def api_get(self, parts: list[str], query: dict) -> None:
         if parts[:1] == ["civic"] and CIVIC is not None:  # groups at every scale: the society, a hall, the desk, the gazette
-            return self.reply(*civic_api.get(CIVIC, parts[1:], query))
+            return self.reply(*civic_api.get(CIVIC, parts[1:], query, self.caller()))
         if parts == ["state"]:
             key = kept_key("koinonia") or kept_key("anthropic")
             return self.reply({"societies": listing(), "budget": LEDGER.summary(), "key": {"kept": bool(key)}, "presets": communities.presets(),
@@ -384,14 +406,19 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.gateway("POST"):
             return
         parts = [p for p in urlparse(self.path).path.split("/") if p]
-        if not self.local():
-            return self.reply({"error": "changes are taken only from this computer"}, 403)
         if not self.same_page():
             return self.reply({"error": "changes are taken only from this work's own page, as JSON"}, 403)
+        if parts[:2] == ["api", "civic"] and CIVIC is not None:
+            # Acts of persons, drafts, households and passports: from the page at this computer, or with a person's own key from any
+            # address; the keeper's own changes from this computer alone (civic_api says who may do what).
+            caller = self.caller()
+            if not caller.local and not caller.person and not caller.unknown:
+                return self.reply({"error": "changes from another address are made with a person's own key"}, 403)
+            return self.reply(*civic_api.post(CIVIC, parts[2:], self.body(), caller))
+        if not self.local():
+            return self.reply({"error": "changes are taken only from this computer"}, 403)
         body = self.body()
         try:
-            if parts[:2] == ["api", "civic"] and CIVIC is not None:  # acts of persons, drafts, households and passports, from this page alone
-                return self.reply(*civic_api.post(CIVIC, parts[2:], body))
             if parts == ["api", "societies"]:
                 return self.reply(*create(body))
             if parts[:2] == ["api", "node"] and GATEWAY is not None:  # the node's households and principals, from this computer alone
@@ -431,6 +458,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except KeyError:
             return self.reply({"error": "no such society"}, 404)
         self.reply({"error": "no such route"}, 404)
+
+
+def runner_maker(key: str):
+    """The provider an agent at work asks: Claude through Anthropic's SDK with the keeper's key, at low effort."""
+    from science.models import Anthropic
+
+    def make(model: str, max_tokens: int):
+        return Anthropic(model=model, effort=EFFORT, key=key, max_tokens=max_tokens)
+    return make
 
 
 def node_admin(parts: list[str], body: dict) -> tuple[dict, int]:
@@ -509,6 +545,10 @@ def serve(args, folder, signal) -> int:
                       open_to_agents=args.open_to_agents, book_dispatch_run=args.book_dispatch_run)
     CIVIC = Civic(GATEWAY.node)
     GATEWAY.civic = CIVIC
+    # Agents at work: a person's agents run by the node, by rule, or by Claude where a key is kept for the keeper (models.json in the
+    # settings folder, or ANTHROPIC_API_KEY), each call within the ledger's stop.
+    key = kept_key("koinonia") or kept_key("anthropic") or os.environ.get("ANTHROPIC_API_KEY")
+    CIVIC.runner = Runner(CIVIC, LEDGER if key else None, runner_maker(key) if key else None)
     communities.ENGINE.keep(1)
     stopping = threading.Event()
     workers = []
@@ -552,6 +592,8 @@ def serve(args, folder, signal) -> int:
     finally:
         stopping.set()
         server.server_close()
+        if CIVIC.runner is not None:
+            CIVIC.runner.close()
         for worker in workers:
             worker.join()
         for society in SOCIETIES.values():

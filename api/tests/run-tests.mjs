@@ -719,6 +719,36 @@ if (!python) {
   }
   assert('api: check_groups.py ran to the end', grp.status === 0 && told_grp > 0, (grp.stderr || '').trim().split('\n').slice(-4).join(' | '));
 
+  // Ventures at the edge (check_ventures.py, ADR 0206): value made together divided at the venture and down the groups, contributions read
+  // from accepted posted work, a group's division changed by a bill and followed, the Shapley value of declared dividends, a closed class.
+  const vnt = spawnSync(python, [resolve(HERE, 'check_ventures.py')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  let told_vnt = 0;
+  for (const line of (vnt.stdout || '').split('\n')) {
+    if (!line.startsWith('{')) continue;
+    let rec;
+    try { rec = JSON.parse(line); } catch { continue; }
+    told_vnt++;
+    if (rec.kind === 'assert') assert(rec.name, rec.ok, rec.detail || '');
+    else if (rec.kind === 'skip') skip(rec.name);
+  }
+  assert('api: check_ventures.py ran to the end', vnt.status === 0 && told_vnt > 0, (vnt.stderr || '').trim().split('\n').slice(-4).join(' | '));
+
+  // The society's record of events and its spin-labelled spacetime at the edge (check_events.py, ADR 0207): two groups' acts, refusals and
+  // observations in one sealed order, selected; faces for meetings, spins that decode to their events, the network after an admission.
+  const evs = spawnSync(python, [resolve(HERE, 'check_events.py')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  let told_evs = 0;
+  for (const line of (evs.stdout || '').split('\n')) {
+    if (!line.startsWith('{')) continue;
+    let rec;
+    try { rec = JSON.parse(line); } catch { continue; }
+    told_evs++;
+    if (rec.kind === 'assert') assert(rec.name, rec.ok, rec.detail || '');
+    else if (rec.kind === 'skip') skip(rec.name);
+  }
+  assert('api: check_events.py ran to the end', evs.status === 0 && told_evs > 0, (evs.stderr || '').trim().split('\n').slice(-4).join(' | '));
+
   // A community's greenhouse gas inventory and its mitigation at the edge (check_emissions.py, ADR 0147): declarations refused, and,
   // where the Urban Studio's materials plug-in has built its engine, a town's levels, measures that overlap, a pathway, values by hand.
   const ems = spawnSync(python, [resolve(HERE, 'check_emissions.py')],

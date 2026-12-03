@@ -848,6 +848,85 @@ def society(sessions: list[Session], turns: list[int | None] | None = None) -> d
     return h.ask("society", sessions=[s.id for s in sessions], turns=list(turns))
 
 
+def ventures(venture: dict, sessions: list[Session] | None = None, turns: list[int | None] | None = None, contributions_from: Session | None = None,
+             taker=1, reviewer=0, kinds: list[str] | None = None, items: list[str] | None = None) -> dict:
+    """Value made together, divided at the venture by its method and then down the groups, each by its own charter's payoff division
+    (the communities domain's ventures, ADR 0206). ``venture`` is {id, value, unit?, method: equal | proportional | shares | shapley,
+    contributions: [{party, what?, measure?}], shares?, dividends?: [{coalition, value}], worths?}; a value is a whole number or an exact
+    rational in text ("27/2"). ``sessions`` are the groups' records; with ``contributions_from``, that group's accepted posted work adds
+    contributions (each taker weighted ``taker``, each reviewer ``reviewer``). {ok, refused, at venture, received, retained, held,
+    reaching, hops, rules, notes, settled, conserved}, every amount {exact, value}."""
+    sessions = list(sessions or [])
+    together = sessions + ([contributions_from] if contributions_from else [])
+    h = _together(together) if together else host()
+    request: dict = {"venture": venture, "sessions": [s.id for s in sessions]}
+    if turns is not None:
+        if len(turns) != len(sessions):
+            raise ValueError("a reading at turns names one turn beside each session")
+        request["turns"] = list(turns)
+    if contributions_from:
+        request["from"] = {"session": contributions_from.id, "taker": taker, "reviewer": reviewer, "kinds": list(kinds or []), "items": list(items or [])}
+    return h.ask("ventures", **request)
+
+
+def events(sessions: list[Session], who: str | None = None, group: str | None = None, kind: str | None = None, turns_from: int | None = None,
+           turns_to: int | None = None, offset: int = 0, limit: int | None = None, sources: list[str] | None = None,
+           authors: list[str] | None = None, hidden: list[str] | None = None) -> dict:
+    """The society's record of events (the communities domain's events, ADR 0207): every session's chronicle and behaviour journal read as
+    one record, in the order of the node's instants (turns, each group's own, only where an instant is missing), each event an admitted
+    act (with the episode that constituted it), a refused request or an observation, with its attendants and roles, the positions it left
+    each party it changed holding and the recognitions it set; sealed, its head a function of the series alone. Those that concern a
+    participant (``who``), a group, a kind or a span of turns are returned, from ``offset``, at most ``limit``: {format, head, root, size,
+    selected, groups, kinds, counts, replayed, faults, notes, verified, withheld, events}.
+
+    A reader's view is asked by ``sources`` (the kinds of event kept: "act", "refused", "observed"), ``authors`` (whose every event is
+    kept: a reader's own requests and readings) and ``hidden`` (groups whose holders the reader may not see: their events keep no
+    positions written and no holders); ``withheld`` counts what the view leaves out, the head staying the whole record's."""
+    h = _together(sessions)
+    request: dict = {"sessions": [s.id for s in sessions], "offset": int(offset), **_view(sources, authors, hidden)}
+    for key, value in (("who", who), ("group", group), ("kind", kind)):
+        if value:
+            request[key] = value
+    if turns_from is not None:
+        request["from"] = int(turns_from)
+    if turns_to is not None:
+        request["to"] = int(turns_to)
+    if limit is not None:
+        request["limit"] = int(limit)
+    return h.ask("events", **request)
+
+
+def _view(sources, authors, hidden) -> dict:
+    out = {}
+    for key, value in (("sources", sources), ("authors", authors), ("hidden", hidden)):
+        if value is not None:
+            out[key] = [str(x) for x in value]
+    return out
+
+
+def spacetime(sessions: list[Session], after: int | None = None, instant: str | None = None, sources: list[str] | None = None,
+              authors: list[str] | None = None, hidden: list[str] | None = None) -> dict:
+    """The society's event spacetime (ADR 0207): the record's worldline complex closed at its moment (vertices the events and the moment,
+    edges each participant's segments, faces each pair's relation between two meetings), every face with its spin, the set of atoms of
+    the code (``atoms``) that encode what the event opening it was and what the relation was after it; each segment's boundary; and, with
+    ``after`` (an event's index) or ``instant``, the spin network just after that event, each node with its defect. {format, head,
+    participants, atoms, vertices, segments, faces, euler, unpaired, defective segments, cycle, withheld, network?}. A reader's view is
+    asked as for ``events``."""
+    h = _together(sessions)
+    request: dict = {"sessions": [s.id for s in sessions], **_view(sources, authors, hidden)}
+    if after is not None:
+        request["after"] = int(after)
+    if instant is not None:
+        request["instant"] = instant
+    return h.ask("spacetime", **request)
+
+
+def decode_spin(spacetime_: dict, spin: list[int]) -> list[str]:
+    """The atoms a spin names, by the code of the spacetime it came from."""
+    atoms = spacetime_["atoms"]
+    return [atoms[a] for a in spin]
+
+
 def verify_birth(upstream: Session, born: Session) -> dict:
     """Whether the founding of ``born`` is the birth its certificate names in ``upstream``: {holds, claim, reason}."""
     h = _together([upstream, born])

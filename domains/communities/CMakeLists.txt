@@ -21,6 +21,11 @@
 #                 nomos's social choice, for decisions attested by an office (thesmos's decision 0019)
 #   society       the forest of groups read across records: each group with its kind, upstream chain, standing and members, its
 #                 birth verified against its upstream record, memberships as a graph, and the records read as a derivation
+#   ventures      value made together: divided at the venture by its method (equal, proportional, shares, the Shapley value of a declared
+#                 game) and then down the groups, each by its own charter's payoff division, to persons and common funds (ADR 0206)
+#   events        the society's record of events: every group's chronicle and behaviour journal read as one record, in the order of
+#                 the node's instants, sealed; and its spacetime, the record's worldline complex closed at its moment, each face carrying a
+#                 spin in ℤ₂^N that encodes the event that opened it and the relation it left (morphe's spins) (ADR 0207)
 #   trajectories  facts about conduct recognised with their criteria, reports of one origin counted once (tekmerion), contribution
 #                 over the graph of provenance (archeion), the measures of power as declared mechanisms (nomos) (ADR 0173)
 # and in the subdomain human-ai/ (the society of human and AI communities):
@@ -103,6 +108,11 @@ communities_module("" organisations LIBRARIES thesmos::chronicle nomos::measurem
 communities_module("" forms LIBRARIES thesmos::chronicle)       # kinds of group as data, each with a template charter (the design of 2026-12-02)
 communities_module("" tellers LIBRARIES nomos::choice)           # tallies by named methods, for decisions attested by an office
 communities_module("" society LIBRARIES thesmos::crossings communities::forms)  # the forest of groups read across records
+communities_module("" ventures LIBRARIES thesmos::chronicle morphe::algebra morphe::combinatorics communities::forms nomos::games)  # value made together, divided at the venture and down the groups
+communities_module("" events LIBRARIES thesmos::chronicle archeion::fixity morphe::topology)  # the society's record of events and its spin-labelled spacetime
+if(COMMUNITIES_CHECKS AND TARGET check_communities_events)
+  target_link_libraries(check_communities_events PRIVATE communities::forms)
+endif()
 communities_module("" trajectories LIBRARIES thesmos::crossings thesmos::statements archeion::provenance nomos::games nomos::measurement tekmerion::evidence morphe::arithmetic)
 communities_module("human-ai/" capacity LIBRARIES thesmos::kernel)
 communities_module("human-ai/" lending LIBRARIES thesmos::chronicle)

@@ -42,6 +42,7 @@ try {
   await check('whoever holds a position sits on a rim, persons and agents told apart', "document.querySelectorAll('.seatmark.person').length >= 4 && document.querySelectorAll('.seatmark.operative').length >= 1");
   await check('the bar names the place and nothing of any one task', "document.querySelector('.wordmark .place').textContent.length > 0 && !/SDG|book|energy/i.test(document.querySelector('.nav').textContent)");
   await check('the forest is also a table for one who does not use the drawing', "document.querySelectorAll('table.plain tbody tr').length >= 5");
+  await check('the page explains no theory above the drawing, and its foot keeps the earlier studies reachable by name', "document.querySelector('.lede') === null && document.querySelector('#foot a[href=\"observatory.html\"]') !== null && document.querySelector('#foot a[href=\"society.html\"]') !== null");
   await shot('01-society');
 
   await page.eval("document.querySelector('.round[data-name=\"readers circle\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))");
@@ -50,14 +51,19 @@ try {
   await shot('02-round-chosen');
 
   await goto('#/g/readers%20circle', "document.querySelector('.hall-head h1')?.textContent === 'readers circle'");
-  await check('a hall shows the group, its lineage and the reader’s place in it', "document.querySelector('.crumbs').textContent.includes('agora') && document.querySelector('.you') !== null");
+  await check('a hall shows the group, its lineage and the reader’s place in it', "document.querySelector('.crumbs').textContent.includes('agora') && document.querySelector('#you .standing') !== null");
   await check('its offices say who holds them and how they are entered', "document.querySelectorAll('.office').length >= 4 && document.querySelector('.office .rule').textContent.length > 20");
   await check('its chamber holds a bill with its level and its statute book an enactment', "document.querySelectorAll('#chamber .bill').length >= 2 && document.querySelector('#chamber .level') !== null");
   await check('its charter is told in words, each part with its level', "document.querySelectorAll('#charter .article').length >= 10 && document.querySelectorAll('#charter .article .level').length >= 10");
-  await check('what it forms and what was formed within it are shown', "document.querySelectorAll('#within .rulecard').length >= 2 && document.querySelector('#within table.plain') !== null");
+  await check('what it forms and what was formed within it are shown', "document.querySelectorAll('#within .kindrow').length >= 2 && document.querySelector('#within table.plain') !== null");
   await shot('03-hall');
   await bring('chamber'); await page.wait(500); await shot('04-hall-chamber');
-  await bring('charter'); await page.wait(500); await shot('05-hall-charter');
+  await bring('charter'); await page.wait(500);
+  await check('the charter is one line a part, each closed until it is opened', "document.querySelectorAll('#charter details.article').length >= 10 && document.querySelectorAll('#charter details.article[open]').length === 0");
+  await page.eval("document.querySelector('#charter details.article > summary').click()");
+  await page.wait(300);
+  await check('a part of the charter opened in place gives every sentence of it', "document.querySelector('#charter details.article[open] .body li') !== null && document.querySelector('#charter details.article[open] .body li').offsetHeight > 0");
+  await shot('05-hall-charter');
   await bring('within'); await page.wait(500); await shot('06-hall-within');
   await bring('record'); await page.wait(500); await shot('07-hall-record');
 

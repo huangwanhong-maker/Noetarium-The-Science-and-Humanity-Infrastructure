@@ -312,3 +312,78 @@ assert_("the store read again gives the same society: every record replays as it
         again.root == "agora" and again.seats == ["keeper", "ana", "ben"] and again.label("ana") == "Ana" and again.works == civic.works and
         sorted(g["name"] for g in reread["groups"]) == sorted(g["name"] for g in civic.society()["groups"]) and reread["faults"] == [] and
         all(g["verified"] for g in reread["groups"] if g["within"]), reread["faults"])
+
+# ---- several people at one node, each with a key of their own ---------------------------------------------------------------------------
+from koinonia.civic_api import Caller  # noqa: E402
+
+here, far = Caller(local=True), Caller(local=False)
+given, given_status = civic_api.post(civic, ["keys"], {"name": "cy", "label": "Cy"}, here)
+cy_key = given["key"]
+cy = Caller(local=False, person=civic.bearer(cy_key))
+cy_says, cy_says_status = civic_api.post(civic, ["act"], {"group": "agora", "kind": "say", "body": "From a device of my own."}, cy)
+said_entry = json.dumps(node.hosted("agora").journal[-2:], ensure_ascii=False)
+as_ben, as_ben_status = civic_api.post(civic, ["act"], {"group": "agora", "as": "ben", "kind": "say", "body": "In Ben's name."}, cy)
+nobody, nobody_status = civic_api.post(civic, ["act"], {"group": "agora", "as": "ben", "kind": "say", "body": "With no key."}, far)
+for_cy, for_cy_status = civic_api.post(civic, ["act"], {"group": "agora", "as": "cy", "kind": "say", "body": "In Cy's name, from this computer."}, here)
+cy_desk, cy_desk_status = civic_api.get(civic, ["desk"], {}, cy)
+bens_desk, bens_desk_status = civic_api.get(civic, ["desk"], {"as": ["ben"]}, cy)
+far_desk, far_desk_status = civic_api.get(civic, ["desk"], {"as": ["ben"]}, far)
+public, public_status = civic_api.get(civic, ["society"], {}, far)
+seated_far, seated_far_status = civic_api.post(civic, ["persons"], {"name": "dee"}, cy)
+keyed_far, keyed_far_status = civic_api.post(civic, ["keys"], {"name": "ben"}, cy)
+cy_state, _ = civic_api.get(civic, ["state"], {}, cy)
+kept = (folder / "civic.json").read_text(encoding="utf-8")
+assert_("the keeper gives a person a seat and a key of their own, shown once; the node keeps its SHA-256 alone. With the key, from another address, the person "
+        "acts for themselves (the act's episode says it came from elsewhere, with a key) and reads their desk; the key acts and reads for no one else; with no "
+        "key nothing is done or read as a person from elsewhere, while what anyone may read is read; the page at this computer no longer acts for the seat; "
+        "the keeper's own changes are not made with a person's key",
+        given_status == 201 and len(cy_key) >= 40 and "cy" in civic.seats and cy.person == "cy" and cy_key not in kept and
+        hashlib.sha256(cy_key.encode("utf-8")).hexdigest() in kept and cy_says_status == 201 and cy_says["admitted"] and
+        node.hosted("agora").record[-1]["author"] == "cy" and "feature.address:6:remote" in said_entry and "feature.credential:3:key" in said_entry and
+        as_ben_status == 403 and "cy alone" in as_ben["error"] and nobody_status == 403 and "key of their own" in nobody["error"] and
+        for_cy_status == 403 and "key of their own" in for_cy["error"] and cy_desk_status == 200 and cy_desk["person"] == "cy" and
+        bens_desk_status == 403 and far_desk_status == 403 and public_status == 200 and seated_far_status == 403 and keyed_far_status == 403 and
+        cy_state["you"] == "cy" and cy_state["key"] == "yours" and {"id": "cy", "label": "Cy", "key": "own"} in cy_state["seats"],
+        [given_status, cy_says, said_entry[:300], as_ben, nobody, for_cy, cy_desk_status, bens_desk_status, far_desk_status, seated_far, keyed_far, cy_state.get("seats")])
+
+renewed, renewed_status = civic_api.post(civic, ["keys", "mine"], {}, cy)
+old_opens, new_opens = civic.bearer(cy_key), civic.bearer(renewed.get("key", ""))
+taken, taken_status = civic_api.post(civic, ["keys", "take"], {"name": "cy"}, here)
+after_taken = civic.bearer(renewed.get("key", ""))
+stale = Caller(local=False, unknown=True)
+stale_act, stale_status = civic_api.post(civic, ["act"], {"group": "agora", "kind": "say", "body": "Still here?"}, stale)
+stale_state, stale_state_status = civic_api.get(civic, ["state"], {}, stale)
+still_not_here, still_not_here_status = civic_api.post(civic, ["act"], {"group": "agora", "as": "cy", "kind": "say", "body": "In Cy's name."}, here)
+keeper_key, _ = civic_api.post(civic, ["keys"], {"name": "keeper"}, here)
+keeper_here, keeper_here_status = civic_api.post(civic, ["act"], {"group": "agora", "as": "keeper", "kind": "say", "body": "From this computer still."}, here)
+keeper_far = Caller(local=False, person=civic.bearer(keeper_key["key"]))
+keeper_far_admin, keeper_far_admin_status = civic_api.post(civic, ["persons"], {"name": "dee"}, keeper_far)
+reread_keys = Civic(Node(folder, name="test-node", url="http://127.0.0.1:9231/", clock=clock, operator="keeper"))
+assert_("a person takes a new key with the one they hold, and the old key opens nothing; the keeper takes a key back from this computer, and it opens nothing: "
+        "a request that carries it is told so, reads what anyone may, and the seat is acted for by no one until a new key is given. The keeper may hold a "
+        "key too and still acts from this computer, while their own changes are made from it alone; the keys are kept when the store is read again",
+        renewed_status == 201 and old_opens == "" and new_opens == "cy" and taken_status == 201 and after_taken == "" and stale_status == 401 and
+        "opens no seat" in stale_act["error"] and stale_state_status == 200 and stale_state["key"] == "unknown" and still_not_here_status == 403 and
+        civic.key_state("cy") == "taken" and keeper_here_status == 201 and keeper_here["admitted"] and keeper_far.person == "keeper" and
+        keeper_far_admin_status == 403 and "only at the computer" in keeper_far_admin["error"] and reread_keys.key_state("cy") == "taken" and
+        reread_keys.key_state("keeper") == "own" and reread_keys.bearer(keeper_key["key"]) == "keeper",
+        [renewed_status, old_opens, new_opens, taken, after_taken, stale_act, stale_state.get("key"), still_not_here, keeper_here, keeper_far_admin])
+
+# ---- the relations between groups, in a hall --------------------------------------------------------------------------------------------
+recognised = civic.act("agora", "keeper", "recognise", {"of": "readers circle", "level": "evidence"})
+self_recognition = civic.act("readers circle", "ana", "recognise", {"of": "readers circle", "level": "decisions"})
+at_root = civic.hall("agora", "keeper")["relations"]
+at_circle = civic.hall("readers circle", "ana")["relations"]
+shared = {s["group"]: s["members"] for s in at_circle["shares members with"]}
+assert_("a hall shows how its group stands to the others: the root's registrar recognises a group at a level, and the root's hall shows the recognition "
+        "given while the group's shows it received; a group does not recognise itself; the groups that share members are named with the members they share",
+        recognised["admitted"] and not self_recognition["admitted"] and
+        {"of": "readers circle", "level": "evidence"}.items() <= next(r for r in at_root["recognises"] if r["of"] == "readers circle").items() and
+        [(r["by"], r["level"]) for r in at_circle["recognised by"]] == [("agora", "evidence")] and
+        {"ana", "ben"} <= set(shared.get("agora", [])) and at_circle["levels"][-1] == "decisions",
+        [recognised, self_recognition.get("reason"), at_root["recognises"], at_circle])
+
+general_guide = call("GET", "/")
+assert_("a node that hosts no completion serves the general guide for agents, which names no study",
+        general_guide[0] == 200 and "You act for `<principal>`" in general_guide[1] and "completion" not in general_guide[1] and
+        "## 4. Groups: Forming One And Making Its Law" in general_guide[1], general_guide[1][:300])

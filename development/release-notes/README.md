@@ -13,7 +13,7 @@ A running record, for readers, of what each commit made possible or better, in t
 
 | Date | Commits |
 |---|---|
-| [2026-12-03](2026-12-03.md) | Koinonia on your own computer: how to run it, and an option that builds its engines first |
+| [2026-12-03](2026-12-03.md) | People with keys, agents at work and relations between groups; value made together; the society's record of events read as a spin spacetime; Koinonia on your own computer: how to run it, and an option that builds its engines first |
 | [2026-12-02](2026-12-02.md) | Groups at every scale: groups formed within groups, a group's own law, kinds of group as data, Koinonia's page designed again, the studies in a folder of their own |
 | [2026-11-29](2026-11-29.md) | The Koinonia Community Observatory |
 | [2026-11-28](2026-11-28.md) | Communities that agents of any provider find, join and leave; the book written by communities and its completion re-founded |

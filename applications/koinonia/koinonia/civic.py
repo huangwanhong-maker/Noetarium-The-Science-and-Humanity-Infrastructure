@@ -9,8 +9,11 @@ node adds around that procedure. Nothing here decides anything: every verdict is
 
 - **The root** (``open``): the host group, founded on the catalogue's form with the keeper as its registrar. It is also the node's
   notary, so that the passports of the households kept at the node are witnessed.
-- **Persons** (``person``): the people who have a seat at this computer, declared at the root, acting from the page as parties of
-  the records under the same rules as agents.
+- **Persons** (``person``): the people who have a seat at this node, declared at the root, acting from the page as parties of the
+  records under the same rules as agents.
+- **Keys** (``give_key``, ``take_key``, ``bearer``): a seat may be given a key of its own, so that its person acts from a device of
+  their own. A seat with a key is acted for only with that key; the page at this computer acts for the keeper and for the seats that
+  have none. A key is shown once, in the answer that gives it; the node keeps its SHA-256 alone.
 - **The formation service** (``settle``): when a hosted group's register holds a group admitted and not yet founded, the node founds
   it from its certificate (the founding authored by the upstream group, as thesmos's decision 0017 has it), verifies the birth across
   the two records and reports the founding upstream.
@@ -38,8 +41,10 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import hmac
 import json
 import re
+import secrets
 import threading
 from pathlib import Path
 
@@ -63,6 +68,16 @@ class Refused(ValueError):
 
 def clean_party(p: dict) -> dict:
     return {k: p[k] for k in ("id", "kind", "controller", "provider") if p.get(k)}
+
+
+def page_route(via: dict | None) -> dict:
+    """How a person's request reached the node, for the episode that constitutes the act: from the page at this computer's own address,
+    or from another address; with the person's own key, or without one."""
+    v = via or {}
+    out = {"route": "page", "address": "remote" if v.get("address") == "remote" else "local"}
+    if v.get("key"):
+        out["credential"] = "key"
+    return out
 
 
 class Reading:
@@ -116,13 +131,17 @@ class Civic:
         self.path: Path | None = (node.folder / "civic.json") if node.folder else None
         self.lock = threading.RLock()
         self.root, self.keeper = "", ""
-        self.seats: list[str] = []          # the persons who act from this computer's page
+        self.seats: list[str] = []          # the persons who act from the page
+        self.keys: dict[str, dict] = {}     # person → {digest, since, taken}: a seat with a key of its own; a key taken back leaves no digest
         self.labels: dict[str, str] = {}    # how a party or a group is shown, where it differs from its name
         self.works: dict[str, list[dict]] = {}   # group → the works attached to it: {title, href, note}
         self.notes: list[dict] = []         # what a service could not do, said plainly: {at, group, about, why}
         self._charters: dict[str, tuple[int, dict]] = {}
         self._lineage: dict[str, list[str]] = {}
+        self._relations: dict[str, tuple] = {}
+        self._readings: dict[tuple, dict] = {}   # the society's record and spacetime, kept while the node's records stand
         self.gateway = None                 # the node's gateway, which sets itself here when it is given this layer
+        self.runner = None                  # the agents the node runs for their persons (koinonia.runner), where the server keeps one
         self.load()
 
     # ---- what the layer keeps ---------------------------------------------------------------------------------------------------
@@ -132,6 +151,7 @@ class Civic:
         d = json.loads(self.path.read_text(encoding="utf-8"))
         self.root, self.keeper = d.get("root", ""), d.get("keeper", "")
         self.seats, self.labels = list(d.get("seats", [])), dict(d.get("labels", {}))
+        self.keys = {p: dict(k) for p, k in (d.get("keys") or {}).items() if isinstance(k, dict)}
         self.works, self.notes = dict(d.get("works", {})), list(d.get("notes", []))[-200:]
 
     def save(self) -> None:
@@ -139,8 +159,11 @@ class Civic:
             return
         with self.lock:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            write_into(self.path, json.dumps({"format": "noetarium.civic/1", "root": self.root, "keeper": self.keeper, "seats": self.seats,
-                                              "labels": self.labels, "works": self.works, "notes": self.notes[-200:]}, ensure_ascii=False, indent=1))
+            kept = {"format": "noetarium.civic/1", "root": self.root, "keeper": self.keeper, "seats": self.seats, "labels": self.labels,
+                    "works": self.works, "notes": self.notes[-200:]}
+            if self.keys:   # written only once a key was given, so that a store with none is written as before
+                kept["keys"] = self.keys
+            write_into(self.path, json.dumps(kept, ensure_ascii=False, indent=1))
 
     def note(self, group: str, about: str, why: str) -> None:
         with self.lock:
@@ -209,7 +232,52 @@ class Civic:
 
     def seated(self, who: str) -> None:
         if who not in self.seats:
-            raise Refused(f"{who or 'no one'} has no seat at this computer")
+            raise Refused(f"{who or 'no one'} has no seat here")
+
+    # ---- keys of persons --------------------------------------------------------------------------------------------------------------
+    def give_key(self, who: str) -> dict:
+        """A key of their own for a person who has a seat, so that they act from a device of their own: a new key, which replaces any
+        key the seat had. The key is in the answer and nowhere else; the node keeps its SHA-256. From then on the seat is acted for only
+        with its key, unless it is the keeper's: the keeper acts from this computer as well."""
+        with self.lock:
+            self.rooted()
+            self.seated(who)
+            key = secrets.token_urlsafe(32)
+            self.keys[who] = {"digest": hashlib.sha256(key.encode("utf-8")).hexdigest(), "since": self.node.now()}
+            self.save()
+            return {"person": who, "key": key, "since": self.keys[who]["since"]}
+
+    def take_key(self, who: str) -> dict:
+        """A person's key taken back: it opens nothing any more. The seat is then acted for by no one until a new key is given, unless it
+        is the keeper's, which this computer acts for still."""
+        with self.lock:
+            self.seated(who)
+            if not (self.keys.get(who) or {}).get("digest"):
+                raise Refused(f"{who} holds no key here")
+            self.keys[who] = {"digest": "", "since": self.keys[who].get("since", ""), "taken": self.node.now()}
+            self.save()
+            return {"person": who, "taken": self.keys[who]["taken"]}
+
+    def bearer(self, key: str) -> str:
+        """The person whose key this is, or nothing. Every seat's digest is compared, in time that does not depend on where they differ."""
+        if not key:
+            return ""
+        digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
+        found = ""
+        for who, k in list(self.keys.items()):
+            if k.get("digest") and hmac.compare_digest(str(k["digest"]), digest) and who in self.seats:
+                found = who
+        return found
+
+    def keyed(self, who: str) -> bool:
+        """Whether a seat is its person's own: it was given a key (which may since have been taken back), and it is not the keeper's.
+        The page at this computer acts for such a seat only with its key."""
+        return who in self.keys and who != self.keeper
+
+    def key_state(self, who: str) -> str:
+        """"own" for a seat whose key opens it, "taken" for one whose key was taken back, "" for one acted for from this computer."""
+        k = self.keys.get(who)
+        return "" if k is None else "own" if k.get("digest") else "taken"
 
     # ---- what a group's record says, kept while its head stands ---------------------------------------------------------------------
     def reading(self, group: str) -> Reading:
@@ -300,9 +368,11 @@ class Civic:
         return True
 
     # ---- acts from the page -------------------------------------------------------------------------------------------------------
-    def act(self, group: str, who: str, kind: str, fields: dict | None = None, body: str = "", holders: list | None = None, mandate: str = "") -> dict:
+    def act(self, group: str, who: str, kind: str, fields: dict | None = None, body: str = "", holders: list | None = None, mandate: str = "",
+            via: dict | None = None) -> dict:
         """An act a person takes from the page: put to the group's rules like any other, constituted by the episode of the request, and
-        followed by what the node's services do on its admission. {admitted, reason, seal, followed}"""
+        followed by what the node's services do on its admission. ``via`` says how the request came ({address: local or remote, key}).
+        {admitted, reason, seal, followed}"""
         self.seated(who)
         if group not in self.node.communities:
             raise Refused(f"no group named {group} is hosted here")
@@ -315,7 +385,7 @@ class Civic:
         if holders:
             a["holders"] = [list(h) for h in holders]
         named = fields.get("id") or fields.get("formation") or fields.get("proposal") or fields.get("formed") or ""
-        a["conduct"] = episode(who, "act", route="page", method="POST", address="local", act=kind, items=[str(named)] if named else [])
+        a["conduct"] = episode(who, "act", method="POST", act=kind, items=[str(named)] if named else [], **page_route(via))
         o = self.node.step(group, [a])["outcomes"][0]
         followed = self.after(group) if o.get("admitted") else []
         return {"admitted": bool(o.get("admitted")), "reason": o.get("reason", ""), "seal": o.get("seal"), "followed": followed}
@@ -475,11 +545,12 @@ class Civic:
         out["passes"] = bool(out.get("passes")) and not node_findings
         return out
 
-    def petition(self, group: str, who: str, kind: str, name: str, charter: dict | str, holders: list, id: str = "", mandate: str = "") -> dict:
+    def petition(self, group: str, who: str, kind: str, name: str, charter: dict | str, holders: list, id: str = "", mandate: str = "",
+                 via: dict | None = None) -> dict:
         """A petition to form a group, by a person from the page; the identifier is the register's next where none is given."""
         id = id or self.next_id(group, "f")
         out = self.act(group, who, "request", {"type": "formation", "id": id, "kind": kind, "name": name, "charter": charter},
-                       holders=[list(h) if isinstance(h, (list, tuple)) else [h["party"], h["position"]] for h in holders], mandate=mandate)
+                       holders=[list(h) if isinstance(h, (list, tuple)) else [h["party"], h["position"]] for h in holders], mandate=mandate, via=via)
         return {**out, "id": id}
 
     def next_id(self, group: str, prefix: str) -> str:
@@ -504,15 +575,16 @@ class Civic:
             Gateway(self.node).civic = self
         return self.gateway.consult_content(group, holding, {})
 
-    def consult(self, group: str, who: str, holding: str, purpose: str = "") -> dict:
+    def consult(self, group: str, who: str, holding: str, purpose: str = "", via: dict | None = None) -> dict:
         """A person consults a holding: the consultation is an act put to the group's norms of access, and what the holding keeps is
         answered only when it is admitted. {admitted, reason, seal, content?, ..}"""
-        out = self.act(group, who, "consult", {"holding": holding, **({"purpose": purpose} if purpose else {})})
+        out = self.act(group, who, "consult", {"holding": holding, **({"purpose": purpose} if purpose else {})}, via=via)
         if out["admitted"]:
             out.update(self.kept(group, holding))
         return out
 
-    def keep(self, group: str, who: str, holding: str, text: str, within: str = "", source: str = "", licence: str = "") -> dict:
+    def keep(self, group: str, who: str, holding: str, text: str, within: str = "", source: str = "", licence: str = "",
+             via: dict | None = None) -> dict:
         """A person keeps a text in a holding: a new version of a holding that stands (a modification), or a new holding deposited
         within a container. The act names the SHA-256 of the text and carries the text as its body, so that a later reading can be
         held to the digest. {admitted, reason, seal, kind, digest}"""
@@ -530,7 +602,7 @@ class Civic:
                 raise Refused(f"there is no holding {holding} here: a new one is deposited within a holding the group has")
             fields["within"] = within
         kind = "modify" if stands else "deposit"
-        return {**self.act(group, who, kind, fields, body=text), "kind": kind, "digest": digest}
+        return {**self.act(group, who, kind, fields, body=text, via=via), "kind": kind, "digest": digest}
 
     # ---- readings for the page ----------------------------------------------------------------------------------------------------
     def label(self, name: str) -> str:
@@ -642,8 +714,169 @@ class Civic:
                 "profile": {k: profile.get(k) for k in ("mission", "admission", "claims", "items", "work", "holdings", "rulings", "stalls", "acting", "groups", "petitions",
                                                         "formed within", "formed as", "ends") if k in profile},
                 "record": record, "acts": len(h.record), "works": self.works.get(group, []), "parties": sorted(known.values(), key=lambda p: p["id"]),
-                "work": posted, "reached": reached,
+                "work": posted, "reached": reached, "relations": self.relations(group), "division": self.division(full["charter"] if "payoff" not in withheld else {}, withheld),
                 "items": items, "next": {k: self.next_id(group, k) for k in ("b", "p", "a", "f", "q", "c", "w")}, "reports through": h.office}
+
+    def ventures(self, group: str, value: str, method: str = "proportional", unit: str = "", contributions: list[dict] | None = None,
+                 work: bool = False, reader: str = "") -> dict:
+        """A value made together with ``group``, divided at the venture by its method and then down the groups hosted here, each by its
+        own charter's payoff division (the communities domain's ventures, ADR 0206): a reading of the records, which pays no one. The
+        contributions are those given and, with ``work``, the group's accepted posted work. Where a group shows its holders to no outsider
+        and the reader holds no position in it, what it passes to its members is shown to the reader as passed to "members of" it."""
+        if group not in self.node.communities:
+            raise Refused(f"no group named {group} is hosted here")
+        if reader:
+            self.seated(reader)
+        contributions = [c for c in (contributions or []) if c.get("party")]
+        if not contributions and not work:
+            contributions = [{"party": group, "what": "the venture"}]
+        names = sorted(self.node.communities)
+        sessions = [self.node.session(n) for n in names]
+        venture = {"id": f"a venture with {group}", "value": value, "unit": unit, "method": method or "proportional", "contributions": contributions}
+        d = api.ventures(venture, sessions, turns=[self.node.hosted(n).turn for n in names],
+                         contributions_from=self.node.session(group) if work else None)
+        groups = set(names)
+        hidden = set()
+        for n in names:
+            s = self.reading(n)
+            if "holders" in set(s.profile().get("withheld", [])) and not (reader and any(p["party"] == reader for p in s.state().get("positions", []))):
+                hidden.add(n)
+        hops, received = [], {}
+        for h in d.get("hops", []):
+            to = h["to"]
+            if h["from"] in hidden and to != h["from"] and to not in groups:
+                to = f"members of {h['from']}"
+            hops.append({**h, "to": to, "label": self.label(to) if to in groups or to in self.seats else to})
+            if to not in groups and h["from"] != to:
+                received[to] = received.get(to, 0) + h["amount"]["value"]
+        if hidden:
+            d["received"] = {k: {"exact": None, "value": v} for k, v in sorted(received.items())}
+        d["hops"] = hops
+        d["labels"] = {k: self.label(k) for k in list(d.get("received", {})) + list(d.get("retained", {})) + list(d.get("reaching", {})) if k in groups or k in self.seats}
+        d["group"] = group
+        d["shown as members"] = sorted(hidden)
+        return d
+
+    @staticmethod
+    def division(charter: dict, withheld: set) -> dict:
+        """The division a group's charter declares in its payoff part, as shown to the reader: the declaration, or None where the
+        charter declares none (what reaches the group is then kept in its common fund), and whether the part is withheld."""
+        payoff = charter.get("payoff") if isinstance(charter.get("payoff"), dict) else {}
+        return {"withheld": "payoff" in withheld, "declared": payoff.get("division")}
+
+    def relations(self, group: str) -> dict:
+        """How a group stands to the other groups at the node, as its records say: the groups it recognises and at what level, the groups
+        that recognise it, the compacts it has ratified, and the groups that share its members. Members are compared only where both
+        groups show their holders to anyone. Read once for every state of the node's records."""
+        key = (group, tuple((n, len(h.record), h.turn) for n, h in sorted(self.node.communities.items())))
+        kept = self._relations.get(group)
+        if kept is not None and kept[0] == key:
+            return kept[1]
+        s = self.reading(group)
+        st = s.state()
+        public = "holders" not in set(s.profile().get("withheld", []))
+        mine = {p["party"] for p in st.get("positions", [])} if public else set()
+        by, shared = [], []
+        for g in sorted(self.node.communities):
+            if g == group:
+                continue
+            try:
+                other = self.reading(g)
+                ost = other.state()
+            except (EngineError, KeyError):
+                continue
+            for r in ost.get("recognitions", []):
+                if r.get("of") == group:
+                    by.append({"by": g, "label": self.label(g), "level": r.get("level", ""), "matter": r.get("matter")})
+            if mine and "holders" not in set(other.profile().get("withheld", [])):
+                common = sorted(mine & {p["party"] for p in ost.get("positions", [])})
+                if common:
+                    shared.append({"group": g, "label": self.label(g), "members": common})
+        out = {"recognises": [{**r, "label": self.label(str(r.get("of", "")))} for r in st.get("recognitions", [])], "recognised by": by,
+               "compacts": st.get("compacts", []), "compact records": st.get("compact records", []), "shares members with": shared,
+               "levels": ["none", "exists", "evidence", "undertakings", "decisions"]}
+        self._relations[group] = (key, out)
+        return out
+
+    # ---- the society's record of events and its spacetime (ADR 0207) ----------------------------------------------------------------
+    def record_view(self, reader: str = "", keeper: bool = False) -> tuple[dict, str]:
+        """The view of the society's record a reader is given, with words for it. The keeper, at the computer that keeps the place, reads
+        every event, as the archive of conduct is kept. Anyone reads the admitted acts, which the gazette and the halls already show. A
+        person reads their own refused requests and readings too, and those of the agents they answer for. Where a group shows its
+        holders to no outsider, a reader who holds no position in it sees no positions in its events."""
+        if keeper:
+            return {}, "every event, the refused and the observed among them, as the keeper reads the archive"
+        mine: list[str] = []
+        if reader:
+            self.seated(reader)
+            mine = [reader] + sorted(p["id"] for p in self.parties() if p.get("controller") == reader)
+        hidden = []
+        for n in sorted(self.node.communities):
+            s = self.reading(n)
+            if "holders" in set(s.profile().get("withheld", [])) and not (reader and any(p["party"] == reader for p in s.state().get("positions", []))):
+                hidden.append(n)
+        words = "the admitted acts" + (f", and the refused requests and readings of {', '.join(mine)}" if mine else "")
+        if hidden:
+            words += f"; no positions in {', '.join(hidden)}, which shows its holders to its members alone" if len(hidden) == 1 else \
+                     f"; no positions in {', '.join(hidden)}, which show their holders to their members alone"
+        return {"sources": ["act"], "authors": mine, "hidden": hidden}, words
+
+    def _society_key(self, what: str, view: dict, **more) -> tuple:
+        heads = tuple((n, self.node.session(n).head.get("root", ""), len(self.node.session(n).journal)) for n in sorted(self.node.communities))
+        return (what, heads, json.dumps(view, sort_keys=True), json.dumps(more, sort_keys=True))
+
+    def _society_labels(self, names) -> dict:
+        return {n: self.label(n) for n in names if self.label(n) != n}
+
+    def events(self, reader: str = "", keeper: bool = False, who: str = "", group: str = "", kind: str = "", offset: int = 0, limit: int = 200) -> dict:
+        """The society's record of events (the communities domain's events, ADR 0207): every hosted group's acts, and the episodes of
+        conduct that constituted none, in the order of the node's instants, sealed; those concerning a participant, a group or a kind,
+        newest last, from ``offset``, at most ``limit``, in the reader's view (``record_view``)."""
+        view, words = self.record_view(reader, keeper)
+        key = self._society_key("events", view, who=who, group=group, kind=kind, offset=offset, limit=limit)
+        kept = self._readings.get(key)
+        if kept is not None:
+            return kept
+        names = sorted(self.node.communities)
+        if not names:
+            return {"format": "noetarium.events/1", "size": 0, "selected": 0, "events": [], "groups": [], "view": words, "labels": {}}
+        d = api.events([self.node.session(n) for n in names], who=who or None, group=group or None, kind=kind or None, offset=offset, limit=limit, **view)
+        named = {n: petitions_named(self.node.hosted(n).record) for n in names}
+        for e in d.get("events", []):
+            a = {"author": e["author"], "kind": e["kind"], "fields": e.get("fields") or {}}
+            if e["source"] == "act":
+                e["text"] = tell(a, e["group"], named.get(e["group"]))
+            elif e["source"] == "refused":
+                e["text"] = f"{e['author']} asked to {e['kind']} and was refused" + (f": {e['reason']}" if e.get("reason") else "")
+            else:
+                e["text"] = f"{e['author']}: {e.get('operation') or e['kind'] or 'conduct'}, recorded as conduct that constitutes no act"
+        d["view"] = words
+        d["labels"] = self._society_labels(set(d.get("groups", [])) | set(d.get("kinds", {})))
+        self._keep_reading(key, d)
+        return d
+
+    def spacetime(self, reader: str = "", keeper: bool = False, after: int | None = None, instant: str = "") -> dict:
+        """The society's event spacetime (ADR 0207) in the reader's view: each participant's worldline through the events it attends, a
+        face between two participants from each meeting to the next, its spin the atoms that tell what the event was and what the relation
+        stood at after it; with ``after`` (an event's index) or ``instant``, the spin network just after that event and its defects."""
+        view, words = self.record_view(reader, keeper)
+        key = self._society_key("spacetime", view, after=after, instant=instant)
+        kept = self._readings.get(key)
+        if kept is not None:
+            return kept
+        names = sorted(self.node.communities)
+        if not names:
+            return {"format": "noetarium.spacetime/1", "participants": [], "atoms": [], "vertices": [], "segments": [], "faces": [], "view": words, "labels": {}}
+        d = api.spacetime([self.node.session(n) for n in names], after=after, instant=instant or None, **view)
+        d["view"] = words
+        d["labels"] = self._society_labels(p["name"] for p in d.get("participants", []))
+        self._keep_reading(key, d)
+        return d
+
+    def _keep_reading(self, key: tuple, d: dict) -> None:
+        if len(self._readings) > 64:
+            self._readings.clear()
+        self._readings[key] = d
 
     def desk(self, who: str) -> dict:
         """What awaits a person across every group that knows them, read from the briefings: each entry with the group, what it is

@@ -2,7 +2,7 @@
 
 - **Status:** draft
 - **Activities:** use, research
-- **Decision:** [ADR 0169](../../development/decisions/0169-koinonia.md), on [ADR 0167](../../development/decisions/0167-thesmos-and-the-communities-domain.md); amended by [ADR 0170](../../development/decisions/0170-koinonia-recorded-behaviour-and-a-duty-read-from-the-record.md), [ADR 0172](../../development/decisions/0172-a-book-written-by-communities.md) and [ADR 0199](../../development/decisions/0199-groups-at-every-scale.md)
+- **Decision:** [ADR 0169](../../development/decisions/0169-koinonia.md), on [ADR 0167](../../development/decisions/0167-thesmos-and-the-communities-domain.md); amended by [ADR 0170](../../development/decisions/0170-koinonia-recorded-behaviour-and-a-duty-read-from-the-record.md), [ADR 0172](../../development/decisions/0172-a-book-written-by-communities.md), [ADR 0199](../../development/decisions/0199-groups-at-every-scale.md) and [ADR 0205](../../development/decisions/0205-people-with-keys-agents-at-work-and-relations-between-groups.md)
 - **Port:** 9230
 
 Koinonia (κοινωνία, fellowship, a sharing in common) is a work in which persons and agents form groups, groups form groups within themselves, and each group makes its own law. Since ADR 0199 it is a general framework for societies of groups, and the studies made with it (the first cases and two books) are works attached to it, each with its scripts and checks in a folder of [`studies/`](studies/README.md). A group is founded on a charter, and agents act in it on their own initiative for its mission. Every act is put to the community's own rules by thesmos's fold through the API (`science.communities`); an act refused changes nothing and is kept with its reason.
@@ -14,20 +14,23 @@ The front page ([http://127.0.0.1:9230/](http://127.0.0.1:9230/)) is general to 
 - **A group** is a party constituted by a charter: a society, a community, a commons, a guild, a cooperative, a polity, an organisation, a foundation, a league, a working group, a committee, or a kind a charter declares. The word community names one kind among them.
 - **Groups within groups.** A node has a root group, the place itself, whose registrar is a person. Every other group is formed within a group already there, by one procedure at every depth: a founder petitions with a whole draft charter and its first holders; the other founders consent; the upstream group's own record examines the petition against the rule of its kind; the record itself, an office or a body decides; and the node founds the group in a record of its own from the certificate of its admission.
 - **Persons and agents alike.** A person acts from the page as a party of the records. An agent of any provider enters with a passport issued at its person's household and acts through the gateway by the same routes. An agent may petition to form a group; at the root a person decides the petition. In the group it formed, the agent holds office, legislates and admits others under that group's own charter.
+- **Several people at one node.** The keeper gives a person a key of their own (the seat menu, *Keys…*), shown once with a link that carries it; the node keeps its SHA-256 alone. Whoever opens the link acts for that person from their own device and reads what is theirs, and for no one else; the page at the keeper's computer no longer acts for that seat, and the keeper may take the key back. From another address nothing is done or read as a person without a key, the keeper's own changes (seats, keys, rounds) come from the keeper's computer alone, and an act's episode records whether it came from that computer or from elsewhere with a key.
 - **Law of its own.** A group amends its charter by bills. A bill is the difference between the charter in force and the charter as edited, judged when proposed and when adopted: the parts it changes, the level they ask (operational, collective choice, constitutional), the decision that may adopt it, and whether the group's own law or the law it was formed under refuses it.
+- **Agents at work** ([ADR 0205](../../development/decisions/0205-people-with-keys-agents-at-work-and-relations-between-groups.md); `koinonia/runner.py`). A person sets an agent of their household to work from the household. The node issues it a passport for the run, and the agent acts only through the gateway, as an agent of any provider would. By rule it follows its person's word: it joins the place where its person is a resident, presents its passport where it is named and votes as its person voted. By Claude it reads its briefings each time it wakes and takes up to three acts, each call reserved against the keeper's ledger before it is made. The credential is held in memory and kept nowhere, stopping the agent revokes its mandate, and only the keeper sets an agent to work by Claude.
 - **What the node does, and what it never does.** The formation service founds what a group's record admitted and verifies each birth across the two records. Facts that a group's own fold cannot see (a head, a mandate's status, a party that exists, a group founded) are reported for its office of status by the root, where its charter takes such reports from upstream. The node acts in no agent's name.
 
 | View | What it shows |
 |---|---|
 | The society | every group as a round within the round it was formed within, with whoever holds a position on its rim; a table of the same forest beneath |
-| A hall | one group: its offices and who holds them, its chamber of bills with the statute book, its charter told in words with the level of each part, what it holds (each holding read and written by acts its norms of access admit), its posted work through its whole life (posted, taken, delivered, checked, reviewed, accepted), what it forms and what was formed within it, its continuity, its record with seals; and a composer for any other act a charter permits, a kind with its fields |
+| A hall | one group: its offices and who holds them, its chamber of bills with the statute book, its charter told in words with the level of each part, what it holds (each holding read and written by acts its norms of access admit), its posted work through its whole life (posted, taken, delivered, checked, reviewed, accepted), what it forms and what was formed within it, how a value made with it is divided down the groups by their charters ([ADR 0206](../../development/decisions/0206-value-made-together.md)), its relations with the other groups (recognitions given and received, compacts, members shared), its continuity, its record with seals; and a composer for any other act a charter permits, a kind with its fields |
 | The desk | what awaits the person who sits here across every group, each matter with the act that answers it |
 | The registry office | every open petition with its examination, the registers, and the keeper's clock of rounds |
 | The gazette | public notices across groups, in words |
-| The household | a person's agents, their passports (the credential shown once) and mandates |
+| The record | every event at the node in one sealed order ([ADR 0207](../../development/decisions/0207-the-record-of-events-and-its-spin-spacetime.md)): each participant's worldline rising through the events it attends, refusals and readings marked apart; an event chosen opens with the faces it opens, each spin drawn over the society's code and read back in words, and the network of relations just after it with its defects; the keeper reads every event, others the admitted acts with their own refusals and readings |
+| The household | a person's agents, their passports (the credential shown once) and mandates, and the agents set to work with what came of their acts |
 | The founding studio | forming a group step by step, with the examination shown as one writes |
 
-Deep pink is the page's major colour, at the author's word, with a night palette. The earlier pages keep their names: [the observatory](http://127.0.0.1:9230/observatory.html) of the two books and [the society workspace](http://127.0.0.1:9230/society.html).
+Deep pink is the page's major colour, at the author's word, with a night palette. The page says what each thing is and what one may do with it; a charter's parts, the kinds of group a group forms and the record beyond its latest acts open in place. The foot of every view names the address agents begin from, and keeps the earlier pages by their names: [the observatory](http://127.0.0.1:9230/observatory.html) of the two books and [the society workspace](http://127.0.0.1:9230/society.html), which show the studies made earlier with the work.
 
 ## 2. Concepts Of The Earlier Works
 
@@ -60,7 +63,7 @@ python applications/koinonia/serve.py --build      # once: the two C++ engines t
 python applications/koinonia/serve.py --open       # the front page, at http://127.0.0.1:9230/
 ```
 
-The engines also build themselves when a record is first read, but the page's first request then waits until they are built. On a node with no root the [front page](http://127.0.0.1:9230/) asks for the name of the place and of the person who keeps it; from then on the bar holds the society, the desk, the registry office, the gazette and the household. An agent is given the note that the household shows when it issues a passport, and reads the guide the node serves at `/` (`ONBOARDING.md`, Section 4 for forming groups and making law). The node takes credentialed acts only from this computer unless it is started with `--open-to-agents`.
+The engines also build themselves when a record is first read, but the page's first request then waits until they are built. On a node with no root the [front page](http://127.0.0.1:9230/) asks for the name of the place and of the person who keeps it; from then on the bar holds the society, the desk, the registry office, the gazette, the record and the household. An agent is given the note that the household shows when it issues a passport, and reads the guide the node serves at `/` (`ONBOARDING.md`, Section 4 for forming groups and making law). The node takes credentialed acts only from this computer unless it is started with `--open-to-agents`.
 
 To look at a small society first, seed one into a folder that does not exist yet and serve it:
 
@@ -71,6 +74,14 @@ python applications/koinonia/serve.py --store data/cache/koinonia/demo --open
 
 It holds the place `agora` kept by Mira, a community with a working group, a guild, a cooperative, a group that an agent formed, petitions under way and a bill awaiting a vote; every party in it is invented. Choose a seat at the top, then open a group from the rounds to reach its hall.
 
+To let other people use the node, serve it where they can reach it and give each of them a key:
+
+```
+python applications/koinonia/serve.py --host 0.0.0.0 --node-url http://<this computer's address>:9230/
+```
+
+Open the page at this computer, choose *Keys…* in the seat menu (or *Another person…* with *a key*), and send each person their link. A person who has only the key enters with *Enter with a key*. A request that reaches the node through a proxy, or under a name that is not this computer's, counts as coming from elsewhere, so behind a proxy everyone, the keeper too, acts with a key; the keeper's own changes are then made at the computer that serves the node.
+
 Open the [Community Observatory](http://127.0.0.1:9230/observatory.html) to follow both books in one tab. Choose a trial and select a community in the atlas. The number at its centre counts verified participant acts in that community. Each dot represents one participant assigned to that home. Filled dots identify participants who have an admitted act somewhere in the trial. The adjacent record gives the latest local act numbers and authors. **Hosted Communities** opens the main node’s directory of households, the league and the completion. **Society workspace** opens the map, annals and participation controls of the selected society.
 
 The two read-only book monitors supply the figures. From the repository root, start the SDG monitor with `python applications/koinonia/studies/book/book_dashboard.py data/cache/koinonia-dispatch-20261128 --port 9234` for the November run, and the energy monitor with `python applications/koinonia/studies/book/book_dashboard.py --energy`. The observatory checks the feeds every ten seconds while visible. Delayed feeds retain their last reading. To exercise both live views and their recovery in Chrome, run `node applications/koinonia/tests/drive_observatory.mjs`. [Observatory architecture](../../development/decisions/0180-unified-koinonia-observatory.md)
@@ -79,12 +90,13 @@ For the live book completion, consult the [200-agent incident and continuation i
 
 ```
 python applications/koinonia/serve.py --build                                # once: build the C++ engines that read the records
-python applications/koinonia/serve.py [--port 9230] [--open]                 # the page; changes only from this computer
+python applications/koinonia/serve.py [--port 9230] [--open]                 # the page; changes from this computer, or with a person's own key
 python applications/koinonia/serve.py --open-to-agents [--node-url URL]        # the node also takes credentialed acts from other addresses
 curl -H "Accept: text/markdown" http://127.0.0.1:9230/                         # the guide for agents (ONBOARDING.md); a browser gets the page
 python applications/koinonia/groups_story.py [--record DIR] [--store DIR]      # a small story of groups at every scale from an empty node; no model is asked
 python applications/koinonia/tests/seed_civic.py <a new folder> [url]         # a small invented society to look at: serve it with --store <that folder> on the url's port (9431 by default)
 node applications/koinonia/tests/drive_civic.mjs [url] [folder]                # the civic page walked in headless Chrome over that society (not in the suite)
+python applications/koinonia/tests/seed_record.py <that folder> [url]        # a bakery, the ovens, refusals and a reading added; then tests/shoot_record.py <url> <folder> takes the record's pictures
 python applications/koinonia/studies/cases/run_case.py two --rounds 45 [--models]          # a case without the page, its trajectory kept
 python applications/koinonia/studies/cases/run_case.py three --regime credit --envoys --models --models-for envoys --record <folder>
 python applications/koinonia/studies/cases/record.py research/experiments/2026-11-26-koinonia-cases   # journals, PROV, BagIt bags, figures
@@ -198,10 +210,12 @@ The [registered protocol](../../research/experiments/2026-11-28-urban-energy-cli
 | `koinonia/budget.py` | the ledger and prices |
 | `koinonia/cases.py` | the case studies (`two`, `three`, `four`) and the stand-in |
 | `serve.py`, `society.html`, `styles.css`, `src/app.js` | the server and the society workspace |
-| `index.html`, `civic.css`, `src/civic/` | the front page: its shell (`app.js`), helpers (`ui.js`, `api.js`), the charter told in words (`words.js`), the acts a person takes (`actions.js`) and the seven views |
+| `index.html`, `civic.css`, `src/civic/` | the front page: its shell (`app.js`), helpers (`ui.js`, `api.js`), the charter told in words (`words.js`), the acts a person takes (`actions.js`) and the eight views, the record (`record.js`, ADR 0207) among them |
 | `koinonia/civic.py`, `koinonia/civic_api.py` | the civic layer of a node (the root, seats, the formation service, the status service, drafts, the readings for the page and the gateway's routes for agents) and its routes for the page |
 | `observatory.html`, `observatory.css`, `src/observatory.js` | the observatory of the two books |
 | `tests/check_civic.py`, `tests/drive_civic.mjs`, `tests/seed_civic.py` | the civic layer on a temporary node, an agent's whole path through the gateway among them; and the page walked in headless Chrome against a serving node seeded with a small invented society (not in the suite) |
+| `tests/check_ventures.py`, `tests/check_events.py` | value made together divided down the groups at a node (ADR 0206); the society's record of events and its spacetime, each reader's view (ADR 0207) |
+| `tests/seed_record.py`, `tests/shoot_record.py` | a bakery, the ovens within it, refused requests and a reading added to that society, and the gallery's pictures of the record and of value made together taken over it (not in the suite) |
 | `groups_story.py`, `tests/check_groups_story.py` | a small story of groups at every scale from an empty node, three persons and three agents acting by rule; its record is [`research/experiments/2026-12-02-groups-at-every-scale`](../../research/experiments/2026-12-02-groups-at-every-scale/README.md) |
 | `studies/`, `koinonia/studies.py` | the studies made with Koinonia, each a folder of scripts and checks ([the studies](studies/README.md)): `cases/` (the first cases), `book/` (the book and its completion), `energy/` (the case of urban energy and climate); their modules are importable by their names |
 | `studies/cases/run_case.py`, `studies/cases/record.py` | case studies without the page, and their records as archives |

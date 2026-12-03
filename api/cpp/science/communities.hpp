@@ -58,6 +58,13 @@
 //   communities.bill    {session, charter | patch}             a bill drafted from an edited charter, or a patch judged
 //   communities.viability {constitution, holders}              whether a charter with its first holders can keep itself staffed
 //   communities.requirement {text, document?}                  whether a requirement reads, and whether it holds of a charter
+//   communities.ventures {venture, sessions?, turns?, from?}    value made together divided at the venture and down the groups, each
+//                                                                 by its own charter's payoff division (ADR 0206)
+//   communities.events  {sessions, who?, group?, kind?, from?, to?, offset?, limit?}   the society's record of events: every session's
+//                                                              chronicle and behaviour journal read as one record in the order of the
+//                                                              node's instants, sealed, a selection of it returned (ADR 0207)
+//   communities.spacetime {sessions, after? | instant?}        the record's 2-complex, each face's spin encoding the event that opened it
+//                                                              and the relation it left, its boundary, and the spin network after an event
 //   communities.tell    {method, ballots} | {session, proposal}   a teller's count of ballots as written, by a named method
 //   communities.society {sessions, turns?}                     the forest of groups across records, each birth verified, and the
 //                                                              records read as a derivation of the grammar of formation; each
@@ -115,6 +122,8 @@
 // a last turn (until).
 #pragma once
 
+#include <communities/events/record.hpp>
+#include <communities/events/spacetime.hpp>
 #include <communities/forms/forms.hpp>
 #include <communities/jar/jar.hpp>
 #include <communities/presets/presets.hpp>
@@ -122,6 +131,7 @@
 #include <communities/society/society.hpp>
 #include <communities/tellers/tellers.hpp>
 #include <communities/trajectories/episodes.hpp>
+#include <communities/ventures/ventures.hpp>
 
 #include <thesmos/chronicle/briefing.hpp>
 #include <thesmos/chronicle/chronicle.hpp>
@@ -1660,12 +1670,12 @@ inline Json tell_op(const Json& q) {
 }
 
 // communities.society {sessions: [id], turns?: [turn | null]}
-inline Json society_op(const Json& q) {
-  // Rounds pass with no act: a society read between acts is read at the turns its records stand at, each on a copy settled to its turn
-  // (thesmos's `settled`), so that a group whose term has passed reads as ended. The sessions themselves are untouched.
+// The records of the sessions a request names ("sessions", with "turns" beside them where given), each read at its turn: rounds pass with
+// no act, so a record whose turn is later than its last act's is read on a copy settled to that turn (thesmos's `settled`), kept in
+// `later`. The sessions themselves are untouched.
+inline std::vector<const ch::State*> records_of(const Json& q, std::vector<std::unique_ptr<ch::State>>& later) {
   const bool timed = q["turns"].is_array();
-  if (timed && list(q["turns"]).size() != list(q["sessions"]).size()) throw std::invalid_argument("communities: a society read at turns names one turn beside each session");
-  std::vector<std::unique_ptr<ch::State>> later;
+  if (timed && list(q["turns"]).size() != list(q["sessions"]).size()) throw std::invalid_argument("communities: a reading at turns names one turn beside each session");
   std::vector<const ch::State*> records;
   std::size_t k = 0;
   for (const auto& id : list(q["sessions"])) {
@@ -1680,6 +1690,13 @@ inline Json society_op(const Json& q) {
     } else
       records.push_back(&s);
   }
+  return records;
+}
+
+inline Json society_op(const Json& q) {
+  // Rounds pass with no act: a society read between acts is read at the turns its records stand at (records_of).
+  std::vector<std::unique_ptr<ch::State>> later;
+  const auto records = records_of(q, later);
   const auto so = ::communities::society::read(records);
   Json groups = Json::array(), memberships = Json::array();
   for (const auto& g : so.groups)
@@ -1698,6 +1715,229 @@ inline Json birth_op(const Json& q) {
   if (up == sessions().end() || born == sessions().end()) throw std::invalid_argument("communities: a birth is verified between two open sessions");
   const auto v = cr::verify_birth(up->second->s, born->second->s);
   return Json::object({{"holds", v.holds()}, {"claim", v.claim}, {"reason", v.reason}});
+}
+
+// communities.ventures {venture, sessions?, turns?, from?}: value made together divided at the venture by its method and down the groups by
+// each group's own charter (the domain's ventures). The venture is {id, value, unit?, method: equal | proportional | shares | shapley,
+// contributions: [{party, what?, measure?}], shares?: {party: weight}, dividends?: [{coalition: [party], value}], worths?: [...]}; a value,
+// measure or weight is a number or an exact rational in text ("27/2"). With "from": {session, taker?, reviewer?, kinds?, items?} the
+// contributions are read from that group's accepted posted work and added to those given. Amounts are answered exactly in text and as
+// numbers; "rules" gives the division each group reached declares.
+namespace detail_ventures {
+namespace vn = ::communities::ventures;
+inline vn::Rational rational(const Json& j, const std::string& what) {
+  if (j.is_string()) return vn::Rational::parse(j.text());
+  if (j.is_number()) {
+    const double x = j.as_number();
+    if (x == static_cast<double>(static_cast<long long>(x))) return vn::Rational(static_cast<long long>(x));
+  }
+  throw std::invalid_argument("communities: " + what + " is a number or an exact rational in text");
+}
+inline vn::Rational exact(const Json& j, const std::string& what) {
+  if (j.is_number() && j.as_number() != static_cast<double>(static_cast<long long>(j.as_number())))
+    throw std::invalid_argument("communities: " + what + " is not whole; write it as an exact rational in text, such as \"27/2\"");
+  return rational(j, what);
+}
+inline Json amount(const vn::Rational& r) {
+  return Json::object({{"exact", r.str()}, {"value", r.numerator().to_double() / r.denominator().to_double()}});
+}
+inline Json amounts(const std::map<std::string, vn::Rational>& m) {
+  Json out = Json::object();
+  for (const auto& [k, v] : m) out.set(k, amount(v));
+  return out;
+}
+inline std::vector<std::pair<vn::Coalition, vn::Rational>> game(const Json& j, const std::string& what) {
+  std::vector<std::pair<vn::Coalition, vn::Rational>> out;
+  for (const auto& e : list(j)) {
+    vn::Coalition c;
+    for (const auto& p : list(e["coalition"])) c.push_back(p.text());
+    out.push_back({c, exact(e["value"], what)});
+  }
+  return out;
+}
+}  // namespace detail_ventures
+
+inline Json ventures_op(const Json& q) {
+  using namespace detail_ventures;
+  const Json& v = q["venture"];
+  if (!v.is_object()) throw std::invalid_argument("communities: a venture is an object {id, value, method, contributions}");
+  vn::Venture venture;
+  venture.id = v["id"].is_string() ? v["id"].text() : std::string("venture");
+  venture.unit = v["unit"].is_string() ? v["unit"].text() : std::string();
+  venture.value = exact(v["value"], "the venture's value");
+  if (v["method"].is_string()) venture.method = v["method"].text();
+  for (const auto& c : list(v["contributions"]))
+    venture.contributions.push_back({c["party"].text(), c["what"].is_string() ? c["what"].text() : std::string(), c["measure"].is_null() ? vn::Rational(1) : exact(c["measure"], "a measure")});
+  if (v["shares"].is_object())
+    for (const auto& [party, w] : v["shares"].as_object()) venture.shares[party] = exact(w, "the share of " + party);
+  venture.dividends = game(v["dividends"], "a dividend");
+  venture.worths = game(v["worths"], "a worth");
+  std::vector<std::unique_ptr<ch::State>> later;
+  const auto records = records_of(q, later);
+  if (const Json& f = q["from"]; f.is_object()) {
+    const auto it = sessions().find(f["session"].text());
+    if (it == sessions().end()) throw std::invalid_argument("communities: the session to read contributions from is not open");
+    vn::Reading r;
+    if (!f["taker"].is_null()) r.taker = exact(f["taker"], "the taker's weight");
+    if (!f["reviewer"].is_null()) r.reviewer = exact(f["reviewer"], "the reviewer's weight");
+    for (const auto& k : list(f["kinds"])) r.kinds.insert(k.text());
+    for (const auto& k : list(f["items"])) r.items.insert(k.text());
+    for (auto& c : vn::from_work(it->second->s, r)) venture.contributions.push_back(std::move(c));
+  }
+  const auto d = vn::divide(venture, records);
+  Json contributions = Json::array(), hops = Json::array(), rules = Json::object();
+  for (const auto& c : venture.contributions) contributions.push(Json::object({{"party", c.party}, {"what", c.what}, {"measure", amount(c.measure)}}));
+  for (const auto& h : d.hops) hops.push(Json::object({{"from", h.from}, {"to", h.to}, {"why", h.why}, {"amount", amount(h.amount)}}));
+  for (const ch::State* s : records) {
+    if (!d.reaching.count(s->community)) continue;
+    const auto r = vn::rule_of(*s);
+    Json weights = Json::object();
+    for (const auto& [k, w] : r.weights) weights.set(k, w.str());
+    rules.set(s->community, Json::object({{"declared", r.declared}, {"retain", r.retain.str()}, {"by", r.declared ? Json(r.by) : Json()}, {"weights", weights},
+                                          {"fault", r.fault.empty() ? Json() : Json(r.fault)}}));
+  }
+  return Json::object({{"venture", venture.id}, {"unit", venture.unit}, {"value", amount(venture.value)}, {"method", venture.method}, {"ok", d.ok()},
+                       {"refused", d.ok() ? Json() : Json(d.refused)}, {"contributions", contributions}, {"at venture", amounts(d.at_venture)},
+                       {"received", amounts(d.received)}, {"retained", amounts(d.retained)}, {"held", amounts(d.held)}, {"reaching", amounts(d.reaching)},
+                       {"hops", hops}, {"rules", rules}, {"notes", strings(d.notes)}, {"settled", amount(d.settled())},
+                       {"conserved", d.ok() && d.settled() == venture.value}});
+}
+
+// ---- The society's record of events and its spacetime (ADR 0207) ------------------------------------------------------------------------
+//
+// communities.events {sessions, who?, group?, kind?, from?, to?, offset?, limit?}: the sessions' chronicles and behaviour journals read as
+// one record of the society's events, in the order of the node's instants, each event with its attendants and what it changed, the record
+// sealed (its head and a Merkle root of its events); those that concern a participant, a group, a kind or a span of turns (each group's
+// own) selected, the head always the whole record's.
+// Both take a reader's view (sources?, authors?, hidden?: the domain's shown), counting the events it withholds; the head stays the whole record's.
+// communities.spacetime {sessions, after? | instant?}: the record's worldline complex closed at its moment, each face with its spin (a set
+// of atoms of the code, ℤ₂^N) encoding the event that opened it and the relation it left; the boundary of the spins; and the spin network
+// just after an event (its index) or the last event at or before an instant, each node with its defect.
+
+namespace ev = ::communities::events;
+
+inline std::vector<ev::Source> sources_of(const Json& q) {
+  std::vector<ev::Source> out;
+  for (const auto& id : list(q["sessions"])) {
+    const auto it = sessions().find(id.text());
+    if (it == sessions().end()) throw std::invalid_argument("communities: no session \"" + id.text() + "\": open it again from its record");
+    const Session& x = *it->second;
+    out.push_back({&x.s, &x.conduct, &x.parties, &x.founding});
+  }
+  if (out.empty()) throw std::invalid_argument("communities: a society's record is read from the sessions of its groups (sessions)");
+  return out;
+}
+
+// The reader's view a request asks for (the domain's shown): the sources kept ("act", "refused", "observed"; all where none are named), the
+// authors whose every event is kept, and the groups whose holders are hidden; the record itself where none of these is given.
+inline ev::Record view_of(const Json& q, const ev::Record& r) {
+  if (!q.has("sources") && !q.has("authors") && !q.has("hidden")) return r;
+  std::set<std::string> sources, authors, hidden;
+  for (const auto& x : list(q["sources"])) sources.insert(x.text());
+  if (!q.has("sources")) sources = {"act", "refused", "observed"};
+  for (const auto& x : list(q["authors"])) authors.insert(x.text());
+  for (const auto& x : list(q["hidden"])) hidden.insert(x.text());
+  return ev::shown(r, sources, authors, hidden);
+}
+
+inline Json event_json(const ev::Event& e) {
+  Json attendants = Json::array(), fields = Json::object(), wrote = Json::object(), recognitions = Json::object();
+  for (const auto& a : e.attendants) attendants.push(Json::object({{"who", a.who}, {"role", a.role}}));
+  for (const auto& [k, v] : e.fields) fields.set(k, v);
+  for (const auto& [p, ps] : e.wrote) wrote.set(p, strings(ps));
+  for (const auto& [g, level] : e.recognitions) recognitions.set(g, level);
+  auto opt = [](const std::string& x) { return x.empty() ? Json() : Json(x); };
+  return Json::object({{"index", static_cast<double>(e.index)}, {"group", e.group}, {"source", e.source}, {"place", static_cast<double>(e.place)},
+                       {"entry", static_cast<double>(e.entry)}, {"turn", static_cast<double>(e.turn)}, {"when", e.when}, {"kind", e.kind}, {"force", opt(e.force)},
+                       {"author", e.author}, {"reason", opt(e.reason)}, {"seal", opt(e.seal)}, {"episode", opt(e.episode)}, {"operation", opt(e.operation)},
+                       {"provider", opt(e.provider)}, {"model", opt(e.model)}, {"attendants", attendants}, {"fields", fields}, {"wrote", wrote},
+                       {"recognitions", recognitions}, {"digest", e.digest}});
+}
+
+inline Json events_op(const Json& q) {
+  const auto sources = sources_of(q);
+  const ev::Record whole_record = ev::read(sources);
+  const ev::Record r = view_of(q, whole_record);
+  const auto chosen = ev::select(r, q["who"].text(), q["group"].text(), q["kind"].text(), whole(q["from"], -1), whole(q["to"], -1));
+  const long long offset = std::max(0LL, whole(q["offset"], 0)), limit = whole(q["limit"], -1);
+  Json events = Json::array();
+  long long k = 0;
+  for (const auto* e : chosen) {
+    if (k++ < offset) continue;
+    if (limit >= 0 && static_cast<long long>(events.as_array().size()) >= limit) break;
+    events.push(event_json(*e));
+  }
+  Json kinds = Json::object(), counts = Json::object();
+  for (const auto& [who, kind] : r.kinds) kinds.set(who, kind);
+  std::map<std::string, long long> by_source;
+  for (const auto& e : r.events) by_source[e.source]++;
+  for (const auto& [src, n] : by_source) counts.set(src, static_cast<double>(n));
+  return Json::object({{"format", "noetarium.events/1"}, {"head", r.head()}, {"root", r.root}, {"size", static_cast<double>(r.events.size())},
+                       {"selected", static_cast<double>(chosen.size())}, {"groups", strings(r.groups)}, {"kinds", kinds}, {"counts", counts},
+                       {"replayed", r.replayed}, {"faults", strings(r.faults)}, {"notes", strings(r.notes)}, {"events", events},
+                       {"withheld", static_cast<double>(whole_record.events.size() - r.events.size())},
+                       {"verified", archeion::fixity::verify(r.journal).holds()}});
+}
+
+inline Json spin_json(const morphe::topology::Spin& s) {
+  Json out = Json::array();
+  for (std::size_t a : s) out.push(static_cast<double>(a));
+  return out;
+}
+
+inline Json spacetime_op(const Json& q) {
+  const auto sources = sources_of(q);
+  const ev::Record whole_record = ev::read(sources);
+  const ev::Record r = view_of(q, whole_record);
+  const ev::Spacetime S = ev::build(r);
+  Json participants = Json::array(), vertices = Json::array(), segments = Json::array(), faces = Json::array();
+  for (const auto& p : S.participants) participants.push(Json::object({{"name", p.name}, {"kind", p.kind}}));
+  for (std::size_t v = 0; v < S.encounters.present.size(); v++) {
+    Json present = Json::array(), roles = Json::object();
+    for (std::size_t x : S.encounters.present[v]) {
+      present.push(static_cast<double>(x));
+      if (const auto it = S.role_of.find({v, x}); it != S.role_of.end()) roles.set(std::to_string(x), it->second);
+    }
+    const bool moment = v == S.moment;
+    vertices.push(Json::object({{"event", moment ? Json() : Json(static_cast<double>(v))}, {"moment", moment}, {"turn", static_cast<double>(S.turn[v])},
+                                {"when", S.when[v]}, {"group", moment ? Json() : Json(r.events[v].group)}, {"kind", moment ? Json() : Json(r.events[v].kind)},
+                                {"source", moment ? Json() : Json(r.events[v].source)}, {"present", present}, {"roles", roles}}));
+  }
+  const auto bd = morphe::topology::boundary(S.encounters, S.W, S.spins, S.atoms.size());
+  std::size_t defective = 0;
+  for (std::size_t e = 0; e < S.W.segments.size(); e++) {
+    const auto& g = S.W.segments[e];
+    defective += !bd[e].empty();
+    segments.push(Json::object({{"participant", static_cast<double>(g.participant)}, {"from", static_cast<double>(g.from)}, {"to", static_cast<double>(g.to)},
+                                {"boundary", spin_json(bd[e])}}));
+  }
+  for (std::size_t f = 0; f < S.W.lenses.size(); f++) {
+    const auto& L = S.W.lenses[f];
+    const auto& pr = S.encounters.pairs[L.pair];
+    faces.push(Json::object({{"pair", Json::array({Json(static_cast<double>(pr.a)), Json(static_cast<double>(pr.b))})}, {"from", static_cast<double>(L.from)},
+                             {"to", static_cast<double>(L.to)}, {"spin", spin_json(S.spins[f])}}));
+  }
+  Json unpaired = Json::array();
+  for (std::size_t v : S.unpaired) unpaired.push(static_cast<double>(v));
+  Json out = Json::object({{"format", "noetarium.spacetime/1"}, {"head", r.head()}, {"participants", participants}, {"atoms", strings(S.atoms)},
+                           {"vertices", vertices}, {"segments", segments}, {"faces", faces}, {"euler", static_cast<double>(S.euler())},
+                           {"unpaired", unpaired}, {"defective segments", static_cast<double>(defective)}, {"cycle", defective == 0},
+                           {"faults", strings(r.faults)}, {"notes", strings(r.notes)},
+                           {"withheld", static_cast<double>(whole_record.events.size() - r.events.size())}});
+  long long after = -1;
+  if (q["after"].is_number()) after = whole(q["after"]);
+  else if (q["instant"].is_string()) after = S.event_at(q["instant"].text());
+  if (after >= 0 && static_cast<std::size_t>(after) < S.moment) {
+    const auto net = S.after(static_cast<std::size_t>(after));
+    Json nodes = Json::array(), links = Json::array();
+    for (const auto& n : net.nodes) nodes.push(Json::object({{"participant", static_cast<double>(n.participant)}, {"defect", spin_json(n.defect)}}));
+    for (const auto& l : net.links)
+      links.push(Json::object({{"face", static_cast<double>(l.lens)}, {"a", static_cast<double>(l.a)}, {"b", static_cast<double>(l.b)}, {"spin", spin_json(l.spin)}}));
+    out.set("network", Json::object({{"after", static_cast<double>(after)}, {"when", S.when[static_cast<std::size_t>(after)]}, {"nodes", nodes}, {"links", links},
+                                     {"admissible", net.admissible()}}));
+  } else if (q.has("after") || q.has("instant"))
+    out.set("network", Json());
+  return out;
 }
 
 // What the profile shows of legislation, formation and continuity: to every reader, the text of a change only where its parts are shown.
@@ -1938,6 +2178,9 @@ inline Json run(const Json& q) {
   if (op == "communities.tell") return tell_op(q);
   if (op == "communities.society") return society_op(q);
   if (op == "communities.birth") return birth_op(q);
+  if (op == "communities.ventures") return ventures_op(q);
+  if (op == "communities.events") return events_op(q);
+  if (op == "communities.spacetime") return spacetime_op(q);
   throw std::invalid_argument("communities: no operation \"" + op + "\"");
 }
 

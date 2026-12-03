@@ -24,7 +24,7 @@ KINDS = ["present", "apply", "commit", "deliver", "hand over", "assess", "attest
          "leave", "say", "report", "vote"]
 
 
-def found_household(node, person: str, operatives: list[dict], name: str = "") -> str:
+def found_household(node, person: str, operatives: list[dict], name: str = "", address: str = "local") -> str:
     """Founds a person's household at the node, declaring the person and their operatives ({id, provider}) and assigning each as an
     agent of the household; answers its name."""
     name = name or f"{person}-household"
@@ -33,7 +33,7 @@ def found_household(node, person: str, operatives: list[dict], name: str = "") -
     admits = []
     for o in operatives:
         a = node.act(person, "admit", {"position": "agent", "whom": o["id"]})
-        a["conduct"] = episode(person, "act", route="admit", address="local")
+        a["conduct"] = episode(person, "act", route="admit", address=address)
         admits.append(a)
     if admits:
         r = node.step(name, admits)
