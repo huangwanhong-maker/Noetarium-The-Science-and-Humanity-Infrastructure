@@ -908,6 +908,35 @@ def events(sessions: list[Session], who: str | None = None, group: str | None = 
     return h.ask("events", **request)
 
 
+
+def norms(sessions: list[Session], response: str | dict | None = None, discover: bool = True, windows: int = 4, regular: float | None = None,
+          enforced: float | None = None, pressed: float | None = None, confidence: float | None = None, least_support: int | None = None,
+          depth: int | None = None, split: float | None = None, level: float | None = None) -> dict:
+    """Norms read from the society's record (the communities domain's norms, ADR 0210, on nomos's norms): a norm is a constraint on conduct
+    kept by conduct, and a charter one family of its carriers. Each version of every group's charter (found by replay, named by the digest
+    of what its carriers read) gives carriers in force from the event after the act that adopted it; each is profiled on its span: counts,
+    compliance with Wilson's interval, specificity, enforcement and pressure, answers to breaches where ``response`` is declared (the kind
+    of act that answers, or {kind, targeted, window}), the course over ``windows`` with each window read in three registers ("O" refused,
+    "R" kept by what is done and not pressed against, "M" stated by a carrier in force), and the marks the literature names. Rules in use
+    are found group by group with a holdout unless ``discover`` is false, each with its standing (written as such, inside a rule, broader
+    than a rule, unwritten). {format, head, size, positions_read, versions, form, use, unread, notes}. Nothing is decided by the reading.
+
+    Since the fold refuses what a charter forbids, every act done complies with every carrier: whether conduct keeps a written rule shows
+    only in refused requests (the theory note's Proposition 1), so a record read here should keep them (acts made through episodes)."""
+    h = _together(sessions)
+    request: dict = {"sessions": [s.id for s in sessions], "discover": bool(discover), "windows": int(windows)}
+    if response is not None:
+        r = {"kind": response} if isinstance(response, str) else dict(response)
+        request["response"] = {k: v for k, v in r.items() if k in ("kind", "targeted", "window")}
+    for key, value in (("regular", regular), ("enforced", enforced), ("pressed", pressed), ("confidence", confidence), ("split", split),
+                       ("level", level)):
+        if value is not None:
+            request[key] = float(value)
+    for key, value in (("least_support", least_support), ("depth", depth)):
+        if value is not None:
+            request[key] = int(value)
+    return h.ask("norms", **request)
+
 def _view(sources, authors, hidden) -> dict:
     out = {}
     for key, value in (("sources", sources), ("authors", authors), ("hidden", hidden)):

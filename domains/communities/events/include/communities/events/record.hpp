@@ -359,6 +359,9 @@ inline Record read(const std::vector<Source>& sources) {
           e.turn = detail::number(detail::first(f, "turn")), e.when = J[k].when, e.author = detail::first(f, "party");
           const std::string act = detail::first(f, "feature.act");
           e.kind = !act.empty() ? act : detail::first(f, "operation");
+          // What it was about, as its episode names it (ADR 0210): the holding and the item, kept among its fields, which no seal covers.
+          if (const std::string h = detail::first(f, "holding"); !h.empty()) e.fields["holding"] = h;
+          if (const std::string x = detail::first(f, "item"); !x.empty()) e.fields["item"] = x;
           detail::attend(e, e.author, "author");
           detail::attend(e, g, "group");
         }

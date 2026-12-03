@@ -1,5 +1,5 @@
 // Checks of the communities domain: its C++ (presets, circulation, returns, federation, claims, and since ADR 0173 registries, organisations
-// and trajectories; since ADR 0199 forms, tellers and society; since ADR 0206 ventures; since ADR 0207 events; in the subdomain human-ai/ lending, the jar and capacity), built with CMake
+// and trajectories; since ADR 0199 forms, tellers and society; since ADR 0206 ventures; since ADR 0207 events; since ADR 0210 norms; in the subdomain human-ai/ lending, the jar and capacity), built with CMake
 // and run on calx's verification.
 // Run from the repository root:  node domains/communities/tests/run-tests.mjs
 

@@ -2672,7 +2672,18 @@ Space-agnostic semantic reasoning (`hermeneia`, [ADR 0185](../development/decisi
 </tr>
 </table>
 
-## 59. Credits
+## 59. Norms Read from a Record
+
+A norm is taken as a constraint on conduct, kept by that conduct, and a charter as one family of carriers that state constraints ([ADR 0210](../development/decisions/0210-norms-read-from-the-record.md), proposed; nomos's [decision 0021](../foundations/nomos/development/decisions/0021-norms-as-constraints.md); the theory note [norms-as-constraints.md](../domains/communities/theory/norms-as-constraints.md)). The regimes of the author's three-register formalism are produced in nomos's model of formation, and each is named by the profile from its run's record alone. Made by `research/experiments/2026-12-04-norms-as-constraints/run.sh`.
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="../assets/gallery/norms-01-regimes.jpg"><img src="../assets/gallery/norms-01-regimes.jpg" alt="Ten small panels, each the share of the first act in the agents' memory over a run, with a coloured strip for the carrier in force and a wash where it is enforced. Custom and tacit norm look identical near 0.97; written and followed holds after the carrier is written; the dead letter stays near zero beneath its carrier; the capture holds at one under enforcement; the zombie falls once enforcement ends; internalised holds; interpretive capture falls after the ground changes under the old carrier; attuned rewriting holds under a second carrier; the contested run swings between zero and one as the carrier alternates." width="100%"></a><br><sub><b>Ten regimes, named by the record alone.</b> Each panel is a run of twenty agents reading three of the last ten acts. The curve is what they do, the strip the carrier in force, the wash enforcement. Beneath each, the regime of the formalism it stands for; above it, the marks nomos's profile gave its record. The custom and the tacit norm do the same; only the answers to their breaches tell them apart.</sub></td>
+<td width="50%" valign="top"><a href="../assets/gallery/norms-02-stochastic-stability.jpg"><img src="../assets/gallery/norms-02-stochastic-stability.jpg" alt="Two lines of the log ratio of the stationary probabilities of all stag to all hare against a falling error rate: without a carrier the ratio falls with slope two, so hare is kept; with a carrier of stag valued at two it rises with slope two, so stag is kept; dotted lines show the slopes the resistances predict." width="100%"></a><br><sub><b>Which convention a population keeps.</b> The stag hunt's exact stationary law (GTH elimination on 2⁸ memories) as the error falls. Hare is left by one mistake and stag by three, so hare is kept; a carrier of stag that agents value at 2 reverses the resistances, and stag is kept. A carrier no one values changes nothing.</sub></td>
+</tr>
+</table>
+
+## 60. Credits
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.
 
@@ -2771,7 +2782,7 @@ The screenshots are the infrastructure's, under its MIT licence, except the thre
 
 | UNCLOS 1982 Article 121(3), VCLT 1969 Articles 31–33, and offline local neural encoders / small LLM (§58) | United Nations Treaty Series (UNCLOS 1982, VCLT 1969); locally cached HuggingFace weights (`sentence-transformers/all-MiniLM-L6-v2`, `thenlper/gte-small`, `t5-small`) | Public treaty texts; Apache 2.0 / MIT model weights |
 
-## 60. Making the Screenshots
+## 61. Making the Screenshots
 
 The screenshots were taken with headless Chrome at 1600 × 1000 pixels, driven over the DevTools protocol, and saved as JPEG. The pictures of §41.1 were taken by the Law Studio's drive of its theories (`applications/law-studio/tests/drive-theories.mjs`, at 1500 × 940). Those of §41.2 were taken by its drive of doctrines (`applications/law-studio/tests/drive-doctrine.mjs --model`, at 1500 × 940), on a server with a store of its own, the model asked once from the page with the key kept in the settings folder. The pictures of §43 were taken by the plug-in's drive (`applications/urban-studio/tests/drive-evidence.mjs`), which lays out the example in a scratch store, alters a file on disk and places a claim. Those of §44 were taken by `applications/urban-studio/tests/drive-population.mjs`, which begins a project from the Melbourne template, steps through the four readings, places a source and runs the plan. Those of §45 were taken by `applications/urban-studio/tests/drive-needs.mjs`, which begins a project from the Melbourne template, chooses a strategy on the loop, runs ten generations from the page, opens a need, places it on the map, reads and tests statements of its own, and, with NEEDS_MODEL set, asks a language model once with the key kept in the settings folder. The four earlier pictures at the start of §57 were taken by Koinonia's drive (`applications/koinonia/tests/drive.mjs`, at 1560 × 980) on a society made by `run_case.py four --size 96 --rounds 35 --regime "provision with duty" --free-rider "reads standing"`, with the stand-in for the models. The figures of §38 are SVG drawings of the schema, rendered by headless Chrome on warm paper at 1500 × 950 pixels and saved as JPEG.
 

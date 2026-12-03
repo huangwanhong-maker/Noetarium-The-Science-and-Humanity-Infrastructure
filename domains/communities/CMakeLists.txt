@@ -28,6 +28,9 @@
 #   events        the society's record of events: every group's chronicle and behaviour journal read as one record, in the order of
 #                 the node's instants, sealed; and its spacetime, the record's worldline complex closed at its moment, each face carrying a
 #                 spin in ℤ₂^N that encodes the event that opened it and the relation it left (morphe's spins) (ADR 0207)
+#   norms         a society's norms read from its record (ADR 0210): the record read as nomos's, each group's charter read as carriers
+#                 (choice rules and norms of access, every version over its span), rules-in-form profiled, rules-in-use found by a holdout
+#                 and compared with the charters (written as such, inside a rule, broader, unwritten), on nomos's norms
 #   trajectories  facts about conduct recognised with their criteria, reports of one origin counted once (tekmerion), contribution
 #                 over the graph of provenance (archeion), the measures of power as declared mechanisms (nomos) (ADR 0173)
 # and in the subdomain human-ai/ (the society of human and AI communities):
@@ -119,6 +122,7 @@ communities_module("" events LIBRARIES thesmos::chronicle archeion::fixity morph
 if(COMMUNITIES_CHECKS AND TARGET check_communities_events)
   target_link_libraries(check_communities_events PRIVATE communities::forms)
 endif()
+communities_module("" norms LIBRARIES communities::events nomos::norms thesmos::statements)  # a society's norms read from its record, its charters one model of them (ADR 0210)
 communities_module("" trajectories LIBRARIES thesmos::crossings thesmos::statements archeion::provenance nomos::games nomos::measurement tekmerion::evidence morphe::arithmetic)
 communities_module("human-ai/" capacity LIBRARIES thesmos::kernel)
 communities_module("human-ai/" lending LIBRARIES thesmos::chronicle)

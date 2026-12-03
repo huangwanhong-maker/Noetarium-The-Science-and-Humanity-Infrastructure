@@ -68,6 +68,10 @@
 //                                                              node's instants, sealed, a selection of it returned (ADR 0207)
 //   communities.spacetime {sessions, after? | instant?}        the record's 2-complex, each face's spin encoding the event that opened it
 //                                                              and the relation it left, its boundary, and the spin network after an event
+//   communities.norms   {sessions, response?, discover?, windows?, …}   norms read from the society's record (ADR 0210): each version of every
+//                                                              group's charter as carriers, each profiled on its span with its marks and its
+//                                                              windows read in three registers (O, R, M), and the rules found in use
+//                                                              with their standing against the rules in force
 //   communities.tell    {method, ballots} | {session, proposal}   a teller's count of ballots as written, by a named method
 //   communities.society {sessions, turns?}                     the forest of groups across records, each birth verified, and the
 //                                                              records read as a derivation of the grammar of formation; each
@@ -129,6 +133,7 @@
 #include <communities/events/spacetime.hpp>
 #include <communities/forms/forms.hpp>
 #include <communities/jar/jar.hpp>
+#include <communities/norms/norms.hpp>
 #include <communities/presets/presets.hpp>
 #include <communities/registries/registries.hpp>
 #include <communities/society/society.hpp>
@@ -2046,6 +2051,91 @@ inline void groups_proposal(Json& one, const ch::State& s, const ch::Proposal& p
   one.set("decidable", p.status == "open" && why.empty()), one.set("awaits", why.empty() ? Json() : Json(why));
 }
 
+// ---- Norms read from the record (ADR 0210) -------------------------------------------------------------------------------------------
+//
+// communities.norms {sessions, response?: {kind, targeted?, window?}, discover?, windows?, regular?, enforced?, pressed?, confidence?,
+// least_support?, depth?, split?, level?}: the society's record read as nomos's record of conduct. Each version of every group's charter
+// (found by replay, named by the digest of what its carriers read) gives carriers in force from the event after the act that adopted
+// it; each carrier is profiled on its span (nomos's profile: counts, compliance with its interval, specificity, enforcement and
+// pressure, answers to breaches where a response is declared, the course over windows with each window's registers, and the marks).
+// Rules in use are found group by group with a holdout (unless discover is false), each with its standing against the rules in force.
+// What could not be read as a constraint on one act is listed with its reason. Nothing is decided: the reading changes no record.
+
+namespace cnm = ::communities::norms;
+namespace nnm = ::nomos::norms;
+
+inline Json maybe(double x) { return std::isnan(x) ? Json() : Json(x); }
+
+inline Json profile_json(const nnm::Profile& p) {
+  Json carriers = Json::array(), windows = Json::array(), word = Json::array();
+  for (const auto& l : p.carriers)
+    carriers.push(Json::object({{"carrier", l.carrier}, {"relation", nnm::word(l.relation)}, {"in_force", l.in_force}}));
+  for (const auto& w : p.windows) {
+    windows.push(Json::object({{"attempts", static_cast<double>(w.attempts)}, {"done", static_cast<double>(w.done)},
+                               {"complied", static_cast<double>(w.complied)}, {"refused", static_cast<double>(w.refused)},
+                               {"compliance", maybe(w.compliance)}, {"refused_share", w.refused_share}, {"registers", w.registers()}}));
+    word.push(w.registers());
+  }
+  return Json::object({{"constraint", p.constraint.text()}, {"applicable", static_cast<double>(p.applicable)}, {"complied", static_cast<double>(p.complied)},
+                       {"violations", static_cast<double>(p.violations)}, {"refused", static_cast<double>(p.refused)},
+                       {"refused_violating", static_cast<double>(p.refused_violating)}, {"compliance", maybe(p.compliance)}, {"low", maybe(p.low)},
+                       {"high", maybe(p.high)}, {"base", maybe(p.base)}, {"lift", maybe(p.lift)}, {"regular", p.regular},
+                       {"specific", p.specific ? Json(*p.specific) : Json()}, {"violable", p.violable},
+                       {"enforcement", p.enforcement ? Json(*p.enforcement) : Json()}, {"enforced", p.enforced}, {"pressed", p.pressed},
+                       {"response_declared", p.response_declared}, {"violations_answered", static_cast<double>(p.violations_answered)},
+                       {"compliant_answered", static_cast<double>(p.compliant_answered)}, {"answered", p.answered}, {"written", p.written},
+                       {"invoked", static_cast<double>(p.invoked)}, {"carriers", carriers}, {"windows", windows}, {"word", word},
+                       {"trend", p.trend}, {"marks", strings(p.marks)}});
+}
+
+inline Json carrier_json(const nnm::Carrier& c) {
+  Json readings = Json::array();
+  for (const auto& r : c.readings) readings.push(r.text());
+  return Json::object({{"id", c.id}, {"text", c.text}, {"readings", readings}, {"from", static_cast<double>(c.from)},
+                       {"until", c.until < 0 ? Json() : Json(static_cast<double>(c.until))}});
+}
+
+inline Json norms_op(const Json& q) {
+  const auto sources = sources_of(q);
+  const ev::Record r = ev::read(sources);
+  cnm::Options o;
+  o.discover = q["discover"].is_bool() ? q["discover"].as_bool() : true;
+  o.levels.windows = static_cast<std::size_t>(std::max(0LL, whole(q["windows"], 4)));
+  if (q["regular"].is_number()) o.levels.regular_at = o.search.regular_at = q["regular"].as_number();
+  if (q["enforced"].is_number()) o.levels.enforced_at = q["enforced"].as_number();
+  if (q["pressed"].is_number()) o.levels.pressed_at = q["pressed"].as_number();
+  if (q["confidence"].is_number()) o.levels.confidence = q["confidence"].as_number();
+  if (q["least_support"].is_number()) o.search.least_support = static_cast<std::size_t>(std::max(1LL, whole(q["least_support"], 10)));
+  if (q["depth"].is_number()) o.search.depth = static_cast<std::size_t>(std::clamp(whole(q["depth"], 2), 1LL, 2LL));
+  if (q["split"].is_number()) o.search.split = q["split"].as_number();
+  if (q["level"].is_number()) o.search.level = q["level"].as_number();
+  if (q.has("response")) {
+    const Json& a = q["response"];
+    if (a["kind"].text().empty()) throw std::invalid_argument("communities.norms: a response names the kind of act that answers a breach (response.kind)");
+    o.levels.response = nnm::Response{nnm::Pattern{{"kind", a["kind"].text()}}, a["targeted"].is_bool() ? a["targeted"].as_bool() : true,
+                                      static_cast<std::size_t>(std::max(1LL, whole(a["window"], 20)))};
+  }
+  const cnm::Order order = cnm::read(r, sources, o);
+  Json versions = Json::array(), form = Json::array(), use = Json::array();
+  for (const auto& v : order.versions)
+    versions.push(Json::object({{"group", v.group}, {"from", static_cast<double>(v.from)}, {"until", v.until < 0 ? Json() : Json(static_cast<double>(v.until))},
+                                {"place", static_cast<double>(v.place)}, {"digest", v.digest}}));
+  for (const auto& rule : order.form) {
+    Json profiles = Json::array();
+    for (const auto& p : rule.profiles) profiles.push(profile_json(p));
+    form.push(Json::object({{"group", rule.group}, {"model", rule.model}, {"carrier", carrier_json(rule.carrier)}, {"profiles", profiles}}));
+  }
+  for (const auto& u : order.use)
+    use.push(Json::object({{"constraint", u.found.constraint.text()}, {"standing", u.standing}, {"carrier", u.carrier.empty() ? Json() : Json(u.carrier)},
+                           {"found", Json::object({{"found_n", static_cast<double>(u.found.found_n)}, {"found_k", static_cast<double>(u.found.found_k)},
+                                                   {"confirm_n", static_cast<double>(u.found.confirm_n)}, {"confirm_k", static_cast<double>(u.found.confirm_k)},
+                                                   {"adjusted", u.found.adjusted}})},
+                           {"profile", profile_json(u.profile)}}));
+  return Json::object({{"format", "noetarium.norms/1"}, {"head", r.head()}, {"size", static_cast<double>(r.events.size())},
+                       {"positions_read", order.reading.positions_read}, {"versions", versions}, {"form", form}, {"use", use},
+                       {"unread", strings(order.unread)}, {"notes", strings(order.notes)}});
+}
+
 // communities.view {session, what, as?, mandate?, purpose?, turn?, from?}
 inline Json view_op(const Json& q) {
   Session& x = session_of(q);
@@ -2238,6 +2328,7 @@ inline Json run(const Json& q) {
   if (op == "communities.ventures.ledger") return ventures_ledger_op(q);
   if (op == "communities.events") return events_op(q);
   if (op == "communities.spacetime") return spacetime_op(q);
+  if (op == "communities.norms") return norms_op(q);
   throw std::invalid_argument("communities: no operation \"" + op + "\"");
 }
 
