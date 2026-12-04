@@ -1,0 +1,150 @@
+% !TEX program = lualatex
+% Self-Legislation and Epistemic Injustice in the Allocation of Judgment across Human--AI Communities
+% House Template: Legal_Interpretation_Meta_Framework (11pt, A4, margin=25mm,
+% NimbusRoman / NimbusSans / DejaVu Sans Mono, #983765 citations/URLs, plain style).
+% Build with ./build.sh (Linux) or .\build.ps1 (Windows via WSL) using LuaLaTeX and BibTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf}{%
+\setmainfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusRoman-Regular.otf,BoldFont=NimbusRoman-Bold.otf,ItalicFont=NimbusRoman-Italic.otf,BoldItalicFont=NimbusRoman-BoldItalic.otf]{NimbusRoman}%
+}{\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf}{%
+\setsansfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusSans-Regular.otf,BoldFont=NimbusSans-Bold.otf,ItalicFont=NimbusSans-Italic.otf,BoldItalicFont=NimbusSans-BoldItalic.otf]{NimbusSans}%
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf}{%
+\setmonofont[Scale=0.85]{DejaVu Sans Mono}%
+}{\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=0.85]{DejaVu Sans Mono}}{\setmonofont[Scale=0.85]{Latin Modern Mono}}}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array,needspace}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage[authoryear,round,sort]{natbib}
+\setlength{\bibsep}{1.8pt plus .4pt minus .3pt}
+\renewcommand{\bibfont}{\small}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+\usepackage[nobottomtitles*]{titlesec}
+
+% Exact Legal_Interpretation_Meta_Framework Section Headings and Page Layout
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus 1.0ex minus 0.3ex}{0.85ex plus 0.3ex minus 0.1ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus 0.7ex minus 0.25ex}{0.55ex plus 0.25ex minus 0.1ex}
+\titlespacing*{\subsubsection}{0pt}{1.2ex plus 0.5ex minus 0.2ex}{0.4ex plus 0.2ex minus 0.1ex}
+\renewcommand{\bottomtitlespace}{0.09\textheight}
+\captionsetup{labelfont=bf,font=small,justification=raggedright,singlelinecheck=false}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1.2pt minus 0.4pt}
+\setlength{\emergencystretch}{2.5em}
+\AtBeginDocument{%
+  \lefthyphenmin=2\righthyphenmin=3%
+  \setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}%
+}
+\widowpenalty=1000
+\clubpenalty=1000
+\displaywidowpenalty=1000
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{2}
+\setcounter{totalnumber}{3}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlist{nosep,leftmargin=1.6em,topsep=3.5pt plus 1.5pt minus 1pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% Citation and URL accent matching Legal_Interpretation_Meta_Framework
+\definecolor{citation}{HTML}{983765}
+
+\newcommand{\paperfulltitle}{Self-Legislation and Epistemic Injustice in the Allocation of Judgment across Human--AI Communities}
+
+\title{\vspace*{-6pt}\fontsize{15.0pt}{19.0pt}\selectfont\paperfulltitle}
+\author{Wanhong HUANG\\[3pt]\small\href{mailto:huangwanhong@serendip.ngo}{\texttt{huangwanhong@serendip.ngo}}}
+\date{}
+
+\hypersetup{
+  colorlinks=true,
+  citecolor=citation,
+  urlcolor=citation,
+  linkcolor=black,
+  pdftitle={Self-Legislation and Epistemic Injustice in the Allocation of Judgment across Human-AI Communities},
+  pdfauthor={Wanhong Huang},
+  pdfdisplaydoctitle=true,
+  pdflang={en},
+  pdfsubject={Philosophical discussion paper on self-legislation, status quotients, Frickerian epistemic injustice, criticality asymmetry, procedural horizon, reflective mediation, and human-AI communities},
+  pdfkeywords={self-legislation, autonomy, epistemic injustice, criticality asymmetry, procedural horizon, artificial agents, reflective judgment, status quotient, human-AI communities}
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}[definition]{Example}
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+
+% Paper-local notation macros
+\newcommand{\Real}{\operatorname{Real}}
+\newcommand{\Hist}{\mathcal{H}}
+\newcommand{\Stand}{\sigma}
+\newcommand{\doop}{\operatorname{do}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\pagestyle{plain}
+\raggedbottom
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\input{sections/00-front.tex}
+
+\medskip
+\needspace{6\baselineskip}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\medskip
+
+\input{sections/01-introduction.tex}
+\input{sections/02-self-legislation.tex}
+\input{sections/03-quotient.tex}
+\input{sections/04-injustice.tex}
+\input{sections/05-artificial-relations.tex}
+\input{sections/06-witnessing-harm.tex}
+\input{sections/07-objections.tex}
+\input{sections/08-conclusion.tex}
+
+\needspace{4\baselineskip}
+{\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\needspace{4\baselineskip}
+\appendix
+\input{sections/10-appendix.tex}
+
+\end{document}

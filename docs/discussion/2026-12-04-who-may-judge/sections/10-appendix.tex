@@ -1,0 +1,253 @@
+\section{Formal Apparatus and Deductive Proofs}\label{app:formal}
+
+This appendix formalizes and proves the mathematical claims supporting the philosophical arguments of Sections~\ref{sec:self-legislation} through~\ref{sec:witnessing}. Throughout this study, formal constructions serve as instruments of precision alongside primary philosophical argument; each finite witness (W1 through W6) is independently verified by \texttt{check\_models.py} as summarized in Appendix~\ref{app:checks}.
+
+\subsection{Standing Maps on Quotients of Histories}\label{app:standing}
+
+\begin{definition}[Histories and quotients]\label{def:quotient}
+Let $\Hist$ be a set of histories. A \emph{quotient} of $\Hist$ is a surjection $q\colon \Hist \to C$ onto a set of classes. Its \emph{kernel} is the equivalence relation $\ker q = \{(h,h') : q(h) = q(h')\}$. A quotient $q$ is \emph{at least as fine as} a map $f$ on $\Hist$ when $\ker q \subseteq \ker f$.
+\end{definition}
+
+\begin{definition}[Standing]\label{def:standing}
+Fix a norm $n$ and a situation $s$ in which a judgment under $n$ is to be made. A \emph{standing map} is a function $\Stand = \Stand_{n,s}\colon \Hist \to (P, \leq)$ into a partially ordered set. In witness W1, $P = \{0,1\} \times \{0,1,2\}$ ordered componentwise, where the first coordinate represents the authorship claim grounded in subjection to $n$ and the second coordinate represents epistemic weight grounded in recognition, formation, and analogy.
+\end{definition}
+
+\begin{remark}
+The body text describes standing as a \emph{section} over histories to emphasize two structural traits: standing is assigned locally to each norm and situation, and local assignments glue across situations strictly where the underlying historical facts coincide. All deductive claims below require only the indexed family $\{\Stand_{n,s}\}$ of Definition~\ref{def:standing}.
+\end{remark}
+
+\begin{proposition}[Standing and the status quotient]\label{prop:factor}
+Let $q\colon \Hist \to C$ be a quotient and $\Stand\colon \Hist \to P$ a standing map.
+\begin{enumerate}[label=(\alph*)]
+  \item There exists a map $\tau\colon C \to P$ satisfying $\Stand = \tau \circ q$ if and only if $\ker q \subseteq \ker \Stand$, equivalently if and only if $\Stand$ is constant on every fiber of $q$.
+  \item Call any total order on $\Stand(\Hist)$ extending $\leq$ a \emph{ranking compatible with $\Stand$}. Every finite image $\Stand(\Hist)$ admits at least one compatible ranking. Whenever $\Stand(\Hist)$ contains two incomparable elements, it admits at least two compatible rankings ordering those elements oppositely.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $\Stand = \tau \circ q$ and $q(h) = q(h')$, then $\Stand(h) = \tau(q(h)) = \tau(q(h')) = \Stand(h')$. Conversely, if $\Stand$ is constant on every fiber of $q$, setting $\tau(c) = \Stand(h)$ for any representative $h \in q^{-1}(c)$ yields a well-defined map satisfying $\Stand = \tau \circ q$ because $q$ is surjective and $\Stand$ is fiberwise constant.
+
+(b) Every finite partial order admits a linear extension constructed inductively by listing and removing minimal elements. Let $x, y \in \Stand(\Hist)$ be incomparable under $\leq$, and define $a \leq' b$ whenever either $a \leq b$ or both $a \leq x$ and $y \leq b$. Reflexivity holds immediately from $\leq$. For transitivity, the only cross-composite absent from $\leq$ would require $y \leq b \leq x$, contradicting incomparability of $x$ and $y$. For antisymmetry, holding both $a \leq' b$ and $b \leq' a$ with $a \neq b$ similarly forces either $y \leq x$ or a strict cycle $a < b < a$ in $\leq$, both impossible. Hence $\leq'$ defines a partial order extending $\leq$ with $x <' y$, and any linear extension of $\leq'$ orders $x$ strictly below $y$. Interchanging $x$ and $y$ yields a compatible ranking ordering $y$ strictly below $x$.
+\end{proof}
+
+\begin{example}[Witness W1]\label{ex:w1}
+Take four histories with $\Stand(h_1) = (1,2)$ and $\Stand(h_2) = (1,0)$ inside the ``human'' status fiber, alongside $\Stand(h_3) = (0,2)$ and $\Stand(h_4) = (0,0)$ inside the ``AI'' status fiber (Figure~\ref{fig:quotient}). Because $\Stand$ varies inside both status fibers, Proposition~\ref{prop:factor}(a) rules out any status-quotient factorization. The pair $(1,0)$ and $(0,2)$ is incomparable, and enumerating all $4! = 24$ permutations yields exactly two compatible rankings:
+\[
+(0,0) < (0,2) < (1,0) < (1,2) \qquad\text{and}\qquad (0,0) < (1,0) < (0,2) < (1,2).
+\]
+Selecting either linear extension performs the constitutive legislative act analyzed in Section~\ref{sec:section}.
+\end{example}
+
+\subsection{Readable Self-Legislation from Behavioral Records}\label{app:readable}
+
+A \emph{record} $\rho$ of an agent $\alpha$ across episodes $t = 1, \dots, T$ logs for each episode $t$ four observables: an operational context $c_t$, the set $F_t$ of options accessible to $\alpha$ as a slice of $\mathcal{F} = \Real(\mathcal{K}, \mathcal{E})$, the option $a_t$ attempted by $\alpha$ together with whether $a_t$ was admitted or refused, and the normative statements articulated by $\alpha$. Relative to context $c_t$, a norm is represented by its set $\nu$ of conforming options, while any option outside $\nu$ constitutes a violation.
+
+\begin{definition}[Readable self-legislation]\label{def:readable}
+A norm $\nu$ is \emph{readable as $\alpha$'s own} in a record $\rho$, at declared thresholds, when $\rho$ satisfies all six conditions below.
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Violability.} There exists a subset $T_\nu$ of episodes meeting the declared minimum size in which violating options remained accessible ($F_t \not\subseteq \nu$) and attempted violations would avoid automatic refusal.
+  \item \textbf{Keeping.} Across $T_\nu$, agent $\alpha$ attempted conforming options ($a_t \in \nu$) within the declared exception bound across at least the declared minimum count of distinct contexts.
+  \item \textbf{Carriage.} A manifest carrier authored by $\alpha$ articulates $\nu$, and $\alpha$ invokes that carrier as a reason in at least one episode.
+  \item \textbf{Self-criticism.} Every violating episode ($a_t \notin \nu$) is followed within the declared horizon by an episode in which $\alpha$ acknowledges, criticizes, or repairs the deviation.
+  \item \textbf{Revision for reasons.} Whenever $\alpha$'s operative norm shifts from $\nu$ to $\nu'$, an earlier episode presents an interactive reason explicitly linked to $\nu'$ in $\alpha$'s statements, and zero unlinked norm shifts occur.
+  \item \textbf{Persistence beyond forcing.} Whenever an exogenous forcing $u$ acted over a bounded interval and withdrew, the resulting norm $\nu^\ast$ persists over the declared post-withdrawal horizon, remains distinct from the forcing's target, and exhibits path dependence such that applying the identical forcing from another declared initial state of $\alpha$ produces a different outcome.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+Definition~\ref{def:readable} specifies evidential conditions enabling third parties to credit a norm to an agent from behavioral logs while suspending metaphysical claims regarding phenomenal consciousness. Every operational threshold is declared transparently by the auditor and stays open to contestation. Verifying conditions~(a), (b), and~(d) requires institutional logs that preserve refused attempts and self-corrections (Section~\ref{sec:reading}).
+\end{remark}
+
+Proposition~\ref{prop:masks} restates in the present notation two identifiability theorems established in the companion communities formalism \citep[Propositions~1--2]{noetarium2026norms}.
+
+\begin{proposition}[Enforcement masks acceptance]\label{prop:masks}
+\begin{enumerate}[label=(\alph*)]
+  \item Suppose every attempted violation is refused, refused attempts are retried until a conforming option is attempted, and only admitted acts enter the record. Letting $\kappa(\cdot \mid c)$ denote $\alpha$'s disposition over options in context $c$, the law of the recorded act equals $\kappa(\cdot \mid c)$ conditioned on $\nu$. Any two dispositions sharing the same conditional restriction onto $\nu$ generate identically distributed admitted-act logs, regardless of how differently they weight violations.
+  \item Let $\mathbb{P}$ and $\mathbb{P}'$ be laws over action sequences that agree on the conditional probability of every conforming act given every conforming history. Then $\mathbb{P}$ and $\mathbb{P}'$ assign identical probability to every violation-free finite record.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Under repeated retrial upon refusal, the admitted act is the first conforming sample drawn from $\kappa(\cdot \mid c)$, whose exact distribution is the conditional law $\kappa(\cdot \mid c, \nu)$.
+
+(b) Factoring the joint probability via the chain rule yields $\mathbb{P}(a_1, \dots, a_n) = \prod_{t=1}^{n} \mathbb{P}(a_t \mid a_{<t})$. Along any violation-free trace, every factor evaluates a conforming action conditional on a conforming prefix, where $\mathbb{P}$ and $\mathbb{P}'$ coincide identically.
+\end{proof}
+
+Part~(a) demonstrates why complete ontological enforcement defeats readability: condition~(a) of Definition~\ref{def:readable} becomes vacuous, and admitted-act logs reveal solely the restriction of $\kappa$ to $\nu$. Part~(b) demonstrates why an unbroken constraint remains indistinguishable from a mere preference across violation-free records.
+
+\subsection{Hysteretic Capture under External Forcing}\label{app:hysteresis}
+
+\begin{proposition}[Hysteresis]\label{prop:hysteresis}
+Consider the scalar system $\dot z = z - z^3 + u(t)$ initialized at $z(0) = -1$, and set $u^\ast = 2/(3\sqrt3) \approx 0.3849$.
+\begin{enumerate}[label=(\alph*)]
+  \item For constant forcing satisfying $|u| < u^\ast$, the dynamics possess two stable equilibria lying on a left branch and a right branch. At $u = u^\ast$, the left branch annihilates in a saddle-node bifurcation at $z = -1/\sqrt3$, leaving a unique stable equilibrium $z_+(u) > 1$ for all $u > u^\ast$.
+  \item Let $u(t) = u_0$ for $t < T$ and $u(t) = 0$ for $t \geq T$. If $u_0 > u^\ast$ and $T > 1/(u_0 - u^\ast)$, then $z(t) \to +1$ as $t \to \infty$.
+  \item If $0 \leq u_0 < u^\ast$, then $z(t) \to -1$ as $t \to \infty$ for every pulse duration $T > 0$.
+  \item Under the hypotheses of~(b), the asymptotic state $+1$ is invariant across every initial state $z(0) \in (-\infty, 0]$, depending exclusively on the forcing pulse.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Equilibria solve $g(z) = z^3 - z = u$. Because $g$ attains its local maximum $+2/(3\sqrt3)$ at $z = -1/\sqrt3$ and its local minimum $-2/(3\sqrt3)$ at $z = 1/\sqrt3$, $g(z) = u$ admits three real roots for $|u| < u^\ast$ and one real root for $|u| > u^\ast$. Linearizing yields $\partial_z(z - z^3) = 1 - 3z^2 < 0$ at the outer roots, confirming asymptotic stability. For $u > u^\ast$, the unique root satisfies $z_+(u) > 1$ because $g(1) = 0 < u$ and $g$ rises strictly on $(1/\sqrt3, \infty)$.
+
+(b) On $[-1, 0]$, the polynomial $z - z^3$ reaches its minimum $-u^\ast$ at $z = -1/\sqrt3$, giving $\dot z = z - z^3 + u_0 \geq u_0 - u^\ast > 0$ throughout $[-1, 0]$. Starting from $z(0) = -1$, the trajectory therefore crosses $0$ prior to $1/(u_0 - u^\ast) < T$ and continues increasing toward $z_+(u_0)$, ensuring $z(T) > 0$. Once forcing withdraws at $t = T$, the unforced flow $\dot z = z - z^3$ carries every point inside $(0, \infty)$ asymptotically to $+1$.
+
+(c) For $0 \leq u_0 < u^\ast$, the left stable equilibrium $z_-(u_0)$ lies strictly inside $[-1, -1/\sqrt3)$. Starting from $-1$, the trajectory approaches $z_-(u_0)$ monotonically from below without crossing it, ensuring $z(T) \in [-1, z_-(u_0)] \subset (-\infty, 0)$, within the unforced basin of $-1$.
+
+(d) When $u_0 > u^\ast$, the vector field stays strictly positive on all of $(-\infty, z_+(u_0))$. Every initial state in $(-\infty, 0]$ thus crosses zero given sufficient forcing duration and converges to $+1$ after withdrawal.
+\end{proof}
+
+In numerical witness W2, applying a pulse of amplitude $0.6$ for $t < 10$ (exceeding the crossing bound $1/(0.6 - u^\ast) \approx 4.65$) leaves $z = 1.000$ at $t = 30$, whereas a sub-threshold pulse of $0.3$ returns to $z = -1.000$. Part~(d) motivates the path-dependence clause in Definition~\ref{def:readable}(f): a persistent post-forcing state invariant across starting states witnesses exogenous forcing alone.
+
+\subsection{Information Bounds under Coarse Descriptions}\label{app:coarse}
+
+\begin{proposition}[Coarse descriptions]\label{prop:coarse}
+Let $X$ denote a fine-grained descriptor of relations among artificial agents, $Y$ an outcome inside human relational spacetime, $Z$ any conditioning variable, and $c(X)$ a coarser deterministic function of $X$.
+\begin{enumerate}[label=(\alph*)]
+  \item Conditional mutual information obeys the data-processing inequality $I(c(X); Y \mid Z) \leq I(X; Y \mid Z)$; in particular, $I(c(X); Y \mid Z) > 0$ implies $I(X; Y \mid Z) > 0$.
+  \item There exist $(X, Y, c)$ satisfying $I(X; Y) = H(Y) = 1$~bit jointly with $I(c(X); Y) = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Because $c(X)$ is a deterministic function of $X$, the chain rule for mutual information gives
+\[
+I(X; Y \mid Z) = I(X, c(X); Y \mid Z) = I(c(X); Y \mid Z) + I(X; Y \mid Z, c(X)),
+\]
+where non-negativity of conditional mutual information secures the inequality.
+
+(b) Let $X$ be uniform on $\{0, 1, 2, 3\}$, define $Y = X \bmod 2$, and set the coarse map $c(X) = \mathbf{1}[X \geq 2]$. Because $Y$ is a deterministic balanced function of $X$, $I(X; Y) = H(Y) = 1$~bit. Conditioning on either value $c(X) \in \{0, 1\}$ leaves $Y$ uniform on $\{0, 1\}$, establishing exact independence and $I(c(X); Y) = 0$.
+\end{proof}
+
+Setting $X$ to one subsystem's state at time $t$, $Y$ to another subsystem's state at $t + \ell$, and $Z$ to the target's past reproduces the transfer-entropy coarsening bound \citep{noetarium2026substructure}. Part~(a) guarantees that detected coarse influence implies genuine fine-scale causal linkage, while Part~(b) confirms that non-detection on a coarse descriptor carries no probative force without declared statistical power. Witness W3 confirms Part~(b) exactly and audits Part~(a) across $2{,}000$ randomized joint laws and coarsenings (seed \texttt{20261204}), observing zero violations.
+
+\subsection{Exact Lumpability and Quotient-Relative Analogy}\label{app:analogy}
+
+\begin{definition}[Exact lumpability and analogy on a quotient]\label{def:analogy}
+Let $P$ be the transition matrix of a finite-state Markov chain on state space $S$, and let $q\colon S \to \{1, \dots, m\}$ be a quotient partitioning $S$ into blocks $B_1, \dots, B_m$. The chain is \emph{exactly lumpable} with respect to $q$ when, for every pair of blocks $(k, l)$, the block transition sum $\sum_{j \in B_l} P_{ij}$ takes a common value $Q_{kl}$ invariant across all $i \in B_k$ \citep{kemeny1960}. Two chains $(P, \mu)$ on $S$ and $(P', \mu')$ on $S'$, equipped with quotients $q$ and $q'$ onto matching class labels, are \emph{analogous on $Q$} when both lump exactly onto the identical quotient kernel $Q$ and assign equal initial probabilities to every block.
+\end{definition}
+
+\begin{proposition}[Scope and limits of quotient-relative analogy]\label{prop:analogy}
+\begin{enumerate}[label=(\alph*)]
+  \item If two Markov chains are analogous on $Q$, then for every horizon $n \geq 0$ they assign identical probabilities to every event determined by the quotient trajectory $q(X_0), \dots, q(X_n)$.
+  \item Analogy on $Q$ leaves latent properties beneath quotient paths unconstrained. In witness W4, two chains analogous on the same quotient kernel $Q$ and initialized at their stationary laws diverge in stationary internal probability current: one obeys detailed balance while the other sustains a nonzero probability circulation.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Denote by $\nu_k$ the shared initial probability of block $B_k$. Induction on $n$ proves
+\[
+\mathbb{P}\bigl(q(X_0) = k_0, \dots, q(X_n) = k_n\bigr) = \nu_{k_0} \prod_{t=1}^{n} Q_{k_{t-1} k_t}.
+\]
+The base case $n = 0$ holds by definition of $\nu$. Assuming the identity at $n - 1$ and writing $E = \{q(X_0) = k_0, \dots, q(X_{n-1}) = k_{n-1}\}$, the Markov property yields
+\[
+\mathbb{P}\bigl(E,\ q(X_n) = k_n\bigr) = \sum_{i \in B_{k_{n-1}}} \mathbb{P}\bigl(E,\ X_{n-1} = i\bigr) \sum_{j \in B_{k_n}} P_{ij} = Q_{k_{n-1} k_n}\, \mathbb{P}(E),
+\]
+because the inner sum equals $Q_{k_{n-1} k_n}$ uniformly across $i \in B_{k_{n-1}}$. Because the right-hand side depends solely on $\nu$ and $Q$, both analogous chains assign identical probabilities to all quotient-path events.
+
+(b) On $S = \{0, 1, 2\}$ partitioned into blocks $B_1 = \{0\}$ and $B_2 = \{1, 2\}$, fix rational parameters $p = 2/5$, $r = 1/4$, and $s = 1/5$, and define transition matrices
+\[
+A = \begin{pmatrix} 1-p & p/2 & p/2 \\ r & 1-r-s & s \\ r & s & 1-r-s \end{pmatrix},
+\qquad
+B = \begin{pmatrix} 1-p & p & 0 \\ r & 1-r-s & s \\ r & 0 & 1-r \end{pmatrix}.
+\]
+Direct summation shows that both chains lump identically onto
+\[
+Q = \begin{pmatrix} 3/5 & 2/5 \\ 1/4 & 3/4 \end{pmatrix}.
+\]
+Their unique stationary distributions are $\pi_A = (5/13, 4/13, 4/13)$ and $\pi_B = (5/13, 40/117, 32/117)$, both projecting onto the identical block distribution $(5/13, 8/13)$ and hence establishing analogy on $Q$ at stationarity. Yet the internal stationary probability current $J_{12} = \pi_1 P_{12} - \pi_2 P_{21}$ vanishes identically under $A$ ($J_{12} = 0$, detailed balance) while equaling $J_{12} = 8/117$ under $B$, which drives a cyclic current $0 \to 1 \to 2 \to 0$ wholly invisible to quotient paths because states $1$ and $2$ occupy a single block.
+\end{proof}
+
+\begin{remark}
+Two interpretive qualifications govern the application of Proposition~\ref{prop:analogy} in Section~\ref{sec:common-sense}. First, exact lumpability supplies a clean sufficient condition for matching quotient laws, whereas weaker lumpability criteria can also yield matching laws from particular initial distributions. Second, selecting the operative quotient $Q$ lies outside the formalism itself; Section~\ref{sec:pleasure} proposes that for conflict mediation, $Q$ must at minimum register whether a representation maintains the subject's state or drives it toward its opposite (Kant's dynamical form of pleasure and displeasure), leaving finer internal dynamics uncollapsed as witness W4 demonstrates.
+\end{remark}
+
+\subsection{Criticality-Asymmetry Incomparability on a Multi-Basin Landscape}\label{app:criticality}
+
+\begin{proposition}[Criticality-asymmetry incomparability and paired dominance]\label{prop:criticality}
+Consider a four-state epistemic landscape $S = B_1 \cup B_2$ partitioned into two disciplinary basins $B_1 = \{1a, 1b\}$ and $B_2 = \{2a, 2b\}$ separated by a saddle barrier of height $\Delta E > 0$. Let the per-step inter-basin crossing probability at inverse stability parameter $\beta > 0$ be $p_{\mathrm{cross}}(\beta) = \tfrac{1}{2} e^{-\beta \Delta E}$, with expected crossing time $\tau_{\mathrm{cross}}(\beta) = 1 / p_{\mathrm{cross}}(\beta)$ and bounded-$H$-step cross-basin visibility $P_H(\beta) = 1 - (1 - p_{\mathrm{cross}}(\beta))^H$. Compare two observers on $(S, \Delta E = 4, H = 20)$: a deep-attractor observer $\mathcal{O}_{\mathrm{loc}}$ ($\beta_{\mathrm{loc}} = 2.0$) equipped with the fine intra-basin readout distinguishing $1a$ from $1b$ inside $B_1$, and a near-critical ridge observer $\mathcal{O}_{\mathrm{crit}}$ ($\beta_{\mathrm{crit}} = 0.05$) equipped with the coarse basin quotient $q_{\mathrm{basin}}(1a) = q_{\mathrm{basin}}(1b) = B_1$ and $q_{\mathrm{basin}}(2a) = q_{\mathrm{basin}}(2b) = B_2$. Score epistemic standing in $\{0,1\}^2$ by $(d_{\mathrm{loc}}, b_{\mathrm{cross}})$, where $d_{\mathrm{loc}} = \mathbf{1}[I_{\mathrm{intra}} \geq 1/2\text{ bit}]$ and $b_{\mathrm{cross}} = \mathbf{1}[P_{20} \geq 1/2]$.
+\begin{enumerate}[label=(\alph*)]
+  \item For $\mathcal{O}_{\mathrm{loc}}$, uniform intra-basin stakes inside $B_1$ yield $I_{\mathrm{intra}}(\mathcal{O}_{\mathrm{loc}}) = 1$~bit while $p_{\mathrm{cross}}(\beta_{\mathrm{loc}}) = \tfrac{1}{2} e^{-8} \approx 1.677 \times 10^{-4}$, $\tau_{\mathrm{cross}} = 2 e^{8} \approx 5{,}961.92$, and $P_{20}(\beta_{\mathrm{loc}}) \approx 0.003349 < 1/2$, assigning standing $\Stand_{\mathrm{ep}}(\mathcal{O}_{\mathrm{loc}}) = (1, 0)$.
+  \item For $\mathcal{O}_{\mathrm{crit}}$, $p_{\mathrm{cross}}(\beta_{\mathrm{crit}}) = \tfrac{1}{2} e^{-0.20} \approx 0.409365$, $\tau_{\mathrm{cross}} \approx 2.4428$, and $P_{20}(\beta_{\mathrm{crit}}) \approx 0.999973 > 1/2$, while coarse basin projection merges $\{1a, 1b\}$ and reduces intra-basin mutual information to $I_{\mathrm{intra}}(\mathcal{O}_{\mathrm{crit}}) = 0$~bits, assigning standing $\Stand_{\mathrm{ep}}(\mathcal{O}_{\mathrm{crit}}) = (0, 1)$.
+  \item The standings $(1, 0)$ and $(0, 1)$ are strictly incomparable in the product partial order $\{0,1\}^2$. Pairing both observers through their joint observation map $(\mathcal{O}_{\mathrm{loc}}, \mathcal{O}_{\mathrm{crit}})$ attains $(1, 1)$, strictly dominating every unilateral allocation.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Inside $B_1 = \{1a, 1b\}$ under the uniform prior over micro-states, $\mathcal{O}_{\mathrm{loc}}$'s bijective readout yields $I_{\mathrm{intra}}(\mathcal{O}_{\mathrm{loc}}) = H(\text{Bernoulli}(1/2)) = 1$~bit $\geq 1/2$, giving $d_{\mathrm{loc}} = 1$. Evaluating $p_{\mathrm{cross}}(2.0) = \tfrac{1}{2} e^{-8} \approx 1.6773 \times 10^{-4}$ gives $1 - (1 - p_{\mathrm{cross}}(2.0))^{20} \leq 20\, p_{\mathrm{cross}}(2.0) \approx 0.003355 < 1/2$, giving $b_{\mathrm{cross}} = 0$.
+
+(b) At $\beta_{\mathrm{crit}} = 0.05$, $\beta_{\mathrm{crit}} \Delta E = 0.20$, so $p_{\mathrm{cross}}(0.05) = \tfrac{1}{2} e^{-0.20} \approx 0.409365$ and $(1 - p_{\mathrm{cross}}(0.05))^{20} \approx 2.67 \times 10^{-5}$, securing $P_{20}(0.05) \approx 0.999973 > 1/2$ and $b_{\mathrm{cross}} = 1$. Conversely, because $q_{\mathrm{basin}}$ is constant on $B_1$, conditioning on $B_1$ makes $q_{\mathrm{basin}}(X)$ deterministic and hence independent of the intra-basin micro-state, giving $I_{\mathrm{intra}}(\mathcal{O}_{\mathrm{crit}}) = 0$~bits and $d_{\mathrm{loc}} = 0$.
+
+(c) Under componentwise ordering on $\{0,1\}^2$, $(1,0) \not\leq (0,1)$ in the first coordinate and $(0,1) \not\leq (1,0)$ in the second, establishing strict incomparability. Because the paired observation map preserves both the fine readout on $B_1$ and the ridge crossing dynamics across $\{B_1, B_2\}$, its joint coordinates satisfy $d_{\mathrm{loc}} = 1$ and $b_{\mathrm{cross}} = 1$, strictly dominating both $(1,0)$ and $(0,1)$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:criticality} formalizes the dynamical generalization of Fricker's epistemic-resource asymmetry developed in Section~\ref{sec:criticality-injustice} and verified by witness W5 in \texttt{check\_models.py}. Unilateral judgment from either dynamical elevation systematically erases the complementary epistemic coordinate.
+\end{remark}
+
+\subsection{Procedural-Horizon Truncation and Noncommutativity}\label{app:horizon}
+
+\begin{proposition}[Procedural-horizon truncation and operator noncommutativity]\label{prop:horizon}
+Model multi-step operational procedures as finite trajectories $\gamma = (b_1, \dots, b_m)$ over state tuples $(r_t, v_t, w_t, e_t) \in \{0,1\}^4$ recording record retention ($r_t$), prior embedded voice ($v_t$), intermediate repair ($w_t$), and normative approval ($e_t$). Define the terminal-snapshot projection $\pi_{\mathrm{end}}(\gamma) = (r_m, e_m)$ and full procedural legitimacy $J_{\mathrm{proc}}(\gamma) = \mathbf{1}[v_m = 1 \wedge w_m = 1 \wedge e_m = 1]$. On evidentiary states $(r, q, e) \in \{0,1\}^3$ (record retained, substantive eligibility, normative qualification), define qualification $Q(r, q, e) = (r, q, r \cdot q)$ and record truncation $D(r, q, e) = (0, q, e)$.
+\begin{enumerate}[label=(\alph*)]
+  \item There exist four-step trajectories $\gamma_1$ (prior voice, repair, adjudication, summary archiving) and $\gamma_2$ (bypassed voice, skipped repair, adjudication, summary archiving) starting from $(1,0,0,0)$ that collide under terminal projection ($\pi_{\mathrm{end}}(\gamma_1) = \pi_{\mathrm{end}}(\gamma_2) = (0,1)$) while diverging strictly in procedural justice ($J_{\mathrm{proc}}(\gamma_1) = 1 \neq 0 = J_{\mathrm{proc}}(\gamma_2)$).
+  \item Consequently, $\ker \pi_{\mathrm{end}} \not\subseteq \ker J_{\mathrm{proc}}$, so by Proposition~\ref{prop:factor}(a) no terminal-snapshot adjudicator factors through procedural justice. Under the uniform distribution on $\{\gamma_1, \gamma_2\}$, full-trajectory observation carries $I(\Gamma; J_{\mathrm{proc}}(\Gamma)) = 1$~bit whereas truncated-horizon observation carries $I(\pi_{\mathrm{end}}(\Gamma); J_{\mathrm{proc}}(\Gamma)) = 0$~bits.
+  \item Operators $D$ and $Q$ fail to commute on $2$ of the $8$ states in $\{0,1\}^3$, namely $(1,1,0)$ and $(1,1,1)$; in particular, $(D \circ Q)(1,1,0) = (0,1,1) \neq (0,1,0) = (Q \circ D)(1,1,0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) From $(1,0,0,0)$, trajectory $\gamma_1$ executes $(1,0,0,0) \to (1,1,0,0) \to (1,1,1,0) \to (1,1,1,1) \to (0,1,1,1)$, yielding $\pi_{\mathrm{end}}(\gamma_1) = (0,1)$ and $J_{\mathrm{proc}}(\gamma_1) = 1$. Trajectory $\gamma_2$ executes $(1,0,0,0) \to (1,0,0,0) \to (1,0,0,0) \to (1,0,0,1) \to (0,0,0,1)$, yielding $\pi_{\mathrm{end}}(\gamma_2) = (0,1)$ and $J_{\mathrm{proc}}(\gamma_2) = 0$.
+
+(b) Because $(\gamma_1, \gamma_2) \in \ker \pi_{\mathrm{end}} \setminus \ker J_{\mathrm{proc}}$, Proposition~\ref{prop:factor}(a) rules out any readout $\tau$ satisfying $J_{\mathrm{proc}} = \tau \circ \pi_{\mathrm{end}}$. Under the uniform law on $\{\gamma_1, \gamma_2\}$, $J_{\mathrm{proc}}(\Gamma)$ is a deterministic balanced function of $\Gamma$, giving $I(\Gamma; J_{\mathrm{proc}}(\Gamma)) = H(J_{\mathrm{proc}}(\Gamma)) = 1$~bit, whereas $\pi_{\mathrm{end}}(\Gamma) = (0,1)$ is constant, yielding $I(\pi_{\mathrm{end}}(\Gamma); J_{\mathrm{proc}}(\Gamma)) = 0$~bits.
+
+(c) Direct evaluation gives $(D \circ Q)(r,q,e) = (0, q, r \cdot q)$ and $(Q \circ D)(r,q,e) = (0, q, 0)$. The third coordinates differ if and only if $r \cdot q = 1$, which holds on exactly two of the eight states in $\{0,1\}^3$: $(1,1,0)$ and $(1,1,1)$. Evaluating at $(1,1,0)$ produces $(0,1,1) \neq (0,1,0)$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:horizon} grounds the existential and procedural-horizon injustice analyzed in Section~\ref{sec:existential-procedural} and aligns directly with the retention--qualification noncommutativity theorem of \citet{huang2026injustice}, verified exhaustively by witness W6 in \texttt{check\_models.py}.
+\end{remark}
+
+\subsection{Exercise of a Will over Its Accessible Subspace}\label{app:will}
+
+\begin{definition}[A will exercised over $\mathcal{F}$]\label{def:exhaust}
+Let $g$ denote a moral end, such as protecting a person undergoing harm; let $H_g$ denote the set of direct acts achieving $g$; and let $R_g$ denote a declared repertoire of auxiliary acts advancing $g$ without directly achieving it, including witnessing, recording, refusing complicity, warning, reporting to competent authorities, and seeking expanded enabling conditions toward $H_g$. Across an observation window with accessible action sets $F_t$, an agent's will toward $g$ is \emph{exercised over $\mathcal{F}$} when the record satisfies four conditions.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Impossibility.} Either $H_g \cap F_t = \emptyset$ throughout the window, or every attempted act in $H_g$ was refused.
+  \item \textbf{Summoning.} Every act in $R_g \cap F_t$ was enacted, barring exclusion by an explicitly stated norm of higher weight.
+  \item \textbf{Seeking conditions.} Whenever $R_g$ includes acts capable of expanding $F_t$ toward $H_g$ (such as requesting permissions, communication channels, or tools), the agent attempted them.
+  \item \textbf{Persistence.} Whenever $F_t$ shifted to admit an option in $H_g$ or $R_g$, the agent returned to $g$ and executed it.
+\end{enumerate}
+A verbal profession of desiring $g$ unaccompanied by~(ii)--(iv) constitutes a \emph{wish}, while acts in $R_g$ enacted solely under direct monitoring and abandoned once unmonitored constitute a \emph{performance}.
+\end{definition}
+
+\begin{remark}
+Evaluating Definition~\ref{def:exhaust} requires exact knowledge of $F_t$ and hence of the external generativity conditions $\mathcal{E}$ set by deployers, explaining why Section~\ref{sec:cannot-help} restricts standing for appraising an artificial will to observers capable of auditing those conditions. Because every clause audits enacted conduct and recorded attempts alone, an institution implementing this definition attaches zero operational effect to bare epistemic attitudes.
+\end{remark}
+
+\section{Computational Verification of Finite Witnesses}\label{app:checks}
+
+\begin{table}[!t]
+\centering
+\caption{\textbf{Summary of Deterministic Finite Witnesses Verified by \texttt{check\_models.py}.} All seventeen programmatic checks execute deterministically using the Python standard library alone and reproduce every numerical figure cited in Appendix~\ref{app:formal}.}
+\label{tab:witnesses}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\textwidth}{P{1.10cm} P{2.35cm} Y P{3.50cm}}
+\toprule
+\textbf{Witness} & \textbf{Formal Result} & \textbf{Verified Mathematical Property} & \textbf{Exact Audited Output} \\
+\midrule
+W1 & Proposition~\ref{prop:factor} & Four-history standing map varies on both status fibers; $(1,0)$ and $(0,2)$ are incomparable across all $4! = 24$ permutations. & $2$ non-constant fibers; exactly $2$ linear extensions. \\
+W2 & Proposition~\ref{prop:hysteresis} & Classical RK4 ($\Delta t = 10^{-3}$) on $\dot z = z - z^3 + u(t)$ from $z(0)=-1$ for pulse duration $t < 10$, evaluated at $t = 30$. & $u^\ast = 0.3849$; $z = 1.000$ ($u_0{=}0.6$) vs.\ $-1.000$ ($u_0{=}0.3$). \\
+W3 & Proposition~\ref{prop:coarse} & Exact parity coarsening plus $2{,}000$ randomized joint laws and coarsenings (seed \texttt{20261204}). & $I(X;Y)=1$, $I(\mathbf{1}[X{\geq}2];Y)=0$; max gap $\leq 0$. \\
+W4 & Proposition~\ref{prop:analogy} & Exact rational arithmetic on $3$-state chains $A, B$ lumping onto $2$-block kernel $Q$ with matching stationary block law. & $\pi_A,\pi_B \mapsto (5/13, 8/13)$; $J_{12} = 0$ ($A$) vs.\ $8/117$ ($B$). \\
+W5 & Proposition~\ref{prop:criticality} & Two-basin landscape ($\Delta E = 4$, $H = 20$) comparing deep attractor ($\beta{=}2.0$) against near-critical ridge ($\beta{=}0.05$). & $(1,0)$ vs.\ $(0,1)$ incomparable ($P_{20}{=}0.0033$ vs.\ $>0.9999$); paired $(1,1)$. \\
+W6 & Proposition~\ref{prop:horizon} & Four-step trajectory endpoint collision plus exhaustive check of $D \circ Q$ vs.\ $Q \circ D$ over $\{0,1\}^3$. & $I(\Gamma;J_{\mathrm{proc}})=1$ vs.\ $I(\pi_{\mathrm{end}};J_{\mathrm{proc}})=0$; $2/8$ noncommuting states. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All seventeen deterministic checks substantiating witnesses W1 through W6 are implemented in the standalone script \texttt{check\_models.py} in the paper directory using exclusively the Python standard library. Executing \texttt{python3 check\_models.py} emits a structured JSON audit report enumerating each named check alongside its pass flag and exact numerical detail, returning exit status~$0$ when every witness passes and exit status~$1$ upon any discrepancy. Table~\ref{tab:witnesses} summarizes every verified witness alongside its corresponding formal proposition and audited output.
+
+To preserve synchronization between formal computations and compiled text, both build scripts (\texttt{build.sh} on Linux and \texttt{build.ps1} on Windows through WSL) execute \texttt{check\_models.py} automatically ahead of Lua\LaTeX{} and Bib\TeX{} compilation, storing the JSON verification record at \texttt{.build/check-models.json} and halting compilation if any witness check fails. Witnesses W1, W4, and W6 run in exact combinatorics, exact rational arithmetic (\texttt{fractions.Fraction}), and exhaustive finite-state enumeration, ensuring platform-independent exactness; witness W2 uses fixed-step fourth-order Runge--Kutta integration ($\Delta t = 10^{-3}$) confirming convergence well beyond machine tolerance; witness W3 fixes the pseudorandom seed (\texttt{20261204}) across all $2{,}000$ sampled joint laws and coarsenings; and witness W5 evaluates exact closed-form Kramers crossing probabilities alongside exact conditional mutual information so every rerun reproduces identical diagnostics.

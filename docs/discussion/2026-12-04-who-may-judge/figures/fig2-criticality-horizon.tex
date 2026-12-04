@@ -1,0 +1,103 @@
+% Figure 2: Criticality-asymmetry landscape (Witness W5) and procedural-horizon truncation (Witness W6).
+% Styled to match Legal_Interpretation_Meta_Framework classical monochrome academic TikZ.
+% Total width strictly 15.60 cm (< 16.00 cm textwidth, 0pt overfull).
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm, >=Stealth, font=\scriptsize,
+  panel/.style={draw=black!28, densely dashed, line width=0.45pt, fill=black!1},
+  obsbox/.style={draw=black!85, line width=0.58pt, fill=white, inner xsep=1.5mm, inner ysep=1.2mm, align=center},
+  stepbox/.style={draw=black!80, line width=0.55pt, fill=white, minimum width=1.22cm, minimum height=0.62cm, inner sep=0.9mm, align=center},
+  endbox/.style={draw=black!90, line width=0.70pt, fill=black!5, minimum width=1.54cm, minimum height=1.42cm, inner sep=1.1mm, align=center},
+  arr/.style={-{Stealth[length=1.70mm,width=1.20mm]}, draw=black!85, line width=0.58pt},
+  darr/.style={-{Stealth[length=1.70mm,width=1.20mm]}, draw=black!70, line width=0.58pt, densely dashed},
+  ttl/.style={font=\footnotesize\bfseries, text=black, align=center},
+  lab/.style={font=\scriptsize, text=black, align=center}
+]
+
+% =========================================================================
+% Panel A (left): x in [0.00, 7.40], center x = 3.70
+% =========================================================================
+\node[ttl] at (3.70, 4.52) {(a) Criticality-Asymmetry Landscape (Witness W5)};
+
+% Top near-critical hilltop observer box
+\node[obsbox, fill=black!3, text width=6.55cm] (crit) at (3.70, 3.45)
+  {\textbf{Near-critical ridge observer $\mathcal{O}_{\mathrm{crit}}$}\\
+   wide cross-basin sight ($P_{20} > 0.9999$, $\tau \approx 2.44$);\\
+   coarse basin quotient ($0$ bits intra-basin) $\Rightarrow (0,1)$};
+
+% Double-well potential curve V(x): basins centered at x=1.90 (B1) and x=5.50 (B2), saddle at x=3.70
+\draw[black!90, line width=0.85pt, smooth]
+  plot coordinates {
+    (0.55, 2.25) (0.90, 1.35) (1.35, 0.78) (1.90, 0.62) (2.45, 0.80)
+    (3.00, 1.45) (3.70, 2.08)
+    (4.40, 1.45) (4.95, 0.80) (5.50, 0.62) (6.05, 0.78) (6.50, 1.35) (6.85, 2.25)
+  };
+
+% Sightlines from hilltop to both basins
+\draw[darr] ($(crit.south)+(-1.15,0)$) -- (1.90, 1.12);
+\draw[darr] ($(crit.south)+(1.15,0)$) -- (5.50, 1.12);
+
+% Micro-state markers inside Basin B1 and Basin B2
+\fill[black] (1.58, 0.69) circle (1.35pt) node[below=1.8pt, font=\scriptsize] {$1a$};
+\fill[black] (2.22, 0.69) circle (1.35pt) node[below=1.8pt, font=\scriptsize] {$1b$};
+\fill[black!55] (5.18, 0.69) circle (1.35pt) node[below=1.8pt, font=\scriptsize] {$2a$};
+\fill[black!55] (5.82, 0.69) circle (1.35pt) node[below=1.8pt, font=\scriptsize] {$2b$};
+
+\node[lab] at (1.90, 0.05) {\textbf{Basin $B_1$} (local stakes)};
+\node[lab] at (5.50, 0.05) {\textbf{Basin $B_2$} (adjacent field)};
+
+% Saddle barrier height annotation
+\draw[<->, black!70, line width=0.52pt] (3.70, 0.66) -- (3.70, 2.02);
+\node[lab, fill=white, inner sep=1.2pt] at (3.70, 1.34) {$\Delta E = 4$};
+
+% Bottom deep-attractor observer box (strictly bounded text width)
+\node[obsbox, text width=6.55cm] (loc) at (3.70, -1.28)
+  {\textbf{Deep-attractor observer $\mathcal{O}_{\mathrm{loc}}$ inside $B_1$}\\
+   resolves $1a \neq 1b$ ($1$ bit); suppressed crossing ($P_{20} \approx 0.003$,\\
+   $\tau \approx 5{,}962$) $\Rightarrow (1,0)$, incomparable with $(0,1)$};
+\draw[arr] (1.90, -0.18) -- (1.90, -0.62);
+
+% =========================================================================
+% Panel B (right): x in [8.20, 15.60], center x = 11.90
+% =========================================================================
+\node[ttl] at (11.90, 4.52) {(b) Procedural-Horizon Truncation (Witness W6)};
+
+% Top trajectory gamma_1 (procedurally intact)
+\node[lab, anchor=west] at (8.40, 3.76) {\textbf{Trajectory $\gamma_1$} ($J_{\mathrm{proc}} = 1$, intact voice \& repair):};
+\node[stepbox] (g1a) at (9.05, 3.00) {prior\\ voice};
+\node[stepbox] (g1b) at (10.72, 3.00) {repair\\ \& verify};
+\node[stepbox] (g1c) at (12.39, 3.00) {adjudicate\\ ($e{=}1$)};
+\draw[arr] (g1a.east) -- (g1b.west);
+\draw[arr] (g1b.east) -- (g1c.west);
+
+% Bottom trajectory gamma_2 (bypassed voice & repair)
+\node[lab, anchor=west] at (8.40, 1.48) {\textbf{Trajectory $\gamma_2$} ($J_{\mathrm{proc}} = 0$, voice bypassed):};
+\node[stepbox, densely dashed] (g2a) at (9.05, 0.72) {bypass\\ voice};
+\node[stepbox, densely dashed] (g2b) at (10.72, 0.72) {skip\\ repair};
+\node[stepbox] (g2c) at (12.39, 0.72) {adjudicate\\ ($e{=}1$)};
+\draw[darr] (g2a.east) -- (g2b.west);
+\draw[darr] (g2b.east) -- (g2c.west);
+
+% Shared terminal snapshot box (rightmost, strictly inside x=15.60)
+\node[endbox] (snap) at (14.56, 1.86) {\textbf{Terminal}\\ \textbf{snapshot}\\ $\pi_{\mathrm{end}} = (0,1)$\\[2pt] \textit{collision}};
+
+\draw[arr] (g1c.east) -- ($(snap.west)+(0,0.40)$);
+\draw[darr] (g2c.east) -- ($(snap.west)+(0,-0.40)$);
+
+% Bottom callout box (aligned identically with Panel A's bottom box, >10mm below Row 2)
+\node[obsbox, text width=6.55cm] (trunote) at (11.90, -1.28)
+  {\textbf{Truncated-horizon judgment fails factorization}\\
+   $\pi_{\mathrm{end}}(\gamma_1)=\pi_{\mathrm{end}}(\gamma_2)$ cuts $I(\pi_{\mathrm{end}}; J_{\mathrm{proc}})$ to $0$ bits (vs.\ $1$ bit);\\
+   truncation $D$ and qualification $Q$ fail to commute on $2/8$ states.};
+
+% Symmetric subtle background panel frames (exact 15.60 cm span, 8.0 mm inter-panel gap)
+\begin{scope}[on background layer]
+  \draw[panel] (0.00, -2.06) rectangle (7.40, 4.22);
+  \draw[panel] (8.20, -2.06) rectangle (15.60, 4.22);
+\end{scope}
+
+\end{tikzpicture}
+\caption{\textbf{Dynamical Criticality Asymmetry and Procedural-Horizon Truncation.} (a)~Witness W5 (Proposition~\ref{prop:criticality}): a deep-attractor observer $\mathcal{O}_{\mathrm{loc}}$ resolves fine local micro-states ($1a \neq 1b$, $1$~bit) inside basin $B_1$ while facing a saddle barrier $\Delta E = 4$ blocking cross-basin visibility ($P_{20} \approx 0.003$), whereas a near-critical hilltop observer $\mathcal{O}_{\mathrm{crit}}$ spans both basins ($P_{20} > 0.9999$) through a coarse basin quotient ($0$~bits intra-basin), placing their epistemic standings $(1,0)$ and $(0,1)$ in strict incomparability. (b)~Witness W6 (Proposition~\ref{prop:horizon}): distinct multi-step trajectories $\gamma_1$ and $\gamma_2$ collapse onto an identical terminal snapshot $\pi_{\mathrm{end}} = (0,1)$, erasing procedural voice and repair and reducing truncated-horizon mutual information about procedural legitimacy to $0$~bits.}
+\label{fig:criticality-horizon}
+\end{figure}

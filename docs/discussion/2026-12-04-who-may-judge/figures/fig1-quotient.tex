@@ -1,0 +1,74 @@
+% Figure 1: Status quotient collapse and partial order of standing over histories.
+% Styled to match Legal_Interpretation_Meta_Framework classical monochrome academic TikZ.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm, >=Stealth, font=\scriptsize,
+  hist/.style={
+    draw=black!85, line width=0.58pt, fill=white,
+    minimum width=3.55cm, minimum height=1.12cm,
+    inner xsep=1.6mm, inner ysep=1.2mm, align=center
+  },
+  cls/.style={
+    draw=black!85, line width=0.65pt, fill=black!4,
+    minimum width=3.05cm, minimum height=2.15cm,
+    inner xsep=1.6mm, inner ysep=1.4mm, align=center
+  },
+  st/.style={
+    draw=black!85, line width=0.62pt, fill=white,
+    minimum width=1.18cm, minimum height=0.62cm,
+    inner sep=1.4mm, align=center
+  },
+  hasse/.style={draw=black!85, line width=0.62pt},
+  qmap/.style={-{Stealth[length=1.85mm,width=1.30mm]}, draw=black!80, line width=0.60pt, densely dashed},
+  incomp/.style={draw=black!65, line width=0.72pt, dotted},
+  ttl/.style={font=\footnotesize\bfseries, text=black, align=center},
+  lab/.style={font=\scriptsize, text=black, align=center}
+]
+
+% Left panel: four historical trajectories (x = 1.85)
+\node[ttl] at (1.85, 3.05) {Histories $\Hist$};
+\node[hist] (h1) at (1.85, 2.05) {$h_1$ (human)\\ subjected, recognizes\\ standing $(1,2)$};
+\node[hist] (h2) at (1.85, 0.65) {$h_2$ (human)\\ subjected, lacks recognition\\ standing $(1,0)$};
+\node[hist] (h3) at (1.85, -0.75) {$h_3$ (artificial agent)\\ unsubjected, recognizes\\ standing $(0,2)$};
+\node[hist] (h4) at (1.85, -2.15) {$h_4$ (artificial agent)\\ unsubjected, lacks recognition\\ standing $(0,0)$};
+
+% Middle panel: status quotient (x = 6.75; gap = 6.75 - 1.525 - (1.85 + 1.775) = 1.60 cm >= 8mm)
+\node[ttl] at (6.75, 3.05) {Status Quotient $q(\Hist)$};
+\node[cls] (ch) at (6.75, 1.35) {\textbf{Class ``human''}\\[2pt] fiber standings\\ $\{(1,2),\,(1,0)\}$\\[2pt] \textit{non-constant on fiber}};
+\node[cls] (ca) at (6.75, -1.45) {\textbf{Class ``AI''}\\[2pt] fiber standings\\ $\{(0,2),\,(0,0)\}$\\[2pt] \textit{non-constant on fiber}};
+
+% Clean non-crossing arrows from histories to status fibers
+\draw[qmap] (h1.east) -- ($(ch.west)+(0,0.45)$);
+\draw[qmap] (h2.east) -- ($(ch.west)+(0,-0.45)$);
+\draw[qmap] (h3.east) -- ($(ca.west)+(0,0.45)$);
+\draw[qmap] (h4.east) -- ($(ca.west)+(0,-0.45)$);
+
+% Right panel: Hasse diagram of partial order (center x = 12.25; wider horizontal separation for crisp edge-label clearance)
+\node[ttl] at (12.25, 3.05) {Partial Order of Standings $(P,\leq)$};
+\node[st, fill=black!3] (top) at (12.25, 1.95) {$(1,2)$};
+\node[st] (l) at (10.45, 0.10) {$(1,0)$};
+\node[st] (r) at (14.05, 0.10) {$(0,2)$};
+\node[st, fill=black!3] (bot) at (12.25, -1.75) {$(0,0)$};
+
+\draw[hasse] (bot) -- (l);
+\draw[hasse] (bot) -- (r);
+\draw[hasse] (l) -- (top);
+\draw[hasse] (r) -- (top);
+\draw[incomp] (l.east) -- (r.west);
+\node[lab, fill=white, inner sep=2.0pt] at (12.25, 0.10) {incomparable};
+
+\node[lab, text width=5.4cm] at (12.25, -2.75) {Two linear extensions of $(P,\leq)$:\\ $(0,0)<(0,2)<(1,0)<(1,2)$\\ $(0,0)<(1,0)<(0,2)<(1,2)$};
+
+% Subtle background framing separating panels cleanly
+\begin{scope}[on background layer]
+  \node[draw=black!25, densely dashed, line width=0.42pt, fill=black!1,
+        fit=(h1)(h4), inner sep=2.2mm] {};
+  \node[draw=black!25, densely dashed, line width=0.42pt, fill=black!1,
+        fit=(ch)(ca), inner sep=2.2mm] {};
+\end{scope}
+
+\end{tikzpicture}
+\caption{\textbf{Status Quotient Collapse and Incomparable Standings over Histories.} Left: four historical trajectories partitioned under two status labels, each mapped to a standing pair $(\text{authorship claim}, \text{epistemic weight})$ ordered componentwise. Middle: the status quotient $q$ identifies trajectories sharing a status label and produces non-constant fibers, so no status rule factors through standing (Proposition~\ref{prop:factor}(a)). Right: the image partial order $(P,\leq)$ contains the incomparable pair $(1,0)$ and $(0,2)$, admitting two opposite linear extensions whose selection constitutes an act of legislation (Proposition~\ref{prop:factor}(b)).}
+\label{fig:quotient}
+\end{figure}
