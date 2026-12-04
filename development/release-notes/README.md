@@ -13,7 +13,7 @@ A running record, for readers, of what each commit made possible or better, in t
 
 | Date | Commits |
 |---|---|
-| [2026-12-04](2026-12-04.md) | Scrutiny of laws: readings, regimes and results in declared spaces; a discussion paper on who may judge in human–AI communities; norms read from the record, the charter as one of their carriers |
+| [2026-12-04](2026-12-04.md) | Substructures and influence, searched by any algorithm, and a survey of the models of nature; scrutiny of laws: readings, regimes and results in declared spaces; a discussion paper on who may judge in human–AI communities; norms read from the record, the charter as one of their carriers |
 | [2026-12-03](2026-12-03.md) | Value made together realised into a group's fund and paid as acts, in whole units, with its ledger; people with keys, agents at work and relations between groups; value made together; the society's record of events read as a spin spacetime; Koinonia on your own computer: how to run it, and an option that builds its engines first |
 | [2026-12-02](2026-12-02.md) | Groups at every scale: groups formed within groups, a group's own law, kinds of group as data, Koinonia's page designed again, the studies in a folder of their own |
 | [2026-11-29](2026-11-29.md) | The Koinonia Community Observatory |

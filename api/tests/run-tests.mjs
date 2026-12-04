@@ -779,6 +779,22 @@ if (!python) {
   }
   assert('api: check_scrutiny.py ran to the end', scr.status === 0 && told_scr > 0, (scr.stderr || '').trim().split('\n').slice(-4).join(' | '));
 
+  // Substructures and influence searched by any algorithm at the edge (check_substructure.py, kinesis's decision 0010): the six
+  // algorithms offered, the exhaustive search of a small space, five of heuresis's algorithms each finding the drive's lag in eight
+  // seeds within a budget of distinct assessments, the best confirmed as influence and an independent source not detected, refusals.
+  const sub = spawnSync(python, [resolve(HERE, 'check_substructure.py')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 900000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  let told_sub = 0;
+  for (const line of (sub.stdout || '').split('\n')) {
+    if (!line.startsWith('{')) continue;
+    let rec;
+    try { rec = JSON.parse(line); } catch { continue; }
+    told_sub++;
+    if (rec.kind === 'assert') assert(rec.name, rec.ok, rec.detail || '');
+    else if (rec.kind === 'skip') skip(rec.name);
+  }
+  assert('api: check_substructure.py ran to the end', sub.status === 0 && told_sub > 0, (sub.stderr || '').trim().split('\n').slice(-4).join(' | '));
+
   // A community's greenhouse gas inventory and its mitigation at the edge (check_emissions.py, ADR 0147): declarations refused, and,
   // where the Urban Studio's materials plug-in has built its engine, a town's levels, measures that overlap, a pathway, values by hand.
   const ems = spawnSync(python, [resolve(HERE, 'check_emissions.py')],

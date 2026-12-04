@@ -82,6 +82,17 @@ here.field("gfs-forecast").sample("tmp2m", 139.69, 35.69, "now+1d")
 
 The two cannot drift apart, and the checks hold them to each other exactly.
 
+### 2.23 Substructures and Influence, Searched by Any Algorithm
+
+`science::substructure` ([`cpp/science/substructure.hpp`](cpp/science/substructure.hpp), [ADR 0212](../development/decisions/0212-substructures-and-influence.md)) composes kinesis's `substructure` with heuresis. The question is which coarse description of one system at t tells about which of another at t + ℓ. A request holds a setting (the source's, target's and possibly a condition's records, the discovery part, the bounds of the space) and names one of six algorithms: exhaustive, random, genetic, NSGA-II, MAP-Elites or annealing.
+
+- **One form of result.** Every algorithm drives the space's operators and the assessment. The result is the same kind of thing whichever ran: the distinct hypotheses assessed, the best by held-out gain, the front of gain against complexity, and the progress.
+- **The budget is in distinct assessments.** An assessment is deterministic in its hypothesis and is kept, so a revisit is free; calls are capped.
+- **Gains are of the discovery part.** They are biased upward by the choosing. `confirm`, or a search's `confirm`, reads the rest of the record once, with refitted circular or seasonal shifts, Holm's adjustment and verdicts of influence, not detected or undecidable.
+- **Operations:** `substructure.algorithms`, `.assess`, `.search`, `.agglomerate`, `.confirm`.
+
+`science.substructure` ([`python/science/substructure.py`](python/science/substructure.py)) asks the engine from scripts and builds settings, structures and hypotheses. Its `compare` gives the same budget to several algorithms and seeds. `api/tests/check_substructure.py` holds it (26 checks).
+
 ### 2.22 Critical Transitions for Any Work
 
 `science::transitions` ([`cpp/science/transitions.hpp`](cpp/science/transitions.hpp), [ADR 0135](../development/decisions/0135-detectors-of-critical-transitions.md)) composes kinesis's detectors of critical transitions with the climate domain's models for any work's engine. A request holds a space, a record and options; nothing is read from a file.
