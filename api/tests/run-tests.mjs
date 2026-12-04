@@ -795,6 +795,22 @@ if (!python) {
   }
   assert('api: check_substructure.py ran to the end', sub.status === 0 && told_sub > 0, (sub.stderr || '').trim().split('\n').slice(-4).join(' | '));
 
+  // Language in place and relation at the edge (check_linguistics.py, ADR 0215): a declared language checked, parsed, drawn from,
+  // coined in and derived; a corpus of a lane of murals read at instants, seen through its protocols, written as TriG and read back,
+  // a view that may not leave refused; the landscape, vitality, shift and the lives of relations; a holding's bytes inspected.
+  const lng = spawnSync(python, [resolve(HERE, 'check_linguistics.py')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 900000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  let told_lng = 0;
+  for (const line of (lng.stdout || '').split('\n')) {
+    if (!line.startsWith('{')) continue;
+    let rec;
+    try { rec = JSON.parse(line); } catch { continue; }
+    told_lng++;
+    if (rec.kind === 'assert') assert(rec.name, rec.ok, rec.detail || '');
+    else if (rec.kind === 'skip') skip(rec.name);
+  }
+  assert('api: check_linguistics.py ran to the end', lng.status === 0 && told_lng > 0, (lng.stderr || '').trim().split('\n').slice(-4).join(' | '));
+
   // A community's greenhouse gas inventory and its mitigation at the edge (check_emissions.py, ADR 0147): declarations refused, and,
   // where the Urban Studio's materials plug-in has built its engine, a town's levels, measures that overlap, a pathway, values by hand.
   const ems = spawnSync(python, [resolve(HERE, 'check_emissions.py')],

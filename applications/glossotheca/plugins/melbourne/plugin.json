@@ -1,0 +1,14 @@
+{
+  "title": "Melbourne: public art and the languages of home",
+  "about": "The City of Melbourne's catalogue of its public artworks, fountains, monuments and outdoor artworks (CC BY 4.0), read as a corpus: each artwork an entity at its place and date, each artist an agent, each catalogue record an item of the City's that attests who made what, and each transcribed inscription a sign whose language the record does not say. Beside it the Census of 2021's languages used at home by SA1 and the series of 2011, 2016 and 2021 by SA2 (ABS, CC BY 4.0), read by the Atlas and the analyses and never written into the corpus as items. On top of the real record, a layer every part of which is invented and says so: residents who visit artworks near their homes, say what they love in six languages, and made Telari, a language of signs for their lane, whose sentences are drawn from its grammar, heard in a synthesised recording, seen on a sign and in a short film, and transcribed.",
+  "domains": ["linguistics"],
+  "theory": "domains/linguistics/theory/language-in-place-and-relation.md",
+  "templates": [
+    {
+      "id": "public-art",
+      "title": "Public art and the languages of home (Melbourne, with an invented layer)",
+      "about": "463 public artworks from the City's catalogue with their artists and inscriptions, and an invented layer of residents, their visits and attitudes, and Telari, a language they made. The invented layer is marked invented on every item, entity and attestation, and a layer that admits no invented items reads the City's record alone.",
+      "needs": ["data/cache/products/languages-of-place/melbourne.json (python data/products/languages_of_place.py)"]
+    }
+  ]
+}

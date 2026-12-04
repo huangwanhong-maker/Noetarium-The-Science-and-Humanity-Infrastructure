@@ -1,0 +1,1539 @@
+{
+ "corpus": {
+  "entities": 618,
+  "items": 1229,
+  "attestations": 923,
+  "materials": 6,
+  "languages_declared": 2,
+  "protocols": 2,
+  "consents": 14,
+  "faults": 0,
+  "schema_problems": 0,
+  "items_by_kind": {
+   "text": 1110,
+   "sign": 94,
+   "conversation": 15,
+   "utterance": 10
+  },
+  "items_by_origin": {
+   "attested": 463,
+   "transcribed": 93,
+   "invented": 667,
+   "generated": 6
+  },
+  "entities_by_kind": {
+   "group": 2,
+   "language": 9,
+   "artwork": 463,
+   "agent": 114,
+   "artificial_agent": 1,
+   "place": 15,
+   "person": 14
+  },
+  "attestations_by_relation": {
+   "made": 225,
+   "speaks": 15,
+   "lives_in": 14,
+   "member_of": 14,
+   "visits": 640,
+   "loves": 6,
+   "likes": 6,
+   "remembers": 1,
+   "dislikes": 1,
+   "used_at": 1
+  },
+  "artworks_in_catalogue": 463,
+  "notes": [
+   "463 artworks from the City's catalogue, 93 inscriptions, 225 attestations of who made what",
+   "640 visits drawn by the declared relational event model (inertia 1.0, nearness 1.5) among 14 residents and the 60 works nearest the lane, seed 20261205",
+   "six Telari sentences drawn from seed 2025 (grammar digest a111533a53df…)",
+   "the invented record runs from 2025-01-06 to 2026-11-27"
+  ],
+  "holdings": {
+   "ana-i-love-this-art.wav": {
+    "media_type": "audio/wav",
+    "bytes": 44204
+   },
+   "lane-sign.png": {
+    "media_type": "image/png",
+    "bytes": 13851
+   },
+   "telari-motto.wav": {
+    "media_type": "audio/wav",
+    "bytes": 53164
+   },
+   "lane-sign.mp4": {
+    "media_type": "video/mp4",
+    "bytes": 30064
+   },
+   "telari-motto.eaf": {
+    "media_type": "text/xml",
+    "bytes": 1841
+   },
+   "lane-sign.ttl": {
+    "media_type": "text/turtle",
+    "bytes": 594
+   }
+  },
+  "sha256": "e0f7cc048b7a35a5d1ad6a1ebe2e7b8c083b240dcc2260146edfe0522bed15df"
+ },
+ "readings": {
+  "ana_loves_flinders": [
+   {
+    "at": "2025-12-01",
+    "state": "holds",
+    "by_inertia": true,
+    "for": [
+     "att-ana"
+    ],
+    "against": [],
+    "standing": "proposed"
+   },
+   {
+    "at": "2026-03-15",
+    "state": "contested",
+    "by_inertia": false,
+    "for": [
+     "att-ana-again"
+    ],
+    "against": [
+     "att-chen-denies"
+    ],
+    "standing": "proposed"
+   },
+   {
+    "at": "2026-04-15",
+    "state": "contested",
+    "by_inertia": false,
+    "for": [
+     "att-ana-again"
+    ],
+    "against": [
+     "att-chen-denies"
+    ],
+    "standing": "proposed"
+   },
+   {
+    "at": "2026-07-01",
+    "state": "holds",
+    "by_inertia": false,
+    "for": [
+     "att-ana-again"
+    ],
+    "against": [],
+    "standing": "proposed"
+   },
+   {
+    "at": "2026-12-31",
+    "state": "holds",
+    "by_inertia": false,
+    "for": [
+     "att-ana-again"
+    ],
+    "against": [],
+    "standing": "proposed"
+   }
+  ],
+  "ben_loves_340": [
+   {
+    "at": "2022-06-01",
+    "state": "none",
+    "by_inertia": false,
+    "for": [],
+    "against": [],
+    "standing": "proposed"
+   },
+   {
+    "at": "2024-06-01",
+    "state": "holds",
+    "by_inertia": true,
+    "for": [
+     "att-ben-began"
+    ],
+    "against": [],
+    "standing": "proposed"
+   },
+   {
+    "at": "2026-05-01",
+    "state": "holds",
+    "by_inertia": true,
+    "for": [
+     "att-ben-began"
+    ],
+    "against": [],
+    "standing": "proposed"
+   },
+   {
+    "at": "2026-06-15",
+    "state": "ended",
+    "by_inertia": false,
+    "for": [],
+    "against": [
+     "att-ben-ended"
+    ],
+    "standing": "proposed"
+   },
+   {
+    "at": "2026-09-01",
+    "state": "ended",
+    "by_inertia": true,
+    "for": [],
+    "against": [
+     "att-ben-ended"
+    ],
+    "standing": "proposed"
+   }
+  ],
+  "giulia_likes_356": [
+   {
+    "at": "2002-06-01",
+    "state": "none",
+    "by_inertia": false,
+    "for": [],
+    "against": [],
+    "standing": "proposed"
+   },
+   {
+    "at": "2010-01-01",
+    "state": "holds",
+    "by_inertia": true,
+    "for": [
+     "att-giulia-began"
+    ],
+    "against": [],
+    "standing": "proposed"
+   },
+   {
+    "at": "2025-11-01",
+    "state": "ended",
+    "by_inertia": true,
+    "for": [],
+    "against": [
+     "att-giulia"
+    ],
+    "standing": "proposed"
+   }
+  ],
+  "ana_default_layer": {
+   "at": "2026-07-01",
+   "state": "none",
+   "by_inertia": false,
+   "for": [],
+   "against": [],
+   "standing": "proposed"
+  },
+  "ben_horizon_one_year": {
+   "at": "2025-06-01",
+   "state": "none",
+   "by_inertia": true,
+   "for": [],
+   "against": [],
+   "standing": "proposed"
+  },
+  "ana_spans": [
+   {
+    "start": 1741345200,
+    "end": 1772323200,
+    "state": "holds"
+   },
+   {
+    "start": 1772323200,
+    "end": 1780272000,
+    "state": "contested"
+   },
+   {
+    "start": 1780272000,
+    "end": null,
+    "state": "holds"
+   }
+  ],
+  "ben_spans": [
+   {
+    "start": 1672531200,
+    "end": 1780272000,
+    "state": "holds"
+   }
+  ]
+ },
+ "views": [
+  {
+   "reader": {
+    "id": "visitor"
+   },
+   "at": "2026-07-20",
+   "shown": false,
+   "why_withheld": "protocol family-winter: members in its roles only",
+   "place": null,
+   "items_shown": 1228,
+   "exportable": true
+  },
+  {
+   "reader": {
+    "id": "cousin",
+    "roles": [
+     "family"
+    ]
+   },
+   "at": "2026-07-20",
+   "shown": true,
+   "why_withheld": null,
+   "place": "cell:8",
+   "items_shown": 1229,
+   "exportable": false
+  },
+  {
+   "reader": {
+    "id": "cousin",
+    "roles": [
+     "family"
+    ]
+   },
+   "at": "2026-11-20",
+   "shown": false,
+   "why_withheld": "protocol family-winter: not seen in this month",
+   "place": null,
+   "items_shown": 1228,
+   "exportable": true
+  },
+  {
+   "reader": {
+    "id": "keeper",
+    "keeper": true
+   },
+   "at": "2026-11-20",
+   "shown": true,
+   "why_withheld": null,
+   "place": "cell:8",
+   "items_shown": 1229,
+   "exportable": false
+  }
+ ],
+ "landscape": {
+  "signs_attested": {
+   "visibility": [
+    {
+     "language": "cmn",
+     "signs": 0,
+     "total": 93,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03966750261173513,
+     "undetermined": 93,
+     "upper_bound": 1,
+     "census": 0.06779492453754687,
+     "reading": "undetermined"
+    },
+    {
+     "language": "el",
+     "signs": 0,
+     "total": 93,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03966750261173513,
+     "undetermined": 93,
+     "upper_bound": 1,
+     "census": 0.019383492861266487,
+     "reading": "undetermined"
+    },
+    {
+     "language": "en",
+     "signs": 0,
+     "total": 93,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03966750261173513,
+     "undetermined": 93,
+     "upper_bound": 1,
+     "census": 0.6626845325014917,
+     "reading": "undetermined"
+    },
+    {
+     "language": "it",
+     "signs": 0,
+     "total": 93,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03966750261173513,
+     "undetermined": 93,
+     "upper_bound": 1,
+     "census": 0.015859000916901553,
+     "reading": "undetermined"
+    },
+    {
+     "language": "und",
+     "signs": 93,
+     "total": 93,
+     "share": 1,
+     "lower": 0.9603324973882651,
+     "upper": 1,
+     "undetermined": 0,
+     "upper_bound": 1,
+     "census": null,
+     "reading": "no census"
+    },
+    {
+     "language": "vi",
+     "signs": 0,
+     "total": 93,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03966750261173513,
+     "undetermined": 93,
+     "upper_bound": 1,
+     "census": 0.029352977989511423,
+     "reading": "undetermined"
+    },
+    {
+     "language": "yue",
+     "signs": 0,
+     "total": 93,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03966750261173513,
+     "undetermined": 93,
+     "upper_bound": 1,
+     "census": 0.021736388378151547,
+     "reading": "undetermined"
+    }
+   ],
+   "diversity": {
+    "counts": {},
+    "items": 0,
+    "undetermined": 93,
+    "observed": [
+     0,
+     0,
+     0
+    ],
+    "estimate": [
+     0,
+     0,
+     0
+    ],
+    "coverage": 0,
+    "chao1": {
+     "estimate": 0,
+     "lower": 0,
+     "upper": 0
+    }
+   }
+  },
+  "signs_with_made": {
+   "visibility": [
+    {
+     "language": "cmn",
+     "signs": 0,
+     "total": 94,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03926207629154471,
+     "undetermined": 93,
+     "upper_bound": 0.998119604251912,
+     "census": 0.06779492453754687,
+     "reading": "undetermined"
+    },
+    {
+     "language": "el",
+     "signs": 0,
+     "total": 94,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03926207629154471,
+     "undetermined": 93,
+     "upper_bound": 0.998119604251912,
+     "census": 0.019383492861266487,
+     "reading": "undetermined"
+    },
+    {
+     "language": "en",
+     "signs": 1,
+     "total": 94,
+     "share": 0.010638297872340425,
+     "lower": 0.0018803957480879388,
+     "upper": 0.05782291296278561,
+     "undetermined": 93,
+     "upper_bound": 1,
+     "census": 0.6626845325014917,
+     "reading": "undetermined"
+    },
+    {
+     "language": "it",
+     "signs": 0,
+     "total": 94,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03926207629154471,
+     "undetermined": 93,
+     "upper_bound": 0.998119604251912,
+     "census": 0.015859000916901553,
+     "reading": "undetermined"
+    },
+    {
+     "language": "telari",
+     "signs": 1,
+     "total": 94,
+     "share": 0.010638297872340425,
+     "lower": 0.0018803957480879388,
+     "upper": 0.05782291296278561,
+     "undetermined": 93,
+     "upper_bound": 1,
+     "census": null,
+     "reading": "no census"
+    },
+    {
+     "language": "und",
+     "signs": 93,
+     "total": 94,
+     "share": 0.9893617021276596,
+     "lower": 0.9421770870372144,
+     "upper": 0.998119604251912,
+     "undetermined": 0,
+     "upper_bound": 0.998119604251912,
+     "census": null,
+     "reading": "no census"
+    },
+    {
+     "language": "vi",
+     "signs": 0,
+     "total": 94,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03926207629154471,
+     "undetermined": 93,
+     "upper_bound": 0.998119604251912,
+     "census": 0.029352977989511423,
+     "reading": "undetermined"
+    },
+    {
+     "language": "yue",
+     "signs": 0,
+     "total": 94,
+     "share": 0,
+     "lower": 0,
+     "upper": 0.03926207629154471,
+     "undetermined": 93,
+     "upper_bound": 0.998119604251912,
+     "census": 0.021736388378151547,
+     "reading": "undetermined"
+    }
+   ],
+   "diversity": {
+    "counts": {
+     "en": 1,
+     "telari": 1
+    },
+    "items": 2,
+    "undetermined": 93,
+    "observed": [
+     2,
+     2,
+     2
+    ],
+    "estimate": [
+     2.5,
+     3.374999999999999,
+     null
+    ],
+    "coverage": 0.6666666666666667,
+    "chao1": {
+     "estimate": 2.5,
+     "lower": 2.0367228898418315,
+     "upper": 8.80774310183023
+    }
+   }
+  },
+  "speech_with_made": {
+   "visibility": [
+    {
+     "language": "cmn",
+     "signs": 2,
+     "total": 25,
+     "share": 0.08,
+     "lower": 0.02222040128484759,
+     "upper": 0.2496610895039531,
+     "undetermined": 0,
+     "upper_bound": 0.2496610895039531,
+     "census": 0.06779492453754687,
+     "reading": "within"
+    },
+    {
+     "language": "el",
+     "signs": 1,
+     "total": 25,
+     "share": 0.04,
+     "lower": 0.007096233501987251,
+     "upper": 0.19544063736193729,
+     "undetermined": 0,
+     "upper_bound": 0.19544063736193729,
+     "census": 0.019383492861266487,
+     "reading": "within"
+    },
+    {
+     "language": "en",
+     "signs": 19,
+     "total": 25,
+     "share": 0.76,
+     "lower": 0.5657031664457093,
+     "upper": 0.8850368630659855,
+     "undetermined": 0,
+     "upper_bound": 0.8850368630659855,
+     "census": 0.6626845325014917,
+     "reading": "within"
+    },
+    {
+     "language": "it",
+     "signs": 1,
+     "total": 25,
+     "share": 0.04,
+     "lower": 0.007096233501987251,
+     "upper": 0.19544063736193729,
+     "undetermined": 0,
+     "upper_bound": 0.19544063736193729,
+     "census": 0.015859000916901553,
+     "reading": "within"
+    },
+    {
+     "language": "vi",
+     "signs": 1,
+     "total": 25,
+     "share": 0.04,
+     "lower": 0.007096233501987251,
+     "upper": 0.19544063736193729,
+     "undetermined": 0,
+     "upper_bound": 0.19544063736193729,
+     "census": 0.029352977989511423,
+     "reading": "within"
+    },
+    {
+     "language": "yue",
+     "signs": 1,
+     "total": 25,
+     "share": 0.04,
+     "lower": 0.007096233501987251,
+     "upper": 0.19544063736193729,
+     "undetermined": 0,
+     "upper_bound": 0.19544063736193729,
+     "census": 0.021736388378151547,
+     "reading": "within"
+    }
+   ],
+   "diversity": {
+    "counts": {
+     "cmn": 2,
+     "el": 1,
+     "en": 19,
+     "it": 1,
+     "vi": 1,
+     "yue": 1
+    },
+    "items": 25,
+    "undetermined": 0,
+    "observed": [
+     6,
+     2.5235090832504534,
+     1.6937669376693767
+    ],
+    "estimate": [
+     13.68,
+     3.270472667694395,
+     1.744186046511628
+    ],
+    "coverage": 0.843265306122449,
+    "chao1": {
+     "estimate": 13.68,
+     "lower": 6.946429957725286,
+     "upper": 68.3209351294863
+    }
+   }
+  },
+  "census_english_only": 0.6626845325014917,
+  "census_mandarin": 0.06779492453754687,
+  "census_persons_stated": 412258.0,
+  "inscriptions_in_catalogue": 93
+ },
+ "shift": {
+  "observations": [
+   {
+    "t": 2011,
+    "mandarin": 17041.0,
+    "english_only": 305039.0,
+    "share": 0.052909215101838054
+   },
+   {
+    "t": 2016,
+    "mandarin": 37394.0,
+    "english_only": 343144.0,
+    "share": 0.0982661389926893
+   },
+   {
+    "t": 2021,
+    "mandarin": 31833.0,
+    "english_only": 388752.0,
+    "share": 0.07568743535789436
+   }
+  ],
+  "sa2s": 51,
+  "monotone": false,
+  "fit_a_fixed": {
+   "identified": false,
+   "note": "not identified: as many parameters as observations or more; a declared reading, not an estimate; the shares turn, and no path of a one-dimensional autonomous flow does: they are outside the model whatever its parameters",
+   "parameters": {
+    "a": 1.31,
+    "s": 0.9999999999999722,
+    "c": 0.06120895490829812,
+    "mu": 0,
+    "x_in": 0
+   },
+   "rmse": 0.01643044625150469
+  },
+  "fit_a_free": {
+   "identified": false,
+   "note": "not identified: as many parameters as observations or more; a declared reading, not an estimate; the shares turn, and no path of a one-dimensional autonomous flow does: they are outside the model whatever its parameters",
+   "parameters": {
+    "a": 5.332679649012047e-11,
+    "s": 0.08699327273400265,
+    "c": 1.5960716678510558,
+    "mu": 0,
+    "x_in": 0
+   },
+   "rmse": 0.009237798233607658
+  },
+  "paths": {
+   "s=0.3": {
+    "x2061": [
+     2061,
+     0.0025495996079026974
+    ],
+    "fixed_points": [
+     {
+      "x": 0,
+      "slope": -0.06979716595766504,
+      "stable": true
+     },
+     {
+      "x": 0.9389585907257124,
+      "slope": 0.00912017863313741,
+      "stable": false
+     },
+     {
+      "x": 1,
+      "slope": -0.02952673801908714,
+      "stable": true
+     }
+    ]
+   },
+   "s=0.45": {
+    "x2061": [
+     2061,
+     0.007171198057939153
+    ],
+    "fixed_points": [
+     {
+      "x": 0,
+      "slope": -0.05469575548649746,
+      "stable": true
+     },
+     {
+      "x": 0.656407364931982,
+      "slope": 0.01224328545490483,
+      "stable": false
+     },
+     {
+      "x": 1,
+      "slope": -0.04462814848228946,
+      "stable": true
+     }
+    ]
+   },
+   "s=0.5": {
+    "x2061": [
+     2061,
+     0.010301645791847152
+    ],
+    "fixed_points": [
+     {
+      "x": 0,
+      "slope": -0.049661951996108275,
+      "stable": true
+     },
+     {
+      "x": 0.5,
+      "slope": 0.012502947260850663,
+      "stable": false
+     },
+     {
+      "x": 1,
+      "slope": -0.04966195197002357,
+      "stable": true
+     }
+    ]
+   },
+   "s=0.55": {
+    "x2061": [
+     2061,
+     0.014949639606676755
+    ],
+    "fixed_points": [
+     {
+      "x": 0,
+      "slope": -0.04462814850571907,
+      "stable": true
+     },
+     {
+      "x": 0.34359263506801785,
+      "slope": 0.012243285468782618,
+      "stable": false
+     },
+     {
+      "x": 1,
+      "slope": -0.054695755457757685,
+      "stable": true
+     }
+    ]
+   }
+  }
+ },
+ "dynamics": {
+  "models": {
+   "inertia+popularity": {
+    "coefficients": [
+     {
+      "name": "inertia",
+      "beta": 1.3954999787693514,
+      "se": 0.09557820117268258,
+      "z": 14.600609361208635,
+      "p": 2.7834630292941844e-48
+     },
+     {
+      "name": "popularity",
+      "beta": -0.13104842679451184,
+      "se": 0.09647190122953371,
+      "z": -1.3584103259529516,
+      "p": 0.1743335195477314
+     }
+    ],
+    "events": 512,
+    "log_likelihood": -3348.9100485604918,
+    "null_log_likelihood": -3447.501768620699,
+    "held_out": {
+     "events": 128,
+     "mean_reciprocal_rank": 0.0369764826473158,
+     "uniform_reciprocal_rank": 0.00870382461515638,
+     "within_5": 0.0546875
+    },
+    "largest_risk_set": 840,
+    "senders": 14,
+    "receivers": 60
+   },
+   "inertia+popularity+nearness": {
+    "coefficients": [
+     {
+      "name": "inertia",
+      "beta": 1.1114272771969318,
+      "se": 0.09962216604173853,
+      "z": 11.156425536173135,
+      "p": 6.661644313218324e-29
+     },
+     {
+      "name": "popularity",
+      "beta": -0.07253216474059307,
+      "se": 0.097252518688398,
+      "z": -0.74581271229581,
+      "p": 0.4557805596167068
+     },
+     {
+      "name": "nearness",
+      "beta": 1.6365261221791738,
+      "se": 0.1879481132874427,
+      "z": 8.7073293450747,
+      "p": 3.111181260790041e-18
+     }
+    ],
+    "events": 512,
+    "log_likelihood": -3312.7588971314667,
+    "null_log_likelihood": -3447.501768620699,
+    "held_out": {
+     "events": 128,
+     "mean_reciprocal_rank": 0.03938284275250477,
+     "uniform_reciprocal_rank": 0.00870382461515638,
+     "within_5": 0.0625
+    },
+    "largest_risk_set": 840,
+    "senders": 14,
+    "receivers": 60
+   },
+   "inertia+popularity+activity+recency": {
+    "coefficients": [
+     {
+      "name": "inertia",
+      "beta": 1.1443591114747786,
+      "se": 0.11739183747386868,
+      "z": 9.748200012028196,
+      "p": 1.8776790866220571e-22
+     },
+     {
+      "name": "popularity",
+      "beta": -0.0789979107061499,
+      "se": 0.09715415109802278,
+      "z": -0.8131192523770362,
+      "p": 0.41614968928750024
+     },
+     {
+      "name": "activity",
+      "beta": 0.6476814319926774,
+      "se": 0.09317150072944518,
+      "z": 6.951497259590553,
+      "p": 3.614294335851508e-12
+     },
+     {
+      "name": "recency",
+      "beta": -0.00462383631895353,
+      "se": 0.2624104596975221,
+      "z": -0.01762062504781014,
+      "p": 0.9859415028218469
+     }
+    ],
+    "events": 512,
+    "log_likelihood": -3322.911756120824,
+    "null_log_likelihood": -3447.501768620699,
+    "held_out": {
+     "events": 128,
+     "mean_reciprocal_rank": 0.037215664422495236,
+     "uniform_reciprocal_rank": 0.00870382461515638,
+     "within_5": 0.0546875
+    },
+    "largest_risk_set": 840,
+    "senders": 14,
+    "receivers": 60
+   },
+   "inertia+popularity+activity+recency+nearness": {
+    "coefficients": [
+     {
+      "name": "inertia",
+      "beta": 1.086512964286844,
+      "se": 0.11747588062766036,
+      "z": 9.248817361331774,
+      "p": 2.2699019115872822e-20
+     },
+     {
+      "name": "popularity",
+      "beta": -0.07012869102113267,
+      "se": 0.09732968525388493,
+      "z": -0.7205272557719843,
+      "p": 0.47120042447696087
+     },
+     {
+      "name": "activity",
+      "beta": 0.13365534895734024,
+      "se": 0.14117437731380716,
+      "z": 0.9467394260946278,
+      "p": 0.3437715749251947
+     },
+     {
+      "name": "recency",
+      "beta": 0.053693921101978605,
+      "se": 0.26010706320916077,
+      "z": 0.2064300770594666,
+      "p": 0.8364549786464235
+     },
+     {
+      "name": "nearness",
+      "beta": 1.4137797396617655,
+      "se": 0.30516970035279106,
+      "z": 4.632765762876744,
+      "p": 3.608127018191201e-06
+     }
+    ],
+    "events": 512,
+    "log_likelihood": -3312.2942352330106,
+    "null_log_likelihood": -3447.501768620699,
+    "held_out": {
+     "events": 128,
+     "mean_reciprocal_rank": 0.03938744604728086,
+     "uniform_reciprocal_rank": 0.00870382461515638,
+     "within_5": 0.0625
+    },
+    "largest_risk_set": 840,
+    "senders": 14,
+    "receivers": 60
+   }
+  },
+  "numpy_dyadic_on_template_train": {
+   "inertia": {
+    "beta": 1.1114272625196624,
+    "se": 0.09962216622076253
+   },
+   "popularity": {
+    "beta": -0.07253216784230838,
+    "se": 0.09725251850243359
+   },
+   "nearness": {
+    "beta": 1.6365261195626724,
+    "se": 0.18794811328924935
+   },
+   "log_likelihood": -3312.7588971314885
+  },
+  "numpy_receiver_choice_on_template_train": {
+   "inertia": {
+    "beta": 1.10302022497978,
+    "se": 0.1017696773179232
+   },
+   "popularity": {
+    "beta": -0.06606248915707268,
+    "se": 0.09731365404967766
+   },
+   "nearness": {
+    "beta": 0.7732612826181048,
+    "se": 0.5186907580854387
+   },
+   "log_likelihood": -2034.690081940443
+  },
+  "timeline_visits_horizon_180": [
+   {
+    "t": 1735689600,
+    "iso": "2025-01-01T00:00:00Z",
+    "holds": 0,
+    "contested": 0,
+    "subjects": 0,
+    "objects": 0,
+    "mean_degree": 0
+   },
+   {
+    "t": 1738314000,
+    "iso": "2025-01-31T09:00:00Z",
+    "holds": 29,
+    "contested": 0,
+    "subjects": 11,
+    "objects": 24,
+    "mean_degree": 2.6363636363636362
+   },
+   {
+    "t": 1740938400,
+    "iso": "2025-03-02T18:00:00Z",
+    "holds": 50,
+    "contested": 0,
+    "subjects": 12,
+    "objects": 38,
+    "mean_degree": 4.166666666666667
+   },
+   {
+    "t": 1743562800,
+    "iso": "2025-04-02T03:00:00Z",
+    "holds": 77,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 44,
+    "mean_degree": 5.5
+   },
+   {
+    "t": 1746187200,
+    "iso": "2025-05-02T12:00:00Z",
+    "holds": 92,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 48,
+    "mean_degree": 6.571428571428571
+   },
+   {
+    "t": 1748811600,
+    "iso": "2025-06-01T21:00:00Z",
+    "holds": 107,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 51,
+    "mean_degree": 7.642857142857143
+   },
+   {
+    "t": 1751436000,
+    "iso": "2025-07-02T06:00:00Z",
+    "holds": 126,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 55,
+    "mean_degree": 9
+   },
+   {
+    "t": 1754060400,
+    "iso": "2025-08-01T15:00:00Z",
+    "holds": 130,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 55,
+    "mean_degree": 9.285714285714286
+   },
+   {
+    "t": 1756684800,
+    "iso": "2025-09-01T00:00:00Z",
+    "holds": 133,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 56,
+    "mean_degree": 9.5
+   },
+   {
+    "t": 1759309200,
+    "iso": "2025-10-01T09:00:00Z",
+    "holds": 127,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 55,
+    "mean_degree": 9.071428571428571
+   },
+   {
+    "t": 1761933600,
+    "iso": "2025-10-31T18:00:00Z",
+    "holds": 129,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 54,
+    "mean_degree": 9.214285714285714
+   },
+   {
+    "t": 1764558000,
+    "iso": "2025-12-01T03:00:00Z",
+    "holds": 135,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 55,
+    "mean_degree": 9.642857142857142
+   },
+   {
+    "t": 1767182400,
+    "iso": "2025-12-31T12:00:00Z",
+    "holds": 141,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 56,
+    "mean_degree": 10.071428571428571
+   },
+   {
+    "t": 1769806800,
+    "iso": "2026-01-30T21:00:00Z",
+    "holds": 136,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 55,
+    "mean_degree": 9.714285714285714
+   },
+   {
+    "t": 1772431200,
+    "iso": "2026-03-02T06:00:00Z",
+    "holds": 132,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 56,
+    "mean_degree": 9.428571428571429
+   },
+   {
+    "t": 1775055600,
+    "iso": "2026-04-01T15:00:00Z",
+    "holds": 134,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 52,
+    "mean_degree": 9.571428571428571
+   },
+   {
+    "t": 1777680000,
+    "iso": "2026-05-02T00:00:00Z",
+    "holds": 137,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 56,
+    "mean_degree": 9.785714285714286
+   },
+   {
+    "t": 1780304400,
+    "iso": "2026-06-01T09:00:00Z",
+    "holds": 131,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 54,
+    "mean_degree": 9.357142857142858
+   },
+   {
+    "t": 1782928800,
+    "iso": "2026-07-01T18:00:00Z",
+    "holds": 132,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 55,
+    "mean_degree": 9.428571428571429
+   },
+   {
+    "t": 1785553200,
+    "iso": "2026-08-01T03:00:00Z",
+    "holds": 132,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 56,
+    "mean_degree": 9.428571428571429
+   },
+   {
+    "t": 1788177600,
+    "iso": "2026-08-31T12:00:00Z",
+    "holds": 138,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 58,
+    "mean_degree": 9.857142857142858
+   },
+   {
+    "t": 1790802000,
+    "iso": "2026-09-30T21:00:00Z",
+    "holds": 133,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 56,
+    "mean_degree": 9.5
+   },
+   {
+    "t": 1793426400,
+    "iso": "2026-10-31T06:00:00Z",
+    "holds": 136,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 56,
+    "mean_degree": 9.714285714285714
+   },
+   {
+    "t": 1796050800,
+    "iso": "2026-11-30T15:00:00Z",
+    "holds": 137,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 56,
+    "mean_degree": 9.785714285714286
+   },
+   {
+    "t": 1798675200,
+    "iso": "2026-12-31T00:00:00Z",
+    "holds": 108,
+    "contested": 0,
+    "subjects": 14,
+    "objects": 51,
+    "mean_degree": 7.714285714285714
+   }
+  ],
+  "lives": {
+   "visits_horizon_180": {
+    "lives": 442,
+    "ended": 305,
+    "median_days": 180
+   },
+   "visits_horizon_90": {
+    "lives": 516,
+    "ended": 446,
+    "median_days": 90
+   },
+   "stances": {
+    "lives": 8,
+    "ended": 2,
+    "median_days": 1247
+   }
+  },
+  "field": {
+   "resolution": 9,
+   "tested": true,
+   "moran": {
+    "I": -0.16869158878504673,
+    "expected": -0.2,
+    "z": 0.3205868843423579,
+    "p_randomisation": 0.7485234781903581,
+    "p_permutation": 0.461,
+    "n": 6,
+    "permutations": 999
+   },
+   "cells": 6
+  }
+ },
+ "replications": {
+  "residents": 14,
+  "works": 60,
+  "visits": 640,
+  "replications": 30,
+  "true": {
+   "inertia": 1.0,
+   "popularity": 0.0,
+   "nearness": 1.5
+  },
+  "engine_against_numpy_largest_difference": 2.040260869279331e-08,
+  "summary": {
+   "pair": {
+    "engine_dyadic": {
+     "inertia": {
+      "mean": 1.0068185269049608,
+      "sd": 0.1041576905520194,
+      "mean_se": 0.08421753831963079,
+      "coverage_95": 0.9333333333333333
+     },
+     "popularity": {
+      "mean": -0.0209223831366569,
+      "sd": 0.09057201173822314,
+      "mean_se": 0.09296976133410968,
+      "coverage_95": 0.9333333333333333
+     },
+     "nearness": {
+      "mean": 1.4677688863513325,
+      "sd": 0.18432964733549065,
+      "mean_se": 0.16849816584480362,
+      "coverage_95": 0.9666666666666667
+     }
+    },
+    "numpy_dyadic": {
+     "inertia": {
+      "mean": 1.0068185240658605,
+      "sd": 0.10415769120424048,
+      "mean_se": 0.08421753835925944,
+      "coverage_95": 0.9333333333333333
+     },
+     "popularity": {
+      "mean": -0.020922385315518863,
+      "sd": 0.09057201169569117,
+      "mean_se": 0.0929697612955191,
+      "coverage_95": 0.9333333333333333
+     },
+     "nearness": {
+      "mean": 1.467768884282441,
+      "sd": 0.1843296478364895,
+      "mean_se": 0.16849816585791605,
+      "coverage_95": 0.9666666666666667
+     }
+    },
+    "numpy_receiver_choice": {
+     "inertia": {
+      "mean": 1.009585591631652,
+      "sd": 0.10198839777416904,
+      "mean_se": 0.08661077484678009,
+      "coverage_95": 0.9
+     },
+     "popularity": {
+      "mean": -0.021669530588396355,
+      "sd": 0.0911350722741546,
+      "mean_se": 0.09330164453339318,
+      "coverage_95": 0.9333333333333333
+     },
+     "nearness": {
+      "mean": 1.4092287992247847,
+      "sd": 0.532210609403495,
+      "mean_se": 0.4924303661265213,
+      "coverage_95": 0.9
+     }
+    }
+   },
+   "sender": {
+    "engine_dyadic": {
+     "inertia": {
+      "mean": 0.9918847984134566,
+      "sd": 0.07068318906924766,
+      "mean_se": 0.08808858969214654,
+      "coverage_95": 1.0
+     },
+     "popularity": {
+      "mean": -0.006501243348752035,
+      "sd": 0.08644613256894375,
+      "mean_se": 0.09223843026936218,
+      "coverage_95": 0.9333333333333333
+     },
+     "nearness": {
+      "mean": 0.12311860522791195,
+      "sd": 0.14369916426824675,
+      "mean_se": 0.18331586616156684,
+      "coverage_95": 0.0
+     }
+    },
+    "numpy_dyadic": {
+     "inertia": {
+      "mean": 0.9918847983817798,
+      "sd": 0.07068318905488107,
+      "mean_se": 0.08808858969225061,
+      "coverage_95": 1.0
+     },
+     "popularity": {
+      "mean": -0.006501243355751119,
+      "sd": 0.08644613256698976,
+      "mean_se": 0.09223843026931301,
+      "coverage_95": 0.9333333333333333
+     },
+     "nearness": {
+      "mean": 0.12311860522014718,
+      "sd": 0.14369916425978035,
+      "mean_se": 0.1833158661616316,
+      "coverage_95": 0.0
+     }
+    },
+    "numpy_receiver_choice": {
+     "inertia": {
+      "mean": 0.9944929221338058,
+      "sd": 0.07255924134954544,
+      "mean_se": 0.08929160627234235,
+      "coverage_95": 0.9666666666666667
+     },
+     "popularity": {
+      "mean": -0.007967961706403145,
+      "sd": 0.08717633601581003,
+      "mean_se": 0.09237323746466271,
+      "coverage_95": 0.9333333333333333
+     },
+     "nearness": {
+      "mean": 1.3146416480047658,
+      "sd": 0.5434983432124587,
+      "mean_se": 0.5498146314927442,
+      "coverage_95": 0.9333333333333333
+     }
+    }
+   }
+  }
+ },
+ "language": {
+  "phonemes": 13,
+  "lexicon": 25,
+  "productions": 7,
+  "motto": "Mi ola ne irema.",
+  "motto_bracketed": "[S [PRO Mi] [VP [V ola] [NP [DET ne] [N irema]]]]",
+  "motto_gloss": {
+   "language": "telari",
+   "text": "Mi ola ne irema.",
+   "words": [
+    "Mi",
+    "ola",
+    "ne",
+    "irema"
+   ],
+   "segmented": [
+    "mi",
+    "ola",
+    "ne",
+    "irema"
+   ],
+   "glosses": [
+    "1SG",
+    "love",
+    "PROX",
+    "art"
+   ],
+   "translation": "1SG love PROX art",
+   "literal": true,
+   "printed": "mi   ola   ne    irema\n1SG  love  PROX  art\n‘1SG love PROX art’ (literal)"
+  },
+  "motto_log_probability": -1.0861897686695525,
+  "drawn": 6,
+  "drawn_again_identical": true,
+  "family": {
+   "leaves": [
+    "telari",
+    "telari-b"
+   ],
+   "pairs": [
+    {
+     "a": "telari",
+     "b": "telari-b",
+     "ldn": 0.128,
+     "ldnd": 0.14445141065830713,
+     "concepts": 25,
+     "skipped": 0,
+     "changes_between": 3
+    }
+   ],
+   "tree": {
+    "newick": "(telari:0.0722257,telari-b:0.0722257);",
+    "nodes": [
+     {
+      "left": -1,
+      "right": -1,
+      "height": 0,
+      "members": [
+       0
+      ]
+     },
+     {
+      "left": -1,
+      "right": -1,
+      "height": 0,
+      "members": [
+       1
+      ]
+     },
+     {
+      "left": 0,
+      "right": 1,
+      "height": 0.07222570532915357,
+      "members": [
+       0,
+       1
+      ]
+     }
+    ],
+    "by": "ldnd"
+   }
+  },
+  "coined": [
+   {
+    "phonemes": [
+     "a",
+     "e",
+     "l",
+     "e"
+    ],
+    "form": "aele"
+   },
+   {
+    "phonemes": [
+     "p",
+     "o"
+    ],
+    "form": "po"
+   },
+   {
+    "phonemes": [
+     "r",
+     "e",
+     "p",
+     "e"
+    ],
+    "form": "repe"
+   },
+   {
+    "phonemes": [
+     "o",
+     "r",
+     "u"
+    ],
+    "form": "oru"
+   },
+   {
+    "phonemes": [
+     "a",
+     "a",
+     "e"
+    ],
+    "form": "aae"
+   },
+   {
+    "phonemes": [
+     "u",
+     "m",
+     "i"
+    ],
+    "form": "umi"
+   },
+   {
+    "phonemes": [
+     "s",
+     "a",
+     "m",
+     "o"
+    ],
+    "form": "samo"
+   },
+   {
+    "phonemes": [
+     "u",
+     "s",
+     "i"
+    ],
+    "form": "usi"
+   }
+  ]
+ }
+}

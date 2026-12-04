@@ -1,0 +1,337 @@
+{
+  "id": "telari",
+  "name": "Telari",
+  "constructed": true,
+  "source": "invented for Glossotheca's example: a language of signs said to have been made by residents of a lane in 2025; every word, affix and rule here is invented",
+  "codes": [
+    "qaa"
+  ],
+  "inventory": [
+    "p",
+    "t",
+    "k",
+    "m",
+    "n",
+    "s",
+    "l",
+    "r",
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "orthography": {
+    "graphemes": [
+      {
+        "grapheme": "p",
+        "phonemes": [
+          "p"
+        ]
+      },
+      {
+        "grapheme": "t",
+        "phonemes": [
+          "t"
+        ]
+      },
+      {
+        "grapheme": "k",
+        "phonemes": [
+          "k"
+        ]
+      },
+      {
+        "grapheme": "m",
+        "phonemes": [
+          "m"
+        ]
+      },
+      {
+        "grapheme": "n",
+        "phonemes": [
+          "n"
+        ]
+      },
+      {
+        "grapheme": "s",
+        "phonemes": [
+          "s"
+        ]
+      },
+      {
+        "grapheme": "l",
+        "phonemes": [
+          "l"
+        ]
+      },
+      {
+        "grapheme": "r",
+        "phonemes": [
+          "r"
+        ]
+      },
+      {
+        "grapheme": "a",
+        "phonemes": [
+          "a"
+        ]
+      },
+      {
+        "grapheme": "e",
+        "phonemes": [
+          "e"
+        ]
+      },
+      {
+        "grapheme": "i",
+        "phonemes": [
+          "i"
+        ]
+      },
+      {
+        "grapheme": "o",
+        "phonemes": [
+          "o"
+        ]
+      },
+      {
+        "grapheme": "u",
+        "phonemes": [
+          "u"
+        ]
+      }
+    ],
+    "fold_case": true
+  },
+  "phonotactics": {
+    "syllables": [
+      "CV",
+      "V"
+    ],
+    "classes": {}
+  },
+  "lexicon": [
+    {
+      "id": "mi",
+      "form": "mi",
+      "category": "PRO",
+      "gloss": "1SG",
+      "meaning": "I, me"
+    },
+    {
+      "id": "tu",
+      "form": "tu",
+      "category": "PRO",
+      "gloss": "2SG",
+      "meaning": "you"
+    },
+    {
+      "id": "ena",
+      "form": "ena",
+      "category": "PRO",
+      "gloss": "3SG",
+      "meaning": "she, he, it"
+    },
+    {
+      "id": "mira",
+      "form": "mira",
+      "category": "PRO",
+      "gloss": "1PL",
+      "meaning": "we"
+    },
+    {
+      "id": "ola",
+      "form": "ola",
+      "category": "V",
+      "gloss": "love",
+      "meaning": "to love"
+    },
+    {
+      "id": "sena",
+      "form": "sena",
+      "category": "V",
+      "gloss": "see",
+      "meaning": "to see"
+    },
+    {
+      "id": "kira",
+      "form": "kira",
+      "category": "V",
+      "gloss": "make",
+      "meaning": "to make"
+    },
+    {
+      "id": "lumo",
+      "form": "lumo",
+      "category": "V",
+      "gloss": "remember",
+      "meaning": "to remember"
+    },
+    {
+      "id": "tesa",
+      "form": "tesa",
+      "category": "V",
+      "gloss": "walk",
+      "meaning": "to walk past"
+    },
+    {
+      "id": "nuri",
+      "form": "nuri",
+      "category": "V",
+      "gloss": "sing",
+      "meaning": "to sing"
+    },
+    {
+      "id": "pako",
+      "form": "pako",
+      "category": "V",
+      "gloss": "paint",
+      "meaning": "to paint"
+    },
+    {
+      "id": "ne",
+      "form": "ne",
+      "category": "DET",
+      "gloss": "PROX",
+      "meaning": "this"
+    },
+    {
+      "id": "ko",
+      "form": "ko",
+      "category": "DET",
+      "gloss": "DIST",
+      "meaning": "that"
+    },
+    {
+      "id": "irema",
+      "form": "irema",
+      "category": "N",
+      "gloss": "art",
+      "meaning": "a work of art",
+      "weight": 3
+    },
+    {
+      "id": "kota",
+      "form": "kota",
+      "category": "N",
+      "gloss": "house",
+      "meaning": "a house, a home"
+    },
+    {
+      "id": "selu",
+      "form": "selu",
+      "category": "N",
+      "gloss": "lane",
+      "meaning": "a lane, a narrow street"
+    },
+    {
+      "id": "ramu",
+      "form": "ramu",
+      "category": "N",
+      "gloss": "wall",
+      "meaning": "a wall",
+      "weight": 2
+    },
+    {
+      "id": "sora",
+      "form": "sora",
+      "category": "N",
+      "gloss": "bird",
+      "meaning": "a bird"
+    },
+    {
+      "id": "kesi",
+      "form": "kesi",
+      "category": "N",
+      "gloss": "colour",
+      "meaning": "a colour"
+    },
+    {
+      "id": "mato",
+      "form": "mato",
+      "category": "N",
+      "gloss": "river",
+      "meaning": "a river"
+    },
+    {
+      "id": "tani",
+      "form": "tani",
+      "category": "N",
+      "gloss": "city",
+      "meaning": "a city"
+    },
+    {
+      "id": "nolu",
+      "form": "nolu",
+      "category": "N",
+      "gloss": "song",
+      "meaning": "a song"
+    },
+    {
+      "id": "ama",
+      "form": "ama",
+      "category": "ADJ",
+      "gloss": "old",
+      "meaning": "old"
+    },
+    {
+      "id": "rine",
+      "form": "rine",
+      "category": "ADJ",
+      "gloss": "new",
+      "meaning": "new"
+    },
+    {
+      "id": "selo",
+      "form": "selo",
+      "category": "ADJ",
+      "gloss": "bright",
+      "meaning": "bright"
+    }
+  ],
+  "affixes": [
+    {
+      "id": "PL",
+      "form": "s",
+      "gloss": "PL",
+      "categories": [
+        "N"
+      ],
+      "position": "suffix",
+      "slot": 0
+    },
+    {
+      "id": "PST",
+      "form": "ri",
+      "gloss": "PST",
+      "categories": [
+        "V"
+      ],
+      "position": "suffix",
+      "slot": 0
+    }
+  ],
+  "syntax": {
+    "start": "S",
+    "productions": [
+      "S -> PRO VP @3",
+      "S -> NP VP @1",
+      "VP -> V NP @3",
+      "VP -> V+PST NP @1",
+      "NP -> DET N @3",
+      "NP -> DET N+PL @1",
+      "NP -> DET ADJ N @1"
+    ]
+  },
+  "labels": [
+    "1SG",
+    "2SG",
+    "3SG",
+    "1PL",
+    "PROX",
+    "DIST",
+    "PL",
+    "PST"
+  ]
+}

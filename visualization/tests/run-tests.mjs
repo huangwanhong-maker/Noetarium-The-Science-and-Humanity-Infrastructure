@@ -1065,4 +1065,7 @@ const { check, assert, done } = suite();
 // ---- Evidence in space and time as a cube (js/evidence/spacetime.js) ----
 (await import('./spacetime-checks.mjs')).spacetimeChecks({ assert, check });
 
+// ---- A corpus of language in place and relation drawn (js/corpus, ADR 0215) ----
+(await import('./corpus-checks.mjs')).corpusChecks({ assert, check });
+
 done();

@@ -160,6 +160,11 @@ if(TARGET thesmos::chronicle)
 endif()
 add_subdirectory(domains/urban-science)
 add_subdirectory(domains/genomics)
+# linguistics (ADR 0215): language in place and relation, a generative relational corpus with declared languages, on calx, morphe,
+# physis, tyche, peira, nomos, apodeixis, kategoria, archeion and symploke.
+if(TARGET nomos::relational)
+  add_subdirectory(domains/linguistics)
+endif()
 add_subdirectory(domains/geodesy)
 add_subdirectory(domains/evolution)
 # ecology (ADR 0101): taxonomy, biodiversity, populations, the forest and connectivity, on the foundations.

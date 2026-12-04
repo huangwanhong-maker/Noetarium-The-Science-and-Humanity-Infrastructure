@@ -1,0 +1,12 @@
+{
+  "title": "Glossotheca's engine and the languages of Melbourne",
+  "about": "The linguistics engine (the API's, around api/cpp/science/linguistics.hpp, compiled with g++ 11 or later, natively or in WSL, into data/cache/engines/api/linguistics/), and what the Melbourne template reads: the Census of 2021's languages used at home by SA1, the series of 2011, 2016 and 2021 by SA2, the SA1s' boundaries about the City of Melbourne, and the City's public artworks, joined by data/products/languages_of_place.py.",
+  "steps": [
+    {"id": "engine", "title": "The linguistics engine, compiled with g++", "run": ["applications/glossotheca/engine.py", "build"], "done": "data/cache/engines/api/linguistics/build.json"},
+    {"id": "abs-census-2021-sa1-vic-languages", "title": "Languages used at home by SA1, Victoria, 2021 (ABS DataPack G13)", "run": ["data/acquisition/fetch.py", "abs-census-2021-sa1-vic-languages"], "done": "data/cache/abs-census-2021-sa1-vic-languages/**/retrieval.json"},
+    {"id": "abs-census-tsp-sa2-vic-languages", "title": "Languages used at home by SA2 at three censuses (ABS DataPack T10)", "run": ["data/acquisition/fetch.py", "abs-census-tsp-sa2-vic-languages"], "done": "data/cache/abs-census-tsp-sa2-vic-languages/**/retrieval.json"},
+    {"id": "abs-asgs-2021-sa1", "title": "The SA1s' boundaries about the City of Melbourne (ASGS Edition 3)", "run": ["data/acquisition/fetch.py", "abs-asgs-2021-sa1", "--profile", "city-of-melbourne"], "done": "data/cache/abs-asgs-2021-sa1/city-of-melbourne/sa1.geojson"},
+    {"id": "melbourne-public-art", "title": "The City of Melbourne's public artworks and outdoor artworks", "run": ["data/acquisition/fetch.py", "melbourne-public-art"], "done": "data/cache/melbourne-public-art/**/retrieval.json"},
+    {"id": "languages-of-place", "title": "The languages of Melbourne, joined", "run": ["data/products/languages_of_place.py"], "done": "data/cache/products/languages-of-place/melbourne.json"}
+  ]
+}

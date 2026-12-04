@@ -1,0 +1,51 @@
+/* The default look of a corpus's drawings (ADR 0215). A work sets --c-ink, --c-paper, --c-rule and --c-accent to its own. */
+.c-igt, .c-relations, .c-life, .c-timeline, .c-state, .c-tree, .c-vowels, .c-consonants, .c-tree-family, .c-wave, .c-regions {
+  font-family: 'Source Serif 4', Georgia, serif; color: var(--c-ink, #3b2a3f);
+}
+.c-igt { margin: 0.6em 0; line-height: 1.35; }
+.c-igt-number { margin-right: 0.6em; color: var(--c-muted, #7d6d80); }
+.c-igt-lang { font-variant: small-caps; color: var(--c-muted, #7d6d80); margin-right: 0.6em; }
+.c-igt-line { font-style: italic; margin-bottom: 0.25em; }
+.c-igt-cols { display: flex; flex-wrap: wrap; gap: 0.25em 1.1em; }
+.c-igt-col { display: inline-flex; flex-direction: column; }
+.c-igt-word { font-style: italic; }
+.c-igt-seg { color: var(--c-muted, #7d6d80); }
+.c-igt-gloss .c-sc { font-variant: small-caps; letter-spacing: 0.02em; }
+.c-igt-free { margin-top: 0.3em; }
+.c-igt-lit { font-size: 0.85em; color: var(--c-muted, #7d6d80); }
+.c-tree-edge { stroke: var(--c-rule, #b9a8bd); stroke-width: 1; }
+.c-tree-phrase { font-size: 12px; fill: var(--c-accent, #a63a72); font-variant: small-caps; }
+.c-tree-word { font-size: 13px; font-style: italic; fill: currentColor; }
+.c-rel { stroke-width: 1.8; }
+.c-rel-word { font-size: 10.5px; fill: var(--c-muted, #7d6d80); }
+.c-rel-key { stroke: var(--c-ink, #3b2a3f); stroke-width: 1.5; }
+.c-ent circle, .c-ent rect { fill: var(--c-paper, #fbf6f8); stroke: var(--c-ink, #3b2a3f); stroke-width: 1.2; }
+.c-ent.c-agent circle { fill: var(--c-accent-soft, #f2dbe6); }
+.c-ent text { font-size: 11.5px; fill: currentColor; }
+.c-ent { cursor: pointer; }
+.c-legend text { font-size: 10.5px; fill: currentColor; }
+.c-empty, .c-caption, .c-tick-label { font-size: 10.5px; fill: var(--c-muted, #7d6d80); }
+.c-axis, .c-tick, .c-lane-rule { stroke: var(--c-rule, #d9ccd9); stroke-width: 1; }
+.c-lane { font-size: 11.5px; fill: currentColor; }
+.c-item { font-size: 12px; cursor: pointer; }
+.c-now { stroke: var(--c-accent, #a63a72); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.c-span { fill: var(--c-accent-soft, #e9c7d7); stroke: var(--c-accent, #a63a72); stroke-width: 0.8; }
+.c-span.s-contested { fill: none; stroke-dasharray: 2 2; }
+.c-att { font-size: 12px; fill: var(--c-accent, #a63a72); }
+.c-att.c-not-admitted { fill: var(--c-muted, #b3a5b6); }
+.c-life-head { font-size: 11.5px; fill: currentColor; }
+.c-state-holds { fill: var(--c-accent-soft, #ecd1de); stroke: var(--c-accent, #a63a72); stroke-width: 1; }
+.c-state-contested { stroke: var(--c-ink, #3b2a3f); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.c-consonants { border-collapse: collapse; font-size: 13px; }
+.c-consonants th { font-weight: normal; font-size: 10.5px; color: var(--c-muted, #7d6d80); padding: 2px 6px; text-align: left; }
+.c-consonants td { border: 1px solid var(--c-rule, #e2d7e2); padding: 3px 8px; min-width: 2.6em; }
+.c-consonants .c-vl { float: left; } .c-consonants .c-vd { float: right; margin-left: 0.4em; }
+.c-ph.c-declared, .c-vowel.c-declared text { text-decoration: underline dotted; }
+.c-trapezoid { fill: none; stroke: var(--c-rule, #cbbccc); }
+.c-vowel text { font-size: 15px; fill: currentColor; } .c-vowel circle { fill: var(--c-muted, #7d6d80); }
+.c-join { fill: none; stroke: var(--c-ink, #3b2a3f); stroke-width: 1.2; }
+.c-leaf { font-size: 12px; fill: currentColor; }
+.c-wave-line { stroke: var(--c-ink, #3b2a3f); stroke-width: 1; }
+.c-anchor text, .c-region text { font-size: 10.5px; fill: currentColor; }
+.c-region rect { stroke-width: 2; }
+.c-frame { fill: var(--c-paper-deep, #f1e8ee); stroke: var(--c-rule, #cbbccc); }
