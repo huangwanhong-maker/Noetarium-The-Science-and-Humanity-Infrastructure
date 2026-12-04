@@ -9,6 +9,8 @@
 3. **Auditable interpretation packages (`kernel`).** Interpretations enter formal reasoning as explicit 7-component packages sealed by `archeion` SHA-256 digests, preserving rival readings, explicit assumptions, uncertainty, and interpreter provenance, and receiving structured counterexample feedback when formal obligations fail.
 4. **Extensible reasoning methods (`reasoner`) and Lean 4 auditing (`lean_bridge`).** Diverse reasoning methods register against declared categorical capabilities; rival interpreters are compared via functoriality and natural transformations (`kategoria::functors`), and obligations export cleanly to Lean 4 (`Noetarium.*`) with `#print axioms` verification.
 
+5. **Evaluation in declared spaces (`evaluation`).** A result of evaluation lives in a space declared by its signature, and every operation on results names the theory it needs: no sum without an ordered commutative monoid, no comparison without a preorder, no mean of partitions because none is defined. Theories are checked by Tarski's definition, never assumed.
+
 ## 2. Modules
 
 | Module | Holds | Status |
@@ -18,10 +20,11 @@
 | [meta](meta/README.md) | Many-sorted static sort checker (`check_tree_sorts`, anti-silent-repair), typed syntax trees (`SyntaxNode`), inherited context propagation, contextual substitution (`focus_context`, `substitute_at`), pluggable merge operators, external/LLM proposal adapters (grade `C`), merge-triggered check hooks, first-class SHA-256-sealed `ReasoningTrajectory` recording & `compare_trajectories` (for epistemic procedural justice analysis), and pure `AuthorizedTransitionGate` (`schedule_review`, `authorize_transition`) | draft: 16 checks |
 | [reasoner](reasoner/README.md) | Capability-gated `ReasonerRegistry`, built-in deductive, opt-in Lipschitz, `QualitativeSheafReasoner` (presheaf gluing + abelian Čech $\check{H}^1$), `RelationalProceduralReasoner` (noncommutativity, update commutation, coarsest stable refinement $H/{\sim}$, joint realisable archive), `DynamicalAttractorReasoner` (metric-free open dynamical basins & arrival-order bifurcation), and cross-interpreter alignment/incommensurability comparison | draft: 21 checks |
 | [lean_bridge](lean_bridge/README.md) | Pure Lean 4 obligation emitter targeting `Noetarium.*` and `apodeixis::lean::Certificate` auditor with feedback generation | draft: 5 checks |
+| [evaluation](evaluation/README.md) | Spaces of evaluation declared by their signatures (finite, real at a declared scale, subsets, partitions, products, lexicographic, opposite); theories as first-order laws checked by Tarski's definition (verified, by construction, sampled, refuted with the least counterexample, undeclared); operations licensed by theories (compare, envelope, sets compared by best, worst, both or every, sum); assessments of alternatives × readings × regimes × criteria with standings, pivots, history, relations by tiers, the frontier and the covers ([decision 0002](development/decisions/0002-evaluation-in-declared-spaces.md), proposed) | draft: 38 checks |
 
 ## 3. Checks
 
-`node development/tools/run-cpp.mjs foundations/hermeneia foundations/hermeneia` builds and runs all 61 checks across the five modules.
+`node development/tools/run-cpp.mjs foundations/hermeneia foundations/hermeneia` builds and runs all 99 checks across the six modules.
 
 ## 4. Dependencies
 

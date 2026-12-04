@@ -764,6 +764,21 @@ if (!python) {
   }
   assert('api: check_norms.py ran to the end', nrm.status === 0 && told_nrm > 0, (nrm.stderr || '').trim().split('\n').slice(-4).join(' | '));
 
+  // Scrutiny of a law at the edge (check_scrutiny.py, ADR 0211): the strategies of emergence and measures named, the invented example's
+  // declaration scrutinised to its own digest, a law declared from nothing read under its readings and its regimes, refusals.
+  const scr = spawnSync(python, [resolve(HERE, 'check_scrutiny.py')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  let told_scr = 0;
+  for (const line of (scr.stdout || '').split('\n')) {
+    if (!line.startsWith('{')) continue;
+    let rec;
+    try { rec = JSON.parse(line); } catch { continue; }
+    told_scr++;
+    if (rec.kind === 'assert') assert(rec.name, rec.ok, rec.detail || '');
+    else if (rec.kind === 'skip') skip(rec.name);
+  }
+  assert('api: check_scrutiny.py ran to the end', scr.status === 0 && told_scr > 0, (scr.stderr || '').trim().split('\n').slice(-4).join(' | '));
+
   // A community's greenhouse gas inventory and its mitigation at the edge (check_emissions.py, ADR 0147): declarations refused, and,
   // where the Urban Studio's materials plug-in has built its engine, a town's levels, measures that overlap, a pathway, values by hand.
   const ems = spawnSync(python, [resolve(HERE, 'check_emissions.py')],

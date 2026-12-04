@@ -57,3 +57,4 @@ hermeneia_module(spaces LIBRARIES hermeneia::kernel kategoria::spaces kategoria:
 hermeneia_module(meta LIBRARIES hermeneia::spaces apodeixis::interpretation)
 hermeneia_module(reasoner LIBRARIES hermeneia::meta apodeixis::interpretation kategoria::functors kategoria::sheaves)
 hermeneia_module(lean_bridge LIBRARIES hermeneia::reasoner apodeixis::lean kategoria::lean)
+hermeneia_module(evaluation LIBRARIES hermeneia::spaces apodeixis::semantics calx::random)  # spaces of evaluation, their theories, licensed operations, assessments

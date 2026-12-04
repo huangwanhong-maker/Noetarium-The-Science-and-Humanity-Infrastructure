@@ -9,10 +9,14 @@
 //                      and P3 (Joint Maritime Stewardship Zone) across normative shifts, disturbed packages, legacy
 //                      registry sufficiency, multilingual gluing, stakeholder voice trajectories, and policy::change
 //   full_study         returns both `unclos_juridical` and `drafting_impact` in one call
+//   scrutiny, scrutiny_example, scrutiny_strategies
+//                      a law and its variants read under declared strategies of emergence, measured into declared spaces and
+//                      compared as their algebra licenses (`legislation::scrutiny`, ADR 0211; `science/scrutiny.hpp`)
 
 #pragma once
 
 #include "json.hpp"
+#include "scrutiny.hpp"
 #include "semantics.hpp"
 
 #include <legislation/drafting/drafting.hpp>
@@ -250,6 +254,7 @@ inline Json answer(const Json& req) {
   const std::string op = req["op"].text("");
   if (op == "unclos_juridical") return run_unclos_juridical_json();
   if (op == "drafting_impact") return run_drafting_impact_json();
+  if (op.rfind("scrutiny", 0) == 0) return science::scrutiny_api::answer(req);
   if (op == "full_study") {
     return Json::object({
         {"juridical", run_unclos_juridical_json()},

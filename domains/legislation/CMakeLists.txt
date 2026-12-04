@@ -7,6 +7,8 @@
 #   drafting  versioned legislative/treaty amendment proposals and multi-dimensional impact analysis (normative standing
 #             diffs, disturbed interpretive assumptions, legacy record sufficiency & H/~ schema impact, multilingual sheaf
 #             gluing shifts, stakeholder voice trajectory diffs, and policy::change causal chain appraisal)
+#   scrutiny  a law and its variants read under declared strategies of emergence (readings, then regimes of conduct), measured into
+#             declared spaces and compared only as their algebra licenses; loopholes by counterfactual closing (ADR 0211)
 #   humanitarian  pure C++20 humanitarian-law, survival-margin, epistemic-bias, compound-harm 2-complex, regional-historical
 #                 meta-legislation, and Paper 4E urban empathy field formalism with §3.6 Care-Ethics Firewall (ADR 0196)
 #
@@ -59,6 +61,7 @@ legislation_foundation(apodeixis apodeixis::lean)
 legislation_foundation(kategoria kategoria::lean)
 legislation_foundation(archeion archeion::fixity)
 legislation_foundation(hermeneia hermeneia::lean_bridge)
+legislation_foundation(nomos nomos::games)
 legislation_domain(law law::norms)
 legislation_domain(policy policy::change)
 
@@ -81,3 +84,4 @@ endfunction()
 legislation_module(treaties LIBRARIES law::norms law::sources law::facts hermeneia::lean_bridge hermeneia::reasoner)
 legislation_module(drafting LIBRARIES legislation::treaties policy::change)
 legislation_module(humanitarian)
+legislation_module(scrutiny LIBRARIES hermeneia::evaluation nomos::games apodeixis::interpretation archeion::fixity)

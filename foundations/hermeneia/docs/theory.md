@@ -35,3 +35,15 @@ Machine-checked theorems (`formal/lean/Noetarium/Semantics/MetaTree.lean`):
 An `InterpretationPackage` records all seven components required by the design record (source grounding, candidate reading and retained rivals, relational reconstruction, formal content, explicit assumptions and uncertainty, interpreter provenance with grades `A`/`B`/`C`, and verification obligations) plus explicit Boolean polarity (`true_means`), review status, and an optional institutional `AdoptionRecord` (`authority`, `scope`, `decision_date`, `reasons`) kept strictly separate from submission/proposal, all sealed by an `archeion` SHA-256 digest.
 
 Partial-identification queries over supported branches use the 4-valued `SupportStatus` lattice (`noSupport`, `onlyFalse`, `onlyTrue`, `both`) and `RelationReport` (`admitted`, `possible`, `gaps`), explicitly separating **empty support** (`noSupport`, preventing vacuous universal truth) from **supported rule gaps** (`!gaps.empty()`). Proposals from language models or unverified heuristics always carry grade `C` and are verified against canonical SHA-256 request digests before acceptance.
+
+## 4. Evaluation in Declared Spaces
+
+*Decision 0002, proposed.* A space of evaluation is a structure $\mathcal{V} = (V, \Sigma^{\mathcal{V}})$ for a signature $\Sigma$ of operation and relation symbols ($\le$, $\wedge$, $\vee$, $\top$, $\bot$, $\neg$, $+$, $0$). A theory $T$ is a set of first-order sentences over $\Sigma$, and $\mathcal{V} \models T$ is decided by Tarski's definition: exhaustively when $V$ is listed, on a keyed sample otherwise. In that case the standing records that only a sample was tried.
+
+An operation is *licensed* by a theory. `compare` needs $T_{\text{pre}}$; `envelope` is an interval under $T_{\text{tot}}$ and bounds under $T_{\text{lat}}$; `sum` needs $T_{\text{ocm}}$. Sets of outcomes $A, B \subseteq V$ are compared in the three powerdomain preorders:
+
+- Hoare: $A \sqsubseteq_H B$ iff $\forall a \in A\, \exists b \in B.\ a \le b$;
+- Smyth: $A \sqsubseteq_S B$ iff $\forall b \in B\, \exists a \in A.\ a \le b$;
+- Egli–Milner: both.
+
+An assessment assigns to each alternative $\alpha$, admissible reading $\iota$, regime $\rho$ and criterion $c$ a value $v_c(\alpha, \iota, \rho) \in V_c$. Its report is invariant under order-isomorphisms of each $V_c$ (Proposition 1). Its overall relation, a conjunction over the criteria of the first tier that decides, then the next, is a preorder (Proposition 2). Fixing an open term restricts the outcomes to a subset, so envelopes never widen and standings never become less clear (Proposition 3). The proofs are in the legislation domain's theory note `domains/legislation/theory/scrutiny.md`, §5, where the assessment is composed with readings and regimes.

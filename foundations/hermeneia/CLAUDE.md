@@ -12,6 +12,7 @@ This file guides Claude Code and other agents in the `hermeneia` foundation (`fo
 - **Semantic space admission (`spaces`):** admits any space whose category and declared algebraic capabilities pass `kategoria::spaces::verify_space_category` — supporting non-metric spaces (discrete, relational, order/Heyting lattice, Grothendieck site/sheaf) as first-class citizens alongside opt-in metric/Lipschitz and open-dynamical interpreter spaces.
 - **Contextual syntax-tree semantic meta-framework (`meta`):** typed multi-branching syntax trees carrying inherited top-down context ($\Gamma_\downarrow$) and synthesised bottom-up semantic values ($\llbracket v \rrbracket_\uparrow$) in any admitted semantic category, with pluggable merge operators (including pure external/LLM proposal adapters strictly graded `C`), merge-triggered check events, deterministic action/report decisions, and obstruction localisation.
 - **Category-parametric reasoner registry (`reasoner`):** capability-gated registration of heterogeneous reasoning adapters (deductive, factorisation/update, sheaf coherence, order refinement, opt-in Lipschitz enclosures) and cross-interpreter naturality/incommensurability comparison.
+- **Evaluation in declared spaces (`evaluation`):** spaces declared by signatures, theories as first-order laws checked by Tarski's definition, operations licensed by theories (compare, envelope, sets compared by Hoare, Smyth or Egli–Milner, sum), assessments of alternatives under criteria each in its own space, never summed (decision 0002).
 - **Lean 4 bridge (`lean_bridge`):** pure Lean 4 obligation emission targeting `formal/lean/Noetarium/` and `#print axioms` certificate ingestion via `apodeixis::lean`.
 
 ## 2. Invariants
@@ -28,7 +29,7 @@ This file guides Claude Code and other agents in the `hermeneia` foundation (`fo
 ```
 hermeneia/
 ├── CMakeLists.txt
-├── kernel/ · spaces/ · meta/ · reasoner/ · lean_bridge/
+├── kernel/ · spaces/ · meta/ · reasoner/ · lean_bridge/ · evaluation/
 ├── docs/theory.md
 └── development/decisions/
 ```

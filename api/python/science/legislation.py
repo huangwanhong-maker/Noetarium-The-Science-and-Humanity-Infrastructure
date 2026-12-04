@@ -37,6 +37,28 @@ def ask(op: str, **kwargs: Any) -> dict[str, Any]:
     return ENGINE.ask(op, **kwargs)
 
 
+def scrutiny_strategies() -> dict[str, Any]:
+    """The strategies of emergence, measures, amendments and set orders the engine knows (ADR 0211)."""
+    return ask("scrutiny_strategies")
+
+
+def scrutiny_example(run: bool = False) -> dict[str, Any]:
+    """The invented relief on tips as a declaration (`noetarium.scrutiny/1`) to read and change, and with `run` its report.
+
+    The act is invented: stylised after public debate, no jurisdiction's statute, every number declared.
+    """
+    return ask("scrutiny_example", run=run)
+
+
+def scrutinise(declaration: dict[str, Any]) -> dict[str, Any]:
+    """Scrutinise a declaration: a world, a law, its variants, the histories conduct may start from, criteria each in its own space,
+    and a strategy for each stage of emergence. Returns `noetarium.scrutiny-report/1`: every outcome, each criterion's envelope and
+    standing with the theories its space establishes, the relations between variants, the frontier, the covering relation, the
+    loopholes found by counterfactual closing and the digest of what was computed (`legislation::scrutiny`, ADR 0211)."""
+    body = {k: v for k, v in declaration.items() if k not in ("op", "format")}
+    return ask("scrutiny", **body)
+
+
 def run_unclos_end_to_end(
     *,
     include_neural: bool = True,
