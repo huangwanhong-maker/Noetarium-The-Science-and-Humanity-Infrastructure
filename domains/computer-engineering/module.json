@@ -1,0 +1,11 @@
+{
+  "name": "computer-engineering",
+  "kind": "field",
+  "status": "draft",
+  "depends": [],
+  "foundations": [
+    "calx",
+    "morphe",
+    "symploke"
+  ]
+}

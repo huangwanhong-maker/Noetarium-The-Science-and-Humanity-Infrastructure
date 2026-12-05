@@ -1,0 +1,7 @@
+{
+  "name": "neuromorphic-computing",
+  "kind": "bridge",
+  "status": "draft",
+  "depends": ["neuroscience", "computer-engineering"],
+  "foundations": ["calx", "morphe", "physis", "symploke"]
+}

@@ -490,9 +490,11 @@ height 4   climate
 height 3   tides · navigation · air-sea · planetary-science · disaster-risk
 height 2   astronomy · geophysics · geography · oceanography · meteorology ·
            microbiology · physiology · developmental-biology · social-provision · urban-risk-management
-height 1   geodesy · evolution · cell-biology · urban-science · medical-imaging · markets · industrial-ecology · allocation
+height 1   geodesy · evolution · cell-biology · urban-science · medical-imaging · markets · industrial-ecology · allocation ·
+           neuromorphic-computing
 height 0   metrology · neuroscience · history · genomics · economics · robotics · architecture ·
-           molecular-science · anatomy · physical-computing · demography · sociology · civil-engineering · risk-management
+           molecular-science · anatomy · physical-computing · demography · sociology · civil-engineering · risk-management ·
+           computer-engineering
            ─────────────────────────────── foundations: physis ─► calx, morphe
 ```
 
@@ -657,6 +659,8 @@ Fifty-eight domains: eighteen built, and ten more placed in the order as planned
 | chemical-engineering | field | chemistry | Processes and reactors at scale | 4 |
 | [robotics](domains/robotics/) | field | the foundations; later mechanical-engineering, electrical-engineering | Systems that sense and act: first vehicles on a sphere at two fidelities, following waypoints, surveys and sensors' mounts; then a hopping rabbit with joints, its controller and three methods of its motion ([ADR 0058](development/decisions/0058-a-body-with-joints.md)) | built |
 | [physical-computing](domains/physical-computing/) | field | the foundations; later neuroscience, robotics | Computation by the dynamics of matter: substrates held as computers in fourteen families (analogue electronics, spintronics, memristive, probabilistic, photonics, chemical, molecular, fluids, soft matter, mechanical, learning networks, living, quantum, swarms); tasks carried onto them by a pipeline after calx's and TVM's, each family's simulator its first backend; the cost of a verified result in energy and materials ([ADR 0076](development/decisions/0076-physical-computing.md)) | built in part, at the user's request |
+| [computer-engineering](domains/computer-engineering/README.md) | field | — | Computing machines described as data and simulated event by event with their energy, neuromorphic machines first: fixed point held to exact rationals, energy as a measure with exact bounds, meshes and routers, neuron programs, the functional machine and the machine of transactions agreeing spike for spike, the reference machine reference-1; later cycles, register transfer and calibration on an open process ([ADR 0216](development/decisions/0216-machines-that-compute-with-spikes.md), proposed) | built in part, at the user's request |
+| [neuromorphic-computing](domains/neuromorphic-computing/README.md) | bridge | neuroscience, computer-engineering | Spiking networks deployed onto machines: lowered to their arithmetic, partitioned among cores, placed and routed on the mesh, run at both levels of the machine and compared with the network's meaning in snn ([ADR 0216](development/decisions/0216-machines-that-compute-with-spikes.md), proposed) | built in part, at the user's request |
 | energy-systems | bridge | meteorology, electrical-engineering, economics | Power from wind and sun, storage, grids | 4 |
 
 **Risk.** At the user's word, risk management → urban risk management → disaster risk, and risk management → climate risk → …: each specialisation stands above the field it specialises ([ADR 0129](development/decisions/0129-risk-management-urban-risk-and-disaster-risk.md)).
@@ -722,9 +726,11 @@ height 4   climate
 height 3   tides² · navigation · air-sea² · geology³ · planetary-science · disaster-risk
 height 2   astronomy · geophysics · geography · oceanography · meteorology · cryosphere³ ·
            microbiology⁴ · physiology⁴ · developmental-biology⁴ · social-provision · urban-risk-management
-height 1   geodesy · evolution · drug-discovery¹ · chemistry³ · cell-biology³ · epidemiology³ · urban-science · markets · industrial-ecology · allocation
+height 1   geodesy · evolution · drug-discovery¹ · chemistry³ · cell-biology³ · epidemiology³ · urban-science · markets · industrial-ecology · allocation ·
+           neuromorphic-computing
 height 0   metrology · neuroscience · history · genomics · economics · robotics · architecture ·
-           anatomy · physical-computing · demography · sociology · civil-engineering · risk-management · linguistics¹ · molecular-science¹
+           anatomy · physical-computing · demography · sociology · civil-engineering · risk-management · linguistics¹ · molecular-science¹ ·
+           computer-engineering
 ```
 
 *Rationale.*
@@ -819,6 +825,7 @@ Eight applications run on our online server: the [Celestial Atlas](http://173.21
 │                    demography · sociology · social-provision · industrial-ecology · civil-engineering ·
 │                    musicology · philosophy · law · policy · risk-management · urban-risk-management ·
 │                    disaster-risk · climate-risk (planned) · allocation · communities ·
+│                    computer-engineering · neuromorphic-computing (ADR 0216) ·
 │                    ecology (begun, ADR 0101); the other domains of life, planned:
 │                    molecular-science · cell-biology · microbiology · physiology ·
 │                    developmental-biology

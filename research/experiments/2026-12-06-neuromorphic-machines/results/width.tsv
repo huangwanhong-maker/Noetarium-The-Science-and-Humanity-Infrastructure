@@ -1,0 +1,24 @@
+coefficient	width_joules	share
+core on (power)	0.0117702	0.781373
+router on (power)	0.00230286	0.152877
+core busy (power)	0.000234174	0.0155458
+synop	0.00020135	0.0133668
+synapse word read	0.000161709	0.0107352
+drive draw	9.5e-05	0.00630667
+state word write	7.5e-05	0.00497895
+state word read	7.5e-05	0.00497895
+accumulator read	6e-05	0.00398316
+barrier message	4.0002e-05	0.00265557
+neuron update	1.75e-05	0.00116175
+router flit	1.17487e-05	0.000779951
+np mul	9.35e-06	0.000620709
+axon lookup	3.69589e-06	0.000245355
+link bit-mm	2.48973e-06	0.000165283
+np select	1.1e-06	7.30245e-05
+np compare	1.05e-06	6.97052e-05
+np add	7e-07	4.64702e-05
+np round	3.5e-07	2.32351e-05
+spike sent	1.88708e-07	1.25275e-05
+np shift	0	0
+np logic	0	0
+np draw	0	0

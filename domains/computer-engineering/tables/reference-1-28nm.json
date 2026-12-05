@@ -1,0 +1,171 @@
+{
+  "format": "noetarium.energy-table/1",
+  "name": "reference-1 at 28 nm, 0.9 V",
+  "technology": "28 nm, 0.9 V, typical, data of average activity",
+  "units": "joules per action; watts in a state",
+  "actions": {
+    "accumulator read": {
+      "value": 8e-12,
+      "low": 4e-12,
+      "high": 1.6e-11,
+      "grade": "C",
+      "source": "survey §3.14 rows 24–25: a 32-bit read and clear of a 64 KB accumulator memory"
+    },
+    "axon lookup": {
+      "value": 4.7e-12,
+      "low": 2.5e-12,
+      "high": 1e-11,
+      "grade": "C",
+      "source": "survey §3.14 row 24: a 32-bit read of an 8 KB table, half a 64-bit read"
+    },
+    "barrier message": {
+      "value": 5.5e-11,
+      "low": 2e-11,
+      "high": 1.5e-10,
+      "grade": "C",
+      "source": "a control packet over about six hops of router and link, declared"
+    },
+    "drive draw": {
+      "value": 1.6e-11,
+      "low": 6e-12,
+      "high": 2.5e-11,
+      "grade": "C",
+      "source": "survey §3.14 row 19: SplitMix64's finaliser, two 64-bit multiplications, each about four 32-bit ones"
+    },
+    "link bit-mm": {
+      "value": 1e-13,
+      "low": 4e-14,
+      "high": 2e-13,
+      "grade": "C",
+      "source": "survey §3.14 row 47: a full-swing repeated wire, per bit per mm (Ho 2003; Chiang 2011)"
+    },
+    "neuron update": {
+      "value": 1e-12,
+      "low": 5e-13,
+      "high": 4e-12,
+      "grade": "C",
+      "source": "the sequencing of one neuron's update, declared; its memory and arithmetic are counted apart"
+    },
+    "np add": {
+      "value": 6.5e-14,
+      "low": 3e-14,
+      "high": 1e-13,
+      "grade": "C",
+      "source": "survey §3.14 row 17: a 32-bit integer addition at 28 nm"
+    },
+    "np compare": {
+      "value": 6.5e-14,
+      "low": 3e-14,
+      "high": 1e-13,
+      "grade": "C",
+      "source": "survey §3.14 row 17: a comparison, as an addition"
+    },
+    "np draw": {
+      "value": 1.6e-11,
+      "low": 6e-12,
+      "high": 2.5e-11,
+      "grade": "C",
+      "source": "as a drive draw"
+    },
+    "np logic": {
+      "value": 1e-14,
+      "low": 5e-15,
+      "high": 3e-14,
+      "grade": "C",
+      "source": "a gate, declared"
+    },
+    "np mul": {
+      "value": 5e-13,
+      "low": 1.3e-13,
+      "high": 2e-12,
+      "grade": "C",
+      "source": "survey §3.14 rows 18–19: a 16 × 16-bit multiplication, between the 8- and 32-bit rows"
+    },
+    "np round": {
+      "value": 6.5e-14,
+      "low": 3e-14,
+      "high": 1e-13,
+      "grade": "C",
+      "source": "survey §3.14 row 17: an increment and a clamp, as an addition"
+    },
+    "np select": {
+      "value": 3e-14,
+      "low": 1e-14,
+      "high": 6.5e-14,
+      "grade": "C",
+      "source": "a multiplexer, declared below an addition"
+    },
+    "np shift": {
+      "value": 2e-14,
+      "low": 1e-14,
+      "high": 6.5e-14,
+      "grade": "C",
+      "source": "a barrel shift, declared below an addition"
+    },
+    "router flit": {
+      "value": 6e-12,
+      "low": 3e-12,
+      "high": 1.5e-11,
+      "grade": "C",
+      "source": "survey §3.14 rows 38–39: Loihi's hop carried to 28 nm (11–15 pJ) less its link"
+    },
+    "spike sent": {
+      "value": 4.7e-12,
+      "low": 2.5e-12,
+      "high": 1e-11,
+      "grade": "C",
+      "source": "survey §3.14 row 24: the read of a neuron's key and its deliveries"
+    },
+    "state word read": {
+      "value": 4.7e-12,
+      "low": 2.5e-12,
+      "high": 1e-11,
+      "grade": "C",
+      "source": "survey §3.14 row 24: a 32-bit read of an 8 KB state memory"
+    },
+    "state word write": {
+      "value": 4.7e-12,
+      "low": 2.5e-12,
+      "high": 1e-11,
+      "grade": "C",
+      "source": "survey §3.14 row 24: a 32-bit write of an 8 KB state memory, taken as a read"
+    },
+    "synapse word read": {
+      "value": 1.3699999999999999e-11,
+      "low": 4.3e-12,
+      "high": 3e-11,
+      "grade": "C",
+      "source": "survey §3.14 rows 25–26: a 64-bit read of 32 KB and 1 MB SRAM at 28 nm, interpolated in the logarithm of size to 128 KB and halved for 32 bits"
+    },
+    "synop": {
+      "value": 1.8e-11,
+      "low": 8e-12,
+      "high": 4e-11,
+      "grade": "C",
+      "source": "survey §3.14 rows 17, 25: a 16-bit addition and the read and write of a 32-bit accumulator word in 64 KB SRAM; cf. row 35, 17.6 pJ for a whole synaptic operation"
+    }
+  },
+  "states": {
+    "core busy": {
+      "value": 0.0048,
+      "low": 0.0018000000000000002,
+      "high": 0.01,
+      "grade": "C",
+      "source": "survey §3.14 row 33: ODIN's 1.78 pJ per idle cycle at 0.55 V, ×(0.9/0.55)², at 1 GHz: the clock while the engine runs"
+    },
+    "core on": {
+      "value": 0.0003,
+      "low": 0.00008,
+      "high": 0.001,
+      "grade": "C",
+      "source": "survey §3.14 rows 31–32: 317 µW/mm² at 0.55 V carried to 0.9 V (×1 to ×5) over about 0.5 mm²"
+    },
+    "router on": {
+      "value": 0.00005,
+      "low": 0.00002,
+      "high": 0.0002,
+      "grade": "C",
+      "source": "a router's leakage, declared"
+    }
+  }
+}

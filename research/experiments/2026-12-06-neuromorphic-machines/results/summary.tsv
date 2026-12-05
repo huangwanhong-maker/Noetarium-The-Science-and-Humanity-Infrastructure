@@ -1,0 +1,137 @@
+case	quantity	value	unit
+network	neurons	2500	
+network	synapses	625000	
+network	J	0.5	mV
+network	steps	2000	
+network	dt	0.1	ms
+packed	mapping seconds	24.51835409	s
+packed	cores holding neurons	20	
+packed	most neurons on a core	131	
+packed	connectivity sum (lambda - 1)	46449	
+packed	unicast links per spike of every neuron	135605	
+packed	XY tree links per spike of every neuron	48317	
+packed	QAP cost	135605	
+packed	QAP Gilmore-Lawler bound	99767	
+packed	L1 seconds	1.068474054	s
+packed	L2 seconds, one thread	1.499260476	s
+packed	L2 seconds, four processes on four threads	1.596020452	s
+packed	L1 = L2 spike for spike	1	
+packed	every core's count of every action, L1 = L2	1	
+packed	L2 partitioned = L2 (spikes, ticks, end, ledger)	1	
+packed	L2 events	2331070	
+packed	L2 windows, partitioned	731793	
+packed	late deliveries	0	
+packed	saturations	0	
+packed	spikes	25161	
+packed	mean rate	50.322	Hz
+packed	synaptic events	6292194	
+packed	step time, mean	768.59075	ns
+packed	step time, median	739.5	ns
+packed	step time, 99th percentile	1258.2	ns
+packed	step time, longest	1961	ns
+packed	machine time for 200 ms of network	1.5371815	ms
+packed	speed against biological real time	130.1082533	
+packed	distinct cores that finished a step last	19	
+packed	share of steps finished last by the most frequent core	0.066	
+packed	energy	621.811418	uJ
+packed	energy, low	253.8945643	uJ
+packed	energy, high	1352.520501	uJ
+packed	energy of actions	450.3012852	uJ
+packed	energy of residence in power states	171.5101328	uJ
+packed	share resting on grade C	1	
+packed	energy per synaptic event, all of it	98.82267107	pJ
+packed	energy per synaptic event, actions only	71.565067	pJ
+packed	mean power	3.10905709	mW over 200 ms of network
+packed	energy of cores	602.421988	uJ
+packed	energy of routers and links	12.34943	uJ
+packed	energy of the controller	7.04	uJ
+packed-rt	spikes as at L1	1	
+packed-rt	late deliveries	0	
+packed-rt	energy	5065.157727	uJ
+packed-rt	energy, low	1523.422081	uJ
+packed-rt	energy, high	16586.8507	uJ
+packed-rt	energy of actions	450.3012852	uJ
+packed-rt	energy of residence in power states	4614.856442	uJ
+packed-rt	share resting on grade C	1	
+packed-rt	energy per synaptic event, all of it	804.9907118	pJ
+packed-rt	energy per synaptic event, actions only	71.565067	pJ
+packed-rt	mean power	25.32578863	mW over 200 ms of network
+packed-rt	energy with cores holding no neuron gated off	2426.466428	uJ
+packed-fast	period (the median step)	739.5	ns
+packed-fast	late deliveries, weights lost	7540605	
+packed-fast	updates begun before the last step's deliveries were in	37773	
+packed-fast	spikes	41259	
+packed-fast	mean rate	82.518	Hz
+packed-rt	share of the interval's width from its widest coefficient	0.7813733976	
+spread	mapping seconds	99.8294966	s
+spread	cores holding neurons	60	
+spread	most neurons on a core	42	
+spread	connectivity sum (lambda - 1)	139445	
+spread	unicast links per spike of every neuron	705637	
+spread	XY tree links per spike of every neuron	146262	
+spread	QAP cost	705637	
+spread	QAP Gilmore-Lawler bound	670035	
+spread	L1 seconds	1.471062156	s
+spread	L2 seconds, one thread	2.525222712	s
+spread	L2 seconds, four processes on four threads	1.807397589	s
+spread	L1 = L2 spike for spike	1	
+spread	every core's count of every action, L1 = L2	1	
+spread	L2 partitioned = L2 (spikes, ticks, end, ledger)	1	
+spread	L2 events	6110565	
+spread	L2 windows, partitioned	632854	
+spread	late deliveries	0	
+spread	saturations	0	
+spread	spikes	25161	
+spread	mean rate	50.322	Hz
+spread	synaptic events	6292194	
+spread	step time, mean	293.78975	ns
+spread	step time, median	282.5	ns
+spread	step time, 99th percentile	499.02	ns
+spread	step time, longest	769	ns
+spread	machine time for 200 ms of network	0.5875795	ms
+spread	speed against biological real time	340.3794721	
+spread	distinct cores that finished a step last	60	
+spread	share of steps finished last by the most frequent core	0.0325	
+spread	energy	632.8418875	uJ
+spread	energy, low	262.0912989	uJ
+spread	energy, high	1354.355862	uJ
+spread	energy of actions	473.6260235	uJ
+spread	energy of residence in power states	159.215864	uJ
+spread	share resting on grade C	1	
+spread	energy per synaptic event, all of it	100.5757113	pJ
+spread	energy per synaptic event, actions only	75.27199948	pJ
+spread	mean power	3.164209437	mW over 200 ms of network
+spread	energy of cores	601.8088851	uJ
+spread	energy of routers and links	23.9930024	uJ
+spread	energy of the controller	7.04	uJ
+spread-rt	spikes as at L1	1	
+spread-rt	late deliveries	0	
+spread-rt	energy	5097.447476	uJ
+spread-rt	energy, low	1537.692896	uJ
+spread-rt	energy, high	16661.57502	uJ
+spread-rt	energy of actions	473.6260235	uJ
+spread-rt	energy of residence in power states	4623.821453	uJ
+spread-rt	share resting on grade C	1	
+spread-rt	energy per synaptic event, all of it	810.1224273	pJ
+spread-rt	energy per synaptic event, actions only	75.27199948	pJ
+spread-rt	mean power	25.48723738	mW over 200 ms of network
+spread-rt	energy with cores holding no neuron gated off	4857.567081	uJ
+spread-fast	period (the median step)	282.5	ns
+spread-fast	late deliveries, weights lost	0	
+spread-fast	updates begun before the last step's deliveries were in	57981	
+spread-fast	spikes	25161	
+spread-fast	mean rate	50.322	Hz
+square	E: mean rate in snn	48.09768519	Hz
+square	E: rate, machine less snn	-0.2906481481	Hz
+square	E: Welch t of the rate	-0.2903821906	
+square	E: CV, machine less snn	0.006857753438	
+square	E: Welch t of the CV	0.4858279209	
+square	E: Fano factor, machine less snn	1.567684738	
+square	E: Welch t of the Fano factor	0.3055502166	
+square	I: mean rate in snn	48.37407407	Hz
+square	I: rate, machine less snn	-0.1888888889	Hz
+square	I: Welch t of the rate	-0.2663702375	
+square	I: CV, machine less snn	0.01261201954	
+square	I: Welch t of the CV	0.5881185374	
+square	I: Fano factor, machine less snn	0.5671925178	
+square	I: Welch t of the Fano factor	0.7684725797	

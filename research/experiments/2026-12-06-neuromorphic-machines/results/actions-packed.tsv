@@ -1,0 +1,24 @@
+action	count	joules	low	high	grade
+neuron update	5e+06	5e-06	2.5e-06	2e-05	C
+state word read	1e+07	4.7e-05	2.5e-05	0.0001	C
+state word write	1e+07	4.7e-05	2.5e-05	0.0001	C
+accumulator read	5e+06	4e-05	2e-05	8e-05	C
+drive draw	5e+06	8e-05	3e-05	0.000125	C
+spike sent	25161	1.18257e-07	6.29025e-08	2.5161e-07	C
+axon lookup	492785	2.31609e-06	1.23196e-06	4.92785e-06	C
+synapse word read	6.29219e+06	8.62031e-05	2.70564e-05	0.000188766	C
+synop	6.29219e+06	0.000113259	5.03376e-05	0.000251688	C
+router flit	979061	5.87437e-06	2.93718e-06	1.46859e-05	C
+link bit-mm	1.55608e+07	1.55608e-06	6.22433e-07	3.11217e-06	C
+barrier message	307708	1.69239e-05	6.15416e-06	4.61562e-05	C
+np add	1e+07	6.5e-07	3e-07	1e-06	C
+np mul	5e+06	2.5e-06	6.5e-07	1e-05	C
+np shift	0	0	0	0	C
+np compare	1.5e+07	9.75e-07	4.5e-07	1.5e-06	C
+np select	2e+07	6e-07	2e-07	1.3e-06	C
+np logic	0	0	0	0	C
+np round	5e+06	3.25e-07	1.5e-07	5e-07	C
+np draw	0	0	0	0	C
+core on (residence, s)	0.0983796	2.95139e-05	7.87037e-06	9.83796e-05	C
+core busy (residence, s)	0.0285578	0.000137077	5.1404e-05	0.000285578	C
+router on (residence, s)	0.0983796	4.91898e-06	1.96759e-06	1.96759e-05	C
