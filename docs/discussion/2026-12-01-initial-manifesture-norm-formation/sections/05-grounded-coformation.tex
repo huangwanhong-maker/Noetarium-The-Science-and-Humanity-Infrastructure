@@ -1,0 +1,57 @@
+\section{Symbolic Closure and Relation-Seeded Norm--Center Coformation}
+\label{sec:coformation}
+
+We now turn to the first concrete dynamical demonstration of the symbolic's structural limitation: the ``chicken-or-egg'' initialization problem between a publicly available normative standard and a recognized normative center.
+
+\subsection{The Closed-Symbolic Vacuum Trap}
+
+Let $u(t) \in [0,1]$ denote the public availability and operational citability of a candidate normative standard in the manifesture register, and let $v(t) \in [0,1]$ denote recognized competence of an associated normative center (such as an archive, review committee, or coordinating scheduler) to articulate, apply, or certify that standard. Under purely symbolic mutual validation—where a standard is sustained only through recognition of a center at rate $\beta_N > 0$ against attrition $\delta_N > 0$, and a center is sustained only through invocation of the standard at rate $\beta_C > 0$ against attrition $\delta_C > 0$—the saturating reciprocal dynamics on $[0,1]^2$ take the form \citep{LajmanovichYorke1976}:
+\begin{equation}
+  \dot{u} = \beta_N v(1 - u) - \delta_N u, \qquad \dot{v} = \beta_C u(1 - v) - \delta_C v.
+  \label{eq:closed-coform}
+\end{equation}
+Equation~\eqref{eq:closed-coform} captures reciprocal \emph{maintenance} cleanly once initialized, yet it displays the exact mathematical signature of the symbolic impasse: $(u,v) = (0,0)$ is strictly invariant for every choice of positive parameters $(\beta_N, \beta_C, \delta_N, \delta_C)$. No matter how strongly symbolic standard and center would reinforce each other once present, a closed symbolic loop starting from the symbolic vacuum $(0,0)$ remains trapped at $(0,0)$ forever.
+
+\subsection{Breaking the Vacuum via Relational Seeding and Peer Maintenance}
+
+In the three-register \GR{} architecture, symbolic standards do not originate inside a self-enclosed symbolic box. Instead, an autonomous pre-symbolic relational equilibrium $\rho^* \neq 0$ (Section~\ref{sec:dynamics}) supplies a strictly positive upward articulation seed $\eta = \eta(\rho^*, z_\alpha) > 0$ through the forward manifestation operator $\OpPi[\Ksp_{\le t}, z_\alpha]$, while community members may also sustain a manifested standard horizontally through distributed peer maintenance at rate $\sigma \ge 0$ without routing every invocation through a single center \citep{Ostrom2010,HadfieldWeingast2013}. Adding these two grounded channels to~\eqref{eq:closed-coform} yields the \emph{relation-seeded coformation system} on $[0,1]^2$:
+\begin{equation}
+  \dot{u} = \bigl(\eta + \beta_N v + \sigma u\bigr)(1 - u) - \delta_N u, \qquad \dot{v} = \beta_C u(1 - v) - \delta_C v,
+  \label{eq:seeded-coform}
+\end{equation}
+with $\beta_N, \delta_N, \delta_C > 0$, $\beta_C \ge 0$, $\sigma \ge 0$, and $\eta \ge 0$. Define the reciprocal reproduction ratio
+\begin{equation}
+  \mathcal{R}_0 := \frac{\beta_N \beta_C}{\delta_N \delta_C}.
+\end{equation}
+
+\begin{theorem}[Symbolic Closure vs.\ Relation-Seeded Coformation]
+\label{thm:coformation}
+Consider System~\eqref{eq:seeded-coform} on the unit square $[0,1]^2$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Closed-symbolic vacuum trap ($\eta = 0$, $\sigma = 0$, $\beta_C > 0$).} The square $[0,1]^2$ is positively invariant and the symbolic vacuum $(0,0)$ is an equilibrium for all parameters. If $\mathcal{R}_0 \le 1$, then $(0,0)$ is globally asymptotically stable on $[0,1]^2$. If $\mathcal{R}_0 > 1$, then $(0,0)$ is an unstable saddle and there is a unique positive equilibrium
+  \begin{equation}
+    (u_0^*, v_0^*) = \left(\frac{\beta_N\beta_C - \delta_N\delta_C}{\beta_C(\beta_N + \delta_N)},\; \frac{\beta_N\beta_C - \delta_N\delta_C}{\beta_N(\beta_C + \delta_C)}\right) \in (0,1)^2
+  \end{equation}
+  that is globally asymptotically stable on $[0,1]^2 \setminus \{(0,0)\}$; nevertheless, the trajectory initialized at $(0,0)$ satisfies $(u(t), v(t)) \equiv (0,0)$ for all $t \ge 0$.
+  \item[\textup{(b)}] \textbf{Global vacuum breaking under relational seeding ($\eta > 0$, $\beta_C > 0$, $\sigma \ge 0$).} For every strictly positive relational seed $\eta > 0$ and every peer-maintenance rate $\sigma \ge 0$, the vector field points strictly into $(0,1)^2$ along $u=0$, breaking $(0,0)$ immediately ($\dot{u}(0,0) = \eta > 0$, $\ddot{v}(0,0) = \beta_C \eta > 0$). Moreover, System~\eqref{eq:seeded-coform} admits a \emph{unique} equilibrium $(u_\eta^*, v_\eta^*) \in (0,1)^2$ which is \emph{globally asymptotically stable on all of $[0,1]^2$}, including from $(0,0)$ (with periodic orbits globally excluded by the Bendixson--Dulac multiplier $B(u,v) = 1/(uv)$).
+  \item[\textup{(c)}] \textbf{Post-seed persistence and center-free distributed survival.} Suppose a finite-duration relational seed $\eta(t) = \eta_0 > 0$ acts on $[0, T_0]$ ($T_0 > 0$) from $(u(0), v(0)) = (0,0)$ and is withdrawn ($\eta(t) \equiv 0$) for $t > T_0$. Then $(u(T_0), v(T_0)) \in (0,1)^2$, and as $t \to \infty$:
+  \begin{itemize}
+    \item if $\sigma = 0$ and $\mathcal{R}_0 > 1$, the system converges to $(u_0^*, v_0^*) \in (0,1)^2$—both standard and center persist indefinitely after the initial relational seed ends;
+    \item if $\sigma = 0$ and $\mathcal{R}_0 \le 1$, the system decays back to $(0,0)$;
+    \item if $\beta_C = 0$ (no center competence recognition, so $v(t) \to 0$) and $\sigma > \delta_N$, the standard persists autonomously via distributed peer maintenance at $u_{\mathrm{peer}}^* = 1 - \delta_N/\sigma \in (0,1)$ even without any recognized center.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm1}.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_coformation.pdf}
+\caption{Numerical verification of Theorem~\ref{thm:coformation} ($\beta_N=1.6$, $\beta_C=1.5$, $\delta_N=\delta_C=1.0$, $\mathcal{R}_0=2.4$, seed $\eta=0.18$). \textbf{(a)} Phase plane on $[0,1]^2$: under closed symbolic dynamics ($\eta=0$), $(0,0)$ traps trajectories starting in the symbolic vacuum; adding any relational seed $\eta>0$ shifts the $\dot{u}=0$ nullcline into the positive quadrant, breaking $(0,0)$ globally toward the unique equilibrium $(u_\eta^*, v_\eta^*) \approx (0.453, 0.404)$ (terminal residual $1.36 \times 10^{-11}$). \textbf{(b)} Time courses from $(0,0)$ under a finite relational seed window $t \in [0,4]$: closed symbolic dynamics remain identically zero; supercritical reciprocity ($\mathcal{R}_0=2.4$) converges post-seed to $(u_0^*, v_0^*) \approx (0.359, 0.350)$; subcritical reciprocity ($\mathcal{R}_0=0.49$) decays back to $(0,0)$; and center-free distributed peer maintenance ($\sigma=1.8$, $\beta_C=0$, $v\equiv 0$) stabilizes autonomously at $u_{\mathrm{peer}}^* = 4/9 \approx 0.444$.}
+\label{fig:coformation}
+\end{figure}
+
+Figure~\ref{fig:coformation} confirms Theorem~\ref{thm:coformation} numerically. Conceptually, Theorem~\ref{thm:coformation} dissolves the ``chicken-or-egg'' paradox cleanly: \emph{pre-symbolic relational activity supplies the seed $\eta > 0$ that lifts the community out of $(0,0)$, after which symbolic norm--center reciprocity ($\mathcal{R}_0 > 1$) or distributed peer maintenance ($\sigma > \delta_N$) can sustain the manifested norm even if the original generative catalyst ceases.} What remains is to model the autonomous relational dynamics that produce $\rho^* \neq 0$, the autonomous retentive manifesture dynamics that govern $m$, and the endogenous interpreter dynamics $z_\alpha(t)$ that mediate between them. That is the task of Section~\ref{sec:dynamics}.

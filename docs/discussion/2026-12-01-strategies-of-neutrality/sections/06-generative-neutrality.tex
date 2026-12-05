@@ -1,0 +1,52 @@
+\section{Ethical and Generative Neutrality: Circulating Heterogeneous Value}\label{sec:generative}
+
+Up to this point, the strategic case for coupled neutrality could easily be read in purely Machiavellian terms: embed yourself deeply enough into a multilateral network that every side fears crashing the system if it harms you. Yet a purely defensive chokepoint strategy suffers from both a profound ethical defect and a hidden dynamical instability. Ethically, a neutral hub that uses structural indispensability to hoard rents, dictate a single hegemonic metric, or let stronger parties exploit weaker co-creators ceases to be genuinely neutral; it becomes an extractive intermediary exercising `weaponised interdependence' \citep{farrell2019weaponized}. Dynamically, as this section proves, extractive or homogenising intermediation provokes slow structural obsolescence and inflates the very dissipative overhead required to survive.
+
+\subsection{Heterogeneous Value Recognition and Eglash's Generative Justice}
+
+To anchor ethical neutrality rigorously, we draw on Ron Eglash's theory of \emph{generative justice} \citep{eglash2016generative,eglash2024computational} alongside philosophical value pluralism \citep{anderson1993value}. In Eglash's formulation, injustice in socio-technical and economic networks arises when value generated collaboratively—ecological, social, epistemic, or material—is alienated from its producers and extracted upward into centralised chokepoints. Generative justice requires instead \emph{unalienated circular value flow}: architectures in which value generated through shared interaction circulates back to its co-creators in forms meaningful to their own communities, rather than being collapsed into an extractive monoculture.
+
+Translated into a multilateral COI system, ethical coupling demands two coupled commitments:
+\begin{enumerate}
+  \item \textbf{Mutual recognition of heterogeneous values ($\rho_i \to 1$).} Conflicting parties seldom disagree merely over how to split a single homogeneous pie; they frequently hold \emph{heterogeneous value vectors} $\mathbf{v}_i \in \R_{\ge 0}^{d_i}$ (security, ecological integrity, cultural autonomy, technical openness, economic livelihood). Following Proposition~\ref{prop:boundary-objects}(2), proper neutral coupling maintains interface dimension $d_{\mathcal{I}} \ge r_{\mathrm{het}}$ so that each side's distinct value contributions remain legible and recognised across the multilateral boundary without being overwritten by one dominant party's currency.
+  \item \textbf{Non-extractive return to co-creators ($\Xi_i \to 0$ above verified metabolic upkeep).} Because neutrality is dissipative (Proposition~\ref{prop:dissipative-floor}), the neutral actor legitimately requires transparent metabolic upkeep $\sum_{i=1}^m \tau_i = \dot{E}_{\mathrm{total}}$ to sustain criticality, coupling, and diagnostic sensing. Beyond this auditable upkeep floor, however, generative neutrality requires circulating multilateral surplus back to the co-creators on all sides rather than capturing rent or permitting asymmetric siphoning.
+\end{enumerate}
+
+\subsection{Value Accounting, Bypass Instability, and the Legitimacy--Dissipation Nexus}
+
+Formalise each party $i$'s cycle of multilateral value co-creation routed through $N$. Let $G_i = \langle \mathbf{w}_i, \mathbf{g}_i \rangle > 0$ denote the gross co-created surplus attributable to party $i$'s participation (evaluated in party $i$'s own value basis). Partition $G_i$ exhaustively into three flows:
+\begin{equation}\label{eq:value-partition}
+  G_i \;=\; \tau_i + R_i^{\mathrm{gen}} + \Xi_i,
+  \qquad
+  \sum_{i=1}^m \tau_i \;=\; \dot{E}_{\mathrm{total}},
+\end{equation}
+where $\tau_i \ge 0$ is party $i$'s transparent share of neutral metabolic upkeep, $R_i^{\mathrm{gen}} \ge 0$ is unalienated value circulated back to co-creators on side $i$, and $\Xi_i \ge 0$ is extractive rent (hoarded by $N$ beyond $\dot{E}_{\mathrm{total}}$ or asymmetrically diverted to a rival party). Define the \emph{extraction ratio} $\xi_i = \Xi_i / G_i \in [0, 1)$ and let $\rho_i \in (0, 1]$ represent \emph{heterogeneous recognition fidelity}—the fraction of returned value that preserves party $i$'s plural value structure rather than being distorted through forced homogenisation. Party $i$'s effective realised value from the neutral hub is thus $V_i^{\mathrm{hub}} = \rho_i R_i^{\mathrm{gen}} = \rho_i (G_i - \tau_i - \Xi_i)$.
+
+Even when crashing $N$ directly is deterred (Theorem~\ref{thm:causal-deterrence}), any dissatisfied party $i$ possesses Hirschman's \emph{exit} option \citep{hirschman1970exit}: investing fixed annualised setup cost $F_{\mathrm{bypass}} > 0$ to construct a parallel bilateral or bloc-exclusive bypass channel yielding $V_i^{\mathrm{bypass}} = (1 - \Delta_{\mathrm{syn}}) G_i - F_{\mathrm{bypass}}$, where $\Delta_{\mathrm{syn}} \in (0,1)$ is the multilateral synergy forfeited by leaving $N$. Meanwhile, perceived unfairness feeds directly back into partisan hostility pressure:
+\begin{equation}\label{eq:kappa-legitimacy}
+  \kappa_{\mathrm{eff}}(\boldsymbol{\xi}, \boldsymbol{\rho})
+  \;=\;
+  \kappa_0 + \kappa_1 \max_{i} \xi_i + \kappa_2 \max_{i} (1 - \rho_i),
+  \qquad \kappa_1, \kappa_2 > 0.
+\end{equation}
+
+\begin{proposition}[Generative Circulation versus Extractive Intermediation]\label{prop:generative}
+Under the value partition \eqref{eq:value-partition} and hostility feedback \eqref{eq:kappa-legitimacy}:
+\begin{enumerate}
+  \item \emph{(Bypass/secession thresholds under extraction and misrecognition).} Party $i$ strictly prefers constructing a parallel bypass channel ($V_i^{\mathrm{hub}} < V_i^{\mathrm{bypass}}$) whenever its extraction ratio exceeds
+  \begin{equation}\label{eq:xi-max}
+    \xi_i \;>\; \xi_i^{\max}(\rho_i)
+    \;\equiv\;
+    1 - \frac{\tau_i}{G_i} - \frac{(1 - \Delta_{\mathrm{syn}}) - F_{\mathrm{bypass}}/G_i}{\rho_i}.
+  \end{equation}
+  In particular, even at \emph{zero financial extraction} ($\xi_i = 0$), homogenising misrecognition alone triggers bypass whenever recognition fidelity falls below
+  \begin{equation}\label{eq:rho-min}
+    \rho_i \;<\; \rho_i^{\min}
+    \;\equiv\;
+    \frac{(1 - \Delta_{\mathrm{syn}}) - F_{\mathrm{bypass}}/G_i}{1 - \tau_i/G_i}.
+  \end{equation}
+  \item \emph{(Legitimacy--dissipation reduction).} Whenever baseline polarisation is supercritical ($\kappa_0 > \kappa_c$), transitioning from an extractive or homogenising hub ($\max_i \xi_i > 0$ or $\min_i \rho_i < 1$) to a \emph{generative neutral hub} ($\xi_i = 0$ and $\rho_i = 1$ for all $i$) strictly decreases the instability eigenvalue $\lambda_{\mathrm{inst}}(\kappa_{\mathrm{eff}})$ in \eqref{eq:kappa-c} and therefore strictly lowers the steady-state NESS dissipative floor $\dot{E}_{\mathrm{crit}}^{\min}$ in \eqref{eq:dissipative-floor}, while strictly maximising every party's surplus margin $V_i^{\mathrm{hub}} - V_i^{\mathrm{bypass}}$ above the bypass threshold.
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{prop:generative} uncovers a striking convergence between ethics and non-equilibrium physics (illustrated in Figure~\ref{fig:generative-fuses}). In \file{check_models.py} ($G_i = 1.0, \tau_i = 0.12, \Delta_{\mathrm{syn}} = 0.25, F_{\mathrm{bypass}} = 0.08$, giving outside option $0.67$), maximum tolerable extraction at full recognition is $\xi^{\max} = 0.21$: an extractive hub charging $\xi = 0.28$ drops retained value to $0.60 < 0.67$, triggering parallel bypass (analogous to parallel financial clearing networks emerging around weaponised chokepoints). Equally telling, a financially zero-rent hub ($\xi = 0$) that flattens heterogeneous values to $\rho = 0.70 < \rho^{\min} \approx 0.7614$ reduces effective retained value to $0.616 < 0.67$—proving that \emph{technocratic homogenisation provokes exit even without monetary greed}. Conversely, operating as a generative neutral hub ($\xi = 0, \rho = 1$) elevates retained value to $0.88$ and cuts steady-state stabilisation dissipation $\dot{E}_{\mathrm{crit}}^{\min}$ by $54.33\%$ (from $0.1095$ down to $0.0500$) relative to the extractive/homogenising regime ($\xi=0.28, \rho=0.75$). In multilateral COI, generative justice is not an ornamental moral constraint bolted onto strategy; it is a \emph{low-dissipation dynamical stabiliser} that binds positive co-creator stakes together with negative crash deterrence.

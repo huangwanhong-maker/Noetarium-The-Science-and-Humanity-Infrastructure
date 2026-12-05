@@ -1,0 +1,49 @@
+\section{Introduction}
+\label{sec:introduction}
+
+How does a norm first become publicly recognizable and reproducible in a community of heterogeneous human and artificial agents? Classical legal theory, social ontology, and multi-agent convention models converge on a recurrent structural puzzle—the institutional ``chicken-or-egg'' initialization problem. On a purely symbolic account, a public standard acquires normative standing only when issued, certified, or enforced by a recognized normative center, yet a center acquires normative competence only under an already recognized standard \citep{Kelsen1967,Hart2012,Searle2006}. Once both standard and center are already active above zero, reciprocal reinforcement can explain why they persist together; before either exists, a closed symbolic loop cannot initiate itself.
+
+This paper presents a formal \GR{} (GR) operator framework for \emph{initial manifesture norm formation}. Rather than treating initiality as an informal philosophical discussion or forcing relational and symbolic dynamics into a single symmetric gradient potential, the formalism establishes a rigorous mathematical architecture built around four structural moves:
+
+\begin{enumerate}
+  \item \textbf{Diagnosing the symbolic's threefold structural limitation.} Purely symbolic models of normativity suffer from three linked defects: \emph{non-self-initialization} (the symbolic vacuum $(0,0)$ is strictly invariant under closed norm--center reciprocity), \emph{lossy compression} (finite public tokens carry nontrivial interpretive kernels over high-dimensional relational histories; \citealp{Harnad1990}), and \emph{application regress} (a symbolic rule cannot self-apply without an interpreting process; \citealp{Wittgenstein2009}).
+  \item \textbf{Embedding norm formation in a three-register reality over complexed spacetime $\Ksp$.} Following the \GR{} ontology \citep{huang2026relation,huang2026becoming}, community processes are stratified into three non-reducible yet coupled registers—\emph{ontological} ($O$), \emph{relational} ($R$), and \emph{manifesture} ($M$)—defined on a typed causal 2-complex $\Ksp = (\Ksp_0, \Ksp_1, \Ksp_2, \partial, \preceq)$ generalizing distributed causal partial orders \citep{Lamport1978} and cellular sheaves \citep{HansenGhrist2019}. Norms and social structure share a unified representation on $\Ksp$: pre-symbolic tacit norms are autonomous attractors in $R$, structural constraints act as sheaf admissibility gauges across 1-cells and 2-cells, concurrent origins form causal antichains $\Init_F(n)$, and order-sensitive procedures register as nonzero 2-cell holonomy \citep{huang2026procedural}.
+  \item \textbf{Separating relational equilibrium dynamics from manifesture dynamics.} A single gradient flow $T\dot{x} = -\nabla V(x)$ with quadratic relational terms forces relational order to vanish whenever manifesture vanishes, enforces symmetric reciprocal coupling, and rules out persistent contestation cycles. Separating the autonomous relational drift $\mathcal{F}_R$ from the autonomous retentive manifesture drift $\mathcal{F}_M$ immediately unlocks the full empirical taxonomy of normative regimes: pre-symbolic tacit equilibria, bottom-up crystallization, dead-letter directives, top-down capture, decoupled retentive ``zombie'' norms (hysteresis), and non-gradient Hopf contestation limit cycles.
+  \item \textbf{Grounding the metaphysics of the manifestation operator endogenously in GR.} Moving between relational structure and public manifesture requires a coupled operator pair $(\OpPi, \OpPsi)$. Positing $\OpPi$ as a timeless Platonic projection outside spacetime would merely relocate the foundational regress. Instead, the formalism postulates that manifestation is itself a \GR{} process: $(\OpPi[\Ksp_{\le t}, z_\alpha(t)], \OpPsi[\Ksp_{\le t}, z_\alpha(t)])$ depends jointly on the accumulated historical complex $\Ksp_{\le t}$ and the live internal state $z_\alpha(t)$ of an embedded interpreting subject $\Sigma_\alpha$ (a biological brain, a deliberative committee, or a large language model) governed by its own dynamics $\tau_\alpha \dot{z}_\alpha = \mathcal{F}_\alpha$.
+\end{enumerate}
+
+The resulting three-process architecture—coupling $\mathcal{F}_R$, $\mathcal{F}_M$, and $\mathcal{F}_\alpha$—yields ten formal theorems and propositions (all proved in full in Appendix~\ref{app:proofs} and verified numerically by \file{code/simulate_formalism.py}). Table~\ref{tab:roadmap} summarizes the main formal results and maps each result to its structural mechanism and verification status.
+
+\begin{table}[!t]
+\centering
+\caption{Summary of the Ten Formal Results Established in This Paper.}
+\label{tab:roadmap}
+\small
+\begin{tabularx}{\linewidth}{@{}L{0.19\linewidth}L{0.31\linewidth}Y@{}}
+\toprule
+Result & Mathematical Object & Core Formal Finding \\
+\midrule
+Proposition~\ref{prop:spacetime} & Causal 2-complex $\Ksp$ and cellular sheaf $\mathcal{F}$ & Concurrent minimal onsets $\Init_F(n)$ form covering antichains; $U_A \circ U_R \neq U_R \circ U_A$ yields nonzero 2-cell holonomy at equal $m$; lexical agreement coexists with coboundary frustration $\frac{1}{2}\|\delta_0\rho\|^2>0$. \\
+\addlinespace
+Theorem~\ref{thm:operators} & Endogenous operator pair $(\OpPi[\Ksp_{\le t}, z_\alpha], \OpPsi)$ & Dimensional kernel underdetermination ($\dim\ker D_\rho\OpPi \ge d_R-d_M$); active relational back-action; exact cross-interpreter commutator $\propto \sin(\theta_B-\theta_A)$; $O(\tau_\alpha^{-1})$ adiabatic reduction. \\
+\addlinespace
+Theorem~\ref{thm:coformation} & Closed vs.\ relation-seeded $(u,v)$ coformation on $[0,1]^2$ & Closed symbolic dynamics leave $(0,0)$ invariant; any relational seed $\eta>0$ breaks $(0,0)$ globally (Dulac multiplier $1/uv$), with post-seed persistence iff $\mathcal{R}_0>1$ or $\sigma>\delta_N$. \\
+\addlinespace
+Theorem~\ref{thm:bottomup} & Reduced $(r_1, r_2, m, \theta)$ system: $\mathcal{F}_R$ vs.\ $\mathcal{F}_M$ & Global dissipativity; autonomous pre-symbolic tacit equilibria $r^*=\pm\sqrt{\mu_r/b_r}$ coexist with locally stable $m=0$; exact crystallization fold $F_{\mathrm{cryst}} = -\mathcal{F}_M(m_-)>0$. \\
+\addlinespace
+Theorem~\ref{thm:topdown-zombie} & Directive forcing $h_M$ and retentive $\mathcal{F}_M$ ($c_m^2>4b_m\kappa_m$) & Exact relational fold $G_{\mathrm{crit}} = 2\mu_r^{3/2}/(3\sqrt{3b_r})$ separates dead-letter norms from directive capture; dissolution fold $F_{\mathrm{diss}} < 0 < F_{\mathrm{cryst}}$ sustains decoupled zombie norms at $m_s>0$ after $r\to 0$. \\
+\addlinespace
+Theorem~\ref{thm:hopf} & Antagonistic $R\leftrightarrow M$ coupling ($\gamma_{R\to M}\gamma_{M\to R}<0$) & Impossible in any gradient flow $T\dot{x}=-\nabla V$; supercritical Hopf bifurcation at $\mu_r^{\mathrm{H}} = (\tau_r/\tau_m)\kappa_m$ with closed-form first Lyapunov coefficient $\ell_1$ and global Poincar\'e--Bendixson limit cycle. \\
+\addlinespace
+Theorem~\ref{thm:horizon} & Dynamic kernel rotation at stationary $\rho^*$ & Exact closed-form angle decay $\tan\theta(t)=\tan\theta(0)e^{-\lambda_R(r^*)^2 t/\tau_\alpha}$ and horizon crossing $t_{\mathrm{hor}}$ triggering initial manifesture with zero change in $\rho^*$. \\
+\addlinespace
+Theorem~\ref{thm:capture} & Corpus-anchored interpreter $\Sigma_\alpha$ vs.\ emerging $\rho_{\mathrm{new}}$ & Sharp capture ratio $\chi_{\mathrm{cap}} = \lambda_M m_s^2 / (\lambda_R r_{\mathrm{new}}^2)$: $\chi_{\mathrm{cap}}>1$ stabilizes 100\% echo-chamber blindness $(m_s,0)$; $\lambda_R r_{\mathrm{new}}^2 > \lambda_M m_{\mathrm{eq}}^2$ guarantees global zombie dissolution on $[-m_{\mathrm{eq}}, m_s]\times(0,\pi/2)$. \\
+\addlinespace
+Proposition~\ref{prop:equivalence} & Frozen hidden mode $r_2\in\ker\OpPi$ and passive-filter gate & Exact observational equivalence ($m(t)$ and filter traces identical to machine precision despite opposite $r_2(t)$); lagged dwell certification $t_s^*\ge t_{\mathrm{direct}}+\Delta$ and transient false certification. \\
+\addlinespace
+Proposition~\ref{prop:replication} & Principal-weighted vs.\ instance-count quorums & Instance-count recognition is manipulable by software cloning; principal-weighted recognition gates are strictly invariant under arbitrary cloning of any principal's AI instances. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Section~\ref{sec:related} situates the formalism within jurisprudence, social ontology, symbol-grounding philosophy, institutional analysis, hybrid human--AI collectives, and topological/dynamical mathematics. Section~\ref{sec:spacetime} defines the three-register ontology and typed complexed spacetime $\Ksp$. Section~\ref{sec:operators} formalizes the endogenous GR metaphysics of $(\OpPi, \OpPsi)$ and proves Theorem~\ref{thm:operators}. Section~\ref{sec:coformation} resolves the symbolic vacuum paradox via relation-seeded coformation (Theorem~\ref{thm:coformation}). Section~\ref{sec:dynamics} develops the separated four-dimensional coupled-mode model and establishes Theorems~\ref{thm:bottomup}--\ref{thm:capture} and Proposition~\ref{prop:equivalence}. Section~\ref{sec:cases} examines four analytical human--AI community cases—including second-order LLM synthetic zombie norms—and develops implications for justice, replication invariance (Proposition~\ref{prop:replication}), and legislative design. Section~\ref{sec:inquiry} formulates a discriminating empirical inquiry protocol, states scope boundaries, and concludes. All formal proofs appear in Appendix~\ref{app:proofs}.

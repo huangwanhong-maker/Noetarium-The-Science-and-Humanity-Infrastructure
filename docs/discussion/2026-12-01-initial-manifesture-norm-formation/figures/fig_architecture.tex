@@ -1,0 +1,79 @@
+\begin{figure}[!t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=10mm and 12mm]
+  % Left column: Three registers M, R, O stacked with generous vertical clearance
+  \node[regbox, fill=rosepale, draw=rose, text width=6.0cm, minimum height=1.65cm] (M) at (0, 6.45) {%
+    \textbf{Manifesture Register ($M$)}\\[2pt]
+    Public carriers, articulated standards, records $m_t \in \mathcal{S}_M(\Ksp_{\le t})$\\[1.5pt]
+    $\tau_m \dot{m} = \mathcal{F}_M(m_t; \Ksp_{\le t}) + \gamma_{R\to M}\OpPi + h_M$
+  };
+
+  \node[regbox, fill=lichenpale, draw=lichen, text width=6.0cm, minimum height=2.25cm] (R) at (0, 3.20) {%
+    \textbf{Relational Register ($R$) on $\Ksp_t$}\\[2pt]
+    0-cells (occasions), 1-cells (ties/handoffs),\\
+    2-cells (procedural comparison faces)\\[1.5pt]
+    Cochain $\rho_t \in C^0(\Ksp_t;\mathcal{F})$, frustration $\frac{1}{2}\|\delta_0 \rho_t\|^2$\\[1.5pt]
+    $\tau_r \dot{\rho} = \mathcal{F}_R(\rho_t; \Ksp_t, o_t) + \gamma_{M\to R}\OpPsi$
+  };
+
+  \node[regbox, fill=slatepale, draw=slate, text width=6.0cm, minimum height=1.35cm] (O) at (0, 0.15) {%
+    \textbf{Ontological Register ($O$)}\\[2pt]
+    Physical and computational substrates, capacities,\\
+    archives, budgets $o_t \in \mathcal{S}_O$
+  };
+
+  % Right column shifted cleanly to x = 8.95 for wide, uncluttered routing corridor
+  \node[opbox, text width=4.3cm, minimum height=1.25cm] (Pi) at (8.95, 5.95) {%
+    \textbf{Forward Articulation}\\
+    $\OpPi[\Ksp_{\le t}, z_\alpha(t)](\rho_t)$\\
+    {\scriptsize nontrivial kernel $\ker D_\rho \OpPi$}
+  };
+
+  \node[opbox, text width=4.3cm, minimum height=1.25cm] (Psi) at (8.95, 3.55) {%
+    \textbf{Backward Inscription}\\
+    $\OpPsi[\Ksp_{\le t}, z_\alpha(t)](m_t, \rho_t)$\\
+    {\scriptsize active relational back-action}
+  };
+
+  \node[subjbox, text width=4.85cm, minimum height=2.15cm] (Subj) at (8.95, 0.50) {%
+    \textbf{GR Interpreting Subject $\Sigma_\alpha$}\\[2pt]
+    Embedded brain, committee, or LLM\\
+    Internal state $z_\alpha(t) \in \mathcal{Z}_\alpha$ (orientation $\mathbf{w}(\theta)$)\\[1.5pt]
+    $\tau_\alpha \dot{z}_\alpha = \mathcal{F}_\alpha(z_\alpha;\, \rho_t, m_t, \Ksp_{\le t})$\\[1.5pt]
+    {\scriptsize Human: $\lambda_R$ attuned to $\rho_t$ \;\textbar\; Corpus LLM: $\lambda_M$ anchored to $m_t$}
+  };
+
+  % Vertical O <-> R grounding arrows with labels kept cleanly inside the left column span
+  \draw[arr] ($(O.north)+(-0.35,0)$) -- ($(R.south)+(-0.35,0)$)
+    node[midway, left=3pt, lab] {enables / constrains};
+  \draw[arr, densely dotted] ($(R.south)+(0.45,0)$) -- ($(O.north)+(0.45,0)$)
+    node[midway, right=3pt, lab] {reconfigures};
+
+  % Upward lane R -> Pi -> M
+  \draw[uparr] ($(R.east)+(0,0.58)$) -- (4.35, 3.78) |- ($(Pi.west)+(0,-0.25)$);
+  \draw[uparr] ($(Pi.west)+(0,0.28)$) -- (4.85, 6.23) |- ($(M.east)+(0,0.18)$);
+  \node[lab, text=lichen, fill=white, inner sep=1.5pt] at (4.95, 6.90) {upward forcing $\gamma_{R\to M}\OpPi$};
+
+  % Downward lane M -> Psi -> R
+  \draw[dnarr] ($(M.east)+(0,-0.38)$) -- (5.55, 6.07) |- ($(Psi.west)+(0,0.24)$);
+  \draw[dnarr] ($(Psi.west)+(0,-0.26)$) -- (4.95, 3.29) |- ($(R.east)+(0,-0.15)$);
+  \node[lab, text=rose, fill=white, inner sep=1.5pt] at (4.95, 2.48) {downward back-action\\$\gamma_{M\to R}\OpPsi$};
+
+  % Live relational attunement lane R -> Subj
+  \draw[subarr] ($(R.east)+(0,-0.75)$) -- (3.95, 2.45) |- ($(Subj.west)+(0,0.28)$);
+  \node[lab, text=amber, fill=white, inner sep=1.5pt] at (4.95, 1.25) {relational attunement $\lambda_R$};
+
+  % Subject Sigma_alpha parameterizing Pi and Psi via outer right lane x = 12.05
+  \draw[subarr] ($(Subj.east)+(0,0.25)$) -- (12.05, 0.75) |- (Psi.east);
+  \draw[subarr] (12.05, 3.55) |- (Pi.east);
+  \node[lab, text=amber, rotate=90] at (12.45, 3.45) {endogenous parameterization via $z_\alpha(t)$};
+
+  % Past complex K_{<=t} historical conditioning lane along top
+  \draw[arr, draw=slate, densely dotted] ($(M.north)+(1.2,0)$) -- ++(0,0.55) -| (Pi.north)
+    node[pos=0.25, above=2pt, lab, text=slate] {historical complex $\Ksp_{\le t}$ \& corpus anchoring $\lambda_M$};
+\end{tikzpicture}%
+}
+\caption{Endogenous three-register operator architecture on complexed spacetime $\Ksp$. The ontological ($O$), relational ($R$), and manifesture ($M$) registers carry separated autonomous drifts ($\mathcal{F}_R, \mathcal{F}_M$) coupled through the historical-relational-spacetime-dependent operator pair $(\OpPi[\Ksp_{\le t}, z_\alpha], \OpPsi[\Ksp_{\le t}, z_\alpha])$. Rather than acting as an external Platonic projection, $(\OpPi, \OpPsi)$ is parameterized endogenously by the accumulated causal complex $\Ksp_{\le t}$ and the internal dynamics $\mathcal{F}_\alpha$ of an embedded \GR{} interpreting subject $\Sigma_\alpha$ (human mind, committee, or large language model).}
+\label{fig:architecture}
+\end{figure}

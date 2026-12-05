@@ -1,0 +1,100 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.93, transform shape]
+  % ==================== Left panel: Multi-attractor saddle landscape ====================
+  \fill[slatepale!35, rounded corners=3pt] (-0.35,-0.78) rectangle (7.30,5.35);
+  \node[font=\footnotesize\bfseries, text=slate, anchor=west] at (-0.12,5.02) {(a) Unstabilised Alignment Landscape ($\kappa > \kappa_c$)};
+
+  % Axes (y-axis ends cleanly below panel header)
+  \draw[arr, muted] (0.45,1.05) -- (6.80,1.05) node[right, font=\scriptsize, text=ink] {$\theta$};
+  \draw[arr, muted] (3.65,0.45) -- (3.65,4.42) node[right, font=\scriptsize, text=ink, yshift=-2pt] {$V_{\mathrm{eff}}(\theta)$};
+
+  % Potential curve kept cleanly inside y <= 4.35
+  \draw[draw=ink, line width=1.15pt, smooth, samples=90, domain=1.22:6.08]
+    plot (\x, {2.85 + 0.58*(\x-3.65)^4/4.2 - 0.92*(\x-3.65)^2/1.35 + 0.10});
+
+  % Shaded neutral corridor around ridge
+  \fill[amberpale, opacity=0.65] (3.15,1.05) rectangle (4.15,3.95);
+  \draw[amber, densely dashed, line width=0.65pt] (3.15,1.05) -- (3.15,3.95);
+  \draw[amber, densely dashed, line width=0.65pt] (4.15,1.05) -- (4.15,3.95);
+  \node[font=\tiny\bfseries, text=amber, align=center] at (3.65,3.62) {Neutral corridor\\$|\theta-\theta^*|\le\delta$};
+
+  % Unstable neutral state at ridge
+  \fill[amber] (3.65,2.95) circle (2.6pt);
+  \draw[ink, line width=0.6pt] (3.65,2.95) circle (2.6pt);
+
+  % Diverging escape arrows (instability)
+  \draw[harmarr] (3.42,2.90) to[out=195, in=70] (2.25,1.72);
+  \draw[harmarr] (3.88,2.90) to[out=-15, in=110] (5.05,1.72);
+
+  % Partisan attractors in wells (labels spaced cleanly apart from moving separatrix)
+  \fill[rose] (1.92,1.62) circle (2.6pt);
+  \node[font=\scriptsize\bfseries, text=rose, align=center] at (1.35,0.48) {Attractor $\mathcal{A}_1$\\[-1pt]{\tiny (capture / pole 1)}};
+  \fill[violet] (5.38,1.62) circle (2.6pt);
+  \node[font=\scriptsize\bfseries, text=violet, align=center] at (5.95,0.48) {Attractor $\mathcal{A}_2$\\[-1pt]{\tiny (capture / pole 2)}};
+
+  % Active dissipative restoring arrows
+  \draw[genarr, line width=0.9pt] (2.88,3.16) -- (3.44,3.01);
+  \draw[genarr, line width=0.9pt] (4.42,3.16) -- (3.86,3.01);
+  \node[font=\tiny, text=lichen, align=center] at (2.15,4.15) {Active NESS\\dissipation $\dot{E}_{\mathrm{crit}}$};
+  \draw[lichen, thin] (2.48,3.88) -- (2.98,3.18);
+
+  % Moving separatrix annotation cleanly centred between A1 and A2
+  \draw[->, slate, densely dotted, line width=0.85pt] (3.65,0.78) -- (4.42,0.78);
+  \node[font=\tiny, text=slate] at (3.95,0.48) {moving $\theta^*(t)$};
+
+  % ==================== Right panel: Cubic fold & hysteresis ====================
+  \fill[rosepale!30, rounded corners=3pt] (7.65,-0.78) rectangle (15.45,5.35);
+  \node[font=\footnotesize\bfseries, text=rose, anchor=west] at (7.88,5.02) {(b) Fold Bifurcation \& Hysteresis ($\dot{q}=q-q^3+\mu$)};
+
+  % Coordinate frame: mu in [-0.75, 0.75] -> x in [8.55, 14.55] (center 11.55, scale 4.0)
+  % q in [-1.45, 1.45] -> y in [0.65, 4.35] (center 2.50, scale 1.25)
+  \draw[arr, muted] (8.35,2.50) -- (14.85,2.50) node[right, font=\scriptsize, text=ink] {$\mu$};
+  \draw[arr, muted] (11.55,0.45) -- (11.55,4.42) node[right, font=\scriptsize, text=ink, yshift=-2pt] {$q^*$};
+
+  % Upper stable branch
+  \draw[draw=lichen, line width=1.35pt, smooth, samples=50, domain=0.57735:1.22]
+    plot ({11.55 + 4.0*(\x*\x*\x - \x)}, {2.50 + 1.25*\x});
+  % Middle unstable branch
+  \draw[draw=muted, densely dashed, line width=0.95pt, smooth, samples=40, domain=-0.57735:0.57735]
+    plot ({11.55 + 4.0*(\x*\x*\x - \x)}, {2.50 + 1.25*\x});
+  % Lower stable branch
+  \draw[draw=rose, line width=1.35pt, smooth, samples=50, domain=-1.22:-0.57735]
+    plot ({11.55 + 4.0*(\x*\x*\x - \x)}, {2.50 + 1.25*\x});
+
+  % Vertical critical fold lines
+  \draw[rose, densely dotted, line width=0.7pt] (10.01,0.45) -- (10.01,3.22);
+  \draw[lichen, densely dotted, line width=0.7pt] (13.09,1.78) -- (13.09,4.28);
+
+  % Fold dots
+  \fill[rose] (10.01,3.22) circle (2.3pt);
+  \fill[lichen] (13.09,1.78) circle (2.3pt);
+
+  % Catastrophic crash jump arrow at mu < -mu_c
+  \draw[harmarr, line width=1.05pt] (9.86,3.18) -- (9.86,1.12);
+  \node[font=\tiny\bfseries, text=rose, align=right] at (9.08,2.15) {Irreversible\\crash jump\\$\Delta q > 1.73$};
+
+  % Recovery jump arrow at mu > +mu_c
+  \draw[genarr, line width=0.95pt] (13.24,1.82) -- (13.24,3.88);
+  \node[font=\tiny\bfseries, text=lichen, align=left] at (14.22,3.02) {Recovery\\requires\\$\mu > +\mu_c$};
+
+  % Axis markers placed cleanly beside the axis (zero overlap with brace)
+  \node[font=\tiny, text=ink, anchor=south east] at (9.98,2.52) {$-\mu_c$};
+  \node[font=\tiny, text=ink, anchor=north west] at (13.12,2.48) {$+\mu_c$};
+
+  % Hysteresis width brace cleanly below the plot
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, ink, line width=0.7pt]
+    (10.01,0.34) -- (13.09,0.34) node[midway, below=4pt, font=\tiny, text=ink] {Hysteresis width $2\mu_c \approx 0.770$};
+
+  % Branch labels clearly off the curves
+  \node[font=\scriptsize\bfseries, text=lichen, anchor=west] at (12.05,4.28) {Cooperative $q_{\mathrm{hi}}$};
+  \node[font=\scriptsize\bfseries, text=rose, anchor=east] at (11.35,0.72) {Collapsed $q_{\mathrm{lo}}$};
+
+  % Bounded control trap marker on lower branch
+  \fill[amber] (12.75,1.52) circle (2.2pt);
+  \node[font=\tiny, text=amber, align=left] at (14.22,1.15) {Trapped if\\$u_{\max} < \mu_c$};
+  \draw[amber, thin] (13.55,1.22) -- (12.82,1.50);
+\end{tikzpicture}
+\caption{Dynamical fragility of naive neutrality (Propositions~\ref{prop:naive-instability}--\ref{prop:phase-transition}). \textbf{(a)}~Above the critical polarisation threshold $\kappa_c$, passive alignment sits on an unstable ridge between competing partisan attractors $\mathcal{A}_i$; sustaining the neutral corridor $|\theta-\theta^*|\le\delta$ requires strictly positive non-equilibrium dissipation $\dot{E}_{\mathrm{crit}}>0$ while competing with non-stationary midpoint drift $\theta^*(t)$. \textbf{(b)}~In the coupled collective-coherence dynamics $\dot{q}=q-q^3+\mu$, crossing the fold threshold $-\mu_c=-2/(3\sqrt{3})\approx -0.385$ triggers an irreversible crash jump; because recovery requires traversing the entire hysteresis width $2\mu_c\approx 0.770$, bounded actuation $u_{\max}<\mu_c$ cannot restore the cooperative branch once collapsed.}
+\label{fig:landscape-hysteresis}
+\end{figure}

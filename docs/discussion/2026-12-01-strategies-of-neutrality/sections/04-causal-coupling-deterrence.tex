@@ -1,0 +1,72 @@
+\section{Causal-Landscape Engineering: Deterrence and Anti-Capture}\label{sec:causal-coupling}
+
+Proposition~\ref{prop:naive-instability}(2) showed that uncoupled neutrality invites indifference and coalition disposability. To counter this failure mode, a neutral actor can pursue \emph{strategic causal coupling}: embedding itself into the multilateral network so that its operational health generates positive systemic spillovers and any negative perturbation inflicted on $N$ propagates negative causal effects to \emph{every} conflicting party \citep{schelling1960strategy,pearl2009causality}. This section formalises both the power and the subtle failure conditions of causal-landscape deterrence, focusing on \emph{relative-gain rivalry} (Theorem~\ref{thm:causal-deterrence}) and \emph{coercive capture} (Proposition~\ref{prop:anti-capture}).
+
+\subsection{Universal Negative Perturbation and Relative-Gain Deterrence}
+
+Model the steady-state operational welfare vector $\mathbf{y} = (y_1, \dots, y_m)^\top$ of the $m$ partisan actors via linear-response network coupling
+\begin{equation}\label{eq:network-welfare}
+  \dot{\mathbf{y}} \;=\; -(I - A)\mathbf{y} + \mathbf{s}_0 + \mathbf{b}\, x_N,
+\end{equation}
+where $A \in \R_{\ge 0}^{m \times m}$ ($A_{ii}=0$, $\rho(A) < 1$) represents inter-party spillovers, $\mathbf{s}_0 \in \R_{\ge 0}^m$ is autonomous baseline output, and $\mathbf{b} = (b_1, \dots, b_m)^\top \in \R_{\ge 0}^m$ is the vector of direct coupling weights from $N$ evaluated at the neutral manifold ($\theta = \theta^*$, so $\phi(0)=1$). Because $\rho(A) < 1$, the Leontief--Neumann causal propagation matrix $L = (I - A)^{-1} = \sum_{k=0}^\infty A^k \ge I$ exists and is entrywise nonnegative, giving steady state $\mathbf{y}^*(x_N) = L(\mathbf{s}_0 + \mathbf{b}\, x_N)$.
+
+Under an external hostile intervention $\doop(x_N \leftarrow x_N - \delta)$ ($\delta > 0$) executed by party $j$ at direct attack cost $c_j \delta$ ($c_j \ge 0$), the steady-state causal response across all sides is
+\begin{equation}\label{eq:causal-response}
+  \Delta \mathbf{y}^* \;=\; -\delta\,\mathbf{s},
+  \qquad
+  \mathbf{s} \;\equiv\; L\mathbf{b} \in \R_{\ge 0}^m,
+\end{equation}
+where $s_i = (L\mathbf{b})_i$ is party $i$'s total (direct plus network-propagated) causal sensitivity to $N$. In intense multilateral COI, however, parties frequently care not only about absolute welfare but also about \emph{relative standing} against rivals \citep{powell1991absolute}. Let party $j$'s net perturbation utility be
+\begin{equation}\label{eq:relative-gain-utility}
+  \Delta U_j(\delta)
+  \;=\;
+  (1 - \lambda_j)\,\Delta y_j^*
+  + \lambda_j\Bigl(\Delta y_j^* - \overline{\Delta y}_{-j}^*\Bigr)
+  - c_j \delta,
+  \qquad
+  \lambda_j \in [0, 1),
+\end{equation}
+where $\overline{\Delta y}_{-j}^* = \frac{1}{m-1}\sum_{k\neq j}\Delta y_k^*$ is the mean rival change.
+
+\begin{theorem}[Universal Negative Causal Sensitivity and Relative-Gain Deterrence]\label{thm:causal-deterrence}
+For the coupled network \eqref{eq:network-welfare}--\eqref{eq:relative-gain-utility}:
+\begin{enumerate}
+  \item \emph{(Universal negative causality—absolute-gain deterrence).} Every party experiences strictly negative causal impact ($\Delta y_i^* < 0$ for all $i \in \{1,\dots,m\}$) under $\doop(x_N \leftarrow x_N - \delta)$ if and only if every party $i$ has at least one directed causal path of positive weight from $N$ (i.e.\ $s_i = (L\mathbf{b})_i > 0$ for all $i$). Under pure absolute-gain preferences ($\lambda_j = 0$), universal negative sensitivity strictly deters every party $j$ from attacking $N$.
+  \item \emph{(Failure under asymmetric relative gains and exact local deterrence criterion).} Under relative-gain preferences $\lambda_j \in [0,1)$, \eqref{eq:relative-gain-utility} simplifies identically to
+  \begin{equation}\label{eq:rel-gain-exact}
+    \Delta U_j(\delta) \;=\; \delta\bigl(\lambda_j \bar{s}_{-j} - s_j - c_j\bigr),
+    \qquad
+    \bar{s}_{-j} \;=\; \frac{1}{m-1}\sum_{k \neq j} s_k.
+  \end{equation}
+  Consequently, universal harm ($\forall i,\, s_i > 0$) does \emph{not} suffice for deterrence: whenever party $j$ is less dependent on $N$ than rivals such that $\lambda_j \bar{s}_{-j} > s_j + c_j$, party $j$ strictly profits from attacking $N$ despite suffering absolute loss $-\delta s_j < 0$. Marginal attacks are strictly deterred across all $m$ sides if and only if $s_j + c_j > \lambda_j \bar{s}_{-j}$ for every $j$. In particular, symmetric sensitivity ($s_1 = \dots = s_m = s > 0$) guarantees strict deterrence for every $\lambda_j \in [0,1)$.
+  \item \emph{(Shared viability-crash shield via phase transitions).} Suppose a severe perturbation $\delta \ge \delta_{\mathrm{crit}}$ drives the collective-coherence parameter $\mu$ in \eqref{eq:fold-dynamics} below the fold threshold $\mu_c^-$ (Proposition~\ref{prop:phase-transition}), inflicting a common systemic crash penalty $-K_{\mathrm{crash}} < 0$ across every side. Then party $j$'s net jump utility becomes
+  \begin{equation}\label{eq:crash-shield}
+    \Delta U_j^{\mathrm{crash}} \;=\; -(1 - \lambda_j)K_{\mathrm{crash}} + \delta(\lambda_j \bar{s}_{-j} - s_j - c_j),
+  \end{equation}
+  which is strictly negative whenever $K_{\mathrm{crash}} > \frac{\delta(\lambda_j \bar{s}_{-j} - s_j - c_j)}{1 - \lambda_j}$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:causal-deterrence} sharpens the intuition that `hurting the neutral actor hurts everyone'. In the verified three-party witness (\file{check_models.py}, $\rho(A) = 0.3372$, $\lambda_j = 0.65$, $c_j = 0.05$), an asymmetric coupling vector $\mathbf{b} = (0.05, 0.60, 0.60)$ satisfies universal harm ($\mathbf{s} = (0.2927, 0.8171, 0.7927) > 0$), yet party~$1$ still enjoys a strict relative-gain incentive to attack ($\Delta U_1/\delta = +0.1805 > 0$) because its rivals suffer nearly triple its own loss. Balancing coupling to $\mathbf{b} = (0.45, 0.45, 0.45)$ flips all three parties to strict deterrence ($\Delta U/\delta = (-0.2627, -0.3354, -0.2627)$). Alternatively, if destroying $N$ triggers an uncontrollable phase-transition crash exceeding $K_{\mathrm{crash}}^* = 0.5157$, even the asymmetric attacker is strictly deterred ($\Delta U_1^{\mathrm{crash}} = -0.175$ at $K_{\mathrm{crash}} = 1.0157$), formalising the principle that no expected partisan advantage suffices when the entire system crashes. Notice, however, the denominator $(1-\lambda_j)$ in \eqref{eq:crash-shield}: as $\lambda_j \to 1^-$ (purely nihilistic zero-sum rivalry), even a massive shared crash ceases to deter—a critical boundary revisited in Section~\ref{sec:discussion}.
+
+\subsection{Anti-Capture: Neutrality-Conditioned, Non-Appropriable Coupling}
+
+Destroying $N$ is rarely an adversary's first choice if $N$ is deeply embedded in the network. A more tempting move is \emph{coercive capture}: leaving $x_N$ intact while forcing $N$'s alignment $\theta$ to drift by $r = \|\theta - \theta^*\| > 0$ toward pole $a_j$, hoping to monopolise $N$'s services. Suppose party $j$ incurs coercion cost $c_{\mathrm{cap}}(r) > 0$ to induce drift $r > 0$. Under \eqref{eq:credibility-kernel}, rivals observe $N$'s loss of impartiality and scale back reliance by factor $\phi(r) < 1$, while party $j$ attempts to extract a private unilateral appropriation share $\chi_{\mathrm{rent}} \ge 0$ from the captured hub:
+\begin{equation}\label{eq:capture-payoff}
+  \Delta y_j^{\mathrm{cap}}(r)
+  \;=\;
+  -\bigl(1 - \phi(r)\bigr)\, x_N \Bigl[(1 - \chi_{\mathrm{rent}}) b_j^0 + S_j^{\mathrm{mult}}\Bigr] - c_{\mathrm{cap}}(r),
+\end{equation}
+where $S_j^{\mathrm{mult}} = \sum_{k \neq j} L_{jk} b_k^0 + \psi_j$ aggregates the multilateral network spillovers and cross-side mediation synergy $\psi_j \ge 0$ that depend on rivals' continued participation. Let $S_{-j}^{\mathrm{loss}} = \frac{1}{m-1}\sum_{k\neq j} \bigl(s_k + \psi_k\bigr)$ denote rivals' gross multilateral loss per unit $(1-\phi(r))x_N$ and let $\bar{L}_{-j,j} = \frac{1}{m-1}\sum_{k\neq j} L_{kj}$ denote spillovers back from $j$'s direct share.
+
+\begin{proposition}[Anti-Capture via Neutrality-Conditioned Non-Appropriability]\label{prop:anti-capture}
+Suppose $\phi(r) < 1$ strictly for every $r > 0$. Coercing $N$ to alignment drift $r > 0$ yields strictly negative relative-gain utility $\Delta U_j^{\mathrm{cap}}(r) < 0$ for party $j$ ($\lambda_j \in [0,1)$) if and only if
+\begin{equation}\label{eq:anti-capture-cond}
+  (1 - \chi_{\mathrm{rent}}) b_j^0 + S_j^{\mathrm{mult}} + \frac{c_{\mathrm{cap}}(r)}{(1-\phi(r))x_N}
+  \;>\;
+  \lambda_j \Bigl(S_{-j}^{\mathrm{loss}} - \chi_{\mathrm{rent}}\, \bar{L}_{-j,j} b_j^0\Bigr).
+\end{equation}
+In particular, if $N$'s systemic value is predominantly \emph{relational and neutrality-conditioned} (small private appropriability $\chi_{\mathrm{rent}} \ll 1$, high multilateral synergy $S_j^{\mathrm{mult}}$), attempted capture destroys the very asset being seized, converting capture into self-defeating systemic loss. Conversely, if $N$ stores highly appropriable unilateral assets ($\chi_{\mathrm{rent}}$ large), capture becomes strictly profitable despite rival exit.
+\end{proposition}
+
+In \file{check_models.py} ($r=0.8$, $\phi(r) = e^{-2r^2} \approx 0.2780$, $\lambda_j = 0.50$, $\psi_j = 0.30$), a trust-based non-appropriable intermediary ($\chi_{\mathrm{rent}} = 0.10$) yields strictly negative capture utility ($-0.3180$), whereas a hoardable, unilaterally appropriable hub ($\chi_{\mathrm{rent}} = 2.50$) flips capture utility sharply positive ($+0.3839$). Strategic neutrality therefore favours \emph{relational infrastructure}—open clearing protocols, verifiable mediation venues, trusted scientific ledgers whose worth collapses if biased—over stockpiling unilateral physical or financial rents that invite conquest.

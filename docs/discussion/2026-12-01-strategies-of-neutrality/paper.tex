@@ -1,0 +1,148 @@
+% Strategies of Neutrality: A Discussion from a Dynamical Systems Perspective
+% An academic discussion paper written directly in LaTeX following Noetarium's academic discussion paper template.
+% Build with build.ps1 (XeLaTeX and BibTeX in WSL).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage[round,authoryear,sort]{natbib}
+\setlength{\bibsep}{2.5pt plus .5pt minus .5pt}
+\renewcommand{\bibfont}{\small}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+% Warm, high-contrast academic palette matching Noetarium discussion papers.
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{rose}{HTML}{B0587A}
+\definecolor{rosepale}{HTML}{F5E4EA}
+\definecolor{lichen}{HTML}{557A4E}
+\definecolor{lichenpale}{HTML}{E4EEE1}
+\definecolor{amber}{HTML}{9C6F24}
+\definecolor{amberpale}{HTML}{F3EAD7}
+\definecolor{violet}{HTML}{6252A3}
+\definecolor{violetpale}{HTML}{E8E4F4}
+\definecolor{slate}{HTML}{3F6E8C}
+\definecolor{slatepale}{HTML}{E1EAF0}
+\definecolor{muted}{HTML}{6E6273}
+\definecolor{paperfill}{HTML}{FBF7F4}
+
+\tikzset{
+  box/.style={draw=ink, rounded corners=2pt, fill=paperfill, align=center, font=\footnotesize, inner sep=4.5pt},
+  lab/.style={font=\scriptsize, text=ink, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, draw=ink, line width=0.65pt},
+  genarr/.style={-{Stealth[length=2.1mm]}, draw=lichen, line width=0.8pt},
+  harmarr/.style={-{Stealth[length=2.1mm]}, draw=rose, line width=0.8pt, densely dashed},
+  fusearr/.style={-{Stealth[length=2.1mm]}, draw=amber, line width=0.8pt, dash dot},
+  ctrlarr/.style={-{Stealth[length=2.1mm]}, draw=violet, line width=0.75pt}
+}
+
+\hypersetup{
+  pdftitle={Strategies of Neutrality: A Discussion from a Dynamical Systems Perspective},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Academic discussion paper},
+  pdfkeywords={neutrality, multilateral conflict of interest, dynamical systems, non-equilibrium steady states, phase transitions, generative justice, coupling corridor, risk management}
+}
+
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setlist{itemsep=2.5pt,topsep=3pt,leftmargin=1.6em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}[definition]{Example}
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+
+% Paper-local notation macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Viab}{\operatorname{Viab}}
+\newcommand{\doop}{\operatorname{do}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\pagestyle{plain}
+
+\title{Strategies of Neutrality:\\A Discussion from a Dynamical Systems Perspective}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\textbf{Keywords:} neutrality; multilateral conflict of interest; dynamical systems; non-equilibrium steady states; phase transitions; adaptive response; generative justice; risk management.
+
+\clearpage
+{\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex \@plus -.5ex \@minus -.2ex}{1.0ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.32\baselineskip}
+\small
+\input{sections/00-front.tex}
+\clearpage}
+
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\input{sections/01-introduction.tex}
+\input{sections/02-framework.tex}
+\input{sections/03-naive-neutrality-failure.tex}
+\input{sections/04-causal-coupling-deterrence.tex}
+\input{sections/05-response-and-epistemics.tex}
+\input{sections/06-generative-neutrality.tex}
+\input{sections/07-coupling-trilemma-risk.tex}
+\input{sections/08-illustrations.tex}
+\input{sections/09-discussion.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/10-appendix.tex}
+
+\end{document}

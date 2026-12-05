@@ -1,0 +1,64 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.93, transform shape]
+  % ==================== Left panel: Generative Neutral Circulation + Fuses ====================
+  \fill[lichenpale!40, rounded corners=3pt] (-0.35,-0.55) rectangle (9.65,5.35);
+  \node[font=\footnotesize\bfseries, text=lichen, anchor=west] at (-0.12,5.02) {(a) Generative Circulation with Risk Firewalls (Props.\ \ref{prop:generative} \& \ref{prop:fuses})};
+
+  % Central generative neutral hub
+  \node[box, fill=paperfill, draw=lichen, line width=1.0pt, minimum width=3.15cm, minimum height=1.55cm] (hub) at (4.65,2.35) {
+    \textbf{Generative Hub $N$}\\
+    {\tiny Transparent upkeep $\sum\tau_i = \dot{E}_{\mathrm{total}}$}\\
+    {\tiny Extraction $\Xi \to 0$, Recognition $\rho_i \to 1$}\\
+    {\tiny Early-Warning Monitor $\widehat{\mathrm{EW}}$}
+  };
+
+  % Three heterogeneous partisan co-creators
+  \node[box, fill=slatepale, draw=slate, minimum width=2.45cm, minimum height=0.88cm] (P1) at (1.15,4.02) {\textbf{Co-creator $P_1$}\\{\tiny Value vector $\mathbf{v}_1 \in \R_{\ge 0}^{d_1}$}};
+  \node[box, fill=violetpale, draw=violet, minimum width=2.45cm, minimum height=0.88cm] (P2) at (8.15,4.02) {\textbf{Co-creator $P_2$}\\{\tiny Value vector $\mathbf{v}_2 \in \R_{\ge 0}^{d_2}$}};
+  \node[box, fill=amberpale, draw=amber, minimum width=2.65cm, minimum height=0.88cm] (P3) at (4.65,0.22) {\textbf{Co-creator $P_3$}\\{\tiny Value vector $\mathbf{v}_3 \in \R_{\ge 0}^{d_3}$}};
+
+  % Bidirectional generative circulation loops (labels cleanly separated)
+  \draw[genarr] ($(P1.south east)+(-0.35,0)$) to[bend left=14] node[above right, font=\tiny, text=lichen, pos=0.45] {co-create} ($(hub.north west)+(0.25,0)$);
+  \draw[genarr] ($(hub.west)+(0,0.18)$) to[bend left=16] node[below, font=\tiny, text=lichen, pos=0.38, yshift=-2pt] {return $R_1^{\mathrm{gen}}$} ($(P1.south)+(-0.05,0)$);
+
+  \draw[genarr] ($(P2.south west)+(0.35,0)$) to[bend right=14] node[above left, font=\tiny, text=lichen, pos=0.45] {co-create} ($(hub.north east)+(-0.25,0)$);
+  \draw[genarr] ($(hub.east)+(0,0.18)$) to[bend right=16] node[below, font=\tiny, text=lichen, pos=0.38, yshift=-2pt] {return $R_2^{\mathrm{gen}}$} ($(P2.south)+(0.05,0)$);
+
+  \draw[genarr] ($(P3.north west)+(0.45,0)$) to[bend left=16] node[left, font=\tiny, text=lichen] {co-create} ($(hub.south west)+(0.65,0)$);
+  \draw[genarr] ($(hub.south east)+(-0.65,0)$) to[bend left=16] node[right, font=\tiny, text=lichen] {return $R_3^{\mathrm{gen}}$} ($(P3.north east)+(-0.45,0)$);
+
+  % Fuse badges on links
+  \node[draw=amber, fill=amberpale, rounded corners=1.5pt, font=\tiny\bfseries, text=amber, inner sep=1.8pt] (F1) at (2.45,3.16) {Fuse $\Psi_1$};
+  \node[draw=amber, fill=amberpale, rounded corners=1.5pt, font=\tiny\bfseries, text=amber, inner sep=1.8pt] (F2) at (6.85,3.16) {Fuse $\Psi_2$};
+  \node[draw=amber, fill=amberpale, rounded corners=1.5pt, font=\tiny\bfseries, text=amber, inner sep=1.8pt] (F3) at (4.65,1.12) {Fuse $\Psi_3$};
+
+  % External shock cleanly routed from left into Fuse 1, well above return R_1^{gen}
+  \draw[harmarr] (-0.15,3.16) -- node[above, font=\tiny, text=rose, yshift=1pt] {shock $\zeta_1$} node[below, font=\tiny, text=rose, yshift=-1pt] {damped} (F1.west);
+
+  % ==================== Right panel: Extractive / Homogenising Pathology ====================
+  \fill[rosepale!35, rounded corners=3pt] (9.90,-0.55) rectangle (15.45,5.35);
+  \node[font=\footnotesize\bfseries, text=rose, anchor=west] at (10.10,5.02) {(b) Extractive Chokepoint Failure};
+
+  \node[box, fill=rosepale, draw=rose, minimum width=3.20cm, minimum height=1.18cm] (ehub) at (12.68,3.40) {
+    \textbf{Extractive Hub}\\
+    {\tiny Rent capture $\Xi_i > \xi^{\max} G_i$}\\
+    {\tiny or flattening $\rho_i < \rho^{\min}$}
+  };
+
+  \node[box, fill=paperfill, draw=ink, minimum width=1.85cm, minimum height=0.66cm] (e1) at (11.18,1.25) {\scriptsize Party $P_1$};
+  \node[box, fill=paperfill, draw=ink, minimum width=1.85cm, minimum height=0.66cm] (e2) at (14.18,1.25) {\scriptsize Party $P_2$};
+
+  % Asymmetric extraction into hub
+  \draw[harmarr] (e1.north) -- node[left, font=\tiny, text=rose] {siphoned} (ehub.south west);
+  \draw[harmarr] (e2.north) -- node[right, font=\tiny, text=rose] {value $\Xi$} (ehub.south east);
+
+  % Bypass channel forming at bottom!
+  \draw[ctrlarr, line width=1.05pt] (e1.south) to[bend right=28] node[below, font=\tiny\bfseries, text=violet, align=center] {Parallel bypass / secession\\(Hirschman exit; hub obsoleted)} (e2.south);
+
+  % Hostility feedback
+  \node[font=\tiny, text=rose, align=center] at (12.68,4.42) {Hostility $\kappa_{\mathrm{eff}}\uparrow\;\Rightarrow\;\dot{E}_{\mathrm{crit}}\uparrow$ ($+119\%$)};
+\end{tikzpicture}
+\caption{Ethical circulation versus extractive intermediation in coupled neutrality. \textbf{(a)}~Grounded in generative justice \citep{eglash2016generative,eglash2024computational}, a generative neutral hub retains only transparent metabolic upkeep $\sum\tau_i=\dot{E}_{\mathrm{total}}$, preserves plural heterogeneous value dimensions ($\rho_i\to 1$), returns unalienated surplus $R_i^{\mathrm{gen}}$ to co-creators on all sides, and places state-dependent fuses $\Psi_i$ and early-warning monitors on coupling channels to block shock contagion and opportunistic exploitation. \textbf{(b)}~An extractive or value-flattening hub ($\Xi_i > \xi_i^{\max}G_i$ or $\rho_i < \rho_i^{\min}$) escalates hostility $\kappa_{\mathrm{eff}}$ (more than doubling stabilisation dissipation in the Section~\ref{sec:generative} witness) and drives co-creators to build parallel bypass channels.}
+\label{fig:generative-fuses}
+\end{figure}

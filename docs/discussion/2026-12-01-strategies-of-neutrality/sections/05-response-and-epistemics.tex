@@ -1,0 +1,73 @@
+\section{Response over Control and Multi-Attractor Epistemic Architecture}\label{sec:response-epistemics}
+
+Even with sound causal coupling, a neutral actor must operate dynamically in real time under shocks, shifting coalitions, and incompatible partisan worldviews. Two architectural principles follow from the dynamical framework: first, \emph{adaptive response} is structurally superior to \emph{centralised control} (Proposition~\ref{prop:control-response}); second, overcoming the $\Theta(m^2)$ epistemic overhead of multi-attractor mediation requires low-dimensional \emph{boundary objects} that compress cross-frame translation without erasing heterogeneous values (Proposition~\ref{prop:boundary-objects}). Both principles are summarised visually in Figure~\ref{fig:response-epistemics}.
+
+\input{figures/fig3-response-epistemics.tex}
+
+\subsection{Why Response Matters More Than Control}
+
+Classical control theory asks whether an actuator can steer a system's entire state vector from an arbitrary initial condition to a desired target \citep{kalman1960general}. In multilateral COI, however, a neutral intermediary almost never possesses direct command authority over sovereign partisan internals—and even attempting to acquire such control undermines neutrality by turning $N$ into a perceived hegemon.
+
+Formalise this asymmetry with a two-block sovereign/neutral dynamical system on horizon $[0, T]$:
+\begin{equation}\label{eq:ctrl-vs-resp}
+  \dot{x}_P \;=\; -a_P x_P + \epsilon_{\mathrm{act}}\, u_P,
+  \qquad
+  \dot{\tilde{\theta}} \;=\; \lambda_{\mathrm{inst}}\,\tilde{\theta} + u_N + G\, w(t),
+\end{equation}
+where $x_P \in \R$ represents an autonomous partisan state ($a_P > 0$), $\epsilon_{\mathrm{act}} \ge 0$ measures $N$'s weak (or vanishing) direct actuation leverage over sovereign partisan internals, $w(t)$ is an exogenous/partisan boundary shock bounded by $\|w(t)\| \le \bar{w}$, and $(u_P, u_N)$ are coercive partisan control and local self-stabilising response inputs, respectively. Suppose furthermore that exercising direct coercive control $\|u_P\| > 0$ degrades neutrality credibility according to $\phi_{\mathrm{ctrl}}(r, u_P) = \phi(r + \eta_c \|u_P\|)$ with backlash sensitivity $\eta_c > 0$.
+
+\begin{proposition}[Control--Response Asymmetry and Viability Advantage]\label{prop:control-response}
+Consider the sovereign/neutral dynamics \eqref{eq:ctrl-vs-resp} with $\lambda_{\mathrm{inst}} > 0$ and bounded disturbances $\|w(t)\| \le \bar{w}$.
+\begin{enumerate}
+  \item \emph{(Controllability obstruction and energy blowup under centralised control).} If $\epsilon_{\mathrm{act}} = 0$, the joint state $(x_P, \tilde{\theta})$ is strictly uncontrollable by $N$. For any weak sovereign leverage $\epsilon_{\mathrm{act}} > 0$, the minimum control energy required on $[0, T]$ to steer $x_P$ by a nonzero displacement $\Delta x_P$ is determined by the finite-horizon controllability Gramian $W_{c,P}(T) = \epsilon_{\mathrm{act}}^2 \frac{1 - e^{-2a_P T}}{2a_P}$ as
+  \begin{equation}\label{eq:ctrl-energy}
+    E_{\mathrm{ctrl}}^{\min}(\Delta x_P; T)
+    \;=\;
+    \int_0^T u_P(t)^2\,dt
+    \;=\;
+    \frac{2 a_P\, (\Delta x_P)^2}{\epsilon_{\mathrm{act}}^2\,(1 - e^{-2 a_P T})}
+    \;=\;
+    \Omega\!\left(\epsilon_{\mathrm{act}}^{-2}\right),
+  \end{equation}
+  which diverges quadratically as $\epsilon_{\mathrm{act}} \to 0^+$ while simultaneously inflicting anti-hegemonic credibility loss $\phi(r + \eta_c\|u_P\|) < \phi(r)$.
+  \item \emph{(Input-to-state stability and viability under adaptive response).} Under the purely local adaptive response law $\mathcal{R}_N$: $u_P \equiv 0$, $u_N(t) = -k_R \tilde{\theta}(t)$ with feedback gain $k_R > \lambda_{\mathrm{inst}}$, neutrality credibility suffers zero coercive backlash ($\eta_c\|u_P\| = 0$), and the closed-loop neutral deviation obeys the exact input-to-state stability (ISS) bound \citep{sontag2008input}
+  \begin{equation}\label{eq:iss-bound}
+    \|\tilde{\theta}(t)\|
+    \;\le\;
+    e^{-(k_R - \lambda_{\mathrm{inst}})t}\|\tilde{\theta}(0)\|
+    + \frac{\|G\|\,\bar{w}}{k_R - \lambda_{\mathrm{inst}}}.
+  \end{equation}
+  In particular, whenever $k_R \ge \lambda_{\mathrm{inst}} + \|G\|\bar{w}/\delta$, the neutral corridor $\|\tilde{\theta}\| \le \delta$ is forward-invariant (viable in the sense of \citealp{aubin1991viability}) for all bounded shocks, at finite response energy $E_{\mathrm{resp}}(T) = O(\bar{w}^2)$ independent of $\epsilon_{\mathrm{act}}$. Consequently, $E_{\mathrm{ctrl}}^{\min} / E_{\mathrm{resp}} \to \infty$ as $\epsilon_{\mathrm{act}} \to 0^+$.
+\end{enumerate}
+\end{proposition}
+
+In \file{check_models.py} ($a_P = 0.5, \lambda_{\mathrm{inst}} = 0.4, T = 1.0, \bar{w} = 0.25, \delta = 0.20$), as sovereign leverage narrows from $\epsilon_{\mathrm{act}} = 0.5 \to 0.1 \to 0.02$, minimum top-down control energy for a unit partisan shift explodes from $6.33 \to 158.20 \to 3954.94$. By contrast, the local ISS response ($k_R = 1.75$) absorbs the worst-case constant shock while keeping $|\tilde{\theta}(t)| \le 0.1761 < \delta$ for just $0.0844$ units of energy—a $46{,}876$-fold energy advantage at $\epsilon_{\mathrm{act}} = 0.02$, with zero coercive intrusion into partisan sovereignty. This formalises why effective neutrality resembles \emph{ecological resilience} \citep{holling1973resilience} and agile cybernetic responsiveness rather than imperial steering: the neutral actor does not try to command conflicting parties, but designs rapid sensing, shock-damping, and boundary-preserving responses to their perturbations.
+
+\subsection{Boundary Objects and Multi-Attractor Epistemic Compression}
+
+Responding accurately across $m$ conflicting parties still confronts the third failure mode identified in Section~\ref{sec:intro}: \emph{multi-attractor epistemic overhead}. By Ashby's Law of Requisite Variety \citep{ashby1956introduction}, a regulator facing $m$ distinct epistemic frames $\mathcal{E}_1, \dots, \mathcal{E}_m$ of dimensions $d_1, \dots, d_m$ must possess sufficient internal variety to distinguish mutually conflicting interpretations. Yet if $N$ attempts \emph{direct pairwise mediation}—maintaining bespoke bilateral translation operators $T_{ij} : \R^{d_i} \to \R^{d_j}$ across every pair $1 \le i < j \le m$—parameter and maintenance complexity scales quadratically in $m$.
+
+An alternative epistemic architecture draws on Star and Griesemer's concept of \emph{boundary objects} \citep{star1989institutional}: shared, standardised, low-dimensional artefacts (protocols, verifiable ledgers, procedural contracts, escrow specifications) plastic enough to adapt to each party's local evaluative frame yet robust enough to maintain common operational identity across frames. Formally, $N$ constructs a canonical interface space $\mathcal{I} \cong \R^{d_{\mathcal{I}}}$ equipped with $m$ bidirectional local adapters $(\pi_i : \R^{d_i} \to \R^{d_{\mathcal{I}}},\; \iota_i : \R^{d_{\mathcal{I}}} \to \R^{d_i})$.
+
+\begin{proposition}[Epistemic Interface Compression and Heterogeneous Recognition Lower Bound]\label{prop:boundary-objects}
+Suppose $m \ge 2$ partisan epistemic frames have equal dimension $d_i = d$ (or average dimension $\bar{d}$), and let $r_{\mathrm{het}} \le \sum_i d_i$ denote the intrinsic rank (number of linearly independent, non-substitutable value axes across sides represented as orthonormal basis vectors $e_1, \dots, e_{r_{\mathrm{het}}}$) required for faithful mutual recognition.
+\begin{enumerate}
+  \item \emph{(Quadratic-to-linear compression).} Direct pairwise translation requires complexity $C_{\mathrm{direct}} = \binom{m}{2} d^2 = \Theta(m^2 d^2)$, whereas a canonical boundary-object interface $\mathcal{I}$ of dimension $d_{\mathcal{I}}$ requires $C_{\mathrm{BO}} = m\, d\, d_{\mathcal{I}} = \Theta(m\, d\, d_{\mathcal{I}})$. Boundary-object mediation strictly lowers epistemic overhead whenever
+  \begin{equation}\label{eq:bo-crossover}
+    m \;>\; 1 + \frac{2 d_{\mathcal{I}}}{d}.
+  \end{equation}
+  In particular, whenever $d_{\mathcal{I}} < d/2$, compression already beats pairwise mediation for every multilateral conflict ($m \ge 3$); for $d_{\mathcal{I}} \le d$, it wins for every $m \ge 4$, with asymptotic cost savings growing linearly as $C_{\mathrm{direct}}/C_{\mathrm{BO}} = \frac{(m-1)d}{2 d_{\mathcal{I}}}$.
+  \item \emph{(Over-compression and value erasure floor).} If $N$ over-compresses the interface below the heterogeneous sufficiency rank ($d_{\mathcal{I}} < r_{\mathrm{het}}$), then for any rank-$d_{\mathcal{I}}$ orthogonal projection $P_{\mathcal{I}}$ onto $\mathcal{I}$, the cumulative squared recognition distortion obeys the sharp lower bound
+  \begin{equation}\label{eq:recognition-loss}
+    \mathcal{L}_{\mathrm{rec}}(d_{\mathcal{I}})
+    \;=\;
+    \sum_{k=1}^{r_{\mathrm{het}}} \bigl\|(I - P_{\mathcal{I}}) e_k\bigr\|^2
+    \;=\;
+    r_{\mathrm{het}} - \tr(P_{\mathcal{I}})
+    \;\ge\;
+    r_{\mathrm{het}} - d_{\mathcal{I}} \;>\; 0.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+In \file{check_models.py} ($d=6, d_{\mathcal{I}}=4$), crossover occurs at $m > 2.33$: boundary objects already cut epistemic complexity by $1.5\times$ at $m=3$, $3.0\times$ at $m=5$, $6.75\times$ at $m=10$, and $14.25\times$ at $m=20$. Crucially, however, part~(2) warns against a seductive pathology of neutral technocracy: \emph{flattening plural values into an overly narrow metric} ($d_{\mathcal{I}} < r_{\mathrm{het}}$) mathematically guarantees strictly positive misrecognition—setting the stage for the ethical analysis in Section~\ref{sec:generative}.

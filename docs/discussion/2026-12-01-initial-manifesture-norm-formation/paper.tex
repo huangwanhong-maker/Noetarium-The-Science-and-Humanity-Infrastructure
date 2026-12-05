@@ -1,0 +1,155 @@
+% A Three-Register Operator Formalism for Initial Manifesture Norm Formation
+% Formal presentation of the Generative Relational operator formalism.
+% Written directly in LaTeX following Noetarium's academic template.
+% Build with build.ps1 (Python verification suite + XeLaTeX and BibTeX in WSL).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage[round,authoryear,sort]{natbib}
+\setlength{\bibsep}{2.5pt plus .5pt minus .5pt}
+\renewcommand{\bibfont}{\small}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+% Warm, high-contrast academic palette matching Noetarium publications.
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{rose}{HTML}{B0587A}
+\definecolor{rosepale}{HTML}{F5E4EA}
+\definecolor{lichen}{HTML}{557A4E}
+\definecolor{lichenpale}{HTML}{E4EEE1}
+\definecolor{amber}{HTML}{9C6F24}
+\definecolor{amberpale}{HTML}{F3EAD7}
+\definecolor{violet}{HTML}{6252A3}
+\definecolor{violetpale}{HTML}{E8E4F4}
+\definecolor{slate}{HTML}{3F6E8C}
+\definecolor{slatepale}{HTML}{E1EAF0}
+\definecolor{muted}{HTML}{6E6273}
+\definecolor{paperfill}{HTML}{FBF7F4}
+
+\tikzset{
+  regbox/.style={draw=ink, rounded corners=2.5pt, fill=paperfill, align=center, font=\footnotesize, inner sep=5pt, line width=0.7pt},
+  opbox/.style={draw=violet, rounded corners=2.5pt, fill=violetpale, align=center, font=\footnotesize, inner sep=4.5pt, line width=0.75pt},
+  subjbox/.style={draw=amber, rounded corners=2.5pt, fill=amberpale, align=center, font=\footnotesize, inner sep=5pt, line width=0.75pt},
+  lab/.style={font=\scriptsize, text=ink, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, draw=ink, line width=0.7pt},
+  uparr/.style={-{Stealth[length=2.1mm]}, draw=lichen, line width=0.8pt},
+  dnarr/.style={-{Stealth[length=2.1mm]}, draw=rose, line width=0.8pt, densely dashed},
+  subarr/.style={-{Stealth[length=2.1mm]}, draw=amber, line width=0.75pt, dash dot},
+  cellarr/.style={-{Stealth[length=1.7mm]}, draw=slate, line width=0.6pt}
+}
+
+\hypersetup{
+  pdftitle={A Three-Register Operator Formalism for Initial Manifesture Norm Formation},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Formal mathematical and philosophical presentation of a Generative Relational operator formalism},
+  pdfkeywords={initial manifesture norm formation, generative relational formalism, manifestation operator, complexed spacetime, interpretive capture}
+}
+
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setlist{itemsep=2.5pt,topsep=3pt,leftmargin=1.6em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{postulate}[definition]{Postulate}
+\newtheorem{example}[definition]{Example}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+
+% Paper-local notation macros
+\newcommand{\GR}{Generative Relational}
+\newcommand{\AIH}{human--AI}
+\newcommand{\Ksp}{\mathcal{K}}
+\newcommand{\OpPi}{\widehat{\Pi}}
+\newcommand{\OpPsi}{\widehat{\Psi}}
+\newcommand{\OpM}{\widehat{\mathcal{M}}}
+\newcommand{\Init}{\operatorname{Init}}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\pagestyle{plain}
+
+\title{A Three-Register Operator Formalism for Initial Manifesture Norm Formation}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\textbf{Keywords:} initial manifesture norm formation; generative relational formalism; manifestation operator; complexed spacetime; interpretive capture.
+
+\clearpage
+{\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex \@plus -.5ex \@minus -.2ex}{1.0ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.32\baselineskip}
+\small
+\input{sections/00-front.tex}
+\clearpage}
+
+\setcounter{tocdepth}{2}
+{\footnotesize\setlength{\parskip}{0pt}\linespread{0.96}\selectfont\tableofcontents}
+\clearpage
+
+\input{sections/01-introduction.tex}
+\input{sections/02-related-research.tex}
+\input{sections/03-three-registers-spacetime.tex}
+\input{sections/04-endogenous-operator.tex}
+\input{sections/05-grounded-coformation.tex}
+\input{sections/06-separated-dynamics.tex}
+\input{sections/07-cases-justice.tex}
+\input{sections/08-empirical-scope-conclusion.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/appendix-proofs.tex}
+
+\end{document}

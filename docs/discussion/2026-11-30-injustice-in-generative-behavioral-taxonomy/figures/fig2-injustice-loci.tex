@@ -1,0 +1,61 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95, transform shape]
+  % Four columns representing the four strata of injustice
+  \node[box, fill=rosepale, draw=rose, minimum width=3.45cm, minimum height=1.15cm] (S1) at (1.75, 4.35) {\textbf{1. Level-Anchored}\\{\scriptsize Inside $E,O,M,S,N$}};
+  \node[box, fill=amberpale, draw=amber, minimum width=3.45cm, minimum height=1.15cm] (S2) at (5.65, 4.35) {\textbf{2. Bridge Injustices}\\{\scriptsize Across the 9 bridges $\mathcal{B}$}};
+  \node[box, fill=violetpale, draw=violet, minimum width=3.45cm, minimum height=1.15cm] (S3) at (9.55, 4.35) {\textbf{3. Combinatorial ($\mathcal{G}_\sigma^+$)}\\{\scriptsize In recursive closure}};
+  \node[box, fill=slatepale, draw=slate, minimum width=3.45cm, minimum height=1.15cm] (S4) at (13.45, 4.35) {\textbf{4. Trajectory \& Causal}\\{\scriptsize Across slices $s_t \to s_{t+1}$}};
+
+  % Detailed diagnostic cards beneath each stratum
+  \node[box, text width=3.25cm, align=left, font=\scriptsize, anchor=north] (D1) at (1.75, 3.55) {%
+    \textbf{E:} Testimonial deficit \& excess; preemptive silencing; cognitive intrusion.\\[3pt]
+    \textbf{O:} Capability deprivation; service withholding.\\[3pt]
+    \textbf{M:} Archival silence; channel asymmetry; construct distortion.\\[3pt]
+    \textbf{S:} Misrecognition; credit capture; dominant-group projection.\\[3pt]
+    \textbf{N:} Standing denial; misframing; Hohfeldian asymmetry.%
+  };
+
+  \node[box, text width=3.25cm, align=left, font=\scriptsize, anchor=north] (D2) at (5.65, 3.55) {%
+    \textbf{Blocked bridges:}\\
+    $E\!\not\to\! O$: agency blockade.\\
+    $O\!\not\to\! M$: invisible labor.\\
+    $M\!\not\to\! S,N$: credibility attenuation; proof barriers.\\
+    $S\!\not\to\! N$: uncodified custom.\\[4pt]
+    \textbf{Illicit short-circuits:}\\
+    $E\!\to\! N$: thought-policing (breaks G10).\\
+    $M\!\equiv\! O$: archival reification.\\
+    $N\!\to\! S$: coercive overwriting.%
+  };
+
+  \node[box, text width=3.25cm, align=left, font=\scriptsize, anchor=north] (D3) at (9.55, 3.55) {%
+    \textbf{Hermeneutical gap:}\\
+    History $h$ uncovered by $\mathcal{D}_s \subseteq \mathcal{G}_\sigma^+$ (Prop.~\ref{prop:hermeneutical}).\\[4pt]
+    \textbf{Compositional emergence:}\\
+    Permissible primitives compose into exclusion (Prop.~\ref{prop:emergence}).\\[4pt]
+    \textbf{Record \& count blindness:}\\
+    Single-level \& primitive-count projections fail (Prop.~\ref{prop:nonrecover}).%
+  };
+
+  \node[box, text width=3.25cm, align=left, font=\scriptsize, anchor=north] (D4) at (13.45, 3.55) {%
+    \textbf{Procedural order:}\\
+    Noncommuting paths ($D\!\circ\! Q \neq Q\!\circ\! D$; hear vs.\ suspend; Prop.~\ref{prop:noncomm}).\\[4pt]
+    \textbf{Foreclosure \& repair:}\\
+    Monotone lock-in trap (Thm.~\ref{thm:lockin}); capacity vs.\ conditions (Prop.~\ref{prop:cap-cond}).\\[4pt]
+    \textbf{Causal limits:}\\
+    Minimax underdetermination \& SCM non-ID (Thm.~\ref{thm:underdet}).%
+  };
+
+  % Connectors
+  \draw[arr] (S1.south) -- (D1.north);
+  \draw[arr] (S2.south) -- (D2.north);
+  \draw[arr] (S3.south) -- (D3.north);
+  \draw[arr] (S4.south) -- (D4.north);
+
+  \draw[arr, muted] (S1.east) -- (S2.west);
+  \draw[arr, muted] (S2.east) -- (S3.west);
+  \draw[arr, muted] (S3.east) -- (S4.west);
+\end{tikzpicture}
+\caption{Four structural strata of injustice in the three-coordinate generative behavioral taxonomy. Moving left to right tracks the analytical expansion from level-anchored wrongs and cross-level bridge distortions to combinatorial failures in $\mathcal{G}_\sigma^+$ and diachronic procedural/causal wrongs across spacetime slices.}
+\label{fig:injustice-loci}
+\end{figure}

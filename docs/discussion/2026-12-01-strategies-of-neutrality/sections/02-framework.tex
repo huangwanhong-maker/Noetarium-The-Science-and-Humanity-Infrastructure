@@ -1,0 +1,70 @@
+\section{A Coupled Multilateral Dynamical Framework}\label{sec:framework}
+
+To evaluate claims about neutrality without relying on loose physical metaphors, we introduce a minimal coupled dynamical formalism capable of representing alignment pull, non-equilibrium dissipation, nonlinear regime shifts, network causal propagation, heterogeneous values, and shock contagion within a single notation.
+
+\subsection{Actors, State Spaces, and the Neutral Corridor}
+
+Consider a multilateral system consisting of $m \ge 2$ partisan actors $P_1, \dots, P_m$ and one neutral actor $N$, forming vertex set $V = \{1, \dots, m, N\}$ on a weighted directed interaction network $G = (V, E, W)$.
+
+\begin{definition}[Multilateral COI State Space]\label{def:state-space}
+At time $t \ge 0$, the system state comprises:
+\begin{enumerate}
+  \item \textbf{Partisan attractors and orientations:} Each party $i \in \{1,\dots,m\}$ occupies a normative or strategic pole $a_i(t) \in \R^q$ ($q \ge 1$) representing its dominant institutional/epistemic attractor $\mathcal{A}_i$. In the symmetric baseline configuration, $\{a_i\}_{i=1}^m$ forms a centred tight frame on the unit sphere: $\|a_i\| = 1$, $\sum_{i=1}^m a_i = 0$, and $\frac{1}{m}\sum_{i=1}^m a_i a_i^\top = \frac{1}{q} I_q$ (for instance, antipodal poles $a_1=-1, a_2=+1$ in $\R^1$, or an equilateral triangle for $m=3$ in $\R^2$).
+  \item \textbf{Partisan operational capacities and heterogeneous values:} Each party $i$ has a scalar viability/output capacity $x_i(t) \in \R_{\ge 0}$ (or steady-state welfare proxy $y_i(t)$) and a \emph{heterogeneous value vector} $\mathbf{v}_i(t) \in \R_{\ge 0}^{d_i}$ ($d_i \ge 1$), capturing plural, non-commensurable dimensions of worth meaningful within party $i$'s own evaluative frame $\mathcal{E}_i$ \citep{anderson1993value}.
+  \item \textbf{Neutral actor state:} The neutral actor $N$ holds an alignment position $\theta(t) \in \R^q$, an operational/metabolic reserve $x_N(t) \in \R_{\ge 0}$, a multi-attractor diagnostic representation $\hat{\mathbf{z}}_N(t)$, and a local intervention/response law $u_N(t)$.
+  \item \textbf{Collective coherence order parameter:} A macroscopic state variable $q(t) \in \R$ tracks systemic cooperative coherence versus polarised breakdown across the multilateral network.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Neutral Reference Manifold and Viability Constraint Set]\label{def:neutral-corridor}
+Let $\theta^*(t) = \frac{1}{m}\sum_{i=1}^m a_i(t)$ denote the instantaneous impartial reference locus (or weighted barycentre) of the partisan poles, and let $r(t) = \|\theta(t) - \theta^*(t)\|$ measure \emph{alignment drift}. Given corridor tolerance $\delta > 0$ and minimum operational reserve $x_{\min} > 0$, the \emph{neutral viability constraint set} is
+\begin{equation}\label{eq:viability-set}
+  \mathcal{K}_{\delta, x_{\min}}(t)
+  \;=\;
+  \Bigl\{ (\theta, x_N) \in \R^q \times \R_{\ge 0} \;:\; \|\theta - \theta^*(t)\| \le \delta \;\;\text{and}\;\; x_N \ge x_{\min} \Bigr\}.
+\end{equation}
+An actor $N$ \emph{sustains operational neutrality} on $[0, T]$ if $(\theta(t), x_N(t)) \in \mathcal{K}_{\delta, x_{\min}}(t)$ for all $t \in [0, T]$ (or, in stochastic settings, satisfies the mean-square bound $\E[\|\theta(t)-\theta^*(t)\|^2] \le \delta^2$ and reserve positivity).
+\end{definition}
+
+This definition separates two failure pathways that are frequently conflated in informal discussions: \emph{alignment capture} ($r(t) > \delta$, where $N$ survives as an entity but ceases to be neutral) and \emph{metabolic or coercive elimination} ($x_N(t) < x_{\min}$, where $N$ collapses, starves, or is destroyed). Following viability theory \citep{aubin1991viability}, neutrality is therefore a problem of keeping trajectories inside a constrained viability kernel $\Viab(\mathcal{K}_{\delta, x_{\min}})$ rather than converging to a static, costless point equilibrium.
+
+\subsection{Neutrality-Conditioned Coupling and Conflict Intensity}
+
+Parties interact both directly through an inter-party dependency/spillover matrix $A = (A_{ij})_{i,j=1}^m \in \R_{\ge 0}^{m \times m}$ (with $A_{ii}=0$ and spectral radius $\rho(A) < 1$) and indirectly through the neutral intermediary $N$. Crucially, the effective coupling weight linking party $i$ to $N$ depends on whether $N$ remains credibly neutral:
+\begin{equation}\label{eq:credibility-kernel}
+  b_i(\theta) \;=\; b_i^0 \, \phi\bigl(\|\theta - \theta^*\|\bigr),
+\end{equation}
+where $b_i^0 \ge 0$ is nominal coupling strength and $\phi : \R_{\ge 0} \to [0,1]$ is a continuously differentiable \emph{neutrality-credibility kernel} satisfying $\phi(0) = 1$, $\phi'(r) \le 0$, and $\lim_{r\to\infty}\phi(r) = 0$ (for example, $\phi(r) = e^{-\alpha r^2}$ with $\alpha > 0$). When $N$ drifts toward one party, rival parties reduce reliance on $N$, lowering $\phi(r)$ and eroding multilateral throughput.
+
+Multilateral conflict of interest (COI) enters the framework through three distinct parameters that will recur throughout the paper:
+\begin{itemize}
+  \item \emph{Polarisation pull intensity} $\kappa \ge 0$, governing how strongly partisan attractors $\mathcal{A}_i$ pull $N$'s alignment $\theta$ away from $\theta^*$;
+  \item \emph{Relative-gain intensity} $\lambda_j \in [0, 1)$, capturing how much party $j$ values outperforming rivals ($\Delta y_j - \overline{\Delta y}_{-j}$) relative to absolute welfare ($\Delta y_j$) \citep{powell1991absolute};
+  \item \emph{Systemic stress} $s_{\mathrm{COI}} \ge 0$ and \emph{exogenous shocks} $\zeta_i(t)$, driving collective coherence $q(t)$ toward bifurcation thresholds and testing network contagion limits.
+\end{itemize}
+
+Table~\ref{tab:notation} consolidates the core notation used across Sections~\ref{sec:naive-failure}--\ref{sec:corridor-risk} and Appendix~\ref{app:proofs}.
+
+\begin{table}[t]
+\centering
+\caption{Summary of principal symbols in the multilateral neutrality dynamical framework.}
+\label{tab:notation}
+\small
+\begin{tabularx}{\textwidth}{L{3.0cm} Y L{3.3cm}}
+\toprule
+\textbf{Symbol} & \textbf{Interpretation} & \textbf{Primary Locus} \\
+\midrule
+$m,\, q,\, d_i$ & Number of partisan actors ($m\ge 2$), alignment dimension, party $i$'s value dimension & Section~\ref{sec:framework}, Prop.~\ref{prop:boundary-objects} \\
+$\theta(t),\, \theta^*(t),\, r(t)$ & Neutral alignment, instantaneous neutral locus, alignment drift $\|\theta-\theta^*\|$ & Def.~\ref{def:neutral-corridor}, Prop.~\ref{prop:naive-instability} \\
+$x_N(t),\, \mathcal{K}_{\delta, x_{\min}}$ & Neutral metabolic reserve and neutral viability constraint set & Def.~\ref{def:neutral-corridor}, Prop.~\ref{prop:dissipative-floor} \\
+$\kappa,\, \kappa_c,\, \lambda_{\mathrm{inst}}$ & Polarisation intensity, critical threshold, neutral instability eigenvalue & Prop.~\ref{prop:naive-instability}, Prop.~\ref{prop:dissipative-floor} \\
+$\dot{E}_{\mathrm{crit}}, \dot{E}_{\mathrm{coup}}, \dot{E}_{\mathrm{epist}}$ & Triple dissipative overhead: criticality, coupling upkeep, epistemic/diagnostic sensing & Prop.~\ref{prop:dissipative-floor}, Thm.~\ref{thm:corridor} \\
+$q(t),\, \mu,\, \mu_c$ & Collective coherence order parameter, net support parameter, fold threshold & Prop.~\ref{prop:phase-transition}, Thm.~\ref{thm:causal-deterrence} \\
+$A,\, L=(I-A)^{-1},\, \mathbf{s}$ & Inter-party dependency matrix, Leontief causal propagation matrix, sensitivities $L\mathbf{b}$ & Thm.~\ref{thm:causal-deterrence}, Prop.~\ref{prop:anti-capture} \\
+$\lambda_j,\, \phi(r),\, \chi_{\mathrm{rent}}$ & Party $j$ relative-gain weight, credibility kernel, private capture appropriability & Thm.~\ref{thm:causal-deterrence}, Prop.~\ref{prop:anti-capture} \\
+$\epsilon_{\mathrm{act}},\, \mathcal{R}_N,\, d_{\mathcal{I}}$ & Sovereign actuation coupling, ISS adaptive response law, boundary-object dimension & Prop.~\ref{prop:control-response}, Prop.~\ref{prop:boundary-objects} \\
+$\tau_i,\, R_i^{\mathrm{gen}},\, \Xi_i,\, \rho_i$ & Transparent upkeep, generative return, extractive rent, heterogeneous recognition fidelity & Prop.~\ref{prop:generative} \\
+$\gamma,\, [\gamma_{\min},\gamma_{\max}],\, \Psi$ & Star coupling strength, viable coupling corridor, fused circuit-breaker kernel & Thm.~\ref{thm:corridor}, Prop.~\ref{prop:fuses} \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95, transform shape]
+  \node[box, fill=violetpale, draw=violet, minimum width=5.0cm] (top) at (0, 3.30) {$\{m, q, b\}$: channel, qualification, budget};
+  \node[box, fill=slatepale, draw=slate, minimum width=4.4cm] (both) at (0, 1.95) {$\{m, q\}$: channel \& qualification};
+  \node[box, fill=amberpale, draw=amber, minimum width=3.6cm] (m) at (-3.55, 0.55) {$\{m\}$: M-channel control};
+  \node[box, fill=rosepale, draw=rose, minimum width=3.6cm] (q) at (3.55, 0.55) {$\{q\}$: N-qualification power};
+  \node[box, fill=paperfill, draw=ink, minimum width=3.4cm] (base) at (0, -0.75) {$\emptyset$: empty repertoire};
+
+  \draw[ink, line width=0.7pt] (base.north west) -- (m.south);
+  \draw[ink, line width=0.7pt] (base.north east) -- (q.south);
+  \draw[ink, line width=0.7pt] (m.north) -- (both.south west);
+  \draw[ink, line width=0.7pt] (q.north) -- (both.south east);
+  \draw[ink, line width=0.7pt] (both.north) -- (top.south);
+
+  \draw[muted, densely dotted, <->, line width=0.7pt] (m.east) -- node[lab, above, text=muted] {\scriptsize incomparable antichain} (q.west);
+\end{tikzpicture}
+\caption{Hasse diagram of five local intervention capacity classes in the quotient partial order $(A_s/{\sim}, \preceq)$ (Proposition~\ref{prop:power-poset}). Vertical lines indicate set inclusion of feasible intervention repertoires under a fixed arena $\mathcal{U}_s$; $\{m\}$ and $\{q\}$ form an incomparable antichain that no canonical scalar ranking can collapse without external normative weights.}
+\label{fig:power-poset}
+\end{figure}

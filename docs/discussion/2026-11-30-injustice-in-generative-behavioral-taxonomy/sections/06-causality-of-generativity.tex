@@ -1,0 +1,160 @@
+\section{The Causality of Generativity, Power, and Responsibility}\label{sec:causality}
+
+Analyzing injustice across temporal trajectories demands separating four distinct analytical relations—\emph{class formation}, \emph{realization}, \emph{constitutive grounding}, and \emph{causal dependence}—and lifting causal analysis from first-order outcomes to second-order transformations of future behavioral generativity.
+
+\subsection{Separating Definitional, Constitutive, and Causal Dependence}\label{sec:causal-vs-constitutive}
+
+A derivation arrow $C_i \to C$ in $\mathcal{G}_\sigma^+$ records \emph{definitional dependence} (class $C$ incorporates class $C_i$). A membership relation $h \in \den{C}_{\sigma,s}$ records \emph{situated realization}. Within and across realized histories, interventionist theories of causation \citep{woodward2003,pearl2009,pearl2010} and social ontology \citep{searle2015,epstein2015} further separate two fundamentally different arrows among the nine bridges $\mathcal{B}$:
+\begin{enumerate}
+  \item \textbf{Causal dependence ($\mathcal{B}_{\mathrm{caus}}$ and cross-slice dynamics):} An intervention $\doop(b)$ at slice $s_t$ causally affects a downstream variable $Y$ at $s_{t'}$ ($t' \ge t$) when setting $b$ alters the realization or distribution of $Y$ via physical, computational, cognitive, or communicative mechanisms (enactment $E \to O$, manifestation $O \to M$, disclosure $E \to M$, institutional stigma/deterrence $N \to S, E$, and resource depletion).
+  \item \textbf{Constitutive grounding ($\mathcal{B}_{\mathrm{const}}$):} A rule or shared institutional anchor $\omega$ makes conduct at $O$ or social usage at $S$ \emph{count as} a normative status at $N$ within the same slice ($O, S \xrightarrow{\text{counts-as}} N$; custom formation $S \to N$).
+\end{enumerate}
+Keeping these relations formally typed prevents a common rhetorical move in institutional disputes: presenting a \emph{constitutive} rule choice (what counts as timely filing or sufficient proof) as an unavoidable \emph{causal} law of nature.
+
+\subsection{Local Intervention Capacity as an Incomparable Partial Order}\label{sec:power-poset}
+
+Power across behavioral slices is rarely one-dimensional: one actor controls an M-recording channel, another holds N-qualification power, and a third controls budgetary enabling conditions. Collapsing heterogeneous powers into a single scalar score obscures structural trade-offs.
+
+\begin{proposition}[Local intervention capacity partial order and non-collapse]\label{prop:power-poset}
+Fix a slice $s$ and a common arena of feasible interventions $\mathcal{U}_s$, and let $K_s(a) \subseteq \mathcal{U}_s$ denote actor $a$'s local intervention capacity (Definition~\ref{def:subspace}). Define the equivalence relation and comparison on $A_s$ by
+\begin{equation}\label{eq:power-order}
+  a \sim b \iff K_s(a) = K_s(b), \qquad [a] \preceq [b] \iff K_s(a) \subseteq K_s(b).
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $(A_s/{\sim}, \preceq)$ is a well-defined partial order.
+  \item Whenever $\mathcal{U}_s$ contains at least two independent institutional levers $m, q \in \mathcal{U}_s$ held separately by actors $a_m, a_q$ (for instance, M-channel control versus N-qualification authority, with $\{m\} \subseteq K_s(a_m) \not\ni q$ and $\{q\} \subseteq K_s(a_q) \not\ni m$), the quotient order $(A_s/{\sim}, \preceq)$ is \emph{strictly non-total}: $[a_m]$ and $[a_q]$ form an incomparable antichain.
+  \item Consequently, any strictly order-preserving scalar power index $W : A_s/{\sim} \to \mathbb{R}$ must impose external, non-canonical trade-off weights between incomparable institutional levers.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-power-poset} (illustrated in Figure~\ref{fig:power-poset} and verified in \file{check_models.py}).
+\end{proof}
+
+\input{figures/fig4-power-poset}
+
+\subsection{Generative Causality, Foreclosure, and Nonlinear Lock-In}\label{sec:generative-causality}
+
+Standard structural causal models evaluate first-order interventions $\tau_{\mathcal{M}} = \mathbb{E}_{\mathcal{M}}[Y \mid \doop(A=1)] - \mathbb{E}_{\mathcal{M}}[Y \mid \doop(A=0)]$ \citep{pearl2010}. Inside our fibered generative taxonomy, enacted histories exert a second-order causal effect—\textbf{generative causality}—by transforming actors' future generativity capacities $\mathcal{K}_{s'}(a)$, enabling conditions $\mathcal{E}_{s'}(a)$, accessible subspaces $\mathcal{F}_{s'}(a)$, and taxonomic authorship $\mathcal{A}_{s'}(a)$ \citep{eglash2016,huang2026history,huang2026becoming}.
+
+\begin{definition}[Generative causality, foreclosure, and colonization]\label{def:gen-causality}
+Let $\doop(\gamma)$ and $\doop(\gamma')$ denote rival counterfactual interventions on behavioral trajectories up to slice $s_t$.
+\begin{enumerate}
+  \item Trajectory $\gamma$ exerts a \emph{generative causal effect} on actor $a$ at future slice $s_{t'}$ ($t' > t$) if intervening from $\gamma'$ to $\gamma$ alters $\bigl(\mathcal{K}_{s_{t'}}(a), \mathcal{E}_{s_{t'}}(a), \mathcal{F}_{s_{t'}}(a), \mathcal{A}_{s_{t'}}(a)\bigr)$.
+  \item Trajectory $\gamma$ causes \emph{generative foreclosure} for $a$ relative to baseline $\gamma'$ if $\mathcal{F}_{s_{t'}}^{\doop(\gamma)}(a) \subsetneq \mathcal{F}_{s_{t'}}^{\doop(\gamma')}(a)$ or $\mathcal{A}_{s_{t'}}^{\doop(\gamma)}(a) \subsetneq \mathcal{A}_{s_{t'}}^{\doop(\gamma')}(a)$ without preserving an accessible contestation or repair path in $\mathcal{F}_{s_{t'}}^{\doop(\gamma)}(a)$.
+  \item When a coalition $b$ repeatedly expands its own generative subspace $\mathcal{F}_{s_{t'}}(b)$ and authorship $\mathcal{A}_{s_{t'}}(b)$ by inducing generative foreclosure in other actors $a$, the process exhibits \emph{generativity colonization} \citep{huang2026colonisation}.
+\end{enumerate}
+\end{definition}
+
+Consider the canonical cross-level causal cascade depicted in Figure~\ref{fig:trajectories-foreclosure}(b):
+\begin{equation}\label{eq:cascade}
+\begin{aligned}
+  \text{M-erasure / attenuation}
+  &\;\xrightarrow{\;M \to S\;}\;
+  \text{S-credibility deficit}
+  \;\xrightarrow{\;S \to N\;}\;
+  \text{N-standing \& authorship loss} \\
+  &\;\xrightarrow{\;N \to E, O\;}\;
+  \text{contraction of }\mathcal{F}_{s_{t+1}}(a).
+\end{aligned}
+\end{equation}
+
+How sharply does persistent injustice behave over time? Comparing a \emph{linear retention model} of recognition gaps with a \emph{nonlinear threshold status-gated model} yields a decisive structural contrast \citep{arthur1989,pierson2000,huang2026prolongation}.
+
+\begin{theorem}[Linear gap persistence vs.\ nonlinear threshold lock-in and finite-time structural escape]\label{thm:lockin}
+Compare two longitudinal coupling regimes over discrete slices $t = 0, 1, 2, \dots$:
+\begin{enumerate}
+  \item \emph{Linear retention with constant bias:} If a between-group recognition gap satisfies $d_{t+1} = \rho d_t + b$ with retention $0 \le \rho < 1$ and bias input $b \ge 0$, then for every $t \ge 0$,
+  \begin{equation}\label{eq:linear-gap}
+    d_t = \rho^t d_0 + \frac{b(1 - \rho^t)}{1 - \rho}, \qquad \lim_{t \to \infty} d_t = \frac{b}{1 - \rho}.
+  \end{equation}
+  In particular, removing ongoing bias ($b = 0$) produces geometric self-recovery ($d_t = \rho^t d_0 \to 0$).
+  \item \emph{Nonlinear monotone threshold lock-in:} Suppose instead that for actor $a$, manifest visibility $m_t \in [0,1]$ and institutional standing $r_t \in [0,1]$ obey monotone status-gated coupling
+  \begin{equation}\label{eq:monotone-coupling}
+    m_{t+1} = \psi(r_t, u_t), \qquad r_{t+1} = \phi(\lambda m_{t+1}, r_t),
+  \end{equation}
+  where $u_t \in [0,1]$ is $a$'s endogenous effort, $\lambda \in [0,1]$ is testimonial attenuation along $M \to S,N$, $\psi, \phi$ are non-decreasing in each argument, and taxonomic authorship $\mathcal{A}_{s_t}(a)$ requires $r_t \ge \theta_S \in (0,1]$. Define the sub-threshold trap region
+  \begin{equation}\label{eq:trap-region}
+    U := \bigl\{(m, r) \in [0,1]^2 : r < \theta_S \text{ and } \phi\bigl(\lambda \psi(r, 1),\, r\bigr) \le r\bigr\}.
+  \end{equation}
+  Whenever an initial shock places $(m_0, r_0) \in U$, $U$ is \emph{forward-invariant} under every endogenous effort trajectory $(u_t)_{t \ge 0} \subset [0,1]$: for all $t \ge 0$, $r_t \le r_0 < \theta_S$ and $\mathcal{A}_{s_t}(a) = \emptyset$. Unlike~\eqref{eq:linear-gap}, even after a one-time shock, maximal endogenous effort ($u_t \equiv 1$) cannot escape foreclosure.
+  \item \emph{Sufficiency and explicit finite hitting time of exogenous structural repair:} Suppose an exogenous institutional intervention replaces status-gated recording with an independent archival custody floor $\psi_{\mathrm{ind}}(r, u) = \max(r, c_0)\, u$ ($c_0 > 0$) and restores testimonial reception to $\lambda' \in (0,1]$ under affine updating $\phi(z, r) = (1 - \alpha) r + \alpha z$ ($\alpha \in (0,1]$). Whenever $\lambda' c_0 > \theta_S$, maximal feasible participation $u_t \equiv 1$ from any $r_0 \in [0, \theta_S)$ strictly restores authorship ($r_t \ge \theta_S$) in finite time bounded explicitly by
+  \begin{equation}\label{eq:hitting-time}
+    T^* = \left\lceil \frac{\ln\!\bigl((\lambda' c_0 - r_0)/(\lambda' c_0 - \theta_S)\bigr)}{-\ln(1 - \alpha)} \right\rceil < \infty
+  \end{equation}
+  (with $T^* = 1$ when $\alpha = 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-lockin} (exact rational dynamics and hitting-time bounds are verified in \file{check_models.py}).
+\end{proof}
+
+\subsection{Capacity--Condition Separability in Remedial Design}\label{sec:cap-cond}
+
+Splitting accessible behavioral space $\mathcal{F}_s(a) = \Real(\mathcal{K}_s(a), \mathcal{E}_s(a))$ into internal generativity capacity $\mathcal{K}_s(a)$ and external enabling conditions $\mathcal{E}_s(a)$ yields an immediate structural theorem on the limits of one-dimensional remedies.
+
+\begin{proposition}[Capacity--condition separability in remedial interventions]\label{prop:cap-cond}
+Assume that realizing each class $C \in \mathcal{G}_\sigma^+$ requires both an internal capacity threshold $k \in \mathrm{Req}_{\mathcal{K}}(C)$ and an external condition threshold $e \in \mathrm{Req}_{\mathcal{E}}(C)$, so that
+\begin{equation}\label{eq:conjunctive-real}
+  \mathcal{F}_s(a) = \bigl\{ C \in \mathcal{G}_\sigma^+ : \mathrm{Req}_{\mathcal{K}}(C) \subseteq \mathcal{K}_s(a) \text{ and } \mathrm{Req}_{\mathcal{E}}(C) \subseteq \mathcal{E}_s(a) \bigr\}.
+\end{equation}
+Suppose a longitudinal foreclosure trajectory from $s_0$ to $s_t$ degrades \emph{both} capacity ($\mathcal{K}_{s_t}(a) \subsetneq \mathcal{K}_{s_0}(a)$ via lost training, atrophy, or broken mentoring ties) and enabling conditions ($\mathcal{E}_{s_t}(a) \subsetneq \mathcal{E}_{s_0}(a)$ via revoked access or channel loss). If there exists $C^* \in \mathcal{F}_{s_0}(a)$ requiring degraded elements from both sets ($\mathrm{Req}_{\mathcal{K}}(C^*) \not\subseteq \mathcal{K}_{s_t}(a)$ and $\mathrm{Req}_{\mathcal{E}}(C^*) \not\subseteq \mathcal{E}_{s_t}(a)$), then:
+\begin{enumerate}
+  \item Any condition-only remedy restoring $\mathcal{E}_{s'}(a) = \mathcal{E}_{s_0}(a)$ while leaving $\mathcal{K}_{s'}(a) = \mathcal{K}_{s_t}(a)$ fails to recover $C^*$ ($C^* \notin \mathcal{F}_{s'}(a)$);
+  \item Symmetrically, any capacity-only remedy restoring $\mathcal{K}_{s'}(a) = \mathcal{K}_{s_0}(a)$ while leaving $\mathcal{E}_{s'}(a) = \mathcal{E}_{s_t}(a)$ fails to recover $C^*$;
+  \item Restoring $C^*$ strictly requires a coupled \emph{dual-target repair} addressing both $\mathcal{K}$ and $\mathcal{E}$ together.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-cap-cond}.
+\end{proof}
+
+\subsection{Minimax Causal Underdetermination and Interventional Non-Identifiability}\label{sec:underdet}
+
+Causal diagnosis of injustice faces two irreducible epistemic barriers: \emph{many-to-one archival manifestation} (equal manifestations; \citealt{huang2026relation}) and \emph{observational equivalence of rival structural causal models} \citep{pearl2009,pearl2010}.
+
+\begin{theorem}[Minimax causal underdetermination and interventional non-identifiability]\label{thm:underdet}
+Let $\mu : \mathcal{H} \to \mathcal{M}$ map multi-level causal histories—partitioned into voluntary choice $\mathcal{H}_{\mathrm{choice}}$ and structural blockage or epistemic smothering $\mathcal{H}_{\mathrm{injust}}$—to manifest archives $\mathcal{M}$.
+\begin{enumerate}
+  \item \emph{Minimax fiber lower bound:} Suppose $\mu$ admits a collision pair $h_1 \in \mathcal{H}_{\mathrm{choice}}$, $h_2 \in \mathcal{H}_{\mathrm{injust}}$ with $\mu(h_1) = \mu(h_2) = y$. Then every deterministic attribution map $\hat{C} : \mathcal{M} \to \{\mathrm{choice}, \mathrm{injust}\}$ incurs worst-case error $1$ on $\mu^{-1}(y)$, and every randomized classifier $q : \mathcal{M} \to [0,1]$ (assigning probability $q(y)$ to $\mathrm{injust}$) incurs minimax risk
+  \begin{equation}\label{eq:minimax-risk}
+    \inf_{q} \sup_{h \in \mu^{-1}(y)} \mathbb{P}\bigl(\hat{C}_q(\mu(h)) \neq \mathrm{class}(h)\bigr) = \frac{1}{2}.
+  \end{equation}
+  \item \emph{Observational agreement with maximal interventional divergence:} Over binary variables $(A, Y)$ and exogenous $U \sim \mathrm{Bernoulli}(\tfrac{1}{2})$, the two acyclic structural causal models $\mathcal{M}_1 : (A = U,\; Y = A)$ and $\mathcal{M}_2 : (A = U,\; Y = U)$ generate identical observational distributions $P_{\mathcal{M}_1}(A, Y) = P_{\mathcal{M}_2}(A, Y)$ while yielding maximally divergent interventional policy effects:
+  \begin{equation}\label{eq:scm-div}
+    \tau_{\mathcal{M}_1} = 1 \neq 0 = \tau_{\mathcal{M}_2}.
+  \end{equation}
+  \item \emph{Sound partial-identification protocol:} Consequently, sound causal diagnosis from $\mathcal{M}$ must report the consistency envelope $\mathcal{C}_{\mathrm{cons}}(y) = \{\mathrm{class}(h) : h \in \mu^{-1}(y)\}$ (and the set of admissible interventional estimands $\{\tau_{\mathcal{M}} : \mathcal{M} \text{ consistent with } P\}$), resolving ambiguity only through enriched manifestation channels, coverage audits, structural assumptions stated explicitly, or active discriminating interventions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-underdet} (verified in \file{check_models.py}).
+\end{proof}
+
+\subsection{Differentiated Responsibility, Hohfeldian Relations, and the Burden of Recognition}\label{sec:responsibility}
+
+Because structural and compositional injustices distribute causal contribution, legal authority, and remedial capacity across distinct actors \citep{young2006,hohfeld1913}, responsibility cannot be collapsed onto a single blameworthy individual. Table~\ref{tab:responsibility} separates six analytical roles across $\mathcal{G}_\sigma^+$ and $\Traj(\mathcal{G}^+)$.
+
+\begin{table}[t]
+\caption{Differentiated Roles for Responsibility, Hohfeldian Authority, and Repair}
+\label{tab:responsibility}
+\small
+\begin{tabularx}{\linewidth}{@{}L{0.21\linewidth}L{0.37\linewidth}Y@{}}
+\toprule
+\textbf{Role} & \textbf{Diagnostic Question in $\mathcal{G}_\sigma^+$ / $\Traj$} & \textbf{Remedial / Hohfeldian Implication} \\
+\midrule
+Causal contributor & Which enacted step $b$ altered outcomes or contracted $\mathcal{F}_{s'}$ under the supported causal model? & Investigate causal mechanism and counterfactual alternatives. \\[3pt]
+Duty bearer & What performance or accessibility duty was owed under order $\omega$, and by whom? & Fulfilment, reason-giving, reconsideration, or compensation (Hohfeldian duty). \\[3pt]
+Rule / resource controller & Which formation rules $\mathcal{R}_\sigma$, M-channels, or enabling conditions $\mathcal{E}_s$ lie in $K_s(a)$? & Exercise Hohfeldian power to revise class definitions, channels, or resources. \\[3pt]
+Beneficiary & Which actors gained expanded $\mathcal{F}_{s'}$ or esteem from asymmetric recording or exclusion? & Examine grounds for redistribution or cost-sharing of repair. \\[3pt]
+Repair-capable actor & Who holds feasible dual-target capacity to restore both $\mathcal{K}_{s'}$ and $\mathcal{E}_{s'}$ (Prop.~\ref{prop:cap-cond})? & Assign proportionate forward-looking remedial role \citep{young2006}. \\[3pt]
+Affected participant & Whose interests, testimony, privacy, and local descriptors $C_a$ are at stake? & Guarantee standing in defining, contesting, and evaluating repair ($\mathcal{A}_s$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Finally, institutional repair must confront the \textbf{burden of recognition}: becoming legible inside an archive or qualifying for a generated class imposes real labor, translation, and privacy exposure costs. Requiring marginalized contributors to compile exhaustive documentation or waive contextual privacy just to prove invisible work shifts the administrative cost of injustice back onto the injured party. Proportionate design therefore combines independent custodial defaults, low-burden agreed contribution summaries, protected privacy under contextual integrity \citep{nissenbaum2004}, and explicit distinction between a decision to preserve privacy and an absence of contribution.

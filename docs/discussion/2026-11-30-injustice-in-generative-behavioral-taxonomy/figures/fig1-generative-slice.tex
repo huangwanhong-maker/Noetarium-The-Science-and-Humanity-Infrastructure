@@ -1,0 +1,60 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95, transform shape]
+  % Background strata bands with clean generous vertical headroom
+  \fill[slatepale!55, rounded corners=3pt] (-0.30,-1.55) rectangle (15.50,2.35);
+  \fill[amberpale!55, rounded corners=3pt] (-0.30,2.90) rectangle (15.50,4.65);
+  \fill[violetpale!55, rounded corners=3pt] (-0.30,5.20) rectangle (15.50,6.95);
+
+  % Band titles cleanly tucked at top-left, above all arrows and boxes
+  \node[font=\scriptsize\bfseries, text=slate, anchor=west] at (-0.08,2.08) {Depth $d=0$: Primitive Basis $\mathcal{G}_\sigma$ (Five Sorts $\mathcal{T}_{\sigma,0}$ \& Nine Typed Bridges $\mathcal{B}$)};
+  \node[font=\scriptsize\bfseries, text=amber, anchor=west] at (-0.08,4.38) {Depth $d \ge 1$: Typed Formation Rules $r(C_1,\dots,C_{k_r};\theta)$ with Organizing Predicates $\Phi_{r,\sigma}$};
+  \node[font=\scriptsize\bfseries, text=violet, anchor=west] at (-0.08,6.68) {Recursive Completion $\mathcal{G}_\sigma^+ = \Free(D_\sigma)/{\sim_\sigma}$ \& Slice Realization $\den{C}_{\sigma,s} \subseteq \mathcal{H}_s$};
+
+  % Five primitive sorts (compact width = 2.22cm, centers spaced by 3.22cm -> 1.00cm clean arrow gap)
+  \node[box, fill=rosepale, draw=rose, minimum width=2.22cm, minimum height=0.96cm] (E) at (1.16, 0.15) {\textbf{E: Epistemic}\\{\scriptsize inquire, plan}};
+  \node[box, fill=lichenpale, draw=lichen, minimum width=2.22cm, minimum height=0.96cm] (O) at (4.38, 0.15) {\textbf{O: Occurring}\\{\scriptsize act, withhold}};
+  \node[box, fill=slatepale, draw=slate, minimum width=2.22cm, minimum height=0.96cm] (M) at (7.60, 0.15) {\textbf{M: Manifest}\\{\scriptsize trace, receipt}};
+  \node[box, fill=amberpale, draw=amber, minimum width=2.22cm, minimum height=0.96cm] (S) at (10.82, 0.15) {\textbf{S: Social}\\{\scriptsize credit, stigma}};
+  \node[box, fill=violetpale, draw=violet, minimum width=2.22cm, minimum height=0.96cm] (N) at (14.04, 0.15) {\textbf{N: Normative}\\{\scriptsize rule, qualify}};
+
+  % Horizontal primary bridges in clean 1cm gaps
+  \draw[arr] (E.east) -- node[lab, above, yshift=1pt] {\tiny enact} (O.west);
+  \draw[arr] (O.east) -- node[lab, above, yshift=1pt] {\tiny manifest} (M.west);
+  \draw[arr] (M.east) -- node[lab, above, yshift=1pt] {\tiny attribute} (S.west);
+  \draw[constit] (S.east) -- node[lab, above, yshift=1pt, text=violet] {\tiny custom} (N.west);
+
+  % Curved bridges cleanly below the five boxes (y = -0.35 to -1.35)
+  \draw[arr] (E.south) to[out=-30, in=-150] node[lab, below, yshift=-1pt] {\tiny disclosure (by agreement)} (M.south west);
+  \draw[arr] (M.south east) to[out=-30, in=-150] node[lab, below, yshift=-1pt] {\tiny evidence} (N.south);
+  \draw[constit] (O.south) to[out=-32, in=-148] node[lab, below, yshift=-1pt, text=violet] {\tiny codified counts-as ($O,S \to N$)} (N.south west);
+
+  % Feedback and forbidden short-circuit in dedicated orthogonal lanes between y=0.63 and y=1.85
+  \draw[forbid] (E.north) -- ++(0,0.44) -- node[lab, above, yshift=-1pt, text=rose] {\tiny $\times$ forbidden direct $E \to N$ short-circuit (Invariant G10)} ($(N.north)+(-0.25,0.44)$) -- ($(N.north)+(-0.25,0)$);
+  \draw[feedback] ($(N.north)+(0.25,0)$) -- ++(0,0.92) -- node[lab, above, yshift=-1pt, text=amber] {\tiny authorization, obligation \& institutional feedback ($N \to S, O, E$)} ($(E.north)+(0.30,0.92)$) -- ($(E.north)+(0.30,0)$);
+
+  % Stratum 2 composed behaviors
+  \node[box, minimum width=4.15cm, minimum height=0.86cm] (C1) at (2.40, 3.55) {\textbf{Multi-Agent Coupling}\\{\scriptsize $C_1 \otimes_{\Phi} C_2$ (e.g.\ deliberation $D$)}};
+  \node[box, minimum width=4.25cm, minimum height=0.86cm] (C2) at (7.60, 3.55) {\textbf{Organized Practice}\\{\scriptsize $C = r(D, P_N; \Phi_{\mathrm{prior}})$ (decision / review)}};
+  \node[box, minimum width=4.15cm, minimum height=0.86cm] (C3) at (12.80, 3.55) {\textbf{Indexed / Omission Class}\\{\scriptsize $\neg_{\mathcal{E}}(C)_{c,\omega}$ (constituency $c$, order $\omega$)}};
+
+  % Stratum 3 / recursive closure & realization interface
+  \node[box, fill=paperfill, draw=violet, minimum width=4.35cm, minimum height=0.90cm] (M1) at (2.80, 5.85) {\textbf{Meta-Behavioral Class}\\{\scriptsize $\Meta(C)$: audit, contest, revise $C$}};
+  \node[box, fill=paperfill, draw=violet, minimum width=4.55cm, minimum height=0.90cm] (M2) at (8.35, 5.85) {\textbf{Accessible Subspace $\mathcal{F}_s(a)$}\\{\scriptsize $\Real(\mathcal{K}_s(a), \mathcal{E}_s(a)) \subseteq \mathcal{G}_\sigma^+$}};
+  \node[box, fill=paperfill, draw=rose, minimum width=3.30cm, minimum height=0.90cm] (M3) at (13.45, 5.85) {\textbf{Authorship $\mathcal{A}_s(a)$}\\{\scriptsize power over $\mathcal{D}_s, \mathcal{R}_\sigma$}};
+
+  % Clean inter-stratum generative arrows placed between bands (never crossing titles)
+  \draw[arr] (2.40, 2.35) -- (2.40, 2.90);
+  \draw[arr] (7.60, 2.35) -- (7.60, 2.90);
+  \draw[arr] (12.80, 2.35) -- (12.80, 2.90);
+
+  \draw[arr] (2.80, 4.65) -- (2.80, 5.20);
+  \draw[arr] (8.35, 4.65) -- (8.35, 5.20);
+  \draw[arr] (13.45, 4.65) -- (13.45, 5.20);
+
+  \draw[arr, violet] (M1.east) -- (M2.west);
+  \draw[arr, violet] (M2.east) -- (M3.west);
+\end{tikzpicture}
+\caption{Three-coordinate architecture of the generative behavioral taxonomy. At depth $d=0$, five primitive behavioral sorts $\{E,O,M,S,N\}$ and nine typed bridges (solid: causal/evidential; dashed: constitutive; dotted: G10-prohibited direct $E \to N$) form the base category $\mathcal{G}_\sigma$. Typed finitary formation rules $r \in \mathcal{R}_\sigma$ with explicit organizing predicates $\Phi_{r,\sigma}$ recursively generate $\mathcal{T}_{\sigma,\infty}$ and the completion $\mathcal{G}_\sigma^+$, while situated realizations $\den{C}_{\sigma,s} \subseteq \mathcal{H}_s$ map descriptors to partially ordered histories on spacetime slice $s$, mediated by each actor's generativity capacity $\mathcal{K}_s(a)$, enabling conditions $\mathcal{E}_s(a)$, and taxonomic authorship $\mathcal{A}_s(a)$.}
+\label{fig:generative-slice}
+\end{figure}

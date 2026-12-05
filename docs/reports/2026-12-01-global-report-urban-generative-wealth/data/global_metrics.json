@@ -1,0 +1,664 @@
+{
+  "all_checks_passed": true,
+  "n_countries_in_master_lookup": 217,
+  "n_countries_with_any_indicator": 217,
+  "module1_sdg11_openspace": {
+    "n_cities_open_space": 2367,
+    "n_countries_open_space": 195,
+    "global_city_open_space_median_pct": 17.4,
+    "global_city_open_space_mean_pct": 20.14837346852556,
+    "global_city_open_space_iqr": [
+      13.5,
+      24.65
+    ],
+    "pct_cities_below_15pct_open_space": 34.5162653147444,
+    "n_cities_access": 1701,
+    "n_countries_access": 196,
+    "global_city_access_median_pct": 45.8,
+    "global_city_access_mean_pct": 48.29130445620223,
+    "pct_cities_below_50pct_access": 55.26161081716637,
+    "n_cities_land_cns": 2084,
+    "global_city_land_cns_median": 0.4575,
+    "pct_cities_sprawling_gt1": 32.24568138195777,
+    "n_countries_slums": 209,
+    "n_countries_heritage_spend": 77,
+    "median_heritage_spend_pc": 20.4869,
+    "regional_open_space_median": {
+      "North America": 18.25,
+      "Europe & Central Asia": 21.6,
+      "East Asia & Pacific": 14.9,
+      "Latin America & Caribbean": 16.9,
+      "Middle East & North Africa": 16.2,
+      "South Asia": 15.1,
+      "Sub-Saharan Africa": 12.9
+    },
+    "regional_access_median": {
+      "North America": 44.1,
+      "Europe & Central Asia": 66.75,
+      "East Asia & Pacific": 36.9,
+      "Latin America & Caribbean": 59.1,
+      "Middle East & North Africa": 37.650000000000006,
+      "South Asia": 33.9,
+      "Sub-Saharan Africa": 19.85
+    },
+    "regional_land_cns_median": {
+      "North America": 0.132,
+      "Europe & Central Asia": 0.044,
+      "East Asia & Pacific": 0.695,
+      "Latin America & Caribbean": 0.7505,
+      "Middle East & North Africa": 0.953,
+      "South Asia": 1.071,
+      "Sub-Saharan Africa": 0.711
+    },
+    "regional_slum_latest_mean": {
+      "North America": 0.5800000000000001,
+      "Europe & Central Asia": 3.494339622641509,
+      "East Asia & Pacific": 13.347222222222223,
+      "Latin America & Caribbean": 14.1535,
+      "Middle East & North Africa": 20.54826086956522,
+      "South Asia": 27.630000000000006,
+      "Sub-Saharan Africa": 48.27729166666668
+    },
+    "spearman_access_vs_slums": {
+      "rho": -0.5086859356292344,
+      "p": 4.257677738758075e-14,
+      "n": 193
+    }
+  },
+  "module2_hdi_urban_poverty": {
+    "n_countries_hdi2023": 193,
+    "n_countries_ihdi_loss": 169,
+    "global_mean_hdi_ineq_loss_pct": 20.47934682018935,
+    "regional_mean_hdi_ineq_loss_pct": {
+      "Sub-Saharan Africa": 34.41606481804348,
+      "Latin America & Caribbean": 21.07944583826087,
+      "East Asia & Pacific": 16.002128275965518,
+      "South Asia": 26.96295256333333,
+      "Middle East & North Africa": 21.46020481825,
+      "Europe & Central Asia": 8.61430410506383,
+      "North America": 9.4841856445
+    },
+    "n_countries_wdi_urban": 217,
+    "n_countries_pip_685": 161,
+    "spearman_ineq_loss_vs_slums": {
+      "rho": 0.7285455417077027,
+      "p": 4.475862296424934e-29,
+      "n": 168
+    },
+    "spearman_urban_vs_slums": {
+      "rho": -0.47714364238472173,
+      "p": 2.791418653360004e-13,
+      "n": 209
+    }
+  },
+  "module3_housing_financialization": {
+    "bis_real_hpi": {
+      "n_economies": 57,
+      "median_real_change_since_2010_pct": 32.756593688028126,
+      "mean_real_change_since_2010_pct": 34.720347096822195,
+      "pct_economies_with_real_surge_gt25pct": 61.40350877192983,
+      "top5_surges": [
+        [
+          "T\u00fcrkiye",
+          122.7
+        ],
+        [
+          "Hungary",
+          106.4
+        ],
+        [
+          "Iceland",
+          104.0
+        ],
+        [
+          "Chile",
+          102.8
+        ],
+        [
+          "Estonia",
+          91.9
+        ]
+      ],
+      "bottom5_changes": [
+        [
+          "Finland",
+          -21.0
+        ],
+        [
+          "Morocco",
+          -21.2
+        ],
+        [
+          "Russian Federation",
+          -23.6
+        ],
+        [
+          "Italy",
+          -25.4
+        ],
+        [
+          "Romania",
+          -27.5
+        ]
+      ]
+    },
+    "bis_hh_dsr": {
+      "n_economies": 17,
+      "median_dsr_pct": 8.0,
+      "max_dsr": [
+        [
+          "Norway",
+          20.9
+        ],
+        [
+          "Australia",
+          15.7
+        ],
+        [
+          "Canada",
+          14.0
+        ],
+        [
+          "Netherlands",
+          13.1
+        ],
+        [
+          "Denmark",
+          11.9
+        ]
+      ]
+    },
+    "eurostat_housing_overburden": {
+      "n_countries": 34,
+      "mean_below_poverty_pct": 29.041176470588233,
+      "median_below_poverty_pct": 25.0,
+      "mean_above_poverty_pct": 3.3588235294117648,
+      "poor_to_nonpoor_ratio": 8.646234676007005,
+      "top5_poor_overburden": [
+        [
+          "Greece",
+          82.6,
+          12.7
+        ],
+        [
+          "Denmark",
+          59.8,
+          8.6
+        ],
+        [
+          "Switzerland",
+          56.1,
+          7.4
+        ],
+        [
+          "Sweden",
+          46.8,
+          4.2
+        ],
+        [
+          "Norway",
+          43.8,
+          9.6
+        ]
+      ]
+    }
+  },
+  "module4_fiscal_governance": {
+    "eurostat_s1313_cofog": {
+      "n_countries": 30,
+      "median_total_local_gdp": 9.5,
+      "median_gf06_housing_comm_gdp": 0.4,
+      "median_gf08_rec_culture_gdp": 0.7,
+      "median_combined_civic_gdp": 1.2,
+      "top5_civic_local_spend": [
+        [
+          "Iceland",
+          2.6,
+          14.0
+        ],
+        [
+          "France",
+          2.2,
+          11.3
+        ],
+        [
+          "Romania",
+          1.7,
+          9.4
+        ],
+        [
+          "Sweden",
+          1.7,
+          25.6
+        ],
+        [
+          "Czechia",
+          1.6,
+          12.1
+        ]
+      ],
+      "bottom5_civic_local_spend": [
+        [
+          "Switzerland",
+          0.7,
+          7.1
+        ],
+        [
+          "Italy",
+          0.7,
+          14.3
+        ],
+        [
+          "Austria",
+          0.6,
+          9.5
+        ],
+        [
+          "Ireland",
+          0.4,
+          2.4
+        ],
+        [
+          "Malta",
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    "imf_fiscal_headroom": {
+      "n_economies_debt": 189,
+      "median_gross_debt_gdp": 54.1,
+      "pct_above_60pct_debt": 40.74074074074074,
+      "pct_fiscally_squeezed_debt60_def3": 26.06382978723404,
+      "n_fiscally_squeezed": 49
+    },
+    "sdg16_inclusive_dmk": {
+      "n_countries": 83,
+      "global_median_pct": 41.6,
+      "global_iqr": [
+        28.25,
+        59.65
+      ],
+      "regional_medians": {
+        "Europe & Central Asia": 29.4,
+        "Latin America & Caribbean": 49.0,
+        "Middle East & North Africa": 50.6,
+        "Sub-Saharan Africa": 55.1,
+        "East Asia & Pacific": 66.2,
+        "South Asia": 72.8
+      }
+    },
+    "wb_ibrd_ida_portfolio": {
+      "n_projects_audited": 1000,
+      "total_commitments_billion_usd": 194.58195000000003,
+      "urban_community_project_count": 141,
+      "urban_community_project_pct": 14.1,
+      "urban_community_commitments_billion_usd": 25.485580000000006,
+      "urban_community_commitments_pct": 13.097607460507,
+      "top5_sectors_billion_usd": [
+        [
+          "Health",
+          10.65
+        ],
+        [
+          "Central Government (Central Agencies)",
+          10.32
+        ],
+        [
+          "Social Protection",
+          10.23
+        ],
+        [
+          "Other Public Administration",
+          10.13
+        ],
+        [
+          "Sub-National Government",
+          7.99
+        ]
+      ]
+    }
+  },
+  "module5_climate_resilience": {
+    "era5_cmip6_hd35": {
+      "n_countries_era5_tas": 215,
+      "global_era5_warming_1951_80_to_2010_22_c": 1.14,
+      "regional_era5_warming_c": {
+        "Middle East & North Africa": 1.58,
+        "Sub-Saharan Africa": 1.13,
+        "South Asia": 0.81,
+        "Latin America & Caribbean": 0.78,
+        "East Asia & Pacific": 0.84,
+        "Europe & Central Asia": 1.49
+      },
+      "n_countries_cmip6": 215,
+      "global_mean_days_2015_2024": 27.975827906976743,
+      "global_mean_days_2040_2060_ssp245": 35.77506755260243,
+      "global_mean_days_2070_2090_ssp245": 42.553720930232565,
+      "regional_hd35_comparison": {
+        "Middle East & North Africa": {
+          "now_2015_24": 101.1,
+          "proj_2040_60_ssp245": 116.8,
+          "proj_2070_90_ssp245": 127.9
+        },
+        "Sub-Saharan Africa": {
+          "now_2015_24": 58.0,
+          "proj_2040_60_ssp245": 74.5,
+          "proj_2070_90_ssp245": 88.2
+        },
+        "South Asia": {
+          "now_2015_24": 21.9,
+          "proj_2040_60_ssp245": 30.2,
+          "proj_2070_90_ssp245": 38.6
+        },
+        "Latin America & Caribbean": {
+          "now_2015_24": 6.4,
+          "proj_2040_60_ssp245": 11.7,
+          "proj_2070_90_ssp245": 17.6
+        },
+        "East Asia & Pacific": {
+          "now_2015_24": 6.3,
+          "proj_2040_60_ssp245": 9.4,
+          "proj_2070_90_ssp245": 12.2
+        },
+        "Europe & Central Asia": {
+          "now_2015_24": 4.5,
+          "proj_2040_60_ssp245": 6.8,
+          "proj_2070_90_ssp245": 9.3
+        }
+      }
+    },
+    "ndgain_inform": {
+      "n_countries_readiness_habitat": 192,
+      "spearman_readiness_vs_habitat_vuln": {
+        "rho": -0.5516100154626591,
+        "p": 1.1142613600719482e-16
+      },
+      "n_countries_readiness_inform": 189,
+      "spearman_readiness_vs_inform_risk": {
+        "rho": -0.8228293539367538,
+        "p": 8.98301676520294e-48
+      }
+    },
+    "idmc_displacements": {
+      "years_covered": [
+        2009,
+        2025
+      ],
+      "peak_year_new_displacements_millions": 32.3,
+      "cumulative_new_displacements_millions": 213.12
+    }
+  },
+  "module6_typology_scenarios": {
+    "reg1_open_space_access_hc3": {
+      "n": 173,
+      "k": 5,
+      "r2": 0.5046605104308775,
+      "adj_r2": 0.49286671306018404,
+      "coefs": {
+        "intercept": {
+          "beta": -22.61760696286844,
+          "se_hc3": 11.518437133116691,
+          "t": -1.9636003306247594,
+          "p": 0.05122692016659203
+        },
+        "hdi_2023": {
+          "beta": 49.855985244114244,
+          "se_hc3": 19.22091811424959,
+          "t": 2.5938399481111722,
+          "p": 0.010329106514638031
+        },
+        "slum_pct": {
+          "beta": 0.07856148179622555,
+          "se_hc3": 0.0808748857592238,
+          "t": 0.9713952738074265,
+          "p": 0.3327479747659794
+        },
+        "land_cns_ratio": {
+          "beta": -1.3000072369475155,
+          "se_hc3": 0.9947357558781967,
+          "t": -1.3068870092035765,
+          "p": 0.19303714320118393
+        },
+        "ndgain_readiness": {
+          "beta": 76.81733731045254,
+          "se_hc3": 17.196385624706696,
+          "t": 4.467062962352169,
+          "p": 1.4514715969360381e-05
+        }
+      }
+    },
+    "reg2_habitat_vuln_raw_hc3": {
+      "n": 162,
+      "k": 6,
+      "r2": 0.4327136930985389,
+      "adj_r2": 0.41453143967221007,
+      "coefs": {
+        "intercept": {
+          "beta": 0.4548129424466052,
+          "se_hc3": 0.04366611087098029,
+          "t": 10.415696139975353,
+          "p": 0.0
+        },
+        "slum_pct": {
+          "beta": 0.0009996096224813263,
+          "se_hc3": 0.0003843099325054057,
+          "t": 2.6010507091623656,
+          "p": 0.01018785017278745
+        },
+        "ndgain_readiness": {
+          "beta": -0.19520698957714266,
+          "se_hc3": 0.08320579512470379,
+          "t": -2.3460744445092834,
+          "p": 0.020230051776646052
+        },
+        "hdi_ineq_loss_pct": {
+          "beta": 0.002457710669537252,
+          "se_hc3": 0.0010309156067807178,
+          "t": 2.3840076271733293,
+          "p": 0.01832722108349949
+        },
+        "imf_debt_gdp": {
+          "beta": -0.0004131513997247191,
+          "se_hc3": 0.000168792002685289,
+          "t": -2.4476953478360923,
+          "p": 0.015486371233638607
+        },
+        "urban_pct": {
+          "beta": 0.0015192611322162874,
+          "se_hc3": 0.00041948394910924677,
+          "t": 3.621738413215482,
+          "p": 0.00039523555078635475
+        }
+      }
+    },
+    "reg2_habitat_vuln_std_hc3": {
+      "n": 162,
+      "k": 6,
+      "r2": 0.4327136930985389,
+      "adj_r2": 0.41453143967221007,
+      "coefs": {
+        "intercept": {
+          "beta": -1.049183605530053e-15,
+          "se_hc3": 0.061735985479461145,
+          "t": -1.699468466214254e-14,
+          "p": 0.9999999999999865
+        },
+        "slum_pct": {
+          "beta": 0.26409182638697565,
+          "se_hc3": 0.10153274807626293,
+          "t": 2.6010507091624455,
+          "p": 0.010187850172785229
+        },
+        "ndgain_readiness": {
+          "beta": -0.2964366802035342,
+          "se_hc3": 0.12635433666537813,
+          "t": -2.346074444509032,
+          "p": 0.020230051776659153
+        },
+        "hdi_ineq_loss_pct": {
+          "beta": 0.3020306122889103,
+          "se_hc3": 0.12669028775173535,
+          "t": 2.3840076271732458,
+          "p": 0.01832722108350371
+        },
+        "imf_debt_gdp": {
+          "beta": -0.1658431748158716,
+          "se_hc3": 0.06775482698959238,
+          "t": -2.447695347836196,
+          "p": 0.015486371233634388
+        },
+        "urban_pct": {
+          "beta": 0.35489469323912065,
+          "se_hc3": 0.09799015079171125,
+          "t": 3.6217384132155077,
+          "p": 0.00039523555078635475
+        }
+      }
+    },
+    "typology_n_countries": 162,
+    "typology_quadrant_counts": {
+      "Q4_Dual_Deficit_Traps": 65,
+      "Q1_Helix_Frontrunners": 66,
+      "Q2_Unequal_Open_Cores": 8,
+      "Q3_Equitable_Resource_Constrained": 23
+    },
+    "scenarios_2026_2050": {
+      "Sub-Saharan Africa": {
+        "bau_2050_rw": 7.398231310712036e-05,
+        "compact_2050_rw": 3.701625767118093,
+        "bau_2050_gw": 1.109023449525957,
+        "compact_2050_gw": 0.9043730642578915,
+        "rw_gain_pct": 7403.103569609972
+      },
+      "Latin America": {
+        "bau_2050_rw": 1.1950326643065,
+        "compact_2050_rw": 3.8052001067954797,
+        "bau_2050_gw": 0.5242222913103695,
+        "compact_2050_gw": 0.9037898359717303,
+        "rw_gain_pct": 218.41808349261393
+      },
+      "East Asia & Pac.": {
+        "bau_2050_rw": 1.5085483311022907,
+        "compact_2050_rw": 3.848958677729322,
+        "bau_2050_gw": 0.5280105608193059,
+        "compact_2050_gw": 0.9035474370742209,
+        "rw_gain_pct": 155.14321274127838
+      },
+      "Europe & N. Am.": {
+        "bau_2050_rw": 1.699020925465613,
+        "compact_2050_rw": 3.8806048353586498,
+        "bau_2050_gw": 0.5534570628889666,
+        "compact_2050_gw": 0.9033748985597307,
+        "rw_gain_pct": 128.4024156026906
+      }
+    }
+  },
+  "module7_environmental_substrates": {
+    "city_pm25": {
+      "n_countries": 121,
+      "global_median_ugm3": 15.86375,
+      "pct_exceeding_who_5ugm3": 97.52066115702479,
+      "pct_exceeding_25ugm3": 32.231404958677686,
+      "regional_medians": {
+        "South Asia": 37.3,
+        "Middle East & North Africa": 28.4,
+        "Sub-Saharan Africa": 28.1,
+        "East Asia & Pacific": 7.4,
+        "Latin America & Caribbean": 12.5,
+        "Europe & Central Asia": 10.2,
+        "North America": 8.2
+      }
+    },
+    "city_waste_collection": {
+      "n_cities": 4450,
+      "global_city_median_pct": 86.5,
+      "pct_cities_below_70pct": 4.359550561797753,
+      "regional_medians": {
+        "Middle East & North Africa": 100.0,
+        "Europe & Central Asia": 100.0,
+        "North America": 99.5,
+        "South Asia": 87.5,
+        "Latin America & Caribbean": 86.5,
+        "East Asia & Pacific": 66.2,
+        "Sub-Saharan Africa": 56.0
+      }
+    },
+    "sendai_drr": {
+      "n_countries": 141,
+      "global_median_score": 0.75,
+      "regional_medians": {
+        "Europe & Central Asia": 0.86,
+        "South Asia": 0.78,
+        "East Asia & Pacific": 0.78,
+        "Middle East & North Africa": 0.76,
+        "Latin America & Caribbean": 0.68,
+        "Sub-Saharan Africa": 0.55
+      }
+    },
+    "eurostat_arope_s8020": {
+      "n_arope": 34,
+      "mean_arope_pct": 21.370588235294118,
+      "n_s8020": 34,
+      "mean_s8020_ratio": 4.780882352941178
+    }
+  },
+  "module8_demographic_bifurcation": {
+    "n_countries_wpp2024": 216,
+    "world_pop_2025_billions": 8.21,
+    "world_pop_2050_billions": 9.64,
+    "world_net_addition_millions": 1435.9,
+    "ssa_share_of_global_growth_pct": 59.4,
+    "regional_2025_2050": {
+      "Sub-Saharan Africa": {
+        "pop_2025_m": 1322.8,
+        "pop_2050_m": 2175.7,
+        "net_change_m": 852.9,
+        "median_age_2025": 18.5,
+        "median_age_2050": 23.5
+      },
+      "South Asia": {
+        "pop_2025_m": 1693.7,
+        "pop_2050_m": 1955.2,
+        "net_change_m": 261.5,
+        "median_age_2025": 28.5,
+        "median_age_2050": 37.9
+      },
+      "East Asia & Pacific": {
+        "pop_2025_m": 2375.7,
+        "pop_2050_m": 2279.8,
+        "net_change_m": -95.8,
+        "median_age_2025": 37.9,
+        "median_age_2050": 47.1
+      },
+      "Latin America & Caribbean": {
+        "pop_2025_m": 666.8,
+        "pop_2050_m": 728.9,
+        "net_change_m": 62.1,
+        "median_age_2025": 31.8,
+        "median_age_2050": 40.7
+      },
+      "Middle East & North Africa": {
+        "pop_2025_m": 825.3,
+        "pop_2050_m": 1148.9,
+        "net_change_m": 323.6,
+        "median_age_2025": 24.6,
+        "median_age_2050": 30.2
+      },
+      "Europe & Central Asia": {
+        "pop_2025_m": 933.6,
+        "pop_2050_m": 926.1,
+        "net_change_m": -7.4,
+        "median_age_2025": 40.4,
+        "median_age_2050": 44.0
+      },
+      "North America": {
+        "pop_2025_m": 387.5,
+        "pop_2050_m": 426.5,
+        "net_change_m": 39.1,
+        "median_age_2025": 38.7,
+        "median_age_2050": 42.2
+      }
+    }
+  }
+}

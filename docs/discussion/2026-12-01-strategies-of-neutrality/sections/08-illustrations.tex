@@ -1,0 +1,55 @@
+\section{Analytical Illustrations Across Multilateral Domains}\label{sec:illustrations}
+
+To clarify how the dynamical mechanisms proved in Sections~\ref{sec:naive-failure}--\ref{sec:corridor-risk} manifest across institutional settings—and to highlight where each mechanism can break down—we examine three stylised cross-domain illustrations: multilateral diplomacy and state hedging, shared technical and financial infrastructure, and multi-stakeholder epistemic mediation. As noted in the front matter, these are conceptual readings illuminating model structure rather than definitive empirical tests.
+
+\subsection{Geopolitical Neutrality, Disposability, and Embedded Hedging}
+
+Classical neutrality scholarship in international relations has long recognised that passive declarations of non-involvement rarely protect a state caught between rival great powers \citep{karsh1988neutrality,agius2011neutrality}. Historical buffer states lacking either credible deterrence or indispensable systemic services—such as Belgium in 1914 or Melos in Thucydides' canonical account—illustrate Proposition~\ref{prop:naive-instability}(1)--(2): when rival coalitions perceive an uncoupled neutral as either a strategic corridor to be seized preemptively or a disposable bargaining chip, formal neutrality offers no dynamical protection.
+
+By contrast, durable modern neutrality and regional hedging strategies—including Swiss armed/diplomatic-financial neutrality across the twentieth century and the multilateral hedging posture of Southeast Asian states within ASEAN \citep{kuik2008essence}—mirror several mechanisms of our model:
+\begin{itemize}
+  \item \emph{Dissipative maintenance:} `Armed neutrality' and high-capacity diplomatic convenings explicitly budget for non-zero NESS stabilisation expenditure $\dot{E}_{\mathrm{crit}}$ rather than treating neutrality as free (Proposition~\ref{prop:dissipative-floor}).
+  \item \emph{Causal coupling and anti-capture:} Hosting diplomatic back-channels, multilateral treaty depositories, cross-bloc trade clearing, and humanitarian coordination embeds the neutral venue into every side's operational calculus (Theorem~\ref{thm:causal-deterrence}), while ensuring that coercive capture by one bloc immediately destroys the venue's cross-bloc credibility ($\phi(r) \to 0$, Proposition~\ref{prop:anti-capture}).
+  \item \emph{Response over control and moving-separatrix pressure:} Small and middle-power hedgers rarely attempt to command great powers ($\epsilon_{\mathrm{act}} \approx 0$); instead, they rely on agile issue-by-issue adaptive response (Proposition~\ref{prop:control-response}). Yet when one rival bloc shifts sharply while another does not, hedgers confront the moving-separatrix dilemma (Proposition~\ref{prop:naive-instability}(3)): adhering to historical norms triggers accusations of tilt from the shifting pole, while recalibrating to the new midpoint alienates older partners.
+\end{itemize}
+
+\subsection{Shared Technical and Financial Infrastructure: From Neutral Keystone to Weaponised Interdependence}
+
+Global clearinghouses, payment messaging rails (such as SWIFT), root domain-name governance, open technical protocols, and multilateral scientific standards bodies operate explicitly as neutral intermediaries linking rival states and commercial blocs. Because modern economies depend simultaneously on these substrates, disrupting them threatens shared viability collapse across all sides—a textbook realisation of Theorem~\ref{thm:causal-deterrence}(3).
+
+Yet infrastructural neutrality also exposes the sharpest failure modes in Sections~\ref{sec:generative} and~\ref{sec:corridor-risk}:
+\begin{itemize}
+  \item \emph{Weaponised interdependence and Hirschman exit:} \citet{farrell2019weaponized} document how asymmetric hubs in global financial and informational networks can be weaponised by a dominant jurisdiction for panopticon surveillance or chokepoint coercion. In Proposition~\ref{prop:generative}'s terms, turning a neutral clearing infrastructure into an asymmetric rent- or coercion-extracting hub ($\xi_i > \xi_i^{\max}$) inevitably incentivises excluded or vulnerable parties to absorb the fixed cost $F_{\mathrm{bypass}}$ of building parallel clearing systems, sovereign payment rails, or forked technical standards—gradually eroding the very centrality that once stabilised the hub.
+  \item \emph{Coupling contagion and circuit breakers:} As \citet{haldane2011systemic} and \citet{acemoglu2015systemic} demonstrate in banking networks, tightly coupled hubs that share risk efficiently under normal volatility simultaneously amplify catastrophic contagion beyond critical shock thresholds (Theorem~\ref{thm:corridor}). Clearinghouses survive extreme shocks precisely by deploying explicit nonlinear fuses—margin calls, liquidity buffers, position limits, and trading halts (Proposition~\ref{prop:fuses})—that preserve high everyday throughput while bounding tail-risk spillovers onto innocent participants.
+\end{itemize}
+
+\subsection{Epistemic Mediation, Courts, and Heterogeneous Human--AI Governance}
+
+A third domain concerns institutions whose primary function is \emph{epistemic and normative mediation} across actors holding genuinely incommensurable evaluative frameworks: multi-stakeholder commons governance \citep{ostrom1990governing}, dispute arbitration and courts \citep{kydd2003which}, scientific peer review, and emerging multi-party human--AI communities.
+
+Here, the multi-attractor epistemic burden of Proposition~\ref{prop:dissipative-floor}(2) and the ethical circulation criteria of Proposition~\ref{prop:generative} move to centre stage:
+\begin{itemize}
+  \item \emph{Boundary objects without value flattening:} Mediating across $m$ communities (for example, local ecological stewards, industrial operators, regulators, and automated software agents) collapses under $\Theta(m^2)$ bilateral translation costs unless structured around canonical boundary objects \citep{star1989institutional}—transparent audit logs, verifiable provenance records, and modular procedural rules (Proposition~\ref{prop:boundary-objects}(1)). Yet if the mediator compresses plural values into a single hegemonic metric (e.g.\ pure market price or a single click-engagement score, violating $d_{\mathcal{I}} \ge r_{\mathrm{het}}$), Proposition~\ref{prop:boundary-objects}(2) and Proposition~\ref{prop:generative}(1) show that alienated communities will defect or withdraw cooperation even when no direct monetary rent is extracted.
+  \item \emph{Generative return to co-creators:} Following \citet{eglash2016generative} and \citet{eglash2024computational}, a genuinely neutral multi-stakeholder platform or data/knowledge intermediary must circulate value—credit, governance voice, ecological restoration, revenue, or epistemic attribution—back to the heterogeneous co-creators across every participating side, retaining only an auditable upkeep share $\dot{E}_{\mathrm{total}}$. Doing so simultaneously honours ethical reciprocity and lowers the legitimacy-driven hostility $\kappa_{\mathrm{eff}}$ that would otherwise drain the mediator's dissipative budget.
+\end{itemize}
+
+Table~\ref{tab:domain-map} synthesises how the model's core constructs map across these three domains.
+
+\begin{table}[t]
+\centering
+\caption{Cross-domain mapping of dynamical neutrality mechanisms, pathologies, and risk controls.}
+\label{tab:domain-map}
+\small
+\begin{tabularx}{\textwidth}{L{2.7cm} Y Y Y}
+\toprule
+\textbf{Model Construct} & \textbf{Diplomacy \& Hedging} & \textbf{Technical / Financial Hubs} & \textbf{Epistemic / Commons Mediation} \\
+\midrule
+Dissipative upkeep $\dot{E}_{\mathrm{total}}$ & Armed neutrality, diplomatic corps, verification treaties & Infrastructure ops, liquidity reserves, security audits & Multi-lingual review, provenance auditing, early-warning sensing \\
+Causal deterrence (Thm.~\ref{thm:causal-deterrence}) & Cross-bloc convening, transit \& humanitarian hubs & Clearinghouses, root DNS, open interoperability specs & Trusted dispute venues, shared scientific registries \\
+Anti-capture $\phi(r)$ (Prop.~\ref{prop:anti-capture}) & Loss of mediator status if coerced into one alliance & Standard fork or rival withdrawal upon vendor lock-in & Collapse of legitimacy if arbitrator shows systemic bias \\
+Boundary object $\mathcal{I}$ (Prop.~\ref{prop:boundary-objects}) & Diplomatic protocol, treaty grammar, neutral venue rules & Open RFCs, clearing message schemas, APIs & Procedural rules of evidence, verifiable attribution ledgers \\
+Generative justice (Prop.~\ref{prop:generative}) & Non-exploitative trade \& security guarantees for all sides & Cost-recovery governance; zero chokepoint rent-seeking & Plural value recognition; unalienated credit/benefit return \\
+Risk fuses $\Psi$ (Prop.~\ref{prop:fuses}) & De-escalation hotlines, crisis decoupling protocols & Trading halts, margin caps, modular settlement firewalls & Rate limits, anti-capture quorum rules, revocation of abusers \\
+\bottomrule
+\end{tabularx}
+\end{table}

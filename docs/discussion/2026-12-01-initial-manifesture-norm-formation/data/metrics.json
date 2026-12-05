@@ -1,0 +1,174 @@
+{
+  "paper": "A Three-Register Operator Formalism for Initial Manifesture Norm Formation",
+  "scope": "Dimensionless verification of Theorems 1, 3-8 and Propositions 2, 9, 10; no fitted empirical parameters.",
+  "software": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "theorem1_coformation": {
+    "R0_supercritical": 2.4000000000000004,
+    "vacuum_max_norm": 0.0,
+    "unseeded_equilibrium": [
+      0.35897435897435903,
+      0.3500000000000001
+    ],
+    "seeded_equilibrium": [
+      0.45267134009656185,
+      0.4044098720506634
+    ],
+    "seeded_terminal_error": 1.3581124151751178e-11,
+    "dulac_max_divergence_on_grid": -3.644846187490888,
+    "finite_seed_long_horizon_error": 2.5244912923250138e-12,
+    "subcritical_terminal_norm": 6.603845076140741e-05,
+    "peer_maintained_u_exact": 0.4444444444444444,
+    "peer_maintained_u_terminal": 0.4444444445049812
+  },
+  "algebraic_witnesses_prop2_thm3_prop10": {
+    "holonomy_revise_then_allocate": [
+      1,
+      1
+    ],
+    "holonomy_allocate_then_revise": [
+      1,
+      0
+    ],
+    "holonomy_vector": [
+      0,
+      1
+    ],
+    "sheaf_frustration_consensus": 0.0,
+    "sheaf_frustration_divergent": 0.52,
+    "interpreter_commutator_norm": 0.029047375096555667,
+    "raw_instance_share_10_clones": 0.8333333333333334,
+    "principal_weighted_share_10_clones": 0.3333333333333333
+  },
+  "theorems4_5_separated_regimes": {
+    "thresholds": {
+      "m_minus": 0.31339611323766353,
+      "m_u": 0.5647787464214058,
+      "m_plus": 1.1053428772139104,
+      "m_s": 1.371504636372282,
+      "F_cryst": 0.12334297328612782,
+      "F_diss": -0.6578657386890869,
+      "FM_prime_ms": -5.876509857398929
+    },
+    "G_crit": 0.3849001794597505,
+    "tacit_terminal": [
+      1.0000000000000022,
+      4.654759906508153e-12
+    ],
+    "bottom_up_terminal": [
+      1.0935179187892723,
+      1.4272700760521366
+    ],
+    "dead_letter_terminal": [
+      -0.8291209992443468,
+      1.4397150383599788
+    ],
+    "dead_letter_downward_forcing": 0.2591487069047962,
+    "capture_terminal": [
+      1.2403289339441284,
+      1.4840283890553287
+    ],
+    "capture_downward_forcing": 0.667812775074898,
+    "zombie_terminal": [
+      2.7881247580548364e-11,
+      1.3715046363405343
+    ],
+    "zombie_error_from_ms": 3.174771556757605e-11
+  },
+  "theorem6_hopf_contestation": {
+    "mu_H": 0.8,
+    "omega0": 1.5362291495737217,
+    "first_lyapunov_ell1": -2.1969378728014024,
+    "global_unique_eq_lhs_gamma": 2.0,
+    "global_unique_eq_rhs_bound": 0.7259049000000001,
+    "subcritical_terminal_norm": 0.001095451293989487,
+    "limit_cycle_amp_from_inside": 0.77637950754675,
+    "limit_cycle_amp_from_outside": 0.7763794806929101,
+    "limit_cycle_period": 4.27156522550703,
+    "hopf_sweep_mu": [
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6000000000000001,
+      0.65,
+      0.7000000000000001,
+      0.75,
+      0.8,
+      0.8500000000000001,
+      0.9,
+      0.9500000000000001,
+      1.0,
+      1.05,
+      1.1,
+      1.15,
+      1.2000000000000002,
+      1.25,
+      1.3,
+      1.35,
+      1.4,
+      1.4500000000000002,
+      1.5
+    ],
+    "hopf_sweep_amp": [
+      4.515832977478513e-10,
+      4.879286867239946e-09,
+      6.734925436219219e-08,
+      8.114436060954495e-07,
+      9.146141126956804e-06,
+      0.00011821681807468195,
+      0.0013513552229246389,
+      0.014289953419146326,
+      0.10463138523407929,
+      0.2549907646780868,
+      0.35652222969369324,
+      0.4320597947892996,
+      0.494024859796215,
+      0.5472964639063334,
+      0.5944070914743469,
+      0.636873149706876,
+      0.6756898231077343,
+      0.7115601976686935,
+      0.7449938053768209,
+      0.7763726231565369,
+      0.8060159523310187,
+      0.8341484902616533,
+      0.860966345944559
+    ]
+  },
+  "theorems7_8_operator_dynamics": {
+    "horizon_theta0": 1.4507963267948965,
+    "horizon_theta_cryst": 1.2573304870183777,
+    "horizon_t_hor_exact": 3.9556336769934823,
+    "horizon_theta_formula_max_error": 1.6631140908884845e-12,
+    "horizon_terminal_m": 1.4294362699412793,
+    "capture_m_eq": 1.4691934033816783,
+    "capture_chi_blind": 2.3512812094883317,
+    "capture_blind_terminal": [
+      1.3715046272939444,
+      6.785747763113224e-08
+    ],
+    "capture_chi_open_ms": 0.5878203023720829,
+    "capture_chi_open_meq": 0.6745403926688246,
+    "capture_open_terminal": [
+      -1.4691934032823646,
+      1.5707961226125566
+    ]
+  },
+  "proposition9_equivalence_gate": {
+    "max_public_m_difference": 2.6867397195928788e-14,
+    "max_filter_y_difference": 1.0547118733938987e-14,
+    "max_hidden_r2_difference": 1.65,
+    "t_direct": 2.66,
+    "t_raw_quorum": 3.96,
+    "t_certified": 6.96,
+    "dwell_lag": 4.3,
+    "transient_certified_time": 3.0,
+    "transient_terminal_m": 0.01939393938498915
+  },
+  "all_checks_passed": true
+}

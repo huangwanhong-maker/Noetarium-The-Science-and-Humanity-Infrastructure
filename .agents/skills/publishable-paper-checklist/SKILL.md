@@ -47,6 +47,10 @@ Apply this checklist before finalizing or sealing any publishable academic paper
    - License standard: **`CC BY-NC 4.0`** (`https://creativecommons.org/licenses/by-nc/4.0/`) for `[academic paper]`; **`CC BY 3.0 IGO`** (`https://creativecommons.org/licenses/by/3.0/igo/`) for `[book-length report]` and `[legislative proposal]`.
    - AI disclosure standard: Explicitly state which AI / language-model / multi-agent workflows assisted preparation, bind verification claims to sealed ledgers, and affirm sole human author responsibility.
 
+9. **Minimalist covers, brand-neutral scholarly framing, and substantive abstracts:**
+   - Keep book/report covers clean and uncluttered (strictly title, subtitle, author, and understated year/series label; exclude SHA-256 hashes, dataset/unit counts, and internal infrastructure branding such as `"NOETARIUM FLAGSHIP"` or promotional mentions of `"Noetarium"`).
+   - Devote every Abstract / Executive Overview strictly to scholarly substance: background, motivation, objectives, central questions (framed declaratively), methodology, core findings, and contributions. Keep build pass counts, programming language versions (`C++20`), compiler flags, SHA-256 checksums, and internal codebase names out of abstracts and strictly inside the technical/reproducibility appendix.
+
 ## Execution Workflow
 
 1. **Run the automated pre-flight audit:**

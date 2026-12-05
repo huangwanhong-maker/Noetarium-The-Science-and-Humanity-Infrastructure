@@ -1,0 +1,399 @@
+\section{Complete Mathematical Proofs and Verification Audit}
+\label{app:proofs}
+
+This appendix supplies complete, self-contained proofs for all ten formal results in the main text (Proposition~\ref{prop:spacetime}, Theorems~\ref{thm:operators}, \ref{thm:coformation}, \ref{thm:bottomup}, \ref{thm:topdown-zombie}, \ref{thm:hopf}, \ref{thm:horizon}, and~\ref{thm:capture}, and Propositions~\ref{prop:equivalence} and~\ref{prop:replication}), ordered strictly as they appear in the paper, followed by a concise audit of reproducible numerical checks in \file{code/simulate_formalism.py}.
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:spacetime} (Concurrent Onsets, 2-Cell Holonomy, and Sheaf Gluing)}
+\label{app:proof-prop2}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} Because $Q_F(n) \subseteq \Ksp_0$ is finite and nonempty and $\prec$ is a strict partial order (irreflexive and transitive), every descending chain $v_1 \succ v_2 \succ \cdots$ in $Q_F(n)$ has length at most $|Q_F(n)|$ and must terminate at a minimal element $v_0 \in \Init_F(n)$. Thus $\Init_F(n)$ is nonempty and covers $Q_F(n)$: for each $v \in Q_F(n)$ there exists $v_0 \in \Init_F(n)$ with $v_0 \preceq v$. By definition of minimality, no two distinct elements $v_0, w_0 \in \Init_F(n)$ can satisfy $v_0 \prec w_0$ or $w_0 \prec v_0$, so $\Init_F(n)$ is an antichain. If $v_1, v_2 \in Q_F(n)$ are causally incomparable and no $w \in Q_F(n)$ precedes both, their respective minimal predecessors $v_{1,0} \preceq v_1$ and $v_{2,0} \preceq v_2$ cannot coincide (otherwise $v_{1,0}$ would precede both), giving $|\Init_F(n)| \ge 2$. Conversely, any total order $\le_{\mathrm{lin}}$ extending $\preceq$ on finite $Q_F(n)$ possesses a unique minimum $\min_{\le_{\mathrm{lin}}} Q_F(n)$, which maps at most one element of $\Init_F(n)$ to the unique earliest timestamp and discards the remaining $|\Init_F(n)| - 1$ concurrent origins.
+
+\emph{Part \textup{(b)}.} Direct evaluation on $\mathcal{X} = \{0,1\}^2$ at $x_0 = (0,0)$ yields
+\[
+  p_1(0,0) = U_A(U_R(0,0)) = U_A(1,0) = (1,1), \qquad
+  p_2(0,0) = U_R(U_A(0,0)) = U_R(0,0) = (1,0).
+\]
+Hence $\Omega_f(0,0) = p_1(0,0) - p_2(0,0) = (0,1) \neq (0,0)$, whereas $\pi_M(p_1(0,0)) = 1 = \pi_M(p_2(0,0))$.
+
+\emph{Part \textup{(c)}.} By Definition~\ref{def:sheaf}, $\mathcal{E}_R(\rho) = \frac{1}{2}\|\delta_0 \rho\|^2 = \frac{1}{2}\sum_{e=(a,b) \in \mathcal{A}_1} \|\mathcal{F}_{b\trianglelefteq e}(\rho_b) - \mathcal{F}_{a\trianglelefteq e}(\rho_a)\|^2$. Since every summand is nonnegative, $\mathcal{E}_R(\rho) = 0$ if and only if $(\delta_0 \rho)_e = 0$ for every edge $e \in \mathcal{A}_1$, i.e., $\rho \in \ker \delta_0 = H^0(\mathcal{A}; \mathcal{F})$ \citep{HansenGhrist2019}. If any edge $e=(a,b)$ exhibits $\mathcal{F}_{b\trianglelefteq e}(\rho_b) \neq \mathcal{F}_{a\trianglelefteq e}(\rho_a)$, then $\mathcal{E}_R(\rho) \ge \frac{1}{2}\|\mathcal{F}_{b\trianglelefteq e}(\rho_b) - \mathcal{F}_{a\trianglelefteq e}(\rho_a)\|^2 > 0$ and $\rho \notin H^0(\mathcal{A};\mathcal{F})$, independently of whether all vertices hold the identical lexical norm $m$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:operators} (Structural Properties of Endogenous Manifestation Operators)}
+\label{app:proof-thm3}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} For fixed $(\Ksp_{\le t}, z_\alpha, \rho)$, $D_\rho \OpPi[\Ksp_{\le t}, z_\alpha](\rho) : \mathbb{R}^{d_R} \to \mathbb{R}^{d_M}$ is a linear map. By the rank--nullity theorem,
+\[
+  \dim \ker D_\rho \OpPi(\rho) = d_R - \operatorname{rank} D_\rho \OpPi(\rho) \ge d_R - d_M \ge 1.
+\]
+If $\OpPi$ is a $C^1$ submersion at $\rho$ ($\operatorname{rank} D_\rho \OpPi(\rho) = d_M$), the Submersion (Constant-Rank) Theorem implies that in an open neighbourhood of $\rho$, the level set $\OpPi^{-1}(\OpPi(\rho))$ is an embedded $C^1$ submanifold of dimension $d_R - d_M \ge 1$, containing infinitely many distinct relational states with identical manifesture output.
+
+\emph{Part \textup{(b)}.} Evaluating the first equation of~\eqref{eq:three-process} at $(\rho^*, m^*) = (\rho^*, \OpPi(\rho^*; \Ksp_{\le t}, z_\alpha))$ where $\mathcal{F}_R(\rho^*) = 0$ yields
+\[
+  \tau_r \dot{\rho} = \mathcal{F}_R(\rho^*) + \gamma_{M\to R}\,\OpPsi(\OpPi(\rho^*), \rho^*;\, \Ksp_{\le t}, z_\alpha)
+  = \gamma_{M\to R}\,\OpPsi(\OpPi(\rho^*), \rho^*;\, \Ksp_{\le t}, z_\alpha) \neq 0,
+\]
+so $\rho^*$ ceases to be a fixed point once coupled to its own manifestation.
+
+\emph{Part \textup{(c)}.} Write $\OpM_k$ in block-matrix form on $\mathbb{R}^2 \times \mathbb{R}$:
+\[
+  \OpM_k = \begin{pmatrix} I_2 & \Delta t\,\gamma_{M\to R}\,\mathbf{w}_k \\ \Delta t\,\gamma_{R\to M}\,\mathbf{w}_k^\top & 1 \end{pmatrix}, \qquad k \in \{A, B\}.
+\]
+Direct block multiplication gives
+\[
+  \OpM_A \OpM_B = \begin{pmatrix}
+    I_2 + \Delta t^2 \gamma_{M\to R}\gamma_{R\to M}\,\mathbf{w}_A \mathbf{w}_B^\top & \Delta t\,\gamma_{M\to R}(\mathbf{w}_A + \mathbf{w}_B) \\
+    \Delta t\,\gamma_{R\to M}(\mathbf{w}_A^\top + \mathbf{w}_B^\top) & 1 + \Delta t^2 \gamma_{R\to M}\gamma_{M\to R}\,\mathbf{w}_A^\top \mathbf{w}_B
+  \end{pmatrix}.
+\]
+Because $\mathbf{w}_A + \mathbf{w}_B$ and $\mathbf{w}_A^\top \mathbf{w}_B = \mathbf{w}_B^\top \mathbf{w}_A$ are symmetric in $(A,B)$, subtracting $\OpM_B \OpM_A$ yields
+\[
+  [\OpM_A, \OpM_B] = \Delta t^2\,\gamma_{M\to R}\gamma_{R\to M}\begin{pmatrix} \mathbf{w}_A \mathbf{w}_B^\top - \mathbf{w}_B \mathbf{w}_A^\top & \mathbf{0} \\ \mathbf{0}^\top & 0 \end{pmatrix}.
+\]
+Using $\mathbf{w}_k = (\cos\theta_k, \sin\theta_k)^\top$, the off-diagonal entry of $\mathbf{w}_A\mathbf{w}_B^\top - \mathbf{w}_B\mathbf{w}_A^\top$ is $\cos\theta_A\sin\theta_B - \sin\theta_A\cos\theta_B = \sin(\theta_B - \theta_A)$, so
+\[
+  \mathbf{w}_A\mathbf{w}_B^\top - \mathbf{w}_B\mathbf{w}_A^\top = \sin(\theta_B - \theta_A)\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},
+\]
+which applied to $(\rho, m) = (r_1, r_2, m)$ yields Equation~\eqref{eq:interpreter-commutator}.
+
+\emph{Part \textup{(d)}.} Let $y(t) := (\rho(t), m(t))$ and $y_{\mathrm{froz}}(t) := (\rho_{\mathrm{froz}}(t), m_{\mathrm{froz}}(t))$, writing the coupled $(R, M)$ vector field as $\dot{y} = G(y, z_\alpha)$. On the compact domain $\mathcal{D}$, assume $\|G(y_1, z_1) - G(y_2, z_2)\| \le L\|y_1 - y_2\| + C_0\|z_1 - z_2\|$ and $\|\mathcal{F}_\alpha\| \le M_\alpha$. Integrating the interpreter equation gives
+\[
+  \|z_\alpha(t) - z_\alpha(0)\| \le \frac{1}{\tau_\alpha}\int_0^t \|\mathcal{F}_\alpha(s)\|\,ds \le \frac{M_\alpha}{\tau_\alpha}\,t \qquad \forall\,t \in [0, T].
+\]
+Set $e(t) := \|y(t) - y_{\mathrm{froz}}(t)\|$ with $e(0) = 0$. Then for all $t \in [0, T]$,
+\[\begin{aligned}
+  e(t) &\le \int_0^t \bigl\|G(y(s), z_\alpha(s)) - G(y_{\mathrm{froz}}(s), z_\alpha(0))\bigr\|\,ds \\
+       &\le L\int_0^t e(s)\,ds + \frac{C_0 M_\alpha}{\tau_\alpha}\int_0^t s\,ds
+       = \frac{C_0 M_\alpha}{2\tau_\alpha}\,t^2 + L\int_0^t e(s)\,ds.
+\end{aligned}\]
+Since $\phi(t) := \frac{C_0 M_\alpha}{2\tau_\alpha}\,t^2$ is nonnegative and nondecreasing on $[0, T]$, Gr\"onwall's inequality gives
+\[
+  e(t) \le \phi(t)\,e^{L t} = \frac{C_0 M_\alpha}{2\tau_\alpha}\,t^2\,e^{L t} = O(\tau_\alpha^{-1}) \qquad \forall\,t \in [0, T]. \qedhere
+\]
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:coformation} (Symbolic Closure vs.\ Relation-Seeded Coformation)}
+\label{app:proof-thm1}
+
+\begin{proof}
+Write System~\eqref{eq:seeded-coform} on $[0,1]^2$ as $\dot{x} = F(x) = (F_1(u,v), F_2(u,v))^\top$, where
+\[
+  F_1(u,v) = (\eta + \beta_N v + \sigma u)(1-u) - \delta_N u, \qquad
+  F_2(u,v) = \beta_C u(1-v) - \delta_C v,
+\]
+with $\beta_N, \delta_N, \delta_C > 0$ and $\eta, \beta_C, \sigma \ge 0$. Since $F$ is polynomial, local existence and uniqueness hold everywhere on $\mathbb{R}^2$.
+
+\emph{Positive invariance of $[0,1]^2$.} Inspect the four boundary edges:
+\begin{itemize}
+  \item Along $u = 0$, $v \in [0,1]$: $F_1(0,v) = \eta + \beta_N v \ge \eta \ge 0$ (strictly $> 0$ if $\eta > 0$ or $v > 0$).
+  \item Along $u = 1$, $v \in [0,1]$: $F_1(1,v) = -\delta_N < 0$.
+  \item Along $v = 0$, $u \in [0,1]$: $F_2(u,0) = \beta_C u \ge 0$ (strictly $> 0$ if $\beta_C > 0$ and $u > 0$).
+  \item Along $v = 1$, $u \in [0,1]$: $F_2(u,1) = -\delta_C < 0$.
+\end{itemize}
+Because the vector field never points outward on $\partial([0,1]^2)$, $[0,1]^2$ is compact and positively invariant, ensuring global existence for all $t \ge 0$.
+
+\emph{Part \textup{(a)} ($\eta = 0, \sigma = 0, \beta_C > 0$).} Clearly $F(0,0) = (0,0)$, so $(u(t), v(t)) \equiv (0,0)$ is the unique trajectory initialized at $(0,0)$. Solving $F(u,v) = 0$ on $[0,1]^2$ gives $v = \phi(u) := \frac{\beta_C u}{\beta_C u + \delta_C}$ from $F_2 = 0$, and substituting into $F_1 = 0$ yields
+\[
+  u\left[\frac{\beta_N \beta_C (1-u)}{\beta_C u + \delta_C} - \delta_N\right] = 0.
+\]
+Hence $u = 0$ is always a root, and any nonzero root solves
+\[
+  \beta_N \beta_C (1-u) = \delta_N(\beta_C u + \delta_C) \iff u = u_0^* := \frac{\beta_N \beta_C - \delta_N \delta_C}{\beta_C(\beta_N + \delta_N)},
+\]
+with corresponding $v_0^* = \phi(u_0^*) = \frac{\beta_N \beta_C - \delta_N \delta_C}{\beta_N(\beta_C + \delta_C)}$. Thus a positive equilibrium in $(0,1)^2$ exists (and is unique) if and only if $\mathcal{R}_0 = \frac{\beta_N \beta_C}{\delta_N \delta_C} > 1$.
+
+Now compute the Bendixson--Dulac divergence on the simply connected open square $(0,1)^2$ with smooth positive multiplier $B(u,v) := \frac{1}{uv}$ (which applies uniformly to all $\eta \ge 0, \sigma \ge 0$):
+\begin{align*}
+  B(u,v) F_1(u,v) &= \frac{\eta + \beta_N v}{v}\left(\frac{1}{u} - 1\right) + \frac{\sigma}{v}(1-u) - \frac{\delta_N}{v},\\
+  B(u,v) F_2(u,v) &= \beta_C\left(\frac{1}{v} - 1\right) - \frac{\delta_C}{u},
+\end{align*}
+whence
+\begin{equation}
+  \frac{\partial(B F_1)}{\partial u} + \frac{\partial(B F_2)}{\partial v}
+  = -\frac{\eta + \beta_N v}{v u^2} - \frac{\sigma}{v} - \frac{\beta_C}{v^2} \;<\; 0 \qquad \forall\,(u,v) \in (0,1)^2.
+  \label{eq:dulac-strict}
+\end{equation}
+By the Bendixson--Dulac theorem, System~\eqref{eq:seeded-coform} admits no non-constant periodic orbits or homoclinic/heteroclinic loops inside $(0,1)^2$ (and none touching $\partial([0,1]^2)$ since the flow enters $(0,1)^2$ from every boundary point except $(0,0)$ when $\eta = 0$).
+
+For $\eta = \sigma = 0$:
+\begin{itemize}
+  \item If $\mathcal{R}_0 \le 1$, $(0,0)$ is the unique equilibrium in $[0,1]^2$. By the Poincar\'e--Bendixson theorem on the compact positively invariant square $[0,1]^2$, every trajectory converges to $(0,0)$. To confirm Lyapunov stability at the boundary $\mathcal{R}_0 = 1$, consider $V(u,v) := \beta_C u + \delta_N v \ge 0$ (vanishing on $[0,1]^2$ only at $(0,0)$):
+  \[
+    \dot{V} = \beta_C \beta_N v(1-u) - \beta_C \delta_N u + \delta_N \beta_C u(1-v) - \delta_N \delta_C v
+            = (\beta_N \beta_C - \delta_N \delta_C) v - \beta_C(\beta_N + \delta_N) u v \;\le\; 0,
+  \]
+  so $(0,0)$ is Lyapunov stable and globally asymptotically stable on $[0,1]^2$.
+  \item If $\mathcal{R}_0 > 1$, the Jacobian at $(0,0)$ is $J(0,0) = \begin{pmatrix}-\delta_N & \beta_N \\ \beta_C & -\delta_C\end{pmatrix}$ with $\det J(0,0) = \delta_N \delta_C (1 - \mathcal{R}_0) < 0$, so $(0,0)$ is a hyperbolic saddle. Its stable eigenvector has components of opposite sign (since $(-\delta_N - \lambda_s) e_1 + \beta_N e_2 = 0$ with $\lambda_s < -\delta_N$ forces $e_1 e_2 < 0$), so the local stable manifold intersects $[0,1]^2$ solely at $(0,0)$. Every trajectory starting in $[0,1]^2 \setminus \{(0,0)\}$ immediately enters $(0,1)^2$ and cannot have $(0,0)$ in its $\omega$-limit set. By Poincar\'e--Bendixson and~\eqref{eq:dulac-strict}, every trajectory in $[0,1]^2 \setminus \{(0,0)\}$ converges to the unique positive equilibrium $(u_0^*, v_0^*)$, whose local asymptotic stability follows from the general Jacobian proof in Part~\textup{(b)} below evaluated at $\eta = \sigma = 0$.
+\end{itemize}
+
+\emph{Part \textup{(b)} ($\eta > 0, \beta_C > 0, \sigma \ge 0$).} At $(0,0)$, $\dot{u}(0,0) = \eta > 0$ and $\dot{v}(0,0) = 0$, while differentiating $\dot{v}$ at $t=0$ gives $\ddot{v}(0,0) = \beta_C \dot{u}(0,0) = \beta_C \eta > 0$. Along the entire boundary $\partial([0,1]^2)$ the flow either points strictly inward into $(0,1)^2$ or enters $(0,1)^2$ instantaneously at $(0,0)$. Hence every trajectory enters a compact positively invariant subset of $(0,1)^2$.
+
+For equilibria in $(0,1)^2$, $F_2 = 0$ gives $v = \phi(u) = \frac{\beta_C u}{\beta_C u + \delta_C} \in (0,1)$, and dividing $F_1(u, \phi(u)) = 0$ by $u(1-u) > 0$ gives
+\begin{equation}
+  L(u) := \frac{\eta}{u} + \frac{\beta_N \beta_C}{\beta_C u + \delta_C} + \sigma \;=\; \frac{\delta_N}{1-u} =: R(u).
+  \label{eq:monotone-eq}
+\end{equation}
+On $(0,1)$, $L$ is strictly decreasing ($L'(u) = -\frac{\eta}{u^2} - \frac{\beta_N\beta_C^2}{(\beta_C u + \delta_C)^2} < 0$) from $\lim_{u\to 0^+} L(u) = +\infty$ to finite $L(1)$, while $R$ is strictly increasing ($R'(u) = \frac{\delta_N}{(1-u)^2} > 0$) from $R(0) = \delta_N$ to $\lim_{u\to 1^-} R(u) = +\infty$. By the Intermediate Value Theorem and strict monotonicity, Equation~\eqref{eq:monotone-eq} admits a \emph{unique} solution $u_\eta^* \in (0,1)$, defining the unique equilibrium $(u_\eta^*, v_\eta^*) \in (0,1)^2$.
+
+To verify local asymptotic stability at any positive equilibrium $(u^*, v^*) \in (0,1)^2$ (covering both $\eta > 0$ and $\eta = 0, \mathcal{R}_0 > 1$), substitute the equilibrium identities $\delta_N = \frac{\eta + \beta_N v^*}{u^*}(1-u^*) + \sigma(1-u^*)$ and $\beta_C u^* + \delta_C = \frac{\beta_C u^*}{v^*}$ into the Jacobian $J(u^*, v^*)$:
+\begin{align*}
+  J_{11} &= -(\eta + \beta_N v^*) + \sigma(1 - 2u^*) - \delta_N = -\frac{\eta + \beta_N v^*}{u^*} - \sigma u^* \;<\; 0,\\
+  J_{22} &= -\beta_C u^* - \delta_C = -\frac{\beta_C u^*}{v^*} \;<\; 0,\\
+  J_{12} &= \beta_N(1 - u^*) \;>\; 0, \qquad J_{21} = \beta_C(1 - v^*) \;>\; 0.
+\end{align*}
+Consequently $\tr J(u^*, v^*) = J_{11} + J_{22} < 0$, and
+\begin{align*}
+  \det J(u^*, v^*) &= J_{11} J_{22} - J_{12} J_{21} \\
+  &= \frac{\beta_C \eta}{v^*} + \sigma \beta_C \frac{(u^*)^2}{v^*} + \beta_N \beta_C\bigl[1 - (1-u^*)(1-v^*)\bigr] \;>\; 0,
+\end{align*}
+since $(1-u^*)(1-v^*) \in (0,1)$. Both eigenvalues therefore have strictly negative real parts. Together with the strict Bendixson--Dulac exclusion~\eqref{eq:dulac-strict} and Poincar\'e--Bendixson on the compact positively invariant square, $(u_\eta^*, v_\eta^*)$ is globally asymptotically stable on all of $[0,1]^2$.
+
+\emph{Part \textup{(c)} (Post-seed persistence and peer maintenance).} During $t \in [0, T_0]$ with $\eta = \eta_0 > 0$, the trajectory starting at $(0,0)$ enters $(0,1)^2$ immediately (or $(0,1)\times\{0\}$ if $\beta_C = 0$), so $u(T_0) > 0$ (and $v(T_0) > 0$ when $\beta_C > 0$). For $t > T_0$ with $\eta \equiv 0$:
+\begin{itemize}
+  \item If $\sigma = 0$ and $\beta_C > 0$, $(u(T_0), v(T_0)) \in (0,1)^2$, so Part~\textup{(a)} directly implies $(u(t), v(t)) \to (u_0^*, v_0^*)$ if $\mathcal{R}_0 > 1$, and $(u(t), v(t)) \to (0,0)$ if $\mathcal{R}_0 \le 1$.
+  \item If $\beta_C = 0$, then $\dot{v} = -\delta_C v \implies v(t) = v(T_0) e^{-\delta_C(t-T_0)} \to 0$, and the $u$-equation is asymptotically autonomous toward the logistic ODE $\dot{u} = (\sigma - \delta_N)u - \sigma u^2$. When $\sigma > \delta_N$, starting from $u(T_0) \in (0,1)$ and noting $\beta_N v(t)(1-u) \ge 0$, comparison with $\dot{w} = (\sigma-\delta_N)w - \sigma w^2$ shows $u(t) \ge w(t) \to u_{\mathrm{peer}}^* := 1 - \delta_N/\sigma > 0$, while for any $\varepsilon > 0$, once $\beta_N v(t) < \varepsilon$, $\dot{u} \le (\sigma - \delta_N)u - \sigma u^2 + \varepsilon$, yielding $\limsup_{t\to\infty} u(t) \le u_{\mathrm{peer}}^* + O(\varepsilon)$. Letting $\varepsilon \to 0$ gives $(u(t), v(t)) \to (1 - \delta_N/\sigma, 0)$. \qedhere
+\end{itemize}
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:bottomup} (Well-Posedness, Pre-Symbolic Equilibrium, and Crystallization)}
+\label{app:proof-thm4}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} System~\eqref{eq:reduced-4d} is $C^\infty$ on $\mathbb{R}^4$, guaranteeing unique local solutions. Define the radial Lyapunov functional $W(r_1, r_2, m) := \frac{1}{2}(\tau_r r_1^2 + \tau_r r_2^2 + \tau_m m^2)$. Along any solution, since $|\cos\theta|, |\sin\theta| \le 1$,
+\[
+  \dot{W} = \mu_r r_1^2 - b_r r_1^4 - \lambda_q r_2^2 - \kappa_m m^2 + c_m m^4 - b_m m^6 + (\gamma_{M\to R} + \gamma_{R\to M}) m(r_1\cos\theta + r_2\sin\theta) + h_M m.
+\]
+By Young's inequality, for every $\varepsilon > 0$ there exists $C_\varepsilon > 0$ such that
+\[
+  \bigl|(\gamma_{M\to R} + \gamma_{R\to M}) m(r_1\cos\theta + r_2\sin\theta) + h_M m\bigr|
+  \le \frac{b_r}{2} r_1^4 + \frac{\lambda_q}{2} r_2^2 + \frac{b_m}{2} m^6 + C_1,
+\]
+and $\mu_r r_1^2 - \frac{b_r}{2} r_1^4 \le -r_1^2 + C_2$, $c_m m^4 - \frac{b_m}{2} m^6 \le -m^2 + C_3$ for finite constants $C_1, C_2, C_3 > 0$. Setting $\nu := \min(2/\tau_r, \lambda_q/\tau_r, 2/\tau_m) > 0$ and $C := C_1 + C_2 + C_3$ yields
+\[
+  \dot{W} \le -\nu W + C \implies W(t) \le W(0) e^{-\nu t} + \frac{C}{\nu}.
+\]
+Thus $(r_1(t), r_2(t), m(t))$ remains bounded for all $t \ge 0$ and enters the compact absorbing ball $\{W \le 2C/\nu\}$ in finite time. Because $|\dot{\theta}| \le \frac{1}{\tau_\alpha}(\lambda_R \|\rho\|^2 + \frac{1}{2}\lambda_M m^2)$ is uniformly bounded on every bounded $(r_1, r_2, m)$-trajectory, $\theta(t)$ cannot blow up in finite time either; hence solutions exist globally for all $t \ge 0$.
+
+\emph{Part \textup{(b)}.} At $\gamma_{M\to R} = \gamma_{R\to M} = h_M = 0$, the three equations decouple:
+\[
+  \tau_r \dot{r}_1 = \mu_r r_1 - b_r r_1^3, \qquad \tau_r \dot{r}_2 = -\lambda_q r_2, \qquad \tau_m \dot{m} = -\kappa_m m + c_m m^3 - b_m m^5.
+\]
+For $\mu_r > 0$, the equilibria of the $r_1$-equation are $0$ and $\pm r^* = \pm\sqrt{\mu_r/b_r}$, with derivatives $\mathcal{F}_R^{(1)\prime}(\pm r^*) = \mu_r - 3b_r(\mu_r/b_r) = -2\mu_r < 0$. The $r_2$-equation decays exponentially at $-\lambda_q/\tau_r < 0$, and the $m$-equation has $\mathcal{F}_M(0) = 0$, $\mathcal{F}_M'(0) = -\kappa_m < 0$. Hence $(\pm r^*, 0, 0)$ are locally asymptotically stable equilibria with $r_1 \neq 0$ and $m = 0$.
+
+\emph{Part \textup{(c)}.} First verify the ordering of roots and fold points of $\mathcal{F}_M(m) = -\kappa_m m + c_m m^3 - b_m m^5$ when $c_m^2 > 4 b_m \kappa_m$:
+\begin{itemize}
+  \item Factoring $\mathcal{F}_M(m) = -m(b_m m^4 - c_m m^2 + \kappa_m)$ yields exact positive roots $0 < m_u < m_s$ given by~\eqref{eq:ms-mu}, with $\mathcal{F}_M < 0$ on $(0, m_u)$ and $\mathcal{F}_M > 0$ on $(m_u, m_s)$, $\mathcal{F}_M < 0$ on $(m_s, \infty)$.
+  \item By Rolle's theorem, $\mathcal{F}_M'(m) = -\kappa_m + 3c_m m^2 - 5b_m m^4$ vanishes at least once in $(0, m_u)$ and at least once in $(m_u, m_s)$. Because $\mathcal{F}_M'(m) = 0$ is a biquadratic with at most two positive roots (with discriminant $9c_m^2 - 20 b_m\kappa_m > 16 b_m \kappa_m > 0$), those two roots are precisely $m_- \in (0, m_u)$ and $m_+ \in (m_u, m_s)$ in~\eqref{eq:m-folds}.
+  \item Therefore $F_{\mathrm{cryst}} := -\mathcal{F}_M(m_-) = \max_{m \in [0, m_u]} (-\mathcal{F}_M(m)) > 0$ and $F_{\mathrm{diss}} := -\mathcal{F}_M(m_+) = \min_{m \in [m_u, m_s]} (-\mathcal{F}_M(m)) < 0$. Moreover, $\mathcal{F}_M'(m_s) = -2 m_s^2\sqrt{c_m^2 - 4b_m\kappa_m} < 0$.
+\end{itemize}
+Now let $\theta \equiv 0$, $h_M = 0$, $\gamma_{M\to R} \ge 0$, and start at $(r_1(0), m(0)) = (r^*, 0)$. Inspect the quadrant $\mathcal{Q} := [r^*, \infty) \times [0, \infty)$:
+\begin{itemize}
+  \item Along $r_1 = r^*$, $m \ge 0$: $\tau_r \dot{r}_1 = \mathcal{F}_R^{(1)}(r^*) + \gamma_{M\to R} m = \gamma_{M\to R} m \ge 0$.
+  \item Along $m = 0$, $r_1 \ge r^*$: $\tau_m \dot{m} = \gamma_{R\to M} r_1 \ge \gamma_{R\to M} r^* > F_{\mathrm{cryst}} > 0$.
+\end{itemize}
+Hence $\mathcal{Q}$ is positively invariant, so $r_1(t) \ge r^*$ for all $t \ge 0$. Set $\delta := \gamma_{R\to M} r^* - F_{\mathrm{cryst}} > 0$. For all $m \in [0, m_s]$ and $r_1 \ge r^*$, we have $\mathcal{F}_M(m) \ge \mathcal{F}_M(m_-) = -F_{\mathrm{cryst}}$ (since $\mathcal{F}_M(m) \ge 0$ on $[m_u, m_s]$ and $\min_{[0, m_u]} \mathcal{F}_M = \mathcal{F}_M(m_-)$), whence
+\[
+  \tau_m \dot{m} = \mathcal{F}_M(m) + \gamma_{R\to M} r_1 \;\ge\; -F_{\mathrm{cryst}} + \gamma_{R\to M} r^* = \delta \;>\; 0 \qquad \forall\,m \in [0, m_s].
+\]
+Consequently $m(t)$ increases strictly through $[0, m_s]$ in finite time at most $\tau_m m_s / \delta$ and enters $(m_s, \infty)$. Moreover, since the system on $\mathcal{Q}$ is cooperative ($\partial\dot{r}_1/\partial m = \gamma_{M\to R}/\tau_r \ge 0$, $\partial\dot{m}/\partial r_1 = \gamma_{R\to M}/\tau_m > 0$) and initial velocities satisfy $\dot{r}_1(0) = 0, \dot{m}(0) > 0$, both $r_1(t)$ and $m(t)$ are nondecreasing for all $t \ge 0$ (by Kamke's comparison principle on $\dot{r}_1, \dot{m}$) and bounded by Part~\textup{(a)}, hence converge monotonically to an equilibrium $(r_{\mathrm{eq}}, m_{\mathrm{eq}})$ with $r_{\mathrm{eq}} \ge r^*$ and $m_{\mathrm{eq}} > m_s > 0$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:topdown-zombie} (Directive Capture, Dead-Letter Norms, and Zombie Hysteresis)}
+\label{app:proof-thm5}
+
+\begin{proof}
+\emph{Part \textup{(a)}, Dead-letter norm.} For $\mathcal{F}_R^{(1)}(r) = \mu_r r - b_r r^3$, solving $\mathcal{F}_R^{(1)\prime}(r) = \mu_r - 3b_r r^2 = 0$ yields the negative fold point $r_{\mathrm{fold}} = -\sqrt{\mu_r/(3b_r)}$, at which
+\[
+  -\mathcal{F}_R^{(1)}(r_{\mathrm{fold}}) = -\left(-\mu_r\sqrt{\frac{\mu_r}{3b_r}} + b_r\left(\frac{\mu_r}{3b_r}\right)^{3/2}\right) = \frac{2\mu_r^{3/2}}{3\sqrt{3b_r}} = G_{\mathrm{crit}}.
+\]
+Hence for any constant downward forcing $G \in (0, G_{\mathrm{crit}})$, $\mathcal{F}_R^{(1)}(r) + G = 0$ retains a negative root $r_-(G) < r_{\mathrm{fold}}$ satisfying $\mathcal{F}_R^{(1)\prime}(r_-(G)) = \mu_r - 3b_r r_-(G)^2 < 0$. At a mixed-sign equilibrium $(r_{\mathrm{DL}}, m_{\mathrm{DL}})$ of the coupled $(r_1, m)$ system with $r_{\mathrm{DL}} < r_{\mathrm{fold}}$ and $m_{\mathrm{DL}} > m_+$, both diagonal Jacobian entries are strictly negative:
+\[
+  J_{11} = \frac{\mu_r - 3b_r r_{\mathrm{DL}}^2}{\tau_r} < 0, \qquad
+  J_{22} = \frac{\mathcal{F}_M'(m_{\mathrm{DL}})}{\tau_m} < 0.
+\]
+Hence $\tr J = J_{11} + J_{22} < 0$, and $\det J = \frac{(3b_r r_{\mathrm{DL}}^2 - \mu_r)(-\mathcal{F}_M'(m_{\mathrm{DL}})) - \gamma_{M\to R}\gamma_{R\to M}}{\tau_r \tau_m} > 0$ under the stated determinant hypothesis. Both eigenvalues therefore have strictly negative real parts, proving local asymptotic stability of the dead-letter equilibrium.
+
+\emph{Part \textup{(a)}, Top-down directive capture.} By Theorem~\ref{thm:bottomup}(a), every trajectory enters a compact bound $|r_1(t)| \le R_{\max}$ in finite time $T_1$. Suppose $h_M > F_{\mathrm{cryst}} + \gamma_{R\to M} R_{\max}$. Then for all $t \ge T_1$, total upward forcing into $M$ satisfies $F(t) = \gamma_{R\to M} r_1(t) + h_M \ge h_M - \gamma_{R\to M} R_{\max} > F_{\mathrm{cryst}}$, so as in Theorem~\ref{thm:bottomup}(c), $m(t)$ enters the upper branch above $m_+$ in finite time and stays uniformly bounded below by $m_{\min} > m_s$, where $m_{\min}$ is the unique root in $(m_+, \infty)$ of $\mathcal{F}_M(m_{\min}) + (h_M - \gamma_{R\to M} R_{\max}) = 0$. If $\gamma_{M\to R} m_{\min} > G_{\mathrm{crit}}$, set $\eta_r := \gamma_{M\to R} m_{\min} - G_{\mathrm{crit}} > 0$. Since $\mathcal{F}_R^{(1)}(r) \ge -G_{\mathrm{crit}}$ for all $r \le r^*$ (its minimum on $(-\infty, 0]$ is $-G_{\mathrm{crit}}$ at $r_{\mathrm{fold}}$, and $\mathcal{F}_R^{(1)}(r) \ge 0$ on $[0, r^*]$), we obtain for all $r_1 \le r^*$ once $m(t) \ge m_{\min}$:
+\[
+  \tau_r \dot{r}_1 = \mathcal{F}_R^{(1)}(r_1) + \gamma_{M\to R} m(t) \;\ge\; -G_{\mathrm{crit}} + \gamma_{M\to R} m_{\min} = \eta_r \;>\; 0.
+\]
+Hence $r_1(t)$ crosses $r_{\mathrm{fold}}$ and $0$ in finite time and enters $[r^*, \infty)$ permanently, achieving global directive capture.
+
+\emph{Part \textup{(b)}, Decoupled zombie hysteresis.} From the proof of Theorem~\ref{thm:bottomup}(c), $\mathcal{F}_M(m_s) = 0$ and $\mathcal{F}_M'(m_s) = -2 m_s^2\sqrt{c_m^2 - 4b_m\kappa_m} < 0$. When $r_1(t) \to 0$ (e.g., $\mu_r < 0$ and $\gamma_{M\to R} = 0$), the $m$-equation is asymptotically autonomous toward $\tau_m \dot{m} = \mathcal{F}_M(m)$ whose basin of attraction for $m_s$ is $(m_u, \infty)$; hence any trajectory starting with $m > m_s$ remains above $m_s$ while $\gamma_{R\to M} r_1 \ge 0$ and converges to $m_s > 0$. More generally, for any constant counter-forcing $F \in (F_{\mathrm{diss}}, 0)$, since $\mathcal{F}_M(m_+) = -F_{\mathrm{diss}} > -F > 0$ while $\lim_{m\to\infty}\mathcal{F}_M(m) = -\infty$ and $\mathcal{F}_M'(m) < 0$ everywhere on $(m_+, \infty)$, the Intermediate Value Theorem gives a unique stable equilibrium $m_*(F) \in (m_+, m_s)$ satisfying $\mathcal{F}_M(m_*(F)) + F = 0$ and $\mathcal{F}_M'(m_*(F)) < 0$. Only when $F < F_{\mathrm{diss}}$ does $\mathcal{F}_M(m) + F < 0$ hold uniformly on $[m_u, \infty)$, eliminating the upper branch.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:hopf} (Non-Gradient Oscillatory Contestation and Global Limit Cycles)}
+\label{app:proof-thm6}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} Suppose $T\dot{x} = -\nabla V(x)$ with $T = T^\top \succ 0$ and $V \in C^1$, and let $\gamma(t)$ be a $T_p$-periodic solution ($T_p > 0$). Differentiating $V(\gamma(t))$ yields
+\[
+  0 = V(\gamma(T_p)) - V(\gamma(0)) = \int_0^{T_p} \langle \nabla V(\gamma(t)), \dot{\gamma}(t)\rangle\,dt = -\int_0^{T_p} \langle \dot{\gamma}(t), T\dot{\gamma}(t)\rangle\,dt.
+\]
+Since $T \succ 0$ and $\dot{\gamma}$ is continuous, $\langle \dot{\gamma}(t), T\dot{\gamma}(t)\rangle \equiv 0$, forcing $\dot{\gamma}(t) \equiv 0$; thus $\gamma$ is constant.
+
+\emph{Part \textup{(b)}.} Linearizing System~\eqref{eq:hopf-sys} at $(0,0)$ yields
+\[
+  J(0,0) = \begin{pmatrix} \mu_r/\tau_r & -\beta/\tau_r \\ \gamma/\tau_m & -\kappa_m/\tau_m \end{pmatrix},
+\]
+with $\tr J(0,0) = \frac{\mu_r}{\tau_r} - \frac{\kappa_m}{\tau_m}$ and $\det J(0,0) = \frac{\beta\gamma - \mu_r\kappa_m}{\tau_r\tau_m}$. At $\mu_r = \mu_r^{\mathrm{H}} := \frac{\tau_r}{\tau_m}\kappa_m$, we have $\tr J = 0$ and $\det J = \frac{\beta\gamma - (\tau_r/\tau_m)\kappa_m^2}{\tau_r\tau_m} =: \omega_0^2 > 0$, giving purely imaginary eigenvalues $\lambda_\pm(\mu_r^{\mathrm{H}}) = \pm i\omega_0$. Near $\mu_r^{\mathrm{H}}$, $\operatorname{Re}\lambda_\pm(\mu_r) = \frac{1}{2}\tr J = \frac{1}{2}(\frac{\mu_r}{\tau_r} - \frac{\kappa_m}{\tau_m})$, yielding strict transversality
+\[
+  \left.\frac{d}{d\mu_r}\operatorname{Re}\lambda_\pm(\mu_r)\right|_{\mu_r = \mu_r^{\mathrm{H}}} = \frac{1}{2\tau_r} \;>\; 0.
+\]
+To compute the exact first Lyapunov coefficient $\ell_1$ \citep{GuckenheimerHolmes1983}, set $\alpha_0 := \frac{\kappa_m}{\tau_m} = \frac{\mu_r^{\mathrm{H}}}{\tau_r}$, $B := \frac{\beta}{\tau_r}$, and $G := \frac{\gamma}{\tau_m}$, so $J_0 = \begin{pmatrix} \alpha_0 & -B \\ G & -\alpha_0 \end{pmatrix}$ with $BG = \alpha_0^2 + \omega_0^2$. Define right and left eigenvectors $J_0 q = i\omega_0 q$ and $J_0^\top p = -i\omega_0 p$:
+\[
+  q = \begin{pmatrix} B \\ \alpha_0 - i\omega_0 \end{pmatrix}, \qquad
+  p = \frac{i}{2\omega_0 B}\begin{pmatrix} \alpha_0 - i\omega_0 \\ -B \end{pmatrix}, \qquad
+  \bar{p} = \frac{1}{2\omega_0 B}\begin{pmatrix} \omega_0 - i\alpha_0 \\ i B \end{pmatrix}.
+\]
+Direct verification gives $\bar{p}^\top q = \frac{1}{2\omega_0 B}[(\omega_0 - i\alpha_0)B + iB(\alpha_0 - i\omega_0)] = 1$. Because~\eqref{eq:hopf-sys} is odd, its quadratic Taylor term vanishes identically ($B_{\mathrm{quad}} \equiv 0$), and its cubic vector field is $f_3(r,m) = (-(b_r/\tau_r)r^3, (c_m/\tau_m)m^3)^\top$. Substituting $x = zq + \bar{z}\bar{q}$, the resonant $z^2\bar{z}$ coefficient is $c_1(0) = \bar{p}^\top \begin{pmatrix} -3(b_r/\tau_r)|q_1|^2 q_1 \\ 3(c_m/\tau_m)|q_2|^2 q_2 \end{pmatrix}$. Using $|q_1|^2 = B^2$, $q_1 = B$, $|q_2|^2 = \alpha_0^2 + \omega_0^2 = BG$, $\operatorname{Re}(\bar{p}_1 q_1) = \frac{1}{2}$, and $\operatorname{Re}(\bar{p}_2 q_2) = \operatorname{Re}\!\bigl(\frac{i(\alpha_0 - i\omega_0)}{2\omega_0}\bigr) = \frac{1}{2}$, we obtain
+\[
+  \operatorname{Re} c_1(0) = -\frac{3}{2}\frac{b_r}{\tau_r} B^2 + \frac{3}{2}\frac{c_m}{\tau_m} BG
+  = \frac{3\beta}{2\tau_r}\left(\frac{c_m\gamma}{\tau_m^2} - \frac{b_r\beta}{\tau_r^2}\right).
+\]
+Dividing by $\omega_0 > 0$ gives Equation~\eqref{eq:first-lyapunov}. By the Hopf Bifurcation Theorem \citep{GuckenheimerHolmes1983}, whenever $\ell_1 < 0$ (equivalently $\frac{b_r\beta}{\tau_r^2} > \frac{c_m\gamma}{\tau_m^2}$), a unique locally asymptotically stable limit cycle exists for $\mu_r > \mu_r^{\mathrm{H}}$ sufficiently close to $\mu_r^{\mathrm{H}}$.
+
+\emph{Part \textup{(c)}.} Set $c_m = 0$ and $\mu_r > \mu_r^{\mathrm{H}}$. Any equilibrium $(r,m)$ satisfies $m = (\mu_r r - b_r r^3)/\beta$ and $\gamma r = \kappa_m m + b_m m^5$. By odd symmetry it suffices to rule out any solution with $r > 0$:
+\begin{itemize}
+  \item If $r \ge \sqrt{\mu_r/b_r}$, then $m = (\mu_r r - b_r r^3)/\beta \le 0$, so $\kappa_m m + b_m m^5 \le 0 < \gamma r$, impossible.
+  \item If $0 < r < \sqrt{\mu_r/b_r}$, then $0 < m \le \frac{\mu_r}{\beta} r$ and $m \le \max_{s>0}\frac{\mu_r s - b_r s^3}{\beta} = \frac{2\mu_r^{3/2}}{3\beta\sqrt{3b_r}} = m_{\max}$. Therefore
+  \[
+    \kappa_m m + b_m m^5 = m(\kappa_m + b_m m^4) \le \frac{\mu_r}{\beta}(\kappa_m + b_m m_{\max}^4)\,r < \gamma r
+  \]
+  under Inequality~\eqref{eq:global-unique-eq}, again impossible.
+\end{itemize}
+Hence $(0,0)$ is the unique equilibrium of~\eqref{eq:hopf-sys} on $\mathbb{R}^2$. Moreover, $\beta\gamma > \mu_r(\kappa_m + b_m m_{\max}^4) \ge \mu_r \kappa_m$ implies $\det J(0,0) > 0$, while $\mu_r > \mu_r^{\mathrm{H}}$ implies $\tr J(0,0) > 0$, so $(0,0)$ is a strict repellor (both eigenvalues have positive real parts). Choose a sufficiently small repelling disk $B_\varepsilon(0)$ around $(0,0)$ and a large absorbing disk $D_R$ guaranteed by Theorem~\ref{thm:bottomup}(a); then the compact annulus $\mathcal{A} = D_R \setminus B_\varepsilon(0)$ is positively invariant and contains no equilibria. By the Poincar\'e--Bendixson theorem, every trajectory in $\mathcal{A}$ has a periodic orbit as its $\omega$-limit set, establishing global existence of a contestation limit cycle.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:horizon} (Dynamic Kernel Rotation and Horizon-Shift Onset)}
+\label{app:proof-thm7}
+
+\begin{proof}
+Because $\gamma_{M\to R} = 0$ and $\rho(0) = (r^*, 0)^\top$ is an equilibrium of $\mathcal{F}_R$, uniqueness of solutions yields $\rho(t) \equiv (r^*, 0)^\top$ for all $t \ge 0$. Substituting $\rho \equiv (r^*, 0)^\top$ and $\lambda_M = 0$ into the $\theta$-equation of~\eqref{eq:reduced-4d} gives
+\[
+  \tau_\alpha \dot{\theta} = \lambda_R (r^* \cos\theta)(-r^* \sin\theta) = -\frac{1}{2}\lambda_R (r^*)^2 \sin(2\theta) = -\lambda_R (r^*)^2 \sin\theta\cos\theta.
+\]
+For $\theta \in (0, \pi/2)$, divide by $\sin\theta\cos\theta > 0$ and note $\frac{d}{d\theta}\ln\tan\theta = \frac{\sec^2\theta}{\tan\theta} = \frac{1}{\sin\theta\cos\theta}$:
+\[
+  \frac{d}{dt}\ln\tan\theta(t) = -\frac{\lambda_R (r^*)^2}{\tau_\alpha} \implies \tan\theta(t) = \tan\theta(0)\,\exp\!\left(-\frac{\lambda_R (r^*)^2}{\tau_\alpha}\,t\right),
+\]
+proving Equation~\eqref{eq:horizon-exact}. Hence $\theta(t)$ decreases strictly monotonically from $\theta(0) \in (0, \pi/2)$ to $0$, and $\cos\theta(t)$ increases strictly monotonically from $\cos\theta(0)$ to $1$. Since $\gamma_{R\to M} r^* \cos\theta(0) < F_{\mathrm{cryst}} < \gamma_{R\to M} r^*$, the threshold angle $\theta_{\mathrm{cryst}} = \arccos(F_{\mathrm{cryst}}/(\gamma_{R\to M} r^*))$ lies strictly in $(0, \theta(0))$. Solving $\tan\theta(t_{\mathrm{hor}}) = \tan\theta_{\mathrm{cryst}}$ in~\eqref{eq:horizon-exact} gives the unique exact crossing time~\eqref{eq:t-hor}.
+
+Finally, choose any $t_1 > t_{\mathrm{hor}}$ and set $\delta_1 := \gamma_{R\to M} r^* \cos\theta(t_1) - F_{\mathrm{cryst}} > 0$. Because $\cos\theta(t) \ge \cos\theta(t_1)$ for all $t \ge t_1$ and $m(t) \ge 0$ for all $t \ge 0$ (since $\tau_m \dot{m} = \gamma_{R\to M} r^*\cos\theta(t) > 0$ at $m=0$), for all $t \ge t_1$ and $m \in [0, m_s]$ we have $\tau_m \dot{m} \ge -F_{\mathrm{cryst}} + \gamma_{R\to M} r^*\cos\theta(t_1) = \delta_1 > 0$. Thus $m(t)$ crosses $m_s$ in finite time, and as $\theta(t) \to 0$, the asymptotically autonomous 1D ODE $\tau_m \dot{m} = \mathcal{F}_M(m) + \gamma_{R\to M} r^*\cos\theta(t)$ drives $m(t)$ to the unique upper equilibrium $m^* > m_s$ solving $\mathcal{F}_M(m^*) + \gamma_{R\to M} r^* = 0$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:capture} (Interpretive Capture and Global Zombie Dissolution)}
+\label{app:proof-thm8}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} Direct substitution verifies that $(m_s, 0)$ is an equilibrium of System~\eqref{eq:capture-sys} since $\mathcal{F}_M(m_s) = 0$ and $\sin(0) = 0$. Computing the Jacobian of~\eqref{eq:capture-sys} at $(m_s, 0)$ yields
+\[
+  J(m_s, 0) = \begin{pmatrix}
+    \mathcal{F}_M'(m_s)/\tau_m & -\gamma_{R\to M} r_{\mathrm{new}}/\tau_m \\
+    0 & (\lambda_R r_{\mathrm{new}}^2 - \lambda_M m_s^2)/\tau_\alpha
+  \end{pmatrix}.
+\]
+Because $J(m_s, 0)$ is upper triangular, its eigenvalues are precisely its diagonal entries $\lambda_1 = \mathcal{F}_M'(m_s)/\tau_m < 0$ (from Theorem~\ref{thm:bottomup}(c)) and $\lambda_2 = (\lambda_R r_{\mathrm{new}}^2 - \lambda_M m_s^2)/\tau_\alpha$. Whenever $\chi_{\mathrm{cap}} = \frac{\lambda_M m_s^2}{\lambda_R r_{\mathrm{new}}^2} > 1$, $\lambda_2 < 0$, so $(m_s, 0)$ is locally asymptotically stable. At $\theta = 0$, $\OpPi(\rho_{\mathrm{new}}; 0) = (1,0)\cdot(0, -r_{\mathrm{new}}) = 0$, so $\rho_{\mathrm{new}} \in \ker\OpPi(0)$.
+
+\emph{Part \textup{(b)}.} Assume $\lambda_R r_{\mathrm{new}}^2 > \lambda_M m_{\mathrm{eq}}^2$ and $\gamma_{R\to M} r_{\mathrm{new}} > \mathcal{F}_M(m_+) = |F_{\mathrm{diss}}|$, where $m_{\mathrm{eq}} > m_s$ is the unique positive root of $\mathcal{F}_M(m_{\mathrm{eq}}) + \gamma_{R\to M} r_{\mathrm{new}} = 0$ (uniqueness follows because $\mathcal{F}_M(m) + \gamma_{R\to M} r_{\mathrm{new}} > 0$ on $[0, m_s]$, strictly decreasing on $[m_s, \infty)$, and $\to -\infty$ as $m \to \infty$). By oddness of $\mathcal{F}_M$, $\mathcal{F}_M(-m_{\mathrm{eq}}) - \gamma_{R\to M} r_{\mathrm{new}} = 0$. Note also $m_{\mathrm{eq}} > m_s \implies \lambda_R r_{\mathrm{new}}^2 > \lambda_M m_s^2$, so $\lambda_2 > 0$ and $(m_s, 0)$ is unstable.
+
+Verify strict positive invariance of the rectangle $\mathcal{R} = [-m_{\mathrm{eq}}, m_s] \times (0, \pi/2)$:
+\begin{itemize}
+  \item Along the top edge $m = m_s$, $\theta \in (0, \pi/2)$: $\tau_m \dot{m} = \mathcal{F}_M(m_s) - \gamma_{R\to M} r_{\mathrm{new}}\sin\theta = -\gamma_{R\to M} r_{\mathrm{new}}\sin\theta < 0$.
+  \item Along the bottom edge $m = -m_{\mathrm{eq}}$, $\theta \in (0, \pi/2)$: $\tau_m \dot{m} = \mathcal{F}_M(-m_{\mathrm{eq}}) - \gamma_{R\to M} r_{\mathrm{new}}\sin\theta = \gamma_{R\to M} r_{\mathrm{new}}(1 - \sin\theta) > 0$.
+  \item Along the vertical lines $\theta = 0$ and $\theta = \pi/2$: $\dot{\theta} \equiv 0$, so both lines are invariant manifolds that trajectories in $(0, \pi/2)$ cannot cross in finite time.
+\end{itemize}
+Hence $\mathcal{R}$ is positively invariant. For every point $(m, \theta) \in \mathcal{R}$, $|m| \le m_{\mathrm{eq}}$, so setting $\eta_\theta := \lambda_R r_{\mathrm{new}}^2 - \lambda_M m_{\mathrm{eq}}^2 > 0$ gives
+\[
+  \tau_\alpha \dot{\theta} = \frac{1}{2}\bigl(\lambda_R r_{\mathrm{new}}^2 - \lambda_M m^2\bigr)\sin(2\theta) \;\ge\; \frac{\eta_\theta}{2}\sin(2\theta) \;>\; 0 \qquad \forall\,(m,\theta) \in \mathcal{R}.
+\]
+Comparing against the scalar ODE $\tau_\alpha \dot{\psi} = \frac{1}{2}\eta_\theta\sin(2\psi)$, whose exact solution obeys $\cot\psi(t) = \cot\psi(0)\exp(-\eta_\theta t/\tau_\alpha) \to 0$, every trajectory starting in $\mathcal{R}$ satisfies $\theta(t) \uparrow \pi/2$ monotonically as $t \to \infty$.
+
+Finally, because $\gamma_{R\to M} r_{\mathrm{new}} > \mathcal{F}_M(m_+)$, set $\delta_2 := \gamma_{R\to M} r_{\mathrm{new}} - \mathcal{F}_M(m_+) > 0$ and pick $T_2$ sufficiently large that $\gamma_{R\to M} r_{\mathrm{new}}\sin\theta(t) \ge \mathcal{F}_M(m_+) + \frac{1}{2}\delta_2$ for all $t \ge T_2$. Then for all $m \ge -m_-$ and $t \ge T_2$, $\mathcal{F}_M(m) \le \mathcal{F}_M(m_+)$, so $\tau_m \dot{m} \le -\frac{1}{2}\delta_2 < 0$, forcing $m(t)$ below $-m_-$ (and indeed below $-m_+$ since $\mathcal{F}_M(m) - \gamma_{R\to M} r_{\mathrm{new}}\sin\theta(t) < 0$ on $[-m_+, \infty)$ once $\sin\theta(t)$ is close to $1$). Since the limiting 1D equation $\tau_m \dot{m} = \mathcal{F}_M(m) - \gamma_{R\to M} r_{\mathrm{new}}$ has $-m_{\mathrm{eq}}$ as its unique globally asymptotically stable equilibrium on $\mathbb{R}$, asymptotically autonomous convergence gives $(m(t), \theta(t)) \to (-m_{\mathrm{eq}}, \pi/2)$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:equivalence} (Observational Equivalence and Recognition Gate)}
+\label{app:proof-prop9}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} At $\theta \equiv 0$, $\sin\theta = 0$ and $\cos\theta = 1$, so System~\eqref{eq:reduced-4d} coupled to the passive filters~\eqref{eq:recognition-gate} splits cleanly into
+\[
+  \tau_r \dot{r}_1 = \mu_r r_1 - b_r r_1^3 + \gamma_{M\to R} m, \qquad
+  \tau_m \dot{m} = \mathcal{F}_M(m) + \gamma_{R\to M} r_1 + h_M, \qquad
+  \rho_j \dot{y}_j = m - y_j,
+\]
+and the completely uncoupled linear hidden-mode equation $\tau_r \dot{r}_2 = -\lambda_q r_2$, solved explicitly by $r_2(t) = r_2(0) e^{-\lambda_q t/\tau_r}$. Because $(r_2(0), \lambda_q)$ enters neither the vector field nor the initial conditions of $(r_1, m, y_1, \dots, y_J)$, uniqueness of ODE solutions guarantees identical $(m(t), y_1(t), \dots, y_J(t))$ and hence identical $C_s(t)$ and $R_s(t)$ for all $t \ge 0$ regardless of $(r_2(0), \lambda_q)$.
+
+\emph{Part \textup{(b)}.} Assume $m(t) \to m^*$ with $s m^* > \theta_{\mathrm{gate}}$, and put $\varepsilon := \frac{1}{2}(s m^* - \theta_{\mathrm{gate}}) > 0$. By variation of constants,
+\[
+  y_j(t) = y_j(0) e^{-t/\rho_j} + \frac{1}{\rho_j}\int_0^t e^{-(t-\tau)/\rho_j} m(\tau)\,d\tau.
+\]
+Choose $T_0$ so that $|m(\tau) - m^*| < \varepsilon/2$ for all $\tau \ge T_0$. Splitting the integral at $T_0$ yields $|y_j(t) - m^*| \le (|y_j(0) - m^*| + \sup_{[0,T_0]}|m - m^*|) e^{-(t-T_0)/\rho_j} + \varepsilon/2 \to \varepsilon/2 < \varepsilon$ as $t \to \infty$. Thus there exists finite $T_1 \ge t_{\mathrm{direct}}$ such that $s m(t) \ge \theta_{\mathrm{gate}}$ and $s y_j(t) \ge \theta_{\mathrm{gate}}$ for all $j = 1,\dots,J$ and all $t \ge T_1$. Hence $C_s(t) = 1$ on $[T_1, \infty)$, so $R_s(t) = 1$ for all $t \ge T_1 + \Delta$, giving finite $t_s^* \le T_1 + \Delta$. Conversely, $R_s(t) = 1$ requires $C_s(\tau) = 1$ (hence $s m(\tau) \ge \theta_{\mathrm{gate}}$) on $[t-\Delta, t]$, so $t - \Delta \ge t_{\mathrm{direct}}$, i.e., $t_s^* \ge t_{\mathrm{direct}} + \Delta$.
+
+For the two converses: (i) in the decaying non-retentive system $\dot{m} = -\kappa_m m - b_m m^5$ with $m(0) = y_j(0) = M_0 > \theta_{\mathrm{gate}} e^{(\kappa_m + b_m M_0^4)\Delta}$, comparison shows $m(t) \ge M_0 e^{-(\kappa_m + b_m M_0^4)t} \ge \theta_{\mathrm{gate}}$ (and $y_j(t) \ge \theta_{\mathrm{gate}}$) throughout $[0, \Delta]$, triggering $R_+(\Delta) = 1$ even though $m(t) \to 0$; (ii) if $m(t)$ remains strictly inside $(-\theta_{\mathrm{gate}}, \theta_{\mathrm{gate}})$ (e.g., converging monotonically from $0$ to a stable equilibrium $0 < m^* < \theta_{\mathrm{gate}}$), then $C_s(t) \equiv 0$, so $R_s(t) \equiv 0$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:replication} (Replication Invariance of Principal-Weighted Recognition)}
+\label{app:proof-prop10}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} Let $K_{\mathrm{other}} := \sum_{p \neq p_0} k_p \ge 1$. Even if every instance of every other principal rejects $s$ ($\mathbf{1}\{s y_{p,i}(t) \ge \theta_{\mathrm{gate}}\} = 0$ for all $p \neq p_0$), when all $k_{p_0}$ clones of principal $p_0$ endorse $s$ we have
+\[
+  \bar{q}_{\mathrm{inst}}(t) = \frac{k_{p_0}}{k_{p_0} + K_{\mathrm{other}}}.
+\]
+Solving $\frac{k_{p_0}}{k_{p_0} + K_{\mathrm{other}}} > q^*$ for $q^* \in (0,1)$ is equivalent to $k_{p_0}(1 - q^*) > q^* K_{\mathrm{other}}$, i.e., $k_{p_0} > \frac{q^*}{1-q^*} K_{\mathrm{other}}$.
+
+\emph{Part \textup{(b)}.} Denote the mean assent rate of principal $p$'s instances by $\bar{a}_p(t) := \frac{1}{k_p}\sum_{i \in \mathcal{I}_p} \mathbf{1}\{s y_{p,i}(t) \ge \theta_{\mathrm{gate}}\}$, so $\bar{q}_{\mathrm{prin}}(t) = \sum_{p=1}^P \omega_p \bar{a}_p(t)$. Suppose principal $p_0$ replicates each of its $k_{p_0}$ instances into $m \ge 1$ identical copies, forming $k'_{p_0} = m k_{p_0}$ instances with each original indicator repeated exactly $m$ times. Then
+\[
+  \bar{a}'_{p_0}(t) = \frac{1}{m k_{p_0}} \sum_{i \in \mathcal{I}_{p_0}} m\,\mathbf{1}\{s y_{p_0, i}(t) \ge \theta_{\mathrm{gate}}\} = \bar{a}_{p_0}(t),
+\]
+while $\bar{a}_p(t)$ for $p \neq p_0$ and all weights $\omega_p$ are unchanged. Hence $\bar{q}'_{\mathrm{prin}}(t) = \bar{q}_{\mathrm{prin}}(t)$ identically.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Summary of Reproducible Numerical Verification}
+\label{app:verification}
+
+All ten formal results are independently audited by the standalone script \file{code/simulate_formalism.py} using 8th-order Dormand--Prince integration (\texttt{DOP853}, $\mathrm{rtol}=10^{-10}$, $\mathrm{atol}=10^{-12}$, and $\mathrm{rtol}=10^{-12}, \mathrm{atol}=10^{-14}$ for Proposition~\ref{prop:equivalence}) and Brent root-finding, writing machine-readable output to \file{data/metrics.json}. Table~\ref{tab:verification} logs the principal audited numerical invariants.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{Audited Numerical Invariants from \file{code/simulate_formalism.py} (\file{data/metrics.json}).}
+\label{tab:verification}
+\begin{tabularx}{\linewidth}{@{}L{0.20\linewidth}L{0.44\linewidth}Y@{}}
+\toprule
+Formal Result & Checked Invariant & Verified Value \\
+\midrule
+Proposition~\ref{prop:spacetime} & Holonomy $p_1(0,0) - p_2(0,0)$; sheaf frustration (consensus vs.\ divergent triangle) & $(0,1)$ at equal $m=1$; $0.0$ vs.\ $0.520$ \\
+\addlinespace[2.5pt]
+Theorem~\ref{thm:operators} & Error against exact commutator Formula~\eqref{eq:interpreter-commutator} & $< 10^{-12}$ ($\|\,[\OpM_A,\OpM_B]\,\| = 0.02905$) \\
+\addlinespace[2.5pt]
+Theorem~\ref{thm:coformation} & Vacuum norm ($\eta=0$); seeded equilibrium residual; long-horizon finite-seed error; max Dulac divergence on $(0,1)^2$ & $0.0$; $1.36 \times 10^{-11}$; $2.52 \times 10^{-12}$; $-3.645 < 0$ \\
+\addlinespace[2.5pt]
+Theorems~\ref{thm:bottomup}--\ref{thm:topdown-zombie} & Exact thresholds $(F_{\mathrm{cryst}}, F_{\mathrm{diss}}, m_s, G_{\mathrm{crit}})$; zombie error $|m(40) - m_s|$ & $0.1233$, $-0.6579$, $1.3715$, $0.3849$; error $3.17 \times 10^{-11}$ \\
+\addlinespace[2.5pt]
+Theorem~\ref{thm:hopf} & Hopf threshold $\mu_r^{\mathrm{H}}$, $\ell_1$, inner/outer cycle amplitude match, period $T$ & $0.80$, $-2.197$, $|0.77638 - 0.77638| = 2.7 \times 10^{-8}$, $T = 4.272$ \\
+\addlinespace[2.5pt]
+Theorem~\ref{thm:horizon} & Max error against exact formula~\eqref{eq:horizon-exact}; exact horizon time $t_{\mathrm{hor}}$ & $1.66 \times 10^{-12}$; $t_{\mathrm{hor}} = 3.956$ \\
+\addlinespace[2.5pt]
+Theorem~\ref{thm:capture} & Captured $(\chi_{\mathrm{cap}}=2.351)$ terminal $\theta$; attuned $(\lambda_M m_{\mathrm{eq}}^2/(\lambda_R r_{\mathrm{new}}^2)=0.675)$ terminal $(m,\theta)$ & $\theta = 6.79 \times 10^{-8}$; $(-1.4692, 1.5708 \approx \pi/2)$ \\
+\addlinespace[2.5pt]
+Proposition~\ref{prop:equivalence} & Max public $m(t)$ discrepancy across opposite hidden modes ($\Delta r_2 = 1.65$); lagged certification $t_+^*$ & $2.69 \times 10^{-14}$; $t_+^* = 6.96 = t_{\mathrm{raw}} + 3.00$ \\
+\addlinespace[2.5pt]
+Proposition~\ref{prop:replication} & 10 clones of 1 principal against 2 dissenters: raw instance share vs.\ principal-weighted score & $83.33\%$ vs.\ $33.33\%$ (invariant) \\
+\bottomrule
+\end{tabularx}
+\end{table}

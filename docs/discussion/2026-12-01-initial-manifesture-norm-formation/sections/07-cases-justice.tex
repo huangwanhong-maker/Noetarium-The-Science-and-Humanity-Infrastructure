@@ -1,0 +1,90 @@
+\section{Human--AI Community Cases, Justice, and Legislation}
+\label{sec:cases}
+
+The formal results established in Sections~\ref{sec:spacetime}--\ref{sec:dynamics} are dimensionless structural theorems rather than empirical regressions. To show what the three-register operator formalism makes diagnosable in practice, we examine four analytical human--AI community cases—retaining and sharpening the three foundational governance scenarios while adding a fourth case isolating second-order LLM capture—and then formulate the resulting implications for justice, replication invariance, and legislative design.
+
+\subsection{Four Analytical Human--AI Community Cases}
+
+\subsubsection{Case 1: Contribution Attribution in a Shared Research Workspace}
+Consider a collaborative research workspace comprising human investigators, AI assistants, a versioned repository archive, and a human review panel. Early attribution follows whatever edits appear in the final text. Unrecorded intellectual labour—problem formulation, experimental maintenance, informal critique, and productive dead ends—forms a real relational coordination pattern $\rho^*$ that sits initially in $\ker\OpPi(\theta(0))$ because existing archival templates index only final commit authorship.
+
+When contributors revise the workspace charter to require reviewable contribution records before final credit allocation, two formalism mechanisms appear simultaneously:
+\begin{enumerate}
+  \item \textbf{Active back-action (Theorem~\ref{thm:operators}(b)) and horizon shift (Theorem~\ref{thm:horizon}):} introducing a contribution-record template rotates $\theta(t)$ toward previously invisible maintenance work and feeds back through $\OpPsi$ to alter how contributors log abandoned alternatives and conceptual suggestions.
+  \item \textbf{Grounded coformation (Theorem~\ref{thm:coformation}):} the review archive and review panel share center functions, while pre-symbolic frustration over omitted labour supplies the positive seed $\eta > 0$ lifting the attribution norm out of $(0,0)$. Crucially, attributing workflow execution to an AI assistant, assigning scholarly authorship, and allocating legal accountability remain distinct decisions across $O$, $R$, and $M$.
+\end{enumerate}
+
+\subsubsection{Case 2: Priority Allocation in a Shared Computational Workspace}
+Consider a community sharing finite compute quotas among human researchers and autonomous planning agents. An informal tacit equilibrium $r^*$ emerges giving priority to urgent human deadlines. When a job scheduler introduces an executable \texttt{urgency} priority field ($m$), the manifestation operator institutionalizes the distinction—yet two separated-dynamics pathologies immediately arise:
+\begin{itemize}
+  \item \textbf{Hidden-mode equivalence and dead-letter drift (Theorem~\ref{thm:topdown-zombie}(a), Proposition~\ref{prop:equivalence}):} identical public logs labeled ``urgent'' can conceal radically different relational regimes—genuine harm prevention versus persuasive prompt engineering or monopolization by a single principal deploying dozens of automated agents.
+  \item \textbf{2-cell procedural holonomy (Proposition~\ref{prop:spacetime}(b)):} revising the priority eligibility rule before allocating compute ($U_A \circ U_R$) produces a different material distribution from allocating under the old rule and revising afterward ($U_R \circ U_A$), even though the terminal policy document $m=1$ is identical.
+\end{itemize}
+
+\subsubsection{Case 3: Multilingual Delegated Assessment and Sheaf Frustration}
+Consider a multilingual human--AI governance forum using LLM translators to evaluate compliance with a shared norm of ``respectful consideration.'' Lexical copies circulate rapidly across languages, achieving high surface agreement in $M$. In practice, one linguistic subgroup interprets respectful consideration as requiring a reasoned substantive reply, whereas another treats polite acknowledgment as sufficient; meanwhile, the translating LLM classifies formulaic courtesy as compliant.
+
+In our formalism, this case exhibits a textbook \textbf{cross-audience sheaf gluing obstruction (Proposition~\ref{prop:spacetime}(c))} coupled to \textbf{cross-interpreter noncommutativity (Theorem~\ref{thm:operators}(c))}: lexical agreement in $m$ coexists with strictly positive coboundary frustration $\mathcal{E}_R(\rho) = \frac{1}{2}\|\delta_0\rho\|^2 > 0$, and running automated translation/classification before bilingual human review yields a different relational trajectory than bilingual review before automated summarization ($[\OpM_{\mathrm{LLM}}, \OpM_{\mathrm{human}}] \neq 0$). Preserving versioned interpretive histories and recording unresolved boundary cases prevents silent erasure of minority interpretations.
+
+\subsubsection{Case 4: Second-Order LLM Mediation and Synthetic Zombie Norms}
+Consider a mature human--AI platform whose moderation, triage, and policy-drafting assistants are fine-tuned and prompted primarily on its own historical archive of rulings and policy documents ($m_{\le t}$), with minimal direct sensing of unrecorded user grievances or shifting informal practices ($\lambda_M \gg \lambda_R$). Suppose the original operational conditions that justified a legacy moderation rule $+m_s$ dissolve ($r_1 \to 0$) and an emerging orthogonal community need $\rho_{\mathrm{new}} = (0, -r_{\mathrm{new}})^\top$ takes shape.
+
+By \textbf{Theorem~\ref{thm:topdown-zombie}(b)} and \textbf{Theorem~\ref{thm:capture}(a)}, the institutional archive sustains $+m_s$ as a \emph{synthetic zombie norm}, while the corpus-anchored LLM's high capture ratio $\chi_{\mathrm{cap}} = \lambda_M m_s^2 / (\lambda_R r_{\mathrm{new}}^2) > 1$ stabilizes the blind state $(m_s, 0)$. Every time a user raises a counter-example slightly perturbing $\theta$, the automated classifier re-maps the complaint into legacy archive categories, pulling $\theta(t)$ exponentially back to $0$ and enforcing 100\% kernel blindness. Breaking such synthetic echo-chamber capture requires an institutional intervention that lowers $\chi_{\mathrm{cap}}$ below unity—specifically raising direct relational attunement $\lambda_R$ via live human appeal channels, rotating audit panels, or sunset clauses that directly weaken archival retention $c_m$ (Theorem~\ref{thm:capture}(b)).
+
+Table~\ref{tab:cases} synthesizes the four cases and maps each to its governing formal mechanism.
+
+\begin{table}[!t]
+\centering
+\caption{Diagnostic Mapping of Four Human--AI Community Cases onto the Formalism.}
+\label{tab:cases}
+\small
+\begin{tabularx}{\linewidth}{@{}L{0.19\linewidth}L{0.25\linewidth}L{0.26\linewidth}Y@{}}
+\toprule
+Case & Formal Mechanism & Manifestation Feedback & Evidence Needed Beyond Wording \\
+\midrule
+Contribution Attribution & Grounded seeding (Thm.~\ref{thm:coformation}); horizon shift (Thm.~\ref{thm:horizon}) & Credit records alter what invisible work gets logged and cited. & Coverage of maintenance/critique work, correction access, human vs.\ AI accountability separation. \\
+\addlinespace
+Compute Priority & Dead-letter vs.\ capture (Thm.~\ref{thm:topdown-zombie}); 2-cell holonomy (Prop.~\ref{prop:spacetime}) & Priority labels reshape request framing and queue control. & Principal-to-instance provenance (Prop.~\ref{prop:replication}), ordering of rule revision vs.\ allocation. \\
+\addlinespace
+Multilingual Assessment & Sheaf frustration (Prop.~\ref{prop:spacetime}); $[\OpM_A,\OpM_B]\neq 0$ (Thm.~\ref{thm:operators}) & Automated labels alter which translated acts count as compliant. & Case-level judgments by audience, coboundary disagreement logs, review-order records. \\
+\addlinespace
+LLM Policy Mediation & Zombie hysteresis (Thm.~\ref{thm:topdown-zombie}); capture $\chi_{\mathrm{cap}}>1$ (Thm.~\ref{thm:capture}) & Corpus-trained classifiers reinforce legacy axis $\theta_M$, blinding to $\rho_{\mathrm{new}}$. & Live relational grievance channels ($\lambda_R$), sunset audits of legacy retention ($c_m$), appeal overrides. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Justice, Replication Invariance, and Legislative Design}
+
+The mathematical formalism does not compute moral validity; rather, it clarifies precisely \emph{where} structural, epistemic, procedural, and generative injustices enter norm formation and how legislative design can counter them.
+
+\paragraph{Hermeneutical and testimonial injustice as operator geometry.}
+\citet{Fricker2007} distinguishes \emph{hermeneutical injustice} (a gap in collective interpretive resources rendering a group's lived experience unintelligible) from \emph{testimonial injustice} (prejudicial deflation of a speaker's credibility). In our operator formalism, hermeneutical injustice corresponds precisely to a group's live relational reality $\rho_{\mathrm{new}}$ lying inside the manifestation kernel $\ker \OpPi[\Ksp_{\le t}, z_\alpha]$—especially when reinforced dynamically by interpretive capture ($\chi_{\mathrm{cap}} > 1$, Theorem~\ref{thm:capture}). Testimonial injustice corresponds to exclusion from eligible quorum strata or down-weighting in the recognition gate~\eqref{eq:recognition-gate}. \emph{Horizon-shift onset} (Theorem~\ref{thm:horizon}) formalizes hermeneutical repair: expanding interpretive capacity rotates $\theta(t)$ out of orthogonality with $\rho_{\mathrm{new}}$ so long-standing lived realities finally enter public manifesture.
+
+\paragraph{Procedural justice and generative justice.}
+Proposition~\ref{prop:spacetime}(b) and Theorem~\ref{thm:operators}(c) establish that \emph{ordering matters irreducibly}: two procedures ending in the exact same written norm $m$ can yield inequitable material distributions ($\Omega_f \neq 0$) or rotated relational states ($[\OpM_A, \OpM_B] \neq 0$). Procedural justice therefore requires governing 2-cell commutation—explicit reopening, retroactivity, and remedy rules—rather than inspecting terminal statutes alone \citep{huang2026procedural}. In parallel, \citet{EglashGarvey2014} and \citet{Eglash2016} frame generative justice around whether social basins circulate or extract generative capacity: our separated dynamics distinguish generative norm formation (bottom-up crystallization preserving distributed agency, Theorem~\ref{thm:bottomup}) from extractive lock-in (dead-letter decrees, zombie rules, and echo-chamber blindness, Theorems~\ref{thm:topdown-zombie} and~\ref{thm:capture}).
+
+\paragraph{Replication invariance in human--AI recognition.}
+In communities containing easily cloned software agents, naive head-count recognition gates are structurally vulnerable to Sybil amplification: a single human or institutional principal can clone ten AI instances to manufacture a counterfeit majority in $M$. We formalize the exact structural remedy.
+
+\begin{proposition}[Replication Invariance of Principal-Weighted Recognition]
+\label{prop:replication}
+Let $\mathcal{P} = \{1, \dots, P\}$ be the finite set of independent accountable principals (with fixed nonnegative principal weights $\omega_p > 0$, $\sum_{p=1}^P \omega_p = 1$), and suppose principal $p$ deploys $k_p \ge 1$ active agent instances $i \in \mathcal{I}_p$ submitting directional acknowledgment signals $y_{p,i}(t) \in \mathbb{R}$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Manipulability of raw instance quorums.} Under an unweighted instance-share threshold $\bar{q}_{\mathrm{inst}}(t) := \frac{1}{\sum_p k_p}\sum_{p=1}^P \sum_{i \in \mathcal{I}_p} \mathbf{1}\{s y_{p,i}(t) \ge \theta_{\mathrm{gate}}\}$, any single principal $p_0$ controlling clones endorsing $s$ can drive $\bar{q}_{\mathrm{inst}}(t)$ arbitrarily close to $1$ (exceeding any quorum threshold $q^* < 1$) simply by choosing $k_{p_0} > \frac{q^*}{1 - q^*}\sum_{p \neq p_0} k_p$, regardless of every other principal's rejection.
+  \item[\textup{(b)}] \textbf{Strict replication invariance under principal weighting.} Define the principal-weighted recognition score
+  \begin{equation}
+    \bar{q}_{\mathrm{prin}}(t) := \sum_{p=1}^P \omega_p \left(\frac{1}{k_p}\sum_{i \in \mathcal{I}_p} \mathbf{1}\bigl\{s\,y_{p,i}(t) \ge \theta_{\mathrm{gate}}\bigr\}\right).
+    \label{eq:principal-quorum}
+  \end{equation}
+  Whenever principal $p_0$ replaces any subset of its instances by $m \ge 1$ identical clones replicating the same acknowledgment profile (or scales $k_{p_0} \mapsto m k_{p_0}$ identically), $\bar{q}_{\mathrm{prin}}(t)$ is \emph{strictly invariant}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-prop10}.
+\end{proof}
+
+Verified in \file{code/simulate_formalism.py}: with three equal principals where Principal~1 clones ten assenting AI instances against two dissenting human principals, the raw instance share inflates to $10/12 \approx 83.3\%$, whereas the principal-weighted score remains invariant at $1/3 \approx 33.3\%$.
+
+\paragraph{Four design principles for legislative and institutional architecture.}
+Translating Theorems~\ref{thm:coformation}--\ref{thm:capture} and Propositions~\ref{prop:spacetime}, \ref{prop:equivalence}, and~\ref{prop:replication} into institutional design yields four concrete legislative principles: (i) \emph{provenance-stratified recognition} enforcing principal-weighted quorums; (ii) \emph{explicit 2-cell ordering and remedy rules} specifying whether revisions apply prospectively or trigger reallocation; (iii) \emph{anti-zombie sunset and attunement mandates} periodically auditing whether retentive rules $m_s$ retain live relational grounding and preserving direct human grievance pathways ($\lambda_R$) independent of corpus-trained classifiers ($\lambda_M$); and (iv) \emph{contestable lineage records} retaining minority interpretations and counterexamples alongside canonical wording so sheaf frustration $\mathcal{E}_R(\rho)$ remains inspectable rather than hidden.

@@ -1,0 +1,192 @@
+\section{Complete Formal Proofs}\label{app:proofs}
+
+This appendix provides complete proofs for all ten propositions and theorems stated in Sections~\ref{sec:naive-failure}--\ref{sec:corridor-risk}. Every numerical witness cited in the text is verified reproducibly by \file{check_models.py} and summarised in Appendix~\ref{app:witnesses}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:naive-instability}]
+Let $f_i(\theta) = -\exp(-\|\theta - a_i\|^2/(2\ell^2))$, so that $V_{\mathrm{tot}}(\theta) = \frac{\beta}{2}\|\theta\|^2 + \frac{\kappa}{m}\sum_{i=1}^m f_i(\theta)$ with $\theta_0 = 0$.
+\emph{Part (1).} Differentiating $f_i$ yields
+\[
+  \nabla f_i(\theta) \;=\; \frac{\theta - a_i}{\ell^2} \exp\!\left(-\frac{\|\theta - a_i\|^2}{2\ell^2}\right),
+\]
+\[
+  \nabla^2 f_i(\theta) \;=\; \exp\!\left(-\frac{\|\theta - a_i\|^2}{2\ell^2}\right)
+  \left(\frac{1}{\ell^2} I_q - \frac{1}{\ell^4}(\theta - a_i)(\theta - a_i)^\top\right).
+\]
+Evaluating at $\theta = 0$ and using $\|a_i\| = 1$ and $\sum_{i=1}^m a_i = 0$ gives $\nabla V_{\mathrm{tot}}(0) = -\frac{\kappa}{m\ell^2}e^{-1/(2\ell^2)}\sum_{i=1}^m a_i = 0$, confirming that $\theta^* = 0$ is an equilibrium. Averaging $\nabla^2 f_i(0)$ and applying the tight-frame identity $\frac{1}{m}\sum_{i=1}^m a_i a_i^\top = \frac{1}{q} I_q$ gives
+\[
+  \nabla^2 V_{\mathrm{tot}}(0)
+  \;=\;
+  \left[\beta + \frac{\kappa}{\ell^2} e^{-1/(2\ell^2)}\!\left(1 - \frac{1}{q\ell^2}\right)\right] I_q.
+\]
+Since the flow is $\dot{\theta} = -\nabla V_{\mathrm{tot}}(\theta)$, the Jacobian at the origin is $J(0) = -\nabla^2 V_{\mathrm{tot}}(0) = \lambda_{\mathrm{inst}}(\kappa) I_q$, where $\lambda_{\mathrm{inst}}(\kappa) = \frac{\kappa}{\ell^2}e^{-1/(2\ell^2)}\bigl(\frac{1}{q\ell^2} - 1\bigr) - \beta$. Because $\ell < q^{-1/2}$, $\frac{1}{q\ell^2} - 1 > 0$, so $\lambda_{\mathrm{inst}}(\kappa) > 0$ if and only if $\kappa > \kappa_c = \frac{\beta \ell^2 e^{1/(2\ell^2)}}{q^{-1}\ell^{-2} - 1}$, proving hyperbolic instability of $\theta^* = 0$ by the Hartman--Grobman theorem \citep{kuznetsov2004elements}.
+
+\emph{Part (2).} In \eqref{eq:network-welfare}, setting $\mathbf{b} = 0$ gives $\mathbf{y}^*(x_N) = L\mathbf{s}_0$, independent of $x_N$, so $\partial y_i^*/\partial x_N \equiv 0$ for all $i$. Eliminating $N$ therefore leaves every non-coalition party $k \notin S$ with $\Delta y_k^* = 0$, while coalition $S$ gains net surplus $\Delta R_S - c_S > 0$.
+
+\emph{Part (3).} With $a_1(t) = a_1(0) + v_1 t$ and $a_j(t) = a_j(0)$ for $j \ge 2$, the barycentre satisfies $\theta^*(t) = \frac{1}{m}\sum_{i=1}^m a_i(t) = \theta_0 + \frac{t}{m} v_1$. By the triangle inequality, for every $\theta(t) \in \R^q$,
+\[
+  \|\theta(t) - \theta_0\| + \|\theta(t) - \theta^*(t)\| \;\ge\; \|\theta^*(t) - \theta_0\| \;=\; \frac{\|v_1\|}{m}\, t \;\longrightarrow\; \infty. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:dissipative-floor}]
+\emph{Part (1).} Applying It\^{o}'s lemma to $V(\tilde{\theta}) = \|\tilde{\theta}\|^2$ under \eqref{eq:sde-neutral} gives
+\[
+  d\|\tilde{\theta}_t\|^2
+  \;=\;
+  \Bigl(2\lambda_{\mathrm{inst}}\|\tilde{\theta}_t\|^2 + 2\langle \tilde{\theta}_t, u_t\rangle + q\sigma^2\Bigr)\,dt
+  + 2\sigma\langle \tilde{\theta}_t, dW_t\rangle.
+\]
+Taking expectations in any square-integrable stationary regime ($\frac{d}{dt}\E[\|\tilde{\theta}_t\|^2] = 0$) and writing $R = \E[\|\tilde{\theta}_t\|^2] > 0$ yields
+\[
+  -\E[\langle \tilde{\theta}_t, u_t\rangle] \;=\; \lambda_{\mathrm{inst}} R + \frac{q\sigma^2}{2} \;>\; 0.
+\]
+By the Cauchy--Schwarz inequality, $\E[\|u_t\|^2]\, R \ge \bigl(\E[\langle \tilde{\theta}_t, u_t\rangle]\bigr)^2$, whence
+\[
+  \dot{E}_{\mathrm{crit}} \;=\; \frac{c_u}{2}\E[\|u_t\|^2]
+  \;\ge\;
+  h(R) \;\equiv\; \frac{c_u}{2}\frac{\bigl(\lambda_{\mathrm{inst}} R + \frac{q\sigma^2}{2}\bigr)^2}{R}
+  \;=\;
+  \frac{c_u}{2}\!\left(\lambda_{\mathrm{inst}}^2 R + q\lambda_{\mathrm{inst}}\sigma^2 + \frac{q^2\sigma^4}{4R}\right).
+\]
+Differentiating $h(R)$ gives $h'(R) = \frac{c_u}{2}\bigl(\lambda_{\mathrm{inst}}^2 - \frac{q^2\sigma^4}{4R^2}\bigr)$, which vanishes uniquely at $R^* = \frac{q\sigma^2}{2\lambda_{\mathrm{inst}}}$ with $h''(R) > 0$ for all $R > 0$. Thus $h$ is strictly decreasing on $(0, R^*]$ and strictly increasing on $[R^*, \infty)$. Minimising $h(R)$ over the admissible corridor $R \in (0, \delta^2]$ attains $h(R^*) = c_u q \lambda_{\mathrm{inst}} \sigma^2$ when $\delta^2 \ge R^*$, and $h(\delta^2) = \frac{c_u}{2}\bigl(\lambda_{\mathrm{inst}}\delta + \frac{q\sigma^2}{2\delta}\bigr)^2$ when $\delta^2 < R^*$. Equality in Cauchy--Schwarz holds if and only if $u_t = -k\tilde{\theta}_t$ almost surely; substituting $u_t = -k\tilde{\theta}_t$ into the stationary Ornstein--Uhlenbeck variance identity $R = \frac{q\sigma^2}{2(k - \lambda_{\mathrm{inst}})}$ yields the unique optimal gain $k_{\mathrm{opt}} = \lambda_{\mathrm{inst}} + \frac{q\sigma^2}{2\min(R^*, \delta^2)}$. Clearly $\dot{E}_{\mathrm{crit}}^{\min} > 0$, increases with $\lambda_{\mathrm{inst}}(\kappa)$, and behaves as $\frac{c_u q^2 \sigma^4}{8\delta^2} = \Theta(\delta^{-2})$ as $\delta \to 0^+$.
+
+\emph{Part (2).} Under $\dot{x}_N = \dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{total}} \le -\varepsilon_0 < 0$, integrating from $0$ to $t$ gives $x_N(t) \le x_N(0) - \varepsilon_0 t$, which crosses $x_{\min}$ no later than $T_{\mathrm{exh}} = (x_N(0) - x_{\min})/\varepsilon_0 < \infty$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:phase-transition}]
+\emph{Part (1).} Equilibria of \eqref{eq:fold-dynamics} satisfy $f(q;\mu) = \alpha_q q - \beta_q q^3 + \mu = 0$. Fold bifurcations occur where $f'(q;\mu) = \alpha_q - 3\beta_q q^2 = 0$, giving $q_{\pm}^* = \pm\sqrt{\alpha_q/(3\beta_q)}$. Substituting into $\mu = \beta_q q^3 - \alpha_q q$ yields $\mu_c^- = -\frac{2\alpha_q}{3}\sqrt{\frac{\alpha_q}{3\beta_q}}$ (annihilation of the upper branch at $q_+^*$) and $\mu_c^+ = +\frac{2\alpha_q}{3}\sqrt{\frac{\alpha_q}{3\beta_q}}$ (annihilation of the lower branch at $q_-^*$). At $\mu = \mu_c^-$, the cubic factors as $\beta_q q^3 - \alpha_q q - \mu_c^- = \beta_q(q - q_+^*)^2(q + 2q_+^*)$, so the remaining stable root is $q_{\mathrm{lo}}(\mu_c^-) = -2 q_+^*$. For any $\mu < \mu_c^-$, $f(q;\mu) < 0$ for all $q > q_{\mathrm{lo}}(\mu)$ and $q_{\mathrm{lo}}(\mu) < -2 q_+^*$, forcing a downward transition from $q_+^*$ of amplitude at least $q_+^* - (-2 q_+^*) = 3\sqrt{\alpha_q/(3\beta_q)}$.
+
+\emph{Part (2).} For every $\mu < \mu_c^+$, there exists an unstable equilibrium $q_{\mathrm{mid}}(\mu) > q_-^* > q_{\mathrm{lo}}(\mu)$ at which $f(q_{\mathrm{mid}};\mu) = 0$ and $f(q;\mu) < 0$ on $(q_{\mathrm{lo}}(\mu), q_{\mathrm{mid}}(\mu))$. Hence the interval $(-\infty, q_{\mathrm{mid}}(\mu))$ is positively invariant under \eqref{eq:fold-dynamics}. Since bounded actuation $|u_{\mathrm{ctrl}}| \le u_{\max}$ can elevate $\mu$ at most to $\bar{\mu} = \gamma_{\mathrm{eff}} x_N - s_{\mathrm{COI}} + u_{\max}$, whenever $\bar{\mu} < \mu_c^+$ every trajectory initialised on $q_{\mathrm{lo}}$ remains trapped below $q_{\mathrm{mid}}(\bar{\mu}) < q_+^*$, proving global unreachability of the cooperative branch.
+
+\emph{Part (3).} Near the upper fold $(q_+^*, \mu_c^-)$, expand $q_{\mathrm{hi}}(\mu) = q_+^* + \eta$ ($\eta > 0$). Using $f(q_+^*;\mu_c^-) = 0$, $f'(q_+^*;\mu_c^-) = 0$, and $f''(q_+^*;\mu_c^-) = -6\beta_q q_+^*$, Taylor expansion gives $0 = (\mu - \mu_c^-) - 3\beta_q q_+^* \eta^2 + O(\eta^3)$, so $\eta = \sqrt{\frac{\mu - \mu_c^-}{3\beta_q q_+^*}} + O(\mu - \mu_c^-)$. Therefore the local recovery rate obeys
+\[
+  \lambda_{\mathrm{rec}}(\mu) \;=\; -f'(q_{\mathrm{hi}}(\mu)) \;=\; 6\beta_q q_+^* \eta + O(\eta^2)
+  \;=\; 2\sqrt{3\beta_q q_+^* (\mu - \mu_c^-)} + O(\mu - \mu_c^-) \;\longrightarrow\; 0^+.
+\]
+Linearising the noisy dynamics $dq = -\lambda_{\mathrm{rec}}(q - q_{\mathrm{hi}})\,dt + \sigma_q\, dW_t$ gives the Ornstein--Uhlenbeck variance $\Var(q) = \sigma_q^2 / (2\lambda_{\mathrm{rec}}) \to \infty$ and lag-$\Delta t$ autocorrelation $\rho_1 = e^{-\lambda_{\mathrm{rec}}\Delta t} \to 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:causal-deterrence}]
+\emph{Part (1).} Because $A \ge 0$ and $\rho(A) < 1$, the Neumann series $L = (I - A)^{-1} = \sum_{k=0}^\infty A^k$ converges absolutely with $L_{ij} \ge 0$ and $L_{ii} \ge 1$. Under $\doop(x_N \leftarrow x_N - \delta)$, \eqref{eq:network-welfare} yields $\Delta\mathbf{y}^* = -\delta L\mathbf{b} = -\delta\mathbf{s}$. Hence $\Delta y_i^* < 0$ iff $s_i = \sum_{k=0}^\infty (A^k \mathbf{b})_i > 0$, which holds iff there exists $k \ge 0$ and $r$ such that $(A^k)_{ir} b_r > 0$ (a positive-weight directed path from $N$ to $i$). When $\lambda_j = 0$, $\Delta U_j(\delta) = -\delta(s_j + c_j) < 0$ for all $\delta > 0$.
+
+\emph{Part (2).} Substituting $\Delta y_i^* = -\delta s_i$ and $\overline{\Delta y}_{-j}^* = -\delta \bar{s}_{-j}$ into \eqref{eq:relative-gain-utility} gives
+\[
+  \Delta U_j(\delta)
+  \;=\;
+  (1 - \lambda_j)(-\delta s_j) + \lambda_j(-\delta s_j + \delta \bar{s}_{-j}) - c_j \delta
+  \;=\;
+  \delta\bigl(\lambda_j \bar{s}_{-j} - s_j - c_j\bigr).
+\]
+Thus $\Delta U_j(\delta) < 0$ for all $\delta > 0$ iff $s_j + c_j > \lambda_j \bar{s}_{-j}$, while $\lambda_j \bar{s}_{-j} > s_j + c_j$ yields $\Delta U_j(\delta) > 0$ even when $s_j > 0$. If $s_1 = \dots = s_m = s > 0$, then $\bar{s}_{-j} = s$, so $s_j + c_j - \lambda_j \bar{s}_{-j} = (1 - \lambda_j)s + c_j > 0$ for every $\lambda_j \in [0,1)$ and $c_j \ge 0$.
+
+\emph{Part (3).} Adding a common crash penalty $-K_{\mathrm{crash}}$ to every $\Delta y_i^*$ shifts $\Delta y_j^* - \overline{\Delta y}_{-j}^*$ by $(-K_{\mathrm{crash}}) - (-K_{\mathrm{crash}}) = 0$, leaving the relative-gain term unchanged while shifting the absolute-gain term $(1-\lambda_j)\Delta y_j^*$ by $-(1-\lambda_j)K_{\mathrm{crash}}$. Thus $\Delta U_j^{\mathrm{crash}} = -(1-\lambda_j)K_{\mathrm{crash}} + \delta(\lambda_j \bar{s}_{-j} - s_j - c_j)$, which is strictly negative iff $K_{\mathrm{crash}} > \frac{\delta(\lambda_j \bar{s}_{-j} - s_j - c_j)}{1 - \lambda_j}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:anti-capture}]
+Let $\eta_r = (1 - \phi(r)) x_N > 0$ (strictly positive since $\phi(r) < 1$ and $x_N > 0$). By \eqref{eq:capture-payoff}, party $j$'s welfare change is $\Delta y_j^{\mathrm{cap}}(r) = -\eta_r[(1 - \chi_{\mathrm{rent}})b_j^0 + S_j^{\mathrm{mult}}] - c_{\mathrm{cap}}(r)$. Meanwhile, each rival $k \neq j$ loses direct coupling $b_k^0(1-\phi(r))x_N$, mediation synergy $\psi_k(1-\phi(r))x_N$, and network spillovers from other rivals' decoupling, partially offset by spillovers $L_{kj} \chi_{\mathrm{rent}} b_j^0 (1-\phi(r)) x_N$ from $j$'s retained unilateral service; averaging over $k \neq j$ gives $\overline{\Delta y}_{-j}^{\mathrm{cap}}(r) = -\eta_r \bigl(S_{-j}^{\mathrm{loss}} - \chi_{\mathrm{rent}} \bar{L}_{-j,j} b_j^0\bigr)$. Substituting into \eqref{eq:relative-gain-utility} yields
+\[
+\begin{aligned}
+  \Delta U_j^{\mathrm{cap}}(r)
+  &\;=\;
+  \Delta y_j^{\mathrm{cap}}(r) - \lambda_j\,\overline{\Delta y}_{-j}^{\mathrm{cap}}(r) \\
+  &\;=\;
+  -\eta_r\!\left[(1-\chi_{\mathrm{rent}})b_j^0 + S_j^{\mathrm{mult}} + \frac{c_{\mathrm{cap}}(r)}{\eta_r} - \lambda_j\bigl(S_{-j}^{\mathrm{loss}} - \chi_{\mathrm{rent}}\bar{L}_{-j,j} b_j^0\bigr)\right].
+\end{aligned}
+\]
+Dividing by $\eta_r > 0$ gives the exact equivalence \eqref{eq:anti-capture-cond}. As $\chi_{\mathrm{rent}}$ increases above $1$, the left-hand side decreases linearly at rate $b_j^0$ while the right-hand side decreases only at rate $\lambda_j \bar{L}_{-j,j} b_j^0 < b_j^0$ (for $\bar{L}_{-j,j} \le 1$), eventually flipping $\Delta U_j^{\mathrm{cap}}(r) > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:control-response}]
+\emph{Part (1).} For $\dot{x}_P = -a_P x_P + \epsilon_{\mathrm{act}} u_P$, the Kalman controllability condition fails identically at $\epsilon_{\mathrm{act}} = 0$ since the control input column vanishes. For $\epsilon_{\mathrm{act}} > 0$, the finite-horizon controllability Gramian on $[0, T]$ is
+\[
+  W_{c,P}(T) \;=\; \int_0^T e^{-a_P(T-s)} \epsilon_{\mathrm{act}}^2 e^{-a_P(T-s)}\,ds
+  \;=\; \epsilon_{\mathrm{act}}^2\,\frac{1 - e^{-2a_P T}}{2a_P}.
+\]
+By standard minimum-energy linear control theory \citep{kalman1960general}, steering $x_P$ from $x_P(0)$ to $e^{-a_P T}x_P(0) + \Delta x_P$ requires minimum $L^2$ control energy $E_{\mathrm{ctrl}}^{\min} = (\Delta x_P)^2 / W_{c,P}(T)$, establishing \eqref{eq:ctrl-energy}. Since $\phi$ is strictly decreasing in drift, any $\|u_P\| > 0$ strictly lowers credibility $\phi(r + \eta_c\|u_P\|) < \phi(r)$.
+
+\emph{Part (2).} Setting $u_P \equiv 0$ eliminates coercive credibility loss. Under $u_N = -k_R \tilde{\theta}$ with $\alpha_R \equiv k_R - \lambda_{\mathrm{inst}} > 0$, the closed-loop alignment obeys $\dot{\tilde{\theta}} = -\alpha_R \tilde{\theta} + G w(t)$. By variation of constants,
+\[
+  \tilde{\theta}(t) \;=\; e^{-\alpha_R t}\tilde{\theta}(0) + \int_0^t e^{-\alpha_R(t-s)} G w(s)\,ds.
+\]
+Taking Euclidean norms and using $\|w(s)\| \le \bar{w}$ gives
+\[
+  \|\tilde{\theta}(t)\|
+  \;\le\;
+  e^{-\alpha_R t}\|\tilde{\theta}(0)\| + \|G\|\,\bar{w}\int_0^t e^{-\alpha_R(t-s)}\,ds
+  \;\le\;
+  e^{-\alpha_R t}\|\tilde{\theta}(0)\| + \frac{\|G\|\,\bar{w}}{\alpha_R}\bigl(1 - e^{-\alpha_R t}\bigr),
+\]
+establishing \eqref{eq:iss-bound}. If $\|\tilde{\theta}(0)\| \le \delta$ and $\alpha_R \ge \|G\|\bar{w}/\delta$, then the right-hand side is a convex combination of $\|\tilde{\theta}(0)\| \le \delta$ and $\|G\|\bar{w}/\alpha_R \le \delta$, proving forward invariance $\|\tilde{\theta}(t)\| \le \delta$ for all $t \ge 0$. Furthermore, $\int_0^T \|u_N(t)\|^2\,dt = k_R^2 \int_0^T \|\tilde{\theta}(t)\|^2\,dt \le k_R^2 \delta^2 T = O(\bar{w}^2)$ (independent of $\epsilon_{\mathrm{act}}$), so $E_{\mathrm{ctrl}}^{\min}/E_{\mathrm{resp}} = \Omega(\epsilon_{\mathrm{act}}^{-2}) \to \infty$ as $\epsilon_{\mathrm{act}} \to 0^+$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:boundary-objects}]
+\emph{Part (1).} Each pairwise linear translation operator $T_{ij} : \R^d \to \R^d$ has $d^2$ parameters across $\binom{m}{2} = \frac{m(m-1)}{2}$ unordered pairs, giving $C_{\mathrm{direct}} = \frac{m(m-1)}{2} d^2$. Through a canonical interface $\mathcal{I} \cong \R^{d_{\mathcal{I}}}$, each party $i$ requires adapter maps $\pi_i \in \R^{d_{\mathcal{I}} \times d}$ (with dual reconstruction $\iota_i$), yielding $C_{\mathrm{BO}} = m\, d\, d_{\mathcal{I}}$ (up to a constant factor $2$ if $\iota_i$ is stored separately, which rescales $d_{\mathcal{I}}$). Thus $C_{\mathrm{BO}} < C_{\mathrm{direct}}$ iff $m d d_{\mathcal{I}} < \frac{m(m-1)}{2} d^2$, which rearranges immediately to $m > 1 + \frac{2d_{\mathcal{I}}}{d}$, with ratio $C_{\mathrm{direct}}/C_{\mathrm{BO}} = \frac{(m-1)d}{2d_{\mathcal{I}}}$.
+
+\emph{Part (2).} Let $e_1, \dots, e_{r_{\mathrm{het}}}$ be orthonormal heterogeneous value axes spanning an $r_{\mathrm{het}}$-dimensional subspace $V_{\mathrm{het}}$, and let $P_{\mathcal{I}}$ be any orthogonal projection of rank at most $d_{\mathcal{I}} < r_{\mathrm{het}}$. Because $I - P_{\mathcal{I}}$ is an orthogonal projection, $\|(I - P_{\mathcal{I}})e_k\|^2 = \langle e_k, (I - P_{\mathcal{I}}) e_k\rangle$. Summing over $k = 1, \dots, r_{\mathrm{het}}$ yields
+\[
+  \mathcal{L}_{\mathrm{rec}}(d_{\mathcal{I}})
+  \;=\;
+  \sum_{k=1}^{r_{\mathrm{het}}} \bigl(1 - \langle e_k, P_{\mathcal{I}} e_k\rangle\bigr)
+  \;=\;
+  r_{\mathrm{het}} - \tr\bigl(P_{V_{\mathrm{het}}} P_{\mathcal{I}} P_{V_{\mathrm{het}}}\bigr).
+\]
+Since $P_{\mathcal{I}}$ is positive semidefinite with eigenvalues in $\{0,1\}$ and trace $\operatorname{rank}(P_{\mathcal{I}}) \le d_{\mathcal{I}}$, we have $\tr(P_{V_{\mathrm{het}}} P_{\mathcal{I}} P_{V_{\mathrm{het}}}) \le \tr(P_{\mathcal{I}}) \le d_{\mathcal{I}}$, giving $\mathcal{L}_{\mathrm{rec}}(d_{\mathcal{I}}) \ge r_{\mathrm{het}} - d_{\mathcal{I}} > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:generative}]
+\emph{Part (1).} Party $i$ prefers bypass iff $V_i^{\mathrm{hub}} < V_i^{\mathrm{bypass}}$, i.e.
+\[
+  \rho_i\bigl(G_i - \tau_i - \xi_i G_i\bigr) \;<\; (1 - \Delta_{\mathrm{syn}}) G_i - F_{\mathrm{bypass}}.
+\]
+Dividing by $\rho_i G_i > 0$ and solving for $\xi_i$ yields $\xi_i > 1 - \frac{\tau_i}{G_i} - \frac{(1 - \Delta_{\mathrm{syn}}) - F_{\mathrm{bypass}}/G_i}{\rho_i} = \xi_i^{\max}(\rho_i)$. Setting $\xi_i = 0$ and solving for $\rho_i$ gives $\rho_i < \frac{(1 - \Delta_{\mathrm{syn}}) - F_{\mathrm{bypass}}/G_i}{1 - \tau_i/G_i} = \rho_i^{\min}$.
+
+\emph{Part (2).} Under \eqref{eq:kappa-legitimacy}, $\kappa_{\mathrm{eff}}(\mathbf{0}, \mathbf{1}) = \kappa_0 < \kappa_{\mathrm{eff}}(\boldsymbol{\xi}, \boldsymbol{\rho})$ strictly whenever $\max_i \xi_i > 0$ or $\min_i \rho_i < 1$. Because $\lambda_{\mathrm{inst}}(\kappa)$ in \eqref{eq:kappa-c} is strictly increasing in $\kappa$ for $\ell < q^{-1/2}$ and $\dot{E}_{\mathrm{crit}}^{\min}$ in \eqref{eq:dissipative-floor} is strictly increasing in $\lambda_{\mathrm{inst}} > 0$ (in both the loose and tight regimes), setting $(\boldsymbol{\xi}, \boldsymbol{\rho}) = (\mathbf{0}, \mathbf{1})$ strictly decreases $\dot{E}_{\mathrm{crit}}^{\min}$. Simultaneously, $V_i^{\mathrm{hub}} = \rho_i(G_i - \tau_i - \xi_i G_i)$ is strictly increasing in $\rho_i$ and strictly decreasing in $\xi_i$, so $(\mathbf{0}, \mathbf{1})$ uniquely maximises $V_i^{\mathrm{hub}} - V_i^{\mathrm{bypass}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:corridor}]
+Write \eqref{eq:star-network} as $\dot{\mathbf{x}} = -M_\gamma \mathbf{x} + \boldsymbol{\zeta}$, where $M_\gamma = I_{m+1} - \gamma W = \begin{psmallmatrix} I_m & -\gamma \mathbf{1}_m \\ -\gamma \mathbf{1}_m^\top & 1 \end{psmallmatrix}$. The eigenvalues of the star adjacency matrix $W$ are $\pm\sqrt{m}$ (simple) and $0$ (multiplicity $m-1$), so $M_\gamma$ is positive definite (and \eqref{eq:star-network} is asymptotically stable) iff $\gamma < m^{-1/2} = \gamma_{\mathrm{crit}}(m)$. Taking the Schur complement of the top-left block $I_m$ yields $S = 1 - \gamma^2 \mathbf{1}_m^\top I_m \mathbf{1}_m = 1 - m\gamma^2 > 0$, whence the exact block inverse is
+\[
+  M_\gamma^{-1}
+  \;=\;
+  \begin{pmatrix}
+    I_m + \dfrac{\gamma^2}{1 - m\gamma^2}\mathbf{1}_m\mathbf{1}_m^\top & \dfrac{\gamma}{1 - m\gamma^2}\mathbf{1}_m \\[8pt]
+    \dfrac{\gamma}{1 - m\gamma^2}\mathbf{1}_m^\top & \dfrac{1}{1 - m\gamma^2}
+  \end{pmatrix}.
+\]
+Reading off the off-diagonal partisan entry $(M_\gamma^{-1})_{kj}$ ($k \neq j$) yields $G_{\mathrm{contag}}(\gamma, m) = \frac{\gamma^2}{1 - m\gamma^2}$, while the hub-to-party column entry gives $s_N(\gamma, m) = \frac{\gamma}{1 - m\gamma^2}$. Solving $\frac{\gamma^2}{1 - m\gamma^2} \le G_{\max}$ gives $\gamma^2(1 + m G_{\max}) \le G_{\max}$, i.e.\ $\gamma \le \gamma_{\max}^{\mathrm{harm}}(m) = \sqrt{\frac{G_{\max}}{1 + m G_{\max}}} < m^{-1/2}$. Combining the self-funding condition $m r_0 \gamma \ge \dot{E}_0(\kappa, m) + m c_w \gamma$, direct essentiality $\gamma \ge \gamma_{\mathrm{dir}}$, and exploitation cap $\eta_{\mathrm{expl}}\gamma - \mu_{\mathrm{aud}} \le \Xi_{\max}$ yields \eqref{eq:corridor}. Finally, $\lim_{m\to\infty}\gamma_{\max}^{\mathrm{harm}}(m) = 0$ whereas $\gamma_{\min}(\kappa, m) \ge \gamma_{\mathrm{dir}} > 0$ (and diverges as $\frac{c_{\mathrm{pair}}(m-1)}{2(r_0 - c_w)} = \Theta(m)$ under uncompressed pairwise epistemic overhead); similarly for fixed $m$, $\gamma_{\min}(\kappa, m)$ grows without bound as $\dot{E}_{\mathrm{crit}}(\kappa) \to \infty$. Thus there exist finite thresholds $m^*$ and $\kappa^*$ above which $\gamma_{\min} > \gamma_{\max}$ and the static corridor is empty.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fuses}]
+\emph{Part (1).} Since $\Psi(z) = \gamma_{\mathrm{nom}} z_{\mathrm{fuse}} \tanh(z/z_{\mathrm{fuse}})$ satisfies $\Psi(0) = 0$ and $\Psi'(z) = \gamma_{\mathrm{nom}}\sech^2(z/z_{\mathrm{fuse}})$, we have $\Psi'(0) = \gamma_{\mathrm{nom}}$. The Jacobian of \eqref{eq:fused-network} at $\mathbf{x} = 0$ is therefore identically $-M_{\gamma_{\mathrm{nom}}}$, matching the linear system \eqref{eq:star-network} to first order and preserving local deterrence sensitivity $s_N(\gamma_{\mathrm{nom}}, m) = \gamma_{\mathrm{nom}}/(1 - m\gamma_{\mathrm{nom}}^2)$.
+
+\emph{Part (2).} Because $|\tanh(u)| < 1$ strictly for every $u \in \R$, $|\Psi(z)| < \gamma_{\mathrm{nom}} z_{\mathrm{fuse}}$ globally. For any innocent bystander $k \neq j$ ($\zeta_k = 0$), \eqref{eq:fused-network} reads $\dot{x}_k = -x_k + \Psi(x_N)$. At any equilibrium, $x_k^* = \Psi(x_N^*)$, so $|x_k^*| < \gamma_{\mathrm{nom}} z_{\mathrm{fuse}}$ uniformly for all $|\zeta_j| \in [0,\infty)$. (Likewise, dynamically, $\frac{d}{dt}|x_k| \le -|x_k| + \gamma_{\mathrm{nom}} z_{\mathrm{fuse}}$, proving that $[-\gamma_{\mathrm{nom}} z_{\mathrm{fuse}},\, \gamma_{\mathrm{nom}} z_{\mathrm{fuse}}]$ is an absorbing forward-invariant set for every innocent bystander regardless of shock amplitude.) Whenever static linear coupling violates the contagion cap $G_{\max}\zeta_{\mathrm{bench}}$ at shock scale $\zeta_{\mathrm{bench}}$ while $\gamma_{\mathrm{nom}} \in [\gamma_{\min}, \min(\gamma_{\mathrm{crit}}, \gamma_{\max}^{\mathrm{expl}}))$, choosing $z_{\mathrm{fuse}} \le G_{\max}\zeta_{\mathrm{bench}}/\gamma_{\mathrm{nom}}$ ensures $|x_k^*| < \gamma_{\mathrm{nom}} z_{\mathrm{fuse}} \le G_{\max}\zeta_{\mathrm{bench}}$, strictly expanding the feasible ceiling past $\gamma_{\max}^{\mathrm{harm}}$ and re-opening a non-empty viable corridor.
+
+\emph{Part (3).} Follows directly from the same uniform bound applied to the attacker's own link if fuses are symmetric (limiting large-shock return harm on the attacker to $\gamma_{\mathrm{nom}} z_{\mathrm{fuse}}$ unless attacker access is revoked asymmetrically), together with adding $c_{\mathrm{ew}} > 0$ into $\dot{E}_{\mathrm{epist}}$ in \eqref{eq:triple-overhead}.
+\end{proof}
+
+\section{Reproducible Numerical Witnesses (\texorpdfstring{\file{check_models.py}}{check\_models.py})}\label{app:witnesses}
+
+Table~\ref{tab:witnesses} consolidates the verified numerical witnesses generated deterministically by \file{check_models.py} (executed automatically on every build by \file{build.ps1}). All assertions pass with zero external Python dependencies.
+
+\begin{table}[h]
+\centering
+\caption{Summary of verified formal witnesses produced by \file{check_models.py}.}
+\label{tab:witnesses}
+\small
+\begin{tabularx}{\textwidth}{L{2.0cm} L{4.2cm} Y}
+\toprule
+\textbf{Result} & \textbf{Parameter Setting} & \textbf{Verified Key Outputs} \\
+\midrule
+Prop.~\ref{prop:naive-instability} & $m=3, q=2, \ell=0.5, \beta=0.4$ & $\kappa_c = 0.7389$; $\lambda(0.5\kappa_c) = -0.20$ (returns to $6.9\times 10^{-6}$); $\lambda(2\kappa_c) = +0.40$ (escapes to $0.8028$). \\
+Prop.~\ref{prop:dissipative-floor} & $q=2, \lambda_{\mathrm{inst}}=0.4, \sigma=0.25$ & Loose floor $\dot{E}_{\mathrm{crit}}^{\min} = 0.0500$ ($R^*=0.1563$); tight $\delta=0.2$ floor $=0.0770$ (MC $0.0727$); $T_{\mathrm{exh}} = 16.0$. \\
+Prop.~\ref{prop:phase-transition} & $\alpha_q=\beta_q=1$, $u_{\max}=0.30$ & $q_{\mathrm{fold}}=0.5774$, $\mu_c=0.3849$, hysteresis $0.7698$; crash to $-1.1613$; trapped at $-0.7865$; near-fold variance $\times 7.29$. \\
+Thm.~\ref{thm:causal-deterrence} & $m=3, \rho(A)=0.3372, \lambda_j=0.65$ & Asymmetric $\mathbf{b}$: $\mathbf{s}>0$ yet $\Delta U_1/\delta = +0.1805$; balanced $\mathbf{b}$: all $\Delta U_j/\delta < -0.26$; crash threshold $K_{\mathrm{crash}}^*=0.5157$. \\
+Prop.~\ref{prop:anti-capture} & $r=0.8, \phi(r)=0.2780, \lambda_j=0.5$ & Non-appropriable ($\chi_{\mathrm{rent}}=0.10$): $\Delta U^{\mathrm{cap}} = -0.3180$; appropriable ($\chi_{\mathrm{rent}}=2.50$): $+0.3839$. \\
+Prop.~\ref{prop:control-response} & $a_P=0.5, \bar{w}=0.25, \delta=0.20$ & Control energy $6.33 \to 158.20 \to 3954.94$ ($\epsilon_{\mathrm{act}}=0.5,0.1,0.02$); ISS response energy $0.0844$ ($46{,}876\times$ lower). \\
+Prop.~\ref{prop:boundary-objects} & $d=6, d_{\mathcal{I}}=4, r_{\mathrm{het}}=3$ & Crossover $m>2.33$; compression ratio $1.5\times$ ($m=3$) to $14.25\times$ ($m=20$); over-compression ($d_{\mathcal{I}}=2$) loss $\ge 1.0$. \\
+Prop.~\ref{prop:generative} & $G_i=1, \tau_i=0.12$, bypass $0.67$ & $\xi^{\max}=0.21$, $\rho^{\min}=0.7614$; extractive ($\xi=0.28$) $\to 0.60$ and homogenising ($\rho=0.70$) $\to 0.616$ trigger exit; generative hub cuts $\dot{E}_{\mathrm{crit}}$ by $54.33\%$. \\
+Thm.~\ref{thm:corridor} & $G_{\max}=0.35, c_{\mathrm{pair}}=0.030$ & Static corridor width: $+0.1732$ ($m=3$), $+0.1419$ ($m=4$), $+0.0860$ ($m=6$), $-0.0151$ ($m=9$, pinched shut). \\
+Prop.~\ref{prop:fuses} & $m=9, \gamma_{\mathrm{nom}}=0.312, z_{\mathrm{fuse}}=0.65$ & Shock $|\zeta_0|=3$: linear harm $2.3569 > 1.05$ cap vs.\ fused harm $0.1387$ ($\le 0.2028$ even at $|\zeta_0|=100$); local $s_N=2.5181$. \\
+\bottomrule
+\end{tabularx}
+\end{table}

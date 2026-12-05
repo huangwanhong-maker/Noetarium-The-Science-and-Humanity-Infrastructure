@@ -1,0 +1,152 @@
+\chapter{Cross-Country Structural Typology and 2026--2050 Urban Scenarios}
+\chaptermark{Global Typology and 2050 Scenarios}
+\label{ch:typology}
+
+\section{Joint Econometric Drivers of Urban Openness and Habitat Resilience}
+
+Chapters~\ref{ch:openspace}--\ref{ch:climate} documented powerful bivariate patterns across individual cloud archives. To separate overlapping development effects and identify which institutional levers remain independently predictive when controlling for urbanization, wealth, inequality, and debt simultaneously, we merge all six cloud archives with WDI across matched ISO3 economies and estimate two heteroskedasticity-robust (HC3) cross-country econometric specifications (Table~\ref{tab:hc3-global} and Figure~\ref{fig:global-typology}(b); full parameter diagnostics in Appendix~\ref{app:technical}).
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{Cross-Country HC3 Robust Regressions for Open-Space Access ($N=173$) and Urban Habitat Vulnerability ($N=162$).}
+\label{tab:hc3-global}
+\begin{tabularx}{\linewidth}{@{}L{0.28\linewidth}rrr|rrr@{}}
+\toprule
+ & \multicolumn{3}{c|}{\textbf{Model 1: Open-Space Access (\%)}} & \multicolumn{3}{c}{\textbf{Model 2: Habitat Vuln.\ (Std.\ $\beta$)}} \\
+Explanatory Variable & $\hat{\beta}$ & HC3 SE & $p$-value & $\hat{\beta}_{\mathrm{std}}$ & HC3 SE & $p$-value \\
+\midrule
+HDI (2023) & $\mathbf{+49.86}$ & $19.22$ & $0.010$ & --- & --- & --- \\
+ND-GAIN Institutional Readiness & $\mathbf{+76.82}$ & $17.20$ & $1.5\times 10^{-5}$ & $\mathbf{-0.296}$ & $0.126$ & $0.020$ \\
+Urban Slum Share (\%) & $+0.08$ & $0.08$ & $0.333$ & $\mathbf{+0.264}$ & $0.102$ & $0.010$ \\
+Land Sprawl Ratio (SDG~11.3.1) & $-1.30$ & $0.99$ & $0.193$ & --- & --- & --- \\
+Inequality HDI Loss (\%) & --- & --- & --- & $\mathbf{+0.302}$ & $0.127$ & $0.018$ \\
+IMF Sovereign Debt (\% GDP) & --- & --- & --- & $-0.166$ & $0.068$ & $0.015$ \\
+Urban Population Share (\%) & --- & --- & --- & $\mathbf{+0.355}$ & $0.098$ & $0.0004$ \\
+\midrule
+Sample $N$ / $R^2$ (Adj.\ $R^2$) & \multicolumn{3}{c|}{$N = 173$; $R^2 = \mathbf{0.505}$ ($0.493$)} & \multicolumn{3}{c}{$N = 162$; $R^2 = \mathbf{0.433}$ ($0.415$)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two decisive structural results stand out across both models:
+\begin{enumerate}
+  \item \textbf{Institutional readiness dominates open-space access (Model~1, $N = 173$, $R^2 = 0.505$):} Explaining half of all cross-country variance in urban residents' walking access to open public space, \textbf{ND-GAIN institutional readiness} is by far the strongest independent predictor ($\hat{\beta} = +76.82$, $t = +4.47$, $p = 1.5\times 10^{-5}$), alongside baseline human development ($\hat{\beta}_{\mathrm{HDI}} = +49.86$, $p = 0.010$). Once governance readiness and HDI are controlled for, raw slum share loses independent significance—demonstrating that \emph{governance capability to lay out, protect, and maintain accessible public land} mediates the raw open-space--slum gap observed in Chapter~\ref{ch:openspace}.
+  \item \textbf{Inequality, informal slums, and unplanned urbanization compound climate habitat risk (Model~2, $N = 162$, $R^2 = 0.433$):} All five predictors are statistically significant ($p \le 0.020$). Controlling for overall urbanization share ($\hat{\beta}_{\mathrm{std}} = +0.355$, $p = 0.0004$, capturing dense coastal/urban exposure), higher \textbf{inequality-induced HDI loss} ($+0.302$, $p = 0.018$) and higher \textbf{urban slum prevalence} ($+0.264$, $p = 0.010$) sharply elevate human habitat climate vulnerability, whereas \textbf{ND-GAIN institutional readiness} reduces vulnerability substantially ($\hat{\beta}_{\mathrm{std}} = -0.296$, $p = 0.020$). (The modest negative coefficient on sovereign debt, $-0.166$, reflects a classic macro selection effect: high-income advanced economies with deeper municipal borrowing capacity carry higher sovereign debt-to-GDP ratios than low-income countries with low credit access.)
+\end{enumerate}
+
+\section{A Four-Quadrant Global Typology of Urban Generative Regimes}
+
+Because no single policy prescription fits Copenhagen, Lagos, S\~ao Paulo, and Prague alike, Figure~\ref{fig:global-typology}(a) maps all $\mathbf{162}$ matched countries with complete SDG~11.7.1, ND-GAIN, and UNDP IHDI observations onto two orthogonal standardized dimensions:
+\begin{itemize}
+  \item \textbf{Horizontal axis (Spatial Openness \& Institutional Readiness $z$-score):} the equal-weighted standardized average of national urban open-space access (\file{EN_ACS_URB_OPENSP}) and ND-GAIN institutional readiness.
+  \item \textbf{Vertical axis (Social Equity $z$-score):} the standardized negative of UNDP inequality-induced HDI loss, so higher values denote more equitable, lower-barrier societies.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_08_global_typology_scenarios.pdf}
+\caption{Global synthesis: four-quadrant urban regime typology, standardized HC3 drivers, and 2026--2050 multi-region scenarios. \textbf{(a)} Classification of $162$ matched countries by spatial openness/readiness ($x$) versus social equity ($y$): Q1 Helix Frontrunners ($66$), Q2 Unequal Open Cores ($8$), Q3 Equitable Resource-Constrained ($23$), and Q4 Dual-Deficit Traps ($65$). \textbf{(b)} Standardized HC3 effects with $95\%$ CIs predicting ND-GAIN urban habitat vulnerability ($N = 162$, $R^2 = 0.433$). \textbf{(c)} Calibrated 2026--2050 equilibrium Relational Wealth ($\RW$) comparing Business-as-Usual Speculative Enclosure versus the integrated Generative Wealth Compact across four regional archetypes.}
+\label{fig:global-typology}
+\end{figure}
+
+This planetary mapping cleanly partitions the global urban system into four structurally distinct quadrants (Table~\ref{tab:quadrants}):
+\begin{enumerate}
+  \item \textbf{Quadrant~1 --- Helix Frontrunners ($66$ countries, $40.7\%$):} Above-average open-space access and institutional readiness combined with low inequality loss (predominantly Europe, Japan, Republic of Korea, Australia, New Zealand, Canada, and upper-tier Baltic/Central European nations). Their primary threat is \emph{not} physical scarcity, but \textbf{housing financialization, platform STR enclosure, and slow-layer ossification} documented in Chapter~\ref{ch:housing} (recall Denmark's $59.8\%$ and Norway's $43.8\%$ low-income housing overburden!).
+  \item \textbf{Quadrant~2 --- Unequal Open Cores ($8$ countries, $4.9\%$):} Above-average institutional or open-space scores paired with elevated internal inequality (e.g., several high-inequality Latin American and emerging hub economies such as Chile, Brazil, and Costa Rica near the boundary, alongside highly polarized global-city gateways). Here, open public spaces exist on paper, yet steep spatial inequality and gated private capture trigger competitive exclusion (Theorem~4).
+  \item \textbf{Quadrant~3 --- Equitable but Resource-Constrained Cities ($23$ countries, $14.2\%$):} Moderate-to-low inequality loss paired with below-average open-space access or institutional readiness (many transitional Eastern European, Central Asian, and lower-middle-income East Asian nations). Because baseline social cohesion is relatively intact, targeted subnational fiscal investment and pacing-layer planning yield rapid multiplicative returns.
+  \item \textbf{Quadrant~4 --- Dual-Deficit Traps ($65$ countries, $40.1\%$):} Below-average spatial openness/readiness \emph{and} severe inequality loss (overwhelmingly Sub-Saharan Africa, much of South Asia, and conflict-stressed MENA and Andean/Central American states). Cities in Q4 confront the full compounding storm: $19.9\%$--$33.9\%$ open-space access, $27\%$--$48\%$ urban slums, $27\%$--$34\%$ HDI inequality loss, debt-squeezed treasuries, and $74$--$128$ extreme heat days/year by mid-century.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{Four-Quadrant Global Classification of 162 Matched Countries and Dominant Risk Profiles.}
+\label{tab:quadrants}
+\begin{tabularx}{\linewidth}{@{}L{0.23\linewidth}rL{0.26\linewidth}Y@{}}
+\toprule
+Urban Regime Quadrant & Countries & Dominant Failure Mode & Strategic Core Mandate \\
+\midrule
+Q1: Helix Frontrunners & 66 (40.7\%) & Financialization, STR capture, overburden, demographic ossification & CLTs, Berlin-style STR caps, pacing-layer infill, Method of Equal Shares \\
+\addlinespace[2.5pt]
+Q2: Unequal Open Cores & 8 (4.9\%) & Competitive exclusion, gated enclaves, spatial segregation & Dedicated peripheral reserves, participatory scaffolding, progressive land capture \\
+\addlinespace[2.5pt]
+Q3: Equitable Constrained & 23 (14.2\%) & Fiscal starvation, weak municipal autonomy, heritage neglect & Subnational tax powers, MDB urban windows, reversible street programmes \\
+\addlinespace[2.5pt]
+Q4: Dual-Deficit Traps & 65 (40.1\%) & Allee participation traps, unplanned slums, lethal heat shocks & Proactive ``making-room'' supports, blue-green cooling commons, debt-free scaffolding \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Calibrated 2026--2050 Global Urban Scenarios}
+
+To project how policy choices over the next quarter-century reshape urban flourishing across all four global regions, Module~6 of \file{code/analyze_global_cloud.py} integrates our empirical cloud medians into our coupled $(g, r)$ urban Generative Wealth dynamical system across $t \in [0, 24]$ (2026 to 2050) for four regional archetypes—Sub-Saharan Africa, Latin America, East Asia \& the Pacific, and Europe \& North America—contrasting two coherent pathways:
+\begin{itemize}
+  \item \textbf{Pathway~1 --- Business-as-Usual (BAU) Speculative Enclosure:} High structural ossification ($\phi \in [0.46, 0.72]$), weak meta-reinvestment ($\mu = 0.48$), zero participatory scaffolding, and unshielded land-rent displacement drag ($\lambda_{\mathrm{cap}} \in [0.14, 0.18]$).
+  \item \textbf{Pathway~2 --- The Generative Wealth Compact:} Empirically layered pacing design ($\phi = 0.16$, calibrated directly from Melbourne and Lower Manhattan), strong civic meta-reinvestment ($\mu = 0.78$), an eight-year initial participatory scaffolding push ($s = 0.24$ for $t \le 8$, then $0$) paired with $15\%$ barrier reduction via proportional allocation and care access, and CLT/regulatory value shielding cutting displacement drag to $\lambda_{\mathrm{cap}} = 0.04$.
+\end{itemize}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{Calibrated 2026--2050 Urban Scenario Projections Across Four Global Regional Archetypes.}
+\label{tab:scenarios-2050}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Regional Archetype & BAU 2050 $\RW$ & Compact 2050 $\RW$ & BAU 2050 $\GW$ & Compact 2050 $\GW$ \\
+\midrule
+Sub-Saharan Africa & $\mathbf{0.00}$ (trap) & $\mathbf{3.70}$ & $0.87^*$ & $0.87$ \\
+Latin America & $1.20$ & $\mathbf{3.81}$ (+217\%) & $0.68$ & $0.87$ \\
+East Asia \& Pacific & $1.51$ & $\mathbf{3.85}$ (+155\%) & $0.67$ & $0.87$ \\
+Europe \& North America & $1.70$ & $\mathbf{3.88}$ (+128\%) & $0.68$ & $0.87$ \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\parbox{\linewidth}{\scriptsize\emph{Note:} *Under BAU in Sub-Saharan Africa, formal spatial openness remains unactivated ($r \to 0$) because relational ties collapse below the Allee participation separatrix without temporary scaffolding, confirming Theorem~3.}
+\end{table}
+
+Figure~\ref{fig:global-typology}(c) and Table~\ref{tab:scenarios-2050} summarize the stark 2050 divergence. Under Business-as-Usual enclosure, Sub-Saharan African rapid-growth archetypes remain trapped in systemic relational collapse ($r \to 0.00$), while Latin America ($1.20$), East Asia ($1.51$), and Europe/North America ($1.70$) stagnate at eroded, polarized equilibria where rising financialization and ossification steadily eat away at civic vitality. Under the integrated \textbf{Generative Wealth Compact}, an eight-year scaffolding investment permanently lifts Sub-Saharan Africa across its Allee threshold into a self-sustaining helix ($\RW = 3.70$), while simultaneously more than doubling 2050 Relational Wealth across Latin America ($+217\%$), East Asia ($+155\%$), and Europe/North America ($+128\%$)—proving that procedural and institutional design \citep{huang2026procedural}, not geographic destiny, determines the urban twenty-first century.
+
+\section{The 2025--2050 Global Demographic Bifurcation}
+\label{sec:demog-bifurcation}
+
+Evaluating 2050 urban scenarios requires confronting a planetary demographic split documented directly in the \textbf{UN World Population Prospects 2024} medium-variant archive (\file{UN_WPP2024_Demographic_Indicators_Medium.csv.gz}; $216$ matched countries; Figure~\ref{fig:global-demog} and Table~\ref{tab:wpp-demog}). Between 2025 and 2050, global population rises from $\mathbf{8.21\,\text{billion}}$ to $\mathbf{9.64\,\text{billion}}$ ($+1{,}435.9$\,million net residents)—yet that growth is bifurcated into two diametrically opposite urban design worlds:
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_10_demographic_bifurcation.pdf}
+\caption{Global demographic bifurcation 2025--2050 (UN World Population Prospects 2024 Medium Variant; $N = 216$ countries). \textbf{(a)} Projected net population change in millions: Sub-Saharan Africa adds $+852.9$\,M ($59.4\%$ of all global net growth), MENA $+323.6$\,M, and South Asia $+261.5$\,M, while East Asia \& Pacific contracts by $-95.8$\,M and Europe \& Central Asia by $-7.4$\,M. \textbf{(b)} Population-weighted median age shift from 2025 to 2050: East Asia surges from $37.9$ to $47.1$ years and Europe to $44.0$ years, whereas Sub-Saharan Africa remains strikingly youthful ($18.5 \to 23.5$ years).}
+\label{fig:global-demog}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{UN WPP 2024 Regional Population and Median-Age Trajectories (2025--2050, $N = 216$ Countries).}
+\label{tab:wpp-demog}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+World Bank Region & Pop.\ 2025 (M) & Pop.\ 2050 (M) & Net Change (M) & Med.\ Age 2025 & Med.\ Age 2050 \\
+\midrule
+Sub-Saharan Africa & 1,322.8 & 2,175.7 & $\mathbf{+852.9}$ & \textbf{18.5} & \textbf{23.5} \\
+Middle East \& North Africa & 825.3 & 1,148.9 & $+323.6$ & 24.6 & 30.2 \\
+South Asia & 1,693.7 & 1,955.2 & $+261.5$ & 28.5 & 37.9 \\
+Latin America \& Caribbean & 666.8 & 728.9 & $+62.1$ & 31.8 & 40.7 \\
+North America & 387.5 & 426.5 & $+39.1$ & 38.7 & 42.2 \\
+Europe \& Central Asia & 933.6 & 926.1 & $-7.4$ & 40.4 & 44.0 \\
+East Asia \& Pacific & 2,375.7 & 2,279.8 & $\mathbf{-95.8}$ & 37.9 & $\mathbf{47.1}$ \\
+\midrule
+\textbf{Global Total ($N = 216$)} & \textbf{8,205.4} & \textbf{9,641.1} & \textbf{+1,435.9} & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{The Youth-Expansion Pole (Sub-Saharan Africa, MENA, South Asia):} Sub-Saharan Africa alone accounts for $\mathbf{59.4\%}$ of all net global population growth to 2050 ($+852.9$\,million people, reaching $2.18$\,billion) while remaining remarkably youthful (median age shifting from $18.5$ to just $23.5$ years). Combined with MENA ($+323.6$\,M) and South Asia ($+261.5$\,M), these three regions must proactively lay down new urban street armatures, civic squares, youth workshops, and climate-shaded incremental housing supports at unprecedented speed \citep{Angel2011}.
+  \item \textbf{The Rapid-Ageing \& Contraction Pole (East Asia \& Pacific, Europe \& Central Asia, North America):} East Asia and the Pacific is projected to contract by $\mathbf{-95.8\,\text{million}}$ inhabitants by 2050 while its population-weighted median age rockets nearly a full decade—from $37.9$ to $\mathbf{47.1}$ years! Europe and Central Asia edges down $-7.4$\,M while reaching median age $44.0$ (and Latin America ages rapidly from $31.8$ to $40.7$). In ageing and contracting cities, the core urban design challenge flips completely: repurposing surplus commercial or single-family stock into barrier-free, shaded, care-integrated intergenerational civic commons that keep elders socially connected inside walking neighbourhoods.
+\end{itemize}

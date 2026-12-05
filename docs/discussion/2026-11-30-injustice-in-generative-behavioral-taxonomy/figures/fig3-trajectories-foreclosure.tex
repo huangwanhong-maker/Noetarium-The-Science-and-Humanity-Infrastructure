@@ -1,0 +1,52 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95, transform shape]
+  % Top panel: Procedural noncommutativity & 2-cell comparison (generous vertical clearance)
+  \fill[paperfill, draw=ink!40, rounded corners=3pt] (-0.25, 3.20) rectangle (15.45, 7.05);
+  \node[font=\scriptsize\bfseries, text=ink, anchor=west] at (0.0, 6.72) {(a) Behavioral Trajectory 2-Category $\Traj(\mathcal{G}^+)$: Noncommuting Paths with Identical Terminal $N$-Disposition};
+
+  \node[box, fill=slatepale, draw=slate, minimum width=2.20cm] (P0) at (1.30, 4.92) {Slice $\sigma_0$\\{\scriptsize flag raised}};
+  \node[box, fill=rosepale, draw=rose, minimum width=2.75cm] (P1a) at (5.15, 5.90) {Suspend first ($N$)\\{\scriptsize access cut; stigma at $S$}};
+  \node[box, fill=rosepale, draw=rose, minimum width=2.75cm] (P2a) at (9.75, 5.90) {Post-hoc appeal ($M$)\\{\scriptsize burden shifted to $a$}};
+  \node[box, fill=lichenpale, draw=lichen, minimum width=2.75cm] (P1b) at (5.15, 3.92) {Notify \& disclose ($M$)\\{\scriptsize contestable record}};
+  \node[box, fill=lichenpale, draw=lichen, minimum width=2.75cm] (P2b) at (9.75, 3.92) {Prior hearing ($E,S$)\\{\scriptsize voices admitted}};
+  \node[box, fill=violetpale, draw=violet, minimum width=2.55cm] (PT) at (13.80, 4.92) {Terminal $\EndN$\\{\scriptsize same $N$-ruling,}\\{\scriptsize distinct $E,M,S$ state}};
+
+  \draw[arr, rose] (P0.east) to[out=28, in=180] (P1a.west);
+  \draw[arr, rose] (P1a.east) -- node[lab, above, text=rose] {\tiny $\gamma_1$} (P2a.west);
+  \draw[arr, rose] (P2a.east) to[out=0, in=152] (PT.west);
+
+  \draw[arr, lichen] (P0.east) to[out=-28, in=180] (P1b.west);
+  \draw[arr, lichen] (P1b.east) -- node[lab, below, text=lichen] {\tiny $\gamma_2$} (P2b.west);
+  \draw[arr, lichen] (P2b.east) to[out=0, in=-152] (PT.west);
+
+  % 2-cell double arrow cleanly centered in open channel between y=4.42 and y=5.40
+  \draw[-{Implies}, double, double distance=2pt, draw=violet, line width=0.65pt] (6.80, 5.38) -- (6.80, 4.44);
+  \node[lab, right, text=violet, align=left] at (7.00, 4.92) {\tiny 2-cell $\alpha: \gamma_1 \Rightarrow \gamma_2$\\[-1pt]\tiny compares $\Foot_M$, order \& burden};
+
+  % Bottom panel: Generative causality & foreclosure cone across spacetime slices
+  \fill[paperfill, draw=ink!40, rounded corners=3pt] (-0.25, -1.10) rectangle (15.45, 2.85);
+  \node[font=\scriptsize\bfseries, text=ink, anchor=west] at (0.0, 2.52) {(b) Generative Causality Across Spacetime Slices: Contraction of Accessible Subspace $\mathcal{F}_{s_k}(a) \subseteq \mathcal{G}_{\sigma(s_k)}^+$};
+
+  % Slices s_0, s_1, s_2, s_3 as nested ellipses representing G+ and F_s(a)
+  \foreach \x/\lbl/\ry/\fy in {1.65/$s_0$/0.80/0.58, 5.55/$s_1$/0.86/0.43, 9.55/$s_2$/0.92/0.27, 13.55/$s_3$/0.98/0.14} {
+    \draw[draw=slate, fill=slatepale!45, line width=0.6pt] (\x, 1.18) ellipse (1.08cm and \ry cm);
+    \draw[draw=rose, fill=rosepale!85, line width=0.7pt] (\x, 1.18) ellipse (0.70cm and \fy cm);
+    \node[font=\scriptsize\bfseries, text=slate] at (\x, -0.08) {\lbl: $\mathcal{G}_{\sigma(s_k)}^+$};
+  }
+  \node[font=\tiny\bfseries, text=rose] at (1.65, 1.18) {$\mathcal{F}_{s_0}(a)$};
+  \node[font=\tiny\bfseries, text=rose] at (5.55, 1.18) {$\mathcal{F}_{s_1}(a)$};
+  \node[font=\tiny\bfseries, text=rose] at (9.55, 1.18) {$\mathcal{F}_{s_2}(a)$};
+  \node[font=\tiny\bfseries, text=rose] at (13.55, 1.18) {$\emptyset$/trap};
+
+  % Transition functors
+  \draw[arr] (2.80, 1.38) -- node[lab, above] {\tiny $F_{b_0}$: $M$-erasure} (4.40, 1.38);
+  \draw[arr] (6.70, 1.38) -- node[lab, above] {\tiny $F_{b_1}$: $S$-deficit} (8.40, 1.38);
+  \draw[arr] (10.70, 1.38) -- node[lab, above] {\tiny $F_{b_2}$: $N$-exclusion} (12.40, 1.38);
+
+  % Summary note cleanly inside panel borders
+  \node[font=\scriptsize, text=amber, text width=14.6cm, align=center] at (7.60, -0.70) {Global combinatorial space $\mathcal{G}_{\sigma(s_k)}^+$ expands, while actor $a$'s accessible subspace $\mathcal{F}_{s_k}(a)$ and authorship $\mathcal{A}_{s_k}(a)$ contract into foreclosure.};
+\end{tikzpicture}
+\caption{Diachronic structure of procedural and generative injustice. (a)~In the trajectory 2-category $\Traj(\mathcal{G}^+)$, noncommuting procedures $\gamma_1$ and $\gamma_2$ share initial state $\sigma_0$ and terminal normative disposition $\EndN$ while diverging in voice footprints, stigma, and epistemic burden; a 2-cell $\alpha$ captures their procedural comparison. (b)~Under generative causality, cross-level cascades ($M$-erasure $\to$ $S$-deficit $\to$ $N$-exclusion $\to$ $E/O$-contraction) shrink actor $a$'s accessible subspace $\mathcal{F}_{s_k}(a)$ even as the global space $\mathcal{G}_{\sigma(s_k)}^+$ grows.}
+\label{fig:trajectories-foreclosure}
+\end{figure}

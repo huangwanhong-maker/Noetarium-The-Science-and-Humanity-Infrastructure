@@ -1,0 +1,299 @@
+\section{Proofs and Formal Reasoning}\label{app:proofs}
+
+This appendix provides complete proofs for all ten propositions and theorems in Sections~\ref{sec:generative-taxonomy}--\ref{sec:causality}, together with brief structural-reasoning remarks identifying the role of each hypothesis and the boundary between formal necessity and substantive normative judgment. Every finite construction, exact rational calculation, and archival count cited in these proofs is verified reproducibly by \file{check_models.py}.
+
+% ----------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:lfp-closure} (Least Fixed-Point Closure and Universal Lifting)}\label{app:proof-lfp}
+
+\begin{proof}
+Let $\mathcal{U}_{\mathrm{desc}}$ be the set of all well-typed finite syntax trees generated from $\mathcal{T}_{\sigma,0}$ and rule symbols $\mathcal{R}_\sigma$ (with parameter domains $\Theta_r$). On the complete lattice $(\mathcal{P}(\mathcal{U}_{\mathrm{desc}}), \subseteq)$, consider the one-step operator $F_\sigma(T) := T \cup \Gamma_\sigma(T)$.
+
+\emph{(1) Monotonicity and Scott-continuity.}
+If $T_1 \subseteq T_2$, then every well-typed tuple $(C_1,\dots,C_{k_r}) \in T_1^{k_r}$ also lies in $T_2^{k_r}$, so $\Gamma_\sigma(T_1) \subseteq \Gamma_\sigma(T_2)$ and hence $F_\sigma(T_1) \subseteq F_\sigma(T_2)$. Now let $\{T_\alpha\}_{\alpha \in I}$ be any non-empty directed family in $\mathcal{P}(\mathcal{U}_{\mathrm{desc}})$ (so for any $\alpha, \beta \in I$ there exists $\gamma \in I$ with $T_\alpha \cup T_\beta \subseteq T_\gamma$), and set $T^* := \bigcup_{\alpha \in I} T_\alpha$. By monotonicity, $\bigcup_{\alpha \in I} F_\sigma(T_\alpha) \subseteq F_\sigma(T^*)$. Conversely, take any $C \in F_\sigma(T^*)$. If $C \in T^*$, then $C \in T_\alpha \subseteq F_\sigma(T_\alpha)$ for some $\alpha \in I$. Otherwise $C = r(C_1,\dots,C_{k_r};\theta) \in \Gamma_\sigma(T^*)$, where each $C_i \in T^*$ belongs to some $T_{\alpha_i}$ ($1 \le i \le k_r$). Because $r$ is \emph{finitary} ($k_r < \infty$) and $\{T_\alpha\}$ is directed, an induction on $k_r$ yields a single index $\beta \in I$ such that $T_{\alpha_1} \cup \dots \cup T_{\alpha_{k_r}} \subseteq T_\beta$. Thus $(C_1,\dots,C_{k_r}) \in T_\beta^{k_r}$, whence $C \in \Gamma_\sigma(T_\beta) \subseteq F_\sigma(T_\beta) \subseteq \bigcup_{\alpha \in I} F_\sigma(T_\alpha)$. Therefore $F_\sigma(\bigcup_{\alpha \in I} T_\alpha) = \bigcup_{\alpha \in I} F_\sigma(T_\alpha)$.
+
+\emph{(2) Least fixed point and well-founded structural induction.}
+Since $\mathcal{T}_{\sigma,0} \subseteq \mathcal{T}_{\sigma,1} \subseteq \dots$ is a directed $\omega$-chain, Scott-continuity gives
+\[
+  F_\sigma(\mathcal{T}_{\sigma,\infty})
+  = F_\sigma\!\left(\bigcup_{n \ge 0} \mathcal{T}_{\sigma,n}\right)
+  = \bigcup_{n \ge 0} F_\sigma(\mathcal{T}_{\sigma,n})
+  = \bigcup_{n \ge 0} \mathcal{T}_{\sigma,n+1}
+  = \mathcal{T}_{\sigma,\infty},
+\]
+so $\mathcal{T}_{\sigma,\infty}$ is a fixed point of $F_\sigma$ containing $\mathcal{T}_{\sigma,0}$. Conversely, let $W \subseteq \mathcal{U}_{\mathrm{desc}}$ be any set containing $\mathcal{T}_{\sigma,0}$ that is closed under $\mathcal{R}_\sigma$ (i.e.\ $F_\sigma(W) \subseteq W$). We prove $\mathcal{T}_{\sigma,n} \subseteq W$ by induction on $n$: the base case $n=0$ holds by hypothesis, and if $\mathcal{T}_{\sigma,n} \subseteq W$, monotonicity yields $\mathcal{T}_{\sigma,n+1} = F_\sigma(\mathcal{T}_{\sigma,n}) \subseteq F_\sigma(W) \subseteq W$. Taking unions gives $\mathcal{T}_{\sigma,\infty} \subseteq W$, establishing leastness.
+
+Next, verify by induction on $n$ that every $C \in \mathcal{T}_{\sigma,n}$ has $d(C) \le n$ and that every immediate subterm $C_i$ of $C = r(C_1,\dots,C_{k_r};\theta)$ satisfies $d(C_i) < d(C)$ strictly by~\eqref{eq:class-depth}. Because $(\mathbb{N}, <)$ is well-founded, the strict subterm relation is well-founded on $\mathcal{T}_{\sigma,\infty}$. Hence structural induction holds over $\mathcal{T}_{\sigma,\infty}$, and the extension map $C \mapsto \den{C}_{\sigma,s}$ in~\eqref{eq:class-realization} is uniquely determined by strong recursion on $d(C)$: base values $\den{P}_{\sigma,s}$ fix $d=0$, and once $\den{C'}_{\sigma,s}$ is uniquely defined for all $d(C') < m$,~\eqref{eq:class-realization} determines $\den{C}_{\sigma,s}$ uniquely for every $C$ with $d(C) = m$.
+
+\emph{(3) Universal lifting property of $\mathcal{G}_\sigma^+ = \Free(D_\sigma)/{\sim_\sigma}$.}
+Let $\mathcal{C}$ be any category and $H : D_\sigma \to U(\mathcal{C})$ a quiver morphism (sending vertices $C \in \mathcal{T}_{\sigma,\infty}$ to objects $H(C) \in \Ob(\mathcal{C})$ and edges $e : C \to C'$ in $D_\sigma$ to morphisms $H(e) \in \Mor_{\mathcal{C}}(H(C), H(C'))$) that respects the congruence $\sim_\sigma$ (whenever paths $p \sim_\sigma q$ in $\Free(D_\sigma)$, their evaluated composites in $\mathcal{C}$ agree). Define $\widehat{H} : \Free(D_\sigma) \to \mathcal{C}$ on objects by $\widehat{H}(C) := H(C)$, on empty identity paths by $\widehat{H}(\mathrm{id}_C) := \mathrm{id}_{H(C)}$, and on a finite path $p = e_m \cdot \dots \cdot e_1$ by $\widehat{H}(p) := H(e_m) \circ_{\mathcal{C}} \dots \circ_{\mathcal{C}} H(e_1)$. Associativity and identity laws in $\mathcal{C}$ guarantee $\widehat{H}(p \cdot q) = \widehat{H}(p) \circ_{\mathcal{C}} \widehat{H}(q)$, so $\widehat{H}$ is a functor. Since $H$ respects $\sim_\sigma$, $\widehat{H}$ is constant on every $\sim_\sigma$-equivalence class $[p]$, inducing a well-defined functor $\widetilde{H}([p]) := \widehat{H}(p)$ on the quotient category $\mathcal{G}_\sigma^+ = \Free(D_\sigma)/{\sim_\sigma}$. For uniqueness, any functor $K : \mathcal{G}_\sigma^+ \to \mathcal{C}$ agreeing with $H$ on vertices and length-$1$ arrows must agree with $\widetilde{H}$ on all identities and, by induction on path length $m$ using functoriality $K([e_m \cdot p']) = K([e_m]) \circ K([p'])$, on every morphism in $\mathcal{G}_\sigma^+$.
+\end{proof}
+
+\begin{remark}[Why finitariness matters]
+Dropping finitariness ($k_r < \infty$) breaks Scott-continuity at stage $\omega$: an infinitary formation rule taking countably many inputs $(C_0, C_1, \dots)$ with $d(C_n) = n$ would produce a new descriptor only at transfinite ordinal stage $\omega + 1$, outside $\bigcup_{n \ge 0} \mathcal{T}_{\sigma,n}$. Requiring finitary rules guarantees that every behavioral class in $\mathcal{T}_{\sigma,\infty}$ is finitely constructible and auditable by finite derivation trees.
+\end{remark}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:infinity} (Syntactic Infinity, Extensional Separation, and Non-Exhaustibility)}\label{app:proof-infinity}
+
+\begin{proof}
+Let $p \in \mathcal{T}_{\sigma,0}$ be a primitive behavioral class on specification $\sigma$.
+
+\emph{(1) Syntactic infinity.}
+Case~A: Suppose parallel coupling $\otimes_{\Phi}$ preserves a strictly additive rank function $\rho : \mathcal{T}_{\sigma,\infty} \to \mathbb{N}_{>0}$ satisfying $\rho(C_1 \otimes_{\Phi} C_2) = \rho(C_1) + \rho(C_2)$ and $C \sim_\sigma C' \implies \rho(C) = \rho(C')$. Define $p^{\otimes 1} := p$ and $p^{\otimes (k+1)} := p^{\otimes k} \otimes_{\Phi} p$. By induction, $\rho(p^{\otimes k}) = k\,\rho(p)$, which is strictly increasing in $k \ge 1$. Because $\rho$ is invariant under $\sim_\sigma$, the equivalence classes $\{[p^{\otimes k}]\}_{k \ge 1}$ are pairwise distinct in $\Ob(\mathcal{G}_\sigma^+)$.
+Case~B: Suppose instead meta-reflection $\Meta$ preserves a strictly increasing reflection-depth invariant $\delta : \mathcal{T}_{\sigma,\infty} \to \mathbb{N}$ with $\delta(\Meta(C)) = \delta(C) + 1$ compatible with $\sim_\sigma$. Defining $p_0 := p$ and $p_{k+1} := \Meta(p_k)$ yields pairwise distinct objects with $\delta(p_k) = \delta(p) + k$.
+In either case, $|\Ob(\mathcal{G}_\sigma^+)| \ge \aleph_0$.
+
+\emph{(2) Constructive extensional separation.}
+Define recursively $C_0 \in \mathcal{T}_{\sigma,0}$ (given by hypothesis with exact length $m_0 \ge 1$) and $C_{k+1} := r_{\mathrm{nest}}(C_k; \theta_k) \in \mathcal{T}_{\sigma,k+1}$ for each $k \ge 0$. We prove two claims by induction on $k$:
+\begin{itemize}
+  \item \emph{Exact length invariant:} Every history $h \in \den{C_k}_{\sigma,s}$ has exact event count $|h| = m_0 + k$. For $k=0$, this holds by hypothesis on $C_0$. For $k+1$, any $h \in \den{C_{k+1}}_{\sigma,s}$ must by~\eqref{eq:class-realization} admit a subhistory $h_1 \preccurlyeq h$ with $h_1 \in \den{C_k}_{\sigma,s}$ and $\Phi_{r_{\mathrm{nest}},\sigma}(h; h_1, \theta_k)$ enforcing $|h| = |h_1| + 1$. By the inductive hypothesis $|h_1| = m_0 + k$, hence $|h| = m_0 + k + 1$.
+  \item \emph{Non-emptiness:} Since $\den{C_0}_{\sigma,s} \neq \emptyset$ and $\mathcal{H}_s$ contains arbitrarily long event chains extending any finite prefix by one new terminal event satisfying $\Phi_{r_{\mathrm{nest}},\sigma}$, induction yields a witness history $h^{(k)} \in \den{C_k}_{\sigma,s}$ of length $m_0 + k$ for every $k \ge 0$.
+\end{itemize}
+Because distinct indices $j \neq k$ force $m_0 + j \neq m_0 + k$, the extensions $\{\den{C_k}_{\sigma,s}\}_{k \ge 0}$ are pairwise disjoint and non-empty. In particular, for every $k \ge 1$,
+\[
+  h^{(k)} \in \den{C_k}_{\sigma,s} \setminus \bigcup_{j < k} \den{C_j}_{\sigma,s},
+\]
+establishing~\eqref{eq:ext-sep}.
+
+\emph{(3) Uncountability of continuous realizations.}
+If primitive conduct class $p_O \in B_{\sigma,0,O}$ realizes trajectories $x : [a,b] \to X$ where $X$ contains a non-degenerate closed interval $[u,v]$ ($u < v$), assigning to each $r \in [u,v]$ the constant trajectory $x_r(t) \equiv r$ produces an injection $[u,v] \hookrightarrow \mathcal{H}_s$, giving $|\mathcal{H}_s| \ge |[u,v]| = 2^{\aleph_0}$.
+
+\emph{(4) Non-exhaustibility by finite lists.}
+Let $F \subset \mathcal{T}_{\sigma,\infty}$ be any finite extensional list of forbidden descriptors, and set $D_{\max} := \max\{d(C) : C \in F\}$ (or maximum length $m_{\max}$ across members of $F$). Whenever an injustice-bearing organization occurs at construction depth $k > D_{\max}$ (for instance, an unreviewable nested meta-review at depth $D_{\max} + 1$ whose witness history lies outside $\bigcup_{C \in F} \den{C}_{\sigma,s}$ by part~(2)), $F$ fails to detect it. Deciding injustice across $\mathcal{G}_\sigma^+$ therefore requires \emph{intensional structural invariants} (predicates preserved or checkable across all rules $r \in \mathcal{R}_\sigma$).
+\end{proof}
+
+\begin{remark}[What happens under inequality-only nesting ($|h| \ge |h_1| + 1$)?]
+If $\Phi_{r_{\mathrm{nest}},\sigma}$ requires only $|h| \ge |h_1| + 1$ rather than exact equality $|h| = |h_1| + 1$ (and $C_0$ admits all histories of length $\ge m_0$), then $\den{C_{k+1}}_{\sigma,s} \subseteq \den{C_k}_{\sigma,s}$ is a \emph{strictly descending} chain: each witness $h^{(k)}$ of exact length $m_0 + k$ belongs to $\den{C_k}_{\sigma,s} \setminus \den{C_{k+1}}_{\sigma,s} \neq \emptyset$. The extensions are still infinitely many and pairwise distinct, though novelty reverses to strict specialization rather than disjointness. Separating the two cases illustrates why syntactic growth alone never settles extensional geometry without inspecting $\Phi_{r,\sigma}$.
+\end{remark}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:hermeneutical} (Decomposition of Hermeneutical Injustice)}\label{app:proof-hermeneutical}
+
+\begin{proof}
+Let $h \in \mathcal{H}_s$ be a realized history involving subject $a$ that exhibits a hermeneutical coverage gap relative to $\mathcal{D}_s$: there exists $C^* \in \mathcal{T}_{\sigma,\infty}$ (or in an admissible specification extension $\sigma'$) with $\Cov_{\sigma,s}(C^*, h) = 1$, while $\Cov_{\sigma,s}(C, h) = 0$ for every $C \in \Ob(\mathcal{D}_s)$.
+
+\emph{(1) Remediable lag under authorship.}
+If $a$ possesses an effective meta-behavioral intervention $m \in \mathcal{A}_s(a)$ inducing a revision functor $F_m : \mathcal{D}_s \to \mathcal{D}_{s'}$ with $C^* \in \Ob(\mathcal{D}_{s'})$, enacting the one-step trajectory $\gamma = m : \sigma_s \to \sigma_{s'}$ produces successor slice $s'$ in which $C^* \in \Ob(\mathcal{D}_{s'})$ faithfully covers the migrated record $h'$ ($\Cov_{\sigma',s'}(C^*, h') = 1$). Because functorial migration along $F_m$ (e.g.\ left Kan extension over ontologies; \citealt{huang2026foundations}) preserves existing legacy seals, the coverage gap is resolved in one finite step without overwriting historical records.
+
+\emph{(2) Omission/distortion dichotomy under authorship barrier.}
+Assume no $m \in \mathcal{A}_s(a)$ can place $C^*$ into $\mathcal{D}_{s'}$, and let $\tau : \mathcal{H}_s \to \Ob(\mathcal{D}_s) \cup \{\bot\}$ be any intake classification map restricted to the dominant taxonomy $\mathcal{D}_s$. Exhaustively, either:
+\begin{itemize}
+  \item $\tau(h) = \bot$, in which case $h$ receives no institutional entry in $\mathcal{D}_s$ (producing manifest silence at $M$); or
+  \item $\tau(h) = C'$ for some $C' \in \Ob(\mathcal{D}_s)$, in which case the coverage-gap hypothesis forces $\Cov_{\sigma,s}(C', h) = 0$, meaning $C'$ fails to preserve the active levels, facets, or relational valence of $h$ (producing distorting misclassification at $S$ or $N$).
+\end{itemize}
+
+\emph{(3) Institutional persistence under willful hermeneutical ignorance.}
+Suppose $C_a \in \Ob(\mathcal{F}_s(a)) \setminus \Ob(\mathcal{D}_s)$ satisfies $\Cov_{\sigma,s}(C_a, h) = 1$. Then $h$ is already epistemically intelligible within $a$'s constituency at $E$ and $S$. If dominant custodians holding $\mathcal{A}_s(\mathrm{dom})$ decline to admit an inclusion functor $\iota : \mathcal{F}_s(a) \to \mathcal{D}_{s'}$ with $\iota(C_a) \in \Ob(\mathcal{D}_{s'})$, then $C_a \notin \Ob(\mathcal{D}_{s'})$, so the institutional intake dichotomy of part~(2) continues to apply at $N$ despite complete epistemic articulation inside $a$'s constituency.
+\end{proof}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:emergence} (Compositional Emergence of Structural Injustice)}\label{app:proof-emergence}
+
+\begin{proof}
+We construct an explicit finite three-community exchange model inside $\mathcal{G}_\sigma^+$ and verify all three claims.
+
+Let $A_s = \{a_1, a_2, a_3\}$. Each unordered pair $\{a_i, a_j\}$ maintains a bilateral credit balance $w_{ij} \in \{-1, 0, +1\}$ satisfying skew-symmetry $w_{ij} = -w_{ji}$ and an identical symmetric bilateral credit ceiling $|w_{ij}| \le 1$. Define primitive O-level behaviors in $\mathcal{T}_{\sigma,0}$:
+\begin{itemize}
+  \item $b_0$: $a_1$ requests a routine service from $a_2$, updating $w_{12} : 0 \mapsto -1$ (and $w_{21} : 0 \mapsto +1$);
+  \item $b_1$: $a_2$ withholds a subsequent bilateral service request from $a_1$ whenever $w_{12} = -1$;
+  \item $b_2$: $a_3$ withholds a bilateral service request from $a_1$ whenever $w_{13} = -1$ (refusing settlement via third-party credit under the bilateral organizing rule $\Phi_{\mathrm{bilat}}$).
+\end{itemize}
+Define local permissibility $J_{\mathrm{loc}}(b) = 1$ iff $b$ enforces the symmetric ceiling $|w_{ij}| \le 1$ identically across all pairs without identity bias. Clearly $J_{\mathrm{loc}}(b_0) = J_{\mathrm{loc}}(b_1) = J_{\mathrm{loc}}(b_2) = 1$.
+
+Take initial state $w^{(0)} = (w_{12}, w_{13}, w_{23}) = (0, -1, +1)$. Observe that $a_1$'s net multilateral balance is $-1$, $a_2$'s is $+1$, and $a_3$'s is $0$ (zero-sum across the network), and that $a_1$ has not breached any ceiling. Consider the depth-$2$ generated class $C = r_{\mathrm{enfc}}(b_0, b_1, b_2; \Phi_{\mathrm{bilat}}) = (b_1 \otimes b_2) \circ b_0 \in \mathcal{T}_{\sigma,2}$, realized by history $h = [b_0, (b_1 \parallel b_2)] \in \den{C}_{\sigma,s}$. After $b_0$, the balance vector becomes $w^{(1)} = (-1, -1, +1)$. Now both counterparties $a_2$ and $a_3$ have reached the bilateral ceiling with $a_1$, so concurrent enforcement $b_1 \otimes b_2$ lawfully withholds service from $a_1$ on every outgoing edge. In successor slice $s'$, $a_1$'s accessible service-acquisition subspace collapses to $\mathcal{F}_{s',O}^{\mathrm{acq}}(a_1) = \emptyset$, violating the systemic participation floor ($J_{\mathrm{sys}}(C, h) = 0$) even though every constituent primitive satisfied $J_{\mathrm{loc}} = 1$.
+
+\emph{(3) Insufficiency of single-instance repair without altering $\Phi_{\mathrm{bilat}}$.}
+Suppose we repair only one instance (for instance, granting $a_1$ a one-time exception on edge $(1,2)$ or permuting labels $(a_1, a_2, a_3)$) while retaining the bilateral non-transferable organizing predicate $\Phi_{\mathrm{bilat}}$. By $S_3$-symmetry of the three-actor network, any directed cyclic imbalance (such as $w_{21} = -1, w_{23} = -1, w_{13} = +1$ for $a_2$) satisfies the identical local rules and again collapses an actor's acquisition set to $\emptyset$ inside $\den{C}_{\sigma,s}$. By contrast, modifying the organizing predicate from $\Phi_{\mathrm{bilat}}$ to multilateral clearing/transferability $\Phi_{\mathrm{clear}}$ replaces edgewise constraints $|w_{ij}| \le 1$ with net-position constraints $|\sum_j w_{ij}| \le c_{\mathrm{net}}$ (or routes $a_2$'s $+1$ claim on $a_3$ against $a_1$'s balance via clearing), strictly restoring non-empty service acquisition—matching the empirical drop from $93$ to $2$ withholdings between bilateral and transferable credit in Table~\ref{tab:koinonia-reaudit}.
+\end{proof}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:nonrecover} (Record Ambiguity, Projection Blindness, and Count Blindness)}\label{app:proof-nonrecover}
+
+\begin{proof}
+\emph{Universal factorization criterion.}
+($\Rightarrow$) Suppose $g = q \circ \pi$ for some $q : \mathcal{R} \to \mathcal{Y}$. Then $\pi(h_1) = \pi(h_2)$ implies $g(h_1) = q(\pi(h_1)) = q(\pi(h_2)) = g(h_2)$, so $\ker(\pi) \subseteq \ker(g)$.
+($\Leftarrow$) Conversely, assume~\eqref{eq:factor-cond}. Fix an arbitrary default element $y_0 \in \mathcal{Y}$ (assuming $\mathcal{Y} \neq \emptyset$; if $\mathcal{H}_s = \emptyset$ the empty map suffices). For each $r \in \mathcal{R}$, if $r \in \operatorname{im}(\pi)$, choose any $h \in \pi^{-1}(r)$ and set $q(r) := g(h)$; if $r \notin \operatorname{im}(\pi)$, set $q(r) := y_0$. By~\eqref{eq:factor-cond}, $q(r)$ is independent of the choice of representative $h \in \pi^{-1}(r)$, and for every $h \in \mathcal{H}_s$, $(q \circ \pi)(h) = q(\pi(h)) = g(h)$.
+
+Now exhibit explicit kernel-pair collisions violating~\eqref{eq:factor-cond} for each of the three canonical records:
+\begin{enumerate}
+  \item \emph{Normative projection $\pi_N$:} Let $h_1$ contain $12$ admitted submissions and $2$ failed/refused attempts, and $h_2$ contain $12$ admitted submissions and $8$ failed/refused attempts (or $h_1$ voluntary non-attempt vs.\ $h_2$ refused release submission). Then $\pi_N(h_1) = \pi_N(h_2) = 12$, whereas total attempted submissions satisfy $g(h_1) = 14 \neq 20 = g(h_2)$ (and exclusion indicators diverge). Hence $g$ cannot factor through $\pi_N$.
+  \item \emph{Manifest projection $\pi_M$:} Let $\pi_M$ record either discrete buffer samples $(x(0), x(2), x(4)) = (1, 2, 1)$~MiB (as in \citealt{huang2026taxonomy}) or web-portal entries while excluding an authorized telephone line. Two trajectories $h_1, h_2$ with identical samples (one staying below a $3$~MiB duty threshold on $[0,4]$, the other peaking at $3.5$~MiB at $t=1$), or two histories with identical empty portal logs (one giving timely notice by telephone, the other omitting notice), satisfy $\pi_M(h_1) = \pi_M(h_2)$ yet $g(h_1) \neq g(h_2)$.
+  \item \emph{Organizational count summary $\pi_{\mathrm{count}}$:} For $h_{\mathrm{A}} = [\mathrm{disclose}, \mathrm{receive}, \mathrm{consider}, \mathrm{decide}]$ and $h_{\mathrm{B}} = [\mathrm{disclose}, \mathrm{decide}, \mathrm{receive}, \mathrm{consider}]$ in~\eqref{eq:org-histories}, the multiset count vector over $\{\mathrm{disclose}, \mathrm{receive}, \mathrm{consider}, \mathrm{decide}\}$ is identical:
+  \[
+    \pi_{\mathrm{count}}(h_{\mathrm{A}}) = (1,1,1,1) = \pi_{\mathrm{count}}(h_{\mathrm{B}}).
+  \]
+  Yet the organizing predicate $\Phi_{\mathrm{prior}}$ of $C_{\mathrm{prior}}$ requires $\mathrm{pos}(\mathrm{disclose}) < \mathrm{pos}(\mathrm{receive}) < \mathrm{pos}(\mathrm{consider}) < \mathrm{pos}(\mathrm{decide})$. Evaluating indices gives $(0 < 1 < 2 < 3)$ (true) for $h_{\mathrm{A}}$ and $(0 < 2 < 3 \not< 1)$ (false) for $h_{\mathrm{B}}$. Hence $g_{C_{\mathrm{prior}}}(h_{\mathrm{A}}) = 1 \neq 0 = g_{C_{\mathrm{prior}}}(h_{\mathrm{B}})$, proving that no function of primitive counts can decide generated-class membership.
+\end{enumerate}
+\end{proof}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:noncomm} (Procedural Noncommutativity and Endpoint Non-Sufficiency)}\label{app:proof-noncomm}
+
+\begin{proof}
+\emph{(1) Exhaustive proof of retention--qualification noncommutativity~\eqref{eq:dq-qd}.}
+For every state $x = (r, q, v) \in \{0,1\}^3$, direct substitution of $Q(r,q,v) = (r, q, rq)$ and $D(r,q,v) = (0, q, v)$ yields
+\[
+  (D \circ Q)(r, q, v) = D(r, q, rq) = (0, q, rq), \qquad
+  (Q \circ D)(r, q, v) = Q(0, q, v) = (0, q, 0 \cdot q) = (0, q, 0).
+\]
+Comparing coordinates, the first two coordinates $(0, q)$ always agree, whereas the third coordinate disagrees if and only if $rq \neq 0$. Over $\{0,1\}$, $rq = 1 \iff r = 1 \text{ and } q = 1$, regardless of $v \in \{0,1\}$. Therefore $(D \circ Q)(x) \neq (Q \circ D)(x)$ holds \emph{if and only if} $x \in \{(1,1,0), (1,1,1)\}$, and specifically $(D \circ Q)(1,1,0) = (0,1,1) \neq (0,1,0) = (Q \circ D)(1,1,0)$.
+
+\emph{(2) Epistemic-procedural noncommutativity and endpoint non-sufficiency.}
+Represent a slice-state in $\Traj(\mathcal{G}^+)$ by $\sigma = (n, v, r_S, f_O, h_M)$, where $n \in \{\mathrm{open}, \mathrm{suspended}\}$ is formal access at $N$, $v \in \{0,1\}$ records whether actor $a$'s testimony has been admitted, $r_S \in \mathbb{Z}_{\le 0}$ tracks cumulative public social stigma at $S$, $f_O \in \{0,1\}$ records uninterrupted operational access at $O$, and $h_M$ is the ordered manifest voice footprint $\Foot_M$. Starting from $\sigma_0 = (\mathrm{open}, 0, 0, 1, [\mathrm{flag}])$, define:
+\begin{align*}
+  b_{\mathrm{susp}}(n, v, r_S, f_O, h_M) &:= (\mathrm{suspended},\, v,\, r_S - 1,\, 0,\, h_M \mathbin{\Vert} [\mathrm{susp}]), \\
+  b_{\mathrm{hear}}(n, v, r_S, f_O, h_M) &:= (n,\, 1,\, r_S,\, f_O,\, h_M \mathbin{\Vert} [\mathrm{hear}(a)]), \\
+  b_{\mathrm{restore}}(n, v, r_S, f_O, h_M) &:= (\mathrm{open},\, v,\, r_S,\, f_O,\, h_M \mathbin{\Vert} [\mathrm{restore}]).
+\end{align*}
+Evaluating both compositions of $b_{\mathrm{susp}}$ and $b_{\mathrm{hear}}$ at $\sigma_0$ gives
+\begin{align*}
+  (b_{\mathrm{hear}} \circ b_{\mathrm{susp}})(\sigma_0) &= (\mathrm{suspended},\, 1,\, -1,\, 0,\, [\mathrm{flag}, \mathrm{susp}, \mathrm{hear}(a)]), \\
+  (b_{\mathrm{susp}} \circ b_{\mathrm{hear}})(\sigma_0) &= (\mathrm{suspended},\, 1,\, -1,\, 0,\, [\mathrm{flag}, \mathrm{hear}(a), \mathrm{susp}]),
+\end{align*}
+which differ strictly in $\Foot_M$ (proving~\eqref{eq:noncomm}). Evaluating the two complete procedures $\gamma_1 := b_{\mathrm{restore}} \circ b_{\mathrm{hear}} \circ b_{\mathrm{susp}}$ and $\gamma_2 := b_{\mathrm{restore}} \circ b_{\mathrm{hear}}$ gives
+\begin{align*}
+  \mathrm{Eval}(\gamma_1)(\sigma_0) &= (\mathrm{open},\, 1,\, -1,\, 0,\, [\mathrm{flag}, \mathrm{susp}, \mathrm{hear}(a), \mathrm{restore}]), \\
+  \mathrm{Eval}(\gamma_2)(\sigma_0) &= (\mathrm{open},\, 1,\, 0,\, 1,\, [\mathrm{flag}, \mathrm{hear}(a), \mathrm{restore}]).
+\end{align*}
+Both trajectories terminate in the identical normative state $\EndN(\gamma_1) = \EndN(\gamma_2) = \mathrm{open}$, yet diverge on $\Foot_M$, operational continuity ($f_O = 0$ vs.\ $1$), and residual social stigma ($r_S = -1$ vs.\ $0$).
+
+\emph{(3) Impossibility of endpoint reduction.}
+Applying Proposition~\ref{prop:nonrecover} with record map $\pi := \EndN$, the pair $(\gamma_1, \gamma_2)$ satisfies $\EndN(\gamma_1) = \EndN(\gamma_2)$ while any procedural justice evaluator $J_{\mathrm{proc}}$ distinguishing $(\gamma_1, \gamma_2)$ yields $J_{\mathrm{proc}}(\gamma_1) \neq J_{\mathrm{proc}}(\gamma_2)$. Hence $J_{\mathrm{proc}}$ does not factor through $\EndN$ and must evaluate 1-morphisms and 2-cells $\alpha : \gamma_1 \Rightarrow \gamma_2$ directly.
+\end{proof}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:power-poset} (Local Intervention Capacity Partial Order and Non-Collapse)}\label{app:proof-power-poset}
+
+\begin{proof}
+\emph{(1) Partial order on the quotient.}
+The relation $a \sim b \iff K_s(a) = K_s(b)$ is clearly reflexive, symmetric, and transitive, partitioning $A_s$ into equivalence classes $[a] \in A_s/{\sim}$. If $a' \sim a$ and $b' \sim b$, then $K_s(a') = K_s(a)$ and $K_s(b') = K_s(b)$, so $K_s(a') \subseteq K_s(b') \iff K_s(a) \subseteq K_s(b)$; hence $[a] \preceq [b]$ is well-defined independently of representatives. Reflexivity ($K_s(a) \subseteq K_s(a)$) and transitivity ($K_s(a) \subseteq K_s(b) \subseteq K_s(c) \implies K_s(a) \subseteq K_s(c)$) are inherited from set inclusion. For antisymmetry, $[a] \preceq [b]$ and $[b] \preceq [a]$ yield $K_s(a) \subseteq K_s(b)$ and $K_s(b) \subseteq K_s(a)$, hence $K_s(a) = K_s(b)$, which by definition means $a \sim b$, i.e.\ $[a] = [b]$.
+
+\emph{(2) Non-totality (antichain existence).}
+Suppose $m \in K_s(a_m) \setminus K_s(a_q)$ and $q \in K_s(a_q) \setminus K_s(a_m)$. Then $K_s(a_m) \not\subseteq K_s(a_q)$ (witnessed by $m$) and $K_s(a_q) \not\subseteq K_s(a_m)$ (witnessed by $q$), so neither $[a_m] \preceq [a_q]$ nor $[a_q] \preceq [a_m]$ holds; $\{[a_m], [a_q]\}$ is a two-element antichain.
+
+\emph{(3) Non-canonicity of scalar rankings.}
+Restrict to the symmetric subposet $P_2 = \{\emptyset, \{m\}, \{q\}, \{m,q\}\}$ (which embeds into the five-element Hasse diagram of Figure~\ref{fig:power-poset}). Let $W : P_2 \to \mathbb{R}$ be any strictly order-preserving scalar map ($X \subsetneq Y \implies W(X) < W(Y)$). By trichotomy on $\mathbb{R}$, exactly one of three cases holds:
+\begin{itemize}
+  \item $W(\{m\}) < W(\{q\})$ or $W(\{m\}) > W(\{q\})$: then $W$ fails to be invariant under the unique non-trivial order-automorphism $\tau : P_2 \to P_2$ swapping $\{m\} \leftrightarrow \{q\}$ and fixing $\emptyset, \{m,q\}$. Hence the ranking is not determined by the order structure alone and implicitly injects an asymmetric external weight favoring one lever over the other.
+  \item $W(\{m\}) = W(\{q\})$: then $W$ maps two distinct, incomparable institutional powers to identical scalar scores, erasing their qualitative difference (and violating injectivity on incomparable elements).
+\end{itemize}
+In every case, collapsing the partial order into a scalar index requires external normative assumptions beyond set inclusion.
+\end{proof}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:lockin} (Linear Gap Persistence, Nonlinear Lock-In, and Finite Hitting Time)}\label{app:proof-lockin}
+
+\begin{proof}
+\emph{(1) Closed-form linear recurrence~\eqref{eq:linear-gap}.}
+We verify~\eqref{eq:linear-gap} by induction on $t \ge 0$. At $t=0$, $\rho^0 d_0 + b(1-\rho^0)/(1-\rho) = d_0$. Assuming the formula holds at $t$,
+\[
+  d_{t+1} = \rho d_t + b
+  = \rho\!\left(\rho^t d_0 + \frac{b(1-\rho^t)}{1-\rho}\right) + b
+  = \rho^{t+1} d_0 + \frac{b(\rho - \rho^{t+1} + 1 - \rho)}{1-\rho}
+  = \rho^{t+1} d_0 + \frac{b(1-\rho^{t+1})}{1-\rho}.
+\]
+Because $0 \le \rho < 1$, $\lim_{t \to \infty} \rho^t = 0$, giving $\lim_{t \to \infty} d_t = b/(1-\rho)$. In particular, if $b = 0$, then $d_t = \rho^t d_0 \to 0$ geometrically. (For $\rho = 3/5$, $b = 2/25$, $d_0 = 1/10$, exact rational evaluation gives $d_1 = 7/50 = 0.14$, $d_2 = 41/250 = 0.164$, $d_3 = 223/1250 = 0.1784$, and $d_\infty = 1/5 = 0.2$.)
+
+\emph{(2) Forward-invariance of the nonlinear threshold trap $U$.}
+Assume $(m_0, r_0) \in U$, so $r_0 < \theta_S$ and $\phi(\lambda \psi(r_0, 1), r_0) \le r_0$. We prove by induction on $t \ge 0$ that for any sequence of endogenous effort choices $(u_t)_{t \ge 0} \subset [0,1]$, $r_t \le r_0 < \theta_S$. The base case $t=0$ holds immediately. Assume $r_t \le r_0$. Since $u_t \le 1$ and $\psi$ is non-decreasing in both coordinates,
+\[
+  m_{t+1} = \psi(r_t, u_t) \le \psi(r_0, 1).
+\]
+Since $\lambda \ge 0$ and $\phi$ is non-decreasing in both coordinates,
+\[
+  r_{t+1} = \phi(\lambda m_{t+1}, r_t) \le \phi\bigl(\lambda \psi(r_0, 1),\, r_0\bigr) \le r_0 < \theta_S.
+\]
+Hence $r_t \le r_0 < \theta_S$ for all $t \ge 0$, which forces $\mathcal{A}_{s_t}(a) = \emptyset$ identically across all future slices regardless of effort $u_t \in [0,1]$.
+
+\emph{Non-vacuity and exponential contraction witness.}
+Let $\psi(r, u) = r \cdot u$, $\phi(z, r) = \tfrac{1}{2}r + \tfrac{1}{2}z$, $\theta_S = \tfrac{1}{2}$, and $\lambda = \tfrac{4}{5}$. Then for every $r \in [0, \theta_S)$, $\phi(\lambda \psi(r, 1), r) = \tfrac{1}{2}r + \tfrac{2}{5}r = \tfrac{9}{10}r \le r$, so the entire sub-threshold strip $[0,1] \times [0, \tfrac{1}{2})$ lies inside $U$, and even under maximal effort $u_t \equiv 1$, standing decays exponentially as $r_t = (9/10)^t r_0 \to 0$.
+
+\emph{(3) Explicit finite hitting-time escape bound~\eqref{eq:hitting-time}.}
+Now apply the exogenous intervention $\psi_{\mathrm{ind}}(r, u) = \max(r, c_0)\, u$ ($c_0 > 0$) with updated reception $\lambda' \in (0,1]$ satisfying $\lambda' c_0 > \theta_S > r_0$, under $\phi(z, r) = (1 - \alpha) r + \alpha z$ ($\alpha \in (0,1]$) and feasible effort $u_t \equiv 1$.
+
+If $\alpha = 1$, then $r_1 = \lambda' \max(r_0, c_0) \ge \lambda' c_0 > \theta_S$, so authorship is restored in $T^* = 1$ step.
+
+Suppose $\alpha \in (0,1)$. Because $\max(r_t, c_0) \ge c_0$ for every $t \ge 0$,
+\[
+  r_{t+1} = (1 - \alpha) r_t + \alpha \lambda' \max(r_t, c_0)
+  \ge (1 - \alpha) r_t + \alpha \lambda' c_0.
+\]
+Define the auxiliary linear comparison sequence $\underline{r}_0 := r_0$ and $\underline{r}_{t+1} := (1 - \alpha)\underline{r}_t + \alpha \lambda' c_0$. Since $1 - \alpha > 0$, the map $x \mapsto (1 - \alpha) x + \alpha \lambda' c_0$ is strictly increasing; induction immediately gives $r_t \ge \underline{r}_t$ for all $t \ge 0$. Set $\Delta_t := \lambda' c_0 - \underline{r}_t$. Then
+\[
+  \Delta_{t+1} = \lambda' c_0 - (1 - \alpha)\underline{r}_t - \alpha \lambda' c_0
+  = (1 - \alpha)(\lambda' c_0 - \underline{r}_t) = (1 - \alpha)\Delta_t,
+\]
+whence $\Delta_t = (1 - \alpha)^t (\lambda' c_0 - r_0)$ and therefore
+\[
+  \underline{r}_t = \lambda' c_0 - (1 - \alpha)^t (\lambda' c_0 - r_0).
+\]
+Since $r_0 < \theta_S < \lambda' c_0$, both $\lambda' c_0 - r_0 > 0$ and $\lambda' c_0 - \theta_S > 0$, with $(\lambda' c_0 - r_0)/(\lambda' c_0 - \theta_S) > 1$. Consequently,
+\begin{align*}
+  \underline{r}_t \ge \theta_S
+  &\iff (1 - \alpha)^t (\lambda' c_0 - r_0) \le \lambda' c_0 - \theta_S \\
+  &\iff (1 - \alpha)^t \le \frac{\lambda' c_0 - \theta_S}{\lambda' c_0 - r_0} \\
+  &\iff t \ln(1 - \alpha) \le \ln\!\left(\frac{\lambda' c_0 - \theta_S}{\lambda' c_0 - r_0}\right) \\
+  &\iff t \ge \frac{\ln\!\bigl((\lambda' c_0 - r_0)/(\lambda' c_0 - \theta_S)\bigr)}{-\ln(1 - \alpha)},
+\end{align*}
+where the last step divides by $-\ln(1 - \alpha) > 0$. Setting $T^*$ to the ceiling in~\eqref{eq:hitting-time} therefore guarantees $r_{T^*} \ge \underline{r}_{T^*} \ge \theta_S$, restoring taxonomic authorship in at most $T^*$ finite slices.
+\end{proof}
+
+\begin{remark}[Structural difference between linear drift and status-gated traps]
+Theorem~\ref{thm:lockin} explains why institutional designs that tie archival visibility to prior standing are qualitatively more hazardous than constant-bias systems. Under linear bias~\eqref{eq:linear-gap}, simply stopping present discrimination ($b \mapsto 0$) allows disparities to decay geometrically on their own. Under status-gated recording~\eqref{eq:monotone-coupling}, stopping overt active bias after an initial shock is \emph{insufficient} because the multiplicative coupling itself sustains foreclosure; recovery strictly requires decoupling archival custody from standing via an exogenous floor $c_0$ exceeding $\theta_S / \lambda'$.
+\end{remark}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Proposition~\ref{prop:cap-cond} (Capacity--Condition Separability in Remedial Design)}\label{app:proof-cap-cond}
+
+\begin{proof}
+By hypothesis, $C^* \in \mathcal{F}_{s_0}(a)$ satisfies $\mathrm{Req}_{\mathcal{K}}(C^*) \subseteq \mathcal{K}_{s_0}(a)$ and $\mathrm{Req}_{\mathcal{E}}(C^*) \subseteq \mathcal{E}_{s_0}(a)$, while after longitudinal foreclosure to slice $s_t$, both requirements fail:
+\[
+  \mathrm{Req}_{\mathcal{K}}(C^*) \not\subseteq \mathcal{K}_{s_t}(a)
+  \qquad\text{and}\qquad
+  \mathrm{Req}_{\mathcal{E}}(C^*) \not\subseteq \mathcal{E}_{s_t}(a).
+\]
+\emph{(1) Failure of condition-only repair:} If an intervention produces slice $s'$ with $\mathcal{E}_{s'}(a) = \mathcal{E}_{s_0}(a)$ while leaving $\mathcal{K}_{s'}(a) = \mathcal{K}_{s_t}(a)$, then $\mathrm{Req}_{\mathcal{K}}(C^*) \not\subseteq \mathcal{K}_{s'}(a)$. By the conjunctive membership criterion~\eqref{eq:conjunctive-real}, $C^* \notin \mathcal{F}_{s'}(a)$.
+
+\emph{(2) Failure of capacity-only repair:} Symmetrically, if an intervention restores $\mathcal{K}_{s'}(a) = \mathcal{K}_{s_0}(a)$ while leaving $\mathcal{E}_{s'}(a) = \mathcal{E}_{s_t}(a)$, then $\mathrm{Req}_{\mathcal{E}}(C^*) \not\subseteq \mathcal{E}_{s'}(a)$, so again~\eqref{eq:conjunctive-real} forces $C^* \notin \mathcal{F}_{s'}(a)$.
+
+\emph{(3) Necessity of dual-target repair:} Conversely, restoring $C^* \in \mathcal{F}_{s'}(a)$ by~\eqref{eq:conjunctive-real} holds if and only if $\mathrm{Req}_{\mathcal{K}}(C^*) \subseteq \mathcal{K}_{s'}(a)$ \emph{and} $\mathrm{Req}_{\mathcal{E}}(C^*) \subseteq \mathcal{E}_{s'}(a)$, which strictly requires modifying both $\mathcal{K}$ and $\mathcal{E}$ relative to slice $s_t$.
+\end{proof}
+
+% ----------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:underdet} (Minimax Causal Underdetermination and Interventional Non-Identifiability)}\label{app:proof-underdet}
+
+\begin{proof}
+\emph{(1) Exact minimax lower bound on collision fibers.}
+Let $h_1 \in \mathcal{H}_{\mathrm{choice}}$ and $h_2 \in \mathcal{H}_{\mathrm{injust}}$ satisfy $\mu(h_1) = \mu(h_2) = y \in \mathcal{M}$.
+
+For any deterministic classifier $\hat{C} : \mathcal{M} \to \{\mathrm{choice}, \mathrm{injust}\}$, either $\hat{C}(y) = \mathrm{choice}$ (in which case $\hat{C}(\mu(h_2)) \neq \mathrm{class}(h_2)$, error $1$ on $h_2$) or $\hat{C}(y) = \mathrm{injust}$ (in which case $\hat{C}(\mu(h_1)) \neq \mathrm{class}(h_1)$, error $1$ on $h_1$). Thus $\sup_{h \in \mu^{-1}(y)} \mathbf{1}[\hat{C}(\mu(h)) \neq \mathrm{class}(h)] = 1$.
+
+For any randomized classifier $q : \mathcal{M} \to [0,1]$ predicting $\mathrm{injust}$ with probability $p := q(y)$ and $\mathrm{choice}$ with probability $1 - p$ upon observing $y$:
+\begin{align*}
+  \mathbb{P}\bigl(\hat{C}_q(\mu(h_1)) \neq \mathrm{choice}\bigr) &= p, \\
+  \mathbb{P}\bigl(\hat{C}_q(\mu(h_2)) \neq \mathrm{injust}\bigr) &= 1 - p.
+\end{align*}
+Hence the worst-case error over the fiber $\mu^{-1}(y)$ satisfies
+\[
+  \sup_{h \in \mu^{-1}(y)} \mathbb{P}\bigl(\hat{C}_q(\mu(h)) \neq \mathrm{class}(h)\bigr)
+  \ge \max(p,\, 1 - p) \ge \frac{1}{2},
+\]
+because $p + (1 - p) = 1$ implies $\max(p, 1-p) \ge \tfrac{1}{2}$ for every $p \in [0,1]$. Conversely, the constant coin-flip rule $q^*(y) = \tfrac{1}{2}$ achieves error exactly $\tfrac{1}{2}$ on every $h \in \mu^{-1}(y)$ (since $\mathrm{class}(h) \in \{\mathrm{choice}, \mathrm{injust}\}$). Taking the infimum over all randomized rules $q$ yields the exact minimax equality~\eqref{eq:minimax-risk}.
+
+\emph{(2) Observational equivalence with maximal interventional divergence.}
+Let $U \sim \mathrm{Bernoulli}(\tfrac{1}{2})$ be exogenous.
+\begin{itemize}
+  \item Under $\mathcal{M}_1$ ($A = U$, $Y = A$), the observational joint distribution places mass $\tfrac{1}{2}$ on $(A,Y)=(0,0)$ and mass $\tfrac{1}{2}$ on $(A,Y)=(1,1)$. Under the structural intervention $\doop(A = a)$ (replacing the structural equation for $A$ with constant $a$ while keeping $Y = A$), we obtain $Y = a$ deterministically, hence $\mathbb{E}_{\mathcal{M}_1}[Y \mid \doop(A=a)] = a$ and
+  \[
+    \tau_{\mathcal{M}_1} = \mathbb{E}_{\mathcal{M}_1}[Y \mid \doop(A=1)] - \mathbb{E}_{\mathcal{M}_1}[Y \mid \doop(A=0)] = 1 - 0 = 1.
+  \]
+  \item Under $\mathcal{M}_2$ ($A = U$, $Y = U$), the observational joint distribution likewise places mass $\tfrac{1}{2}$ on $(0,0)$ and mass $\tfrac{1}{2}$ on $(1,1)$, so $P_{\mathcal{M}_1}(A,Y) \equiv P_{\mathcal{M}_2}(A,Y)$. Under $\doop(A = a)$, replacing $A$'s equation leaves $Y = U$ unaffected, hence $\mathbb{E}_{\mathcal{M}_2}[Y \mid \doop(A=a)] = \mathbb{E}[U] = \tfrac{1}{2}$ for both $a \in \{0,1\}$, and
+  \[
+    \tau_{\mathcal{M}_2} = \frac{1}{2} - \frac{1}{2} = 0.
+  \]
+\end{itemize}
+Thus observational agreement leaves the interventional policy effect completely unidentified across $[0,1]$.
+
+\emph{(3) Soundness of partial-identification envelopes.}
+By definition, for every $h \in \mathcal{H}$, $h \in \mu^{-1}(\mu(h))$, so $\mathrm{class}(h) \in \mathcal{C}_{\mathrm{cons}}(\mu(h))$ holds with zero false-exclusion error. Resolving $|\mathcal{C}_{\mathrm{cons}}(y)| > 1$ to a unique diagnosis requires replacing $\mu$ with an enriched manifestation map $\mu' : \mathcal{H} \to \mathcal{M}'$ whose fibers separate $\mathcal{H}_{\mathrm{choice}}$ from $\mathcal{H}_{\mathrm{injust}}$ (such as channel-accessibility logs, coverage audits, or agreement-governed epistemic disclosures), or introducing testable interventional probes distinguishing $\mathcal{M}_1$ from $\mathcal{M}_2$.
+\end{proof}

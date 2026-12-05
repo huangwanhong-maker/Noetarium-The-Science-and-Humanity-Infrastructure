@@ -1,0 +1,56 @@
+\section{Spacetime Slices, Behavioral Trajectories, and Procedural Justice}\label{sec:trajectories}
+
+While $\mathcal{G}_\sigma^+$ organizes recursive class formation under specification $\sigma$ and $\den{C}_{\sigma,s} \subseteq \mathcal{H}_s$ identifies situated realizations on slice $s$, procedural justice and historical causality concern how realized behaviors compose \emph{diachronically across spacetime slices}. Crucially, because real multi-agent work involves concurrency, overlapping actions, and uncertain timestamps, histories need not be artificially forced into a single total linear order; partially ordered event structures preserve concurrent independence and observational uncertainty \citep{vdaalst2021}.
+
+\subsection{The Fibered Behavioral System and Trajectory 2-Category}\label{sec:traj-category}
+
+\begin{definition}[Spacetime-fibered generative behavioral system]\label{def:fibration}
+Let $(\mathcal{T}, \preceq)$ be a poset of spacetime slices. A \emph{spacetime-fibered generative behavioral system} $\Pi : \mathcal{G}^+ \to \mathcal{T}$ assigns:
+\begin{enumerate}
+  \item to each slice $s \in \mathcal{T}$, a slice-state
+  \[
+    \sigma_s = \Bigl(s,\; \mathcal{G}_{\sigma(s)}^+,\; \mathcal{H}_s,\; \mathcal{D}_s,\; \bigl\{\mathcal{K}_s(a), \mathcal{E}_s(a), \mathcal{F}_s(a), K_s(a), \mathcal{A}_s(a)\bigr\}_{a \in A_s}\Bigr);
+  \]
+  \item to each enacted behavioral step or subhistory $b$ realized on slice $s$ and transitioning to successor slice $s' \succeq s$, a state transition $\sigma_s \xrightarrow{b} \sigma_{s'}$; whenever $b$ is a meta-behavioral revision in $\mathcal{A}_s$, it further induces a specification-change functor $F_b : \mathcal{G}_{\sigma(s)}^+ \to \mathcal{G}_{\sigma(s')}^+$ along which archived descriptions migrate (generalizing \texttt{thesmos}'s left Kan extension revisions; \citealt{huang2026foundations}).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Behavioral trajectory 2-category $\Traj(\mathcal{G}^+)$]\label{def:traj2cat}
+Given a spacetime-fibered behavioral system $\Pi : \mathcal{G}^+ \to \mathcal{T}$, the \emph{behavioral trajectory 2-category} $\Traj(\mathcal{G}^+)$ consists of:
+\begin{itemize}
+  \item \textbf{0-cells (objects):} slice-states $\sigma_s$ over $s \in \mathcal{T}$;
+  \item \textbf{1-morphisms (trajectories):} composable bounded behavioral histories (partially ordered or sequential) $\gamma = b_m \circ \dots \circ b_1 : \sigma_{s_0} \to \sigma_{s_m}$, each carrying typed descriptions~\eqref{eq:description-tuple} across $\{E,O,M,S,N\}$, active bridges, participant roles, and an explicit manifest voice/channel footprint $\Foot_M(\gamma)$ recording which actors and channels were consulted, heard, blocked, or omitted at each intermediate slice;
+  \item \textbf{2-cells (procedural comparisons and revisions):} structured comparisons $\alpha : \gamma_1 \Rightarrow \gamma_2$ between parallel trajectories sharing initial slice $\sigma_{s_0}$ and terminal slice or terminal normative disposition ($\EndN(\gamma_1) = \EndN(\gamma_2)$), tracking permutations of noncommuting steps, changes in $\Foot_M$, burden shifts, and intermediate harm.
+\end{itemize}
+\end{definition}
+
+Figure~\ref{fig:trajectories-foreclosure}(a) illustrates a 2-cell comparison inside $\Traj(\mathcal{G}^+)$.
+
+\input{figures/fig3-trajectories-foreclosure}
+
+\subsection{Procedural Noncommutativity, Retention Interference, and Endpoint Non-Sufficiency}\label{sec:procedural}
+
+Empirical procedural-justice research shows that citizens' evaluations of institutional legitimacy depend heavily on representation, bias control, and error correction \citep{tyler1988}, while normative jurisprudence grounds participatory rights, prior notice, and reason-giving in respect for affected persons and epistemic reliability \citep{rawls1999,daniels1997,solum2004,citron2008}. Both empirical perception and normative justification have distinct evidential roles, yet both converge on a formal property highlighted in \citet{huang2026procedural}: \textbf{order is part of substance because behavioral and archival operators do not commute}.
+
+Let $\EndN(\gamma)$ denote the terminal normative disposition at level~N produced by trajectory $\gamma$, and let $\mathrm{Eval}(\gamma)$ denote the full multi-level evaluation across $\{E,O,M,S,N\}$ together with $\Foot_M(\gamma)$ and intermediate burden history.
+
+\begin{proposition}[Procedural noncommutativity, retention--qualification interference, and endpoint non-sufficiency]\label{prop:noncomm}
+Inside $\Traj(\mathcal{G}^+)$, behavioral ordering alters both formal outcomes and procedural justice in two distinct ways:
+\begin{enumerate}
+  \item \emph{Retention--qualification noncommutativity (outcome-altering):} Represent an evidentiary-qualification state by $x = (r, q, v) \in \{0,1\}^3$, where $r$ indicates whether supporting record $M$ remains retained, $q$ indicates underlying substantive eligibility at $O$, and $v$ stores the recorded qualification at $N$. Define qualification $Q(r,q,v) := (r,q,rq)$ and record deletion $D(r,q,v) := (0,q,v)$. Then $D \circ Q \neq Q \circ D$; specifically,
+  \begin{equation}\label{eq:dq-qd}
+    (D \circ Q)(x) \neq (Q \circ D)(x) \iff x \in \{(1,1,0),\; (1,1,1)\},
+  \end{equation}
+  with $(D \circ Q)(1,1,0) = (0,1,1) \neq (0,1,0) = (Q \circ D)(1,1,0)$.
+  \item \emph{Epistemic-procedural noncommutativity and endpoint non-sufficiency (same $\EndN$, distinct justice):} For operators $b_{\mathrm{susp}}$ (immediate provisional suspension prior to hearing), $b_{\mathrm{hear}}$ (prior notice and hearing), and $b_{\mathrm{restore}}$ (adjudication confirming authorization), the compositions $b_{\mathrm{hear}} \circ b_{\mathrm{susp}}$ and $b_{\mathrm{susp}} \circ b_{\mathrm{hear}}$ fail to commute:
+  \begin{equation}\label{eq:noncomm}
+    \mathrm{Eval}(b_{\mathrm{hear}} \circ b_{\mathrm{susp}})(\sigma_{s_0}) \neq \mathrm{Eval}(b_{\mathrm{susp}} \circ b_{\mathrm{hear}})(\sigma_{s_0}).
+  \end{equation}
+  Moreover, the full trajectories $\gamma_1 = b_{\mathrm{restore}} \circ b_{\mathrm{hear}} \circ b_{\mathrm{susp}}$ and $\gamma_2 = b_{\mathrm{restore}} \circ b_{\mathrm{hear}}$ yield identical terminal normative dispositions $\EndN(\gamma_1) = \EndN(\gamma_2) = \mathrm{open}$, yet diverge strictly in $\Foot_M$, operational interruption, evidentiary burden allocation, and residual social stigma ($S$).
+  \item \emph{Impossibility of endpoint reduction:} Consequently, no procedural justice evaluator $J_{\mathrm{proc}}$ sensitive to voice, notice, record retention before review, or irreversible intermediate harm factors through $\EndN$; sound evaluation requires inspecting 1-morphisms and 2-cells $\alpha : \gamma_1 \Rightarrow \gamma_2$ in $\Traj(\mathcal{G}^+)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-noncomm} (both exact finite witnesses are exhaustively verified in \file{check_models.py}).
+\end{proof}

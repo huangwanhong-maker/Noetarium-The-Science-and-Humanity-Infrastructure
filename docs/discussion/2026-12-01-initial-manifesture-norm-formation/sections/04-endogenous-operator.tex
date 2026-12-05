@@ -1,0 +1,93 @@
+\section{Endogenous Manifestation Operators and the Three-Process Architecture}
+\label{sec:operators}
+
+If relational configurations live in $\mathcal{S}_R(\Ksp_t)$ and public norms live in $\mathcal{S}_M(\Ksp_{\le t})$, any formal theory of initial manifesture norm formation must specify how relational phenomena cross into manifesture and how manifested standards act back upon relational structure. This raises an unavoidable foundational question: \emph{what is the metaphysics of the manifestation operator itself?}
+
+\subsection{Why the Operator Cannot Be an External Platonic Map}
+
+Suppose one posited a fixed, timeless projection $\Pi_0 : \mathcal{S}_R \to \mathcal{S}_M$ standing outside spacetime and independent of the community's history and participants. Such a postulate would recreate the exact foundational regress diagnosed in Section~\ref{sec:introduction}: who or what fixes $\Pi_0$, how does $\Pi_0$ change when a community invents a new concept or deploys a new automated classifier, and why does the same relational grievance remain invisible in one historical period yet crystallize abruptly in another?
+
+Within the \GR{} framework, the answer is direct and symmetric: \emph{how a relational phenomenon manifests is itself a \GR{} process.} Manifestation occurs neither instantaneously nor from a view from nowhere; it is physically and relationally instantiated inside $\Ksp_{\le t}$ through concrete interpretive machinery.
+
+\begin{postulate}[Endogenous GR Metaphysics of Manifestation Operators]
+\label{post:endogenous-operator}
+Every coupling between the relational register $R$ and the manifesture register $M$ is mediated by a historical-relational-spacetime-dependent operator pair
+\begin{align}
+  \OpPi[\Ksp_{\le t}, z_\alpha(t)] &: \mathcal{S}_R(\Ksp_t) \longrightarrow \mathcal{S}_M(\Ksp_{\le t}) \qquad \text{\textup{(Forward Articulation / Classification)},} \\
+  \OpPsi[\Ksp_{\le t}, z_\alpha(t)] &: \mathcal{S}_M(\Ksp_{\le t}) \times \mathcal{S}_R(\Ksp_t) \longrightarrow T\mathcal{S}_R(\Ksp_t) \qquad \text{\textup{(Backward Inscription / Back-Action)},}
+\end{align}
+determined jointly by:
+\begin{enumerate}
+  \item \textbf{Historical complex conditioning ($\Ksp_{\le t}$):} the accumulated archive of past carriers, vocabularies, precedents, measurement instruments, and infrastructures physically accessible along the causal past up to cut $t$; and
+  \item \textbf{An embedded GR interpreting subject ($\Sigma_\alpha$):} a concrete interpreter-like dynamical system—such as an embodied human brain, a deliberative review committee, a trained large language model with its prompt/retrieval context, or an algorithmic scheduler—holding an evolving internal interpretive state $z_\alpha(t) \in \mathcal{Z}_\alpha$ governed by its own dynamical law inside $\Ksp$.
+\end{enumerate}
+\end{postulate}
+
+\subsection{Coupling Geometries of Heterogeneous Interpreting Subjects}
+
+Postulate~\ref{post:endogenous-operator} immediately distinguishes human and artificial interpreting subjects without appealing to speculative claims about consciousness or moral personhood. What differs structurally is the \emph{coupling geometry} of the subject's internal dynamics $\tau_\alpha \dot{z}_\alpha = \mathcal{F}_\alpha(z_\alpha;\, \rho_t, m_t, \Ksp_{\le t})$:
+\begin{itemize}
+  \item \textbf{Embodied human or directly situated interpreter:} $\Sigma_\alpha$ participates directly in ontological constraints $o_t$ and live relational ties $\rho_t$ as well as public artifacts $m_t$. Its interpretive state therefore experiences significant direct relational attunement ($\|\partial \mathcal{F}_\alpha / \partial \rho\| > 0$): unarticulated friction, informal criticism, or shifting lived dependencies can rotate $z_\alpha(t)$ even before any formal rule is written.
+  \item \textbf{Second-order manifesture-mediated AI interpreter (e.g., corpus-trained LLM or closed bureaucratic classifier):} $\Sigma_\alpha$'s parameters, retrieval indices, and prompting templates are conditioned overwhelmingly on historical manifesture traces $m_{\le t} \subset \Ksp_{\le t}$, with weak, filtered, or absent direct coupling to unmanifested relational conduct ($\|\partial \mathcal{F}_\alpha / \partial \rho\| \ll \|\partial \mathcal{F}_\alpha / \partial m\|$). As Theorem~\ref{thm:capture} proves rigorously, this structural asymmetry generates \emph{interpretive capture}: the operator's kernel aligns to protect existing manifesture artifacts and actively blinds the system to transverse shifts in $R$.
+\end{itemize}
+
+\subsection{The Separated Three-Process Coupled Dynamical System}
+
+Integrating the three registers (Definition~\ref{def:registers}) with Postulate~\ref{post:endogenous-operator} yields the general separated three-process dynamical architecture on $\Ksp$:
+\begin{equation}
+\begin{aligned}
+  \tau_r \dot{\rho} &= \mathcal{F}_R(\rho_t;\, \Ksp_t, o_t) + \gamma_{M \to R}\,\OpPsi\!\bigl(m_t, \rho_t;\, \Ksp_{\le t}, z_\alpha(t)\bigr),\\
+  \tau_m \dot{m} &= \mathcal{F}_M(m_t;\, \Ksp_{\le t}) + \gamma_{R \to M}\,\OpPi\!\bigl(\rho_t;\, \Ksp_{\le t}, z_\alpha(t)\bigr) + h_M,\\
+  \tau_\alpha \dot{z}_\alpha &= \mathcal{F}_\alpha\!\bigl(z_\alpha(t);\, \rho_t, m_t, \Ksp_{\le t}\bigr),
+\end{aligned}
+\label{eq:three-process}
+\end{equation}
+where $\tau_r, \tau_m, \tau_\alpha > 0$ are characteristic response timescales of relational equilibration, manifesture inscription/retention, and interpreter adaptation; $\mathcal{F}_R$ is the autonomous relational drift; $\mathcal{F}_M$ is the autonomous manifesture drift (encoding decay, archival persistence, and institutional retention); $\gamma_{R\to M}, \gamma_{M\to R} \in \mathbb{R}$ are independent, potentially asymmetric or opposite-signed upward and downward coupling gains; and $h_M \in \mathcal{S}_M$ denotes exogenous symbolic promotion (such as a top-down charter, directive, or platform default). Figure~\ref{fig:architecture} depicts the complete three-register operator architecture.
+
+\input{figures/fig_architecture.tex}
+
+Notice how System~\eqref{eq:three-process} overcomes the structural limitations of single-potential gradient models $T\dot{x} = -\nabla V(x)$ in which a quadratic relational block $\frac{1}{2}z^\top A z - m c^\top z$ ($A \succ 0$) is slaved linearly to $m$:
+\begin{enumerate}
+  \item Setting $m = 0$ and $\gamma_{M\to R} = 0$ leaves $\tau_r \dot{\rho} = \mathcal{F}_R(\rho; \Ksp_t, o_t)$ strictly autonomous, admitting non-zero pre-symbolic relational attractors rather than collapsing to $\rho^* = 0$.
+  \item Setting $\rho = 0$ and $h_M = 0$ leaves $\tau_m \dot{m} = \mathcal{F}_M(m; \Ksp_{\le t})$ strictly autonomous, permitting retentive manifesture equilibria to persist after relational collapse.
+  \item Decoupling $\gamma_{R\to M}$ from $\gamma_{M\to R}$ removes gradient symmetry, permitting antagonistic coupling ($\gamma_{R\to M}\gamma_{M\to R} < 0$) and sustained oscillatory contestation.
+  \item Promoting $z_\alpha(t)$ to a live dynamical variable turns the kernel $\ker D_\rho \OpPi[\Ksp_{\le t}, z_\alpha(t)]$ into an endogenous dynamical object rather than a static projection.
+\end{enumerate}
+
+\subsection{General Structural Operator Theorem}
+
+Before specializing~\eqref{eq:three-process} to an analytically solvable reduced model, we prove four general structural properties of the endogenous operator pair $(\OpPi, \OpPsi)$.
+
+\begin{theorem}[Structural Properties of Endogenous Manifestation Operators]
+\label{thm:operators}
+Consider System~\eqref{eq:three-process} on smooth finite-dimensional manifolds (or Euclidean spaces) $\mathcal{S}_R \cong \mathbb{R}^{d_R}$, $\mathcal{S}_M \cong \mathbb{R}^{d_M}$, and $\mathcal{Z}_\alpha$ with $d_R > d_M \ge 1$, assuming $\mathcal{F}_R, \mathcal{F}_M, \mathcal{F}_\alpha, \OpPi, \OpPsi$ are locally Lipschitz and $\OpPi$ is $C^1$ in $\rho$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Dimensional kernel underdetermination.} At every $(\Ksp_{\le t}, z_\alpha, \rho)$, the Fr\'echet derivative $D_\rho \OpPi[\Ksp_{\le t}, z_\alpha](\rho) : \mathbb{R}^{d_R} \to \mathbb{R}^{d_M}$ satisfies
+  \begin{equation}
+    \dim \ker D_\rho \OpPi[\Ksp_{\le t}, z_\alpha](\rho) \;\ge\; d_R - d_M \;\ge\; 1.
+  \end{equation}
+  Consequently, whenever $\OpPi$ is a submersion near $\rho$, the preimage fiber $\OpPi^{-1}(\OpPi(\rho))$ is a smooth submanifold of dimension $d_R - d_M \ge 1$; no static manifesture state $m_t$ uniquely identifies the underlying relational configuration $\rho_t$.
+  \item[\textup{(b)}] \textbf{Active non-idempotent back-action.} Let $\rho^*$ be an autonomous equilibrium of $\mathcal{F}_R$ ($\mathcal{F}_R(\rho^*) = 0$) and suppose $\gamma_{M\to R} \neq 0$. Whenever $\OpPsi(\OpPi(\rho^*), \rho^*; \Ksp_{\le t}, z_\alpha) \neq 0$, the relational velocity at $(\rho^*, \OpPi(\rho^*))$ is nonzero; manifesting a tacit relational equilibrium actively deforms the relational regime itself rather than merely recording it passively.
+  \item[\textup{(c)}] \textbf{Exact cross-interpreter noncommutativity.} Consider two embedded interpreters $\Sigma_A, \Sigma_B$ with unit sensitivity vectors $\mathbf{w}_A = (\cos\theta_A, \sin\theta_A)^\top$ and $\mathbf{w}_B = (\cos\theta_B, \sin\theta_B)^\top$ on $\mathbb{R}^2$, defining discrete coupling steps
+  \begin{equation}
+    \OpM_k(\rho, m) := \bigl(\rho + \Delta t\,\gamma_{M\to R}\,m\,\mathbf{w}_k,\; m + \Delta t\,\gamma_{R\to M}\,\mathbf{w}_k^\top \rho\bigr), \qquad k \in \{A, B\}.
+  \end{equation}
+  Then the commutator $[\OpM_A, \OpM_B] := \OpM_A \circ \OpM_B - \OpM_B \circ \OpM_A$ acts explicitly as
+  \begin{equation}
+    [\OpM_A, \OpM_B](\rho, m) = \Delta t^2\,\gamma_{M\to R}\,\gamma_{R\to M}\,\sin(\theta_B - \theta_A)\,\bigl(r_2,\; -r_1,\; 0\bigr),
+    \label{eq:interpreter-commutator}
+  \end{equation}
+  which is nonzero whenever $\gamma_{M\to R}\gamma_{R\to M} \neq 0$, $\rho \neq 0$, and $\theta_B - \theta_A \notin \pi\mathbb{Z}$. Thus the sequential order of distinct interpreting bodies (e.g., LLM pre-screening before human committee review versus human review before LLM summarization) rotates the relational state and diverges at subsequent manifestation steps.
+  \item[\textup{(d)}] \textbf{Adiabatic frozen-operator limit.} Fix a compact time horizon $[0, T]$ on which solutions of~\eqref{eq:three-process} and of the frozen-interpreter system ($z_\alpha(t) \equiv z_\alpha(0)$) remain inside a compact domain $\mathcal{D}$ with uniform Lipschitz constant $L > 0$ and bounded interpreter drift $\|\mathcal{F}_\alpha\| \le M_\alpha$. Then for all $t \in [0, T]$,
+  \begin{equation}
+    \bigl\|(\rho(t), m(t)) - (\rho_{\mathrm{froz}}(t), m_{\mathrm{froz}}(t))\bigr\| \;\le\; \frac{C_0\,M_\alpha}{2\tau_\alpha}\,t^2\,e^{L t} \;=\; O(\tau_\alpha^{-1}),
+  \end{equation}
+  for an explicit constant $C_0 > 0$ depending only on $\tau_r, \tau_m, \gamma_{R\to M}, \gamma_{M\to R}$, and the Lipschitz constants of $(\OpPi, \OpPsi)$ on $\mathcal{D}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm3}.
+\end{proof}
+
+Equation~\eqref{eq:interpreter-commutator} is verified to machine precision ($< 10^{-12}$) in \file{code/simulate_formalism.py}: for $\Delta t = 0.25$, $\gamma_{R\to M} = 0.8$, $\gamma_{M\to R} = 0.6$, $\rho_0 = (1.0, 0.5)^\top$, $m_0 = 0.4$, and $(\theta_A, \theta_B) = (0, \pi/3)$, the exact commutator norm is $\|\,[\OpM_A, \OpM_B](\rho_0, m_0)\,\| \approx 0.02905$.

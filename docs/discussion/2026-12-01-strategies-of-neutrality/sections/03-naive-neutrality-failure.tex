@@ -1,0 +1,105 @@
+\section{Why Naive Neutrality Fails: Instability, Dissipation, and Phase Transitions}\label{sec:naive-failure}
+
+We begin by formalising why passive, uncoupled, or zero-cost neutrality fails systematically in multilateral COI systems. The three propositions below establish distinct dynamical obstructions: alignment destabilisation and disposability (Proposition~\ref{prop:naive-instability}), a strictly positive non-equilibrium dissipative floor coupled to triple resource overhead (Proposition~\ref{prop:dissipative-floor}), and uncontrollable hysteretic phase transitions (Proposition~\ref{prop:phase-transition}). Figure~\ref{fig:landscape-hysteresis} visualises the alignment saddle and fold-hysteresis geometry.
+
+\input{figures/fig1-landscape-hysteresis.tex}
+
+\subsection{Saddle Instability, Disposability, and the Moving Separatrix}
+
+Model the passive alignment evolution of $N$ under competing Gaussian partisan attraction wells centred at $a_1, \dots, a_m$ with capture width $\ell > 0$ and internal anchoring stiffness $\beta > 0$ around baseline $\theta_0 = 0$:
+\begin{equation}\label{eq:alignment-potential}
+  V_{\mathrm{tot}}(\theta)
+  \;=\;
+  \frac{\beta}{2}\|\theta - \theta_0\|^2
+  - \frac{\kappa}{m}\sum_{i=1}^m \exp\!\left(-\frac{\|\theta - a_i\|^2}{2\ell^2}\right),
+  \qquad
+  \dot{\theta} \;=\; -\nabla_\theta V_{\mathrm{tot}}(\theta).
+\end{equation}
+Intuitively, $\ell$ measures the breadth of partisan ideological or institutional basins: small $\ell$ corresponds to sharp, mutually exclusive partisan attractors.
+
+\begin{proposition}[Instability, Disposability, and Moving-Separatrix Drift of Naive Neutrality]\label{prop:naive-instability}
+Suppose the partisan poles $\{a_i\}_{i=1}^m \subset \R^q$ form a centred unit tight frame with sharp attractor width $\ell < q^{-1/2}$. Then:
+\begin{enumerate}
+  \item \emph{(Hyperbolic destabilisation above $\kappa_c$).} The neutral origin $\theta^* = 0$ is an equilibrium of \eqref{eq:alignment-potential} whose Jacobian is $J(0) = \lambda_{\mathrm{inst}}(\kappa)\, I_q$, with
+  \begin{equation}\label{eq:kappa-c}
+    \lambda_{\mathrm{inst}}(\kappa)
+    \;=\;
+    \frac{\kappa}{\ell^2} e^{-1/(2\ell^2)}\!\left(\frac{1}{q\ell^2} - 1\right) - \beta,
+    \qquad
+    \kappa_c \;=\; \frac{\beta\,\ell^2\,e^{1/(2\ell^2)}}{q^{-1}\ell^{-2} - 1}.
+  \end{equation}
+  For every $\kappa > \kappa_c$, $\lambda_{\mathrm{inst}}(\kappa) > 0$, rendering passive neutrality hyperbolically unstable: every generic nonzero perturbation escapes the neutral ridge toward a partisan attractor basin.
+  \item \emph{(Decoupled indifference and coalition disposability).} If $N$ attempts to avoid crossfire by decoupling completely ($b_i^0 = 0$ for all $i$), then $\partial y_i^*/\partial x_N \equiv 0$ for every party $i$. Consequently, for any coalition $S \subseteq \{1,\dots,m\}$ whose appropriation gain $\Delta R_S$ from eliminating or partitioning $N$ exceeds coalition elimination cost $c_S$, eliminating $N$ strictly improves coalition $S$'s payoff while leaving all remaining parties $V \setminus S$ causally indifferent.
+  \item \emph{(Moving-separatrix dilemma).} If party $1$ shifts its pole at constant velocity $v_1 \neq 0$ while $a_2,\dots,a_m$ remain stationary, then $\theta^*(t) = \theta_0 + \frac{t}{m} v_1$, and every trajectory $\theta(t)$ satisfies
+  \begin{equation}\label{eq:moving-sep}
+    \|\theta(t) - \theta_0\| + \|\theta(t) - \theta^*(t)\| \;\ge\; \frac{\|v_1\|}{m}\, t \;\longrightarrow\; \infty.
+  \end{equation}
+  No neutral actor can simultaneously maintain bounded distance to its historical baseline $\theta_0$ and to the instantaneous impartial midpoint $\theta^*(t)$.
+\end{enumerate}
+\end{proposition}
+
+In the verified $m=3, q=2$ equilateral witness ($\ell=0.5, \beta=0.4$; \file{check_models.py}), $\kappa_c \approx 0.7389$. Below threshold ($\kappa = 0.5\kappa_c$), $\lambda_{\mathrm{inst}} = -0.2$ and a small initial perturbation decays to $6.88\times 10^{-6}$; above threshold ($\kappa = 2\kappa_c$), $\lambda_{\mathrm{inst}} = +0.4$ and the identical perturbation escapes to $\|\theta\| = 0.8028$, captured by a partisan pole. Part~(3) adds a subtle temporal trap: when one bloc radicalises, holding fast to prior standards makes $N$ appear partisan to the moving bloc, whereas tracking the drifting midpoint drags $N$ away from its founding commitments.
+
+\subsection{Non-Equilibrium Dissipation and the Triple Overhead Floor}
+
+Because supercritical neutrality ($\kappa > \kappa_c$) sits on an unstable manifold buffeted by stochastic partisan pressures, sustaining $(\theta, x_N) \in \mathcal{K}_{\delta, x_{\min}}$ converts neutrality into a \emph{non-equilibrium steady state (NESS)} \citep{nicolis1977self,seifert2012stochastic}. Linearising around $\theta^*(t)$ with $\tilde{\theta}_t = \theta(t) - \theta^*(t) \in \R^q$ under additive stochastic perturbations $\sigma\, dW_t$ ($\sigma > 0$) and active stabilising effort $u_t$ yields the controlled It\^{o} stochastic differential equation
+\begin{equation}\label{eq:sde-neutral}
+  d\tilde{\theta}_t \;=\; \bigl(\lambda_{\mathrm{inst}}\,\tilde{\theta}_t + u_t\bigr)\,dt + \sigma\, dW_t,
+\end{equation}
+with instantaneous metabolic/control power $P_{\mathrm{crit}}(t) = \frac{c_u}{2}\|u_t\|^2$ ($c_u > 0$). Beyond boundary stabilisation itself, an active neutral intermediary must pay two further recurring overheads: maintaining coupling links across the network, and operating multi-attractor epistemic recognition and early-warning diagnostics.
+
+\begin{proposition}[Non-Equilibrium Dissipative Floor and Triple Overhead Exhaustion]\label{prop:dissipative-floor}
+Let $\lambda_{\mathrm{inst}} > 0$ and $\sigma > 0$ in \eqref{eq:sde-neutral}.
+\begin{enumerate}
+  \item \emph{(Exact NESS stabilisation floor).} Any stationary stabilising policy maintaining mean-square neutrality radius $R = \E[\|\tilde{\theta}_t\|^2] \le \delta^2$ incurs steady-state dissipation power bounded below by
+  \begin{equation}\label{eq:dissipative-floor}
+    \dot{E}_{\mathrm{crit}} \;=\; \frac{c_u}{2}\E[\|u_t\|^2]
+    \;\ge\;
+    \dot{E}_{\mathrm{crit}}^{\min}(\kappa,\sigma,\delta)
+    \;\equiv\;
+    \begin{cases}
+      c_u\, q\, \lambda_{\mathrm{inst}}\, \sigma^2, & \text{if } \delta^2 \ge R^*, \\[6pt]
+      \dfrac{c_u}{2}\!\left(\lambda_{\mathrm{inst}}\delta + \dfrac{q\sigma^2}{2\delta}\right)^{\!2}, & \text{if } \delta^2 < R^*,
+    \end{cases}
+  \end{equation}
+  where $R^* = \frac{q\sigma^2}{2\lambda_{\mathrm{inst}}}$. Equality is attained uniquely among linear policies by proportional feedback $u_t = -k_{\mathrm{opt}}\tilde{\theta}_t$ with $k_{\mathrm{opt}} = \lambda_{\mathrm{inst}} + \frac{q\sigma^2}{2\min(R^*,\delta^2)}$. In particular, $\dot{E}_{\mathrm{crit}}^{\min} > 0$ strictly, grows with polarisation $\kappa$, and diverges as $\Theta(\delta^{-2})$ as $\delta \to 0^+$.
+  \item \emph{(Triple overhead and finite-time metabolic exhaustion).} Let total recurring neutral expenditure be
+  \begin{equation}\label{eq:triple-overhead}
+    \dot{E}_{\mathrm{total}}
+    \;=\;
+    \underbrace{\dot{E}_{\mathrm{crit}}(\kappa,\sigma,\delta)}_{\text{criticality upkeep}}
+    + \underbrace{\dot{E}_{\mathrm{coup}}(W)}_{\text{coupling maintenance}}
+    + \underbrace{\dot{E}_{\mathrm{epist}}(m,\mathbf{d},\tau_{\mathrm{ew}})}_{\text{multi-attractor \& criticality sensing}},
+  \end{equation}
+  where direct pairwise epistemic tracking of $m$ attractors of dimensions $d_i$ plus early-warning diagnostics incurs $\dot{E}_{\mathrm{epist}} = c_{\mathrm{frame}}\sum_{i=1}^m d_i + c_{\mathrm{pair}}\binom{m}{2} + c_{\mathrm{ew}}(\tau_{\mathrm{ew}}^{-1}) = \Theta(m^2)$. Under reserve dynamics $\dot{x}_N = \dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{total}}$, any persistent inflow deficit $\dot{E}_{\mathrm{in}} \le \dot{E}_{\mathrm{total}} - \varepsilon_0$ ($\varepsilon_0 > 0$) drives $x_N(t)$ below $x_{\min}$ in finite time $T_{\mathrm{exh}} \le (x_N(0) - x_{\min})/\varepsilon_0$.
+\end{enumerate}
+\end{proposition}
+
+Two substantive lessons emerge directly from \eqref{eq:dissipative-floor}--\eqref{eq:triple-overhead}. First, \emph{perfectionist neutrality ($\delta \to 0$) is thermodynamically ruinous}: demanding zero deviation under persistent partisan noise forces dissipation to diverge as $\delta^{-2}$, whereas tolerating a bounded viable corridor $\delta \ge \sqrt{R^*}$ achieves the absolute NESS floor $c_u q \lambda_{\mathrm{inst}} \sigma^2$. Second, neutrality can fail quietly through \emph{metabolic starvation} without any rival firing a shot: if coupling upkeep and $\Theta(m^2)$ mediative cognition exceed sustainable inflows, the neutral institution hollows out and collapses in finite time. In \file{check_models.py} ($q=2, \lambda_{\mathrm{inst}}=0.4, \sigma=0.25, c_u=1$), the exact floor is $0.0500$ (loose) rising to $0.0770$ at $\delta=0.20$ (confirmed within $6\%$ by $40{,}000$-step Euler--Maruyama simulation), and a modest $0.05$ inflow deficit against $\dot{E}_{\mathrm{total}}=0.5070$ at $m=5$ exhausts operational reserve in $T_{\mathrm{exh}}=16.0$ time units.
+
+\subsection{Uncontrollable Phase Transitions and Hysteresis}
+
+Even if $N$ funds its day-to-day dissipation, multilateral systems exhibit nonlinear collective feedbacks—arms races, bank runs, diplomatic cascades, or standard forks—that produce sudden, irreversible regime shifts. Model the macroscopic cooperative coherence order parameter $q(t) \in \R$ via the canonical bistable fold normal form \citep{kuznetsov2004elements,strogatz2015nonlinear}:
+\begin{equation}\label{eq:fold-dynamics}
+  \dot{q} \;=\; f(q;\mu) \;=\; \alpha_q q - \beta_q q^3 + \mu,
+  \qquad
+  \mu \;=\; \gamma_{\mathrm{eff}} x_N - s_{\mathrm{COI}} + u_{\mathrm{ctrl}},
+\end{equation}
+where $\alpha_q, \beta_q > 0$, $q > 0$ denotes the cooperative/mediable regime, $q < 0$ denotes polarised systemic collapse, $\gamma_{\mathrm{eff}} x_N$ captures stabilising support from neutral capacity, $s_{\mathrm{COI}}$ is multilateral conflict stress, and $u_{\mathrm{ctrl}}$ is bounded actuation satisfying $|u_{\mathrm{ctrl}}| \le u_{\max}$.
+
+\begin{proposition}[Fold Bifurcation, Hysteresis Unreachability, and Critical Slowing Down]\label{prop:phase-transition}
+For the collective-coherence dynamics \eqref{eq:fold-dynamics}:
+\begin{enumerate}
+  \item \emph{(Saddle-node collapse).} The system possesses two saddle-node bifurcations at $q_{\pm}^* = \pm\sqrt{\alpha_q/(3\beta_q)}$ and critical support thresholds
+  \begin{equation}\label{eq:mu-crit}
+    \mu_c^- \;=\; -\frac{2\alpha_q}{3}\sqrt{\frac{\alpha_q}{3\beta_q}},
+    \qquad
+    \mu_c^+ \;=\; +\frac{2\alpha_q}{3}\sqrt{\frac{\alpha_q}{3\beta_q}}.
+  \end{equation}
+  Whenever a shock or depletion of $x_N$ pushes $\mu < \mu_c^-$, the cooperative branch $q_{\mathrm{hi}}(\mu)$ annihilates and $q(t)$ undergoes a discontinuous transition to the collapsed branch $q_{\mathrm{lo}}(\mu) < -2\sqrt{\alpha_q/(3\beta_q)}$, with jump amplitude $\Delta q > 3\sqrt{\alpha_q/(3\beta_q)}$.
+  \item \emph{(Hysteresis and uncontrollability under bounded actuation).} Once collapsed onto $q_{\mathrm{lo}}$, restoring $\mu$ to its pre-crash baseline $\mu_0 \in (\mu_c^-, \mu_c^+)$ does \emph{not} restore cooperation. Recovery requires driving $\mu > \mu_c^+$ across the full hysteresis width $\Delta\mu_{\mathrm{hyst}} = 2\mu_c^+$. Whenever neutral actuation satisfies $u_{\max} < \mu_c^+ - (\gamma_{\mathrm{eff}}x_N - s_{\mathrm{COI}})$, the cooperative regime is \emph{globally unreachable} from $q_{\mathrm{lo}}$: the phase transition is uncontrollable.
+  \item \emph{(Critical slowing down).} As $\mu \downarrow \mu_c^-$ along the cooperative branch, the local recovery rate $\lambda_{\mathrm{rec}}(\mu) = -f'(q_{\mathrm{hi}}(\mu)) = 3\beta_q q_{\mathrm{hi}}(\mu)^2 - \alpha_q \to 0^+$ as $O(\sqrt{\mu - \mu_c^-})$. Under additive noise $\sigma_q dW_t$, stationary variance $\Var(q) \approx \sigma_q^2/(2\lambda_{\mathrm{rec}})$ diverges and lag-$\Delta t$ autocorrelation $\rho_1 = e^{-\lambda_{\mathrm{rec}}\Delta t} \to 1$ \citep{scheffer2009early}.
+\end{enumerate}
+\end{proposition}
+
+In the unit benchmark ($\alpha_q = \beta_q = 1$; Figure~\ref{fig:landscape-hysteresis}(b)), $\mu_c^+ \approx 0.3849$ and $\Delta\mu_{\mathrm{hyst}} \approx 0.7698$. Perturbing $\mu$ to $-\mu_c - 0.02$ crashes $q$ from $+1.000$ to $-1.161$; restoring baseline $\mu_0=0$ and applying maximum bounded control $u_{\max} = 0.30 < \mu_c^+$ leaves the system permanently trapped at $q = -0.786$. Yet part~(3) offers a diagnostic lifeline: prior to the fold ($\mu = -\mu_c + 0.01$), recovery rate collapses from $2.000$ to $0.274$, lag-$0.1$ autocorrelation climbs from $0.819$ to $0.973$, and variance inflates $7.29$-fold—early-warning signals that will prove vital in Section~\ref{sec:corridor-risk}.

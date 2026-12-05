@@ -1,0 +1,88 @@
+\section{The Coupling Trilemma and Systemic Risk Management}\label{sec:corridor-risk}
+
+We now confront the sharpest tension in the entire framework. Sections~\ref{sec:causal-coupling} and~\ref{sec:generative} argued that neutral survival requires strategic coupling—both to establish universal causal deterrence and to circulate generative value back to co-creators. Yet as complex-systems theory and financial-network research have repeatedly demonstrated \citep{may1972will,perrow1984normal,carlson2002complexity,haldane2011systemic,acemoglu2015systemic}, \emph{the exact same coupling links that circulate value also circulate harm and open channels for opportunistic exploitation}. Worse still, because coupled multilateral networks are nonlinear and far from equilibrium, unexpected perturbations can propagate through the neutral hub to ignite unforeseen cascades or uncontrollable phase transitions. Risk management is therefore not an auxiliary safeguard; it defines the feasible boundary of neutrality itself.
+
+\subsection{The Value--Harm--Exploitation Trilemma and Corridor Pinch-Off}
+
+To isolate this structural tradeoff cleanly, consider a unit self-damped multilateral star network linking $m$ partisan nodes $x_1, \dots, x_m$ bidirectionally to the neutral hub $x_N$ with uniform coupling strength $\gamma \ge 0$:
+\begin{equation}\label{eq:star-network}
+  \dot{x}_i \;=\; -x_i + \gamma\, x_N + \zeta_i, \quad (i = 1,\dots,m),
+  \qquad
+  \dot{x}_N \;=\; -x_N + \gamma\sum_{j=1}^m x_j + \zeta_N,
+\end{equation}
+where $\zeta_i$ and $\zeta_N$ denote perturbation/shock inputs. Notice that \eqref{eq:star-network} is governed by $-(I - \gamma W)\mathbf{x}$, where the star adjacency matrix $W$ has exact spectral radius $\rho(W) = \sqrt{m}$.
+
+Four competing operational requirements constrain the coupling intensity $\gamma$:
+\begin{enumerate}
+  \item \emph{Direct essentiality and metabolic self-funding (lower bound $\gamma_{\min}$).} Sustaining minimum direct anti-disposal relevance requires $\gamma \ge \gamma_{\mathrm{dir}} > 0$. Simultaneously, transparent upkeep inflows from normal direct generative traffic $\dot{E}_{\mathrm{in}}(\gamma) = m\, r_0 \gamma$ must cover the triple overhead $\dot{E}_{\mathrm{total}}(\kappa, m, \gamma) = \dot{E}_{\mathrm{crit}}(\kappa) + m c_w \gamma + \dot{E}_{\mathrm{epist}}(m)$ (Proposition~\ref{prop:dissipative-floor}), where $r_0 > c_w$ is net upkeep yield per unit link. Defining $\dot{E}_0(\kappa, m) = \dot{E}_{\mathrm{crit}}(\kappa) + \dot{E}_{\mathrm{epist}}(m)$, self-funding imposes
+  \begin{equation}\label{eq:gamma-min}
+    \gamma \;\ge\; \gamma_{\min}(\kappa, m)
+    \;\equiv\;
+    \max\!\left(\gamma_{\mathrm{dir}},\; \frac{\dot{E}_0(\kappa, m)}{m(r_0 - c_w)}\right).
+  \end{equation}
+  \item \emph{Spectral stability and bystander harm-contagion cap (upper bound $\gamma_{\max}^{\mathrm{harm}}$).} Linear stability requires $\gamma < \gamma_{\mathrm{crit}}(m) \equiv m^{-1/2}$. By the Schur complement of $I - \gamma W$, a unit negative shock $\zeta_j$ hitting party $j$ propagates through $N$ to inflict steady-state harm on every innocent bystander party $k \neq j$ with exact amplification gain
+  \begin{equation}\label{eq:contagion-gain}
+    G_{\mathrm{contag}}(\gamma, m) \;=\; \frac{\gamma^2}{1 - m\gamma^2},
+    \qquad
+    s_N(\gamma, m) \;=\; \frac{\gamma}{1 - m\gamma^2},
+  \end{equation}
+  where $s_N$ is the local deterrence sensitivity of each party to $\zeta_N$. Enforcing a maximum tolerable bystander contagion gain $G_{\mathrm{contag}}(\gamma, m) \le G_{\max}$ imposes
+  \begin{equation}\label{eq:gamma-max-harm}
+    \gamma \;\le\; \gamma_{\max}^{\mathrm{harm}}(m)
+    \;\equiv\;
+    \sqrt{\frac{G_{\max}}{1 + m G_{\max}}} \;<\; \frac{1}{\sqrt{m}}.
+  \end{equation}
+  \item \emph{Exploitation ceiling (upper bound $\gamma_{\max}^{\mathrm{expl}}$).} Coupling channels also expand the attack surface for free-riding or asymmetric value siphoning. Let maximum unmonitored opportunistic extraction scale as $\Xi_{\mathrm{opp}}(\gamma) = \max(0, \eta_{\mathrm{expl}}\gamma - \mu_{\mathrm{aud}})$, where $\eta_{\mathrm{expl}} > 0$ is exploitation leverage and $\mu_{\mathrm{aud}} \ge 0$ is audit/enforcement capacity. Keeping extraction below the bypass-safe ceiling $\Xi_{\max}$ (Proposition~\ref{prop:generative}) imposes $\gamma \le \gamma_{\max}^{\mathrm{expl}} \equiv (\Xi_{\max} + \mu_{\mathrm{aud}})/\eta_{\mathrm{expl}}$.
+\end{enumerate}
+
+\begin{theorem}[The Value--Harm--Exploitation Coupling Trilemma and Corridor Pinch-Off]\label{thm:corridor}
+For the linear star-coupled multilateral system \eqref{eq:star-network}, a static coupling strength $\gamma$ simultaneously satisfies direct essentiality, metabolic self-funding, bystander contagion containment, and exploitation bounding if and only if
+\begin{equation}\label{eq:corridor}
+  \gamma \;\in\; \bigl[\gamma_{\min}(\kappa, m),\; \gamma_{\max}(m)\bigr],
+  \qquad
+  \gamma_{\max}(m) \;\equiv\; \min\!\bigl(\gamma_{\max}^{\mathrm{harm}}(m),\; \gamma_{\max}^{\mathrm{expl}}\bigr).
+\end{equation}
+Moreover:
+\begin{enumerate}
+  \item As multilateral scale $m$ increases, $\gamma_{\max}^{\mathrm{harm}}(m) = \Theta(m^{-1/2}) \to 0$ strictly, whereas $\gamma_{\min}(\kappa, m) \ge \gamma_{\mathrm{dir}} > 0$ remains strictly bounded below (and grows as $\Theta(m)$ under uncompressed pairwise epistemic overhead $\dot{E}_{\mathrm{epist}} = \Theta(m^2)$).
+  \item Consequently, there exists a finite critical scale $m^* < \infty$ (and, for fixed $m$, a finite critical polarisation $\kappa^*$ via $\dot{E}_{\mathrm{crit}}(\kappa)$) beyond which $\gamma_{\min}(\kappa, m) > \gamma_{\max}(m)$: the static linear viable coupling corridor \emph{pinches shut completely}, leaving no feasible linear coupling strength.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:corridor} crystallises the core strategic dilemma of multilateral neutrality (Figure~\ref{fig:coupling-corridor}(a)). Below $\gamma_{\min}$, neutrality collapses into naive disposability or metabolic starvation; above $\gamma_{\max}$, the neutral hub turns into a contagion amplifier or exploitation pipeline. In \file{check_models.py} ($\gamma_{\mathrm{dir}} = 0.24$, $G_{\max} = 0.35$, $\gamma_{\max}^{\mathrm{expl}} = 0.45$, pairwise epistemic parameter $c_{\mathrm{pair}} = 0.030$), the static corridor width narrows steadily from $+0.1732$ at $m=3$ to $+0.1419$ at $m=4$ and $+0.0860$ at $m=6$, before pinching completely shut at $m=9$ ($\gamma_{\min} = 0.3056 > \gamma_{\max}^{\mathrm{harm}} = 0.2904$, width $-0.0151$). Simply `coupling harder' is mathematically self-defeating at scale.
+
+\input{figures/fig2-coupling-corridor.tex}
+
+\subsection{Fused Circuit-Breaker Coupling and Early-Warning Risk Architecture}
+
+How can a neutral intermediary escape the static pinch-off of Theorem~\ref{thm:corridor}? Two structural interventions act synergistically on opposite walls of the corridor: boundary-object compression (Proposition~\ref{prop:boundary-objects}) and generative legitimacy (Proposition~\ref{prop:generative}) push the lower floor $\gamma_{\min}$ \emph{downward}, while \emph{state-dependent nonlinear circuit-breaker (fused) coupling} pushes the harm ceiling $\gamma_{\max}^{\mathrm{harm}}$ \emph{upward}.
+
+Replace linear cross-link transmission $\gamma z$ in \eqref{eq:star-network} with a smooth, Lipschitz-bounded saturation (fuse) operator parametrised by nominal coupling $\gamma_{\mathrm{nom}} > 0$ and fuse threshold $z_{\mathrm{fuse}} > 0$:
+\begin{equation}\label{eq:tanh-fuse}
+  \Psi(z) \;=\; \gamma_{\mathrm{nom}}\, z_{\mathrm{fuse}}\, \tanh\!\left(\frac{z}{z_{\mathrm{fuse}}}\right),
+\end{equation}
+yielding the fused multilateral network
+\begin{equation}\label{eq:fused-network}
+  \dot{x}_i \;=\; -x_i + \Psi(x_N) + \zeta_i, \quad (i = 1,\dots,m),
+  \qquad
+  \dot{x}_N \;=\; -x_N + \sum_{j=1}^m \Psi(x_j) + \zeta_N.
+\end{equation}
+
+\begin{proposition}[Strict Corridor Expansion via Fused Circuit-Breaker Coupling]\label{prop:fuses}
+For the fused multilateral network \eqref{eq:fused-network} with $\gamma_{\mathrm{nom}} < m^{-1/2}$ and $z_{\mathrm{fuse}} > 0$:
+\begin{enumerate}
+  \item \emph{(Preservation of normal-regime circulation and local deterrence).} Because $\Psi'(0) = \gamma_{\mathrm{nom}}$, the linearisation of \eqref{eq:fused-network} around equilibrium $0$ coincides identically with \eqref{eq:star-network} at $\gamma = \gamma_{\mathrm{nom}}$. Normal small-to-moderate generative value flows, metabolic self-funding, and local causal deterrence sensitivity $s_N(\gamma_{\mathrm{nom}}, m) = \gamma_{\mathrm{nom}}/(1 - m\gamma_{\mathrm{nom}}^2)$ are preserved without loss.
+  \item \emph{(Uniform bystander contagion bound and corridor re-opening).} Because $|\Psi(z)| < \gamma_{\mathrm{nom}} z_{\mathrm{fuse}}$ for every $z \in \R$, every equilibrium (and every forward-invariant asymptotic trajectory) under an arbitrarily large exogenous shock $\zeta_j$ at party $j$ satisfies the uniform innocent-bystander bound
+  \begin{equation}\label{eq:uniform-fuse-bound}
+    |x_k^*| \;<\; \gamma_{\mathrm{nom}}\, z_{\mathrm{fuse}} \qquad \forall\, k \neq j, \;\; \forall\, |\zeta_j| \in [0, \infty).
+  \end{equation}
+  In particular, for any large shock benchmark $|\zeta_j| \ge \zeta_{\mathrm{bench}} > 0$ where static linear coupling violates the contagion cap $G_{\max}|\zeta_j|$ (including pinched-off regimes $\gamma_{\min} > \gamma_{\max}^{\mathrm{harm}}$), choosing $z_{\mathrm{fuse}} \le G_{\max}\zeta_{\mathrm{bench}}/\gamma_{\mathrm{nom}}$ strictly expands the feasible operating ceiling above $\gamma_{\max}^{\mathrm{harm}}$ and re-opens a non-empty viable coupling corridor.
+  \item \emph{(Asymmetric fuse and diagnostic-cost caveats).} If fuses operate symmetrically and with too low a threshold $z_{\mathrm{fuse}}$, a deliberate attacker might sever or starve $N$ while fuses shield the attacker from systemic crash contagion; robust risk architecture therefore pairs \emph{bystander-insulating fuses} with \emph{attacker-bearing accountability} (revoking access/clearing privileges of an identified aggressor or extractor). Furthermore, operating real-time early-warning monitors (tracking the critical slowing down signals of Proposition~\ref{prop:phase-transition}(3)) and anti-exploitation audits incurs strictly positive sensing overhead $c_{\mathrm{ew}}$ inside $\dot{E}_{\mathrm{epist}}$, creating an irreducible cost--safety tradeoff.
+\end{enumerate}
+\end{proposition}
+
+Figure~\ref{fig:coupling-corridor}(b) displays the verified numerical witness at the pinched-off scale $m=9$ (\file{check_models.py}). At $\gamma_{\mathrm{nom}} = 0.312$ (which clears the metabolic floor $\gamma_{\min}(9) = 0.3056$ yet violates the linear contagion ceiling $\gamma_{\max}^{\mathrm{harm}}(9) = 0.2904$), an exogenous shock $\zeta_0 = -3.0$ inflicts steady-state bystander harm $2.3569$ under linear coupling—more than double the $1.0500$ contagion cap. Under fused coupling ($z_{\mathrm{fuse}} = 0.65$), bystander harm plunges to $0.1387$ (and rises only to $0.1387$ even under a catastrophic shock $|\zeta_0| = 100.0$, strictly beneath the analytical uniform cap $\gamma_{\mathrm{nom}} z_{\mathrm{fuse}} = 0.2028$), while small-perturbation local deterrence sensitivity matches the linear benchmark to four decimal places ($2.5181$ vs.\ $2.5181$).
+
+\input{figures/fig4-generative-fuses.tex}
+
+Together, Propositions~\ref{prop:generative} and~\ref{prop:fuses} yield an integrated architectural blueprint (Figure~\ref{fig:generative-fuses}): couple deeply enough for mutual deterrence and unalienated co-creator value circulation; compress multi-attractor epistemology via plural-preserving boundary objects; favour adaptive ISS response over coercive control; and mount state-dependent circuit breakers plus early-warning diagnostics on every high-throughput channel so that inevitable shocks and opportunistic extraction do not turn neutrality into a conduit for catastrophic collapse.

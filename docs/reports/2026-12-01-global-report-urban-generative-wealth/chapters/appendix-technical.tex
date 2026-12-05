@@ -1,0 +1,99 @@
+\chapter{Technical Methodology, Cloud Archive Provenance, and Econometric Audit}
+\chaptermark{Technical Methodology and Audit}
+\label{app:technical}
+
+Every global figure, regional table, cross-country HC3 regression, World Bank portfolio metric, and 2026--2050 dynamical scenario in this Global Report is generated reproducibly by executing \file{code/analyze_global_cloud.py}, which reads directly from the cached official archives listed below and writes audited machine-readable outputs to \file{data/global_metrics.json}.
+
+\section{Catalogue of Cloud and Local Empirical Archives}
+\label{app:archives}
+
+Table~\ref{tab:archive-catalogue} documents the exact provenance, file sizes, primary statistical agencies, and extracted indicator series across all seven official macro archives ($989$\,MB combined) plus the local municipal finance record integrated in this report.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\caption{Complete Catalogue of Official Cloud and Local Archives Audited by \file{code/analyze_global_cloud.py}.}
+\label{tab:archive-catalogue}
+\begin{tabularx}{\linewidth}{@{}L{0.27\linewidth}rL{0.21\linewidth}Y@{}}
+\toprule
+Archive File & Size & Source Agency & Extracted Indicators \& Scope \\
+\midrule
+\file{w2_08e_unsd_sdg_all17_all_m01.zip} & 6.3\,MB & UNSD / UN-Habitat & \file{EN_URB_OPENSP} (2,367 cities), \file{EN_ACS_URB_OPENSP} (1,701 cities), \file{EN_LND_CNSPOP} (2,084 cities), \file{EN_LND_SLUM} (209), \file{GB_XPD_CULNAT_PB} (77), \file{IU_DMK_INCL} (83) \\
+\addlinespace[2.5pt]
+\file{02-un-sdg-population-undp-unctad.zip} & 142.2\,MB & UNDP HDR / UN DESA & \file{UNDP_HDR25_Composite_Indices_1990_2024.csv}: HDI (193 countries, 1990--2023), IHDI \& inequality loss (169), GII \\
+\addlinespace[2.5pt]
+\file{03-imf-bis-wto-oecd.zip} & 50.9\,MB & BIS / IMF / WB PIP & Real Residential Property Prices (\file{WS_SPP}, 57 econ.), Household DSR (17), IMF \file{GGXWDG_NGDP} \& \file{GGXCNL_NGDP} (189), PIP \$6.85/\$2.15 poverty (161) \\
+\addlinespace[2.5pt]
+\file{w2_07_wb_deep_p01.zip} & 297.0\,MB & World Bank & \file{WB_IBRD_IDA_Projects_5000.json}: 1,000 recent IBRD/IDA projects totaling \$194.58\,B audited by primary sector, region, and urban/community classification \\
+\addlinespace[2.5pt]
+\file{w2_10_regional_eurostat_eclac_all_m01.zip} & 225.1\,MB & Eurostat / ECLAC & \file{Eurostat_ilc_lvho07a.tsv.gz} housing overburden by poverty status (34 countries); \file{Eurostat_gov_10a_exp.tsv.gz} local \texttt{S1313} COFOG \texttt{GF06} \& \texttt{GF08} (30 countries) \\
+\addlinespace[2.5pt]
+\file{w3_15_disasters_era5_all_m01.zip} & 19.7\,MB & ERA5 / CMIP6 / ND-GAIN / INFORM / IDMC & ERA5 \file{tas} warming 1951--2022 (215), CMIP6 SSP2-4.5 \file{hd35} 2015--2090 (215), ND-GAIN Readiness \& Habitat Vuln.\ (192), INFORM (189), IDMC (2009--2025) \\
+\addlinespace[2.5pt]
+\file{WDI_CSV.zip} \& \file{eurostat-s1313.json} & 282.1\,MB & World Bank WDI / Eurostat & Official 217-country ISO3/Region/Income master lookup, \file{SP.URB.TOTL.IN.ZS}, \file{SP.URB.GROW}, local-government finance benchmarks \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Harmonization, Climate Definition Hygiene, and Econometric Methods}
+\label{app:methods}
+
+\begin{enumerate}
+  \item \textbf{217-Country ISO3 Master Join:} All sovereign territories and economies are anchored to the official World Bank \file{WDICountry.csv} registry ($217$ economies excluding regional aggregates), enriched with UNDP HDR~2025 country aliases and explicit UNSD M49 and ISO-2 (\texttt{EL} $\to$ \texttt{GRC}, \texttt{UK} $\to$ \texttt{GBR}) mappings. Every city-level UNSD series retains the latest valid observation per unique \texttt{(ISO3, City)} identifier before computing regional city medians and country-level means.
+  \item \textbf{Strict Climate Variable Hygiene:} Auditing WB CCKP metadata revealed that ERA5 \file{hd35} measures days exceeding daily \emph{mean} temperature $35^\circ\mathrm{C}$, whereas CMIP6 \file{hd35} measures days exceeding daily \emph{maximum} temperature $T_{\max} \ge 35^\circ\mathrm{C}$. To prevent cross-product definition bias, Chapter~\ref{ch:climate} strictly separates observed historical warming from ERA5 annual mean temperature \file{tas} ($1951$--$1980$ vs.\ $2010$--$2022$, $+1.14^\circ\mathrm{C}$) from consistent internal CMIP6 SSP2-4.5 extreme-heat day comparisons ($2015$--$2024$ vs.\ $2040$--$2060$ vs.\ $2070$--$2090$).
+  \item \textbf{HC3 Heteroskedasticity-Robust Estimation:} Cross-country linear specifications in Chapter~\ref{ch:typology} compute exact MacKinnon--White HC3 leverage-adjusted covariance matrices $\widehat{\mathrm{Var}}_{\mathrm{HC3}}(\hat{\beta}) = (X^\top X)^{-1} \bigl(\sum_i \frac{\hat{u}_i^2}{(1-h_{ii})^2} x_i x_i^\top\bigr) (X^\top X)^{-1}$ with two-sided $t$-inference at $N-k$ degrees of freedom.
+\end{enumerate}
+
+\section{Complete HC3 Econometric Diagnostics and Audit Summary}
+\label{app:econometrics}
+
+Table~\ref{tab:full-reg2-raw} provides the unstandardized alongside standardized HC3 parameters for Model~2 (ND-GAIN Human Habitat Vulnerability, $N = 162$, $R^2 = 0.4327$, adjusted $R^2 = 0.4145$), complementing Table~\ref{tab:hc3-global} in Chapter~\ref{ch:typology}. Table~\ref{tab:global-audit-master} consolidates all headline invariants verified in \file{data/global_metrics.json}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\caption{Complete Unstandardized and Standardized HC3 Estimates for Model~2 (Dependent Variable: ND-GAIN Human Habitat Vulnerability; $N = 162$, $R^2 = 0.4327$).}
+\label{tab:full-reg2-raw}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Explanatory Variable & Raw $\hat{\beta}$ & Raw HC3 SE & Std.\ $\hat{\beta}$ & $t$-stat & $p$-value \\
+\midrule
+Intercept & $+0.4548$ & $0.0437$ & $0.000$ & $+10.42$ & $<10^{-15}$ \\
+Urban Slum Share (\%) & $+0.00100$ & $0.00038$ & $+0.264$ & $+2.60$ & $0.0102$ \\
+ND-GAIN Institutional Readiness & $-0.19521$ & $0.08321$ & $-0.296$ & $-2.35$ & $0.0202$ \\
+Inequality HDI Loss (\%) & $+0.00246$ & $0.00103$ & $+0.302$ & $+2.38$ & $0.0183$ \\
+IMF Sovereign Gross Debt (\% GDP) & $-0.00041$ & $0.00017$ & $-0.166$ & $-2.45$ & $0.0155$ \\
+Urban Population Share (\%) & $+0.00152$ & $0.00042$ & $+0.355$ & $+3.62$ & $0.0004$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Master Cloud-Dataset Verification Audit}
+\label{app:master-audit}
+
+Table~\ref{tab:global-audit-master} consolidates every audited sample size, regional median, correlation, econometric $R^2$, and dynamical scenario invariant verified deterministically by \file{code/analyze_global_cloud.py} and stored in \file{data/global_metrics.json} across all eight analytical modules of this Global Report.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\caption{Consolidated Master Audit of Cloud-Dataset Invariants (\file{data/global_metrics.json}).}
+\label{tab:global-audit-master}
+\begin{tabularx}{\linewidth}{@{}L{0.21\linewidth}L{0.30\linewidth}Y@{}}
+\toprule
+Report Module & Audited Coverage & Verified Headline Invariants \\
+\midrule
+Module~1: SDG~11 & 2,367 cities (open space), 1,701 (access), 2,084 (sprawl), 209 (slums) & Open space med.\ $17.4\%$ ($34.5\% < 15\%$); access med.\ $45.8\%$ ($55.3\% < 50\%$, SSA $19.9\%$); sprawl $>1.0$ in $32.2\%$; access vs.\ slums $\rho = -0.509$ \\
+Module~2: HDI \& PIP & 193 HDI, 169 IHDI, 217 WDI urban, 161 PIP & Global mean HDI inequality loss $20.5\%$ (SSA $34.4\%$, ECA $8.6\%$); inequality loss vs.\ slums $\rho = +0.729$ ($p = 4.5\times 10^{-29}$) \\
+Module~3: Housing & 57 BIS Real HPI, 17 DSR, 34 EU overburden & Real HPI med.\ $+32.8\%$ ($61.4\% > +25\%$); Norway DSR $20.9\%$; EU overburden $29.0\%$ poor vs.\ $3.4\%$ non-poor ($8.6\times$) \\
+Module~4: Fiscal \& WB & 30 EU S1313, 189 IMF, 83 SDG~16, 1,000 WB proj. & EU civic local spend $1.2\%$ GDP; $26.1\%$ IMF fiscally squeezed; WB urban share $13.1\%$ ($\$25.5$\,B / $\$194.6$\,B); SDG~16.7.2 med.\ $41.6\%$ \\
+Module~5: Climate & 215 ERA5/CMIP6, 192 ND-GAIN, 189 INFORM, IDMC & ERA5 warming $+1.14^\circ\mathrm{C}$; CMIP6 $T_{\max}\ge 35^\circ\mathrm{C}$ $28.0 \to 35.8 \to 42.6$\,d/yr; readiness vs.\ habitat $\rho = -0.552$, vs.\ INFORM $\rho = -0.823$; $213.1$\,M displacements \\
+Module~6: Synthesis & 173 \& 162 HC3 panels; 162 typology; 4-region 2050 ODE & Open-space $R^2=0.505$, habitat $R^2=0.433$; Q1 $66$, Q2 $8$, Q3 $23$, Q4 $65$; 2050 Compact lifts $\RW$ to $3.70$--$3.88$ across all four regions \\
+Module~7: Environment & 121 $\mathrm{PM}_{2.5}$, 4,450 waste cities, 141 DRR, 34 EU AROPE & City $\mathrm{PM}_{2.5}$ med.\ $15.9\,\mu\mathrm{g/m}^3$ ($97.5\% >$ WHO $5$); waste med.\ $86.5\%$ (SSA $56.0\%$); Sendai DRR med.\ $0.75$; EU AROPE $21.4\%$, S80/S20 $4.78$ \\
+Module~8: WPP 2024 & 216 countries (2025--2050 medium variant) & World pop.\ $8.21 \to 9.64$\,B ($+1{,}436$\,M); SSA $+852.9$\,M ($59.4\%$ of global growth, age $18.5 \to 23.5$) vs.\ East Asia $-95.8$\,M (age $37.9 \to 47.1$) \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,82 @@
+\chapter{Climate Escalation, Urban Habitat Vulnerability, and Adaptive Openness}
+\chaptermark{Climate Stress and Urban Resilience}
+\label{ch:climate}
+
+\section{Why Brittle Monolithic Cities Fail Under Accelerating Thermal Extremes}
+
+Urban Generative Wealth is not merely a social-justice or architectural ideal—under accelerating planetary climate change, \emph{openness and institutional readiness have become existential survival infrastructure} \citep{Dodman2022,huang2026energy}. Rigid, sealed asphalt-and-concrete cities locked into impermeable surfaces, zero tree canopies, and brittle single-purpose drainage systems suffer catastrophic urban heat-island amplification and flash flooding when extreme weather exceeds twentieth-century engineering margins. By contrast, open, layered blue-green civic meta-structures—vegetated cooling corridors, permeable sponge squares, shaded neighbourhood commons, and polycentric community mutual-aid networks—absorb thermal and hydrological shocks while adapting dynamically as climate baselines shift \citep{Ostrom2010,Sennett2018}.
+
+To test this climate--generativity nexus globally, we integrate five official climate and disaster cloud datasets from \file{w3_15_disasters_era5_all_m01.zip}: \textbf{Copernicus ERA5 observed annual surface temperatures} (1950--2022 across $215$ countries), consistent \textbf{CMIP6 SSP2-4.5 projections of extreme heat days ($T_{\max} \ge 35^\circ\mathrm{C}$)} across $215$ countries (comparing 2015--2024 baseline against 2040--2060 and 2070--2090 on the exact same daily-maximum definition), the \textbf{ND-GAIN Country Index 2026} (Governance/Institutional Readiness and Human Habitat Vulnerability across $192$ countries), the \textbf{INFORM Global Risk Index} ($189$ countries), and \textbf{IDMC Global Internal Displacements} (2009--2025).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_07_climate_heat_vulnerability.pdf}
+\caption{Planetary thermal escalation, urban habitat vulnerability, and crisis risk (CMIP6 SSP2-4.5, ND-GAIN 2026, INFORM). \textbf{(a)} Mean annual extreme heat days ($T_{\max} \ge 35^\circ\mathrm{C}$) by region under moderate-mitigation pathway SSP2-4.5 across 2015--2024, 2040--2060, and 2070--2090 ($N = 215$ countries). \textbf{(b)} ND-GAIN institutional readiness versus Human Habitat Vulnerability ($N = 192$; Spearman $\rho = -0.552$, $p = 1.1\times 10^{-16}$). \textbf{(c)} ND-GAIN readiness versus INFORM Crisis Risk Index ($N = 189$; Spearman $\rho = -0.823$, $p = 9.0\times 10^{-48}$).}
+\label{fig:global-climate}
+\end{figure}
+
+\section{Observed Warming and Mid-to-Late Century Heat Escalation}
+
+Auditing the ERA5 historical climate reanalysis (\file{WB_CCKP_ERA5_Annual_1950_2022_tas.json}) across $215$ countries confirms that urban thermal stress is no longer a distant projection. Between the 1951--1980 baseline and 2010--2022, mean national surface temperatures already warmed by an unweighted global mean of $\mathbf{+1.14^\circ\mathrm{C}}$—led by $\mathbf{+1.58^\circ\mathrm{C}}$ across MENA, $\mathbf{+1.49^\circ\mathrm{C}}$ across Europe and Central Asia, $\mathbf{+1.13^\circ\mathrm{C}}$ across Sub-Saharan Africa, $+0.84^\circ\mathrm{C}$ in East Asia and the Pacific, $+0.81^\circ\mathrm{C}$ in South Asia, and $+0.78^\circ\mathrm{C}$ in Latin America and the Caribbean (Table~\ref{tab:climate-regional}).
+
+Projecting forward under the moderate-mitigation CMIP6 SSP2-4.5 pathway (\file{WB_CCKP_CMIP6_SSP245_2015_2100_hd35.json}), global mean days per year with maximum daily temperature $\ge 35^\circ\mathrm{C}$ jump $\mathbf{+52\%}$—from $\mathbf{28.0}$\,days/year (2015--2024) to $\mathbf{35.8}$\,days/year (2040--2060) and $\mathbf{42.6}$\,days/year (2070--2090; Figure~\ref{fig:global-climate}(a)). Notice the cruel geographic overlap with Chapters~\ref{ch:openspace} and~\ref{ch:inequality}:
+\begin{itemize}
+  \item \textbf{MENA} escalates from $101.1$ scorching days/year today to $\mathbf{116.8}$ (2040--2060) and $\mathbf{127.9}$ (2070--2090)—more than a third of every calendar year above $35^\circ\mathrm{C}$!
+  \item \textbf{Sub-Saharan Africa}—the exact region suffering the planet's lowest urban open-space access ($19.9\%$), highest slum share ($48.3\%$), and deepest HDI inequality loss ($34.4\%$)—jumps from $58.0$ to $\mathbf{74.5}$\,days/year by mid-century and $\mathbf{88.2}$\,days/year by 2070--2090 ($+30.2$ additional dangerous heat days per year!).
+  \item \textbf{South Asia} climbs from $21.9$ to $\mathbf{30.2}$ and $\mathbf{38.6}$\,days/year, while \textbf{Latin America} nearly triples ($6.4 \to 11.7 \to 17.6$\,days/year) and \textbf{Europe \& Central Asia} more than doubles ($4.5 \to 6.8 \to 9.3$\,days/year) across historic cities designed without passive shading or cooling networks.
+\end{itemize}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\caption{Regional Observed ERA5 Warming (1951--2022) and CMIP6 SSP2-4.5 Extreme Heat Days ($T_{\max} \ge 35^\circ\mathrm{C}$).}
+\label{tab:climate-regional}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+World Bank Region & ERA5 $\Delta T$ ($^\circ\mathrm{C}$) & 2015--24 (d/yr) & 2040--60 (d/yr) & 2070--90 (d/yr) \\
+\midrule
+Middle East \& North Africa & \textbf{+1.58} & 101.1 & 116.8 & \textbf{127.9} \\
+Sub-Saharan Africa & +1.13 & 58.0 & 74.5 & \textbf{88.2} \\
+South Asia & +0.81 & 21.9 & 30.2 & 38.6 \\
+Latin America \& Caribbean & +0.78 & 6.4 & 11.7 & 17.6 \\
+East Asia \& Pacific & +0.84 & 6.3 & 9.4 & 12.2 \\
+Europe \& Central Asia & +1.49 & 4.5 & 6.8 & 9.3 \\
+\midrule
+\textbf{Global Unweighted Mean ($N = 215$)} & \textbf{+1.14} & \textbf{28.0} & \textbf{35.8} & \textbf{42.6} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Institutional Readiness as an Existential Buffer Against Displacement}
+
+Thermal hazard becomes urban catastrophe only when it collides with vulnerable habitats and weak institutional capacity. Auditing the \textbf{IDMC Global Internal Displacements} archive (\file{IDMC_Global_Internal_Displacements.csv}, 2009--2025) logs $\mathbf{213.12\,\text{million}}$ cumulative new internal displacements worldwide over seventeen years, peaking at $\mathbf{32.3\,\text{million}}$ new displacements in a single year—overwhelmingly concentrated in urbanizing regions facing compound flood, storm, heat, and conflict shocks.
+
+Figure~\ref{fig:global-climate}(b)--(c) proves empirically that \emph{institutional readiness and open adaptive governance are among the strongest planetary determinants of survival}:
+\begin{itemize}
+  \item Across $192$ matched countries in ND-GAIN 2026, \textbf{institutional, social, and economic readiness} correlates strongly and negatively with \textbf{Human Habitat Vulnerability} (urban concentration, flood hazard, paved-road and basic-service resilience; Spearman $\rho = \mathbf{-0.552}$, $p = 1.1\times 10^{-16}$).
+  \item Across $189$ countries, ND-GAIN readiness predicts the multi-hazard \textbf{INFORM Global Crisis Risk Index} with an extraordinary negative rank correlation of $\rho = \mathbf{-0.823}$ ($p = 9.0\times 10^{-48}$)!
+\end{itemize}
+
+When heat surges above $35^\circ\mathrm{C}$ for two to four months every year, an unshaded, densely packed informal district lacking tree cover, ventilated public cooling pavilions, reliable water standpipes, and trusted mutual-aid networks suffers severe mortality, lost labour hours, and forced displacement \citep{Dodman2022}. Conversely, open green-blue civic commons—street-tree canopies, shaded neighbourhood plazas, permeable retention parks, and municipally co-managed emergency cooling hubs—act simultaneously as \emph{climate adaptation infrastructure} and \emph{everyday Relational Wealth generators} \citep{huang2026urbanwealth}.
+
+\section{Environmental and Basic-Service Substrates of Habitable Commons}
+
+Outdoor civic co-creation depends not only on thermal comfort, but on breathable air, sanitary streets, and credible municipal disaster governance. Auditing three additional global SDG~11 and Sendai Framework series inside our cloud archive (\file{w2_08e_unsd_sdg_all17_all_m01.zip}) exposes severe planetary gaps in these foundational substrates (Figure~\ref{fig:global-env}):
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_09_environmental_substrates.pdf}
+\caption{Urban environmental and basic-service substrates of habitable open spaces (UNSD SDG~11.6.2, SDG~11.6.1, Sendai DRR). \textbf{(a)} Median urban fine-particulate air pollution ($\mathrm{PM}_{2.5}$) across $121$ countries versus the WHO $5\,\mu\mathrm{g/m}^3$ guideline ($97.5\%$ of countries exceed WHO limits). \textbf{(b)} Municipal solid waste collection share across $4{,}450$ individual cities worldwide (Sub-Saharan Africa lags at $56\%$ median). \textbf{(c)} Sendai Framework disaster-risk-reduction adoption score ($0$--$1$) across $141$ countries.}
+\label{fig:global-env}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Chronic urban air pollution ($\mathrm{PM}_{2.5}$, $N = 121$ countries):} Global median urban fine-particulate concentration reaches $\mathbf{15.9}\,\mu\mathrm{g/m}^3$—more than triple the World Health Organization's $5\,\mu\mathrm{g/m}^3$ annual health guideline, which fully $\mathbf{97.5\%}$ of audited nations exceed ($32.2\%$ exceed $25\,\mu\mathrm{g/m}^3$). Median city $\mathrm{PM}_{2.5}$ climbs to $\mathbf{37.3}\,\mu\mathrm{g/m}^3$ in South Asia ($7.5\times$ WHO limit), $\mathbf{28.4}$ in MENA, and $\mathbf{28.1}$ in Sub-Saharan Africa, versus $12.5$ in Latin America, $10.2$ in Europe and Central Asia, $8.2$ in North America, and $7.4$ across Pacific/East Asian reporting countries. Toxic urban air directly depresses children's, elders', and caregivers' everyday use of public squares and parks.
+  \item \textbf{Solid-waste collection gaps across $4{,}450$ cities (SDG~11.6.1):} Across $4{,}450$ audited cities worldwide, median municipal solid-waste collection reaches $86.5\%$, approaching $100\%$ in Europe, MENA, and North America ($99.5\%$) and $86.5\%$--$87.5\%$ in Latin America and South Asia, yet drops sharply to $\mathbf{66.2\%}$ in East Asia and the Pacific's city reporting sample and $\mathbf{56.0\%}$ in Sub-Saharan Africa—where uncollected waste clogs storm drains, degrades open civic lots, and amplifies urban flood disease vectors.
+  \item \textbf{Uneven Sendai disaster-risk governance ($N = 141$ countries):} National and subnational Sendai DRR strategy adoption averages a global median score of $\mathbf{0.75}$ (out of $1.00$), led by Europe and Central Asia ($0.86$), South Asia ($0.78$), East Asia and the Pacific ($0.78$), and MENA ($0.76$), whereas Latin America ($0.68$) and Sub-Saharan Africa ($\mathbf{0.55}$) lag sharply precisely where climate heat and demographic growth accelerate fastest.
+\end{enumerate}
+
+\begin{keybox}[lichen]{Climate Synthesis of Chapter 6: Dual-Dividend Adaptive Meta-Structures}
+Every hectare of permeable, shaded open public space protected in a rapidly warming city delivers a double dividend: it lowers lethal urban heat-island exposure across the $35.8$--$88.2$ extreme heat days/year coming to Global South cities by mid-century, \emph{and} it expands the everyday spatial substrate ($\GW$) where neighbours build the mutual-aid ties ($\RW$) that save lives when floods or grid failures strike. Climate adaptation finance and urban commons design should therefore be merged into a single funding architecture rather than separated into grey engineering versus ``optional'' parks.
+\end{keybox}

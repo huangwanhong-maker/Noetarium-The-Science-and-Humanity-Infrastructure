@@ -1,0 +1,54 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.93, transform shape]
+  % ==================== Top band: Control vs Response ====================
+  \fill[violetpale!35, rounded corners=3pt] (-0.35,2.50) rectangle (15.45,5.60);
+  \node[font=\footnotesize\bfseries, text=violet, anchor=west] at (-0.12,5.28) {(a) Control--Response Asymmetry in Sovereign Multilateral Systems (Proposition~\ref{prop:control-response})};
+
+  % Left sub-box: Top-down Control
+  \node[box, fill=rosepale, draw=rose, minimum width=6.95cm, minimum height=2.12cm, anchor=west] (ctrl) at (-0.05,3.82) {};
+  \node[font=\scriptsize\bfseries, text=rose, anchor=north west] at (0.10,4.78) {Centralised Control $u_{\mathrm{ctrl}}$ (Fragile \& Coercive)};
+  \node[box, fill=paperfill, draw=ink, minimum width=1.48cm, minimum height=0.66cm] (cN) at (0.86,3.62) {\scriptsize Neutral\\[-1pt]Actor $N$};
+  \node[box, fill=paperfill, draw=ink, minimum width=1.88cm, minimum height=0.66cm] (cP) at (5.78,3.62) {\scriptsize Sovereign Parties\\[-1pt]$x_P=(x_1,\dots,x_m)$};
+  \draw[harmarr] (cN.east) -- node[above, font=\tiny, text=rose] {weak $\epsilon_{\mathrm{act}}\!\ll\!1$} node[below, font=\tiny, text=rose] {$E_{\mathrm{ctrl}}=\Omega(\epsilon_{\mathrm{act}}^{-2})$} (cP.west);
+  \node[font=\tiny, text=ink, align=center] at (3.42,2.98) {Triggers anti-hegemonic credibility loss $\phi(r+\eta_c\|u_P\|)\downarrow$};
+
+  % Right sub-box: Adaptive Response
+  \node[box, fill=lichenpale, draw=lichen, minimum width=7.95cm, minimum height=2.12cm, anchor=east] (resp) at (15.20,3.82) {};
+  \node[font=\scriptsize\bfseries, text=lichen, anchor=north west] at (7.40,4.78) {Adaptive ISS Response $\mathcal{R}_N$ (Viable \& Non-Coercive)};
+  \node[box, fill=paperfill, draw=lichen, minimum width=2.25cm, minimum height=0.68cm] (rN) at (8.65,3.66) {\scriptsize Neutral $(\tilde{\theta},x_N)$\\[-1pt]\& Interface $\mathcal{R}_N$};
+  \node[box, fill=paperfill, draw=ink, minimum width=2.15cm, minimum height=0.68cm] (rP) at (13.90,3.66) {\scriptsize Autonomous Parties\\[-1pt]Shocks $w(t), \|w\|\le\bar{w}$};
+  \draw[arr] (rP.west) -- node[above, font=\tiny, text=ink, align=center] {observe\\[-1pt]boundary shocks} (rN.east);
+  \draw[genarr] (rN.south) -- ++(0,-0.32) -- node[below, font=\tiny, text=lichen] {local self-damping $u_N=-k_R\tilde{\theta}$, $u_P\equiv 0$ (zero coercion; energy $O(\bar{w}^2)$)} ++(4.20,0) -- ++(0,0.32);
+
+  % ==================== Bottom band: Epistemic Interface Compression ====================
+  \fill[slatepale!35, rounded corners=3pt] (-0.35,-0.55) rectangle (15.45,2.20);
+  \node[font=\footnotesize\bfseries, text=slate, anchor=west] at (-0.12,1.88) {(b) Multi-Attractor Epistemic Architecture: Pairwise $O(m^2)$ vs.\ Boundary-Object $O(m)$ (Proposition~\ref{prop:boundary-objects})};
+
+  % Left: Direct Pairwise mesh (m=4)
+  \node[font=\scriptsize\bfseries, text=rose, anchor=west] at (0.10,1.42) {Direct Pairwise Translation: $\binom{m}{2} d^2 = \Theta(m^2)$};
+  \node[box, fill=paperfill, draw=rose, minimum width=1.1cm, minimum height=0.42cm] (p1) at (0.85,0.85) {\tiny $\mathcal{E}_1$};
+  \node[box, fill=paperfill, draw=rose, minimum width=1.1cm, minimum height=0.42cm] (p2) at (3.65,0.85) {\tiny $\mathcal{E}_2$};
+  \node[box, fill=paperfill, draw=rose, minimum width=1.1cm, minimum height=0.42cm] (p3) at (0.85,-0.12) {\tiny $\mathcal{E}_3$};
+  \node[box, fill=paperfill, draw=rose, minimum width=1.1cm, minimum height=0.42cm] (p4) at (3.65,-0.12) {\tiny $\mathcal{E}_4$};
+  \draw[rose, line width=0.6pt] (p1)--(p2) (p1)--(p3) (p1)--(p4) (p2)--(p3) (p2)--(p4) (p3)--(p4);
+  \node[font=\tiny, text=ink, align=left] at (5.55,0.38) {Combinatorial explosion\\as $m$ grows; semantic\\crossfire across pairs};
+
+  % Divider
+  \draw[muted, densely dashed] (7.45,-0.35) -- (7.45,1.62);
+
+  % Right: Boundary Object star (m=4)
+  \node[font=\scriptsize\bfseries, text=lichen, anchor=west] at (7.80,1.42) {Canonical Boundary-Object Interface $\mathcal{I}$: $m\,d\,d_{\mathcal{I}} = \Theta(m)$};
+  \node[box, fill=amberpale, draw=amber, minimum width=2.45cm, minimum height=0.88cm] (BO) at (11.55,0.36) {\scriptsize\textbf{Boundary Object $\mathcal{I}$}\\[-1pt]{\tiny $r_{\mathrm{het}} \le d_{\mathcal{I}} \ll m d$}};
+  \node[box, fill=paperfill, draw=slate, minimum width=1.05cm, minimum height=0.40cm] (q1) at (8.55,0.88) {\tiny $\mathcal{E}_1$};
+  \node[box, fill=paperfill, draw=slate, minimum width=1.05cm, minimum height=0.40cm] (q2) at (8.55,-0.12) {\tiny $\mathcal{E}_3$};
+  \node[box, fill=paperfill, draw=slate, minimum width=1.05cm, minimum height=0.40cm] (q3) at (14.55,0.88) {\tiny $\mathcal{E}_2$};
+  \node[box, fill=paperfill, draw=slate, minimum width=1.05cm, minimum height=0.40cm] (q4) at (14.55,-0.12) {\tiny $\mathcal{E}_4$};
+  \draw[arr, slate] (q1.east) -- node[above, font=\tiny] {$\pi_1,\iota_1$} (BO.north west);
+  \draw[arr, slate] (q2.east) -- node[below, font=\tiny] {$\pi_3,\iota_3$} (BO.south west);
+  \draw[arr, slate] (q3.west) -- node[above, font=\tiny] {$\pi_2,\iota_2$} (BO.north east);
+  \draw[arr, slate] (q4.west) -- node[below, font=\tiny] {$\pi_4,\iota_4$} (BO.south east);
+\end{tikzpicture}
+\caption{Adaptive response and compressed multi-attractor epistemic architecture. \textbf{(a)}~Because a neutral actor has weak or zero direct actuation over sovereign partisan internals ($\epsilon_{\mathrm{act}}\ll 1$), top-down control suffers an $\Omega(\epsilon_{\mathrm{act}}^{-2})$ energy explosion and triggers anti-hegemonic credibility loss, whereas input-to-state stabilising response $\mathcal{R}_N$ preserves partisan autonomy ($u_P\equiv 0$) while maintaining the neutral viability corridor at $O(\bar{w}^2)$ cost. \textbf{(b)}~Replacing direct $\binom{m}{2}$ cross-attractor translation maps with a canonical boundary-object interface $\mathcal{I}$ compresses epistemic complexity from $\Theta(m^2)$ to $\Theta(m)$, subject to the heterogeneous sufficiency floor $d_{\mathcal{I}}\ge r_{\mathrm{het}}$ preventing value erasure.}
+\label{fig:response-epistemics}
+\end{figure}

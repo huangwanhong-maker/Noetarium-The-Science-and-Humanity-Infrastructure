@@ -1,0 +1,65 @@
+\section{Worked Archival and Analytical Cases}\label{sec:cases}
+
+To test whether the three-coordinate generative taxonomy ($\mathcal{G}_\sigma^+$, $\den{C}_{\sigma,s}$, $\Traj$) and the ten formal results do concrete analytical work, we examine one verified archival record and two focused analytical cases drawn from human--AI governance.
+
+\subsection{Case 1: Re-Auditing the Koinonia Archive Through \texorpdfstring{$\mathcal{G}_\sigma^+$}{Gsigma+}}\label{sec:case-koinonia}
+
+\citet{huang2026taxonomy} audited five deterministic three-community simulation runs of Koinonia (commons, guild, and cooperative exchanging services through a shared league under five distinct institutional arrangements, catalogue size $60$), verifying payload digests and journal seal chains directly against the repository archive. Table~\ref{tab:koinonia-reaudit} reproduces the verified counts (reconciled automatically by \file{check_models.py}) alongside the injustice diagnostics revealed by our framework.
+
+\begin{table}[t]
+\caption{Verified Koinonia Archival Counts \citep{huang2026taxonomy} Re-Read Through $\mathcal{G}_\sigma^+$ Injustice Diagnostics}
+\label{tab:koinonia-reaudit}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{0.18\linewidth}rrrrrrY@{}}
+\toprule
+\textbf{Arrangement} & \textbf{Rds} & \textbf{Subm.} & \textbf{Adm.} & \textbf{Ref.} & \textbf{Rel.\ (A/T)} & \textbf{Withh.} & \textbf{Primary $\mathcal{G}_\sigma^+$ Diagnostic} \\
+\midrule
+Gift                & 24 & 211 & 209 & 2 & 0 / 2   &   0 & N-only projection omits both refused release attempts (Prop.~\ref{prop:nonrecover}). \\
+Bilateral credit    & 29 & 188 & 187 & 1 & 0 / 1   &  93 & Compositional structural exclusion: $93$ O-withholdings vs.\ $1$ formal N-refusal (Prop.~\ref{prop:emergence}, Thm.~\ref{thm:lockin}). \\
+Transferable credit & 24 & 230 & 228 & 2 & 0 / 2   &   2 & Transferability modifies organizing rule $\Phi_{\mathrm{bilat}}$ and relieves credit blockage; $2$ refusals remain hidden at N. \\
+Cleared credit      & 24 & 226 & 224 & 2 & 12 / 14 &  24 & Multi-level venue split: $12$ league admissions mask $2$ guild refusals and $24$ withholdings. \\
+Provision           & 24 & 211 & 209 & 2 & 0 / 2   &   0 & Byte-identical journal to Gift; underdetermination of institutional motive from M alone (Thm.~\ref{thm:underdet}). \\
+\midrule
+\textbf{Total}      & -- & \textbf{1,066} & \textbf{1,057} & \textbf{9} & \textbf{12 / 21} & \textbf{119} & $5{,}157$ total journal entries ($35$ turn-zero setup submissions per run). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three structural insights emerge from re-reading Table~\ref{tab:koinonia-reaudit} inside $\mathcal{G}_\sigma^+$:
+\begin{enumerate}
+  \item \emph{Single-level projection blindness (Proposition~\ref{prop:nonrecover}):} Across $5{,}157$ journal entries and $1{,}066$ submissions reaching institutional rules, projecting solely onto admitted normative acts ($\pi_N$) retrieves $12$ of $21$ release attempts, erasing all $9$ refused guild release attempts (which recur deterministically on two commitments at rounds~16 and~23). The projection alters not only aggregate counts, but the apparent venue and temporal distribution of institutional friction.
+  \item \emph{Compositional emergence and rule-level repair (Proposition~\ref{prop:emergence}):} Bilateral credit records only \emph{one} formally refused submission across $29$ rounds—the lowest refusal count under $\pi_N$—yet logs $93$ service withholdings at O/M, nearly four times cleared credit ($24$) and forty-six times transferable credit ($2$). No individual bilateral limit violated a local rule ($J_{\mathrm{loc}} = 1$); rather, the bilateral organizing predicate $\Phi_{\mathrm{bilat}}$ across coupled communities systematically contracted participants' enabling conditions $\mathcal{E}_{s_k}(a)$ and stretched completion from $24$ to $29$ rounds. Changing the \emph{organizing rule} from bilateral to transferable credit collapsed withholdings from $93$ to $2$, empirically illustrating part~(3) of Proposition~\ref{prop:emergence}.
+  \item \emph{Many-to-one manifestation and underdetermination (Theorem~\ref{thm:underdet}):} The Gift and Provision behavior journals are byte-identical (`976` journal entries, `211` submissions, `2` refusals, `0` withholdings). Any auditor attempting to infer the governing institutional rationale solely from the manifest trace encounters an exact fiber collision.
+\end{enumerate}
+
+\subsection{Case 2: Human--AI Joint Review, Credit Capture, and the Burden of Recognition}\label{sec:case-epistemic}
+
+Consider a research cooperative where (i)~an AI operative scans two archival tables and flags a discrepancy, (ii)~a junior analyst verifies the anomaly against primary records, (iii)~a translator resolves a culturally specific category mismatch, and (iv)~a senior editor signs and submits the formal erratum. Inside $\mathcal{T}_{\sigma,2}$, this episode instantiates a neutral collaborative-production class $C_{\mathrm{prod}}$ (depth~$2$), which in turn serves as an input to a depth-$3$ contribution-based allocation class $C_{\mathrm{alloc}} = r(C_{\mathrm{prod}}, P_N; \Phi_{\mathrm{subm}})$:
+\begin{equation}\label{eq:review-practice}
+  C_{\mathrm{prod}} = \bigl(b_{\mathrm{AI}}^{(E,O)} \otimes b_{\mathrm{analyst}}^{(E,O)} \otimes b_{\mathrm{translator}}^{(E,O)}\bigr)
+  \;\xrightarrow{\;O \to M\;}\; b_{\mathrm{draft}}^{(M)}
+  \;\xrightarrow{\;M \to N\;}\; b_{\mathrm{editor}}^{(N)}.
+\end{equation}
+
+Four distinct wrongs become analytically separable—each pointing to a different remedial target:
+\begin{itemize}
+  \item \emph{Manifest erasure and inherited allocation distortion ($O \to M \to S \to N$):} If the dashboard inscribes only the editor's N-submission, the analyst's verification and translator's conceptual repair are erased along $O \to M$. When $C_{\mathrm{alloc}}$ reuses that submission summary to allocate future project seats, the M-gap is inherited into a higher-depth institutional class.
+  \item \emph{Bifurcated testimonial weighting ($M \to S$):} If reviewers accept fluent AI explanations uncritically (credibility excess; \citealt{turpin2023,bansal2021}) while subjecting the junior analyst's or translator's caution to heightened skepticism rooted in status or identity bias (credibility deficit; \citealt{fricker2007}), testimonial injustice bifurcates within a single coupled episode.
+  \item \emph{Epistemic smothering and the burden of recognition ($E \to M$):} Mandating full capture of unedited prompts, preparatory translations, and rejected hypotheses without contextual-integrity protections \citep{nissenbaum2004} chills exploratory inquiry \citep{dotson2011} and imposes disproportionate documentation burdens on under-resourced contributors. Proportionate repair uses concise agreed contribution records and confidential dispute review rather than exhaustive surveillance.
+  \item \emph{Dual-target longitudinal repair (Theorem~\ref{thm:lockin} \& Proposition~\ref{prop:cap-cond}):} Across successive cycles $s_0 \to s_1 \to s_2$, repeated credit erasure shrinks both enabling conditions $\mathcal{E}_{s_k}$ (denied project access) and internal capacities $\mathcal{K}_{s_k}$ (missed collaborative learning). Merely issuing a retrospective credit note restores neither the lost learning opportunity nor the flawed attribution predicate $\Phi_{\mathrm{subm}}$ inherited by future allocations.
+\end{itemize}
+
+\subsection{Case 3: Procedural Noncommutativity and Retention Interference in Automated Gatekeeping}\label{sec:case-procedure}
+
+Consider a data-sharing community where an automated anomaly detector flags member $a$'s bulk retrieval at slice $\sigma_0$, paired with a periodic log-pruning policy $D$ removing raw request receipts after a fixed retention window. Compare two procedural trajectories in $\Traj(\mathcal{G}^+)$ terminating in the \emph{exact same normative disposition} ($\EndN(\gamma_1) = \EndN(\gamma_2) = \text{``authorized''}$):
+\begin{align}
+  \gamma_1 &: \sigma_0 \xrightarrow{\;b_{\mathrm{susp}}^{(N)}\;} \sigma_1 \xrightarrow{\;b_{\mathrm{log}}^{(M)}\;} \sigma_2 \xrightarrow{\;b_{\mathrm{hear}}^{(M \to N)}\;} \sigma_3 \xrightarrow{\;b_{\mathrm{restore}}^{(N)}\;} \sigma_T, \label{eq:gamma1} \\
+  \gamma_2 &: \sigma_0 \xrightarrow{\;b_{\mathrm{notify}}^{(M)}\;} \sigma'_1 \xrightarrow{\;b_{\mathrm{hear}}^{(E,M \to S)}\;} \sigma'_2 \xrightarrow{\;b_{\mathrm{decide}}^{(N)}\;} \sigma_T. \label{eq:gamma2}
+\end{align}
+
+By Proposition~\ref{prop:noncomm}, two distinct noncommutativity mechanisms interact here:
+\begin{enumerate}
+  \item \emph{Epistemic-procedural divergence despite identical $\EndN$:} Under $\gamma_1$, provisional suspension immediately collapses $a$'s enabling conditions $\mathcal{E}_{s_1}(a)$ during the appeal window, broadcasts a public suspension trace inducing persistent social stigma ($r_S = -1$), and shifts the burden of mobilizing exculpatory evidence onto $a$. Under $\gamma_2$, prior notice and hearing preserve $a$'s voice in $\Foot_M(\gamma_2)$ before any normative disruption occurs. A 2-cell $\alpha : \gamma_1 \Rightarrow \gamma_2$ records this exact procedural divergence.
+  \item \emph{Retention--qualification interference ($D \circ Q \neq Q \circ D$):} If automated log pruning $D$ runs \emph{before} the delayed post-hoc review $Q$ in $\gamma_1$, supporting authorization receipts vanish ($r = 1 \mapsto 0$), flipping $(D \circ Q)(1,1,0) = (0,1,1)$ into $(Q \circ D)(1,1,0) = (0,1,0)$—preventing an eligible member from proving compliance on appeal! Procedural fairness in automated administration \citep{citron2008} therefore requires explicit ordering invariants suspending deletion $D$ while any review or challenge trajectory remains open.
+\end{enumerate}

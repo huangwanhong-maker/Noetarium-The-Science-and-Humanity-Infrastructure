@@ -1,0 +1,260 @@
+\section{Separated Three-Process Dynamics: Reduced Analytical Model}
+\label{sec:dynamics}
+
+To move from general structural properties (Theorem~\ref{thm:operators}) to exact bifurcation thresholds, phase taxonomies, and reproducible trajectories, we project System~\eqref{eq:three-process} onto its leading dynamical coordinates: a two-dimensional relational subspace $\rho(t) = (r_1(t), r_2(t))^\top \in \mathbb{R}^2$, a scalar manifesture norm polarity $m(t) \in \mathbb{R}$ representing two competing public candidate standards ($+1$ versus $-1$) around the unmanifested baseline $m = 0$, and an embedded interpreting subject's sensitivity orientation $\theta(t) \in \mathbb{R}$ defining the orthonormal basis
+\begin{equation}
+  \mathbf{w}(\theta) := \begin{pmatrix}\cos\theta \\ \sin\theta\end{pmatrix}, \qquad
+  \mathbf{w}_\perp(\theta) := \begin{pmatrix}-\sin\theta \\ \cos\theta\end{pmatrix}.
+\end{equation}
+
+\subsection{Separated Drifts and Endogenous Operator Coupling}
+
+Under this projection, the forward manifestation operator and backward inscription operator act explicitly as
+\begin{equation}
+  \OpPi(\rho;\, \theta) := \mathbf{w}(\theta)^\top \rho = r_1\cos\theta + r_2\sin\theta, \qquad
+  \OpPsi(m, \rho;\, \theta) := m\,\mathbf{w}(\theta),
+\end{equation}
+so that the instantaneous manifestation kernel is the one-dimensional subspace $\ker \OpPi(\cdot;\, \theta) = \mathrm{span}\{\mathbf{w}_\perp(\theta)\}$.
+
+The embedded GR interpreting subject $\Sigma_\alpha$ adapts its interpretive subspace $\mathrm{span}\{\mathbf{w}(\theta)\}$ by gradient ascent on the variational salience potential
+\begin{equation}
+  \mathcal{U}_\alpha(\theta;\, \rho, m) := \frac{1}{2}\lambda_R\bigl(\mathbf{w}(\theta)^\top \rho\bigr)^2 + \frac{1}{2}\lambda_M m^2 \cos^2(\theta - \theta_M),
+  \label{eq:salience-potential}
+\end{equation}
+where $\lambda_R \ge 0$ measures direct attunement to live relational structure $\rho$, $\lambda_M \ge 0$ measures self-referential anchoring to the historical archive orientation $\theta_M$ weighted by manifesture salience $m^2$, and $\partial_\theta \mathbf{w} = \mathbf{w}_\perp$ yields the smooth Oja-type subspace adaptation law. Combining separated autonomous relational drift $\mathcal{F}_R$, autonomous retentive manifesture drift $\mathcal{F}_M$, and endogenous interpreter drift $\mathcal{F}_\alpha$ produces the four-dimensional reduced system:
+\begin{equation}
+\begin{aligned}
+  \tau_r \dot{r}_1 &= \mu_r r_1 - b_r r_1^3 + \gamma_{M\to R}\,m\cos\theta,\\
+  \tau_r \dot{r}_2 &= -\lambda_q r_2 + \gamma_{M\to R}\,m\sin\theta,\\
+  \tau_m \dot{m} &= -\kappa_m m + c_m m^3 - b_m m^5 + \gamma_{R\to M}\bigl(r_1\cos\theta + r_2\sin\theta\bigr) + h_M,\\
+  \tau_\alpha \dot{\theta} &= \lambda_R\bigl(\mathbf{w}(\theta)^\top \rho\bigr)\bigl(\mathbf{w}_\perp(\theta)^\top \rho\bigr) - \frac{1}{2}\lambda_M m^2\sin\bigl(2(\theta - \theta_M)\bigr),
+\end{aligned}
+\label{eq:reduced-4d}
+\end{equation}
+with $\tau_r, \tau_m, \tau_\alpha, b_r, \lambda_q, \kappa_m, b_m > 0$, $c_m \ge 0$, $\mu_r, \gamma_{R\to M}, \gamma_{M\to R}, h_M \in \mathbb{R}$, and $\lambda_R, \lambda_M \ge 0$. Write $\mathcal{F}_R^{(1)}(r) := \mu_r r - b_r r^3$ and $\mathcal{F}_M(m) := -\kappa_m m + c_m m^3 - b_m m^5$.
+
+Notice two structural design features of $\mathcal{F}_M(m) = -\kappa_m m + c_m m^3 - b_m m^5$:
+\begin{itemize}
+  \item Because $\mathcal{F}_M'(0) = -\kappa_m < 0$ strictly, the unmanifested baseline $m = 0$ is \emph{always locally asymptotically stable} in the absence of relational forcing or exogenous promotion ($h_M = 0$). Symbols never self-ignite out of nothing.
+  \item When institutional retention exceeds dissipation ($c_m^2 > 4 b_m \kappa_m$), $\mathcal{F}_M(m)$ develops two symmetric autonomous retentive equilibria $\pm m_s$ separated from $m = 0$ by unstable thresholds $\pm m_u$:
+  \begin{equation}
+    m_u = \sqrt{\frac{c_m - \sqrt{c_m^2 - 4b_m\kappa_m}}{2b_m}}, \qquad
+    m_s = \sqrt{\frac{c_m + \sqrt{c_m^2 - 4b_m\kappa_m}}{2b_m}},
+    \label{eq:ms-mu}
+  \end{equation}
+  and two positive fold points $0 < m_- < m_u < m_+ < m_s$ solving $\mathcal{F}_M'(m) = 0$:
+  \begin{equation}
+    m_\pm = \sqrt{\frac{3c_m \pm \sqrt{9c_m^2 - 20b_m\kappa_m}}{10 b_m}},
+    \label{eq:m-folds}
+  \end{equation}
+  which define the exact \emph{crystallization threshold} $F_{\mathrm{cryst}} := -\mathcal{F}_M(m_-) > 0$ and \emph{dissolution threshold} $F_{\mathrm{diss}} := -\mathcal{F}_M(m_+) < 0$.
+\end{itemize}
+
+\subsection{Pre-Symbolic Equilibrium and Bottom-Up Crystallization}
+
+\begin{theorem}[Well-Posedness, Pre-Symbolic Equilibrium, and Bottom-Up Crystallization]
+\label{thm:bottomup}
+For System~\eqref{eq:reduced-4d}:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Global well-posedness and compact dissipativity.} Every initial state $(r_1(0),\allowbreak r_2(0),\allowbreak m(0),\allowbreak \theta(0)) \in \mathbb{R}^4$ generates a unique smooth global solution for all $t \ge 0$, and the Euclidean state $(r_1(t), r_2(t), m(t))$ enters a compact absorbing ball in finite time.
+  \item[\textup{(b)}] \textbf{Autonomous pre-symbolic tacit norm.} Suppose $\mu_r > 0$ and $\gamma_{M\to R} = 0$, $\gamma_{R\to M} = 0$, $h_M = 0$. Then the relational register possesses two locally asymptotically stable pre-symbolic equilibria $\rho_\pm^* = (\pm r^*, 0)^\top$ with $r^* = \sqrt{\mu_r / b_r} > 0$, while $m = 0$ remains locally asymptotically stable in the manifesture register.
+  \item[\textup{(c)}] \textbf{Bottom-up crystallization fold.} Suppose $c_m^2 > 4b_m\kappa_m$, $\theta \equiv 0$, $h_M = 0$, and $\gamma_{M\to R} \ge 0$. Starting from the pre-symbolic tacit state $(r^*, 0, 0)$ (with $r^* = \sqrt{\mu_r / b_r}$), whenever upward manifestation forcing satisfies
+  \begin{equation}
+    \gamma_{R\to M}\,r^* \;>\; F_{\mathrm{cryst}} := -\mathcal{F}_M(m_-) \;>\; 0,
+  \end{equation}
+  the lower equilibrium near $m = 0$ annihilates via saddle-node bifurcation and $m(t)$ crystallizes monotonically into the aligned manifested branch $m^* > m_s > 0$ (with $r_1(t) \ge r^*$ for all $t \ge 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm4}.
+\end{proof}
+
+\subsection{Top-Down Directive Capture, Dead-Letter Norms, and Zombie Hysteresis}
+
+Next we analyze exogenous top-down symbolic promotion ($h_M > 0$) against an opposing tacit relational regime ($r_1(0) = -r^* < 0$), together with what happens when relational support collapses after a norm has crystallized. Define the exact relational fold threshold
+\begin{equation}
+  G_{\mathrm{crit}} := \frac{2\mu_r^{3/2}}{3\sqrt{3 b_r}} \;>\; 0.
+  \label{eq:G-crit}
+\end{equation}
+
+\begin{theorem}[Directive Capture, Dead-Letter Norms, and Decoupled Zombie Hysteresis]
+\label{thm:topdown-zombie}
+Fix $\theta \equiv 0$ (frozen aligned operator) and $\mu_r > 0$, $c_m^2 > 4 b_m \kappa_m$, $\gamma_{R\to M} \ge 0$, $\gamma_{M\to R} \ge 0$ in System~\eqref{eq:reduced-4d}:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Dead-letter norm versus top-down directive capture.} Under exogenous promotion $h_M > 0$:
+  \begin{itemize}
+    \item If a mixed-sign equilibrium $(r_{\mathrm{DL}}, m_{\mathrm{DL}})$ with $r_{\mathrm{DL}} < -\sqrt{\mu_r/(3b_r)} < 0$ and $m_{\mathrm{DL}} > m_+$ satisfies $0 < \gamma_{M\to R} m_{\mathrm{DL}} < G_{\mathrm{crit}}$ and $\gamma_{M\to R}\gamma_{R\to M} < (3b_r r_{\mathrm{DL}}^2 - \mu_r)(-\mathcal{F}_M'(m_{\mathrm{DL}}))$, then $(r_{\mathrm{DL}}, m_{\mathrm{DL}})$ is locally asymptotically stable: the promoted public standard $m_{\mathrm{DL}} > 0$ persists alongside opposing tacit relational practice $r_{\mathrm{DL}} < 0$ (\emph{dead-letter norm}).
+    \item Conversely, if $\gamma_{M\to R} > 0$ and $h_M$ is sufficiently large that the coupled trajectory enters and remains in $m(t) \ge m_{\min} > G_{\mathrm{crit}}/\gamma_{M\to R}$ (explicitly guaranteed whenever $h_M > F_{\mathrm{cryst}} + \gamma_{R\to M} R_{\max}$ and the upper branch satisfies $m_{\min} > G_{\mathrm{crit}}/\gamma_{M\to R}$), the negative relational equilibrium vanishes via saddle-node bifurcation and $r_1(t)$ is forced globally across the separatrix into the aligned positive regime $r_1 > r^*$ (\emph{top-down directive capture}).
+  \end{itemize}
+  \item[\textup{(b)}] \textbf{Decoupled retentive ``zombie'' norm (hysteresis).} Because $F_{\mathrm{diss}} := -\mathcal{F}_M(m_+) < 0 < F_{\mathrm{cryst}}$, any manifested norm on the upper branch $m \ge m_s$ remains locally asymptotically stable at $m_s > 0$ even if the relational substrate subsequently collapses to $r_1 \to 0$ (e.g., $\mu_r$ turns negative and $\gamma_{M\to R} = 0$). Furthermore, the zombie norm survives mild counter-normative relational forcing $F = \gamma_{R\to M} r_1 \in (F_{\mathrm{diss}}, 0)$ and dissolves only when active opposition exceeds $|F_{\mathrm{diss}}|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm5}.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_separated_regimes.pdf}
+\caption{Verification of Theorems~\ref{thm:bottomup} and~\ref{thm:topdown-zombie} ($\mu_r=b_r=1.0$, $\kappa_m=0.60$, $c_m=2.20$, $b_m=1.00$, $\tau_r=1.5$, $\tau_m=1.0$; exact thresholds $F_{\mathrm{cryst}} \approx 0.1233$, $F_{\mathrm{diss}} \approx -0.6579$, $m_s \approx 1.3715$, $G_{\mathrm{crit}} \approx 0.3849$). \textbf{(a)} Pre-symbolic tacit equilibrium ($r\to 1, m\to 0$ at $\gamma_{R\to M}=0$) versus bottom-up crystallization ($\gamma_{R\to M}=0.35 > F_{\mathrm{cryst}}$, settling at $r\approx 1.094, m\approx 1.427$). \textbf{(b)} Exogenous promotion $h_M=0.65$ against opposing tacit practice $r(0)=-1$: weak downward coupling ($\gamma_{M\to R}=0.18$, $\gamma_{M\to R}m_{\mathrm{DL}}\approx 0.259 < G_{\mathrm{crit}}$) yields a stable dead-letter norm ($r_{\mathrm{DL}}\approx -0.829, m_{\mathrm{DL}}\approx 1.440$); stronger coupling ($\gamma_{M\to R}=0.45$, $\gamma_{M\to R}m\approx 0.668 > G_{\mathrm{crit}}$) forces directive capture ($r\approx 1.240, m\approx 1.484$). \textbf{(c)} Decoupled zombie norm: at $t=10$, relational stability collapses ($\mu_r \to -1.2$, $r\to 0$), yet $m(t)$ locks onto the autonomous retentive branch $m_s \approx 1.3715$ (error $3.17\times 10^{-11}$). \textbf{(d)} Exact hysteresis manifold $F = -\mathcal{F}_M(m)$ showing the bistable hysteresis window $[F_{\mathrm{diss}}, F_{\mathrm{cryst}}]$.}
+\label{fig:regimes}
+\end{figure}
+
+Figure~\ref{fig:regimes} verifies all four regimes and the exact hysteresis manifold numerically. None of these decoupled states—autonomous pre-symbolic equilibria at $m=0$, dead-letter norms with opposite $r$ and $m$, or retentive zombie norms surviving $r\to 0$—could arise in a single-potential quadratic-relational gradient model.
+
+\subsection{Non-Gradient Oscillatory Contestation (Hopf Limit Cycles)}
+
+In real communities and hybrid governance systems, norm articulation does not always converge monotonically to an equilibrium: relational practices can trigger formal codification ($\gamma_{R\to M} = \gamma > 0$), while rigid public enforcement provokes relational pushback, evasion, or counter-mobilization ($\gamma_{M\to R} = -\beta < 0$). Because any gradient system $T\dot{x} = -\nabla V(x)$ satisfies $\dot{V} = -\langle \dot{x}, T\dot{x}\rangle \le 0$, gradient models mathematically prohibit persistent contestation cycles. Separated asymmetric coupling admits them rigorously.
+
+\begin{theorem}[Non-Gradient Oscillatory Contestation and Global Limit Cycles]
+\label{thm:hopf}
+Fix $\theta \equiv 0$, $h_M = 0$, and antagonistic coupling $\gamma_{R\to M} = \gamma > 0$, $\gamma_{M\to R} = -\beta < 0$ in the reduced $(r_1, m)$ plane:
+\begin{equation}
+  \tau_r \dot{r}_1 = \mu_r r_1 - b_r r_1^3 - \beta m, \qquad
+  \tau_m \dot{m} = -\kappa_m m + c_m m^3 - b_m m^5 + \gamma r_1.
+  \label{eq:hopf-sys}
+\end{equation}
+Then:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Impossibility in gradient flows.} No positive-definite gradient system $T\dot{x} = -\nabla V(x)$ ($T \succ 0$, $V \in C^1$) admits a non-constant periodic orbit.
+  \item[\textup{(b)}] \textbf{Supercritical Hopf bifurcation.} Assume $\beta\gamma > \frac{\tau_r}{\tau_m}\kappa_m^2$. As $\mu_r$ increases through the critical value
+  \begin{equation}
+    \mu_r^{\mathrm{H}} := \frac{\tau_r}{\tau_m}\kappa_m \;>\; 0,
+  \end{equation}
+  the origin $(0,0)$ loses stability via a Hopf bifurcation with imaginary eigenvalues $\pm i\omega_0$, where $\omega_0 = \sqrt{(\beta\gamma - \mu_r^{\mathrm{H}}\kappa_m)/(\tau_r\tau_m)} > 0$, positive transversality $\left.\frac{d}{d\mu_r}\operatorname{Re}\lambda(\mu_r)\right|_{\mu_r^{\mathrm{H}}} = \frac{1}{2\tau_r} > 0$, and exact first Lyapunov coefficient
+  \begin{equation}
+    \ell_1 = \frac{3\beta}{2\omega_0\tau_r}\left(\frac{c_m \gamma}{\tau_m^2} - \frac{b_r \beta}{\tau_r^2}\right).
+    \label{eq:first-lyapunov}
+  \end{equation}
+  Whenever $\frac{b_r\beta}{\tau_r^2} > \frac{c_m\gamma}{\tau_m^2}$ (in particular for all non-retentive manifesture drifts $c_m = 0$), $\ell_1 < 0$ and a unique stable oscillatory contestation limit cycle bifurcates for $\mu_r > \mu_r^{\mathrm{H}}$.
+  \item[\textup{(c)}] \textbf{Global existence via Poincar\'e--Bendixson.} For $c_m = 0$ and any $\mu_r > \mu_r^{\mathrm{H}}$, define $m_{\max} := \frac{2\mu_r^{3/2}}{3\beta\sqrt{3b_r}}$. Whenever
+  \begin{equation}
+    \gamma \;>\; \frac{\mu_r}{\beta}\bigl(\kappa_m + b_m m_{\max}^4\bigr),
+    \label{eq:global-unique-eq}
+  \end{equation}
+  the origin $(0,0)$ is the unique equilibrium of~\eqref{eq:hopf-sys} on $\mathbb{R}^2$ and is an unstable focus/node; hence by global dissipativity and the Poincar\'e--Bendixson theorem, at least one stable periodic contestation orbit exists globally in $\mathbb{R}^2 \setminus \{(0,0)\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm6}.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_hopf_contestation.pdf}
+\caption{Verification of Theorem~\ref{thm:hopf} ($\tau_r=\tau_m=1.0$, $\kappa_m=0.8$, $c_m=0$, $b_m=0.25$, $b_r=1.0$, $\gamma=2.0$, $\beta=1.5$; critical threshold $\mu_r^{\mathrm{H}}=0.8$, $\omega_0\approx 1.536$, $\ell_1 \approx -2.197 < 0$). \textbf{(a)} Phase portrait comparing subcritical damped convergence ($\mu_r=0.55$) against global convergence from both inside and outside initial states to the unique stable contestation limit cycle at $\mu_r=1.35$ (where $\gamma=2.0 > 0.726$ guarantees global uniqueness of the unstable origin; inner/outer terminal amplitudes match to $2.7\times 10^{-8}$ at $0.7764$). \textbf{(b)} Phase-lagged oscillatory cycling of relational mode $r(t)$ and manifesture norm $m(t)$ with period $T \approx 4.272$.}
+\label{fig:hopf}
+\end{figure}
+
+Figure~\ref{fig:hopf} confirms Theorem~\ref{thm:hopf}: relational mobilization generates a public standard, enforcement pushback suppresses relational support, manifesture decays, and the cycle repeats indefinitely with period $T \approx 4.272$.
+
+\subsection{Dynamic Operator Phenomena: Horizon-Shift Onset and Interpretive Capture}
+
+We now activate the fourth coordinate—the endogenous interpreter dynamics $\tau_\alpha \dot{\theta} = \mathcal{F}_\alpha$—revealing two qualitative mechanisms that are invisible to any fixed-operator model.
+
+\begin{theorem}[Dynamic Kernel Rotation and Horizon-Shift Initial Manifesture]
+\label{thm:horizon}
+Consider System~\eqref{eq:reduced-4d} with $c_m^2 > 4b_m\kappa_m$, $h_M = 0$, $\gamma_{M\to R} = 0$, $\lambda_M = 0$, and direct relational attunement $\lambda_R > 0$. Suppose the community already occupies a stationary pre-symbolic tacit equilibrium $\rho(t) \equiv \rho^* = (r^*, 0)^\top$ ($r^* = \sqrt{\mu_r/b_r} > 0$) with $m(0) = 0$, while the interpreter initially sits nearly orthogonal to $\rho^*$: $\theta(0) \in (0, \pi/2)$ with $\gamma_{R\to M} r^* \cos\theta(0) < F_{\mathrm{cryst}} < \gamma_{R\to M} r^*$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] The interpreter orientation rotates toward $\rho^*$ according to the exact closed-form trajectory
+  \begin{equation}
+    \tan\theta(t) = \tan\theta(0)\,\exp\!\left(-\frac{\lambda_R (r^*)^2}{\tau_\alpha}\,t\right) \;\longrightarrow\; 0 \qquad (t \to \infty).
+    \label{eq:horizon-exact}
+  \end{equation}
+  \item[\textup{(b)}] The projection $\OpPi(\rho^*; \theta(t)) = r^*\cos\theta(t)$ increases strictly monotonically and crosses the crystallization threshold at the exact critical angle $\theta_{\mathrm{cryst}} = \arccos\!\bigl(F_{\mathrm{cryst}}/(\gamma_{R\to M} r^*)\bigr)$ and exact horizon-crossing time
+  \begin{equation}
+    t_{\mathrm{hor}} = \frac{\tau_\alpha}{\lambda_R (r^*)^2}\,\ln\!\left(\frac{\tan\theta(0)}{\tan\theta_{\mathrm{cryst}}}\right) \;>\; 0.
+    \label{eq:t-hor}
+  \end{equation}
+  \item[\textup{(c)}] For all $t > t_{\mathrm{hor}}$, $\gamma_{R\to M}\OpPi(\rho^*;\theta(t)) > F_{\mathrm{cryst}}$, driving $m(t)$ across the saddle-node barrier to the manifested equilibrium $m^* > m_s > 0$ \emph{even though the underlying relational state $\rho(t) \equiv \rho^*$ never changed}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm7}.
+\end{proof}
+
+Theorem~\ref{thm:horizon} mathematically formalizes \emph{horizon-shift initial manifesture} (hermeneutical awakening): a long-standing tacit norm or relational harm suddenly crystallizes into public manifesture not because relational practice changed, but because an interpreting subject's kernel $\ker\OpPi(\theta(t))$ rotated out of orthogonality with $\rho^*$.
+
+Now consider the dual pathology: what happens when an interpreter is heavily anchored to an existing legacy manifesture archive ($\lambda_M > 0$ at $\theta_M = 0$, as in a closed bureaucracy or a corpus-trained LLM) while lived relational reality shifts to a new, orthogonal counter-normative practice $\rho_{\mathrm{new}} = (0, -r_{\mathrm{new}})^\top$ ($r_{\mathrm{new}} > 0$)? Under stationary $\rho(t) \equiv \rho_{\mathrm{new}}$ and archive orientation $\theta_M = 0$, System~\eqref{eq:reduced-4d} reduces on $(m, \theta)$ to
+\begin{equation}
+\begin{aligned}
+  \tau_m \dot{m} &= -\kappa_m m + c_m m^3 - b_m m^5 - \gamma_{R\to M}\,r_{\mathrm{new}}\sin\theta,\\
+  \tau_\alpha \dot{\theta} &= \frac{1}{2}\bigl(\lambda_R r_{\mathrm{new}}^2 - \lambda_M m^2\bigr)\sin(2\theta).
+\end{aligned}
+\label{eq:capture-sys}
+\end{equation}
+Define the \emph{interpretive capture ratio}
+\begin{equation}
+  \chi_{\mathrm{cap}} := \frac{\lambda_M m_s^2}{\lambda_R r_{\mathrm{new}}^2},
+  \label{eq:chi-cap}
+\end{equation}
+and let $m_{\mathrm{eq}} > m_s$ denote the unique positive root of $\mathcal{F}_M(m_{\mathrm{eq}}) + \gamma_{R\to M} r_{\mathrm{new}} = 0$ (so $-m_{\mathrm{eq}}$ is the aligned counter-norm equilibrium at $\theta = \pi/2$).
+
+\begin{theorem}[Interpretive Capture, Echo-Chamber Blindness, and Zombie Dissolution]
+\label{thm:capture}
+Consider System~\eqref{eq:capture-sys} in the retentive manifesture regime ($c_m^2 > 4b_m\kappa_m$) with $\gamma_{R\to M}, r_{\mathrm{new}}, \lambda_R, \lambda_M > 0$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Echo-chamber lock-in ($\chi_{\mathrm{cap}} > 1$).} The blind equilibrium $(m, \theta) = (m_s, 0)$—in which the legacy zombie norm $m_s > 0$ persists intact while the emerging relational state lies entirely in the kernel ($\rho_{\mathrm{new}} \in \ker\OpPi(0)$, 100\% kernel blindness $\cos\theta = 1$)—is locally asymptotically stable with exact upper-triangular eigenvalues
+  \begin{equation}
+    \lambda_1 = \frac{\mathcal{F}_M'(m_s)}{\tau_m} \;<\; 0, \qquad
+    \lambda_2 = \frac{\lambda_R r_{\mathrm{new}}^2 - \lambda_M m_s^2}{\tau_\alpha} \;<\; 0.
+  \end{equation}
+  Small interpretive perturbations $\theta(0) = \varepsilon_0 > 0$ are pulled exponentially back to $\theta = 0$, actively re-blinding the interpreter.
+  \item[\textup{(b)}] \textbf{Attuned breakthrough and global zombie dissolution.} Assume $\lambda_R r_{\mathrm{new}}^2 > \lambda_M m_{\mathrm{eq}}^2$ (strong direct relational attunement) and $\gamma_{R\to M} r_{\mathrm{new}} > |F_{\mathrm{diss}}| = \mathcal{F}_M(m_+)$. Then the blind state $(m_s, 0)$ is unstable, the rectangle $\mathcal{R} := [-m_{\mathrm{eq}}, m_s] \times (0, \pi/2)$ is strictly positively invariant, $\dot{\theta}(t) > 0$ strictly throughout $\mathcal{R}$, and every trajectory starting in $\mathcal{R}$ converges globally to $(-m_{\mathrm{eq}}, \pi/2)$—rotating the operator into full alignment with $\rho_{\mathrm{new}}$, shattering the legacy zombie norm $+m_s$, and manifesting the emerging counter-norm $-m_{\mathrm{eq}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-thm8}.
+\end{proof}
+
+\begin{remark}[Intermediate Partial-Attunement Window]
+Between the two sharp thresholds—when $m_s^2 < \lambda_R r_{\mathrm{new}}^2 / \lambda_M < m_{\mathrm{eq}}^2$—the blind state $(m_s, 0)$ is already unstable while the fully dissolved state $(-m_{\mathrm{eq}}, \pi/2)$ is not yet stabilized against legacy corpus pull, producing an interior equilibrium $m^* = -\sqrt{\lambda_R/\lambda_M}\,r_{\mathrm{new}}$ with partial angle $\theta^* \in (0, \pi/2)$ where emerging visibility and archival inertia stall in tension.
+\end{remark}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_operator_dynamics.pdf}
+\caption{Verification of Theorems~\ref{thm:horizon} and~\ref{thm:capture} ($\kappa_m=0.60$, $c_m=2.20$, $b_m=1.00$, $\tau_m=1.0$, $\tau_\alpha=4.0$). \textbf{(a)} Horizon-shift initial manifesture ($\rho^*\equiv(1,0)$, $\gamma_{R\to M}=0.40$, $\lambda_R=1.0$, $\theta(0)=\pi/2-0.12$): $\theta(t)$ matches Equation~\eqref{eq:horizon-exact} to $1.66\times 10^{-12}$, crosses $\theta_{\mathrm{cryst}}\approx 1.257$ at $t_{\mathrm{hor}}\approx 3.956$, and crystallizes $m(t)\to 1.429$ while $r^*\equiv 1$ remains strictly constant. \textbf{(b)} Interpretive capture versus attuned breakthrough ($\rho_{\mathrm{new}}=(0,-1)$, $\gamma_{R\to M}=0.75 > |F_{\mathrm{diss}}|$, $m_{\mathrm{eq}}\approx 1.469$, initial perturbation $\theta(0)=0.18$): under corpus capture ($\lambda_R=0.80, \lambda_M=1.00 \Rightarrow \chi_{\mathrm{cap}}\approx 2.351 > 1$), $\theta(t)\to 0$ (kernel blindness $\cos\theta\to 1$) and the zombie norm locks at $m_s\approx 1.372$; under strong relational attunement ($\lambda_R=3.20, \lambda_M=1.00 \Rightarrow \lambda_M m_{\mathrm{eq}}^2/(\lambda_R r_{\mathrm{new}}^2)\approx 0.675 < 1$), kernel blindness collapses to $0$ and $(m,\theta)\to(-1.469, \pi/2)$.}
+\label{fig:operator-dynamics}
+\end{figure}
+
+Figure~\ref{fig:operator-dynamics} verifies both endogenous operator theorems to high numerical accuracy.
+
+\subsection{Hidden-Mode Observational Equivalence and Directional Recognition Gates}
+
+Finally, we connect the continuous dynamics~\eqref{eq:reduced-4d} to operational certification by an observing community, preserving and strengthening the directional passive-filter recognition gate and hidden-mode equivalence results. For $J$ institutionally eligible roles with passive acknowledgment lags $\rho_1, \dots, \rho_J > 0$ obeying $\rho_j \dot{y}_j = m(t) - y_j$, directional threshold $\theta_{\mathrm{gate}} > 0$, quorum $K \in \{1, \dots, J\}$, and continuity dwell window $\Delta > 0$, define for polarity $s \in \{+1, -1\}$:
+\begin{equation}
+\begin{aligned}
+  C_s(t) &:= \mathbf{1}\bigl\{s\,m(t) \ge \theta_{\mathrm{gate}}\bigr\}\,\mathbf{1}\!\left\{\sum_{j=1}^J \mathbf{1}\{s\,y_j(t) \ge \theta_{\mathrm{gate}}\} \ge K\right\},\\
+  R_s(t) &:= \mathbf{1}\bigl\{C_s(\tau) = 1\;\forall\,\tau \in [t-\Delta, t]\bigr\},
+\end{aligned}
+  \label{eq:recognition-gate}
+\end{equation}
+with first certified onset $t_s^* := \inf\{t \ge \Delta \mid R_s(t) = 1\}$.
+
+\begin{proposition}[Hidden-Mode Observational Equivalence and Lagged Recognition Gate]
+\label{prop:equivalence}
+Consider System~\eqref{eq:reduced-4d} coupled to the passive-filter gate~\eqref{eq:recognition-gate}:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact hidden-mode observational equivalence.} At frozen aligned orientation $\theta \equiv 0$ ($\lambda_R = 0$), the orthogonal relational mode $r_2(t) = r_2(0)\,e^{-\lambda_q t/\tau_r} \in \ker\OpPi(0)$ decouples identically from $(r_1, m, y_1, \dots, y_J)$. Consequently, two communities differing arbitrarily in both initial hidden state $r_2(0)$ and hidden relaxation rate $\lambda_q > 0$ generate \emph{identically equal} manifesture traces $m(t)$, role acknowledgments $y_j(t)$, and recognition-gate histories $R_s(t)$ for all $t \ge 0$.
+  \item[\textup{(b)}] \textbf{Lagged certification, transient false certification, and sub-threshold invisibility.} Whenever $m(t) \to m^*$ with $s m^* > \theta_{\mathrm{gate}}$, every passive filter satisfies $y_j(t) \to m^*$, so directional certification occurs at finite time $t_s^* \ge t_{\mathrm{direct}} + \Delta$ (where $t_{\mathrm{direct}} := \inf\{t \ge 0 \mid s m(t) \ge \theta_{\mathrm{gate}}\}$). Conversely, a decaying non-retentive transient can satisfy $R_s(t) = 1$ on a finite interval even while $m(t) \to 0$, whereas a genuinely stable equilibrium satisfying $0 < |m^*| < \theta_{\mathrm{gate}}$ never certifies ($R_s(t) \equiv 0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-prop9}.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_equivalence_gate.pdf}
+\caption{Verification of Proposition~\ref{prop:equivalence} ($\theta_{\mathrm{gate}}=0.85$, quorum $K=2$ of $J=3$ roles with lags $\rho=(0.6, 1.8, 4.0)$, dwell $\Delta=3.0$). \textbf{(a)} Two runs with opposite hidden initial states and nearly tenfold different hidden relaxation rates ($r_2(0)=+0.90, \lambda_q=0.25$ versus $r_2(0)=-0.75, \lambda_q=2.40$) yield identical public traces $m(t)$ (maximum discrepancy $2.69\times 10^{-14}$) and filter traces ($1.05\times 10^{-14}$), crossing direct threshold at $t_{\mathrm{direct}}=2.66$, quorum at $t_{\mathrm{raw}}=3.96$, and dwell certification at $t_+^*=6.96 = t_{\mathrm{raw}}+\Delta$. \textbf{(b)} Divergent hidden kernel modes $r_2(t)$ contrasted with a decaying non-retentive transient $m_{\mathrm{tr}}(t)\to 0$ that nonetheless passes the finite dwell gate at $t=3.00$.}
+\label{fig:equivalence}
+\end{figure}
+
+Figure~\ref{fig:equivalence} illustrates Proposition~\ref{prop:equivalence} to fourteen-digit numerical agreement.

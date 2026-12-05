@@ -1,0 +1,157 @@
+\section{A Three-Coordinate Generative Behavioral Taxonomy}\label{sec:generative-taxonomy}
+
+\subsection{The Five Primitive Behavioral Sorts and Nine Typed Bridges}\label{sec:primitives}
+
+Following \citet{huang2026taxonomy} and the doctrine of action under a description \citep{anscombe1957,davidson1963}, an episode in a human--AI community supports co-descriptions across five primitive behavioral definition families, each grounded in one of the three coupled registers of the Generative Relational framework—\emph{Ontological}, \emph{Relational}, and \emph{Manifestational} \citep{huang2026relation}:
+
+\begin{itemize}
+  \item \textbf{E (Epistemic behavior):} internal or functional operations of inquiry—attending, perceiving, retrieving, imagining, comparing, planning, deliberating, forming an intention, deciding, and revising \citep{kirsh1994}. Epistemic behavior sits in the subject's interior and enters shared records only by voluntary or agreement-governed disclosure; under Invariant~G10 (\emph{freedom of thought}), no normative order may attach a formal sanction to epistemic behavior alone \citep{huang2026taxonomy,huang2026foundations}.
+  \item \textbf{O (Occurring conduct):} what operationally takes place over an interval $I=[a,b]$, represented in a mixed discrete, categorical, and continuous coordinate space $x : I \to X$ (writing, computing, transmitting, moving, maintaining, coordinating, interrupting, waiting, withholding). Occurring conduct is pre-interpretive in the narrow sense that it takes place prior to social attribution or legal qualification, while delimiting episode boundaries depends on the analytical question.
+  \item \textbf{M (Manifest conduct):} appearances, signals, logs, inscriptions, receipts, testimony, and derived summaries indexed to an observer or recording instrument, channel, access regime, and observation time. Three sub-distinctions make M operational: \emph{availability}, \emph{observation}, and \emph{inscription}. Because recording instruments are selective and unevenly controlled, the map from O to M is generically many-to-one.
+  \item \textbf{S (Social conduct):} attributions made by an interpreting constituency $c$ or interaction patterns sustaining social relations (assistance, credit, affront, deference, stigma, exclusion, informal representation) \citep{ostrom1995}. Social descriptions are explicitly indexed by constituency so rival accounts coexist visibly.
+  \item \textbf{N (Normative conduct):} conduct constituted by or qualified under a formal normative order $\omega$ (statute, constitution, compact, or charter). Level~N separates \emph{constituted acts} (juristic acts existing only within the order, such as votes, mandates, ratifications, and appointments) from \emph{qualified conduct} (independently describable conduct evaluated as timely, compliant, transmitting, breaching, or excused) \citep{searle2015,hohfeld1913}.
+\end{itemize}
+
+Primitiveness here is relative to the declared modeling specification and analytical granularity: a primitive family may contain parameterized atoms and can be refined in later versions. Six cross-cutting \emph{facets} refine descriptions across all five families: \emph{stage} (intention formation, preparation, commencement, execution, completion/attempt/abandonment), \emph{polarity} (doing, forbearance, omission relative to expectation or duty), \emph{agency} (proposer, operative, tool/host, record author, principal, affected party, adjudicator), \emph{modality} (physical, computational, communicative; cf.\ \citealt{austin1975}), \emph{intention} (intended, foreseen, negligent, accidental), and \emph{scope} (private, bilateral, group, public).
+
+Nine typed \emph{bridges} connect descriptions across levels. For causal analysis, \emph{causal-empirical} bridges must remain strictly separated from \emph{constitutive-institutional} bridges \citep{epstein2015}:
+\begin{enumerate}
+  \item \textbf{Causal and evidential bridges ($\mathcal{B}_{\mathrm{caus}}$):} Enactment ($E \to O$), Disclosure ($E \to M$, governed by disclosure agreements), Manifestation ($O \to M$), Recognition by evidence ($M \to S$ and $M \to N$), Social attribution ($M \to S$), Authorization and obligation as operational guidance ($N \to E, O$), and Institutional feedback ($N \to S, E$, including stigma, deterrence, and learning).
+  \item \textbf{Constitutive and rule-mediated bridges ($\mathcal{B}_{\mathrm{const}}$):} Codified counts-as ($O \to N$ and $S \to N$, conferring formal normative status on conduct or social patterns) and Custom formation ($S \to N$, where settled usage with acceptance as binding crosses into formal normativity).
+\end{enumerate}
+
+\subsection{Three Orthogonal Coordinates: Formation, Realization, and History}\label{sec:three-coords}
+
+To prevent definitional hierarchies from being confused with chronological order or empirical causation, the generative taxonomy rests on three independent coordinates:
+\begin{enumerate}
+  \item \emph{Definitional construction depth $d(C)$:} how a behavior-class descriptor $C$ is recursively constructed from primitive and previously generated classes under a modeling specification $\sigma$;
+  \item \emph{Spacetime realization $\den{C}_{\sigma,s} \subseteq \mathcal{H}_s$:} which situated episodes or bounded histories on a spacetime slice $s \in \mathcal{T}$ satisfy the membership and organizing conditions of $C$;
+  \item \emph{Chronological / partially ordered trajectory:} how realized episodes unfold, overlap, or depend causally across slices $s_0 \preceq s_1 \preceq \dots \preceq s_T$.
+\end{enumerate}
+A deeply generated descriptor (for instance, procedure revision at depth $4$) may be realized briefly or early in an archive; a freshly coined descriptor may classify historical conduct retroactively; and an uninstantiated descriptor ($\den{C}_{\sigma,s} = \emptyset$) remains syntactically well-formed for prospective institutional analysis.
+
+\subsection{Recursive Class Formation, Organizing Predicates, and \texorpdfstring{$\mathcal{G}_\sigma^+$}{Gsigma+}}\label{sec:gs-plus}
+
+\begin{definition}[Modeling specification and typed formation rules]\label{def:signature}
+A \emph{behavioral modeling specification} is a tuple $\sigma = (\mathcal{L}, B_{\sigma,0}, \mathcal{B}, \Phi_\sigma, \mathcal{R}_\sigma)$ where:
+\begin{enumerate}
+  \item $\mathcal{L} = \{E, O, M, S, N\}$ are the five primitive behavioral sorts, populated by primitive descriptors $\mathcal{T}_{\sigma,0} = B_{\sigma,0} = \bigsqcup_{L \in \mathcal{L}} B_{\sigma,0,L}$ (containing canonical family roots $P_E, P_O, P_M, P_S, P_N$);
+  \item $\mathcal{B} = \mathcal{B}_{\mathrm{caus}} \sqcup \mathcal{B}_{\mathrm{const}}$ are the nine generating cross-level bridges, explicitly excluding any direct unmediated sanctioning bridge $E \to N$ (Invariant~G10);
+  \item $\Phi_\sigma$ is the family of cross-cutting facet annotations;
+  \item $\mathcal{R}_\sigma$ is a family of typed \emph{finitary formation rules}. Each rule $r \in \mathcal{R}_\sigma$ specifies a finite arity $k_r \ge 1$, input sort profile $(L_1,\dots,L_{k_r})$, output sort $L_{\mathrm{out}}$, parameter domain $\Theta_r$, and an \emph{organizing predicate} $\Phi_{r,\sigma}$ governing how constituent subhistories compose into a realization of the new class.
+\end{enumerate}
+Canonical rule schemas in $\mathcal{R}_\sigma$ include parallel multi-agent coupling ($\otimes_{\Phi}$), sequential or partially ordered composition ($\circ_{\Phi}$), multi-level bridge practice formation ($\beta$), contextual indexing by constituency $c$ or order $\omega$, expectation-relative omission ($\neg_{\mathcal{E}}$), and higher-order meta-behavioral reflection ($\Meta_{\mathrm{op}}$: naming, auditing, delegating, contesting, or revising an existing class).
+\end{definition}
+
+Let $\Gamma_\sigma(T)$ denote the set of all well-typed class descriptors $r(C_1,\dots,C_{k_r};\theta)$ obtained by applying one rule $r \in \mathcal{R}_\sigma$ (with $\theta \in \Theta_r$) to inputs $C_1,\dots,C_{k_r} \in T$.
+
+\begin{definition}[Recursive descriptor closure, construction depth, and $\mathcal{G}_\sigma^+$]\label{def:gs-plus}
+Given specification $\sigma$, define the ascending stages of behavior-class descriptors and their construction depth $d : \mathcal{T}_{\sigma,\infty} \to \mathbb{N}$ by
+\begin{equation}\label{eq:class-closure}
+  \mathcal{T}_{\sigma,0} := B_{\sigma,0}, \qquad
+  \mathcal{T}_{\sigma,n+1} := \mathcal{T}_{\sigma,n} \cup \Gamma_\sigma(\mathcal{T}_{\sigma,n}), \qquad
+  \mathcal{T}_{\sigma,\infty} := \bigcup_{n \ge 0} \mathcal{T}_{\sigma,n},
+\end{equation}
+\begin{equation}\label{eq:class-depth}
+  d(P) := 0 \;\;(P \in \mathcal{T}_{\sigma,0}), \qquad
+  d\bigl(r(C_1,\dots,C_{k_r};\theta)\bigr) := 1 + \max_{1 \le i \le k_r} d(C_i).
+\end{equation}
+Let $\mathcal{G}_\sigma$ be the base category on $\mathcal{T}_{\sigma,0}$ generated by the nine typed bridges $\mathcal{B}$ and intra-level specialization arrows, and let $D_\sigma$ be the typed quiver whose vertices are $\mathcal{T}_{\sigma,\infty}$ and whose edges comprise (i)~all generating arrows of $\mathcal{G}_\sigma$ together with (ii)~for every derived descriptor $C = r(C_1,\dots,C_{k_r};\theta) \in \mathcal{T}_{\sigma,\infty}$ and each argument index $i \in \{1,\dots,k_r\}$, a labeled dependency arrow $C_i \xrightarrow{(r,i,\theta)} C$. The \emph{generative behavioral category} under specification $\sigma$ is
+\begin{equation}\label{eq:gs-plus}
+  \mathcal{G}_\sigma^+ := \Free(D_\sigma) / {\sim_\sigma},
+\end{equation}
+where $\Free(D_\sigma)$ is the free category on $D_\sigma$ \citep{barr1998,riehl2016} and $\sim_\sigma$ is a declared congruence of definitional equivalences preserving sort typing and Invariant~G10.
+\end{definition}
+
+\begin{remark}[Multi-input composition and operadic refinement]
+While $\Free(D_\sigma)$ captures typed dependency paths and bridge chains cleanly, retaining simultaneous multi-input substitution $(C_1,\dots,C_{k_r}) \mapsto r(C_1,\dots,C_{k_r};\theta)$ natively lifts $\mathcal{G}_\sigma^+$ to a colored operad or symmetric monoidal category \citep{vagner2015,fong2019,harel1987}. All results below hold in both the free-dependency presentation~\eqref{eq:gs-plus} and its monoidal/operadic refinement.
+\end{remark}
+
+\begin{table}[t]
+\caption{Illustrative Multigeneration Derivation of Behavior Classes in $\mathcal{T}_{\sigma,\infty}$}
+\label{tab:generated-classes}
+\small
+\begin{tabularx}{\linewidth}{@{}L{0.07\linewidth}L{0.24\linewidth}L{0.23\linewidth}Y@{}}
+\toprule
+\textbf{Depth} & \textbf{Generated Class} & \textbf{Constituent Inputs} & \textbf{Organizing Predicate $\Phi_{r,\sigma}$ (Neutral Diagnostic Form)} \\
+\midrule
+$0$ & Primitive families $P_E,P_O,P_M,P_S,P_N$ & Base signature $\mathcal{T}_{\sigma,0}$ & Elementary epistemic, operational, manifest, social, and normative acts. \\[3pt]
+$1$ & Deliberative behavior $D$ & $P_E, P_O, P_M, P_S$ & Participants address a shared question via accessible expressions and responsive consideration of reasons. \\[3pt]
+$2$ & Collective decision-making $C$ & $D, P_N$ & Declared authorization procedure links consideration of reasons to an authorized collective determination. \\[3pt]
+$3$ & Decision-review behavior $R$ & $C, D$ & Prior determination becomes the object of challenge, inspection, and reconsideration under a review rule. \\[3pt]
+$4$ & Procedure-revision behavior $V$ & $R, C, P_N$ & Review findings enter an authorized meta-behavioral procedure amending rules governing subsequent decisions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:generated-classes} exemplifies four recursive generations with reuse ($D$ enters both $C$ and $R$; $C$ enters both $R$ and $V$), demonstrating how construction depth tracks definitional reuse independently of when instances occur in clock time.
+
+\begin{definition}[Extension semantics and typed behavioral descriptions]\label{def:extension}
+Let $(\mathcal{T}, \preceq)$ be a poset of spacetime slices. Each slice $s \in \mathcal{T}$ carries a domain $\mathcal{H}_s$ of candidate bounded \emph{partially ordered histories} (preserving concurrency, overlap, and timestamp uncertainty; \citealt{vdaalst2021}), equipped with a subhistory relation $\preccurlyeq$ (reflexive, transitive, preserving causal/precedence structure; a single episode is a one-event history). Given base extensions $\den{P}_{\sigma,s} \subseteq \mathcal{H}_s$ for $P \in \mathcal{T}_{\sigma,0}$, the \emph{extension} $\den{C}_{\sigma,s} \subseteq \mathcal{H}_s$ of every generated descriptor is defined inductively by
+\begin{equation}\label{eq:class-realization}
+  \den{r(C_1,\dots,C_{k_r};\theta)}_{\sigma,s}
+  := \Bigl\{ h \in \mathcal{H}_s : \exists\, h_1,\dots,h_{k_r} \preccurlyeq h,\;
+  \forall i\; h_i \in \den{C_i}_{\sigma,s},\;
+  \Phi_{r,\sigma}(h; h_1,\dots,h_{k_r},\theta) \Bigr\}.
+\end{equation}
+Subhistories $h_i$ may overlap on a shared episode when $\sigma$ admits co-description across levels. A \emph{typed behavioral description} recording a claim about an instance $u \in \mathcal{U}(h)$ is a six-tuple
+\begin{equation}\label{eq:description-tuple}
+  d = (u, C, \ell, p, \iota, w), \qquad C \in \mathcal{T}_{\sigma,\infty},\quad \ell \in \{E,O,M,S,N\},
+\end{equation}
+naming target subhistory $u$, class descriptor $C$, focal sort $\ell$, asserted proposition $p$, contextual index $\iota$ (observer, channel, constituency, order, interval), and evidential warrant $w$.
+\end{definition}
+
+Equation~\eqref{eq:class-realization} makes the organizing predicate $\Phi_{r,\sigma}$ an explicit mathematical constituent of every generated class: two classes built from identical constituents (for example, disclosure, response reception, consideration, and decision) yield distinct extensions whenever $\Phi_{\mathrm{A}}$ requires consideration \emph{before} an irreversible decision while $\Phi_{\mathrm{B}}$ permits post-determination consideration. Figure~\ref{fig:generative-slice} summarizes the unified three-coordinate architecture.
+
+\input{figures/fig1-generative-slice}
+
+\subsection{Least Fixed-Point Closure, Syntactic Infinity, and Extensional Separation}\label{sec:infinity}
+
+Two foundational propositions govern the mathematical behavior of $\mathcal{T}_{\sigma,\infty}$ and $\mathcal{G}_\sigma^+$.
+
+\begin{proposition}[Scott-continuous least fixed-point closure and universal lifting]\label{prop:lfp-closure}
+Fix a modeling specification $\sigma$ whose formation rules $\mathcal{R}_\sigma$ are finitary ($k_r < \infty$ for every $r \in \mathcal{R}_\sigma$) and independent of construction stage. Let $F_\sigma(T) := T \cup \Gamma_\sigma(T)$ on the complete lattice $(\mathcal{P}(\mathcal{U}_{\mathrm{desc}}), \subseteq)$ of all well-typed finite syntax trees over $\sigma$. Then:
+\begin{enumerate}
+  \item $F_\sigma$ is monotone and Scott-continuous (preserves unions of directed chains).
+  \item $\mathcal{T}_{\sigma,\infty} = \bigcup_{n \ge 0} \mathcal{T}_{\sigma,n}$ is the \emph{least fixed point} of $F_\sigma$ containing $\mathcal{T}_{\sigma,0}$, and the construction depth $d : \mathcal{T}_{\sigma,\infty} \to \mathbb{N}$ is well-founded, licensing structural induction over all generated classes and guaranteeing unique inductive definition of $\den{\cdot}_{\sigma,s}$ in~\eqref{eq:class-realization}.
+  \item $\mathcal{G}_\sigma^+ = \Free(D_\sigma)/{\sim_\sigma}$ satisfies the universal property: for any category $\mathcal{C}$, every quiver morphism $H : D_\sigma \to U(\mathcal{C})$ respecting $\sim_\sigma$ lifts uniquely to a functor $\widetilde{H} : \mathcal{G}_\sigma^+ \to \mathcal{C}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-lfp}.
+\end{proof}
+
+Crucially, syntactic unboundedness alone does not establish that higher-depth classes represent genuinely new behavioral phenomena: redundant renaming or vacuous wrappers could inflate syntax while leaving extensions unchanged. Theorem~\ref{thm:infinity} therefore separates \emph{syntactic infinity} from \emph{constructive extensional separation}.
+
+\begin{theorem}[Syntactic infinity, extensional separation, and non-exhaustibility]\label{thm:infinity}
+Suppose specification $\sigma$ admits at least one non-empty primitive class $p \in \mathcal{T}_{\sigma,0}$ and at least one recursive rule (such as parallel coupling $\otimes_{\Phi}$ or nested review/reflection $\Meta$) whose equivalence $\sim_\sigma$ preserves a strictly increasing syntactic rank (e.g.\ participant multiplicity or reflection depth). Then:
+\begin{enumerate}
+  \item \emph{Syntactic infinity:} $|\Ob(\mathcal{G}_\sigma^+)| \ge \aleph_0$.
+  \item \emph{Extensional separation:} Suppose further that on slice $s$, $\mathcal{H}_s$ contains arbitrarily long finite event chains, primitive class $C_0 \in \mathcal{T}_{\sigma,0}$ has non-empty extension consisting of exact-length-$m_0$ histories ($m_0 \ge 1$), and $\mathcal{R}_\sigma$ includes a nesting rule $r_{\mathrm{nest}}$ whose organizing predicate $\Phi_{r_{\mathrm{nest}},\sigma}(h; h_1, \theta)$ holds precisely when $h$ extends constituent $h_1$ by exactly one strictly new terminal event ($|h| = |h_1| + 1$, e.g.\ an indexed review of a prior episode). Then there exists an infinite sequence of descriptors $(C_k)_{k \ge 0} \subset \mathcal{T}_{\sigma,\infty}$ whose extensions are pairwise disjoint, non-empty, and satisfy the strict novelty property: for every $k \ge 1$,
+  \begin{equation}\label{eq:ext-sep}
+    \den{C_k}_{\sigma,s} \setminus \bigcup_{j < k} \den{C_j}_{\sigma,s} \neq \emptyset.
+  \end{equation}
+  \item \emph{Uncountability of continuous realizations:} If some primitive conduct class in $B_{\sigma,0,O}$ realizes trajectories $x : [a,b] \to X$ where $X$ contains a non-degenerate real interval, then $|\mathcal{H}_s| \ge 2^{\aleph_0}$.
+  \item \emph{Non-exhaustibility:} No finite extensional list $F \subset \mathcal{T}_{\sigma,\infty}$ can decide injustice across all extensionally distinct classes of $\mathcal{G}_\sigma^+$ whenever injustice-bearing organizations recur at arbitrary construction depth; governance must enforce \emph{structural invariants} closed under $\mathcal{R}_\sigma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof-infinity}.
+\end{proof}
+
+\subsection{Capacity, Conditions, Accessible Subspaces, and Taxonomic Authorship}\label{sec:accessibility}
+
+To analyze power, capability deprivation, and remedial design without conflating internal abilities with external barriers, we decompose an actor's behavioral position on slice $s$ into five linked structures.
+
+\begin{definition}[Generativity capacity, conditions, accessible subspace, and authorship]\label{def:subspace}
+For an actor or collective $a \in A_s$ on spacetime slice $s \in \mathcal{T}$ under specification $\sigma$:
+\begin{enumerate}
+  \item \emph{Generativity capacity} $\mathcal{K}_s(a)$ is $a$'s situated internal ability (knowledge, interpretive fluency, training, operational skill) to contribute to the emergence, transformation, or continuation of behavioral classes and relations.
+  \item \emph{Generativity conditions} $\mathcal{E}_s(a)$ are the external enabling conditions (material/computational resources, recording channels, time windows, legal permissions, and relational support) through which $\mathcal{K}_s(a)$ can be exercised.
+  \item The \emph{accessible generative subspace} $\mathcal{F}_s(a) := \Real(\mathcal{K}_s(a), \mathcal{E}_s(a)) \subseteq \mathcal{G}_\sigma^+$ is the subcategory of behavioral classes in $\mathcal{G}_\sigma^+$ that actor $a$ can feasibly realize in slice $s$ when both required capacity and enabling conditions obtain (with $\mathcal{F}_{s,L}(a)$ its sort-$L$ restriction).
+  \item \emph{Local intervention capacity} $K_s(a) \subseteq \mathcal{U}_s$ is the set of concrete arena changes (altering a channel, qualifying a record, extending a window, reallocating a budget) that $a$ can feasibly execute in slice $s$ under a declared intervention repertoire $\mathcal{U}_s$.
+  \item Let $\mathcal{D}_s \subseteq \mathcal{G}_\sigma^+$ denote the \emph{dominant recognized taxonomy}—the classes currently legible and actionable in slice $s$'s institutional order. Actor $a$'s \emph{taxonomic authorship capacity} $\mathcal{A}_s(a) \subseteq K_s(a)$ is the subset of meta-behavioral powers ($\Meta_{\mathrm{def}}, \Meta_{\mathrm{rev}}, \Meta_{\mathrm{contest}}$) enabling $a$ to introduce, stabilize, contest, or revise descriptors in $\mathcal{D}_s$ or formation rules in $\mathcal{R}_\sigma$.
+\end{enumerate}
+\end{definition}

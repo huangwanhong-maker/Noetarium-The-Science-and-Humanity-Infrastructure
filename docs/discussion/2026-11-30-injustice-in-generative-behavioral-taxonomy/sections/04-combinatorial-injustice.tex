@@ -1,0 +1,80 @@
+\section{Combinatorial and Meta-Taxonomic Injustices in \texorpdfstring{$\mathcal{G}_\sigma^+$}{Gsigma+}}\label{sec:combinatorial}
+
+Once primitive definitions recursively generate new behavioral classes with explicit organizing predicates $\Phi_{r,\sigma}$, three genuinely structural forms of injustice become mathematically isolable: \emph{hermeneutical unreachability with asymmetric taxonomic authorship}, \emph{compositional emergence of structural injustice from locally permissible primitives}, and \emph{record ambiguity encompassing both single-level projection blindness and organizing-predicate count blindness}.
+
+\subsection{Hermeneutical Injustice as Taxonomic Unreachability}\label{sec:hermeneutical}
+
+\citet{fricker2007} defines \emph{hermeneutical injustice} as an unfair structural disadvantage in making significant social experience intelligible owing to prejudicial gaps in collective interpretive resources. \citet{pohlhaus2012} adds \emph{willful hermeneutical ignorance}: marginalized constituencies frequently \emph{do} construct articulate interpretive categories for their lived practices, yet dominantly situated custodians refuse to incorporate those categories into shared institutional vocabularies.
+
+Inside $\mathcal{G}_\sigma^+$, let $\Cov_{\sigma,s}(C, h) \in \{0,1\}$ denote that behavioral class descriptor $C \in \mathcal{T}_{\sigma,\infty}$ \emph{faithfully covers} realized history $h \in \mathcal{H}_s$—meaning that $h \in \den{C}_{\sigma,s}$ and $C$ preserves the active sorts, cross-cutting facets (stage, polarity, agency, scope), and relational valence of $h$ without distorting it onto an alien category.
+
+\begin{definition}[Hermeneutical gap, taxonomic authorship barrier, and willful ignorance]\label{def:hermeneutical}
+Let $\mathcal{D}_s \subseteq \mathcal{G}_\sigma^+$ be the dominant recognized taxonomy on slice $s$, $\mathcal{F}_s(a)$ actor $a$'s accessible generative subspace, and $\mathcal{A}_s(a)$ actor $a$'s taxonomic authorship capacity (Definition~\ref{def:subspace}). For a realized history $h \in \mathcal{H}_s$ involving subject $a$:
+\begin{enumerate}
+  \item $h$ exhibits a \emph{hermeneutical coverage gap} relative to $\mathcal{D}_s$ if there exists $C^* \in \mathcal{T}_{\sigma,\infty}$ (or in an admissible specification extension $\sigma'$) with $\Cov_{\sigma,s}(C^*, h) = 1$, yet $\Cov_{\sigma,s}(C, h) = 0$ for every $C \in \Ob(\mathcal{D}_s)$.
+  \item Subject $a$ faces a \emph{taxonomic authorship barrier} regarding $C^*$ if no meta-behavioral intervention $m \in \mathcal{A}_s(a)$ induces a revision functor $F_m : \mathcal{D}_s \to \mathcal{D}_{s'}$ with $C^* \in \Ob(\mathcal{D}_{s'})$.
+  \item The institutional order exhibits \emph{willful hermeneutical ignorance} toward $a$ on $h$ if $a$'s own constituency already holds a faithful descriptor $C_a \in \Ob(\mathcal{F}_s(a)) \setminus \Ob(\mathcal{D}_s)$ with $\Cov_{\sigma,s}(C_a, h) = 1$, and dominant custodians holding authorship $\mathcal{A}_s(\mathrm{dom})$ decline to admit an inclusion functor $\iota : \mathcal{F}_s(a) \to \mathcal{D}_{s'}$ preserving $C_a$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Decomposition of hermeneutical injustice in $\mathcal{G}_\sigma^+$]\label{prop:hermeneutical}
+Hermeneutical injustice is strictly stronger than temporary lexical novelty. Specifically:
+\begin{enumerate}
+  \item \emph{Remediable lag under authorship:} If $a$ holds an effective meta-behavioral power $m \in \mathcal{A}_s(a)$ extending $\mathcal{D}_s$ to $\mathcal{D}_{s'}$ with $C^* \in \Ob(\mathcal{D}_{s'})$, then a single finite revision step eliminates the coverage gap while migrating archived histories along $F_m$.
+  \item \emph{Omission/distortion dichotomy under authorship barrier:} Whenever a coverage gap coincides with an authorship barrier for $a$ while dominant custodians retain $\mathcal{A}_s(\mathrm{dom})$, any institutional intake map $\tau : \mathcal{H}_s \to \Ob(\mathcal{D}_s) \cup \{\bot\}$ must either omit $h$ ($\tau(h) = \bot$, inducing manifest silence at $M$) or assign $h$ to an unfaithful host class $C' \in \Ob(\mathcal{D}_s)$ with $\Cov_{\sigma,s}(C', h) = 0$ (inducing misclassification at $S/N$).
+  \item \emph{Institutional persistence under willful ignorance:} Even when $C_a \in \Ob(\mathcal{F}_s(a))$ provides full epistemic intelligibility at $E$ and $S$, refusing the inclusion functor into $\mathcal{D}_{s'}$ sustains institutional hermeneutical injustice at $N$ by part~(2).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-hermeneutical}.
+\end{proof}
+
+\subsection{Compositional Emergence of Structural Injustice}\label{sec:emergence}
+
+\citet{young2006,young2011} showed that structural injustice routinely arises without discrete rule violations or malicious intent, through the combined organization of locally acceptable practices. Inside $\mathcal{G}_\sigma^+$, this phenomenon has a sharp algebraic characterization: \textbf{local permissibility of primitives is not closed under formation rules $r \in \mathcal{R}_\sigma$ and organizing predicates $\Phi_{r,\sigma}$}.
+
+\begin{definition}[Local permissibility vs.\ systemic participation floor]\label{def:local-systemic}
+Let $J_{\mathrm{loc}} : \mathcal{T}_{\sigma,0} \to \{0,1\}$ test whether an atomic primitive satisfies individual ethical or contractual rules (no deceit, symmetric rules, adherence to bilateral limits). Let $J_{\mathrm{sys}} : \mathcal{T}_{\sigma,\infty} \times \mathcal{H}_s \to \{0,1\}$ test whether a realized configuration preserves a non-empty operational participation floor ($\mathcal{F}_{s',O}^{\mathrm{acq}}(a) \neq \emptyset$) for every complying participant $a \in A_s$.
+\end{definition}
+
+\begin{proposition}[Compositional emergence of structural injustice and rule-level repair]\label{prop:emergence}
+There exist finite specifications $\sigma$, slice states $s$, local permissibility predicates $J_{\mathrm{loc}}$, and systemic floors $J_{\mathrm{sys}}$ such that:
+\begin{enumerate}
+  \item Every primitive behavior $b \in \mathcal{T}_{\sigma,0}$ enacted in history $h$ satisfies $J_{\mathrm{loc}}(b) = 1$;
+  \item Yet a depth-$2$ generated class $C = r_{\mathrm{enfc}}(b_0, b_1, b_2; \Phi_{\mathrm{bilat}}) \in \mathcal{T}_{\sigma,2}$ realized by $h \in \den{C}_{\sigma,s}$ violates systemic justice ($J_{\mathrm{sys}}(C, h) = 0$) by collapsing a complying participant's enabling conditions $\mathcal{E}_{s'}(a_1)$ and accessible acquisition subspace to $\emptyset$;
+  \item Modifying a single primitive instance without altering the organizing predicate $\Phi_{\mathrm{bilat}}$ (for instance, introducing multilateral transferability or clearing) leaves structurally isomorphic exclusion configurations realizable in $\den{C}_{\sigma,s}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-emergence} (verified reproducibly in \file{check_models.py}).
+\end{proof}
+
+\subsection{Record Ambiguity, Single-Level Projection Blindness, and Organizational Count Blindness}\label{sec:nonrecover}
+
+A third structural failure arises whenever an archive compresses multi-level histories into coarse summaries—either by projecting onto a single behavioral sort ($\pi_N$ or $\pi_M$) or by recording only \emph{primitive multiset counts} $\pi_{\mathrm{count}}$ while discarding the relational order required by an organizing predicate $\Phi_{r,\sigma}$ \citep{bowker1999,jacobs2021}.
+
+Let $\pi : \mathcal{H}_s \to \mathcal{R}$ be any record-producing map into an archive space $\mathcal{R}$, and let $g : \mathcal{H}_s \to \mathcal{Y}$ be an analytical or justice-relevant target property (such as total attempted submissions, membership in a prior-consultation class, or absence of credit capture).
+
+\begin{proposition}[Record ambiguity, projection blindness, and organizational count blindness]\label{prop:nonrecover}
+A target property $g : \mathcal{H}_s \to \mathcal{Y}$ factors through a record map $\pi : \mathcal{H}_s \to \mathcal{R}$ (that is, $g = q \circ \pi$ for some readout $q : \mathcal{R} \to \mathcal{Y}$) if and only if the kernel pair of $\pi$ is contained in the kernel pair of $g$:
+\begin{equation}\label{eq:factor-cond}
+  \forall h_1, h_2 \in \mathcal{H}_s,\quad \pi(h_1) = \pi(h_2) \implies g(h_1) = g(h_2).
+\end{equation}
+Three canonical institutional records systematically violate~\eqref{eq:factor-cond}:
+\begin{enumerate}
+  \item \emph{Normative projection blindness ($\pi_N$):} Retaining only admitted N-acts merges voluntary non-attempts with refused or withheld attempts ($h_1, h_2$ with $\pi_N(h_1) = \pi_N(h_2)$ yet differing attempt counts and exclusion verdicts).
+  \item \emph{Manifest projection blindness ($\pi_M$):} Under many-to-one observation, missing channels, or discrete temporal sampling, distinct O-trajectories and E-deliberations collide in $\pi_M$ while carrying opposite compliance or justice verdicts.
+  \item \emph{Organizational count blindness ($\pi_{\mathrm{count}}$):} Consider a generated consultation class $C_{\mathrm{prior}} = r(\mathrm{disclose}, \mathrm{receive}, \mathrm{consider}, \mathrm{decide}; \Phi_{\mathrm{prior}})$ whose organizing predicate requires consideration \emph{before} an irreversible decision. The histories
+  \begin{equation}\label{eq:org-histories}
+    h_{\mathrm{A}} = [\mathrm{disclose}, \mathrm{receive}, \mathrm{consider}, \mathrm{decide}], \qquad
+    h_{\mathrm{B}} = [\mathrm{disclose}, \mathrm{decide}, \mathrm{receive}, \mathrm{consider}]
+  \end{equation}
+  yield identical primitive-count summaries $\pi_{\mathrm{count}}(h_{\mathrm{A}}) = \pi_{\mathrm{count}}(h_{\mathrm{B}})$, while $h_{\mathrm{A}} \in \den{C_{\mathrm{prior}}}_{\sigma,s}$ and $h_{\mathrm{B}} \notin \den{C_{\mathrm{prior}}}_{\sigma,s}$. Thus primitive counts alone cannot decide generated-class membership.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proof-nonrecover} (verified reproducibly in \file{check_models.py}).
+\end{proof}
