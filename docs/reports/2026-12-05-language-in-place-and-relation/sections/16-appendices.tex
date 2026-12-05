@@ -1,0 +1,174 @@
+\section{Notation}
+\label{app:notation}
+
+Table~\ref{tab:notation} lists the symbols of the paper with the names they carry in the implementation.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Symbols and their names in the code (the domain's C++ namespace \code{linguistics}).}
+\label{tab:notation}
+\begin{tabularx}{\textwidth}{@{}L{34mm}YL{46mm}@{}}
+\toprule
+Symbol & Meaning & In the code \\
+\midrule
+$C = (\Sigma, E, I, A, M, P, K, \Lambda)$ & a corpus: schema, entities, items, attestations, materials, protocols, consents,
+  declared languages & \code{corpus::Corpus} \\
+$w(i)$, $p(i)$, $o(i)$ & an item's time, place and origin & \code{Item::when}, \code{place}, \code{origin} \\
+$a = (r, s, o, c, h, b, i, \tau, g)$ & an attestation: relation, subject, object, change, holder, basis, item, valid time,
+  grade & \code{corpus::Attestation} \\
+$k(a) = (r, s, o)$ & an attestation's key & \code{corpus::key} \\
+$\tau = [\tau^-, \tau^+)$ & a valid time, half-open; an instant when $\tau^- = \tau^+$ & \code{When::covers} \\
+$\lambda = (g_{\min}, \gamma, \iota, H, \mathcal H)$ & a layer: lowest grade, generated and invented items admitted,
+  horizon, holders & \code{corpus::Layer} \\
+$A_\lambda(k)$ & the admitted attestations of a key & \code{corpus::admitted} \\
+$D(t)$, $D^\pm(t)$ & the admitted attestations covering $t$, positive and negative & inside \code{corpus::read} \\
+$\ell(t)$ & the end of the latest evidence begun by $t$ & \code{Reading::since} \\
+$T_k$ & the breakpoints of a key's reading & inside \code{corpus::spans} \\
+$(n, g^\ast)$ & the rule of standing & \code{corpus::StandingRule} \\
+$\rho = (R_\rho, \kappa_\rho, u_\rho)$ & a reader: roles, keepership, use & \code{protocols::Reader} \\
+$V(C, \rho, t)$ & a reader's view at an instant & \code{protocols::view} \\
+$L = (\Phi, \Omega, \Theta, \mathcal L, \mathcal A, G)$ & a declared language & \code{languages::Language} \\
+$\sigma$ & a seed & \code{languages::generate} \\
+$N$, $n_\ell$, $n_\varnothing$ & signs selected, bearing $\ell$, undetermined & \code{landscape::visibility} \\
+$x$, $s$, $a$, $c$, $x^\ast$ & shift: share, status, volatility, rate, interior fixed point & \code{shift::Parameters},
+  \code{fixed\_points} \\
+$\mu$, $x_{\text{in}}$ & a declared turnover and the share of arrivals & \code{shift::Parameters} \\
+$\lambda(s, o, t)$, $\lambda_0(t)$, $\beta$ & a dyad's rate, the baseline, the coefficients & \code{nomos::relational} \\
+$x(s, o, \mathcal H_t)$, $R(t)$ & a dyad's statistics given the history, the risk set & \code{nomos::relational} \\
+$\pi$, $Z_s(\beta)$ & a sender law, a sender's sum of odds & the experiment's \code{run.py} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Telari in Full}
+\label{app:telari}
+
+Telari is invented for the study, and so is every word, affix and rule of it. It is recorded under the private-use code
+\code{qaa}. Its phonemes are /p t k m n s l r a e i o u/, each written by its own letter, with case folded; its syllables
+are CV and V. Its affixes are the plural \textit{-s} on nouns and the past \textit{-ri} on verbs. Its grammar has seven
+weighted productions, with start symbol \textsc{s}:
+\[
+\begin{array}{lll}
+\textsc{s} \to \textsc{pro}\ \textsc{vp}\ \ (3) & \textsc{vp} \to \textsc{v}\ \textsc{np}\ \ (3) & \textsc{np} \to
+  \textsc{det}\ \textsc{n}\ \ (3)\\
+\textsc{s} \to \textsc{np}\ \textsc{vp}\ \ (1) & \textsc{vp} \to \textsc{v}\text{-}\textsc{pst}\ \textsc{np}\ \ (1) &
+  \textsc{np} \to \textsc{det}\ \textsc{n}\text{-}\textsc{pl}\ \ (1)\\
+ & & \textsc{np} \to \textsc{det}\ \textsc{adj}\ \textsc{n}\ \ (1)
+\end{array}
+\]
+A production's probability is its weight over the weights of its left-hand side, so that the motto's tree has probability
+$\frac34 \cdot \frac34 \cdot \frac35 = 0.3375$, whose logarithm is \val{lang-motto-logp}.
+
+Table~\ref{tab:telari} gives the lexicon with each word's form in Lower Telari, derived by three ordered sound changes:
+$k > x \,/\, V\underline{\phantom{x}}$; $s > \text{\ipa{ʃ}} \,/\, \underline{\phantom{x}}i$; $a > \text{\ipa{ɑ}} \,/\,
+\underline{\phantom{x}}\#$. Twelve words change, each by one segment, so the mean normalised Levenshtein distance over the
+twenty-five concepts is $(3 \cdot \frac13 + 8 \cdot \frac14 + \frac15) / 25 = 0.128$, the value \val{lang-ldn} reported in
+Section~\ref{sec:made}.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Telari's lexicon and its daughter. Every word is invented.}
+\label{tab:telari}
+\begin{tabular}{@{}lllll@{\hspace{8mm}}lllll@{}}
+\toprule
+Telari & Cat. & Gloss & Meaning & Lower & Telari & Cat. & Gloss & Meaning & Lower \\
+\midrule
+mi & \textsc{pro} & \textsc{1sg} & I, me & mi & ko & \textsc{det} & \textsc{dist} & that & ko \\
+tu & \textsc{pro} & \textsc{2sg} & you & tu & irema & \textsc{n} & art & a work of art & \ipa{iremɑ} \\
+ena & \textsc{pro} & \textsc{3sg} & she, he, it & \ipa{enɑ} & kota & \textsc{n} & house & a house & \ipa{kotɑ} \\
+mira & \textsc{pro} & \textsc{1pl} & we & \ipa{mirɑ} & selu & \textsc{n} & lane & a lane & selu \\
+ola & \textsc{v} & love & to love & \ipa{olɑ} & ramu & \textsc{n} & wall & a wall & ramu \\
+sena & \textsc{v} & see & to see & \ipa{senɑ} & sora & \textsc{n} & bird & a bird & \ipa{sorɑ} \\
+kira & \textsc{v} & make & to make & \ipa{kirɑ} & kesi & \textsc{n} & colour & a colour & \ipa{keʃi} \\
+lumo & \textsc{v} & remember & to remember & lumo & mato & \textsc{n} & river & a river & mato \\
+tesa & \textsc{v} & walk & to walk past & \ipa{tesɑ} & tani & \textsc{n} & city & a city & tani \\
+nuri & \textsc{v} & sing & to sing & nuri & nolu & \textsc{n} & song & a song & nolu \\
+pako & \textsc{v} & paint & to paint & paxo & ama & \textsc{adj} & old & old & \ipa{amɑ} \\
+ne & \textsc{det} & \textsc{prox} & this & ne & rine & \textsc{adj} & new & new & rine \\
+ & & & & & selo & \textsc{adj} & bright & bright & selo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The six sentences drawn from the grammar, with their seeds, are these; each is drawn again identically from the grammar's
+digest (beginning \code{a111533a53df}) and its seed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Seed & Sentence & Gloss \\
+\midrule
+2025 & \emph{Ne rine nolu lumori ne ramus.} & \textsc{prox} new song remember-\textsc{pst} \textsc{prox} wall-\textsc{pl} \\
+2026 & \emph{Ena kira ko nolu.} & \textsc{3sg} make \textsc{dist} song \\
+2027 & \emph{Ko rine nolu olari ne tani.} & \textsc{dist} new song love-\textsc{pst} \textsc{prox} city \\
+2028 & \emph{Mi kira ne selu.} & \textsc{1sg} make \textsc{prox} lane \\
+2029 & \emph{Tu pako ko ramus.} & \textsc{2sg} paint \textsc{dist} wall-\textsc{pl} \\
+2030 & \emph{Ena pakori ne mato.} & \textsc{3sg} paint-\textsc{pst} \textsc{prox} river \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Eight words coined within the phonotactics from seed 7 are \val{lang-coined}. The motto \emph{\val{lang-motto}} is painted
+on an invented sign, filmed in an invented short film, heard in a synthesised recording and transcribed in ELAN's format,
+so that every medium the corpus holds has an example that belongs to no one.
+
+\section{Reproduction}
+\label{app:reproduction}
+
+Every number of the paper that reports a result is set by a macro from a file that a script writes from the results kept
+in the study's record, and the script also holds the text's statements about the results to them, so that a rerun that
+changed a finding stops the build. The study is reproduced by three commands from the repository's root:
+
+{\small
+\begin{verbatim}
+python data/products/languages_of_place.py
+python research/experiments/2026-12-05-language-in-place-and-relation/run.py
+sh docs/reports/2026-12-05-language-in-place-and-relation/build.sh
+\end{verbatim}
+}
+
+The first fetches the census tables and the City's catalogue into the data library's cache; the second lays out the
+corpus exactly as Glossotheca does, asks the domain through the engine, runs the thirty replications (about ten minutes),
+and writes the results; the third writes the numbers and figures and builds this paper.
+
+The checks that bear on the paper are: the domain's 348 checks in eleven programs, run with the repository's CMake build;
+the relational module's 46 checks in the foundation of the social sciences' methods; the interface's 34 checks of the
+engine; the drawing layer's 29 checks of the corpus's drawings; and Glossotheca's 32 checks against a live server. All pass
+on the code as it stands at the paper's writing.
+
+\section{Preparation of the Study}
+\label{app:preparation}
+
+The study was made in one working session of the author with Claude (Anthropic) acting as a coding agent in the author's
+repository, while the author slept. Its course is recorded here because it explains choices in the paper.
+
+The author's request, given in full, was this:
+
+\begin{quote}\small
+We will then move to perservation of language and language analysis in urban science. Specificlly, You can take more
+than 6 hours time (if necessary) to make a generative relational meta multimodal corpus. In which, allow to create new
+language. And GIS and visualization equiped. Each item, can associated with space/time/relational infomation (such
+relation of course can be relations to human, or other objects), i.e., ``I love this art.'', of cause the relation
+between the subject and the specific ``art'' can be save. Then, after built, even in GIS, the relational dynamics can be
+modeled and visualization. Each item can also save various kinds of materials, like video, audio, RDFdoc, image, etc.
+Please be careful and serious design and implementation.
+\end{quote}
+
+The request fixed the paper's subjects. ``Generative relational'' named the author's framework, whose three registers the
+design rests on. ``Allow to create new language'' gave Section~\ref{sec:made}. The sentence ``I love this art'', with the
+demand that the relation between the speaker and the specific work be kept, gave the attestation and its reading.
+``Even in GIS, the relational dynamics can be modeled and visualization'' gave the relational event model, the map of what
+holds at an instant and the Atlas. ``Various kinds of materials'' gave the descriptors and anchors.
+
+The author then warned that another session might be working inside the repository's archival foundation, so the
+foundation was used without change, and the general methods that belong in it (anchors, descriptors) were kept in the
+domain until it is free. When the corpus was built, the author asked for a paper: ``philosophical \& academic \&
+scientific interdisciplinary style. No page limitation, prefer comprehensiveness.'' The paper's structure (the traditions,
+the registers, the formal account, the case, the errors and the discussion) answers that request.
+
+Before the paper was written, a separate session of the same model read the code for errors, given the code and not the
+study's conclusions. Its findings are those of Section~\ref{sec:errors}, and all were mended before the study's numbers
+were taken. Nothing of the work was committed to the repository before the author had read it.

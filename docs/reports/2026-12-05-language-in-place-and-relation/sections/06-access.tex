@@ -1,0 +1,109 @@
+\section{Access by Protocol and Consent}
+\label{sec:access}
+
+A corpus of language keeps what people said, and people say things under conditions. A family keeps a conversation for
+its own members; a community allows a song to be heard in one season and not another; a speaker agrees to be recorded for
+an archive and not for a map. The governance of Indigenous data has made these conditions central
+\citep{carroll2020care,christen2012information}, and they hold for every community whose words a corpus keeps. This
+section gives the form in which a corpus carries them and proves the property that makes the form safe to use.
+
+\subsection{Readers, Protocols and Consents}
+
+\begin{definition}[Reader, protocol, consent]\label{def:protocol}
+A \emph{reader} is $\rho = (R_\rho, \kappa_\rho, u_\rho)$: a set of roles, whether the reader is a keeper of the corpus,
+and a use (archive, research, public, map). A \emph{protocol} declares an audience (the public, members holding one of a
+set of roles, or keepers alone); an embargo, a date before which what it covers is not shown; the months in which what it
+covers may be seen; a precision of place (exact, an H3 cell of a declared resolution, or hidden); whether what it covers
+may leave the corpus; and the notices it carries. A \emph{consent} is a person's, given for a set of uses, possibly for
+some of that person's items only, and possibly withdrawn at a time.
+\end{definition}
+
+The notices may include the Traditional Knowledge and Biocultural labels of Local Contexts, applied by the community
+whose labels they are \citep{anderson2013chuck}. The corpus carries a notice and shows it with what it covers; it never
+assigns one. The study of Section~\ref{sec:melbourne} uses no label of any people's, since its invented material belongs
+to no community.
+
+\begin{definition}[View]\label{def:view}
+The \emph{view} $V(C, \rho, t)$ of a corpus for a reader at an instant is built in four steps.
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Protocols.} An entity, item or material is withheld when its protocol closes it to $\rho$ at $t$: an
+    audience $\rho$ is not in, an embargo not yet over, or a month outside its season. Keepers pass all three.
+  \item \emph{Consent.} An item one of whose producers is a person is withheld when no consent of that person, in force at
+    $t$, covers $u_\rho$ and the item. Consent binds keepers too.
+  \item \emph{Cascade.} An item whose producer is withheld is withheld. A material anchored by a withheld item is
+    withheld. An attestation whose item, subject, object or holder is withheld is withheld. A declared language whose
+    entity is withheld is withheld. A mention whose referent is withheld keeps its words and loses its referent.
+  \item \emph{Places.} A place shown is no more precise than the stricter of its protocol's precision and, for an item,
+    its producers' consent to the map.
+\end{enumerate}
+Every withholding is listed with its reason.
+\end{definition}
+
+The steps are ordered by dependence. A protocol speaks of what it covers; a consent speaks of what a person produced; the
+cascade carries both to everything that would otherwise reveal what they close. The cascade matters because a corpus
+leaks through its relations. An attestation that Ben loves a fountain, shown while Ben's conversation is withheld, would
+tell a reader what the conversation said. A declared language shown while its entity is withheld would tell a reader that
+the language exists. An independent reading of the code found that the second leak was open; it is closed by the clause
+on declared languages (Section~\ref{sec:errors}).
+
+Consent binds keepers because consent belongs to the speaker. A keeper may pass a protocol, which is the
+community's rule administered by the keeper. A keeper may not use a person's words for a purpose that person refused.
+
+\subsection{What the Form Guarantees}
+
+\begin{proposition}[Monotonicity in the reader]\label{prop:monotone}
+Write $\rho \sqsubseteq \rho'$ when the two readers have the same use, $R_\rho \subseteq R_{\rho'}$, and $\rho'$ is a
+keeper whenever $\rho$ is. Then everything $V(C, \rho, t)$ shows, $V(C, \rho', t)$ shows, and every place is shown to
+both with the same precision.
+\end{proposition}
+
+\begin{proof}
+Each closing rule of step~(1) is a predicate on the protocol, the reader and $t$ that can only become false as the reader
+grows: membership is $R_\rho \cap R_p \ne \emptyset$, monotone in the roles; embargoes and seasons do not depend on the
+reader; keepership passes every rule. Step~(2) depends on the use and on $t$, which the two readers share, and not on
+roles or keepership. Step~(3) is a conjunction of conditions of the form ``this other thing is shown'', each monotone by
+induction on the order of the steps (entities, then items, then materials, attestations and declared languages).
+Step~(4) does not depend on the reader at all.
+\end{proof}
+
+\begin{corollary}[Protocols compose]
+A family member never sees less than the public, and a keeper never less than a family member, whatever protocols a
+corpus holds and however they are combined.
+\end{corollary}
+
+The corollary has a negative reading that is as important as its positive one. No rule expressible in the form can show
+something to the public and hide it from a member, or show a place more precisely to an outsider than to an insider. A
+rule of that kind would be a disclosure that depends on not belonging, and the form excludes it by construction. The
+proposition was checked on four hundred random corpora with random pairs of ordered readers, and held on every one.
+
+\begin{remark}[Places are not graded by reader]
+Step~(4) makes a place's precision depend on the protocol and the consent, never on the reader. A design in which keepers
+saw exact places and others saw cells would be monotone too, but it would let a reader's role reveal a place. Where a
+community wants its members to know an exact place, it declares a protocol whose audience is its members and whose
+precision is exact; the place is then shown exactly to them and not at all to others, which is the same choice made
+openly.
+\end{remark}
+
+\subsection{Form Without Content}
+
+The protocols carry the form of a community's rules and never their content. The corpus does not know which songs may be
+heard in winter, which places must not be shown, or who may speak for whom. It knows that a protocol says so, and it
+enforces what the protocol says within the corpus: a view withholds, an export refuses. Outside the corpus it enforces
+nothing, and claims nothing. A copy made by a reader who was shown an item is governed by that reader's obligations, not
+by the software.
+
+This division follows Christen's observation that the systems of knowledge whose circulation matters most govern it by
+relations among people (kinship, season, gender, standing) that no general schema anticipates
+\citep{christen2012information}. A corpus that encoded a particular community's rules would impose its encoding on every
+other. A corpus that carries declared audiences, seasons, embargoes, precisions and notices, and leaves their assignment
+to the community, can serve many communities without speaking for any. Whether the form is rich enough for a particular
+community is a question only that community can answer, and the design records it as open
+(Section~\ref{sec:discussion}).
+
+\subsection{Export}
+
+A view may be written out of the corpus as linked data (Section~\ref{sec:web}) only when every part of it may leave. The
+refusal names each protocol that forbids it and repeats the notices it carries. The study's family conversation is shown
+to a cousin in July and its place is shown as an H3 cell of resolution \val{view-cell}, but the cousin's view cannot be
+exported, because the family's protocol says that what it covers stays in the corpus; a visitor's view, which does not
+contain the conversation, can be.

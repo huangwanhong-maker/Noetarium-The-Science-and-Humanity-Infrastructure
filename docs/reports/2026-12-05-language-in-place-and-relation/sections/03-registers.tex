@@ -1,0 +1,106 @@
+\section{Three Registers and the Decision to Read}
+\label{sec:registers}
+
+\subsection{The Registers}
+
+The Generative Relational framework distinguishes three registers in which a record of a system can be read, ordered
+from the lowest to the highest.
+
+\begin{description}
+  \item[Manifest.] What a record holds: the traces themselves. In a corpus of language these are items (an utterance, a
+    sign, a text, a conversation) and the materials that carry them (a recording, a photograph, a film, a transcription,
+    a document of linked data).
+  \item[Relational.] What the traces attest about how things stand toward one another: who is said to love, visit,
+    speak, live in or have made what, by whom, on what basis, over what time.
+  \item[Ontological.] What the traces are about: the persons, groups, places, works and languages they speak of.
+\end{description}
+
+The framework's point is that the registers are related by inference and never by identity. A trace manifests; from
+traces one infers relations; from relations one may come to commitments about what exists and how it is. Each step can
+fail, and a record that collapses the steps loses the ability to say where a failure occurred. The same framework reads
+the facts of a legal proceeding (an occurrence referred to, a finding that emerged from evidence and persists until
+something ends it) and the behaviour of agents in a community (what was done, what it counted as, what it changed). A
+corpus of language is a third instance, and a demanding one, because language is at once a trace, a medium of testimony
+and an object of study.
+
+\subsection{Why a Relation Is Read}
+
+Consider again the woman's ``I love this art.'' A corpus could store the triple (the woman, loves, the statue). The
+difficulty appears with the second item. Her friend reports, months later, that she did not love it that spring.
+Storing a second triple with a negation contradicts the first; overwriting the first loses it; storing both with flags
+of reliability makes the corpus a judge of whom to believe. Each of these choices settles, inside the corpus, a question
+that belongs to its readers.
+
+The alternative is to keep each item's attestation as what it is (this item attests, from this holder's stance, on this
+basis, at this grade, that the relation held over this time) and to compute the relation's state on demand. A reader
+who admits only first-person testimony at the highest grade obtains one reading; a reader who admits reports obtains
+another; a reader who also admits a model's proposals obtains a third. The corpus never changes. What changes is the
+declared layer of evidence through which it is read.
+
+This is the central design decision of the paper. Its philosophical content can be stated in three claims.
+
+\paragraph{The corpus is neutral between theories of testimony.} The reductionist holds that testimony justifies only
+through the hearer's independent grounds for trusting the speaker; the anti-reductionist holds that it justifies by
+default, absent defeaters \citep{coady1992testimony}. A layer of evidence is an explicit policy of admission. A
+reductionist reader declares a narrow layer (grade A only, one trusted holder); an anti-reductionist reader declares a
+wide one. The reading then reports what follows from the record under the declared policy. The corpus does not adjudicate
+between the theories; it makes each reader's theory explicit and its consequences computable.
+
+\paragraph{Silence is not denial.} If no admitted testimony speaks to a relation at an instant, the reading is
+\state{none}. It is never \state{denied}, which requires testimony that the relation did not hold. The distinction is the
+epistemic analogue of the difference between an unproved and a refuted proposition, and Section~\ref{sec:errors} shows
+how much depends on it.
+
+\paragraph{The form of a record is graded, the person is not.} The corpus grades attestations A (a structured source or
+a recording), B (a text with its passage) or C (a proposal, by a model or an annotator). These grades qualify how a
+record came to the corpus, which a reader can check, and never the credibility of a speaker, which a corpus has no
+standing to assess. Fricker's testimonial injustice, in which a hearer deflates a speaker's credibility out of prejudice
+\citep{fricker2007epistemic}, is thereby excluded from the corpus's own operations. A reader may of course choose a layer
+that admits one person's testimony and not another's; the choice is then the reader's, declared and visible.
+
+\subsection{The Holder, the Producer and the Basis}
+
+Goffman's decomposition of the speaker \citep{goffman1981forms} becomes, in the corpus, a distinction between the
+producers of an item and the holder of an attestation. An item has producers with roles: who spoke, who wrote, who
+translated, who transcribed, who drew a sentence from a grammar. An attestation has a holder: the person or body from
+whose stance the relation is attested. When the woman says she loves the statue, she produces the item and holds the
+attestation. When her friend reports that she did not love it, the friend produces the item and holds the attestation,
+whose subject is the woman. When the City's catalogue records that an artist made a work, the City produces the item and
+holds the attestation, and the artist is its subject.
+
+The basis says on what ground the holder attests: self-report, report, observation, inference or generation. A
+self-report and a report of the same relation are different kinds of evidence, and an inference from a pattern of visits
+that someone likes a work is a third. Keeping the basis lets a reader admit self-reports alone, or exclude inferences, by
+declaring a layer.
+
+\subsection{Reference Without Establishment}
+
+The ontological register is referred to and never established. When an item says ``the statue of Flinders'', the corpus
+resolves the mention to an entity; the entity carries a place, identifiers and values; and nothing in the corpus asserts
+that the statue exists. The catalogue record that describes it is an item, and the corpus says that this item describes
+an entity so identified. Strawson's analysis of referring, on which a referring expression presupposes and does not
+assert its referent's existence \citep{strawson1950referring}, is the right model. The corpus presupposes its entities in
+order to say what its items attest about them.
+
+This matters most for the entities whose existence is itself in question: a language some say is distinct and others a
+dialect, a group whose boundaries are contested, a place whose name is disputed. The corpus refers to them under the
+identifiers its sources use and attests what its items attest, and the question of what there is remains open to its
+readers.
+
+\subsection{Two Times}
+
+An item has the time it was said; an attestation has the time it speaks of. ``I loved it as a child'', said in 2026, has
+a time of saying in 2026 and a valid time decades earlier. The distinction is the bitemporality of temporal databases,
+where transaction time records when a fact entered the database and valid time when it held in the world
+\citep{snodgrass1999developing}. In a corpus of testimony the time of saying is the time testimony was given, and the
+valid time is the time it is about. Section~\ref{sec:reading} reads relations in valid time, and states how to read them
+as of a time of saying.
+
+\subsection{The Corpus as an Archive of Testimony}
+
+Ricoeur describes the passage from testimony to archive as a change of addressee: the witness speaks to someone, and the
+archive keeps what was said for readers the witness never addressed \citep{ricoeur2004memory}. Trust becomes critique.
+The corpus proposed here makes this passage formal. Every item keeps its producers, its addressees and its conditions of
+access; every attestation keeps its holder, basis and grade; and every reading names the attestations that decide it.
+A reader who disagrees with a reading can see exactly which testimony produced it and declare a layer that excludes it.
+This is the archive's critical reading made into an operation.

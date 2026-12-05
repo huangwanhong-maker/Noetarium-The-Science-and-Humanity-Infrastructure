@@ -1,0 +1,193 @@
+\section{The Dynamics of Relations}
+\label{sec:dynamics}
+
+The request asked that the relational dynamics be modelled once the corpus was built. Attestations read in time form a
+record of relational events: this resident visited this work on this day; that speaker said she loved that statue in
+March. This section states how such a record is read as a point process, what its order identifies, and how the choice of
+model is itself a claim about how the record was made.
+
+\subsection{Relational Events}
+
+\begin{definition}[Events of a corpus]\label{def:events}
+For a set of relations and a layer, every admitted attestation that one of them holds or begins is a \emph{relational
+event} $(t, s, o)$ at $t = \tau^-$. Its subject is the \emph{sender} and its object the \emph{receiver}. The record is in
+two modes when senders and receivers are of different kinds; when every end is an agent and one mode is asked, senders and
+receivers are one set and self-loops are dropped. The \emph{risk set} $R(t)$ at each event is the product of the senders
+and receivers present in the record at $t$.
+\end{definition}
+
+\begin{caveat}
+The events are attestations, one remove from the relations they attest. A model of them models what was said and recorded. A visit
+that nobody wrote down is not in the record, and nothing fitted to the record knows of it. Every conclusion drawn from a
+relational event model of a corpus is a conclusion about testimony, and is stated as such.
+\end{caveat}
+
+\begin{definition}[Relational event model]\label{def:rem}
+Given the history $\mathcal H_t$ of events strictly before $t$, a dyad $(s, o) \in R(t)$ has rate
+$\lambda(s, o, t) = \lambda_0(t) \exp(\beta^\top x(s, o, \mathcal H_t))$ \citep{butts2008relational}. The statistics are
+counts in the history, by default entered as $\log(1 + n)$ and optionally decayed by a half-life: \emph{inertia}, the
+dyad's own past events $n_{so}$; \emph{popularity}, the receiver's $n_{\cdot o}$; \emph{activity}, the sender's
+$n_{s \cdot}$; \emph{recency}, $1/k$ when $o$ is the $k$-th most recent receiver of $s$; in one mode, \emph{reciprocity}
+and \emph{transitivity}; in two, \emph{closure}, the other senders who acted toward $o$ and share with $s$ a receiver other
+than $o$, so that each counted path closes a four-cycle; and declared covariates. The study declares one covariate,
+\emph{nearness}, $x_{\text{near}}(s, o) = -\log(1 + d(s, o) / 1\,\text{km})$, from the places of sender and receiver.
+\end{definition}
+
+Every statistic is computed from the history strictly before the event, so that events at one instant share their
+history and none sees another. Nearness carries Tobler's first law into the model \citep{tobler1970computer}: a resident
+is likelier to visit a work near home, and the coefficient says how much likelier, per unit of the logarithm of distance.
+
+\begin{proposition}[What the order of events identifies]\label{prop:order}
+Given that an event occurs at $t_k$, the probability that it is $(s_k, o_k)$ is
+\[
+\frac{\exp(\beta^\top x(s_k, o_k, \mathcal H_{t_k}))}{\sum_{(s, o) \in R(t_k)} \exp(\beta^\top x(s, o, \mathcal H_{t_k}))},
+\]
+a conditional logit with one choice situation per event \citep{cox1975partial,mcfadden1974conditional}. The baseline
+$\lambda_0$ cancels: the order of a record identifies $\beta$ and nothing of the level of the rate. A statistic constant
+over $R(t_k)$ at every event is not identified.
+\end{proposition}
+
+\begin{proof}
+The ratio of a dyad's rate to the total rate at $t_k$ is the displayed expression, $\lambda_0(t_k)$ being common to
+numerator and denominator. A statistic constant within every risk set multiplies numerator and denominator by the same
+factor, whatever its coefficient, so the likelihood does not depend on that coefficient.
+\end{proof}
+
+The partial likelihood is the product of these terms over events, and is fitted as a conditional logit over the whole
+risk set or over a uniform sample of it, which keeps estimation feasible on large records \citep{lerner2020reliability};
+its asymptotics are those of Cox regression \citep{perry2013point}.
+
+\subsection{Who Acts First}
+
+The dyadic model chooses a pair. Many processes that make records choose otherwise: first who acts, then toward whom. A
+resident decides to go out, then decides which work to visit. Figure~\ref{fig:twoprocesses} sets the two processes side
+by side.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  dot/.style={circle, fill=ink, inner sep=1.1pt},
+  wdot/.style={circle, draw=ink, fill=white, inner sep=1.1pt}]
+  % dyadic
+  \node[font=\footnotesize\bfseries, anchor=west] at (0,34) {Dyadic process};
+  \foreach \i in {0,1,2} \node[dot] (s\i) at (6, 24-8*\i) {};
+  \foreach \j in {0,1,2,3} \node[wdot] (o\j) at (34, 26-6*\j) {};
+  \foreach \i in {0,1,2} \foreach \j in {0,1,2,3} \draw[rule!60, very thin] (s\i) -- (o\j);
+  \draw[citepink, thick] (s1) -- (o2);
+  \node[font=\scriptsize, align=left, anchor=west] at (40,16) {one draw among all\\pairs, odds $e^{\beta^\top x_{so}}$};
+  \node[font=\scriptsize, anchor=north] at (6,4) {residents};
+  \node[font=\scriptsize, anchor=north] at (34,4) {works};
+  % sender first
+  \begin{scope}[xshift=82mm]
+  \node[font=\footnotesize\bfseries, anchor=west] at (0,34) {Sender first};
+  \foreach \i in {0,1,2} \node[dot] (t\i) at (6, 24-8*\i) {};
+  \foreach \j in {0,1,2,3} \node[wdot] (p\j) at (34, 26-6*\j) {};
+  \node[draw=citepink, circle, inner sep=2.4pt, thick] at (t1) {};
+  \foreach \j in {0,1,2,3} \draw[rule!60, very thin] (t1) -- (p\j);
+  \draw[citepink, thick] (t1) -- (p2);
+  \node[font=\scriptsize, align=left, anchor=west] at (40,16) {a resident by $\pi$,\\then a work, odds\\$e^{\beta^\top x_{so}}$ among works};
+  \node[font=\scriptsize, anchor=north] at (6,4) {residents};
+  \node[font=\scriptsize, anchor=north] at (34,4) {works};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two processes that make a record of visits. The dyadic process draws a pair among all pairs; a sender-first
+process draws a resident by a law $\pi$ of its own and then a work among works. The same coefficients $\beta$ govern the
+choice of work in both, and the dyadic model fitted to a record of the second kind misreads what $\pi$ did.}
+\label{fig:twoprocesses}
+\end{figure}
+
+\begin{definition}[Sender-first process; receiver-choice model]\label{def:senderfirst}
+In a \emph{sender-first process}, at each event a sender $s$ is drawn with probability $\pi(s \mid \mathcal H)$, then a
+receiver with probability $\exp(\beta^\top x_{so}) / Z_s(\beta)$, where $Z_s(\beta) = \sum_{o'} \exp(\beta^\top x_{so'})$.
+The \emph{receiver-choice model} has the conditional likelihood $\prod_k \exp(\beta^\top x_{s_k o_k}) / Z_{s_k}(\beta)$,
+whose choice set at event $k$ is $\{s_k\} \times O$. It is the second step of Stadtfeld and Block's dynamic network actor
+model \citep{stadtfeld2017interactions}.
+\end{definition}
+
+\begin{proposition}[Consistency and its failure]\label{prop:actsfirst}
+\begin{enumerate}[label=(\roman*)]
+  \item Under the dyadic process, and under a sender-first process with any sender law $\pi$, the receiver-choice
+    likelihood is the true conditional law of the receiver given the sender and the history. Its maximiser is consistent
+    for $\beta$ under both.
+  \item Under a sender-first process, the dyadic model implies the sender law $\pi_\beta(s) = Z_s(\beta) / \sum_{s'}
+    Z_{s'}(\beta)$. Its pseudo-true value $\beta^\ast$ solves $\mathbb E_{\text{data}}[x_{so}] = \mathbb E_{\beta^\ast}[x_{so}]$,
+    and differs from $\beta$ unless $\pi = \pi_\beta$.
+  \item In particular, when $\pi$ is uniform and the senders whose works lie nearer on average are those with larger
+    $Z_s$, the dyadic model attenuates the coefficient of nearness.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Under the dyadic process the probability of a pair factors as the sender's marginal times
+$\exp(\beta^\top x_{so}) / Z_s(\beta)$; under a sender-first process the same conditional holds by construction. The
+conditional likelihood is therefore correctly specified in both, and the usual argument for conditional maximum
+likelihood with predetermined statistics applies \citep{andersen1970asymptotic,lancaster2000incidental}.
+(ii) The dyadic score at $\beta$ is $\sum_k (x_{s_k o_k} - \mathbb E_\beta[x])$, in which $\mathbb E_\beta$ weights each
+sender by $\pi_\beta$. Its expectation under the data vanishes exactly at the pseudo-true value.
+(iii) With $\pi$ uniform, the data weight senders equally, while the model at the true $\beta$ weights senders with large
+$Z_s$ more. When these have larger conditional means of nearness, $\mathbb E_\beta[x_{\text{near}}] >
+\mathbb E_{\text{data}}[x_{\text{near}}]$ at the true $\beta$, the score is negative there, and the pseudo-true value is
+smaller.
+\end{proof}
+
+The intuition is simple once stated. The dyadic model reads every feature of a pair as a reason for that pair to occur,
+including the reasons that make its sender act at all. A resident who lives near many works has a large $Z_s$, and the
+dyadic model expects that resident to act often. If residents in fact act equally often, the model can reconcile its
+expectation with the data only by shrinking the coefficient that made the well-placed resident attractive, which is
+nearness.
+
+\begin{remark}
+The receiver-choice model gives up whatever information about $\beta$ is carried by who acts. That information exists
+only if the dyadic process is true. The choice between the two models is therefore a claim about how the record was
+made. A record of visits written by residents in their diaries is plausibly sender first; a
+record of letters between offices may be dyadic. Section~\ref{sec:melbourne} measures the attenuation on records drawn
+both ways.
+\end{remark}
+
+\subsection{Judging a Model on Events Held Back}
+
+A model is judged by ranking each held-back event among its whole risk set by its fitted rate. The \emph{mean reciprocal
+rank} is the mean of $1/\text{rank}$ over held-back events, and the share \emph{within $k$} the share ranked among the
+first $k$. Ties are scored by their expectation under a random order among the tied: an event tied with $m$ dyads, $a$ of
+them above it, scores $\frac1m \sum_{j=1}^{m} \frac{1}{a + j}$, and the share within $k$ is clamped to $[0, 1]$ as
+$(k - a)/m$. A model that gives every dyad the same rate then scores exactly as a uniform random order does, which is the
+baseline against which ranks are reported. An independent reading of the code found that a first version scored ties at
+their mid-rank and compared them with a baseline that broke ties at random (Section~\ref{sec:errors}).
+
+\subsection{Simulation}
+
+Events are drawn from declared coefficients by Gillespie's construction: the total rate gives the waiting time, and the
+rates give the dyad. When the risk set changes (a sender arrives or leaves), the draw stops at the change and starts again,
+which is exact because the waiting time is memoryless. Between events the rates are held, which is exact without decay
+and a step approximation with it, stated in the implementation's documentation. A first version let a sender act after it
+had left; the stop at every change mends it.
+
+\subsection{Lives of Relations}
+
+\begin{definition}[Life]\label{def:life}
+Each maximal run of spans over which a relation \state{holds} or is \state{contested}
+(Proposition~\ref{prop:spans}), containing at least one span over which it holds, is a \emph{life}. A life has
+\emph{ended} when the run ends at or before the record's end, and is censored there otherwise. Lives are read by Kaplan
+and Meier's estimator \citep{kaplan1958nonparametric}, and a median is reported only where the estimated survival falls
+to one half.
+\end{definition}
+
+A contest within a life does not end it. Testimony that disagrees about a spell is no evidence that the relation stopped,
+and a first version, which counted a contested spell as a death, split one love into two lives
+(Section~\ref{sec:errors}).
+
+\begin{remark}[The horizon makes habits into lives]
+Under an infinite horizon a relation never terminated holds for ever, and every life is censored. A horizon is the
+declaration that turns a habit into lives. Under a horizon $H$, a habit not renewed within $H$ lives exactly $H$ past its
+last evidence, and when most lives are single visits, the median life is exactly the horizon. The median then reports the
+declaration. The study shows this and says so (Section~\ref{sec:melbourne}).
+\end{remark}
+
+\subsection{Where Relations Stand}
+
+At an instant, each relation that holds is placed in the H3 cell, at a declared resolution, of the item whose attestation
+decides it, and the counts by cell are tested for spatial autocorrelation by Moran's I with a permutation test. This is the
+spatial side of the dynamics: a map of what holds at the clock's instant, which a page can play forward in time. Massey's
+account of space as the product of interrelations \citep{massey2005space} becomes, in this reading, a literal
+construction. The relations that hold at a place at an instant are a property of that place, read from the testimony
+attested there.

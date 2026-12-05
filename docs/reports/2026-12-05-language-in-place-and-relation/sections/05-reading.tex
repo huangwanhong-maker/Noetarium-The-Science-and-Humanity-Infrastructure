@@ -1,0 +1,237 @@
+\section{Reading a Relation}
+\label{sec:reading}
+
+The thesis of the paper is that a relation is read from testimony and never stored. This section defines the reading,
+states what it guarantees and proves it.
+
+\subsection{The Layer of Evidence}
+
+\begin{definition}[Layer]\label{def:layer}
+A \emph{layer} is $\lambda = (g_{\min}, \gamma, \iota, H, \mathcal{H})$: the lowest grade admitted; whether items
+generated from a grammar ($\gamma$) and invented items ($\iota$) are admitted; a horizon $H \in (0, \infty]$; and a set
+of holders $\mathcal{H}$, empty meaning all. The \emph{admitted} attestations of a key $k$ are
+\[
+\begin{aligned}
+A_\lambda(k) = \{\, a \in A :\ & k(a) = k,\ \ g(a) \preceq g_{\min},\ \ \tau(a) \text{ known},\\
+& \gamma \text{ or } o(i(a)) \ne \text{generated},\ \ \iota \text{ or } o(i(a)) \ne \text{invented},\\
+& \mathcal{H} = \emptyset \text{ or } h(a) \in \mathcal{H} \,\},
+\end{aligned}
+\]
+where $\preceq$ orders A before B before C. The \emph{default layer} admits grades A and B, no generated and no invented
+item, every holder, and an infinite horizon.
+\end{definition}
+
+A layer is a reader's declared policy of admission (Section~\ref{sec:registers}). The default is deliberately strict: a
+reader who declares nothing reads only what was recorded from the world, at the two grades a reader can check against a
+source. Everything wider must be asked for. The invented layer of the study in Section~\ref{sec:melbourne} is therefore
+read as \state{none} by a reader who declares nothing, and the corpus says so.
+
+\subsection{The Reading}
+
+\begin{definition}[Reading]\label{def:reading}
+Fix a key $k$, an instant $t$ and a layer $\lambda$. A valid time \emph{covers} $t$ when it is a period with
+$\tau^- \le t < \tau^+$, or an instant with $\tau^- = t$. Let $D(t)$ be the admitted attestations whose valid time covers
+$t$, and $D^+(t)$, $D^-(t)$ its positive and negative members.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Direct.} If $D(t) \ne \emptyset$, the state is \state{contested} when $D^+(t)$ and $D^-(t)$ are both
+    non-empty; \state{holds} when only $D^+(t)$ is; \state{denied} when only $D^-(t)$ is and it contains a denial; and
+    \state{ended} otherwise.
+  \item \emph{Inertia.} Otherwise let $\ell(t) = \max\{\tau^+(a) : a \in A_\lambda(k),\ \tau^-(a) \le t\}$, the moment at
+    which the latest evidence stops speaking. If no admitted attestation begins at or before $t$, the state is
+    \state{none}. Otherwise let $L$ be the attestations begun by $t$ whose valid time ends at $\ell(t)$, restricted to the
+    instants among them when there are any, and $L^+$, $L^-$ its positive and negative members. The state is
+    \state{contested} when both are non-empty; \state{holds} when only $L^+$ is and $t - \ell(t) \le H$; \state{none}
+    when only $L^+$ is and $t - \ell(t) > H$; and \state{denied} or \state{ended} as in (i) when only $L^-$ is.
+\end{enumerate}
+A reading names the attestations that decide it, for and against, and under inertia the instant $\ell(t)$.
+\end{definition}
+
+The direct clause is the reading of testimony that speaks of $t$. The inertial clause is the commonsense law of inertia
+of the event calculus \citep{kowalski1986logic,shanahan1999event}, the solution to the frame problem that
+\citet{mccarthy1969some} posed: a relation once initiated persists until something terminates it. Three features of the
+definition depart from the textbook form, and each answers a question that testimony raises and that the event calculus,
+designed for actions with known effects, does not.
+
+\paragraph{Evidence speaks until it ends.} The latest evidence is the attestation whose valid time ends
+last. A woman says she loved a statue all through 2026; a friend reports that she did not from March to
+May. The friend's report began later, but the woman's statement outlasts it by seven months, and after the year's end it
+is her word, not his, that has spoken most recently. A first version of the implementation took the latest start, and
+read the relation as \state{denied} after 2026 (Section~\ref{sec:errors}).
+
+\paragraph{The horizon runs from the end of the evidence.} Testimony ages. A person who said in 2023 that they loved a
+fountain has not thereby said that they love it in 2040. A horizon $H$ bounds how long an initiation persists unrenewed,
+and it is measured from $\ell(t)$, the moment the evidence stops speaking. An infinite horizon is a declaration that
+nothing ages; a finite one is a declaration of how fast testimony does. Either is a modelling choice and is reported with
+every reading that depends on it.
+
+\paragraph{Periods are half-open, and an instant at their close decides.} A holding through 2025 and an ending stated
+for 2026 do not meet on the first of January: the first period ends where the second begins. The same reasoning applies
+under inertia. A holding through a period $[\tau^-, \ell)$ speaks until just before $\ell$; an ending stated at the
+instant $\ell$ speaks at $\ell$ itself, and is therefore the later evidence. Without this rule the reading would find a
+contest after every relation that someone said had ended when it did. An independent reading of the code found both
+cases (Section~\ref{sec:errors}).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \def\yA{26} \def\yB{19} \def\yC{12} \def\yR{2}
+  % time axis
+  \draw[rule] (12,-4) -- (150,-4);
+  \foreach \x/\l in {20/{7 Mar 2025}, 60/{1 Jan 2026}, 72/{1 Mar}, 87/{1 Jun}, 120/{1 Jan 2027}}
+    {\draw[rule] (\x,-5) -- (\x,-3); \node[font=\scriptsize, below] at (\x,-5) {\l};}
+  % attestations
+  \node[font=\footnotesize, anchor=east] at (10,\yA) {Ana, 2025};
+  \fill[citepink] (20,\yA) circle (1.1);
+  \node[font=\scriptsize, anchor=west] at (22,\yA) {holds, an instant};
+  \node[font=\footnotesize, anchor=east] at (10,\yB) {Ana, 2026};
+  \draw[citepink, line width=2.2pt] (60,\yB) -- (120,\yB);
+  \node[font=\scriptsize, anchor=west] at (122,\yB) {holds $[\,2026, 2027)$};
+  \node[font=\footnotesize, anchor=east] at (10,\yC) {Chen, of Ana};
+  \draw[blue!55!black, line width=2.2pt] (72,\yC) -- (87,\yC);
+  \node[font=\scriptsize, anchor=west] at (89,\yC) {denies $[\,$March, June$)$};
+  % reading band
+  \node[font=\footnotesize\bfseries, anchor=east] at (10,\yR) {reading};
+  \fill[black!8] (12,\yR-2) rectangle (20,\yR+2);
+  \fill[citepink!30] (20,\yR-2) rectangle (60,\yR+2);
+  \fill[citepink!70] (60,\yR-2) rectangle (72,\yR+2);
+  \fill[blue!25] (72,\yR-2) rectangle (87,\yR+2);
+  \fill[citepink!70] (87,\yR-2) rectangle (120,\yR+2);
+  \fill[citepink!30] (120,\yR-2) rectangle (150,\yR+2);
+  \node[font=\scriptsize] at (16,\yR+4.3) {none};
+  \node[font=\scriptsize] at (40,\yR+4.3) {holds, by inertia};
+  \node[font=\scriptsize] at (66,\yR+4.3) {holds};
+  \node[font=\scriptsize] at (79.5,\yR+4.3) {contested};
+  \node[font=\scriptsize] at (103,\yR+4.3) {holds};
+  \node[font=\scriptsize] at (135,\yR+4.3) {holds, by inertia};
+  \draw[densely dotted, rule] (20,\yA) -- (20,\yR+2);
+  \draw[densely dotted, rule] (120,\yB) -- (120,\yR+2);
+\end{tikzpicture}
+\caption{The reading of one relation, Ana's love of a statue in the study of Section~\ref{sec:melbourne}, under a layer
+that admits the invented items and an infinite horizon. Her saying of 2025 is an instant and persists by inertia; her
+word for 2026 is direct evidence over the year; Chen's report meets it from March to May. After 2026 the latest evidence
+is the one that ends last, Ana's, though Chen's began later.}
+\label{fig:reading}
+\end{figure}
+
+Figure~\ref{fig:reading} shows the reading of one relation of the study. Each change of state falls at a moment where an
+attestation begins or ends, which is the content of Proposition~\ref{prop:spans} below.
+
+\begin{remark}[Silence is not denial]
+Under the inertial clause, a relation with no admitted testimony before $t$ reads \state{none}, and one whose positive
+testimony has aged past the horizon reads \state{none} again. Neither is \state{denied}. The distinction is the formal
+counterpart of the claim in Section~\ref{sec:registers} that a corpus's silence is not evidence: \state{denied} needs a
+holder who said that the relation did not hold.
+\end{remark}
+
+\begin{remark}[A stated interval bounds evidence, not the relation]
+An attestation that a relation holds over $[\tau^-, \tau^+)$ is direct evidence inside that interval. From $\tau^+$ on
+the relation holds by inertia within the horizon, unless later evidence decides otherwise. A person who says ``I loved
+it all through 2026'' has said nothing about 2027, and the reading takes that silence as persistence within the horizon,
+not as an ending. A reader who wants a stated interval to bound the relation itself declares a horizon of zero.
+\end{remark}
+
+\subsection{What the Reading Guarantees}
+
+\begin{proposition}[Causality in valid time]\label{prop:causal}
+The reading of $k$ at $t$ under $\lambda$ depends only on the admitted attestations with $\tau^-(a) \le t$. Adding an
+attestation whose valid time begins after $t$ never changes the reading at $t$.
+\end{proposition}
+
+\begin{proof}
+The direct clause uses $a$ only if $\tau(a)$ covers $t$, which requires $\tau^-(a) \le t$. The inertial clause uses
+only attestations with $\tau^-(a) \le t$, both in $\ell(t)$ and in the set $L$ of those ending at it.
+\end{proof}
+
+\begin{caveat}
+The reading is causal in valid time, not in the time of testimony. A memory said in 2026 about 2010 changes the reading at
+2010. This is intended: the corpus is a record of what has been said so far about every time, and the bitemporal
+restriction of Section~\ref{sec:corpus} recovers what had been said by a given date.
+\end{caveat}
+
+\begin{proposition}[Piecewise constancy; spans computed exactly]\label{prop:spans}
+Let $T_k$ be the set of all $\tau^-(a)$, $\tau^+(a)$ and $\tau^+(a) + H$ for $a \in A_\lambda(k)$, with elements
+$t_1 < \dots < t_m$. The state is constant on each of $(-\infty, t_1)$, $(t_j, t_{j+1})$ and $(t_m, \infty)$. Hence the
+set of instants at which $k$ holds is a finite union of intervals and points, and is computed exactly by reading the
+state at each $t_j$ and at one interior point of each gap.
+\end{proposition}
+
+\begin{proof}
+Whether $\tau(a)$ covers $t$ changes only at $\tau^-(a)$ and $\tau^+(a)$, so $D(t)$ is constant on each open gap. When
+$D(t)$ is empty throughout a gap, the attestations begun by $t$ change only at some $\tau^-(a)$, which is not inside a
+gap, so $\ell(t)$ and the set $L$ are constant on it, and the test $t - \ell(t) \le H$ changes only at
+$\ell(t) + H \in T_k$. Before $t_1$ no admitted attestation begins, and the state is \state{none}. Every clause of
+Definition~\ref{def:reading} is a function of $D(t)$, $\ell(t)$, $L$ and that test, so the state is constant on each gap.
+Whether a breakpoint belongs to the interval before it or after it is decided by reading the state at the breakpoint
+itself.
+\end{proof}
+
+The proposition is what makes the reading computable as an object. A relation's life is a finite set of intervals with
+exact ends, computed without sampling, which a map can draw and a survival analysis can read
+(Section~\ref{sec:dynamics}).
+
+\begin{proposition}[Defeasibility]\label{prop:defeasible}
+The reading is not monotone in the layer: there are corpora, keys, instants and layers $\lambda \sqsubseteq \lambda'$,
+the second admitting everything the first does and more, under which the state is \state{holds} under $\lambda$ and
+\state{contested}, \state{denied} or \state{ended} under $\lambda'$.
+\end{proposition}
+
+\begin{proof}
+Take an attestation that $k$ holds at grade A and one that denies it at grade C over the same valid time. Under a layer
+that admits grade A only, the state there is \state{holds}; admitting grade C, it is \state{contested}. For the other two
+states, take an attestation that $k$ holds at grade A over $[0, 1)$ and one at grade C that it ended, or is denied, at
+the instant $1$. At $t = 2$ under the first layer the state is \state{holds} by inertia; under the second, the instant
+at $\ell(2) = 1$ decides, and the state is \state{ended}, or \state{denied}.
+\end{proof}
+
+Defeasibility is wanted. Testimony is defeasible evidence \citep{pollock1987defeasible}: further evidence may defeat a
+reading, and a reader chooses what to admit. A reading under a wider layer can always be set beside one under a narrower
+layer, attestation by attestation, because each reading names what decides it.
+
+\subsection{Standing}
+
+A reading at an instant answers what the admitted testimony says of that instant. A second question is what the
+strongest testimony says over all time, without a reader's layer. Its answer is the relation's standing.
+
+\begin{definition}[Standing]\label{def:standing}
+Under a rule $(n, g^\ast)$, by default $(2, B)$, call an attestation \emph{strong} when its grade is at least $g^\ast$ and
+its item is neither generated nor invented. The \emph{standing} of $k$ is, in this order:
+\state{contested} when two strong attestations of opposite sign have valid times that meet; otherwise
+\state{established} when strong positive attestations come from at least $n$ distinct items; \state{attested} when they
+come from one; \state{denied} when there are strong attestations and every one of them is negative; \state{proposed}
+when $k$ is attested only by attestations that are not strong; and \state{none} when it is not attested at all.
+\end{definition}
+
+The rule asks for distinct items because one recording attesting a relation twice is one testimony. It asks for strong
+attestations because a reader who wants to know what the record establishes must not be told that a model's guess, or a
+sentence drawn from a grammar, establishes anything.
+
+\begin{proposition}[Made and proposed testimony never establishes]\label{prop:never}
+If every attestation of $k$ is of grade C, or belongs to a generated or invented item, the standing of $k$ is
+\state{proposed} or \state{none}. Nothing a language model proposes and nothing drawn from a grammar establishes a
+relation, however often it is repeated.
+\end{proposition}
+
+\begin{proof}
+No such attestation is strong, so the set of strong attestations is empty. No pair of strong attestations can meet, no
+strong positive item exists, and the clause of denial requires strong attestations. The standing is \state{proposed}
+when $k$ is attested at all and \state{none} otherwise.
+\end{proof}
+
+The proposition is short, and its force lies in holding by construction, whatever a model or a grammar produces and in
+whatever quantity. A corpus that admitted a model's output as evidence could be
+flooded; this one can be flooded only with proposals, which remain proposals.
+
+\subsection{The Reading as an Interpretation of Testimony}
+
+The reading formalises a familiar practice. A historian who meets two conflicting testimonies about the same months
+reports a conflict for those months, and what each witness said outside them; a historian who meets a single testimony
+from long ago reports that it was so then, and hesitates to say that it is so now. Both are judgements about the force of
+testimony in time, and the definition makes them explicit: the conflict is \state{contested} where the valid times meet;
+the hesitation is the horizon. What the practice leaves tacit, the definition leaves declared. That is the sense in which
+the corpus turns the archive's critical reading into an operation \citep{ricoeur2004memory}.
+
+The reading does not decide whom to believe. It never resolves a contest by grade, holder or basis, because each of these
+is a reader's criterion. A reader who trusts first-person testimony over reports declares a layer of self-reports, and
+the contest disappears for that reader alone. A reader who wants to know what the record would say if a model's
+proposals were admitted declares the wider layer and sees what changes. The corpus holds the testimony; the readers hold
+the theories of testimony.

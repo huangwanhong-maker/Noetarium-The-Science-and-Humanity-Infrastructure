@@ -1,0 +1,163 @@
+% Language in Place and Relation: A Generative Relational Multimodal Corpus of Languages in the City
+% Written directly in LaTeX. Build with build.sh (XeLaTeX and BibTeX). Every number that reports a result is set by the macro
+% \val from numbers.tex, which values.py writes from the results kept in the experiment's record
+% (research/experiments/2026-12-05-language-in-place-and-relation/results); an undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\newfontfamily\ipafont{Noto Serif}[Scale=MatchLowercase]
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\definecolor{citepink}{HTML}{983765}
+\definecolor{ink}{HTML}{222222}
+\definecolor{rule}{HTML}{8C8C8C}
+\tikzset{
+  box/.style={draw=ink, rounded corners=1.5pt, fill=white, inner sep=5pt, align=center, font=\small, text width=#1},
+  box/.default={34mm},
+  arrow/.style={-{Stealth[length=2.2mm]}, draw=ink, thin},
+  label/.style={font=\footnotesize, fill=white, inner sep=1.5pt, align=center}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=citepink,urlcolor=citepink]{hyperref}
+\usepackage{bookmark}
+
+\newcommand{\paperkeywords}{relational corpus, testimony, linguistic landscape, language documentation, constructed languages, relational event models, partial identification, data sovereignty}
+
+\hypersetup{
+  pdftitle={Language in Place and Relation: A Generative Relational Multimodal Corpus of Languages in the City},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Research paper},
+  pdfkeywords={\paperkeywords}}
+
+\pagestyle{plain}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{2}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value named #1}\fi}
+\input{numbers}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{caveat}{Caveat}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\state}[1]{\textit{#1}}
+\newcommand{\ipa}[1]{{\ipafont #1}}
+
+\title{\textbf{Language in Place and Relation}\\[2pt] \large A Generative Relational Multimodal Corpus of Languages in the City}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+\textbf{Background.} When a visitor says ``I love this art'' beside a statue, corpus linguistics keeps the words,
+documentary linguistics the event, an archive the testimony and a geographic information system the coordinates. The
+relation the utterance attests, between this speaker and that work, held on this basis over this time, falls between
+them.
+
+\textbf{Design.} This paper proposes a corpus read in three registers: items and the materials that carry them (recordings,
+images, films, transcriptions, documents of linked data) are manifest, the relations they attest are relational, and the persons, works, places and languages they speak of are ontological,
+referred to and never established. A relation is read and never stored. Its state at an instant is a function of the
+attestations, a declared layer of evidence and the instant, and the paper proves this reading causal in valid time,
+exactly computable and defeasible, with testimony that was made or proposed by a model never establishing a relation.
+Views under protocol and consent grow with the reader, and the same corpus admits made languages whose sentences are
+fixed by a grammar's digest and a seed.
+
+\textbf{Results.} The design is read on the City of Melbourne's \val{corpus-artworks-in-catalogue} works of public art
+and the languages used at home at three censuses, beside an invented layer that says so in every part. A love that one
+person affirms and another denies reads as contested where their testimonies meet. Since the catalogue records the
+language of no inscription, every language's visibility on the City's walls is undetermined, and Mandarin's census share,
+which rises and falls, lies on no path of the standard model of language shift. The usual dyadic model of relational
+events is shown to be consistent only for records made by choosing pairs: on records drawn actor first it finds nearness
+\val{rep-sender-dy-nearness} for a true 1.5, where the model that conditions on the actor finds
+\val{rep-sender-rc-nearness}.
+
+\textbf{Reflection.} Each error found while building the corpus was a point where silence, or the form of a record, had
+been read as a fact about the world. A corpus of urban language is best understood as an archive of testimony in
+Ricoeur's sense, open to reading under any declared policy of evidence and closed to any reading that would turn
+testimony into fact.
+
+\medskip
+{\noindent\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\textbf{Keywords:} \paperkeywords\par}
+\end{abstract}
+
+\paragraph{License.} Copyright © 2026 Wanhong HUANG. The text and diagrams are offered under the
+\href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons Attribution-NonCommercial 4.0 International
+licence (CC BY-NC 4.0)}. The software and results behind the paper keep the project repository's MIT licence.
+Third-party data retain their own terms: the Australian Bureau of Statistics' census tables and the City of
+Melbourne's catalogue of public art are under CC BY 4.0.
+
+\paragraph{AI Disclosure Statement.} Claude (Anthropic), working as a coding agent in the author's repository at the
+author's request, designed and built the software, ran the study and drafted this text and its figures. The request, the
+three registers of the Generative Relational framework on which the design rests, and the demand that the paper be
+philosophical, academic and scientific are the author's (Appendix~\ref{app:preparation}). A separate session of the same
+model read the code for errors. The author directs the inquiry and retains responsibility for its claims and for the
+decision to circulate it. Independent expert review remains appropriate.
+
+\input{sections/00-front}
+\tableofcontents
+
+\input{sections/01-introduction}
+\input{sections/02-traditions}
+\input{sections/03-registers}
+\input{sections/04-corpus}
+\input{sections/05-reading}
+\input{sections/06-access}
+\input{sections/07-made}
+\input{sections/08-place}
+\input{sections/09-dynamics}
+\input{sections/10-web}
+\input{sections/11-implementation}
+\input{sections/12-melbourne}
+\input{sections/13-errors}
+\input{sections/14-discussion}
+\input{sections/15-conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/16-appendices}
+
+\end{document}

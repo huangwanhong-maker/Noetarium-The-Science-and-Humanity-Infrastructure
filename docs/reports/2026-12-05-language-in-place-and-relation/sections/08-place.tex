@@ -1,0 +1,144 @@
+\section{The Languages of a Place}
+\label{sec:place}
+
+Two quantitative traditions read the languages of a city as a whole. The study of the linguistic landscape counts the
+languages of its signs; the study of language shift models how a language's share of speakers changes. Both are readings
+of a corpus in the present design, and both meet the same difficulty: a record's silence is easily read as a fact about
+the world. This section states each reading and the proposition that bounds it.
+
+\subsection{Counting the Languages of Signs}
+
+\begin{definition}[Landscape]\label{def:landscape}
+Fix kinds of item (signs, by default), a region and an interval. The selected items are counted by language: an item in
+two languages counts once for each \citep{backhaus2007linguistic}, so the shares of the languages may sum to more than
+one. An item whose record names no language, or names the code for an undetermined language, is \emph{undetermined}.
+Diversity is reported as Hill numbers of orders 0, 1 and 2 \citep{hill1973diversity}, observed and estimated at the
+sample's coverage \citep{chao2012coverage}, over the determined items only, with the number of undetermined items
+reported beside them. Each language's share is given with Wilson's interval \citep{wilson1927probable} and set against its
+share at home in a census.
+\end{definition}
+
+An undetermined item is kept out of the classes of diversity because a language not said is no language. A first version
+counted the City of Melbourne's ninety-three inscriptions, none recorded with its language, as one class among the
+others; an independent reading of the code found it, and the classes now hold only what the records say
+(Section~\ref{sec:errors}). Two places are compared at a common coverage by the convention of iNEXT, the lesser of the
+coverages each reaches at twice its own size.
+
+The comparison with a census needs care about what each counts. A census of the kind used here asks for the main
+language used at home and counts one language per person. A sign is produced by an institution, a business or a resident
+for readers who may not live nearby. A language that appears on signs more often than it is spoken at home is
+\emph{over-visible}; one that appears less often is \emph{under-visible}. Landry and Bourhis read such a gap as an index of
+a group's standing \citep{landry1997linguistic}. The reading is relative to the census's count alone and says nothing of
+the languages people read, learn or hear.
+
+\subsection{What a Silent Catalogue Identifies}
+
+\begin{proposition}[Undetermined signs bound, they do not lower]\label{prop:bound}
+Let $N$ signs be selected, $n_\ell$ of them recorded as bearing language $\ell$ and $n_\varnothing$ recorded with no language. The
+share of signs bearing $\ell$ is identified only up to the interval $[n_\ell / N, (n_\ell + n_\varnothing) / N]$. Take Wilson's
+lower bound at $n_\ell$ and his upper bound at $n_\ell + n_\varnothing$. The reading \emph{over-visible} is warranted only when the
+census share lies below the first; \emph{under-visible} only when it lies above the second; \emph{within} only when
+$n_\varnothing = 0$ and the census share lies inside the ordinary interval. In every other case the reading is
+\emph{undetermined}.
+\end{proposition}
+
+\begin{proof}
+Every assignment of languages to the undetermined signs yields a share in the stated interval, and every point of the
+interval is attained by some assignment. The assignments for different languages are independent, since a sign may bear
+several. A reading holds of the true share only if it holds at every point of the identified set, which is the logic of
+partial identification \citep{manski2003partial}; widening each end by Wilson's interval at the corresponding count
+carries the sampling error.
+\end{proof}
+
+The proposition is elementary, and the error it prevents is not. Before it was written into the code, the
+implementation read English and Mandarin as under-visible on the City's walls. None of the catalogue's ninety-three
+transcribed inscriptions is recorded in either, and English's share of signs was therefore zero, with a Wilson upper
+bound of \val{wilson-zero-upper}, against a census share of \val{census-en}. But none of the inscriptions is recorded in
+any language. The catalogue transcribes words and is silent about what language they are in, so English's share could lie
+anywhere between zero and one. The undetermined share has a Wilson lower bound of \val{wilson-und-lower}, and every
+language's visibility on the City's walls is undetermined. What looked like a finding about the walls was a fact about
+the catalogue.
+
+\begin{remark}
+The error has a general form. A count of absences is evidence of absence only when the record would have recorded a
+presence. A catalogue that does not record languages supplies no evidence about them, and a reading that treats its
+silence as a zero turns the form of the record into a property of the world. Section~\ref{sec:discussion} argues that
+this is the characteristic failure of corpora of language in place.
+\end{remark}
+
+\subsection{Where Languages Stand}
+
+Where a language's items fall on the ground is read on the H3 grid \citep{brodsky2018h3}: counts by cell at a declared
+resolution, tested for spatial autocorrelation by Moran's I \citep{moran1950notes} under the weights of the $k$ nearest
+cells, with a permutation test. The test is honest about small samples. When too few cells are occupied for the test to
+have power, its $p$-value is reported as it is, and no pattern is read into it.
+
+\subsection{A Model of Language Shift}
+
+\begin{definition}[Shift]\label{def:shift}
+For the share $x$ of speakers of a language X against a language Y, the model of \citet{abrams2003modelling} is
+\[
+\dot x = c\, x (1 - x) \bigl[\, s\, x^{a - 1} - (1 - s)(1 - x)^{a - 1} \,\bigr],
+\]
+with $s \in (0, 1)$ the status of X, $a > 0$ a volatility exponent and $c > 0$ a rate. A declared turnover
+$\mu (x_{\text{in}} - x)$ may be added for arrivals and departures.
+\end{definition}
+
+\begin{proposition}[Fixed points]\label{prop:fixed}
+The points $0$ and $1$ are fixed. For $a \ne 1$ there is a third, $x^\ast = r / (1 + r)$ with
+$r = ((1 - s) / s)^{1/(a - 1)}$. For $a > 1$ both ends are stable and $x^\ast$ is unstable, so which language prevails
+depends on whether $x(0)$ lies below or above $x^\ast$, and $x^\ast$ rises as $s$ falls. For $a < 1$ the stabilities are
+reversed and $x^\ast$ is a stable coexistence. For $a = 1$ there is no interior fixed point, and X prevails exactly when
+$s > \tfrac12$.
+\end{proposition}
+
+\begin{proof}
+The bracket vanishes when $s x^{a-1} = (1 - s)(1 - x)^{a-1}$, that is when $(x / (1 - x))^{a-1} = (1 - s)/s$, which gives
+$x^\ast$. Near $0$ with $a > 1$, $\dot x \approx -c (1 - s) x$, so $0$ is stable, and the case of $1$ is symmetric;
+between two stable points of a one-dimensional flow the interior point is unstable. Differentiating $x^\ast$ in $s$ gives
+the monotonicity. For $a < 1$ every sign is reversed. For $a = 1$ the bracket is $2s - 1$.
+\end{proof}
+
+Abrams and Strogatz drew from the model the conclusion that a language of lower status is doomed. Their fitted $a$ was
+about $1.31$, and with $a > 1$ the conclusion holds only for shares below $x^\ast$: a language of lower status that starts
+above the unstable point prevails. A first version of the application's page said that the language of lower status is
+lost ``from every start'', which is false, and was mended.
+
+\begin{proposition}[Paths do not turn]\label{prop:turn}
+Every path of $\dot x = f(x)$ with $f$ locally Lipschitz on $[0, 1]$ is monotone, with or without a declared turnover.
+Observed shares that rise and then fall, or fall and then rise, therefore lie on no path of the model, whatever its
+parameters.
+\end{proposition}
+
+\begin{proof}
+Suppose $x(t_1) = x(t_2)$ with $t_1 < t_2$. By uniqueness of solutions the path is periodic with period $t_2 - t_1$, and a
+periodic solution of a scalar autonomous equation is constant, since $\dot x$ has one sign between consecutive zeros of
+$f$. A non-constant path therefore takes no value twice, and is strictly monotone.
+\end{proof}
+
+\begin{remark}[Identification]
+With $a$ fixed, a fit has three free quantities: $s$, $c$ and the share at the first observation. Three censuses leave no
+degree of freedom with which to test the model, and the implementation marks such a fit \emph{not identified}: its
+parameters are a declared reading of the record, not an estimate. Freeing $a$ makes this worse. The number of
+observations is reported against the number of parameters with every fit, and a declared turnover, like a declared $a$, is
+held fixed in every trial and reported with the parameters fitted.
+\end{remark}
+
+The two propositions together say what three censuses can and cannot do. If the shares are monotone, any of a family of
+parameters reproduces them, and the fit says nothing about the future. If the shares turn, no parameters reproduce them,
+and the fit says that the model does not describe the record. In neither case does a model fitted to three points forecast
+the fate of a language. Section~\ref{sec:melbourne} shows the second case on Mandarin's share in Melbourne, where the
+implementation, before it was mended, fitted the turning shares as if a path could pass through them.
+
+\subsection{Vitality as a Profile}
+
+Assessments of vitality read a language's situation through several dimensions at once. UNESCO's nine factors (the
+transmission between generations, the number of speakers, their proportion, the domains of use, new domains, materials
+for education, the attitudes of governments and of speakers, and the documentation) are graded, all but the number of speakers on a scale from zero to five
+\citep{unesco2003language}. The Expanded Graded Intergenerational Disruption Scale places a language on thirteen levels by
+a tree of questions about its use and transmission \citep{lewis2010assessing}, after Fishman's original scale
+\citep{fishman1991reversing}. The implementation keeps UNESCO's factors as a profile, names the weakest, and never sums
+them, since a language strong in documentation and weak in transmission is not in the situation of one middling in both.
+It places a language on the expanded scale by the scale's own questions. Neither is applied to any real language in the
+study; both are there so that a community assessing its own language can record the assessment with the evidence it rests
+on.

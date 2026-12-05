@@ -1,0 +1,319 @@
+\section{A Case in Melbourne}
+\label{sec:melbourne}
+
+This section reads the design on one corpus. Its purpose is to show what each reading does on real records and on a
+record whose making is known, and where each reading would have failed before it was mended. It shows nothing about the
+residents of Melbourne: the people, sayings, visits and made language of the study are invented, and the corpus marks every
+one of them so.
+
+\subsection{Material}
+
+The real part of the corpus is public. The City of Melbourne's catalogue of public artworks, fountains and monuments
+(CC~BY~4.0) gives \val{corpus-artworks-in-catalogue} works, each with its place and the City's date, and attests at grade A
+who made \val{att-made} of them. The catalogue also transcribes \val{origin-transcribed} inscriptions, and records the
+language of none. The Australian Bureau of Statistics' census (CC~BY~4.0) gives the languages used at home in 2021 by
+statistical area of level one, \val{census-persons} persons stating a language in the areas about the corpus, and the
+series of 2011, 2016 and 2021 for the \val{shift-sa2s} areas of level two about it.
+
+The invented part says so in every item (origin \emph{invented}) and is admitted only by a layer that asks for it:
+\val{entities-person} residents placed at the centroids of real areas, with their consents; \val{att-visits} visits to the
+sixty works nearest a laneway, drawn by a declared relational event model; sayings in six languages, among them Ana's
+``I love this art.'' with a synthesised recording; a quarrel over whether Ana's love ended; Ben's conversation, kept for
+his family in winter; and Telari, with a daughter, \val{lang-drawn} drawn sentences, a painted sign, a short film, a
+transcription in ELAN's format and a description in Turtle. Table~\ref{tab:corpus} gives the composition of the whole.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{The corpus of the study. It holds no fault, and the schema finds no problem in it read as a record of
+\val{corpus-facts} facts and \val{corpus-links} links.}
+\label{tab:corpus}
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Register and part & Count \\
+\midrule
+Entities & \val{corpus-entities}: \val{entities-artwork} artworks, \val{entities-agent} agents (the City's artists),
+  \val{entities-person} persons, \val{entities-place} places, \val{entities-language} languages, \val{entities-group}
+  groups, \val{entities-artificial-agent} artificial agent (the sampler) \\
+Items & \val{corpus-items}: \val{origin-attested} attested (the catalogue's records), \val{origin-transcribed} transcribed
+  (inscriptions), \val{origin-invented} invented, \val{origin-generated} drawn from Telari's grammar \\
+Attestations & \val{corpus-attestations}: \val{att-visits} visits, \val{att-made} made, \val{att-speaks} speaks,
+  \val{att-lives-in} lives in, \val{att-member-of} member of, \val{att-loves} loves, \val{att-likes} likes,
+  \val{att-remembers} remembers, \val{att-dislikes} dislikes, \val{att-used-at} used at \\
+Materials & \val{corpus-materials}: two WAV recordings (\val{bytes-ana-i-love-this-art-wav} and
+  \val{bytes-telari-motto-wav} bytes), a PNG (\val{bytes-lane-sign-png}), an MP4 (\val{bytes-lane-sign-mp4}), an ELAN
+  transcription (\val{bytes-telari-motto-eaf}), a Turtle document (\val{bytes-lane-sign-ttl}) \\
+Declared languages, protocols, consents & \val{corpus-languages-declared}, \val{corpus-protocols}, \val{corpus-consents} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Readings}
+
+Table~\ref{tab:readings} and Figure~\ref{fig:readings} give three relations read at chosen instants under a layer that
+admits every item, with an infinite horizon.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Three invented relations read at instants under a layer that admits every grade and the invented items, with an
+infinite horizon.}
+\label{tab:readings}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Relation & Instant & State \\
+\midrule
+Ana loves the Flinders statue & \val{read-ana-0-at} & \val{read-ana-0-state} \\
+ & \val{read-ana-1-at} & \val{read-ana-1-state} \\
+ & \val{read-ana-2-at} & \val{read-ana-2-state} \\
+ & \val{read-ana-3-at} & \val{read-ana-3-state} \\
+ & \val{read-ana-4-at} & \val{read-ana-4-state} \\
+\addlinespace
+Ben loves a fountain & \val{read-ben-0-at} & \val{read-ben-0-state} \\
+ & \val{read-ben-1-at} & \val{read-ben-1-state} \\
+ & \val{read-ben-2-at} & \val{read-ben-2-state} \\
+ & \val{read-ben-3-at} & \val{read-ben-3-state} \\
+ & \val{read-ben-4-at} & \val{read-ben-4-state} \\
+\addlinespace
+Giulia likes a sculpture & \val{read-giulia-0-at} & \val{read-giulia-0-state} \\
+ & \val{read-giulia-1-at} & \val{read-giulia-1-state} \\
+ & \val{read-giulia-2-at} & \val{read-giulia-2-state} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{readings.pdf}
+\caption{Where two relations hold and are contested, computed exactly from their attestations
+(Proposition~\ref{prop:spans}), with the instants of Table~\ref{tab:readings}. Ana's love holds from her saying of
+\val{ana-span-start}, is contested from \val{ana-contested-from} to \val{ana-contested-to}, and holds after; Ben's holds
+from \val{ben-span-start} to \val{ben-span-end}.}
+\label{fig:readings}
+\end{figure}
+
+Ana said ``I love this art'' in March 2025 and holds by inertia until her word for 2026 speaks directly. Chen reports
+that she did not love the statue from March to May 2026, and the relation is contested exactly over the months in which
+the two testimonies meet, from \val{ana-contested-from} to \val{ana-contested-to}. It holds again after, and after 2026
+it holds by inertia from the end of Ana's word, which outlasts Chen's. Ben's love began in 2023, holds by inertia until
+June 2026, when his own word ends it, and reads \state{ended} by inertia after. Giulia liked a sculpture from when it was
+put up and said in 2025 that she no longer does.
+
+Three further readings show the layer at work. Under the default layer, which admits no invented item, Ana's love is
+\state{none}: the corpus holds no testimony a reader who declares nothing admits. With a horizon of one year, Ben's love
+is \state{none} in June 2025, because his ``it began in 2023'' no longer speaks. And the standing of every invented
+relation is \state{proposed}, since no invented item is strong (Proposition~\ref{prop:never}). The standing says what the
+record establishes; the reading says what the admitted testimony says at an instant; and the corpus keeps the two apart.
+
+\subsection{Views}
+
+Ben's conversation is held under a protocol whose audience is the role \emph{family}, whose season is June, July and
+August, whose places are shown as H3 cells of resolution \val{view-cell}, and which forbids export.
+Table~\ref{tab:views} gives four readers' views.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Four readers' views of Ben's conversation and of the corpus.}
+\label{tab:views}
+\begin{tabularx}{\textwidth}{@{}llYrl@{}}
+\toprule
+Reader & Instant & Ben's conversation & Items shown & Exportable \\
+\midrule
+A visitor & 20 July 2026 & withheld: members in its roles only & \val{view-withheld} & yes \\
+A cousin (family) & 20 July 2026 & shown, its place as a cell of resolution \val{view-cell} & \val{view-shown} & no \\
+A cousin (family) & 20 November 2026 & withheld: not seen in this month & \val{view-withheld} & yes \\
+A keeper & 20 November 2026 & shown, its place as a cell of resolution \val{view-cell} & \val{view-shown} & no \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The keeper sees the conversation in November because keepers pass a protocol's season; the conversation's place is still
+shown as a cell, because the precision of a place does not depend on who reads it. The views are ordered as
+Proposition~\ref{prop:monotone} requires, and the attestation of Ben's love goes with the conversation: a visitor who
+cannot see what Ben said cannot see what it attests.
+
+\subsection{The Landscape}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{landscape.pdf}
+\caption{Each language's share of items (bars: the interval the record identifies, widened by Wilson's interval) against
+its share at home in the census of 2021 (diamonds). Left: the City's transcribed inscriptions, none recorded with its
+language, so every share is bounded between zero and one and every reading is undetermined. Right: the invented sayings,
+kept for the form alone, each within its interval.}
+\label{fig:landscape}
+\end{figure}
+
+The census shares about the corpus are English only \val{census-en}, Mandarin \val{census-cmn}, Vietnamese
+\val{census-vi}, Cantonese \val{census-yue}, Greek \val{census-el} and Italian \val{census-it}. Every one of the City's
+\val{origin-transcribed} transcribed inscriptions is undetermined, and every language's visibility on the City's walls is
+therefore undetermined (Figure~\ref{fig:landscape}, left). A reading without the bound of Proposition~\ref{prop:bound}
+would have given English a share of zero with an upper limit of \val{wilson-zero-upper} and called it under-visible.
+
+With the invented layer admitted, the \val{speech-items} sayings are in six languages: English \val{speech-en}, Mandarin
+\val{speech-cmn}, and one each of Greek, Italian, Vietnamese and Cantonese. English's share, \val{speech-en-share}, has
+the interval [\val{speech-en-lower}, \val{speech-en-upper}], which contains its census share, and so does every other
+language's (Figure~\ref{fig:landscape}, right). The Hill numbers of orders 0, 1 and 2 are \val{hill-0}, \val{hill-1} and
+\val{hill-2}; Chao1 estimates \val{chao1} languages [\val{chao1-lower}, \val{chao1-upper}] at a coverage of
+\val{speech-coverage}. These are invented sayings, and the numbers show the form of the reading alone.
+
+\subsection{Shift}
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Mandarin against English only, summed over the \val{shift-sa2s} areas of level two about the corpus.}
+\label{tab:shift}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Census & Mandarin & English only & Share $x$ \\
+\midrule
+2011 & \val{shift-2011-cmn} & \val{shift-2011-en} & \val{shift-2011} \\
+2016 & \val{shift-2016-cmn} & \val{shift-2016-en} & \val{shift-2016} \\
+2021 & \val{shift-2021-cmn} & \val{shift-2021-en} & \val{shift-2021} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{shift.pdf}
+\caption{Mandarin's share against English only at three censuses (points), the least-squares fit with $a$ fixed at 1.31,
+which runs to the bound $s = 1$, and three paths from declared parameters, which fall. No path of the model rises and
+falls (Proposition~\ref{prop:turn}).}
+\label{fig:shift}
+\end{figure}
+
+Mandarin's share against English only rose from \val{shift-2011} to \val{shift-2016} and fell to \val{shift-2021}
+(Table~\ref{tab:shift}). No parameters of the model fit these numbers, since every path is monotone. With $a$ fixed at
+Abrams and Strogatz's 1.31, least squares run to the bound $s = 1$ ($c = \val{shift-fixed-c}$, root mean square error
+\val{shift-fixed-rmse}); with $a$ free, they run to $a \to 0$ (\val{shift-free-rmse}). The implementation says that the
+shares turn, beside its mark that three observations do not identify three parameters. Paths from the share of 2011 under
+declared parameters ($a = 1.31$, $c = 0.1$) fall toward zero, since the share starts below the unstable points
+$x^\ast = \val{shift-xstar-0.45}$, \val{shift-xstar-0.5} and \val{shift-xstar-0.55} for $s = 0.45$, $0.50$ and $0.55$, and
+reach \val{shift-2061-0.45}, \val{shift-2061-0.5} and \val{shift-2061-0.55} by 2061 (Figure~\ref{fig:shift}). These are
+readings of declared parameters, not forecasts. What turned the share lies outside the model: arrivals and departures,
+among them perhaps students absent in a year of closed borders, an explanation the record does not test.
+
+\subsection{Relational Events}
+
+The relational event model is fitted to the first \val{rem-events} of the \val{att-visits} invented visits and judged on
+the last \val{rem-held}; the risk set has fourteen residents by sixty works, 840 dyads, at every event.
+Table~\ref{tab:rem} gives four specifications.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{The relational event model on the invented visits, with standard errors. The visits were drawn with inertia 1.0,
+nearness 1.5 and popularity 0. The null log-likelihood is \val{rem-null-ll}, and a uniform order ranks held-out events at
+a mean reciprocal rank of \val{rem-uniform-mrr}.}
+\label{tab:rem}
+\begin{tabularx}{\textwidth}{@{}lYrr@{}}
+\toprule
+Statistics & Coefficients & Log-likelihood & MRR \\
+\midrule
+inertia, popularity & \val{rem-ip-inertia} (\val{rem-ip-inertia-se}), \val{rem-ip-popularity}
+  (\val{rem-ip-popularity-se}) & \val{rem-ip-ll} & \val{rem-ip-mrr} \\
++ nearness & \val{rem-ipn-inertia} (\val{rem-ipn-inertia-se}), \val{rem-ipn-popularity} (\val{rem-ipn-popularity-se}),
+  \textbf{\val{rem-ipn-nearness}} (\val{rem-ipn-nearness-se}) & \val{rem-ipn-ll} & \val{rem-ipn-mrr} \\
++ activity, recency & \val{rem-ipar-inertia} (\val{rem-ipar-inertia-se}), \val{rem-ipar-popularity}
+  (\val{rem-ipar-popularity-se}), \val{rem-ipar-activity} (\val{rem-ipar-activity-se}), \val{rem-ipar-recency}
+  (\val{rem-ipar-recency-se}) & \val{rem-ipar-ll} & \val{rem-ipar-mrr} \\
+all five & \val{rem-all-inertia} (\val{rem-all-inertia-se}), \val{rem-all-popularity} (\val{rem-all-popularity-se}),
+  \val{rem-all-activity} (\val{rem-all-activity-se}), \val{rem-all-recency} (\val{rem-all-recency-se}),
+  \val{rem-all-nearness} (\val{rem-all-nearness-se}) & \val{rem-all-ll} & \val{rem-all-mrr} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The declared specification recovers the values the visits were drawn with: inertia \val{rem-ipn-inertia} for 1.0,
+nearness \val{rem-ipn-nearness} for 1.5, popularity indistinguishable from zero. Held-out visits rank
+\val{rem-mrr-ratio} times as well as at random, and \val{rem-within5} of them fall among the first five of 840 dyads. The
+specifications without nearness show what absorbs a missing covariate: inertia rises to \val{rem-ip-inertia}, and activity
+stands in for a resident's position (\val{rem-ipar-activity}); with nearness, activity falls to \val{rem-all-activity},
+within its error of zero. An independent conditional logit, written in NumPy, gives the engine's coefficients on the same
+events.
+
+\subsection{Who Acts First}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{acts-first.pdf}
+\caption{Nearness fitted on \val{rep-n} records of \val{rep-visits} visits each, drawn by the dyadic process and by a
+sender-first process, and fitted by the dyadic and the receiver-choice models. The dashed line is the value the records
+were drawn with. The dyadic model fitted to records drawn sender first loses nearness, and its intervals never cover the
+truth.}
+\label{fig:actsfirst}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Coefficients over \val{rep-n} records of \val{rep-visits} visits among \val{rep-residents} residents and
+\val{rep-works} works: mean, standard deviation across records, and the share of records whose 95\% interval covers the
+value drawn with (nearness 1.5, inertia 1.0).}
+\label{tab:actsfirst}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Process drawn & Model fitted & Nearness & Covers & Inertia \\
+\midrule
+pair & dyadic & \val{rep-pair-dy-nearness} $\pm$ \val{rep-pair-dy-nearness-sd} & \val{rep-pair-dy-nearness-cover} &
+  \val{rep-pair-dy-inertia} $\pm$ \val{rep-pair-dy-inertia-sd} \\
+pair & receiver choice & \val{rep-pair-rc-nearness} $\pm$ \val{rep-pair-rc-nearness-sd} &
+  \val{rep-pair-rc-nearness-cover} & \val{rep-pair-rc-inertia} $\pm$ \val{rep-pair-rc-inertia-sd} \\
+sender first & dyadic & \textbf{\val{rep-sender-dy-nearness}} $\pm$ \val{rep-sender-dy-nearness-sd} &
+  \textbf{\val{rep-sender-dy-nearness-cover}} & \val{rep-sender-dy-inertia} $\pm$ \val{rep-sender-dy-inertia-sd} \\
+sender first & receiver choice & \val{rep-sender-rc-nearness} $\pm$ \val{rep-sender-rc-nearness-sd} &
+  \val{rep-sender-rc-nearness-cover} & \val{rep-sender-rc-inertia} $\pm$ \val{rep-sender-rc-inertia-sd} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thirty records were drawn on the study's residents and works by each process: by the dyadic process, a pair drawn with
+odds $e^{\beta^\top x}$; and by a sender-first process, a resident drawn uniformly and then a work with those odds. Each
+record was fitted by the engine's dyadic model and, in NumPy, by the dyadic and receiver-choice conditional logits, the
+NumPy dyadic fits agreeing with the engine's to within $\val{rep-agree}$ (Table~\ref{tab:actsfirst},
+Figure~\ref{fig:actsfirst}).
+
+The dyadic model fitted to records drawn sender first keeps inertia and loses nearness almost entirely,
+\val{rep-sender-dy-nearness} on average, and its intervals cover the true value in \val{rep-sender-dy-nearness-cover} of
+the records. Proposition~\ref{prop:actsfirst} says why. The receiver-choice model is right under both processes, at about
+three times the spread, because it gives up what the choice of resident says about $\beta$. On the study's own visits,
+which were drawn by the dyadic process, the receiver-choice fit gives nearness \val{rc-nearness} with a standard error of
+\val{rc-nearness-se}, within two standard errors of 1.5, where the dyadic fit gives \val{rem-ipn-nearness}. Which to report
+is a claim about how the record was made.
+
+\subsection{State, Lives and Places}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{dynamics.pdf}
+\caption{Left: the visits read as holding under a horizon of 180 days, with the residents and works they join, along the
+clock. Right: the lives of visiting by Kaplan and Meier under horizons of 90 and 180 days. Each median is the horizon.}
+\label{fig:dynamics}
+\end{figure}
+
+Read under a horizon of 180 days, the visits that hold rise from \val{tl-first-holds} at the end of January 2025 to
+\val{tl-last-holds} at the end of 2026, by then joining \val{tl-last-subjects} residents and \val{tl-last-objects} works,
+\val{tl-last-degree} works per resident (Figure~\ref{fig:dynamics}, left). Under that horizon there are \val{lives-180}
+lives of visiting, \val{lives-180-ended} of them ended, and the Kaplan--Meier median is exactly \val{lives-180-median}
+days; under a horizon of 90 days there are \val{lives-90} lives, \val{lives-90-ended} ended, with a median of
+\val{lives-90-median} days (Figure~\ref{fig:dynamics}, right). A habit renewed within the horizon lives on, and one not
+renewed lives exactly the horizon, so the median reports the declaration and not the record, as the remark on
+Definition~\ref{def:life} says it must. The stances (loves and likes) have \val{lives-stances} lives, \val{lives-stances-ended}
+of them ended, with a median of \val{lives-stances-median} days; Ana's love, contested for a spell in 2026, is one life.
+
+On 1 June 2026, at H3 resolution \val{moran-res}, the visits that hold stand in \val{moran-cells} cells, and Moran's I is
+\val{moran-i} against an expectation of \val{moran-expected}, with a permutation $p$ of \val{moran-p}. Six cells are too
+few for the test to have power, and the study reads nothing into it.
+
+\subsection{What the Case Shows}
+
+On real records, the case shows two readings that a less careful corpus would have got wrong: every language's
+visibility on the City's walls is undetermined, because the catalogue is silent about language; and Mandarin's share at
+three censuses lies outside the model of shift, because it turns. On the invented record, it shows that the reading of
+relations follows what was said, contest and inertia included; that a protocol holds a conversation for a family in its
+season; that a relational event model recovers the process that drew a record; and that the same model, fitted to a
+record drawn another way, can lose a true effect entirely. Each of these is a finding about methods. None is a finding
+about Melbourne, and the case was built so that none could be mistaken for one.

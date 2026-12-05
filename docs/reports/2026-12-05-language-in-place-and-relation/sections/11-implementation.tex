@@ -1,0 +1,103 @@
+\section{An Implementation}
+\label{sec:implementation}
+
+The design is implemented in an open repository of scientific software in which every science is a library standing on
+shared foundations, and every application composes the libraries it needs. This section describes the implementation in
+the order of its layers, what each holds, and how each is checked. Its purpose is to show that every definition and
+proposition of the preceding sections is a function that runs, and every guarantee a check that passes.
+
+\subsection{Foundations and the Domain}
+
+What names no object of language is written in the foundations, and the domain uses it. The relational event model, which
+names no language, is a module of the foundation of the social sciences' methods, beside the conditional logit that fits
+it (46 checks). The domain also uses the foundations' grammars and their Earley parser, canonical forms, the H3 grid,
+Hill numbers with coverage, spatial autocorrelation, Kaplan and Meier's estimator, the ontologies of the
+category-theoretic foundation with their left Kan extensions, a parser and store of RDF, and the archival foundation's
+SHA-256. The archival foundation was used without change, because another session was at work inside it.
+
+The domain of linguistics is written in C++ in eleven modules: \code{core} (faults, times, places, cells),
+\code{materials}, \code{glossing}, \code{languages}, \code{corpus}, \code{protocols}, \code{landscape}, \code{vitality},
+\code{shift}, \code{dynamics} and \code{linked}. It has 348 checks in eleven programs. Among them are the readings of
+relations worked by hand (a denial nested in an affirmation for a year and outlasted by it, a relation ended at midnight
+that no longer holds at midnight, an ending at a period's close that decides), monotonicity of views on four hundred
+random corpora and pairs of readers, three hundred drawn sentences that each parse back to their own tree, a family of six
+derived languages recovered by UPGMA, descriptors read from WAV, PNG, JPEG and MP4 files the checks make, and the corpus
+written as TriG and read back isomorphic up to blank nodes. A theory note beside the code states the definitions and
+proves the propositions, so that each proof stands next to the function it is about.
+
+\subsection{The Interface, the Data and the Drawings}
+
+The repository's interface for other programs composes the domain into an engine that answers requests in JSON: lay out a
+corpus, find its faults, read a relation, give a reader's view, count a landscape, fit a shift, fit relational events,
+parse and draw in a declared language, export linked data (34 checks). Its Python client builds requests and makes the
+small materials an example needs: a formant synthesiser, said to be a sketch, and a writer of images.
+
+The data library fetches the Australian Bureau of Statistics' census tables of languages used at home, by statistical
+area of level one for 2021 and by area of level two for 2011, 2016 and 2021, the boundaries of the areas, and the City of
+Melbourne's catalogue of public art. The drawing layer holds interlinear text, derivation trees, relations on a plane or a
+ring with their states, lives, phoneme inventories laid out as the International Phonetic Alphabet charts them,
+dendrograms, waveforms with their regions, and timelines (29 checks).
+
+\subsection{Glossotheca}
+
+Glossotheca is an application in the form of a scriptorium: vellum and ink, a rose madder for what is chosen, a lapis for
+what is read and anchored, and a ground of ink by night. It stands on the repository's host for project-based studios,
+and has five views of its own, with a bar of reading above every view that sets the layer and the instant.
+
+\begin{description}
+  \item[Corpus.] Items found by words, kind, language and origin, each opened in place with its text, producers,
+    protocol, what it attests and its materials: a recording with its waveform and the anchored span, a sign's photograph
+    with its region, a film, a transcription. An item's origin is told by a glyph and a word as well as a tone (attested,
+    transcribed, drawn from a grammar, invented).
+  \item[Atlas.] A map of the place with the census's shares by area, the works and places, the items, and the relations
+    of the kinds chosen read at the bar's instant, played forward in time.
+  \item[Relations.] Relations on a ring or a plane, each line drawn as it reads (holding, holding by inertia,
+    contested), and a chosen relation with its standing, its spans over time and the testimony that decides them, each
+    with its words.
+  \item[Languages.] A declared language's inventory, orthography, lexicon and grammar, parsing and drawing, its family's
+    tree, and an editor in which a language is made.
+  \item[Analyses.] The landscape, the shift model and the relational event model, each with what it identifies and what
+    it does not.
+\end{description}
+
+Several people work in one project, each with a key and a role; every change is written in a sealed journal and kept on
+the digest of the corpus last read, so that a change made over another's is refused with the current corpus. Glossotheca
+has 32 checks run against a live server, beside static checks of its page, and its views were walked in a headless
+browser by day and by night. Figures~\ref{fig:page-item} to~\ref{fig:page-relations} show three of them.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{glossotheca-page-02-item-utterance.jpg}
+\caption{Glossotheca's Corpus view with Ana's utterance opened in place: its language, time and place with its
+uncertainty, the mention ``this art'' marked in its text, its producer and protocol, the relation it attests with its
+holder, basis, grade and standing, and its recording, kept by its SHA-256, with the span its words occupy. The badge
+\emph{invented} says what the item is, and the reading's bar has admitted invented items.}
+\label{fig:page-item}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{glossotheca-page-05-atlas.jpg}
+\caption{The Atlas. Areas are toned by the census's share of people using Mandarin at home (2021, by SA1); the City's
+works and the invented residents' places are marked; the relations of the kinds chosen are drawn as they read at the
+instant set on the bar, which can be played forward.}
+\label{fig:page-atlas}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{glossotheca-page-06-relations.jpg}
+\caption{The Relations view. Every relation of the kinds chosen is drawn as it reads at the bar's instant, holding (a full
+line), holding by inertia (dashed) or contested (dotted). Beneath, Ana's love of the statue: its standing over all time
+(\emph{proposed}, since its testimony is invented), its spans, and the three attestations that decide them (two that it
+holds and one that denies it), each with its words. The screenshots were taken after the corrections of
+Section~\ref{sec:errors}.}
+\label{fig:page-relations}
+\end{figure}
+
+\subsection{What Is Not Built}
+
+Measured phonetics (formants, pitch and duration from recordings), variation, contact and code-switching are not modelled.
+Readers of documentation formats beyond ELAN's (Toolbox, FLEx, TEI) are not written. Three general methods (anchors, the
+drawing of derivations, UPGMA) are kept in the domain until their foundations are free of other work. And no corpus has
+yet been made with a community under its own protocol, which is the use for which the protocols were designed.

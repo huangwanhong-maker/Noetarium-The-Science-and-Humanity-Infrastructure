@@ -1,0 +1,117 @@
+\section{Languages That Are Made}
+\label{sec:made}
+
+The request that began this work asked that the corpus allow a new language to be created. A city is a place where
+languages are made: the argots of trades and of the young, the private codes of families and friends, the languages of
+games and of fiction, the signs a lane's residents might paint on its walls. A corpus of urban language that could only
+record what was already there would miss this. It would also miss something of documentation, since a documenter's
+account of a living language (its sounds, its words, its rules) has the same form as a maker's definition of a new one.
+This section gives that form and shows what it guarantees about the sentences drawn from it.
+
+\subsection{A Declared Language}
+
+\begin{definition}[Declared language]\label{def:language}
+A \emph{declared language} is $L = (\Phi, \Omega, \Theta, \mathcal{L}, \mathcal{A}, G)$: phonemes $\Phi$ with their
+features; an orthography $\Omega$ mapping graphemes to phonemes, read by longest match; syllable templates $\Theta$ over
+classes of phonemes; a lexicon $\mathcal{L}$ of words with their categories, glosses, meanings and etymologies; affixes
+$\mathcal{A}$ with their Leipzig labels, categories and positions; and a weighted context-free grammar $G$ over word
+categories. Its \emph{canonical text} is a fixed serialisation, and its \emph{digest} is the SHA-256 of that text.
+\end{definition}
+
+The common symbols of the International Phonetic Alphabet are supplied with their features; a language that needs a
+sound the table lacks declares it with features of its own. The definition is deliberately modest. It does not model
+phonetics, prosody, pragmatics or the open texture of meaning, and a declared language is a model of a language, never
+the language. For a living language it is one documenter's account, with that documenter's sources. For a made language
+it is the maker's definition, which may be all there is.
+
+\begin{definition}[Parsing, glossing and drawing]\label{def:drawing}
+A sentence is tokenised by the orthography, its words analysed by the lexicon and the affixes, and parsed by Earley's
+algorithm \citep{earley1970efficient} over the grammar, the most probable tree chosen. A sentence that does not parse is
+answered with the furthest token reached and the categories that could have come next. A parsed sentence is glossed after
+the Leipzig rules \citep{comrie2008leipzig}, and an interlinear gloss supplied by a person is held to those rules, its
+faults named word by word. A sentence is \emph{drawn} top-down from $G$, each production chosen in proportion to its
+weight from a stream of random numbers keyed by a seed; a draw that exceeds a maximum depth is drawn again, and the
+attempt is counted.
+\end{definition}
+
+A failed parse that names the categories that could have come next is a small thing with a large use. A learner who
+writes an ungrammatical sentence in a made language is told where it went wrong and what the grammar expected; a
+documenter who finds that a recorded sentence does not parse has found a gap in the account, since the speaker is the
+authority on the language.
+
+\begin{proposition}[A generated item is fixed by its digest and seed]\label{prop:digest}
+The sentence drawn from $L$ with seed $\sigma$ is a function of $(\operatorname{digest}(L), \sigma)$, up to a collision of
+SHA-256. An item that records both can be drawn again by anyone holding $L$; if the grammar has changed since, the
+digest differs and the item is refused.
+\end{proposition}
+
+\begin{proof}
+The sampler reads only $L$'s canonical text, which equal digests determine barring a collision, and the stream keyed by
+$\sigma$, which is deterministic.
+\end{proof}
+
+The proposition gives a generated item a provenance as exact as a recording's. A recording is kept by the digest of its
+bytes; a drawn sentence is kept by the digest of its grammar and its seed. Each can be verified by anyone, and neither can
+be passed off as the other, because the origin is part of the item.
+
+\subsection{The Standing of a Sentence Nobody Said}
+
+The standing of a sentence nobody said, drawn from a grammar somebody wrote, has been understood in several ways.
+For the philosophical languages of the seventeenth century a sentence of a perfect language would be true by its form
+\citep{eco1995search}; for Tolkien a made sentence is an aesthetic object whose pleasures are phonetic and historical
+\citep{tolkien1983secret}; for a statistician it is a sample from a model. The corpus takes none of these positions and
+fixes one thing: a drawn sentence is an item whose origin is \emph{generated}, and whose attestations, if it has any, are
+never strong (Definition~\ref{def:standing}). By Proposition~\ref{prop:never}, nothing drawn from a grammar establishes a
+relation, however many sentences are drawn.
+
+The same holds for invented items, which are written by a person to stand for what might have been said. The study's
+residents and their sayings are invented, and the corpus marks every one of them; a reader who declares nothing reads none
+of them. This is the practical meaning of keeping made and invented items in the corpus beside attested ones. They can be
+parsed, glossed, mapped and modelled exactly as testimony is, and they can never be read as testimony.
+
+The point has acquired an urgency it lacked when the philosophical languages were designed. Language models now produce
+fluent sentences in any language, and a corpus that admitted their output on the same footing as speech would lose the
+distinction on which documentation rests. A model's proposal enters this corpus at grade C, a drawn sentence with the
+origin \emph{generated}, and both are shown as what they are.
+
+\subsection{Daughters and Families}
+
+\begin{definition}[Daughters and families]\label{def:family}
+A \emph{daughter} of a declared language is derived by an ordered list of sound changes
+$x > y \,/\, \alpha \underline{\phantom{x}} \beta$, applied to every inherited word, each word keeping the list of rules
+that applied to it. Two languages are compared on the concepts both lexicalise by the Levenshtein distance between their
+words normalised by the longer word (LDN), averaged over the concepts; LDND divides that average by the mean LDN between
+words of \emph{different} concepts, which corrects for the chance similarity of two inventories
+\citep{wichmann2010evaluating}. A family is joined by UPGMA \citep{sokal1958statistical} on either distance.
+\end{definition}
+
+The derivation is the comparative method run forwards. Each word of a daughter carries the changes that made it, so a
+historical linguist's reconstruction can be checked against a history known by construction. A family of six languages
+derived by declared changes is recovered by the implementation: its two branches come back by UPGMA, and its LDN
+distances agree with the number of changes between its languages by an exact Mantel test. Families of made languages are
+a test bed for the methods applied to families of living ones, with the advantage that the truth is declared.
+
+\subsection{Telari}
+
+The study's made language, Telari, is a language of signs said to have been made by the residents of a lane in 2025. It
+has \val{lang-phonemes} phonemes, syllables of the forms CV and V, \val{lang-lexicon} words and \val{lang-productions}
+weighted productions, and two affixes, a plural and a past. Every word, affix and rule of it is invented, and its record
+says so. Its motto is the made counterpart of the sentence with which the paper began:
+\begin{center}
+\begin{tabular}{llll}
+\emph{Mi} & \emph{ola} & \emph{ne} & \emph{irema.} \\
+\textsc{1sg} & love & \textsc{prox} & art \\
+\multicolumn{4}{l}{`I love this art.'}
+\end{tabular}
+\end{center}
+It parses as [\textsc{s} [\textsc{pro} Mi] [\textsc{vp} [\textsc{v} ola] [\textsc{np} [\textsc{det} ne] [\textsc{n}
+irema]]]], with log-probability \val{lang-motto-logp}, the product of the weights of its three productions, $\tfrac34$,
+$\tfrac34$ and $\tfrac35$. Its six drawn sentences are drawn again identically from the grammar's digest and their seeds.
+A daughter, Lower Telari, is derived by \val{lang-changes} sound changes; over \val{lang-concepts} concepts it lies at LDN
+\val{lang-ldn} and LDND \val{lang-ldnd} from Telari. Appendix~\ref{app:telari} gives Telari in full, with its daughter
+word by word, so that the distances can be checked by hand.
+
+Telari also shows a limit of place deixis. Its motto, painted on a wall, says ``this art'' of whatever stands nearest,
+and a reader of the corpus who resolved \emph{ne irema} by place alone would be told only which works are within reach.
+The sign's maker knows which work is meant. The corpus records the maker's resolution with its basis, and proposes the
+others.

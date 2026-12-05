@@ -1,0 +1,180 @@
+\section{The Corpus}
+\label{sec:corpus}
+
+This section gives the corpus its formal shape. The definitions follow the registers of Section~\ref{sec:registers}:
+materials and items are manifest, attestations are relational, entities are ontological. Figure~\ref{fig:registers}
+draws the shape before the definitions state it.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  band/.style={draw=rule, fill=#1, rounded corners=2pt, minimum width=160mm, minimum height=19mm, inner sep=0pt}]
+  \node[band=citepink!6] at (80,52) {};
+  \node[band=blue!4]     at (80,30) {};
+  \node[band=black!3]    at (80,8)  {};
+  \node[font=\footnotesize\itshape, rotate=90] at (4,52) {manifest};
+  \node[font=\footnotesize\itshape, rotate=90] at (4,30) {relational};
+  \node[font=\footnotesize\itshape, rotate=90] at (4,8)  {ontological};
+  % manifest
+  \node[box=30mm] (mat)  at (32,52)  {material\\[-1pt]\footnotesize SHA-256, descriptor};
+  \node[box=40mm] (item) at (80,52)  {item\\[-1pt]\footnotesize text, time, place, origin};
+  \node[box=30mm] (lang) at (132,52) {declared language\\[-1pt]\footnotesize digest};
+  % relational
+  \node[box=40mm] (att)  at (80,30)  {attestation\\[-1pt]$(r, s, o, c, h, b, i, \tau, g)$};
+  % ontological
+  \node[box=22mm] (pers)  at (34,8)  {person};
+  \node[box=22mm] (work)  at (80,8)  {work};
+  \node[box=26mm] (place) at (126,8) {place, language};
+  % attested and anchored
+  \draw[arrow] (item) -- node[label]{anchor} (mat);
+  \draw[arrow] (item) -- node[label]{drawn from} (lang);
+  \draw[arrow] (att) -- node[label]{item $i$} (item);
+  \draw[arrow] (att.south west) -- node[label, right, pos=0.3]{subject, holder} (pers.north east);
+  \draw[arrow] (att) -- node[label, pos=0.65]{object} (work);
+  % structural, read from the item
+  \draw[arrow, densely dashed] (item.south west) -- node[label, left, pos=0.35]{producer} (pers.north);
+  \draw[arrow, densely dashed] (item.south east) -- node[label, right, pos=0.5]{mention, language} (place.north);
+\end{tikzpicture}
+\caption{The corpus in its three registers. Items and materials are kept as they came; attestations are read under a
+layer of evidence at an instant; entities are referred to without being established. Solid arrows are attested or anchored;
+dashed arrows are the structural relations an item carries (its producers, the languages it is in, what it mentions),
+read from the item and never attested.}
+\label{fig:registers}
+\end{figure}
+
+\subsection{Items, Materials and Entities}
+
+\begin{definition}[Corpus]\label{def:corpus}
+A \emph{corpus} is a tuple $C = (\Sigma, E, I, A, M, P, K, \Lambda)$ in which:
+$\Sigma$ is a \emph{schema}, an ontology of kinds in three registers, axes, and relations typed by the kinds of their
+ends; $E$ is a set of \emph{entities}, each with a kind, values on the schema's axes, identifiers, and possibly a place
+and a time; $I$ is a set of \emph{items}; $A$ a set of \emph{attestations}; $M$ a set of \emph{materials}; $P$ and $K$
+sets of \emph{protocols} and \emph{consents} (Section~\ref{sec:access}); and $\Lambda$ a set of \emph{declared
+languages} (Section~\ref{sec:made}). Identifiers are unique across $E \cup I \cup A \cup M \cup P \cup K$.
+\end{definition}
+
+A place is a point of $S^2$ on the WGS~84 ellipsoid together with an uncertainty radius in metres, so that ``said
+somewhere in this laneway'' and ``said at this bench'' are kept apart. A time is an instant or an interval written after
+ISO~8601 with its precision, so that ``2023'' is the year and not its first second. Every place and time carries its
+frame and scale explicitly, as the infrastructure's conventions require.
+
+\begin{definition}[Item]\label{def:item}
+An \emph{item} $i \in I$ has a kind (an utterance, a conversation, a sign, a text, among others), languages (entities of
+the kind \emph{language}), a text, its translations and interlinear glosses, producers with their roles, addressees, a
+time $w(i)$, possibly a place $p(i)$, mentions, anchors into materials, a protocol, and an \emph{origin}
+\[
+o(i) \in \{\text{attested}, \text{elicited}, \text{transcribed}, \text{translated}, \text{generated}, \text{invented}\}.
+\]
+\end{definition}
+
+The origin is the item's account of how it came to be. An \emph{attested} item was produced in the world and recorded
+(a catalogue's record, a recording of speech); an \emph{elicited} one was produced at a researcher's request; a
+\emph{transcribed} one was copied from another medium (an inscription read off a plinth); a \emph{translated} one was
+made from another item; a \emph{generated} one was drawn from a declared grammar with a seed; an \emph{invented} one was
+written by someone to stand for what might have been said. The origin is fixed when an item enters the corpus and never
+inferred from its content. A generated sentence of a made language and an invented saying of a fictitious resident are
+both real items of the corpus, and neither is testimony about anyone.
+
+\begin{definition}[Material and anchor]\label{def:material}
+A \emph{material} $m \in M$ is a holding of any medium, kept by the SHA-256 of its bytes, with its media type, its rights,
+how and by whom it was made, and a \emph{descriptor}: an audio file's rate, channels and frames; an image's width and
+height; a film's frame and duration; a text's code points; an RDF document's triples. Where the format allows, the
+descriptor is read from the bytes and compared with what is declared. An \emph{anchor} places an item in a material by a
+selector: the whole; a span of time $[t_0, t_1)$ in seconds; a region in pixels; a range of code points with the quote it
+must spell; or a node of an RDF document.
+\end{definition}
+
+Selectors follow the W3C's Web Annotation Data Model and Media Fragments \citep{sanderson2017web,troncy2012media}. An
+anchor is verified against its material, a span within the recording's duration, a region within the frame, a quote that
+spells the text at its range, and a verified anchor says only that the item is there. What the item says remains the
+corpus's to read. The descriptors are read from the formats' own headers: RIFF for WAV, the frame headers of PNG and
+JPEG, the movie and track headers of the ISO base media file format for MP4, RFC~3629 for UTF-8, and a parser of Turtle
+and N-Triples for RDF. A file whose bytes and declaration disagree is named with each disagreement, and a file changed by
+a single byte fails its fixity.
+
+The reason for this care is the documentary tradition's: a record must outlast the software that made it
+\citep{bird2003seven}. A recording kept by its digest can be found and verified by anyone holding the same bytes, and an
+anchor that names a span in seconds can be followed by any player. Neither depends on the corpus.
+
+\subsection{Attestations}
+
+\begin{definition}[Attestation]\label{def:attestation}
+An \emph{attestation} is $a = (r, s, o, c, h, b, i, \tau, g)$: item $i$ attests, from holder $h$'s stance and on basis
+\[
+b \in \{\text{self-report}, \text{report}, \text{observation}, \text{inference}, \text{generated}\},
+\]
+that the relation $r$ between subject $s$ and object $o$ holds ($c = \text{holds}$), began ($\text{begins}$), ended
+($\text{ends}$) or does not hold ($\text{denies}$) over the valid time $\tau = [\tau^-, \tau^+)$, with grade
+$g \in \{A, B, C\}$. When no valid time is stated, $\tau$ is the item's time $w(i)$. The attestation's \emph{key} is
+$k(a) = (r, s, o)$. Call $c$ \emph{positive} when $c \in \{\text{holds}, \text{begins}\}$ and \emph{negative} otherwise.
+\end{definition}
+
+The grades are those of the repository's other archives: A for a structured source or a recording, B for a text with
+its passage, C for a proposal by a model or an annotator. A valid time is half-open, as the periods of a calendar are:
+``2026'' is $[\text{1 January 2026}, \text{1 January 2027})$. An instant, $\tau^- = \tau^+$, covers only itself.
+Section~\ref{sec:reading} shows why the half-open reading matters.
+
+Four relations are \emph{structural}: an item's producers (\code{produced}), its languages (\code{in\_language}), its
+anchors (\code{holds\_material}) and its mentions (\code{mentions}). They are read from the items and refused as
+attestations. The distinction keeps two kinds of statement apart. That Ana produced an utterance is a fact about the
+record, established by the record's own form. That Ana loves a statue is a relation her utterance attests, read from
+testimony. A corpus that let the second be written in the form of the first would let testimony pass for the record's
+structure.
+
+\subsection{The Schema and Its Revision}
+
+The schema is declared as data in the ontology language of the repository's category-theoretic foundation: kinds in a
+forest under three roots (\emph{thing}, \emph{item}, \emph{material}, one for each register), nominal and ordered axes,
+and relations typed by the kinds of their ends. A corpus is held to it as a record. Every entity's kind must lie in the
+forest, every value on an axis the axis admits, every attestation's relation must be typed for the kinds of its subject
+and object. The corpus read as a record is a set-valued functor on the category the schema generates, and the schema's
+constraints are claims decided on that category.
+
+\begin{definition}[Faults]\label{def:faults}
+The \emph{faults} of a corpus are: an identifier used twice; a reference to nothing; a mention whose range does not
+spell its quote; an anchor its material cannot hold; a relation the schema does not type for its ends; a structural
+relation attested; and every problem the schema finds in the corpus read as a record.
+\end{definition}
+
+A corpus with faults is still read, and each fault is named with its place, so that a reader can see what is wrong and
+decide whether it matters for the question at hand.
+
+Schemas change as a corpus grows: a kind is split, an axis gains a value, a relation is renamed. A revision is admitted
+when its map of kinds is a functor between the categories the two schemas generate, keeps each kind in its register and
+each ordered axis in its order. The corpus is then carried along the revision as the left Kan extension of the record
+along that functor, after the functorial account of data migration \citep{spivak2012functorial}, and what the carrying
+drops or leaves unfilled is named. A revision of a corpus's schema is thereby a mathematical object with a verdict, never
+an edit whose consequences are discovered later.
+
+\subsection{Mentions and Their Referents}
+
+\begin{definition}[Mention]\label{def:mention}
+A \emph{mention} is a range $[\beta, \varepsilon)$ of an item's text, counted in Unicode code points, with the quote $q$
+it must spell. It may be resolved to an entity on a basis (a name, the speaker, the addressee, deixis, pointing, an
+annotator's judgement), by someone, at a grade.
+\end{definition}
+
+Code points are the unit because they are the one count that every encoding of a text agrees on.
+A mention whose range spells a different quote is a fault, which catches the most common corruption of an annotation,
+the drift of offsets when a text is edited.
+
+\begin{definition}[Place deixis]\label{def:deixis}
+For an item $i$ with place $(x_i, u_i)$, a kind $\kappa$ and a radius $R$, the referents \emph{proposed} by place deixis
+are the entities $e$ of kind $\kappa$ or beneath it, with places $(x_e, u_e)$ such that
+$d(x_i, x_e) - u_i - u_e \le R$, ordered by $d(x_i, x_e)$, where $d$ is the great-circle distance on the mean sphere of
+WGS~84. Each is proposed at grade C, on the basis of deixis.
+\end{definition}
+
+Deixis takes its reference from the context of utterance \citep{buhler1990theory,kaplan1989demonstratives}, and place is
+only one part of that context. A speaker within reach of three works who says ``this art'' has, by place alone, named a
+set of three. Gesture, gaze and the conversation so far would choose among them, and the corpus has none of these. Place
+deixis therefore proposes and never confirms. A person confirms a referent, or the item's own words do (``the statue of
+Flinders''), and the confirmation is recorded with its basis.
+
+\subsection{Two Times and the Record as of a Time}
+
+An item has the time it was said, $w(i)$; an attestation has the time it speaks of, $\tau$
+(Section~\ref{sec:registers}). The reading of Section~\ref{sec:reading} runs in valid time over the whole record, and so
+reports what has been said so far about every time. A reader who wants what the corpus said about $t$ as of a date $t'$
+restricts the record to items with $w(i) \le t'$ before reading. This is the bitemporal query of temporal databases
+\citep{snodgrass1999developing}, and it lets a historian of a corpus ask what its readers could have known when.

@@ -1,0 +1,53 @@
+\section{The Corpus on the Web}
+\label{sec:web}
+
+A corpus that is to outlast its software must be written in a form other software reads. Linked data is the natural
+form: the Resource Description Framework, its serialisations and the vocabularies built on it are the lingua franca of
+cultural heritage and of the humanities' data. The difficulty is semantic. RDF reads a triple as an assertion, and a
+corpus of testimony asserts nothing about the relations it keeps. This section states how the corpus is written so that
+no reasoner can mistake an attestation for a fact.
+
+\subsection{Reification}
+
+\begin{definition}[The corpus as RDF]\label{def:rdf}
+A corpus is written as an RDF dataset \citep{hayes2014rdf} in a vocabulary of its own, so that it can be read back exactly,
+isomorphic to the original up to the naming of blank nodes. An attestation is written only as a reified statement: a node
+of its own with its relation, subject, object, holder, basis, grade, change and valid time. It is never written as the
+bare triple $(s, r, o)$. Web Annotation \citep{sanderson2017web}, PROV-O \citep{lebo2013prov}, Dublin Core, schema.org and
+OntoLex-Lemon \citep{cimiano2016lexicon} are written beside the corpus's own vocabulary for readers who know them, and a
+reader's view is exported only where every part of it may leave the corpus (Section~\ref{sec:access}).
+\end{definition}
+
+An RDF reasoner that met the bare triple (Ana, loves, the statue) would treat it as true, and draw conclusions from it:
+that Ana loves something, that the statue is loved, that whatever entails loving holds of her. None of this follows from
+testimony. A reified attestation says only that there is an attestation, with this holder, basis, grade and time, whose
+content is the triple. Reification keeps the relational register relational on the web, as the reading keeps it
+relational in the corpus.
+
+\begin{remark}[Statements about statements]
+RDF has long been criticised for the verbosity of reification, and RDF-star proposes a compact syntax for statements about
+statements \citep{hartig2014foundations}. In its asserted form, RDF-star annotates a triple that is also asserted, which
+is exactly what the corpus must not do; in its quoted form it refers to a triple without asserting it, which is what the
+corpus needs. The implementation writes classical reification, which every reader understands, and leaves the quoted form
+for when the standard and its readers settle.
+\end{remark}
+
+\subsection{Vocabularies Beside the Corpus}
+
+Each vocabulary written beside the corpus serves a different reader. Web Annotation describes an item's anchor in a
+material as an annotation with a selector, so that an annotation tool can show the span of a recording in which ``I love
+this art'' is said. PROV-O describes how a material was made and by whom, and how a drawn sentence was generated from a
+grammar with a seed. Dublin Core and schema.org describe items for catalogues and search engines. OntoLex-Lemon describes
+a declared language's lexicon so that a lexicographic tool can read Telari's words with their senses. None of them is the
+corpus's own: the corpus is read back from its own vocabulary, and the others are written for readers who do not know it.
+
+The round trip is checked. The study's corpus is written as TriG and read back exactly, isomorphic up to blank nodes, and
+an attested relation is checked to appear only as a reified statement, never as its triple.
+
+\subsection{What Leaves and What Stays}
+
+An export is a view (Definition~\ref{def:view}) written out. It is refused when any part of the view may not leave the
+corpus, and the refusal names the protocols that forbid it and repeats their notices. This is the one place where the
+corpus's protocols have consequences outside it, and they have them by refusal. Once a document has left the corpus, the
+corpus has no further power over it, and the notices travel with the document so that its next reader knows the
+conditions under which it was given.

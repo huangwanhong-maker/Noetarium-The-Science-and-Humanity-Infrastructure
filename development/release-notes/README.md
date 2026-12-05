@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better, in t
 
 | Date | Commits |
 |---|---|
+| [2026-12-06](2026-12-06.md) | The paper on language in place and relation |
 | [2026-12-05](2026-12-05.md) | Language in place and relation: the linguistics domain, Glossotheca and a corpus of Melbourne's public art |
 | [2026-12-04](2026-12-04.md) | Substructures and influence, searched by any algorithm, and a survey of the models of nature; scrutiny of laws: readings, regimes and results in declared spaces; a discussion paper on who may judge in human–AI communities; norms read from the record, the charter as one of their carriers |
 | [2026-12-03](2026-12-03.md) | Value made together realised into a group's fund and paid as acts, in whole units, with its ledger; people with keys, agents at work and relations between groups; value made together; the society's record of events read as a spin spacetime; Koinonia on your own computer: how to run it, and an option that builds its engines first |

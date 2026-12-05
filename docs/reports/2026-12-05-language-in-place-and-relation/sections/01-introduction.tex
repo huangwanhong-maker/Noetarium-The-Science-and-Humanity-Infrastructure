@@ -1,0 +1,81 @@
+\section{The Utterance as an Event in a City}
+\label{sec:intro}
+
+A woman stops in a laneway of a city's centre, in front of a bronze statue of a navigator, and says to the friend beside
+her: ``I love this art.'' Three facts about that sentence shape everything this paper proposes.
+
+The first fact is that the sentence happened. It was said by someone, to someone, at a place and a time, and its words
+point at that place: ``this art'' means the statue beside the speaker, and the same words said elsewhere would mean
+another work. An utterance is an event before it is a text. The second fact is that the sentence attests a relation. It
+says that its speaker stands toward a particular work in a particular way, and it says so on the speaker's own authority.
+A friend may later report that she did not love it that spring; a guide may say she seemed to; a model trained on a
+million sentences may guess that she would. Each of these is further testimony about the same relation, of a different
+kind and weight. The third fact is that the sentence could have been made. A city's residents can invent a language for
+their lane, write its words on a wall and teach them to their children, and a researcher can draw sentences from that
+language's grammar to test a parser. Such sentences are real items of the corpus that holds them, and they are never
+testimony about anyone.
+
+\subsection{What the Traditions Keep}
+
+Each of the traditions that keep language keeps one part of this whole. Corpus linguistics keeps texts and their counts,
+and asks what is frequent, collocated or changing. Documentary linguistics keeps records of communicative events with
+their recordings, transcriptions and metadata, and asks that the record outlast the language's speakers
+\citep{himmelmann1998documentary,woodbury2003defining}. The study of the linguistic landscape counts the languages of
+signs in public space and reads them as indices of a group's vitality and standing \citep{landry1997linguistic}.
+Archives keep testimony with its provenance and its conditions of access. Geographic information systems keep features
+with coordinates and relate them by distance and containment.
+
+None of them keeps what the woman's sentence attests as a relation with its holder, its basis, its grade and the time
+it speaks of, open to being read again under a different policy of evidence. A corpus that stored ``the woman loves the
+statue'' as a fact would have to choose whose word to take when the friend disagrees. A corpus that stored only the
+sentence would leave every reader to reconstruct the relation for themselves. Neither keeps the difference between the
+woman's saying it, the friend's denying it and a model's guessing it.
+
+\subsection{The Thesis}
+
+This paper argues for a single design decision and follows its consequences: \emph{a relation is read from testimony,
+and never stored}. The corpus holds items, the materials that carry them and the attestations items make. A relation's
+state at an instant (holding, contested, ended, denied or silent) is computed on demand from the attestations, a
+declared layer of evidence and the instant. Change the layer, by admitting a model's proposals or a single holder's word
+only, and the reading changes while the corpus does not.
+
+The decision rests on the three registers of the Generative Relational framework, which distinguishes what is manifest
+(the items and materials a record holds) from what is relational (the relations those items attest) and from what is
+ontological (the persons, works, places and languages they speak of). The corpus keeps the first, reads the second and
+refers to the third without establishing it.
+
+The decision has consequences in every part of the corpus, and the paper traces them. In the reading itself, it yields a
+function that is causal in valid time, piecewise constant and defeasible (Section~\ref{sec:reading}). In access, it lets
+protocols and consents give each reader a view that grows with the reader (Section~\ref{sec:access}). In made languages,
+it fixes every generated sentence by a digest and a seed and denies it the power to establish a relation
+(Section~\ref{sec:made}). In the languages of a place, it shows that a record's silence about a sign's language bounds a
+share without lowering it, and that a model of language shift can admit no fit at all (Section~\ref{sec:place}). In the
+dynamics of relations, it makes the choice of a statistical model a claim about how the record was made
+(Section~\ref{sec:dynamics}). And on the web, it writes an attestation so that no reasoner can mistake it for an
+assertion (Section~\ref{sec:web}).
+
+\subsection{What the Paper Contributes}
+
+The paper makes four contributions. It gives a formal account of a corpus of language in place and relation, with a
+reading of relations at an instant under a layer of evidence, and proves the reading's main properties. It shows that the
+same account serves documentation and invention, so that a documenter's account of a living language and a maker's
+definition of a new one are read by the same functions and kept apart by their origin. It identifies two places where
+standard quantitative methods in the study of urban language overreach (the reading of a silent catalogue as evidence of
+absence, and the fitting of a monotone model to a turning series) and one place where a standard model of relational
+events is inconsistent under a plausible process (when actors act first). It reports a study on public records of
+Melbourne and an invented layer, made with an implementation that draws the corpus on a map and in time.
+
+The paper also reflects on what the building taught. Four errors were found and mended while the corpus was built, and
+each was a point at which silence, or the form of a record, had been read as a fact about the world
+(Section~\ref{sec:errors}). The paper argues in its discussion that this is the characteristic failure of corpora of
+language in place, and that the three registers are a discipline against it (Section~\ref{sec:discussion}).
+
+\subsection{The Plan}
+
+Section~\ref{sec:traditions} sets out the traditions that meet in a corpus of urban language and what the design takes
+from each. Section~\ref{sec:registers} develops the three registers philosophically, drawing on the epistemology of
+testimony and the theory of reference. Sections~\ref{sec:corpus} to~\ref{sec:web} give the formal account: the corpus,
+the reading, access, made languages, the languages of a place, the dynamics of relations and the corpus on the web.
+Section~\ref{sec:implementation} describes an implementation, Section~\ref{sec:melbourne} the study in Melbourne,
+Section~\ref{sec:errors} the errors, and Section~\ref{sec:discussion} the discussion. The appendices give the notation,
+the made language of the study in full, the reproduction of every number and the preparation of the study.
