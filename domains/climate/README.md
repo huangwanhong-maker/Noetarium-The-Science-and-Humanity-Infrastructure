@@ -9,6 +9,16 @@
 | `zones` | Climatic zones and their classification: Köppen–Geiger after Peel et al. (2007) and Beck et al. (2018), with dry months after Gaussen | draft (JavaScript: `climate.js`) |
 | `energy_balance` | The planet's energy balance in one temperature with the ice–albedo feedback (Budyko, Sellers; North, Cahalan and Coakley 1981): a ramp albedo, whose folds are non-smooth and give no slowing before them, and a smooth one, whose folds do; equilibria, their restoring rates, the folds in closed form or by extremum (ADR 0135) | draft (C++) |
 | `overturning` | The overturning of a basin in two boxes, Stommel's with Cessi's exchange law, in Berglund and Gentz's dimensionless form: the slow–fast pair and its reduction, the folds y± = 2/3 ± √(η² − 3)/(3η), the bistable interval of freshwater forcing, equilibria as a cubic's roots (ADR 0135) | draft (C++) |
+| `two_layer` | Exact Geoffroy et al. (2013) Parts I & II two-layer ocean-atmosphere energy balance model with analytical modal decomposition ($\tau_f = 3.88$ yr, $\tau_s = 241.6$ yr, $\mathrm{ECS} = 3.27$ K, $\mathrm{TCR} = 2.014$ K), Gregory regression efficacy-bias audit, and declared naive baselines (ADR 0213) | draft (C++) |
+| `landscape` | Potential/thermodynamic climate landscape & bifurcation continuation (ADR 0195; speculative construction pending observational calibration) | draft (C++, speculative) |
+| `geochem_sphere` | Spherical geochemical PDE & Turing patterns (ADR 0195; speculative construction; general spherical operator scheduled for migration to `physis`) | draft (C++, speculative) |
+| `memory_lag` | Multiscale climate memory & criticality masking on `klimax::memory` (ADR 0195) | draft (C++) |
+| `renormalization` | Spatial/spectral/network climate renormalization on `klimax::rg` (ADR 0195; speculative) | draft (C++, speculative) |
+| `predictability` | Weather/climate ensemble predictability & subgrid closure on `calx::linalg` / `calx::transforms` (ADR 0195) | draft (C++) |
+| `cascades` | Coupled tipping cascades & snowball loops on `klimax::cycles` (ADR 0197) | draft (C++) |
+| `rtipping` | Rate-induced tipping (R-tipping) thresholds (ADR 0197) | draft (C++) |
+| `attribution` | Regularized optimal fingerprinting & AR(1) Time of Emergence attribution (ADR 0197) | draft (C++) |
+| `adaptation` | Coupled socio-ecological adaptation-lag dynamics with Neutrality Declaration §3.6 guardrail (ADR 0197) | draft (C++) |
 | `coupled` | The coupled ocean–atmosphere system | planned |
 | `variability` | Variability such as ENSO and the monsoons | planned |
 | `orbital_forcing` | Insolation and Milankovitch cycles | planned |

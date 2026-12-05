@@ -33,6 +33,7 @@
 #pragma once
 
 #include <calx/linalg/dense.hpp>
+#include <kinesis/reconstruction/reconstruction.hpp>
 #include <calx/linalg/eigen.hpp>
 #include <kinesis/braids/entropy.hpp>
 #include <kinesis/braids/trajectories.hpp>
@@ -588,13 +589,7 @@ inline std::vector<std::vector<double>> takens_embed(
   if (dim - 1 > (series.size() - 1) / delay) {
     throw std::invalid_argument("ploke::topalg::takens_embed: series too short for (dim, delay)");
   }
-  const std::size_t span = (dim - 1) * delay;
-  const std::size_t n_pts = series.size() - span;
-  std::vector<std::vector<double>> cloud(n_pts, std::vector<double>(dim, 0.0));
-  for (std::size_t i = 0; i < n_pts; i++) {
-    for (std::size_t d = 0; d < dim; d++) cloud[i][d] = series[i + d * delay];
-  }
-  return cloud;
+  return kinesis::reconstruction::takens_embed_rows(series, dim, delay);
 }
 
 inline std::vector<std::vector<double>> takens_embed(
@@ -621,17 +616,7 @@ inline std::vector<std::vector<double>> takens_embed(
   if (dim - 1 > (series.size() - 1) / delay) {
     throw std::invalid_argument("ploke::topalg::takens_embed: series too short for (dim, delay)");
   }
-  const std::size_t span = (dim - 1) * delay;
-  const std::size_t n_pts = series.size() - span;
-  std::vector<std::vector<double>> cloud(n_pts, std::vector<double>(dim * channels, 0.0));
-  for (std::size_t i = 0; i < n_pts; i++) {
-    for (std::size_t d = 0; d < dim; d++) {
-      for (std::size_t c = 0; c < channels; c++) {
-        cloud[i][d * channels + c] = series[i + d * delay][c];
-      }
-    }
-  }
-  return cloud;
+  return kinesis::reconstruction::multivariate_takens_embed_rows(series, dim, delay);
 }
 
 inline calx::linalg::Matrix pairwise_distance_matrix(const std::vector<std::vector<double>>& points) {

@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.20)
+project(hydrology LANGUAGES CXX)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  set(HYDROLOGY_TOP_LEVEL ON)
+else()
+  set(HYDROLOGY_TOP_LEVEL OFF)
+endif()
+option(HYDROLOGY_CHECKS "Build the hydrology domain's checks" ${HYDROLOGY_TOP_LEVEL})
+
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 20)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+endif()
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+set(SCIENCE_FOUNDATIONS ${CMAKE_CURRENT_SOURCE_DIR}/../../foundations)
+if(NOT TARGET calx::verification)
+  add_subdirectory(${SCIENCE_FOUNDATIONS}/calx ${CMAKE_CURRENT_BINARY_DIR}/calx)
+endif()
+
+if(HYDROLOGY_CHECKS)
+  enable_testing()
+endif()
+
+add_library(hydrology_core INTERFACE)
+add_library(hydrology::hydrology ALIAS hydrology_core)
+target_include_directories(hydrology_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(hydrology_core INTERFACE cxx_std_20)
+
+if(HYDROLOGY_CHECKS)
+  calx_add_check(check_hydrology SOURCES tests/check_hydrology.cpp LIBRARIES hydrology::hydrology)
+endif()

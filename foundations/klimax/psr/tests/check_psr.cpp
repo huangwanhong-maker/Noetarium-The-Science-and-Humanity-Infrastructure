@@ -1064,5 +1064,206 @@ int main() {
               all_allowed);
   }
 
+  // -------------------------------------------------------------------------
+  // 11. Feedback-Remediation EDM Suite: Seasonal Surrogates, Null-Tested &
+  //     BH-FDR CCM, Ye (2015) Lag Test, Conditional Common-Driver Control,
+  //     Observed-Coordinate S-Map w/ Support Refusal, & Multi-Site Pooling
+  // -------------------------------------------------------------------------
+  {
+    // 11a. Shared seasonal forcing trap: two UNCOUPLED oscillators sharing a
+    // strong period-12 cycle + independent AR(1) noise. Seasonal surrogates
+    // must reject spurious cross-mapping.
+    constexpr std::size_t kT = 144;
+    constexpr std::size_t kPeriod = 12;
+    calx::random::Stream rng(0xFEEDBAC1ULL, 1U, 0U, 0U);
+    std::vector<double> sx(kT, 0.0), sy(kT, 0.0);
+    double nx = 0.0, ny = 0.0;
+    for (std::size_t t = 0; t < kT; ++t) {
+      nx = 0.35 * nx + 0.25 * rng.normal();
+      ny = 0.35 * ny + 0.25 * rng.normal();
+      const double phase = 2.0 * std::numbers::pi * static_cast<double>(t) / static_cast<double>(kPeriod);
+      sx[t] = 2.0 * std::sin(phase) + nx;
+      sy[t] = 2.0 * std::cos(phase - 0.3) + ny;
+    }
+    CcmTestOptions seas_opts;
+    seas_opts.dim = 3;
+    seas_opts.tau = 1;
+    seas_opts.n_surrogates = 39;
+    seas_opts.seasonal_period = kPeriod;
+    seas_opts.null_model = CcmNullModel::SeasonalSlotShuffle;
+    seas_opts.alpha = 0.05;
+    const auto seas_res = compute_ccm_pair_tested(sx, sy, seas_opts);
+    s.require("EDM-1: Seasonal slot-shuffle surrogate rejects uncoupled shared-season false causation",
+              !seas_res.significant && seas_res.p_value_skill > 0.05);
+
+    const auto seas_iaaft = generate_seasonal_phase_surrogates({sx, sy}, kPeriod, 5, 0x11223344ULL);
+    bool seas_mean_kept = (seas_iaaft.size() == 5);
+    if (seas_mean_kept) {
+      // Exact seasonal mean per phase slot is preserved by anomaly-IAAFT surrogates.
+      for (std::size_t p = 0; p < kPeriod; ++p) {
+        double m_orig = 0.0, m_surr = 0.0;
+        std::size_t cnt = 0;
+        for (std::size_t t = p; t < kT; t += kPeriod) {
+          m_orig += sx[t];
+          m_surr += seas_iaaft[0][0][t];
+          ++cnt;
+        }
+        if (std::fabs((m_orig - m_surr) / static_cast<double>(cnt)) > 0.25) seas_mean_kept = false;
+      }
+    }
+    s.require("EDM-2: Seasonal phase-preserving anomaly-IAAFT retains periodic cycle structure",
+              seas_mean_kept);
+
+    // 11b. True unidirectional coupled logistic X -> Y tested against IAAFT null
+    // with automatic (E, tau) selection (dim=0, tau=0).
+    constexpr std::size_t kL = 220;
+    std::vector<double> lx(kL, 0.0), ly(kL, 0.0);
+    double vx = 0.21, vy = 0.43;
+    for (std::size_t b = 0; b < 100; ++b) {
+      const double nvx = vx * (3.78 - 3.78 * vx);
+      const double nvy = vy * (3.72 - 3.72 * vy - 0.32 * vx);
+      vx = std::clamp(nvx, 0.01, 0.99);
+      vy = std::clamp(nvy, 0.01, 0.99);
+    }
+    for (std::size_t t = 0; t < kL; ++t) {
+      lx[t] = vx;
+      ly[t] = vy;
+      const double nvx = vx * (3.78 - 3.78 * vx);
+      const double nvy = vy * (3.72 - 3.72 * vy - 0.32 * vx);
+      vx = std::clamp(nvx, 0.01, 0.99);
+      vy = std::clamp(nvy, 0.01, 0.99);
+    }
+    CcmTestOptions auto_opts;
+    auto_opts.dim = 0;
+    auto_opts.tau = 0;
+    auto_opts.n_surrogates = 39;
+    auto_opts.null_model = CcmNullModel::IAAFT;
+    auto_opts.alpha = 0.05;
+    // Y cross-maps driver X (M_Y -> X) when X drives Y.
+    const auto ccm_y_x = compute_ccm_pair_tested(ly, lx, auto_opts);
+    s.require("EDM-3: Surrogate-tested CCM with auto (E, tau) certifies true X->Y forcing (p <= 0.05)",
+              ccm_y_x.significant && ccm_y_x.p_value_skill <= 0.05 && ccm_y_x.dim_used >= 2);
+
+    // 11c. Ye et al. (2015) lag test: lagged forcing X(t-2) -> Y(t) must peak at lag <= 0
+    // when cross-mapping X from M_Y, and at lag > 0 in the reverse direction.
+    std::vector<double> dx(kL, 0.0), dy(kL, 0.0);
+    dx = lx;
+    dy[0] = 0.4;
+    dy[1] = 0.45;
+    for (std::size_t t = 2; t < kL; ++t) {
+      dy[t] = std::clamp(dy[t - 1] * (3.65 - 3.65 * dy[t - 1]) + 0.25 * (dx[t - 2] - 0.5), 0.02, 0.98);
+    }
+    const auto lag_prof = compute_ccm_lag_profile(dy, dx, 3, 1, 4);
+    s.require("EDM-4: Ye (2015) lag-resolved CCM peaks at non-positive lag for true causal forcing",
+              lag_prof.causal_lag_supported && lag_prof.best_lag <= 0 && lag_prof.best_rho > 0.5);
+
+    // 11d. Conditional CCM common-driver control: Z drives both A and B independently;
+    // conditioning on Z suppresses the spurious A-B cross-map.
+    std::vector<double> cz = lx;
+    std::vector<double> ca(kL, 0.0), cb(kL, 0.0);
+    calx::random::Stream rng_cd(0xC04404D1ULL, 2U, 0U, 0U);
+    for (std::size_t t = 1; t < kL; ++t) {
+      ca[t] = 0.78 * cz[t - 1] + 0.12 * rng_cd.normal();
+      cb[t] = 0.80 * cz[t - 1] + 0.12 * rng_cd.normal();
+    }
+    CcmTestOptions cd_opts;
+    cd_opts.dim = 3;
+    cd_opts.tau = 1;
+    cd_opts.n_surrogates = 39;
+    cd_opts.null_model = CcmNullModel::CircularShift;
+    cd_opts.alpha = 0.05;
+    const auto cond = compute_conditional_ccm(ca, cb, {cz}, cd_opts);
+    s.require("EDM-5: Conditional CCM removes common-driver spurious edge (Z -> A, Z -> B)",
+              cond.explained_by_z_rho > 0.5 &&
+                  cond.conditioned.rho_max_lib < cond.unconditioned.rho_max_lib - 0.20 &&
+                  !cond.direct_coupling_supported);
+
+    // 11e. BH-FDR matrix test on (X, Y, independent noise W).
+    // With 3 channels (6 directed off-diagonal pairs), 199 surrogates gives
+    // min p = 0.005 so BH-FDR can clear alpha = 0.05 (6 * 0.005 = 0.030).
+    std::vector<double> lw(kL, 0.0);
+    for (std::size_t t = 0; t < kL; ++t) lw[t] = rng_cd.normal();
+    CcmTestOptions mat_opts;
+    mat_opts.dim = 3;
+    mat_opts.tau = 1;
+    mat_opts.n_surrogates = 199;
+    mat_opts.null_model = CcmNullModel::CircularShift;
+    mat_opts.alpha = 0.05;
+    const auto cmat = compute_ccm_matrix_tested({lx, ly, lw}, mat_opts);
+    // Index (1, 0) = M_Y -> X must be significant; noise edges involving index 2 must be rejected.
+    s.require("EDM-6: BH-FDR CCM matrix detects true Y<-X while rejecting independent noise channel",
+              cmat.significant_fdr[1 * 3 + 0] == 1 && cmat.significant_fdr[0 * 3 + 2] == 0 &&
+                  cmat.significant_fdr[2 * 3 + 0] == 0);
+
+    // 11f. Observed-coordinate S-map state-dependent Jacobian recovery + out-of-support refusal.
+    // Full-rank chaotic 2D coupled logistic ecosystem map in observed coordinates:
+    //   x_{t+1} = 3.92 x_t (1 - x_t) - 0.15 x_t y_t,
+    //   y_{t+1} = 3.88 y_t (1 - y_t) - 0.12 x_t y_t,
+    // (effective r > 3.78 ensures 2D space-filling chaos with identifiable partial derivatives).
+    constexpr std::size_t kS = 320;
+    std::vector<double> hu1(kS, 0.0), hu2(kS, 0.0);
+    double cx0 = 0.21, cy0 = 0.43;
+    for (std::size_t b = 0; b < 80; ++b) {
+      const double nx0 = std::clamp(3.92 * cx0 * (1.0 - cx0) - 0.15 * cx0 * cy0, 0.01, 0.99);
+      const double ny0 = std::clamp(3.88 * cy0 * (1.0 - cy0) - 0.12 * cx0 * cy0, 0.01, 0.99);
+      cx0 = nx0;
+      cy0 = ny0;
+    }
+    for (std::size_t t = 0; t < kS; ++t) {
+      hu1[t] = cx0;
+      hu2[t] = cy0;
+      const double nx0 = std::clamp(3.92 * cx0 * (1.0 - cx0) - 0.15 * cx0 * cy0, 0.01, 0.99);
+      const double ny0 = std::clamp(3.88 * cy0 * (1.0 - cy0) - 0.12 * cx0 * cy0, 0.01, 0.99);
+      cx0 = nx0;
+      cy0 = ny0;
+    }
+    const auto smap = compute_smap_jacobian_field({hu1, hu2}, 8.0, 1e-6, 1);
+    double max_j_err_sum = 0.0;
+    for (std::size_t t = 0; t < smap.n_steps; ++t) {
+      const auto& J = smap.steps[t].jacobian;
+      const double x = hu1[t], y = hu2[t];
+      const double e00 = std::fabs(J[0] - (3.92 * (1.0 - 2.0 * x) - 0.15 * y));
+      const double e01 = std::fabs(J[1] - (-0.15 * x));
+      const double e10 = std::fabs(J[2] - (-0.12 * y));
+      const double e11 = std::fabs(J[3] - (3.88 * (1.0 - 2.0 * y) - 0.12 * x));
+      max_j_err_sum += (e00 + e01 + e10 + e11) * 0.25;
+    }
+    const double mean_jac_mae = max_j_err_sum / static_cast<double>(smap.n_steps);
+    s.require("EDM-7: Observed-coordinate S-map recovers state-dependent 2D ecosystem Jacobian J(x_t) (MAE < 0.15)",
+              mean_jac_mae < 0.15 && smap.mean_forecast_skill > 0.98);
+
+    const auto q_in = smap_predict_with_support({hu1, hu2}, {hu1[10], hu2[10]}, 3.0, 1e-5, 3.0);
+    const auto q_out = smap_predict_with_support({hu1, hu2}, {50.0, -50.0}, 3.0, 1e-5, 3.0);
+    s.require("EDM-8: S-map accepts interior query and explicitly refuses out-of-support intervention",
+              !q_in.refused_out_of_support && q_out.refused_out_of_support);
+
+    // 11g. Hsieh et al. (2008) replicate-site pooling across 8 short sites (T_s = 30).
+    std::vector<std::vector<double>> rx_sites, ry_sites;
+    for (std::size_t site = 0; site < 8; ++site) {
+      double sx0 = 0.15 + 0.08 * static_cast<double>(site);
+      double sy0 = 0.22 + 0.07 * static_cast<double>(site);
+      for (std::size_t b = 0; b < 50; ++b) {
+        const double nx0 = sx0 * (3.78 - 3.78 * sx0);
+        const double ny0 = sy0 * (3.72 - 3.72 * sy0 - 0.32 * sx0);
+        sx0 = std::clamp(nx0, 0.01, 0.99);
+        sy0 = std::clamp(ny0, 0.01, 0.99);
+      }
+      std::vector<double> xs(30, 0.0), ys(30, 0.0);
+      for (std::size_t t = 0; t < 30; ++t) {
+        xs[t] = sx0;
+        ys[t] = sy0;
+        const double nx0 = sx0 * (3.78 - 3.78 * sx0);
+        const double ny0 = sy0 * (3.72 - 3.72 * sy0 - 0.32 * sx0);
+        sx0 = std::clamp(nx0, 0.01, 0.99);
+        sy0 = std::clamp(ny0, 0.01, 0.99);
+      }
+      rx_sites.push_back(std::move(xs));
+      ry_sites.push_back(std::move(ys));
+    }
+    const auto pooled_res = compute_pooled_ccm_pair(ry_sites, rx_sites, 3, 1);
+    s.require("EDM-9: Replicate-site pooling (Hsieh 2008) recovers X->Y across 8 short (T=30) sites",
+              pooled_res.rho_max_lib > 0.65 && pooled_res.convergence_slope > 0.05);
+  }
+
   return s.done();
 }

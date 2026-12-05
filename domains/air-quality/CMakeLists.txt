@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.20)
+project(air_quality LANGUAGES CXX)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  set(AIR_QUALITY_TOP_LEVEL ON)
+else()
+  set(AIR_QUALITY_TOP_LEVEL OFF)
+endif()
+option(AIR_QUALITY_CHECKS "Build the air-quality domain's checks" ${AIR_QUALITY_TOP_LEVEL})
+
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 20)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+endif()
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+set(SCIENCE_FOUNDATIONS ${CMAKE_CURRENT_SOURCE_DIR}/../../foundations)
+if(NOT TARGET calx::verification)
+  add_subdirectory(${SCIENCE_FOUNDATIONS}/calx ${CMAKE_CURRENT_BINARY_DIR}/calx)
+endif()
+
+if(AIR_QUALITY_CHECKS)
+  enable_testing()
+endif()
+
+add_library(air_quality_core INTERFACE)
+add_library(air_quality::air_quality ALIAS air_quality_core)
+target_include_directories(air_quality_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(air_quality_core INTERFACE cxx_std_20)
+
+if(AIR_QUALITY_CHECKS)
+  calx_add_check(check_air_quality SOURCES tests/check_air_quality.cpp LIBRARIES air_quality::air_quality)
+endif()

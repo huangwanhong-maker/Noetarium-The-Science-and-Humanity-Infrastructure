@@ -73,7 +73,7 @@ ploke_module(opalg
 
 ploke_module(topalg
   LIBRARIES morphe::topology morphe::algebra morphe::combinatorics morphe::arithmetic
-            kinesis::braids physis::quantum physis::symmetry calx::linalg calx::random
+            kinesis::braids kinesis::reconstruction physis::quantum physis::symmetry calx::linalg calx::random
             phainein::ir phainein::rep)
 
 ploke_module(topologize

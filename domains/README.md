@@ -24,7 +24,7 @@ height 0   metrology · neuroscience · history · genomics · economics · robo
 height 1   geodesy · evolution · cell-biology · urban-science · medical-imaging · markets · industrial-ecology · diplomacy · allocation
 height 2   astronomy · geophysics · geography · oceanography · meteorology ·
            microbiology · physiology · developmental-biology · social-provision · urban-risk-management
-height 3   tides · navigation · air-sea · planetary-science · disaster-risk
+height 3   tides · navigation · air-sea · planetary-science · disaster-risk · hydrology · air-quality
 height 4   climate                                                       (bridge)
 height 5   ecology · climate-risk
 ```
@@ -79,6 +79,8 @@ height 5   ecology · climate-risk
 | [navigation](navigation/) | bridge | The catalogue of the Solar System's frames and the loops between standards; orbits by SGP4 and TEME; the attitude and air data of vehicles; later celestial navigation, charts and routes, GNSS (ADR 0049) | astronomy, geodesy, geography | draft |
 | [planetary-science](planetary-science/) | bridge | The planets and moons as worlds: interiors and crusts, surfaces, atmospheres, the fields about them; first the Moon's crustal magnetism and the interplanetary field carried to it (ADR 0052) | astronomy, geophysics, meteorology | draft |
 | [disaster-risk](disaster-risk/) | field | What a natural hazard does to a city and getting its people to safety: `disruption` (a hazard's depth on the roads, depth–disruption curves, the scenarios of return periods), `evacuation` (reach within a warning, the bound by flows over time, the crowd as kinematic waves, refuges chosen greedily with a bound); `warning` planned (ADR 0129) | urban-risk-management | draft |
+| [hydrology](hydrology/) | bridge | Catchments, rivers, soil-water buckets, kinematic-wave channel routing, Carpenter's lake phosphorus folds, and hydrological skill scores (NSE/KGE) held against declared naive baselines (ADR 0213) | geography, meteorology | draft |
+| [air-quality](air-quality/) | bridge | Atmospheric photostationary NOx-O3 and Chapman boxes, urban street-canyon chemistry-ventilation boxes (Damkohler regime on street geometry), and credal concentration-response health burden envelopes held against naive baselines (ADR 0213) | meteorology, urban-science, demography, industrial-ecology | draft |
 | [air-sea](air-sea/) | bridge | Exchange of momentum, heat, water and gases at the sea surface; wind waves | meteorology, oceanography | planned |
 | [climate](climate/) | bridge | The coupled system, energy balance, climatic zones, variability, orbital forcing; since ADR 0135 the energy balance and the overturning in C++, with their folds | meteorology, oceanography, geography, astronomy, air-sea | draft |
 | [ecology](ecology/) | field | Populations, communities, behaviour; biodiversity, the distributions of species and biogeography; ecosystems; fisheries (ADR 0061). Written, C++ from the start (ADR 0101): taxonomy and distinctness, biodiversity at a rank, stage-classified populations, a forest of individual trees, connectivity of habitat, and ecosystem services after InVEST (ADR 0109); 144 checks | geography, climate, evolution | draft |

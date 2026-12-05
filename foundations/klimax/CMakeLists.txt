@@ -35,6 +35,7 @@ function(klimax_sibling directory target)
 endfunction()
 
 klimax_sibling(calx calx::linalg)
+klimax_sibling(kinesis kinesis::reconstruction)
 
 if(KLIMAX_CHECKS)
   enable_testing()
@@ -84,4 +85,4 @@ klimax_module(memory
 klimax_module(cycles)
 
 klimax_module(psr
-  LIBRARIES klimax::cycles)
+  LIBRARIES kinesis::reconstruction klimax::cycles)

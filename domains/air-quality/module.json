@@ -1,0 +1,16 @@
+{
+  "name": "air-quality",
+  "kind": "bridge",
+  "status": "draft",
+  "depends": [
+    "meteorology",
+    "urban-science",
+    "demography",
+    "industrial-ecology"
+  ],
+  "foundations": [
+    "calx",
+    "physis",
+    "tyche"
+  ]
+}
