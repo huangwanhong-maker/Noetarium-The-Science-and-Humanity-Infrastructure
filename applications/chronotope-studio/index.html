@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chronotope Studio — GIS Urban Generative-Relational History Corpus</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="16" cy="16" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="16" y1="4" x2="16" y2="28" stroke="#983765" stroke-width="1.6"/>
+        <circle cx="16" cy="11" r="2.5" fill="#983765"/>
+      </svg>
+      <div>
+        <div class="brand-name">Chronotope Studio</div>
+        <div class="brand-sub">GIS Urban Generative-Relational History Corpus · archeion</div>
+      </div>
+    </div>
+    <div class="proj-bar">
+      <label>Project
+        <select id="project-select"></select>
+      </label>
+      <button id="btn-new-project" class="btn primary" type="button">+ New Project</button>
+      <button id="btn-export-rdf" class="btn" type="button">Export RDF (.ttl)</button>
+      <button id="btn-export-bagit" class="btn" type="button">Export BagIt (.zip)</button>
+      <button id="btn-theme" class="btn" type="button">Night</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="panel-head">
+        <span>Corpus Summary</span>
+        <span id="audit-pill" class="pill">…</span>
+      </div>
+      <div id="corpus-stats" class="stats-grid"></div>
+
+      <div class="panel-head"><span>Analysis Parameters (Live C++20)</span></div>
+      <div class="controls">
+        <label>Spatial Metric
+          <select id="ctrl-metric">
+            <option value="wgs84_3d">WGS-84 3D (Geodesic + Height z)</option>
+            <option value="cartesian_3d">Cartesian 3D (ENU Euclidean)</option>
+            <option value="manhattan_3d">Manhattan 3D (Urban Street L1 + z)</option>
+            <option value="chebyshev_3d">Chebyshev 3D (L-infinity + z)</option>
+            <option value="spherical_s2">Spherical S2 + Height z</option>
+            <option value="hyperbolic_poincare">Hyperbolic Poincare Ball</option>
+            <option value="complex_spacetime">Complex Spacetime (x+i*xi, t+i*beta)</option>
+          </select>
+        </label>
+        <label>Vertical Height Weight (<span id="lbl-vw">1.0</span>)
+          <input id="ctrl-vw" type="range" min="0" max="5" step="0.2" value="1.0">
+        </label>
+        <label>Causal Speed c_eff m/yr (<span id="lbl-ceff">500</span>)
+          <input id="ctrl-ceff" type="range" min="10" max="3000" step="50" value="500">
+        </label>
+        <label>Complex Time Real t (<span id="lbl-tevol">1.2</span>)
+          <input id="ctrl-tevol" type="range" min="0.1" max="5.0" step="0.1" value="1.2">
+        </label>
+        <label>Complex Memory Depth beta (<span id="lbl-beta">0.5</span>)
+          <input id="ctrl-beta" type="range" min="0.0" max="3.0" step="0.1" value="0.5">
+        </label>
+        <label>Minimum Standing Layer
+          <select id="ctrl-standing">
+            <option value="proposed">All (incl. Proposed)</option>
+            <option value="attested">Attested + Established</option>
+            <option value="established">Established Only</option>
+          </select>
+        </label>
+        <button id="btn-run-analysis" class="btn primary full" type="button">Recompute C++20 Dynamics</button>
+      </div>
+
+      <div class="panel-head">
+        <span>Entities (<span id="ent-count">0</span>)</span>
+        <button id="btn-add-entity" class="btn small" type="button">+ Entity</button>
+      </div>
+      <div id="entity-list" class="scroll-list"></div>
+    </aside>
+
+    <main class="stage">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="gis" type="button">1. 3D GIS &amp; Relational Dynamics</button>
+        <button class="tab" data-tab="spacetime" type="button">2. Complex Spacetime &amp; 2-Complex</button>
+        <button class="tab" data-tab="events" type="button">3. Event Corpus &amp; Multimodal Vault</button>
+        <button class="tab" data-tab="rdf" type="button">4. Relational Graph &amp; RDF</button>
+        <button class="tab" data-tab="preservation" type="button">5. Archival Audit &amp; 7-Axis Preservation</button>
+      </nav>
+
+      <!-- TAB 1: GIS 2.5D/3D MAP -->
+      <section id="tab-gis" class="pane active">
+        <div class="toolbar">
+          <label class="inline"><input id="chk-hodge" type="checkbox" checked> Helmholtz-Hodge Flows</label>
+          <label class="inline"><input id="chk-causal" type="checkbox" checked> Causal Light Cones</label>
+          <label class="inline"><input id="chk-extrude" type="checkbox" checked> Vertical Height z-Pillars</label>
+          <label class="inline">Epoch &le; <span id="lbl-year">2026</span>
+            <input id="ctrl-year" type="range" min="1850" max="2026" step="1" value="2026">
+          </label>
+          <button id="btn-play-time" class="btn small" type="button">Play</button>
+          <span class="hint">Click map to pick (x, y) for new event</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="gis-canvas"></canvas>
+          <div id="gis-legend" class="legend"></div>
+        </div>
+        <div id="gis-metrics-bar" class="metrics-strip"></div>
+      </section>
+
+      <!-- TAB 2: COMPLEX SPACETIME & 2-COMPLEX -->
+      <section id="tab-spacetime" class="pane">
+        <div class="toolbar">
+          <label class="inline">Yaw <input id="ctrl-yaw" type="range" min="-180" max="180" value="35"></label>
+          <label class="inline">Pitch <input id="ctrl-pitch" type="range" min="5" max="80" value="28"></label>
+          <label class="inline">Vertical Axis
+            <select id="ctrl-st-axis">
+              <option value="time">Real Time t (Worldline 2-Complex)</option>
+              <option value="complex">Complex Memory Depth beta (t + i*beta)</option>
+            </select>
+          </label>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="spacetime-canvas"></canvas>
+        </div>
+        <div id="spacetime-summary" class="metrics-strip"></div>
+      </section>
+
+      <!-- TAB 3: EVENT CORPUS & MULTIMODAL VAULT -->
+      <section id="tab-events" class="pane split">
+        <div class="split-left">
+          <div class="panel-head">
+            <span>Event Items</span>
+            <button id="btn-new-event" class="btn small primary" type="button">+ New Event</button>
+          </div>
+          <div id="event-list" class="scroll-list tall"></div>
+        </div>
+        <div class="split-right" id="event-detail">
+          <div class="empty-msg">Select an event to inspect spacetime coordinates, entities, relations, state transitions, and multimodal holdings (image, audio, video, RDF), or create a new event.</div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RELATIONAL GRAPH & RDF -->
+      <section id="tab-rdf" class="pane split">
+        <div class="split-left">
+          <div class="panel-head"><span>Entity-Artwork-Place Relational Graph</span></div>
+          <canvas id="graph-canvas" style="width:100%;height:420px;"></canvas>
+        </div>
+        <div class="split-right">
+          <div class="panel-head">
+            <span>CIDOC-CRM / RiC-O / GeoSPARQL 3D RDF</span>
+            <select id="rdf-format"><option value="turtle">Turtle (.ttl)</option><option value="jsonld">JSON-LD (.jsonld)</option></select>
+          </div>
+          <pre id="rdf-preview" class="code-box"></pre>
+        </div>
+      </section>
+
+      <!-- TAB 5: ARCHIVAL AUDIT & 7-AXIS PLURAL PRESERVATION -->
+      <section id="tab-preservation" class="pane scroll-pane">
+        <div class="card">
+          <h3>Seven-Axis Plural Preservation Profile (Strictly Non-Scalar)</h3>
+          <p class="muted">Follows Huang (2026) Claim 2.3 and Preliminary Taxonomy of Preservation: trace integrity, interpretive continuity (Prop. 5.2), experiential warrant, practical transmission, relational persistence, successor-forming capacity (Def. 7.1), and governance correctability remain separate coordinates and are never collapsed into a single score.</p>
+          <div id="preservation-chart"></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Archival Faults &amp; Unmerged Coincidences (archeion)</h3>
+            <div id="faults-box"></div>
+          </div>
+          <div class="card">
+            <h3>Hash-Chained Journal &amp; Restriction Residues</h3>
+            <div id="journal-box"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL DIALOG -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Dialog</h3>
+        <button id="modal-close" class="btn small" type="button">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</body>
+</html>
