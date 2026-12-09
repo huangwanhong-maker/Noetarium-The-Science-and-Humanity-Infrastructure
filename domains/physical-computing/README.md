@@ -1,6 +1,6 @@
 # physical-computing: Computation by the Dynamics of Matter
 
-*Status: draft ([ADR 0076](../../development/decisions/0076-physical-computing.md)). Written (2026-11-06): the formalism (tasks, schedules, the commuting square, the cost and materials, the backend interface and runtime) and the simulators of the fluids, chemical and molecular families, 127 checks; the other eleven families are planned.* Purpose: learning, use and research.
+*Status: draft ([ADR 0076](../../development/decisions/0076-physical-computing.md)). Written (2026-11-06): the formalism (tasks, schedules, the commuting square, the cost and materials, the backend interface and runtime) and the simulators of the fluids, chemical and molecular families, 127 checks. Since 2026-12-10 ([ADR 0218](../../development/decisions/0218-a-simulator-for-every-family.md), proposed, awaiting review): a simulator for every substrate of the monograph *Emerging Computing for Climate Change* and of the chemistry- and fluid-computing manuscripts that can be simulated, the wall-plug account and the synthesis of the monograph's chapters 70, 72 and 73; 124 check programs, 1,684 checks, all passing. Robot swarms remain planned.* Purpose: learning, use and research.
 
 ## 1. Purpose
 
@@ -31,8 +31,8 @@ task ──▶ [ir: optional, future] ──▶ compiler ──▶ schedule ─�
 | Compiler | [`compiler/`](compiler/) | Passes lowering a task onto a target: capabilities, scaling, encoding, readout, fitting and search | planned |
 | Schedule | [`schedule/`](schedule/) | When: injection, washout, virtual nodes, sampling, annealing, training and testing, repetitions | draft: sample-and-hold, washout, repetitions |
 | Runtime | [`runtime/`](runtime/) | Runs a compiled program under its schedule on a backend; readings with their provenance | draft: the backend interface, provenance, `drive` |
-| Backends | [`substrates/`](substrates/) | One family of substrates per directory, each with its simulator first | draft: fluids, chemical, molecular |
-| The contract | [`computer/`](computer/) | The square and its tolerance, invariants, the cost of a verified result, the materials' marks | draft: the square, the cost account and floors, the materials' marks |
+| Backends | [`substrates/`](substrates/) | One family of substrates per directory, each with its simulator first | draft: every family but swarms (§3) |
+| The contract | [`computer/`](computer/) | The square and its tolerance, invariants, the cost of a verified result, the materials' marks | draft: the square, the cost account and floors, the materials' marks; the wall-plug account, the crossover atlas, hybrids and survival under drift (ADR 0218) |
 
 The pipeline keeps six invariants:
 
@@ -45,24 +45,29 @@ The pipeline keeps six invariants:
 
 ## 3. The Substrates
 
-Fourteen families hold every candidate of the assessments the user passed on, and those Claude added ([`substrates/`](substrates/)). Each family's README plans its simulators: the model and its source, its noise and non-idealities, what it stands on, its checks against closed forms, and the tasks it accepts.
+Fourteen families hold every candidate of the assessments the user passed on, and those Claude added ([`substrates/`](substrates/)). ADR 0218 added four more for the monograph's classes that fitted none of them (thermal; geophysical; plasma; infrastructure) and a fifth, provisional, for its Tier IV, language and institutions. Each family's README says, for each simulator, the model and its source, its noise and non-idealities, what it stands on, its checks, the tasks it accepts, and how the monograph's or manuscripts' claims fared under it.
 
 | Family | Substrates | Breadth, depth | Status |
 |---|---|---|---|
-| [`analogue-electronics`](substrates/analogue-electronics/) | analogue computers, field-programmable analogue arrays, CMOS oscillators and oscillator-based Ising machines | broadest: polynomial ODEs | planned |
-| [`spintronics`](substrates/spintronics/) | spin-torque oscillators; magnetic networks and artificial spin ices; stochastic tunnel junctions | networks of one unit | planned |
-| [`memristive`](substrates/memristive/) | memristors and crossbars; phase-transition switches and oscillators; phase-change memories | networks of one unit | planned |
-| [`probabilistic`](substrates/probabilistic/) | p-bits and probabilistic computers; thermodynamic sampling and linear algebra | any Boltzmann law on spins; Gaussians | planned |
-| [`photonics`](substrates/photonics/) | interferometer meshes; delay-loop reservoirs; coherent Ising machines | any unitary; delay dynamics | planned |
-| [`chemical`](substrates/chemical/) | the BZ medium and its programmable arrays; reaction networks as programs; electrochemical oscillators | broadest: polynomial ODEs | draft: four simulators |
-| [`molecular`](substrates/molecular/) | DNA strand displacement; enzymatic DNA networks | broadest: any reaction network | draft: three simulators |
-| [`fluids`](substrates/fluids/) | water in a tank; convection cells; rotating, stratified tanks; Faraday waves and walking droplets; capillary and foam networks; bubble logic; Phillips's hydraulic machine | deepest for the atmosphere and ocean | draft: nine simulators |
-| [`soft-matter`](substrates/soft-matter/) | ionic membranes and hydrogels; liquid crystals and active nematics; active colloids | deep | planned |
-| [`mechanical`](substrates/mechanical/) | metamaterials and hysterons; metronomes; soft bodies; granular media and landscapes | deep; programmable graphs | planned |
-| [`learning-networks`](substrates/learning-networks/) | networks of resistors, flows and springs that learn by local rules | the filters they learn | planned |
-| [`living`](substrates/living/) | mycelium; *Physarum*; ecological microcosms; gene circuits; biofilms; neural cultures and organoids | deep for populations and cells | planned |
-| [`quantum`](substrates/quantum/) | quantum reservoirs | open quantum dynamics | planned |
+| [`analogue-electronics`](substrates/analogue-electronics/) | analogue computers, CMOS oscillators and oscillator-based Ising machines, a chaotic reservoir | broadest: polynomial ODEs | draft: four programs, 48 checks |
+| [`spintronics`](substrates/spintronics/) | spin-torque oscillators; macrospins; stochastic tunnel junctions; spin waves; skyrmion tracks | networks of one unit | draft: five programs, 48 checks |
+| [`memristive`](substrates/memristive/) | memristors and crossbars; ionic memristors; Mott oscillators | networks of one unit | draft: four programs, 44 checks |
+| [`probabilistic`](substrates/probabilistic/) | p-bits; thermodynamic linear algebra; Boltzmann learning | any Boltzmann law on spins; Gaussians | draft: three programs, 58 checks |
+| [`photonics`](substrates/photonics/) | interferometer meshes; delay-loop reservoirs; coherent Ising machines; Kerr combs; diffractive optics; the conversion wall | any unitary; delay dynamics | draft: six programs, 101 checks |
+| [`chemical`](substrates/chemical/) | the BZ medium and its arrays; reaction networks as programs; electrochemical oscillators; wave gates, compartments, chemical early warning and the energy of chemical languages | broadest: polynomial ODEs | draft: sixteen programs, 106 checks |
+| [`molecular`](substrates/molecular/) | DNA strand displacement; enzymatic DNA networks; vibrational and assembly-history computing | broadest: any reaction network | draft: five programs, 31 checks |
+| [`fluids`](substrates/fluids/) | water in tanks, channels and geography; convection cells; rotating, stratified tanks; Faraday waves, walking droplets; capillary and foam networks; bubble logic; Phillips's machine; Coandă fluidics; thermohaline and Rossby co-computation; porous media; solitons; electron fluids and superfluids | deepest for the atmosphere and ocean | draft: twenty-three programs, 227 checks |
+| [`soft-matter`](substrates/soft-matter/) | liquid-crystal cells; active nematic defects and their braids; hydrogels | deep | draft: three programs, 57 checks |
+| [`mechanical`](substrates/mechanical/) | hysterons; snap-through latches; transition waves; phononic lattices; elastic reservoirs; metronomes; fatigue; stochastic resonance | deep; programmable graphs | draft: eight programs, 88 checks |
+| [`learning-networks`](substrates/learning-networks/) | networks of resistors, flows and springs that learn by local rules | the filters they learn | draft: three programs, 27 checks |
+| [`living`](substrates/living/) | *Physarum*; mycelium; stomata; ecological microcosms; gene circuits (toggle, repressilator, logic, bursting); quorum sensing; mutational escape; bioelectric patterns; biosensors | deep for populations and cells | draft: thirteen programs, 362 checks; neural cultures and organoids planned |
+| [`quantum`](substrates/quantum/) | Ising reservoirs; gate registers; Rydberg arrays; the cryogenic account | open quantum dynamics | draft: four programs, 59 checks |
 | [`swarms`](substrates/swarms/) | robot swarms | network dynamics of a programmable unit | planned |
+| [`thermal`](substrates/thermal/) (ADR 0218) | thermal diodes and transistors; phase-change cells; heat waves; radiative switches; the thermal bounds; waste-heat reservoirs | heat in any medium | draft: seven programs, 69 checks |
+| [`geophysical`](substrates/geophysical/) (ADR 0218) | the layered crust as a reservoir; enhanced weathering; an unstable medium and its observer | the solid Earth | draft: three programs, 25 checks |
+| [`plasma`](substrates/plasma/) (ADR 0218) | the tearing mode; the Alfvén waveguide | magnetised plasmas | draft: two programs, 17 checks |
+| [`infrastructure`](substrates/infrastructure/) (ADR 0218) | the power grid's swing equation; district heating | networks a city runs | draft: two programs, 16 checks |
+| [`language`](substrates/language/) (ADR 0218, provisional) | concepts as modes; syntax; concept complexes; belief across a translation ridge; framing as a connection; adoption coupled to carbon; semantic bits and their energy | Tier IV of the monograph | draft: seven programs, 151 checks |
 
 The greenest substrate is none of these: the Earth itself, read through the data library, which a built substrate must outdo in control, repetition or speed to earn its place (theory note §3.3).
 
@@ -91,16 +96,34 @@ The order of work changed at the user's word: fluids, chemical and molecular fir
 | `chemical` | `oregonator`, `bz_array`, `programs`, `electrochemical` | four programs (25) |
 | `molecular` | `strand_displacement`, `seesaw`, `pen` | three programs (17) |
 
+Then, at the user's request of 2026-12-09 ("implement all ones's simulators that can implement"; [ADR 0218](../../development/decisions/0218-a-simulator-for-every-family.md), proposed), every substrate of the monograph *Emerging Computing for Climate Change* and of the chemistry- and fluid-computing manuscripts that can be simulated. Their general laws went to physis first (its decision 0030: optics, the magnetisation, delay equations and observers, shallow and layered flows, heat beyond Fourier, the Ising model and Langevin dynamics, adaptive networks, gene expression, registers of qubits, lattices, hysteresis, nematics, sheaves on graphs and threshold cascades), and the readout every reservoir is judged by went to tyche (its decision 0037). Each family's README says how each claim of the texts fared.
+
+| Module | Headers added | Checks |
+|---|---|---|
+| `computer` | `wallplug` (ch. 5); `atlas`, `hybrid`, `drift` (ch. 70, 72, 73) | four programs (19, 22, 24, 59) |
+| `fluids` | `coanda`, `channel_reservoir`, `droplet_window`, `thermohaline`, `rossby_observer`, `porous`, `solitons` (ch. 18–24); `programmable_tank`, `geography_compiler`, `dujiangyan`, `sediment_memory`, `eco_valves`, `electron_fluid`, `superfluid` (the fluid manuscripts) | fourteen programs (168) |
+| `chemical` | `vacuum`, `wave_gates`, `bz_reservoir`, `coevolution`, `thermochemical`, `compartments`, `context_gated`, `early_warning`, `language_energy`, `field_control`, `hierarchical`, `energy_audit` (ch. 7–11, the chemistry manuscripts) | twelve programs (81) |
+| `molecular` | `vibrational`, `assembly_history` | two programs (14) |
+| `thermal` | `thermal_diode`, `thermal_transistor`, `phase_change_cell`, `heat_waves`, `radiative_switch`, `thermal_bounds`, `waste_heat_reservoir` (ch. 12–17) | seven programs (69) |
+| `mechanical`, `soft_matter` | `hysterons`, `snap_latch`, `stochastic_resonance`, `transition_waves`, `phononic`, `elastic_reservoir`, `metronomes`, `fatigue`; `liquid_crystal_cell`, `active_nematic`, `hydrogel` (ch. 25–29, ch. 80) | eleven programs (145) |
+| `photonics` | `mesh`, `delay_reservoir`, `coherent_ising`, `kerr_comb`, `diffractive`, `conversion_wall` (ch. 30–34) | six programs (101) |
+| `spintronics`, `memristive` | `spin_torque_oscillator`, `macrospin`, `stochastic_junction`, `magnonic`, `skyrmion_track`; `memristor`, `crossbar`, `ionic_memristor`, `mott_oscillator` (ch. 35, 38–40) | nine programs (92) |
+| `probabilistic`, `analogue` | `pbits`, `thermodynamic_algebra`, `boltzmann_learning`; `analogue_computer`, `oscillator_ising`, `chaotic_reservoir` (ch. 36, 37, 80) | seven programs (106) |
+| `quantum` | `ising_reservoir`, `gate_processor`, `rydberg`, `cryogenics` (ch. 41–45) | four programs (59) |
+| `living`, `learning` | `cell_energy`, `toggle_switch`, `repressilator`, `gene_logic`, `bursting`, `quorum`, `escape`, `bioelectric`, `biosensor` (ch. 46–51); `physarum`, `stomata`, `microcosm`, `mycelium` (ch. 52–56); `coupled_learning`, `flow_learning`, `spring_learning` | sixteen programs (389) |
+| `geophysical`, `plasma`, `infrastructure` | `seismic_reservoir`, `weathering`, `observer` (ch. 57, 58, 61); `tearing_mode`, `alfven_waveguide` (ch. 59, 60); `power_grid`, `urban_fabric` (ch. 68, 69) | seven programs (58) |
+| `language` | `fock`, `grammar`, `concept_complexes`, `belief_diffusion`, `framing_holonomy`, `social_tipping`, `semantic_energy` (ch. 62–67) | seven programs (151) |
+
 The examples drawn in the gallery's §15 are run by [`research/experiments/2026-11-06-first-physical-substrates`](../../research/experiments/2026-11-06-first-physical-substrates/README.md).
 
 ## 5. Dependencies
 
-The foundations calx, morphe, physis and tyche, and heuresis when a substrate is configured by search. The general methods the simulators need go to the foundations first (ADR 0076 §2.6):
+The foundations calx, morphe, physis, tyche and, since ADR 0218, kinesis (whose braids of trajectories read the active nematic's defects), and heuresis when a substrate is configured by search. The general methods the simulators need go to the foundations first (ADR 0076 §2.6):
 
 - in physis: chaos and bifurcations, driven systems, the thermodynamic uncertainty relation, spin models and sandpiles, dual-rail compilation, adaptive Kirchhoff networks, waves and two-layer flow, qubit registers, unitary meshes;
 - in tyche: reservoirs and capacities, embeddings, dimensions and early warnings.
 
-No domain is declared yet. The organoids will declare neuroscience (its `snn`), and the swarms robotics (a module `swarm` it will gain), raising the domain to height 1. A substrate whose material's domain is only planned holds the least model its simulator needs, provisionally, until that domain is founded (ADR 0076 §2.5).
+No domain is declared yet; the provisional `language` family reads models the linguistics or sociology domain may claim (§6). The organoids will declare neuroscience (its `snn`), and the swarms robotics (a module `swarm` it will gain), raising the domain to height 1. A substrate whose material's domain is only planned holds the least model its simulator needs, provisionally, until that domain is founded (ADR 0076 §2.5).
 
 ## 6. Open Questions
 
@@ -108,6 +131,9 @@ No domain is declared yet. The organoids will declare neuroscience (its `snn`), 
 2. Whether the IR is calx's, extended with continuous time and a tolerance in place of a precision (calx's decision).
 3. Whether living neural tissue and engineered organisms are in scope beyond their simulation, and under what rule of ethics and containment.
 4. Which work draws the domain: a workbench of substrates, or Cosmopoiesis, which constructs worlds.
+5. Whether the provisional `language` family (Tier IV of the monograph: language and institutions as computing media) belongs here, or in the linguistics or sociology domain (ADR 0218).
+6. `fluids`'s `thermohaline` duplicates the climate domain's overturning in two boxes (ADR 0135): which keeps it.
+7. Laws written in families for want of time, to move to the foundations, each marked provisional where it stands: Coandă's mean passage time, porous media's self-dual lattice and Preisach relays, the KdV soliton, the Lugiato–Lefever equation, flux-form shallow water and the erodible tube network, Bose occupation, the power grid's complex determinant and polynomial roots, *Physarum*'s Steiner trees, survival of a drifted diffusion, the binomial comparison.
 
 ## 7. References
 

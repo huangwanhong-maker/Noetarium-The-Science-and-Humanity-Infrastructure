@@ -1,25 +1,30 @@
 # substrates: The Backends, One Family per Directory
 
-*Status: planned (ADR 0076 §2.4).* Each directory is a family of substrates that share their laws and their lowering, and each family is a target of the pipeline. Its first backend is a **simulator**; later backends are a **device**, through `observation/`, and a learned **surrogate** ([`runtime/`](../runtime/)).
+*Status: draft (ADR 0076 §2.4; since 2026-12-10 every family but swarms has simulators, and four families and a provisional fifth were added, [ADR 0218](../../../development/decisions/0218-a-simulator-for-every-family.md), proposed).* Each directory is a family of substrates that share their laws and their lowering, and each family is a target of the pipeline. Its first backend is a **simulator**; later backends are a **device**, through `observation/`, and a learned **surrogate** ([`runtime/`](../runtime/)).
 
 ## 1. The Families
 
-| Family | Substrates | First simulator to write |
+| Family | Substrates | Simulators |
 |---|---|---|
-| [`analogue-electronics`](analogue-electronics/) | analogue computers, programmable analogue arrays, CMOS oscillators and oscillator-based Ising machines | a netlist of integrators, summers and multipliers |
-| [`spintronics`](spintronics/) | spin-torque oscillators; magnetic networks, artificial spin ices; stochastic tunnel junctions | Slavin and Tiberkevich's auto-oscillator |
-| [`memristive`](memristive/) | memristors and crossbars; Mott switches and oscillators; phase-change memories | the HP memristor; the crossbar |
-| [`probabilistic`](probabilistic/) | p-bits and probabilistic computers; thermodynamic sampling and linear algebra | a network of p-bits |
-| [`photonics`](photonics/) | interferometer meshes; delay-loop reservoirs; coherent Ising machines | the delay loop |
-| [`chemical`](chemical/) | the BZ medium and its arrays; reaction networks as programs; electrochemical oscillators | the Oregonator |
-| [`molecular`](molecular/) | DNA strand displacement; enzymatic DNA networks | a formal network compiled to strand displacement |
-| [`fluids`](fluids/) | water in a tank; convection cells; rotating, stratified tanks; Faraday waves, walking droplets; capillary and foam networks; bubble logic; Phillips's machine | the convection cell and its Lorenz map |
-| [`soft-matter`](soft-matter/) | ionic membranes, hydrogels; liquid crystals, active nematics; active colloids | the liquid-crystal cell |
-| [`mechanical`](mechanical/) | metamaterials and hysterons; metronomes; soft bodies; granular media and landscapes | interacting hysterons |
-| [`learning-networks`](learning-networks/) | resistor, flow and spring networks that learn | coupled learning in a resistor network |
-| [`living`](living/) | mycelium; *Physarum*; ecological microcosms; gene circuits; biofilms; neural cultures and organoids | the repressilator and the toggle switch |
-| [`quantum`](quantum/) | quantum reservoirs | a transverse-field Ising reservoir |
-| [`swarms`](swarms/) | robot swarms | gradients on the swarm's graph |
+| [`analogue-electronics`](analogue-electronics/) | analogue computers, programmable analogue arrays, CMOS oscillators and oscillator-based Ising machines | written: four |
+| [`spintronics`](spintronics/) | spin-torque oscillators; magnetic networks, artificial spin ices; stochastic tunnel junctions | written: five |
+| [`memristive`](memristive/) | memristors and crossbars; Mott switches and oscillators; phase-change memories | written: four |
+| [`probabilistic`](probabilistic/) | p-bits and probabilistic computers; thermodynamic sampling and linear algebra | written: three |
+| [`photonics`](photonics/) | interferometer meshes; delay-loop reservoirs; coherent Ising machines | written: six |
+| [`chemical`](chemical/) | the BZ medium and its arrays; reaction networks as programs; electrochemical oscillators | written: sixteen |
+| [`molecular`](molecular/) | DNA strand displacement; enzymatic DNA networks | written: five |
+| [`fluids`](fluids/) | water in a tank; convection cells; rotating, stratified tanks; Faraday waves, walking droplets; capillary and foam networks; bubble logic; Phillips's machine | written: twenty-three |
+| [`soft-matter`](soft-matter/) | ionic membranes, hydrogels; liquid crystals, active nematics; active colloids | written: three |
+| [`mechanical`](mechanical/) | metamaterials and hysterons; metronomes; soft bodies; granular media and landscapes | written: eight |
+| [`learning-networks`](learning-networks/) | resistor, flow and spring networks that learn | written: three |
+| [`living`](living/) | mycelium; *Physarum*; ecological microcosms; gene circuits; biofilms; neural cultures and organoids | written: thirteen; neural cultures and organoids planned |
+| [`quantum`](quantum/) | quantum reservoirs | written: four |
+| [`swarms`](swarms/) | robot swarms | written: none; planned: gradients on the swarm's graph |
+| [`thermal`](thermal/) | thermal diodes, transistors and latches; phase-change cells; heat waves; radiative switches; waste-heat reservoirs | written: seven |
+| [`geophysical`](geophysical/) | the layered crust; weathering; observers of an unstable medium | written: three |
+| [`plasma`](plasma/) | the tearing mode; the Alfvén waveguide | written: two |
+| [`infrastructure`](infrastructure/) | the power grid; district heating | written: two |
+| [`language`](language/) (provisional) | language and institutions as computing media (the monograph's Tier IV) | written: seven |
 
 ## 2. The Contract of a Simulator
 

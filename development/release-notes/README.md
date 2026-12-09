@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better, in t
 
 | Date | Commits |
 |---|---|
+| [2026-12-10](2026-12-10.md) | A simulator for every family of physical computing: the monograph's and the manuscripts' substrates simulated, four new families and a provisional fifth, the wall-plug account, one benchmark for every reservoir |
 | [2026-12-06](2026-12-06.md) | Machines that compute with spikes: the computer-engineering domain, the neuromorphic-computing bridge, an experiment and a survey; the paper on language in place and relation |
 | [2026-12-05](2026-12-05.md) | Language in place and relation: the linguistics domain, Glossotheca and a corpus of Melbourne's public art |
 | [2026-12-04](2026-12-04.md) | Substructures and influence, searched by any algorithm, and a survey of the models of nature; scrutiny of laws: readings, regimes and results in declared spaces; a discussion paper on who may judge in human–AI communities; norms read from the record, the charter as one of their carriers |
