@@ -1,12 +1,12 @@
 {
-  "title": "Energeia's engines",
-  "about": "The API's physical-computing engines, compiled with g++ 11 or later into data/cache/engines/api/physical-computing/: the ledger and one engine for each family of substrates, a minute or two each. Each is compiled again when its sources change. Energeia needs no data: every run is a simulation and every figure of energy a declared profile of the domain.",
+  "title": "The Emerging Computing Workbench's engines",
+  "about": "The API's physical-computing engines, compiled with g++ 11 or later into data/cache/engines/api/physical-computing/: the ledger and one engine for each family of substrates, a minute or two each. Each is compiled again when its sources change. The workbench needs no data: every run is a simulation, and every figure of energy is declared in the domain's profiles, systems and device presets.",
   "steps": [
     {
       "id": "ledger",
       "title": "The ledger: the account of a verified result alone",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "ledger"
       ],
@@ -16,7 +16,7 @@
       "id": "fluids",
       "title": "The fluids family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "fluids"
       ],
@@ -26,7 +26,7 @@
       "id": "chemical",
       "title": "The chemical family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "chemical"
       ],
@@ -36,7 +36,7 @@
       "id": "molecular",
       "title": "The molecular family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "molecular"
       ],
@@ -46,7 +46,7 @@
       "id": "photonics",
       "title": "The photonics family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "photonics"
       ],
@@ -56,7 +56,7 @@
       "id": "probabilistic",
       "title": "The probabilistic family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "probabilistic"
       ],
@@ -66,7 +66,7 @@
       "id": "analogue",
       "title": "The analogue family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "analogue"
       ],
@@ -76,7 +76,7 @@
       "id": "living",
       "title": "The living family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "living"
       ],
@@ -86,7 +86,7 @@
       "id": "learning",
       "title": "The learning family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "learning"
       ],
@@ -96,7 +96,7 @@
       "id": "spintronics",
       "title": "The spintronics family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "spintronics"
       ],
@@ -106,7 +106,7 @@
       "id": "memristive",
       "title": "The memristive family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "memristive"
       ],
@@ -116,7 +116,7 @@
       "id": "thermal",
       "title": "The thermal family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "thermal"
       ],
@@ -126,7 +126,7 @@
       "id": "geophysical",
       "title": "The geophysical family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "geophysical"
       ],
@@ -136,7 +136,7 @@
       "id": "plasma",
       "title": "The plasma family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "plasma"
       ],
@@ -146,7 +146,7 @@
       "id": "infrastructure",
       "title": "The infrastructure family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "infrastructure"
       ],
@@ -156,7 +156,7 @@
       "id": "quantum",
       "title": "The quantum family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "quantum"
       ],
@@ -166,7 +166,7 @@
       "id": "mechanical",
       "title": "The mechanical family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "mechanical"
       ],
@@ -176,7 +176,7 @@
       "id": "soft_matter",
       "title": "The soft matter family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "soft_matter"
       ],
@@ -186,7 +186,7 @@
       "id": "language",
       "title": "The language family's simulators",
       "run": [
-        "applications/energeia/engine.py",
+        "applications/emerging-computing-workbench/engine.py",
         "build",
         "language"
       ],

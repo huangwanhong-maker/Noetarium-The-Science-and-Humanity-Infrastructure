@@ -248,4 +248,39 @@ No foundation file was written. Two general methods sit in `drift.hpp`, each mar
 
 `check_overheads` (59) holds the floors, the repetitions, a worked account by hand, cooling, the source's losses, a fault and a declared zero to their values. It checks Proposition 1 on 300 random boxes at every corner and at interior points, together with the tornado, the verdicts with their tie, utilisation and agreement with §5's wall-plug account.
 
-The API composes it with the simulators (`api/cpp/science/physical_computing.hpp`, an engine for each family and one for the account alone, `science.physical_computing`), and the work Energeia (`applications/energeia`) runs them together and draws every account.
+The API composes it with the simulators (`api/cpp/science/physical_computing.hpp`, an engine for each family and one for the account alone, `science.physical_computing`), and the Emerging Computing Workbench (`applications/emerging-computing-workbench`, called Energeia until ADR 0224) runs them together and draws every account.
+
+## 8. Hardware and its Surroundings
+
+`hardware/` ([ADR 0224](../../../development/decisions/0224-hardware-and-its-surroundings.md); theory note §1.8) books a verified result on the devices that run a substrate, in the zones they stand in and the environment around them, rather than on a profile's eleven formulas. A profile becomes one case of a system.
+
+- **`system.hpp`: the objects.** A system is S = (E, Z, D, φ, ζ, σ, ρ): an environment of conditions (the ambient temperature, the PUE, any condition a law reads), thermal zones held at a temperature or following the ambient, and devices. Each device has a kind, parameters, a supply that feeds it, a zone it dissipates into, a stage it books to, and roles: a source supplies a core, a refrigerator cools one zone and rejects to another, a drive of role `run` carries the power the run delivers into the medium. Every figure is a quantity: an interval with a grade and a source, and optionally a law (exponential, linear or Arrhenius) carrying it with a condition or its zone's temperature.
+- **`models.hpp`: eighteen kinds.** core, converter, transducer, detector, memory, link, source, drive, pump, heater, refrigerator, controller, consumable, verifier, fabrication, supply, standby and generic. Each declares its inputs with their units, admissible ranges and the direction in which they move its energy, and computes its energy, its draw while waiting, its embodied energy and its heat. A model owes three things: M1, monotone in every input in its declared direction; M2, branches on what is declared and never on values; M3, every input read through the account's reader. A new kind is a new model registered, with no other change; a new device of a known kind is data.
+- **`account.hpp`: the account.** Cores first, then the ordinary devices, the sources, and the refrigerators in cascade order. Each device leaves its heat in its zone; a refrigerator lifts its zone's heat by Carnot's factor at a declared fraction, by a specific power, or at a constant input power with its capacity checked. Supplies' losses are booked with each device fed, and the PUE multiplies what is electrical. A first pass at the midpoints records every use of every variable with its direction. With no variable mixed, the account is exact at two corners (Proposition 2, which generalises Proposition 1). Otherwise the mixed variables' box is cut into cells (4,096 by default). The total is then an enclosure, with the interval actually attained inside it and the mixed variables named. A cold zone into which heat arrives and that no refrigerator cools is named as a fault. Stages, floors, the tornado, utilisation and verdicts are those of `overheads.hpp`.
+- **`from_profile`.** It translates a profile into a system whose account is the profile's, stage by stage (Proposition 3). `sweep` gives the account with one variable held at each value in turn.
+
+Its data are the domain's:
+
+- [`../devices/`](../devices/) (`noetarium.devices/1`): 125 presets in two catalogues, every figure with its grade and source, 164 of grade B and 85 of grade C:
+  - electronics: converters, detectors, transducers, memories, links, controllers, supplies;
+  - thermal and mechanical: refrigerators from Peltier stages to dilution units, heaters, sources, drives, pumps, consumables, fabrication.
+- [`../systems/`](../systems/) (`noetarium.hardware/1`): three examples, each naming the profile it opens into devices.
+  - **`photonics.bench`:** the interferometer mesh on a Peltier mount held at 25 °C, a DFB laser with its own cooler, an RF DAC, Mach–Zehnder modulators, receivers, ADCs, an FPGA and an 80 PLUS Gold supply. The mount both heats and cools, so the ambient is mixed and the account an enclosure.
+  - **`quantum.dilution`:** the superconducting processor behind a pulse tube at 4 K and a dilution unit at 20 mK, with racks of electronics and a cryogenic amplifier.
+  - **`chemical.incubator`:** the BZ reservoir in an incubator at 37 °C, with an LED, a peristaltic pump, a stirrer and a camera.
+
+`check_hardware` (63) holds every kind's model to a case worked by hand, and the account to these:
+
+- a core at 4 K behind a refrigerator, with its Carnot floor;
+- two ideal stages of a cryostat costing what one ideal stage does from 0.1 K to 300 K, the still receiving the heat and work of the stage below;
+- a refrigerator's capacity checked as a fault;
+- supplies in a chain, their losses booked with what they feed, and the PUE leaving consumables untouched;
+- drives that carry the run's delivered power once;
+- laws exponential, Arrhenius and linear;
+- an uncooled cold zone named as a fault;
+- Proposition 2 on random systems at every corner;
+- a thermostat against the ambient: an enclosure that tightens with more cells and holds every sampled total, its low end within 1 % of the true least and its attained end within 0.1 %;
+- the translation of 300 random profiles, stage by stage, with their floors and what is missing;
+- nine refusals: an unknown kind, a key the kind does not read, a figure out of range or in the wrong unit, a feed from what is no supply, supplies in a cycle, two refrigerators on one zone, a generic device with no stage, and a law reading an undeclared condition.
+
+The API's checks (`api/tests/check_physical_computing.py`) translate every profile of the domain and compare the accounts, and book every preset and every example system.

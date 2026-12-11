@@ -1,0 +1,227 @@
+{
+  "format": "noetarium.hardware/1",
+  "id": "quantum.dilution",
+  "substrate": "quantum.superconducting-processor",
+  "title": "A superconducting processor in a dilution refrigerator",
+  "about": "A few transmons on the mixing-chamber plate of a cryogen-free dilution refrigerator: a PT415 pulse tube holds the 4 K plate, which carries the first-stage readout amplifiers and the leak of the mixture's condensing line; the dilution unit's gas handling pumps, at room temperature, hold the mixing chamber at 20 mK; the control and readout racks draw the power the run computes. Both refrigerators run through the waiting between results.",
+  "environment": {
+    "ambient_temperature": {
+      "value": [
+        291,
+        301
+      ],
+      "unit": "K",
+      "grade": "C",
+      "source": "declared: a laboratory held at 18–28 °C"
+    },
+    "pue": {
+      "value": [
+        1.1,
+        1.6
+      ],
+      "unit": "1",
+      "grade": "C",
+      "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    }
+  },
+  "operation": {
+    "utilisation": {
+      "value": [
+        0.1,
+        0.9
+      ],
+      "grade": "C",
+      "unit": "1",
+      "source": "declared: the share of the time the substrate computes"
+    }
+  },
+  "zones": [
+    {
+      "id": "4K",
+      "title": "the 4 K plate",
+      "temperature": {
+        "value": 4.2,
+        "unit": "K",
+        "grade": "B",
+        "source": "the PT415's rated point (refrigerator.pulse-tube-4k-pt415)"
+      }
+    },
+    {
+      "id": "mixing",
+      "title": "the mixing chamber",
+      "temperature": {
+        "value": 0.02,
+        "unit": "K",
+        "grade": "B",
+        "source": "the LD450's specified 20 mK (refrigerator.dilution-ld450-20mk); the profile declares 15 mK"
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "qubits",
+      "kind": "core",
+      "title": "the transmons",
+      "zone": "mixing",
+      "parameters": {}
+    },
+    {
+      "id": "racks",
+      "kind": "drive",
+      "role": "run",
+      "title": "control and readout racks (the run's power)",
+      "fed_by": "psu",
+      "parameters": {
+        "efficiency": {
+          "value": 1,
+          "unit": "1",
+          "grade": "C",
+          "source": "declared: the run's figure is the racks' wall power, ch. 44's table"
+        }
+      }
+    },
+    {
+      "id": "hemt",
+      "preset": "generic.snspd-amplifier-cryogenic",
+      "title": "the first-stage amplifiers at 4 K",
+      "zone": "4K",
+      "reason": "an SNSPD's first-stage cryogenic amplifier, taken for a transmon readout line's HEMT of the same class",
+      "parameters": {
+        "count": {
+          "value": [
+            1,
+            2
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "declared: one or two readout lines for a few qubits"
+        }
+      }
+    },
+    {
+      "id": "pulse-tube",
+      "preset": "refrigerator.pulse-tube-4k-pt415",
+      "title": "the PT415 pulse tube",
+      "cools": "4K",
+      "rejects_to": "room",
+      "parameters": {
+        "heat_leak": {
+          "value": [
+            0.2,
+            0.8
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "declared: the mixture's condensing line and the wiring's conduction onto the 4 K plate; no measurement known to us"
+        }
+      }
+    },
+    {
+      "id": "dilution-unit",
+      "kind": "refrigerator",
+      "title": "the dilution unit's gas handling",
+      "cools": "mixing",
+      "rejects_to": "room",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            300,
+            1200
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "declared: a scroll pump at 280 W (generic.scroll-pump-nxds10i) and a turbomolecular pump at 10–110 W (generic.turbomolecular-pump-hipace80) with valves and controls; the gas handling system's own draw is not published (thermal-and-mechanical catalogue)"
+        },
+        "capacity": {
+          "value": 1.4e-05,
+          "unit": "W",
+          "grade": "B",
+          "source": "preset refrigerator.dilution-ld450-20mk: Bluefors, 14 µW at 20 mK"
+        },
+        "cold_temperature": {
+          "value": 0.02,
+          "unit": "K",
+          "grade": "B",
+          "source": "the same"
+        }
+      }
+    },
+    {
+      "id": "host",
+      "preset": "controller.desktop-computer",
+      "title": "the host computer"
+    },
+    {
+      "id": "psu",
+      "preset": "supply.psu-80plus-titanium",
+      "title": "the racks' supplies"
+    },
+    {
+      "id": "cryostat-making",
+      "preset": "fabrication.dilution-refrigerator",
+      "title": "making the cryostat"
+    },
+    {
+      "id": "dac",
+      "kind": "converter",
+      "title": "the pulses' DACs (in the racks)",
+      "role": "input",
+      "parameters": {
+        "fom": {
+          "value": 0,
+          "grade": "C",
+          "unit": "J/step",
+          "source": "declared",
+          "reason": "the AWGs' converters are inside the racks' power, booked under drive (ch. 44's table does not split DACs from ADCs)"
+        }
+      }
+    },
+    {
+      "id": "adc",
+      "kind": "converter",
+      "title": "the readout's ADCs (in the racks)",
+      "role": "output",
+      "parameters": {
+        "fom": {
+          "value": 0,
+          "grade": "C",
+          "unit": "J/step",
+          "source": "declared",
+          "reason": "the readout's digitisers are inside the racks' power, booked under drive"
+        }
+      }
+    },
+    {
+      "id": "memory",
+      "kind": "memory",
+      "title": "the shots' memory",
+      "carries": "memory",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "unit": "J/bit",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        }
+      }
+    },
+    {
+      "id": "verifier",
+      "kind": "verifier",
+      "title": "the check of an energy",
+      "parameters": {
+        "energy": {
+          "value": 0,
+          "grade": "C",
+          "unit": "J",
+          "source": "declared",
+          "reason": "the measured energy is the result; nothing checks it"
+        }
+      }
+    }
+  ]
+}

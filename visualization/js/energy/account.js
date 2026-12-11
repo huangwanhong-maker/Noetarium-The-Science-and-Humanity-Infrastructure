@@ -33,6 +33,15 @@ export const STAGE_INKS = {
   verification: '#9a9196',  // eleven stages and ten inks: verification, most often declared zero, takes a neutral grey
 };
 
+// A parameter's key in words; a system's variables are named by their ids (device.laser.efficiency → laser: efficiency).
+const keyName = (k) => {
+  const parts = String(k).split('.');
+  if (parts.length < 2) return String(k).replaceAll('_', ' ');
+  const words = (x) => x.replaceAll('_', ' ');
+  if (parts[0] === 'device' || parts[0] === 'zone') return `${words(parts.slice(1, -1).join('.'))}: ${words(parts[parts.length - 1])}`;
+  return `${words(parts[0])}: ${words(parts.slice(1).join('.'))}`;
+};
+
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const PREFIXES = [[1e9, 'GJ'], [1e6, 'MJ'], [1e3, 'kJ'], [1, 'J'], [1e-3, 'mJ'], [1e-6, 'µJ'], [1e-9, 'nJ'], [1e-12, 'pJ'], [1e-15, 'fJ'], [1e-18, 'aJ'], [1e-21, 'zJ'], [1e-24, 'yJ']];
@@ -197,7 +206,7 @@ export function svgTornado(account, options = {}) {
   g += `<line class="e-centre" x1="${x(centre).toFixed(1)}" y1="${top - 6}" x2="${x(centre).toFixed(1)}" y2="${height - bottom}"/>`;
   items.forEach((t, i) => {
     const cy = top + i * rowH + rowH / 2, a = Math.min(t.low, t.high), b = Math.max(t.low, t.high);
-    g += `<g class="e-row" data-key="${esc(t.key)}"><text class="e-label" x="0" y="${cy + 4}">${esc(t.key.replaceAll('_', ' '))} <tspan class="e-grade">${esc(t.grade ? 'grade ' + t.grade : '')}</tspan></text>`;
+    g += `<g class="e-row" data-key="${esc(t.key)}"><text class="e-label" x="0" y="${cy + 4}">${esc(keyName(t.key))} <tspan class="e-grade">${esc(t.grade ? 'grade ' + t.grade : '')}</tspan></text>`;
     g += `<rect class="e-swing" x="${x(a).toFixed(1)}" y="${cy - 7}" width="${Math.max(1.5, x(b) - x(a)).toFixed(1)}" height="14"/>`;
     g += `<text class="e-words" x="${width}" y="${cy + 4}" text-anchor="end">×${esc(ratio(Math.exp(t.log_swing ?? 0)))} · ${esc(joules(a))} – ${esc(joules(b))}</text></g>`;
   });

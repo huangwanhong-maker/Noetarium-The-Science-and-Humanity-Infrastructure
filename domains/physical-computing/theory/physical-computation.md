@@ -86,7 +86,7 @@ Simulating asks for breadth and producing for depth: this is §1.3 again, seen f
 
 ### 1.7 The Account of a Verified Result at Every Stage
 
-§1.5 names the terms of a verified result's cost. The domain's `computer::overheads` books them from physical parameters ([ADR 0223](../../../development/decisions/0223-energeia-the-energy-of-a-verified-result.md)), and the work Energeia draws them.
+§1.5 names the terms of a verified result's cost. The domain's `computer::overheads` books them from physical parameters ([ADR 0223](../../../development/decisions/0223-energeia-the-energy-of-a-verified-result.md)), and the Emerging Computing Workbench (called Energeia until [ADR 0224](../../../development/decisions/0224-hardware-and-its-surroundings.md)) draws them.
 
 **Definition.** A *profile* $P$ is a finite set of parameters $k$, each with an interval $I_k = [\ell_k, u_k]$, a grade (A measured, B derived from a model, C declared) and a source. A *workload* $W$ is what one run of a simulator reports: its duration $t$, the core's energy $e_{\text{core}}$ or its number of operations, the values and bits read in and out, the power delivered into the medium, a run's error $\sigma$ or probability of success $p$. Write $x \in B = \prod_k I_k$ for a point of the box of declared figures. The account books one verified result in eleven stages $s$: encoding, core, readout, memory and I/O, drive, control, cooling, consumables, idle, verification and embodied. With the facility's $\mathrm{PUE}$ and the repetitions $n$ a verified result needs,
 $$ E(x) = \sum_s E_s(x), \qquad n = \Big\lceil (\sigma/\tau)^2 \Big\rceil \ \text{(averaging)} \quad\text{or}\quad n = \Big\lceil \frac{\ln \delta}{\ln (1 - p)} \Big\rceil \ \text{(success with confidence } 1 - \delta\text{)}, $$
@@ -98,11 +98,58 @@ where the per-run stages carry the factor $n$, the electrical stages (all but co
 
 The hypothesis holds of the account: energies, powers, durations, bits, errors, the PUE, the confidence and the hot temperature have $d_k = +1$; efficiencies, the utilisation, reuse, the lifetime, the cold temperature, Carnot's fraction, the results per calibration, the target error and the probability of success have $d_k = -1$. Each enters every stage in that one direction, through products, quotients and the monotone step functions $\lceil\cdot\rceil$ and $\max(1, \cdot)$. `check_overheads` holds it to every corner and to interior points of 300 random boxes. Shares and factors, being ratios of stages that share parameters, are only enclosed by the quotients of the ends; the ratio of two accounts with no parameter in common is exact.
 
-**Corollary** (verdicts). *Let $R = E_{\text{baseline}} / E_{\text{substrate}}$ over the product of their boxes. A missing stage can only raise its side. So a verdict "superior" ($\min R > 1$) can be overturned only by a stage missing on the substrate's side, a verdict "inferior" ($\max R < 1$) only by one missing on the baseline's.* Energeia reports a verdict that could be overturned so as holding *on what is declared*.
+**Corollary** (verdicts). *Let $R = E_{\text{baseline}} / E_{\text{substrate}}$ over the product of their boxes. A missing stage can only raise its side. So a verdict "superior" ($\min R > 1$) can be overturned only by a stage missing on the substrate's side, a verdict "inferior" ($\max R < 1$) only by one missing on the baseline's.* The workbench reports a verdict that could be overturned so as holding *on what is declared*.
 
 **Floors.** Beneath each stage, where physics gives one: $k_B T \ln 2$ per bit erased (Landauer 1961) or carried through thermal noise (Shannon 1949); $8 k_B T\,\mathrm{SNR}$ per conversion of $b$ effective bits, $\mathrm{SNR} = 1.5 \cdot 4^b$ (Murmann 2008); $\mathrm{SNR}$ photons of $h\nu$ per optical reading; $2 k_B T / \epsilon^2$ for a current read to relative precision $\epsilon$ (§1.5); Carnot's work for heat lifted; the Gibbs energy a reaction consumes. A declared figure whose stage falls below its floor is a fault of the profile. No floor is known for control, verification or the energy of making a device. The power delivered into the medium at efficiency one is shown beside the drive as a reference, not a floor.
 
 *Remark.* The account separates what a report of the primitive shows from what a result costs. On the simulators run together (ADR 0223, §4.2), the core is less than a hundredth of the whole in 51 of the 92 accounts that book it, and more than half in eight: the waiting between results, the controller, the source that feeds the primitive, the consumables and the making of the device decide. A comparison at the core alone and one at the wall plug can reach opposite verdicts, and both are reported.
+
+### 1.8 Hardware and its Surroundings
+
+A profile gives one formula a stage. Real hardware is more various. A photonic chip has a laser and its thermoelectric cooler, modulators, photodiodes with their amplifiers, converters, a link to a host, a controller and a heater holding the chip above a room whose temperature moves. A superconducting processor sits behind a pulse tube and a dilution unit, with racks of electronics. A chemical reactor needs an incubator, pumps and a camera. The domain's `computer::hardware` books such a computer from its devices ([ADR 0224](../../../development/decisions/0224-hardware-and-its-surroundings.md)).
+
+**Definition.** A *system* is $S = (E, Z, D, \varphi, \zeta, \sigma, \rho)$:
+
+- $E$, the environment: conditions such as the ambient temperature and the facility's PUE;
+- $Z$, the thermal zones, each held at a temperature or following the ambient;
+- $D$, the devices, each of a kind $\kappa(d)$ whose model computes its energy from its parameters $\theta_d$;
+- $\varphi(d) \in D \cup \{\text{wall}\}$, the supply that feeds $d$;
+- $\zeta(d) \in Z$, the zone $d$ dissipates into;
+- $\sigma(d)$, the stage of the eleven it books to;
+- $\rho$, the roles that tie devices together: a source supplies a core, a refrigerator cools one zone and rejects to another, a drive carries the power the run delivers into the medium.
+
+Every parameter, condition, held temperature and operating figure is a *variable*: an interval with a grade and a source, and optionally a law (exponential, linear or Arrhenius) that carries it with a condition or with its zone's temperature. Write $x \in B$ for a point of the box of variables. A model computes, at $x$, a device's energy per verified result $e_d(x)$, its draw while the system waits $w_d(x)$, its embodied energy $m_d(x)$ and the heat $h_d(x)$ it leaves in its zone. Each refrigerator $r$ reads the heat $Q_{\zeta}(x)$ arriving in the zone it cools, and leaves what it lifted and what it drew in the zone it rejects to. Refrigerators are evaluated in an order in which a stage rejecting into a colder stage's zone comes first. Write $\varphi^*(d)$ for the chain of supplies from $d$ to the wall, and $\eta_q$ for a supply's efficiency. Then
+$$ E(x) = \sum_{d \in D} \Big[ \frac{\mathrm{PUE}^{[d \text{ electrical}]}}{\prod_{q \in \varphi^*(d)} \eta_q(x)} \big( e_d(x) + w_d(x) \big) + m_d(x) \Big], $$
+and the stage $s$ is the same sum over the devices with $\sigma(d) = s$.
+
+A model owes three things (`system.hpp`):
+
+- **M1:** each of $e_d, w_d, m_d, h_d$ is monotone in every input it reads, in the direction it declares, and $h_d$ moves with $e_d$ or not at all;
+- **M2:** its branches depend on which inputs are declared, never on their values;
+- **M3:** it reads every input through the account's reader, which records each use and its direction.
+
+A variable is *mixed* when its uses go in both directions. The ambient is the usual one: a heater holding a zone above it falls as it rises, and a refrigerator rejecting to it rises.
+
+**Proposition 2** (exactness, or an enclosure with its attained interval). *Let every model satisfy M1–M3.*
+
+1. *If no variable is mixed, $E$ attains its minimum and maximum over $B$ at two opposite corners, and the account's interval is exact.*
+2. *Otherwise let $M$ be the mixed variables. Partition their box into cells $C$. On each cell put every use at the end its direction asks for, and every other variable at its corner. This gives $\underline{E}(C) \le \min_C E$ and $\overline{E}(C) \ge \max_C E$. The total at the cell's midpoint with the other variables at their corners is a value $E(\hat x_C)$ attained in $B$. Hence*
+$$ \min_C \underline{E}(C) \;\le\; \min_B E \;\le\; \min_C E(\hat x^-_C), \qquad \max_C E(\hat x^+_C) \;\le\; \max_B E \;\le\; \max_C \overline{E}(C). $$
+   *Where every model is continuous in the mixed variables, both bounds converge to the range as the cells shrink.*
+
+*Proof.* (1) Each use of a variable moves its device's energy in one direction by M1, and every variable's uses agree. So moving one coordinate at a time to the end its uses ask for lowers every device's energy at once. The zones' heats move with their devices' energies, also by M1, so each refrigerator's energy is least at that corner too. The supplies' efficiencies and the PUE enter in one direction by construction. The rest is Proposition 1's argument.
+
+(2) Write $E(x) = F(x_{u_1}, x_{u_2}, \ldots)$ with one argument for each use $u$. $F$ is monotone in each argument by M1, and M2 keeps its form fixed over $B$. Setting each argument to the end of its cell that its direction asks for bounds $F$, and so $E$, on the cell. $E(\hat x_C)$ is a value of $E$ at a point of $B$. As the cells' diameters go to zero, the arguments for the uses of one variable come together. $F$ is uniformly continuous on the compact box, so $\overline{E}(C) - \underline{E}(C) \to 0$. $\square$
+
+*Remark.* Proposition 1 is the case of Proposition 2 with one device a stage and nothing mixed. The account reports the outer bounds as its total and the attained values as its inner interval. When it is an enclosure, it says so and names the mixed variables. The true least total lies between the two low ends, the true greatest between the two high ends.
+
+**Proposition 3** (a profile is a system). *For every profile $P$ there is a system $S_P$ whose variables are $P$'s parameters with their directions. It has a device for each part of a stage whose figures $P$ declares: the input converter and transducer, the core, the output converter and detector, the memory, the drive and the source that feeds the core, the controller, the refrigerator, the consumables, the standby draw, the verifier and the fabrication. No variable of $S_P$ is mixed, and $E_{S_P}(x) = E_P(x)$ stage by stage for every $x \in B$.*
+
+`from_profile` builds $S_P$. The identity is checked on all 135 profiles of the domain, under averaging and with no repetitions, at both ends of every stage. So the two descriptions agree where they meet, and a system is a profile opened into its devices.
+
+**Composition of cooling.** A cascade composes as Carnot's factors do. Heat $Q$ at $T_c$, lifted to $T_m$ at a fraction $f_1$ of Carnot's coefficient, leaves $Q + W_1$ at $T_m$, where $W_1 = Q (T_m/T_c - 1)/f_1$. A second stage lifting that to $T_h$ draws $W_2 = (Q + W_1)(T_h/T_m - 1)/f_2$. At $f_1 = f_2 = 1$ the whole is $Q (T_h/T_c - 1)$, a single Carnot lift. A refrigerator declared by a constant input power books that power whatever its load, and its capacity, where declared, is checked against the heat it must lift. A zone held below the ambient into which heat arrives and that no refrigerator cools is named as a fault: its cooling is not booked, never booked as nought.
+
+*Caveat.* Devices are additive, and their parameters independent except as the system ties them (zones, supplies, sources, the drive). A model's physics is no better than its declared figures. The device catalogues give most figures grade B, from datasheets and published measurements, and the rest grade C.
 
 ## 2. Placement
 

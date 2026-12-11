@@ -1,6 +1,6 @@
-"""Checks of Energeia's server (ADR 0223), run by tests/run-tests.mjs or alone:
+"""Checks of the Emerging Computing Workbench's server (ADR 0223, ADR 0224), run by tests/run-tests.mjs or alone:
 
-    python applications/energeia/tests/check_energeia.py [--quick]
+    python applications/emerging-computing-workbench/tests/check_workbench.py [--quick]
 
 The server is started on a free port. Its engines are listed; every built family's experiments are in the catalogue, each naming a
 declared profile and a declared baseline; the profiles have one id each and every figure a grade and a source. The floors at 300 K
@@ -38,7 +38,7 @@ def emit(record: dict) -> None:
 
 
 def assert_(name: str, ok: bool, detail="") -> None:
-    emit({"kind": "assert", "name": "energeia: " + name, "ok": bool(ok), "detail": "" if ok else str(detail)[:900]})
+    emit({"kind": "assert", "name": "emerging computing workbench: " + name, "ok": bool(ok), "detail": "" if ok else str(detail)[:900]})
 
 
 def free_port() -> int:
@@ -104,12 +104,92 @@ def check_account(name: str, en: dict) -> None:
                 (c["standing"] == "on what is declared") == bool(provisional) or v == "tie", (v, c.get("standing"), c.get("substrate_missing"), c.get("baseline_missing")))
 
 
+def check_hardware(base: str, cat: list, profiles: dict) -> None:
+    """Systems of devices in their surroundings (ADR 0224): the kinds, the presets and the examples are served; a profile
+    translated into devices books what the profile books; an example system runs in the place of its substrate's profile; a
+    figure of a device changed by hand moves the account; a sweep's every point lies within its enclosure."""
+    code, kinds = request(base, "/api/kinds")
+    names = {k["kind"] for k in kinds} if code == 200 and isinstance(kinds, list) else set()
+    assert_("the kinds of device are served, each with its inputs and its stage", code == 200 and {"core", "refrigerator", "heater", "drive", "supply"} <= names
+            and all(isinstance(k.get("inputs"), list) and k.get("stage") for k in kinds), (code, sorted(names)))
+    code, devices = request(base, "/api/devices")
+    assert_("the device presets are served, every figure with a grade and a source", code == 200 and len(devices) >= 100 and all(
+        q.get("grade") in ("A", "B", "C") and (q.get("source") or q.get("reason")) for d in devices.values() for q in d["parameters"].values()),
+            (code, len(devices) if isinstance(devices, dict) else devices))
+    assert_("every preset is of a known kind", all(d["kind"] in names for d in devices.values()), sorted({d["kind"] for d in devices.values()} - names))
+    code, systems = request(base, "/api/systems")
+    assert_("the example systems are served with their presets resolved", code == 200 and len(systems) >= 3 and not any(s.get("fault") for s in systems.values()),
+            (code, {k: v.get("fault") for k, v in (systems or {}).items()}))
+    by_id = {e["id"]: e for e in cat}
+
+    e = next((x for x in cat if x["family"] == "photonics"), cat[0])
+    _, first = request(base, "/api/run", {"experiment": e["id"], "params": {}})
+    w, rule = first["energy"]["workload"], first["energy"]["account"]["rule"]
+    code, tr = request(base, "/api/translate", {"profile": e["profile"]})
+    assert_("a profile is translated into a system of devices", code == 200 and tr["system"]["devices"], (code, tr))
+    code, acc = request(base, "/api/account", {"system": tr["system"], "workload": w, "rule": rule})
+    ok = code == 200 and close(acc["account"]["total"][0], first["energy"]["account"]["total"][0], 1e-9) and close(acc["account"]["total"][1], first["energy"]["account"]["total"][1], 1e-9)
+    assert_("a profile's translation books what the profile books", ok, (code, acc.get("account", {}).get("total") if isinstance(acc, dict) else acc, first["energy"]["account"]["total"]))
+    assert_("an account of a system names its devices, each with its energy", code == 200 and acc["account"].get("devices") and all(
+        len(d["total"]) == 2 and d["total"][0] <= d["total"][1] for d in acc["account"]["devices"]), acc.get("account", {}).keys() if isinstance(acc, dict) else acc)
+
+    for sid, s in systems.items():
+        sub = s.get("substrate")
+        exp = next((x for x in cat if x["profile"] == sub), None)
+        if exp is None:
+            emit({"kind": "skip", "name": f"emerging computing workbench: {sid}: no built experiment declares {sub}"})
+            continue
+        code, ans = request(base, "/api/run", {"experiment": exp["id"], "params": {}, "system": sid})
+        if code != 200:
+            assert_(f"{sid}: runs {exp['id']} in the place of its profile", False, ans)
+            continue
+        a = ans["energy"]["account"]
+        assert_(f"{sid}: runs {exp['id']} in the place of its profile", a.get("devices") and a["total"][0] <= a["total"][1], a.get("total"))
+        assert_(f"{sid}: no device is at fault", not a.get("device_faults"), a.get("device_faults"))
+        lo, hi = a["total"]
+        sum_lo = sum(st["energy"][0] for st in a["stages"] if st["present"])
+        sum_hi = sum(st["energy"][1] for st in a["stages"] if st["present"])
+        if a.get("exact", True):
+            assert_(f"{sid}: exact, and its whole's ends the sums of its stages' ends", close(lo, sum_lo, 1e-7) and close(hi, sum_hi, 1e-7), (lo, sum_lo, hi, sum_hi))
+        else:
+            inner = a.get("inner") or [lo, hi]
+            assert_(f"{sid}: an enclosure says which variables move it both ways, and holds its attained interval",
+                    a.get("mixed") and lo <= inner[0] <= inner[1] <= hi * (1 + 1e-9), (a.get("mixed"), a["total"], inner))
+    sid = "photonics.bench" if "photonics.bench" in systems else next(iter(systems))
+    sub = systems[sid]["substrate"]
+    exp = next((x for x in cat if x["profile"] == sub), None)
+    if exp is not None:
+        _, run = request(base, "/api/run", {"experiment": exp["id"], "params": {}, "system": sid})
+        w, rule = run["energy"]["workload"], run["energy"]["account"]["rule"]
+        dev = next(d for d in run["energy"]["account"]["devices"] if d["kind"] == "supply")
+        key = f"device.{dev['id']}.efficiency"
+        code, worse = request(base, "/api/account", {"system": sid, "system_overrides": {key: 0.5}, "workload": w, "rule": rule})
+        assert_("a device's figure changed by hand moves the account", code == 200 and worse["account"]["total"][1] > run["energy"]["account"]["total"][1],
+                (code, worse.get("message") if isinstance(worse, dict) else worse))
+        code, bad = request(base, "/api/account", {"system": sid, "system_overrides": {key: 2.0}, "workload": w, "rule": rule})
+        assert_("a device's figure outside its admissible range is refused", code in (400, 422), (code, bad))
+        values = [280.0, 290.0, 300.0, 310.0]
+        code, sw = request(base, "/api/sweep", {"system": sid, "variable": "environment.ambient_temperature", "values": values, "workload": w, "rule": rule})
+        pts = sw.get("points", []) if isinstance(sw, dict) else []
+        assert_("a sweep over the ambient answers a point for each value", code == 200 and [p["value"] for p in pts] == values, (code, sw))
+        assert_("a sweep's every point holds its attained interval within its enclosure", all(
+            p["total"][0] <= p["inner"][0] * (1 + 1e-9) and p["inner"][1] <= p["total"][1] * (1 + 1e-9) and p["total"][0] <= p["mid"] <= p["total"][1] * (1 + 1e-9)
+            for p in pts), pts[:2])
+        code, sw2 = request(base, "/api/sweep", {"system": sid, "variable": "environment.ambient_temperature", "values": values[:2], "experiment": exp["id"], "params": {}})
+        assert_("a sweep may take its workload from an experiment's run", code == 200 and len(sw2.get("points", [])) == 2, (code, sw2))
+    code, bad = request(base, "/api/sweep", {"system": sid, "values": [], "workload": {}})
+    assert_("a sweep with no values is refused", code == 400, (code, bad))
+    code, bad = request(base, "/api/run", {"experiment": e["id"], "params": {}, "system": "nothing.at.all"})
+    assert_("an unknown system is refused", code == 400, (code, bad))
+    del by_id, profiles
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="run one experiment of each family")
     args = ap.parse_args(argv)
     if not toolchain():
-        emit({"kind": "skip", "name": "energeia: no C++ compiler (g++ natively or in WSL) for the physical-computing engines"})
+        emit({"kind": "skip", "name": "emerging computing workbench: no C++ compiler (g++ natively or in WSL) for the physical-computing engines"})
         return 0
     p, base = start([])
     try:
@@ -117,7 +197,7 @@ def main(argv: list[str]) -> int:
         assert_("the status lists the ledger and every family", code == 200 and status["engines"][0]["name"] == "ledger" and len(status["engines"]) == 19, status)
         built = [e["name"] for e in status["engines"] if e["built"]]
         if "ledger" not in built:
-            emit({"kind": "skip", "name": "energeia: the ledger is not built (python applications/energeia/engine.py build)"})
+            emit({"kind": "skip", "name": "emerging computing workbench: the ledger is not built (python applications/emerging-computing-workbench/engine.py build)"})
             return 0
         code, cat = request(base, "/api/catalogue")
         assert_("the catalogue answers", code == 200 and isinstance(cat, list), cat)
@@ -183,6 +263,7 @@ def main(argv: list[str]) -> int:
         assert_("an unknown profile is refused", code == 400, (code, bad))
         code, bad = request(base, "/setup/run", {}, headers={"Origin": "http://elsewhere.example"})
         assert_("the engines are never built at another page's asking", code == 403, (code, bad))
+        check_hardware(base, cat, profiles)
     finally:
         p.kill()
 

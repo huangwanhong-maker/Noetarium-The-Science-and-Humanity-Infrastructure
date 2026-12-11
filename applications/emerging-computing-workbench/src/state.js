@@ -5,6 +5,10 @@ export const state = {
   catalogue: [],      // every built family's experiments
   profiles: {},       // the declared profiles by id
   keys: [],           // the parameters a profile may declare
+  kinds: [],          // the kinds of device a system may use (ADR 0224)
+  devices: {},        // the device presets by id
+  systems: {},        // the example systems by id, resolved
+  hw: {},             // run key → the hardware view's state: the system chosen, its overrides, its account and sweep
   view: 'bench',
   chosen: null,       // the experiment on the bench
   params: {},         // experiment id → {parameter: value}, what the person set

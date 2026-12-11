@@ -1,11 +1,13 @@
-"""Serve Energeia on this computer.
+"""Serve the Emerging Computing Workbench on this computer.
 
-Energeia runs the physical-computing domain's simulators as experiments and books the energy of each verified result with
-every overhead, from the wall plug down to the primitive, beside its physical floors (ADR 0223). The page is served from
+The Emerging Computing Workbench runs the physical-computing domain's simulators as experiments and books the energy of each
+verified result with every overhead, from the wall plug down to the primitive, beside its physical floors (ADR 0223), on a
+declared profile or on a system of devices in their thermal zones and environment (ADR 0224). The page is served from
 this directory, and the code it shares from the repository's ``domains/``, ``foundations/`` and ``visualization/`` under the
 same paths, with the data cache at ``/data/``. Every number is the API's engines' (``science.physical_computing``): one for
 each family of substrates and one for the account alone, kept running by this server, a request a line. The profiles of
-declared energy are the domain's data (``domains/physical-computing/profiles/``), read here and sent whole.
+declared energy, the device presets and the example systems are the domain's data (``domains/physical-computing/profiles/``,
+``devices/``, ``systems/``), read here and sent whole.
 
     GET  /api/status            the engines: written, built, current; the limits of a request
     GET  /api/catalogue         every built family's experiments, with their parameters, profiles and baselines
@@ -13,10 +15,19 @@ declared energy are the domain's data (``domains/physical-computing/profiles/``)
     GET  /api/keys              the parameters a profile may declare: unit, direction, admissible range, stage
     GET  /api/floors?temperature=&wavelength=&precision=&cold=
                                 the physical floors
-    POST /api/run               {experiment, params, profile?, overrides?, baseline?, baseline_overrides?, rule?}:
-                                a run and the account of its result
-    POST /api/account           {profile, overrides?, workload, rule?, baseline?, baseline_overrides?, baseline_workload?}:
-                                the account alone, for figures changed by hand, with no new run
+    GET  /api/kinds             the kinds of device a system may use, with their inputs
+    GET  /api/devices           the device presets by id, each parameter with its value, grade and source
+    GET  /api/systems           the example systems by id, their presets resolved
+    POST /api/run               {experiment, params, profile? | system?, overrides? | system_overrides?, baseline?,
+                                baseline_overrides?, baseline_system?, rule?}: a run and the account of its result
+    POST /api/account           {profile | system, overrides? | system_overrides?, workload, rule?, baseline?, baseline_overrides?,
+                                baseline_system?, baseline_workload?}: the account alone, for figures changed by hand, with no run
+    POST /api/translate         {profile, overrides?}: the system of devices whose account is the profile's
+    POST /api/sweep             {system, system_overrides?, variable, values, workload | experiment and params, rule?}: the
+                                account with one variable held at each value in turn
+
+A system is named by its id among the examples or given whole (``noetarium.hardware/1``); its overrides are keyed by variable
+ids (``environment.ambient_temperature``, ``device.<id>.<key>``, ``zone.<id>.temperature``, ``operation.<name>``).
 
 The engines are built by the application's recipe (``recipe.json``), which the page may run:
 
@@ -28,7 +39,7 @@ Only 127.0.0.1 is bound unless ``--host`` says otherwise. On a public address no
 
 Usage::
 
-    python applications/energeia/serve.py [--host 127.0.0.1] [--port 9270] [--open]
+    python applications/emerging-computing-workbench/serve.py [--host 127.0.0.1] [--port 9270] [--open]
 
 then open http://127.0.0.1:9270/ in a browser.
 """
@@ -128,6 +139,58 @@ def profile_given(given, overrides) -> dict:
     raise ValueError("a profile is named by its id or given whole")
 
 
+def system_given(given, overrides) -> dict:
+    """A system named by its id among the examples, or given whole, its presets resolved and its variables overridden."""
+    if isinstance(given, str):
+        if given not in pc.systems():
+            raise ValueError(f"no example system named {given}")
+        return pc.system(given, overrides)
+    if isinstance(given, dict):
+        return pc.system(given, overrides)
+    raise ValueError("a system is named by its id or given whole")
+
+
+def substrate_of(body: dict, desc: dict | None = None) -> dict:
+    """The substrate's side of a request: a system where one is given, else a profile."""
+    if body.get("system") is not None:
+        return {"system": system_given(body["system"], body.get("system_overrides"))}
+    given = body.get("profile") or (desc or {}).get("profile")
+    return {"profile": profile_given(given, body.get("overrides"))}
+
+
+def baseline_of(body: dict, desc: dict | None = None) -> dict:
+    if body.get("baseline_system") is not None:
+        return {"baseline_system": system_given(body["baseline_system"], body.get("baseline_system_overrides"))}
+    base = body.get("baseline", (desc or {}).get("baseline"))
+    return {"baseline": profile_given(base, body.get("baseline_overrides"))} if base else {}
+
+
+def systems() -> dict:
+    out = {}
+    for sid, raw in pc.systems().items():
+        try:
+            out[sid] = {**pc.system(sid), "file": raw.get("file", "")}
+        except ValueError as error:  # a preset not in the catalogues: shown with its fault, not dropped
+            out[sid] = {**raw, "fault": str(error)}
+    return out
+
+
+def sweep_request(body: dict) -> dict:
+    if body.get("system") is None:
+        raise ValueError("a sweep needs a system")
+    values = body.get("values")
+    if not isinstance(values, list) or not values or len(values) > 200 or not all(isinstance(v, (int, float)) for v in values):
+        raise ValueError("a sweep takes from 1 to 200 values")
+    req: dict = {"system": system_given(body["system"], body.get("system_overrides")), "variable": str(body.get("variable") or "environment.ambient_temperature"),
+                 "values": values, "rule": body.get("rule") or "none"}
+    if isinstance(body.get("workload"), dict):
+        return ask("ledger", "sweep", workload=body["workload"], **req)
+    experiment = body.get("experiment")
+    if not isinstance(experiment, str):
+        raise ValueError("a sweep needs a workload, or an experiment whose run gives one")
+    return ask(pc.family_of(experiment), "sweep", experiment=experiment, params=body.get("params") or {}, **req)
+
+
 def run_request(body: dict) -> dict:
     experiment = body.get("experiment")
     if not isinstance(experiment, str):
@@ -136,12 +199,8 @@ def run_request(body: dict) -> dict:
     desc = next((e for e in catalogue() if e["id"] == experiment), None)
     if desc is None:
         raise ValueError(f"no experiment named {experiment} among the built engines")
-    req: dict = {"experiment": experiment, "params": body.get("params") or {},
-                 "profile": profile_given(body.get("profile") or desc["profile"], body.get("overrides")),
+    req: dict = {"experiment": experiment, "params": body.get("params") or {}, **substrate_of(body, desc), **baseline_of(body, desc),
                  "utilisations": body.get("utilisations") or [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0]}
-    base = body.get("baseline", desc.get("baseline"))
-    if base:
-        req["baseline"] = profile_given(base, body.get("baseline_overrides"))
     if body.get("rule"):
         req["rule"] = body["rule"]
     return ask(fam, "run_account", **req)
@@ -150,11 +209,8 @@ def run_request(body: dict) -> dict:
 def account_request(body: dict) -> dict:
     if not isinstance(body.get("workload"), dict):
         raise ValueError("an account needs the workload of a result")
-    req: dict = {"profile": profile_given(body.get("profile"), body.get("overrides")), "workload": body["workload"],
-                 "rule": body.get("rule") or "none",
+    req: dict = {**substrate_of(body), **baseline_of(body), "workload": body["workload"], "rule": body.get("rule") or "none",
                  "utilisations": body.get("utilisations") or [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0]}
-    if body.get("baseline"):
-        req["baseline"] = profile_given(body["baseline"], body.get("baseline_overrides"))
     if isinstance(body.get("baseline_workload"), dict):
         req["baseline_workload"] = body["baseline_workload"]
     for k in ("latency", "ceiling"):
@@ -221,6 +277,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.answer(pc.profiles)
         if url.path == "/api/keys":
             return self.answer(lambda: ask("ledger", "keys")["keys"])
+        if url.path == "/api/kinds":
+            return self.answer(lambda: ask("ledger", "kinds")["kinds"])
+        if url.path == "/api/devices":
+            return self.answer(pc.devices)
+        if url.path == "/api/systems":
+            return self.answer(systems)
         if url.path == "/api/floors":
             query = dict(urllib.parse.parse_qsl(url.query))
             try:
@@ -236,11 +298,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         url = urllib.parse.urlparse(self.path)
         if url.path == "/setup/run":
             return self.reply_json(*self.recipe_request(url))
-        if url.path in ("/api/run", "/api/account"):
+        handlers = {"/api/run": run_request, "/api/account": account_request, "/api/sweep": sweep_request,
+                    "/api/translate": lambda b: {"system": ask("ledger", "translate", profile=profile_given(b.get("profile"), b.get("overrides")))["system"]}}
+        if url.path in handlers:
             body = self.json_body()
             if body is None:
                 return None
-            return self.answer(lambda: (run_request if url.path == "/api/run" else account_request)(body))
+            return self.answer(lambda: handlers[url.path](body))
         self.send_error(404)
 
     def answer(self, compute) -> None:
@@ -288,7 +352,7 @@ class Server(http.server.ThreadingHTTPServer):
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Serve Energeia locally.")
+    parser = argparse.ArgumentParser(description="Serve the Emerging Computing Workbench locally.")
     parser.add_argument("--host", default="127.0.0.1", help="the address to bind; 0.0.0.0 for every interface")
     parser.add_argument("--port", type=int, default=9270)
     parser.add_argument("--open", action="store_true", help="open the page in the default browser")
@@ -305,11 +369,11 @@ def main(argv: list[str]) -> int:
         s = status()
         if s["built"] < s["written"]:
             print(f"{s['built']} of {s['written']} engines are built. Build them from the page, or run:\n"
-                  "  python applications/energeia/engine.py build", file=sys.stderr, flush=True)
+                  "  python applications/emerging-computing-workbench/engine.py build", file=sys.stderr, flush=True)
 
     threading.Thread(target=tell_status, daemon=True).start()
     url = f"http://127.0.0.1:{args.port}/"
-    print(f"Energeia at {url if not public else f'{url} and on {args.host}'}  (Ctrl+C to stop)", flush=True)
+    print(f"The Emerging Computing Workbench at {url if not public else f'{url} and on {args.host}'}  (Ctrl+C to stop)", flush=True)
     if args.open:
         webbrowser.open(url)
     try:

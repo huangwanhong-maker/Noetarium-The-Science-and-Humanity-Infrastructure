@@ -1,0 +1,274 @@
+{
+  "format": "noetarium.hardware/1",
+  "id": "photonics.bench",
+  "substrate": "photonics.mesh",
+  "title": "An interferometer mesh on a laboratory bench",
+  "about": "An eight-mode mesh of thermo-optic interferometers on a Peltier mount held at 25 °C, fed by a DFB laser in its butterfly package with its own TEC, written by an RF DAC through silicon Mach–Zehnder modulators, read by low-capacitance receivers and survey-class ADCs, sequenced by an FPGA behind an 80 PLUS Gold supply. The mount both cools and heats, so the account reads the ambient both ways and is an enclosure over it.",
+  "environment": {
+    "ambient_temperature": {
+      "value": [
+        291,
+        301
+      ],
+      "unit": "K",
+      "grade": "C",
+      "source": "declared: a laboratory held at 18–28 °C"
+    },
+    "pue": {
+      "value": [
+        1.2,
+        1.8
+      ],
+      "unit": "1",
+      "grade": "C",
+      "source": "declared: a laboratory building's ventilation and cooling over its plug load; no measurement known to us"
+    }
+  },
+  "operation": {
+    "utilisation": {
+      "value": [
+        0.1,
+        0.9
+      ],
+      "grade": "C",
+      "unit": "1",
+      "source": "declared: the share of the time the substrate computes"
+    },
+    "target_error": {
+      "value": [
+        0.01,
+        0.05
+      ],
+      "grade": "C",
+      "unit": "1",
+      "source": "declared: the matrix's error a result may carry (1 − fidelity)"
+    }
+  },
+  "zones": [
+    {
+      "id": "chip",
+      "title": "the chip on its Peltier mount",
+      "temperature": {
+        "value": 298.15,
+        "unit": "K",
+        "grade": "B",
+        "source": "held at 25 °C, as the laser's TEC holds its chip (refrigerator.butterfly-laser-tec)"
+      }
+    },
+    {
+      "id": "laser",
+      "title": "the laser chip in its package",
+      "temperature": {
+        "value": 298.15,
+        "unit": "K",
+        "grade": "B",
+        "source": "BFLD-1550-1HPM-FA datasheet: T_L = 25 °C (refrigerator.butterfly-laser-tec)"
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "mesh",
+      "kind": "core",
+      "title": "the mesh: light interfering",
+      "zone": "chip",
+      "parameters": {}
+    },
+    {
+      "id": "laser",
+      "preset": "source.laser-dfb-1550",
+      "title": "the DFB laser",
+      "zone": "laser",
+      "supplies": "mesh",
+      "fed_by": "psu"
+    },
+    {
+      "id": "laser-tec",
+      "preset": "refrigerator.butterfly-laser-tec",
+      "title": "the laser's TEC",
+      "cools": "laser",
+      "rejects_to": "room",
+      "fed_by": "psu"
+    },
+    {
+      "id": "phase-heaters",
+      "kind": "drive",
+      "role": "run",
+      "title": "the phase heaters (the run's holding power)",
+      "zone": "chip",
+      "fed_by": "psu",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.5,
+            0.9
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "declared: the heaters' current drivers; no measurement known to us"
+        }
+      }
+    },
+    {
+      "id": "mount-tec",
+      "kind": "refrigerator",
+      "title": "the mount's Peltier stage, cooling",
+      "cools": "chip",
+      "rejects_to": "room",
+      "fed_by": "psu",
+      "parameters": {
+        "carnot_fraction": {
+          "value": [
+            0.02,
+            0.15
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "declared: thermoelectric coolers at small temperature differences reach a few to fifteen per cent of Carnot's efficiency; no measurement of this mount known to us"
+        },
+        "heat_leak": {
+          "value": [
+            0.05,
+            0.5
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "declared: the mount's leak from the room through its standoffs and fibres"
+        }
+      }
+    },
+    {
+      "id": "mount-heater",
+      "kind": "heater",
+      "title": "the mount's Peltier stage, heating",
+      "zone": "chip",
+      "always_on": true,
+      "fed_by": "psu",
+      "parameters": {
+        "conductance": {
+          "value": [
+            0.05,
+            0.2
+          ],
+          "unit": "W/K",
+          "grade": "C",
+          "source": "declared: the mount's conductance to the room"
+        },
+        "setpoint": {
+          "value": 298.15,
+          "unit": "K",
+          "grade": "B",
+          "source": "the mount's 25 °C"
+        },
+        "efficiency": {
+          "value": [
+            1,
+            2
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "declared: a Peltier stage driven in reverse heats at a coefficient of performance of one or more"
+        }
+      }
+    },
+    {
+      "id": "dac",
+      "preset": "converter.dac-ti-dac38rf82",
+      "title": "the RF DAC",
+      "fed_by": "psu"
+    },
+    {
+      "id": "modulators",
+      "preset": "transducer.modulator-si-mach-zehnder",
+      "role": "input",
+      "title": "the Mach–Zehnder modulators"
+    },
+    {
+      "id": "receivers",
+      "preset": "detector.receiver-25g-low-capacitance",
+      "role": "output",
+      "title": "the photodiodes and receivers"
+    },
+    {
+      "id": "adc",
+      "preset": "converter.adc-survey-6to8b-gsps",
+      "title": "the ADCs",
+      "fed_by": "psu"
+    },
+    {
+      "id": "sram",
+      "preset": "memory.sram-1mb-45nm",
+      "title": "the operands' cache"
+    },
+    {
+      "id": "serdes",
+      "preset": "link.serdes-xsr-112g",
+      "carries": "inputs_outputs",
+      "title": "the links to the host"
+    },
+    {
+      "id": "fpga",
+      "preset": "controller.fpga-zcu102-accelerator",
+      "title": "the FPGA that sequences a product",
+      "fed_by": "psu"
+    },
+    {
+      "id": "psu",
+      "preset": "supply.psu-80plus-gold",
+      "title": "the bench supply"
+    },
+    {
+      "id": "chip-making",
+      "preset": "fabrication.silicon-photonic-chip",
+      "title": "making the photonic chip",
+      "parameters": {
+        "count": {
+          "value": [
+            0.5,
+            2
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "declared: the chip's area in cm², as the preset asks"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "unit": "s",
+          "grade": "C",
+          "source": "declared: three to six years in service"
+        }
+      }
+    },
+    {
+      "id": "consumable",
+      "kind": "consumable",
+      "title": "nothing used up",
+      "parameters": {
+        "energy": {
+          "value": 0,
+          "grade": "C",
+          "unit": "J",
+          "source": "declared",
+          "reason": "a photonic circuit uses nothing up in a run: light, not matter, is spent"
+        }
+      }
+    },
+    {
+      "id": "verifier",
+      "kind": "verifier",
+      "title": "the check of a product",
+      "parameters": {
+        "energy": {
+          "value": 0,
+          "grade": "C",
+          "unit": "J",
+          "source": "declared",
+          "reason": "the product is read as it is; nothing checks it"
+        }
+      }
+    }
+  ]
+}

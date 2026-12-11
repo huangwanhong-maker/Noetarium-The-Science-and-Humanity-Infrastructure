@@ -1,6 +1,6 @@
 """Every experiment run at its defaults, and their accounts tallied (ADR 0223 §4.2).
 
-    python applications/energeia/tally.py [--families f …] [--out data/cache/energeia/tally.json]
+    python applications/emerging-computing-workbench/tally.py [--families f …] [--out data/cache/emerging-computing-workbench/tally.json]
 
 Each built family's experiments are run once at their defaults through ``science.physical_computing.run_account``, under
 their own profile and against their own matched baseline. The answers are written whole to the output file, and a summary
@@ -29,7 +29,7 @@ from science import physical_computing as pc  # noqa: E402
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description="Run every experiment at its defaults and tally the accounts.")
     ap.add_argument("--families", nargs="*", default=None)
-    ap.add_argument("--out", default=str(ROOT / "data" / "cache" / "energeia" / "tally.json"))
+    ap.add_argument("--out", default=str(ROOT / "data" / "cache" / "emerging-computing-workbench" / "tally.json"))
     args = ap.parse_args(argv)
     fams = args.families or [f for f in pc.families() if pc.engine(f).program.exists()]
     rows, failures = [], []

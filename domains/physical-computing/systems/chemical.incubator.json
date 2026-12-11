@@ -1,0 +1,256 @@
+{
+  "format": "noetarium.hardware/1",
+  "id": "chemical.incubator",
+  "substrate": "chemical.bz-reservoir",
+  "title": "A chemical reservoir in an incubator, with its pump and camera",
+  "about": "Twelve coupled BZ cells in a flow cell held at 37 °C in a CO2 incubator, written by a blue LED through a DAC, fed by a peristaltic pump and stirred, read by a scientific CMOS camera, run from a desktop computer. The incubator heats against the room, so its cost falls as the room warms.",
+  "environment": {
+    "ambient_temperature": {
+      "value": [
+        291,
+        301
+      ],
+      "unit": "K",
+      "grade": "C",
+      "source": "declared: a laboratory held at 18–28 °C"
+    },
+    "pue": {
+      "value": [
+        1.2,
+        1.8
+      ],
+      "unit": "1",
+      "grade": "C",
+      "source": "declared: a laboratory building's ventilation and cooling over its plug load; no measurement known to us"
+    }
+  },
+  "operation": {
+    "utilisation": {
+      "value": [
+        0.1,
+        0.9
+      ],
+      "grade": "C",
+      "unit": "1",
+      "source": "declared: the share of the time the substrate computes"
+    }
+  },
+  "zones": [
+    {
+      "id": "incubator",
+      "title": "the incubator",
+      "temperature": {
+        "value": 310.15,
+        "unit": "K",
+        "grade": "B",
+        "source": "37 °C (heater.co2-incubator-heracell-150i)"
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "cells",
+      "kind": "core",
+      "title": "the BZ cells",
+      "zone": "incubator",
+      "parameters": {
+        "power": {
+          "value": 4e-08,
+          "grade": "C",
+          "unit": "W",
+          "source": "energy_audit.hpp, engine CC8 workload W3: a BZ reservoir's intrinsic chemical dissipation, 4 µJ over 100 s (the manuscripts' figure, unverified)"
+        }
+      }
+    },
+    {
+      "id": "led",
+      "kind": "drive",
+      "role": "run",
+      "title": "the blue LED that writes the input (the run's light)",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.54,
+            0.71
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "source.led-blue of the domain's catalogue: US DOE BTO Solid-State Lighting Program, '2022 Solid-State Lighting R&D Opportunities' (Feb 2022), table of LED emitter targets p. 132: PCE of the LED package at 35 A/cm2, 25 C and at 100 A/cm2, 85 C, '2021 Status' column (opened): blue 71% and 54%"
+        }
+      }
+    },
+    {
+      "id": "dac",
+      "kind": "converter",
+      "role": "input",
+      "title": "the LED's DAC",
+      "parameters": {
+        "bits": {
+          "value": 8,
+          "grade": "C",
+          "unit": "bit",
+          "source": "declared: the light level set to 8 bits, as the workload says"
+        },
+        "fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "unit": "J/step",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+        }
+      }
+    },
+    {
+      "id": "heater",
+      "preset": "heater.co2-incubator-heracell-150i",
+      "title": "the incubator",
+      "zone": "incubator"
+    },
+    {
+      "id": "pump",
+      "preset": "pump.peristaltic-reglo-icc",
+      "title": "the peristaltic pump",
+      "parameters": {
+        "flow": {
+          "value": [
+            1.7e-09,
+            1.7e-08
+          ],
+          "unit": "m3/s",
+          "grade": "C",
+          "source": "declared: 0.1–1 mL/min through a small flow cell"
+        },
+        "pressure": {
+          "value": [
+            1000.0,
+            10000.0
+          ],
+          "unit": "Pa",
+          "grade": "C",
+          "source": "declared: the flow cell's and tubing's back pressure"
+        }
+      }
+    },
+    {
+      "id": "stirrer",
+      "preset": "generic.magnetic-stirrer",
+      "title": "the stirrer"
+    },
+    {
+      "id": "camera",
+      "preset": "detector.camera-scmos-orca-fusion",
+      "title": "the sCMOS camera"
+    },
+    {
+      "id": "memory",
+      "kind": "memory",
+      "title": "the frames' memory",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "unit": "J/bit",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        }
+      }
+    },
+    {
+      "id": "host",
+      "preset": "controller.desktop-computer",
+      "title": "the computer that runs it"
+    },
+    {
+      "id": "reagents",
+      "kind": "consumable",
+      "title": "the BZ reagents",
+      "parameters": {
+        "energy": {
+          "value": [
+            100,
+            100000
+          ],
+          "grade": "C",
+          "unit": "J",
+          "source": "declared; no source known to us: a few millilitres of malonic acid, sodium bromate, sulfuric acid and the ruthenium catalyst"
+        },
+        "reuse_runs": {
+          "value": [
+            800,
+            4000
+          ],
+          "grade": "C",
+          "unit": "1",
+          "source": "declared: one batch, consumed per run (bz_reservoir.hpp), serves one run of 800 to 4000 symbols (the experiment's range)"
+        },
+        "gibbs": {
+          "value": [
+            0.001,
+            10
+          ],
+          "grade": "C",
+          "unit": "J",
+          "source": "declared; no source known to us: the reaction's free energy over a batch"
+        }
+      }
+    },
+    {
+      "id": "verifier",
+      "kind": "verifier",
+      "title": "the check of a forecast",
+      "parameters": {
+        "energy": {
+          "value": 0,
+          "grade": "C",
+          "unit": "J",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        }
+      }
+    },
+    {
+      "id": "fabrication",
+      "kind": "fabrication",
+      "title": "making the flow cell and its optics",
+      "parameters": {
+        "energy": {
+          "value": [
+            3600000,
+            108000000
+          ],
+          "grade": "C",
+          "unit": "J",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the instrument that sets and reads the medium (a photometer or camera, LEDs, a pump), of the order of a small electronic instrument"
+        },
+        "lifetime": {
+          "value": [
+            95000000,
+            190000000
+          ],
+          "grade": "C",
+          "unit": "s",
+          "source": "declared: a service life of three to six years"
+        }
+      }
+    },
+    {
+      "id": "no-cooling",
+      "kind": "generic",
+      "stage": "cooling",
+      "title": "nothing held below the room",
+      "parameters": {
+        "energy_per_result": {
+          "value": 0,
+          "unit": "J",
+          "grade": "B",
+          "source": "the incubator holds its cells above the room; nothing is held below it",
+          "reason": "nothing is held below the room"
+        }
+      }
+    }
+  ]
+}

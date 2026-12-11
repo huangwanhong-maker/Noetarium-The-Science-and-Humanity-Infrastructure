@@ -116,6 +116,12 @@ Then, at the user's request of 2026-12-09 ("implement all ones's simulators that
 
 The examples drawn in the gallery's §15 are run by [`research/experiments/2026-11-06-first-physical-substrates`](../../research/experiments/2026-11-06-first-physical-substrates/README.md).
 
+Then the energy of a verified result. Since [ADR 0223](../../development/decisions/0223-energeia-the-energy-of-a-verified-result.md) (proposed), `computer::overheads` books it in eleven stages from a substrate's declared profile ([`profiles/`](profiles/), `noetarium.energy-profile/1`). Since [ADR 0224](../../development/decisions/0224-hardware-and-its-surroundings.md) (proposed), `computer::hardware` books it on the devices that run the substrate, in their thermal zones and environment (the theory note's §1.8). It has eighteen kinds of device, an account exact or an enclosure with its attained interval, and every profile translated into a system whose account is its own. Its catalogues of 125 devices are in [`devices/`](devices/) (`noetarium.devices/1`), and three example systems in [`systems/`](systems/) (`noetarium.hardware/1`). The Emerging Computing Workbench (`applications/emerging-computing-workbench`, port 9270) runs every simulator and draws both accounts.
+
+| Module | Headers | Checks |
+|---|---|---|
+| `computer` | `overheads` (ADR 0223); `hardware/system`, `hardware/models`, `hardware/account` (ADR 0224) | `check_overheads` (59), `check_hardware` (63) |
+
 ## 5. Dependencies
 
 The foundations calx, morphe, physis, tyche and, since ADR 0218, kinesis (whose braids of trajectories read the active nematic's defects), and heuresis when a substrate is configured by search. The general methods the simulators need go to the foundations first (ADR 0076 §2.6):

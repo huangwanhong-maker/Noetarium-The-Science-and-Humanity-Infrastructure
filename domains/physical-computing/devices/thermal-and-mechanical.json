@@ -1,0 +1,1760 @@
+{
+  "format": "noetarium.devices/1",
+  "group": "thermal-and-mechanical",
+  "about": "Thermal, optical-source, fluidic and mechanical devices around physical computing substrates: cryocoolers and dilution refrigerators, chillers, thermoelectric stages, incubators, baths and stage heaters, lasers, LEDs, RF amplifiers and magnet supplies, magnets and phase-shifter heaters, transducers, pumps and pressure controllers, cryogens, wafer fabrication and facility overheads. Figures were taken from manufacturers' datasheets and product pages, peer-reviewed papers and reviews, read on 2026-12-11; each source says whether the document was opened or seen only in a search result. Grade B marks a figure published for the device or its class; grade C a figure declared, derived from ratings, combined from parts, or not read in the document. Intervals span the published conditions (mains frequency, configuration, operating point) and widen where sources disagree. Carnot fractions and specific powers are derived from the stated capacity and input with a 300 K reject unless said otherwise. No temperature law is given: none of the sources gave a coefficient that isolates temperature. Fabrication entries are per square centimetre; set count to the area in cm2.",
+  "devices": [
+    {
+      "id": "refrigerator.pulse-tube-4k-pt410",
+      "kind": "refrigerator",
+      "title": "Pulse tube at 4.2 K, Cryomech PT410 with CPA289C",
+      "about": "Two-stage pulse-tube cryocooler, water-cooled compressor; the second stage at 4.2 K with the first stage loaded at 45 K. The compressor runs continuously while the cold stage is held.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            7900,
+            8400
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors (Cryomech) PT410 product page, bluefors.com/?p=801 (opened): CPA289C input power 7.9 kW at 50 Hz, 8.4 kW at 60 Hz"
+        },
+        "capacity": {
+          "value": 1.0,
+          "unit": "W",
+          "grade": "B",
+          "source": "Same page: '1.0W @4.2K W/ 40W @ 45K'"
+        },
+        "cold_temperature": {
+          "value": 4.2,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared: cooling water at up to 27 C (300 K) per the same page; used for the Carnot arithmetic"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.0084,
+            0.0089
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived from the figures above: COP = 1.0 W / (7900-8400 W) = 1.19e-4 to 1.27e-4; Carnot COP = 4.2/(300-4.2) = 0.0142; ratio 0.0084-0.0089"
+        },
+        "specific_power": {
+          "value": [
+            7900,
+            8400
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: (7900-8400 W) / 1.0 W"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.pulse-tube-4k-pt415",
+      "kind": "refrigerator",
+      "title": "Pulse tube at 4.2 K, Cryomech PT415 with CPA1110",
+      "about": "Two-stage pulse-tube cryocooler, water-cooled; the default precooler of Bluefors LD and XLD dilution refrigerators. Steady-state wall draw of the compressor.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            8000,
+            10700
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Cryomech IMC064 'PT415RM / CPA1110 Installation, Operation and Maintenance Manual', Appendix A 'Electrical specifications' (opened; copy at hallaweb.jlab.org): steady state 8.0 kW (380/415 V, 50 Hz), 9.9 kW (200 V, 50 Hz), 9.6 kW (440/480 V, 60 Hz), 10.7 kW (200/230 V, 60 Hz); maxima 10.0-12.7 kW. Bluefors page bluefors.com/?p=814 (opened) gives 9.2 kW at 50 Hz and 10.7 kW at 60 Hz"
+        },
+        "capacity": {
+          "value": 1.5,
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors PT415 page bluefors.com/?p=814 (opened): '1.5W @4.2K W/ 40W @ 45K'"
+        },
+        "cold_temperature": {
+          "value": 4.2,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared: cooling water at up to 27 C (300 K), same page"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.0099,
+            0.0132
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: COP = 1.5 W / (8000-10700 W) = 1.40e-4 to 1.88e-4; Carnot COP at 4.2 K rejecting at 300 K = 0.0142; ratio 0.0099-0.0132"
+        },
+        "specific_power": {
+          "value": [
+            5333,
+            7133
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: (8000-10700 W) / 1.5 W"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.pulse-tube-4k-pt425",
+      "kind": "refrigerator",
+      "title": "Pulse tube at 4.2 K, Cryomech PT425 with CPA1114",
+      "about": "The largest Cryomech 4 K pulse tube, used singly or in pairs or triples on Bluefors XLD systems.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            12000,
+            13000
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors (Cryomech) PT425 page bluefors.com/?p=835 (opened): CPA1114 input power 12.0 kW at 50 Hz (380/415 V), 13.0 kW at 60 Hz (440/480 V)"
+        },
+        "capacity": {
+          "value": 2.7,
+          "unit": "W",
+          "grade": "B",
+          "source": "Same page: '2.7W @ 4.2K W/ 55W @45K'"
+        },
+        "cold_temperature": {
+          "value": 4.2,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared: cooling water at up to 27 C, same page"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.0146,
+            0.0158
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: COP = 2.7 W / (12000-13000 W); Carnot COP 0.0142; ratio 0.0146-0.0158"
+        },
+        "specific_power": {
+          "value": [
+            4444,
+            4815
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: (12000-13000 W) / 2.7 W"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.pulse-tube-4k-rp082b2",
+      "kind": "refrigerator",
+      "title": "Pulse tube at 4.2 K, Sumitomo RP-082B2 with F-70",
+      "about": "SHI mid-capacity 4 K pulse tube with its F-70 water-cooled compressor; first stage 40 W at 45 K.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            6700,
+            8500
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "SHI Cryogenics F-70 Indoor Water-Cooled Compressor Series page (shicryogenics.com/?p=694, opened), specifications table, 'typical power consumption': '6.7-7.2 kW @ 50 Hz / 8.0-8.5 kW @ 60 Hz (with pulse tube cryocooler)'; the page notes power may differ with the cold head"
+        },
+        "capacity": {
+          "value": 1.0,
+          "unit": "W",
+          "grade": "B",
+          "source": "SHI RP-082B2 page shicryogenics.com/?p=136 (opened): '1.0 W @ 4.2 K' at 50/60 Hz, '40 W @ 45 K'"
+        },
+        "cold_temperature": {
+          "value": 4.2,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared; F-70 cooling water inlet 5-25 C per the F-70 page"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.0083,
+            0.0105
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: COP = 1.0 W / (6700-8500 W); Carnot COP 0.0142; ratio 0.0083-0.0105"
+        },
+        "specific_power": {
+          "value": [
+            6700,
+            8500
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.gm-4k-rdk415d2",
+      "kind": "refrigerator",
+      "title": "Gifford-McMahon at 4.2 K, Sumitomo RDK-415D2 with F-70",
+      "about": "Two-stage GM cryocooler; 1.5 W at 4.2 K with 35 W (50 Hz) or 45 W (60 Hz) at 50 K on the first stage.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            6600,
+            7800
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "SHI Cryogenics F-70 Indoor Water-Cooled Compressor Series page (shicryogenics.com/?p=694, opened), specifications table, 'typical power consumption': '6.6-6.9 kW @ 50 Hz / 7.5-7.8 kW @ 60 Hz (with GM cryocooler)'"
+        },
+        "capacity": {
+          "value": 1.5,
+          "unit": "W",
+          "grade": "B",
+          "source": "SHI RDK-415D2 page shicryogenics.com/?p=79 (opened): '1.5 W @ 4.2 K' at 50 and 60 Hz; F-70 listed among compatible compressors"
+        },
+        "cold_temperature": {
+          "value": 4.2,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.0135,
+            0.016
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: COP = 1.5 W / (6600-7800 W); Carnot COP 0.0142; ratio 0.0135-0.016"
+        },
+        "specific_power": {
+          "value": [
+            4400,
+            5200
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.pulse-tube-20k-pt815",
+      "kind": "refrigerator",
+      "title": "Pulse tube at 20 K, Cryomech PT815 with CPA1110",
+      "about": "Two-stage pulse tube for 20 K work (22 W at 20 K with 100 W at 80 K on the first stage).",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            9200,
+            10700
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors (Cryomech) PT815 page bluefors.com/?p=849 (opened): CPA1110 9.2 kW at 50 Hz, 10.7 kW at 60 Hz"
+        },
+        "capacity": {
+          "value": 22,
+          "unit": "W",
+          "grade": "B",
+          "source": "Same page: '22W @ 20K W/ 100W @ 80K'"
+        },
+        "cold_temperature": {
+          "value": 20,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.029,
+            0.034
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: COP = 22 W / (9200-10700 W) = 2.06e-3 to 2.39e-3; Carnot COP = 20/280 = 0.0714; ratio 0.029-0.034"
+        },
+        "specific_power": {
+          "value": [
+            418,
+            486
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: (9200-10700 W) / 22 W"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.gm-80k-al300",
+      "kind": "refrigerator",
+      "title": "Single-stage Gifford-McMahon at 80 K, Cryomech AL300 with CPA2870",
+      "about": "Large single-stage GM cooler. Reference points on the same sheet: 200 W at 50 K, 250 W at 60 K, 285 W at 70 K, so at 50 K the same arithmetic gives a Carnot fraction near 0.13.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            7500,
+            8100
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors 'AL300 with CPA2870 Cryocooler Specification Sheet' (28 Oct 2024, opened): steady state 7.5 kW at 60 Hz water-cooled, 8.1 kW at 60 Hz air-cooled (7.0 and 7.6 kW at 50 Hz, where capacity is reduced by an unstated amount)"
+        },
+        "capacity": {
+          "value": 320,
+          "unit": "W",
+          "grade": "B",
+          "source": "Same sheet: 'Certified cooling capacity at 60 Hz 320 W at 80K'"
+        },
+        "cold_temperature": {
+          "value": 80,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same sheet"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared; cooling water at up to 27 C per the sheet"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.109,
+            0.117
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: COP = 320 W / (7500-8100 W) = 0.0395-0.0427; Carnot COP = 80/220 = 0.364; ratio 0.109-0.117"
+        },
+        "specific_power": {
+          "value": [
+            23.4,
+            25.3
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: (7500-8100 W) / 320 W"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.pulse-tube-80k-pt30",
+      "kind": "refrigerator",
+      "title": "Single-stage pulse tube at 80 K, Cryomech PT30 with CP103",
+      "about": "Small single-phase pulse tube for 80 K (base 33 K).",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            2900,
+            3500
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors (Cryomech) PT30 page bluefors.com/?p=956 (opened): water-cooled 2.9 kW at 50 Hz, 3.3 kW at 60 Hz; air-cooled 3.1 and 3.5 kW"
+        },
+        "capacity": {
+          "value": 37,
+          "unit": "W",
+          "grade": "B",
+          "source": "Same page: '37W @ 80K' (frequency not stated)"
+        },
+        "cold_temperature": {
+          "value": 80,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.029,
+            0.035
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: COP = 37 W / (2900-3500 W); Carnot COP 0.364; ratio 0.029-0.035"
+        },
+        "specific_power": {
+          "value": [
+            78,
+            95
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.stirling-77k-cryotel-gt",
+      "kind": "refrigerator",
+      "title": "Free-piston Stirling at 77 K, Sunpower CryoTel GT",
+      "about": "Linear-motor Stirling cryocooler rejecting at 23 C; its controller needs 48 V DC and is not included.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": 240,
+          "unit": "W",
+          "grade": "B",
+          "source": "Physics World, 'Cool tricks offer new solutions for quantum networking' (opened): the CryoTel GT 'removes heat at a rate of 16 W with 240 W of input power while maintaining a temperature of 77 K'; Sunpower's product table (seen only in a search result, not opened) gives 16 W at 77 K, 23 C reject, 240 W nominal input; a 2005 Sunpower presentation gave 15 W"
+        },
+        "capacity": {
+          "value": [
+            15,
+            16
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "As above; 15 W in the 2005 rating, 16 W now"
+        },
+        "cold_temperature": {
+          "value": 77,
+          "unit": "K",
+          "grade": "B",
+          "source": "As above"
+        },
+        "reject_temperature": {
+          "value": 296.15,
+          "unit": "K",
+          "grade": "C",
+          "source": "23 C reject per Sunpower's table (not opened)"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.18,
+            0.19
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: COP = 15-16 W / 240 W = 0.0625-0.0667; Carnot COP = 77/(296.15-77) = 0.351; ratio 0.18-0.19. Physics World states 'nearly 20% of the theoretical Carnot limit'"
+        },
+        "specific_power": {
+          "value": [
+            15,
+            16
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Derived: 240 W / (15-16 W)"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.dilution-ld450-20mk",
+      "kind": "refrigerator",
+      "title": "Dilution refrigerator at 20 mK, Bluefors LD450 (formerly LD400)",
+      "about": "Cryogen-free dilution refrigerator precooled by one 4 K pulse tube; guaranteed cooling power at the mixing-chamber plate at 20 mK. The whole system runs continuously while cold.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            8900,
+            13700
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Composed: pulse-tube compressor (PT410/CP289C 7.9 kW to PT415/CPA1110 10.7 kW, Bluefors pages ?p=801 and ?p=814, opened; the options are Bluefors 'User Manual, LD System' (2022, copy at infrabooking.aalto.fi, opened), Appendix III Table 10 'Electrical properties' and Table 11 'Cryocooler options') plus the gas handling system, pumps and control unit, declared as 1-3 kW: the manual gives only their circuit ratings (GHS 230 V 16 A, control unit 230 V 10 A), not their draw. Excludes chilled water for the compressor and measurement electronics"
+        },
+        "capacity": {
+          "value": 1.4e-05,
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors news 'Increased cooling power specifications for Bluefors dilution refrigerators' (opened): LD450 / LD450sl guaranteed > 14 uW at 20 mK, > 450 uW at 100 mK (a minimum)"
+        },
+        "cold_temperature": {
+          "value": 0.02,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        },
+        "carnot_fraction": {
+          "value": [
+            1.5e-05,
+            2.4e-05
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived: COP = 14e-6 W / (8900-13700 W) = 1.0e-9 to 1.6e-9; Carnot COP = 0.02/299.98 = 6.67e-5; ratio 1.5e-5 to 2.4e-5"
+        },
+        "specific_power": {
+          "value": [
+            640000000.0,
+            980000000.0
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived: (8900-13700 W) / 14e-6 W"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.dilution-ld450-100mk",
+      "kind": "refrigerator",
+      "title": "Dilution refrigerator at 100 mK, Bluefors LD450",
+      "about": "The same machine as refrigerator.dilution-ld450-20mk, read at its 100 mK operating point.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            8900,
+            13700
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Composed: pulse-tube compressor (PT410/CP289C 7.9 kW to PT415/CPA1110 10.7 kW, Bluefors pages ?p=801 and ?p=814, opened; the options are Bluefors 'User Manual, LD System' (2022, copy at infrabooking.aalto.fi, opened), Appendix III Table 10 'Electrical properties' and Table 11 'Cryocooler options') plus the gas handling system, pumps and control unit, declared as 1-3 kW: the manual gives only their circuit ratings (GHS 230 V 16 A, control unit 230 V 10 A), not their draw. Excludes chilled water for the compressor and measurement electronics"
+        },
+        "capacity": {
+          "value": 0.00045,
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors news on increased cooling power specifications (opened): > 450 uW at 100 mK"
+        },
+        "cold_temperature": {
+          "value": 0.1,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        },
+        "carnot_fraction": {
+          "value": [
+            9.8e-05,
+            0.00015
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived: COP = 450e-6 W / (8900-13700 W); Carnot COP = 0.1/299.9 = 3.33e-4; ratio 9.8e-5 to 1.5e-4"
+        },
+        "specific_power": {
+          "value": [
+            20000000.0,
+            30000000.0
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.dilution-xld1000-20mk",
+      "kind": "refrigerator",
+      "title": "Dilution refrigerator at 20 mK, Bluefors XLD1000sl",
+      "about": "Large cryogen-free dilution refrigerator with two or three pulse tubes; cooling power measured on the experimental flange outside the mixing chamber.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            17000,
+            24400
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Composed: the default two PT415-RM-ENH (Bluefors XLD page, opened) at 8.0-10.7 kW each (Cryomech IMC064 'PT415RM / CPA1110 Installation, Operation and Maintenance Manual', Appendix A 'Electrical specifications' (opened; copy at hallaweb.jlab.org)) plus gas handling and pumps declared as 1-3 kW (no draw published). With three PT425 (12-13 kW each) the draw would be about 37-42 kW"
+        },
+        "capacity": {
+          "value": 3e-05,
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors XLD product page, Technical Specifications (opened): XLD1000sl base 10 mK, > 30 uW at 20 mK, > 1000 uW at 100 mK"
+        },
+        "cold_temperature": {
+          "value": 0.02,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        },
+        "carnot_fraction": {
+          "value": [
+            1.8e-05,
+            2.7e-05
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived: COP = 30e-6 W / (17000-24400 W); Carnot COP 6.67e-5; ratio 1.8e-5 to 2.7e-5"
+        },
+        "specific_power": {
+          "value": [
+            570000000.0,
+            810000000.0
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.dilution-xld1000-100mk",
+      "kind": "refrigerator",
+      "title": "Dilution refrigerator at 100 mK, Bluefors XLD1000sl",
+      "about": "The same machine as refrigerator.dilution-xld1000-20mk, read at 100 mK.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            17000,
+            24400
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Composed: the default two PT415-RM-ENH (Bluefors XLD page, opened) at 8.0-10.7 kW each (Cryomech IMC064 'PT415RM / CPA1110 Installation, Operation and Maintenance Manual', Appendix A 'Electrical specifications' (opened; copy at hallaweb.jlab.org)) plus gas handling and pumps declared as 1-3 kW (no draw published). With three PT425 (12-13 kW each) the draw would be about 37-42 kW"
+        },
+        "capacity": {
+          "value": 0.001,
+          "unit": "W",
+          "grade": "B",
+          "source": "Bluefors XLD product page (opened): > 1000 uW at 100 mK"
+        },
+        "cold_temperature": {
+          "value": 0.1,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same page"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        },
+        "carnot_fraction": {
+          "value": [
+            0.00012,
+            0.00018
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived: COP = 1e-3 W / (17000-24400 W); Carnot COP 3.33e-4; ratio 1.2e-4 to 1.8e-4"
+        },
+        "specific_power": {
+          "value": [
+            17000000.0,
+            24000000.0
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.dilution-sycamore-as-operated",
+      "kind": "refrigerator",
+      "title": "Dilution refrigerator as operated for Google's Sycamore (2019)",
+      "about": "The measured wall draw of a working superconducting quantum computer's dilution refrigerator compressor. Its chilled water and classical electronics are separate entries (generic.chilled-water-sycamore); the whole was about 26 kW.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": 10000,
+          "unit": "W",
+          "grade": "B",
+          "source": "E. Parker and M. J. D. Vermeer, 'Estimating the Energy Requirements to Operate a Cryptanalytically Relevant Quantum Computer', RAND working paper WR-A2427-3 (April 2023), pp. 14-15 (opened), quoting Arute et al., Nature 574, 505 (2019), supplementary information (not opened): 'about 26 kW ... of which about 10 kW went directly to the dilution refrigerator's mechanical compressor, 10-13 kW went to cooling the chilled water for the refrigerator's compressor and pumps, and 3 kW went to the supporting classical electronics'. Villalonga et al. (2020) reported a lower 15 kW average for the whole"
+        },
+        "cold_temperature": {
+          "value": [
+            0.01,
+            0.02
+          ],
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared: typical mixing-chamber temperature of transmon processors"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.survey-4k-small",
+      "kind": "refrigerator",
+      "title": "Generic small cryocooler at 4 K (below about 2 W)",
+      "about": "Carnot fraction band for commercial 4 K GM and pulse-tube coolers, for use when no machine is named.",
+      "always_on": true,
+      "parameters": {
+        "carnot_fraction": {
+          "value": [
+            0.005,
+            0.016
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "R. Radebaugh, 'F1. Review of Refrigeration Methods', in Handbook of Superconducting Materials (Cardwell and Larbalestier, eds., Taylor and Francis, 2020), NIST preprint trc.nist.gov/cryogenics/Papers/Review/2020-Review_of_Refrigeration_Methods.pdf, section F1.1 and the discussion of figure F1.17 (opened): 'At 4 K efficiencies range from less than 1 % of Carnot for small (<2 W) cryocoolers'. The upper end is widened to 0.016 to hold the datasheet values in this file (PT410 0.0084-0.0089, PT415 up to 0.013, RDK-415D2 up to 0.016, rejecting at 300 K). ter Brake and Wiegerinck (2002, Cryogenics 42, 705) not opened"
+        },
+        "cold_temperature": {
+          "value": 4.2,
+          "unit": "K",
+          "grade": "B",
+          "source": "As above"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.survey-4k-large-plant",
+      "kind": "refrigerator",
+      "title": "Generic large helium refrigeration or liquefaction plant at 4 K",
+      "about": "Carnot fraction for kilowatt-class helium plants (accelerators, large magnets).",
+      "always_on": true,
+      "parameters": {
+        "carnot_fraction": {
+          "value": [
+            0.15,
+            0.35
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "R. Radebaugh, 'F1. Review of Refrigeration Methods', in Handbook of Superconducting Materials (Cardwell and Larbalestier, eds., Taylor and Francis, 2020), NIST preprint trc.nist.gov/cryogenics/Papers/Review/2020-Review_of_Refrigeration_Methods.pdf, section F1.1 and the discussion of figure F1.17 (opened): efficiencies at 4 K reach 'about 35 % of Carnot for very large refrigeration and liquefaction plants'. The lower bound 0.15 is declared for smaller plants; no source for it is known to us"
+        },
+        "cold_temperature": {
+          "value": 4.5,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.survey-80k-small",
+      "kind": "refrigerator",
+      "title": "Generic small cryocooler near 77-80 K",
+      "about": "Carnot fraction band for Stirling, pulse-tube and GM coolers near 80 K, tens to hundreds of watts lifted.",
+      "always_on": true,
+      "parameters": {
+        "carnot_fraction": {
+          "value": [
+            0.03,
+            0.25
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "R. Radebaugh, 'F1. Review of Refrigeration Methods', in Handbook of Superconducting Materials (Cardwell and Larbalestier, eds., Taylor and Francis, 2020), NIST preprint trc.nist.gov/cryogenics/Papers/Review/2020-Review_of_Refrigeration_Methods.pdf, section F1.1 and the discussion of figure F1.17 (opened): 'Until recently efficiencies of 3 to 10% of Carnot were typical of these small cryocoolers operating near 80 K, whereas efficiencies of 15 to 25% of Carnot are now possible'; the best commercial Stirling reaches 29.5% at 1.2 kW lifted, and Strobridge's 1974 survey averaged about 2% at 1 W"
+        },
+        "cold_temperature": {
+          "value": [
+            77,
+            80
+          ],
+          "unit": "K",
+          "grade": "B",
+          "source": "As above"
+        },
+        "reject_temperature": {
+          "value": 300,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.lab-chiller-julabo-fl1201",
+      "kind": "refrigerator",
+      "title": "Recirculating chiller holding 20 C, Julabo FL1201",
+      "about": "Compressor-based recirculating cooler (refrigerant R449A) for lab circuits held at 10-20 C; 1.0 kW of cooling remains at 10 C.",
+      "always_on": true,
+      "parameters": {
+        "capacity": {
+          "value": 1200,
+          "unit": "W",
+          "grade": "B",
+          "source": "Julabo FL series datasheet (copy at atecorp.com, opened), FL1201 'Cooling capacity (Ethanol)': 1.2 kW at 20 C, 1 kW at 10 C, 0.9 kW at 0 C (115 V/60 Hz version)"
+        },
+        "cold_temperature": {
+          "value": 293.15,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same datasheet, the 20 C point"
+        },
+        "input_power": {
+          "value": [
+            700,
+            1610
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "The same datasheet gives only 'Power consumption A 14' at 115 V, so 1610 VA is an upper bound; the lower bound 700 W is declared (a compressor of this size at part load); no measured draw is known to us"
+        },
+        "specific_power": {
+          "value": [
+            0.58,
+            1.34
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived: (700-1610 W) / 1200 W"
+        }
+      }
+    },
+    {
+      "id": "refrigerator.butterfly-laser-tec",
+      "kind": "refrigerator",
+      "title": "Thermoelectric cooler of a butterfly-packaged laser",
+      "about": "The TEC inside a 14-pin butterfly DFB package holding the laser chip at 25 C in a 70 C case; the same class of Peltier stage holds photonic chips and detectors at a set temperature.",
+      "always_on": true,
+      "parameters": {
+        "input_power": {
+          "value": [
+            0.78,
+            4.81
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "BFLD-1550-1HPM-FA '1550 nm 100 mW PM fiber coupled laser' datasheet (manufacturer not named in the text; cdn.shopify.com/.../1550nm_Laser_Diode.pdf, opened): TEC current 0.6 typ, 1.3 max A and TEC voltage 1.3 typ, 3.7 max V at TL = 25 C, TC = 70 C; product of the extremes 0.78-4.81 W"
+        },
+        "cold_temperature": {
+          "value": 298.15,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same datasheet: TL = 25 C"
+        },
+        "reject_temperature": {
+          "value": 343.15,
+          "unit": "K",
+          "grade": "B",
+          "source": "Same datasheet: TC = 70 C"
+        }
+      }
+    },
+    {
+      "id": "heater.co2-incubator-heracell-150i",
+      "kind": "heater",
+      "title": "CO2 cell-culture incubator at 37 C, Thermo Heracell 150i",
+      "about": "150 L direct-heat CO2 incubator; its steady draw at 37 C equals the heat it gives the room. Rated electrical output 0.58 kW (230 V) is reached only while heating up or decontaminating (0.11 kW average heat emission with ContraCon).",
+      "always_on": true,
+      "parameters": {
+        "conductance": {
+          "value": [
+            3.75,
+            5.0
+          ],
+          "unit": "W/K",
+          "grade": "C",
+          "source": "Derived from 'Heat emission to environment at 37 C: 0.06 kWh/h' (i.e. 60 W) in the Heracell 150i technical data as listed by Geneq (geneq.com product 6015, opened); the reference ambient is not stated, so 21-25 C is declared: 60 W / (16 K or 12 K)"
+        },
+        "setpoint": {
+          "value": 310.15,
+          "unit": "K",
+          "grade": "B",
+          "source": "37 C, as above"
+        },
+        "efficiency": {
+          "value": 1.0,
+          "unit": "1",
+          "grade": "C",
+          "source": "Declared: resistive heating"
+        }
+      }
+    },
+    {
+      "id": "heater.water-bath-12l",
+      "kind": "heater",
+      "title": "Laboratory water bath, 12 L",
+      "about": "Unstirred 12 L water bath. Without a lid much of the loss is evaporation, so the conductance is an effective one.",
+      "always_on": true,
+      "parameters": {
+        "conductance": {
+          "value": [
+            1.8,
+            3.1
+          ],
+          "unit": "W/K",
+          "grade": "C",
+          "source": "Derived from Thermo Fisher 'Lab Armor Beads Green Fact Sheet' (LL-11373920, 2024, opened), Table 1: 12 L of water, 37 C without lid, average 0.04 kW; Table 2: 65 C with lid, 0.08 kW. Ambient not stated; 21-24 C declared: 40 W/(13-16 K) = 2.5-3.1 W/K, 80 W/(41-44 K) = 1.8-2.0 W/K"
+        },
+        "setpoint": {
+          "value": 310.15,
+          "unit": "K",
+          "grade": "B",
+          "source": "37 C, Table 1 of the same sheet"
+        },
+        "efficiency": {
+          "value": 1.0,
+          "unit": "1",
+          "grade": "C",
+          "source": "Declared: resistive heating"
+        }
+      }
+    },
+    {
+      "id": "heater.microscope-stage-heater",
+      "kind": "heater",
+      "title": "Heated microscope stage or insert for a microfluidic chip",
+      "about": "Resistive heated stage or insert plate holding a chip at 37 C on a microscope. Only rated heater powers are published, so the conductance is an upper bound.",
+      "always_on": true,
+      "parameters": {
+        "conductance": {
+          "value": [
+            0.4,
+            2.6
+          ],
+          "unit": "W/K",
+          "grade": "C",
+          "source": "Derived from rated powers: Minitube heated insert plate, glass 13 W and aluminium 45 W, heated stages 22-82 W, control range ambient to +55 C (Minitube brochure, copy at vetmarket.co.il, opened): 13-45 W over 33 K gives 0.4-1.4 W/K; ONI Stage Top Incubator tech specs V3 (July 2025, opened): max power consumption 110 W, ambient to 65 C, giving about 2.6 W/K over 43 K. Steady draw at 37 C is lower than these ratings"
+        },
+        "setpoint": {
+          "value": 310.15,
+          "unit": "K",
+          "grade": "C",
+          "source": "Declared: 37 C"
+        },
+        "efficiency": {
+          "value": 1.0,
+          "unit": "1",
+          "grade": "C",
+          "source": "Declared: resistive heating"
+        }
+      }
+    },
+    {
+      "id": "source.laser-dfb-1550",
+      "kind": "source",
+      "title": "DFB laser diode at 1550 nm, butterfly package",
+      "about": "Electrical-to-optical efficiency of the laser diode alone at its operating point; its TEC (refrigerator.butterfly-laser-tec) and current driver are extra.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.02,
+            0.12
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Datasheets opened: Optilab DFB-15XXH-PM (WDMQuest rev. 5.0, 2023): 40 mW at 650 mA, 2.5 V typ., giving 0.025; Optilab DFB-1550A-PM (rev. 2.0, 2023): 60 mW option at up to 250 mA, 2.1 V typ., giving 0.11; BFLD-1550-1HPM-FA: 100 mW at 600 mA, VF up to 3.0 V, giving at least 0.056"
+        }
+      }
+    },
+    {
+      "id": "source.laser-vcsel-850-array",
+      "kind": "source",
+      "title": "High-power VCSEL array at 850 nm",
+      "about": "Multimode VCSEL array of the kind used for 3D sensing and flood illumination, at 25 C.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.35,
+            0.42
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Coherent 'High Power VCSEL Array' VGP00020v5 datasheet (2022, opened): power conversion efficiency 39% typ. at 25 C, 0.5 ms pulse, 2% duty, 6.0 A, 2.25 V, 5.25 W. Lasermate VCSEL chip sheets give 38% and 42% (seen only in a search result, not opened). Interval widened to 0.35 for continuous operation, declared"
+        }
+      }
+    },
+    {
+      "id": "source.laser-vcsel-850-datacom",
+      "kind": "source",
+      "title": "Single small VCSEL at 850 nm (datacom class)",
+      "about": "A milliwatt-class oxide-confined VCSEL as used in short-reach links and photonic reservoirs.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.1,
+            0.3
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Declared; no source known to us: small-aperture VCSELs run at a few mA and 2 V with threshold and series-resistance losses that put them below the 39% of large arrays (source.laser-vcsel-850-array)"
+        }
+      }
+    },
+    {
+      "id": "source.laser-fibre-high-power",
+      "kind": "source",
+      "title": "High-power ytterbium fibre laser near 1 um",
+      "about": "Kilowatt-class CW fibre laser; whether the chiller is inside the stated efficiency is not said.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.4,
+            0.5
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "IPG Photonics, high-power CW fiber lasers page (opened): 'Typical electrical efficiencies of YLS industrial fiber lasers are over 40%'; 'YLS-ECO lasers reach efficiencies over 50%'"
+        }
+      }
+    },
+    {
+      "id": "source.led-blue",
+      "kind": "source",
+      "title": "Blue LED (InGaN, royal blue)",
+      "about": "Package-level power conversion efficiency; the driver is extra. Low end at 100 A/cm2 and 85 C, high end at 35 A/cm2 and 25 C (both current density and temperature change, so no temperature law is given).",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.54,
+            0.71
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "US DOE BTO Solid-State Lighting Program, '2022 Solid-State Lighting R&D Opportunities' (Feb 2022), table of LED emitter targets p. 132: PCE of the LED package at 35 A/cm2, 25 C and at 100 A/cm2, 85 C, '2021 Status' column (opened): blue 71% and 54%"
+        }
+      }
+    },
+    {
+      "id": "source.led-green",
+      "kind": "source",
+      "title": "Green LED (InGaN)",
+      "about": "As source.led-blue; the green gap.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.19,
+            0.27
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "US DOE BTO Solid-State Lighting Program, '2022 Solid-State Lighting R&D Opportunities' (Feb 2022), table of LED emitter targets p. 132: PCE of the LED package at 35 A/cm2, 25 C and at 100 A/cm2, 85 C, '2021 Status' column (opened): green 27% and 19%"
+        }
+      }
+    },
+    {
+      "id": "source.led-red",
+      "kind": "source",
+      "title": "Near-red LED (AlGaInP)",
+      "about": "As source.led-blue.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.3,
+            0.51
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "US DOE BTO Solid-State Lighting Program, '2022 Solid-State Lighting R&D Opportunities' (Feb 2022), table of LED emitter targets p. 132: PCE of the LED package at 35 A/cm2, 25 C and at 100 A/cm2, 85 C, '2021 Status' column (opened): near red 51% and 30%"
+        }
+      }
+    },
+    {
+      "id": "source.led-amber",
+      "kind": "source",
+      "title": "Amber LED (AlGaInP)",
+      "about": "As source.led-blue; amber suffers the strongest thermal droop.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.07,
+            0.19
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "US DOE BTO Solid-State Lighting Program, '2022 Solid-State Lighting R&D Opportunities' (Feb 2022), table of LED emitter targets p. 132: PCE of the LED package at 35 A/cm2, 25 C and at 100 A/cm2, 85 C, '2021 Status' column (opened): amber 19% and 7%"
+        }
+      }
+    },
+    {
+      "id": "source.rf-amplifier-gan-class-ab",
+      "kind": "source",
+      "title": "RF power amplifier, GaN HEMT in class AB at a few GHz",
+      "about": "Drain efficiency at saturated output, 28 V, 200 mA quiescent. Linear operation backed off from saturation is less efficient (about half at 6 dB back-off for a class-B-like stage); the DC supply's own efficiency is extra.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.55,
+            0.65
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Cree/Wolfspeed CGH40010 datasheet rev. 4.0 (copy at melcom.co.uk, opened), RF characteristics: drain efficiency 55% min., 65% typ. at PSAT, 3.7 GHz, VDD = 28 V, IDQ = 200 mA; '65 % Efficiency at PSAT' in its features"
+        }
+      }
+    },
+    {
+      "id": "source.magnet-power-supply-linear",
+      "kind": "source",
+      "title": "Linear superconducting-magnet power supply, Lake Shore 625",
+      "about": "Bipolar linear supply, +-60 A at +-5 V (300 W) from an 850 VA line input. Into a superconducting magnet the output voltage is small except while ramping, so most of the input is lost in the supply.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.05,
+            0.35
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Lake Shore Model 625 specifications page (opened): 300 W maximum output, 850 VA line input, linear regulation. 300/850 = 0.35 is a ratio of ratings, taken as an upper bound; the lower bound is declared for holding at low output voltage"
+        }
+      }
+    },
+    {
+      "id": "drive.superconducting-magnet-persistent",
+      "kind": "drive",
+      "title": "Superconducting magnet in persistent mode",
+      "about": "Once the persistent switch is closed the supply can be ramped to zero and nothing is delivered to hold the field. The switch heater (10-125 mA at a 12 or 21 V compliance on a Lake Shore 625, so at most about 2.6 W) runs only while the field is changed. The cryostat's own cooling is a refrigerator entry.",
+      "always_on": false,
+      "parameters": {
+        "power": {
+          "value": 0,
+          "unit": "W",
+          "grade": "C",
+          "source": "Declared from the physics of a closed superconducting loop; heater range from the Lake Shore 625 specifications page (opened)"
+        }
+      }
+    },
+    {
+      "id": "drive.superconducting-magnet-driven",
+      "kind": "drive",
+      "title": "Superconducting magnet driven by its supply",
+      "about": "Magnet held at field by a supply through its current leads; delivered power is the lead and joint loss while holding, up to the supply's maximum while ramping.",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": [
+            0,
+            300
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Lake Shore Model 625 specifications page (opened): +-60 A, +-5 V, 300 W maximum output"
+        },
+        "efficiency": {
+          "value": [
+            0.05,
+            0.35
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "As source.magnet-power-supply-linear"
+        }
+      }
+    },
+    {
+      "id": "drive.electromagnet-gmw3470",
+      "kind": "drive",
+      "title": "Bench electromagnet for spintronic bias, GMW 3470",
+      "about": "45 mm iron-core dipole, coils 7.3 ohm at 20 C, 1.52 H at low current. The field at a given current depends on the gap and pole face and is given only as a plot (up to about 2-3.5 T at small gaps), not read numerically here. Delivered power is the coil's I^2 R.",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": [
+            0,
+            110
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "GMW '3470 Electromagnet' specifications (revised 26 March 2020, opened): max continuous power air-cooled 3.5 A, 31 V (0.11 kW); water-cooled 6.0 A, 44 V (0.22 kW); peaks 0.221 and 0.43 kW, cycled"
+        }
+      }
+    },
+    {
+      "id": "drive.thermo-optic-phase-shifter",
+      "kind": "drive",
+      "title": "Thermo-optic phase shifter in silicon photonics, standard (oxide-clad)",
+      "about": "Metal or doped-silicon heater beside a silicon waveguide; power is per pi of phase, held for as long as the phase is held. Count one per shifter set to pi.",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": [
+            0.02477,
+            0.06
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "N. C. Harris et al., Opt. Express 22(9), 10487 (2014), arXiv 1410.3616 abstract (opened): 24.77 +- 0.43 mW per pi, 61.6 um, CMOS process with oxide cladding; M. van Niekerk et al., CLEO 2022 JTh3B.24 (opened): standard device P_pi = 60 mW"
+        }
+      }
+    },
+    {
+      "id": "drive.thermo-optic-phase-shifter-undercut",
+      "kind": "drive",
+      "title": "Thermo-optic phase shifter with the substrate undercut",
+      "about": "Heater and waveguide thermally isolated by removing the substrate beneath; power per pi, held continuously. Slower than the oxide-clad shifter.",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": 0.0012,
+          "unit": "W",
+          "grade": "B",
+          "source": "M. van Niekerk et al., 'Wafer-Scale-Compatible Substrate Undercut for Ultra-Efficient SOI Thermal Phase Shifters', CLEO 2022 JTh3B.24 (opened): air-clad undercut MZI P_pi = 1.2 mW against 60 mW for the standard device, 300 mm foundry. A 0.74 mW undercut heater (Opt. Lett. 51(20)) was seen only in a search result"
+        }
+      }
+    },
+    {
+      "id": "drive.mems-phase-shifter",
+      "kind": "drive",
+      "title": "Electrostatic MEMS phase shifter in silicon photonics",
+      "about": "Capacitive actuation holds a phase with almost no static current; energy is spent mainly when the phase is changed.",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": [
+            0,
+            1e-06
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Declared; no source known to us with a measured holding power (Edinger et al., Opt. Lett. 46, 5671 (2021) was not opened). A capacitive actuator draws only leakage while holding"
+        }
+      }
+    },
+    {
+      "id": "drive.ultrasonic-langevin",
+      "kind": "drive",
+      "title": "Piezoelectric Langevin ultrasonic transducer near 30 kHz",
+      "about": "Bolt-clamped transducer driven at series resonance into water; power is the acoustic power delivered, efficiency is acoustic out over electrical in at the transducer (the RF amplifier is extra).",
+      "parameters": {
+        "power": {
+          "value": [
+            4.8,
+            9.8
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "J. Kim and J. Lee, 'Acoustic and Thermal Characterization of Therapeutic Ultrasonic Langevin Transducers under Continuous- and Pulsed Wave Excitations', Sensors 22(22), 9006 (2022), doi:10.3390/s22229006 (opened): 4.80-9.79 W acoustic at 30.90 kHz, 100-200 Vpp"
+        },
+        "efficiency": {
+          "value": [
+            0.064,
+            0.24
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Same paper: 6.36-6.40% (CW, 200 Vpp) to 24.13% (pulsed 70% duty, 100 Vpp), electrical input taken as V_rms^2/R at resonance"
+        }
+      }
+    },
+    {
+      "id": "pump.syringe-harvard-11-elite",
+      "kind": "pump",
+      "title": "Syringe pump, Harvard Apparatus Pump 11 Elite",
+      "about": "Stepper-driven lead-screw syringe pump, 35 lb (156 N) force; its electronics and motor holding current dominate the draw, which barely depends on the flow.",
+      "parameters": {
+        "pressure": {
+          "value": [
+            1000.0,
+            100000.0
+          ],
+          "unit": "Pa",
+          "grade": "C",
+          "source": "Declared: typical microfluidic operating range. The 156 N force (Harvard Apparatus product page, opened) on a 1 mL syringe could reach several MPa"
+        },
+        "flow": {
+          "value": [
+            1.667e-11,
+            1.667e-08
+          ],
+          "unit": "m3/s",
+          "grade": "C",
+          "source": "Declared: 1 uL/min to 1 mL/min; the pump spans 1.26 pL/min to 88.4 mL/min (product page, opened)"
+        },
+        "efficiency": {
+          "value": [
+            0.05,
+            0.3
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Declared; no source known to us for a stepper and lead screw"
+        },
+        "standby_power": {
+          "value": [
+            2,
+            18
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "18 W is the universal supply rating in a distributor listing (seen only in a search result, not opened); the product page gives 12-30 VDC input and no wattage; lower bound declared"
+        }
+      }
+    },
+    {
+      "id": "pump.peristaltic-reglo-icc",
+      "kind": "pump",
+      "title": "Peristaltic pump, Ismatec Reglo ICC",
+      "about": "Multichannel peristaltic pump with a stepper per channel.",
+      "parameters": {
+        "pressure": {
+          "value": [
+            0,
+            100000.0
+          ],
+          "unit": "Pa",
+          "grade": "B",
+          "source": "Ismatec Reglo ICC operating manual rev. C (copy at darwin-microfluidics.com, opened), section 12: differential pressure max. 1.0 bar"
+        },
+        "flow": {
+          "value": [
+            3.33e-12,
+            5.83e-07
+          ],
+          "unit": "m3/s",
+          "grade": "B",
+          "source": "Same section: 0.0002-35 mL/min"
+        },
+        "efficiency": {
+          "value": [
+            0.002,
+            0.05
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Lower bound derived: 1e5 Pa x 5.83e-7 m3/s = 0.058 W against the 30 W maximum; upper bound declared (tube compression dominates)"
+        },
+        "standby_power": {
+          "value": [
+            5,
+            30
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Same section: 'Power consumption: Max. 30 W'; lower bound declared"
+        }
+      }
+    },
+    {
+      "id": "pump.pressure-controller-ob1",
+      "kind": "pump",
+      "title": "Microfluidic pressure controller, Elveflow OB1 MK4",
+      "about": "Piezo-valve pressure regulator driving liquid from pressurised reservoirs. It needs a compressed-air supply (house air, or a separate pressure source rated at up to 36 W, seen only in a search result).",
+      "always_on": true,
+      "parameters": {
+        "pressure": {
+          "value": [
+            0,
+            200000.0
+          ],
+          "unit": "Pa",
+          "grade": "B",
+          "source": "Elveflow OB1 MK4 page (opened): per channel 0-200, 0-2000 or 0-8000 mbar, -900 to 1000 or -900 to 6000 mbar; 0-2000 mbar kept as the usual channel"
+        },
+        "flow": {
+          "value": [
+            1.667e-12,
+            1.667e-08
+          ],
+          "unit": "m3/s",
+          "grade": "C",
+          "source": "Declared: set by the chip's hydraulic resistance, 0.1 uL/min to 1 mL/min"
+        },
+        "efficiency": {
+          "value": [
+            0.0001,
+            0.01
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Declared; the draw is the electronics, not the fluid"
+        },
+        "standby_power": {
+          "value": [
+            12,
+            40
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Same page: typical power 12 W, maximum output power 40 W, 24 V supply (a search summary gave 36 W)"
+        }
+      }
+    },
+    {
+      "id": "pump.centrifugal-laing-d5",
+      "kind": "pump",
+      "title": "Small centrifugal circulation pump, Laing D5",
+      "about": "Electronically commutated spherical-motor centrifugal pump of the kind used in water loops and wave tanks' recirculation.",
+      "parameters": {
+        "pressure": {
+          "value": [
+            0,
+            44800
+          ],
+          "unit": "Pa",
+          "grade": "B",
+          "source": "Laing Thermotech D5 Brass specifications SS-06R1 (copy at hvacquick.com, opened): max head 15 ft (4.57 m of water)"
+        },
+        "flow": {
+          "value": [
+            0,
+            0.000442
+          ],
+          "unit": "m3/s",
+          "grade": "B",
+          "source": "Same sheet: max capacity 7 GPM"
+        },
+        "efficiency": {
+          "value": [
+            0.1,
+            0.25
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "Derived with an unopened figure: retailer listings give 23-24 W electrical at 12 V (seen only in search results); at a mid-curve point of about 22 kPa and 2.2e-4 m3/s the hydraulic power is about 4.9 W, so about 0.2"
+        }
+      }
+    },
+    {
+      "id": "consumable.liquid-nitrogen-industrial",
+      "kind": "consumable",
+      "title": "Liquid nitrogen from an industrial plant, per litre",
+      "about": "Electricity to liquefy one litre of nitrogen (0.807 kg) in a large plant. Energy is per litre; the user sets the litres a run uses. Transport and boil-off are not included.",
+      "parameters": {
+        "energy": {
+          "value": [
+            1250000.0,
+            2600000.0
+          ],
+          "unit": "J",
+          "grade": "C",
+          "source": "C. Arnaiz-del-Pozo et al., 'Optimum Expanded Fraction for an Industrial, Collins-Based Nitrogen Liquefaction Cycle', Entropy 22(9), 959 (2020) (opened): optimum 430.7 kWh per tonne of liquid nitrogen from N2 at 4 bar (separation excluded; ideal 173.4 kWh/t); a typical plant including the liquefier, about 900 kWh/t (US patent 4,152,130, seen only in a search result). 430.7-900 kWh/t x 0.807 kg/L = 1.25-2.6 MJ/L"
+        }
+      }
+    },
+    {
+      "id": "consumable.liquid-nitrogen-onsite-lnp40",
+      "kind": "consumable",
+      "title": "Liquid nitrogen from a small on-site plant, per litre",
+      "about": "A cryocooler-based laboratory liquefier with its own nitrogen generator; per litre. Its compressed-air supply (144 L/min at 6 bar) is not included.",
+      "parameters": {
+        "energy": {
+          "value": [
+            9070000.0,
+            12300000.0
+          ],
+          "unit": "J",
+          "grade": "B",
+          "source": "Bluefors LNP40 liquid nitrogen plant page (opened): 40 L/day, 98% purity, input power 4.2 kW (50 Hz) to 5.1 kW (60 Hz) water-cooled, 4.8-5.7 kW air-cooled; 4.2-5.7 kW x 86400 s / 40 L = 9.1-12.3 MJ/L"
+        }
+      }
+    },
+    {
+      "id": "consumable.liquid-helium-onsite-lhep22",
+      "kind": "consumable",
+      "title": "Liquid helium from a small on-site liquefier, per litre",
+      "about": "Pulse-tube helium liquefier recovering a laboratory's boil-off; per litre of liquid. The helium itself (extracted from natural gas) is not included.",
+      "parameters": {
+        "energy": {
+          "value": [
+            36000000.0,
+            39000000.0
+          ],
+          "unit": "J",
+          "grade": "B",
+          "source": "Bluefors LHeP22 liquid helium plant page (opened): at least 22 L/day, input power 9.2 kW at 50 Hz, 10.0 kW at 60 Hz (PT415/CPA1110); 9.2-10.0 kW x 86400 s / 22 L = 36.1-39.3 MJ/L (an upper bound, since the rate is a minimum)"
+        }
+      }
+    },
+    {
+      "id": "consumable.liquid-helium-industrial",
+      "kind": "consumable",
+      "title": "Liquid helium from a large liquefier, per litre",
+      "about": "Large-plant liquefaction of helium; per litre (0.125 kg). Extraction, purification and shipping excluded.",
+      "parameters": {
+        "energy": {
+          "value": [
+            2400000.0,
+            5700000.0
+          ],
+          "unit": "J",
+          "grade": "C",
+          "source": "Derived: ideal work of liquefying helium from 300 K about 6.82 MJ/kg (recalled from Barron, Cryogenic Systems, not opened) x 0.125 kg/L = 0.85 MJ/L, divided by 15-35% of Carnot for large plants (R. Radebaugh, 'F1. Review of Refrigeration Methods', in Handbook of Superconducting Materials (Cardwell and Larbalestier, eds., Taylor and Francis, 2020), NIST preprint trc.nist.gov/cryogenics/Papers/Review/2020-Review_of_Refrigeration_Methods.pdf, section F1.1 and the discussion of figure F1.17 (opened))"
+        }
+      }
+    },
+    {
+      "id": "fabrication.cmos-logic-28nm",
+      "kind": "fabrication",
+      "title": "CMOS logic wafer fabrication at 28 nm, per cm2",
+      "about": "Electricity of the fab tools per square centimetre of processed wafer (not per good die: divide by yield). Set count to the substrate's area in cm2. Gases, materials and packaging are not included.",
+      "parameters": {
+        "energy": {
+          "value": 3240000,
+          "unit": "J",
+          "grade": "B",
+          "source": "U. Gupta et al., 'ACT: Designing Sustainable Computer Systems With an Architectural Carbon Modeling Tool', ISCA 2022, Appendix A.2 Table 7 'EPA and GPA for application processor manufacturing', taken from imec (Bardon et al., IEDM 2020) (opened): EPA 0.9 kWh/cm2 at 28 nm; x 3.6e6 J/kWh. The same paper gives 0.8-3.5 kWh/cm2 as the overall range (its Table 1)"
+        }
+      }
+    },
+    {
+      "id": "fabrication.cmos-logic-14nm",
+      "kind": "fabrication",
+      "title": "CMOS logic wafer fabrication at 14 nm, per cm2",
+      "about": "Electricity of the fab tools per square centimetre of processed wafer (not per good die: divide by yield). Set count to the substrate's area in cm2. Gases, materials and packaging are not included.",
+      "parameters": {
+        "energy": {
+          "value": 4320000,
+          "unit": "J",
+          "grade": "B",
+          "source": "U. Gupta et al., 'ACT: Designing Sustainable Computer Systems With an Architectural Carbon Modeling Tool', ISCA 2022, Appendix A.2 Table 7 'EPA and GPA for application processor manufacturing', taken from imec (Bardon et al., IEDM 2020) (opened): EPA 1.2 kWh/cm2 at 14 nm; x 3.6e6 J/kWh. The same paper gives 0.8-3.5 kWh/cm2 as the overall range (its Table 1)"
+        }
+      }
+    },
+    {
+      "id": "fabrication.cmos-logic-7nm",
+      "kind": "fabrication",
+      "title": "CMOS logic wafer fabrication at 7 nm, per cm2",
+      "about": "Electricity of the fab tools per square centimetre of processed wafer (not per good die: divide by yield). Set count to the substrate's area in cm2. Gases, materials and packaging are not included. 7 nm with EUV: 2.15 kWh/cm2.",
+      "parameters": {
+        "energy": {
+          "value": 5472000,
+          "unit": "J",
+          "grade": "B",
+          "source": "U. Gupta et al., 'ACT: Designing Sustainable Computer Systems With an Architectural Carbon Modeling Tool', ISCA 2022, Appendix A.2 Table 7 'EPA and GPA for application processor manufacturing', taken from imec (Bardon et al., IEDM 2020) (opened): EPA 1.52 kWh/cm2 at 7 nm; x 3.6e6 J/kWh. The same paper gives 0.8-3.5 kWh/cm2 as the overall range (its Table 1)"
+        }
+      }
+    },
+    {
+      "id": "fabrication.cmos-logic-3nm",
+      "kind": "fabrication",
+      "title": "CMOS logic wafer fabrication at 3 nm, per cm2",
+      "about": "Electricity of the fab tools per square centimetre of processed wafer (not per good die: divide by yield). Set count to the substrate's area in cm2. Gases, materials and packaging are not included. 5 nm is the same.",
+      "parameters": {
+        "energy": {
+          "value": 9900000,
+          "unit": "J",
+          "grade": "B",
+          "source": "U. Gupta et al., 'ACT: Designing Sustainable Computer Systems With an Architectural Carbon Modeling Tool', ISCA 2022, Appendix A.2 Table 7 'EPA and GPA for application processor manufacturing', taken from imec (Bardon et al., IEDM 2020) (opened): EPA 2.75 kWh/cm2 at 3 nm; x 3.6e6 J/kWh. The same paper gives 0.8-3.5 kWh/cm2 as the overall range (its Table 1)"
+        }
+      }
+    },
+    {
+      "id": "fabrication.ic-cumulative-energy-demand",
+      "kind": "fabrication",
+      "title": "Integrated circuit manufacture, cumulative primary energy per cm2",
+      "about": "Cumulative energy demand (primary energy, about three quarters on site) of IC manufacture including packaging, across nodes from 110 nm to 14 nm; it rises more than twofold over that span. Set count to the area in cm2. Use instead of, not with, the fab-electricity entries.",
+      "parameters": {
+        "energy": {
+          "value": [
+            9000000.0,
+            38000000.0
+          ],
+          "unit": "J",
+          "grade": "B",
+          "source": "P. Nagapurkar and S. Das, 'Economic and Embodied Energy Analysis of Integrated Circuit Manufacturing Processes', Oak Ridge National Laboratory accepted manuscript (OSTI 1884036, opened), abstract: 'Total cumulative energy demand (CED) estimates of IC manufacturing ... ranged from 9 to 38 MJ/cm2'"
+        }
+      }
+    },
+    {
+      "id": "fabrication.silicon-photonic-chip",
+      "kind": "fabrication",
+      "title": "Silicon photonic chip fabrication, per cm2",
+      "about": "SOI photonic integrated circuit with two metal layers, made in a mature node. Set count to the area in cm2.",
+      "parameters": {
+        "energy": {
+          "value": [
+            360000.0,
+            1080000.0
+          ],
+          "unit": "J",
+          "grade": "C",
+          "source": "Derived: F. Fayza et al., 'Photonics for Sustainable Computing', arXiv 2401.05121 (2024, opened) estimate the embodied carbon of fabrication per area of a photonic chip 4.1x lower than 28 nm CMOS (5.6x below 14 nm, 9.8x below 7 nm), from imec's per-step wafer energies; their EPA values are only plotted. Dividing ACT's EPA by those ratios gives 0.15-0.22 kWh/cm2, widened to 0.1-0.3 kWh/cm2. No measured photonic LCA is known to us"
+        }
+      }
+    },
+    {
+      "id": "fabrication.dilution-refrigerator",
+      "kind": "fabrication",
+      "title": "Dilution refrigerator system, embodied energy",
+      "about": "Cryostat, gas handling system, pulse tube and compressor. No life-cycle assessment of a dilution refrigerator or of a cryocooler is known to us; this is a materials estimate only.",
+      "parameters": {
+        "energy": {
+          "value": [
+            30000000000.0,
+            200000000000.0
+          ],
+          "unit": "J",
+          "grade": "C",
+          "source": "Declared; no source known to us: about 1-2 t of stainless steel, copper and aluminium (cryostat frame, plates, shields, compressor of about 200 kg) at roughly 30-100 MJ/kg recalled for metals (not opened), plus manufacture"
+        },
+        "lifetime": {
+          "value": [
+            320000000.0,
+            630000000.0
+          ],
+          "unit": "s",
+          "grade": "C",
+          "source": "Declared: 10-20 years of service"
+        }
+      }
+    },
+    {
+      "id": "generic.magnetic-stirrer",
+      "kind": "generic",
+      "title": "Magnetic stirrer without heating",
+      "about": "Bench magnetic stirrer keeping a liquid medium mixed.",
+      "stage": "drive",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": [
+            4,
+            13
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "IKA data sheets (opened): 'big squid white' power input 4 W (motor input 3 W, output 2 W); 'KMO 3 basic' power input 13 W (motor output 9 W)"
+        },
+        "standby_power": {
+          "value": 0.8,
+          "unit": "W",
+          "grade": "B",
+          "source": "IKA KMO 3 basic data sheet: power input standby 0.8 W"
+        }
+      }
+    },
+    {
+      "id": "generic.turbomolecular-pump-hipace80",
+      "kind": "generic",
+      "title": "Turbomolecular pump for a small vacuum chamber, Pfeiffer HiPace 80",
+      "about": "67 L/s turbopump holding an ion-trap chamber or a cryostat's vacuum; at base pressure it draws far less than its rating.",
+      "stage": "drive",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": [
+            10,
+            110
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Pfeiffer HiPace 80 with TC 110 data sheet (copy at cdn.abicart.com, opened): power consumption max. 110 W, ultimate pressure < 1e-7 hPa. The lower bound for running at base pressure is declared"
+        }
+      }
+    },
+    {
+      "id": "generic.scroll-pump-nxds10i",
+      "kind": "generic",
+      "title": "Dry scroll backing pump, Edwards nXDS10i",
+      "about": "Backing pump for a turbopump or the circulation of a gas handling system, at ultimate pressure.",
+      "stage": "drive",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": 280,
+          "unit": "W",
+          "grade": "C",
+          "source": "Edwards catalogue listing for nXDS10i: power at ultimate 280 W, 355 W with gas ballast, 490 W at atmosphere (seen only in a search result, not opened)"
+        }
+      }
+    },
+    {
+      "id": "generic.chilled-water-sycamore",
+      "kind": "generic",
+      "title": "Chilled water for a dilution refrigerator's compressor and pumps",
+      "about": "Facility cooling of the compressor and pumps of refrigerator.dilution-sycamore-as-operated.",
+      "stage": "cooling",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": [
+            10000,
+            13000
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "E. Parker and M. J. D. Vermeer, 'Estimating the Energy Requirements to Operate a Cryptanalytically Relevant Quantum Computer', RAND working paper WR-A2427-3 (April 2023), pp. 14-15 (opened), quoting Arute et al., Nature 574, 505 (2019), supplementary information (not opened): '10-13 kW went to cooling the chilled water for the refrigerator's compressor and pumps'"
+        }
+      }
+    },
+    {
+      "id": "generic.fume-hood",
+      "kind": "generic",
+      "title": "Laboratory fume hood (ventilation and conditioning of its air)",
+      "about": "Energy to move and condition the air a constant-volume six-foot fume hood exhausts, for wet chemical substrates. Facility overhead booked under drive.",
+      "stage": "drive",
+      "always_on": true,
+      "parameters": {
+        "power": {
+          "value": [
+            3000,
+            4500
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "E. Mills and D. Sartor, 'Energy use and savings potential for laboratory fume hoods', Energy 30(10), 1859 (2005), abstract (opened): 'consuming more energy than three homes in an average U.S. climate'; a University of Minnesota Duluth report attributing its method to them gives 34,871 kWh per year, i.e. 3.98 kW (seen only in a search result). Range declared around these"
+        }
+      }
+    },
+    {
+      "id": "generic.wavemaker",
+      "kind": "generic",
+      "title": "Wavemaker of a laboratory wave flume",
+      "about": "Paddle or piston wavemaker for a wave tank substrate; the figures are rated motor powers, an upper bound on the draw while making waves.",
+      "stage": "drive",
+      "parameters": {
+        "power": {
+          "value": [
+            370,
+            1000
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "GUNT HM 161.41 'Wave Generator Flap-Type' (GUNT catalogue copy at unhas.ac.id, opened): worm-geared motor 0.75 kW; a smaller GUNT flap generator 0.37 kW and a university piston paddle on a 1 kW servo (seen only in search results)"
+        }
+      }
+    }
+  ]
+}

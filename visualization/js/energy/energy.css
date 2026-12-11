@@ -33,3 +33,18 @@
 .e-curve.e-baseline { stroke-dasharray: 5 3; }
 .e-bar { opacity: 0.85; }
 .e-whole { fill: var(--e-ink, #2e2430); opacity: 0.55; }
+/* the system of devices and the sweep (hardware.js, ADR 0224) */
+.e-zone-band { fill: var(--e-line, #e4d8dc); opacity: 0.32; }
+.e-zone:nth-child(odd) .e-zone-band { opacity: 0.2; }
+.e-card-face { fill: var(--e-ground, #fbf6f2); stroke: var(--e-line, #e4d8dc); stroke-width: 1; }
+.e-card { cursor: pointer; }
+.e-core-card .e-card-face { stroke: var(--e-ink, #2e2430); stroke-width: 1.6; }
+.e-chosen .e-card-face { stroke: var(--e-chosen, #c8643b); stroke-width: 2; }
+.e-fault .e-card-face { stroke: #b8577a; stroke-width: 1.6; stroke-dasharray: 4 2; }
+.e-absent { opacity: 0.55; }
+.e-wrong { fill: #b8577a !important; }
+.e-feed { fill: none; stroke: var(--e-faint, #7a6b74); stroke-width: 1; stroke-dasharray: 3 3; }
+.e-heat { fill: none; stroke: #b5523b; stroke-width: 1.6; }
+.e-heat-head { fill: none; stroke: #b5523b; stroke-width: 1.6; stroke-linejoin: round; }
+.e-band.e-attained { opacity: 0.5; }
+.e-stage-curve { stroke-width: 1.2; stroke-dasharray: 4 2; }

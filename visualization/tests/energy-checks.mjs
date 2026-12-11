@@ -5,8 +5,11 @@
 // share strip running from the core outward and summing to its width; the tornado ranked; the verdicts at the core and at the plug
 // by glyph and word; utilisation and floors as curves; a run's series on logarithmic axes with only positive values, bars with
 // their labels, a field signed about nought; many accounts side by side with the primitive and the whole and a verdict on what is
-// declared marked; the shares of each; and no two stages that stand next to each other in the ladder sharing an ink. Called by
-// run-tests.mjs; it imports nothing of Node's, so a page can run it too.
+// declared marked; the shares of each; and no two stages that stand next to each other in the ladder sharing an ink. A system of
+// devices (ADR 0224): its zones from the warmest to the coldest, every device a card in its zone with its energy in words, the
+// core ringed and a fault told in words, a supply tied to what it feeds and a refrigerator's heat carried to the zone it rejects
+// into; an account swept over the ambient, its attained band drawn where it is an enclosure, and a system's variables named in
+// words. Called by run-tests.mjs; it imports nothing of Node's, so a page can run it too.
 
 import { energy as E } from '../js/index.js';
 
@@ -90,5 +93,29 @@ export function energyChecks({ assert }) {
   assert('energy: a verdict that holds only on what is declared is marked', count(side, /†/g) === 1);
   const shares = E.svgShares(items);
   assert('energy: the shares of each account are drawn with a legend of every stage', count(shares, /data-index="/g) === 2 && E.STAGES.every((s) => shares.includes(E.STAGE_NAMES[s].replace('&', '&amp;'))));
-  assert('energy: nothing is drawn from nothing', E.svgLadder(null) === '' && E.svgAccounts([]) === '' && E.svgSeries(null) === '' && E.svgField({}) === '');
+  assert('energy: nothing is drawn from nothing', E.svgLadder(null) === '' && E.svgAccounts([]) === '' && E.svgSeries(null) === '' && E.svgField({}) === ''
+    && E.svgSystem(null) === '' && E.svgSweep({ points: [] }) === '');
+
+  const dev = (id, kind, stage, zone, total, extra = {}) => ({ id, kind, title: '', preset: '', zone, fed_by: '', role: '', cools: '', rejects_to: '', stage, present: true, total, fault: '', ...extra });
+  const SYSTEM = {
+    ...ACCOUNT, system: 'cryo',
+    zones: [{ id: 'cold', title: 'the cold stage', temperature: [4, 4], heat: [1e-6, 1e-6], cooled_by: 'fridge', follows_ambient: false },
+      { id: 'room', title: 'the room', temperature: [280, 320], heat: [8e-4, 9e-4], cooled_by: '', follows_ambient: true }],
+    devices: [dev('core', 'core', 'core', 'cold', [1.5e-6, 1.5e-6]), dev('fridge', 'refrigerator', 'cooling', 'room', [1e-3, 1.2e-3], { cools: 'cold', rejects_to: 'room' }),
+      dev('psu', 'supply', 'idle', 'room', [3e-4, 9e-4]), dev('ctrl', 'controller', 'control', 'room', [1.9e-4, 1.9e-4], { fed_by: 'psu' }),
+      dev('adc', 'converter', 'readout', 'room', [0, 0], { role: 'output', fault: 'samples faster than its rate <allows>' })],
+  };
+  const sys = E.svgSystem(SYSTEM, { chosen: 'ctrl' });
+  assert('energy: a system\'s zones run from the warmest to the coldest, every device a card in its zone',
+    sys.indexOf('data-zone="room"') < sys.indexOf('data-zone="cold"') && count(sys, /data-device="/g) === 6 && /data-zone="cold"[\s\S]*data-device="core"/.test(sys), sys.slice(0, 300));
+  assert('energy: each card says its energy in words, the core ringed and the device chosen marked', sys.includes('1.5 µJ') && sys.includes('e-core-card') && /e-chosen" data-device="ctrl"|e-chosen[^"]*" data-device="ctrl"/.test(sys));
+  assert('energy: a fault is told by a glyph and a word, and escaped', sys.includes('✗ samples faster') && !sys.includes('<allows>'));
+  assert('energy: a supply is tied to what it feeds, and a refrigerator lifts heat from the zone it cools', sys.includes('data-feeds="psu→ctrl"') && sys.includes('heat lifted by fridge') && sys.includes('cold → room'));
+  const pt = (value, lo, hi, exact, inner) => ({ value, total: [lo, hi], inner: inner || [lo, hi], mid: Math.sqrt(lo * hi), exact, stages: { cooling: lo * 0.8, idle: lo * 0.1, core: 1e-9, encoding: 0 } });
+  const sweep = E.svgSweep({ variable: 'environment.ambient_temperature', points: [pt(260, 1e-3, 2e-3, true), pt(300, 1.2e-3, 2.4e-3, false, [1.3e-3, 2.2e-3]), pt(340, 1.4e-3, 2.8e-3, true)] }, { unit: 'K' });
+  assert('energy: an account swept over the ambient is a band and the whole at the midpoints, its largest stages named',
+    sweep.includes('as the ambient temperature is held at each value') && count(sweep, /class="e-band/g) === 2 && sweep.includes('e-attained') && sweep.includes('the whole') && sweep.includes('cooling') && !sweep.includes('>encoding'), sweep.slice(0, 400));
+  assert('energy: where the account is an enclosure the drawing says so', sweep.includes('an enclosure'));
+  assert('energy: a system\'s variables are named in words', E.variableName('device.laser.wall_plug') === 'laser: wall plug' && E.variableName('zone.cold.temperature') === 'the temperature of cold'
+    && E.svgTornado({ ...ACCOUNT, tornado: [{ key: 'device.ctrl.power', low: 1e-9, high: 2e-9, log_swing: 0.3, grade: 'C' }] }).includes('ctrl: power'));
 }

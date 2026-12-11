@@ -11,8 +11,17 @@
 //   run_account {experiment, params, profile, baseline?, …}
 //                              a run and its account in one
 //   keys                       the parameters an energy profile may declare: unit, direction, admissible range, stage
+//   kinds                      the kinds of device a system may use, with their inputs (computer/hardware, ADR 0224)
+//   translate {profile}        the system of devices whose account is the profile's
+//   sweep {system, workload | experiment and params, variable, values, rule?}
+//                              the account as one variable of a system (the ambient temperature, a device's parameter)
+//                              is held at each value in turn
 //   floors {temperature, bits, wavelength, precision, cold}
 //                              the physical floors, for a page that draws them as a ladder
+//
+// Wherever a request names a profile it may instead name a system ("system": noetarium.hardware/1, and
+// "baseline_system" for the baseline, which declares its "rate" as a profile does); the account is then the hardware
+// account (computer/hardware/account.hpp), its JSON a superset of the profile's.
 //
 // A profile is `noetarium.energy-profile/1`: {"id", "title", "parameters": {key: {"value": x | [lo, hi], "grade":
 // "A" | "B" | "C", "source", "unit"?, "reason"?}}, "rate"?: {"value", "source"}}; the data library of profiles is the
@@ -23,6 +32,7 @@
 
 #include "json.hpp"
 #include "physical_computing/experiment.hpp"
+#include "physical_computing/hardware.hpp"
 
 #include <physical_computing/computer/overheads.hpp>
 
@@ -209,54 +219,100 @@ inline std::optional<oh::Workload> baseline_workload(const oh::Workload& w, cons
   return b;
 }
 
-inline Json account_answer(const Json& r, const oh::Workload& w) {
-  const oh::Profile p = profile_from(r["profile"]);
-  oh::Rule rule = rule_named(r["rule"].text("none"));
-  // Repetitions are booked only where the run and the profile say what they need; otherwise none, and the reason given.
-  std::string unbooked;
-  if (rule == oh::Rule::averaging && (!(w.run_error >= 0) || !p.has(oh::Key::target_error)))
-    unbooked = !(w.run_error >= 0) ? "the run gives no error to average" : "the profile declares no target error";
-  if (rule == oh::Rule::success && !(w.success >= 0) && !p.has(oh::Key::success_probability))
-    unbooked = "neither the run nor the profile gives a probability of success";
-  if (!unbooked.empty()) rule = oh::Rule::none;
+// One side's account: a profile's (overheads.hpp) or a system's (hardware/account.hpp), in one shape.
+struct Booked {
+  Json json;
+  oh::Interval total, core;
+  std::vector<std::string> missing;
+  std::string id;
+};
+
+inline Booked book_profile(const oh::Profile& p, const oh::Workload& w, oh::Rule rule) {
   const oh::Account a = oh::account(p, w, rule);
-  Json out = Json::object({{"account", to_json(a, p)}, {"workload", to_json(w)}});
-  if (!unbooked.empty()) out.set("repetitions_unbooked", unbooked);
-  // the curve over utilisation, at the midpoints
-  if (r["utilisations"].is_array()) {
-    std::vector<double> us;
-    for (const auto& u : r["utilisations"].as_array()) us.push_back(u.as_number());
-    Json curve = Json::array();
-    for (const auto& [u, e] : oh::over_utilisation(p, w, rule, us)) curve.push(Json::array({Json(u), Json(e)}));
-    out.set("utilisation", curve);
+  Booked b{to_json(a, p), a.total, a.core, {}, p.id};
+  for (auto x : a.missing) b.missing.push_back(std::string(oh::name(x)));
+  return b;
+}
+
+inline Booked book_system(const hw::System& s, const oh::Workload& w, oh::Rule rule, std::size_t cells) {
+  const hw::Account a = hw::account(s, w, rule, hw::Registry::builtin(), cells);
+  Booked b{to_json(a, s), a.total, a.core, {}, s.id};
+  for (auto x : a.missing) b.missing.push_back(std::string(oh::name(x)));
+  return b;
+}
+
+// The repetitions are booked only where the run and the declaration say what they need; otherwise none, and why.
+inline oh::Rule bookable(oh::Rule rule, const oh::Workload& w, bool has_target, bool has_success, std::string& unbooked) {
+  if (rule == oh::Rule::averaging && (!(w.run_error >= 0) || !has_target))
+    unbooked = !(w.run_error >= 0) ? "the run gives no error to average" : "the declaration gives no target error";
+  if (rule == oh::Rule::success && !(w.success >= 0) && !has_success) unbooked = "neither the run nor the declaration gives a probability of success";
+  return unbooked.empty() ? rule : oh::Rule::none;
+}
+
+inline std::vector<double> numbers(const Json& j) {
+  std::vector<double> out;
+  if (j.is_array())
+    for (const auto& u : j.as_array()) out.push_back(u.as_number());
+  return out;
+}
+
+inline Json utilisation_curve(const Json& side, bool is_system, const oh::Workload& w, oh::Rule rule, const std::vector<double>& us) {
+  Json curve = Json::array();
+  if (is_system) {
+    for (const auto& pt : hw::sweep(system_from(side), w, rule, "operation.utilisation", us)) curve.push(Json::array({Json(pt.value), Json(pt.mid)}));
+  } else {
+    for (const auto& [u, e] : oh::over_utilisation(profile_from(side), w, rule, us)) curve.push(Json::array({Json(u), Json(e)}));
   }
-  if (r["baseline"].is_object()) {
-    const oh::Profile bp = profile_from(r["baseline"]);
+  return curve;
+}
+
+inline Json account_answer(const Json& r, const oh::Workload& w) {
+  const bool is_system = r["system"].is_object();
+  const std::size_t cells = r["cells"].is_number() ? static_cast<std::size_t>(r["cells"].as_number()) : 4096;
+  oh::Rule rule = rule_named(r["rule"].text("none"));
+  std::string unbooked;
+  Booked a;
+  if (is_system) {
+    const hw::System s = system_from(r["system"]);
+    rule = bookable(rule, w, hw::find(s.operation, "target_error") != nullptr, hw::find(s.operation, "success_probability") != nullptr, unbooked);
+    a = book_system(s, w, rule, cells);
+  } else {
+    const oh::Profile p = profile_from(r["profile"]);
+    rule = bookable(rule, w, p.has(oh::Key::target_error), p.has(oh::Key::success_probability), unbooked);
+    a = book_profile(p, w, rule);
+  }
+  Json out = Json::object({{"account", a.json}, {"workload", to_json(w)}});
+  if (!unbooked.empty()) out.set("repetitions_unbooked", unbooked);
+  const std::vector<double> us = numbers(r["utilisations"]);
+  if (!us.empty()) out.set("utilisation", utilisation_curve(is_system ? r["system"] : r["profile"], is_system, w, rule, us));
+  const bool base_system = r["baseline_system"].is_object();
+  if (base_system || r["baseline"].is_object()) {
+    const Json& side = base_system ? r["baseline_system"] : r["baseline"];
     std::string why;
     std::optional<oh::Workload> bw;
     if (r["baseline_workload"].is_object()) bw = workload_from(r["baseline_workload"]);
-    else bw = baseline_workload(w, r["baseline"], why);
+    else bw = baseline_workload(w, side, why);
+    const std::string base_id = side["id"].text();
     if (!bw) {
-      out.set("comparison", Json::object({{"baseline", bp.id}, {"verdict", "unknown"}, {"why", why}}));
+      out.set("comparison", Json::object({{"baseline", base_id}, {"verdict", "unknown"}, {"why", why}}));
     } else {
-      const oh::Account b = oh::account(bp, *bw, oh::Rule::none);
+      const Booked b = base_system ? book_system(system_from(side), *bw, oh::Rule::none, cells) : book_profile(profile_from(side), *bw, oh::Rule::none);
       const double latency = r["latency"].is_number() ? r["latency"].as_number() : 0.0;
       const double ceiling = r["ceiling"].is_number() ? r["ceiling"].as_number() : std::numeric_limits<double>::infinity();
-      Json cmp = Json::object({{"baseline", bp.id}, {"baseline_account", to_json(b, bp)}, {"baseline_workload", to_json(*bw)}});
+      Json cmp = Json::object({{"baseline", b.id}, {"baseline_account", b.json}, {"baseline_workload", to_json(*bw)}});
       if (a.total.lo > 0 && b.total.lo > 0) {
-        const auto c = oh::compare(a, b, latency, ceiling);
+        const auto c = oh::compare(a.total, b.total, latency, ceiling);
         cmp.set("ratio", interval_json(c.ratio));
         cmp.set("verdict", std::string(oh::name(c.verdict)));
         // A missing stage can only add energy to its side. So a substrate found superior with stages of its own missing,
         // or inferior against a baseline with stages missing, or tied with either incomplete, is so only on what is
         // declared; inferior with the substrate incomplete, or superior with the baseline incomplete, stands.
         Json sm = Json::array(), bm = Json::array();
-        for (auto s : a.missing) sm.push(std::string(oh::name(s)));
-        for (auto s : b.missing) bm.push(std::string(oh::name(s)));
+        for (const auto& x : a.missing) sm.push(x);
+        for (const auto& x : b.missing) bm.push(x);
         cmp.set("substrate_missing", sm);
         cmp.set("baseline_missing", bm);
-        const bool provisional = (c.verdict == oh::Verdict::superior && !a.missing.empty()) ||
-                                 (c.verdict == oh::Verdict::inferior && !b.missing.empty()) ||
+        const bool provisional = (c.verdict == oh::Verdict::superior && !a.missing.empty()) || (c.verdict == oh::Verdict::inferior && !b.missing.empty()) ||
                                  (c.verdict == oh::Verdict::tie && (!a.missing.empty() || !b.missing.empty()));
         cmp.set("standing", provisional ? "on what is declared" : "complete");
         // at the core alone: what a report of the primitive shows
@@ -269,17 +325,29 @@ inline Json account_answer(const Json& r, const oh::Workload& w) {
         cmp.set("verdict", "unknown");
         cmp.set("why", "an account with no energy at its low end cannot be compared");
       }
-      if (r["utilisations"].is_array()) {
-        std::vector<double> us;
-        for (const auto& u : r["utilisations"].as_array()) us.push_back(u.as_number());
-        Json curve = Json::array();
-        for (const auto& [u, e] : oh::over_utilisation(bp, *bw, oh::Rule::none, us)) curve.push(Json::array({Json(u), Json(e)}));
-        cmp.set("utilisation", curve);
-      }
+      if (!us.empty()) cmp.set("utilisation", utilisation_curve(side, base_system, *bw, oh::Rule::none, us));
       out.set("comparison", cmp);
     }
   }
   return out;
+}
+
+inline Json sweep_answer(const Json& r, const oh::Workload& w) {
+  const hw::System s = system_from(r["system"]);
+  const std::string var = r["variable"].text("environment.ambient_temperature");
+  const std::vector<double> values = numbers(r["values"]);
+  if (values.empty()) throw std::invalid_argument("sweep: the values to hold the variable at");
+  std::string unbooked;
+  const oh::Rule rule = bookable(rule_named(r["rule"].text("none")), w, hw::find(s.operation, "target_error") != nullptr,
+                                 hw::find(s.operation, "success_probability") != nullptr, unbooked);
+  const std::size_t cells = r["cells"].is_number() ? static_cast<std::size_t>(r["cells"].as_number()) : 256;
+  Json pts = Json::array();
+  for (const auto& p : hw::sweep(s, w, rule, var, values, hw::Registry::builtin(), cells)) {
+    Json st = Json::object();
+    for (std::size_t k = 0; k < oh::all_stages.size(); k++) st.set(std::string(oh::name(oh::all_stages[k])), p.stages[k]);
+    pts.push(Json::object({{"value", p.value}, {"total", interval_json(p.total)}, {"inner", interval_json(p.inner)}, {"mid", p.mid}, {"exact", p.exact}, {"stages", st}}));
+  }
+  return Json::object({{"variable", var}, {"points", pts}, {"workload", to_json(w)}});
 }
 
 inline Json floors_answer(const Json& r) {
@@ -326,6 +394,22 @@ inline Json answer(const Json& r, const Catalogue& c) {
     return Json::object({{"experiments", list}});
   }
   if (op == "keys") return Json::object({{"keys", keys_json()}});
+  if (op == "kinds") return Json::object({{"kinds", kinds_json()}});
+  if (op == "translate") {
+    Json sys = system_json(hw::from_profile(profile_from(r["profile"])));
+    if (r["profile"]["rate"].is_object()) sys.set("rate", r["profile"]["rate"]);  // a baseline's rate of operations travels with it
+    return Json::object({{"system", sys}});
+  }
+  if (op == "sweep") {
+    if (r["experiment"].is_string()) {
+      const Experiment& e = c.get(r["experiment"].text());
+      Json run = run_answer(e, r["params"]);
+      Json out = sweep_answer(r, workload_from(run["result"]["workload"]));
+      out.set("experiment", r["experiment"].text());
+      return out;
+    }
+    return sweep_answer(r, workload_from(r["workload"]));
+  }
   if (op == "floors") return floors_answer(r);
   if (op == "account") return account_answer(r, workload_from(r["workload"]));
   if (op == "run") return run_answer(c.get(r["experiment"].text()), r["params"]);

@@ -781,16 +781,20 @@ struct Comparison {
 
 // R = E(baseline) / E(substrate); superior only when R > 1 at every point of both boxes and the latency is met,
 // inferior when R < 1 at every point, a tie when R = 1 exactly (no win), undecided otherwise.
-inline Comparison compare(const Account& substrate, const Account& baseline, double latency = 0, double ceiling = std::numeric_limits<double>::infinity()) {
-  if (!(substrate.total.lo > 0) || !(baseline.total.lo > 0)) throw std::invalid_argument("physical_computing::computer::overheads::compare: two accounts with positive totals");
+// It is read on the two totals, whatever account made them (a system of devices, hardware/account.hpp, among them).
+inline Comparison compare(Interval substrate, Interval baseline, double latency = 0, double ceiling = std::numeric_limits<double>::infinity()) {
+  if (!(substrate.lo > 0) || !(baseline.lo > 0)) throw std::invalid_argument("physical_computing::computer::overheads::compare: two accounts with positive totals");
   Comparison c;
-  c.ratio = baseline.total / substrate.total;
+  c.ratio = baseline / substrate;
   if (latency > ceiling) c.verdict = Verdict::latency_missed;
   else if (c.ratio.lo > 1) c.verdict = Verdict::superior;
   else if (c.ratio.hi < 1) c.verdict = Verdict::inferior;
   else if (c.ratio.lo == 1 && c.ratio.hi == 1) c.verdict = Verdict::tie;
   else c.verdict = Verdict::undecided;
   return c;
+}
+inline Comparison compare(const Account& substrate, const Account& baseline, double latency = 0, double ceiling = std::numeric_limits<double>::infinity()) {
+  return compare(substrate.total, baseline.total, latency, ceiling);
 }
 
 // The energy per result as the substrate's utilisation varies, at the midpoints (for the curve a page draws): idle

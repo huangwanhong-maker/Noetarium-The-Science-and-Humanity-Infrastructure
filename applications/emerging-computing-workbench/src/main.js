@@ -1,10 +1,12 @@
-// Energeia's page: the rail of substrates, the views, the engines. The bench (this file) runs an experiment and shows what it
-// found; the energy view books what its result cost; all together sets every run side by side; the floors are physics'.
+// The Emerging Computing Workbench's page: the rail of substrates, the views, the engines. The bench (this file) runs an experiment and
+// shows what it found; the energy view books what its result cost; the hardware view books it on a system of devices in their zones
+// and environment; all together sets every run side by side; the floors are physics'.
 
 import { state, onRedraw, render, get, post, esc, number, experiment, familyName, latestOf, standingNote } from './state.js';
 import { energyView, bookEnergy } from './energy.js';
 import { togetherView } from './together.js';
 import { floorsView, aboutView } from './floors.js';
+import { hardwareView, bookHardware } from './hardware.js';
 import { svgSeries, svgField, verdict, joulesInterval, percent } from '/visualization/js/energy/index.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -42,8 +44,8 @@ $('#families').addEventListener('click', (ev) => {
   const b = ev.target.closest('.pick');
   if (!b) return;
   state.chosen = b.dataset.id;
-  if (state.view !== 'bench' && state.view !== 'energy') state.view = 'bench';
-  if (state.view === 'energy') {
+  if (state.view !== 'bench' && state.view !== 'energy' && state.view !== 'hardware') state.view = 'bench';
+  if (state.view === 'energy' || state.view === 'hardware') {
     const r = latestOf(state.chosen);
     if (r) state.shown = r.key; else state.view = 'bench';
   }
@@ -97,7 +99,7 @@ function found(run) {
       <b>${esc(percent(a.core_share[0]))} – ${esc(percent(a.core_share[1]))}</b>. Against ${esc(c.baseline || 'the digital baseline')}, at the core alone it is
       <span class="verdict-word ${esc(c.core_verdict || '')}">${esc(vc.glyph)} ${esc(vc.word)}</span>; with every overhead,
       <span class="verdict-word ${esc(c.verdict || '')}">${esc(vw.glyph)} ${esc(vw.word)}</span>${standingNote(c) ? ` (${esc(standingNote(c))})` : ''}.
-      <button class="key small edged" data-go="energy" type="button">The account →</button></p>`;
+      <button class="key small edged" data-go="energy" type="button">The account →</button> <button class="key small edged" data-go="hardware" type="button">Its hardware →</button></p>`;
   }
   if (res.claims?.length) {
     html += '<h3 class="quiet" style="font-size:14px">The claims tested</h3><ul class="claims">';
@@ -168,7 +170,7 @@ sheet.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.
 
 // ---- the views ------------------------------------------------------------------------------------------------------------
 
-const VIEWS = { bench: benchView, energy: energyView, compare: togetherView, floors: floorsView, about: aboutView };
+const VIEWS = { bench: benchView, energy: energyView, hardware: hardwareView, compare: togetherView, floors: floorsView, about: aboutView };
 
 function draw() {
   for (const b of document.querySelectorAll('.tab')) b.classList.toggle('on', b.dataset.view === state.view);
@@ -178,7 +180,7 @@ function draw() {
   sheet.dataset.view = state.view;
   sheet.dataset.chosen = String(state.chosen);
   if (same) sheet.scrollTop = top;
-  const after = { energy: bookEnergy }[state.view];
+  const after = { energy: bookEnergy, hardware: bookHardware }[state.view];
   if (after) after(sheet);
 }
 onRedraw(draw);
@@ -192,7 +194,7 @@ export { go };
 
 for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => {
   state.view = b.dataset.view;
-  if (state.view === 'energy' && !state.shown && state.chosen) state.shown = latestOf(state.chosen)?.key ?? null;
+  if ((state.view === 'energy' || state.view === 'hardware') && !state.shown && state.chosen) state.shown = latestOf(state.chosen)?.key ?? null;
   go();
 });
 
@@ -212,6 +214,10 @@ async function loadAll() {
   state.catalogue = cat;
   state.profiles = prof;
   state.keys = await get('/api/keys').catch(() => []);
+  const [kinds, devices, systems] = await Promise.all([get('/api/kinds').catch(() => []), get('/api/devices').catch(() => ({})), get('/api/systems').catch(() => ({}))]);
+  state.kinds = kinds;
+  state.devices = devices;
+  state.systems = systems;
 }
 
 const setup = $('#setup');
@@ -249,10 +255,10 @@ const theme = $('#theme');
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
   theme.textContent = t === 'night' ? 'Day' : 'Night';
-  try { localStorage.setItem('energeia-theme', t); } catch { /* none kept */ }
+  try { localStorage.setItem('emerging-computing-workbench-theme', t); } catch { /* none kept */ }
 }
 theme.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'night' ? 'day' : 'night'));
-setTheme((() => { try { return localStorage.getItem('energeia-theme'); } catch { return null; } })() || 'day');
+setTheme((() => { try { return localStorage.getItem('emerging-computing-workbench-theme'); } catch { return null; } })() || 'day');
 
 // ---- the start ---------------------------------------------------------------------------------------------------------------
 
@@ -267,6 +273,6 @@ setTheme((() => { try { return localStorage.getItem('energeia-theme'); } catch {
     sheet.innerHTML = `<p class="wrong">The server did not answer: ${esc(err.message)}</p>`;
     return;
   }
-  if (state.view === 'energy' && !state.shown) state.view = 'bench';
+  if ((state.view === 'energy' || state.view === 'hardware') && !state.shown) state.view = 'bench';
   render();
 })();

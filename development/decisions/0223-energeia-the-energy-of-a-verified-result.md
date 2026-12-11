@@ -1,6 +1,6 @@
 # 0223. Energeia, and the Energy of a Verified Result: Every Simulator Run Together, and Every Overhead Booked beside its Floor
 
-- **Status:** Proposed, built at the user's request (2026-12-10 to 2026-12-11) and committed at their word; it awaits the user's review.
+- **Status:** Proposed, built at the user's request (2026-12-10 to 2026-12-11) and committed at their word; it awaits the user's review. Amended by [ADR 0224](0224-hardware-and-its-surroundings.md): the account is also booked on a system of devices in their surroundings, and the work Energeia is renamed the Emerging Computing Workbench (`applications/emerging-computing-workbench`).
 - **Date:** 2026-12-11
 - **Decided by:** Claude, at the user's request.
   - **The request:**

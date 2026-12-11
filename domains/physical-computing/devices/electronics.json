@@ -1,0 +1,1235 @@
+{
+  "format": "noetarium.devices/1",
+  "group": "electronics",
+  "about": "The electronics around an emerging physical computing substrate, as devices an energy account can book: converters at the digital boundary, detectors and transducers at the medium, memories and links that move bits, controllers, power supplies, and digital operations for checks and baselines. Every figure names its source and conditions. Grade B is a figure published for the device or its class in a document we opened (a datasheet, a measured paper, a survey); grade C is derived, assumed, a target or a reading of loose words, and each says why. Intervals are as wide as the sources. Many figures are for the part alone, without the clock, reference, driver or board that a real system adds; each entry says what it leaves out. Compiled 2026-12-11.",
+  "devices": [
+    {
+      "id": "converter.adc-survey-6to8b-gsps",
+      "kind": "converter",
+      "role": "output",
+      "title": "ADC, 6 to 8 effective bits, 1 GS/s and faster (survey class)",
+      "about": "A class of published ADCs, priced by Walden's figure of merit, energy per sample = fom x 2^ENOB, where bits is the effective number of bits. The power is the converter's as each paper reports it, usually without input driver, off-chip reference, clock source or data interface, so a system's converter costs more.",
+      "parameters": {
+        "bits": {
+          "value": [
+            6,
+            8
+          ],
+          "unit": "bit",
+          "grade": "B",
+          "source": "B. Murmann, ADC Performance Survey 1997-2026, rev. 2026-08-01 (github.com/bmurmann/ADC-survey, ADCsurvey_rev20260801.xlsx), ISSCC and VLSI sheets: the ENOB bounds of the selection (ENOB 6-8, fsnyq >= 1 GS/s); ENOB = (SNDR - 1.76)/6.02 from the survey's SNDR."
+        },
+        "fom": {
+          "value": [
+            1.19e-14,
+            1.82e-13
+          ],
+          "unit": "J/step",
+          "grade": "B",
+          "source": "B. Murmann, ADC Performance Survey 1997-2026, rev. 2026-08-01 (github.com/bmurmann/ADC-survey, ADCsurvey_rev20260801.xlsx), ISSCC and VLSI sheets: papers 2016-2026 with ENOB 6-8, fsnyq >= 1 GS/s (n = 30); 10th to 90th percentile of FOMW_hf (FOMW_lf where hf is absent), FOMW = P/(fsnyq 2^ENOB); median 30.4 fJ/step; best 6.9 fJ/step (Wang and Kuo, ISSCC 2023, paper 17.7)."
+        }
+      }
+    },
+    {
+      "id": "converter.adc-survey-10to12b-10to200msps",
+      "kind": "converter",
+      "role": "output",
+      "title": "ADC, 10 to 12 effective bits, 10 to 200 MS/s (survey class)",
+      "about": "A class of published ADCs, priced by Walden's figure of merit, energy per sample = fom x 2^ENOB, where bits is the effective number of bits. The power is the converter's as each paper reports it, usually without input driver, off-chip reference, clock source or data interface, so a system's converter costs more.",
+      "parameters": {
+        "bits": {
+          "value": [
+            10,
+            12
+          ],
+          "unit": "bit",
+          "grade": "B",
+          "source": "B. Murmann, ADC Performance Survey 1997-2026, rev. 2026-08-01 (github.com/bmurmann/ADC-survey, ADCsurvey_rev20260801.xlsx), ISSCC and VLSI sheets: the ENOB bounds of the selection (ENOB 10-12, fsnyq 10-200 MS/s); ENOB = (SNDR - 1.76)/6.02 from the survey's SNDR."
+        },
+        "fom": {
+          "value": [
+            2.23e-15,
+            6.66e-14
+          ],
+          "unit": "J/step",
+          "grade": "B",
+          "source": "B. Murmann, ADC Performance Survey 1997-2026, rev. 2026-08-01 (github.com/bmurmann/ADC-survey, ADCsurvey_rev20260801.xlsx), ISSCC and VLSI sheets: papers 2016-2026 with ENOB 10-12, fsnyq 10-200 MS/s (n = 31); 10th to 90th percentile of FOMW_hf (FOMW_lf where hf is absent), FOMW = P/(fsnyq 2^ENOB); median 11.6 fJ/step; best 1.41 fJ/step (Zhang et al., ISSCC 2019, paper 3.5)."
+        }
+      }
+    },
+    {
+      "id": "converter.adc-survey-14to16b-ksps-msps",
+      "kind": "converter",
+      "role": "output",
+      "title": "ADC, 14 to 16 effective bits, 1 kS/s to 10 MS/s (survey class)",
+      "about": "A class of published ADCs, priced by Walden's figure of merit, energy per sample = fom x 2^ENOB, where bits is the effective number of bits. The power is the converter's as each paper reports it, usually without input driver, off-chip reference, clock source or data interface, so a system's converter costs more.",
+      "parameters": {
+        "bits": {
+          "value": [
+            14,
+            16
+          ],
+          "unit": "bit",
+          "grade": "B",
+          "source": "B. Murmann, ADC Performance Survey 1997-2026, rev. 2026-08-01 (github.com/bmurmann/ADC-survey, ADCsurvey_rev20260801.xlsx), ISSCC and VLSI sheets: the ENOB bounds of the selection (ENOB 14-16, fsnyq 1 kS/s-10 MS/s); ENOB = (SNDR - 1.76)/6.02 from the survey's SNDR."
+        },
+        "fom": {
+          "value": [
+            1.18e-14,
+            2.73e-13
+          ],
+          "unit": "J/step",
+          "grade": "B",
+          "source": "B. Murmann, ADC Performance Survey 1997-2026, rev. 2026-08-01 (github.com/bmurmann/ADC-survey, ADCsurvey_rev20260801.xlsx), ISSCC and VLSI sheets: papers 2016-2026 with ENOB 14-16, fsnyq 1 kS/s-10 MS/s (n = 33); 10th to 90th percentile of FOMW_hf (FOMW_lf where hf is absent), FOMW = P/(fsnyq 2^ENOB); median 32.5 fJ/step; best 4.43 fJ/step (Choo et al., ISSCC 2021, paper 27.2)."
+        }
+      }
+    },
+    {
+      "id": "converter.adc-ti-adc12dj3200",
+      "kind": "converter",
+      "role": "output",
+      "title": "ADC, TI ADC12DJ3200, 12-bit, 6.4 GS/s single channel",
+      "about": "A packaged RF-sampling ADC with its JESD204B serialisers, single-channel mode. Energy per sample is power / rate, about 0.45 to 0.56 nJ. The clock source and the FPGA receiving its lanes are not included.",
+      "parameters": {
+        "bits": {
+          "value": [
+            7.5,
+            8.6
+          ],
+          "unit": "bit",
+          "grade": "B",
+          "source": "TI ADC12DJ3200 datasheet SLVSD97A (April 2020), 6.8 AC Specifications (Single-Channel Mode): ENOB typ 8.6 at fIN 347 MHz, 8.4 at 2482 MHz, 7.5 at 6397 MHz, AIN -1 dBFS."
+        },
+        "power": {
+          "value": [
+            2.9,
+            3.6
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "TI ADC12DJ3200 datasheet SLVSD97A, 6.6 Power Consumption: single-channel power modes 1-3 at fCLK 3.2 GHz, typ 3.0 W (JMODE 1, foreground calibration), 2.9 W typ and 3.5 W max (JMODE 0), 3.6 W (JMODE 1, background calibration)."
+        },
+        "rate": {
+          "value": 6400000000.0,
+          "unit": "1/s",
+          "grade": "B",
+          "source": "TI ADC12DJ3200 datasheet SLVSD97A: 6.4 GSPS in single-channel mode."
+        }
+      }
+    },
+    {
+      "id": "converter.adc-ti-adc3444",
+      "kind": "converter",
+      "role": "output",
+      "title": "ADC, TI ADC3444, 14-bit, 125 MS/s, one of four channels",
+      "about": "One channel of a quad pipelined ADC with serial LVDS outputs; energy per sample about 0.78 nJ.",
+      "parameters": {
+        "bits": {
+          "value": 11.7,
+          "unit": "bit",
+          "grade": "C",
+          "source": "Derived by us from TI's product page for ADC3444 (ti.com/product/ADC3444): SNR 72.4 dBFS at 70 MHz gives (72.4 - 1.76)/6.02 = 11.7, an upper bound on ENOB since distortion is left out."
+        },
+        "power": {
+          "value": 0.098,
+          "unit": "W",
+          "grade": "B",
+          "source": "TI product page for ADC3444 (ti.com/product/ADC3444, retrieved 2026-12): 98 mW per channel at 125 MSPS."
+        },
+        "rate": {
+          "value": 125000000.0,
+          "unit": "1/s",
+          "grade": "B",
+          "source": "TI product page for ADC3444: 125 MSPS per channel."
+        }
+      }
+    },
+    {
+      "id": "converter.adc-ti-ads8861",
+      "kind": "converter",
+      "role": "output",
+      "title": "ADC, TI ADS8861, 16-bit SAR, 1 MS/s",
+      "about": "A precision SAR converter; its power scales with rate (0.55 mW at 100 kS/s), about 5.5 nJ per conversion. The reference and the input driver amplifier are separate parts and not included.",
+      "parameters": {
+        "bits": {
+          "value": 15.6,
+          "unit": "bit",
+          "grade": "C",
+          "source": "Derived by us from TI's product page for ADS8861 (ti.com/product/ADS8861): SNR 96 dB gives (96 - 1.76)/6.02 = 15.65, an upper bound on ENOB."
+        },
+        "power": {
+          "value": 0.0055,
+          "unit": "W",
+          "grade": "B",
+          "source": "TI product page for ADS8861 (retrieved 2026-12): 5.5 mW at 1 MSPS (0.55 mW at 100 kSPS)."
+        },
+        "rate": {
+          "value": 1000000.0,
+          "unit": "1/s",
+          "grade": "B",
+          "source": "TI product page for ADS8861: 1 MSPS."
+        }
+      }
+    },
+    {
+      "id": "converter.dac-ti-dac38rf82",
+      "kind": "converter",
+      "role": "input",
+      "title": "DAC, TI DAC38RF82, dual 14-bit RF DAC at 9 GS/s",
+      "about": "A dual RF-sampling DAC with JESD204B receivers and interpolation. The rate is the two channels' output samples together (2 x fDAC), so power / rate is about 0.15 nJ per output sample. Standby is its power-down mode.",
+      "parameters": {
+        "bits": {
+          "value": 8,
+          "unit": "bit",
+          "grade": "B",
+          "source": "TI DAC38RF82 datasheet SLASEA6D (June 2020), DC Specifications, MODE 5: 8-bit input mode (the DAC core is 14-bit)."
+        },
+        "power": {
+          "value": 2.772,
+          "unit": "W",
+          "grade": "B",
+          "source": "TI DAC38RF82 datasheet SLASEA6D, DC Specifications, MODE 5: dual channel, 8-bit input, 1x interpolation, sin(x)/x enabled, fDAC = 9 GHz, PDIS 2772 mW typ (MODE 1, 12-bit, 2x, 6 GHz: 2638 mW typ, 3360 mW max)."
+        },
+        "rate": {
+          "value": 18000000000.0,
+          "unit": "1/s",
+          "grade": "B",
+          "source": "TI DAC38RF82 datasheet SLASEA6D, MODE 5: fDAC = 9 GHz on each of two channels; 2 x 9e9 by us."
+        },
+        "standby_power": {
+          "value": [
+            0.208,
+            0.815
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "TI DAC38RF82 datasheet SLASEA6D, MODE 6, power-down mode with no clock: PDIS 208 mW typ, 815 mW max."
+        }
+      }
+    },
+    {
+      "id": "converter.dac-ti-dac8830",
+      "kind": "converter",
+      "role": "input",
+      "title": "DAC, TI DAC8830, 16-bit, unbuffered voltage output",
+      "about": "A low-power precision DAC; its power is the static draw with an unbuffered output, so the reference's current, the load and any output buffer amplifier are not included. About 15 pJ per update at 1 MS/s.",
+      "parameters": {
+        "bits": {
+          "value": 16,
+          "unit": "bit",
+          "grade": "B",
+          "source": "TI product page for DAC8830 (ti.com/product/DAC8830, retrieved 2026-12): 16-bit resolution."
+        },
+        "power": {
+          "value": 1.5e-05,
+          "unit": "W",
+          "grade": "B",
+          "source": "TI product page for DAC8830: power consumption 0.015 mW typ at 3 V."
+        },
+        "rate": {
+          "value": 1000000.0,
+          "unit": "1/s",
+          "grade": "C",
+          "source": "Derived by us: 1 / (1 us settling time on TI's product page), an upper bound on the update rate."
+        }
+      }
+    },
+    {
+      "id": "detector.tia-ti-onet2804tlp",
+      "kind": "detector",
+      "title": "Optical receiver amplifier, TI ONET2804TLP, 4 x 28 Gb/s TIA, per channel",
+      "about": "One channel of a transimpedance amplifier array for photodiodes (part now obsolete). A sample is one bit; power x bit period gives about 3.2 pJ/bit. The photodiode is separate.",
+      "parameters": {
+        "power": {
+          "value": 0.09,
+          "unit": "W",
+          "grade": "B",
+          "source": "TI product page for ONET2804TLP (ti.com/product/ONET2804TLP, retrieved 2026-12): 90 mW per channel at 3 V with 300 mVpp output swing."
+        },
+        "integration_time": {
+          "value": 3.571e-11,
+          "unit": "s",
+          "grade": "B",
+          "source": "One bit period at 28 Gb/s per channel (TI product page for ONET2804TLP); 1/28e9 by us."
+        }
+      }
+    },
+    {
+      "id": "detector.receiver-25g-low-capacitance",
+      "kind": "detector",
+      "title": "Integrated optical receiver circuit, 25 Gb/s, low-capacitance photodiode",
+      "about": "A photodiode of about 8 fF hybrid-bonded to a CMOS receiver; one of the lowest receiver energies reported, while other receivers dissipate up to several pJ/bit. A sample is one bit.",
+      "parameters": {
+        "energy_per_sample": {
+          "value": 1.7e-13,
+          "unit": "J/sample",
+          "grade": "B",
+          "source": "D. A. B. Miller, 'Attojoule optoelectronics for low-energy information processing and communications: a tutorial review', J. Lightwave Technol. 2017, read as arXiv:1609.05510v3, Sec. V A: receiver circuit at 170 fJ/bit at 25 Gb/s with -14.9 dBm noise-limited sensitivity, about 30 fF total input capacitance (Saeedi et al., ref. [112]; read in Miller, not in the original)."
+        },
+        "photon_energy": {
+          "value": 1.52e-19,
+          "unit": "J",
+          "grade": "C",
+          "source": "declared; no source known to us: Miller does not state the wavelength; we take a photon at 1310 nm (h c / 1.31 um), a common short-reach band, for the shot-noise floor only."
+        }
+      }
+    },
+    {
+      "id": "detector.camera-scmos-orca-fusion",
+      "kind": "detector",
+      "title": "Scientific CMOS camera, Hamamatsu ORCA-Fusion C14440-20UP, full frame",
+      "about": "A Peltier-cooled 2304 x 2304 sCMOS camera with its power supply unit. A sample is one full frame of 5.3 Mpixel at the fastest full-frame readout; peak quantum efficiency 80 % (left out of efficiency, since the electronics' draw does not scale with it). The frame grabber and computer are separate.",
+      "parameters": {
+        "power": {
+          "value": [
+            70,
+            150
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Hamamatsu ORCA-Fusion datasheet SCAS0136J (Japanese): power consumption about 150 VA at AC 240 V and about 70 VA at AC 100 V (note 5). These are apparent powers, upper bounds on the real draw; read by us as an interval in W, which may overstate it."
+        },
+        "integration_time": {
+          "value": 0.01122,
+          "unit": "s",
+          "grade": "B",
+          "source": "Hamamatsu ORCA-Fusion datasheet SCAS0136J: full-frame readout time 11.22 ms in fast scan (89.1 frames/s, CoaXPress)."
+        }
+      }
+    },
+    {
+      "id": "detector.lockin-srs-sr860",
+      "kind": "detector",
+      "title": "Lock-in amplifier, Stanford Research Systems SR860",
+      "about": "A bench DSP lock-in amplifier (1 mHz to 500 kHz). A sample is one settled reading, about five time constants.",
+      "parameters": {
+        "power": {
+          "value": 60,
+          "unit": "W",
+          "grade": "B",
+          "source": "Stanford Research Systems, SR860 specifications (thinksrs.com/products/sr860.html, retrieved 2026-12): power 60 W, the rated line power."
+        },
+        "integration_time": {
+          "value": [
+            0.0005,
+            5
+          ],
+          "unit": "s",
+          "grade": "C",
+          "source": "declared; no source known to us: five time constants of 100 us to 1 s, a common working range; the instrument offers time constants of 1 us to 30 ks (SR860 specifications)."
+        }
+      }
+    },
+    {
+      "id": "detector.potentiostat-autolab",
+      "kind": "detector",
+      "title": "Potentiostat, Metrohm Autolab (uAutolab III to PGSTAT100)",
+      "about": "A bench potentiostat for electrochemical readout. A sample is one measured point.",
+      "parameters": {
+        "power": {
+          "value": [
+            144,
+            300
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Eco Chemie, GPES for Windows user manual, version 4.9, specifications table (p. 134): power requirements 144 W (uAutolab type III), 247 W (PGSTAT12, PGSTAT302N), 300 W (PGSTAT100); rated input, the real draw may be lower."
+        },
+        "integration_time": {
+          "value": [
+            0.01,
+            1
+          ],
+          "unit": "s",
+          "grade": "C",
+          "source": "declared; no source known to us: a point time of 10 ms to 1 s, the shorter part of the analog integrator's ranges 10 ms, 100 ms, 1 s and 10 s (GPES manual v4.9); faster scans sample faster."
+        }
+      }
+    },
+    {
+      "id": "transducer.modulator-si-mach-zehnder",
+      "kind": "transducer",
+      "title": "Optical modulator, silicon Mach-Zehnder (free-carrier plasma), no resonator",
+      "about": "Puts a bit onto light by the free-carrier plasma effect in silicon, without optical concentration. The laser light it modulates and the driver's supply losses are separate. A sample is one bit.",
+      "parameters": {
+        "energy_per_sample": {
+          "value": [
+            1e-12,
+            5e-12
+          ],
+          "unit": "J/sample",
+          "grade": "C",
+          "source": "D. A. B. Miller, 'Attojoule optoelectronics for low-energy information processing and communications: a tutorial review', J. Lightwave Technol. 2017, read as arXiv:1609.05510v3, Sec. IV: 'a simple Mach-Zehnder FCP modulator without any optical concentration will require a few pJ/bit' (ref. [104]); [1, 5] pJ is our reading of 'a few'."
+        }
+      }
+    },
+    {
+      "id": "transducer.modulator-qcse-electroabsorption",
+      "kind": "transducer",
+      "title": "Optical modulator, quantum-confined Stark effect electroabsorption, short, no resonator",
+      "about": "Puts a bit onto light by electroabsorption in quantum wells. A sample is one bit.",
+      "parameters": {
+        "energy_per_sample": {
+          "value": [
+            5e-16,
+            5e-15
+          ],
+          "unit": "J/sample",
+          "grade": "C",
+          "source": "D. A. B. Miller, 'Attojoule optoelectronics for low-energy information processing and communications: a tutorial review', J. Lightwave Technol. 2017, read as arXiv:1609.05510v3, Sec. IV: 'a short QCSE electroabsorption modulator with no resonator requires a few fJ/bit or less' (refs. [41], [78]); [0.5, 5] fJ is our reading."
+        }
+      }
+    },
+    {
+      "id": "transducer.modulator-electro-optic-polymer",
+      "kind": "transducer",
+      "title": "Optical modulator, electro-optic polymer (Pockels), plasmonic, about 10 um long",
+      "about": "A Pockels-effect modulator with nanometallic concentration and slow light. A sample is one bit.",
+      "parameters": {
+        "energy_per_sample": {
+          "value": 2.5e-14,
+          "unit": "J/sample",
+          "grade": "B",
+          "source": "D. A. B. Miller, 'Attojoule optoelectronics for low-energy information processing and communications: a tutorial review', J. Lightwave Technol. 2017, read as arXiv:1609.05510v3, Sec. IV: devices with about 25 fJ/bit demonstrated using electro-optic polymers in a device about 10 um long (refs. [87], [88], [109]; read in Miller)."
+        }
+      }
+    },
+    {
+      "id": "transducer.vcsel-850nm",
+      "kind": "transducer",
+      "title": "Directly modulated laser, oxide-confined 850 nm VCSEL, 25 Gb/s",
+      "about": "A vertical-cavity laser switched by its current. The figure is the laser's own dissipated energy per bit; the driver circuit is separate. A sample is one bit.",
+      "parameters": {
+        "energy_per_sample": {
+          "value": 5.6e-14,
+          "unit": "J/sample",
+          "grade": "B",
+          "source": "D. A. B. Miller, 'Attojoule optoelectronics for low-energy information processing and communications: a tutorial review', J. Lightwave Technol. 2017, read as arXiv:1609.05510v3, Sec. III: '56fJ/bit has been reported for surface emitting lasers [89] with a 3.5 um diameter aperture'; ref. [89] is P. Moser et al., '56 fJ dissipated energy per bit of oxide-confined 850 nm VCSELs operating at 25 Gbit/s', Electronics Letters 48, 1276 (2012), read in Miller, not in the original."
+        }
+      }
+    },
+    {
+      "id": "memory.sram-8kb-45nm",
+      "kind": "memory",
+      "title": "SRAM cache, 8 KB, 45 nm",
+      "about": "A 64-bit read of an on-chip cache of 8 KB, per bit; Horowitz's rough figure for 45 nm at 0.9 V. Newer nodes cost less per bit, larger arrays more.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": 1.5625e-13,
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): cache (64 bit) 8 KB 10 pJ; / 64 bits by us."
+        }
+      }
+    },
+    {
+      "id": "memory.sram-32kb-45nm",
+      "kind": "memory",
+      "title": "SRAM cache, 32 KB, 45 nm",
+      "about": "A 64-bit read of an on-chip cache of 32 KB, per bit; Horowitz's rough figure for 45 nm at 0.9 V. Newer nodes cost less per bit, larger arrays more.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": 3.125e-13,
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): cache (64 bit) 32 KB 20 pJ; / 64 bits by us."
+        }
+      }
+    },
+    {
+      "id": "memory.sram-1mb-45nm",
+      "kind": "memory",
+      "title": "SRAM cache, 1 MB, 45 nm",
+      "about": "A 64-bit read of an on-chip cache of 1 MB, per bit; Horowitz's rough figure for 45 nm at 0.9 V. Newer nodes cost less per bit, larger arrays more.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": 1.5625e-12,
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): cache (64 bit) 1 MB 100 pJ; / 64 bits by us."
+        }
+      }
+    },
+    {
+      "id": "memory.dram-access-45nm",
+      "kind": "memory",
+      "title": "DRAM access, 64 bit (DDR3 era)",
+      "about": "The energy of a 64-bit DRAM access including its interface, per bit, Horowitz's figure for 2014-era parts.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            2.03e-11,
+            4.06e-11
+          ],
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): DRAM (64 bit) 1.3-2.6 nJ; / 64 bits by us. The text puts DRAM I/O alone above 20 pJ/bit."
+        }
+      }
+    },
+    {
+      "id": "memory.dram-hbm2",
+      "kind": "memory",
+      "title": "DRAM, HBM2 stack on an interposer",
+      "about": "Energy to move one bit between an HBM2 bank and the processor: row activation about 1.21, movement on the die 2.24, interposer I/O 0.3 pJ/bit, for a GPU's access pattern in the authors' model of industrial data.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            3.9e-12,
+            3.97e-12
+          ],
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "M. O'Connor et al., 'Fine-Grained DRAM: energy-efficient DRAM for extreme bandwidth systems', MICRO-50, 2017, DOI 10.1145/3123939.3124545: Fig. 1, HBM2 3.9 pJ/bit; Sec. 1, 'approximately 3.97 pJ/bit'; Sec. 2, 3.92 pJ/bit with ECC."
+        }
+      }
+    },
+    {
+      "id": "memory.dram-gddr5",
+      "kind": "memory",
+      "title": "DRAM, GDDR5",
+      "about": "Energy to move one bit between GDDR5 and a GPU over a board, in the same model as HBM2.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": 1.4e-11,
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "M. O'Connor et al., 'Fine-Grained DRAM: energy-efficient DRAM for extreme bandwidth systems', MICRO-50, 2017, DOI 10.1145/3123939.3124545: Fig. 1, GDDR5 14.0 pJ/bit."
+        }
+      }
+    },
+    {
+      "id": "memory.dram-fine-grained-proposal",
+      "kind": "memory",
+      "title": "DRAM, fine-grained DRAM (a proposal, simulated)",
+      "about": "A proposed DRAM organisation with smaller activations and shorter on-die paths; not a product.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            1.95e-12,
+            1.97e-12
+          ],
+          "unit": "J/bit",
+          "grade": "C",
+          "source": "M. O'Connor et al., 'Fine-Grained DRAM: energy-efficient DRAM for extreme bandwidth systems', MICRO-50, 2017, DOI 10.1145/3123939.3124545: FGDRAM 1.95 pJ/bit on average (Sec. 6) and 1.97 pJ/bit (Sec. 7), simulated; graded C because no such device exists."
+        }
+      }
+    },
+    {
+      "id": "memory.nand-flash-read",
+      "kind": "memory",
+      "title": "NAND flash, read (SLC and MLC chips, about 2009)",
+      "about": "Reading NAND flash, per bit, measured on chips of 2009 or earlier; modern 3D NAND differs and was not measured here. Standby is the chip's idle power, booked here and not on the program entry.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            2e-12,
+            1.9e-10
+          ],
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "L. M. Grupp, A. M. Caulfield, J. Coburn, S. Swanson et al., 'Characterizing flash memory: anomalies, observations, and applications', MICRO-42, 2009, Table 3 (measured on chips of five manufacturers): read energy 0.0056-0.088 nJ/bit (SLC) and 0.002-0.19 nJ/bit (MLC)."
+        },
+        "standby_power": {
+          "value": [
+            0.0027,
+            0.0273
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "L. M. Grupp, A. M. Caulfield, J. Coburn, S. Swanson et al., 'Characterizing flash memory: anomalies, observations, and applications', MICRO-42, 2009, Table 3 (measured on chips of five manufacturers): idle power 2.7-17.0 mW (SLC) and 8.5-27.3 mW (MLC) per chip."
+        }
+      }
+    },
+    {
+      "id": "memory.nand-flash-program",
+      "kind": "memory",
+      "title": "NAND flash, program (SLC and MLC chips, about 2009)",
+      "about": "Programming NAND flash, per bit; MLC's slow pages cost most. Erase adds 0.0057-0.093 nJ/bit (same table).",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            4.1e-10,
+            3.31e-09
+          ],
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "L. M. Grupp, A. M. Caulfield, J. Coburn, S. Swanson et al., 'Characterizing flash memory: anomalies, observations, and applications', MICRO-42, 2009, Table 3 (measured on chips of five manufacturers): program energy 0.41-1.01 nJ/bit (SLC), fast pages 0.46-1.09 and slow pages 2.07-3.31 nJ/bit (MLC)."
+        }
+      }
+    },
+    {
+      "id": "link.on-chip-wire",
+      "kind": "link",
+      "title": "On-chip global wire, per bit and metre",
+      "about": "The charge of a long on-chip wire, which grows with length (about 2 pF/cm, Miller); the length is the system's to give. Both ends are published estimates or projections, not measurements.",
+      "parameters": {
+        "energy_per_bit_metre": {
+          "value": [
+            6e-11,
+            3.9e-10
+          ],
+          "unit": "J/bit/m",
+          "grade": "C",
+          "source": "D. A. B. Miller, 'Attojoule optoelectronics for low-energy information processing and communications: a tutorial review', J. Lightwave Technol. 2017, read as arXiv:1609.05510v3, Table I and note (f): communicating across a chip 600 fJ/bit for a 10 mm line, based on 2017 projections in Keckler et al. 2011 (60 fJ/bit/mm); W. J. Dally, 'The end of denial architecture and the rise of throughput computing', SC09 slides (nvidia.com): 25 pJ per 64-bit word over a 1 mm channel (0.39 pJ/bit/mm)."
+        }
+      }
+    },
+    {
+      "id": "link.ucie-advanced-target",
+      "kind": "link",
+      "title": "Die-to-die link, UCIe advanced package (specification target)",
+      "about": "UCIe on silicon bridges or interposers, reach up to 2 mm; the energy is the specification's target by data rate.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            2.5e-13,
+            5e-13
+          ],
+          "unit": "J/bit",
+          "grade": "C",
+          "source": "D. Das Sharma, UCIe 3.0 white paper (UCIe Consortium, uciexpress.org), Table 1 'key metrics' (targets of the specification, not measurements): UCIe-A 0.25 pJ/b at up to 12 GT/s, 0.3 at 16-32 GT/s, 0.5 at 48 GT/s and above."
+        }
+      }
+    },
+    {
+      "id": "link.ucie-standard-target",
+      "kind": "link",
+      "title": "Die-to-die link, UCIe standard package (specification target)",
+      "about": "UCIe on organic substrates, reach up to 25 mm; the energy is the specification's target by data rate.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            5e-13,
+            7.5e-13
+          ],
+          "unit": "J/bit",
+          "grade": "C",
+          "source": "D. Das Sharma, UCIe 3.0 white paper (UCIe Consortium, uciexpress.org), Table 1 'key metrics' (targets of the specification, not measurements): UCIe-S 0.5 pJ/b at up to 16 GT/s, 0.75 at 32 GT/s and above."
+        }
+      }
+    },
+    {
+      "id": "link.ucie-standard-3nm-measured",
+      "kind": "link",
+      "title": "Die-to-die link, UCIe standard package, 3 nm, 16 Gb/s (measured)",
+      "about": "A measured UCIe standard-package transceiver.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": 5.2e-13,
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "T. Anand, Wireline Link Performance Survey, Oregon State University (web.engr.oregonstate.edu/~anandt/linksurvey), spreadsheet WLink_survey_2025.xlsx, sheet SurveyData: J. Vandersand (Cadence), VLSI 2025, 'A 0.52pJ/bit 0.448Tbps/mm UCIe standard package die-to-die transceiver with low-latency TX clock alignment in 3nm FinFET', 16 Gb/s."
+        }
+      }
+    },
+    {
+      "id": "link.die-to-die-3d-self-timed",
+      "kind": "link",
+      "title": "Die-to-die link, self-timed, for 2.5D and 3D stacks, 3 nm",
+      "about": "A measured very short reach die-to-die link at 2.2-11.4 Gb/s.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": 7.7e-14,
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "T. Anand, Wireline Link Performance Survey, Oregon State University (web.engr.oregonstate.edu/~anandt/linksurvey), spreadsheet WLink_survey_2025.xlsx, sheet SurveyData: B. Zimmer (NVIDIA), VLSI 2025, 'A 77 fJ/bit 8 Gbps low-latency self-timed die-to-die link for 2.5D and 3D interconnect in 3nm'."
+        }
+      }
+    },
+    {
+      "id": "link.die-to-die-single-ended",
+      "kind": "link",
+      "title": "Short-reach single-ended die-to-die transceiver (measured)",
+      "about": "Measured single-ended chiplet links at 20-32 Gb/s per wire, under 1 dB of loss.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            2.46e-13,
+            4.4e-13
+          ],
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "T. Anand, Wireline Link Performance Survey, Oregon State University (web.engr.oregonstate.edu/~anandt/linksurvey), spreadsheet WLink_survey_2025.xlsx, sheet SurveyData: Jaeho Lee (POSTECH), VLSI 2024, 40 nm, 20 Gb/s, 0.246 pJ/b; K. Seong (Samsung), ISSCC 2023, 4 nm, 32 Gb/s NRZ, 0.44 pJ/b."
+        }
+      }
+    },
+    {
+      "id": "link.serdes-xsr-112g",
+      "kind": "link",
+      "title": "Serial link, extra-short reach, about 112 Gb/s PAM-4 (measured)",
+      "about": "Measured XSR transceivers over multichip-module channels of about 8.5-12 dB loss.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            9e-13,
+            2.16e-12
+          ],
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "T. Anand, Wireline Link Performance Survey, Oregon State University (web.engr.oregonstate.edu/~anandt/linksurvey), spreadsheet WLink_survey_2025.xlsx, sheet SurveyData: A. Chowdhury (Marvell), VLSI 2024, 3 nm, 0.9 pJ/b; G. Gangasani (Marvell), VLSI 2024, 5 nm, 113 Gb/s, 1.1 pJ/b; G. Gangasani, ISSCC 2022, 5 nm, 112 Gb/s, 1.55 pJ/b; Yen-Po Lin (NTHU), ISSCC 2024, 28 nm, 112 Gb/s, 2.16 pJ/b."
+        }
+      }
+    },
+    {
+      "id": "link.serdes-long-reach",
+      "kind": "link",
+      "title": "Serial link, long reach, 50 Gb/s and faster (measured)",
+      "about": "Measured backplane-class transceivers over channels of 30 dB loss or more, 2019-2025.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            2.93e-12,
+            8.9e-12
+          ],
+          "unit": "J/bit",
+          "grade": "B",
+          "source": "T. Anand, Wireline Link Performance Survey, Oregon State University (web.engr.oregonstate.edu/~anandt/linksurvey), spreadsheet WLink_survey_2025.xlsx, sheet SurveyData: entries 2019-2025 with loss >= 30 dB and >= 50 Gb/s (n = 18), 10th to 90th percentile, median 5.45 pJ/b; e.g. Pfaff, CICC 2025, 3 nm, 224 Gb/s, 3.0 pJ/b."
+        }
+      }
+    },
+    {
+      "id": "link.pcie-gen5-phy",
+      "kind": "link",
+      "title": "PCI Express 5.0, 32 GT/s, per lane",
+      "about": "A PCIe 5.0 link. The coding efficiency is 128b/130b alone; packet headers and flow control cost more.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            3e-12,
+            9e-12
+          ],
+          "unit": "J/bit",
+          "grade": "C",
+          "source": "declared; no source known to us: no measured PCIe PHY energy found; taken by analogy with measured long-reach serial links of 50-60 Gb/s in T. Anand, Wireline Link Performance Survey, Oregon State University (web.engr.oregonstate.edu/~anandt/linksurvey), spreadsheet WLink_survey_2025.xlsx, sheet SurveyData."
+        },
+        "payload_efficiency": {
+          "value": 0.9846,
+          "unit": "1",
+          "grade": "B",
+          "source": "D. Das Sharma, 'PCI Express 6.0: a low latency, high bandwidth, high reliability and cost-effective interconnect with 64.0 GT/s PAM-4 signaling', slides, IEEE San Diego Section, 2021: generations 3-5 use 128b/130b encoding; 128/130 by us."
+        }
+      }
+    },
+    {
+      "id": "link.pcie-gen6-phy",
+      "kind": "link",
+      "title": "PCI Express 6.0, 64 GT/s PAM-4, per lane",
+      "about": "A PCIe 6.0 link in flit mode. The efficiency counts the flit's TLP bytes; headers within the TLPs cost more.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": [
+            3e-12,
+            9e-12
+          ],
+          "unit": "J/bit",
+          "grade": "C",
+          "source": "declared; no source known to us: no measured PCIe 6.0 PHY energy found; taken by analogy with measured long-reach serial links of 50-60 Gb/s in T. Anand, Wireline Link Performance Survey, Oregon State University (web.engr.oregonstate.edu/~anandt/linksurvey), spreadsheet WLink_survey_2025.xlsx, sheet SurveyData."
+        },
+        "payload_efficiency": {
+          "value": 0.9219,
+          "unit": "1",
+          "grade": "B",
+          "source": "D. Das Sharma, 'PCI Express 6.0: a low latency, high bandwidth, high reliability and cost-effective interconnect with 64.0 GT/s PAM-4 signaling', slides, IEEE San Diego Section, 2021: a 256 B flit holds 236 B of TLP, 6 B DLP, 8 B CRC and 6 B FEC; 236/256 by us."
+        }
+      }
+    },
+    {
+      "id": "link.optical-qsfpdd-400g-dr4",
+      "kind": "link",
+      "title": "Optical transceiver module, 400G QSFP-DD DR4, 500 m",
+      "about": "A pluggable module drawing nearly constant power while up; at full rate about 30 pJ per payload bit. Only a maximum is published, so the figure is an upper bound.",
+      "parameters": {
+        "power": {
+          "value": 12,
+          "unit": "W",
+          "grade": "B",
+          "source": "Cisco, 400G QSFP-DD transceiver modules data sheet (c78-743172): QDD-400G-DR4-S maximum power 12 W, 425 Gb/s line rate."
+        }
+      }
+    },
+    {
+      "id": "link.optical-osfp-800g-dr8",
+      "kind": "link",
+      "title": "Optical transceiver module, 800G OSFP DR8, 500 m",
+      "about": "A pluggable module drawing nearly constant power while up; at full rate about 18-21 pJ per payload bit.",
+      "parameters": {
+        "power": {
+          "value": [
+            14.2,
+            17
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Cisco, 800G OSFP transceiver modules data sheet: OSFP-800G-DR8 typical 14.2 W, maximum 16-17 W as listed."
+        }
+      }
+    },
+    {
+      "id": "link.ethernet-10gbase-t-phy",
+      "kind": "link",
+      "title": "Ethernet PHY, 10GBASE-T over twisted pair, per port (28 nm)",
+      "about": "A copper Ethernet PHY drawing nearly constant power while the link is up, 1.5 W at 7 m or less, 3 W at 100 m.",
+      "parameters": {
+        "power": {
+          "value": [
+            1.5,
+            3.0
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Cabling Installation and Maintenance (cablinginstall.com), news of 7 November 2013 on Aquantia's 28 nm quad 10GBASE-T PHY: 3 W per port at 100 m, 1.5 W at 7 m or less; a vendor's claim reported by the trade press."
+        }
+      }
+    },
+    {
+      "id": "link.optical-interconnect-target",
+      "kind": "link",
+      "title": "Optical interconnect, 1 cm to 10 m (research target)",
+      "about": "The total energy per bit, transmitter to receiver, that Miller argues an optical link must reach to be worth using inside machines; a target, not a device.",
+      "parameters": {
+        "energy_per_bit": {
+          "value": 1e-14,
+          "unit": "J/bit",
+          "grade": "C",
+          "source": "D. A. B. Miller, 'Attojoule optoelectronics for low-energy information processing and communications: a tutorial review', J. Lightwave Technol. 2017, read as arXiv:1609.05510v3: target of about 10 fJ/bit total for optical links of 1 cm to 10 m."
+        }
+      }
+    },
+    {
+      "id": "controller.fpga-zcu102-accelerator",
+      "kind": "controller",
+      "title": "FPGA running a neural-network accelerator, Xilinx ZCU102 (Zynq UltraScale+)",
+      "about": "A mid-range FPGA as controller or digital co-processor. The power is on chip only, without the board's regulators, DRAM and fan.",
+      "parameters": {
+        "power": {
+          "value": [
+            12.6,
+            23.6
+          ],
+          "unit": "W",
+          "grade": "C",
+          "source": "Lower end: B. Salami et al., 'An experimental study of reduced-voltage operation in modern FPGAs for neural network acceleration', arXiv:2005.03451 (DSN 2020), Sec. 4.1: 12.59 W average on-chip (VCCINT and VCCBRAM) for three B4096 DPUs at nominal voltage, measured. Upper end: 23.6 W for a Winograd accelerator on the ZCU102, cited in the review arXiv:1901.00121, which we did not open; hence grade C."
+        }
+      }
+    },
+    {
+      "id": "controller.mcu-rp2040",
+      "kind": "controller",
+      "title": "Microcontroller, Raspberry Pi RP2040 (dual Cortex-M0+), 48 MHz",
+      "about": "A small microcontroller sequencing an experiment. Power is the 1.1 V core rail running a media demo; I/O current (24.8 mA typ at 3.3 V in the same demo) depends on the board and is left out.",
+      "parameters": {
+        "power": {
+          "value": [
+            0.012,
+            0.02
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Raspberry Pi, RP2040 datasheet, Table 658: 'Popcorn' demo at 48 MHz, DVDD 10.9 mA typical at 1.1 V and 16.6 mA maximum at 1.21 V; products by us."
+        },
+        "standby_power": {
+          "value": [
+            0.00043,
+            0.0054
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "RP2040 datasheet, Table 658: SLEEP mode DVDD 0.39 mA typical at 1.1 V, 4.5 mA maximum at 1.21 V (DORMANT 0.18 mA typical); products by us."
+        }
+      }
+    },
+    {
+      "id": "controller.qubit-control-cryogenic",
+      "kind": "controller",
+      "title": "Qubit control electronics at a cryogenic stage, per qubit",
+      "about": "Control and readout electronics for one physical qubit, dissipating at the cryostat's generation stage; set count to the qubits. The refrigerator that lifts this heat is a separate device.",
+      "parameters": {
+        "power": {
+          "value": [
+            0.015,
+            0.03
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "M. Fellous-Asiani et al., 'Optimizing resource efficiencies for scalable full-stack quantum computers', arXiv:2209.05469, Sec. V: 'Current best estimates are closer to 15-30 mW per qubit' (their refs. [47], [95], [96]); their scenario A, 1 mW per qubit, is called futuristic."
+        }
+      }
+    },
+    {
+      "id": "controller.qubit-control-racks-53q",
+      "kind": "controller",
+      "title": "Room-temperature control racks of a 53-qubit superconducting processor",
+      "about": "The electronic racks of one 53-qubit processor, about 94 W per qubit; the dilution refrigerator (about 10 kW, same source) is cooling, not counted here.",
+      "parameters": {
+        "power": {
+          "value": 5000,
+          "unit": "W",
+          "grade": "B",
+          "source": "B. Villalonga et al., 'Establishing the quantum supremacy frontier with a 281 Pflop/s simulation', arXiv:1905.00444, Sec. I C: 'Electronic racks - these typically consume around 5 kW'; about 15 kW in all for a QPU of 53 qubits."
+        }
+      }
+    },
+    {
+      "id": "controller.desktop-computer",
+      "kind": "controller",
+      "title": "Desktop computer, field-metered",
+      "about": "An ordinary desktop PC running the experiment, power averaged over its time on; standby is its low-power mode.",
+      "parameters": {
+        "power": {
+          "value": [
+            58.5,
+            75
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "L.-B. Desroches et al., 'Computer usage and national energy consumption: results from a field-metering study', LBNL, 2014 (osti.gov 1166988), Table 2: desktop On power 66.1 W, 95% bootstrap interval +/-7.6 W; literature 60-75 W."
+        },
+        "standby_power": {
+          "value": [
+            1.6,
+            2.6
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "Desroches et al. 2014, Table 2: desktop standby 2.0 W (+0.6/-0.4, 95% interval); literature 2.4-5.7 W."
+        }
+      }
+    },
+    {
+      "id": "supply.psu-80plus-bronze",
+      "kind": "supply",
+      "title": "Computer power supply, 80 PLUS Bronze",
+      "about": "The minimum efficiency an 80 PLUS Bronze supply must reach at its rated load points (20, 50 and 100 % of load); real units usually do better there and worse at light load.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.82,
+            0.88
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "80 PLUS programme requirements (CLEAResult, clearesult.com/80plus/program-details), minimum efficiencies for 115 V internal and 230 V EU internal non-redundant supplies: Bronze 82/85/82 % (115 V) and 85/88/85 % (230 V EU) at 20/50/100 % load."
+        }
+      }
+    },
+    {
+      "id": "supply.psu-80plus-gold",
+      "kind": "supply",
+      "title": "Computer power supply, 80 PLUS Gold",
+      "about": "The minimum efficiency an 80 PLUS Gold supply must reach at its rated load points (20, 50 and 100 % of load); real units usually do better there and worse at light load.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.87,
+            0.92
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "80 PLUS programme requirements (CLEAResult, clearesult.com/80plus/program-details), minimum efficiencies for 115 V internal and 230 V EU internal non-redundant supplies: Gold 87/90/87 % (115 V) and 90/92/89 % (230 V EU) at 20/50/100 % load."
+        }
+      }
+    },
+    {
+      "id": "supply.psu-80plus-platinum",
+      "kind": "supply",
+      "title": "Computer power supply, 80 PLUS Platinum",
+      "about": "The minimum efficiency an 80 PLUS Platinum supply must reach at its rated load points (20, 50 and 100 % of load); real units usually do better there and worse at light load.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.89,
+            0.94
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "80 PLUS programme requirements (CLEAResult, clearesult.com/80plus/program-details), minimum efficiencies for 115 V internal and 230 V EU internal non-redundant supplies: Platinum 90/92/89 % (115 V) and 92/94/90 % (230 V EU) at 20/50/100 % load."
+        }
+      }
+    },
+    {
+      "id": "supply.psu-80plus-titanium",
+      "kind": "supply",
+      "title": "Computer power supply, 80 PLUS Titanium",
+      "about": "The minimum efficiency an 80 PLUS Titanium supply must reach at its rated load points (20, 50 and 100 % of load, and 10 %); real units usually do better there and worse at light load.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.9,
+            0.95
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "80 PLUS programme requirements (CLEAResult, clearesult.com/80plus/program-details), minimum efficiencies for 115 V internal and 230 V EU internal non-redundant supplies: Titanium 90/92/94/90 % (115 V) and 90/93/95/91 % (230 V EU) at 10/20/50/100 % load."
+        }
+      }
+    },
+    {
+      "id": "supply.buck-ti-tps62088",
+      "kind": "supply",
+      "title": "Point-of-load buck converter, TI TPS62088 (3 A)",
+      "about": "A board-level step-down converter feeding a chip from 3.3 V or 5 V.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.75,
+            0.95
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "TI TPS62088 datasheet SLVSD94F: 'up to 95% efficiency'; front-page efficiency curve at VIN 3.3 V about 75-94 % over VOUT 0.6-2.5 V and loads of 1 mA to 1 A (read from the figure by us)."
+        },
+        "standby_power": {
+          "value": [
+            1.3e-05,
+            5.5e-05
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "TI TPS62088 datasheet SLVSD94F, 6.5: quiescent current 4 uA typical, 10 uA maximum (no load, not switching); at 3.3 V and 5.5 V by us."
+        }
+      }
+    },
+    {
+      "id": "supply.ups-double-conversion",
+      "kind": "supply",
+      "title": "Uninterruptible power supply, double conversion, 6 kVA (Tripp Lite SU6000RT4UTFHW)",
+      "about": "An online UPS between the wall and a rack. In economy (bypass) mode it reaches 96 % but no longer isolates the load; efficiency at light load is not published.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.9,
+            0.912
+          ],
+          "unit": "1",
+          "grade": "B",
+          "source": "Tripp Lite (Eaton) SU6000RT4UTFHW specification sheet: AC-mode efficiency 90 % at 100 % load; AC-mode heat 1767 BTU/h at full load (5.4 kW), i.e. 518 W lost, 91.2 % by us; economy mode 96 %."
+        }
+      }
+    },
+    {
+      "id": "supply.linear-bench-supply",
+      "kind": "supply",
+      "title": "Linear bench power supply",
+      "about": "A laboratory linear supply; its series pass element burns the headroom between its internal rail and the output.",
+      "parameters": {
+        "efficiency": {
+          "value": [
+            0.2,
+            0.6
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "declared; no source known to us: a linear regulator's efficiency is about Vout over its internal rail, low when the output is set far below the rail and near 0.6 at full output with transformer losses; no measured figure found."
+        }
+      }
+    },
+    {
+      "id": "generic.op-int8-add-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Digital operation, 8-bit integer add, 45 nm",
+      "about": "One digital 8-bit integer add at 45 nm and 0.9 V, Horowitz's rough figure. Booked once per primitive operation of the run, as a check that recomputes each operation would be; restate as energy_per_result where the check does fewer, or set the stage to core for a digital baseline.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 3e-14,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): 8-bit integer add 0.03 pJ."
+        }
+      }
+    },
+    {
+      "id": "generic.op-int32-add-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Digital operation, 32-bit integer add, 45 nm",
+      "about": "One digital 32-bit integer add at 45 nm and 0.9 V, Horowitz's rough figure. Booked once per primitive operation of the run, as a check that recomputes each operation would be; restate as energy_per_result where the check does fewer, or set the stage to core for a digital baseline.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 1e-13,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): 32-bit integer add 0.1 pJ."
+        }
+      }
+    },
+    {
+      "id": "generic.op-int8-mult-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Digital operation, 8-bit integer multiply, 45 nm",
+      "about": "One digital 8-bit integer multiply at 45 nm and 0.9 V, Horowitz's rough figure. Booked once per primitive operation of the run, as a check that recomputes each operation would be; restate as energy_per_result where the check does fewer, or set the stage to core for a digital baseline.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 2e-13,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): 8-bit integer multiply 0.2 pJ."
+        }
+      }
+    },
+    {
+      "id": "generic.op-int32-mult-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Digital operation, 32-bit integer multiply, 45 nm",
+      "about": "One digital 32-bit integer multiply at 45 nm and 0.9 V, Horowitz's rough figure. Booked once per primitive operation of the run, as a check that recomputes each operation would be; restate as energy_per_result where the check does fewer, or set the stage to core for a digital baseline.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 3.1e-12,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): 32-bit integer multiply 3.1 pJ."
+        }
+      }
+    },
+    {
+      "id": "generic.op-fp16-add-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Digital operation, 16-bit floating-point add, 45 nm",
+      "about": "One digital 16-bit floating-point add at 45 nm and 0.9 V, Horowitz's rough figure. Booked once per primitive operation of the run, as a check that recomputes each operation would be; restate as energy_per_result where the check does fewer, or set the stage to core for a digital baseline.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 4e-13,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): 16-bit floating-point add 0.4 pJ."
+        }
+      }
+    },
+    {
+      "id": "generic.op-fp32-add-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Digital operation, 32-bit floating-point add, 45 nm",
+      "about": "One digital 32-bit floating-point add at 45 nm and 0.9 V, Horowitz's rough figure. Booked once per primitive operation of the run, as a check that recomputes each operation would be; restate as energy_per_result where the check does fewer, or set the stage to core for a digital baseline.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 9e-13,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): 32-bit floating-point add 0.9 pJ."
+        }
+      }
+    },
+    {
+      "id": "generic.op-fp16-mult-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Digital operation, 16-bit floating-point multiply, 45 nm",
+      "about": "One digital 16-bit floating-point multiply at 45 nm and 0.9 V, Horowitz's rough figure. Booked once per primitive operation of the run, as a check that recomputes each operation would be; restate as energy_per_result where the check does fewer, or set the stage to core for a digital baseline.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 1.1e-12,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): 16-bit floating-point multiply 1.1 pJ."
+        }
+      }
+    },
+    {
+      "id": "generic.op-fp32-mult-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Digital operation, 32-bit floating-point multiply, 45 nm",
+      "about": "One digital 32-bit floating-point multiply at 45 nm and 0.9 V, Horowitz's rough figure. Booked once per primitive operation of the run, as a check that recomputes each operation would be; restate as energy_per_result where the check does fewer, or set the stage to core for a digital baseline.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 3.7e-12,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): 32-bit floating-point multiply 3.7 pJ."
+        }
+      }
+    },
+    {
+      "id": "generic.instruction-risc-45nm",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "Instruction on a simple in-order core, 45 nm",
+      "about": "One instruction including fetch, decode, register file and control, of which the arithmetic is a small part; booked once per primitive operation of the run.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 7e-11,
+          "unit": "J/op",
+          "grade": "B",
+          "source": "M. Horowitz, '1.1 Computing's energy problem (and what we can do about it)', ISSCC 2014 Digest, DOI 10.1109/ISSCC.2014.6757323, Fig. 1.1.9 (rough energy costs, 45 nm, 0.9 V): instruction energy breakdown, 70 pJ in all (I-cache access 25 pJ, register file 6 pJ, control and the add)."
+        }
+      }
+    },
+    {
+      "id": "generic.gpu-h100-fp32",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "GPU, NVIDIA H100 SXM, FP32 at peak and full power",
+      "about": "Thermal design power over peak FP32 throughput: an energy per floating-point operation at full load; sustained throughput is usually lower, so the true figure is usually higher.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 1.04e-11,
+          "unit": "J/op",
+          "grade": "C",
+          "source": "Derived by us from NVIDIA's H100 page (nvidia.com/en-us/data-center/h100, retrieved 2026-12): SXM FP32 67 TFLOPS, maximum thermal design power up to 700 W; 700 / 67e12."
+        }
+      }
+    },
+    {
+      "id": "generic.gpu-h100-fp16-tensor",
+      "kind": "generic",
+      "stage": "verification",
+      "title": "GPU, NVIDIA H100 SXM, FP16 tensor cores (dense) at peak and full power",
+      "about": "Thermal design power over peak dense FP16 tensor throughput: the lowest energy per operation the part allows.",
+      "parameters": {
+        "energy_per_operation": {
+          "value": 7.07e-13,
+          "unit": "J/op",
+          "grade": "C",
+          "source": "Derived by us from NVIDIA's H100 page: SXM FP16 tensor 1979 TFLOPS with sparsity, half of it dense (989.5 TFLOPS), up to 700 W; 700 / 989.5e12."
+        }
+      }
+    },
+    {
+      "id": "generic.snspd-amplifier-room-temperature",
+      "kind": "generic",
+      "stage": "readout",
+      "title": "Room-temperature RF amplifier for a superconducting nanowire detector, per channel",
+      "about": "The low-noise amplifier after the cryostat in an SNSPD readout chain, always on while the detector runs.",
+      "parameters": {
+        "power": {
+          "value": 0.9,
+          "unit": "W",
+          "grade": "B",
+          "source": "Mini-Circuits ZFL-1000LN+ datasheet: supply 15 V, supply current 60 mA maximum (no typical given); 15 x 0.06 by us, an upper bound. Gain >= 20 dB, noise figure 2.9 dB."
+        },
+        "count": {
+          "value": [
+            1,
+            2
+          ],
+          "unit": "1",
+          "grade": "C",
+          "source": "declared; no source known to us: one or two amplifiers in cascade per channel, as readout chains commonly use."
+        }
+      }
+    },
+    {
+      "id": "generic.snspd-amplifier-cryogenic",
+      "kind": "generic",
+      "stage": "readout",
+      "title": "Cryogenic amplifier for a superconducting nanowire detector, per channel, at 4 K",
+      "about": "A first-stage amplifier inside the cryostat; its heat lands on the 4 K stage, where the refrigerator must lift it.",
+      "parameters": {
+        "power": {
+          "value": [
+            0.003,
+            0.024
+          ],
+          "unit": "W",
+          "grade": "B",
+          "source": "C. Cahall and J. Kim, 'Low-cost, low-power cryogenic readout circuit for a superconducting nanowire single photon detector system', arXiv:1710.04684 (2017): GaAs MMIC readout at about 3 mW per channel (measured), against 24 mW for the commercial CITLF3 cryogenic amplifier."
+        }
+      }
+    }
+  ]
+}

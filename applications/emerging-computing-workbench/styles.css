@@ -1,4 +1,4 @@
-/* Energeia's page: a bench of substrates at the left, a sheet at the right. Its colour is a terracotta, for what is chosen or in
+/* The Emerging Computing Workbench's page: a bench of substrates at the left, a sheet at the right. Its colour is a terracotta, for what is chosen or in
    the hand, with a slate violet for what is read, provisionally, until the user chooses: on warm paper by day, on a dark
    ember by night. Hairlines and serif type. A verdict, a claim's standing and a stage are told by a glyph and a word as well
    as by a colour. */
@@ -17,11 +17,12 @@
 }
 
 html, body { height: 100%; margin: 0; }
-body { display: grid; grid-template-rows: auto 1fr; overflow: hidden; background: var(--paper); color: var(--ink); font: 14px/1.5 var(--serif); }
+body { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); overflow: hidden; background: var(--paper); color: var(--ink); font: 14px/1.5 var(--serif); }
 h1, h2, h3 { font-weight: 500; }
 
 .top { display: flex; align-items: center; gap: 6px; padding: 6px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 9px; margin-right: 10px; font-size: 19px; font-weight: 500; font-style: italic; white-space: nowrap; }
+.brand em { font-style: normal; font-weight: 400; color: var(--ink-2); }
 .mark { width: 22px; height: 22px; }
 .mark path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
 .mark circle { fill: var(--card); stroke: var(--accent); stroke-width: 1.4; }
@@ -41,7 +42,7 @@ h1, h2, h3 { font-weight: 500; }
 .lamp.ready::before { color: var(--holds); }
 .lamp.none::before { content: '○'; color: var(--wrong); }
 
-main { display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+main { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 0; }
 
 /* The rail of substrates. */
 #rail { display: grid; grid-template-rows: auto 1fr; min-height: 0; background: var(--card); border-right: 1px solid var(--line); }
@@ -136,6 +137,12 @@ input[type='range'] { accent-color: var(--accent); }
 .grade.B { color: var(--read); }
 .grade.C { color: var(--open); }
 .add { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 12.5px; }
+
+/* The hardware. */
+.enclosure { color: var(--open); }
+.coeffs tr.mixed td:first-child { color: var(--open); }
+.drawing .e-card { cursor: pointer; }
+#hw-device .coeffs { margin-top: 6px; }
 
 /* All together. */
 .ledger { border-collapse: collapse; font-size: 12.5px; width: 100%; max-width: 1240px; }
