@@ -1,0 +1,343 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "learning",
+  "about": "What the learning networks are declared to cost beyond what their simulators compute. The core of each run is the power its network dissipates in its equilibria, from the model; how an element changes itself (a transistor's gate, a tube's radius, a bond's stiffness) is modelled by none of them, so its cost is declared with the control, in wide intervals. Every figure is declared (grade C) with its source.",
+  "profiles": [
+    {
+      "id": "learning.coupled",
+      "title": "A board of variable resistors trained by coupled learning",
+      "about": "Transistors or digital potentiometers as variable resistors on a board (after Dillavou et al. 2022), the inputs held by DACs, the outputs read to set the clamp; each element compares its two states and adjusts itself.",
+      "parameters": {
+        "dac_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared, as the experiment's 12-bit levels"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared, as the experiment's 12-bit levels"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the power the sources deliver is the network's dissipation (Tellegen), the run's core energy; their losses are in core_efficiency"
+        },
+        "core_efficiency": {
+          "value": [
+            0.3,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the sources that hold the input voltages"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            0.0001,
+            0.1
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the elements' comparators and the gates that set each conductance, with their sequencing"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the board biased between steps"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": [
+            9.199999999999999e-11,
+            1.8399999999999998e-09
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: a multiply–add of 0.23 pJ (8-bit integer) to 4.6 pJ (32-bit float); scoring the 200 held-out examples, 400 squared differences"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "learning.flow",
+      "title": "A network of tubes whose radii change",
+      "about": "Silicone tubes or moulded channels carrying water, pressures set by regulators at the inputs and clamped at the outputs, each tube's radius changed by an actuator the model does not name.",
+      "parameters": {
+        "dac_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared, as the experiment's 12-bit levels"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared, as the experiment's 12-bit levels"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the hydraulic power the pressure sources deliver is the run's core energy; their losses are in core_efficiency"
+        },
+        "core_efficiency": {
+          "value": [
+            0.01,
+            0.5
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the pumps or pressure controllers that deliver microwatts of hydraulic power"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            10
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the pressure controllers, the sensors that compare the two states and the actuators that set each radius, none modelled"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            0.1
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the controllers held between steps"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": [
+            9.2e-13,
+            1.84e-11
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: a multiply–add of 0.23 pJ (8-bit integer) to 4.6 pJ (32-bit float); the cost over the four output pressures, four multiply–adds"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "the fluid circulates in a closed network and nothing is used up in a run"
+        }
+      }
+    },
+    {
+      "id": "learning.spring",
+      "title": "An elastomer network whose bonds change stiffness",
+      "about": "A sheet of silicone elastomer cut into nodes and bonds, the source displaced by a stage, the side nodes' displacements read and clamped or nudged, each bond's stiffness changed by a mechanism the model does not name.",
+      "parameters": {
+        "dac_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared, as the experiment's 12-bit levels"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared, as the experiment's 12-bit levels"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the work the source does on the network is the run's core energy, an upper bound on what is lost; the stage's losses are in core_efficiency"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the stage that displaces the source"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            10
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the sensors and actuators that read and hold the side nodes and set each bond's stiffness, none modelled"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            0.1
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the stage and sensors held between steps"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": [
+            4.6e-13,
+            9.2e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: a multiply–add of 0.23 pJ (8-bit integer) to 4.6 pJ (32-bit float); the cost over the two output displacements, two multiply–adds"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "the springs and their actuators use nothing up in a run"
+        }
+      }
+    }
+  ]
+}

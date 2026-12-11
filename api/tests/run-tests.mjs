@@ -811,6 +811,22 @@ if (!python) {
   }
   assert('api: check_linguistics.py ran to the end', lng.status === 0 && told_lng > 0, (lng.stderr || '').trim().split('\n').slice(-4).join(' | '));
 
+  // Physical computing at the edge (check_physical_computing.py, ADR 0223): an account worked by hand, stage by stage and exact at
+  // both ends, missing stages never booked, repetitions; the keys and the floors; bad profiles refused; a run of the mesh with its
+  // account and its comparison.
+  const phc = spawnSync(python, [resolve(HERE, 'check_physical_computing.py')],
+    { cwd: ROOT, encoding: 'utf8', timeout: 1800000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  let told_phc = 0;
+  for (const line of (phc.stdout || '').split('\n')) {
+    if (!line.startsWith('{')) continue;
+    let rec;
+    try { rec = JSON.parse(line); } catch { continue; }
+    told_phc++;
+    if (rec.kind === 'assert') assert(rec.name, rec.ok, rec.detail || '');
+    else if (rec.kind === 'skip') skip(rec.name);
+  }
+  assert('api: check_physical_computing.py ran to the end', phc.status === 0 && told_phc > 0, (phc.stderr || '').trim().split('\n').slice(-4).join(' | '));
+
   // A community's greenhouse gas inventory and its mitigation at the edge (check_emissions.py, ADR 0147): declarations refused, and,
   // where the Urban Studio's materials plug-in has built its engine, a town's levels, measures that overlap, a pathway, values by hand.
   const ems = spawnSync(python, [resolve(HERE, 'check_emissions.py')],

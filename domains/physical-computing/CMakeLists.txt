@@ -77,7 +77,7 @@ endfunction()
 
 physical_computing_module(tasks)
 physical_computing_module(schedule)
-physical_computing_module(computer LIBRARIES physical_computing::tasks physis::statistical_mechanics physis::units calx::random calx::linalg calx::optimisation calx::solvers CHECKS computer wallplug)
+physical_computing_module(computer LIBRARIES physical_computing::tasks physis::statistical_mechanics physis::units calx::random calx::linalg calx::optimisation calx::solvers CHECKS computer wallplug overheads)
 if(PHYSICAL_COMPUTING_CHECKS)
   # The synthesis of the monograph's chapters 70, 72 and 73 (ADR 0218), whose checks also read physis's delay
   # equations, quadrature and tyche's tests.

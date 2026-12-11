@@ -1,0 +1,978 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "photonics",
+  "about": "What the photonic substrates are declared to cost beyond what their simulators compute. The core is the light the computation needs (derived from the run); the laser's wall-plug losses are booked at the drive by core_efficiency. Every figure is declared (grade C) with its source; the intervals are wide where the literature is.",
+  "profiles": [
+    {
+      "id": "photonics.delay-reservoir",
+      "title": "An electro-optic delay reservoir on a bench",
+      "about": "A telecom laser, a lithium niobate modulator, a fibre spool, a photoreceiver and an RF amplifier closing the loop; a DAC writes the masked input and an ADC reads each virtual node.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "delay_reservoir.hpp's declared DelayDevice"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997\u20132024: Walden figures of merit from a few to about 100 fJ per step at 0.1\u201310 GS/s; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "delay_reservoir.hpp's declared DelayDevice"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997\u20132024: Walden figures of merit from a few to about 100 fJ per step at 0.1\u201310 GS/s"
+        },
+        "core_efficiency": {
+          "value": [
+            0.15,
+            0.35
+          ],
+          "grade": "C",
+          "source": "Huang 2026, ch. 31: a laser's wall-plug efficiency of 0.15\u20130.35"
+        },
+        "drive_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "delay_reservoir.hpp declares the amplifier and photoreceiver's electrical draw, 0.5 W, directly"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            0.05,
+            1.0
+          ],
+          "grade": "C",
+          "source": "declared: the modulator's bias controller and the laser's temperature controller; no measurement known to us"
+        },
+        "idle_power": {
+          "value": [
+            0.5,
+            0.65
+          ],
+          "grade": "C",
+          "source": "declared: the loop is kept running between symbols (laser and amplifier on), as a delay loop has no sleep state"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a photonic circuit uses nothing up in a run: light, not matter, is spent"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            36000000.0
+          ],
+          "grade": "C",
+          "source": "an estimate: 1 to 10 kWh to make the die, its package and its share of a board, of the order that life-cycle assessments of semiconductor manufacture report; no figure checked by us"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        }
+      }
+    },
+    {
+      "id": "photonics.mesh",
+      "title": "A silicon mesh of thermo-optic interferometers",
+      "about": "A laser at 1550 nm, a mesh of thermo-optic Mach\u2013Zehnder interferometers held at a fixed matrix, photodiodes with transimpedance amplifiers, converters at each port.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997\u20132024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 6,
+          "grade": "C",
+          "source": "declared, matching the experiment's default effective bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997\u20132024: Walden figures of merit from a few to about 100 fJ per step at 0.1\u201310 GS/s"
+        },
+        "detector_energy": {
+          "value": [
+            1e-14,
+            2e-13
+          ],
+          "grade": "C",
+          "source": "declared: a transimpedance amplifier at about 1\u201320 mW and 10 GS/s per port"
+        },
+        "detector_efficiency": {
+          "value": [
+            0.7,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: a germanium photodiode's quantum efficiency"
+        },
+        "photon_energy": {
+          "value": 1.2816e-19,
+          "grade": "B",
+          "source": "h c / 1550 nm"
+        },
+        "core_efficiency": {
+          "value": [
+            0.15,
+            0.35
+          ],
+          "grade": "C",
+          "source": "Huang 2026, ch. 33: a laser's wall-plug efficiency of 0.15\u20130.35"
+        },
+        "drive_efficiency": {
+          "value": [
+            0.8,
+            1.0
+          ],
+          "grade": "C",
+          "source": "declared: the heaters' drivers"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            0.01,
+            0.2
+          ],
+          "grade": "C",
+          "source": "declared: the controller that holds the phases' calibration"
+        },
+        "calibration_energy": {
+          "value": [
+            0.1,
+            10
+          ],
+          "grade": "C",
+          "source": "declared: a recalibration of every phase against on-chip monitors; no measurement known to us"
+        },
+        "results_per_calibration": {
+          "value": [
+            10000000000.0,
+            1000000000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a recalibration every second to every few minutes at 10^10 products a second, as the chip drifts"
+        },
+        "idle_power": {
+          "value": [
+            0.01,
+            1.0
+          ],
+          "grade": "C",
+          "source": "declared: heaters held between products (they lose the matrix if switched off)"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the product is read as it is; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "target_error": {
+          "value": [
+            0.01,
+            0.05
+          ],
+          "grade": "C",
+          "source": "declared: the matrix's error a result may carry (1 \u2212 fidelity)"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a photonic circuit uses nothing up in a run: light, not matter, is spent"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            36000000.0
+          ],
+          "grade": "C",
+          "source": "an estimate: 1 to 10 kWh to make the die, its package and its share of a board, of the order that life-cycle assessments of semiconductor manufacture report; no figure checked by us"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        }
+      }
+    },
+    {
+      "id": "photonics.cim-fibre",
+      "title": "A fibre-loop coherent Ising machine with measurement feedback",
+      "about": "A pulsed pump, a periodically poled lithium niobate crystal in a fibre cavity, homodyne detectors, converters and an FPGA computing the feedback J c each round trip, with an oven and a cavity servo. The core is the optical pump over the run; the FPGA is priced per coupling read.",
+      "parameters": {
+        "dac_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared CimDevice and wall_plug (Huang 2026, ch. 31)",
+          "reason": "the converters' power is booked with the control at ch. 31's declared watts"
+        },
+        "adc_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared CimDevice and wall_plug (Huang 2026, ch. 31)",
+          "reason": "the converters' power is booked with the control at ch. 31's declared watts"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared CimDevice and wall_plug (Huang 2026, ch. 31)",
+          "reason": "the homodyne detectors' power is booked with the control at ch. 31's declared watts"
+        },
+        "core_efficiency": {
+          "value": [
+            0.15,
+            0.35
+          ],
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared CimDevice and wall_plug (Huang 2026, ch. 31): a pump at 0.5\u20132 W optical and 15\u201335% wall-plug efficiency"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.875e-11,
+            5e-11
+          ],
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared CimDevice and wall_plug (Huang 2026, ch. 31): the FPGA at 15\u201340 W for 10^11 multiply\u2013accumulates a second, 150\u2013400 pJ a MAC, over the 8 bits of each coupling the adapter counts"
+        },
+        "control_power": {
+          "value": [
+            11,
+            37
+          ],
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared CimDevice and wall_plug (Huang 2026, ch. 31): oven and cavity servo 8\u201325 W, an ADC 1\u20134 W and a DAC with driver 2\u20138 W"
+        },
+        "idle_power": {
+          "value": [
+            8,
+            25
+          ],
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared CimDevice and wall_plug (Huang 2026, ch. 31): the oven and cavity servo, 8\u201325 W, declared to stay on between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the state read is the answer; the success rule's repetitions stand in for a check"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature; coherent_ising.hpp books the oven under control"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared CimDevice and wall_plug (Huang 2026, ch. 31)",
+          "reason": "none"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 293.15,
+          "grade": "C",
+          "source": "coherent_ising.hpp's declared operating temperature"
+        }
+      }
+    },
+    {
+      "id": "photonics.kerr-microcomb",
+      "title": "A soliton microcomb as a source of carriers",
+      "about": "A continuous-wave pump at 1550 nm coupled to a high-Q microring holding one dissipative soliton; its lines are carriers for a photonic processor, which reads them. The core is the pump on the bus over one symbol.",
+      "parameters": {
+        "dac_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a comb writes nothing: it supplies carriers"
+        },
+        "adc_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "its lines are read by the processor they feed, not here"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "its lines are read by the processor they feed, not here"
+        },
+        "core_efficiency": {
+          "value": [
+            0.15,
+            0.35
+          ],
+          "grade": "C",
+          "source": "Huang 2026, ch. 31: a laser's wall-plug efficiency of 0.15\u20130.35"
+        },
+        "memory_energy_per_bit": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a comb holds nothing"
+        },
+        "idle_power": {
+          "value": [
+            0.14285714285714288,
+            0.6666666666666667
+          ],
+          "grade": "C",
+          "source": "derived from Huang 2026, ch. 31: the pump of 50\u2013100 mW at 15\u201335% wall-plug efficiency, declared to stay on between uses, as the soliton is lost when the pump stops"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing checks the comb's lines"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a photonic circuit uses nothing up in a run: light, not matter, is spent"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            36000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 10 kWh to make the die, its package and its share of a board, the figure photonics.delay-reservoir's profile declares"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a service life of three to six years"
+        }
+      }
+    },
+    {
+      "id": "photonics.correlator-4f",
+      "title": "A coherent 4f correlator with one pupil a class",
+      "about": "A laser at 1.65 \u00b5m, a spatial light modulator writing the scene, three 4f systems with passive pupils, a detector pixel each with a TIA and a low-rate ADC (EC5's figures). The core is the light launched into the three systems.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the adapter books the scene at 8 bits a pixel"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997\u20132024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "input_energy": {
+          "value": [
+            1e-09,
+            1e-06
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a spatial light modulator writing each pixel once a frame"
+        },
+        "adc_bits": {
+          "value": 10,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): a 10-bit low-rate ADC"
+        },
+        "adc_fom": {
+          "value": 2.44140625e-14,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): a 10-bit low-rate ADC at 25 pJ a sample, over 2^10 steps"
+        },
+        "detector_energy": {
+          "value": 1.5e-07,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): the TIAs at 1.2 \u00b5J a frame over its 8 detectors"
+        },
+        "photon_energy": {
+          "value": 1.2039e-19,
+          "grade": "B",
+          "source": "h c / 1.65 \u00b5m, diffractive.hpp's declared CorrelatorDevice wavelength"
+        },
+        "core_efficiency": {
+          "value": [
+            0.15,
+            0.35
+          ],
+          "grade": "C",
+          "source": "Huang 2026, ch. 31: a laser's wall-plug efficiency of 0.15\u20130.35"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            0.05,
+            1.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the laser's temperature controller and the optics' alignment"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the class decided is the answer; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a photonic circuit uses nothing up in a run: light, not matter, is spent"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "photonics.correlator-ambient",
+      "title": "Passive kernels in the scene's own light",
+      "about": "Six 4f paths with passive pupils, balanced in pairs, gather the scene's own light onto six detectors with TIAs and low-rate ADCs (EC5's figures); no laser and no modulator. The core is the light collected.",
+      "parameters": {
+        "dac_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "diffractive.hpp's incoherent correlator",
+          "reason": "the scene's own light enters the optics: nothing is written"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "diffractive.hpp's incoherent correlator",
+          "reason": "the scene's own light enters the optics: nothing is written"
+        },
+        "adc_bits": {
+          "value": 10,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): a 10-bit low-rate ADC"
+        },
+        "adc_fom": {
+          "value": 2.44140625e-14,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): a 10-bit low-rate ADC at 25 pJ a sample, over 2^10 steps"
+        },
+        "detector_energy": {
+          "value": 1.5e-07,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): the TIAs at 1.2 \u00b5J a frame over its 8 detectors"
+        },
+        "photon_energy": {
+          "value": 1.2039e-19,
+          "grade": "B",
+          "source": "h c / 1.65 \u00b5m, diffractive.hpp's declared CorrelatorDevice wavelength"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "diffractive.hpp's incoherent correlator",
+          "reason": "no laser: the scene's own light"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "conversion_wall.hpp's passive_frame (Huang 2026, ch. 34, EC5)",
+          "reason": "EC5's passive frame declares none: passive pupils, no laser"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the class decided is the answer; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a photonic circuit uses nothing up in a run: light, not matter, is spent"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "photonics.diffractive-network",
+      "title": "A network of fixed phase masks between modulators and detectors",
+      "about": "Lit input pixels written by modulators at ch. 33's channel budget, fixed phase masks, detectors with TIAs and ADCs. The light itself is not modelled: the core is missing and the laser is booked at ch. 33's 8 pJ a lit channel through the drive.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget), at the 8 bits the adapter books"
+        },
+        "dac_fom": {
+          "value": 4.6875e-14,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the DAC and driver at 12 pJ a sample, over 2^8 steps"
+        },
+        "input_energy": {
+          "value": 3e-12,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the modulator at 3 pJ a sample"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget), at the 8 bits the adapter books"
+        },
+        "adc_fom": {
+          "value": 7.03125e-14,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the ADC at 18 pJ a sample, over 2^8 steps"
+        },
+        "detector_energy": {
+          "value": 4e-12,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the TIA and clock at 4 pJ a sample"
+        },
+        "drive_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the laser's 8 pJ a channel is at the wall plug"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "fixed masks hold their phases without power"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the outputs are read as they are; nothing checks them"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a photonic circuit uses nothing up in a run: light, not matter, is spent"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "photonics.active-product",
+      "title": "An active photonic matrix product with its converters",
+      "about": "Ch. 33's N \u00d7 N product: a DAC and modulator at each input, a TIA and ADC at each output, the light through a lossy mesh at the laser's wall-plug and coupling efficiencies, the phase shifters held at E_mesh a MAC. Every figure is the chapter's, declared.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget), at the 8 bits the adapter books"
+        },
+        "dac_fom": {
+          "value": 4.6875e-14,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the DAC and driver at 12 pJ a sample, over 2^8 steps"
+        },
+        "input_energy": {
+          "value": 3e-12,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the modulator at 3 pJ a sample"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget), at the 8 bits the adapter books"
+        },
+        "adc_fom": {
+          "value": 7.03125e-14,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the ADC at 18 pJ a sample, over 2^8 steps"
+        },
+        "detector_energy": {
+          "value": 4e-12,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ChannelBudget (Huang 2026, ch. 33, eq. ch33_channel_budget): the TIA and clock at 4 pJ a sample"
+        },
+        "core_efficiency": {
+          "value": 0.125,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ActiveMatrix (Huang 2026, ch. 33): the laser's wall-plug efficiency 0.25 times the fibre-to-chip coupling 0.5"
+        },
+        "drive_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ActiveMatrix (Huang 2026, ch. 33): E_mesh is the phase shifters' holding and control energy as drawn"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared ActiveMatrix (Huang 2026, ch. 33)",
+          "reason": "E_mesh includes the phase shifters' control, booked at the drive"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the product is read as it is; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a photonic circuit uses nothing up in a run: light, not matter, is spent"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            36000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 10 kWh to make the die, its package and its share of a board, the figure photonics.delay-reservoir's profile declares"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a service life of three to six years"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the time the substrate computes"
+        }
+      }
+    },
+    {
+      "id": "photonics.pre-adc-optics",
+      "title": "Passive optics before the converters (EC5)",
+      "about": "Passive optics in ambient light gather a frame onto a few detectors, each with a TIA and a 10-bit low-rate ADC, and a linear head decides among the classes; EC5's declared figures. The core is the linear head.",
+      "parameters": {
+        "dac_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "conversion_wall.hpp's passive_frame (Huang 2026, ch. 34, EC5)",
+          "reason": "ambient light enters the optics: nothing is written"
+        },
+        "adc_bits": {
+          "value": 10,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): a 10-bit low-rate ADC"
+        },
+        "adc_fom": {
+          "value": 2.44140625e-14,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): a 10-bit low-rate ADC at 25 pJ a sample, over 2^10 steps"
+        },
+        "detector_energy": {
+          "value": 1.5e-07,
+          "grade": "C",
+          "source": "conversion_wall.hpp's declared PreAdcFrame (Huang 2026, ch. 34, suite EC5): the TIAs at 1.2 \u00b5J a frame over its 8 detectors"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "conversion_wall.hpp's passive_frame (Huang 2026, ch. 34, EC5)",
+          "reason": "passive optics in ambient light, no laser"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "conversion_wall.hpp's passive_frame (Huang 2026, ch. 34, EC5)",
+          "reason": "EC5's passive frame declares none"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the class decided is the answer; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "passive optics use nothing up in a run"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    }
+  ]
+}

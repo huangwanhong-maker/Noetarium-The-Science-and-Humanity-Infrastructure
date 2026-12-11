@@ -1,0 +1,745 @@
+{
+ "format": "noetarium.energy-profile/1",
+ "family": "thermal",
+ "about": "Profiles for the thermal family (ADR 0223). The cold sides reject to the room at 300 K; heaters' losses are the drive's; where the heat is the sun's, the sky's or a data centre's waste, it is spent for another purpose and nothing is booked to supply it.",
+ "profiles": [
+  {
+   "id": "thermal.lattice-diode",
+   "title": "A lattice diode between two thermostats",
+   "about": "A nanoscale lattice between a heated and a cooled reservoir. Lattice units are carried to joules and seconds by the experiment's declared units.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cold side rejects its heat to the room at 300 K: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the inputs are the baths' temperatures, set by their thermostats: nothing is converted"
+    },
+    "detector_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the output is the heat current, delivered to the cold bath: nothing is read"
+    },
+    "core_efficiency": {
+     "value": [
+      0.3,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the share of a resistive heater's electrical power that reaches the medium; the rest warms the room"
+    },
+    "control_power": {
+     "value": [
+      0.001,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a temperature controller and its thermometer holding a bath, from a microcontroller's loop to a bench controller"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is moved to or from memory"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the solid is reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "thermal.bulk-diode",
+   "title": "A bulk rectifier between two thermostats",
+   "about": "Two bars in series between a heated and a cooled block; the heat through it over one reading.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cold side rejects its heat to the room at 300 K: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the inputs are the blocks' temperatures, set by their thermostats: nothing is converted"
+    },
+    "detector_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the output is the heat current, delivered to the cold block: nothing is read"
+    },
+    "core_efficiency": {
+     "value": [
+      0.3,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the share of a resistive heater's electrical power that reaches the medium; the rest warms the room"
+    },
+    "control_power": {
+     "value": [
+      0.001,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a temperature controller and its thermometer holding a bath, from a microcontroller's loop to a bench controller"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is moved to or from memory"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the solid is reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "thermal.radiative-transistor",
+   "title": "A radiative transistor with a heated source",
+   "about": "A VO₂ base between a heated black source and a drain at room temperature across vacuum gaps; the gate heated through an 8-bit DAC, the drain's current read by a thermometer and an ADC.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cold side rejects its heat to the room at 300 K: the facility's cooling is in its PUE"
+    },
+    "dac_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "dac_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+    },
+    "adc_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "detector_energy": {
+     "value": [
+      1e-09,
+      1e-05
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a thermistor or thermocouple and its amplifier read once"
+    },
+    "drive_efficiency": {
+     "value": [
+      0.3,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the share of a resistive heater's electrical power that reaches the medium; the rest warms the room"
+    },
+    "core_efficiency": {
+     "value": [
+      0.3,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the share of a resistive heater's electrical power that reaches the medium; the rest warms the room"
+    },
+    "control_power": {
+     "value": [
+      0.001,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a temperature controller and its thermometer holding a bath, from a microcontroller's loop to a bench controller"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is moved to or from memory"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the solid is reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "thermal.phase-change-cell",
+   "title": "A paraffin cell between a heater and the room",
+   "about": "A paraffin slab whose face is switched between a heater at the write temperature and a plate at the erase temperature; its phase read by a thermometer.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the erase plate rejects to the room at 300 K (the default erase temperature); an erase below the room would need a cooler, which is not booked"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a one-bit command switches the face between its reservoirs, whose heat is the core's"
+    },
+    "detector_energy": {
+     "value": [
+      1e-09,
+      1e-05
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a thermistor or thermocouple and its amplifier read once"
+    },
+    "core_efficiency": {
+     "value": [
+      0.3,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the share of a resistive heater's electrical power that reaches the medium; the rest warms the room"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "between uses the cell holds its phase unpowered until its retention time (a value of the run); refreshing it is not booked"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cell is the memory: nothing is moved to or from another"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "paraffin is melted and frozen again; its ageing is not modelled"
+    }
+   }
+  },
+  {
+   "id": "thermal.radiative-switch",
+   "title": "A sky-facing switch written by a heater and erased by a shade",
+   "about": "A VO₂ surface under the sky and the sun; the bit written by a heater pulse and erased by shading, its state read by a thermometer.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cold side rejects its heat to the room at 300 K: the facility's cooling is in its PUE"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the standing load is the sun's and the sink is the sky: both are spent for nothing else, and nothing more is drawn to hold the switch"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a one-bit command starts each pulse, whose heat is the core's"
+    },
+    "detector_energy": {
+     "value": [
+      1e-09,
+      1e-05
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a thermistor or thermocouple and its amplifier read once"
+    },
+    "core_efficiency": {
+     "value": [
+      0.3,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the share of a resistive heater's electrical power that reaches the medium; the rest warms the room"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the switch holds its state under the standing load at no power (radiative_switch.hpp)"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the switch is the memory: nothing is moved to or from another"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "VO₂ is switched again; its ageing is not modelled"
+    }
+   }
+  },
+  {
+   "id": "thermal.heat-waves",
+   "title": "Heat pulses on silicon waveguides",
+   "about": "Silicon arms whose input ends are heated by picosecond laser pulses; the junction's temperature is the output. No reading of a picosecond temperature is costed: the readout is left missing.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cold side rejects its heat to the room at 300 K: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a one-bit command gates each pulse, whose heat is the core's"
+    },
+    "core_efficiency": {
+     "value": [
+      0.001,
+      0.3
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the wall-plug efficiency of a pulsed laser that heats an arm's end within picoseconds"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the arms wait at the ambient temperature at no cost"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is moved to or from memory"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the solid is reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "thermal.heat-packets",
+   "title": "A packet of heat read by a calorimeter",
+   "about": "A heat engine's working body carries a packet from a heated bath to the room; the heat is read by a calorimeter and a precision converter.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cold side rejects its heat to the room at 300 K: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the packet is set by the time the engine runs: nothing is converted"
+    },
+    "adc_bits": {
+     "value": [
+      16,
+      24
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a precision converter of 16 to 24 bits reading the calorimeter"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "core_efficiency": {
+     "value": [
+      0.3,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the share of a resistive heater's electrical power that reaches the medium; the rest warms the room"
+    },
+    "control_power": {
+     "value": [
+      0.001,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a temperature controller and its thermometer holding a bath, from a microcontroller's loop to a bench controller"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the value is read once and kept nowhere"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the solid is reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "thermal.waste-heat-reservoir",
+   "title": "Warm plates fed with a data centre's waste heat",
+   "about": "Twelve plates fed with waste heat through two modulated dampers; their temperatures read by thermistors and an ADC. The waste heat is spent for the process that rejects it and is not booked, at the core or as drive; the dampers that modulate it are booked as the encoding.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cold side rejects its heat to the room at 300 K: the facility's cooling is in its PUE"
+    },
+    "dac_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "dac_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+    },
+    "input_energy": {
+     "value": [
+      0.001,
+      1.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a damper's actuator moved once a sample to modulate the waste-heat stream"
+    },
+    "adc_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "detector_energy": {
+     "value": [
+      1e-09,
+      1e-05
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a thermistor or thermocouple and its amplifier read once"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the waste heat's source, a data centre's cooling loop, runs for its own purpose: nothing more is drawn to drive the network"
+    },
+    "memory_energy_per_bit": {
+     "value": [
+      1.6e-13,
+      1.6e-12
+     ],
+     "grade": "C",
+     "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "between uses the plates cool to the ambient at no cost"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the solid is reused: nothing is used up"
+    }
+   }
+  }
+ ]
+}

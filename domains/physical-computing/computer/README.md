@@ -233,3 +233,19 @@ No foundation file was written. Two general methods sit in `drift.hpp`, each mar
 - Kushner, H. J. and Dupuis, P. (2001), *Numerical Methods for Stochastic Control Problems in Continuous Time*, 2nd
   ed., Springer.
 - Walden, R. H. (1999), IEEE J. Sel. Areas Commun. 17, 539–550.
+
+## 7. The Overheads of a Verified Result
+
+`overheads.hpp` ([ADR 0223](../../../development/decisions/0223-energeia-the-energy-of-a-verified-result.md); theory note §1.7) books the energy of one verified result from physical parameters, so that a substrate's primitive is never mistaken for what its results cost. It extends §5's seven boundaries to eleven stages: encoding, the core, readout, memory and I/O, drive, control, cooling, consumables, idle, verification and embodied.
+
+- **Parameters, not joules.** A profile (`noetarium.energy-profile/1`, under [`../profiles/`](../profiles/)) declares rates, efficiencies, temperatures and energies per bit or operation, each an interval with a grade (A, B, C) and a source. A simulator's run gives the workload: its duration, the core's energy, the bits read in and out, the power delivered into the medium, its error or its probability of success.
+- **Where each overhead goes.** The core keeps only the primitive's own energy; the losses of the source that feeds it (a laser's wall-plug efficiency, `core_efficiency`) and what holds the medium in its working state go to the drive. The facility's PUE multiplies the electrical stages. Repetitions (to average an error below a target, or to succeed with a confidence) multiply every per-run stage. Idle power is booked over the waiting time at the declared utilisation, and embodied energy over the results of a lifetime.
+- **Missing is not zero.** A stage none of whose parameters is declared is missing, and the whole is then a lower bound; a stage declared zero carries its reason.
+- **Floors.** Each stage stands beside its physical floor where one is known (Landauer and Shannon per bit; Murmann's 8 k_B T · SNR per conversion; the shot-noise floor; the thermodynamic uncertainty relation; Carnot; the Gibbs energy), and a declared figure below it is a fault.
+- **Exact intervals.** Every parameter moves every stage in one direction (`direction`), so the whole and each stage are exact at two corners of the box of declared figures (Proposition 1). Shares and factors are enclosures; midpoints are geometric; the tornado moves one parameter from end to end with the others at their midpoints.
+- **Verdicts.** `compare` gives the ratio of a baseline's account to a substrate's: superior, inferior, a tie, undecided or latency missed. The ratio at the core alone is reported beside it. A verdict that a stage missing on the side it turns against could overturn holds only on what is declared.
+- **Utilisation.** `over_utilisation` gives the energy per result as the substrate is used more.
+
+`check_overheads` (59) holds the floors, the repetitions, a worked account by hand, cooling, the source's losses, a fault and a declared zero to their values. It checks Proposition 1 on 300 random boxes at every corner and at interior points, together with the tornado, the verdicts with their tie, utilisation and agreement with §5's wall-plug account.
+
+The API composes it with the simulators (`api/cpp/science/physical_computing.hpp`, an engine for each family and one for the account alone, `science.physical_computing`), and the work Energeia (`applications/energeia`) runs them together and draws every account.

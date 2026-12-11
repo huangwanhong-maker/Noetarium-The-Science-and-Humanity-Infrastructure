@@ -103,7 +103,7 @@ class HardCoreSector {
       if (!holds(s, i)) c(s | bit(i), s) = 1;
     return c;
   }
-  Matrix annihilation(std::size_t i) const { return transpose(creation(i)); }
+  Matrix annihilation(std::size_t i) const { return language::transpose(creation(i)); }
   Matrix number(std::size_t i) const {
     check(i);
     Matrix n(dimension());
@@ -155,7 +155,7 @@ class HardCoreSector {
   Sl2 sl2(std::size_t i, std::size_t j) const {
     Sl2 t;
     t.e_plus = merge(j, i) - both(i, j);
-    t.e_minus = transpose(t.e_plus);
+    t.e_minus = language::transpose(t.e_plus);
     t.h = commutator(t.e_plus, t.e_minus);
     return t;
   }

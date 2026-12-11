@@ -1,0 +1,599 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "molecular",
+  "about": "What the molecular substrates are declared to cost beyond what their simulators compute (ADR 0223). The simulators compute no free energy of the strands; the vibrational router's core is the heat it carries. Every figure is declared (grade C) with its source; those with no source known to us have wide intervals.",
+  "profiles": [
+    {
+      "id": "molecular.strand-displacement",
+      "title": "DNA strand displacement read by fluorescent reporters",
+      "about": "A batch of strands at room temperature (molecular README), its formal species read by fluorescent reporters; the fuel consumed per run.",
+      "parameters": {
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: room temperature"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE; no thermostat's draw is booked (no figure known to us)"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a batch network runs on its own reagents (booked as consumables); nothing else holds it in its state"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "declared: the reader and the pump are switched off between runs"
+        },
+        "control_power": {
+          "value": 0.006,
+          "grade": "C",
+          "source": "check_language_energy.cpp, engine CC7: a single-channel reading by a 1 mW pump and a 5 mW LED (the manuscripts' figures, unverified); carried to a fluorescent reporter's reading"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input strand's concentration set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each species read to 12 bits, as the default run's error resolves"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the synthesis of a run's strands at microlitre scale; their reaction's free energy at nanomoles"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "strand_displacement.hpp declares its materials consumed per run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: their reaction's free energy at nanomoles"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the instrument that sets and reads the medium (a photometer or camera, LEDs, a pump), of the order of a small electronic instrument"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        }
+      }
+    },
+    {
+      "id": "molecular.seesaw",
+      "title": "A seesaw gate read by a reporter",
+      "about": "Seesaw gates, thresholds and fuel at room temperature (molecular README), the output read by a reporter; consumed per run.",
+      "parameters": {
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: room temperature"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE; no thermostat's draw is booked (no figure known to us)"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a batch network runs on its own reagents (booked as consumables); nothing else holds it in its state"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "declared: the reader and the pump are switched off between runs"
+        },
+        "control_power": {
+          "value": 0.006,
+          "grade": "C",
+          "source": "check_language_energy.cpp, engine CC7: a single-channel reading by a 1 mW pump and a 5 mW LED (the manuscripts' figures, unverified); carried to a fluorescent reporter's reading"
+        },
+        "dac_bits": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: each input strand added or not"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the reporter read to 8 bits, then thresholded"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the synthesis of a run's strands at microlitre scale; their reaction's free energy at nanomoles"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "seesaw.hpp declares its materials consumed per run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: their reaction's free energy at nanomoles"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the instrument that sets and reads the medium (a photometer or camera, LEDs, a pump), of the order of a small electronic instrument"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        }
+      }
+    },
+    {
+      "id": "molecular.pen",
+      "title": "A PEN ecosystem read by fluorescence",
+      "about": "DNA templates, a polymerase, a nickase and an exonuclease fed by dNTPs; the strands read by fluorescence through the cycle and along the front; consumed per run.",
+      "parameters": {
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: room temperature"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE; no thermostat's draw is booked (no figure known to us)"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a batch network runs on its own reagents (booked as consumables); nothing else holds it in its state"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "declared: the reader and the pump are switched off between runs"
+        },
+        "control_power": {
+          "value": 0.006,
+          "grade": "C",
+          "source": "check_language_energy.cpp, engine CC7: a single-channel reading by a 1 mW pump and a 5 mW LED (the manuscripts' figures, unverified); carried to a fluorescent reporter's reading"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the template's concentration set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: each reading to 8 bits, as the workload says"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "consumable_energy": {
+          "value": [
+            1,
+            100000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a run's templates, polymerase, nickase, exonuclease and dNTPs; the dNTPs' free energy"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "pen.hpp declares its materials consumed per run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-06,
+            0.1
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the dNTPs' free energy"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the instrument that sets and reads the medium (a photometer or camera, LEDs, a pump), of the order of a small electronic instrument"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        }
+      }
+    },
+    {
+      "id": "molecular.assembly-history",
+      "title": "Self-assembly read as catalyst or trap",
+      "about": "Two monomers mixed together or one after the other, the product read once; consumed per run.",
+      "parameters": {
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: room temperature"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE; no thermostat's draw is booked (no figure known to us)"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a batch network runs on its own reagents (booked as consumables); nothing else holds it in its state"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "declared: the reader and the pump are switched off between runs"
+        },
+        "control_power": {
+          "value": 0.006,
+          "grade": "C",
+          "source": "check_language_energy.cpp, engine CC7: a single-channel reading by a 1 mW pump and a 5 mW LED (the manuscripts' figures, unverified); carried to a fluorescent reporter's reading"
+        },
+        "dac_bits": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: the order of addition, one bit"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the product read to 8 bits, then classed"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            100000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a run's reagents, microlitres to millilitres, of a network whose chemistry is not named"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "assembly_history.hpp declares its materials consumed per run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            1
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a run's reagents, microlitres to millilitres, of a network whose chemistry is not named"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the instrument that sets and reads the medium (a photometer or camera, LEDs, a pump), of the order of a small electronic instrument"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        }
+      }
+    },
+    {
+      "id": "molecular.vibrational",
+      "title": "A protein routing heat",
+      "about": "The core is the heat put in at the input residue (from the run). How heat at single residues would be put in and read is not known to us: the drive, control, idle and embodied stages are left missing.",
+      "parameters": {
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: room temperature"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE; no thermostat's draw is booked (no figure known to us)"
+        },
+        "dac_bits": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: the ligand bound or not"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: each site's heat read to 8 bits, then compared"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "vibrational.hpp declares its materials reusable: nothing is used up in a run"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energeia</title>
+  <meta name="description" content="Computers made of matter, run together: the physical-computing domain's simulators as experiments, and the energy of each verified result booked from the wall plug down to the primitive, every overhead with its source and the physical floor beneath it.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26h20M9 26V14M16 26V8M23 26V18' fill='none' stroke='%23b5523b' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%23fbe4dc' stroke='%23b5523b' stroke-width='1.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..600&display=swap">
+  <link rel="stylesheet" href="/visualization/js/energy/energy.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand" title="Energeia">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26h20M9 26V14M16 26V8M23 26V18"/><circle cx="16" cy="8" r="3"/></svg>
+      <span>Energeia</span>
+    </div>
+    <span class="motto">computers made of matter, and what a verified result costs from the wall plug to the primitive</span>
+    <span class="spacer"></span>
+    <nav class="views" aria-label="Views">
+      <button class="tab" data-view="bench" type="button">Bench</button>
+      <button class="tab" data-view="energy" type="button">Energy</button>
+      <button class="tab" data-view="compare" type="button">All together</button>
+      <button class="tab" data-view="floors" type="button">Floors</button>
+      <button class="tab" data-view="about" type="button">The account</button>
+    </nav>
+    <span class="rule"></span>
+    <button id="engines" class="key lamp" type="button" title="The engines: which are built">…</button>
+    <button id="theme" class="key" type="button">Night</button>
+  </header>
+
+  <main>
+    <aside id="rail" aria-label="The substrates">
+      <div class="rail-head"><input id="find" type="search" placeholder="find a substrate or a task" aria-label="Find a substrate or a task"></div>
+      <div id="families" class="families"></div>
+    </aside>
+    <section id="sheet" aria-live="polite"></section>
+  </main>
+
+  <dialog id="setup" aria-label="The engines">
+    <form method="dialog" class="setup-head"><h2>The engines</h2><span class="spacer"></span><button class="key" value="close">Close</button></form>
+    <p class="setup-about"></p>
+    <ol class="setup-steps"></ol>
+    <div class="setup-keys"><button id="build" class="key main" type="button">Build what is missing</button><button id="rebuild" class="key edged" type="button">Build all again</button><span class="setup-state"></span></div>
+    <pre class="setup-log"></pre>
+  </dialog>
+</body>
+</html>

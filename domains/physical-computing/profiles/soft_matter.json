@@ -1,0 +1,342 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "soft_matter",
+  "about": "Energy profiles of the soft-matter family's experiments (ADR 0223). None of its headers computes an energy, so every figure but the converters', the memory's and the PUE is declared with no source known to us, in wide intervals; the hydrogel's core is left out and reported missing.",
+  "profiles": [
+    {
+      "id": "soft_matter.liquid-crystal-cell",
+      "title": "A nematic cell as a light valve",
+      "about": "A pixel of a 5 μm nematic cell written by a DAC, read by a photodiode and an ADC, its light from a declared source. liquid_crystal_cell.hpp computes no energy, so the switching energy is declared.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, matching the experiment's default resolution"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, matching the experiment's default resolution"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "core_energy_per_operation": {
+          "value": [
+            1e-15,
+            1e-10
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: of the order of C V² for a pixel 10 μm to 1 mm square with ε of order 15 at a few volts; liquid_crystal_cell.hpp computes none"
+        },
+        "drive_efficiency": {
+          "value": [
+            0.1,
+            0.5
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the light source's wall-plug efficiency, an LED to a laser"
+        },
+        "control_power": {
+          "value": [
+            1e-05,
+            0.1
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the square-wave driver that keeps the cell free of ionic drift"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a nematic cell switched off draws no power; the driver's standing draw is the control power"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is used up: the cell switches indefinitely"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the transmission read is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "soft_matter.active-nematic",
+      "title": "An active nematic film braided by traps",
+      "about": "A film of microtubules and kinesin motors fed by ATP, its defects moved by traps and read by a microscope's camera. The point-defect model computes no energy, so the motors' turnover, the traps, the reading and the materials of a run are declared.",
+      "parameters": {
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the protocol is written by moving the traps, whose energy is booked at the drive"
+        },
+        "core_power": {
+          "value": [
+            1e-12,
+            1e-06
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the motors' ATP turnover in the field of view (of order 1e-17 W a motor, 1e5 to 1e11 motors)"
+        },
+        "drive_power": {
+          "value": [
+            0.001,
+            1.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the traps that hold and move the defects (patterned light or optical tweezers)"
+        },
+        "drive_efficiency": {
+          "value": [
+            0.1,
+            0.5
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the traps' light source, wall to light"
+        },
+        "control_power": {
+          "value": [
+            1.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the microscope, its camera and the stage controller that read the defects' positions"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: each coordinate read to 8 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "consumable_energy": {
+          "value": [
+            0.01,
+            1000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the embodied energy of the purified microtubules, kinesin, ATP, crowding agent and oxygen scavengers a sample consumes"
+        },
+        "reuse_runs": {
+          "value": [
+            1,
+            100
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: protocols run on one sample before the ATP runs down"
+        },
+        "idle_power": {
+          "value": [
+            1e-12,
+            1e-06
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the motors keep spending ATP between protocols"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "confidence": {
+          "value": 0.95,
+          "grade": "C",
+          "source": "declared: the probability with which repeats deliver one braid kept"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the braid read is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "soft_matter.hydrogel",
+      "title": "A hydrogel slab as a latch",
+      "about": "A Flory–Rehner gel switched between its swollen and collapsed states by its bath, held at temperature and read by its swelling. hydrogel.hpp computes no energy of the transition, so the core is left out; the bath's exchange and the thermostat are declared.",
+      "parameters": {
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the input is the bath's state, set by the drive"
+        },
+        "drive_power": {
+          "value": [
+            0.001,
+            10.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a pump or valve that changes the bath's composition, a few mW for a microfluidic cell to watts for a bench bath"
+        },
+        "drive_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "drive_power is declared as drawn from the wall"
+        },
+        "control_power": {
+          "value": [
+            0.1,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a thermostat holding the bath within a fraction of a kelvin"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the swelling read to 8 bits and thresholded to one"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "idle_power": {
+          "value": [
+            0.1,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the thermostat holds the bath between switches"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the state read is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    }
+  ]
+}

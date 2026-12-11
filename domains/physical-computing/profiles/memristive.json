@@ -1,0 +1,470 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "memristive",
+  "about": "What the memristive substrates are declared to cost beyond what their simulators compute. The core is derived from each run (the Joule heat of a sweep, a tile's dissipation over its read window, a pore's read, the energy a clock draws per cycle); the sources' losses are booked at the drive by core_efficiency. Every figure is declared (grade C) with its source; the intervals are wide where no source is known to us.",
+  "profiles": [
+    {
+      "id": "memristive.hp-memristor",
+      "title": "A TiO₂ memristor swept by a current source",
+      "about": "One cell between platinum electrodes, swept by a programmable current source; its memristance read afterwards through a converter.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits in"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits out"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "core_efficiency": {
+          "value": [
+            0.3,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the current source that sweeps the cell"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-06,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the sweep's controller"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "non-volatile: the state holds with no power"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the memristance read is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "memristive.bounded-memristor",
+      "title": "The monograph's bounded law (dimensionless)",
+      "about": "A law without units: its core's energy is not known, and only what surrounds a run of it can be declared.",
+      "parameters": {
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing checks a cycle"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "memristive.crossbar",
+      "title": "A memristor tile with its periphery",
+      "about": "An N × N tile of HfO₂ or TaOₓ cells on copper lines: a DAC per row, a transimpedance amplifier and an ADC per column, the weights written once and read many times.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's default bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's default bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": [
+            1e-13,
+            2.4e-11
+          ],
+          "grade": "C",
+          "source": "the upper end from Huang 2026, ch. 38 (EC6 table): TIA and ADC 0.095 pJ per MAC at N = 256, 24 pJ per column read; the lower end declared, no source known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.3,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the row drivers"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-05,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the shift-and-add logic and the tile's controller"
+        },
+        "calibration_energy": {
+          "value": 7.68e-09,
+          "grade": "C",
+          "source": "Huang 2026, ch. 39 (VCM figures, README §5): 2 pulses a bit × 6 bits × 10 pJ per weight, for the default 8 × 8 tile's 64 weights"
+        },
+        "results_per_calibration": {
+          "value": 13300.0,
+          "grade": "C",
+          "source": "Huang 2026, ch. 39: the read-to-write reuse N_r^min(6) = 1.33 × 10⁴ that follows from its stated figures (substrates/memristive/README.md §5)"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the periphery (drivers, TIAs) between products; the array itself is non-volatile"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the product is read as it is; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "memristive.ionic-channel",
+      "title": "A nanofluidic pore read against its Johnson noise",
+      "about": "One conical pore in a track-etched membrane between Ag/AgCl electrodes, read by a low-noise amplifier and a converter.",
+      "parameters": {
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the read voltage is fixed: nothing is converted in"
+        },
+        "adc_bits": {
+          "value": 6,
+          "grade": "C",
+          "source": "declared, matching the experiment's default bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": [
+            1e-12,
+            1e-09
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a low-noise current amplifier over a read of about 0.1 ms"
+        },
+        "core_efficiency": {
+          "value": [
+            0.3,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the read voltage's source"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-06,
+            0.0001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the read's controller"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            1e-06
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the electrodes held between reads"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the read is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 298.15,
+          "grade": "C",
+          "source": "ionic_memristor.hpp's declared ConicalChannelParameters"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "the electrolyte is not used up in a run: the ions move and return"
+        }
+      }
+    },
+    {
+      "id": "memristive.mott-oscillator",
+      "title": "A VO₂ relaxation oscillator as a clock",
+      "about": "A vanadium dioxide switch with its capacitor and series resistor on a regulated supply.",
+      "parameters": {
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a free-running clock takes no input"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "its tick drives the next stage directly: nothing is converted out"
+        },
+        "core_efficiency": {
+          "value": [
+            0.7,
+            0.95
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the supply's regulator"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a free-running clock needs no controller"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            5e-05
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the oscillator left running between uses, up to its own draw"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a clock's tick is not checked"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    }
+  ]
+}

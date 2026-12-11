@@ -1,0 +1,344 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "language",
+  "about": "Energy profiles of the language family's experiments (ADR 0223). The family is provisional (ADR 0218): its substrates are models of people and institutions from the monograph's Tier IV (ch. 62–67), not computers. Six profiles declare only the stages that cannot apply; the semantic-energy audit books a person as the substrate from ch. 67's declarations. No figure rests on a source unknown to us.",
+  "profiles": [
+    {
+      "id": "language.discourse-chain",
+      "title": "The discourse chain (a model)",
+      "about": "Ch. 62's concept modes and four-state chain. A model of people, not a computer: only the stages that cannot apply are declared, as zero with their reasons; the others are left out and reported missing, so the account is empty and its comparison unknown.",
+      "parameters": {
+        "pue": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model of people: no facility houses it"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model uses nothing up in a run"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device stands by between runs"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing checks the model's output against a digital computation"
+        },
+        "fabrication_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device is made for the model"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is cooled"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "language.grammar",
+      "title": "Syntax (a model)",
+      "about": "Ch. 62's symmetrised words, Merge trees and pregroups. A model of people, not a computer: only the stages that cannot apply are declared, as zero with their reasons; the others are left out and reported missing, so the account is empty and its comparison unknown.",
+      "parameters": {
+        "pue": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model of people: no facility houses it"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model uses nothing up in a run"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device stands by between runs"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing checks the model's output against a digital computation"
+        },
+        "fabrication_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device is made for the model"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is cooled"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "language.concept-complexes",
+      "title": "Concept complexes (a model)",
+      "about": "Ch. 63's boom, gauge closure, melonic growth and silence. A model of people, not a computer: only the stages that cannot apply are declared, as zero with their reasons; the others are left out and reported missing, so the account is empty and its comparison unknown.",
+      "parameters": {
+        "pue": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model of people: no facility houses it"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model uses nothing up in a run"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device stands by between runs"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing checks the model's output against a digital computation"
+        },
+        "fabrication_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device is made for the model"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is cooled"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "language.belief-diffusion",
+      "title": "Belief across a ridge (a model)",
+      "about": "Ch. 64's diffusion across a translation ridge and its lock-in. A model of people, not a computer: only the stages that cannot apply are declared, as zero with their reasons; the others are left out and reported missing, so the account is empty and its comparison unknown.",
+      "parameters": {
+        "pue": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model of people: no facility houses it"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model uses nothing up in a run"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device stands by between runs"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing checks the model's output against a digital computation"
+        },
+        "fabrication_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device is made for the model"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is cooled"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "language.framing-holonomy",
+      "title": "Framing holonomy (a model)",
+      "about": "Ch. 65's framing as an SO(3) connection. A model of people, not a computer: only the stages that cannot apply are declared, as zero with their reasons; the others are left out and reported missing, so the account is empty and its comparison unknown.",
+      "parameters": {
+        "pue": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model of people: no facility houses it"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model uses nothing up in a run"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device stands by between runs"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing checks the model's output against a digital computation"
+        },
+        "fabrication_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device is made for the model"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is cooled"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "language.social-tipping",
+      "title": "Social tipping (a model)",
+      "about": "Ch. 66's adoption coupled to carbon. A model of people, not a computer: only the stages that cannot apply are declared, as zero with their reasons; the others are left out and reported missing, so the account is empty and its comparison unknown.",
+      "parameters": {
+        "pue": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model of people: no facility houses it"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a model uses nothing up in a run"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device stands by between runs"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing checks the model's output against a digital computation"
+        },
+        "fabrication_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no device is made for the model"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is cooled"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        }
+      }
+    },
+    {
+      "id": "language.semantic-energy",
+      "title": "A person deliberating, per semantic bit",
+      "about": "Ch. 67's person as the substrate: the brain's declared power at the core (from the run), the rest of the body at the drive (from the run's intake). Encoding, readout, memory, control, consumables (food's production) and embodied energy are not estimated and are reported missing.",
+      "parameters": {
+        "drive_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the body's metabolic power is booked as delivered; the food's own production is not booked"
+        },
+        "idle_power": {
+          "value": 20,
+          "grade": "C",
+          "source": "semantic_energy.hpp's declared brain_watts (ch. 67): the brain does not switch off between bits"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "pue": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a person draws no facility's overhead"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the semantic bit is not checked against a digital computation"
+        },
+        "cold_temperature": {
+          "value": 310,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the body holds its own temperature; its metabolism is booked at the drive"
+        },
+        "temperature": {
+          "value": 310,
+          "grade": "C",
+          "source": "declared: body temperature"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+ "format": "noetarium.energy-profile/1",
+ "family": "infrastructure",
+ "about": "Profiles for the infrastructure family (ADR 0223). A grid and a heating network run for their own purposes (holding the grid's frequency for its loads, heating the consumers): the energy spent for those purposes (generation, fuel, damping, the plant's heat, the pumps, the networks' own sensors and equipment) is declared nought with its reason and not booked; only the instruments and controllers the computation adds are.",
+ "profiles": [
+  {
+   "id": "infrastructure.grid-droop",
+   "title": "A grid's frequency read as the average of its deficit",
+   "about": "EC13's twelve buses after the loss of generation; the frequency at which the locked grid turns is the deficit's average over its damping. The generation delivered to the loads, the governors' droop, the damping's dissipation, the fuel, and the lines, machines and inverters all serve the grid's own purpose, holding its frequency for its loads: none is booked (the dissipation is reported by the run). What is booked is one reading of the frequency by a 16-bit converter. That instrument's manufacture is not estimated, so the embodied stage is reported missing.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is cooled"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the input is the fault itself: nothing is encoded"
+    },
+    "adc_bits": {
+     "value": 16,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is read once, not stored"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the generation delivered to the loads serves the loads; nothing more is drawn to make the grid compute"
+    },
+    "control_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the droop is the generators' and inverters' own governors, run for the grid's purpose"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the fuel burnt for generation serves the loads; nothing else is used up"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "between uses the grid runs for its loads"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    }
+   }
+  },
+  {
+   "id": "infrastructure.grid-delay",
+   "title": "A grid under a centralised controller whose commands arrive late",
+   "about": "EC13's grid with a central controller acting on its four generators from measurements τ seconds old. The generation, fuel, damping and the grid's equipment serve the grid's own purpose and are not booked. Booked are the controller and the conversions of the four measurements and four commands at 16 bits. Their manufacture is not estimated, so the embodied stage is reported missing.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is cooled"
+    },
+    "dac_bits": {
+     "value": 16,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "dac_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+    },
+    "adc_bits": {
+     "value": 16,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "memory_energy_per_bit": {
+     "value": [
+      1.6e-13,
+      1.6e-12
+     ],
+     "grade": "C",
+     "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the generation delivered to the loads serves the loads; nothing more is drawn to make the grid compute"
+    },
+    "control_power": {
+     "value": [
+      1,
+      1000
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a centralised controller and its links, from an embedded controller to a server"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the fuel burnt for generation serves the loads; nothing else is used up"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "between events the controller runs for the grid's operation; its standby is spent for that purpose"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    }
+   }
+  },
+  {
+   "id": "infrastructure.district-heating",
+   "title": "A district's heating loops read as a delay-line computer",
+   "about": "A district-heating network whose plant's supply temperature carries the input and whose junctions' temperatures are read by a linear readout. The plant's heat, the pumps' work, the fuel, the network's own thermometers and its pipes serve the consumers and are not booked: the swing of the supply temperature is carried by heat the consumers draw. Booked are one 8-bit command to the plant, a microcontroller running the readout, and what it stores. Their manufacture is not estimated, so the embodied stage is reported missing.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is cooled"
+    },
+    "dac_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "dac_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+    },
+    "input_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the swing of the supply temperature is carried by the plant's heat, which serves the consumers"
+    },
+    "adc_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the junctions' thermometers and their converters are the network's own, read for its operation"
+    },
+    "detector_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the junctions' thermometers are the network's own, read for its operation"
+    },
+    "memory_energy_per_bit": {
+     "value": [
+      1.6e-13,
+      1.6e-12
+     ],
+     "grade": "C",
+     "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the pumps' work and the plant's heat serve the consumers"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the plant's fuel serves the consumers; nothing else is used up"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "between uses the network serves its consumers"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the result is used as it comes; nothing checks it"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "analogue",
+  "about": "What the analogue-electronic substrates are declared to cost beyond what their simulators compute. The core is the power of the op-amps, oscillators or nodes over the run, at the figures the experiments declare (illustrative, from the family's README or header); the supplies' losses are booked at the drive by core_efficiency. Every figure is declared (grade C) with its source; the intervals are wide where no source is known to us.",
+  "profiles": [
+    {
+      "id": "analogue.lorenz-machine",
+      "title": "An electronic analogue computer on a bench",
+      "about": "Integrators, multipliers and potentiometers patched for Lorenz's system, on ±15 V rails; a DAC sets the initial conditions and the coefficients, an ADC samples the outputs, a digital host controls the run.",
+      "parameters": {
+        "dac_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared, as the experiment's bits in"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared, as the experiment's bits out"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "core_efficiency": {
+          "value": [
+            0.6,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the supply that feeds the op-amps' rails"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            0.1
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the hybrid machine's digital host and patch configuration"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            0.315
+          ],
+          "grade": "C",
+          "source": "README §5.2's illustrative 45 mW per op-amp × the Lorenz netlist's 7 op-amps, the machine left on between runs; 0 if it is switched off"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the sampled trajectory is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "analogue_computer.hpp's declared MachineOptions"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "analogue.oscillator-ising",
+      "title": "A tile of coupled CMOS oscillators",
+      "about": "Ring or LC oscillators coupled through a programmable array, a 2ω₀ injection source and a carrier PLL; one comparator per oscillator reads its phase, and a host scores each cut.",
+      "parameters": {
+        "dac_bits": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared, as the experiment's one bit per unweighted edge"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a comparator per phase"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "drive_power": {
+          "value": [
+            1e-06,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the 2ω₀ injection source, which ch. 37's ETS₉₉ names (P_SHIL) without a figure"
+        },
+        "core_efficiency": {
+          "value": [
+            0.5,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the oscillators' supply"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-05,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the carrier PLL, which ch. 37's ETS₉₉ names (P_PLL) without a figure"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            0.00012
+          ],
+          "grade": "C",
+          "source": "oscillator_ising.hpp's declared 10 µW per oscillator × the 12 of the default graph, left running between anneals; 0 if power-gated"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": [
+            1e-12,
+            1e-11
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: 0.03 pJ per 8-bit and 0.1 pJ per 32-bit addition; scoring a cut of the default graph (about 33 edges) takes about 66 operations"
+        },
+        "confidence": {
+          "value": 0.99,
+          "grade": "C",
+          "source": "Huang 2026, ch. 37: TTS₉₉ and ETS₉₉ at 99% confidence"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "analogue.reservoir",
+      "title": "A board of analogue integrators and amplifiers",
+      "about": "N op-amp integrators with saturating amplifiers coupled through a resistor matrix; a DAC writes the input, an ADC reads every node at every sample for a digital readout.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits in"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits out"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "core_efficiency": {
+          "value": [
+            0.6,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the supply that feeds the op-amps' rails"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            0.1
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the board's host and sequencing"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            4.5
+          ],
+          "grade": "C",
+          "source": "the experiment's default node power (two op-amps at README §5.2's illustrative 45 mW) × 50 nodes, the board left on between series; 0 if it is switched off"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    }
+  ]
+}

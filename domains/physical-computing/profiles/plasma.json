@@ -1,0 +1,167 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "plasma",
+  "about": "What the magnetised plasmas are declared to cost beyond what their simulators compute. Neither plasma is made for computing: a coronal loop is the Sun's, a tokamak's plasma is run for fusion, so what holds them is declared zero with its reason and only what reads them is booked. Every figure is declared (grade C) with its source; where nothing is known to us the interval is wide or the stage is left missing.",
+  "profiles": [
+    {
+      "id": "plasma.coronal-loop",
+      "title": "A coronal loop as a delay line",
+      "about": "A magnetic flux tube in the solar corona, its field held by the Sun. The core is the energy one step's wave carries into the tube (from the run and the declared traction and cross-section). No instrument writes or reads it: encoding, readout and control are left missing; a telescope's account would be another profile.",
+      "parameters": {
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the field is held by the Sun, whether or not the loop computes"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the corona needs no refrigeration"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the far end's velocity is the result; nothing checks it"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is used up: the wave's energy returns to the plasma"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the Sun keeps the loop between uses"
+        },
+        "fabrication_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a coronal loop is not made"
+        },
+        "pue": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "no facility houses the loop"
+        },
+        "temperature": {
+          "value": [
+            500000.0,
+            3000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a coronal plasma of the order of a million kelvin"
+        }
+      }
+    },
+    {
+      "id": "plasma.tokamak-coils",
+      "title": "Magnetic coils and a controller watching a tearing mode",
+      "about": "Pick-up coils digitised at 16 bits and a real-time controller on an FPGA, watching a tokamak's plasma. The plasma, its superconducting coils, heating and current drive serve the tokamak and are declared zero for the readout; the island's own energy is not modelled and the core is left missing.",
+      "parameters": {
+        "dac_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "nothing is written into the plasma: the island grows by its own law, and the drive is the tokamak's"
+        },
+        "adc_bits": {
+          "value": 16,
+          "grade": "C",
+          "source": "declared; no source known to us: a magnetic diagnostic's digitiser"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the tokamak's coils, heating and current drive are run for fusion; the readout shares the plasma and books none of their power"
+        },
+        "control_power": {
+          "value": [
+            10,
+            100
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a real-time controller on an FPGA and its crate"
+        },
+        "idle_power": {
+          "value": [
+            10,
+            100
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the controller kept on between discharges"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the coils' digitisers and controller work at room temperature; the magnets' cryoplant serves the tokamak"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the detection is the result; nothing checks it"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout uses nothing up; the plasma's fuel is the tokamak's"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the readout's electronics at room temperature"
+        }
+      }
+    }
+  ]
+}

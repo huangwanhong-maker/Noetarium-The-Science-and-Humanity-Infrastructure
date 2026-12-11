@@ -1,0 +1,35 @@
+/* The default look of the energy drawings (ADR 0223). A page sets the variables; these are the fallbacks. */
+.e-chart { font-family: "Source Serif 4", Georgia, serif; overflow: visible; }
+.e-chart text { fill: var(--e-ink, #2e2430); }
+.e-head { font-size: 12.5px; font-style: italic; fill: var(--e-faint, #7a6b74) !important; }
+.e-tick { font-size: 10.5px; fill: var(--e-faint, #7a6b74) !important; font-variant-numeric: tabular-nums; }
+.e-axis { font-size: 11px; fill: var(--e-faint, #7a6b74) !important; }
+.e-label { font-size: 12.5px; }
+.e-words { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.e-note { font-size: 10.5px; font-style: italic; fill: var(--e-faint, #7a6b74) !important; }
+.e-grade { font-size: 10px; fill: var(--e-faint, #7a6b74) !important; }
+.e-grid { stroke: var(--e-line, #e4d8dc); stroke-width: 0.6; }
+.e-grid.e-one { stroke: var(--e-ink, #2e2430); stroke-width: 1.1; stroke-dasharray: 3 2; }
+.e-band { opacity: 0.32; }
+.e-stem { stroke-width: 1.2; opacity: 0.85; }
+.e-dot { stroke: var(--e-ground, #fbf6f2); stroke-width: 1; }
+.e-floor { stroke: var(--e-ink, #2e2430); stroke-width: 2; }
+.e-floor.e-reference { stroke-dasharray: 2 2; stroke-width: 1.2; }
+.e-missing { stroke: var(--e-faint, #7a6b74); stroke-width: 1; stroke-dasharray: 1 4; }
+.e-band-row { fill: var(--e-line, #e4d8dc); opacity: 0.35; }
+.e-core .e-label, .e-total .e-label { font-weight: 600; }
+.e-chosen .e-band-row { fill: var(--e-chosen, #c8643b); opacity: 0.16; }
+.e-row { cursor: default; }
+.e-slice { stroke: var(--e-ground, #fbf6f2); stroke-width: 1; }
+.e-slice.e-core { stroke: var(--e-ink, #2e2430); stroke-width: 1.4; }
+.e-slice-label { font-size: 10.5px; fill: #fff !important; }
+.e-pointer { fill: none; stroke: var(--e-ink, #2e2430); stroke-width: 1; }
+.e-swing { fill: var(--e-chosen, #c8643b); opacity: 0.55; }
+.e-centre { stroke: var(--e-ink, #2e2430); stroke-width: 1; stroke-dasharray: 3 2; }
+.e-ratio { fill: var(--e-faint, #7a6b74); opacity: 0.55; }
+.e-verdict-superior .e-ratio { fill: #617209; opacity: 0.7; }
+.e-verdict-inferior .e-ratio { fill: #b8577a; opacity: 0.7; }
+.e-curve { fill: none; stroke-width: 1.7; }
+.e-curve.e-baseline { stroke-dasharray: 5 3; }
+.e-bar { opacity: 0.85; }
+.e-whole { fill: var(--e-ink, #2e2430); opacity: 0.55; }

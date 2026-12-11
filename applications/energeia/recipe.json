@@ -1,0 +1,196 @@
+{
+  "title": "Energeia's engines",
+  "about": "The API's physical-computing engines, compiled with g++ 11 or later into data/cache/engines/api/physical-computing/: the ledger and one engine for each family of substrates, a minute or two each. Each is compiled again when its sources change. Energeia needs no data: every run is a simulation and every figure of energy a declared profile of the domain.",
+  "steps": [
+    {
+      "id": "ledger",
+      "title": "The ledger: the account of a verified result alone",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "ledger"
+      ],
+      "done": "data/cache/engines/api/physical-computing/ledger/build.json"
+    },
+    {
+      "id": "fluids",
+      "title": "The fluids family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "fluids"
+      ],
+      "done": "data/cache/engines/api/physical-computing/fluids/build.json"
+    },
+    {
+      "id": "chemical",
+      "title": "The chemical family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "chemical"
+      ],
+      "done": "data/cache/engines/api/physical-computing/chemical/build.json"
+    },
+    {
+      "id": "molecular",
+      "title": "The molecular family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "molecular"
+      ],
+      "done": "data/cache/engines/api/physical-computing/molecular/build.json"
+    },
+    {
+      "id": "photonics",
+      "title": "The photonics family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "photonics"
+      ],
+      "done": "data/cache/engines/api/physical-computing/photonics/build.json"
+    },
+    {
+      "id": "probabilistic",
+      "title": "The probabilistic family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "probabilistic"
+      ],
+      "done": "data/cache/engines/api/physical-computing/probabilistic/build.json"
+    },
+    {
+      "id": "analogue",
+      "title": "The analogue family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "analogue"
+      ],
+      "done": "data/cache/engines/api/physical-computing/analogue/build.json"
+    },
+    {
+      "id": "living",
+      "title": "The living family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "living"
+      ],
+      "done": "data/cache/engines/api/physical-computing/living/build.json"
+    },
+    {
+      "id": "learning",
+      "title": "The learning family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "learning"
+      ],
+      "done": "data/cache/engines/api/physical-computing/learning/build.json"
+    },
+    {
+      "id": "spintronics",
+      "title": "The spintronics family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "spintronics"
+      ],
+      "done": "data/cache/engines/api/physical-computing/spintronics/build.json"
+    },
+    {
+      "id": "memristive",
+      "title": "The memristive family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "memristive"
+      ],
+      "done": "data/cache/engines/api/physical-computing/memristive/build.json"
+    },
+    {
+      "id": "thermal",
+      "title": "The thermal family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "thermal"
+      ],
+      "done": "data/cache/engines/api/physical-computing/thermal/build.json"
+    },
+    {
+      "id": "geophysical",
+      "title": "The geophysical family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "geophysical"
+      ],
+      "done": "data/cache/engines/api/physical-computing/geophysical/build.json"
+    },
+    {
+      "id": "plasma",
+      "title": "The plasma family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "plasma"
+      ],
+      "done": "data/cache/engines/api/physical-computing/plasma/build.json"
+    },
+    {
+      "id": "infrastructure",
+      "title": "The infrastructure family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "infrastructure"
+      ],
+      "done": "data/cache/engines/api/physical-computing/infrastructure/build.json"
+    },
+    {
+      "id": "quantum",
+      "title": "The quantum family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "quantum"
+      ],
+      "done": "data/cache/engines/api/physical-computing/quantum/build.json"
+    },
+    {
+      "id": "mechanical",
+      "title": "The mechanical family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "mechanical"
+      ],
+      "done": "data/cache/engines/api/physical-computing/mechanical/build.json"
+    },
+    {
+      "id": "soft_matter",
+      "title": "The soft matter family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "soft_matter"
+      ],
+      "done": "data/cache/engines/api/physical-computing/soft_matter/build.json"
+    },
+    {
+      "id": "language",
+      "title": "The language family's simulators",
+      "run": [
+        "applications/energeia/engine.py",
+        "build",
+        "language"
+      ],
+      "done": "data/cache/engines/api/physical-computing/language/build.json"
+    }
+  ]
+}

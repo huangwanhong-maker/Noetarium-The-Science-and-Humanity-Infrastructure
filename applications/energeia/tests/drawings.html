@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Energeia: the energy drawings' checks</title>
+<!-- Runs visualization/tests/energy-checks.mjs in a page, for a machine without Node: open /tests/drawings.html on Energeia's server. -->
+<pre id="out">running…</pre>
+<script type="module">
+  const lines = [];
+  const assert = (name, ok, detail = '') => lines.push({ name, ok: !!ok, detail: ok ? '' : String(detail) });
+  try {
+    const { energyChecks } = await import('/visualization/tests/energy-checks.mjs');
+    energyChecks({ assert, check: assert });
+  } catch (err) {
+    lines.push({ name: 'energy-checks.mjs ran', ok: false, detail: err.stack || String(err) });
+  }
+  window.__results = lines;
+  document.querySelector('#out').textContent = lines.map((l) => `${l.ok ? '✓' : '✗'} ${l.name}${l.detail ? `  (${l.detail})` : ''}`).join('\n') + `\n\n${lines.filter((l) => l.ok).length} of ${lines.length} passed`;
+</script>

@@ -1,0 +1,490 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "spintronics",
+  "about": "What the spintronic substrates are declared to cost beyond what their simulators compute. The core is derived from each run (the Joule heat of a current in the device, a write's ∫ I V dt, the energy a spin wave carries); the current sources' losses are booked at the drive by core_efficiency. Every figure is declared (grade C) with its source; the intervals are wide where no source is known to us.",
+  "profiles": [
+    {
+      "id": "spintronics.oscillator-reservoir",
+      "title": "A spin-torque nano-oscillator read as a reservoir",
+      "about": "A nano-pillar biased by a current source whose current a DAC modulates node by node; an ADC reads the amplitude at each node's end; the readout runs digitally.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits in"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits out"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "core_efficiency": {
+          "value": [
+            0.3,
+            0.8
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the current source that biases the pillar"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-05,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a bias and readout controller per oscillator"
+        },
+        "idle_power": {
+          "value": [
+            0.0001,
+            0.002
+          ],
+          "grade": "C",
+          "source": "declared: the bias held between samples, up to I² R at 4 mA through 100 Ω (spin_torque_oscillator.hpp's declared AutoOscillatorParameters)"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "spintronics.memory-cell",
+      "title": "An STT-MRAM cell with write and verify",
+      "about": "A perpendicular CoFeB/MgO junction in an array: a driver writes it, a sense amplifier reads it back, and a failed write is repeated.",
+      "parameters": {
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the bit to write only sets the driver's polarity: no conversion"
+        },
+        "detector_energy": {
+          "value": [
+            1e-14,
+            1e-12
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a sense amplifier's read of one cell, the verifying read after each attempt"
+        },
+        "core_efficiency": {
+          "value": [
+            0.2,
+            0.8
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the write driver and the array's wiring"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-06,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the array's peripheral control, per cell written"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "non-volatile: the bit holds with no power"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the verifying read after each attempt is booked at readout, once per repetition"
+        },
+        "confidence": {
+          "value": 0.95,
+          "grade": "C",
+          "source": "declared: the probability that a verified write is reached within the repetitions booked"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "spintronics.stochastic-junction",
+      "title": "A stochastic junction as a p-bit's source of random bits",
+      "about": "A junction of a few k_B T with its bias set through a converter and its state read by the p-bit's comparator; the update's circuit is booked per bit.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits in"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "core_energy_per_operation": {
+          "value": 1.5e-14,
+          "grade": "C",
+          "source": "pbits.hpp's declared PBitOptions: 15 fJ per update (Huang 2026, ch. 36, EC6), the whole p-bit circuit with its junction"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the comparator that reads the state is part of the update's 15 fJ"
+        },
+        "drive_efficiency": {
+          "value": [
+            0.5,
+            1.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the bias current's source"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-07,
+            1e-05
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the bias's controller, per junction"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            1e-06
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a junction kept biased between draws"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a random bit is not checked"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "spintronics.majority-gate",
+      "title": "A YIG majority gate with its transducers",
+      "about": "A yttrium iron garnet waveguide under a permanent magnet's bias; three antennas launch the input waves and a pick-up reads the output's phase.",
+      "parameters": {
+        "input_energy": {
+          "value": [
+            1.25e-17,
+            2.5e-16
+          ],
+          "grade": "C",
+          "source": "Huang 2026, ch. 35 (table): 0.05–1 fJ per majority operation, divided among its three input and one output transducers (read as the transducers' cost, substrates/spintronics/README.md §5)"
+        },
+        "detector_energy": {
+          "value": [
+            1.25e-17,
+            2.5e-16
+          ],
+          "grade": "C",
+          "source": "Huang 2026, ch. 35 (table): 0.05–1 fJ per majority operation, divided among its three input and one output transducers (read as the transducers' cost, substrates/spintronics/README.md §5)"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the bias field is held by a permanent magnet"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-06,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the sources' phase control"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the guide holds no state between operations and its bias is a permanent magnet's"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the output's phase is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "spintronics.skyrmion-track",
+      "title": "A skyrmion racetrack with its write and read heads",
+      "about": "A Pt/Co/Ir track on a heavy metal driven by current pulses; a head nucleates skyrmions at one end and a tunnel junction reads them at the other.",
+      "parameters": {
+        "input_energy": {
+          "value": [
+            1e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the nucleation of a skyrmion at the write head"
+        },
+        "detector_energy": {
+          "value": [
+            1e-14,
+            1e-12
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a tunnel junction's read of one slot"
+        },
+        "core_efficiency": {
+          "value": [
+            0.2,
+            0.8
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the pulse driver and the track's wiring"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-06,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the pulse timing's controller"
+        },
+        "idle_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "non-volatile: the notches hold the skyrmions with no power"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a shift is not checked"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    }
+  ]
+}

@@ -1068,4 +1068,7 @@ const { check, assert, done } = suite();
 // ---- A corpus of language in place and relation drawn (js/corpus, ADR 0215) ----
 (await import('./corpus-checks.mjs')).corpusChecks({ assert, check });
 
+// ---- The energy of physical computers drawn (js/energy, ADR 0223) ----
+(await import('./energy-checks.mjs')).energyChecks({ assert, check });
+
 done();

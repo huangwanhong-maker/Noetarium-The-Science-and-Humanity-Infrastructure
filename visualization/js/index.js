@@ -23,6 +23,7 @@ export * as evidence from './evidence/index.js'; // evidence and the law drawn: 
 export * as policy from './policy/index.js'; // evidence-based policy drawn: a theory of change with each claim's standing, a forest of studies, the worth of a study and of a unit (ADR 0122)
 export * as multilateral from './multilateral/index.js'; // multilateral practice drawn: an undertaking as a round with no head, its trajectory as strands, a partnership's ledger, a rule's power, ideal points (ADR 0132)
 export * as allocation from './allocation/index.js'; // allocation under scarcity drawn: a round as a channel and its plots in the order reached, options ordered by dominance, what is at stake, the sealed record and its rules, a budget by group (ADR 0136)
+export * as energy from './energy/index.js'; // the energy of physical computers drawn: the account of a verified result from the wall plug to the primitive, its floors, shares, sensitivities and verdicts; a run's series and fields (ADR 0223)
 // The scene model, the styles and the renderers (ADR 0005, 0053), each under its name.
 export * as scene from '../scene/index.js';         // samplings, a field's answers, scales, visual expressions and their rules, legends, volumes
 export * as styles from '../styles/index.js';       // colour in OKLab, the colour maps, colour-vision deficiencies

@@ -82,7 +82,7 @@ int main() {
   // 5. Non-destructive reads.
   {
     // A small network: inputs 0, 1; outputs 3, 4; a junction 2. Stone and mud tubes.
-    std::vector<Tube> tubes = {{0, 2, 0.1, 1.1e-3, Wall::mud}, {1, 2, 0.1, 0.9e-3, Wall::stone}, {2, 3, 0.1, 1.3e-3, Wall::mud},
+    std::vector<SedimentTube> tubes = {{0, 2, 0.1, 1.1e-3, Wall::mud}, {1, 2, 0.1, 0.9e-3, Wall::stone}, {2, 3, 0.1, 1.3e-3, Wall::mud},
                                {2, 4, 0.1, 0.8e-3, Wall::mud}, {0, 3, 0.15, 0.7e-3, Wall::stone}, {1, 4, 0.12, 1.0e-3, Wall::mud}};
     SedimentMemory net(o, 5, tubes);
     SedimentMemoryOptions un = o;
@@ -128,7 +128,7 @@ int main() {
 
   // 7. An addressed crossbar.
   {
-    std::vector<Tube> tubes;
+    std::vector<SedimentTube> tubes;
     for (std::size_t i = 0; i < 3; i++)
       for (std::size_t j = 0; j < 3; j++) tubes.push_back({i, 3 + j, 0.1, 0.8e-3, Wall::mud});
     SedimentMemory net(o, 6, tubes);
@@ -153,7 +153,7 @@ int main() {
 
   // 8. An unaddressed write: channelisation.
   {
-    std::vector<Tube> tubes = {{0, 1, 0.1, 1.00e-3, Wall::mud}, {0, 1, 0.1, 1.02e-3, Wall::mud}, {0, 1, 0.1, 0.98e-3, Wall::mud}};
+    std::vector<SedimentTube> tubes = {{0, 1, 0.1, 1.00e-3, Wall::mud}, {0, 1, 0.1, 1.02e-3, Wall::mud}, {0, 1, 0.1, 0.98e-3, Wall::mud}};
     SedimentMemory net(o, 2, tubes);
     const double Qtot = 6 * pi * tc * 1e-9 / (4 * mu);
     Vector inj{Qtot, -Qtot};

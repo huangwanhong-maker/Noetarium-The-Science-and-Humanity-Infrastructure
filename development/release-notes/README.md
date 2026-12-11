@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better, in t
 
 | Date | Commits |
 |---|---|
+| [2026-12-11](2026-12-11.md) | Energeia: every simulator of physical computing run together as experiments, and the energy of a verified result booked in eleven stages beside its floors, at the core and at the wall plug |
 | [2026-12-10](2026-12-10.md) | A simulator for every family of physical computing: the monograph's and the manuscripts' substrates simulated, four new families and a provisional fifth, the wall-plug account, one benchmark for every reservoir |
 | [2026-12-06](2026-12-06.md) | Machines that compute with spikes: the computer-engineering domain, the neuromorphic-computing bridge, an experiment and a survey; the paper on language in place and relation |
 | [2026-12-05](2026-12-05.md) | Language in place and relation: the linguistics domain, Glossotheca and a corpus of Melbourne's public art |

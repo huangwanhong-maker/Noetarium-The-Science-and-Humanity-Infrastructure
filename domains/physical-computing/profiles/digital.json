@@ -1,0 +1,233 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "digital",
+  "about": "Matched digital baselines: what a conventional processor spends on the same result. The arithmetic is booked at the core and the instruction overhead (fetch, decode, register file, control) at control, so that the digital side shows its own overheads as the substrates do. Every figure is declared (grade C) from the sources named; none is a measurement made here.",
+  "profiles": [
+    {
+      "id": "digital.fp32-45nm",
+      "title": "A scalar core at 45 nm, 32-bit floating point",
+      "about": "Horowitz's figures for 45 nm at 0.9 V: a 32-bit floating-point add 0.9 pJ and multiply 3.7 pJ; an instruction's overhead about 70 pJ in a simple in-order core; DRAM 1.3\u20132.6 nJ per 64-bit access.",
+      "rate": {
+        "value": 1000000000.0,
+        "source": "declared: a 1 GHz scalar core, one operation a cycle"
+      },
+      "parameters": {
+        "core_energy_per_operation": {
+          "value": [
+            9e-13,
+            3.7e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC, 'Computing's energy problem', 45 nm: FP32 add 0.9 pJ, multiply 3.7 pJ"
+        },
+        "control_power": {
+          "value": [
+            0.01,
+            0.07
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014: about 70 pJ of instruction overhead per operation in a simple core, 10 pJ in an efficient one, at the declared 1 GHz"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            4e-11
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014: an 8 KB SRAM's 64-bit read 10 pJ (0.16 pJ a bit) to DRAM's 2.6 nJ (40 pJ a bit)"
+        },
+        "idle_power": {
+          "value": [
+            0.05,
+            0.5
+          ],
+          "grade": "C",
+          "source": "declared: a core's leakage and uncore power while waiting"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared, as for the substrates"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a digital result is exact to its arithmetic; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a digital machine uses nothing up in a run"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            36000000.0
+          ],
+          "grade": "C",
+          "source": "an estimate: 1 to 10 kWh to make the die, its package and its share of a board, of the order that life-cycle assessments of semiconductor manufacture report; no figure checked by us"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inputs are already digital: nothing converts them"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the result is already digital: nothing reads it out"
+        },
+        "core_efficiency": {
+          "value": [
+            0.75,
+            0.9
+          ],
+          "grade": "C",
+          "source": "an estimate: the power supply and the voltage regulators between the plug and the die, each about 90 % efficient; applied to the arithmetic alone, so a lower bound on the supply's losses; no figure checked by us"
+        }
+      }
+    },
+    {
+      "id": "digital.int8-45nm",
+      "title": "A scalar core at 45 nm, 8-bit integers",
+      "about": "The same core at 8-bit integer arithmetic, for substrates whose results carry few bits: Horowitz's 8-bit add 0.03 pJ and multiply 0.2 pJ.",
+      "rate": {
+        "value": 1000000000.0,
+        "source": "declared: a 1 GHz scalar core, one operation a cycle"
+      },
+      "parameters": {
+        "core_energy_per_operation": {
+          "value": [
+            3e-14,
+            2e-13
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC, 45 nm: 8-bit add 0.03 pJ, multiply 0.2 pJ"
+        },
+        "control_power": {
+          "value": [
+            0.01,
+            0.07
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014: instruction overhead 10\u201370 pJ per operation, at the declared 1 GHz"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            4e-11
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014: SRAM 0.16 pJ to DRAM 40 pJ a bit"
+        },
+        "idle_power": {
+          "value": [
+            0.05,
+            0.5
+          ],
+          "grade": "C",
+          "source": "declared: a core's leakage and uncore power while waiting"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared, as for the substrates"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a digital result is exact to its arithmetic; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "a digital machine uses nothing up in a run"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            36000000.0
+          ],
+          "grade": "C",
+          "source": "an estimate: 1 to 10 kWh to make the die, its package and its share of a board, of the order that life-cycle assessments of semiconductor manufacture report; no figure checked by us"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inputs are already digital: nothing converts them"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the result is already digital: nothing reads it out"
+        },
+        "core_efficiency": {
+          "value": [
+            0.75,
+            0.9
+          ],
+          "grade": "C",
+          "source": "an estimate: the power supply and the voltage regulators between the plug and the die, each about 90 % efficient; applied to the arithmetic alone, so a lower bound on the supply's losses; no figure checked by us"
+        }
+      }
+    }
+  ]
+}

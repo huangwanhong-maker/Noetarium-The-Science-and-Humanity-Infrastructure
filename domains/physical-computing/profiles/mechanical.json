@@ -1,0 +1,878 @@
+{
+ "format": "noetarium.energy-profile/1",
+ "family": "mechanical",
+ "about": "What the mechanical substrates are declared to cost beyond what their simulators compute. The core is the mechanical work the model computes (a load's or a clock's work, the energy fronts release); an actuator's electrical losses are booked at the drive by core_efficiency. Where a model gives no energy (the reservoir, the metronomes, the passive lattices, stochastic resonance), the core is left unbooked and the account says so. Every figure is declared (grade C) with its source; no fabrication energy is declared, so the embodied stage is reported missing.",
+ "profiles": [
+  {
+   "id": "mechanical.elastic-reservoir",
+   "title": "An elastic reservoir on a bench",
+   "about": "A chain of masses on elastomer mounts driven by a voice-coil actuator through a DAC, its nodes read by displacement sensors and an ADC.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "dac_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the DAC"
+    },
+    "adc_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "memory_energy_per_bit": {
+     "value": [
+      1.6e-13,
+      1.6e-12
+     ],
+     "grade": "C",
+     "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "an unpowered structure waits at no cost (elastic_reservoir.hpp)"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the readout's output is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "steel and elastomer are reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "mechanical.snap-latch",
+   "title": "A snap-through latch driven by an actuator",
+   "about": "EC4's centimetre cell switched by an electrically driven actuator and read by a contact sensor.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a one-bit command switches the actuator: nothing is converted; the actuator's work is the core's and its losses the drive's"
+    },
+    "detector_energy": {
+     "value": [
+      1e-09,
+      1e-06
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a contact or Hall sensor and its comparator reading one bit"
+    },
+    "core_efficiency": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the electrical-to-mechanical efficiency of the actuator that does the core's work"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the latch holds its bit at zero power (snap_latch.hpp)"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the latch is the memory: nothing is moved to or from another"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cell's state is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cell is reused; its wear is the subject of mechanical.fatigue and is not booked here"
+    }
+   }
+  },
+  {
+   "id": "mechanical.shift-register",
+   "title": "A clocked register of snap-through cells",
+   "about": "Cells whose stiffness is clocked by actuators; the bit written by an actuator and read at the last cell by a contact sensor.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a one-bit command switches the actuator: nothing is converted; the actuator's work is the core's and its losses the drive's"
+    },
+    "detector_energy": {
+     "value": [
+      1e-09,
+      1e-06
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a contact or Hall sensor and its comparator reading one bit"
+    },
+    "core_efficiency": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the electrical-to-mechanical efficiency of the actuator that does the core's work"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cells hold their bits at zero power between clock phases (snap_latch.hpp)"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the latch is the memory: nothing is moved to or from another"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cell's state is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cell is reused; its wear is the subject of mechanical.fatigue and is not booked here"
+    }
+   }
+  },
+  {
+   "id": "mechanical.hysterons",
+   "title": "A chain of bistable elements in a loading frame",
+   "about": "Thermoplastic bistable cells in series stretched by a motor; the force read by a load cell and an ADC.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the extension is set by a motor's steps, whose work is the core's and its losses the drive's"
+    },
+    "adc_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "core_efficiency": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the electrical-to-mechanical efficiency of the actuator that does the core's work"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the elements hold their branches at zero power"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the chain is the memory: nothing is moved to or from another"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the chain's state is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cells are reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "mechanical.metronomes",
+   "title": "Desk metronomes on a rolling board",
+   "about": "Wound metronomes on a light board; their angles read by optical sensors and an ADC.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "adc_bits": {
+     "value": 8,
+     "grade": "C",
+     "source": "declared; no source known to us"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "memory_energy_per_bit": {
+     "value": [
+      1.6e-13,
+      1.6e-12
+     ],
+     "grade": "C",
+     "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the phase relation read is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the metronomes are rewound and reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "mechanical.resonant-filter",
+   "title": "A locally resonant chain as a passive filter",
+   "about": "A passive chain of masses carrying resonators, in the path of a vibration.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the vibration enters as vibration: nothing is converted"
+    },
+    "adc_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the vibration leaves as vibration: nothing is converted"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a passive structure: nothing drives it but the signal"
+    },
+    "control_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a passive structure has nothing to control"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "an unpowered structure waits at no cost"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is moved to or from memory"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the transmitted wave is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a lattice of masses and springs is reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "mechanical.topological-wall",
+   "title": "A topological phononic channel",
+   "about": "A passive lattice of masses and springs whose wall carries a vibration.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the vibration enters as vibration: nothing is converted"
+    },
+    "adc_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the vibration leaves as vibration: nothing is converted"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a passive structure: nothing drives it but the signal"
+    },
+    "control_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a passive structure has nothing to control"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "an unpowered structure waits at no cost"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is moved to or from memory"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the transmitted wave is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a lattice of masses and springs is reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "mechanical.stochastic-resonance",
+   "title": "A bistable cell as a sensor of a weak periodic load",
+   "about": "An overdamped bistable cell in the path of a weak periodic load; its state's sign read by a comparator and stored for the spectrum.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the load is the signal itself: nothing is converted"
+    },
+    "adc_bits": {
+     "value": 1,
+     "grade": "C",
+     "source": "stochastic_resonance.hpp: the readout is the sign of x"
+    },
+    "adc_fom": {
+     "value": [
+      5e-15,
+      1e-13
+     ],
+     "grade": "C",
+     "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the noise is thermal and the load is the signal: nothing drives the cell"
+    },
+    "memory_energy_per_bit": {
+     "value": [
+      1.6e-13,
+      1.6e-12
+     ],
+     "grade": "C",
+     "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "an unpowered cell waits at no cost"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the spectrum's peak is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cell is reused: nothing is used up"
+    }
+   }
+  },
+  {
+   "id": "mechanical.transition-waves",
+   "title": "A junction of bistable chains as a gate",
+   "about": "Bistable chains charged by a reset actuator; inputs clamped by one-bit actuators, the output read by a contact sensor.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a one-bit command sets each clamp, which does no work while it holds"
+    },
+    "detector_energy": {
+     "value": [
+      1e-09,
+      1e-06
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a contact or Hall sensor and its comparator reading one bit"
+    },
+    "core_efficiency": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the efficiency of the actuator that charges the chains at reset"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a charged chain holds its state at zero power"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the chain is the memory: nothing is moved to or from another"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the output cell's state is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the chains are reset and reused; the reset is not simulated (transition_waves.hpp)"
+    }
+   }
+  },
+  {
+   "id": "mechanical.fatigue",
+   "title": "A wearing snap-through latch",
+   "about": "EC4's cell switched by an actuator, its hinge fatigued snap by snap.",
+   "parameters": {
+    "pue": {
+     "value": [
+      1.1,
+      1.6
+     ],
+     "grade": "C",
+     "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "room temperature, no thermostat: the facility's cooling is in its PUE"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "a one-bit command switches the actuator: nothing is converted; the actuator's work is the core's and its losses the drive's"
+    },
+    "detector_energy": {
+     "value": [
+      1e-09,
+      1e-06
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a contact or Hall sensor and its comparator reading one bit"
+    },
+    "core_efficiency": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the electrical-to-mechanical efficiency of the actuator that does the core's work"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller supervising the actuators and sensors, from asleep to awake"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the latch holds its bit at zero power (snap_latch.hpp)"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the latch is the memory: nothing is moved to or from another"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the cell's state is the result; nothing checks it"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "wear is not a consumable: the latch's life spreads its embodied energy, which the contract takes from a declared lifetime"
+    }
+   }
+  }
+ ]
+}

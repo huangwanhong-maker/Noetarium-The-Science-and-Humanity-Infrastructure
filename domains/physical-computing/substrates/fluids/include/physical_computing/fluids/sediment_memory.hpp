@@ -55,7 +55,7 @@ namespace physical_computing::fluids {
 
 enum class Wall { stone, mud, dust };
 
-struct Tube {
+struct SedimentTube {
   std::size_t a = 0, b = 0;
   double length = 0.1;   // m
   double radius = 1e-3;  // m (the wall; dust narrows it by its deposit)
@@ -78,7 +78,7 @@ class SedimentMemory {
   using Vector = std::vector<double>;
   using Fixed = std::vector<std::pair<std::size_t, double>>;
 
-  SedimentMemory(const SedimentMemoryOptions& o, std::size_t vertices, std::vector<Tube> tubes) : o_(o), n_(vertices), tubes_(std::move(tubes)) {
+  SedimentMemory(const SedimentMemoryOptions& o, std::size_t vertices, std::vector<SedimentTube> tubes) : o_(o), n_(vertices), tubes_(std::move(tubes)) {
     if (!(o.viscosity > 0) || !(o.critical_shear >= 0) || !(o.erosion_rate >= 0) || !(o.bed_density > 0) || !(o.dust_time > 0))
       throw std::invalid_argument("physical_computing::fluids::SedimentMemory: positive viscosity, bed density and dust time");
     for (const auto& t : tubes_)
@@ -86,16 +86,16 @@ class SedimentMemory {
         throw std::invalid_argument("physical_computing::fluids::SedimentMemory: tubes between vertices, with positive length and open bore");
   }
 
-  const std::vector<Tube>& tubes() const { return tubes_; }
-  std::vector<Tube>& tubes() { return tubes_; }
+  const std::vector<SedimentTube>& tubes() const { return tubes_; }
+  std::vector<SedimentTube>& tubes() { return tubes_; }
   const SedimentMemoryOptions& options() const { return o_; }
 
-  double bore(const Tube& t) const { return t.radius - t.deposit; }
-  double conductance(const Tube& t) const {
+  double bore(const SedimentTube& t) const { return t.radius - t.deposit; }
+  double conductance(const SedimentTube& t) const {
     const double r = bore(t);
     return 3.14159265358979323846 * r * r * r * r / (8 * o_.viscosity * t.length);
   }
-  double wall_shear(const Tube& t, double Q) const {
+  double wall_shear(const SedimentTube& t, double Q) const {
     const double r = bore(t);
     return 4 * o_.viscosity * std::abs(Q) / (3.14159265358979323846 * r * r * r);
   }
@@ -193,7 +193,7 @@ class SedimentMemory {
 
   SedimentMemoryOptions o_;
   std::size_t n_ = 0;
-  std::vector<Tube> tubes_;
+  std::vector<SedimentTube> tubes_;
 };
 
 }  // namespace physical_computing::fluids

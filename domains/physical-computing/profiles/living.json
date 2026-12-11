@@ -1,0 +1,2268 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "living",
+  "about": "What the living substrates are declared to cost beyond what their simulators compute (ADR 0223). Living substrates use up medium and cells and must be held at temperature, so every profile books the consumables, the incubator or thermostat at the drive (and again at the idle, since a culture is kept alive between runs) and the reader at the control. Where a simulator computes no metabolic energy the core is declared instead, from cell_energy.hpp's resting power where a count of cells is known. Every figure is declared (grade C) with its source; those with no source known to us have wide intervals, and a stage that cannot apply is zero with its reason.",
+  "profiles": [
+    {
+      "id": "living.atp-ledger",
+      "title": "A bacterium's ATP budget, read by a fluorescence plate reader",
+      "about": "The core is the ledger's own synthesis energy. The drive is the incubator that holds the culture at temperature, the control a plate reader, and the consumables the medium and the cells one run uses up.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a plate reader or fluorescence microscope at the bench, between a hand-held photometer and a microscope with its camera and lamp"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.toggle-latch",
+      "title": "A genetic latch in a culture, read by a plate reader",
+      "about": "As the ledger's, with the same incubator, reader and medium: the core is the repressor the latch holds.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a plate reader or fluorescence microscope at the bench, between a hand-held photometer and a microscope with its camera and lamp"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.repressilator",
+      "title": "A genetic clock in a culture, followed by a reader",
+      "about": "The clock is read continuously, so the reader runs over the whole period.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a plate reader or fluorescence microscope at the bench, between a hand-held photometer and a microscope with its camera and lamp"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.gene-logic",
+      "title": "Gene logic in a culture, read by a plate reader",
+      "about": "One gate's output molecules are the core; the integrase tape's state is read optically.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a plate reader or fluorescence microscope at the bench, between a hand-held photometer and a microscope with its camera and lamp"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.bursting",
+      "title": "Single cells read by flow cytometry or a microscope",
+      "about": "A read pools many cells, so the control is a cytometer or microscope rather than a plate reader.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            1.0,
+            500.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a flow cytometer or a fluorescence microscope with its lamp, camera and stage"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.quorum",
+      "title": "A consortium in a film or a bead, read optically",
+      "about": "The core is the resting metabolism of the cells within one screening length, over the decision.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a plate reader or fluorescence microscope at the bench, between a hand-held photometer and a microscope with its camera and lamp"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.escape",
+      "title": "A culture carrying an engineered circuit, in continuous growth",
+      "about": "A holding cost, not a reading: the control is a reader taking one sample a generation, and the consumables are the medium the culture grows in.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            0.001,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a plate reader or fluorescence microscope at the bench, between a hand-held photometer and a microscope with its camera and lamp"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.bioelectric",
+      "title": "A sheet of coupled cells on an electrode array, at body temperature",
+      "about": "The simulator computes no metabolic energy, so the core is declared from the family's own figure for a resting cell. The control is a microelectrode array and its amplifiers; the drive is the incubator that holds the sheet at 310 K.",
+      "parameters": {
+        "temperature": {
+          "value": 310,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "core_power": {
+          "value": [
+            1e-11,
+            1e-09
+          ],
+          "grade": "C",
+          "source": "declared: the resting metabolism of a sheet of cells at cell_energy.hpp's 1.66 pW a cell, from twenty cells to about a thousand"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            0.1,
+            20.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a microelectrode array with its amplifiers and a voltage-sensitive-dye camera"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 310,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            10000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.biosensor",
+      "title": "An array of encapsulated cells read optically in the field",
+      "about": "biosensor.hpp's own account prices the read-out; the profile declares the same reader at the control. A field node needs no incubator, so the drive is a small heater or nothing at all.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            0.0,
+            5.0
+          ],
+          "grade": "C",
+          "source": "declared: a field node is at ambient temperature; the upper end allows a small heater, for which no source is known to us"
+        },
+        "core_efficiency": {
+          "value": [
+            0.1,
+            0.6
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the share of the medium's free energy the cells turn into ATP"
+        },
+        "control_power": {
+          "value": [
+            1e-06,
+            1.0
+          ],
+          "grade": "C",
+          "source": "biosensor.hpp: a declared read-out of 1 mW at full duty (ch. 51); the range allows a duty-cycled reader"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            0.1,
+            1000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            0.0,
+            5.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "target_error": {
+          "value": 0.01,
+          "grade": "C",
+          "source": "declared: the relative error a reading must reach before it is reported"
+        }
+      }
+    },
+    {
+      "id": "living.physarum",
+      "title": "A plate of Physarum under an incubator and a camera",
+      "about": "physarum.hpp books the organism's own viscous work at the core and its metabolism at the drive, taking the viscous power as a thousandth of the organism's dissipation (ch. 52); the profile declares the same efficiency, and the incubator and camera at the control. The header leaves the consumables missing; they are declared here.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "grade": "C",
+          "source": "declared",
+          "reason": "the organism's own metabolism is the drive, and the run delivers it: the model's power overrides this figure"
+        },
+        "drive_efficiency": {
+          "value": 0.001,
+          "grade": "C",
+          "source": "physarum.hpp: ch. 52's statement that the viscous power is under 0.1% of the organism's dissipation"
+        },
+        "control_power": {
+          "value": [
+            5.0,
+            5.0
+          ],
+          "grade": "C",
+          "source": "physarum.hpp: ch. 52's P_inc + P_host of about 5 W for an incubator and a camera"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            1.0,
+            100000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            5.0
+          ],
+          "grade": "C",
+          "source": "physarum.hpp: the incubator and camera run between solves as well (ch. 52's figure)"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.stomata",
+      "title": "A leaf on its plant, under the Sun",
+      "about": "The water the leaf evaporates is booked at the drive as its latent heat, which the Sun supplies. The guard cells' own metabolism is not modelled and is declared at the core. The control is the instrument that reads the conductances (a gas-exchange system and a thermal camera).",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "core_power": {
+          "value": [
+            1e-06,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the guard cells' metabolism in a leaf of a few square centimetres"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            0.0,
+            0.0
+          ],
+          "grade": "C",
+          "source": "declared",
+          "reason": "the water evaporated is the drive, and the run delivers it as its latent heat: this figure is overridden"
+        },
+        "control_power": {
+          "value": [
+            1.0,
+            100.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a gas-exchange system with its pump and infrared analyser, and a thermal camera"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            1.0,
+            100000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            0.0,
+            100.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the reading instrument between readings; the plant itself needs no plant room"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.microcosm",
+      "title": "A bank of chemostats with their pumps and lighting",
+      "about": "microcosm.hpp models neither pumps nor lighting, so both are declared: the pumps and lamps at the drive, the optical density readings at the control, and the communities' own metabolism at the core.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "core_power": {
+          "value": [
+            1e-06,
+            1.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the communities' metabolism in a bank of vessels of a litre each"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            1.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: peristaltic pumps, stirrers and lighting for a bank of chemostats"
+        },
+        "control_power": {
+          "value": [
+            1.0,
+            100.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: optical-density probes and a logger for a bank of vessels"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            1.0,
+            1000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium a bank of chemostats consumes over one input, phosphate rock among its materials"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            1.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the pumps and lighting run between inputs as well"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    },
+    {
+      "id": "living.mycelium",
+      "title": "A grown fungal colony under an incubator, with electrodes",
+      "about": "As Physarum's, with electrodes for the spikes and the memristance. The colony's metabolism is declared at the core, since the simulator computes none; copper electrodes are the family's one critical raw material.",
+      "parameters": {
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the temperature the culture is held at"
+        },
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared: the input (an inducer, a light pulse or a dilution) set to 8 bits"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the setting of the input"
+        },
+        "input_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the inducer or substrate itself is booked at the consumables, not here"
+        },
+        "input_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the setting's own losses are counted in its figure of merit"
+        },
+        "core_power": {
+          "value": [
+            1e-06,
+            0.01
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a colony's metabolism on a plate of a few hundred square centimetres"
+        },
+        "adc_bits": {
+          "value": 12,
+          "grade": "C",
+          "source": "declared: each reading digitised to 12 bits"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "detector_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader's lamp and camera are booked at the control, not per sample"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "drive_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us"
+        },
+        "control_power": {
+          "value": [
+            1.0,
+            50.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a multichannel amplifier and a camera over a colony, with copper electrodes"
+        },
+        "calibration_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reader is calibrated once for many runs; no figure is known to us"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the culture is held at room or body temperature: the facility's cooling is in its PUE, and no thermostat's own draw is booked here beyond the drive"
+        },
+        "consumable_energy": {
+          "value": [
+            1.0,
+            100000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the growth medium and the cells one run uses up, at millilitre scale"
+        },
+        "reuse_runs": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a culture and its medium are used up by one run"
+        },
+        "consumable_gibbs": {
+          "value": [
+            1e-09,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the free energy the medium gives up over one run"
+        },
+        "idle_power": {
+          "value": [
+            5.0,
+            300.0
+          ],
+          "grade": "C",
+          "source": "declared: physarum.hpp books an incubator and a camera at about 5 W (ch. 52); the upper end is a laboratory incubator or a thermostatted bath, for which no source is known to us; the culture must be kept alive between runs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the reading is the result; nothing checks it"
+        },
+        "fabrication_energy": {
+          "value": [
+            3600000.0,
+            108000000.0
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: 1 to 30 kWh to make the incubator, the reader and the vessels, of the order of a small laboratory instrument"
+        },
+        "materials_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the instrument's materials are counted within its fabrication"
+        },
+        "lifetime": {
+          "value": [
+            95000000.0,
+            190000000.0
+          ],
+          "grade": "C",
+          "source": "declared: a service life of three to six years"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        }
+      }
+    }
+  ]
+}

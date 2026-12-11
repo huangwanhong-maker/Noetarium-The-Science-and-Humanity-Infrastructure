@@ -1,0 +1,271 @@
+{
+ "format": "noetarium.energy-profile/1",
+ "family": "geophysical",
+ "about": "Profiles for the geophysical family (ADR 0223). Each medium exists for a purpose of its own (the crust under a monitoring station, a farmed field, a monitored site): the energy spent for that purpose is declared nought with its reason and not booked, and only what the computation adds is. These substrates sit in the field, so no building's overhead (PUE) is applied.",
+ "profiles": [
+  {
+   "id": "geophysical.seismic-coda",
+   "title": "The crust read by its coda",
+   "about": "Shots from a surface source recorded by a borehole receiver 100 m below; a linear readout of the coda estimates the change of a stratum's shear speed. The crust is the medium, and the borehole and its receiver belong to a monitoring station that records for its own purpose: neither is booked, and the receiver's digitisation is not booked either, since the station records continuously. What is booked is the source's energy for each shot, the shots spent training the readout, and what is stored. The source's manufacture is not estimated, so the embodied stage is reported missing.",
+   "parameters": {
+    "pue": {
+     "value": 1,
+     "grade": "C",
+     "source": "declared",
+     "reason": "in the field: no building shares its overheads with the result"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is cooled"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the source is fired by one command: nothing is converted per sample"
+    },
+    "core_energy_per_operation": {
+     "value": [
+      1000.0,
+      10000000.0
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: the energy one shot of a surface source draws, from a weight drop to a vibrator's sweep"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the shot's whole energy is booked at the core; nothing holds the crust in a working state"
+    },
+    "adc_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the receiver's digitiser belongs to the monitoring station, which records continuously for its own purpose"
+    },
+    "detector_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the receiver is a passive geophone kept for monitoring"
+    },
+    "memory_energy_per_bit": {
+     "value": [
+      1.6e-13,
+      1.6e-12
+     ],
+     "grade": "C",
+     "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+    },
+    "control_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the recorder is the monitoring station's, run for its own purpose"
+    },
+    "calibration_energy": {
+     "value": [
+      300000.0,
+      3000000000.0
+     ],
+     "grade": "C",
+     "source": "declared: the default's 300 training shots at the shot energy declared above"
+    },
+    "results_per_calibration": {
+     "value": [
+      1,
+      100
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: estimates made before the readout is trained again"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the shot's energy is booked at the core; nothing else is used up"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "between shots the receiver keeps recording for the monitoring station; its standby is spent for that purpose"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the estimate is used as it comes; nothing checks it"
+    }
+   }
+  },
+  {
+   "id": "geophysical.weathering",
+   "title": "Rock dust on a hectare of farmland",
+   "about": "A hectare spread with ground rock, which dissolves over the years and draws down CO₂. The field is farmed for its crop, and its sunlight, rain and soil CO₂ are spent for that purpose: nothing is booked to supply them, and the rock dissolves by its own free energy, so the core is nought. The mill's energy (Bond's law, computed by the run) is booked as the drive. Quarrying, transport and spreading (consumables), the measurement of the drawdown (readout and verification) and the mill's manufacture (embodied) cannot be estimated here and are reported missing.",
+   "parameters": {
+    "pue": {
+     "value": 1,
+     "grade": "C",
+     "source": "declared",
+     "reason": "in the field: no building shares its overheads with the result"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is cooled"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is encoded: the grain size is chosen once"
+    },
+    "drive_efficiency": {
+     "value": 1,
+     "grade": "C",
+     "source": "declared, as weathering.hpp does",
+     "reason": "Bond's work index is taken as the energy the mill draws per tonne"
+    },
+    "memory_energy_per_bit": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is stored"
+    },
+    "control_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is controlled after spreading: rain and soil CO₂ drive the reaction"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the field is farmed for its crop; nothing waits powered between uses"
+    }
+   }
+  },
+  {
+   "id": "geophysical.observer",
+   "title": "An observer listening to a monitoring network",
+   "about": "A growing medium watched by point sensors placed greedily, and an observer of its unstable modes run on a controller. The medium evolves for its own purpose and nothing drives it; the sensors and their digitisers belong to a monitoring network and are read for its purpose: none of these is booked. What is booked is the controller that runs the observer and the observer's state in memory. The controller's manufacture is not estimated, so the embodied stage is reported missing.",
+   "parameters": {
+    "pue": {
+     "value": 1,
+     "grade": "C",
+     "source": "declared",
+     "reason": "in the field: no building shares its overheads with the result"
+    },
+    "utilisation": {
+     "value": [
+      0.1,
+      0.9
+     ],
+     "grade": "C",
+     "source": "declared: the share of the time the substrate computes"
+    },
+    "temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared"
+    },
+    "cold_temperature": {
+     "value": 300,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is cooled"
+    },
+    "dac_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the medium needs no input: it grows by itself"
+    },
+    "drive_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the medium grows by itself: nothing drives it"
+    },
+    "adc_fom": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the sensors' digitisers belong to the monitoring network and are read for its purpose; the observer only listens"
+    },
+    "detector_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the sensors belong to the monitoring network and are read for its purpose"
+    },
+    "memory_energy_per_bit": {
+     "value": [
+      1.6e-13,
+      1.6e-12
+     ],
+     "grade": "C",
+     "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+    },
+    "control_power": {
+     "value": [
+      1e-06,
+      0.01
+     ],
+     "grade": "C",
+     "source": "declared; no source known to us: a microcontroller running the observer at each reading, from asleep to awake"
+    },
+    "consumable_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "nothing is used up"
+    },
+    "idle_power": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the sensors are kept for monitoring; their standby is spent for that purpose"
+    },
+    "verification_energy": {
+     "value": 0,
+     "grade": "C",
+     "source": "declared",
+     "reason": "the estimate is used as it comes; nothing checks it"
+    }
+   }
+  }
+ ]
+}

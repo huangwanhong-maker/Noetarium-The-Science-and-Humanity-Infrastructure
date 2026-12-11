@@ -1,0 +1,334 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "probabilistic",
+  "about": "What the probabilistic substrates are declared to cost beyond what their simulators compute. A p-bit's update is booked at the monograph's declared figure (EC6, source not checked); the thermodynamic solver's core is the heat of loading its right-hand side, from its model. Every figure is declared (grade C) with its source; the intervals are wide where no source is known to us.",
+  "profiles": [
+    {
+      "id": "probabilistic.pbits",
+      "title": "A p-bit chip: stochastic junctions with a CMOS synapse",
+      "about": "Low-barrier magnetic tunnel junctions read through transistors, their inputs summed by a digital synapse from weights held in local SRAM; a controller raises β; the best state is read out.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's 8-bit couplings"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a p-bit's output is one bit"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "core_energy_per_operation": {
+          "value": 1.5e-14,
+          "grade": "C",
+          "source": "pbits.hpp's declared PBitOptions: the monograph's EC6 figure for a stochastic junction with its CMOS synapse (Huang 2026, ch. 36), its source not checked"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the declared update energy includes the junction's read current and its synapse (EC6)"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-06,
+            0.0001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the controller that raises β"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            1e-06
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the chip's leakage between anneals"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": [
+            2e-11,
+            4.2e-10
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: a multiply–add of 0.23 pJ (8-bit integer) to 4.6 pJ (32-bit float); scoring the best state of the default 14-spin glass takes 91"
+        },
+        "confidence": {
+          "value": 0.99,
+          "grade": "C",
+          "source": "declared: the TTS₉₉ convention for annealers (Huang 2026, ch. 37)"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "probabilistic.thermodynamic-solver",
+      "title": "A thermodynamic solver of coupled noisy circuits",
+      "about": "Coupled RLC circuits or units at an effective temperature, the matrix written into their couplings and the right-hand side by DACs; an ADC samples every unit for a digital average.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits in"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's bits out"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "drive_power": {
+          "value": [
+            1e-06,
+            0.01
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the circuits' bias and noise sources, which hold the device at its effective temperature"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-05,
+            0.01
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the device's host and sequencing"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the circuits left biased between solves"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": [
+            4e-12,
+            7.4e-11
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: a residual b − Ax̂ of the default 4 × 4 system, 16 multiply–adds at 0.23 pJ (8-bit integer) to 4.6 pJ (32-bit float)"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the experiment's bath, k_BT at 300 K"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    },
+    {
+      "id": "probabilistic.boltzmann-learning",
+      "title": "A p-bit chip training a Boltzmann machine",
+      "about": "The p-bit chip of probabilistic.pbits, its couplings rewritten at every step of the ascent and its states read for the correlations by a host that computes the gradient.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared, as the experiment's 8-bit couplings"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024, Walden figures of merit; the same range declared for the DAC"
+        },
+        "adc_bits": {
+          "value": 1,
+          "grade": "C",
+          "source": "declared: a p-bit's output is one bit"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "core_energy_per_operation": {
+          "value": 1.5e-14,
+          "grade": "C",
+          "source": "pbits.hpp's declared PBitOptions: the monograph's EC6 figure for a stochastic junction with its CMOS synapse (Huang 2026, ch. 36), its source not checked"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the declared update energy includes the junction's read current and its synapse (EC6)"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "control_power": {
+          "value": [
+            1e-06,
+            0.001
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the host that accumulates the correlations and computes the gradient"
+        },
+        "idle_power": {
+          "value": [
+            0,
+            1e-06
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: the chip's leakage between steps"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the trained model is the result; nothing checks it"
+        },
+        "cold_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared",
+          "reason": "room temperature: the facility's cooling is in its PUE"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared"
+        },
+        "consumable_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared (ADR 0223)",
+          "reason": "a solid-state device uses nothing up in a run"
+        }
+      }
+    }
+  ]
+}

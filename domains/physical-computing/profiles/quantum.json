@@ -1,0 +1,325 @@
+{
+  "format": "noetarium.energy-profile/1",
+  "family": "quantum",
+  "about": "What the quantum substrates are declared to cost beyond what their simulators compute. Their devices cost little in themselves; the plant that holds a superconducting register at 15 mK, or the lasers and apparatus that hold atoms in tweezers, cost a great deal, and are booked from the figures the family's headers declare from ch. 42 and ch. 44 of the monograph. The account holds one cold stage, so a multi-stage dilution refrigerator enters as one stage at the mixing chamber whose fraction of Carnot reproduces the whole plant. Every figure is declared (grade C) with its source.",
+  "profiles": [
+    {
+      "id": "quantum.nmr-ensemble",
+      "title": "A liquid-state NMR ensemble on a spectrometer",
+      "about": "The reservoir read as an ensemble in one run (Fujii and Nakajima 2017's proposal): molecules in a liquid at room temperature in a superconducting magnet, driven and read by a spectrometer's console. The magnet's cryogens and the spins' own dissipation are not estimated and are left missing.",
+      "parameters": {
+        "dac_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared; no source known to us: the bits at which the adapter books each input written (the workload's bits_in)"
+        },
+        "dac_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s; the same range declared for the console's DAC"
+        },
+        "adc_bits": {
+          "value": 8,
+          "grade": "C",
+          "source": "declared; no source known to us: the bits at which the adapter books each reading (the workload's bits_out)"
+        },
+        "adc_fom": {
+          "value": [
+            5e-15,
+            1e-13
+          ],
+          "grade": "C",
+          "source": "Murmann, ADC Performance Survey 1997–2024: Walden figures of merit from a few to about 100 fJ per step at 0.1–10 GS/s"
+        },
+        "drive_power": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the RF amplifiers' draw is booked under control with the console"
+        },
+        "control_power": {
+          "value": [
+            100,
+            5000
+          ],
+          "grade": "C",
+          "source": "declared; no source known to us: a spectrometer's console, RF amplifiers and computer while the sequence runs"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's output is the result; nothing checks it"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: a liquid sample at room temperature"
+        }
+      }
+    },
+    {
+      "id": "quantum.superconducting-processor",
+      "title": "A small superconducting processor in a dilution refrigerator",
+      "about": "A few transmon qubits at 15 mK in one dilution refrigerator, driven and read by room-temperature racks. The racks' power per qubit is the workload's delivered power (ch. 44's 6.5 W a qubit); the plant is a whole cryostat however few its qubits, and keeps running between jobs.",
+      "parameters": {
+        "dac_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the AWGs' converters are inside the racks' power, booked under drive (ch. 44's table does not split DACs from ADCs)"
+        },
+        "adc_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's digitisers are inside the racks' power, booked under drive"
+        },
+        "drive_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget) declares the racks' electrical draw, 6.5 kW for 1,000 qubits, directly"
+        },
+        "cold_temperature": {
+          "value": 0.015,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the mixing chamber at 15 mK"
+        },
+        "hot_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the ambient"
+        },
+        "heat_leak": {
+          "value": 0.00065,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the mixing chamber's load, 0.65 mW"
+        },
+        "carnot_fraction": {
+          "value": 0.000999725395027917,
+          "grade": "C",
+          "source": "derived from cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): one cold stage at the mixing chamber standing for the whole five-stage plant, its fraction of Carnot chosen so that the mixing chamber's 0.65 mW lifted at it costs the plant's 13002.9 W (stages and base); a single stage is all the account holds"
+        },
+        "heat_at_cold_fraction": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the racks dissipate at room temperature; the chip's nanowatts and the lines' loads are inside the declared stage loads"
+        },
+        "idle_power": {
+          "value": 13002.9,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the plant (stages and base) runs between jobs"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the measured energy is the result; nothing checks it"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 0.015,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the qubits at the mixing chamber"
+        }
+      }
+    },
+    {
+      "id": "quantum.rydberg-tweezers",
+      "title": "Rydberg atoms in optical tweezers",
+      "about": "Rubidium atoms trapped in tweezers in ultra-high vacuum at room temperature, by ch. 42's wall-plug law P(N) = P_base + N P_opt/η_las. The trapping light is the workload's delivered power; P_base (vacuum, laser locking, SLM/AOD and camera) is control. The Rydberg lasers, their chillers and the rubidium source are outside the law and left missing, as rydberg.hpp says.",
+      "parameters": {
+        "dac_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the SLM/AOD's and AWGs' converters are inside P_base, booked under control"
+        },
+        "adc_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the camera is inside P_base, booked under control"
+        },
+        "drive_efficiency": {
+          "value": [
+            0.05,
+            0.2
+          ],
+          "grade": "C",
+          "source": "rydberg.hpp's declared TweezerPower (Huang 2026, ch. 42: η_las 0.05–0.20, worked 0.08)"
+        },
+        "control_power": {
+          "value": [
+            3000,
+            15000
+          ],
+          "grade": "C",
+          "source": "rydberg.hpp's declared TweezerPower (Huang 2026, ch. 42: P_base 3–15 kW, worked 10 kW: vacuum chamber, laser locking, SLM/AOD and camera)"
+        },
+        "idle_power": {
+          "value": [
+            3000,
+            15000
+          ],
+          "grade": "C",
+          "source": "rydberg.hpp's declared TweezerPower (Huang 2026, ch. 42): P_base is drawn between jobs as well"
+        },
+        "utilisation": {
+          "value": [
+            0.1,
+            0.9
+          ],
+          "grade": "C",
+          "source": "declared: the share of the time the substrate computes"
+        },
+        "memory_energy_per_bit": {
+          "value": [
+            1.6e-13,
+            1.6e-12
+          ],
+          "grade": "C",
+          "source": "Horowitz 2014, ISSCC: SRAM reads of 10 pJ (8 KB) to 100 pJ (1 MB) per 64 bits"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the image's set is the result; its independence is checked in about N² operations, not booked"
+        },
+        "pue": {
+          "value": [
+            1.1,
+            1.6
+          ],
+          "grade": "C",
+          "source": "Uptime Institute Global Data Center Survey 2023: an average PUE of 1.58; hyperscale operators report about 1.1"
+        },
+        "temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "declared: the apparatus and camera at room temperature"
+        }
+      }
+    },
+    {
+      "id": "quantum.fault-tolerant-module",
+      "title": "Ch. 44's module of superconducting qubits, per physical qubit",
+      "about": "Ch. 44's module of 1,000 physical qubits in one cryostat with its racks and decoders, every figure per physical qubit: the workload's duration is physical qubit-seconds. Its plant enters as one cold stage reproducing the five stages' 13.0 W a qubit; with PUE 1.10 the module draws 24.97 W a qubit at the wall. Memory and I/O (the classical host) and consumables (helium-3) are not declared and are left missing, as cryogenics.hpp says.",
+      "parameters": {
+        "dac_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the AWGs' converters are inside the racks' power, booked under drive"
+        },
+        "adc_fom": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the readout's digitisers are inside the racks' power, booked under drive"
+        },
+        "drive_power": {
+          "value": 6.5,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): room-temperature racks of 6.50 kW for 1,000 qubits"
+        },
+        "drive_efficiency": {
+          "value": 1,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget) declares the racks' electrical draw directly"
+        },
+        "control_power": {
+          "value": 3.2,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): real-time syndrome decoders of 3.20 kW for 1,000 qubits"
+        },
+        "cold_temperature": {
+          "value": 0.015,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the mixing chamber at 15 mK"
+        },
+        "hot_temperature": {
+          "value": 300,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the ambient"
+        },
+        "heat_leak": {
+          "value": 6.5e-07,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the mixing chamber's load, 0.65 mW for 1,000 qubits"
+        },
+        "carnot_fraction": {
+          "value": 0.000999725395027917,
+          "grade": "C",
+          "source": "derived from cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): one cold stage at the mixing chamber standing for the whole five-stage plant, its fraction of Carnot chosen so that the mixing chamber's 0.65 mW lifted at it costs the plant's 13002.9 W (stages and base); a single stage is all the account holds"
+        },
+        "heat_at_cold_fraction": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the racks dissipate at room temperature; the chip's nanowatts and the lines' loads are inside the declared stage loads"
+        },
+        "verification_energy": {
+          "value": 0,
+          "grade": "C",
+          "source": "declared",
+          "reason": "the decoders' corrections are booked under control; nothing else checks the result"
+        },
+        "pue": {
+          "value": 1.1,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): PUE 1.10"
+        },
+        "temperature": {
+          "value": 0.015,
+          "grade": "C",
+          "source": "cryogenics.hpp's declared ch44_module() (Huang 2026, ch. 44, Table cryo stage budget): the qubits at the mixing chamber"
+        }
+      }
+    }
+  ]
+}
