@@ -13,7 +13,7 @@ A running record, for readers, of what each commit made possible or better, in t
 
 | Date | Commits |
 |---|---|
-| [2026-12-15](2026-12-15.md) | Planets crossing their stars: the astronomy domain's search for planets in the light of stars, on tyche's periodic boxes, with FITS and Kepler's light curves in the data library, tried on stars chosen by a rule |
+| [2026-12-15](2026-12-15.md) | Stars, black holes and the grey surface of a star: white dwarfs, neutron stars and Kerr shadows on physis's new gravitation, and a star's limb from the grey atmosphere solved exactly; planets crossing their stars: the astronomy domain's search for planets in the light of stars, on tyche's periodic boxes, with FITS and Kepler's light curves in the data library, tried on stars chosen by a rule |
 | [2026-12-11](2026-12-11.md) | Hardware and its surroundings: a verified result booked device by device in thermal zones and an environment, with catalogues of real devices and three example systems, and Energeia renamed the Emerging Computing Workbench with a Hardware view; Energeia: every simulator of physical computing run together as experiments, and the energy of a verified result booked in eleven stages beside its floors, at the core and at the wall plug |
 | [2026-12-10](2026-12-10.md) | A simulator for every family of physical computing: the monograph's and the manuscripts' substrates simulated, four new families and a provisional fifth, the wall-plug account, one benchmark for every reservoir |
 | [2026-12-06](2026-12-06.md) | Machines that compute with spikes: the computer-engineering domain, the neuromorphic-computing bridge, an experiment and a survey; the paper on language in place and relation |
