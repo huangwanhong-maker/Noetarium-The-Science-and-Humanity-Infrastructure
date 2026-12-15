@@ -1,0 +1,1732 @@
+{
+ "ran": "2026-12-11T15:01:39+00:00",
+ "seconds": 46.4,
+ "experiments": 134,
+ "commit": "7547ec7dcbd123276fb29cbc4f358e12fcf4462d",
+ "machine": "Linux-6.15.1-surface-1-x86_64-with-glibc2.41",
+ "python": "3.13.5",
+ "utilisations": [
+  0.001,
+  0.002,
+  0.005,
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.2,
+  0.3,
+  0.5,
+  0.7,
+  0.9,
+  1.0
+ ],
+ "ambient": [
+  278.15,
+  280.65,
+  283.15,
+  285.65,
+  288.15,
+  290.65,
+  293.15,
+  295.65,
+  298.15,
+  300.65,
+  303.15,
+  305.65,
+  308.15,
+  310.65,
+  313.15
+ ],
+ "devices": 125,
+ "systems": [
+  "chemical.incubator",
+  "photonics.bench",
+  "quantum.dilution"
+ ],
+ "kinds": [
+  "consumable",
+  "controller",
+  "converter",
+  "core",
+  "detector",
+  "drive",
+  "fabrication",
+  "generic",
+  "heater",
+  "link",
+  "memory",
+  "pump",
+  "refrigerator",
+  "source",
+  "standby",
+  "supply",
+  "transducer",
+  "verifier"
+ ],
+ "kind_models": [
+  {
+   "kind": "consumable",
+   "about": "what a run uses up (reagents, cells, cryogens): its embodied energy × runs / reuse",
+   "stage": "consumables",
+   "electrical": false,
+   "inputs": [
+    {
+     "key": "energy",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "embodied, per run's worth",
+     "common": false
+    },
+    {
+     "key": "reuse_runs",
+     "unit": "1",
+     "direction": -1,
+     "lo": 1,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "gibbs",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "per run's worth: the floor",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "controller",
+   "about": "the classical controller: power × time, and calibration spread over the results between calibrations",
+   "stage": "control",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "calibration_energy",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "results_per_calibration",
+     "unit": "1",
+     "direction": -1,
+     "lo": 1,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "converter",
+   "about": "a DAC (role input) or an ADC (role output): Walden's figure of merit × 2^bits per sample, or power / rate",
+   "stage": "encoding",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "bits",
+     "unit": "bit",
+     "direction": 1,
+     "lo": 0,
+     "hi": 64,
+     "about": "resolution (effective bits)",
+     "common": false
+    },
+    {
+     "key": "fom",
+     "unit": "J/step",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "Walden's figure of merit: energy per conversion step",
+     "common": false
+    },
+    {
+     "key": "power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn at the sampling rate",
+     "common": false
+    },
+    {
+     "key": "rate",
+     "unit": "1/s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "samples per second at that power",
+     "common": false
+    },
+    {
+     "key": "samples_per_run",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "where the run does not say",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ],
+   "stage_by_role": {
+    "input": "encoding",
+    "output": "readout"
+   }
+  },
+  {
+   "kind": "core",
+   "about": "the primitive itself: the run's dissipation where the model computes it, else operations × energy per operation, else power × duration",
+   "stage": "core",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "energy_per_operation",
+     "unit": "J/op",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "declared per operation",
+     "common": false
+    },
+    {
+     "key": "power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "while the substrate runs",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "detector",
+   "about": "what takes an output from the medium (a photodiode and its amplifier, a camera): energy per sample, or power × integration time, / efficiency",
+   "stage": "encoding",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "energy_per_sample",
+     "unit": "J/sample",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "while integrating",
+     "common": false
+    },
+    {
+     "key": "integration_time",
+     "unit": "s",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "per sample",
+     "common": false
+    },
+    {
+     "key": "efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": 1,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "photon_energy",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "for the shot-noise floor",
+     "common": false
+    },
+    {
+     "key": "samples_per_run",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ],
+   "stage_by_role": {
+    "input": "encoding",
+    "output": "readout"
+   }
+  },
+  {
+   "kind": "drive",
+   "about": "what holds the medium in its working state (bias, fields, phase heaters): delivered power × time / efficiency",
+   "stage": "drive",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "delivered into the medium",
+     "common": false
+    },
+    {
+     "key": "efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": 1,
+     "about": "of the source",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "fabrication",
+   "about": "making the substrate: (fabrication + materials) over the results of its lifetime",
+   "stage": "embodied",
+   "electrical": false,
+   "inputs": [
+    {
+     "key": "energy",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "fabrication",
+     "common": false
+    },
+    {
+     "key": "materials",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "embodied in the materials",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "generic",
+   "about": "a device described as data: power, and energies per run, per result, per sample, per operation and per bit, / efficiency",
+   "stage": "control",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "while the substrate runs (and waits, where always on)",
+     "common": false
+    },
+    {
+     "key": "energy_per_run",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "energy_per_result",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "energy_per_sample_in",
+     "unit": "J/sample",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "energy_per_sample_out",
+     "unit": "J/sample",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "energy_per_operation",
+     "unit": "J/op",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "of the run's primitive operations",
+     "common": false
+    },
+    {
+     "key": "energy_per_bit",
+     "unit": "J/bit",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "of the run's memory traffic",
+     "common": false
+    },
+    {
+     "key": "efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "heater",
+   "about": "a thermostat holding its zone above the ambient: conductance × (setpoint − ambient)⁺ / efficiency, on through the waiting as well",
+   "stage": "drive",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "conductance",
+     "unit": "W/K",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "from the zone to the ambient",
+     "common": false
+    },
+    {
+     "key": "setpoint",
+     "unit": "K",
+     "direction": 1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "the zone's temperature where not declared",
+     "common": false
+    },
+    {
+     "key": "efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "1 for a resistance; a heat pump's coefficient of performance may exceed 1",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "link",
+   "about": "communication: bits / payload efficiency × hops × (energy per bit + energy per bit-metre × length), and power while the link is up",
+   "stage": "memory_io",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "energy_per_bit",
+     "unit": "J/bit",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the transceiver's or serialiser's, whatever the distance",
+     "common": false
+    },
+    {
+     "key": "energy_per_bit_metre",
+     "unit": "J/bit/m",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "what grows with distance (a wire's charge)",
+     "common": false
+    },
+    {
+     "key": "length",
+     "unit": "m",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "hops",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "links traversed",
+     "common": false
+    },
+    {
+     "key": "payload_efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": 1,
+     "about": "payload bits / line bits: coding and protocol",
+     "common": false
+    },
+    {
+     "key": "bits_per_run",
+     "unit": "bit",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "where the run does not say",
+     "common": false
+    },
+    {
+     "key": "power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the link is up, whatever it carries",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "memory",
+   "about": "bits moved to and from memory per run × energy per bit",
+   "stage": "memory_io",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "energy_per_bit",
+     "unit": "J/bit",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "bits_per_run",
+     "unit": "bit",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "where the run does not say",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "pump",
+   "about": "a fluidic drive: pressure × flow × time / efficiency",
+   "stage": "drive",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "pressure",
+     "unit": "Pa",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "flow",
+     "unit": "m3/s",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": 1,
+     "about": "hydraulic power / electrical power",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "refrigerator",
+   "about": "lifts the heat of the zone it cools to the room: Carnot's work / fraction, or a specific power, or a constant input power with a capacity",
+   "stage": "cooling",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "carnot_fraction",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": 1,
+     "about": "its coefficient of performance / Carnot's",
+     "common": false
+    },
+    {
+     "key": "specific_power",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "wall watts per watt lifted at the cold temperature",
+     "common": false
+    },
+    {
+     "key": "input_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "a constant draw while it runs, whatever the load",
+     "common": false
+    },
+    {
+     "key": "capacity",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "what it can lift at the cold temperature",
+     "common": false
+    },
+    {
+     "key": "cold_temperature",
+     "unit": "K",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "the zone's temperature where not declared",
+     "common": false
+    },
+    {
+     "key": "reject_temperature",
+     "unit": "K",
+     "direction": 1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "the ambient, or the zone it rejects to, where not declared",
+     "common": false
+    },
+    {
+     "key": "heat_fraction",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": 1,
+     "about": "the share of its zone's dissipation that reaches the cold stage",
+     "common": false
+    },
+    {
+     "key": "heat_leak",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "static, into the cold stage",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "source",
+   "about": "what supplies the core's own energy (a laser, an RF amplifier): its losses, the core's energy × (1/η − 1)",
+   "stage": "drive",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": 1,
+     "about": "wall-plug",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "standby",
+   "about": "a draw while the system waits between results",
+   "stage": "idle",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "while waiting",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "supply",
+   "about": "power conversion between the wall and the devices it feeds: their draw / η, the losses booked with each device fed",
+   "stage": "idle",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": 1,
+     "about": "output / input power",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  },
+  {
+   "kind": "transducer",
+   "about": "what puts an input into the medium, or takes an output out as an actuator: energy per sample / efficiency",
+   "stage": "encoding",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "energy_per_sample",
+     "unit": "J/sample",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "efficiency",
+     "unit": "1",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": 1,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "samples_per_run",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ],
+   "stage_by_role": {
+    "input": "encoding",
+    "output": "readout"
+   }
+  },
+  {
+   "kind": "verifier",
+   "about": "the digital check that makes a result a verified one",
+   "stage": "verification",
+   "electrical": true,
+   "inputs": [
+    {
+     "key": "energy",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "per result",
+     "common": false
+    },
+    {
+     "key": "count",
+     "unit": "1",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "identical units",
+     "common": true
+    },
+    {
+     "key": "standby_power",
+     "unit": "W",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "drawn while the system waits between results",
+     "common": true
+    },
+    {
+     "key": "embodied",
+     "unit": "J",
+     "direction": 1,
+     "lo": 0,
+     "hi": null,
+     "about": "the energy of making one unit",
+     "common": true
+    },
+    {
+     "key": "lifetime",
+     "unit": "s",
+     "direction": -1,
+     "lo": 2.2250738585072014e-308,
+     "hi": null,
+     "about": "over which the embodied energy is spread",
+     "common": true
+    }
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "key": "dac_bits",
+   "unit": "bit",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "encoding"
+  },
+  {
+   "key": "dac_fom",
+   "unit": "J/step",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "encoding"
+  },
+  {
+   "key": "input_energy",
+   "unit": "J/sample",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "encoding"
+  },
+  {
+   "key": "input_efficiency",
+   "unit": "1",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": 1,
+   "stage": "encoding"
+  },
+  {
+   "key": "core_energy_per_operation",
+   "unit": "J/op",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "core"
+  },
+  {
+   "key": "core_power",
+   "unit": "W",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "core"
+  },
+  {
+   "key": "adc_bits",
+   "unit": "bit",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "readout"
+  },
+  {
+   "key": "adc_fom",
+   "unit": "J/step",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "readout"
+  },
+  {
+   "key": "detector_energy",
+   "unit": "J/sample",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "readout"
+  },
+  {
+   "key": "photon_energy",
+   "unit": "J",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "readout"
+  },
+  {
+   "key": "detector_efficiency",
+   "unit": "1",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": 1,
+   "stage": "readout"
+  },
+  {
+   "key": "memory_bits",
+   "unit": "bit/result",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "memory_io"
+  },
+  {
+   "key": "memory_energy_per_bit",
+   "unit": "J/bit",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "memory_io"
+  },
+  {
+   "key": "drive_power",
+   "unit": "W",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "drive"
+  },
+  {
+   "key": "drive_efficiency",
+   "unit": "1",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": 1,
+   "stage": "drive"
+  },
+  {
+   "key": "core_efficiency",
+   "unit": "1",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": 1,
+   "stage": "drive"
+  },
+  {
+   "key": "control_power",
+   "unit": "W",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "control"
+  },
+  {
+   "key": "calibration_energy",
+   "unit": "J",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "control"
+  },
+  {
+   "key": "results_per_calibration",
+   "unit": "1",
+   "direction": -1,
+   "lo": 1,
+   "hi": null,
+   "stage": "control"
+  },
+  {
+   "key": "cold_temperature",
+   "unit": "K",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": null,
+   "stage": "cooling"
+  },
+  {
+   "key": "hot_temperature",
+   "unit": "K",
+   "direction": 1,
+   "lo": 2.2250738585072014e-308,
+   "hi": null,
+   "stage": "cooling"
+  },
+  {
+   "key": "carnot_fraction",
+   "unit": "1",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": 1,
+   "stage": "cooling"
+  },
+  {
+   "key": "heat_at_cold_fraction",
+   "unit": "1",
+   "direction": 1,
+   "lo": 0,
+   "hi": 1,
+   "stage": "cooling"
+  },
+  {
+   "key": "heat_leak",
+   "unit": "W",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "cooling"
+  },
+  {
+   "key": "consumable_energy",
+   "unit": "J",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "consumables"
+  },
+  {
+   "key": "reuse_runs",
+   "unit": "1",
+   "direction": -1,
+   "lo": 1,
+   "hi": null,
+   "stage": "consumables"
+  },
+  {
+   "key": "consumable_gibbs",
+   "unit": "J",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "consumables"
+  },
+  {
+   "key": "idle_power",
+   "unit": "W",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "idle"
+  },
+  {
+   "key": "utilisation",
+   "unit": "1",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": 1,
+   "stage": "idle"
+  },
+  {
+   "key": "verification_energy",
+   "unit": "J",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "verification"
+  },
+  {
+   "key": "fabrication_energy",
+   "unit": "J",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "embodied"
+  },
+  {
+   "key": "materials_energy",
+   "unit": "J",
+   "direction": 1,
+   "lo": 0,
+   "hi": null,
+   "stage": "embodied"
+  },
+  {
+   "key": "lifetime",
+   "unit": "s",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": null,
+   "stage": "embodied"
+  },
+  {
+   "key": "pue",
+   "unit": "1",
+   "direction": 1,
+   "lo": 1,
+   "hi": null,
+   "stage": "facility"
+  },
+  {
+   "key": "target_error",
+   "unit": "1",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": null,
+   "stage": "accuracy"
+  },
+  {
+   "key": "confidence",
+   "unit": "1",
+   "direction": 1,
+   "lo": 0,
+   "hi": 0.999999999999999,
+   "stage": "accuracy"
+  },
+  {
+   "key": "success_probability",
+   "unit": "1",
+   "direction": -1,
+   "lo": 2.2250738585072014e-308,
+   "hi": 1,
+   "stage": "accuracy"
+  },
+  {
+   "key": "temperature",
+   "unit": "K",
+   "direction": 1,
+   "lo": 2.2250738585072014e-308,
+   "hi": null,
+   "stage": "substrate"
+  }
+ ],
+ "profiles": 135,
+ "device_grades": {
+  "B": 164,
+  "C": 85
+ }
+}
