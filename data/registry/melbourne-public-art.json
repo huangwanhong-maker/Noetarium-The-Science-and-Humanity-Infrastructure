@@ -1,0 +1,33 @@
+{
+  "id": "melbourne-public-art",
+  "kind": "http",
+  "domain": "linguistics",
+  "title": "City of Melbourne: public artworks, fountains and monuments, and outdoor artworks with their inscriptions",
+  "provider": "City of Melbourne, Open Data Platform (Opendatasoft Explore API v2.1): datasets public-artworks-fountains-and-monuments and outdoor-artworks",
+  "credit": "Public artworks, fountains and monuments; Outdoor artworks: City of Melbourne, CC BY 4.0",
+  "licence": "CC BY 4.0 (as the survey of 2026-12-05 records for these datasets, research/literature/reports/Corpora of language in place and relation.md; check the dataset's metadata before redistribution)",
+  "citation": "City of Melbourne, Public Artworks, Fountains and Monuments, https://data.melbourne.vic.gov.au/explore/dataset/public-artworks-fountains-and-monuments/ ; Outdoor Artworks, https://data.melbourne.vic.gov.au/explore/dataset/outdoor-artworks/",
+  "format": "JSON exports of the Explore API, one record an artwork, with its title, artist, date, structure or material, description or inscription where the dataset has one, and its point (geo_point_2d, WGS 84).",
+  "coverage": "The municipality: 261 records of public artworks, fountains and monuments as the survey counted them on 2026-12-05.",
+  "used_by": [
+    "data/products/languages_of_place.py"
+  ],
+  "requests": [
+    {
+      "url": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/public-artworks-fountains-and-monuments/exports/json",
+      "file": "public-artworks.json"
+    },
+    {
+      "url": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/outdoor-artworks/exports/json",
+      "file": "outdoor-artworks.json"
+    }
+  ],
+  "parameters": {},
+  "profiles": {
+    "all": {
+      "description": "Every record of both datasets (well under 1 MB)",
+      "parameters": {}
+    }
+  },
+  "default_profile": "all"
+}

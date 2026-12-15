@@ -1,0 +1,59 @@
+{
+  "id": "abs-census-2021-sa1-vic-languages",
+  "kind": "files",
+  "domain": "linguistics",
+  "title": "ABS 2021 Census of Population and Housing, General Community Profile DataPack: Victoria's Statistical Areas Level 1, the language used at home and proficiency in spoken English by sex (G13A–E)",
+  "provider": "Australian Bureau of Statistics, 2021 Census DataPacks, General Community Profile (GCP), Statistical Area 1 for VIC, short headers (2021_GCP_SA1_for_VIC_short-header.zip): members read by range requests, without downloading the archive",
+  "credit": "Source: ABS, 2021 Census of Population and Housing, General Community Profile DataPack (CC BY 4.0)",
+  "licence": "CC BY 4.0 (the DataPack's Readme/CreativeCommons_Licensing_readme.txt; the ABS asks that its data be attributed to it, that derived data not be, and the acknowledgement 'ABS data used with permission from the Australian Bureau of Statistics')",
+  "citation": "Australian Bureau of Statistics (2022), 2021 Census of Population and Housing, General Community Profile DataPack, Statistical Area 1, Victoria, Table G13, https://www.abs.gov.au/census/find-census-data/datapacks (retrieved 2026-12-05)",
+  "format": "CSV, one row an SA1 (SA1_CODE_2021, 11 digits) of Victoria; G13A to G13E together are one table, 'Language Used at Home by Proficiency in Spoken English/Language by Sex', its short headers coding a language (or group of languages) and a proficiency (well or very well, not well or not at all, not stated) for males, females and persons; the full names of the short headers are in the DataPack's metadata workbook, kept beside them. The census asks 'Does the person use a language other than English at home?' of each person, so that a person is counted under at most one language, the main one other than English, and 'used at home' is not 'spoken' or 'known'. Small cells are randomly perturbed by the ABS.",
+  "coverage": "Victoria's 15,482 SA1s at the Census of 10 August 2021, taken during a lockdown of COVID-19 when many international students were abroad.",
+  "used_by": [
+    "data/products/languages_of_place.py"
+  ],
+  "files": [
+    {
+      "url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_VIC_short-header.zip",
+      "member": "2021 Census GCP Statistical Area 1 for VIC/2021Census_G13A_VIC_SA1.csv",
+      "file": "2021Census_G13A_VIC_SA1.csv",
+      "sha256": "41db8f923a293089bdadf78eb1c59682be3bd4db546f3461b75ac168e8e0a5d6",
+      "size": 7075930
+    },
+    {
+      "url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_VIC_short-header.zip",
+      "member": "2021 Census GCP Statistical Area 1 for VIC/2021Census_G13B_VIC_SA1.csv",
+      "file": "2021Census_G13B_VIC_SA1.csv",
+      "sha256": "1cad7df11f4e2ae60828c98d69b9e3387301100ba1f845ad8b53c9b773fe745d",
+      "size": 7207395
+    },
+    {
+      "url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_VIC_short-header.zip",
+      "member": "2021 Census GCP Statistical Area 1 for VIC/2021Census_G13C_VIC_SA1.csv",
+      "file": "2021Census_G13C_VIC_SA1.csv",
+      "sha256": "78fb004513f592f209cb7b56646ba5547e5fddb88e25cbe92d584770dc5dd9d4",
+      "size": 7226589
+    },
+    {
+      "url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_VIC_short-header.zip",
+      "member": "2021 Census GCP Statistical Area 1 for VIC/2021Census_G13D_VIC_SA1.csv",
+      "file": "2021Census_G13D_VIC_SA1.csv",
+      "sha256": "edaf97c95e1d0b687aaf70aea41221a5e1de4a792e8e07651e4d8ec3ef6c05be",
+      "size": 7035292
+    },
+    {
+      "url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_VIC_short-header.zip",
+      "member": "2021 Census GCP Statistical Area 1 for VIC/2021Census_G13E_VIC_SA1.csv",
+      "file": "2021Census_G13E_VIC_SA1.csv",
+      "sha256": "2046f9ad2a877b13b1634c5ab039b99c3089c5399c81cdcb178b49bffb2e2189",
+      "size": 1952098
+    },
+    {
+      "url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_VIC_short-header.zip",
+      "member": "Metadata/Metadata_2021_GCP_DataPack_R1_R2.xlsx",
+      "file": "Metadata_2021_GCP_DataPack_R1_R2.xlsx",
+      "sha256": "eb64a3ceb4537b673edf67226e7f199364564fd486a1bd12c538f1a2274b9727",
+      "size": 843482
+    }
+  ]
+}
