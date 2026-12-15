@@ -1,0 +1,43 @@
+{
+ "molecules": 249453,
+ "molecules_whose_atoms_did_not_match": 0,
+ "with_a_specified_stereogenic_element": 157335,
+ "specified_centres": 222207,
+ "specified_double_bonds": 17447,
+ "isomorphisms_considered": {
+  "max": 1296,
+  "mean_over_molecules_with_stereo": 3.1446785521339815
+ },
+ "oriented_words": 249453,
+ "configurations_by_rdkit": 249453,
+ "oriented_words_with_two_configurations": 0,
+ "configurations_with_two_oriented_words": 0,
+ "examples_of_configurations_with_two_words": [],
+ "duplicate_groups": 1644,
+ "duplicate_groups_separated": 1644,
+ "duplicate_pairs": 1658,
+ "duplicate_pairs_separated": 1658,
+ "reflection": {
+  "molecules_with_signs": 157335,
+  "fixed_by_reflection": 12980,
+  "mirror_word_held_by_another_molecule": 1684,
+  "and_that_molecule_is_the_enantiomer": 1684,
+  "mirror_word_held_by_a_molecule_not_the_enantiomer": []
+ },
+ "random_smiles": {
+  "molecules": 3000,
+  "rewritings": 9000,
+  "read_again": 9000,
+  "same_oriented_word": 9000
+ },
+ "sign_cost": {
+  "signs_held_out": 23755,
+  "bits": 23625.057484023197,
+  "bits_per_sign": 0.994529887771972
+ },
+ "geometry": {
+  "molecules": 600,
+  "centres_agreeing": 946,
+  "centres_disagreeing": 0
+ }
+}

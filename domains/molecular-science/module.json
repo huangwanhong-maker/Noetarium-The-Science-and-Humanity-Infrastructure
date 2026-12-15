@@ -1,11 +1,12 @@
 {
   "name": "molecular-science",
   "kind": "field",
-  "status": "planned",
+  "status": "draft",
   "depends": [],
   "foundations": [
     "calx",
     "morphe",
-    "physis"
+    "physis",
+    "syntaxis"
   ]
 }

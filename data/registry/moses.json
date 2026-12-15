@@ -1,0 +1,24 @@
+{
+  "id": "moses",
+  "kind": "http",
+  "domain": "molecular-science",
+  "title": "MOSES: 1,936,962 lead-like molecules in the benchmark's training, test and scaffold-test parts",
+  "provider": "The repository of Molecular Sets (github.com/molecularsets/moses, data/dataset_v1.csv)",
+  "credit": "Polykovskiy et al. (2020), Front. Pharmacol. 11, 565644 (MIT); molecules from ZINC",
+  "licence": "The repository is under the MIT licence (GitHub's licence record, checked 2026-12-03).",
+  "citation": "Polykovskiy, D. et al. (2020), Molecular Sets (MOSES): a benchmarking platform for molecular generation models, Frontiers in Pharmacology 11, 565644, doi:10.3389/fphar.2020.565644.",
+  "format": "One CSV: SMILES (no stereochemistry), SPLIT (train, test, test_scaffolds).",
+  "coverage": "ZINC's clean leads filtered by weight (250 to 350 Da), rotatable bonds, logP, rings of at most eight atoms, the atoms C, N, S, O, F, Cl, Br and H, no charges, and medicinal-chemistry filters; the scaffold test holds molecules whose Bemis–Murcko scaffolds are in neither other part.",
+  "used_by": [
+    "data/products/molecular_corpora.py",
+    "research/experiments/2026-12-03-grammar-of-molecules"
+  ],
+  "requests": [
+    {"url": "https://media.githubusercontent.com/media/molecularsets/moses/master/data/dataset_v1.csv", "file": "dataset_v1.csv", "sha256": "bb47a94d347afd476d3828b5e26dceeabc42a2d8cf92a791d00349f22fea0d8b"}
+  ],
+  "parameters": {},
+  "profiles": {
+    "all": {"description": "The table (84 MB)", "parameters": {}}
+  },
+  "default_profile": "all"
+}

@@ -162,6 +162,8 @@ if(TARGET thesmos::chronicle)
 endif()
 add_subdirectory(domains/urban-science)
 add_subdirectory(domains/genomics)
+# molecular science (ADR 0208): molecules as graphs and as words of simplices, on morphe and syntaxis.
+add_subdirectory(domains/molecular-science)
 # linguistics (ADR 0215): language in place and relation, a generative relational corpus with declared languages, on calx, morphe,
 # physis, tyche, peira, nomos, apodeixis, kategoria, archeion and symploke.
 if(TARGET nomos::relational)

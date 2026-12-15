@@ -1,0 +1,24 @@
+{
+  "id": "zinc250k",
+  "kind": "http",
+  "domain": "molecular-science",
+  "title": "ZINC250k: 249,455 drug-like molecules drawn from ZINC, with logP, QED and a synthetic accessibility score",
+  "provider": "The repository of Gómez-Bombarelli et al.'s chemical variational autoencoder (github.com/aspuru-guzik-group/chemical_vae, models/zinc_properties/)",
+  "credit": "Gómez-Bombarelli et al. (2018), ACS Cent. Sci. 4, 268–276; molecules from ZINC (Irwin et al. 2012)",
+  "licence": "The repository is under Apache-2.0 (GitHub's licence record, checked 2026-12-03); ZINC is free to use for everyone (Irwin et al. 2012).",
+  "citation": "Gómez-Bombarelli, R. et al. (2018), Automatic chemical design using a data-driven continuous representation of molecules, ACS Central Science 4, 268–276, doi:10.1021/acscentsci.7b00572; Irwin, J. J., Sterling, T., Mysinger, M. M., Bolstad, E. S. and Coleman, R. G. (2012), ZINC: a free tool to discover chemistry for biology, J. Chem. Inf. Model. 52, 1757–1768.",
+  "format": "One CSV: smiles (with stereochemistry), logP, qed, SAS.",
+  "coverage": "A random draw of 250 thousand commercially available drug-like molecules of ZINC, at most 38 atoms that are not hydrogen.",
+  "used_by": [
+    "data/products/molecular_corpora.py",
+    "research/experiments/2026-12-03-grammar-of-molecules"
+  ],
+  "requests": [
+    {"url": "https://raw.githubusercontent.com/aspuru-guzik-group/chemical_vae/master/models/zinc_properties/250k_rndm_zinc_drugs_clean_3.csv", "file": "250k_rndm_zinc_drugs_clean_3.csv", "sha256": "35e3f1a52b1badc0697e373d73a18ad773f415936ff992f4c6baa2e067b3e6ae"}
+  ],
+  "parameters": {},
+  "profiles": {
+    "all": {"description": "The table (23 MB)", "parameters": {}}
+  },
+  "default_profile": "all"
+}

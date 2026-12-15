@@ -1,0 +1,13 @@
+# The study's program, on the molecular-science domain and the foundations beneath it.
+cmake_minimum_required(VERSION 3.20)
+project(grammar_of_molecules LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../domains/molecular-science ${CMAKE_CURRENT_BINARY_DIR}/molecular-science)
+find_package(Threads REQUIRED)
+add_executable(study study.cpp semantics.cpp)
+target_link_libraries(study PRIVATE molecular_science::syntax calx::random Threads::Threads)

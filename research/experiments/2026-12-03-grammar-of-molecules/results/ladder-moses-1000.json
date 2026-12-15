@@ -1,0 +1,20 @@
+{"train": "data/cache/products/molecular-grammar/moses.words:train", "words": 1000, "atoms": 20135,
+ "grammars": [
+   {"name": "face", "about": "context-free: the face and how many cones it carries", "conditioned": false, "outcomes": 40, "productions": 174, "faces": 194, "events": 77247, "contexts": [237], "alpha": [0.7943282347]},
+   {"name": "parent", "about": "context-free, refined: and the letter that opened the face", "conditioned": false, "outcomes": 40, "productions": 174, "faces": 194, "events": 77247, "contexts": [237, 933], "alpha": [0.7943282347, 1.995262315]},
+   {"name": "span", "about": "and the distance between the ends of the face's edges", "conditioned": false, "outcomes": 40, "productions": 174, "faces": 194, "events": 77247, "contexts": [237, 933, 1062], "alpha": [0.7943282347, 1.995262315, 19.95262315]},
+   {"name": "room", "about": "and the room its atoms have left (no span)", "conditioned": false, "outcomes": 40, "productions": 174, "faces": 194, "events": 77247, "contexts": [237, 933, 2267], "alpha": [0.7943282347, 1.995262315, 3.16227766]},
+   {"name": "span+room", "about": "span and room", "conditioned": false, "outcomes": 40, "productions": 174, "faces": 194, "events": 77247, "contexts": [237, 933, 1062, 2485], "alpha": [0.7943282347, 1.995262315, 19.95262315, 3.16227766]},
+   {"name": "span+room, fits", "about": "span and room, a letter that does not fit given no probability", "conditioned": true, "outcomes": 40, "productions": 174, "faces": 194, "events": 77247, "contexts": [237, 933, 1062, 2485], "alpha": [0.7943282347, 1.995262315, 19.95262315, 3.16227766]},
+   {"name": "span+room+size", "about": "and how many atoms the molecule has so far", "conditioned": false, "outcomes": 40, "productions": 174, "faces": 194, "events": 77247, "contexts": [237, 933, 1062, 2485, 10500], "alpha": [0.7943282347, 1.995262315, 19.95262315, 3.16227766, 6.309573445]},
+   {"name": "span+room+size, fits", "about": "the same, a letter that does not fit given no probability", "conditioned": true, "outcomes": 40, "productions": 174, "faces": 194, "events": 77247, "contexts": [237, 933, 1062, 2485, 10500], "alpha": [0.7943282347, 1.995262315, 19.95262315, 3.16227766, 6.309573445]}],
+ "tests": {
+  "moses": {"source": "data/cache/products/molecular-grammar/moses.words:test", "words": 176074, "atoms": 3811306, "events": 14512559, "in_training": 0, "grammars": {
+    "face": {"bits_per_molecule": 85.15523353, "sd": 14.78400374, "bits_per_atom": 3.933985513, "with_an_unseen_letter": 527, "with_an_unseen_production": 18269},
+    "parent": {"bits_per_molecule": 66.49280656, "sd": 16.76748884, "bits_per_atom": 3.071822211, "with_an_unseen_letter": 527, "with_an_unseen_production": 18269},
+    "span": {"bits_per_molecule": 65.50759943, "sd": 18.38676693, "bits_per_atom": 3.026307796, "with_an_unseen_letter": 527, "with_an_unseen_production": 18269},
+    "room": {"bits_per_molecule": 60.68632238, "sd": 18.86580871, "bits_per_atom": 2.803575343, "with_an_unseen_letter": 527, "with_an_unseen_production": 18269},
+    "span+room": {"bits_per_molecule": 60.72984312, "sd": 20.52393422, "bits_per_atom": 2.805585906, "with_an_unseen_letter": 527, "with_an_unseen_production": 18269},
+    "span+room, fits": {"bits_per_molecule": 60.33778008, "sd": 20.32281222, "bits_per_atom": 2.787473451, "with_an_unseen_letter": 527, "with_an_unseen_production": 18269},
+    "span+room+size": {"bits_per_molecule": 61.60228863, "sd": 22.38427553, "bits_per_atom": 2.84589098, "with_an_unseen_letter": 527, "with_an_unseen_production": 18269},
+    "span+room+size, fits": {"bits_per_molecule": 61.24249671, "sd": 22.18723194, "bits_per_atom": 2.82926938, "with_an_unseen_letter": 527, "with_an_unseen_production": 18269}}}}}

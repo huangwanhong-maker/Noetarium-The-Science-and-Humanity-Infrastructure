@@ -1,6 +1,6 @@
 # molecular-science
 
-*Status: planned. Field, height 0.* Molecules as objects of a science: atoms and the bonds between them, the graphs and shapes of molecules, their energies and motions, the macromolecules of life in space, and the reactions by which molecules become others. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is tier 1.6 of the [README's order](../../README.md#46-the-order-of-implementation).
+*Status: draft (graphs and syntax since 2026-12-03, [ADR 0208](../../development/decisions/0208-a-grammar-of-molecules-whose-letters-are-simplices.md)); the other modules planned. Field, height 0.* Molecules as objects of a science: atoms and the bonds between them, the graphs and shapes of molecules, their energies and motions, the macromolecules of life in space, and the reactions by which molecules become others. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is tier 1.6 of the [README's order](../../README.md#46-the-order-of-implementation).
 
 ## 1. Purpose
 
@@ -17,7 +17,9 @@ Proteins and nucleic acids are molecules too: chains whose sequence is a word in
 | Module | Scope | Status |
 |---|---|---|
 | `atoms` | The elements and their isotopes: standard atomic weights (CIAAW) and isotopic masses, electronegativities, covalent and van der Waals radii, valences | planned |
-| `graphs` | Molecules as labelled graphs: formulae, valence and charge; SMILES read and written; canonical forms and classes of equivalent atoms; rings as a cycle basis; aromaticity; stereo descriptors (CIP); isomers enumerated by Pólya's theorem | planned |
+| `graphs` | Molecules as labelled graphs: atoms, bonds, valence and charge by OpenSMILES's normal valences; SMILES read (chirality marks read and dropped) and written, canonically on morphe's labelling; Kekulé forms by perfect matching, a canonical one among them, and a key that the placing of a ring's double bonds does not change; Hill formulae. Held to RDKit on 1,305 molecules | draft |
+| `graphs`, later | Classes of equivalent atoms; rings as a cycle basis; aromaticity perceived; stereo descriptors (CIP); isomers enumerated by Pólya's theorem | planned |
+| `syntax` | Molecules as words of simplices: the alphabet (element, charge and valence as an atom's label; bond orders in the canonical Kekulé form as an edge's) and the capacity (valence, order as weight) that make a stacked word of syntaxis a molecule; a molecule read as its canonical word or refused with the reason; a word read back as a molecule ([ADR 0208](../../development/decisions/0208-a-grammar-of-molecules-whose-letters-are-simplices.md)) | draft |
 | `geometry` | Molecules in space: internal coordinates; force fields (bonds, angles, torsions, non-bonded terms); conformers by minimisation; superposition by Kabsch's rotation and the RMSD; point groups; normal modes from the Hessian | planned |
 | `dynamics` | Molecular dynamics: Störmer–Verlet and RATTLE for constrained bonds, thermostats and Langevin dynamics, averages over ensembles, free energies by thermodynamic integration | planned |
 | `electronic` | Electronic structure: Hückel's model as the spectrum of the graph, then Hartree–Fock in Gaussian bases; orbitals, charges, dipoles | planned |
@@ -29,22 +31,28 @@ Proteins and nucleic acids are molecules too: chains whose sequence is a word in
 | Source | What molecular science uses from it |
 |---|---|
 | morphe | `combinatorics` (graphs, canonical forms, automorphisms), `topology` (cycles over ℤ/2), `algebra` (group actions, Burnside's and Pólya's counting, characters) |
+| syntaxis | `stacked`: words of simplices glued along faces, their canonical reading and their stochastic grammar (syntaxis's decision 0008) |
 | physis | point groups and their character tables, `geometry` (rotations), `mechanics` (motion from a discrete action), `quantum`, `chemistry` (reaction networks, mass action and their Markov chains), `statistical_mechanics` (ensembles, when they are written) |
 | calx | linear algebra and the symmetric eigenproblem, optimisation, Störmer–Verlet and RATTLE, special functions |
 
 A general method this domain needs, one that names no molecule, is written in the foundation where it belongs. The integrals of Gaussian bases, for instance, need the Boys function, which belongs in calx's special functions.
 
-## 4. Used By
+## 4. Checks and the Study
+
+`node domains/molecular-science/tests/run-tests.mjs` builds the domain's C++ and runs its checks: 10 of `graphs`, which hold its reading, its Kekulé forms and its keys to RDKit's on 1,305 molecules (`graphs/tests/fixtures/rdkit.tsv`, written by `make_fixtures.py`), and 13 of `syntax`. The study that founded the two modules, a grammar of QM9, ZINC250k and MOSES read at nested levels of context, a generation study and a semantic study of eight properties of QM9, is `research/experiments/2026-12-03-grammar-of-molecules/`; its paper is `docs/reports/2026-12-03-grammar-of-molecules/`, and the formal grammar and its variants are stated in its Sections 4 and 10 and summarised in [theory/molecules-as-words.md](theory/molecules-as-words.md).
+
+## 5. Used By
 
 Cell biology stands on it. The Chemistry Workbench's plug-in *Symmetry and generation* keeps its little chemistry (elements, idealised geometries, CIP for a single centre, checked against RDKit) in the plug-in, as the user chose, until a chemistry domain is founded ([ADR 0051](../../development/decisions/0051-the-chemistry-workbench.md)). Chemistry and drug discovery will stand on this domain when they are founded.
 
-## 5. Open Questions
+## 6. Open Questions
 
 - Where the line falls between this domain and chemistry: the molecule and its reactions here; substances in bulk (phases, solutions, electrochemistry) there.
 - Which references the checks are held to, by scripts that run them for the fixtures: RDKit for graphs and stereochemistry, PySCF for electronic structure, OpenMM for force fields and dynamics, DSSP for secondary structure.
 - How a protein's word (genomics) and its chain in space (here) meet when a structure's sequence differs from its gene's.
+- Whether the oriented reading of a word (a sign at each stereogenic element, least over the word's automorphisms) should be carried into `syntax` once `graphs` reads stereo descriptors, and whether syntaxis's grammars should then learn signs as decorations of letters.
 
-## 6. References
+## 7. References
 
 - Atkins, P., de Paula, J. and Keeler, J. (2018), *Atkins' Physical Chemistry*, 11th ed., Oxford University Press.
 - Leach, A. R. (2001), *Molecular Modelling: Principles and Applications*, 2nd ed., Prentice Hall.
