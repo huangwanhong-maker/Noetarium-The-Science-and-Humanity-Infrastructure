@@ -1,0 +1,282 @@
+{
+ "records": 40,
+ "events": 661,
+ "tau": 0.05,
+ "kmax": 6,
+ "geometric": {
+  "rules": 20,
+  "size_after": 97,
+  "rule_symbols": 44,
+  "total_size": 141,
+  "ratio": 6.814,
+  "replay_exact_from_rules": true,
+  "replay_max_time_error": 0.048343051251691804,
+  "bound_span_tau_half": 0.7200814442663842,
+  "applications": 97,
+  "rules_by_length_and_uses": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ]
+  ]
+ },
+ "order_only": {
+  "rules": 15,
+  "size_after": 95,
+  "rule_symbols": 50,
+  "total_size": 145,
+  "ratio": 6.958
+ },
+ "invariance": {
+  "trials": 50,
+  "identical_rule_keys_and_uses": 50
+ },
+ "refinement": {
+  "holds": true,
+  "order_keys_of_whole_cycles": 12,
+  "geometric_keys_of_whole_cycles": 25,
+  "tempo_groups_compared": 14,
+  "tempo_groups_split": 3,
+  "rhythm_pairs": 6,
+  "rhythm_pairs_split": 6
+ },
+ "variants": {
+  "without_jitter": {
+   "geometric": {
+    "rules": 20,
+    "size_after": 97,
+    "rule_symbols": 47,
+    "total_size": 144
+   },
+   "order_only": {
+    "rules": 15,
+    "size_after": 95,
+    "rule_symbols": 50,
+    "total_size": 145
+   },
+   "refinement": {
+    "holds": true,
+    "order_keys_of_whole_cycles": 12,
+    "geometric_keys_of_whole_cycles": 18,
+    "tempo_groups_compared": 14,
+    "tempo_groups_split": 0,
+    "rhythm_pairs": 6,
+    "rhythm_pairs_split": 6
+   }
+  },
+  "without_slow_review": {
+   "geometric": {
+    "rules": 20,
+    "size_after": 97,
+    "rule_symbols": 45,
+    "total_size": 142
+   },
+   "order_only": {
+    "rules": 15,
+    "size_after": 95,
+    "rule_symbols": 50,
+    "total_size": 145
+   },
+   "refinement": {
+    "holds": true,
+    "order_keys_of_whole_cycles": 12,
+    "geometric_keys_of_whole_cycles": 19,
+    "tempo_groups_compared": 11,
+    "tempo_groups_split": 3,
+    "rhythm_pairs": 0,
+    "rhythm_pairs_split": 0
+   }
+  },
+  "without_both": {
+   "geometric": {
+    "rules": 15,
+    "size_after": 101,
+    "rule_symbols": 50,
+    "total_size": 151
+   },
+   "order_only": {
+    "rules": 15,
+    "size_after": 95,
+    "rule_symbols": 50,
+    "total_size": 145
+   },
+   "refinement": {
+    "holds": true,
+    "order_keys_of_whole_cycles": 12,
+    "geometric_keys_of_whole_cycles": 13,
+    "tempo_groups_compared": 11,
+    "tempo_groups_split": 1,
+    "rhythm_pairs": 0,
+    "rhythm_pairs_split": 0
+   }
+  }
+ },
+ "rhythm_in_the_grammar": {
+  "kmax6": {
+   "normal_captured": 49,
+   "normal_missed": 0,
+   "slow_captured": 26,
+   "slow_missed": 0,
+   "slow_keys": 2,
+   "normal_keys": 2,
+   "shared_keys": 2,
+   "slow_cycles_in_shared_keys": 26
+  },
+  "kmax8": {
+   "normal_captured": 49,
+   "normal_missed": 0,
+   "slow_captured": 26,
+   "slow_missed": 0,
+   "slow_keys": 2,
+   "normal_keys": 2,
+   "shared_keys": 2,
+   "slow_cycles_in_shared_keys": 26,
+   "geometric": {
+    "rules": 20,
+    "size_after": 97,
+    "rule_symbols": 44,
+    "total_size": 141
+   },
+   "order_only": {
+    "rules": 14,
+    "size_after": 95,
+    "rule_symbols": 49,
+    "total_size": 144
+   }
+  },
+  "kmax8_without_jitter": {
+   "normal_captured": 49,
+   "normal_missed": 0,
+   "slow_captured": 26,
+   "slow_missed": 0,
+   "slow_keys": 6,
+   "normal_keys": 6,
+   "shared_keys": 6,
+   "slow_cycles_in_shared_keys": 26,
+   "geometric": {
+    "rules": 20,
+    "size_after": 97,
+    "rule_symbols": 47,
+    "total_size": 144
+   }
+  },
+  "kmin3_kmax8": {
+   "normal_captured": 44,
+   "normal_missed": 5,
+   "slow_captured": 22,
+   "slow_missed": 4,
+   "slow_keys": 4,
+   "normal_keys": 3,
+   "shared_keys": 0,
+   "slow_cycles_in_shared_keys": 0,
+   "geometric": {
+    "rules": 18,
+    "size_after": 153,
+    "rule_symbols": 56,
+    "total_size": 209
+   },
+   "replay_exact_from_rules": true,
+   "replay_max_time_error": 0.5709369009489293
+  },
+  "kmin3_kmax8_without_jitter": {
+   "normal_captured": 34,
+   "normal_missed": 15,
+   "slow_captured": 19,
+   "slow_missed": 7,
+   "slow_keys": 6,
+   "normal_keys": 6,
+   "shared_keys": 3,
+   "slow_cycles_in_shared_keys": 7,
+   "geometric": {
+    "rules": 18,
+    "size_after": 132,
+    "rule_symbols": 59,
+    "total_size": 191
+   },
+   "replay_exact_from_rules": true,
+   "replay_max_time_error": 0.3500000000000014
+  },
+  "acceptance_in_window": {
+   "normal": 0.9375,
+   "slow": 0.9583333333333334,
+   "cell_normal": 19,
+   "cell_slow": 19
+  }
+ }
+}

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 821" width="520" height="821" role="img" aria-label="The kinds of event, ordered by specialisation"><style>/* The default look of categories drawn (visualization/js/categories): hairlines and serif names on whatever ground the page
+   has. A page sets the variables to its own palette; each has a fallback, so the drawings stand without one.
+
+     --k-ink      what is drawn            --k-faint    what stands back
+     --k-accent   what a claim is about    --k-accent-2 the diagram a cone stands on
+     --k-ground   the page beneath a name  --k-line     rules and frames
+     --k-serif, --k-mono                   the faces of names and of scripts                                             */
+
+.k-category, .k-strings, .k-sets { display: block; max-width: 100%; height: auto; overflow: visible; font-family: var(--k-serif, 'Source Serif 4', Georgia, serif); }
+
+/* A category: arrows and objects. */
+.k-arrow .k-shaft, .k-arrow .k-head { fill: none; stroke: var(--k-ink, #3f2d44); stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+.k-arrow .k-name { font-size: 12px; font-style: italic; fill: var(--k-ink, #3f2d44); paint-order: stroke; stroke: var(--k-ground, #fbf8fc); stroke-width: 3.2px; stroke-linejoin: round; }
+.k-arrow.composite .k-shaft, .k-arrow.composite .k-head { stroke: var(--k-faint, #a493ab); stroke-dasharray: 3 3; }
+.k-arrow.composite .k-name { fill: var(--k-faint, #a493ab); }
+.k-obj ellipse { fill: var(--k-ground, #fbf8fc); stroke: none; }
+.k-obj text { font-size: 14px; fill: var(--k-ink, #3f2d44); }
+.k-dot { stroke: var(--k-ground, #fbf8fc); stroke-width: 1; }
+.k-arrow:hover .k-shaft, .k-arrow:hover .k-head { stroke: var(--k-accent, #8a5fae); stroke-width: 1.6; }
+.k-arrow:hover .k-name { fill: var(--k-accent, #8a5fae); }
+
+/* What a claim is about stands out; with .quiet the rest stands back. */
+.k-category.quiet .k-arrow .k-shaft, .k-category.quiet .k-arrow .k-head { stroke: var(--k-faint, #a493ab); }
+.k-category.quiet .k-arrow .k-name, .k-category.quiet .k-obj text { fill: var(--k-faint, #a493ab); }
+.k-category .k-arrow.shape .k-shaft, .k-category .k-arrow.shape .k-head { stroke: var(--k-accent-2, #c2648f); stroke-width: 1.5; stroke-dasharray: none; }
+.k-category .k-arrow.shape .k-name, .k-category .k-obj.shape text { fill: var(--k-accent-2, #c2648f); }
+.k-category .k-obj.shape ellipse { stroke: var(--k-accent-2, #c2648f); stroke-width: 1; }
+.k-category .k-arrow.leg .k-shaft, .k-category .k-arrow.leg .k-head { stroke: var(--k-accent, #8a5fae); stroke-width: 1.7; stroke-dasharray: none; }
+.k-category .k-arrow.leg .k-name, .k-category .k-obj.apex text { fill: var(--k-accent, #8a5fae); font-weight: 600; }
+.k-category .k-obj.apex ellipse { stroke: var(--k-accent, #8a5fae); stroke-width: 1.5; fill: color-mix(in srgb, var(--k-accent, #8a5fae) 12%, var(--k-ground, #fbf8fc)); }
+
+/* String diagrams. */
+.k-wire { fill: none; stroke: var(--k-ink, #3f2d44); stroke-width: 1.15; }
+.k-box { fill: color-mix(in srgb, var(--k-accent, #8a5fae) 10%, var(--k-ground, #fbf8fc)); stroke: var(--k-ink, #3f2d44); stroke-width: 1; }
+.k-box-name { font-size: 13px; font-style: italic; fill: var(--k-ink, #3f2d44); }
+.k-end { fill: var(--k-ink, #3f2d44); }
+.k-type { font-size: 10.5px; fill: var(--k-faint, #a493ab); }
+.k-equation { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.k-sign { font-size: 20px; color: var(--k-faint, #a493ab); }
+
+/* Set-valued functors. */
+.k-set rect { fill: color-mix(in srgb, var(--k-accent, #8a5fae) 5%, var(--k-ground, #fbf8fc)); stroke: var(--k-line, #d9cde0); stroke-width: 1; }
+.k-set line { stroke: var(--k-line, #d9cde0); stroke-width: 1; }
+.k-set-name { font-size: 13.5px; font-weight: 600; fill: var(--k-ink, #3f2d44); }
+.k-element { font-size: 12.5px; fill: var(--k-ink, #3f2d44); }
+.k-element.empty { font-style: italic; fill: var(--k-faint, #a493ab); }
+.k-act { fill: none; stroke-width: 1.5; opacity: 0.92; }
+
+/* Words beside the drawings. */
+.k-figure { overflow-x: auto; padding: 2px 0 4px; scrollbar-width: thin; }
+.k-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.k-side h5, .k-law h5 { margin: 0 0 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--k-faint, #a493ab); }
+.k-between { display: flex; flex-direction: column; align-items: center; font-style: italic; color: var(--k-accent, #8a5fae); }
+.k-long-arrow { font-size: 22px; line-height: 0.8; font-style: normal; }
+.k-maps, .k-equations, .k-facts { margin: 6px 0 0; padding: 0; font-size: 12.5px; color: var(--k-ink, #3f2d44); }
+.k-maps span, .k-equations span { display: inline-block; margin: 0 14px 2px 0; white-space: nowrap; }
+.k-maps b { margin-right: 10px; font-weight: 600; }
+.k-maps.arrows span, .k-equations span { font-style: italic; }
+.k-swatch { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; vertical-align: baseline; }
+.k-swatch.line { width: 16px; height: 3px; border-radius: 0; vertical-align: middle; }
+.k-facts { list-style: none; color: var(--k-faint, #a493ab); }
+.k-facts li { display: inline; }
+.k-facts li + li::before { content: ' · '; }
+.k-note, .k-large { margin: 6px 0 0; font-size: 12.5px; font-style: italic; color: var(--k-faint, #a493ab); }
+
+/* A derivation. */
+.k-derivation { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.k-derivation li { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; border-bottom: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 60%, transparent); }
+.k-step { flex: 0 0 14px; text-align: center; color: var(--k-faint, #a493ab); }
+.k-path { flex: 1; font-style: italic; }
+.k-edge { padding: 0 1px; }
+.k-after { padding: 0 4px; font-style: normal; color: var(--k-faint, #a493ab); }
+.k-edge.hit, .k-after.hit { color: var(--k-accent, #8a5fae); background: color-mix(in srgb, var(--k-accent, #8a5fae) 13%, transparent); }
+.k-edge.hit { font-weight: 600; }
+.k-caret { color: var(--k-accent, #8a5fae); font-weight: 700; }
+.k-by { flex: 0 1 auto; font-size: 12px; color: var(--k-faint, #a493ab); }
+.k-by.end { font-style: italic; }
+
+/* Tables. */
+.k-scroll { max-width: 100%; max-height: 380px; overflow: auto; scrollbar-width: thin; }
+.k-table { border-collapse: collapse; font-size: 12.5px; }
+.k-table th, .k-table td { padding: 2px 9px; text-align: left; white-space: nowrap; border-bottom: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 60%, transparent); }
+.k-table th { font-weight: 600; color: var(--k-faint, #a493ab); }
+.k-table.composition td, .k-table.composition th { text-align: center; font-style: italic; border-right: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 45%, transparent); }
+.k-table.composition tbody th, .k-table.composition thead th { position: sticky; background: var(--k-ground, #fbf8fc); }
+.k-table.composition thead th { top: 0; }
+.k-table.composition tbody th { left: 0; }
+.k-table .corner { font-style: normal; font-size: 11px; }
+.k-table td.none { color: var(--k-line, #d9cde0); }
+.k-table td.one { color: var(--k-faint, #a493ab); }
+
+/* Theories and their laws. */
+.k-generators { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.k-generator { display: flex; flex-direction: column; align-items: center; font-size: 12px; font-style: italic; color: var(--k-faint, #a493ab); }
+.k-law { margin-top: 8px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 60%, transparent); }
+.k-law h5 em { margin-left: 8px; font-weight: 400; }
+.k-law .k-glyph { display: inline-block; width: 16px; }
+.k-law.holds h5 { color: var(--k-holds, #5e7f5a); }
+.k-law.fails h5 { color: var(--k-fails, #b0406f); }
+
+.title { font: 600 17px 'Source Serif 4', Georgia, serif; fill: #3f2d44; } .note { font: italic 12.5px 'Source Serif 4', Georgia, serif; fill: #7d6a86; }</style><rect width="520" height="821" fill="#fbf8fc"/><text class="title" x="24" y="32">The kinds of event, ordered by specialisation</text><text class="note" x="24" y="52">Kinds is a category: from 16 generators and 0 equations, completed into 0</text><text class="note" x="24" y="69">rules: 17 objects, 44 arrows; the identities' laws and associativity hold</text><text class="note" x="24" y="86">at every instance</text><g class="k-category k-sets" transform="translate(24 103)" font-family="'Source Serif 4', Georgia, serif"><g class="k-arrow generator" data-arrow="17"><path class="k-shaft" d="M60.1 42.6 Q142.1 125.0 219.8 203.0"/><path class="k-head" d="M212.8 200.3 L219.8 203.0 L217.1 196.0"/><text class="k-name" x="133.3" y="135.7" text-anchor="middle">ask_is</text></g><g class="k-arrow generator" data-arrow="19"><path class="k-shaft" d="M67.0 106.7 Q142.1 157.0 213.5 204.8"/><path class="k-head" d="M206.1 203.5 L213.5 204.8 L209.5 198.4"/><text class="k-name" x="147.3" y="151.2" text-anchor="middle">prompt_is</text></g><g class="k-arrow generator" data-arrow="20"><path class="k-shaft" d="M75.1 166.6 Q142.1 189.0 203.7 209.6"/><path class="k-head" d="M196.2 210.3 L203.7 209.6 L198.2 204.5"/><text class="k-name" x="144.3" y="182.1" text-anchor="middle">report_is</text></g><g class="k-arrow generator" data-arrow="21"><path class="k-shaft" d="M72.7 229.8 Q142.1 253.0 198.0 271.7"/><path class="k-head" d="M190.6 272.4 L198.0 271.7 L192.5 266.6"/><text class="k-name" x="135.3" y="266.3" text-anchor="middle">draft_is</text></g><g class="k-arrow generator" data-arrow="23"><path class="k-shaft" d="M81.0 285.0 Q142.1 285.0 184.6 285.0"/><path class="k-head" d="M177.7 288.1 L184.6 285.0 L177.7 281.9"/><text class="k-name" x="137.5" y="278.0" text-anchor="middle">survey_is</text></g><g class="k-arrow generator" data-arrow="24"><path class="k-shaft" d="M72.7 340.2 Q142.1 317.0 198.0 298.3"/><path class="k-head" d="M192.5 303.4 L198.0 298.3 L190.6 297.6"/><text class="k-name" x="135.3" y="311.7" text-anchor="middle">merge_is</text></g><g class="k-arrow generator" data-arrow="25"><path class="k-shaft" d="M72.7 404.2 Q142.1 381.0 195.1 363.3"/><path class="k-head" d="M189.5 368.4 L195.1 363.3 L187.6 362.6"/><text class="k-name" x="141.5" y="396.8" text-anchor="middle">check_is</text></g><g class="k-arrow generator" data-arrow="27"><path class="k-shaft" d="M67.0 463.3 Q142.1 413.0 210.9 367.0"/><path class="k-head" d="M206.9 373.3 L210.9 367.0 L203.5 368.2"/><text class="k-name" x="134.4" y="408.9" text-anchor="middle">review_is</text></g><g class="k-arrow generator" data-arrow="28"><path class="k-shaft" d="M67.0 527.3 Q142.1 477.0 212.8 429.7"/><path class="k-head" d="M208.8 436.1 L212.8 429.7 L205.4 431.0"/><text class="k-name" x="147.1" y="490.9" text-anchor="middle">accept_is</text></g><g class="k-arrow generator" data-arrow="30"><path class="k-shaft" d="M67.0 591.3 Q142.1 541.0 212.2 494.1"/><path class="k-head" d="M208.2 500.5 L212.2 494.1 L204.8 495.4"/><text class="k-name" x="147.0" y="555.0" text-anchor="middle">commit_is</text></g><g class="k-arrow generator" data-arrow="32"><path class="k-shaft" d="M60.8 654.6 Q142.1 573.0 219.3 495.5"/><path class="k-head" d="M216.6 502.6 L219.3 495.5 L212.3 498.2"/><text class="k-name" x="133.3" y="570.3" text-anchor="middle">note_is</text></g><g class="k-arrow generator" data-arrow="18"><path class="k-shaft" d="M259.1 235.1 Q334.2 285.0 411.1 336.0"/><path class="k-head" d="M403.7 334.8 L411.1 336.0 L407.1 329.7"/><text class="k-name" x="328.6" y="298.5" text-anchor="middle">request_is</text></g><g class="k-arrow generator" data-arrow="22"><path class="k-shaft" d="M273.6 296.9 Q334.2 317.0 407.0 341.1"/><path class="k-head" d="M399.6 341.9 L407.0 341.1 L401.5 336.1"/><text class="k-name" x="333.8" y="332.5" text-anchor="middle">generate_is</text></g><g class="k-arrow generator" data-arrow="26"><path class="k-shaft" d="M295.8 349.0 Q334.2 349.0 405.0 349.0"/><path class="k-head" d="M398.1 352.1 L405.0 349.0 L398.1 345.9"/><text class="k-name" x="342.3" y="364.0" text-anchor="middle">verify_is</text></g><g class="k-arrow generator" data-arrow="29"><path class="k-shaft" d="M270.4 402.2 Q334.2 381.0 407.0 356.9"/><path class="k-head" d="M401.5 361.9 L407.0 356.9 L399.6 356.1"/><text class="k-name" x="339.9" y="394.7" text-anchor="middle">decide_is</text></g><g class="k-arrow generator" data-arrow="31"><path class="k-shaft" d="M260.2 462.1 Q334.2 413.0 411.1 362.0"/><path class="k-head" d="M407.1 368.3 L411.1 362.0 L403.7 363.2"/><text class="k-name" x="341.0" y="425.7" text-anchor="middle">record_is</text></g><g class="k-obj" data-object="0"><ellipse cx="46.5" cy="29.0" rx="18.8" ry="13.0"/><text x="46.5" y="34.0" text-anchor="middle">Ask</text></g><g class="k-obj" data-object="1"><ellipse cx="237.8" cy="221.0" rx="34.4" ry="13.0"/><text x="237.8" y="226.0" text-anchor="middle">Request</text></g><g class="k-obj" data-object="2"><ellipse cx="46.5" cy="93.0" rx="30.5" ry="13.0"/><text x="46.5" y="98.0" text-anchor="middle">Prompt</text></g><g class="k-obj" data-object="3"><ellipse cx="46.5" cy="157.0" rx="30.5" ry="13.0"/><text x="46.5" y="162.0" text-anchor="middle">Report</text></g><g class="k-obj" data-object="4"><ellipse cx="46.5" cy="221.0" rx="26.6" ry="13.0"/><text x="46.5" y="226.0" text-anchor="middle">Draft</text></g><g class="k-obj" data-object="5"><ellipse cx="237.8" cy="285.0" rx="46.2" ry="13.0"/><text x="237.8" y="290.0" text-anchor="middle">Generation</text></g><g class="k-obj" data-object="6"><ellipse cx="46.5" cy="285.0" rx="30.5" ry="13.0"/><text x="46.5" y="290.0" text-anchor="middle">Survey</text></g><g class="k-obj" data-object="7"><ellipse cx="46.5" cy="349.0" rx="26.6" ry="13.0"/><text x="46.5" y="354.0" text-anchor="middle">Merge</text></g><g class="k-obj" data-object="8"><ellipse cx="46.5" cy="413.0" rx="26.6" ry="13.0"/><text x="46.5" y="418.0" text-anchor="middle">Check</text></g><g class="k-obj" data-object="9"><ellipse cx="237.8" cy="349.0" rx="54.0" ry="13.0"/><text x="237.8" y="354.0" text-anchor="middle">Verification</text></g><g class="k-obj" data-object="10"><ellipse cx="46.5" cy="477.0" rx="30.5" ry="13.0"/><text x="46.5" y="482.0" text-anchor="middle">Review</text></g><g class="k-obj" data-object="11"><ellipse cx="46.5" cy="541.0" rx="30.5" ry="13.0"/><text x="46.5" y="546.0" text-anchor="middle">Accept</text></g><g class="k-obj" data-object="12"><ellipse cx="237.8" cy="413.0" rx="38.4" ry="13.0"/><text x="237.8" y="418.0" text-anchor="middle">Decision</text></g><g class="k-obj" data-object="13"><ellipse cx="46.5" cy="605.0" rx="30.5" ry="13.0"/><text x="46.5" y="610.0" text-anchor="middle">Commit</text></g><g class="k-obj" data-object="14"><ellipse cx="237.8" cy="477.0" rx="42.3" ry="13.0"/><text x="237.8" y="482.0" text-anchor="middle">Recording</text></g><g class="k-obj" data-object="15"><ellipse cx="46.5" cy="669.0" rx="22.7" ry="13.0"/><text x="46.5" y="674.0" text-anchor="middle">Note</text></g><g class="k-obj" data-object="16"><ellipse cx="430.7" cy="349.0" rx="18.8" ry="13.0"/><text x="430.7" y="354.0" text-anchor="middle">Act</text></g></g></svg>

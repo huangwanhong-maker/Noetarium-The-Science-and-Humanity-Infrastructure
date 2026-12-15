@@ -1,0 +1,205 @@
+# The schema of records of acts
+# What a record of a project's acts is, stated as categories so that kategoria can say whether each claim holds: the
+# ontology of the kinds of event, the record as a typed event-coupling-primitive 2-complex, its typing equations, records
+# that hold and records that are refused, and the move of records to a later version of the ontology. A statement marked
+# "expect fails" on the line above it is meant to fail; every other holds. A line "# title Name: ..." names a drawing.
+
+# 1. The ontology of the kinds of event. A kind specialises a more general kind; every kind is an act. The order is thin:
+# a kind specialises another in at most one way.
+# title Kinds: The kinds of event, ordered by specialisation
+category Kinds {
+  ask_is      : Ask -> Request
+  prompt_is   : Prompt -> Request
+  report_is   : Report -> Request
+  draft_is    : Draft -> Generation
+  survey_is   : Survey -> Generation
+  merge_is    : Merge -> Generation
+  check_is    : Check -> Verification
+  review_is   : Review -> Verification
+  accept_is   : Accept -> Decision
+  commit_is   : Commit -> Recording
+  note_is     : Note -> Recording
+  request_is  : Request -> Act
+  generate_is : Generation -> Act
+  verify_is   : Verification -> Act
+  decide_is   : Decision -> Act
+  record_is   : Recording -> Act
+}
+check Kinds is thin
+find terminal in Kinds
+
+# Each general kind falls in one phase of a cycle, in order: asking, making, judging, keeping. The map is a functor of
+# orders: specialisation goes to the phase's own identity.
+category Phases {
+  objects Asking Making Judging Keeping Cycle
+  a : Asking -> Cycle
+  m : Making -> Cycle
+  j : Judging -> Cycle
+  k : Keeping -> Cycle
+}
+functor Phase : Kinds -> Phases {
+  Ask -> Asking; Prompt -> Asking; Report -> Asking; Request -> Asking
+  Draft -> Making; Survey -> Making; Merge -> Making; Generation -> Making
+  Check -> Judging; Review -> Judging; Accept -> Judging; Verification -> Judging; Decision -> Judging
+  Commit -> Keeping; Note -> Keeping; Recording -> Keeping
+  Act -> Cycle
+  ask_is -> id Asking; prompt_is -> id Asking; report_is -> id Asking
+  draft_is -> id Making; survey_is -> id Making; merge_is -> id Making
+  check_is -> id Judging; review_is -> id Judging; accept_is -> id Judging
+  commit_is -> id Keeping; note_is -> id Keeping
+  request_is -> a; generate_is -> m; verify_is -> j; decide_is -> j; record_is -> k
+}
+
+# 2. A record as a typed 2-complex. Its events are vertices, each of a kind and performed by an actor; its couplings are
+# directed edges between events, each of a coupling kind; its primitives are faces, each bounded by sides, a side lying
+# along a coupling. The type complex is part of the schema: a coupling kind runs from one kind of event to another, a side
+# kind belongs to a primitive kind and lies along a coupling kind. The equations say that the record is typed by it: the
+# kinds at a coupling's ends are the ends of its kind, and a side's kind agrees with its face's kind and its coupling's kind.
+# An event's kind fixes the role of its actor: the reserved kinds are performed by persons.
+# title Record: A record of acts as a typed event-coupling-primitive complex
+category Record {
+  src       : Coupling -> Event
+  tgt       : Coupling -> Event
+  kind      : Event -> Kind
+  ckind     : Coupling -> CouplingKind
+  from      : CouplingKind -> Kind
+  to        : CouplingKind -> Kind
+  side_of   : Side -> Primitive
+  along     : Side -> Coupling
+  pkind     : Primitive -> PrimitiveKind
+  skind     : Side -> SideKind
+  sk_of     : SideKind -> PrimitiveKind
+  sk_along  : SideKind -> CouplingKind
+  actor     : Event -> Actor
+  role      : Actor -> Role
+  performer : Kind -> Role
+  from . ckind = kind . src
+  to . ckind = kind . tgt
+  sk_of . skind = pkind . side_of
+  sk_along . skind = ckind . along
+  performer . kind = role . actor
+}
+check from . ckind = kind . src in Record
+check performer . kind = role . actor in Record
+
+# One cycle of a record, as the grammar of the paper derives it: the person's opening request, then a person asks,
+# an agent drafts and checks, another agent reviews, the person accepts and the agent commits. The gate is a primitive:
+# the face bounded by the acceptance's coupling to the commit, the draft's use by the commit, and the draft's use by
+# the acceptance (a triangle of couplings).
+# title Cycle: One cycle of a record on the schema
+sets Cycle : Record {
+  Role = {person, agent}
+  Kind = {ask, draft, check, review, accept, commit}
+  performer : ask -> person, draft -> agent, check -> agent, review -> agent, accept -> person, commit -> agent
+  Actor = {p, a, b}
+  role : p -> person, a -> agent, b -> agent
+  Event = {e0, e1, e2, e3, e4, e5, e6}
+  kind : e0 -> ask, e1 -> ask, e2 -> draft, e3 -> check, e4 -> review, e5 -> accept, e6 -> commit
+  actor : e0 -> p, e1 -> p, e2 -> a, e3 -> a, e4 -> b, e5 -> p, e6 -> a
+  CouplingKind = {follows, answers, checks, reviews, weighs, accepts, keeps, uses}
+  from : follows -> ask, answers -> ask, checks -> draft, reviews -> check, weighs -> review, accepts -> accept, keeps -> draft, uses -> draft
+  to : follows -> ask, answers -> draft, checks -> check, reviews -> review, weighs -> accept, accepts -> commit, keeps -> commit, uses -> accept
+  Coupling = {c0, c1, c2, c3, c4, c5, c6, c7}
+  src : c0 -> e0, c1 -> e1, c2 -> e2, c3 -> e3, c4 -> e4, c5 -> e5, c6 -> e2, c7 -> e2
+  tgt : c0 -> e1, c1 -> e2, c2 -> e3, c3 -> e4, c4 -> e5, c5 -> e6, c6 -> e6, c7 -> e5
+  ckind : c0 -> follows, c1 -> answers, c2 -> checks, c3 -> reviews, c4 -> weighs, c5 -> accepts, c6 -> keeps, c7 -> uses
+  PrimitiveKind = {gate}
+  Primitive = {g1}
+  pkind : g1 -> gate
+  SideKind = {g_accepts, g_keeps, g_uses}
+  sk_of : g_accepts -> gate, g_keeps -> gate, g_uses -> gate
+  sk_along : g_accepts -> accepts, g_keeps -> keeps, g_uses -> uses
+  Side = {s1, s2, s3}
+  side_of : s1 -> g1, s2 -> g1, s3 -> g1
+  along : s1 -> c5, s2 -> c6, s3 -> c7
+  skind : s1 -> g_accepts, s2 -> g_keeps, s3 -> g_uses
+}
+
+# An acceptance performed by an agent is refused: the reserved kinds are performed by persons.
+# expect fails
+sets AgentAccepts : Record {
+  Role = {person, agent}
+  Kind = {draft, accept}
+  performer : draft -> agent, accept -> person
+  Actor = {a}
+  role : a -> agent
+  Event = {e1, e2}
+  kind : e1 -> draft, e2 -> accept
+  actor : e1 -> a, e2 -> a
+  CouplingKind = {uses}
+  from : uses -> draft
+  to : uses -> accept
+  Coupling = {c1}
+  src : c1 -> e1
+  tgt : c1 -> e2
+  ckind : c1 -> uses
+  PrimitiveKind = {}
+  Primitive = {}
+  SideKind = {}
+  Side = {}
+}
+
+# A commit typed as answering a request is refused: a coupling's kind fixes the kinds at its ends.
+# expect fails
+sets Mistyped : Record {
+  Role = {person, agent}
+  Kind = {ask, commit}
+  performer : ask -> person, commit -> agent
+  Actor = {p, a}
+  role : p -> person, a -> agent
+  Event = {e1, e2}
+  kind : e1 -> commit, e2 -> ask
+  actor : e1 -> a, e2 -> p
+  CouplingKind = {answers}
+  from : answers -> ask
+  to : answers -> commit
+  Coupling = {c1}
+  src : c1 -> e1
+  tgt : c1 -> e2
+  ckind : c1 -> answers
+  PrimitiveKind = {}
+  Primitive = {}
+  SideKind = {}
+  Side = {}
+}
+
+# 3. Records between versions of the ontology. A later version records where each event happened: a workspace, with the
+# version of the machinery that ran there. The earlier schema sits within it; a record is pushed forward by the left Kan
+# extension (with no workspace and no version, since nothing in it says what they were) and a later record is pulled back
+# (its workspaces set aside, nothing else lost).
+# title RecordPlaced: A record whose events are placed in workspaces with the version of their machinery
+category RecordPlaced {
+  src       : Coupling -> Event
+  tgt       : Coupling -> Event
+  kind      : Event -> Kind
+  ckind     : Coupling -> CouplingKind
+  from      : CouplingKind -> Kind
+  to        : CouplingKind -> Kind
+  side_of   : Side -> Primitive
+  along     : Side -> Coupling
+  pkind     : Primitive -> PrimitiveKind
+  skind     : Side -> SideKind
+  sk_of     : SideKind -> PrimitiveKind
+  sk_along  : SideKind -> CouplingKind
+  actor     : Event -> Actor
+  role      : Actor -> Role
+  performer : Kind -> Role
+  at        : Event -> Workspace
+  machinery : Workspace -> Version
+  from . ckind = kind . src
+  to . ckind = kind . tgt
+  sk_of . skind = pkind . side_of
+  sk_along . skind = ckind . along
+  performer . kind = role . actor
+}
+functor Place : Record -> RecordPlaced {
+  Coupling -> Coupling; Event -> Event; Kind -> Kind; CouplingKind -> CouplingKind; Side -> Side; Primitive -> Primitive
+  PrimitiveKind -> PrimitiveKind; SideKind -> SideKind; Actor -> Actor; Role -> Role
+  src -> src; tgt -> tgt; kind -> kind; ckind -> ckind; from -> from; to -> to; side_of -> side_of; along -> along
+  pkind -> pkind; skind -> skind; sk_of -> sk_of; sk_along -> sk_along; actor -> actor; role -> role; performer -> performer
+}
+check Place is full
+check Place is faithful
+# The cycle pushed forward, and pulled back again.
+sets CyclePlaced = lan Cycle Place
+sets CycleAgain = pullback CyclePlaced Place

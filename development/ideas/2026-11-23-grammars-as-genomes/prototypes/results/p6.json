@@ -1,0 +1,124 @@
+{
+ "beta": 0.8,
+ "a_duality": {
+  "complexes": 60,
+  "groups": [
+   2,
+   3,
+   4
+  ],
+  "max_relative_difference": 5.424706190876821e-15
+ },
+ "b_factorisation": {
+  "records": 40,
+  "groups": [
+   2,
+   3
+  ],
+  "compared_by_spin_foam_sum": 39,
+  "compared_by_elimination": 1,
+  "max_relative_difference": 6.811229349379676e-15,
+  "max_count_difference": 0,
+  "largest_record_couplings": 36,
+  "largest_record_faces": 15,
+  "panels_in_records": 19
+ },
+ "b_small_brute_force": {
+  "records": 7,
+  "max_relative_difference": 1.8935485593587587e-12
+ },
+ "d_tilt": {
+  "group": 2,
+  "derivations": 340,
+  "derivations_summed_exactly": 252,
+  "max_probability_difference": 2.7755575615628914e-17,
+  "absolute_tilt": {
+   "recursion_factor": 1.481743,
+   "diverges": true
+  },
+  "renormalised_weights": {
+   "p1": 0.365002,
+   "p2": 0.634998,
+   "p3": 1.0,
+   "p4": 0.6,
+   "p5": 0.4,
+   "p6": 0.66142,
+   "p7": 0.33858
+  },
+  "renormalised_sums": {
+   "Work": 1.0,
+   "Gate": 1.0,
+   "Cycle": 1.0,
+   "Project": 1.0
+  },
+  "production_factors": {
+   "p1": 1.0,
+   "p2": 1.0,
+   "p3": 1.0,
+   "p4": 1.0,
+   "p5": 1.0,
+   "p6": 1.0,
+   "p7": 1.194432
+  },
+  "partition_function_project": 1.159806
+ },
+ "e_closure": [
+  {
+   "group": 2,
+   "cycles": 2,
+   "couplings": 19,
+   "faces": 5,
+   "spin_foam": 4.83169681778225,
+   "admissible_labellings": 2,
+   "elimination": 4.831696817782228,
+   "brute_force": 4.8316968178089805,
+   "product_of_parts": 4.2792073833682815,
+   "elimination_matches": true,
+   "brute_matches": true,
+   "brute_relative_difference": 5.532345825366652e-12,
+   "product_matches": false,
+   "zhat_whole": 1.1291102264782242,
+   "zhat_product_of_instances": 1.0,
+   "largest_scope": 9,
+   "largest_interface": 3
+  },
+  {
+   "group": 2,
+   "cycles": 3,
+   "couplings": 30,
+   "faces": 9,
+   "spin_foam": 17.744639316736645,
+   "admissible_labellings": 4,
+   "elimination": 17.744639316736123,
+   "brute_force": null,
+   "product_of_parts": 13.691593658791536,
+   "elimination_matches": true,
+   "brute_matches": null,
+   "brute_relative_difference": null,
+   "product_matches": false,
+   "zhat_whole": 1.29602438977895,
+   "zhat_product_of_instances": 1.0,
+   "largest_scope": 15,
+   "largest_interface": 6
+  },
+  {
+   "group": 3,
+   "cycles": 2,
+   "couplings": 19,
+   "faces": 5,
+   "spin_foam": 2.4485001756759845,
+   "admissible_labellings": 3,
+   "elimination": 2.4485001756756737,
+   "brute_force": null,
+   "product_of_parts": 2.3736170235562564,
+   "elimination_matches": true,
+   "brute_matches": null,
+   "brute_relative_difference": null,
+   "product_matches": false,
+   "zhat_whole": 1.0315481189158033,
+   "zhat_product_of_instances": 1.0,
+   "largest_scope": 9,
+   "largest_interface": 3
+  }
+ ]
+}

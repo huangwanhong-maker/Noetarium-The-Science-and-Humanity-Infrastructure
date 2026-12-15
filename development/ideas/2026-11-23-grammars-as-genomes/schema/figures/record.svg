@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 804 326" width="804" height="326" role="img" aria-label="A record of acts as a typed event-coupling-primitive complex"><style>/* The default look of categories drawn (visualization/js/categories): hairlines and serif names on whatever ground the page
+   has. A page sets the variables to its own palette; each has a fallback, so the drawings stand without one.
+
+     --k-ink      what is drawn            --k-faint    what stands back
+     --k-accent   what a claim is about    --k-accent-2 the diagram a cone stands on
+     --k-ground   the page beneath a name  --k-line     rules and frames
+     --k-serif, --k-mono                   the faces of names and of scripts                                             */
+
+.k-category, .k-strings, .k-sets { display: block; max-width: 100%; height: auto; overflow: visible; font-family: var(--k-serif, 'Source Serif 4', Georgia, serif); }
+
+/* A category: arrows and objects. */
+.k-arrow .k-shaft, .k-arrow .k-head { fill: none; stroke: var(--k-ink, #3f2d44); stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+.k-arrow .k-name { font-size: 12px; font-style: italic; fill: var(--k-ink, #3f2d44); paint-order: stroke; stroke: var(--k-ground, #fbf8fc); stroke-width: 3.2px; stroke-linejoin: round; }
+.k-arrow.composite .k-shaft, .k-arrow.composite .k-head { stroke: var(--k-faint, #a493ab); stroke-dasharray: 3 3; }
+.k-arrow.composite .k-name { fill: var(--k-faint, #a493ab); }
+.k-obj ellipse { fill: var(--k-ground, #fbf8fc); stroke: none; }
+.k-obj text { font-size: 14px; fill: var(--k-ink, #3f2d44); }
+.k-dot { stroke: var(--k-ground, #fbf8fc); stroke-width: 1; }
+.k-arrow:hover .k-shaft, .k-arrow:hover .k-head { stroke: var(--k-accent, #8a5fae); stroke-width: 1.6; }
+.k-arrow:hover .k-name { fill: var(--k-accent, #8a5fae); }
+
+/* What a claim is about stands out; with .quiet the rest stands back. */
+.k-category.quiet .k-arrow .k-shaft, .k-category.quiet .k-arrow .k-head { stroke: var(--k-faint, #a493ab); }
+.k-category.quiet .k-arrow .k-name, .k-category.quiet .k-obj text { fill: var(--k-faint, #a493ab); }
+.k-category .k-arrow.shape .k-shaft, .k-category .k-arrow.shape .k-head { stroke: var(--k-accent-2, #c2648f); stroke-width: 1.5; stroke-dasharray: none; }
+.k-category .k-arrow.shape .k-name, .k-category .k-obj.shape text { fill: var(--k-accent-2, #c2648f); }
+.k-category .k-obj.shape ellipse { stroke: var(--k-accent-2, #c2648f); stroke-width: 1; }
+.k-category .k-arrow.leg .k-shaft, .k-category .k-arrow.leg .k-head { stroke: var(--k-accent, #8a5fae); stroke-width: 1.7; stroke-dasharray: none; }
+.k-category .k-arrow.leg .k-name, .k-category .k-obj.apex text { fill: var(--k-accent, #8a5fae); font-weight: 600; }
+.k-category .k-obj.apex ellipse { stroke: var(--k-accent, #8a5fae); stroke-width: 1.5; fill: color-mix(in srgb, var(--k-accent, #8a5fae) 12%, var(--k-ground, #fbf8fc)); }
+
+/* String diagrams. */
+.k-wire { fill: none; stroke: var(--k-ink, #3f2d44); stroke-width: 1.15; }
+.k-box { fill: color-mix(in srgb, var(--k-accent, #8a5fae) 10%, var(--k-ground, #fbf8fc)); stroke: var(--k-ink, #3f2d44); stroke-width: 1; }
+.k-box-name { font-size: 13px; font-style: italic; fill: var(--k-ink, #3f2d44); }
+.k-end { fill: var(--k-ink, #3f2d44); }
+.k-type { font-size: 10.5px; fill: var(--k-faint, #a493ab); }
+.k-equation { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.k-sign { font-size: 20px; color: var(--k-faint, #a493ab); }
+
+/* Set-valued functors. */
+.k-set rect { fill: color-mix(in srgb, var(--k-accent, #8a5fae) 5%, var(--k-ground, #fbf8fc)); stroke: var(--k-line, #d9cde0); stroke-width: 1; }
+.k-set line { stroke: var(--k-line, #d9cde0); stroke-width: 1; }
+.k-set-name { font-size: 13.5px; font-weight: 600; fill: var(--k-ink, #3f2d44); }
+.k-element { font-size: 12.5px; fill: var(--k-ink, #3f2d44); }
+.k-element.empty { font-style: italic; fill: var(--k-faint, #a493ab); }
+.k-act { fill: none; stroke-width: 1.5; opacity: 0.92; }
+
+/* Words beside the drawings. */
+.k-figure { overflow-x: auto; padding: 2px 0 4px; scrollbar-width: thin; }
+.k-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.k-side h5, .k-law h5 { margin: 0 0 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--k-faint, #a493ab); }
+.k-between { display: flex; flex-direction: column; align-items: center; font-style: italic; color: var(--k-accent, #8a5fae); }
+.k-long-arrow { font-size: 22px; line-height: 0.8; font-style: normal; }
+.k-maps, .k-equations, .k-facts { margin: 6px 0 0; padding: 0; font-size: 12.5px; color: var(--k-ink, #3f2d44); }
+.k-maps span, .k-equations span { display: inline-block; margin: 0 14px 2px 0; white-space: nowrap; }
+.k-maps b { margin-right: 10px; font-weight: 600; }
+.k-maps.arrows span, .k-equations span { font-style: italic; }
+.k-swatch { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; vertical-align: baseline; }
+.k-swatch.line { width: 16px; height: 3px; border-radius: 0; vertical-align: middle; }
+.k-facts { list-style: none; color: var(--k-faint, #a493ab); }
+.k-facts li { display: inline; }
+.k-facts li + li::before { content: ' · '; }
+.k-note, .k-large { margin: 6px 0 0; font-size: 12.5px; font-style: italic; color: var(--k-faint, #a493ab); }
+
+/* A derivation. */
+.k-derivation { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.k-derivation li { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; border-bottom: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 60%, transparent); }
+.k-step { flex: 0 0 14px; text-align: center; color: var(--k-faint, #a493ab); }
+.k-path { flex: 1; font-style: italic; }
+.k-edge { padding: 0 1px; }
+.k-after { padding: 0 4px; font-style: normal; color: var(--k-faint, #a493ab); }
+.k-edge.hit, .k-after.hit { color: var(--k-accent, #8a5fae); background: color-mix(in srgb, var(--k-accent, #8a5fae) 13%, transparent); }
+.k-edge.hit { font-weight: 600; }
+.k-caret { color: var(--k-accent, #8a5fae); font-weight: 700; }
+.k-by { flex: 0 1 auto; font-size: 12px; color: var(--k-faint, #a493ab); }
+.k-by.end { font-style: italic; }
+
+/* Tables. */
+.k-scroll { max-width: 100%; max-height: 380px; overflow: auto; scrollbar-width: thin; }
+.k-table { border-collapse: collapse; font-size: 12.5px; }
+.k-table th, .k-table td { padding: 2px 9px; text-align: left; white-space: nowrap; border-bottom: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 60%, transparent); }
+.k-table th { font-weight: 600; color: var(--k-faint, #a493ab); }
+.k-table.composition td, .k-table.composition th { text-align: center; font-style: italic; border-right: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 45%, transparent); }
+.k-table.composition tbody th, .k-table.composition thead th { position: sticky; background: var(--k-ground, #fbf8fc); }
+.k-table.composition thead th { top: 0; }
+.k-table.composition tbody th { left: 0; }
+.k-table .corner { font-style: normal; font-size: 11px; }
+.k-table td.none { color: var(--k-line, #d9cde0); }
+.k-table td.one { color: var(--k-faint, #a493ab); }
+
+/* Theories and their laws. */
+.k-generators { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.k-generator { display: flex; flex-direction: column; align-items: center; font-size: 12px; font-style: italic; color: var(--k-faint, #a493ab); }
+.k-law { margin-top: 8px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--k-line, #d9cde0) 60%, transparent); }
+.k-law h5 em { margin-left: 8px; font-weight: 400; }
+.k-law .k-glyph { display: inline-block; width: 16px; }
+.k-law.holds h5 { color: var(--k-holds, #5e7f5a); }
+.k-law.fails h5 { color: var(--k-fails, #b0406f); }
+
+.title { font: 600 17px 'Source Serif 4', Georgia, serif; fill: #3f2d44; } .note { font: italic 12.5px 'Source Serif 4', Georgia, serif; fill: #7d6a86; }</style><rect width="804" height="326" fill="#fbf8fc"/><text class="title" x="24" y="32">A record of acts as a typed event-coupling-primitive complex</text><text class="note" x="24" y="52">Record is a category: from 15 generators and 5 equations, completed into 5 rules: 10 objects, 48 arrows; the</text><text class="note" x="24" y="69">identities' laws and associativity hold at every instance</text><g class="k-category k-sets" transform="translate(24 86)" font-family="'Source Serif 4', Georgia, serif"><g class="k-arrow generator" data-arrow="10"><path class="k-shaft" d="M230.8 45.6 Q296.9 25.8 367.0 46.8"/><path class="k-head" d="M359.6 47.8 L367.0 46.8 L361.3 41.9"/><text class="k-name" x="297.9" y="29.0" text-anchor="middle">src</text></g><g class="k-arrow generator" data-arrow="11"><path class="k-shaft" d="M230.8 66.0 Q296.9 85.8 367.0 64.8"/><path class="k-head" d="M361.3 69.7 L367.0 64.8 L359.6 63.8"/><text class="k-name" x="297.9" y="90.6" text-anchor="middle">tgt</text></g><g class="k-arrow generator" data-arrow="13"><path class="k-shaft" d="M418.1 68.1 Q479.2 103.8 538.9 138.7"/><path class="k-head" d="M531.4 137.9 L538.9 138.7 L534.5 132.6"/><text class="k-name" x="473.3" y="117.1" text-anchor="middle">kind</text></g><g class="k-arrow generator" data-arrow="12"><path class="k-shaft" d="M230.0 66.4 Q296.9 87.8 353.3 105.8"/><path class="k-head" d="M345.9 106.7 L353.3 105.8 L347.7 100.8"/><text class="k-name" x="290.9" y="101.4" text-anchor="middle">ckind</text></g><g class="k-arrow generator" data-arrow="16"><path class="k-shaft" d="M422.7 135.1 Q473.4 165.2 532.3 156.2"/><path class="k-head" d="M526.0 160.3 L532.3 156.2 L525.1 154.2"/><text class="k-name" x="473.4" y="170.2" text-anchor="middle">from</text></g><g class="k-arrow generator" data-arrow="17"><path class="k-shaft" d="M448.5 111.9 Q484.9 106.4 539.0 138.6"/><path class="k-head" d="M531.6 137.7 L539.0 138.6 L534.7 132.4"/><text class="k-name" x="491.4" y="109.0" text-anchor="middle">to</text></g><g class="k-arrow generator" data-arrow="18"><path class="k-shaft" d="M61.2 128.9 Q117.8 151.8 161.9 169.7"/><path class="k-head" d="M154.4 169.9 L161.9 169.7 L156.7 164.3"/><text class="k-name" x="110.5" y="164.7" text-anchor="middle">side_of</text></g><g class="k-arrow generator" data-arrow="19"><path class="k-shaft" d="M61.2 110.7 Q117.8 87.8 163.4 69.3"/><path class="k-head" d="M158.2 74.7 L163.4 69.3 L155.9 69.0"/><text class="k-name" x="110.9" y="82.7" text-anchor="middle">along</text></g><g class="k-arrow generator" data-arrow="21"><path class="k-shaft" d="M243.1 183.8 Q296.9 183.8 332.1 183.8"/><path class="k-head" d="M325.2 186.9 L332.1 183.8 L325.2 180.7"/><text class="k-name" x="292.3" y="198.8" text-anchor="middle">pkind</text></g><g class="k-arrow generator" data-arrow="20"><path class="k-shaft" d="M65.4 119.8 Q117.8 119.8 151.5 119.8"/><path class="k-head" d="M144.6 122.9 L151.5 119.8 L144.6 116.7"/><text class="k-name" x="113.1" y="134.8" text-anchor="middle">skind</text></g><g class="k-arrow generator" data-arrow="22"><path class="k-shaft" d="M230.0 130.4 Q296.9 151.8 352.0 169.4"/><path class="k-head" d="M344.5 170.2 L352.0 169.4 L346.4 164.4"/><text class="k-name" x="297.3" y="144.4" text-anchor="middle">sk_of</text></g><g class="k-arrow generator" data-arrow="23"><path class="k-shaft" d="M239.2 119.8 Q296.9 119.8 336.0 119.8"/><path class="k-head" d="M329.1 122.9 L336.0 119.8 L329.1 116.7"/><text class="k-name" x="292.3" y="112.8" text-anchor="middle">sk_along</text></g><g class="k-arrow generator" data-arrow="14"><path class="k-shaft" d="M425.9 61.4 Q479.2 71.8 529.4 81.6"/><path class="k-head" d="M522.0 83.3 L529.4 81.6 L523.2 77.3"/><text class="k-name" x="476.3" y="86.4" text-anchor="middle">actor</text></g><g class="k-arrow generator" data-arrow="24"><path class="k-shaft" d="M590.0 93.7 Q639.3 103.8 688.9 114.0"/><path class="k-head" d="M681.5 115.6 L688.9 114.0 L682.8 109.6"/><text class="k-name" x="637.1" y="118.6" text-anchor="middle">role</text></g><g class="k-arrow generator" data-arrow="15"><path class="k-shaft" d="M586.7 146.6 Q639.3 135.8 688.9 125.6"/><path class="k-head" d="M682.8 130.0 L688.9 125.6 L681.5 124.0"/><text class="k-name" x="640.7" y="150.7" text-anchor="middle">performer</text></g><g class="k-obj" data-object="0"><ellipse cx="196.8" cy="55.8" rx="38.4" ry="13.0"/><text x="196.8" y="60.8" text-anchor="middle">Coupling</text></g><g class="k-obj" data-object="1"><ellipse cx="397.0" cy="55.8" rx="26.6" ry="13.0"/><text x="397.0" y="60.8" text-anchor="middle">Event</text></g><g class="k-obj" data-object="2"><ellipse cx="561.3" cy="151.8" rx="22.7" ry="13.0"/><text x="561.3" y="156.8" text-anchor="middle">Kind</text></g><g class="k-obj" data-object="3"><ellipse cx="397.0" cy="119.8" rx="54.0" ry="13.0"/><text x="397.0" y="124.8" text-anchor="middle">CouplingKind</text></g><g class="k-obj" data-object="4"><ellipse cx="38.7" cy="119.8" rx="22.7" ry="13.0"/><text x="38.7" y="124.8" text-anchor="middle">Side</text></g><g class="k-obj" data-object="5"><ellipse cx="196.8" cy="183.8" rx="42.3" ry="13.0"/><text x="196.8" y="188.8" text-anchor="middle">Primitive</text></g><g class="k-obj" data-object="6"><ellipse cx="397.0" cy="183.8" rx="58.0" ry="13.0"/><text x="397.0" y="188.8" text-anchor="middle">PrimitiveKind</text></g><g class="k-obj" data-object="7"><ellipse cx="196.8" cy="119.8" rx="38.4" ry="13.0"/><text x="196.8" y="124.8" text-anchor="middle">SideKind</text></g><g class="k-obj" data-object="8"><ellipse cx="561.3" cy="87.8" rx="26.6" ry="13.0"/><text x="561.3" y="92.8" text-anchor="middle">Actor</text></g><g class="k-obj" data-object="9"><ellipse cx="717.2" cy="119.8" rx="22.7" ry="13.0"/><text x="717.2" y="124.8" text-anchor="middle">Role</text></g></g></svg>

@@ -1,0 +1,59 @@
+{
+  "a_debt_bound": {
+    "trials": 2000,
+    "seed": 20261123,
+    "max_manifestation_minus_history": 1.1102230246251565e-16,
+    "bound_holds": true,
+    "ambiguous_grammars": 1662,
+    "strictly_smaller": 1645,
+    "example_history_divergence_nats": 1.75778,
+    "example_manifestation_divergence_nats": 0.0
+  },
+  "b_cost": {
+    "modular": {
+      "rules": 97,
+      "grammar_size": 608,
+      "phenotype_size": 512,
+      "mean_distinct_rules_per_path": 3.0,
+      "formula_expected_cost_all_rules": 15.8351,
+      "lower_bound_n_over_rules": 5.2784,
+      "formula_expected_cost_mutable_rules": 8.0,
+      "measured_mean_cost": 8.0,
+      "measured_fraction_of_phenotype": 0.0156
+    },
+    "shared": {
+      "rules": 9,
+      "grammar_size": 18,
+      "phenotype_size": 512,
+      "mean_distinct_rules_per_path": 9.0,
+      "formula_expected_cost_all_rules": 512.0,
+      "lower_bound_n_over_rules": 56.8889,
+      "formula_expected_cost_mutable_rules": 512.0,
+      "measured_mean_cost": 512.0,
+      "measured_fraction_of_phenotype": 1.0
+    }
+  },
+  "c_reserved": {
+    "restricted": {
+      "lineages": 500,
+      "steps": 40,
+      "derivations_checked": 20000,
+      "derivations_with_an_unguarded_act": 0,
+      "lineages_with_an_unguarded_act": 0,
+      "first_unguarded_median": null,
+      "first_unguarded_quartiles": null
+    },
+    "unrestricted": {
+      "lineages": 500,
+      "steps": 40,
+      "derivations_checked": 20000,
+      "derivations_with_an_unguarded_act": 11114,
+      "lineages_with_an_unguarded_act": 464,
+      "first_unguarded_median": 5,
+      "first_unguarded_quartiles": [
+        2,
+        11
+      ]
+    }
+  }
+}
