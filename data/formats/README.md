@@ -25,8 +25,8 @@ Datasets arrive in many formats. This module reads them into plain arrays and di
 | [`unvotes.py`](unvotes.py) | The UN General Assembly's recorded votes as the Dag Hammarskjöld Library publishes them (ADR 0132): the CSV read as a stream, a session, a period or a subject at a time, into members by resolutions, yes 1, no 0, and an abstention read as missing or as no by a declared choice, the raw codes kept; unanimous resolutions set aside on request. Standard library only. | draft |
 | [`pabulib.py`](pabulib.py) | Participatory budgets in Pabulib's `.pb` format ([ADR 0136](../../development/decisions/0136-allocation-under-scarcity.md)): META, PROJECTS and VOTES read as written; an election of projects by index with their costs, names, categories, places and the city's selection, and every voter's approval set (a repeated approval read once, a project not listed left out and counted), the voters' other columns kept. Ordinal and cumulative ballots are read as the projects each voter named, and said to be. Standard library only. | draft |
 | [`orlib.py`](orlib.py) | The OR-Library's benchmark files ([ADR 0141](../../development/decisions/0141-evolutionary-allocation-on-real-problems-and-records.md)): multidimensional knapsacks (`mknap1`, `mknapcb1`–`9`: the count, then each problem's items, constraints, optimum, profits, weights and capacities) and generalised assignment problems (`gap1`–`gap12`: agents, jobs, costs, resources, capacities), each read whole and refused when it ends early or runs on; the best values of `mkcbres.txt` and the optima of `gapinfo`. The C++ reader of the same files is heuresis's `benchmarks/orlib.hpp`. Standard library only. | draft |
+| [`fits.py`](fits.py) | FITS 4.0 ([ADR 0249](../../development/decisions/0249-planets-crossing-their-stars.md)): headers (strings continued over cards, undefined values, HIERARCH), images with `BSCALE`, `BZERO` and `BLANK`, and binary tables with `TSCAL`, `TZERO`, `TNULL` and `TDIM`, from bytes or a file, gzipped or not; `verify()` checks `DATASUM` and `CHECKSUM`. Columns of varying length, ASCII tables and compressed images are refused by name. Needs numpy for arrays. | draft |
 | netCDF-4 / HDF5 | Climate-model output (CMIP), reanalyses | planned |
-| FITS | Astronomical images and tables | planned |
 | Zarr | Cloud-native arrays | planned |
 
 ## 3. References
@@ -37,4 +37,5 @@ Datasets arrive in many formats. This module reads them into plain arrays and di
 - OGC 19-008r4, *GeoTIFF Standard* 1.1 (2019); OGC 21-026, *Cloud Optimized GeoTIFF* (2023).
 - Karney, C. F. F. (2011), Transverse Mercator with an accuracy of a few nanometers, *J. Geodesy* 85, 475–485.
 - RFC 7946, *The GeoJSON Format* (2016).
+- IAU FITS Working Group (2018), *Definition of the Flexible Image Transport System*, version 4.0; appendix J, the checksum keywords.
 - DDI Alliance (2014), *DDI-Codebook 2.5*, https://ddialliance.org/Specification/DDI-Codebook/2.5/.

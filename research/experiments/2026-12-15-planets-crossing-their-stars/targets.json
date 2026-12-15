@@ -1,0 +1,1098 @@
+{
+ "rule": "the first of each class in the order of the SHA-256 of the star's number",
+ "range_days": [
+  0.5,
+  60.0
+ ],
+ "source": "NASA Exoplanet Archive: cumulative; q1_q17_dr25_stellar",
+ "classes": {
+  "planets": {
+   "among": 1752,
+   "stars": [
+    {
+     "kic": 8507475,
+     "objects": [
+      {
+       "name": "K04300.01",
+       "planet": "Kepler-1585 b",
+       "disposition": "CONFIRMED",
+       "period": 3.58273837,
+       "epoch": 134.95108,
+       "duration_h": 1.523,
+       "depth_ppm": 360.5,
+       "radius": 1.64,
+       "snr": 11.6
+      }
+     ]
+    },
+    {
+     "kic": 8007644,
+     "objects": [
+      {
+       "name": "K02328.01",
+       "planet": "Kepler-1192 b",
+       "disposition": "CONFIRMED",
+       "period": 25.2034128,
+       "epoch": 137.56393,
+       "duration_h": 4.515,
+       "depth_ppm": 697.1,
+       "radius": 2.42,
+       "snr": 22.3
+      }
+     ]
+    },
+    {
+     "kic": 6034945,
+     "objects": [
+      {
+       "name": "K01683.01",
+       "planet": "Kepler-927 b",
+       "disposition": "CONFIRMED",
+       "period": 9.11500269,
+       "epoch": 133.97523,
+       "duration_h": 4.558,
+       "depth_ppm": 268.3,
+       "radius": 1.78,
+       "snr": 21.7
+      }
+     ]
+    },
+    {
+     "kic": 3234843,
+     "objects": [
+      {
+       "name": "K03057.01",
+       "planet": "Kepler-405 c",
+       "disposition": "CONFIRMED",
+       "period": 29.72722,
+       "epoch": 134.6581,
+       "duration_h": 3.45,
+       "depth_ppm": 1010.2,
+       "radius": 3.02,
+       "snr": 19.4
+      },
+      {
+       "name": "K03057.02",
+       "planet": "Kepler-405 b",
+       "disposition": "CONFIRMED",
+       "period": 10.61368712,
+       "epoch": 140.85316,
+       "duration_h": 3.498,
+       "depth_ppm": 559.8,
+       "radius": 2.06,
+       "snr": 18.9
+      }
+     ]
+    },
+    {
+     "kic": 8226994,
+     "objects": [
+      {
+       "name": "K00906.01",
+       "planet": "Kepler-250 c",
+       "disposition": "CONFIRMED",
+       "period": 7.15681552,
+       "epoch": 174.13511,
+       "duration_h": 2.5882,
+       "depth_ppm": 867.0,
+       "radius": 2.47,
+       "snr": 47.7
+      },
+      {
+       "name": "K00906.02",
+       "planet": "Kepler-250 d",
+       "disposition": "CONFIRMED",
+       "period": 17.64830851,
+       "epoch": 133.54533,
+       "duration_h": 2.0873,
+       "depth_ppm": 763.3,
+       "radius": 2.43,
+       "snr": 23.8
+      },
+      {
+       "name": "K00906.03",
+       "planet": "Kepler-250 b",
+       "disposition": "CONFIRMED",
+       "period": 4.14810719,
+       "epoch": 133.3881,
+       "duration_h": 2.535,
+       "depth_ppm": 175.2,
+       "radius": 1.08,
+       "snr": 12.9
+      }
+     ]
+    },
+    {
+     "kic": 11568987,
+     "objects": [
+      {
+       "name": "K00354.01",
+       "planet": "Kepler-534 b",
+       "disposition": "CONFIRMED",
+       "period": 15.95995611,
+       "epoch": 171.52098,
+       "duration_h": 4.3149,
+       "depth_ppm": 523.2,
+       "radius": 2.27,
+       "snr": 70.9
+      },
+      {
+       "name": "K00354.02",
+       "planet": "Kepler-534 c",
+       "disposition": "CONFIRMED",
+       "period": 7.37867551,
+       "epoch": 135.82271,
+       "duration_h": 3.349,
+       "depth_ppm": 125.1,
+       "radius": 1.11,
+       "snr": 22.3
+      }
+     ]
+    },
+    {
+     "kic": 6803202,
+     "objects": [
+      {
+       "name": "K00177.01",
+       "planet": "Kepler-1711 b",
+       "disposition": "CONFIRMED",
+       "period": 21.06075303,
+       "epoch": 143.59983,
+       "duration_h": 5.2472,
+       "depth_ppm": 301.2,
+       "radius": 1.78,
+       "snr": 54.4
+      }
+     ]
+    },
+    {
+     "kic": 9205907,
+     "objects": [
+      {
+       "name": "K02528.01",
+       "planet": "Kepler-1851 b",
+       "disposition": "CONFIRMED",
+       "period": 12.02295362,
+       "epoch": 136.20687,
+       "duration_h": 1.2667,
+       "depth_ppm": 778.6,
+       "radius": 3.28,
+       "snr": 20.1
+      }
+     ]
+    },
+    {
+     "kic": 9513865,
+     "objects": [
+      {
+       "name": "K00943.01",
+       "planet": "Kepler-736 b",
+       "disposition": "CONFIRMED",
+       "period": 3.601465336,
+       "epoch": 171.99184,
+       "duration_h": 2.2753,
+       "depth_ppm": 777.7,
+       "radius": 2.31,
+       "snr": 50.7
+      }
+     ]
+    },
+    {
+     "kic": 6867555,
+     "objects": [
+      {
+       "name": "K02439.01",
+       "planet": "Kepler-1239 b",
+       "disposition": "CONFIRMED",
+       "period": 5.19103699,
+       "epoch": 135.21628,
+       "duration_h": 4.222,
+       "depth_ppm": 290.1,
+       "radius": 1.92,
+       "snr": 25.2
+      },
+      {
+       "name": "K02439.02",
+       "planet": null,
+       "disposition": "CANDIDATE",
+       "period": 7.5017934,
+       "epoch": 138.8271,
+       "duration_h": 4.271,
+       "depth_ppm": 134.8,
+       "radius": 1.32,
+       "snr": 9.8
+      }
+     ]
+    }
+   ]
+  },
+  "pairs": {
+   "among": 1234,
+   "stars": [
+    {
+     "kic": 3102000,
+     "objects": [
+      {
+       "name": "K03373.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 57.0599992,
+       "epoch": 164.25706,
+       "duration_h": 7.463,
+       "depth_ppm": 66168.0,
+       "radius": 22.31,
+       "snr": 751.5
+      }
+     ]
+    },
+    {
+     "kic": 5983348,
+     "objects": [
+      {
+       "name": "K06644.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 25.150788449,
+       "epoch": 150.345557,
+       "duration_h": 7.72717,
+       "depth_ppm": 37582.6,
+       "radius": 39.12,
+       "snr": 1504.9
+      }
+     ]
+    },
+    {
+     "kic": 8229048,
+     "objects": [
+      {
+       "name": "K06995.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 2.739477089,
+       "epoch": 131.930634,
+       "duration_h": 3.18229,
+       "depth_ppm": 32096.1,
+       "radius": 50.48,
+       "snr": 593.6
+      }
+     ]
+    },
+    {
+     "kic": 5174492,
+     "objects": [
+      {
+       "name": "K06534.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 0.720589427,
+       "epoch": 131.9829699,
+       "duration_h": 4.329,
+       "depth_ppm": 70.0,
+       "radius": 1.95,
+       "snr": 1.7
+      }
+     ]
+    },
+    {
+     "kic": 11287726,
+     "objects": [
+      {
+       "name": "K07433.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 4.737713268,
+       "epoch": 132.325253,
+       "duration_h": 6.384,
+       "depth_ppm": 105259.0,
+       "radius": 29.25,
+       "snr": 476.7
+      }
+     ]
+    },
+    {
+     "kic": 8553907,
+     "objects": [
+      {
+       "name": "K07056.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 42.032096076,
+       "epoch": 133.581119,
+       "duration_h": 11.6768,
+       "depth_ppm": 391261.0,
+       "radius": 79.17,
+       "snr": 2164.4
+      }
+     ]
+    },
+    {
+     "kic": 5284133,
+     "objects": [
+      {
+       "name": "K06552.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 8.784575777,
+       "epoch": 134.6752148,
+       "duration_h": 5.3022,
+       "depth_ppm": 262984.0,
+       "radius": 104.57,
+       "snr": 4761.5
+      }
+     ]
+    },
+    {
+     "kic": 3230787,
+     "objects": [
+      {
+       "name": "K06101.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 17.734020239,
+       "epoch": 143.9226707,
+       "duration_h": 7.27595,
+       "depth_ppm": 186680.0,
+       "radius": 93.52,
+       "snr": 2905.9
+      }
+     ]
+    },
+    {
+     "kic": 2711114,
+     "objects": [
+      {
+       "name": "K06290.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 1.429439352,
+       "epoch": 132.74659,
+       "duration_h": 2.424,
+       "depth_ppm": 3367.1,
+       "radius": 54.36,
+       "snr": 292.0
+      }
+     ]
+    },
+    {
+     "kic": 8197761,
+     "objects": [
+      {
+       "name": "K06175.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 9.86869589,
+       "epoch": 138.99584,
+       "duration_h": 2.876,
+       "depth_ppm": 5915.0,
+       "radius": 21.68,
+       "snr": 15.8
+      }
+     ]
+    }
+   ]
+  },
+  "beside": {
+   "among": 450,
+   "stars": [
+    {
+     "kic": 10617638,
+     "objects": [
+      {
+       "name": "K03016.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 0.710894157,
+       "epoch": 132.05192,
+       "duration_h": 1.0183,
+       "depth_ppm": 122.6,
+       "radius": 1.16,
+       "snr": 18.9
+      }
+     ]
+    },
+    {
+     "kic": 3945802,
+     "objects": [
+      {
+       "name": "K03435.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 24.2157996,
+       "epoch": 133.4661,
+       "duration_h": 4.359,
+       "depth_ppm": 322.2,
+       "radius": 1.58,
+       "snr": 13.6
+      }
+     ]
+    },
+    {
+     "kic": 5211922,
+     "objects": [
+      {
+       "name": "K03273.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 27.6853358,
+       "epoch": 132.70397,
+       "duration_h": 4.661,
+       "depth_ppm": 1660.7,
+       "radius": 3.11,
+       "snr": 49.3
+      }
+     ]
+    },
+    {
+     "kic": 2140389,
+     "objects": [
+      {
+       "name": "K07627.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 0.967427812,
+       "epoch": 132.258305,
+       "duration_h": 5.8883,
+       "depth_ppm": 9127.8,
+       "radius": 29.01,
+       "snr": 323.4
+      }
+     ]
+    },
+    {
+     "kic": 5545815,
+     "objects": [
+      {
+       "name": "K02452.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 4.35370136,
+       "epoch": 134.09426,
+       "duration_h": 1.913,
+       "depth_ppm": 168.9,
+       "radius": 1.33,
+       "snr": 12.2
+      }
+     ]
+    }
+   ]
+  },
+  "empty": {
+   "among": 1613,
+   "stars": [
+    {
+     "kic": 6631226,
+     "objects": []
+    },
+    {
+     "kic": 9551226,
+     "objects": []
+    },
+    {
+     "kic": 3443326,
+     "objects": []
+    },
+    {
+     "kic": 8619526,
+     "objects": []
+    },
+    {
+     "kic": 4379526,
+     "objects": []
+    },
+    {
+     "kic": 10148726,
+     "objects": []
+    },
+    {
+     "kic": 8504426,
+     "objects": []
+    },
+    {
+     "kic": 7686026,
+     "objects": []
+    },
+    {
+     "kic": 11091626,
+     "objects": []
+    },
+    {
+     "kic": 7368426,
+     "objects": []
+    }
+   ]
+  }
+ },
+ "second": {
+  "pairs": {
+   "stars": [
+    {
+     "kic": 3122985,
+     "objects": [
+      {
+       "name": "K01949.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 0.993488979,
+       "epoch": 131.607354,
+       "duration_h": 1.9694,
+       "depth_ppm": 24327.0,
+       "radius": 17.9,
+       "snr": 145.8
+      }
+     ]
+    },
+    {
+     "kic": 8167978,
+     "objects": [
+      {
+       "name": "K06053.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 22.05274533,
+       "epoch": 151.552457,
+       "duration_h": 5.5924,
+       "depth_ppm": 13857.7,
+       "radius": 32.56,
+       "snr": 343.5
+      }
+     ]
+    },
+    {
+     "kic": 8509346,
+     "objects": [
+      {
+       "name": "K07049.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 6.099032889,
+       "epoch": 135.5223947,
+       "duration_h": 4.82208,
+       "depth_ppm": 55374.3,
+       "radius": 36.68,
+       "snr": 2884.0
+      }
+     ]
+    },
+    {
+     "kic": 6128027,
+     "objects": [
+      {
+       "name": "K06020.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 5.455766383,
+       "epoch": 136.907217,
+       "duration_h": 2.8923,
+       "depth_ppm": 104538.0,
+       "radius": 28.2,
+       "snr": 536.8
+      }
+     ]
+    },
+    {
+     "kic": 9655858,
+     "objects": [
+      {
+       "name": "K03733.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 31.43284649,
+       "epoch": 138.11259,
+       "duration_h": 5.3541,
+       "depth_ppm": 178874.0,
+       "radius": 57.21,
+       "snr": 154.0
+      }
+     ]
+    },
+    {
+     "kic": 5450814,
+     "objects": [
+      {
+       "name": "K01780.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 6.487525901,
+       "epoch": 137.625165,
+       "duration_h": 2.4536,
+       "depth_ppm": 20209.0,
+       "radius": 21.23,
+       "snr": 74.3
+      }
+     ]
+    },
+    {
+     "kic": 3656322,
+     "objects": [
+      {
+       "name": "K06349.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 1.831829703,
+       "epoch": 132.53923,
+       "duration_h": 7.289,
+       "depth_ppm": 40509.0,
+       "radius": 49.38,
+       "snr": 140.4
+      }
+     ]
+    },
+    {
+     "kic": 7287391,
+     "objects": [
+      {
+       "name": "K03546.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 4.286103033,
+       "epoch": 134.590777,
+       "duration_h": 2.6422,
+       "depth_ppm": 173359.0,
+       "radius": 25.8,
+       "snr": 397.1
+      }
+     ]
+    },
+    {
+     "kic": 7840035,
+     "objects": [
+      {
+       "name": "K03758.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 13.54208867,
+       "epoch": 144.00206,
+       "duration_h": 4.9406,
+       "depth_ppm": 28869.0,
+       "radius": 26.65,
+       "snr": 137.6
+      }
+     ]
+    },
+    {
+     "kic": 8504570,
+     "objects": [
+      {
+       "name": "K07048.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 4.00770453,
+       "epoch": 134.8009815,
+       "duration_h": 5.50884,
+       "depth_ppm": 168776.0,
+       "radius": 92.08,
+       "snr": 1753.5
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "third": {
+  "planets": {
+   "stars": [
+    {
+     "kic": 9455325,
+     "objects": [
+      {
+       "name": "K01813.01",
+       "planet": "Kepler-958 b",
+       "disposition": "CONFIRMED",
+       "period": 9.76785911,
+       "epoch": 139.43968,
+       "duration_h": 2.1649,
+       "depth_ppm": 585.4,
+       "radius": 2.54,
+       "snr": 54.1
+      }
+     ]
+    },
+    {
+     "kic": 5631630,
+     "objects": [
+      {
+       "name": "K02010.01",
+       "planet": "Kepler-1051 b",
+       "disposition": "CONFIRMED",
+       "period": 25.96190067,
+       "epoch": 138.96908,
+       "duration_h": 6.2732,
+       "depth_ppm": 350.3,
+       "radius": 3.25,
+       "snr": 37.5
+      }
+     ]
+    },
+    {
+     "kic": 5613330,
+     "objects": [
+      {
+       "name": "K00649.01",
+       "planet": "Kepler-635 b",
+       "disposition": "CONFIRMED",
+       "period": 23.44970494,
+       "epoch": 182.92295,
+       "duration_h": 8.6567,
+       "depth_ppm": 315.6,
+       "radius": 2.71,
+       "snr": 67.9
+      },
+      {
+       "name": "K00649.02",
+       "planet": null,
+       "disposition": "CANDIDATE",
+       "period": 10.2090268,
+       "epoch": 140.6805,
+       "duration_h": 6.264,
+       "depth_ppm": 36.7,
+       "radius": 0.92,
+       "snr": 9.8
+      }
+     ]
+    },
+    {
+     "kic": 8022489,
+     "objects": [
+      {
+       "name": "K02674.01",
+       "planet": "Kepler-1311 d",
+       "disposition": "CONFIRMED",
+       "period": 197.5111484,
+       "epoch": 272.3864,
+       "duration_h": 11.106,
+       "depth_ppm": 2575.6,
+       "radius": 9.52,
+       "snr": 175.2
+      },
+      {
+       "name": "K02674.02",
+       "planet": "Kepler-1311 b",
+       "disposition": "CONFIRMED",
+       "period": 11.1726723,
+       "epoch": 140.00764,
+       "duration_h": 6.106,
+       "depth_ppm": 76.8,
+       "radius": 1.5,
+       "snr": 17.0
+      },
+      {
+       "name": "K02674.03",
+       "planet": "Kepler-1311 c",
+       "disposition": "CONFIRMED",
+       "period": 2.53573284,
+       "epoch": 133.01581,
+       "duration_h": 3.989,
+       "depth_ppm": 68.0,
+       "radius": 1.36,
+       "snr": 25.5
+      }
+     ]
+    },
+    {
+     "kic": 9466429,
+     "objects": [
+      {
+       "name": "K02786.01",
+       "planet": "Kepler-1345 b",
+       "disposition": "CONFIRMED",
+       "period": 44.616751,
+       "epoch": 164.45238,
+       "duration_h": 7.831,
+       "depth_ppm": 239.7,
+       "radius": 2.31,
+       "snr": 28.4
+      }
+     ]
+    },
+    {
+     "kic": 8505920,
+     "objects": [
+      {
+       "name": "K02094.01",
+       "planet": "Kepler-1090 c",
+       "disposition": "CONFIRMED",
+       "period": 42.4269647,
+       "epoch": 156.17194,
+       "duration_h": 5.907,
+       "depth_ppm": 632.4,
+       "radius": 3.44,
+       "snr": 26.0
+      },
+      {
+       "name": "K02094.02",
+       "planet": "Kepler-1090 b",
+       "disposition": "CONFIRMED",
+       "period": 198.680859,
+       "epoch": 270.66535,
+       "duration_h": 8.282,
+       "depth_ppm": 645.4,
+       "radius": 2.79,
+       "snr": 16.6
+      }
+     ]
+    },
+    {
+     "kic": 10933561,
+     "objects": [
+      {
+       "name": "K00291.01",
+       "planet": "Kepler-133 c",
+       "disposition": "CONFIRMED",
+       "period": 31.51779463,
+       "epoch": 185.1533,
+       "duration_h": 7.634,
+       "depth_ppm": 357.6,
+       "radius": 2.72,
+       "snr": 63.2
+      },
+      {
+       "name": "K00291.02",
+       "planet": "Kepler-133 b",
+       "disposition": "CONFIRMED",
+       "period": 8.12999858,
+       "epoch": 134.10067,
+       "duration_h": 2.1492,
+       "depth_ppm": 148.0,
+       "radius": 2.04,
+       "snr": 26.1
+      }
+     ]
+    },
+    {
+     "kic": 10873260,
+     "objects": [
+      {
+       "name": "K00535.01",
+       "planet": "Kepler-590 b",
+       "disposition": "CONFIRMED",
+       "period": 5.852968845,
+       "epoch": 171.181624,
+       "duration_h": 4.5973,
+       "depth_ppm": 1146.5,
+       "radius": 3.46,
+       "snr": 152.4
+      }
+     ]
+    },
+    {
+     "kic": 3942670,
+     "objects": [
+      {
+       "name": "K00392.01",
+       "planet": "Kepler-147 c",
+       "disposition": "CONFIRMED",
+       "period": 33.4160553,
+       "epoch": 171.33696,
+       "duration_h": 8.605,
+       "depth_ppm": 275.8,
+       "radius": 2.98,
+       "snr": 29.3
+      },
+      {
+       "name": "K00392.02",
+       "planet": "Kepler-147 b",
+       "disposition": "CONFIRMED",
+       "period": 12.6119685,
+       "epoch": 138.1189,
+       "duration_h": 6.372,
+       "depth_ppm": 76.5,
+       "radius": 1.33,
+       "snr": 12.2
+      }
+     ]
+    },
+    {
+     "kic": 3937519,
+     "objects": [
+      {
+       "name": "K00221.01",
+       "planet": "Kepler-495 b",
+       "disposition": "CONFIRMED",
+       "period": 3.413036353,
+       "epoch": 132.443054,
+       "duration_h": 2.61366,
+       "depth_ppm": 3868.7,
+       "radius": 6.62,
+       "snr": 480.7
+      },
+      {
+       "name": "K00221.02",
+       "planet": "Kepler-495 c",
+       "disposition": "CONFIRMED",
+       "period": 5.89661966,
+       "epoch": 134.03046,
+       "duration_h": 3.154,
+       "depth_ppm": 144.0,
+       "radius": 1.28,
+       "snr": 15.3
+      }
+     ]
+    }
+   ]
+  },
+  "pairs": {
+   "stars": [
+    {
+     "kic": 4928119,
+     "objects": [
+      {
+       "name": "K01664.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 44.638983058,
+       "epoch": 156.45087,
+       "duration_h": 3.04001,
+       "depth_ppm": 36830.1,
+       "radius": 50.33,
+       "snr": 488.5
+      }
+     ]
+    },
+    {
+     "kic": 11616200,
+     "objects": [
+      {
+       "name": "K07462.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 1.718649321,
+       "epoch": 132.21092,
+       "duration_h": 3.94095,
+       "depth_ppm": 190567.0,
+       "radius": 39.08,
+       "snr": 833.4
+      }
+     ]
+    },
+    {
+     "kic": 4948863,
+     "objects": [
+      {
+       "name": "K06479.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 8.643550046,
+       "epoch": 139.8333977,
+       "duration_h": 3.1273,
+       "depth_ppm": 67298.6,
+       "radius": 38.21,
+       "snr": 849.3
+      }
+     ]
+    },
+    {
+     "kic": 8153568,
+     "objects": [
+      {
+       "name": "K06051.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 3.60727417,
+       "epoch": 133.77548,
+       "duration_h": 14.0841,
+       "depth_ppm": 841897.0,
+       "radius": 221.55,
+       "snr": 710.9
+      }
+     ]
+    },
+    {
+     "kic": 5297298,
+     "objects": [
+      {
+       "name": "K00130.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 34.193600311,
+       "epoch": 155.2966351,
+       "duration_h": 5.41382,
+       "depth_ppm": 13714.8,
+       "radius": 21.95,
+       "snr": 1405.6
+      }
+     ]
+    },
+    {
+     "kic": 9892471,
+     "objects": [
+      {
+       "name": "K03584.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 8.268081087,
+       "epoch": 135.0563298,
+       "duration_h": 3.47103,
+       "depth_ppm": 71479.3,
+       "radius": 50.31,
+       "snr": 1320.5
+      }
+     ]
+    },
+    {
+     "kic": 3655326,
+     "objects": [
+      {
+       "name": "K06348.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 15.066491533,
+       "epoch": 140.655427,
+       "duration_h": 6.2852,
+       "depth_ppm": 106051.0,
+       "radius": 88.56,
+       "snr": 893.0
+      }
+     ]
+    },
+    {
+     "kic": 6228703,
+     "objects": [
+      {
+       "name": "K06678.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 4.200206781,
+       "epoch": 134.6578,
+       "duration_h": 5.21948,
+       "depth_ppm": 82364.4,
+       "radius": 105.07,
+       "snr": 943.7
+      }
+     ]
+    },
+    {
+     "kic": 11704044,
+     "objects": [
+      {
+       "name": "K07472.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 6.882686062,
+       "epoch": 134.052302,
+       "duration_h": 5.47323,
+       "depth_ppm": 373662.0,
+       "radius": 60.49,
+       "snr": 2842.2
+      }
+     ]
+    },
+    {
+     "kic": 10383696,
+     "objects": [
+      {
+       "name": "K03671.01",
+       "planet": null,
+       "disposition": "FALSE POSITIVE",
+       "period": 8.487871809,
+       "epoch": 134.495278,
+       "duration_h": 4.19829,
+       "depth_ppm": 118814.0,
+       "radius": 46.24,
+       "snr": 483.9
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "kepler-light-curves",
+  "kind": "service",
+  "domain": "astronomy",
+  "title": "Kepler's long-cadence light curves (Data Release 25): the brightness of some 200 000 stars every 29.4 minutes over up to four years, 2009 to 2013",
+  "provider": "NASA Kepler mission; the Mikulski Archive for Space Telescopes (MAST), Space Telescope Science Institute",
+  "credit": "NASA Kepler mission, from the Mikulski Archive for Space Telescopes (MAST) at STScI",
+  "service": "https://archive.stsci.edu/missions/kepler/lightcurves/{first4}/{kic}/",
+  "format": "One FITS file for each quarter (about 0.4 MB; up to 18 a star): TIME in BJD (TDB) − 2454833 days, the aperture's flux (SAP_FLUX) and the flux with the instrument's common trends removed (PDCSAP_FLUX) in electrons a second with their errors, SAP_QUALITY's bits, and the star's values of the Kepler Input Catalog in the primary header. Read star by star by data/products/light_curves.py, which keeps the time, PDCSAP_FLUX, its error and the quality, about 1 MB a star; the FITS files themselves are not kept.",
+  "coverage": "One field of 116 square degrees in Cygnus and Lyra; quarters 0 to 17, a star's number of quarters varying.",
+  "licence": "NASA science data, free of use; MAST asks that the mission, the archive and the data's DOI be acknowledged (https://archive.stsci.edu/publishing/mission-acknowledgements).",
+  "citation": "Borucki, W. J., et al. (2010), Kepler planet-detection mission: introduction and first results, Science 327, 977. Data: STScI (2016), Kepler LC+SC, Q0-Q17, MAST, doi:10.17909/T9488N. Data Release 25: Thompson, S. E., et al. (2016), Kepler Data Release 25 Notes, KSCI-19065-002.",
+  "used_by": [
+    "data/products/light_curves.py",
+    "domains/astronomy"
+  ]
+}

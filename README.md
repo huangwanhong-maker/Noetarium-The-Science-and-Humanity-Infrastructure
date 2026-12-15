@@ -560,7 +560,7 @@ Fifty-eight domains: eighteen built, and ten more placed in the order as planned
 |---|---|---|---|---|
 | [metrology](domains/metrology/) | field | — | Time scales, reference frames, Earth orientation | built |
 | [geodesy](domains/geodesy/) | field | metrology | The figure of the Earth, its gravity and rotation, reference systems; places, distances, directions | built |
-| [astronomy](domains/astronomy/) | field | metrology, geodesy | Ephemerides, apparent places, the rotation of the bodies, galaxies; later astrophysics and cosmology | built |
+| [astronomy](domains/astronomy/) | field | metrology, geodesy | Ephemerides, apparent places, the rotation of the bodies, galaxies; planets crossing their stars, looked for in the stars' light ([ADR 0249](development/decisions/0249-planets-crossing-their-stars.md), proposed); later astrophysics and cosmology | built |
 | [geophysics](domains/geophysics/) | field | geodesy | Plate motion, earthquake mechanisms and aftershocks, the crust, sections | built |
 | [geography](domains/geography/) | field | geodesy | Cartography and GIS, remote sensing, physical and human geography, terrain and drainage, zonal statistics | built |
 | [oceanography](domains/oceanography/) | field | geodesy | The ocean column, waves, seawater, the sea floor, tsunami travel times | built |

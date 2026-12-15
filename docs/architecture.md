@@ -222,7 +222,7 @@ The applications run in the browser, as ES modules without a build step. They im
 | Least squares, Kalman filters, 4D-Var, surrogate models | the inference foundation (planned) |
 | Astronomical time scales, celestial reference frames, Earth orientation | `domains/metrology/` |
 | The figure of the Earth, its gravity field, reference systems, places and directions | `domains/geodesy/` |
-| Ephemerides, apparent places, the rotation of the bodies, galaxies | `domains/astronomy/` |
+| Ephemerides, apparent places, the rotation of the bodies, galaxies, planets looked for in the light of stars | `domains/astronomy/` |
 | Plate motion, earthquake mechanisms, the crust, seismology | `domains/geophysics/` |
 | Terrain analysis, spatial data models, land-cover classification, population and land use | `domains/geography/` |
 | Seawater equation of state (TEOS-10), the ocean column, waves | `domains/oceanography/` |

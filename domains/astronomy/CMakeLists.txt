@@ -1,10 +1,12 @@
 # The astronomy domain's C++: the JPL ephemerides and binary orientation kernels (ephemerides),
-# and the rotation of the bodies, the IAU models and the Moon's DE440 frames (rotation).
+# the rotation of the bodies, the IAU models and the Moon's DE440 frames (rotation), and planets that
+# cross the discs of their stars, looked for in light curves (transits, ADR 0249).
 # Header-only; each module a target astronomy::<module>.
 #
-# The domain uses physis (rotations and rigid motions, physis::geometry) and calx (the report of
-# its checks); it may use metrology and geodesy beneath it. Its checks read the kernels from the
-# infrastructure's data cache (jpl-de440s, naif-lunar-frames) and skip what is missing.
+# The domain uses physis (rotations and rigid motions, physis::geometry), tyche (the search for periodic
+# dips, the running median, intervals) and calx (quadrature, random streams, the report of its checks); it
+# may use metrology and geodesy beneath it. Its checks read the kernels from the infrastructure's data
+# cache (jpl-de440s, naif-lunar-frames) and skip what is missing.
 
 cmake_minimum_required(VERSION 3.20)
 project(astronomy LANGUAGES CXX)
@@ -39,6 +41,9 @@ endif()
 if(NOT TARGET physis::geometry)
   add_subdirectory(${SCIENCE_FOUNDATIONS}/physis ${CMAKE_CURRENT_BINARY_DIR}/physis)
 endif()
+if(NOT TARGET tyche::time_series)
+  add_subdirectory(${SCIENCE_FOUNDATIONS}/tyche ${CMAKE_CURRENT_BINARY_DIR}/tyche)
+endif()
 if(ASTRONOMY_CHECKS)
   enable_testing()
 endif()
@@ -56,7 +61,19 @@ add_library(astronomy::rotation ALIAS astronomy_rotation)
 target_include_directories(astronomy_rotation INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/rotation/include)
 target_link_libraries(astronomy_rotation INTERFACE astronomy::ephemerides physis::geometry)
 
+# transits: the geometry and the light of a transit; light curves flattened; the search for planets, what a
+# signal must pass, and what the search misses, measured by planets put in.
+add_library(astronomy_transits INTERFACE)
+add_library(astronomy::transits ALIAS astronomy_transits)
+target_include_directories(astronomy_transits INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/transits/include)
+target_compile_features(astronomy_transits INTERFACE cxx_std_20)
+target_link_libraries(astronomy_transits INTERFACE tyche::time_series tyche::probability calx::quadrature calx::random calx::scheduler)
+
 if(ASTRONOMY_CHECKS)
   calx_add_check(check_astronomy_ephemerides SOURCES ephemerides/tests/check_ephemerides.cpp LIBRARIES astronomy::rotation)
   target_compile_definitions(check_astronomy_ephemerides PRIVATE ASTRONOMY_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+  foreach(check light light_curve search injection)
+    calx_add_check(check_astronomy_transits_${check} SOURCES transits/tests/check_${check}.cpp LIBRARIES astronomy::transits)
+    target_compile_definitions(check_astronomy_transits_${check} PRIVATE TRANSITS_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/transits/tests/fixtures" SCIENCE_DATA="${CMAKE_CURRENT_SOURCE_DIR}/../../data/cache")
+  endforeach()
 endif()

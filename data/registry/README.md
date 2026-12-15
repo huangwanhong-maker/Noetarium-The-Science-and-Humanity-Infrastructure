@@ -188,4 +188,5 @@ Some sources are services or world archives, asked for a place when the camera a
 - `ghs-built-h`: the average height of buildings on 100 m cells, standing in where a building has none;
 - `space2stats`: H3 level 6 cells of people, lights, built land, urbanisation and hazards;
 - `thinkhazard`: the level of each hazard for an administrative unit;
-- `data360`: the World Bank's indicators, searched by meaning.
+- `data360`: the World Bank's indicators, searched by meaning;
+- `kepler-light-curves`: the brightness of one of Kepler's 200 000 stars over up to four years, asked for by its number (`../products/light_curves.py`, [ADR 0249](../../development/decisions/0249-planets-crossing-their-stars.md)).

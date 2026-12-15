@@ -1,0 +1,172 @@
+{
+ "first": {
+  "classes": {
+   "planets": {
+    "stars": 10,
+    "objects": 15,
+    "found": 15,
+    "found_at_a_ratio": 0,
+    "passed": 15,
+    "refused": 0,
+    "undecided": 0,
+    "stars_with_other_passes": 0
+   },
+   "pairs": {
+    "stars": 10,
+    "objects": 10,
+    "found": 7,
+    "found_at_a_ratio": 1,
+    "passed": 0,
+    "refused": 8,
+    "undecided": 0,
+    "stars_with_other_passes": 1
+   },
+   "beside": {
+    "stars": 5,
+    "objects": 5,
+    "found": 5,
+    "found_at_a_ratio": 0,
+    "passed": 4,
+    "refused": 1,
+    "undecided": 0,
+    "stars_with_other_passes": 0
+   },
+   "empty": {
+    "stars": 10,
+    "objects": 0,
+    "found": 0,
+    "found_at_a_ratio": 0,
+    "passed": 0,
+    "refused": 0,
+    "undecided": 0,
+    "stars_with_other_passes": 0
+   }
+  },
+  "missed": [
+   {
+    "kic": 5174492,
+    "class": "pairs",
+    "name": "K06534.01",
+    "planet": null,
+    "disposition": "FALSE POSITIVE",
+    "period": 0.720589427,
+    "epoch": 131.9829699,
+    "duration_h": 4.329,
+    "depth_ppm": 70.0,
+    "radius": 1.95,
+    "snr": 1.7
+   },
+   {
+    "kic": 8197761,
+    "class": "pairs",
+    "name": "K06175.01",
+    "planet": null,
+    "disposition": "FALSE POSITIVE",
+    "period": 9.86869589,
+    "epoch": 138.99584,
+    "duration_h": 2.876,
+    "depth_ppm": 5915.0,
+    "radius": 21.68,
+    "snr": 15.8
+   }
+  ],
+  "other_passes": [
+   {
+    "kic": 2711114,
+    "class": "pairs",
+    "period": 0.71259256796384,
+    "strength": 13.534035700953943,
+    "radius": 1.800554078406672,
+    "events": 891,
+    "threshold": 7.1
+   }
+  ],
+  "minutes": 68.1
+ },
+ "second": {
+  "classes": {
+   "pairs": {
+    "stars": 10,
+    "objects": 10,
+    "found": 10,
+    "found_at_a_ratio": 0,
+    "passed": 0,
+    "refused": 9,
+    "undecided": 1,
+    "stars_with_other_passes": 2
+   }
+  },
+  "missed": [],
+  "other_passes": [
+   {
+    "kic": 5450814,
+    "class": "pairs",
+    "period": 6.613209407265437,
+    "strength": 12.930034524903867,
+    "radius": 3.410374848889208,
+    "events": 42,
+    "threshold": 11.51515270376945
+   },
+   {
+    "kic": 5450814,
+    "class": "pairs",
+    "period": 6.606866509956182,
+    "strength": 11.758858373498438,
+    "radius": 3.821360152780971,
+    "events": 84,
+    "threshold": 11.51515270376945
+   },
+   {
+    "kic": 7287391,
+    "class": "pairs",
+    "period": 4.9443167433696615,
+    "strength": 18.661910513173822,
+    "radius": 6.106655931523602,
+    "events": 109,
+    "threshold": 14.575912249634285
+   }
+  ],
+  "minutes": 17.8
+ },
+ "third": {
+  "classes": {
+   "planets": {
+    "stars": 10,
+    "objects": 15,
+    "found": 14,
+    "found_at_a_ratio": 0,
+    "passed": 14,
+    "refused": 0,
+    "undecided": 0,
+    "stars_with_other_passes": 0
+   },
+   "pairs": {
+    "stars": 10,
+    "objects": 10,
+    "found": 10,
+    "found_at_a_ratio": 0,
+    "passed": 2,
+    "refused": 8,
+    "undecided": 0,
+    "stars_with_other_passes": 0
+   }
+  },
+  "missed": [
+   {
+    "kic": 5613330,
+    "class": "planets",
+    "name": "K00649.02",
+    "planet": null,
+    "disposition": "CANDIDATE",
+    "period": 10.2090268,
+    "epoch": 140.6805,
+    "duration_h": 6.264,
+    "depth_ppm": 36.7,
+    "radius": 0.92,
+    "snr": 9.8
+   }
+  ],
+  "other_passes": [],
+  "minutes": 35.6
+ }
+}
