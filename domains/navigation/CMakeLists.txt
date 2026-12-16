@@ -40,6 +40,12 @@ endif()
 if(NOT TARGET physis::geometry)
   add_subdirectory(${SCIENCE_ROOT}/foundations/physis ${CMAKE_CURRENT_BINARY_DIR}/physis)
 endif()
+if(NOT TARGET tyche::probability)
+  add_subdirectory(${SCIENCE_ROOT}/foundations/tyche ${CMAKE_CURRENT_BINARY_DIR}/tyche)
+endif()
+if(NOT TARGET heuresis::search)
+  add_subdirectory(${SCIENCE_ROOT}/foundations/heuresis ${CMAKE_CURRENT_BINARY_DIR}/heuresis)
+endif()
 # The domains beneath, in their order, when no larger project has added them.
 if(NOT TARGET metrology::frames)
   add_subdirectory(${SCIENCE_ROOT}/domains/metrology ${CMAKE_CURRENT_BINARY_DIR}/metrology)
@@ -89,4 +95,42 @@ target_link_libraries(navigation_vehicle INTERFACE geodesy::figure physis::geome
 
 if(NAVIGATION_CHECKS)
   calx_add_check(check_navigation_vehicle SOURCES vehicle/tests/check_attitude.cpp LIBRARIES navigation::vehicle calx::random)
+endif()
+
+# satellites: orbits about the Earth designed, moved under what acts on them, seen from the ground, met by others and found from
+# tracking (ADR 0254).
+add_library(navigation_satellites INTERFACE)
+add_library(navigation::satellites ALIAS navigation_satellites)
+target_include_directories(navigation_satellites INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/satellites/include)
+target_compile_features(navigation_satellites INTERFACE cxx_std_20)
+target_link_libraries(navigation_satellites INTERFACE navigation::frames geodesy::figure astronomy::ephemerides physis::mechanics physis::gravitation physis::dynamics
+                      tyche::probability tyche::assimilation calx::differentiation calx::linalg calx::optimisation calx::solvers)
+
+if(NAVIGATION_CHECKS)
+  calx_add_check(check_navigation_satellites SOURCES satellites/tests/check_satellites.cpp LIBRARIES navigation::satellites navigation::orbits calx::random)
+  target_compile_definitions(check_navigation_satellites PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}" NAVIGATION_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+endif()
+
+# interplanetary: transfers between the planets on their own ephemeris, porkchops, and tours by flybys with their search (ADR 0254).
+add_library(navigation_interplanetary INTERFACE)
+add_library(navigation::interplanetary ALIAS navigation_interplanetary)
+target_include_directories(navigation_interplanetary INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/interplanetary/include)
+target_compile_features(navigation_interplanetary INTERFACE cxx_std_20)
+target_link_libraries(navigation_interplanetary INTERFACE astronomy::ephemerides physis::mechanics physis::geometry heuresis::search heuresis::strategies)
+
+if(NAVIGATION_CHECKS)
+  calx_add_check(check_navigation_interplanetary SOURCES interplanetary/tests/check_interplanetary.cpp LIBRARIES navigation::interplanetary metrology::time calx::solvers)
+  target_compile_definitions(check_navigation_interplanetary PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
+
+# cislunar: motion among the Earth, the Moon, the Sun and the planets as they are, and the restricted problem's orbits carried into it (ADR 0254).
+add_library(navigation_cislunar INTERFACE)
+add_library(navigation::cislunar ALIAS navigation_cislunar)
+target_include_directories(navigation_cislunar INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/cislunar/include)
+target_compile_features(navigation_cislunar INTERFACE cxx_std_20)
+target_link_libraries(navigation_cislunar INTERFACE astronomy::ephemerides physis::dynamics physis::mechanics calx::solvers calx::linalg)
+
+if(NAVIGATION_CHECKS)
+  calx_add_check(check_navigation_cislunar SOURCES cislunar/tests/check_cislunar.cpp LIBRARIES navigation::cislunar navigation::interplanetary metrology::time)
+  target_compile_definitions(check_navigation_cislunar PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
 endif()

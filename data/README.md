@@ -259,6 +259,7 @@ The trade flows, the geography, the gazetteer and the regions apply it. Rebuild 
 | `iers-eop` | http | IERS Rapid Service/Prediction Centre (Bulletin A) | Earth orientation: polar motion, UT1 − UTC, length of day and celestial pole offsets, daily since 1973 with a year of predictions |
 | `iana-leap-seconds` | http | IANA (from the IERS's Bulletin C) | The leap seconds, with the list's expiry |
 | `egm96-geoid` | files | NGA, through GeographicLib | The EGM96 geoid on a 15′ grid |
+| `icgem-egm96` | files | NASA GSFC and NIMA, through ICGEM | EGM96, the Earth's gravity field in spherical harmonics to degree 360 |
 | `aws-terrain-tiles` | tiles, on demand | Mapzen's terrain tiles on the AWS Open Data registry | Elevation of the land and the sea floor to zoom 15, each tile naming its sources |
 | `lola-gdr` | files, and blocks on demand | NASA GSFC, LOLA's gridded data records (PDS) | The Moon's radius at 4, 16, 64 and 128 pixels per degree, with the count of laser shots per pixel |
 | `usgs-moon-nomenclature` | files | IAU WGPSN and USGS Astrogeology (the Gazetteer of Planetary Nomenclature) | The names of the Moon's features at their centres, with type and diameter |

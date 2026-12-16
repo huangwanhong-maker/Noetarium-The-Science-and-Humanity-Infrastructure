@@ -1,0 +1,17 @@
+{
+  "id": "icgem-egm96",
+  "domain": "geodesy",
+  "title": "EGM96: the Earth's gravity field in spherical harmonics to degree and order 360",
+  "provider": "NASA Goddard Space Flight Center and NIMA (now NGA); distributed by the International Centre for Global Earth Models (ICGEM), GFZ Potsdam",
+  "credit": "Gravity field: EGM96 (NASA GSFC and NIMA), through ICGEM",
+  "files": [
+    {"url": "https://icgem.gfz-potsdam.de/getmodel/gfc/971b0a3b49a497910aad23cd85e066d4cd9af0aeafe7ce6301a696bed8570be3/EGM96.gfc", "file": "EGM96.gfc", "size": 5620000, "sha256": "5247a9e9c316dd2c8f8fd491d53be0e163cb5cb3676b021754240cc9e44cb43b"}
+  ],
+  "format": "ICGEM's text format: a header (earth_gravity_constant in m3/s2, radius in m, max_degree, tide_system) ended by end_of_head, then a row for each degree and order: gfc L M C S sigma_C sigma_S, the coefficients fully normalised. The field is tide-free. Read by the navigation domain's satellites module (read_gfc).",
+  "coverage": "Global",
+  "licence": "EGM96 is a US Government work in the public domain; ICGEM asks that its service be cited.",
+  "citation": "Lemoine, F. G., et al. (1998), The Development of the Joint NASA GSFC and the National Imagery and Mapping Agency (NIMA) Geopotential Model EGM96, NASA/TP-1998-206861; Ince, E. S., et al. (2019), ICGEM - 15 years of successful collection and distribution of global gravitational models, associated services, and future plans, Earth Syst. Sci. Data 11, 647-674, https://doi.org/10.5194/essd-11-647-2019.",
+  "used_by": [
+    "domains/navigation (C++ checks)"
+  ]
+}
