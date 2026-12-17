@@ -1,5 +1,7 @@
 # Gravitational-wave detector networks
 
+For the two-site GW150914 example and three-site coverage experiment, see [coherent inference](coherent.md). The [calibration](calibration.md) and [tidal waveform](tides.md) guides describe the detector and source models.
+
 [`network.hpp`](include/astronomy/gravitational_waves/network.hpp) extends the
 [existing detector geometry](include/astronomy/gravitational_waves/detectors.hpp) in
 `astronomy::gravitational_waves`. It answers two questions. Which directions agree with

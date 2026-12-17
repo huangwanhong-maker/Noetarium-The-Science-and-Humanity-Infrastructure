@@ -1,6 +1,8 @@
 # Gallery
 
-*Status: draft, 2026-10-31.*
+*Status: draft, 2026-12-18.*
+
+For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars) and [astronomy and spaceflight](#63-astronomy-and-spaceflight).
 
 These are screenshots of the infrastructure's applications, the three atlases taken on 22 October 2026 from their local servers with the data of that day, the Spiking Simulator and the Complex Atlas on 23 October, the History Complex and the Genome Workbench on 24 October, the Economy Atlas on 24 October and again on 4 November, Cosmopoiesis on 30 October, the Urban Science Workbench on 31 October, and the Body Atlas on 4 November. The search case studies' figures (§13) were drawn on 5 November from their records' results.
 
@@ -2794,6 +2796,12 @@ The [distribution function](../domains/astronomy/stellar_dynamics/) weights angu
 
 The [model](../domains/astronomy/large_scale_structure/survey.md) uses the same matter spectrum in both calculations. With the illustrated choice of source distributions and alignment strength, intrinsic alignments reduce the shear auto-spectrum more than the galaxy–shear cross-spectrum.
 
+### 63.6 Listening to two detectors together
+
+[![Timing and coherent likelihood for the two detectors during GW150914](../assets/gallery/astronomy-coherent.png)](../assets/gallery/astronomy-coherent.png)
+
+The [network comparison](../domains/astronomy/gravitational_waves/coherent.md) uses GWOSC strain from Hanford and Livingston. The fixed waveform gives a peak coherent signal-to-noise ratio of 23.90 when Hanford trails Livingston by 7.01 ms. Each point uses the best fit over a grid of directions, orientations and arrival times.
+
 ## 64. Credits
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.
@@ -2894,6 +2902,7 @@ The screenshots are the infrastructure's, under its MIT licence, except the thre
 | UNCLOS 1982 Article 121(3), VCLT 1969 Articles 31–33, and offline local neural encoders / small LLM (§58) | United Nations Treaty Series (UNCLOS 1982, VCLT 1969); locally cached HuggingFace weights (`sentence-transformers/all-MiniLM-L6-v2`, `thenlper/gte-small`, `t5-small`) | Public treaty texts; Apache 2.0 / MIT model weights |
 | Languages used at home, and the City's works of public art (§61) | ABS Census of Population and Housing 2021, General Community Profile G13 by SA1 and the Time Series Profile T10 by SA2 (2011–2021), with ASGS SA1 boundaries; the City of Melbourne's Public Artworks, Fountains and Monuments | CC BY 4.0; CC BY 4.0 |
 | The light of stars (§62) | NASA Kepler mission, long cadence, Data Release 25, from the Mikulski Archive for Space Telescopes (MAST) at STScI, doi:10.17909/T9488N; what is known of each star from the NASA Exoplanet Archive (`cumulative`, `q1_q17_dr25_stellar`), operated by the California Institute of Technology under contract with NASA | NASA science data, free of use; the mission, the archive and the data's DOI acknowledged |
+| Hanford and Livingston strain for GW150914 (§63.6) | [Gravitational Wave Open Science Center](https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/) (LIGO, Virgo and KAGRA), [data and references](../data/registry/gwosc-gw150914.json) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered and combined into a delay scan. |
 
 ## 65. Making the Screenshots and Figures
 
@@ -2961,4 +2970,4 @@ Glossotheca's pictures (§61.1) were taken on 5 December 2026 in headless Chrome
 
 The four figures of §62 are not screenshots. They were drawn on 15 December 2026 by `python3 research/experiments/2026-12-15-planets-crossing-their-stars/figures.py`, at 1600 × 1000 pixels, from the experiment's results and, for the first, from Kepler-10's light curve in the data library's cache, flattened by the experiment's program.
 
-The astronomy figures in `63 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). Each program exports the values used in the plot.
+The astronomy figures in §63 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). Each program exports the values used in the plot.

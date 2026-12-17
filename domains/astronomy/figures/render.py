@@ -135,12 +135,39 @@ def lensing(d):
     return fig
 
 
+def coherent(d):
+    fig = page("06   /   GRAVITATIONAL WAVES", "Two arrivals from one merger",
+               "For GW150914, Livingston peaks first. The joint fit favours a delay of about seven milliseconds.",
+               "GWOSC     •     H1 and L1, 4,096 Hz     •     20–600 Hz filter     •     Fixed nonspinning template     •     30.5 solar masses in detector-frame chirp mass")
+    a = axes(fig, .087, .37, "Individual matched filters", "Time from GPS 1126259462.300  (ms)", "Signal-to-noise ratio")
+    b = axes(fig, .575, .365, "Coherent response", "Hanford minus Livingston delay  (ms)", "Network signal-to-noise ratio")
+    t = (d["time"] - 15.3) * 1000
+    for k, label, col, style in (("h1", "Hanford", TEAL, "-"), ("l1", "Livingston", RUST, "--")):
+        a.plot(t, d[k], label=label, color=col, ls=style)
+        j = d[k].argmax()
+        a.scatter(t[j], d[k][j], s=55, color=col, zorder=3, edgecolor=PAPER)
+    a.legend(loc="upper left", fontsize=10)
+    a.set_ylim(0, 22)
+    a.set_xlim(t.min(), t.max())
+    j = d["network"].argmax()
+    x, y = d["delay"][j], d["network"][j]
+    b.plot(d["delay"], d["network"], color=BLUE)
+    b.vlines(x, 0, y, ls=":", lw=1.6, color=BLUE)
+    b.scatter(x, y, s=55, color=BLUE, zorder=3, edgecolor=PAPER)
+    b.annotate(f"{x:.2f} ms   /   SNR {y:.2f}", (x, y), (-17, -1), ha="right", va="center",
+               textcoords="offset points", color=BLUE, weight="bold", fontsize=11)
+    b.set_ylim(0, 27)
+    b.set_xlim(-10.05, 10.05)
+    return fig
+
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
-    examples = [resonance, imaging, constrained, populations, lensing]
+    examples = [resonance, imaging, constrained, populations, lensing, coherent]
     if set(args.names) - {example.__name__ for example in examples}:
         parser.error("Unknown figure name")
     for example in examples:

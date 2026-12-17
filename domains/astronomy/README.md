@@ -4,6 +4,8 @@
 
 Start with the [inventory, method survey and implementation waves](theory/methods-survey.md). It identifies the main libraries and data products, distinguishes existing implementations from recent work and lists the remaining research questions. Spacecraft trajectories and mission design are in [navigation](../navigation/).
 
+Explore the [six gallery examples](../../docs/gallery.md#63-astronomy-and-spaceflight) or go directly to [measuring stars in images](astrometry/imaging.md), [stellar tracks](stars/tracks.md), [stellar dynamics](stellar_dynamics/), [galaxy surveys and lensing](large_scale_structure/survey.md) and [coherent gravitational-wave inference](gravitational_waves/coherent.md).
+
 ## 1. Scope
 
 | Module | Scope | Status |
@@ -13,15 +15,15 @@ Start with the [inventory, method survey and implementation waves](theory/method
 | `rotation` | The IAU rotation models of the Sun, the Moon and the planets (Archinal et al. 2018) | draft (JavaScript: `rotation.js`; C++: the IAU models, and the Moon's principal-axes and mean-Earth frames of DE440 from NAIF's PCK and frame kernel, held to NAIF's worked example to 0.44 m) |
 | `galaxies` | The supergalactic frame, tidal indices and groups of galaxies | draft (JavaScript: `galaxies.js`) |
 | `transits` | Planets crossing their stars: the geometry and the light of a transit; a light curve read and flattened; the search for periodic dips whose events agree, held to nulls made from the star's own light; what a planet would not do (nine tests, each failure with its reason); and what the search misses, measured by planets put into the light | draft (C++: `geometry.hpp`, `light.hpp`, `light_curve.hpp`, `search.hpp`, `vetting.hpp`, `injection.hpp`; [ADR 0249](../../development/decisions/0249-planets-crossing-their-stars.md), proposed) |
-| `stars` | [Stellar evolution](stars/include/astronomy/stars/evolution.hpp), [radial pulsations](stars/pulsations.md), the grey surface of a star, its temperature and the darkening of its limb as a law that transits take; what is left of stars: white dwarfs of the degenerate electron gas, Newtonian and relativistic, with Chandrasekhar's mass and the heaviest relativistic one; neutron stars on Read et al.'s (2009) piecewise polytropes, all 34 fits of their Table III, with their heaviest stars, radii, redshifts and speeds of sound | draft (C++: `atmospheres.hpp`, `white_dwarfs.hpp`, `neutron_stars.hpp`, on physis's `radiation`, `thermodynamics` and `gravitation`; ADR 0251, proposed) |
+| `stars` | [Stellar evolution](stars/include/astronomy/stars/evolution.hpp), [tracks and binaries](stars/tracks.md), [radial pulsations](stars/pulsations.md), the grey surface of a star, its temperature and the darkening of its limb as a law that transits take; what is left of stars: white dwarfs of the degenerate electron gas, Newtonian and relativistic, with Chandrasekhar's mass and the heaviest relativistic one; neutron stars on Read et al.'s (2009) piecewise polytropes, all 34 fits of their Table III, with their heaviest stars, radii, redshifts and speeds of sound | draft (C++: `atmospheres.hpp`, `white_dwarfs.hpp`, `neutron_stars.hpp`, on physis's `radiation`, `thermodynamics` and `gravitation`; ADR 0251, proposed) |
 | `black_holes` | The shadows of Kerr black holes on the sky: the angular gravitational radius, the shadow's diameter for any spin and inclination and its range (2√27 to 4(1 + √2) θ_g), and the two imaged holes, M87* and Sgr A*, against their rings | draft (C++: `shadows.hpp`, on physis's `gravitation`; ADR 0251, proposed) |
-| [`astrometry`](astrometry/) | Tangent plates, along-scan motion and binary fits, posterior distances and space velocities | draft (C++) |
+| [`astrometry`](astrometry/) | Detector calibration, catalogue association, tangent plates, along-scan motion, joint orbit fits, follow-up photometry, distances and velocities | draft (C++) |
 | [`celestial_dynamics`](celestial_dynamics/) | Resonant angles and coorbital orbits, frequency analysis and the secular evolution of triples | draft (C++) |
-| [`stellar_dynamics`](stellar_dynamics/) | Galactic fields, orbits and actions, projected Jeans moments, equilibrium cluster samples and encounters | draft (C++) |
+| [`stellar_dynamics`](stellar_dynamics/) | Galactic fields, orbits, action-based populations, projected Jeans moments, cluster mass spectra and regularized encounters | draft (C++) |
 | [`nuclear`](nuclear/include/astronomy/nuclear/) | Nuclides, reaction networks and energy release | draft (C++) |
-| [`gravitational_waves`](gravitational_waves/network.md) | Coalescence waveforms, detector response, timing maps and coherent and null projections | draft (C++) |
+| [`gravitational_waves`](gravitational_waves/network.md) | Coalescence and tidal waveforms, calibrated detector response, timing maps, coherent likelihoods and null projections | draft (C++) |
 | [`cosmology`](cosmology/include/astronomy/cosmology/) | Expansion, nucleosynthesis, recombination, perturbations, matter and microwave spectra, particle meshes, haloes and cosmological inference | draft (C++) |
-| [`large_scale_structure`](large_scale_structure/) | Galaxy pairs, redshift-space clustering, bispectra, finite-mock likelihoods and weak-shear tomography | draft (C++) |
+| [`large_scale_structure`](large_scale_structure/) | Indexed galaxy pairs, angular selection, redshift-space clustering, bispectra, finite-mock likelihoods and joint galaxy and shear spectra | draft (C++) |
 
 ## 2. Dependencies
 
@@ -52,7 +54,7 @@ The white dwarf tests check Chandrasekhar's mass against its closed form, the lo
 
 ### 3.1 Reproducing the C++ waves
 
-Run from the repository root. Building navigation with the astronomy checks enabled exercises both domains and their integration.
+Run from the repository root. For a fresh clone, initialize the foundation submodules with `git submodule update --init foundations/calx foundations/morphe foundations/physis foundations/tyche foundations/heuresis`. Building navigation with the astronomy checks enabled exercises both domains and their integration.
 
 ```sh
 cmake -S domains/navigation -B build/sky -DASTRONOMY_CHECKS=ON -DCMAKE_BUILD_TYPE=Release
@@ -60,9 +62,9 @@ cmake --build build/sky --parallel 4
 ctest --test-dir build/sky --output-on-failure
 ```
 
-To run just the stellar examples, append `-R 'stars_|stellar_|clusters'` to the CTest command. Use `ctest --test-dir build/sky -V` to see individual checks and data skips. The [wave index](theory/methods-survey.md#2-implementation-waves) gives the other selectors.
+To run just the stellar examples, append `-R 'stars_|stellar_|clusters|populations|encounters'` to the CTest command. Use `ctest --test-dir build/sky -V` to see individual checks and data skips. The [wave index](theory/methods-survey.md#2-implementation-waves) gives the other selectors.
 
-The evolution and pulsation tests can use `data/cache/products/stellar-opacities/gs98.opacity`. Build it with `python data/products/stellar_opacities.py` after fetching `stellar-opacities`. The stellar initialization follows a sequence of temperature gradients from the adiabatic seed to full transport. Its [checks](stars/tests/check_evolution.cpp) cover a young one-solar-mass model and the surface boundary. They leave solar-age calibration open.
+The evolution and pulsation tests can use `data/cache/products/stellar-opacities/gs98.opacity`. Build it with `python data/products/stellar_opacities.py` after fetching `stellar-opacities`. The stellar initialization follows a sequence of temperature gradients from the adiabatic seed to full transport. Its [checks](stars/tests/check_evolution.cpp) cover a young one-solar-mass model and the surface boundary. The [track comparison](stars/tracks.md) adds calibration at 4.57 Gyr, mesh refinement and independent ASTEC and MIST benchmarks.
 
 The inference, gravitational-wave and spacecraft tests use cached data where available. See the [registry](../../data/registry/) for `desi-dr2-bao`, `pantheon-plus`, `planck-2018-spectra`, `gwosc-gw150914` and `jpl-de440s`. The [stellar orbit example](../navigation/frames/tests/check_stellar_orbit.cpp) requires no data downloads.
 

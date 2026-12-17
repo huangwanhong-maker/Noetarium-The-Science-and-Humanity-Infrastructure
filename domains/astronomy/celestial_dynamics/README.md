@@ -82,7 +82,7 @@ A zero-padded calx FFT locates the strongest sampled peak. A bracketed root of t
 
 ## Hierarchical triples
 
-[The second wave](include/astronomy/celestial_dynamics/hierarchical.hpp) follows a close binary and a distant companion over secular times. [Physis](../../../foundations/physis/mechanics/include/physis/mechanics/perturbations.hpp) already implements the fixed-plane quadrupole limit. The [symbolic benchmark](../symbolic/README.md) studies tides with a prescribed reduced model. Here the two planes torque each other, the outer eccentricity can evolve at octupole order, and both circular and inclined orbits use the same vector equations.
+[The second wave](include/astronomy/celestial_dynamics/hierarchical.hpp) follows a close binary and a distant companion over secular times. [Physis](../../../foundations/physis/mechanics/include/physis/mechanics/perturbations.hpp) already implements the fixed-plane quadrupole limit. Here the two planes torque each other, the outer eccentricity can evolve at octupole order, and both circular and inclined orbits use the same vector equations.
 
 ```cpp
 #include <astronomy/celestial_dynamics/hierarchical.hpp>
