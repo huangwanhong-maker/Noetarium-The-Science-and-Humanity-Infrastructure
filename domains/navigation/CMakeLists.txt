@@ -120,6 +120,8 @@ target_link_libraries(navigation_interplanetary INTERFACE astronomy::ephemerides
 
 if(NAVIGATION_CHECKS)
   calx_add_check(check_navigation_interplanetary SOURCES interplanetary/tests/check_interplanetary.cpp LIBRARIES navigation::interplanetary metrology::time calx::solvers)
+  calx_add_check(check_navigation_low_thrust SOURCES interplanetary/tests/check_low_thrust.cpp LIBRARIES navigation::interplanetary metrology::time)
+  target_compile_definitions(check_navigation_low_thrust PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
   target_compile_definitions(check_navigation_interplanetary PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
 

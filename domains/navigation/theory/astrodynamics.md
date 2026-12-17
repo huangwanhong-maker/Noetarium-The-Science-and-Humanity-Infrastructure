@@ -89,6 +89,46 @@ For the halo orbit that turns nine times in two synodic months, chosen for NASA'
 
 *Caveat.* The least change holds nothing but continuity. A planner who wants each perilune at one height, or no eclipse, adds those conditions as rows of the system. The field takes every body as a point, and the Moon's own harmonics, about $10^{-5}$ m/s² near perilune, are not in it.
 
+### 4.1 Impulsive station-keeping
+
+[`stationkeeping.hpp`](../cislunar/include/navigation/cislunar/stationkeeping.hpp) tracks a time-tagged path such as the output of `carry`. The reference can be nonperiodic. Write $x_k$ for the difference between the estimated state and reference $s_k$ just before the impulse $u_k$. Let $E$ insert a velocity vector into the last three state components. The linearized error equation on each arc is
+
+$$x_{k+1} = A_k (x_k + E u_k) + d_k, \qquad
+ A_k = D\varphi_k(s_k), \quad d_k=\varphi_k(s_k)-s_{k+1}.$$
+
+The defect $d_k$ matters when adjacent reference states do not join exactly. Given positive position, velocity and impulse scales $a,b,c$, minimize the sum of $x_{k+1}^T Qx_{k+1} + u_k^TRu_k$ with $Q=\mathrm{diag}(a^{-2}I_3,b^{-2}I_3)$ and $R=c^{-2}I_3$. The penalty applies at each arrival. Use metres, m/s and m/s with `AmongBodies`, and matching canonical units in a rotating restricted problem.
+
+Suppose the cost beyond arrival is $y^T P y + 2p^T y + C$, starting from zero at the end. Put $W=Q+P$, $G=A^TWA$, $h=Wd+p$, $H=R+E^TGE$. Since $H$ is positive definite, stationarity gives the unique impulse
+
+$$u=-H^{-1}E^TA^T h - Kx, \qquad K=H^{-1}E^TG.$$
+
+Substitution gives the preceding quadratic and linear terms $F^T W F + K^T R K$ and $F^T h$ with $F=A(I-EK)$. This is a finite-horizon linear quadratic regulator. The implementation uses Cholesky solves and the state transition from the same field used to propagate the path. For context see the [classical target-point method](https://ntrs.nasa.gov/citations/19900065978), [finite-horizon nonlinear tracking](https://arxiv.org/abs/2507.19928) and [Floquet-mode weighting](https://arxiv.org/abs/2606.14426). Nonlinear constrained optimization and phase-dependent weighting remain open.
+
+```cpp
+#include <navigation/cislunar/stationkeeping.hpp>
+namespace nc = navigation::cislunar;
+
+nc::State track(const nc::AmongBodies& field, const nc::Nodes& path, nc::State state) {
+  const auto plan = nc::stationkeeping(field, path, {100, 0.002, 0.005});
+  for (std::size_t i = 0; i < plan.corrections.size(); ++i) {
+    const auto dv = plan.corrections[i].command(state);
+    for (std::size_t j = 0; j < 3; ++j) state[3 + j] += dv[j];
+    state = nc::dynamics::flow<6>(field, plan.times[i], state, plan.times[i+1], nc::PRECISION).x;
+  }
+  return state;
+}
+```
+
+`tracking_covariance` takes independent initial component errors, fresh independent estimation errors of covariance $V$ and independent impulse errors of covariance $U$. It propagates the full state covariance
+
+$$\Sigma_{k+1}=F\Sigma_k F^T+(F-A)V(F-A)^T + (AE)U(AE)^T.$$
+
+A state estimator with memory generally couples estimation errors to the trajectory. Such a simulation needs their joint covariance. The calculation here excludes navigation latency, actuator constraints, unmodelled forces and linearization failure at large offsets. The [data-free tests](../cislunar/tests/check_stationkeeping.cpp) check both the optimum and the dispersion against closed forms and track an unstable Lyapunov orbit. The [DE440 test](../cislunar/tests/check_cislunar.cpp) flies four turns with ideal impulses and perfect state information. Its small residual measures numerical tracking within the shared model.
+
+### 4.2 Powered interplanetary legs
+
+[Finite-thrust legs](../interplanetary/low_thrust.md) now complement the patched conics of §3. Endpoints come from the ephemeris. A piecewise constant thrust vector drives a variable-mass spacecraft between them in a heliocentric point-mass field. A separate replay tests arrival. The comparison with modified equinoctial propagation uses the same physical assumptions.
+
 ## 5. References
 
 - Battin, R. H. (1999). *An Introduction to the Mathematics and Methods of Astrodynamics*. AIAA.
@@ -105,6 +145,6 @@ For the halo orbit that turns nine times in two synodic months, chosen for NASA'
 ## 6. Open Questions
 
 1. The solid tides, the ocean's and a density of the air that knows the Sun's activity (NRLMSIS, JB2008), which a satellite's orbit to metres over days needs.
-2. Deep tours searched, and resonant legs among them; low-thrust legs between planets.
-3. Conditions on an orbit carried into the ephemeris (perilune, eclipses), and the impulses that keep it: station-keeping.
-4. Coorbital and quasi-periodic motion, for which nothing here looks.
+2. Multi-leg powered tours with encounters, variable thrust, power and eclipse constraints.
+3. Constrained station-keeping with feedback from actual tracking and correlated errors.
+4. Extend [coorbital diagnostics and numerical frequencies](../../astronomy/celestial_dynamics/) to the continuation of invariant tori in ephemeris dynamics.
