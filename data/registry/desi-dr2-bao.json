@@ -1,0 +1,28 @@
+{
+  "id": "desi-dr2-bao",
+  "domain": "astronomy",
+  "title": "DESI's second data release: the baryon acoustic oscillations at seven redshifts, distances over the sound horizon with their covariance",
+  "provider": "The DESI collaboration, as the sampler Cobaya distributes them (CobayaSampler/bao_data)",
+  "credit": "Acoustic oscillations: DESI DR2 (2025)",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "file": "mean.txt",
+      "size": 472,
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "file": "covariance.txt",
+      "size": 2547,
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+    }
+  ],
+  "format": "Lines of an effective redshift, a value and its kind (DV_over_rs, DM_over_rs, DH_over_rs); the covariance as a 13 × 13 matrix",
+  "coverage": "Redshifts 0.295 to 2.33",
+  "licence": "None is stated in the repository; cite the paper (arXiv:2503.14738, CC BY 4.0). Fetched into the cache and never committed.",
+  "citation": "DESI Collaboration (2025), DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints, arXiv:2503.14738.",
+  "used_by": [
+    "domains/astronomy (cosmology)"
+  ]
+}

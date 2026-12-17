@@ -89,8 +89,16 @@ target_link_libraries(astronomy_nuclear INTERFACE physis::chemistry physis::ther
 target_link_libraries(astronomy_stars INTERFACE astronomy::nuclear physis::continuum calx::approximation calx::quadrature
                       calx::linalg calx::scheduler calx::solvers)
 
+# cosmology: what our universe holds and how it expanded; recombination; the waves of light and matter; matter's
+# spectrum, its haloes and its clumping; the spectra of the microwave background and its lensing.
+add_library(astronomy_cosmology INTERFACE)
+add_library(astronomy::cosmology ALIAS astronomy_cosmology)
+target_include_directories(astronomy_cosmology INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/cosmology/include)
+target_compile_features(astronomy_cosmology INTERFACE cxx_std_20)
+target_link_libraries(astronomy_cosmology INTERFACE astronomy::nuclear physis::gravitation physis::computational_geometry physis::thermodynamics physis::radiation calx::approximation calx::integrators calx::linalg calx::quadrature calx::scheduler calx::solvers calx::special_functions)
+
 # From observations to dynamical models, on the existing mechanics and cosmology libraries.
-foreach(module astrometry celestial_dynamics stellar_dynamics)
+foreach(module astrometry celestial_dynamics stellar_dynamics large_scale_structure)
   add_library(astronomy_${module} INTERFACE)
   add_library(astronomy::${module} ALIAS astronomy_${module})
   target_include_directories(astronomy_${module} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/${module}/include)
@@ -100,9 +108,10 @@ target_link_libraries(astronomy_astrometry INTERFACE physis::mechanics calx::lin
 target_link_libraries(astronomy_celestial_dynamics INTERFACE physis::mechanics physis::gravitation
                       calx::transforms calx::solvers calx::differentiation)
 target_link_libraries(astronomy_stellar_dynamics INTERFACE physis::gravitation calx::quadrature calx::integrators)
+target_link_libraries(astronomy_large_scale_structure INTERFACE astronomy::cosmology)
 
 if(ASTRONOMY_CHECKS)
-  foreach(module astrometry celestial_dynamics stellar_dynamics)
+  foreach(module astrometry celestial_dynamics stellar_dynamics large_scale_structure)
     calx_add_check(check_astronomy_${module} SOURCES ${module}/tests/check_${module}.cpp LIBRARIES astronomy::${module})
   endforeach()
   calx_add_check(check_astronomy_hierarchical SOURCES celestial_dynamics/tests/check_hierarchical.cpp LIBRARIES astronomy::celestial_dynamics)
@@ -125,4 +134,8 @@ if(ASTRONOMY_CHECKS)
   endforeach()
   calx_add_check(check_astronomy_black_holes_shadows SOURCES black_holes/tests/check_shadows.cpp LIBRARIES astronomy::black_holes)
   calx_add_check(check_astronomy_nuclear SOURCES nuclear/tests/check_nuclear.cpp LIBRARIES astronomy::nuclear calx::integrators)
+  foreach(check contents inference nucleosynthesis recombination perturbations simulation structure microwave_background)
+    calx_add_check(check_astronomy_cosmology_${check} SOURCES cosmology/tests/check_${check}.cpp LIBRARIES astronomy::cosmology tyche::bayes)
+    target_compile_definitions(check_astronomy_cosmology_${check} PRIVATE COSMOLOGY_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/cosmology/tests/fixtures" SCIENCE_DATA="${CMAKE_CURRENT_SOURCE_DIR}/../../data/cache")
+  endforeach()
 endif()

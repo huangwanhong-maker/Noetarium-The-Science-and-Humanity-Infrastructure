@@ -1,0 +1,28 @@
+{
+  "id": "pantheon-plus",
+  "domain": "astronomy",
+  "title": "Pantheon+: 1,701 light curves of 1,550 type Ia supernovae, their magnitudes and the covariance of their errors",
+  "provider": "The Pantheon+ and SH0ES teams, on GitHub (PantheonPlusSH0ES/DataRelease)",
+  "credit": "Supernovae: Pantheon+ (Scolnic et al. 2022; Brout et al. 2022)",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES.dat",
+      "file": "pantheon-plus.dat",
+      "size": 579283,
+      "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES_STAT%2BSYS.cov",
+      "file": "pantheon-plus-stat-sys.cov",
+      "size": 33284960,
+      "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+    }
+  ],
+  "format": "A table separated by spaces with its header (zHD the redshift in the microwave background's frame with peculiar motion taken out, zHEL the heliocentric, m_b_corr the standardised magnitude); the covariance as its order (1701) and then its entries row by row, one to a line",
+  "coverage": "Redshifts 0.001 to 2.26",
+  "licence": "None is stated in the repository; the release is public and asks that the papers be cited. Fetched into the cache and never committed.",
+  "citation": "Scolnic, D., et al. (2022), The Pantheon+ Analysis: The Full Data Set and Light-curve Release, ApJ 938, 113; Brout, D., et al. (2022), The Pantheon+ Analysis: Cosmological Constraints, ApJ 938, 110.",
+  "used_by": [
+    "domains/astronomy (cosmology)"
+  ]
+}
