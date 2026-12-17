@@ -101,12 +101,29 @@ def constrained(d):
     return fig
 
 
+def populations(d):
+    fig = page("04   /   STELLAR DYNAMICS", "One gravitational field, three stellar populations",
+               "Changing the weight of angular momentum in the distribution changes both density and orbital shape.",
+               "Spherical isochrone model     •     GM = 1, scale radius 0.5     •     Unit populations with f ∝ exp[−(Jᵣ + ηL)/0.6]     •     One tangential component")
+    a = axes(fig, .095, .37, "Number density", "Radius  (model units)", "Stars per unit volume")
+    b = axes(fig, .576, .37, "Velocity anisotropy", "Radius  (model units)", r"$\beta = 1-\sigma_t^2/\sigma_r^2$")
+    for eta, color, style in ((.5, BLUE, "--"), (1, TEAL, "-"), (2, RUST, "-.")):
+        p = d[d["eta"] == eta]
+        a.loglog(p["r"], p["density"], color=color, label=f"η = {eta:g}", ls=style)
+        b.semilogx(p["r"], p["beta"], color=color, ls=style)
+    a.legend(loc="lower left")
+    b.axhline(0, lw=.9, color=SUB, zorder=0)
+    b.text(.037, .65, "Radial preference", color=RUST, size=11)
+    b.text(.037, -1.15, "Tangential preference", color=BLUE, size=11)
+    return fig
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
-    examples = [resonance, imaging, constrained]
+    examples = [resonance, imaging, constrained, populations]
     if set(args.names) - {example.__name__ for example in examples}:
         parser.error("Unknown figure name")
     for example in examples:

@@ -73,4 +73,55 @@ void cluster_example() {
 - `jacobi_radius` uses rⱼ³ = GM(<rⱼ)/(4Ω² − κ²) for a [circular midplane orbit](https://www.aanda.org/articles/aa/pdf/2024/06/aa48662-23.pdf) in the specified galaxy, assuming rⱼ is small compared with the orbital radius. A nonzero Plummer scale includes the satellite's [extended mass profile](https://galaxiesbook.org/chapters/IV-03.-Hierarchical-Galaxy-Formation_4-Dynamical-processes.html). Zero denotes insufficient central density for a positive solution. This diagnostic does not apply a tidal force to the Hermite integration.
 - `encounter_cross_section` uses physis's impact parameter for passage within d. Use the sum of stellar radii for contact. `maxwellian_encounter_rate` returns n⟨σ(v)v⟩ per target star, given the **one-dimensional relative** velocity dispersion. For two independent populations combine their dispersions in quadrature. In a single population of identical stars halve the sum of per-target rates to count pairs once. These are local isolated-pair estimates. [FROST-CLUSTERS](https://academic.oup.com/mnras/article/531/3/3770/7689219) illustrates how evolving clusters can depart from such estimates.
 
-`tests/check_clusters.cpp` measures the full radial CDF, speed moments, isotropy and projected velocity moments in 65,536 seeded samples. A separate 32-star run checks mass centring, virial normalization and Hermite evolution. Other checks use an unequal-mass pair, the Hill limit, the gradient of the host rotation curve and numerical integration over relative velocities. The present scope leaves regularized binaries, physical collision outcomes, stellar mass loss and long-term escape for future work. A [2026 comparison of direct and Monte Carlo evolution](https://doi.org/10.1051/0004-6361/202555307) illustrates the scale and physics needed for runaway mergers.
+`tests/check_clusters.cpp` measures the full radial CDF, speed moments, isotropy and projected velocity moments in 65,536 seeded samples. A separate 32-star run checks mass centring, virial normalization and Hermite evolution. Other checks use an unequal-mass pair, the Hill limit, the gradient of the host rotation curve and numerical integration over relative velocities. Physical collision outcomes, stellar mass loss and long-term escape remain outside the model. A [2026 comparison of direct and Monte Carlo evolution](https://doi.org/10.1051/0004-6361/202555307) illustrates the scale and physics needed for runaway mergers.
+
+## Birth masses and close encounters
+
+`MassSpectrum` in [populations.hpp](include/astronomy/stellar_dynamics/populations.hpp) normalizes a piecewise power law dN/dm ∝ m⁻ᵅ by number and keeps its density continuous at each break. It provides the density, CDF, inverse CDF and moments, including the logarithmic limiting cases. The default `MassSpectrum::kroupa()` uses stellar masses from 0.08 to 100 M☉ with slopes 1.3 below 0.5 M☉ and 2.3 above, following [Kroupa (2001)](https://adsabs.harvard.edu/pdf/2001MNRAS.322..231K#page=4). Set the upper cutoff explicitly for a particular population. The resulting high-mass tail strongly affects the second moment.
+
+```cpp
+#include <astronomy/stellar_dynamics/populations.hpp>
+#include <astronomy/stellar_dynamics/encounters.hpp>
+#include <calx/random/stream.hpp>
+
+void encounter_example() {
+  using namespace astronomy::stellar_dynamics;
+  calx::random::Stream stream(123, 6, 5, 0);
+  auto stars = virialised(plummer_population(8, MassSpectrum::kroupa(8), 0.1, 1, stream));
+  auto end = regularized_encounter<8>(stars, 5, 7, 0.1);
+  auto snapshot = cluster_summary(end.stars);
+}
+```
+
+`plummer_population` converts the sampled masses with the supplied GM per mass unit (0.1 above). The actual sum sets the velocity scale. Neither position nor the shape of the velocity distribution depends on individual mass. This initializes an unsegregated model. A few massive objects can dominate its fluctuations.
+
+[encounters.hpp](include/astronomy/stellar_dynamics/encounters.hpp) uses [Kustaanheimo–Stiefel regularization of a binary](https://www.cambridge.org/core/journals/international-astronomical-union-colloquium/article/direct-integration-methods-of-the-nbody-problem/2B4A174D24302BB47518409CADA352D3). One caller-selected pair stays in KS coordinates while its centre of mass and all other stars use Cartesian positions and velocities. Every other star feels both components. The difference in their external accelerations perturbs the relative orbit, and the mass-weighted sum accelerates the centre of mass. DOP853 advances all variables in the same transformed time ds = dt/r. A dense-output event ends the integration at the requested signed physical duration. The output includes step counts, the KS constraint defect and the difference between the pair's Cartesian and evolved specific orbital energies.
+
+Choose scaled units with typical distances, velocities, masses and times near unity because the same tolerance controls absolute and relative error. The pair is fixed and the system size is a compile-time parameter. This is a local O(N²) force calculation for small systems. A simultaneous close approach elsewhere is unregularized. There is no automatic pair switching, chain treatment, contact law or orbit-averaged relaxation. Large-cluster applications use approaches such as [PeTar](https://academic.oup.com/mnras/article/497/1/536/5867779) and [CMC](https://doi.org/10.3847/1538-4365/ac2edf).
+
+[Encounter checks](tests/check_encounters.cpp) close a Kepler orbit with rₚ/a = 10⁻⁹ to within 10⁻¹⁰ in scaled position and velocity. They compare a perturbed binary against direct Cartesian DOP853 as tolerance decreases and compare eight unequal masses against direct Hermite integration. They also check time reversal, conserved quantities and energy drift in short runs at N = 16, 32 and 64. For each N, 32 equal-mass Plummer draws give an increasing mean half-mass relaxation **estimate** with ln Λ = ln(0.4 N). Measuring relaxation directly would require much longer integrations.
+
+Run `check_astronomy_encounters --extended` to follow the redistribution of energy over one Plummer time unit √(a³/GM). For each N, the test pools individual stars from 32 seeded, virialized clusters. Both the Plummer scale and the total GM equal one. At N = 16, 32 and 64, the median absolute change in stellar specific energy is respectively 0.02214, 0.01946 and 0.01575. The largest relative drift of total energy across all 96 Hermite integrations is 1.08 × 10⁻⁷ or less. Individual energies include the instantaneous potential of the other stars. The short-time changes include fluctuations of the mean field and depend on the sampled clusters.
+
+## Action distributions and their velocity moments
+
+`ExponentialPopulation` is the exponential case of the [spherical family of Pascale et al. (2019)](https://arxiv.org/abs/1904.08447) in a prescribed spherical field. Its density per six-dimensional phase volume is
+
+f(J) = η² exp[−(Jᵣ + ηL)/J₀] / [2(2πJ₀)³], with L = Jθ + |Jφ|.
+
+The angle volume is (2π)³. The factor of two accounts for both signs of Jφ. This gives unit total tracer number. Independent exponential draws have means J₀ for Jᵣ and J₀/η for Jθ and |Jφ|. The random sign produces zero net rotation. For a complete sample of exact independent actions in the given field, maximum likelihood yields J₀ = mean(Jᵣ) and η = 2 mean(Jᵣ)/mean(L). A spatially selected survey or a sample with measurement errors needs a different likelihood. The field is held fixed and the tracer does not contribute to its gravity.
+
+```cpp
+#include <astronomy/stellar_dynamics/populations.hpp>
+
+auto local_prediction(std::span<const astronomy::stellar_dynamics::Actions> sample) {
+  using namespace astronomy::stellar_dynamics;
+  auto model = ExponentialPopulation::fit(sample);
+  SphericalPotential field{isochrone(1, 0.5)};
+  return model.at(field, 1, 40);
+}
+```
+
+Convert `spherical_actions` results with `population_actions`, or use `model.draw(stream)` to simulate actions directly. The latter leaves orbital phases unspecified. `at` integrates the density, radial variance and one-component tangential variance over the local bound velocity sphere. Increase the Gauss–Legendre order for narrow velocity distributions and check convergence. The [gallery data generator](figure_populations.cpp) samples radii 0.03 to 30 in a unit-GM isochrone of scale 0.5, with J₀ = 0.6 and η = 0.5, 1 and 2. The reported β = 1 − σₜ²/σᵣ² measures radial bias. Even η = 1 need not imply isotropy in this field.
+
+[Population checks](tests/check_populations.cpp) verify analytic mass moments, continuity, inverse sampling and the mean of 100,000 masses. They test recovery of both action parameters from 50,000 draws, normalization in action space, isotropy and density against independent one-dimensional quadrature in a Kepler field, and consistency with the spherical Jeans pressure gradient in an isochrone.

@@ -2782,6 +2782,12 @@ An [image-reduction experiment](../domains/astronomy/astrometry/imaging.md) reco
 
 The [controller](../domains/navigation/cislunar/constrained.md) recomputes a four-burn plan at each opportunity. Missing the first correction increases the simulated total from 6.94 to 10.44 mm/s. The model assumes perfect state knowledge and a 12 mm/s budget.
 
+### 63.4 Stellar populations in one potential
+
+[![Three distributions of stars give different radial density and velocity anisotropy curves](../assets/gallery/astronomy-populations.png)](../assets/gallery/astronomy-populations.png)
+
+The [distribution function](../domains/astronomy/stellar_dynamics/) weights angular momentum by η. Higher weights suppress high-angular-momentum orbits. The populations have equal total number and move in the same spherical isochrone field.
+
 ## 64. Credits
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.
