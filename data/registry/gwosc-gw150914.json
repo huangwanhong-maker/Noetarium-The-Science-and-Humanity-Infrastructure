@@ -1,0 +1,30 @@
+{
+  "id": "gwosc-gw150914",
+  "domain": "astronomy",
+  "title": "GW150914: 32 seconds of strain at Hanford and Livingston about the first gravitational waves heard, at 4,096 samples a second",
+  "provider": "Gravitational Wave Open Science Center (LIGO, Virgo and KAGRA)",
+  "credit": "Gravitational waves: GWOSC (LIGO/Virgo/KAGRA)",
+  "files": [
+    {
+      "url": "https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.txt.gz",
+      "file": "h1.txt",
+      "gunzip": true,
+      "size": 3080824,
+      "sha256": "9bade84f00b0ac5640c2d6f4ab509bacd30f217e53981bd5832c8151f7eada34"
+    },
+    {
+      "url": "https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.txt.gz",
+      "file": "l1.txt",
+      "gunzip": true,
+      "size": 3145884,
+      "sha256": "6b9565b79bdc72ff912903c3d897f04040fbe9fca4c1c2c7e875edebfb751420"
+    }
+  ],
+  "format": "Text: three lines of header from '#', then the strain, one sample to a line, from GPS 1126259447",
+  "coverage": "14 September 2015, 09:50:30 to 09:51:02 UTC; the merger at GPS 1126259462.4",
+  "licence": "CC BY 4.0 (GWOSC)",
+  "citation": "Abbott, R., et al. (2021), Open data from the first and second observing runs of Advanced LIGO and Advanced Virgo, SoftwareX 13, 100658; Abbott, B. P., et al. (2016), Observation of Gravitational Waves from a Binary Black Hole Merger, PRL 116, 061102.",
+  "used_by": [
+    "domains/astronomy (gravitational_waves)"
+  ]
+}

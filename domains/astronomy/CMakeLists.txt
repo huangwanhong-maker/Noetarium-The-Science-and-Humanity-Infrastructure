@@ -97,6 +97,13 @@ target_include_directories(astronomy_cosmology INTERFACE ${CMAKE_CURRENT_SOURCE_
 target_compile_features(astronomy_cosmology INTERFACE cxx_std_20)
 target_link_libraries(astronomy_cosmology INTERFACE astronomy::nuclear physis::gravitation physis::computational_geometry physis::thermodynamics physis::radiation calx::approximation calx::integrators calx::linalg calx::quadrature calx::scheduler calx::solvers calx::special_functions)
 
+# gravitational_waves: the detectors and what each hears, and two black holes becoming one.
+add_library(astronomy_gravitational_waves INTERFACE)
+add_library(astronomy::gravitational_waves ALIAS astronomy_gravitational_waves)
+target_include_directories(astronomy_gravitational_waves INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/gravitational_waves/include)
+target_compile_features(astronomy_gravitational_waves INTERFACE cxx_std_20)
+target_link_libraries(astronomy_gravitational_waves INTERFACE physis::gravitation calx::linalg)
+
 # From observations to dynamical models, on the existing mechanics and cosmology libraries.
 foreach(module astrometry celestial_dynamics stellar_dynamics large_scale_structure)
   add_library(astronomy_${module} INTERFACE)
@@ -134,6 +141,9 @@ if(ASTRONOMY_CHECKS)
     target_compile_definitions(check_astronomy_stars_${check} PRIVATE SCIENCE_DATA="${CMAKE_CURRENT_SOURCE_DIR}/../../data/cache")
   endforeach()
   calx_add_check(check_astronomy_black_holes_shadows SOURCES black_holes/tests/check_shadows.cpp LIBRARIES astronomy::black_holes)
+  calx_add_check(check_astronomy_gravitational_waves SOURCES gravitational_waves/tests/check_gravitational_waves.cpp LIBRARIES astronomy::gravitational_waves tyche::time_series calx::quadrature)
+  calx_add_check(check_astronomy_gravitational_waves_network SOURCES gravitational_waves/tests/check_network.cpp LIBRARIES astronomy::gravitational_waves)
+  target_compile_definitions(check_astronomy_gravitational_waves PRIVATE SCIENCE_DATA="${CMAKE_CURRENT_SOURCE_DIR}/../../data/cache")
   calx_add_check(check_astronomy_nuclear SOURCES nuclear/tests/check_nuclear.cpp LIBRARIES astronomy::nuclear calx::integrators)
   foreach(check contents inference nucleosynthesis recombination perturbations simulation structure microwave_background)
     calx_add_check(check_astronomy_cosmology_${check} SOURCES cosmology/tests/check_${check}.cpp LIBRARIES astronomy::cosmology tyche::bayes)
