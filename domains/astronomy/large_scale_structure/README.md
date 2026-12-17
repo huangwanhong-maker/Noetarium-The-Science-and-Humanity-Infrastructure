@@ -1,5 +1,7 @@
 # Large-scale structure from galaxy surveys
 
+For spatial indexing, actual sky masks, nonlinear clustering, intrinsic alignments and multiple projected tracers, see [Survey observables and their validation](survey.md).
+
 Link the C++20 target `astronomy::large_scale_structure`. The two waves below share the
 [cosmology domain's](../cosmology/include/astronomy/cosmology/) distances, matter power spectra
 and covariance factorization. Its existing code predicts isotropic matter correlations,

@@ -118,12 +118,29 @@ def populations(d):
     return fig
 
 
+def lensing(d):
+    fig = page("05   /   COSMIC SHEAR", "How intrinsic alignments affect weak lensing",
+               "Correlated galaxy shapes change the predicted spectra even when the underlying matter field stays fixed.",
+               "Flat ΛCDM     •     Ωₘ = 0.30, h = 0.70, σ₈ = 0.80     •     Nonlinear alignment amplitude 1.2 at z = 0.62     •     Model spectra")
+    a = axes(fig, .103, .358, "Cosmic shear power", "Angular multipole  ℓ", r"$\ell(\ell+1) C_\ell / (2\pi)$")
+    b = axes(fig, .571, .367, "Change from intrinsic alignments", "Angular multipole  ℓ", "Relative change  (%)")
+    ell = d["ell"]
+    for key, label, color, ls in (("GG", "Lensing only", TEAL, "-"), ("EE", "With alignments", RUST, "--")):
+        a.plot(ell, ell*(ell+1)*d[key]/(2*np.pi), color=color, ls=ls, label=label)
+    for key, baseline, label, color, ls in (("EE", "GG", "Shear × shear", RUST, "--"), ("gE", "gG", "Galaxies × shear", BLUE, "-")):
+        b.plot(ell, 100*(d[key]/d[baseline]-1), label=label, color=color, ls=ls)
+    b.set_ylim(-6.4, 0)
+    a.legend(loc="lower right")
+    b.legend(loc="upper right")
+    return fig
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
-    examples = [resonance, imaging, constrained, populations]
+    examples = [resonance, imaging, constrained, populations, lensing]
     if set(args.names) - {example.__name__ for example in examples}:
         parser.error("Unknown figure name")
     for example in examples:

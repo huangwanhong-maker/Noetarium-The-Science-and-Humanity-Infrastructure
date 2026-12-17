@@ -2788,6 +2788,12 @@ The [controller](../domains/navigation/cislunar/constrained.md) recomputes a fou
 
 The [distribution function](../domains/astronomy/stellar_dynamics/) weights angular momentum by η. Higher weights suppress high-angular-momentum orbits. The populations have equal total number and move in the same spherical isochrone field.
 
+### 63.5 Intrinsic alignments and cosmic shear
+
+[![A comparison of shear power with and without intrinsic alignments, showing a few percent suppression](../assets/gallery/astronomy-lensing.png)](../assets/gallery/astronomy-lensing.png)
+
+The [model](../domains/astronomy/large_scale_structure/survey.md) uses the same matter spectrum in both calculations. With the illustrated choice of source distributions and alignment strength, intrinsic alignments reduce the shear auto-spectrum more than the galaxy–shear cross-spectrum.
+
 ## 64. Credits
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.
