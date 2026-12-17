@@ -7,6 +7,7 @@
 #include <calx/verification/check.hpp>
 #include <metrology/time/scales.hpp>
 #include <navigation/cislunar/ephemeris.hpp>
+#include <navigation/cislunar/stationkeeping.hpp>
 #include <navigation/interplanetary/transfers.hpp>
 
 using namespace navigation::cislunar;
@@ -114,6 +115,27 @@ int main() {
       // A quarter of a turn joined through two nodes is one flight.
       const auto e = dynamics::flow<6>(f, n.times[0], n.states[0], n.times[2], PRECISION).x;
       s.check("  and is one flight through its nodes", apart(e, n.states[2]), 2, "m");
+      // Reuse the first four turns as a time-dependent tracking reference.
+      // Fly an initial 100 m displacement twice, once with ideal state feedback.
+      Nodes segment;
+      segment.times.assign(n.times.begin(), n.times.begin() + 4 * each + 1);
+      segment.states.assign(n.states.begin(), n.states.begin() + 4 * each + 1);
+      const auto plan = stationkeeping(f, segment, {100, 0.002, 0.005});
+      State controlled = segment.states.front();
+      controlled[0] += 100;
+      State drifting = controlled;
+      double cost = 0;
+      for (std::size_t k = 0; k < plan.corrections.size(); ++k) {
+        const auto dv = plan.corrections[k].command(controlled);
+        cost += mechanics::norm(dv);
+        for (std::size_t i = 0; i < 3; ++i) controlled[i + 3] += dv[i];
+        controlled = dynamics::flow<6>(f, plan.times[k], controlled, plan.times[k + 1], PRECISION).x;
+        drifting = dynamics::flow<6>(f, plan.times[k], drifting, plan.times[k + 1], PRECISION).x;
+      }
+      const double miss = apart(controlled, segment.states.back()), free_miss = apart(drifting, segment.states.back());
+      s.check("  DE440, final position error after feedback", miss, 1, "m");
+      s.require("  feedback reduces final position error by at least two orders", 100 * miss < free_miss);
+      s.check("  total impulse after a 100 m initial offset", cost, 0.05, "m/s");
     }
   }
   {

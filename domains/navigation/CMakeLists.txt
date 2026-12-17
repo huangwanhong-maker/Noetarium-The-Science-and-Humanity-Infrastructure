@@ -131,6 +131,7 @@ target_compile_features(navigation_cislunar INTERFACE cxx_std_20)
 target_link_libraries(navigation_cislunar INTERFACE astronomy::ephemerides physis::dynamics physis::mechanics calx::solvers calx::linalg)
 
 if(NAVIGATION_CHECKS)
+  calx_add_check(check_navigation_stationkeeping SOURCES cislunar/tests/check_stationkeeping.cpp LIBRARIES navigation::cislunar)
   calx_add_check(check_navigation_cislunar SOURCES cislunar/tests/check_cislunar.cpp LIBRARIES navigation::cislunar navigation::interplanetary metrology::time)
   target_compile_definitions(check_navigation_cislunar PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
