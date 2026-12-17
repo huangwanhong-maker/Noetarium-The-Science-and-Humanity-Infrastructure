@@ -89,7 +89,19 @@ target_link_libraries(astronomy_nuclear INTERFACE physis::chemistry physis::ther
 target_link_libraries(astronomy_stars INTERFACE astronomy::nuclear physis::continuum calx::approximation calx::quadrature
                       calx::linalg calx::scheduler calx::solvers)
 
+# From observations to dynamical models, on the existing mechanics and cosmology libraries.
+foreach(module astrometry)
+  add_library(astronomy_${module} INTERFACE)
+  add_library(astronomy::${module} ALIAS astronomy_${module})
+  target_include_directories(astronomy_${module} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/${module}/include)
+  target_compile_features(astronomy_${module} INTERFACE cxx_std_20)
+endforeach()
+target_link_libraries(astronomy_astrometry INTERFACE physis::mechanics calx::linalg calx::quadrature calx::solvers)
+
 if(ASTRONOMY_CHECKS)
+  foreach(module astrometry)
+    calx_add_check(check_astronomy_${module} SOURCES ${module}/tests/check_${module}.cpp LIBRARIES astronomy::${module})
+  endforeach()
   calx_add_check(check_astronomy_ephemerides SOURCES ephemerides/tests/check_ephemerides.cpp LIBRARIES astronomy::rotation)
   target_compile_definitions(check_astronomy_ephemerides PRIVATE ASTRONOMY_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
   foreach(check light light_curve search injection)
