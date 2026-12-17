@@ -90,16 +90,18 @@ target_link_libraries(astronomy_stars INTERFACE astronomy::nuclear physis::conti
                       calx::linalg calx::scheduler calx::solvers)
 
 # From observations to dynamical models, on the existing mechanics and cosmology libraries.
-foreach(module astrometry)
+foreach(module astrometry celestial_dynamics)
   add_library(astronomy_${module} INTERFACE)
   add_library(astronomy::${module} ALIAS astronomy_${module})
   target_include_directories(astronomy_${module} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/${module}/include)
   target_compile_features(astronomy_${module} INTERFACE cxx_std_20)
 endforeach()
 target_link_libraries(astronomy_astrometry INTERFACE physis::mechanics calx::linalg calx::quadrature calx::solvers)
+target_link_libraries(astronomy_celestial_dynamics INTERFACE physis::mechanics physis::gravitation
+                      calx::transforms calx::solvers calx::differentiation)
 
 if(ASTRONOMY_CHECKS)
-  foreach(module astrometry)
+  foreach(module astrometry celestial_dynamics)
     calx_add_check(check_astronomy_${module} SOURCES ${module}/tests/check_${module}.cpp LIBRARIES astronomy::${module})
   endforeach()
   calx_add_check(check_astronomy_space_motion SOURCES astrometry/tests/check_space_motion.cpp LIBRARIES astronomy::astrometry)
