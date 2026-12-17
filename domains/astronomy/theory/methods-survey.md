@@ -173,5 +173,6 @@ The first table records the original work plan. The results below distinguish te
 | Wave | Implementation | Tests and limits |
 |---|---|---|
 | A | [Detector calibration and association](../astrometry/imaging.md), [joint orbit inference](../astrometry/joint_orbit.md) and [photometric follow-up](../astrometry/followup.md) | `imaging`, `joint_orbit`, `followup`. Blind injections in four brightness bins, 31/32 mass intervals covered, and 4.25–5.63% false alarms at a 5% target across six simulated conditions. Crowded fields and correlated noise remain open. |
+| B | [Short arcs](../../navigation/satellites/short_arc.md), [perturbed encounters](../../navigation/interplanetary/encounter.md) and [constrained tracking](../../navigation/cislunar/constrained.md) | `check_navigation_short_arc`, `check_navigation_encounter` and `check_navigation_constrained`. Held-out Mercury directions, independent Radau reference, two-sided encounter and missed burns. Idealized forces and exact state feedback limit flight interpretation. |
 
 The [domain guide](../README.md) contains the build and test commands. [Decision 0256](../../../development/decisions/0256-astronomy-and-dynamics-methods.md) records placement and limits.

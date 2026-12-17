@@ -83,12 +83,30 @@ def imaging(d):
     return fig
 
 
+def constrained(d):
+    fig = page("03   /   CISLUNAR FLIGHT", "One missed correction near the Moon",
+               "Replanning recovers the reference orbit after a missed first burn, at a cost in total velocity change.",
+               "Earth–Moon L₁ Lyapunov orbit     •     24 opportunities to correct     •     3 mm/s per burn, 12 mm/s total     •     Exact state feedback")
+    a = axes(fig, .098, .364, "Distance from the reference", "Time  (days)", "Position error  (m)")
+    b = axes(fig, .581, .364, "Cumulative velocity change", "Time  (days)", "Total Δv  (mm/s)")
+    for key, name, color, marker in (("nominal", "All corrections", TEAL, "o"), ("missed", "First burn missed", RUST, "s")):
+        a.semilogy(d["time_days"], d[key+"_m"], color=color, marker=marker, ms=4, label=name)
+        b.step(d["time_days"], d[key+"_dv_mps"]*1000, where="pre", color=color)
+    b.axhline(12, color=SUB, ls="--", lw=1.2)
+    b.text(11.65, 12.22, "Budget", color=SUB, ha="right", size=10)
+    a.legend(loc="upper right")
+    b.set_ylim(-.3, 13.4)
+    a.set_xlim(0, 12)
+    b.set_xlim(0, 12)
+    return fig
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
-    examples = [resonance, imaging]
+    examples = [resonance, imaging, constrained]
     if set(args.names) - {example.__name__ for example in examples}:
         parser.error("Unknown figure name")
     for example in examples:

@@ -17,6 +17,8 @@
 | `charts` | Charts and routes: great circles and rhumb lines (the geodesic itself is geodesy's) | planned |
 | later | GNSS: satellites' broadcast orbits, pseudoranges and positioning | planned |
 
+The [short-arc example](satellites/short_arc.md) holds out later measurements, the [encounter calculation](interplanetary/encounter.md) transfers a trajectory between centres, and [constrained station-keeping](cislunar/constrained.md) includes missed corrections and total impulse limits.
+
 ## 2. Concepts
 
 - **One graph of frames.** Every frame is a node of a tree joined to its parent by a motion that depends on the instant (metrology's `Instant`, which carries every time scale and the Earth's orientation); the transformation between any two is composed along the path between them, as NAIF's SPICE composes its frames. Where two standards define the same frame by different routes (the equinox and CIO routes to the ITRS; the IAU's model of the Moon and DE440's libration; GMST of 1982 and IAU 2006's in TEME), a relation closes a loop, and its holonomy, the motion once round it, says how far they disagree: under a milliarcsecond, some arcseconds, tens of milliarcseconds.

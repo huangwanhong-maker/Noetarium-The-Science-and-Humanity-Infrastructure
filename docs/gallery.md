@@ -2776,6 +2776,12 @@ Three simulated bodies share the planet’s average orbital period. The star is 
 
 An [image-reduction experiment](../domains/astronomy/astrometry/imaging.md) recovers twelve stars without their labels. Eleven reference stars set the coordinate transformation. The diamond marks an independent check. The axes on the right show differences in pixels.
 
+### 63.3 One missed correction near the Moon
+
+[![Position error and total velocity change through one Earth–Moon L1 orbit with and without a missed correction](../assets/gallery/astronomy-constrained.png)](../assets/gallery/astronomy-constrained.png)
+
+The [controller](../domains/navigation/cislunar/constrained.md) recomputes a four-burn plan at each opportunity. Missing the first correction increases the simulated total from 6.94 to 10.44 mm/s. The model assumes perfect state knowledge and a 12 mm/s budget.
+
 ## 64. Credits
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.

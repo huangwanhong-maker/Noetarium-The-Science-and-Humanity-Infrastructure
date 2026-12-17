@@ -8,3 +8,4 @@ endfunction()
 
 gallery_example(resonance resonance.cpp astronomy::celestial_dynamics)
 gallery_example(imaging ../astrometry/figure_imaging.cpp astronomy::astrometry)
+gallery_example(constrained ../../navigation/cislunar/figure_constrained.cpp navigation::cislunar)
