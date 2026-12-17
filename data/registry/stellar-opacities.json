@@ -1,0 +1,23 @@
+{
+  "id": "stellar-opacities",
+  "domain": "astronomy",
+  "title": "How opaque the matter of stars is: OPAL's and the low temperatures' Rosseland means, and conduction by electrons, as MESA gathers them",
+  "provider": "The MESA project, from the OPAL group (Lawrence Livermore National Laboratory), J. W. Ferguson and A. Y. Potekhin",
+  "credit": "Opacities: OPAL (Iglesias and Rogers), Ferguson et al., Potekhin; gathered by MESA",
+  "files": [
+    {
+      "url": "https://media.githubusercontent.com/media/MESAHub/mesa/ac0cb34442d572d506d94bcb76181ffda122b7ae/kap/kap_data.tar.xz",
+      "file": "kap_data.tar.xz",
+      "size": 113050748,
+      "sha256": "32d741f0ac9402faa76f056770ef2010364ec9f703bd745ca66da91f4eb8f145"
+    }
+  ],
+  "format": "A tar archive of text tables: log10 of the opacity in cm²/g against log T and log R, R = ρ/(T/10⁶ K)³, one table to a mixture",
+  "coverage": "log T from 2.7 to 8.7, log R from -8 to 1, thirteen metallicities from 0 to 0.1, ten shares of hydrogen; several mixtures of metals",
+  "licence": "MESA's LGPL for its gathering; the tables are their authors' published results, to be cited",
+  "citation": "Iglesias, C. A., Rogers, F. J. (1996), Updated OPAL Opacities, ApJ 464, 943; Ferguson, J. W., et al. (2005), Low-Temperature Opacities, ApJ 623, 585; Cassisi, S., et al. (2007), Updated Electron-Conduction Opacities, ApJ 661, 1094; Paxton, B., et al. (2011), Modules for Experiments in Stellar Astrophysics, ApJS 192, 3.",
+  "used_by": [
+    "data/products/stellar_opacities.py",
+    "domains/astronomy (stars)"
+  ]
+}

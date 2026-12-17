@@ -31,13 +31,11 @@
 #include <string_view>
 #include <vector>
 
+#include <astronomy/stars/solar.hpp>
 #include <physis/gravitation/equilibrium.hpp>
 #include <physis/thermodynamics/barotropes.hpp>
 
 namespace astronomy::stars {
-
-inline constexpr double nominal_solar_mass_parameter = 1.3271244e20;  // GM_☉, m³ s⁻² (IAU 2015 Resolution B3)
-inline constexpr double solar_mass = nominal_solar_mass_parameter / physis::spacetime::gravitational_constant;  // kg
 
 // A core of three polytropes, as Read et al. (2009) parametrise it.
 struct PiecewiseFit {

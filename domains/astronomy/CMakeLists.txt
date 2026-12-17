@@ -1,15 +1,6 @@
-# The astronomy domain's C++: the JPL ephemerides and binary orientation kernels (ephemerides),
-# the rotation of the bodies, the IAU models and the Moon's DE440 frames (rotation), and planets that
-# cross the discs of their stars, looked for in light curves (transits, ADR 0249), the grey surface of a star
-# and what is left of stars, white dwarfs and neutron stars (stars, ADR 0251), and the shadows of black holes
-# (black_holes, ADR 0251).
-# Header-only; each module a target astronomy::<module>.
-#
-# The domain uses physis (rotations and rigid motions, physis::geometry), tyche (the search for periodic
-# dips, the running median, intervals), physis's gravitation, thermodynamics and radiation (stars, black_holes)
-# and calx (quadrature, random streams, the report of its checks); it
-# may use metrology and geodesy beneath it. Its checks read the kernels from the infrastructure's data
-# cache (jpl-de440s, naif-lunar-frames) and skip what is missing.
+# Astronomy's header-only C++20 modules each export an astronomy::<module> target.
+# See README.md for the inventory, dependencies and data products. Checks report
+# skipped comparisons when the relevant kernels, tables or catalogues are absent.
 
 cmake_minimum_required(VERSION 3.20)
 project(astronomy LANGUAGES CXX)
@@ -87,6 +78,17 @@ target_include_directories(astronomy_black_holes INTERFACE ${CMAKE_CURRENT_SOURC
 target_compile_features(astronomy_black_holes INTERFACE cxx_std_20)
 target_link_libraries(astronomy_black_holes INTERFACE physis::gravitation)
 
+# nuclear: the light nuclides, the reactions among them by REACLIB's rates, and networks of them.
+add_library(astronomy_nuclear INTERFACE)
+add_library(astronomy::nuclear ALIAS astronomy_nuclear)
+target_include_directories(astronomy_nuclear INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/nuclear/include)
+target_compile_features(astronomy_nuclear INTERFACE cxx_std_20)
+target_link_libraries(astronomy_nuclear INTERFACE physis::chemistry physis::thermodynamics physis::units calx::linalg)
+
+# The evolution and opacity headers use the reaction network, mixing length and tabulated opacities.
+target_link_libraries(astronomy_stars INTERFACE astronomy::nuclear physis::continuum calx::approximation calx::quadrature
+                      calx::linalg calx::scheduler calx::solvers)
+
 if(ASTRONOMY_CHECKS)
   calx_add_check(check_astronomy_ephemerides SOURCES ephemerides/tests/check_ephemerides.cpp LIBRARIES astronomy::rotation)
   target_compile_definitions(check_astronomy_ephemerides PRIVATE ASTRONOMY_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
@@ -99,5 +101,10 @@ if(ASTRONOMY_CHECKS)
     target_compile_definitions(check_astronomy_stars_${check} PRIVATE STARS_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/stars/tests/fixtures")
   endforeach()
   calx_add_check(check_astronomy_stars_atmospheres SOURCES stars/tests/check_atmospheres.cpp LIBRARIES astronomy::stars astronomy::transits)
+  foreach(check evolution)
+    calx_add_check(check_astronomy_stars_${check} SOURCES stars/tests/check_${check}.cpp LIBRARIES astronomy::stars)
+    target_compile_definitions(check_astronomy_stars_${check} PRIVATE SCIENCE_DATA="${CMAKE_CURRENT_SOURCE_DIR}/../../data/cache")
+  endforeach()
   calx_add_check(check_astronomy_black_holes_shadows SOURCES black_holes/tests/check_shadows.cpp LIBRARIES astronomy::black_holes)
+  calx_add_check(check_astronomy_nuclear SOURCES nuclear/tests/check_nuclear.cpp LIBRARIES astronomy::nuclear calx::integrators)
 endif()
