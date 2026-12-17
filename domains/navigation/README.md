@@ -10,8 +10,8 @@
 | `orbits` | Two-line element sets; the SGP4/SDP4 propagator; the TEME frame and its rotation to the Earth | draft (C++) |
 | `vehicle` | A vehicle's frames: the aerospace Euler angles, body and Euler rates, ground speed, track and flight path, air data, the body frame on the Earth | draft (C++) |
 | `satellites` | Orbits about the Earth ([ADR 0254](../../development/decisions/0254-astrodynamics.md), proposed): designed (sun-synchronous, repeating, frozen; Walker's constellations; coverage), moved under EGM96, the Sun, the Moon, sunlight, relativity and the air, seen from the ground (passes, tracks, eclipses), met by others (close approaches, the probability of a collision, the impulse that avoids it), and found from tracking | draft (C++) |
-| `interplanetary` | Transfers between the planets on DE440, porkchops, tours by flybys with or without manoeuvres between them, and their search ([ADR 0254](../../development/decisions/0254-astrodynamics.md), proposed) | draft (C++) |
-| `cislunar` | Motion among the Earth, the Moon, the Sun and the planets as they are; halo and other periodic orbits of the restricted problem carried into it by multiple shooting; a flight aimed at a place ([ADR 0254](../../development/decisions/0254-astrodynamics.md), proposed) | draft (C++) |
+| `interplanetary` | Transfers between the planets on DE440, [finite-thrust legs](interplanetary/low_thrust.md), porkchops, tours by flybys with or without manoeuvres between them, and their search ([ADR 0254](../../development/decisions/0254-astrodynamics.md), proposed) | draft (C++) |
+| `cislunar` | Motion among the Earth, the Moon, the Sun and the planets as they are; halo and other periodic orbits of the restricted problem carried into it by multiple shooting; a flight aimed at a place and [impulsive station-keeping](theory/astrodynamics.md#41-impulsive-station-keeping) ([ADR 0254](../../development/decisions/0254-astrodynamics.md), proposed) | draft (C++) |
 | `celestial` | Celestial navigation and sight reduction | planned |
 | `dead_reckoning` | Dead reckoning | planned |
 | `charts` | Charts and routes: great circles and rhumb lines (the geodesic itself is geodesy's) | planned |
@@ -30,7 +30,7 @@
 
 | Source | Used for |
 |---|---|
-| astronomy | the ephemerides, the IAU rotation models, the Moon's frames |
+| astronomy | the ephemerides, the IAU rotation models, the Moon's frames, astrometry and galactic orbits in the integration check |
 | geodesy | the figure of the Earth, places and their local frames; geodesics and grids for what is built on them |
 | metrology (beneath astronomy and geodesy) | time scales, the Earth's orientation and frames, GMST of 1982 |
 | geography | cartography (for `charts`, planned) |
@@ -49,7 +49,10 @@ The C++ is header-only, targets `navigation::frames`, `navigation::orbits`, `nav
 - `vehicle/tests/check_attitude.cpp`: the Euler angles' round trips and gimbal lock, agreement with physis's intrinsic Z-Y-X rotation, rates, ground speed and track, air data, and the body frame on the Earth.
 - `satellites/tests/check_satellites.cpp` (37): Landsat's, GPS's and Galileo's orbits; Jacobi's integral in the turning field; the forces' sizes at geostationary height; decay by drag; passes and eclipses in closed form; a collision's probability against 400,000 drawings and the least impulse that avoids it; SGP4's motion; an orbit fitted to half a day's tracking, within its covariance.
 - `interplanetary/tests/check_interplanetary.cpp` (26): Mars 2020, New Horizons and Voyager 2 from their dates; a porkchop against its search; ESA's Cassini benchmark on its own kind of ephemeris and on DE440; a ballistic tour stated with manoeuvres and needing none.
-- `cislunar/tests/check_cislunar.cpp` (14): one flight from two centres; the Moon's own month against DE440; the 9:2 near-rectilinear halo orbit for 236 days; a flight to the Moon aimed.
+- [Cislunar tests](cislunar/tests/check_cislunar.cpp) compare two choices of origin for one trajectory, check a month of lunar motion against DE440, follow a 9:2 near-rectilinear halo orbit for 236 days, test station-keeping and target a lunar transfer.
+- [Stellar orbit](frames/tests/check_stellar_orbit.cpp) connects scans to Galactocentric coordinates, compares them with Astropy and checks the analytic radial action.
+- [Station-keeping](cislunar/tests/check_stationkeeping.cpp) covers impulse costs, feedback and uncertainty, then flies a perturbed Lyapunov orbit.
+- [Low thrust](interplanetary/tests/check_low_thrust.cpp) tests mass, segment matching and independent arrival propagation.
 
 ```
 node domains/navigation/tests/run-tests.mjs

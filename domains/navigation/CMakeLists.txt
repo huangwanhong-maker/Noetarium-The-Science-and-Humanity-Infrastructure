@@ -79,6 +79,8 @@ if(NAVIGATION_CHECKS)
   calx_add_check(check_navigation_sgp4 SOURCES orbits/tests/check_sgp4.cpp LIBRARIES navigation::orbits)
   target_compile_definitions(check_navigation_sgp4 PRIVATE NAVIGATION_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
   calx_add_check(check_navigation_catalogue SOURCES frames/tests/check_catalogue.cpp LIBRARIES navigation::frames)
+  calx_add_check(check_navigation_stellar_orbit SOURCES frames/tests/check_stellar_orbit.cpp
+                 LIBRARIES navigation::frames astronomy::astrometry astronomy::stellar_dynamics)
   target_compile_definitions(check_navigation_catalogue PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
   calx_add_check(check_navigation_address SOURCES frames/tests/check_address.cpp LIBRARIES navigation::frames)
   target_compile_definitions(check_navigation_address PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}"
