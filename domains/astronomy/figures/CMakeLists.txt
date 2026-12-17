@@ -7,3 +7,4 @@ function(gallery_example name source library)
 endfunction()
 
 gallery_example(resonance resonance.cpp astronomy::celestial_dynamics)
+gallery_example(imaging ../astrometry/figure_imaging.cpp astronomy::astrometry)

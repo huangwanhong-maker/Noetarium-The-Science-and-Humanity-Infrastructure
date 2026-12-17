@@ -73,11 +73,11 @@ The [combined build](../README.md#31-reproducing-the-c-waves) passed all **43 CT
 |---|---|---|---|
 | Time and reference systems | Julian dates, sidereal rotation, precession, spherical triangles | Relativistic time scales, Earth orientation and celestial intermediate origins. [IAU SOFA cookbooks](https://www.iausofa.org/cookbooks) | Existing metrology and geodesy. Open precision budgets for mixed epochs and frame conventions. |
 | Solar System position | Analytic elements, osculation, light time, rise and set | Chebyshev ephemerides and binary orientation kernels. [NAIF SPK specification](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/spk.html) | Existing [ephemerides](../ephemerides/), [rotation](../rotation/) and [sky calculations](../js/). SPK types 2 and 3, binary PCK type 2. Open a common apparent-place API and additional kernel types. |
-| Detector calibration and imaging | Bias, dark and flat corrections, aperture photometry, centroids | Spatially varying point-spread functions, deblending, difference imaging, artificial-source tests, [survey alerts](https://arxiv.org/abs/2601.10454) | W1 starts at matched centroids. Open raw-image calibration, pixel-level uncertainty, source detection and association. |
-| Plate and catalogue astrometry | Tangent plane, linear plate constants, proper motion and annual parallax | Global attitude and calibration solutions, acceleration, orbital and variability-induced motion. [Gaia DR3](https://arxiv.org/abs/2206.05726), [DR4 binary processing](https://arxiv.org/abs/2612.04623) | W1 fits individual sources and known reference matches. Open distortion, calibration correlations and blind sky matching. |
+| Detector calibration and imaging | Bias, dark and flat corrections, aperture photometry, centroids | Spatially varying point-spread functions, deblending, difference imaging, artificial-source tests, [survey alerts](https://arxiv.org/abs/2601.10454) | A measures isolated sources from calibrated pixels, associates a candidate field and checks held-out stars. Open varying PSFs, deblending and difference imaging. |
+| Plate and catalogue astrometry | Tangent plane, linear plate constants, proper motion and annual parallax | Global attitude and calibration solutions, acceleration, orbital and variability-induced motion. [Gaia DR3](https://arxiv.org/abs/2206.05726), [DR4 binary processing](https://arxiv.org/abs/2612.04623) | W1 fits individual sources and known reference matches. A adds blind matching within a candidate field. Open distortion, calibration correlations and all-sky indexing. |
 | Stellar distances and populations | Geometric parallax, standard candles and colour–magnitude diagrams | Joint astrometry, dust, photometry and population priors. [Geometric and photogeometric distances](https://arxiv.org/abs/2012.05220) | W2 uses one exponential length scale with a zero-point parameter. Open sky-dependent priors, selection, extinction and cluster membership. |
 | Spectroscopy and radial velocities | Line centroids, equivalent widths, cross-correlation, Doppler shifts | Forward spectra, non-LTE line formation, chemical tagging, stellar-activity processes and [DESI stellar inference](https://arxiv.org/abs/2505.14787) | W2 accepts an external systemic velocity. Open spectral extraction, atmospheric parameters, abundances and joint spectroscopic orbits. |
-| Exoplanets and variability | Folded curves, transits, periodograms, eclipses | [Joint Bayesian transit detection](https://arxiv.org/abs/2504.18706), [joint astrometry and velocities](https://arxiv.org/abs/2611.13770), correlated stellar noise, transit timing dynamics | Existing [transits](../transits/) and Tyche time series, W1 photocentre fits. Open joint orbital likelihoods, pixel contamination, timing variations and survey-wide completeness. |
+| Exoplanets and variability | Folded curves, transits, periodograms, eclipses | [Joint Bayesian transit detection](https://arxiv.org/abs/2504.18706), [joint astrometry and velocities](https://arxiv.org/abs/2611.13770), correlated stellar noise, transit timing dynamics | Existing [transits](../transits/) and Tyche time series, W1 photocentre fits. A adds a joint orbital likelihood and follow-up tests. Open pixel contamination, timing variations and survey-wide completeness. |
 | Interferometry and imaging | Fourier visibility, baseline synthesis, closure phase, deconvolution | Time-variable regularized imaging and polarimetric transfer. [Dynamical imaging](https://arxiv.org/abs/2409.08321) | Existing Kerr image geometry and thin-disc spectra. Open visibility sampling, calibration, reconstruction and comparison to closure observables. |
 
 ### 3.2 Celestial mechanics and planetary dynamics
@@ -156,9 +156,9 @@ The [combined build](../README.md#31-reproducing-the-c-waves) passed all **43 CT
 - **Distinguish tests by what they can establish.** Closed forms check conventions, independent numerical methods check implementation, and physical data test the adequacy of a model. Small shooting residuals, self-generated signals and matching a spectrum at one cosmology cannot establish operational or survey accuracy.
 - **Check units at boundaries.** Navigation uses SI and ephemeris seconds in TDB. Astrometry uses radians and epoch offsets in TCB. Restricted dynamics and cluster examples also support consistent canonical units. Cosmology uses comoving Mpc and inverse Mpc, with explicit conversions of h-scaled data.
 
-## 5. Next implementation sequence
+## 5. Follow-on implementation and validation
 
-These are open research and engineering tasks. Each row gives a concrete acceptance test for deciding when the extension is useful.
+The first table records the original work plan. The results below distinguish tests completed from further physical validation.
 
 | Order | Extension and prerequisites | Acceptance evidence |
 |---|---|---|
@@ -167,5 +167,11 @@ These are open research and engineering tasks. Each row gives a concrete accepta
 | C | Stellar evolution grids, binary interactions, mass spectra, regularized cluster encounters and action-based populations after W4 and W7–W9 | Solar and cluster benchmarks, independent mode and evolution codes, conservation and relaxation at several particle counts |
 | D | Survey-scale pair counting, nonlinear clustering, intrinsic alignments and joint lensing with W10–W11 | Random catalogues through actual masks, blinded mocks, volume and resolution convergence, comparison to external spectra and empirical coverage |
 | E | Relativistic waveforms, detector calibration, timed transients and coherent event inference after W12 | Known injections in real background noise, coverage versus signal strength, null tests and published-event comparisons |
+
+### Results of the follow-on waves
+
+| Wave | Implementation | Tests and limits |
+|---|---|---|
+| A | [Detector calibration and association](../astrometry/imaging.md), [joint orbit inference](../astrometry/joint_orbit.md) and [photometric follow-up](../astrometry/followup.md) | `imaging`, `joint_orbit`, `followup`. Blind injections in four brightness bins, 31/32 mass intervals covered, and 4.25–5.63% false alarms at a 5% target across six simulated conditions. Crowded fields and correlated noise remain open. |
 
 The [domain guide](../README.md) contains the build and test commands. [Decision 0256](../../../development/decisions/0256-astronomy-and-dynamics-methods.md) records placement and limits.

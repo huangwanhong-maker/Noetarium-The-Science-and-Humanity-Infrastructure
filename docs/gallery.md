@@ -2770,6 +2770,12 @@ These figures come from the numerical models in the [astronomy and navigation su
 
 Three simulated bodies share the planet’s average orbital period. The star is gold and the planet is black. Each path spans 96 revolutions in the [circular restricted problem](../domains/astronomy/celestial_dynamics/). The apparent loop around the planet is a quasi-satellite orbit about the star.
 
+### 63.2 Finding stars in an unlabelled field
+
+[![Simulated detector image with twelve recovered stars and their measured position errors](../assets/gallery/astronomy-imaging.png)](../assets/gallery/astronomy-imaging.png)
+
+An [image-reduction experiment](../domains/astronomy/astrometry/imaging.md) recovers twelve stars without their labels. Eleven reference stars set the coordinate transformation. The diamond marks an independent check. The axes on the right show differences in pixels.
+
 ## 64. Credits
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.

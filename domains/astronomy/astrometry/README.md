@@ -2,6 +2,8 @@
 
 The header-only C++20 target `astronomy::astrometry` accepts identified reference stars or calibrated one-dimensional scans. It fits the image or motion model and reports the uncertainty left by the measurements. The models below share ICRS axes. Use radians, metres and seconds. Keep times in TCB relative to a single reference epoch. A catalogue value of μₐ* already includes cos δ.
 
+For unlabelled frames start with [pixel calibration and catalogue association](imaging.md). To combine measurements, see the [joint astrometry, velocity and transit fit](joint_orbit.md) and [independent photometric follow-up](followup.md).
+
 ## 1. An image with identified stars
 
 [`plate.hpp`](include/astronomy/astrometry/plate.hpp) implements the gnomonic projection (TAN in [Calabretta & Greisen](https://arxiv.org/abs/astro-ph/0207413)). In the orthonormal triad of east, north and centre, divide the first two components of a unit direction by the third. The projection rejects the horizon and invisible hemisphere. The inverse normalizes implicitly using atan2.

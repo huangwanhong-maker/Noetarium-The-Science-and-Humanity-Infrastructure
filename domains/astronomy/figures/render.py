@@ -59,12 +59,36 @@ def resonance(d):
     return fig
 
 
+def imaging(d):
+    fig = page("02   /   IMAGE REDUCTION", "Finding stars in an unlabelled field",
+               "A simulated exposure contains twelve stars. Eleven determine the plate solution and one tests it.",
+               "120 × 96 pixels     •     Pixel-integrated Gaussian, σ = 1.13 pixels     •     One saturated pixel, one sharp hit and two masked pixels")
+    a = fig.add_axes((.067, .205, .408, .48))
+    a.set_title("Corrected exposure", loc="left", weight="bold", size=14, pad=13)
+    m = d["electrons"][d["kind"] == 0].reshape(96, 120)
+    a.imshow(np.arcsinh((m-51)/14), origin="lower", cmap="magma", interpolation="nearest", vmin=-1.1, vmax=4.7)
+    b = axes(fig, .584, .344, "Centroid minus plate prediction", "Horizontal detector offset  (pixels)", "Vertical offset  (pixels)")
+    b.axhline(0, color=SUB, lw=.9)
+    b.axvline(0, color=SUB, lw=.9)
+    for code, marker, c, name in ((1, "o", TEAL, "Reference"), (2, "D", RUST, "Held out")):
+        p = d[d["kind"] == code]
+        a.scatter(p["x"], p["y"], s=190, facecolor="none", edgecolor="#83fff1" if code == 1 else "#ffca68",
+                  lw=1.45, marker=marker)
+        b.scatter(p["dx"], p["dy"], label=name, s=65, color=c, marker=marker, edgecolor=PAPER, lw=.7, zorder=4)
+    v = d["kind"] > 0
+    lim = max(abs(d["dx"][v]).max(), abs(d["dy"][v]).max()) * 1.4
+    b.set(xlim=(-lim, lim), ylim=(-lim, lim))
+    b.legend(loc="best", borderpad=.15)
+    a.set(xlabel="Detector column", ylabel="Detector row")
+    return fig
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
-    examples = [resonance]
+    examples = [resonance, imaging]
     if set(args.names) - {example.__name__ for example in examples}:
         parser.error("Unknown figure name")
     for example in examples:
