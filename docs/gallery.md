@@ -2760,7 +2760,17 @@ Planets looked for in the light of stars, by the astronomy domain's `transits` o
 </tr>
 </table>
 
-## 63. Credits
+## 63. Astronomy and Spaceflight
+
+These figures come from the numerical models in the [astronomy and navigation survey](../domains/astronomy/theory/methods-survey.md). Each links to its model and assumptions. The [reproduction guide](../domains/astronomy/figures/) includes commands for the C++ examples and the Python renderer.
+
+### 63.1 Three ways to share an orbit
+
+[![Tadpole, horseshoe and quasi-satellite paths in a frame that turns with the planet](../assets/gallery/astronomy-resonance.png)](../assets/gallery/astronomy-resonance.png)
+
+Three simulated bodies share the planet’s average orbital period. The star is gold and the planet is black. Each path spans 96 revolutions in the [circular restricted problem](../domains/astronomy/celestial_dynamics/). The apparent loop around the planet is a quasi-satellite orbit about the star.
+
+## 64. Credits
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.
 
@@ -2861,7 +2871,7 @@ The screenshots are the infrastructure's, under its MIT licence, except the thre
 | Languages used at home, and the City's works of public art (§61) | ABS Census of Population and Housing 2021, General Community Profile G13 by SA1 and the Time Series Profile T10 by SA2 (2011–2021), with ASGS SA1 boundaries; the City of Melbourne's Public Artworks, Fountains and Monuments | CC BY 4.0; CC BY 4.0 |
 | The light of stars (§62) | NASA Kepler mission, long cadence, Data Release 25, from the Mikulski Archive for Space Telescopes (MAST) at STScI, doi:10.17909/T9488N; what is known of each star from the NASA Exoplanet Archive (`cumulative`, `q1_q17_dr25_stellar`), operated by the California Institute of Technology under contract with NASA | NASA science data, free of use; the mission, the archive and the data's DOI acknowledged |
 
-## 64. Making the Screenshots
+## 65. Making the Screenshots and Figures
 
 The screenshots were taken with headless Chrome at 1600 × 1000 pixels, driven over the DevTools protocol, and saved as JPEG. The pictures of §41.1 were taken by the Law Studio's drive of its theories (`applications/law-studio/tests/drive-theories.mjs`, at 1500 × 940). Those of §41.2 were taken by its drive of doctrines (`applications/law-studio/tests/drive-doctrine.mjs --model`, at 1500 × 940), on a server with a store of its own, the model asked once from the page with the key kept in the settings folder. The pictures of §43 were taken by the plug-in's drive (`applications/urban-studio/tests/drive-evidence.mjs`), which lays out the example in a scratch store, alters a file on disk and places a claim. Those of §44 were taken by `applications/urban-studio/tests/drive-population.mjs`, which begins a project from the Melbourne template, steps through the four readings, places a source and runs the plan. Those of §45 were taken by `applications/urban-studio/tests/drive-needs.mjs`, which begins a project from the Melbourne template, chooses a strategy on the loop, runs ten generations from the page, opens a need, places it on the map, reads and tests statements of its own, and, with NEEDS_MODEL set, asks a language model once with the key kept in the settings folder. The four earlier pictures at the start of §57 were taken by Koinonia's drive (`applications/koinonia/tests/drive.mjs`, at 1560 × 980) on a society made by `run_case.py four --size 96 --rounds 35 --regime "provision with duty" --free-rider "reads standing"`, with the stand-in for the models. The figures of §38 are SVG drawings of the schema, rendered by headless Chrome on warm paper at 1500 × 950 pixels and saved as JPEG.
 
@@ -2926,3 +2936,5 @@ The four plates of §58 were rendered on 29 November 2026 at 1560 × 980 pixels 
 Glossotheca's pictures (§61.1) were taken on 5 December 2026 in headless Chrome, driven over the DevTools protocol against a server on a store of its own with the Melbourne template laid out, at 1500 pixels wide and the height of what each view shows, by day and by night. They were taken again the same morning, after a second reading for error had mended the page's relations and analyses.
 
 The four figures of §62 are not screenshots. They were drawn on 15 December 2026 by `python3 research/experiments/2026-12-15-planets-crossing-their-stars/figures.py`, at 1600 × 1000 pixels, from the experiment's results and, for the first, from Kepler-10's light curve in the data library's cache, flattened by the experiment's program.
+
+The astronomy figures in `63 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). Each program exports the values used in the plot.

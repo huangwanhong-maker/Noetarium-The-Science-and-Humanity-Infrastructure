@@ -1,0 +1,81 @@
+"""Render the astronomy gallery using the C++ example programs. See README.md."""
+import argparse
+import io
+from pathlib import Path
+import subprocess
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+PAPER, INK, SUB, RULE = "#faf8f2", "#112e39", "#4d656c", "#d3d9d5"
+TEAL, RUST, BLUE, GOLD = "#00756a", "#bc492e", "#475990", "#edab4a"
+OUTPUT = Path(__file__).resolve().parents[3] / "assets/gallery"
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 12, "text.color": INK, "axes.labelcolor": INK,
+    "axes.facecolor": PAPER, "figure.facecolor": PAPER, "axes.edgecolor": RULE, "axes.axisbelow": True,
+    "axes.spines.top": False, "axes.spines.right": False, "xtick.color": SUB, "ytick.color": SUB,
+    "xtick.labelsize": 11, "ytick.labelsize": 11, "axes.labelpad": 8, "lines.linewidth": 2.4,
+    "legend.frameon": False, "legend.fontsize": 11, "grid.color": RULE, "grid.linewidth": 0.7,
+    "mathtext.fontset": "dejavusans",
+})
+
+
+def page(tag, title, subtitle, footer):
+    fig = plt.figure(figsize=(13.5, 7.6))
+    fig.text(.055, .927, "NOETARIUM    /    ASTRONOMY", color=TEAL, weight="bold", size=11)
+    fig.text(.945, .927, tag.upper(), color=SUB, ha="right", size=11)
+    fig.text(.055, .828, title, family="DejaVu Serif", size=27)
+    fig.text(.055, .766, subtitle, size=13, color=SUB)
+    fig.add_artist(plt.Line2D([.055, .945], [.107, .107], color=RULE, lw=1, transform=fig.transFigure))
+    fig.text(.055, .052, footer, size=10.5, color=SUB)
+    return fig
+
+
+def axes(fig, left, width, title, x, y):
+    a = fig.add_axes((left, .235, width, .415))
+    a.set_title(title, color=INK, loc="left", size=14, weight="bold", pad=15)
+    a.set(xlabel=x, ylabel=y)
+    a.grid(axis="y")
+    return a
+
+
+def resonance(d):
+    fig = page("01   /   CELESTIAL MECHANICS", "Three ways to share an orbit",
+               "In a frame that turns with the planet, the same 1:1 resonance produces three distinct paths.",
+               "Circular restricted three-body model     •     Planet mass fraction 0.0001     •     96 planetary periods     •     Distances in binary separations")
+    for i, (name, color) in enumerate(zip(("Tadpole", "Horseshoe", "Quasi-satellite"), (TEAL, RUST, BLUE))):
+        a = fig.add_axes((.052 + .307*i, .187, .282, .472), aspect="equal")
+        a.set_title(name, loc="left", weight="bold", color=color, size=15, pad=10)
+        a.add_patch(plt.Circle((0, 0), 1, fill=False, ls=(0, (3, 4)), color=SUB, lw=1, alpha=.55))
+        p = d[d["family"] == i]
+        a.plot(p["x"], p["y"], lw=1.05, color=color)
+        a.scatter([0], [0], color=GOLD, s=105, zorder=3, edgecolor=INK, lw=.7)
+        a.scatter([1], [0], color=INK, s=38, zorder=4)
+        a.annotate("Star", (0, 0), (0, -21), textcoords="offset points", ha="center", color=SUB, size=10)
+        a.annotate("Planet", (1, 0), (-38 if i == 2 else -10, 10), textcoords="offset points", ha="right", color=INK, size=10)
+        a.set(xlim=(-1.22, 1.32), ylim=(-1.15, 1.17), xticks=[-1, 0, 1], yticks=[-1, 0, 1])
+    return fig
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("build", type=Path)
+    parser.add_argument("names", nargs="*")
+    args = parser.parse_args()
+    examples = [resonance]
+    if set(args.names) - {example.__name__ for example in examples}:
+        parser.error("Unknown figure name")
+    for example in examples:
+        name = example.__name__
+        if args.names and name not in args.names:
+            continue
+        program = args.build.resolve() / ("figure_" + name)
+        raw = subprocess.check_output([program], text=True)
+        data = np.genfromtxt(io.StringIO(raw), names=True, delimiter=",")
+        fig = example(data)
+        path = OUTPUT / f"astronomy-{name}.png"
+        fig.savefig(path, dpi=140)
+        plt.close(fig)
+        print(path)

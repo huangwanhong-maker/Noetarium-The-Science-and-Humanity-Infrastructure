@@ -351,7 +351,7 @@ These conventions are shared with the foundation libraries.
 ├── domains/           one library per science (ADR 0026)
 │   ├── metrology/     time scales · reference frames · Earth orientation
 │   ├── geodesy/       figure of the Earth · normal gravity · places · directions · reference systems
-│   ├── astronomy/     ephemerides · apparent places · rotation of the bodies · galaxies · transits, planets looked for in the light of stars (C++, ADR 0249) · stars, the grey surface of a star, white dwarfs and neutron stars · black_holes, the shadows of Kerr holes (C++, ADR 0251)
+│   ├── astronomy/     ephemerides · apparent places · rotation of the bodies · galaxies · transits, planets looked for in the light of stars (C++, ADR 0249) · stars, the grey surface of a star, white dwarfs and neutron stars · black_holes, the shadows of Kerr holes (C++, ADR 0251) · astrometry · celestial and stellar dynamics · nuclear · symbolic · lensing · gravitational waves · cosmology · large-scale structure ([survey](domains/astronomy/theory/methods-survey.md))
 │   ├── geophysics/    plates · earthquake mechanisms · the Earth beneath (CRUST1.0 over PREM, sections) · the geomagnetic field (WMM2025) · the ground a foot meets
 │   ├── geography/     cartography · GIS · physical and human geography · remote sensing
 │   ├── oceanography/  the ocean column · waves · the upper ocean's water (C++) · seawater · sea floor
