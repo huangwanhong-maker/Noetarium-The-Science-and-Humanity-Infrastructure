@@ -1,8 +1,10 @@
 # ecology
 
-*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its twelve C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
+*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its thirteen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
 
 For a landscape assessment, begin with [physical ecosystem accounts](accounts/) to separate changes in area, condition, data coverage, carbon stocks and actual service flows. Use [dynamic occupancy](occupancy/) when field visits can miss a species. Compare [conservation portfolios](conservation/) across scenarios, with explicit targets and costs. Each guide includes assumptions, a C++ example and an optional independent Python reference calculation.
+
+For ecosystem networks, use [food webs and disturbance response](foodweb/) to separate feeding paths, material recycling and dynamic stability. The [Chesapeake Bay example](foodweb/#chesapeake-bay-application) examines diet uncertainty and reports the corrections needed to close the published carbon budgets.
 
 ## 1. Purpose
 
@@ -22,6 +24,7 @@ For a landscape assessment, begin with [physical ecosystem accounts](accounts/) 
 | [`forest_analysis`](forest/analysis/) | Permanent plot remeasurement, pulse-aware lidar profiles, held-out biomass calibration, stratified estimates with auxiliary maps and small-area estimation | draft (230 checks) |
 | `forest` | A forest as an inventory of trees: allometry as declared schemes (biomass, roots, carbon; height and crown where a scheme states them), with the rank each estimate matched and the range of its source; composition against declared limits by rank; size classes; increments from one inventory; the stock of carbon; the forest's future with exact moments, the planting that holds carbon, and the stage model a forest implies; crowns on a grid, and the canopy the residents of each cell live under | draft (48 checks) |
 | `connectivity` | Habitat as a network: the integral index and the probability of connectivity with each patch's importance split into intra, flux and connector parts; least-cost distances (morphe's Dijkstra) and circuit theory's effective resistances and current on resistance grids (physis's Kirchhoff networks) | draft (22 checks) |
+| [`foodweb`](foodweb/) | Feeding paths and diet bounds, resource loss, ecosystem throughflow, recycling, information measures, local community matrices, pulse and press responses, stationary variability and seasonal stability | draft (216 checks) |
 | `communities` | [Metapopulation capacity and community dynamics](communities/include/ecology/communities/communities.hpp), interior equilibria and stability bounds | draft (10 checks) |
 | `soils` | [Compartmental and microbial soil carbon models](soils/include/ecology/soils/soils.hpp), steady states, transit times and input changes | draft (11 checks) |
 | [`occupancy`](occupancy/) | Repeated surveys, transitions between seasons, detection, coefficient uncertainty and conditional site counts | draft (72 checks) |
@@ -29,7 +32,7 @@ For a landscape assessment, begin with [physical ecosystem accounts](accounts/) 
 | [`accounts`](accounts/) | Spatial extent, condition on paired cells, changes in known carbon stocks and physical service delivery to users | draft (74 checks) |
 | `behaviour` | Behavioural ecology: optimal foraging and the marginal value theorem (Charnov 1976), movement as random walks read from tracks, evolutionary games of behaviour | planned |
 | `distributions` | Occurrences (GBIF, OBIS) against climate and terrain: species distribution models as point processes, ranges, biomes on climate's classes, island biogeography; Peira supplies single-season detection models and `occupancy` covers transitions across seasons | planned |
-| `ecosystems` | Ecosystem services on a grid of land cover, InVEST's four closed-form models (ADR 0109): carbon stored in four pools; habitat quality under threats decaying linearly or exponentially, with the half-saturation curve; the annual water yield by Budyko's curve in Fu's form; soil loss by RUSLE with McCool's L and S. Every coefficient declared by the caller. Planned: trophic levels, primary production from NDVI, nutrient cycles | draft (17 checks) |
+| `ecosystems` | Ecosystem services on a grid of land cover, InVEST's four closed-form models (ADR 0109): carbon stored in four pools; habitat quality under threats decaying linearly or exponentially, with the half-saturation curve; the annual water yield by Budyko's curve in Fu's form; soil loss by RUSLE with McCool's L and S. Every coefficient declared by the caller. Planned: primary production from NDVI, nutrient cycles | draft (17 checks) |
 | `fisheries` | Stock assessment: surplus production (Schaefer), stock and recruitment (Beverton–Holt, Ricker), yield per recruit, maximum sustainable yield | planned |
 
 ### Run the checks
@@ -42,7 +45,7 @@ cmake --build build/ecology --parallel 2
 ctest --test-dir build/ecology --output-on-failure
 ```
 
-The fifteen programs exercise 611 checks. Add `-R '^check_ecology_(accounts|occupancy|conservation|forest_.*)$'` to the CTest command to select the seven monitoring, forest analysis and planning programs. They need no external datasets.
+The 21 programs exercise 827 checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|forest_.*)$'` to the CTest command to select the seven monitoring, forest analysis and planning programs. They need no external datasets.
 
 ## 3. Dependencies
 

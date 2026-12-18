@@ -15,6 +15,7 @@
 #   connectivity   habitat as a network: the integral index and the probability of connectivity with the importance of each
 #                  patch split into its intra, flux and connector parts; least-cost distances on a resistance surface (morphe's
 #                  Dijkstra) and circuit theory's effective resistances and current (physis's Kirchhoff networks)
+#   foodweb        trophic position and uncertainty, carbon throughflow, perturbations and stability
 #   accounts       physical extent, paired condition, carbon stock and service flows on matched grids
 #   occupancy      multi-season state changes, observation effort and conditional site counts
 #   conservation   target representation under budget and uncertain climate scenarios
@@ -91,6 +92,18 @@ ecology_module(communities LIBRARIES calx::linalg)
 ecology_module(occupancy LIBRARIES peira::detection calx::optimisation calx::linalg)
 ecology_module(conservation)
 ecology_module(accounts LIBRARIES ecology::ecosystems)
+
+add_library(ecology_foodweb INTERFACE)
+add_library(ecology::foodweb ALIAS ecology_foodweb)
+target_include_directories(ecology_foodweb INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/foodweb/include)
+target_compile_features(ecology_foodweb INTERFACE cxx_std_20)
+target_link_libraries(ecology_foodweb INTERFACE ecology::communities calx::linalg morphe::combinatorics)
+
 if(ECOLOGY_CHECKS)
+  foreach(topic trophic flows uncertainty interactions stability seasonal)
+    calx_add_check(check_ecology_foodweb_${topic} SOURCES foodweb/tests/check_${topic}.cpp LIBRARIES ecology::foodweb)
+  endforeach()
+  add_executable(example_ecology_chesapeake EXCLUDE_FROM_ALL foodweb/examples/chesapeake.cpp)
+  target_link_libraries(example_ecology_chesapeake PRIVATE ecology::foodweb)
   target_link_libraries(check_ecology_conservation PRIVATE ecology::connectivity ecology::ecosystems ecology::occupancy)
 endif()
