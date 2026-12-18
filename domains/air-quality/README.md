@@ -4,6 +4,8 @@
 
 ## Scope
 
+- **[Monitoring and population exposure](monitoring.md)** estimates a concentration surface from noisy instruments, compares it to inverse distance weighting on held-out blocks and evaluates how a new site would improve the population mean.
+
 - **Exact closed-form gas-phase checks (*Models of the Dynamics of Nature*, Part 3 §1):**
   - Chapman stratospheric ozone steady state;
   - Leighton photostationary state $[\mathrm{O}_3]_{\mathrm{PSS}} = \frac{J_{\mathrm{NO}_2}[\mathrm{NO}_2]}{k_1[\mathrm{NO}]}$;
