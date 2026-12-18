@@ -8,6 +8,8 @@ Start with [calculating energy from an XYZ file](examples/) or the [five numeric
 
 [Atmospheric aerosol chemistry](aerosol/) follows organic vapours into particles, including competition among size classes, changes in temperature and dilution. It connects dry composition to humidity growth and cloud activation. The [Southern Ocean observation study](aerosol/ace.md) compares alternative particle mixing assumptions on later expedition dates.
 
+[Isotope mass spectrometry](isotopes/) predicts fine and unresolved isotope patterns, integrates finite-resolution ion signals, separates two known sources and compares measurements with uncertainty on both axes. The examples use noble-gas spectra and atmospheric nitrate.
+
 ## Build and test
 
 From the repository root initialize the required foundation submodules, then configure this domain. Turning on molecular checks includes both libraries.
