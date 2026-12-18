@@ -2,6 +2,8 @@
 
 [Buffer response and titrations](titration.md) extend this model to finite additions of acid or base, endpoint inversion and a fixed neutral carbon dioxide reservoir.
 
+[Interfacial electrostatics](interface.md) couples the bulk liquid to protonation, compact and diffuse layers, excess adsorption and differential capacitance.
+
 [`aqueous.hpp`](include/chemistry/solutions/aqueous.hpp) models independent acid families in a closed aqueous solution. Use molalities relative to 1 mol/kg. List each family's total, fully protonated charge and successive thermodynamic pKa values. The population vector follows that same protonation order. Spectators are explicit. Supply the sodium concentration separately for a sodium salt.
 
 ```cpp
