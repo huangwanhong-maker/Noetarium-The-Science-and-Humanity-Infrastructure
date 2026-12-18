@@ -25,6 +25,7 @@
 | [`event_risk`](event_risk/) | Fixed-threshold climate events, bias-reduced regression, circulation-conditioned and standardized risks, extrapolation diagnostics and bounds on causal interpretations | draft (C++) |
 | [`reconstruction`](reconstruction/) | Seasonal trajectory ensembles, correlated observation errors, budgeted sensor placement and outage testing on [held-out Pacific temperatures](reconstruction/pacific.md) | draft (C++) |
 | [`footprints`](footprints/) | Regional hot and dry events, spatial patches and their evolution, dependence in simultaneous extent, analogue outlooks and verification on later years | draft (C++) |
+| [`moisture`](moisture/) | Atmospheric water vapor and its transport from vertical profiles, convergence across spherical boundaries and moving surveys, prediction checks on [two Arctic research flights](moisture/arctic.md) | draft (C++) |
 | `coupled` | The coupled ocean–atmosphere system | planned |
 | `variability` | Variability such as ENSO and the monsoons | planned |
 | `orbital_forcing` | Insolation and Milankovitch cycles | planned |
@@ -66,13 +67,15 @@ The [event risk guide](event_risk/) compares two climate states at a common mix 
 
 The [footprint guide](footprints/) tracks where heat follows low rainfall and tests how spatial dependence affects the chance of widespread exposure. The optional NOAA example covers 344 US climate divisions and compares historical scenarios with outlooks using the preceding three months of precipitation.
 
+The [moisture guide](moisture/) follows water vapor through the atmosphere. Its [dropsonde study](moisture/arctic.md) compares transport across a survey boundary with convergence estimated from local wind and humidity gradients, then tests sensitivity to missing flight segments.
+
 ```sh
 cmake -S domains/climate -B build/climate -DCMAKE_BUILD_TYPE=Release
-cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought check_climate_event_risk check_climate_footprints check_climate_reconstruction check_climate_network
-ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought|event_risk|footprints|reconstruction|network)$' --output-on-failure
+cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought check_climate_event_risk check_climate_footprints check_climate_reconstruction check_climate_network check_climate_moisture
+ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought|event_risk|footprints|reconstruction|network|moisture)$' --output-on-failure
 ```
 
-All five test programs run offline. Each module guide links to its independent reference calculation.
+All eight test programs run offline. Each module guide links to its independent reference calculation.
 
 ## 4. Notes
 

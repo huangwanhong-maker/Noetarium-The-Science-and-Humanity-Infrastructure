@@ -50,7 +50,7 @@ suites.set('environment', [
   ['domains/geography', 'geography', ['overlay', 'disaggregation', 'map_audit', 'remap', 'reconstruction', 'remap_uncertainty', 'arcs', 'mosaic',
     'remote_sensing', 'sar', 'altimetry', 'burn_scar', 'interferometry', 'motion', 'scan', 'landscape', 'trajectories',
     'image_persistence', 'region_witnesses', 'connection', 'bottlenecks', 'routing', 'transport']],
-  ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk', 'footprints', 'reconstruction', 'network']],
+  ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk', 'footprints', 'reconstruction', 'network', 'moisture']],
   ['domains/oceanography', 'oceanography', ['reef_stress', 'reef_reconcile', 'reef_transfer']],
   ['domains/tides', 'tides', ['harmonics', 'uncertainty', 'surges']],
   ['domains/civil-engineering', 'civil_engineering', ['overflow_balance', 'overflow_scheduling', 'overflow_control', 'overflow_uncertainty']],
