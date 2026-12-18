@@ -32,5 +32,7 @@ target_include_directories(hydrology_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/
 target_compile_features(hydrology_core INTERFACE cxx_std_20)
 
 if(HYDROLOGY_CHECKS)
+  calx_add_check(check_hydrology_water_security SOURCES tests/check_water_security.cpp LIBRARIES hydrology::hydrology)
+  calx_add_check(check_hydrology_stormwater SOURCES tests/check_stormwater.cpp LIBRARIES hydrology::hydrology)
   calx_add_check(check_hydrology SOURCES tests/check_hydrology.cpp LIBRARIES hydrology::hydrology)
 endif()

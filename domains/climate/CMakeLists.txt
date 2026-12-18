@@ -82,3 +82,8 @@ climate_add_module(rtipping)
 climate_add_module(attribution)
 climate_add_module(adaptation)
 climate_add_module(two_layer)
+
+# Daily station extremes, empirical adjustment and seasonal precipitation deficits.
+climate_add_module(extremes)
+climate_add_module(adjustment)
+climate_add_module(drought LIBRARIES calx::special_functions tyche::probability)

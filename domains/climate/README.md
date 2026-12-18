@@ -19,6 +19,9 @@
 | `rtipping` | Rate-induced tipping (R-tipping) thresholds (ADR 0197) | draft (C++) |
 | `attribution` | Regularized optimal fingerprinting & AR(1) Time of Emergence attribution (ADR 0197) | draft (C++) |
 | `adaptation` | Coupled socio-ecological adaptation-lag dynamics with Neutrality Declaration §3.6 guardrail (ADR 0197) | draft (C++) |
+| [`extremes`](extremes/) | Daily heat, rainfall, spell and compound indices, calendar-day thresholds, in-base bootstrap and robust trends | draft (C++) |
+| [`adjustment`](adjustment/) | Seasonal empirical quantile mapping, additive temperature changes and separate precipitation occurrence and intensity adjustment | draft (C++) |
+| [`drought`](drought/) | FAO-56 grass reference evapotranspiration, monthly climatic water balance, seasonal gamma SPI and censored drought episodes | draft (C++) |
 | `coupled` | The coupled ocean–atmosphere system | planned |
 | `variability` | Variability such as ENSO and the monsoons | planned |
 | `orbital_forcing` | Insolation and Milankovitch cycles | planned |
@@ -49,6 +52,20 @@ node domains/climate/tests/run-tests.mjs
 ```
 
 The comparison of our classification with the published maps of Beck et al. reads the data library's products, and is the Earth Atlas's.
+
+### 3.1 Daily climate and water demand
+
+For a station or grid cell, start with the [daily records and coverage checks](extremes/). The optional [Open-Meteo example](extremes/tests/hourly.py) aggregates registered reanalysis data with distinct hour boundaries for instantaneous temperatures and preceding-hour rain. [Quantile adjustment](adjustment/) compares observed and simulated distributions by season. Evaluate it on held-out years before using adjusted values in a scenario.
+
+The [drought guide](drought/) compares precipitation deficits and reference evapotranspiration. It reports precipitation-only SPI and the signed climatic water balance. Use [hydrology](../hydrology/) for storage, runoff and routing.
+
+```sh
+cmake -S domains/climate -B build/climate -DCMAKE_BUILD_TYPE=Release
+cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought
+ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought)$' --output-on-failure
+```
+
+All three test programs run offline. Each module guide links to its independent reference calculation.
 
 ## 4. Notes
 

@@ -5,7 +5,28 @@
 ## Scope
 
 - **Catchment water balance:** Strictly mass-conserving HBV-style soil-moisture bucket and fast/slow runoff reservoirs ($\Delta S = P - E - Q$ verified to machine precision).
-- **Channel routing:** Muskingum-Cunge and linear-reservoir routing along directed river/drainage reach graphs.
-- **Carpenter's lake phosphorus bifurcation:** $\frac{dP}{dt} = L - s P + r \frac{P^q}{m^q + P^q}$ with exact analytical fold thresholds ($L_{\mathrm{olig}}, L_{\mathrm{eutr}}$) and hysteresis verification.
+- **Channel routing:** Single-reach Muskingum routing with supplied travel time and weight. The urban event model also provides linear routing stores.
+- **Carpenter's lake phosphorus bifurcation:** $\frac{dP}{dt} = L - s P + r \frac{P^q}{m^q + P^q}$ with a closed-form bistability criterion, numerical fold thresholds ($L_{\mathrm{olig}}, L_{\mathrm{eutr}}$) and hysteresis verification.
 - **Hydrological skill & naive baselines:** Nash-Sutcliffe Efficiency (NSE) and Kling-Gupta Efficiency (KGE) scored explicitly against climatological-mean and persistence baselines (*Models of the Dynamics of Nature*, §1.4 & Part 5).
 - **Urban stormwater pulse bridge:** Impervious-fraction runoff generator driving coupled urban event-flow and flood-resilience inquiries.
+- **[Urban stormwater and pollutant transport](stormwater.md)** combines Green–Ampt infiltration, mixed land cover, detention, gates, overflow, routing, finite-stock washoff and treatment. Compare paired alternatives under common storm scenarios and inspect intervals above a downstream capacity.
+- **[Reservoir operations and water security](water_security.md)** computes cyclic active storage and firm yield, simulates supply withdrawals with priority environmental flows and optional hedging, and separates shortage frequency, severity and recovery.
+
+## Build and verify
+
+Run from the repository root with Calx initialized. The C++20 target is `hydrology::hydrology`.
+
+```sh
+cmake -S domains/hydrology -B build/hydrology -DCMAKE_BUILD_TYPE=Release
+cmake --build build/hydrology --parallel 2
+ctest --test-dir build/hydrology --output-on-failure
+```
+
+The three programs run offline. Two optional Python scripts use SciPy and NumPy to reproduce independent numerical references.
+
+```sh
+python domains/hydrology/tests/stormwater_reference.py
+python domains/hydrology/tests/water_security_reference.py
+```
+
+The event and reservoir models use different clocks. Convert runoff to a routed volume over a supply period before treating it as reservoir input. City inundation, treatment chemistry and pressurized pipe hydraulics require additional models.
