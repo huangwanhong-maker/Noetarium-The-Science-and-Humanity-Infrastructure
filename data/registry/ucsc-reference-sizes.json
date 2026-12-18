@@ -1,0 +1,52 @@
+{
+  "id": "ucsc-reference-sizes",
+  "domain": "genomics",
+  "title": "Public reference coordinate lengths in six UCSC builds",
+  "provider": "UCSC Genome Browser",
+  "credit": "UCSC and the source assembly projects listed on https://genome.ucsc.edu/FAQ/FAQreleases.html",
+  "files": [
+    {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/dm6/bigZips/dm6.chrom.sizes",
+      "file": "dm6.chrom.sizes",
+      "size": 45055,
+      "sha256": "6b390aa891d6530f5d824fcbedb07010c214987a1d6445312a60bb17d4717248"
+    },
+    {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.chrom.sizes",
+      "file": "hg19.chrom.sizes",
+      "size": 1971,
+      "sha256": "b404927655a4aada254ea94ad4da0c8901ed0737e67a0dcabedf673354b1f505"
+    },
+    {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chrom.sizes",
+      "file": "hg38.chrom.sizes",
+      "size": 11672,
+      "sha256": "e1d9152418038457a959e949d99c9caf7ae3e4f87cfbb4ffe7d8b9a54ba1202b"
+    },
+    {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.chrom.sizes",
+      "file": "hs1.chrom.sizes",
+      "size": 375,
+      "sha256": "acd8997731252a8315286f89ac12a4f03d6cf84f2848189bba41463386cf9be7"
+    },
+    {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/mm39/bigZips/mm39.chrom.sizes",
+      "file": "mm39.chrom.sizes",
+      "size": 1350,
+      "sha256": "acd0edeab2409fe5e112444846dd89c4f8873df1f8ee4ca616aed6cf75be2a05"
+    },
+    {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/sacCer3/bigZips/sacCer3.chrom.sizes",
+      "file": "sacCer3.chrom.sizes",
+      "size": 229,
+      "sha256": "2902e8842f76f87c6b5f49d2059a4e5fa6f375abbc51d267c28ff71330205479"
+    }
+  ],
+  "format": "Two tab-separated fields per record, coordinate name and positive integer length in base pairs",
+  "coverage": "hg19, hg38, hs1, mm39, dm6 and sacCer3, including all named coordinate sequences in each table",
+  "licence": "Use the source assembly terms linked from https://genome.ucsc.edu/FAQ/FAQreleases.html. The raw files remain in the local cache.",
+  "citation": "UCSC Genome Browser, https://hgdownload.soe.ucsc.edu/downloads.html",
+  "used_by": [
+    "domains/genomics"
+  ]
+}

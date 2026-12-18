@@ -2,6 +2,8 @@
 
 *Status: draft. Field, height 0.* Genomes and the sequences they are read as: their alphabets and formats, their composition, the alignment of one sequence to another, the indexes and sketches that make a genome searchable, the mapping and assembly of reads, the variants of individuals, hidden Markov models and multiple alignment, expression and annotation ([ADR 0043](../../development/decisions/0043-the-genome-infrastructure.md)); and from [ADR 0064](../../development/decisions/0064-abnormal-genomes-their-description-and-expression.md), genomes that depart from their reference: their description in the international notations (HGVS, ISCN), their detection from reads (structural variants, copy number, the somatic genome of a tumour), and expression read from sequence (codons, promoters, models learnt from measurement). Drawn by the [Genome Workbench](../../applications/genome-workbench/). Serves use, learning and research.
 
+[Reference archive](comparative/reference_archive.md) compares the coordinate layouts of six public builds with a checksum-pinned manifest and local cache.
+
 ## 1. Concepts
 
 - **A sequence is a word; a genome is a word read on two strands.** Everything that knows only words (suffix arrays, the Burrows–Wheeler transform, Lyndon words, FM-indexes, automata, the alignment of words over semirings, the polytope algebra) is morphe's `formal` module, and this domain uses it. What knows the double strand is here: complements, canonical k-mers, the FMD-index of a genome and its reverse complement, the genetic codes.
