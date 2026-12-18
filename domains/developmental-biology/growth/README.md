@@ -1,5 +1,7 @@
 # Geometric morphometrics of planar landmarks
 
+For changes in local length, area and orientation from corresponding landmarks, use [thin-plate splines and strain](deformation.md). These preserve position and size.
+
 Use `<developmental_biology/growth/landmarks.hpp>` and link
 `developmental_biology::growth`. A `Shape` takes a list of complex numbers
 whose real and imaginary parts are the x and y coordinates of **ordered,
