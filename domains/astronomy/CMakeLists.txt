@@ -107,6 +107,7 @@ add_library(astronomy::gravitational_waves ALIAS astronomy_gravitational_waves)
 target_include_directories(astronomy_gravitational_waves INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/gravitational_waves/include)
 target_compile_features(astronomy_gravitational_waves INTERFACE cxx_std_20)
 target_link_libraries(astronomy_gravitational_waves INTERFACE physis::gravitation calx::linalg calx::approximation calx::quadrature tyche::time_series calx::transforms calx::special_functions)
+add_subdirectory(stochastic_gw)
 
 # From observations to dynamical models, on the existing mechanics and cosmology libraries.
 foreach(module astrometry celestial_dynamics stellar_dynamics large_scale_structure interferometry spectroscopy variability)
