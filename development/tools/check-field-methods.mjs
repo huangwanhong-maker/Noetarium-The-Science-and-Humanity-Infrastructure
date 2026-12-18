@@ -42,7 +42,7 @@ suites.set('environment', [
     'foodweb_uncertainty', 'foodweb_interactions', 'foodweb_stability', 'foodweb_seasonal']],
   ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways']],
   ['domains/air-quality', 'air_quality', ['monitoring']],
-  ['domains/urban-science', 'urban', ['thermal', 'journeys', 'services']],
+  ['domains/urban-science', 'urban', ['thermal', 'journeys', 'services', 'heat_routes', 'heat_routes_shade', 'heat_routes_access']],
   ['domains/urban-risk-management', 'urban_risk_management', ['water']],
 ]);
 
