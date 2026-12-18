@@ -42,3 +42,9 @@ if(HYDROLOGY_CHECKS)
   calx_add_check(check_hydrology_stormwater SOURCES tests/check_stormwater.cpp LIBRARIES hydrology::hydrology)
   calx_add_check(check_hydrology SOURCES tests/check_hydrology.cpp LIBRARIES hydrology::hydrology)
 endif()
+
+# The storage, stream and catchment tools remain usable with Calx alone.
+if(TARGET physis::continuum OR (EXISTS "${SCIENCE_FOUNDATIONS}/physis/CMakeLists.txt" AND
+                                EXISTS "${SCIENCE_FOUNDATIONS}/morphe/CMakeLists.txt"))
+  add_subdirectory(inundation)
+endif()
