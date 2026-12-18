@@ -13,11 +13,12 @@ for (const flag of options)
 
 const projects = [
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
-    'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting']],
+    'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting',
+    'polynomial_matrix', 'canonical_forms']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'process_tensor', 'maxwell',
     'surface_geometry', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
-    'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer', 'gaussian', 'periods', 'causal_triangulation']],
+    'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer', 'gaussian', 'periods', 'causal_triangulation', 'fixed_area']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra', 'distribution']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
