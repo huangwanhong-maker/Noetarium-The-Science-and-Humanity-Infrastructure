@@ -32,6 +32,8 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`exchange`](exchange/) | Replica exchange, temperature reweighting, round trips and synchronized block uncertainty estimates | draft |
 | [Double factorization](electronic/factorization.md) | Compressed electron repulsion integrals, RHF and MP2 energies, operator normalization and storage ranks | draft |
 | [`electronic`](electronic/) | Hückel, s and p Gaussian integrals, RHF, MP2, two-electron singlet CI, densities, charges and dipoles | draft |
+| [`response`](response/response.md) | Singlet and triplet CIS and TDHF excitations, oscillator strengths, transition orbitals, polarizabilities and dispersion | draft |
+| [`multireference`](multireference/multireference.md) | Full and selected determinant CI, active and frozen orbitals, excited states and transition observables | draft |
 | [`open_shell`](open_shell/) | Unrestricted Hartree–Fock, UMP2, spin diagnostics and analytic UHF forces for radicals, ions and symmetry breaking | draft |
 | [`dft`](dft/) | Restricted Kohn–Sham LDA, molecular grids and local exchange and correlation | draft |
 | [`learned`](learned/) | Invariant energy and force fitting, held-out energies and committee spread | draft |
@@ -63,7 +65,7 @@ cmake --build build/molecules --parallel 3
 ctest --test-dir build/molecules --output-on-failure
 ```
 
-The 17 C++ test programs cover the graph and syntax libraries, energies and forces, dynamics, thermochemistry, sampling and spectra. For both fields, the [combined instructions](../chemistry/README.md) also build the energy calculator. The [methods survey](../chemistry/theory/computational-chemistry.md) gives the numerical comparisons and physical limits.
+The C++ checks cover the graph and syntax libraries, energies and forces, dynamics, thermochemistry, correlated states, sampling and spectra. Optional PySCF comparisons read from `data/cache` or the directory named by `SCIENCE_CACHE`. For both fields, the [combined instructions](../chemistry/README.md) also build the energy calculator. The [methods survey](../chemistry/theory/computational-chemistry.md) gives the numerical comparisons and physical limits.
 
 The original two modules contribute 10 graph checks, including an RDKit comparison on 1,305 molecules, and 13 syntax checks. The study that founded the two modules, a grammar of QM9, ZINC250k and MOSES read at nested levels of context, a generation study and a semantic study of eight properties of QM9, is `research/experiments/2026-12-03-grammar-of-molecules/`; its paper is `docs/reports/2026-12-03-grammar-of-molecules/`, and the formal grammar and its variants are stated in its Sections 4 and 10 and summarised in [theory/molecules-as-words.md](theory/molecules-as-words.md).
 
