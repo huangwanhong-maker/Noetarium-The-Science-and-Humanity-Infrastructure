@@ -54,7 +54,7 @@ suites.set('environment', [
 
 suites.set('decisions', [
   ['domains/policy', 'policy', ['discovery', 'robustness', 'pathways_risk', 'pathways_planner', 'pathways_audit', 'pathways_capacity',
-    'commitment_solver', 'commitment_information', 'commitment_enumeration']],
+    'commitment_solver', 'commitment_information', 'commitment_enumeration', 'liquidity']],
   ['domains/economics', 'economics', ['distribution_welfare', 'distribution_change',
     'distribution_opportunity', 'distribution_vulnerability', 'equilibrium_benchmark', 'equilibrium_markets',
     'equilibrium_response', 'equilibrium_pressure', 'equilibrium_exposure',

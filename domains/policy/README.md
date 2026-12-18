@@ -25,6 +25,7 @@ For decisions under deep uncertainty, start with [scenario discovery](discovery/
 | [`robustness`](robustness/) | Necessary and possible preferences, worst regret, probability restrictions, expected shortfall and service constraints | draft |
 | [`pathways`](pathways/) | Sequential adaptation under partial observation, monitoring value, pathwise budgets, nested risk and the probability of any service breach | draft, 274 checks |
 | [`commitment`](commitment/) | Robust loss or regret over a joint law, value of early reports, group service limits and pathwise budgets. Deterministic rules and optional lotteries with independent replay. | draft, 400 checks |
+| [`liquidity`](liquidity/) | Within-year disaster funding, delayed transfers and credit access, annual exhaustion and reinstatement, and reserve sizing under distributional shifts | draft, 88 checks |
 | [`change`](change/include/policy/change/change.hpp) | Theories of change in a written form; links shown, not shown, or shown against; the strongest path and its weakest link by dynamic programming; gaps on every path; the support factors a path needs; Wright's rule and its enclosure | draft: 16 checks |
 | [`evidence`](evidence/include/policy/evidence/evidence.hpp) | A body of studies pooled by peira (random effects, the prediction interval, Egger's test) and graded by a declared scheme with factors read off the synthesis; set on a link of a theory | draft: 7 checks |
 | [`transfer`](transfer/include/policy/transfer/transfer.hpp) | Cartwright and Hardie's argument with the support factors of the theory's path; the effect to expect here, carried over or transported through strata | draft: 9 checks |
@@ -36,7 +37,7 @@ Planned: `monitoring` (the evaluation designed with the adoption: its power for 
 
 ## 3. Checks
 
-`node domains/policy/tests/run-tests.mjs` builds the C++ and runs fifteen check programs (933 checks). They are held to answers known in closed form or by another route.
+`node domains/policy/tests/run-tests.mjs` builds the C++ and runs sixteen check programs (1,021 checks). They are held to answers known in closed form or by another route.
 
 - the strongest path against every path enumerated on 300 random theories;
 - the enclosure against the corners of the coefficients' box;
@@ -61,6 +62,8 @@ python domains/policy/discovery/tests/reference.py
 The [optional Baltimore example](pathways/#reproduce-and-test) uses public tide gauge measurements as stresses in a hypothetical infrastructure decision. It compares the chosen actions and scores with independent enumeration of all 117 feasible policies.
 
 The [optional Southwest example](commitment/) uses paired precipitation and temperature histories for Colorado and New Mexico. It compares adaptive plans with a SciPy/HiGHS solution over all 681 response mappings, then replays the plans on a later decade.
+
+The [optional southeast Florida example](liquidity/rainfall.md) uses daily rainfall from two stations to compare funding arrangements under hypothetical payment and credit delays. Independent linear programs verify 16 designs, which are then replayed on 15 later years.
 
 ## 4. Dependencies
 

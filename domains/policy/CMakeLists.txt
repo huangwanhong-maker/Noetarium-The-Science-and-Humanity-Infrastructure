@@ -11,6 +11,7 @@
 #               of the choice over bounds on a unit's worth
 #   pathways    monitoring and contingent adaptation with nested risk, pathwise budgets and service limits
 #   commitment  adaptive decisions under one unknown joint prior, with multiple guardrails on service and equity
+#   liquidity   dated disaster funding, annual limits and robust sizing of reserves and credit
 #
 # The domain stands on the foundations alone (module.json): tekmerion (warrant), peira (synthesis), nomos (appraisal), tyche
 # (decision), apodeixis (verdicts), morphe (acyclic relations), calx (random streams, verification), and physis as the siblings'
@@ -78,6 +79,11 @@ policy_module(adoption LIBRARIES policy::options tyche::decision)
 policy_module(learning LIBRARIES policy::change peira::survival)
 policy_module(discovery)
 policy_module(robustness LIBRARIES calx::optimisation)
+policy_module(liquidity LIBRARIES calx::optimisation)
+if(POLICY_CHECKS)
+  add_executable(example_policy_rainfall EXCLUDE_FROM_ALL liquidity/examples/rainfall.cpp)
+  target_link_libraries(example_policy_rainfall PRIVATE policy::liquidity)
+endif()
 
 add_library(policy_pathways INTERFACE)
 add_library(policy::pathways ALIAS policy_pathways)
