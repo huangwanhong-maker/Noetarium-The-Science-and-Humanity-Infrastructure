@@ -11,7 +11,7 @@ const options = new Set(process.argv.slice(2));
 const suites = new Map();
 suites.set('fields', [
   ['foundations/klimax', 'klimax', ['criticality', 'relaxation', 'percolation', 'absorbing', 'bursts', 'reversal', 'fluctuations', 'exposure', 'indicators', 'inference',
-    'warnings', 'evidence', 'episodes', 'zeros', 'zeros_contour', 'zeros_cumulants', 'zeros_lee_yang', 'zeros_sampling']],
+    'triggering', 'triggering_calibration', 'warnings', 'evidence', 'episodes', 'zeros', 'zeros_contour', 'zeros_cumulants', 'zeros_lee_yang', 'zeros_sampling']],
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
     'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting',
     'arrangement', 'orlik_solomon', 'polynomial_matrix', 'canonical_forms', 'polynomial_modules', 'resolutions', 'monomial_betti',

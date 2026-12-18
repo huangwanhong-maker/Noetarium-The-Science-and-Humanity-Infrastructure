@@ -15,6 +15,8 @@
 
 ## 2. Modules
 
+[Event triggering](triggering/) estimates continuous-time branching feedback against changing background activity. It checks decay-time selection under a conditional Poisson null and scores fixed models on later Ridgecrest events.
+
 [Online warnings](warnings/) compare sequential evidence and the timing of alerts with changing noise, simulated slowing and archival pressure measurements.
 
 [Spatial fluctuations](fluctuations/) examines how a perturbation grows or decays on a graph, which modes a noise source excites, and which a set of overlapping exposures can resolve.

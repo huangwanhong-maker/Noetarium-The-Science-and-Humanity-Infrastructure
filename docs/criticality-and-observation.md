@@ -16,6 +16,7 @@ A forest looks less green after a fire. A series of wet hours forms a burst. A l
 | Do complex zeros move towards the physical axis? | First zero, ratios and size drift, with uncertainty from whole blocks | [Lee–Yang and Fisher zeros](../foundations/klimax/zeros/) from finite histograms. Check counts against contours, compare with cumulants and include a model with a nonzero limiting edge. |
 | When do connected patches span a region? | Crossing or winding probability, connectivity, loss upon removal | [Percolation](../foundations/klimax/criticality/percolation.md) and [landscape connectivity](../domains/geography/landscape/). Compare a periodic reference with the actual mask, grid and neighborhood. |
 | Can activity persist indefinitely? | Survival, extinction hazard, conditional law, interior occupancy | [Absorbing rings](../foundations/klimax/criticality/activity.md). Vary size and observation horizon independently. |
+| Does one event raise the rate of later events? | Triggering mass, background rate and response timescale | [Point-process likelihood and calibration](../foundations/klimax/triggering/). Refit the timescale under a null model and test sensitivity to the catalogue and prehistory. |
 | Is a cascade scale invariant? | Size and duration laws, conditional shapes and size-dependent cutoffs | [Burst analysis](../foundations/klimax/criticality/bursts.md). Rebuild the catalogue at several sampling scales. Score competing distributions on later events. |
 | Is the recorded process time asymmetric? | Divergence between forward and reversed word laws at several lags | [Finite detectors and reversal](../foundations/klimax/criticality/reversal.md). Include parity and detector errors. Preserve dependence within experimental records. |
 | Has a spatial or seasonal pattern changed? | Spatial mode, break probability, phase, annual multiplier | [Satellite trajectories](../domains/geography/trajectories/) and [seasonal food webs](../domains/ecology/foodweb/). Vary the seasonal model and compare against withheld data. |
@@ -50,6 +51,8 @@ In a finite contact process without external activation, the all-inactive state 
 3. Inspect a frame far from both ends of a long surviving path. Weight the second distribution by the corresponding right eigenvector and normalize. States with better prospects of future survival receive extra weight.
 
 The [twelve-site experiment](gallery.md#6720-snapshots-and-surviving-paths) displays all three. A field archive that discards failed or discontinued sites can create similar selection. Independent monitoring of closures or extinctions is essential before interpreting the trajectory of survivors.
+
+In the [Ridgecrest calculation](../foundations/klimax/triggering/#ridgecrest-worked-example), allowing a declining background changes estimated branching from 0.838 to 0.331 for the same 473 events. On later data the upper limit of a model-based confidence set changes from 0.9980 to 1.0512 on omitting one of two entries a millisecond apart. The catalogue supports clustering. A physical interpretation of the threshold at one needs stronger assumptions about external activity, event detection and timing.
 
 In a cascade catalogue, an exponent near a familiar value can accompany several mechanisms. [Rain events](https://arxiv.org/abs/1010.4201) motivate checking the observation scale, and [threshold experiments](https://arxiv.org/abs/1610.08324) demonstrate how an instrument can split bursts. The [Melbourne comparison](gallery.md#6824-which-size-distribution-predicts-later-storms) changes the fitted exponent from 1.300 to 0.972 by widening the time bin. A finite-support power law can have either exponent. Estimate the probability of excluded events separately if the objective is flood risk. Excluding all totals above 10 mm makes a conditional score unsuitable for assessing damage from the largest storms.
 
@@ -95,16 +98,17 @@ A useful warning changes a feasible decision before the event. Compare complete 
 
 ### Reproduce the core checks
 
-Initialize the foundation submodules and use a C++20 toolchain. The first command set runs just thirteen core criticality and warning test programs. The broader [field runner](../development/tools/check-field-methods.mjs) also exercises related environmental and policy modules and audits the [finite certificates](../formal/lean/Noetarium/Mathematics/).
+Initialize the foundation submodules and use a C++20 toolchain. The first command set runs fifteen core criticality and warning test programs. The broader [field runner](../development/tools/check-field-methods.mjs) also exercises related environmental and policy modules and audits the [finite certificates](../formal/lean/Noetarium/Mathematics/).
 
 ```sh
 cmake -S foundations/klimax -B build/criticality -DCMAKE_BUILD_TYPE=Release
 cmake --build build/criticality --target check_klimax_criticality check_klimax_relaxation \
   check_klimax_percolation check_klimax_absorbing check_klimax_bursts check_klimax_reversal \
   check_klimax_fluctuations check_klimax_exposure check_klimax_indicators check_klimax_inference \
+  check_klimax_triggering check_klimax_triggering_calibration \
   check_klimax_warnings check_klimax_evidence check_klimax_episodes
 ctest --test-dir build/criticality --output-on-failure \
-  -R '^check_klimax_(criticality|relaxation|percolation|absorbing|bursts|reversal|fluctuations|exposure|indicators|inference|warnings|evidence|episodes)$'
+  -R '^check_klimax_(criticality|relaxation|percolation|absorbing|bursts|reversal|fluctuations|exposure|indicators|inference|triggering|triggering_calibration|warnings|evidence|episodes)$'
 node development/tools/check-field-methods.mjs --offline --lean
 ```
 

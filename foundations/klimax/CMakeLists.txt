@@ -84,6 +84,13 @@ if(KLIMAX_CHECKS)
   calx_add_check(check_klimax_relaxation SOURCES criticality/tests/check_relaxation.cpp LIBRARIES klimax::criticality)
 endif()
 
+klimax_module(triggering CHECK_LIBRARIES calx::random)
+if(KLIMAX_CHECKS)
+  calx_add_check(check_klimax_triggering_calibration SOURCES triggering/tests/check_calibration.cpp LIBRARIES klimax::triggering calx::random)
+  add_executable(example_klimax_triggering EXCLUDE_FROM_ALL triggering/examples/ridgecrest.cpp)
+  target_link_libraries(example_klimax_triggering PRIVATE klimax::triggering calx::random)
+endif()
+
 klimax_module(warnings)
 if(KLIMAX_CHECKS)
   add_executable(example_klimax_response EXCLUDE_FROM_ALL warnings/examples/response.cpp)
