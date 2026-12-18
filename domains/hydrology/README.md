@@ -11,7 +11,7 @@
 - **Urban stormwater pulse bridge:** Impervious-fraction runoff generator driving coupled urban event-flow and flood-resilience inquiries.
 - **[Urban stormwater and pollutant transport](stormwater.md)** combines Green–Ampt infiltration, mixed land cover, detention, gates, overflow, routing, finite-stock washoff and treatment. Compare paired alternatives under common storm scenarios and inspect intervals above a downstream capacity.
 - **[Street inundation](inundation/)** couples two-dimensional surface transport and infiltration to shared storage and bidirectional inlets. Compare [six street experiments](inundation/street.md) at two resolutions.
-- **[Travel times and outlet response](response.md)** fits nonnegative, unit-volume kernels to observations, includes storage cascades and checks when a reported sensitivity stops applying.
+- **[Travel times and outlet response](response.md)** fits nonnegative, unit-volume kernels to observations, includes storage cascades and checks when a reported sensitivity stops applying. The [delivery audit](delivery.md) bounds storage, delay and the smallest compatible outlet tolerance without a fixed response.
 - **[Reservoir operations and water security](water_security.md)** computes cyclic active storage and firm yield, simulates supply withdrawals with priority environmental flows and optional hedging, and separates shortage frequency, severity and recovery.
 - **[River oxygen and treatment](river_oxygen.md)** routes carbonaceous and nitrogenous oxygen demand through tributaries, locates continuous concentration minima and finds a least-cost combination of source reductions across hydraulic scenarios.
 - **[Stream metabolism and oxygen monitoring](stream_metabolism.md)** estimates production and respiration from diel oxygen measurements, checks gas exchange uncertainty and measures low-oxygen episodes. A [Connecticut field comparison](stream_metabolism.md#connecticut-field-comparison) tests prediction and interval coverage on 243 later days.
@@ -26,7 +26,7 @@ cmake --build build/hydrology --parallel 2
 ctest --test-dir build/hydrology --output-on-failure
 ```
 
-The eight core programs run offline with 436 checks. Inundation adds two programs and 163 checks. Travel times add two programs and 91 checks. Optional Python scripts use SciPy and NumPy to reproduce independent numerical references.
+The eight core programs run offline with 436 checks. Inundation adds two programs and 163 checks. Travel times and delivery add three programs and 120 checks. Optional Python scripts use SciPy and NumPy to reproduce independent numerical references.
 
 ```sh
 python domains/hydrology/tests/stormwater_reference.py

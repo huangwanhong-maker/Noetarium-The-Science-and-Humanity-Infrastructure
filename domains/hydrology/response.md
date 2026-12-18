@@ -77,6 +77,8 @@ For the 10 cm street grid, the selected delay is 90 s and the selected cascade h
 
 Timing accounts for part of the discrepancy. The cascade performs slightly better than the flexible model at 80 mm/h. The 5 cm grid gives the same delay and cascade selection, with a free mean lag of 88.82 s. At 10 cm, simulated total export exceeds measured outlet volume over the ten minutes by 25.63, 28.54 and 28.06 L. Each fitted empirical response delays less than 0.36 L beyond that window. Neither the response nor this comparison identifies the source of the remaining difference. Unknown starting storage, hydraulic pathways, rain and instrument processing can all affect it.
 
+The [delivery audit](delivery.md) relaxes the fixed response and asks how large a gauge tolerance is necessary even when each parcel may have a different delay.
+
 ### Reproduce
 
 Use the [street commands](inundation/street.md#reproduction) with `--save`. Run these commands from the repository root with Python, NumPy and SciPy.
