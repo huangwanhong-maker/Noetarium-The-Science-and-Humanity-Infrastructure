@@ -61,13 +61,13 @@ cmake --build build/molecules --parallel 3
 ctest --test-dir build/molecules --output-on-failure
 ```
 
-The 13 test programs passed 483 checks in the release build. For both fields, the [combined instructions](../chemistry/README.md) also build the energy calculator. The [methods survey](../chemistry/theory/computational-chemistry.md) gives the numerical comparisons and physical limits.
+The 17 C++ test programs cover the graph and syntax libraries, energies and forces, dynamics, thermochemistry, sampling and spectra. For both fields, the [combined instructions](../chemistry/README.md) also build the energy calculator. The [methods survey](../chemistry/theory/computational-chemistry.md) gives the numerical comparisons and physical limits.
 
 The original two modules contribute 10 graph checks, including an RDKit comparison on 1,305 molecules, and 13 syntax checks. The study that founded the two modules, a grammar of QM9, ZINC250k and MOSES read at nested levels of context, a generation study and a semantic study of eight properties of QM9, is `research/experiments/2026-12-03-grammar-of-molecules/`; its paper is `docs/reports/2026-12-03-grammar-of-molecules/`, and the formal grammar and its variants are stated in its Sections 4 and 10 and summarised in [theory/molecules-as-words.md](theory/molecules-as-words.md).
 
 ## 5. Used By
 
-[Chemistry](../chemistry/) and cell biology declare this domain as a dependency. The [Chemistry Workbench](../../applications/chemistry-workbench/) retains its own implementation of symmetry and generation ([ADR 0051](../../development/decisions/0051-the-chemistry-workbench.md)).
+[Chemistry](../chemistry/), [astrochemistry](../astrochemistry/) and cell biology declare this domain as a dependency. The [Chemistry Workbench](../../applications/chemistry-workbench/) retains its own implementation of symmetry and generation ([ADR 0051](../../development/decisions/0051-the-chemistry-workbench.md)).
 
 ## 6. Open Questions
 

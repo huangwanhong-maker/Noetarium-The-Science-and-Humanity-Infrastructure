@@ -4,6 +4,8 @@
 
 How bright is cold molecular gas against the microwave sky? [Rotational excitation](lines/) connects molecular energy differences, Einstein coefficients and state-resolved collision data to an observable spectrum. Density, velocity width, illumination and geometry can all change the answer at the same column density.
 
+The [cross-domain survey](../../docs/chemistry-and-astronomy.md) compares these methods with recent research on molecular spectra, galaxy surveys and neutral hydrogen.
+
 ## Run the checks
 
 The C++20 target is `astrochemistry::lines`. Analytic checks run offline. The additional comparison against pythonradex needs the registered CO table. Run from the repository root.

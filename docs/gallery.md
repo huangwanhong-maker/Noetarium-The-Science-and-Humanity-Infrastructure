@@ -2,7 +2,7 @@
 
 *Status: draft, 2026-12-18.*
 
-For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight) and [computational chemistry](#64-computational-chemistry).
+For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight), [computational chemistry](#64-computational-chemistry) and [from molecules to the microwave sky](#65-from-molecules-to-the-microwave-sky).
 
 These are screenshots of the infrastructure's applications, the three atlases taken on 22 October 2026 from their local servers with the data of that day, the Spiking Simulator and the Complex Atlas on 23 October, the History Complex and the Genome Workbench on 24 October, the Economy Atlas on 24 October and again on 4 November, Cosmopoiesis on 30 October, the Urban Science Workbench on 31 October, and the Body Atlas on 4 November. The search case studies' figures (§13) were drawn on 5 November from their records' results.
 
@@ -2836,7 +2836,67 @@ On the left, [ionic interactions](../domains/chemistry/solutions/) change the pH
 
 The [first calculation](../domains/chemistry/phases/) holds temperature fixed and finds which phases coexist. The [second](../domains/molecular-science/thermochemistry/) minimizes Gibbs energy for four specified gases. Other allowed species can change the conversion.
 
-## 65. Credits
+## 65. From Molecules to the Microwave Sky
+
+[Reproduce these nine figures](gallery-experiments/) or read the [method survey](chemistry-and-astronomy.md). Panels 4 and 6 use public telescope, survey and gravitational-wave observations. The other panels show calculated examples.
+
+### 65.1 When a lower energy changes the spin
+
+The unrestricted solution becomes favourable near 1.15 Å in STO-3G. Its increasing spin contamination explains why the lower curve still needs checking against the singlet calculation.
+
+[![H₂ restricted and unrestricted energies, full configuration interaction and the spin expectation](../assets/gallery/matter-spin.png)](../assets/gallery/matter-spin.png)
+
+### 65.2 Electrode kinetics in two experiments
+
+Slower charge transfer separates the voltammetric peaks. The second panel probes the same rates with a small alternating drive at equilibrium. The source gives the distinct solution compositions.
+
+[![Cyclic voltammograms and impedance spectra for three charge transfer rates](../assets/gallery/matter-electrode.png)](../assets/gallery/matter-electrode.png)
+
+### 65.3 When a cloud vanishes against the sky
+
+For a fixed 20 K cloud, the background reaches the gas temperature at z ≈ 6.34. The line loses contrast even though CO is present. Collision rates come from the Leiden Atomic and Molecular Database.
+
+[![Carbon monoxide excitation and the transition from emission to absorption at three gas densities](../assets/gallery/matter-co.png)](../assets/gallery/matter-co.png)
+
+### 65.4 A triangle of radio telescopes
+
+The Event Horizon Telescope's high band on 11 April 2017 supplies 8,058 measurements. The circular mean over 395 selected triangles is 52.7°. The projected triangle changes through the night.
+
+[![Measured M87 visibility amplitudes and simultaneous ALMA, SMT and LMT closure phases](../assets/gallery/matter-m87.png)](../assets/gallery/matter-m87.png)
+
+### 65.5 A controlled imaging experiment
+
+Here the phases are known. Subtracting responses to individual point sources removes the surrounding sidelobes. This synthetic field uses a separate set of 78 baselines.
+
+[![A simulated point response, dirty image and Gaussian restoration of three point sources](../assets/gallery/matter-clean.png)](../assets/gallery/matter-clean.png)
+
+### 65.6 The shape and scale of cosmic expansion
+
+The left panel fits flat ΛCDM with free absolute scales. The right uses the low-spin GW170817 distance samples and the historical host velocity. These are separate analyses with different observables.
+
+[![DESI and Pantheon+ matter-fraction profiles alongside a gravitational-wave Hubble posterior](../assets/gallery/matter-distances.png)](../assets/gallery/matter-distances.png)
+
+### 65.7 Neutral hydrogen before the first stars
+
+The pre-stellar model predicts an absorption minimum near 16.3 MHz. The calculation follows collisions, cosmological cooling and line opacity. It excludes later astrophysical heating.
+
+[![Gas, spin and radiation temperatures with the predicted 21 centimetre global absorption spectrum](../assets/gallery/matter-hydrogen.png)](../assets/gallery/matter-hydrogen.png)
+
+### 65.8 Motion across a temperature ladder
+
+The same walker samples both wells. The second panel compares reweighted equilibrium probabilities with numerical integration. Uncertainties use synchronized blocks across all replicas.
+
+[![A replica visits five temperatures and estimates the population of a metastable well](../assets/gallery/matter-exchange.png)](../assets/gallery/matter-exchange.png)
+
+### 65.9 A molecular spectrum from motion
+
+The two observables weight the modes differently. The peaks agree with a separate calculation of this force field. Its bend is about 747 cm⁻¹ higher than the [NIST gas-phase value](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800).
+
+[![Velocity and charge-current peaks near the bending and stretching frequencies of flexible water](../assets/gallery/matter-water.png)](../assets/gallery/matter-water.png)
+
+## 66. Credits
+
+Section 65 uses data from the [Leiden Atomic and Molecular Database](https://home.strw.leidenuniv.nl/~moldata/CO.html), [Event Horizon Telescope Collaboration](https://github.com/eventhorizontelescope/2019-D01-01), [DESI](https://arxiv.org/abs/2503.14738), [Pantheon+](https://github.com/PantheonPlusSH0ES/DataRelease) and [LIGO and Virgo](../data/registry/gw170817-low-spin.json). The [experiment guide](gallery-experiments/) lists the inputs and numerical assumptions for each figure.
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.
 
@@ -2938,7 +2998,7 @@ The screenshots are the infrastructure's, under its MIT licence, except the thre
 | The light of stars (§62) | NASA Kepler mission, long cadence, Data Release 25, from the Mikulski Archive for Space Telescopes (MAST) at STScI, doi:10.17909/T9488N; what is known of each star from the NASA Exoplanet Archive (`cumulative`, `q1_q17_dr25_stellar`), operated by the California Institute of Technology under contract with NASA | NASA science data, free of use; the mission, the archive and the data's DOI acknowledged |
 | Hanford and Livingston strain for GW150914 (§63.6) | [Gravitational Wave Open Science Center](https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/) (LIGO, Virgo and KAGRA), [data and references](../data/registry/gwosc-gw150914.json) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered and combined into a delay scan. |
 
-## 66. Making the Screenshots and Figures
+## 67. Making the Screenshots and Figures
 
 The screenshots were taken with headless Chrome at 1600 × 1000 pixels, driven over the DevTools protocol, and saved as JPEG. The pictures of §41.1 were taken by the Law Studio's drive of its theories (`applications/law-studio/tests/drive-theories.mjs`, at 1500 × 940). Those of §41.2 were taken by its drive of doctrines (`applications/law-studio/tests/drive-doctrine.mjs --model`, at 1500 × 940), on a server with a store of its own, the model asked once from the page with the key kept in the settings folder. The pictures of §43 were taken by the plug-in's drive (`applications/urban-studio/tests/drive-evidence.mjs`), which lays out the example in a scratch store, alters a file on disk and places a claim. Those of §44 were taken by `applications/urban-studio/tests/drive-population.mjs`, which begins a project from the Melbourne template, steps through the four readings, places a source and runs the plan. Those of §45 were taken by `applications/urban-studio/tests/drive-needs.mjs`, which begins a project from the Melbourne template, chooses a strategy on the loop, runs ten generations from the page, opens a need, places it on the map, reads and tests statements of its own, and, with NEEDS_MODEL set, asks a language model once with the key kept in the settings folder. The four earlier pictures at the start of §57 were taken by Koinonia's drive (`applications/koinonia/tests/drive.mjs`, at 1560 × 980) on a society made by `run_case.py four --size 96 --rounds 35 --regime "provision with duty" --free-rider "reads standing"`, with the stand-in for the models. The figures of §38 are SVG drawings of the schema, rendered by headless Chrome on warm paper at 1500 × 950 pixels and saved as JPEG.
 
@@ -3007,3 +3067,5 @@ The four figures of §62 are not screenshots. They were drawn on 15 December 202
 The astronomy figures in §63 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). Each program exports the values used in the plot.
 
 The five chemistry figures in §64 were drawn on 18 December 2026 by [render.py](../domains/chemistry/figures/render.py) using numerical results from [experiment.cpp](../domains/chemistry/figures/experiment.cpp).
+
+The nine figures in section 65 were rendered on 18 December 2026 by [render.py](gallery-experiments/render.py). A separate build of the committed libraries reproduced all CSV tables and 1,800 × 990 PNGs byte-for-byte.

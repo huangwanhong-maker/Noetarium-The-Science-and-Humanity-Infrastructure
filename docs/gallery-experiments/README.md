@@ -1,0 +1,29 @@
+# Reproduce the nine figures in gallery section 65
+
+[The figures](../gallery.md#65-from-molecules-to-the-microwave-sky) use C++20 experiments and a Python renderer. Run from the repository root. The renderer requires NumPy and Matplotlib. The reference environment used GCC 14.2 and Python 3.13. The C++ standard library controls the normal random draws in the exchange experiment. Other compilers, fonts and numerical libraries can change the rendered bytes.
+
+```sh
+git submodule update --init foundations/calx foundations/morphe foundations/physis foundations/syntaxis foundations/tyche
+python data/acquisition/fetch.py lamda-co eht-m87 desi-dr2-bao pantheon-plus gw170817-low-spin
+python domains/astronomy/interferometry/tests/prepare.py
+python domains/astronomy/gravitational_waves/tests/extract_gw170817.py
+cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gallery-experiments --parallel 3
+python docs/gallery-experiments/render.py build/gallery-experiments --csv build/gallery-data
+```
+
+`--output DIR` writes the PNGs elsewhere. Omitting `--csv` leaves no tables behind. The renderer fails on missing inputs. With a multi-configuration CMake generator, pass the directory containing the built executables. The five cache manifests include source links and checksums. The M87 and GW170817 preparation steps select a single band and a single physical quantity respectively.
+
+| Figure | Calculation | Source and interpretation |
+|---|---|---|
+| 1 | [energy.cpp](energy.cpp) | H₂ at fixed distances, RHF and UHF compared with singlet full CI in STO-3G. Switch the initial orbital rotation when the spin curvature changes sign. |
+| 2 | [energy.cpp](energy.cpp) | Model diffusion coefficients of 10⁻⁹ m²/s, 1 mol/m³ oxidized solute, 0.6 mm cell, 1,200 finite volumes and a 2.5 ms step. Impedance adds 1 mol/m³ reduced solute, 0.001 Ω m² and 0.25 F/m². |
+| 3 | [gas.cpp](gas.cpp) | [LAMDA CO](../../data/registry/lamda-co.json), 75% para-H₂ and 25% ortho-H₂. The plotted temperature is a source-frame disk average above background. |
+| 4 | [radio.cpp](radio.cpp) | [EHT 2017 M87 release](../../data/registry/eht-m87.json), high band on 11 April. Raw measured amplitudes and unweighted circular mean phase. No synthesis from the EHT phases. |
+| 5 | [radio.cpp](radio.cpp) | A separate, noiseless three-point synthetic sky on a 61 by 61 grid. The first panel has unit peak, the second is in Jy per dirty beam and the last in Jy per restoring beam. |
+| 6 | [distances.cpp](distances.cpp) | [DESI DR2](../../data/registry/desi-dr2-bao.json), [Pantheon+](../../data/registry/pantheon-plus.json) and [GW170817](../../data/registry/gw170817-low-spin.json). The left panel subtracts the minimum on each grid with step 0.001. The right panel uses a log-uniform prior on 20–160 km/s/Mpc and the historical host flow. |
+| 7 | [hydrogen.cpp](hydrogen.cpp) | [Neutral primordial hydrogen](../../domains/astronomy/cosmology/hydrogen21.md) from z = 300 to 30. No model of later luminous sources. |
+| 8 | [exchange.cpp](exchange.cpp) | Five temperatures, 1,000 burn-in and 10,000 retained sweeps. Sample every fifth sweep and delete 200 sampled sweeps together in each jackknife block. Temperature estimates share the same draws. |
+| 9 | [water.cpp](../../domains/molecular-science/spectra/water.cpp) | Unconstrained classical water, 0.1 fs time step, coordinates and velocities saved every fifth step. Normalize each spectrum over its full band before showing the bend and stretch windows. |
+
+See the [method comparison](../chemistry-and-astronomy.md) for numerical checks and the scope of the models.
