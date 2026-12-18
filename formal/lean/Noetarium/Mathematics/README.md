@@ -34,6 +34,10 @@ The [audit](../../Tests/FiniteCertificates.lean) inspects imported definitions a
 | `gauss_update` | An Ampère step preserves the electric Gauss residual. | Discrete continuity and vanishing divergence of curl |
 | `plucker4`, `plucker4_chart` | The Plücker relation and reconstruction of a two-vector where the first coordinate is invertible | Choice of chart and invertibility witness |
 
+### Bilateral measurements
+
+The `Bilateral` namespace proves the geometric and statistical identities in [bilateral shape analysis](../../../../domains/developmental-biology/growth/bilateral.md). Conjugation followed by a unit phase is an isometric involution. On a pair of labels the even and odd parts are orthogonal. The theorem `partition` splits the sum of squared deviations into within-individual and between-individual parts when each row has zero centered sum. Applied once per tangent coordinate, it gives the variance ledger. `sign_statistic` shows why the permutation test only needs cross products for pairs whose signs disagree. The theorem concerns arithmetic. Independence and exchangeability are statistical assumptions.
+
 ## From a presentation to unique words
 
 [WordCertificates.lean](WordCertificates.lean) connects four checks to equality of words under the original equations. Letters are elements of `Fin k` numbered in the chosen alphabet order. A word has a natural-number rank given by its positive digits in base $k+1$. Shortlex reduction decreases this rank even between a common prefix and suffix.

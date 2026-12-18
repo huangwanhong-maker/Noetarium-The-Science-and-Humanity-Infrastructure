@@ -206,4 +206,88 @@ theorem plucker4_chart (a b c d e f t : R) (unit : t*a = 1)
   grind
 end
 
+namespace Bilateral
+variable {R : Type} [Lean.Grind.CommRing R]
+
+/-- Conjugation followed by multiplication by an arbitrary phase. The phase p+iq has unit modulus. -/
+def reflect (p q : R) (w : R × R) : R × R :=
+  (p*w.1 + q*w.2, q*w.1 - p*w.2)
+
+def dot (v w : R × R) := v.1*w.1 + v.2*w.2
+
+theorem reflection (p q : R) (unit : p*p+q*q = 1) (v w : R × R) :
+    reflect p q (reflect p q v) = v ∧
+    dot (reflect p q v) (reflect p q w) = dot v w := by
+  simp only [reflect, dot]
+  grind
+
+/-- The even and odd projections are orthogonal on a pair of labels.
+A fixed label corresponds to x=y. No division by two is needed. -/
+theorem projections (p q : R) (unit : p*p+q*q = 1) (x y : R × R) :
+    let u := reflect p q x
+    let v := reflect p q y
+    dot (x.1+v.1,x.2+v.2) (x.1-v.1,x.2-v.2) +
+      dot (y.1+u.1,y.2+u.2) (y.1-u.1,y.2-u.2) = 0 := by
+  have hx := (reflection p q unit x x).2
+  have hy := (reflection p q unit y y).2
+  simp only [dot] at *
+  grind
+
+/-- A row is one specimen mean and its replicate coordinates. -/
+abbrev Rows (R : Type) := List (R × List R)
+
+def total {A : Type} (xs : List A) (f : A → R) : R := (xs.map f).sum
+
+theorem shift (xs : List R) (m t : R) :
+    total xs (fun x => (x-t)*(x-t)) =
+      total xs (fun x => (x-m)*(x-m)) + total xs (fun _ => (m-t)*(m-t)) +
+      2*(m-t)*total xs (fun x => x-m) := by
+  induction xs with
+  | nil =>
+    simp only [total,List.map_nil,List.sum_nil]
+    grind
+  | cons x xs ih =>
+    simp only [total,List.map_cons,List.sum_cons] at *
+    grind
+
+/-- Centering each row partitions the spread about any reference t
+into replicate error and between-specimen displacement. -/
+theorem partition (rows : Rows R) (t : R)
+    (centered : ∀ w ∈ rows, total w.2 (fun x => x-w.1) = 0) :
+    total rows (fun w => total w.2 (fun x => (x-t)*(x-t))) =
+      total rows (fun w => total w.2 (fun x => (x-w.1)*(x-w.1))) +
+      total rows (fun w => total w.2 (fun _ => (w.1-t)*(w.1-t))) := by
+  induction rows with
+  | nil =>
+    simp [total]
+    grind
+  | cons w rows ih =>
+    have first := shift w.2 w.1 t
+    rw [centered w (by simp)] at first
+    have rest := ih (fun z hz => centered z (by simp [hz]))
+    simp only [total,List.map_cons,List.sum_cons] at *
+    grind
+
+/-- For each coordinate, the two entries are the observed and sign-flipped
+values. A pair contributes twice its product when its signs differ. -/
+def changed : List (R × R) → R
+  | [] => 0
+  | (x,y) :: t => x * total t Prod.fst - y * total t Prod.snd + changed t
+
+theorem sign_statistic (xs : List (R × R))
+    (flips : ∀ z ∈ xs, z.2 = z.1 ∨ z.2 = -z.1) :
+    total xs Prod.fst * total xs Prod.fst - total xs Prod.snd * total xs Prod.snd =
+      2 * changed xs := by
+  induction xs with
+  | nil =>
+    simp only [total,List.map_nil,List.sum_nil,changed]
+    grind
+  | cons z xs ih =>
+    obtain ⟨x,y⟩ := z
+    have first : y = x ∨ y = -x := flips (x,y) (by simp)
+    have rest := ih (fun z hz => flips z (by simp [hz]))
+    simp only [changed,total,List.map_cons,List.sum_cons] at *
+    grind
+
+end Bilateral
 end Noetarium.Mathematics.FiniteCertificates
