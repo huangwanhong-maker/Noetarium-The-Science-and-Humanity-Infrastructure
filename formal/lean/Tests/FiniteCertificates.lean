@@ -7,6 +7,8 @@ import Noetarium.Mathematics.ReadoutCertificates
 import Noetarium.Mathematics.ReversalCertificates
 import Noetarium.Mathematics.AreaCertificates
 import Noetarium.Mathematics.RiskCertificates
+import Noetarium.Mathematics.ThermalCertificates
+import Noetarium.Mathematics.OverlapCertificates
 
 open Lean Elab Command
 
@@ -20,7 +22,9 @@ run_cmd do
                    `Noetarium.Mathematics.ReadoutCertificates,
                    `Noetarium.Mathematics.ReversalCertificates,
                    `Noetarium.Mathematics.AreaCertificates,
-                   `Noetarium.Mathematics.RiskCertificates]
+                   `Noetarium.Mathematics.RiskCertificates,
+                   `Noetarium.Mathematics.ThermalCertificates,
+                   `Noetarium.Mathematics.OverlapCertificates]
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut reports := #[]
   for mod in modules do
@@ -206,3 +210,15 @@ example (t : Bool → Nat → Rat) (h : valid t) :
     rcases hj with rfl|rfl|rfl <;> cases i <;> decide +kernel
   · decide +kernel
 end TailExamples
+
+-- Heat at and just below the gate, and the upper endpoint of the gap example.
+example : Thermal.published (Thermal.heat 100 3000 [3100,3100,3100,3103,3100,3100,3100]) = 100 := by
+  decide +kernel
+example : Thermal.published (Thermal.heat 100 3000 [3100,3100,3100,3104,3100,3100,3100]) = 101 := by
+  decide +kernel
+example : Thermal.published (Thermal.heat 100 3000 [3100,3100,3100,3099,3100,3100,3100]) = 86 := by
+  decide +kernel
+
+-- The same water and sanitation marginals admit opposite extreme overlaps.
+example : Overlap.cells (2/5) (1/2) 0 := by unfold Overlap.cells; decide +kernel
+example : Overlap.cells (2/5) (1/2) (2/5) := by unfold Overlap.cells; decide +kernel

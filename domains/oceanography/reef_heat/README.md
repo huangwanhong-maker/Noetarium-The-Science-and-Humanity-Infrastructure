@@ -48,7 +48,7 @@ $$
 
 Subtract the known increments and retain a prefix variable only for each uncertain increment. A difference constraint $S_j-S_i\le b$ adds an edge from $i$ to $j$ with cost $b$. Starting all labels at zero, relax edges as in Bellman–Ford. A negative cycle rules out all assignments. Otherwise the final integer labels give a solution of the bounded difference constraints, up to a common translation.
 
-The gap at the heat gate is essential. A temperature interval straddling the gate permits zero heat or an integer amount at least $g$. If the relaxed solution uses an intermediate amount, branch on these two cases and solve each with the additional edge constraints. Every possible witness belongs to one branch. The search can be exponential. At most 512 days may have uncertain **heat contributions**. A per-call search budget defaults to 65,536 nodes. Budget exhaustion raises an exception. `recover` uses this budget separately at each feasibility query in two monotone searches.
+The gap at the heat gate is essential. A temperature interval straddling the gate permits zero heat or an integer amount at least $g$. If the relaxed solution uses an intermediate amount, branch on these two cases and solve each with the additional edge constraints. Every possible witness belongs to one branch. [Lean proofs](../../../formal/lean/Noetarium/Mathematics/ThermalCertificates.lean) establish the rounding, gate, interval and negative-cycle arguments on integers. The search can be exponential. At most 512 days may have uncertain **heat contributions**. A per-call search budget defaults to 65,536 nodes. Budget exhaustion raises an exception. `recover` uses this budget separately at each feasibility query in two monotone searches.
 
 ## Satellite to logger transfer
 

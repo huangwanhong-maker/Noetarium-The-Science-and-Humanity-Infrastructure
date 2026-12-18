@@ -1,13 +1,13 @@
 # Finite certificate identities
 
-The seven modules below use Lean 4.36 and Std. The [field runner](../../../../development/tools/check-field-methods.mjs) includes them with `--lean`. To run the proofs and audit independently, start in the repository root.
+The nine modules below use Lean 4.36 and Std. The [field runner](../../../../development/tools/check-field-methods.mjs) includes them with `--lean`. To run the proofs and audit independently, start in the repository root.
 
 ```sh
 root="$PWD/build/lean-certificates"
 mkdir -p "$root/Noetarium/Mathematics" "$root/tmp"
 export TMPDIR="$root/tmp" LEAN_PATH="$root"
 cd formal/lean
-for name in Finite Word Exchange Readout Reversal Area Risk
+for name in Finite Word Exchange Readout Reversal Area Risk Thermal Overlap
 do
   stem="Noetarium/Mathematics/${name}Certificates"
   lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true \
@@ -16,7 +16,7 @@ done
 lean -DwarningAsError=true Tests/FiniteCertificates.lean
 ```
 
-The [audit](../../Tests/FiniteCertificates.lean) inspects imported definitions and theorems in each module. It rejects new axioms and dependencies outside `propext`, `Classical.choice` and `Quot.sound`, including unfinished proof terms. It reports theorem dependencies including generated lemmas. Twenty-three exact examples exercise assignment weights, conditional draws, the thermostat ledger, finite innovation moments, readout order, detector errors, time reversal, spatial aggregation and upper-tail funding costs using Lean's kernel.
+The [audit](../../Tests/FiniteCertificates.lean) inspects imported definitions and theorems in each module. It rejects new axioms and dependencies outside `propext`, `Classical.choice` and `Quot.sound`, including unfinished proof terms. It reports theorem dependencies including generated lemmas. Twenty-eight exact examples exercise assignment weights, conditional draws, the thermostat ledger, finite innovation moments, readout order, detector errors, time reversal, spatial aggregation, upper-tail funding costs, rolling heat reports and overlapping service needs using Lean's kernel.
 
 ## Algebra, fields and topology
 
@@ -80,5 +80,11 @@ For nonnegative rational weights, a covered mean lies between the smallest and l
 * `minimax` combines these inequalities when the two certificates agree. A feasible chosen plan then attains the global optimum if all feasible competitors, including itself, meet the stated representation and support hypotheses.
 
 Scores are multiplied by the tail mass. Divide only when it is positive. The [numerical fixture](../../../../domains/policy/liquidity/tests/check_liquidity.cpp) moves $1/5$ at unit cost 2, retains $1/10$ at loss 10, and assigns the moved mass to loss 30. The score is 7 and the tail mean is $70/3$. The audit checks a matching upper bound for **all** allocations. It leaves construction of the feasible polygon, accounting histories, supporting planes and the solver's rounding error to the caller.
+
+## Inverse observations and survey design
+
+[ThermalCertificates.lean](ThermalCertificates.lean) verifies the integer identities in [satellite heat reconstruction](../../../../domains/oceanography/reef_heat/). A rounded report of $d$ is equivalent to a daily total between $7d-3$ and $7d+3$. Subtracting known contributions from a prefix difference preserves those bounds with the same offset. The daily admissibility theorem proves why the zero and positive branches are exhaustive. Temperature monotonicity gives an interval of compatible references. Summing difference constraints along any path proves that a negative cycle rules out a feasible assignment. The solver still has to build the correct graph and find a valid witness. The `missing_day` theorem establishes the exact range 31.00–31.03 °C for the guide's week.
+
+[OverlapCertificates.lean](OverlapCertificates.lean) constructs the four cells of a two-indicator population from its marginals and overlap. It verifies the six-indicator cutoff used in the [World Bank example](../../../../domains/social-provision/overlap/mpm.md) and characterizes all exits after clearing the three infrastructure deficits. The `diameter` theorem proves equivalence of a uniform bound after publication and a bound over pairs of populations whose reported moments could coincide. The midpoint construction requires separate symmetric error intervals. The two-service example exhibits a common reading attaining a width of twice the tolerance. A separate finite game theorem proves that a mixture of adverse scenarios can certify a lower bound on worst-case regret against any randomized decision.
 
 The modules do not verify the C++ parsers or floating-point arithmetic. A proof about a certificate explains which properties an implementation must check.

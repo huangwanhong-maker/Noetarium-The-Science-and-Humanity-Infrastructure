@@ -134,7 +134,7 @@ try {
     const dest = join(build, 'lean');
     mkdirSync(join(dest, 'Noetarium', 'Mathematics'), { recursive: true });
     env.LEAN_PATH = dest;
-    for (const name of ['Finite', 'Word', 'Exchange', 'Readout', 'Reversal', 'Area', 'Risk']) {
+    for (const name of ['Finite', 'Word', 'Exchange', 'Readout', 'Reversal', 'Area', 'Risk', 'Thermal', 'Overlap']) {
       const stem = 'Noetarium/Mathematics/' + name + 'Certificates';
       run('lean', ['-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-DwarningAsError=true',
         '-o', join(dest, stem + '.olean'), stem + '.lean'], lean);
