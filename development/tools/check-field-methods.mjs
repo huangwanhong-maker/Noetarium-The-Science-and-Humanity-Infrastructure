@@ -14,7 +14,7 @@ suites.set('fields', [
     'warnings', 'evidence', 'episodes', 'zeros', 'zeros_contour', 'zeros_cumulants', 'zeros_lee_yang', 'zeros_sampling']],
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
     'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting',
-    'polynomial_matrix', 'canonical_forms', 'polynomial_modules', 'resolutions', 'monomial_betti',
+    'arrangement', 'orlik_solomon', 'polynomial_matrix', 'canonical_forms', 'polynomial_modules', 'resolutions', 'monomial_betti',
     'graded_modules', 'derived', 'derived_reference', 'derived_intersection', 'extensions',
     'zigzag', 'zigzag_homology', 'bifiltration', 'cohomology_operations', 'cubical', 'bottleneck',
     'integral_persistence', 'integral_intervals', 'spectral_sequence', 'filtered_maps',
