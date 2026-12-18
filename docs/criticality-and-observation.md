@@ -8,6 +8,7 @@ A forest looks less green after a fire. A series of wet hours forms a burst. A l
 
 | Question | Quantity to compare | Implementation and main check |
 |---|---|---|
+| Does a change signal arrive in time? | Predictive evidence, lead windows, false alerts and unobserved follow-up | [Online monitoring](../foundations/klimax/warnings/) separates a departure from a conditional model from a timely event warning. |
 | Does recovery from a small perturbation slow? | Dominant decay rate in physical time, with an observation model | [Kinesis transitions](https://github.com/huangwanhong-maker/kinesis/tree/89f29c96c6148c131c3d0ed8e71caf9cf1c7fd74/transitions) and [repeated trials](../foundations/klimax/criticality/relaxation.md). Change the observation fraction, noise spectrum and treatment of shared inputs. |
 | Can a system fail to follow a moving equilibrium? | Path of the forcing, lag and basin membership under alternative ramp speeds | [Climate rate experiments](../domains/climate/rtipping/include/climate/rtipping/rtipping.hpp) and [basin overturning](../domains/climate/overturning/include/climate/overturning/overturning.hpp). Compare a sequence of frozen equilibria with the driven path. |
 | Would a proposed monitor distinguish two mechanisms? | Expected log likelihood ratio after removing nuisance baselines, sampling covariance of reported indicators | [Spatial and temporal indicators](../foundations/klimax/fluctuations/indicators.md). Keep recording errors and the reporting schedule in both models. |
@@ -81,6 +82,8 @@ An open quantum system adds a choice of measurement instrument. A small relaxati
 
 ## Prospective evaluation
 
+In the [Rijke tube replay](../foundations/klimax/warnings/experiments.md), a change detector flags four of thirteen events in the 0.10 to 2 second window. Requiring 0.50 seconds of lead leaves one hit. Both policies remain silent on the ten controls, but these three-second runs give far fewer opportunities to raise a false alert than the longer ramps.
+
 A useful warning changes a feasible decision before the event. Compare complete procedures under the same chronology.
 
 1. **Declare the event, target and horizon.** Record how an event is dated, how consecutive alarms are combined, any refractory period and which data were actually available at issuance. Retain sites and runs without events. Conditioning on a later collapse can bias the apparent warning rate, as illustrated by [Boettiger and Hastings](https://doi.org/10.1098/rspb.2012.2085).
@@ -92,15 +95,16 @@ A useful warning changes a feasible decision before the event. Compare complete 
 
 ### Reproduce the core checks
 
-Initialize the foundation submodules and use a C++20 toolchain. The first command set runs just the ten criticality test programs. The broader [field runner](../development/tools/check-field-methods.mjs) also exercises related environmental and policy modules and audits the [finite certificates](../formal/lean/Noetarium/Mathematics/).
+Initialize the foundation submodules and use a C++20 toolchain. The first command set runs just thirteen core criticality and warning test programs. The broader [field runner](../development/tools/check-field-methods.mjs) also exercises related environmental and policy modules and audits the [finite certificates](../formal/lean/Noetarium/Mathematics/).
 
 ```sh
 cmake -S foundations/klimax -B build/criticality -DCMAKE_BUILD_TYPE=Release
 cmake --build build/criticality --target check_klimax_criticality check_klimax_relaxation \
   check_klimax_percolation check_klimax_absorbing check_klimax_bursts check_klimax_reversal \
-  check_klimax_fluctuations check_klimax_exposure check_klimax_indicators check_klimax_inference
+  check_klimax_fluctuations check_klimax_exposure check_klimax_indicators check_klimax_inference \
+  check_klimax_warnings check_klimax_evidence check_klimax_episodes
 ctest --test-dir build/criticality --output-on-failure \
-  -R '^check_klimax_(criticality|relaxation|percolation|absorbing|bursts|reversal|fluctuations|exposure|indicators|inference)$'
+  -R '^check_klimax_(criticality|relaxation|percolation|absorbing|bursts|reversal|fluctuations|exposure|indicators|inference|warnings|evidence|episodes)$'
 node development/tools/check-field-methods.mjs --offline --lean
 ```
 
