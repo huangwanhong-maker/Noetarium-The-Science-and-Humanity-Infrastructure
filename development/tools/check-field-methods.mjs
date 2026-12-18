@@ -13,7 +13,7 @@ for (const flag of options)
 
 const projects = [
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
-    'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets']],
+    'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'process_tensor', 'maxwell',
     'surface_geometry', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
