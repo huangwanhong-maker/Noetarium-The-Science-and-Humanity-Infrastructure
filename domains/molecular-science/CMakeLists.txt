@@ -72,3 +72,4 @@ molecular_science_module(dynamics LIBRARIES molecular_science::geometry calx::in
 molecular_science_module(mechanics LIBRARIES molecular_science::geometry)
 molecular_science_module(sampling LIBRARIES molecular_science::geometry)
 molecular_science_module(electronic LIBRARIES calx::linalg molecular_science::graphs)
+molecular_science_module(thermochemistry LIBRARIES physis::units calx::optimisation)
