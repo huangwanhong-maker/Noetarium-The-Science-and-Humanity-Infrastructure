@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <limits>
 #include <stdexcept>
 #include <vector>
 
@@ -83,6 +84,35 @@ struct MbarOptions {
 
 namespace detail {
 
+inline double resolved(long double x) {
+  if (!(std::abs(x) <= std::numeric_limits<double>::max()))
+    throw std::range_error("exchange: unresolved offset or fluctuation");
+  return static_cast<double>(x);
+}
+
+// Remove a common column gauge, then a row constant. The row constants must
+// be identical in every jackknife replicate. Restore them only after fitting.
+inline double center(Series input, Values& output, Series reference = {}) {
+  if (!reference.empty() && reference.size() != input.size())
+    throw std::invalid_argument("exchange: inconsistent multistate sample counts");
+  sampling::detail::valid(input);
+  const auto difference = [&](std::size_t i) {
+    return static_cast<long double>(input[i])-(reference.empty() ? 0. : reference[i]);
+  };
+  long double low = difference(0), high = low;
+  for (std::size_t i = 1; i < input.size(); ++i) {
+    const auto d = difference(i);
+    low = std::min(low,d);
+    high = std::max(high,d);
+  }
+  // Avoid moving moderate energies toward a distant repulsive outlier.
+  // This choice never enlarges the absolute value of any input.
+  const double offset = resolved(std::clamp(0.L,low,high));
+  output.resize(input.size());
+  for (std::size_t i = 0; i < input.size(); ++i) output[i] = resolved(difference(i)-offset);
+  return offset;
+}
+
 struct Moments {
   double free_energy, mean, variance;
   Values states;
@@ -119,7 +149,13 @@ inline Multistate block_mbar(const std::vector<Values>& u, Series target, Series
     throw std::invalid_argument("exchange: invalid synchronized multistate samples or overlap threshold");
   const auto blocks = detail::blocks(n/k,sweeps_per_block);
   const auto width = k*sweeps_per_block;
-  const auto full = detail::fit(u,target,observable,options);
+  if (u.front().size() != n) throw std::invalid_argument("exchange: inconsistent multistate sample counts");
+  std::vector<Values> centered(k);
+  Values offsets(k), target_row, centered_y;
+  for (std::size_t i = 0; i < k; ++i) offsets[i] = detail::center(u[i],centered[i],u.front());
+  const double target_offset = detail::center(target,target_row,u.front());
+  const double y_offset = detail::center(observable,centered_y);
+  const auto full = detail::fit(centered,target_row,centered_y,options);
   std::vector<Values> reduced(k,Values(n-width));
   Values t(n-width), y(n-width);
   detail::Scatter free_energy, mean, variance;
@@ -131,9 +167,9 @@ inline Multistate block_mbar(const std::vector<Values>& u, Series target, Series
       std::copy_n(input.begin(),start,output.begin());
       std::copy(input.begin()+start+width,input.end(),output.begin()+start);
     };
-    for (std::size_t i = 0; i < k; ++i) omit(u[i],reduced[i]);
-    omit(target,t);
-    omit(observable,y);
+    for (std::size_t i = 0; i < k; ++i) omit(centered[i],reduced[i]);
+    omit(target_row,t);
+    omit(centered_y,y);
     const auto sample = detail::fit(reduced,t,y,options);
     free_energy.add(sample.free_energy);
     mean.add(sample.mean);
@@ -143,7 +179,10 @@ inline Multistate block_mbar(const std::vector<Values>& u, Series target, Series
   }
   Multistate result{free_energy.jackknife(full.free_energy),mean.jackknife(full.mean),
                     variance.jackknife(full.variance),{},full.gap,weakest,full.effective,blocks};
-  for (std::size_t i = 0; i < k; ++i) result.states.push_back(states[i].jackknife(full.states[i]));
+  for (std::size_t i = 0; i < k; ++i)
+    result.states.push_back(states[i].jackknife(detail::resolved(full.states[i]+offsets[i])));
+  result.free_energy.value = detail::resolved(result.free_energy.value+target_offset);
+  result.mean.value = detail::resolved(result.mean.value+y_offset);
   return result;
 }
 
@@ -155,16 +194,28 @@ inline Multistate temperature_mbar(Series kelvin, Series potential, Series obser
   if (!(target_kelvin > 0 && std::isfinite(target_kelvin) &&
         std::isfinite(1/(geometry::gas_constant*target_kelvin))) || potential.size() != observable.size())
     throw std::invalid_argument("exchange: invalid target temperature or observable length");
+  // Center before conversion to reduced units. Otherwise a large common
+  // energy shift can be rounded differently at every temperature.
+  Values energy;
+  const double origin = detail::center(potential,energy);
   const auto reduced = [&](double temperature) {
     Values row;
-    row.reserve(potential.size());
-    for (auto u : potential) row.push_back(u/(geometry::gas_constant*temperature));
+    row.reserve(energy.size());
+    for (auto u : energy) row.push_back(u/(geometry::gas_constant*temperature));
     return row;
   };
   std::vector<Values> u;
   u.reserve(kelvin.size());
   for (double temperature : kelvin) u.push_back(reduced(temperature));
-  return block_mbar(u,reduced(target_kelvin),observable,sweeps_per_block,options);
+  auto result = block_mbar(u,reduced(target_kelvin),observable,sweeps_per_block,options);
+  const auto restore = [&](Estimate& f, double t) {
+    const long double delta_beta = ((static_cast<long double>(kelvin.front())-t)/kelvin.front())/
+                                   (static_cast<long double>(geometry::gas_constant)*t);
+    f.value = detail::resolved(f.value+origin*delta_beta);
+  };
+  restore(result.free_energy,target_kelvin);
+  for (std::size_t i = 0; i < kelvin.size(); ++i) restore(result.states[i],kelvin[i]);
+  return result;
 }
 
 } // namespace molecular_science::exchange

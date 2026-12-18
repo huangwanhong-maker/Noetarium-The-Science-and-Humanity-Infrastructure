@@ -197,6 +197,28 @@ void estimators(Suite& s) {
   s.check("swap BAR direction",stats.bennett.value+flip.bennett.value,1e-14);
   s.check("swap uncertainty",stats.bennett.standard_error-flip.bennett.standard_error,1e-13);
 
+  // A change in the energy zero of B should only translate free energy.
+  Values shifted_f{1.,.5,2.,.25,-1.,1.,1.,4.}, shifted_r{.25,.5,-1.,4.};
+  const auto base = path_bar(shifted_f,shifted_r,{2});
+  for (auto& w : shifted_f) w += 1e12;
+  for (auto& w : shifted_r) w -= 1e12;
+  const auto translated = path_bar(shifted_f,shifted_r,{2});
+  s.check("BAR root with a large constant shift",translated.bennett.value-1e12-base.bennett.value,1e-4);
+  s.check("offset-independent BAR uncertainty",translated.bennett.standard_error-base.bennett.standard_error,1e-13);
+  s.check("offset-independent dissipation",translated.reverse.dissipation-base.reverse.dissipation,1e-13);
+  s.check("offset-independent EXP uncertainty",translated.forward.jarzynski.standard_error-
+           base.forward.jarzynski.standard_error,1e-13);
+  s.check("offset-independent overlap",translated.weakest_overlap-base.weakest_overlap,1e-13);
+
+  shifted_f.back() = 1e20;
+  const auto large_tail = path_bar(shifted_f,shifted_r,{2});
+  shifted_f.back() = 1e12+5000.;
+  const auto finite_tail = path_bar(shifted_f,shifted_r,{2});
+  s.check("BAR resolves displaced samples with a high-work outlier",large_tail.bennett.value-
+           finite_tail.bennett.value,1e-12);
+  s.check("outlier does not hide block variability",large_tail.bennett.standard_error-
+           finite_tail.bennett.standard_error,1e-12);
+
   const Values same{-1,.25,.7,1.8};
   const auto paired = path_bar(same,same,{4,Pairing::paired});
   const auto independent = path_bar(same,same,{4});

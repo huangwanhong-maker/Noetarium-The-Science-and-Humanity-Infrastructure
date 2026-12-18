@@ -262,6 +262,21 @@ inline WorkStatistics path_bar(Series forward, Series reverse, Blocks blocks) {
       !(blocks.minimum_overlap >= 0 && std::isfinite(blocks.minimum_overlap)) ||
       (blocks.pairing != Pairing::independent && blocks.pairing != Pairing::paired))
     throw std::invalid_argument("switching: need complete blocks and valid overlap settings");
+  // A constant energy shift between endpoints translates the work laws in
+  // opposite directions. Center once for all fits so that the BAR root and
+  // the spread of block estimates are resolved at the scale of fluctuations.
+  sampling::detail::valid(forward);
+  sampling::detail::valid(reverse);
+  const auto [fmin,fmax] = std::minmax_element(forward.begin(),forward.end());
+  const auto [rmin,rmax] = std::minmax_element(reverse.begin(),reverse.end());
+  // Choose the nearest endpoint to zero if the whole range is displaced.
+  // A single high-work outlier must never swamp the central fluctuations.
+  const double shift = std::clamp(0.,std::min(*fmin,-*rmax),std::max(*fmax,-*rmin));
+  Values centered_f(forward.begin(),forward.end()), centered_r(reverse.begin(),reverse.end());
+  for (double& x : centered_f) x -= shift;
+  for (double& x : centered_r) x += shift;
+  forward = centered_f;
+  reverse = centered_r;
   double weakest = std::numeric_limits<double>::infinity();
   const auto fit = [&](Series a, Series b) {
     const auto result = sampling::bar(a,b);
@@ -287,9 +302,11 @@ inline WorkStatistics path_bar(Series forward, Series reverse, Blocks blocks) {
   if (blocks.pairing == Pairing::independent)
     bar.standard_error = detail::checked(std::hypot(bar.standard_error,two.jackknife(full.delta).standard_error));
   const double m = std::log(double(forward.size())/reverse.size());
-  return {bar,detail::direction(forward,jf.jackknife(sampling::exponential_average(forward)),full.delta,m),
-          detail::direction(reverse,jr.jackknife(-sampling::exponential_average(reverse)),-full.delta,-m),
-          full.overlap,weakest};
+  auto a = detail::direction(forward,jf.jackknife(sampling::exponential_average(forward)),full.delta,m);
+  auto b = detail::direction(reverse,jr.jackknife(-sampling::exponential_average(reverse)),-full.delta,-m);
+  for (auto* estimate : {&bar,&a.jarzynski,&b.jarzynski})
+    estimate->value = detail::checked(static_cast<long double>(shift)+estimate->value);
+  return {bar,a,b,full.overlap,weakest};
 }
 
 } // namespace molecular_science::exchange::switching

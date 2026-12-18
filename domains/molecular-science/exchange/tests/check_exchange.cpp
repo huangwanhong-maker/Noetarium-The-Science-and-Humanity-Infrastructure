@@ -234,6 +234,51 @@ void correlations(Suite& s) {
   s.require("autocorrelation inflates the uncertainty",blocked.standard_error > 4*naive.standard_error);
 }
 
+void large_offsets(Suite& s) {
+  const Values a{0.,.5,1.,0.,.25,1.,1.,0.}, b{.5,0.,0.,1.,.75,0.,0.,1.};
+  const Values y{0.,2.,1.,.5,0.,0.,1.,1.};
+  const MbarOptions precise{.tolerance=1e-14};
+  const auto original = block_mbar({a,b},y,b,1,precise);
+  auto u = a, v = b, t = y, observable = b;
+  constexpr double offset = 1e12;
+  for (std::size_t i = 0; i < a.size(); ++i) {
+    const double common = i%2 ? -offset : offset;
+    u[i] += common-offset;
+    v[i] += common;
+    t[i] += common+offset;
+    observable[i] -= offset;
+  }
+  const auto shifted = block_mbar({u,v},t,observable,1,precise);
+  s.check("restore sampled-state offset",shifted.states[1].value-offset-original.states[1].value,1e-4);
+  s.check("restore unsampled offset",shifted.free_energy.value-2*offset-original.free_energy.value,2e-4);
+  s.check("restore observable offset",shifted.mean.value+offset-original.mean.value,1e-4);
+  s.check("offset independent target uncertainty",shifted.free_energy.standard_error-
+           original.free_energy.standard_error,1e-13);
+  s.check("offset independent observable uncertainty",shifted.mean.standard_error-original.mean.standard_error,1e-13);
+  s.check("offset independent variance",shifted.variance.value-original.variance.value,1e-13);
+  s.check("offset independent overlap",shifted.weakest_gap-original.weakest_gap,1e-13);
+  const Values kelvin{250,400};
+  auto tail = a;
+  tail.back() = 5000;
+  const auto finite_tail = block_mbar({a,b},tail,y,1);
+  tail.back() = 1e20;
+  const auto extreme_tail = block_mbar({a,b},tail,y,1);
+  s.check("large repulsive energy leaves target normalization resolved",
+          extreme_tail.free_energy.value-finite_tail.free_energy.value,1e-13);
+  s.check("large repulsive energy leaves observable resolved",extreme_tail.mean.value-finite_tail.mean.value,1e-13);
+  const auto base = temperature_mbar(kelvin,a,y,300,1);
+  auto displaced = a;
+  for (auto& e : displaced) e += offset;
+  const auto trial = temperature_mbar(kelvin,displaced,y,300,1);
+  const long double change = (offset/250.L-offset/300.L)/geo::gas_constant;
+  s.check("temperature-dependent change in energy origin",double(trial.free_energy.value+change)-
+          base.free_energy.value,2e-5);
+  s.check("temperature reweighting origin independence",trial.mean.value-base.mean.value,1e-13);
+  s.check("temperature reweighting offset uncertainty",trial.free_energy.standard_error-
+          base.free_energy.standard_error,1e-13);
+  s.require("mismatched energy row rejected before centering",rejects([&] { block_mbar({a,{0}},y,b,1); }));
+}
+
 void failures(Suite& s) {
   std::mt19937_64 rng(23);
   s.require("reject duplicate temperatures",rejects([&] { Ladder::from_positions({300,300},{{}},{1},rng); }));
@@ -279,6 +324,7 @@ int main() {
   double_well(s);
   two_windows(s);
   correlations(s);
+  large_offsets(s);
   failures(s);
   return s.done();
 }
