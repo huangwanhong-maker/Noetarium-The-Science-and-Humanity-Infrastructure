@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better, in t
 
 | Date | Commits |
 |---|---|
+| [2026-12-19](2026-12-19.md) | Radio bursts, preliminary orbits, stellar oscillations, acoustic reconstruction and the expansion of the universe |
 | [2026-12-18](2026-12-18.md) | Astronomy and navigation, from measurements to orbits and cosmic structure |
 | [2026-12-17](2026-12-17.md) | Astrodynamics: in the navigation bridge, satellites designed, moved, seen and met; transfers and tours between planets on DE440; halo orbits carried into the true Earth, Moon and Sun; on calx's, physis's and tyche's new methods |
 | [2026-12-15](2026-12-15.md) | Stars, black holes and the grey surface of a star: white dwarfs, neutron stars and Kerr shadows on physis's new gravitation, and a star's limb from the grey atmosphere solved exactly; planets crossing their stars: the astronomy domain's search for planets in the light of stars, on tyche's periodic boxes, with FITS and Kepler's light curves in the data library, tried on stars chosen by a rule |
