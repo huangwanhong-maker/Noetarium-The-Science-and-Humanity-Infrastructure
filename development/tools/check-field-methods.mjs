@@ -21,7 +21,7 @@ const projects = [
     'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
     'gaussian', 'gaussian_monitoring', 'periods', 'flat_torus', 'causal_triangulation', 'fixed_area']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra', 'distribution',
-    'orbit_determination', 'asteroseismology', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search']],
+    'orbit_determination', 'asteroseismology', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search', 'cosmology_expansion']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/chemistry', 'chemistry', ['titration', 'interface', 'confinement', 'transport', 'impedance']],

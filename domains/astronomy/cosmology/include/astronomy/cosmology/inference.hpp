@@ -209,6 +209,7 @@ class Oscillations {
   struct Point { double z = 0, value = 0; Kind kind = Kind::mean; };
   const std::vector<Point>& points() const { return points_; }
   const CorrelatedErrors& errors() const { return errors_; }
+  const calx::linalg::Matrix& covariance() const { return covariance_; }
   double error(std::size_t i) const { return std::sqrt(covariance_(i, i)); }
   static double expected(const Point& p, const Distances& d, double ruler) { return (p.kind == Kind::mean ? d.mean(p.z) : p.kind == Kind::across ? d.across(p.z) : d.along(p.z)) / ruler; }
   double chi_squared(const Distances& d, double ruler) const {
