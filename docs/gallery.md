@@ -2874,6 +2874,12 @@ A [moving-cluster fit](../domains/astronomy/moving_groups/) uses astrometry to i
 
 [![Model radial velocities across 1,127 candidate stars and cumulative residual distributions for all available spectra and a precision subset](../assets/gallery/matter-cluster-radial.png)](../assets/gallery/matter-cluster-radial.png)
 
+### 63.19 Testing the orbit after the telescope upgrade
+
+For [HD 3651](../domains/astronomy/radial_velocity/), five visits set the new velocity offset. The eccentric fit cuts the root mean square error on the next 49 visits from 10.39 to 4.42 m/s. The gap around the predicted trough is visible in the phase coverage.
+
+[![The later Keck visits miss the narrow velocity minimum. A cumulative error curve favors the eccentric fit.](../assets/gallery/matter-eccentric-test.png)](../assets/gallery/matter-eccentric-test.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -2943,6 +2949,12 @@ In the [benzene hydration calculation](../domains/molecular-science/reweighting/
 The [errors-in-variables calibration](../domains/chemistry/isotopes/) allows both measurements to move within their uncertainty scales. Oxygen-18 measurements show greater residual dispersion than those scales explain, even after fitting a linear relationship.
 
 [![Paired nitrogen-15 and oxygen-18 measurements of aerosol nitrate with uncertainty bars and calibration lines](../assets/gallery/matter-nitrate.png)](../assets/gallery/matter-nitrate.png)
+
+### 64.12 What the heating curve reveals about solubility
+
+The [binary alloy model](../domains/chemistry/alloys/) misses a measured first peak at 10 mole percent bismuth. Assuming lower solubility recovers that peak while increasing the average error for six liquidus measurements.
+
+[![Liquidus temperatures beside the heat absorbed at the eutectic, with two alternatives for solid solubility.](../assets/gallery/matter-alloy-heat.png)](../assets/gallery/matter-alloy-heat.png)
 
 ## 65. From Molecules to the Microwave Sky
 
@@ -3201,6 +3213,18 @@ Permuting each [simulated record](../foundations/klimax/zeros/#quantify-sampling
 The [noise model](https://github.com/huangwanhong-maker/physis/blob/7854d30e9370f161f6d7984673bcae75cacfe82a/quantum/noise.md) uses 250 measurements on a single spin in diamond. Eight frequency bands and a white floor allow a much closer prediction of the two dips on longer sequences. The approximate shape is more reliable here than the inferred height of any one frequency band.
 
 [![Spin measurements at 48 pulses in two delay windows with predictions from a white floor and a banded noise spectrum](../assets/gallery/matter-diamond-delay.png)](../assets/gallery/matter-diamond-delay.png)
+
+### 67.29 Do correlations help predict new pulses?
+
+Fit a [two-interval quantum process](https://github.com/huangwanhong-maker/physis/blob/0e5d4a9b5a201ada4319c8d06bc5c472eb204f86/quantum/tomography.md) on 258 settings per device. Allowing correlations reduces deviance for 47 of 66 remaining settings in Queensland and 41 of 66 on IBM Perth. The comparison cannot separate physical memory from control and readout errors.
+
+[![Paired multinomial deviances with the same pulse settings held out under each model.](../assets/gallery/matter-pulse-test.png)](../assets/gallery/matter-pulse-test.png)
+
+### 67.30 An alert with almost a minute of lead
+
+In a [heated tube](../foundations/klimax/warnings/experiments.md), issuing an alert 51.9 seconds before the pressure onset earns no credit under a two-second horizon. The faster ramp earns credit for a lead of 0.35 seconds only if a response that fast is feasible.
+
+[![Log pressure amplitudes and change alerts for two rates of driving voltage increase.](../assets/gallery/matter-pressure-onset.png)](../assets/gallery/matter-pressure-onset.png)
 
 ## 68. Environment, nature and resilience
 
@@ -3464,7 +3488,39 @@ The [Harvard Forest reconstruction](../domains/ecology/flux/harvard.md) separate
 
 [![Hours of observed and filled carbon exchange and root mean square errors after seven-day and 120-day omissions](../assets/gallery/matter-carbon-outages.png)](../assets/gallery/matter-carbon-outages.png)
 
+### 68.44 Scholarship receipt and immediate enrollment
+
+At a [Colombian eligibility cutoff](../domains/economics/cutoffs/evaluation.md), receipt rises more than enrollment. A test of a 35 percentage point local effect changes its conclusion as the curvature allowed in the two response curves increases.
+
+[![Enrollment and subsidy rates versus score, and adjusted jump intervals at three curvature limits.](../assets/gallery/matter-cutoff-width.png)](../assets/gallery/matter-cutoff-width.png)
+
+### 68.45 Eight bicycles and two service objectives
+
+A [Dublin morning simulation](../domains/urban-science/bikeshare/dublin.md) compares 27,470 inventories. Improving the least reliable pickup or return service from 50.6% to 72.1% costs 1.49 extra expected denials. Station counts do not identify actual denied requests.
+
+[![Station transfers before rush hour and the minimum service level under four policies.](../assets/gallery/matter-bikes-peak.png)](../assets/gallery/matter-bikes-peak.png)
+
+### 68.46 Four sites to observe the equatorial Pacific
+
+A [temperature reconstruction](../domains/climate/reconstruction/pacific.md) moves one southern sensor 60 degrees east. The largest expected error across outages and calendar months falls, while the average loss rises slightly. The instrument errors are simulated.
+
+[![Shared and distinct sites of two designs, with three expected squared error comparisons.](../assets/gallery/matter-station-loss.png)](../assets/gallery/matter-station-loss.png)
+
+### 68.47 A radar pair that closes no loop
+
+A single pair ties one date to the rest of this [Envisat record near Etna](../domains/geography/deformation/). Adding or subtracting 28 mm on that pair moves one point in the recovered history without changing any loop residual.
+
+[![Arcs connect 61 acquisitions. The same graph permits three different ranges on the highlighted date.](../assets/gallery/matter-radar-bridge.png)](../assets/gallery/matter-radar-bridge.png)
+
 ## 69. Credits
+
+Section 63.19 uses [NASA Exoplanet Archive velocities](../domains/astronomy/radial_velocity/#hd-3651-and-the-keck-upgrade) from Fischer et al. and Howard and Fulton. Section 64.12 draws on [Božinović et al. (2021)](https://doi.org/10.2298/HEMIND210119021B) and the [NIST Bi–Sn assessment](https://www.metallurgy.nist.gov/phase/solder/bisn.html).
+
+Section 67.29 uses the [UQ and Perth counts from Giarmatzi et al.](https://github.com/Christina-Giar/NMN-tomo/tree/154235f8bbf5e70eb71c325370a67b1894490452). Section 67.30 uses [Pavithran and Sujith](https://pubmed.ncbi.nlm.nih.gov/33754769/) pressure records distributed by [Bury and colleagues](https://github.com/ThomasMBury/deep-early-warnings-pnas/tree/d56b5df879efbd557dad38aca1281cd00dc404c9/test_empirical/thermoacoustic/data/thermo_experiments).
+
+Section 68.44 uses the [Cattaneo, Idrobo and Titiunik replication release](https://github.com/rdpackages-replication/CIT_2024_CUP) of scholarship data from [Londoño-Vélez, Rodríguez and Sánchez](https://doi.org/10.1257/pol.20180131). Section 68.45 summarizes station reports from [Dublin City Council, Smart Dublin](https://data.smartdublin.ie/dataset/dublinbikes-api), [Creative Commons Attribution](https://opendefinition.org/licenses/cc-by/), with hypothetical transfers.
+
+Section 68.46 uses a subset of [NOAA ERSSTv5](https://downloads.psl.noaa.gov/Datasets/noaa.ersst.v5/). Section 68.47 uses an Envisat sample from [KFTS-InSAR by Dalaison and Jolivet](https://github.com/ManonDls/KFTS-InSAR/tree/e18fa84cd16992db5e157d4312cca3295223f1f5/testdata).
 
 Section 63.18 uses ESA Gaia DR3 through the Gaia Data Processing and Analysis Consortium and the [Pleiades candidate catalogue by Li, Pang and Tang](https://zenodo.org/records/6336049), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [selection and acknowledgements](../domains/astronomy/moving_groups/).
 
@@ -3697,3 +3753,5 @@ Sections 63.17, 64.10–11 and 67.26–28 use the [uncertainty and external comp
 Sections 63.16, 67.24–25 and 68.32–36 use the [observation and geometry experiments](gallery-experiments/README.md#observation-and-geometry). All eight figures reproduced byte for byte from separate GCC and Clang builds.
 
 Sections 63.15, 64.8–9, 67.23 and 68.28–31 use the [boundaries and measurements experiments](gallery-experiments/README.md#boundaries-and-measurements). All eight figures reproduced byte for byte with GCC and Clang builds.
+
+Sections 63.19, 64.12, 67.29–30 and 68.44–47 use the [prediction and decision experiments](gallery-experiments/README.md#testing-predictions-and-decisions). All eight figures reproduced byte for byte with GCC Release and Clang sanitizer builds in the same plotting environment.

@@ -1,5 +1,43 @@
 # Reproduce the numerical gallery
 
+## Testing predictions and decisions
+
+Plates 103–110 use [prospects.py](prospects.py). Start with the pinned foundation modules, C++20, Node, Python 3.11 or newer, NumPy, SciPy, Matplotlib, h5py, curl and Poppler's `pdftotext`. Run from the repository root.
+
+```sh
+work=build/prospects
+mkdir -p "$work/tmp" "$work/cache"
+export TMPDIR="$PWD/$work/tmp" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+export XDG_CACHE_HOME="$PWD/$work/cache" MPLCONFIGDIR="$PWD/$work/cache/mpl"
+fields=build/field-methods
+node development/tools/check-field-methods.mjs --offline
+cmake --build "$fields/chemistry" --target example_chemistry_alloys
+cmake --build "$fields/economics" --target example_economics_cutoffs
+cmake --build "$fields/climate" --target example_climate_pacific
+cmake --build "$fields/urban" --target example_urban_dublin
+cmake --build "$fields/geography" --target example_geography_deformation
+cmake --build "$fields/klimax" --target example_klimax_pressure
+cmake --build "$fields/astronomy" --target example_astronomy_hd3651
+cmake --build "$fields/physis" --target example_physis_tomography
+python3 docs/gallery-experiments/prospects.py "$fields" --fetch \
+  --alloy "$work/snbi.pdf" --pulse "$work/pulses" --pressure "$work/pressure" \
+  --education "$work/aid" --bikes "$work/dublin" --pacific "$work/sst.nc" \
+  --radar "$work/etna" --orbit "$work/hd3651"
+```
+
+Each figure can be selected independently with the corresponding path. Omit `--fetch` to require cached files and use `--output DIR` for an alternate destination. The scripts read only verified files or checked extracts. Providers may update public archives. Consult each study for the exact version.
+
+| Plate | Calculation |
+|---|---|
+| 103 | [Heating data](../../domains/chemistry/alloys/). Compare nominal, reduced-solubility and ideal liquidus curves at 121 compositions. The second panel uses the energy difference between equilibrium mixtures at the invariant. |
+| 104 | [Quantum controls](https://github.com/huangwanhong-maker/physis/blob/0e5d4a9b5a201ada4319c8d06bc5c472eb204f86/quantum/tomography.md). Sum multinomial deviance across four counts for each withheld control. Check the totals against both fitted models. |
+| 105 | [Acoustic pressure](../../foundations/klimax/warnings/experiments.md). Use the first change alert and a fixed onset rule on ramps 6 and 13. The shaded interval is the allowed lead time calculated after observing onset. |
+| 106 | [Subsidy eligibility](../../domains/economics/cutoffs/evaluation.md). Bin for display only. Fit unbinned scores and test a candidate effect of 0.35 using a common curvature bound for both responses. |
+| 107 | [Dublin morning service](../../domains/urban-science/bikeshare/dublin.md). Verify station-level transitions and enumerate feasible stocks with up to eight bicycles moved. |
+| 108 | [Pacific sensor placement](../../domains/climate/reconstruction/pacific.md). Compute the mean across deployment scenarios separately from the maximum across calendar months and failed instruments. Both include the expected contribution of observation noise. |
+| 109 | [Radar histories](../../domains/geography/deformation/). Identify the bridge by projecting onto the loop space. Check all ranges and the common closure score after two alternative shifts. Positive additions to the oriented pair decrease the plotted range at this date. |
+| 110 | [HD 3651](../../domains/astronomy/radial_velocity/). Compare against simultaneous nonlinear fits, then use the fitted parameters and five-visit offsets from C++ for each model. Plot only the 49 later test observations. |
+
 ## Coverage, delays and changing spatial scales
 
 Plates 95–102 use [support.py](support.py), the checked public readers and the C++ examples. Select any observation flags independently. The complete run uses the pinned foundation modules, C++20, Node, Python 3.11 or newer, NumPy, SciPy, Matplotlib, h5py, pyproj, Shapely 2, pandas, PyShp, curl and bsdtar with RAR5 support. From the repository root run

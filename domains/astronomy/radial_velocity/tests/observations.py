@@ -129,6 +129,7 @@ def compare(executable, tables):
     print(
         "jitter  model       P/day     sd/day    e       K/(m/s)  chi2       offset     RMSE   scatter"
     )
+    estimates = {}
     for block, jitter in enumerate([3.0, 5.0]):
         null = out[3 * block].split()
         np.testing.assert_allclose(
@@ -155,10 +156,13 @@ def compare(executable, tables):
             np.testing.assert_allclose(
                 np.exp(1j * np.array([omega, m0])), np.exp(1j * np.array([angle, mean])), atol=1.0e-5
             )
+            orbit = (a, b, k, omega, period)
+            estimates[jitter, label] = (orbit + (e, m0) if i == 2 else orbit, offset, rmse)
             print(
                 f"{jitter:4.1f}    {label:10s} {period:.5f}  {sd:.5f}  {e:.5f}  {k:.5f}  {chi:8.3f}"
                 f"   {offset:8.4f}  {rmse:7.4f}  {scatter:7.4f}"
             )
+    return estimates
 
 
 if __name__ == "__main__":
