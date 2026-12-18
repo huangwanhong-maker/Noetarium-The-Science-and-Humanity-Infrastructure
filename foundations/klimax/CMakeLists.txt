@@ -72,6 +72,8 @@ klimax_module(manifold
 
 klimax_module(fock)
 
+klimax_module(criticality)
+
 klimax_module(normflow)
 
 klimax_module(induce

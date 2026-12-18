@@ -15,6 +15,8 @@
 
 ## 2. Modules
 
+[Finite-size criticality](criticality/) supplements the renormalization calculations with a joint energy and order-parameter analysis. Estimate Binder crossings and their drift, propagate simulation uncertainty through the root solve and compare with an exactly counted periodic lattice.
+
 | Module | Scope & Mathematical Core |
 |---|---|
 | `rg` | Laplacian Renormalization Group (Villegas et al. 2023) heat-kernel flow, spectral entropy, specific heat, semigroup error, and Galerkin Kadanoff supernodes; Wilsonian damped Newton–Raphson fixed points + Householder/Francis real Schur stability decomposition (`ising1d`, `wilson_fisher`); empirical multi-scale coupling beta-function & Jacobian flow estimator; Umegaki/Petz conditional-expectation KL loss & DPI $c$-curve monotonicity |
@@ -25,7 +27,7 @@
 
 ## 3. Checks
 
-`node development/tools/run-cpp.mjs foundations/klimax foundations/klimax` configures, builds, and runs all five `check_klimax_<module>` CTest verification suites (`check_klimax_rg`, `check_klimax_manifold`, `check_klimax_fock`, `check_klimax_normflow`, `check_klimax_induce`).
+`node development/tools/run-cpp.mjs foundations/klimax foundations/klimax` configures, builds, and runs the `check_klimax_<module>` CTest programs. The [criticality guide](criticality/) includes a separate comparison with dense row transfer matrices.
 
 ## 4. API & Dependencies
 
