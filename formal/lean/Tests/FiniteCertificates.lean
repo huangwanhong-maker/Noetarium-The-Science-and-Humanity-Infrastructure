@@ -12,3 +12,11 @@ import Noetarium.Mathematics.FiniteCertificates
 #print axioms Noetarium.Mathematics.FiniteCertificates.antisymmetric_derivative
 #print axioms Noetarium.Mathematics.FiniteCertificates.boundary_equivalence
 #print axioms Noetarium.Mathematics.FiniteCertificates.dyadic_residual
+#print axioms Noetarium.Mathematics.FiniteCertificates.cone_square
+#print axioms Noetarium.Mathematics.FiniteCertificates.cone_cycle
+#print axioms Noetarium.Mathematics.FiniteCertificates.homotopy_filling
+#print axioms Noetarium.Mathematics.FiniteCertificates.shear_inverse
+#print axioms Noetarium.Mathematics.FiniteCertificates.shear_commutes
+#print axioms Noetarium.Mathematics.FiniteCertificates.gauss_update
+#print axioms Noetarium.Mathematics.FiniteCertificates.plucker4
+#print axioms Noetarium.Mathematics.FiniteCertificates.plucker4_chart
