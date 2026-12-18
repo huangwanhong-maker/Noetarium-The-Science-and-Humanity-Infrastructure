@@ -37,7 +37,7 @@ suites.set('environment', [
   ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk']],
   ['domains/hydrology', 'hydrology', ['stormwater', 'water_security', 'river_oxygen', 'river_treatment', 'stream_metabolism', 'metabolism_fit', 'oxygen_monitor']],
   ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'forest_remeasurement',
-    'forest_lidar', 'forest_estimation', 'forest_calibration', 'forest_census', 'forest_deadwood',
+    'forest_lidar', 'forest_allometry', 'forest_estimation', 'forest_calibration', 'forest_census', 'forest_deadwood',
     'forest_stand', 'forest_resilience', 'foodweb_trophic', 'foodweb_flows',
     'foodweb_uncertainty', 'foodweb_interactions', 'foodweb_stability', 'foodweb_seasonal']],
   ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways']],

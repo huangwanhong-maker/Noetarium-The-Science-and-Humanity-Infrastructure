@@ -12,6 +12,7 @@
 #                  height and crown where a scheme states them), diameter increments from one inventory, composition against
 #                  declared limits by rank (Santamour's 10-20-30 as one scheme), size structure, crowns on a grid, the forest's
 #                  future under removals and planting, and the stage model that a forest's rates imply
+#   forest_allometry hierarchical tree allometry and joint carbon uncertainty
 #   forest_dynamics competing risks, diameter calibration, stand dynamics, disturbance, deadwood and products
 #   connectivity   habitat as a network: the integral index and the probability of connectivity with the importance of each
 #                  patch split into its intra, flux and connector parts; least-cost distances on a resistance surface (morphe's
@@ -22,7 +23,7 @@
 #   conservation   target representation under budget and uncertain climate scenarios
 #
 # The domain declares geography, climate and evolution (module.json), whose C++ it does not yet use, and stands here on the
-# foundations: calx (linalg, optimisation, random, verification), morphe (combinatorics), physis (discretisation), tyche (classes) and
+# foundations: calx (linalg, optimisation, random, verification), morphe (combinatorics), physis (discretisation), tyche (classes, mixed) and
 # peira (detection). Inside Noetarium they are the sibling foundations, added here when no larger project has added them.
 
 cmake_minimum_required(VERSION 3.20)
@@ -86,6 +87,7 @@ ecology_module(biodiversity LIBRARIES ecology::taxonomy tyche::classes)
 ecology_module(populations LIBRARIES calx::linalg calx::random)
 ecology_module(forest LIBRARIES ecology::taxonomy ecology::populations calx::random)
 add_subdirectory(forest/analysis)
+add_subdirectory(forest/allometry)
 add_subdirectory(forest/dynamics)
 ecology_module(connectivity LIBRARIES calx::linalg morphe::combinatorics physis::discretisation)
 ecology_module(ecosystems)
