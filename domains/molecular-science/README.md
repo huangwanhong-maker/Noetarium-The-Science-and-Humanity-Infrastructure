@@ -34,6 +34,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`electronic`](electronic/) | Hückel, s and p Gaussian integrals, RHF, MP2, two-electron singlet CI, densities, charges and dipoles | draft |
 | [`response`](response/response.md) | Singlet and triplet CIS and TDHF excitations, oscillator strengths, transition orbitals, polarizabilities and dispersion | draft |
 | [`multireference`](multireference/multireference.md) | Full and selected determinant CI, active and frozen orbitals, excited states and transition observables | draft |
+| [`casscf`](casscf/casscf.md) | State-specific and averaged orbital optimization, density matrices, orbital entropies, mutual information and local stability | draft |
 | [`open_shell`](open_shell/) | Unrestricted Hartree–Fock, UMP2, spin diagnostics and analytic UHF forces for radicals, ions and symmetry breaking | draft |
 | [`dft`](dft/) | Restricted Kohn–Sham LDA, molecular grids and local exchange and correlation | draft |
 | [`learned`](learned/) | Invariant energy and force fitting, held-out energies and committee spread | draft |
