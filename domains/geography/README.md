@@ -13,6 +13,7 @@
 | Terrain connectivity | Water levels, barrier crossings, area, volume and exact effects of closing individual links and cells | [draft in C++](terrain/) |
 | Physical geography | Geomorphology and terrain; rivers, drainage basins and the hydrological cycle on land; soils; biogeography | draft for terrain and drainage (JavaScript: `hydrology.js`: slope, depressions filled by Priority-Flood, D8 flow on the sphere, upstream area, watersheds and paths); the rest planned |
 | Remote sensing | Reflectance and radar backscatter, quality masks, spectral and polarimetric indices, composites, seasonal and radar change detection, interferometric coherence and area estimation from reference labels | draft for [optical imagery](remote_sensing/) and [synthetic aperture radar](remote_sensing/sar.md) |
+| Change map assessment | Sampling strata distinct from mapped classes, paired transitions, area and accuracy uncertainty, alternate interpretations and random audits | [draft in C++](map_audit/) |
 | Satellite time series | Bayesian analysis of multiple trend and seasonal changes, uncertain dates across observation gaps, posterior smoothing and held-out prediction | [draft in C++](trajectories/) |
 | Human geography | Population, settlement, land use, and human–environment interaction | draft for population (GHS-POP on a grid, `data/products/population_grid.py`, summed over regions by `zonal.js`; exposure to hazards in the Earth Atlas); the rest planned |
 | Other branches | Added as the work requires, for example historical geography | planned |
@@ -33,6 +34,8 @@ Use [image persistence](landscape/persistence.md) to locate separate patches and
 Use [`geography::disaggregation`](disaggregation/) to estimate counts under new boundaries and retain joint uncertainty when aggregating predicted areas. The [Melbourne validation](disaggregation/melbourne.md) tests predictions on 61 withheld source areas and reconstructions on 1,967 finer areas.
 
 Use [`geography::trajectories`](trajectories/) to analyze an irregular history at a site or cell. The Wallaby Creek example compares 25 years of satellite vegetation indices with a documented disturbance and evaluates forecasts on five held-out years.
+
+Use [`geography::map_audit`](map_audit/) for a probability sample with two-date reference labels. The [USGS case](map_audit/nlcd.md) reconciles mapped and sampled land-cover change and tests how alternate interpretations affect the sign of net upland forest change.
 
 With Calx, Klimax, Morphe, Physis and Tyche initialized, run from the repository root.
 
