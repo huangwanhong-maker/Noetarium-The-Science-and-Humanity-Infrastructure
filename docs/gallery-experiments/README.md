@@ -1,5 +1,50 @@
 # Reproduce the numerical gallery
 
+## Criticality, measurement and memory
+
+[Plates 57–64](transitions.py) appear in sections [67.15–19](../gallery.md#6715-where-finite-lattices-agree), [68.22–23](../gallery.md#6822-an-unstable-sequence-of-stable-seasons) and [63.14](../gallery.md#6314-transit-depth-from-fitted-pixels). The synthetic calculations have no data downloads. From the root with Calx, Morphe, Physis, Tyche, Kinesis, Syntaxis and Peira initialized, install NumPy, Matplotlib and SciPy, then run
+
+```sh
+work=build/transitions
+cmake -S docs/gallery-experiments -B "$work/gallery" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/gallery" --target plot_transitions
+cmake -S foundations/klimax -B "$work/klimax" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/klimax" --target check_klimax_relaxation
+python docs/gallery-experiments/transitions.py "$work/gallery" \
+  --relaxation "$work/klimax/check_klimax_relaxation"
+```
+
+[The generator](transitions.cpp) writes eight CSV tables to its working directory. The renderer runs it in a temporary folder inside the specified build directory. Choose `--output DIR` to put the figures somewhere else.
+
+* **57 and 58.** [Ising densities](../../foundations/klimax/criticality/) give magnetization moments, their Binder ratio and intersections between adjacent sizes. The [percolation example](../../foundations/klimax/criticality/percolation.md) uses the same random streams as the SciPy check. Each trial contributes the entire occupation curve. The normal approximation shown in the figure is for the root of the average curve.
+* **59.** The [branching experiment](../../foundations/klimax/criticality/tests/relaxation_reference.py) supplies independent innovations in 32 trials with one periodic drive. The C++ fit uses the 12 successive lag regressions after either global or time-specific centering. Running the Python reference separately also verifies the fit and jackknife uncertainty.
+* **60.** A qubit with zero internal Hamiltonian couples through $Z$ to Gaussian noise with correlation $c\exp(-r|t|)$, $c=0.28$ and $r=0.6$. Its initial state has $X=+1$. A pulse $X$ at time 2 reverses the sign of the coupling in the toggling frame. The solver advances the entire hierarchy with step 0.0025 and samples every 0.02. Compare a second run that discards all auxiliary operators at the pulse and a control with no pulse.
+
+  Set $u=\min(t,2)$, $v=t-u$ and $f(s)=s/r-(1-e^{-rs})/r^2$. Integrating the covariance over the two time intervals with the appropriate signs gives the exact spin contrast
+
+  $$
+  \langle X(t)\rangle=\exp\left[-4c\left(f(u)+f(v)-
+  \frac{(1-e^{-ru})(1-e^{-rv})}{r^2}\right)\right].
+  $$
+
+  Resetting the environment deletes the cross term. With no pulse use $f(t)$ alone. The generator checks all three solutions at depth 16. The figure shows the maximum error for the echo alone.
+* **61.** The [finite detector experiment](https://github.com/huangwanhong-maker/physis/blob/4c386528500caccc9a6d2a35b87f55c695fa91a8/quantum/records.md) enumerates 243 records. The tilt is calibrated to a target mean. Every record is replayed under both instruments, then its log probability under the tilted instrument is corrected and compared with its original value.
+* **62.** The [seasonal example](../../domains/ecology/foodweb/#3-dynamics-and-perturbations) varies the duration of both seasons together. The second panel starts from $(0,1)$ and plots the Euclidean norm. The averaged generator is a rotation plus uniform decay, giving $e^{-t}$. The ordered cycle at unit duration has multiplier $(7+\sqrt{48})e^{-2}$.
+
+### Two observational additions
+
+**63** uses a quality-screened Melbourne Sentinel-2 window and **64** uses NASA Kepler-8 pixels. Follow the [landscape guide](../../domains/geography/landscape/#melbourne-sentinel-2-example) to prepare `build/landscape/scene.csv` and the associated executable. The [Kepler comparison](../../domains/astronomy/photometry/#4-kepler-8-quarter-4) downloads its two FITS files on first use and verifies the held-out estimates against NumPy. Either optional argument can be omitted independently.
+
+```sh
+cmake -S domains/astronomy -B "$work/astronomy" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/astronomy" --target check_astronomy_photometry
+python domains/astronomy/photometry/tests/validate_kepler.py \
+  "$work/astronomy/photometry/check_astronomy_photometry" --cache "$work" --output "$work/kepler8.csv"
+python docs/gallery-experiments/transitions.py "$work/gallery" \
+  --landscape build/landscape/landscape/check_geography_landscape build/landscape/scene.csv \
+  --kepler "$work/kepler8.csv"
+```
+
 ## Observational comparisons
 
 [Plates 52–56](measurements.py) combine public measurements or schedules with modeled quantities in sections [63.13](../gallery.md#6313-an-rr-lyrae-star-and-its-daily-alias), [64.6](../gallery.md#646-the-liquid-compositions-after-separation) and [68.19–21](../gallery.md#6819-a-radar-change-over-búzi). The inputs are independent. Run any subset of the five renderer invocations. Initialize the foundations listed for section 68 including those for decisions, and install NumPy, SciPy and Matplotlib. Use the repository root as the working directory.
@@ -136,7 +181,7 @@ Each script runs its executable and keeps the CSVs in a subdirectory of the buil
 
 ## Section 67 · Shape, response and motion
 
-The [fourteen figures](../gallery.md#67-shape-response-and-motion) use synthetic
+The [first fourteen figures](../gallery.md#67-shape-response-and-motion) use synthetic
 inputs, published water parameters and thermal coefficients already in the library. Initialize calx,
 morphe, physis, syntaxis and tyche. No data download is needed.
 

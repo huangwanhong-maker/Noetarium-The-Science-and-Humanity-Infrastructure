@@ -2844,6 +2844,12 @@ A [five-filter period search](../domains/astronomy/variability/) uses 269 Stripe
 
 [![Folded u, g, r, i and z magnitudes at the preferred period and a competing daily alias, with fitted periodic curves](../assets/gallery/matter-stellar-alias.png)](../assets/gallery/matter-stellar-alias.png)
 
+### 63.14 Transit depth from fitted pixels
+
+The [Kepler-8 experiment](../domains/astronomy/photometry/#4-kepler-8-quarter-4) compares a fitted stellar profile on held-out images with the archive’s aperture sum. The median central dips across 24 events differ by 0.0032 percentage points. The agreement is conditional on the chosen timing and baseline windows. Neither curve corrects for every possible source of contaminating light.
+
+[![Folded flux of Kepler-8 during transit and central depths for the fitted profile and aperture sum by event number](../assets/gallery/matter-kepler-pixels.png)](../assets/gallery/matter-kepler-pixels.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -2972,7 +2978,7 @@ A mask with two weighted caps mixes E into B even when the input B power vanishe
 
 ## 67. Shape, Response and Motion
 
-These fourteen [numerical experiments](gallery-experiments/README.md) use small models with known constraints. The [first](gallery-experiments/forms.cpp), [second](gallery-experiments/patterns.cpp) and [third](gallery-experiments/resonance.cpp) C++ programs check those constraints before plotting.
+These [numerical experiments](gallery-experiments/README.md) use small models with known constraints. The [first](gallery-experiments/forms.cpp), [second](gallery-experiments/patterns.cpp) and [third](gallery-experiments/resonance.cpp) C++ programs check those constraints before plotting.
 
 ### 67.1 Circles and parabolas
 
@@ -3057,6 +3063,36 @@ Ionization of water in its vibrational ground state can leave the ion with many 
 Identify opposite edges of each cell. Both have unit area and one source. Changing the lattice changes the critical points of the [periodic Green potential](https://github.com/huangwanhong-maker/physis/blob/83e9c5a4117839b4519cc710402fc78e4c777127/geometry/flat_torus.md). The square has one minimum and two saddles. The hexagonal lattice has two minima and three saddles. The two colour scales agree and saturate at 0.9 so the divergence at the source leaves the valleys visible.
 
 [![Contours of the Green potential on square and hexagonal flat tori with sources, saddles and minima marked](../assets/gallery/matter-green.png)](../assets/gallery/matter-green.png)
+
+### 67.15 Where finite lattices agree
+
+A [joint count of energies and magnetizations](../foundations/klimax/criticality/) gives the Binder ratio at every plotted temperature. The intersection shifts from inverse temperature 0.4916 for sides 2 and 3 toward 0.4454 for sides 6 and 7. Even exact counts have finite-size effects.
+
+[![Binder ratios of five periodic square lattices and intersections approaching the infinite-lattice value](../assets/gallery/matter-binder.png)](../assets/gallery/matter-binder.png)
+
+### 67.16 A threshold for independent windings
+
+A [site percolation experiment](../foundations/klimax/criticality/percolation.md) follows cycles on a periodic grid. A single diagonal loop can wind along both axes. Here the positive contribution to the score requires two independent directions. The point where the score vanishes depends on grid size.
+
+[![Differences in winding probabilities as occupancy increases and five estimated roots with Monte Carlo uncertainty](../assets/gallery/matter-winding.png)](../assets/gallery/matter-winding.png)
+
+### 67.17 A shared input and an apparent slowdown
+
+A [branching process with partial observation](../foundations/klimax/criticality/relaxation.md) generates 32 trials at a constant multiplier of 0.91. With a common periodic input the lag slopes suggest 0.975 after removing one overall mean. Removing the mean at each time across independent trials gives 0.902. This correction needs a reliable way to identify the shared input.
+
+[![Repeated count series with a common oscillation and two estimates of persistence from twelve positive lags](../assets/gallery/matter-relaxation.png)](../assets/gallery/matter-relaxation.png)
+
+### 67.18 A pulse and a bath with memory
+
+Two simulations start with the same qubit and apply the same pulse at time 2. The [hierarchy of auxiliary states](https://github.com/huangwanhong-maker/physis/blob/fa65ee2e256e53021b111a3766f2deeb1d7a63e1/quantum/heom.md) retains correlations with the environment. Resetting those states after the pulse removes the return of coherence. At time 4 the two spin contrasts are 0.202 and 0.044.
+
+[![Spin contrast after a pulse with and without retained bath memory and error against an analytic dephasing solution](../assets/gallery/matter-echo.png)](../assets/gallery/matter-echo.png)
+
+### 67.19 Biasing a finite measurement record
+
+The [detector model](https://github.com/huangwanhong-maker/physis/blob/4c386528500caccc9a6d2a35b87f55c695fa91a8/quantum/records.md) includes feedback and saturation. Scores of five and above occur with probability 0.00289 under the original dynamics and 0.05728 under the biased dynamics. A change of probability measure recovers the original likelihood of every record.
+
+[![Distributions of a capped count total and the original, biased and reweighted probabilities of individual records](../assets/gallery/matter-photon-records.png)](../assets/gallery/matter-photon-records.png)
 
 ## 68. Environment, nature and resilience
 
@@ -3188,7 +3224,21 @@ In a [30-economy simulation](../domains/economics/equilibrium/), all internation
 
 [![Consumption losses against domestic purchase shares and comparison of local responses with the full nonlinear equilibrium](../assets/gallery/matter-trade-cost.png)](../assets/gallery/matter-trade-cost.png)
 
+### 68.22 An unstable sequence of stable seasons
+
+A [two-component community model](../domains/ecology/foodweb/#3-dynamics-and-perturbations) switches between two stable interaction matrices. When each season lasts one time unit, the full cycle has a dominant multiplier of 1.885. Averaging the two matrices first predicts decay instead. The coefficients are illustrative.
+
+[![Growth across one cycle as the duration of a season varies and divergent predictions for a single perturbation](../assets/gallery/matter-seasonal.png)](../assets/gallery/matter-seasonal.png)
+
+### 68.23 Missing pixels and connected patches
+
+A [landscape analysis](../domains/geography/landscape/) follows connected patches in a 2.56 km square of Melbourne as the vegetation index cutoff changes. At 0.50 with four neighbors, the largest patch can range from 3,019 to 5,979 cells across completions of the missing data. The red ring marks the cell whose removal disconnects the most other pairs at that cutoff with unknowns inactive.
+
+[![Map of cells meeting an NDVI threshold and lower and upper bounds on largest patch area for two definitions of adjacency](../assets/gallery/matter-landscape.png)](../assets/gallery/matter-landscape.png)
+
 ## 69. Credits
+
+Section 63.14 uses NASA Kepler DR25 target pixels and aperture photometry from the [Mikulski Archive for Space Telescopes at STScI](https://archive.stsci.edu/missions/kepler/). NASA's Science Mission Directorate funded Kepler. Section 68.23 contains modified Copernicus Sentinel data (2020) from [Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_55HCU_20200316_0_L2A).
 
 Section 63.13 uses the [Stripe 82 RR Lyrae photometry of Sesar and colleagues](https://doi.org/10.1088/0004-637X/708/1/717) via astroML. Section 64.6 compares two measurement series from [Glass and colleagues, NIST ThermoML](https://trc.nist.gov/ThermoML/10.1016/j.fluid.2016.11.004.html).
 
@@ -3370,10 +3420,12 @@ Glossotheca's pictures (§61.1) were taken on 5 December 2026 in headless Chrome
 
 The four figures of §62 are not screenshots. They were drawn on 15 December 2026 by `python3 research/experiments/2026-12-15-planets-crossing-their-stars/figures.py`, at 1600 × 1000 pixels, from the experiment's results and, for the first, from Kepler-10's light curve in the data library's cache, flattened by the experiment's program.
 
-The astronomy figures in §63.1–6 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). The [gallery experiments](gallery-experiments/) cover §63.7–13. Each program exports the values used in the plot.
+The astronomy figures in §63.1–6 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). The [gallery experiments](gallery-experiments/) cover §63.7–14. Each program exports the values used in the plot.
 
 The first five chemistry figures in §64 were drawn on 18 December 2026 by [render.py](../domains/chemistry/figures/render.py) using numerical results from [experiment.cpp](../domains/chemistry/figures/experiment.cpp).
 
 The nine figures in section 65 were rendered on 18 December 2026 by [render.py](gallery-experiments/render.py). A separate build of the committed libraries reproduced all CSV tables and 1,800 × 990 PNGs byte-for-byte.
 
 Sections 68.1–18 use the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). Sections 63.13, 64.6 and 68.19–21 use the [observational comparisons](gallery-experiments/README.md#observational-comparisons). A separate build with the pinned foundations reproduced all 23 images byte for byte.
+
+Sections 67.15–19, 68.22–23 and 63.14 use [criticality, measurement and memory](gallery-experiments/README.md#criticality-measurement-and-memory). GCC and Clang builds reproduced the eight images byte for byte.

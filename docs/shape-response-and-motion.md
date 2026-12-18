@@ -2,7 +2,7 @@
 
 *Computational methods and literature survey · 18 December 2026*
 
-A curvature, an excitation energy and a change in a cell boundary each depend on choices of representation. The practical question is which changes preserve the result. The [fourteen experiments](gallery.md#67-shape-response-and-motion) start with small systems where an independent calculation is possible. The tables below identify the observable, the assumptions that determine its meaning, and a check that can expose a wrong implementation.
+A curvature, an excitation energy and a change in a cell boundary each depend on choices of representation. The practical question is which changes preserve the result. The [experiments](gallery.md#67-shape-response-and-motion) start with small systems where an independent calculation is possible. The tables below identify the observable, the assumptions that determine its meaning, and a check that can expose a wrong implementation.
 
 The [earlier survey](computational-mathematics-and-fields.md) covers polynomial ideals, arithmetic tensor geometry, discrete Morse reductions, complex geometry, open-system generators, gauge fields and astronomical observations. The [chemistry inventory](../domains/chemistry/theory/computational-chemistry.md) also covers electronic integrals, sampling, transport and bulk equilibria. Each linked implementation guide includes its numerical conventions or exact coefficient domain. Articles linked as research directions describe methods beyond the scope of the corresponding calculation. Recent arXiv manuscripts are identified by their preprint records.
 
