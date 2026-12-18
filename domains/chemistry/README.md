@@ -10,6 +10,8 @@ Start with [calculating energy from an XYZ file](examples/) or the [five numeric
 
 [Isotope mass spectrometry](isotopes/) predicts fine and unresolved isotope patterns, integrates finite-resolution ion signals, separates two known sources and compares measurements with uncertainty on both axes. The examples use noble-gas spectra and atmospheric nitrate.
 
+[Binary alloy equilibria](alloys/) connect composition and temperature to phase stability, chemical potentials, equilibrium heat capacity and latent heat. A tin–bismuth example compares predicted liquidus temperatures against differential scanning calorimetry.
+
 ## Build and test
 
 From the repository root initialize the required foundation submodules, then configure this domain. Turning on molecular checks includes both libraries.
