@@ -170,7 +170,7 @@ From an initialized checkout, with Node.js, CMake, a C++20 compiler and the repo
 node development/tools/check-field-methods.mjs --offline --lean --verbose
 ```
 
-[The runner](../development/tools/check-field-methods.mjs) builds the selected C++ test programs across the linked projects under `build/field-methods`. It sets a repository-local temporary directory. The offline flag points the optional data comparisons at a fresh empty cache. An offline run still requires the compiler and Lean toolchain to be installed. Omit `--lean` to check C++ alone. The Lean module uses Std and is checked directly without building the rest of the local formalization. The audit prints dependencies for twelve theorems. See [the proof scope](../formal/lean/Noetarium/Mathematics/README.md).
+[The runner](../development/tools/check-field-methods.mjs) builds the selected C++ test programs across the linked projects under `build/field-methods`. It sets a repository-local temporary directory. The offline flag points the optional data comparisons at a fresh empty cache. An offline run still requires the compiler and Lean toolchain to be installed. Omit `--lean` to check C++ alone. The four Lean modules use Std and are checked directly without building the rest of the local formalization. The audit prints theorem dependencies and rejects additional axioms. See [the proof scope](../formal/lean/Noetarium/Mathematics/README.md).
 
 The following optional comparisons use network access for the registered sources. Run these from the repository root with the default cache. For the independent chemistry tables the scripts need OpenMM or PySCF, NumPy and SciPy as described in their respective guides.
 
@@ -182,13 +182,13 @@ python domains/molecular-science/electronic/tests/fixtures/factorization.py
 node development/tools/check-field-methods.mjs --verbose
 ```
 
-A cached comparison should identify the source and fail if its constraints are violated. Check the verbose output for skips. To reproduce the gallery, see [the renderer and experiments](gallery-experiments/README.md). The indexed source tables and generated numerical tables stay outside version control.
+The [five-domain verification record](shape-response-and-motion.md#verification-record) describes the additional molecular and solution references. A cached comparison should identify the source and fail if its constraints are violated. Check the verbose output for skips. To reproduce the gallery, see [the renderer and experiments](gallery-experiments/README.md). The indexed source tables and generated numerical tables stay outside version control.
 
 ## 10. Further work and acceptance criteria
 
 | Remaining question | A useful next calculation | Independent evidence |
 |---|---|---|
-| Can exact methods scale to larger ideals? | Modular reconstruction, FGLM and graded module resolutions | Independent bases and replayable identities, Hilbert functions, exactness of the resulting complex |
+| Can exact methods scale to larger ideals? | Modular reconstruction, sparse order conversion and graded module resolutions | Independent bases and replayable identities, Hilbert functions, exactness of the resulting complex |
 | Can topology distinguish a family with two varying scales? | Multiparameter rank invariants with cohomology operations | Agreement on every one-parameter slice and explicit counterexamples to completeness |
 | Can local geometry describe a global metric? | Solve for potentials on overlapping charts with numerical quadrature | Positive metric, controlled residuals on unseen points, transition laws and global characteristic numbers |
 | Which slow quantum modes survive coarse graining? | Sparse spectral projection and reduced non-Markovian models | Residuals, contraction properties, spectral separation and multitime correlations |

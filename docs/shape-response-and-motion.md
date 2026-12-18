@@ -117,3 +117,55 @@ The [runner](../development/tools/check-field-methods.mjs) builds selected progr
 [Word certificates](../formal/lean/Noetarium/Mathematics/WordCertificates.lean) connect overlap checks and shortlex reduction to equality under the original presentation. [Replica assignments](../formal/lean/Noetarium/Mathematics/ExchangeCertificates.lean) give a permanent recurrence and detailed balance. [Conditional moments](../formal/lean/Noetarium/Mathematics/ReadoutCertificates.lean) show when sequential readouts agree with joint conditioning. The audit rejects unfinished proofs and additional axioms. Each numerical implementation still needs its own independent checks.
 
 [Gallery source for plates 14–19](gallery-experiments/forms.cpp), [plates 20–25](gallery-experiments/patterns.cpp), [plates 26–27](gallery-experiments/resonance.cpp) and [rendering instructions](gallery-experiments/README.md) reproduce the figures. They use synthetic examples and published model parameters. A new physical or biological interpretation requires its own calibration and uncertainty analysis.
+
+## Verification record
+
+On 18 December 2026 the [tested revision](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/tree/d21e86aa7782e23db990e01a1105dbc1cf2f454f) pinned [Morphe](https://github.com/huangwanhong-maker/morphe/tree/8f5af1b560c0459a955d994d5a3b21483fb3a321) and [Physis](https://github.com/huangwanhong-maker/physis/tree/2564cf459f81704c30ab29fb1604417b478b9d90). The selected C++ programs passed with GCC 14.2 in both modes and with Clang 20.1 and cached references. Counts below distinguish individual assertions from executable programs. The broad suite includes the focused programs.
+
+| Project | Focused programs | Empty cache checks | With references | All CTest programs |
+|---|---:|---:|---:|---:|
+| Morphe | 16 | 714 | 714 | 65 |
+| Physis | 28 | 1,322 | 1,322 | 165 |
+| Astronomy | 3 | 153 | 167 | 51 |
+| Astrochemistry | 0 | — | — | 2 |
+| Genomics | 1 | 16 | 23 | 99 |
+| Evolution | 2 | 112 | 112 | 27 |
+| Chemistry | 5 | 252 | 289 | 9 |
+| Molecular science | 13 | 939 | 1,192 | 29 |
+| Developmental biology | 7 | 409 | 409 | 7 |
+| **Total** | **75** | **3,917** | **4,228** | **454** |
+
+The broader regression used GCC, CMake 3.31.6 and Ninja with `-O1 -DNDEBUG`. We built and ran all nine projects, repeated the affected suites after numerical fixes, and checked that the remaining builds were up to date. Lean 4.36 checked 72 named public theorems across four modules plus 13 examples. The audit count also includes automatically generated declarations. All fourteen figures in [section 67](gallery.md#67-shape-response-and-motion) reproduced byte for byte with the same rendering environment.
+
+### Additional reference calculations
+
+An empty cache leaves the algebraic identities, finite differences, selected published constants and synthetic problems active. The [earlier reference instructions](computational-mathematics-and-fields.md#9-reproducing-the-checks) cover astronomical observations, reference sizes, polarization and factorization. The additional generators below use the default ignored `data/cache` directory and require NumPy and the indicated packages. The listed versions identify the comparisons in this run. Separate Python environments can be used for each group.
+
+| Optional reference programs, run with Python from the repository root | Package used | Quantities compared |
+|---|---|---|
+| [Response](../domains/molecular-science/response/tests/fixtures/reference.py), [multireference](../domains/molecular-science/multireference/tests/fixtures/reference.py), [CASSCF](../domains/molecular-science/casscf/tests/fixtures/reference.py), [coupled cluster](../domains/molecular-science/coupled_cluster/tests/fixtures/reference.py) | PySCF 2.15.1 and SciPy | Excitation energies, oscillator strengths, occupations, relaxed orbitals, densities and correlation energies |
+| [Multiple time steps](../domains/molecular-science/dynamics/tests/fixtures/respa.py), [switching](../domains/molecular-science/exchange/tests/fixtures/switching.py) | OpenMM 8.6.1 and PyMBAR 4.0.3 | Propagation, protocol work and forward/reverse free energy |
+| [Titration](../domains/chemistry/solutions/tests/fixtures/titration.py) | PyCO2SYS 1.8.3.4 | Freshwater carbonate reference |
+| [Interface](../domains/chemistry/solutions/tests/fixtures/interface.py), [slit](../domains/chemistry/solutions/tests/fixtures/confinement.py), [transport](../domains/chemistry/solutions/tests/fixtures/transport.py), [impedance](../domains/chemistry/solutions/tests/fixtures/impedance.py) | SciPy 1.18.1 | Independent continuum boundary-value and time-dependent solutions |
+
+After generating the desired tables, run `node development/tools/check-field-methods.mjs --verbose`. Inspect the comparison messages for skipped references. For example, the four PySCF programs above add 125 checks to the empty-cache baseline. A run without those tables can still pass the internal tests.
+
+### Broader regression
+
+Use separate build directories for the standalone projects. This shell loop repeats the full CTest selection on a Linux system with the dependencies and optional reference files available. It can take considerably longer than the focused run. The counts are a record of this revision and can change when more checks are registered.
+
+```sh
+set -eu
+export TMPDIR="$PWD/build/regression/tmp"
+mkdir -p "$TMPDIR"
+for project in foundations/morphe foundations/physis \
+    domains/astronomy domains/astrochemistry domains/genomics domains/evolution \
+    domains/chemistry domains/molecular-science domains/developmental-biology
+do
+  out="build/regression/${project##*/}"
+  cmake -S "$project" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_FLAGS_RELEASE="-O1 -DNDEBUG"
+  cmake --build "$out" --parallel 2
+  ctest --test-dir "$out" --parallel 2 --no-tests=error --output-on-failure
+done
+```
