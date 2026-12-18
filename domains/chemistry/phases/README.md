@@ -1,5 +1,7 @@
 # Vapor–liquid equilibrium
 
+For activity models, miscibility gaps, calorimetry and liquid coexistence data see [nonideal liquids and phase separation](liquids.md).
+
 [`flash.hpp`](include/chemistry/phases/flash.hpp) supplies the C++20 target
 `chemistry::phases`. At fixed temperature, pressure and overall composition
 the flash finds the **molar** vapor fraction and the composition of each
