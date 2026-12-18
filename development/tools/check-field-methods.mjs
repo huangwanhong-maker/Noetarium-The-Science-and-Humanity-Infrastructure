@@ -39,6 +39,11 @@ suites.set('environment', [
   ['domains/urban-risk-management', 'urban_risk_management', ['water']],
 ]);
 
+suites.set('decisions', [
+  ['domains/economics', 'economics', ['distribution_welfare', 'distribution_change',
+    'distribution_opportunity', 'distribution_vulnerability']],
+]);
+
 const selected = [];
 for (const flag of options) {
   if (flag.startsWith('--suite=') && suites.has(flag.slice(8))) selected.push(flag.slice(8));

@@ -28,6 +28,7 @@ Each row links to available code or a domain guide. The comparison column sugges
 | Is forest biomass changing? | [Paired inventories, lidar structure and map-assisted estimation](../domains/ecology/forest/analysis/) | Hold out entire geographic blocks. Compare direct and residual-corrected survey variances separately for stock and change. |
 | How have ecosystem assets and benefits changed? | [Physical accounts](../domains/ecology/accounts/) for extent, paired condition, carbon stocks and delivered flows | Reconcile boundary and coverage changes, uncertainty in classification, and changes in condition within stable land cover. |
 | Which sites or investments remain useful? | [Budgeted conservation](../domains/ecology/conservation/) and [adaptation pathways](../domains/climate-risk/pathways.md) | Stress test irreversible actions, lead times, changing prices and exposure. Distinguish preference weights, probabilities and service constraints. |
+| Who gains and who loses across households? | [Distribution and opportunity](../domains/economics/distribution/) with person weights, clustered survey inference, poverty decomposition, paired transitions and joint scenarios | Compare coverage with opportunity by circumstance and keep sampling variation separate from variation across scenarios. |
 | Who loses access or income during a disaster? | [Road and response networks](../domains/urban-risk-management/), [disruption, evacuation and vulnerability](../domains/disaster-risk/), [financing and household recovery](../domains/risk-management/) | Check displaced journeys, dependency on utilities, informal livelihoods, exclusion from transfers and recovery outside the observation window. |
 
 ## Working from observations
@@ -67,6 +68,8 @@ The [UN ecosystem accounting framework](https://seea.un.org/en/methodology/ecosy
 - For a portfolio, test the consequences of uncertain habitat persistence, corridors, acquisition costs and the distribution of benefits. Inspect the worst-performing feature and scenario as well as the weighted mean. Keep any optimality gap if a search stops early.
 
 ## Risk, adaptation and evaluation
+
+The [distribution example](../domains/economics/distribution/#worked-example) illustrates why population group summaries can disagree. The mean for the bottom 40% rises slightly even though more people enter than leave poverty. Membership at a given rank can change. Separate repeated cross-sections from histories of the same households. Likewise, the example's clustered survey error and variation across shocks are different quantities. Use `--suite=decisions` to run these checks.
 
 The [World Bank decision tree for water projects](https://ppp.worldbank.org/sites/default/files/2022-03/DecisionTreeFramework.pdf) starts with a project and its vulnerabilities. In practice the following sequence brings together the available calculations.
 
