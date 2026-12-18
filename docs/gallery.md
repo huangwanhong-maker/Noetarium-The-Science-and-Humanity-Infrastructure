@@ -2880,6 +2880,12 @@ For [HD 3651](../domains/astronomy/radial_velocity/), five visits set the new ve
 
 [![The later Keck visits miss the narrow velocity minimum. A cumulative error curve favors the eccentric fit.](../assets/gallery/matter-eccentric-test.png)](../assets/gallery/matter-eccentric-test.png)
 
+### 63.20 Where the search would have pointed
+
+Two [GW170817 localization maps](../domains/astronomy/localization/gw170817.md) put 90% probability in roughly 31 and 28 square degrees. Reusing the initial plan with the later map gives a modeled recovery probability of 21%. Reoptimizing raises it to 34%. The second map was unavailable at the time of the alert. Both schedules are hypothetical.
+
+[![Sky maps, numbered discrete telescope footprints and the counterpart star, covered only in the later calculation](../assets/gallery/matter-host-fields.png)](../assets/gallery/matter-host-fields.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -2955,6 +2961,12 @@ The [errors-in-variables calibration](../domains/chemistry/isotopes/) allows bot
 The [binary alloy model](../domains/chemistry/alloys/) misses a measured first peak at 10 mole percent bismuth. Assuming lower solubility recovers that peak while increasing the average error for six liquidus measurements.
 
 [![Liquidus temperatures beside the heat absorbed at the eutectic, with two alternatives for solid solubility.](../assets/gallery/matter-alloy-heat.png)](../assets/gallery/matter-alloy-heat.png)
+
+### 64.13 A melting temperature from two pressure curves
+
+Fit sublimation and vaporization together, withholding two fusion measurements in the [vanillin example](../domains/chemistry/thermonet/). Adding quadratic temperature dependence to heat capacity moves the melting point from 356.57 to 355.62 K. The quoted experimental value is 355.7 K. The estimated standard error for the enthalpy of fusion rises from 1.03 to 7.28 kJ/mol.
+
+[![Temperature and enthalpy estimates with one standard error under five heat capacity and uncertainty assumptions](../assets/gallery/matter-melting-fit.png)](../assets/gallery/matter-melting-fit.png)
 
 ## 65. From Molecules to the Microwave Sky
 
@@ -3225,6 +3237,12 @@ Fit a [two-interval quantum process](https://github.com/huangwanhong-maker/physi
 In a [heated tube](../foundations/klimax/warnings/experiments.md), issuing an alert 51.9 seconds before the pressure onset earns no credit under a two-second horizon. The faster ramp earns credit for a lead of 0.35 seconds only if a response that fast is feasible.
 
 [![Log pressure amplitudes and change alerts for two rates of driving voltage increase.](../assets/gallery/matter-pressure-onset.png)](../assets/gallery/matter-pressure-onset.png)
+
+### 67.31 Two nearby lines in a thermal environment
+
+The [three-level calculation](https://github.com/huangwanhong-maker/physis/blob/92e2f69e5166886eb9eef11f94169f866762e2dd/quantum/thermal.md) lets the reservoirs respond to two distinct transitions or to a single cluster. At a splitting of 0.003 the resulting currents differ by almost a factor of nine. Resolving both transitions introduces a discontinuity at zero splitting. The larger splitting tests the limits of assigning a common energy.
+
+[![Heat current and variance rate at four energy splittings under clustered and resolved descriptions](../assets/gallery/matter-heat-contact.png)](../assets/gallery/matter-heat-contact.png)
 
 ## 68. Environment, nature and resilience
 
@@ -3512,6 +3530,36 @@ A single pair ties one date to the rest of this [Envisat record near Etna](../do
 
 [![Arcs connect 61 acquisitions. The same graph permits three different ranges on the highlighted date.](../assets/gallery/matter-radar-bridge.png)](../assets/gallery/matter-radar-bridge.png)
 
+### 68.48 A satellite offset for each pass
+
+Across 97 lakes, a [SWOT height calibration](../domains/geography/altimetry/swot.md) that accounts for repeat passes lowers average prediction error by less than half a millimetre on later dates. Storage at Calamus Reservoir is a separate test. Errors propagated from satellite height and area alone cover only one of 19 observed changes within 1.96 standard deviations.
+
+[![Ranked changes in lake height error and observed residuals for storage change at Calamus Reservoir](../assets/gallery/matter-lake-passes.png)](../assets/gallery/matter-lake-passes.png)
+
+### 68.49 When did the trees recover?
+
+Compare [twelve ponderosa pines in Arizona](../domains/ecology/tree_rings/arizona.md) with their own average growth in the three years before 2002. Eleven return to that baseline at least once by 2007. Two reach it in consecutive years. Restricting the analysis to this cohort leaves out trees with incomplete baseline records.
+
+[![Individual ring widths and their average alongside cumulative counts under two recovery definitions](../assets/gallery/matter-pine-recovery.png)](../assets/gallery/matter-pine-recovery.png)
+
+### 68.50 Peaks between hourly observations
+
+The [Charleston water level study](../domains/tides/charleston.md) uses the same tidal windows for two samples. Among 694 paired peaks the largest increase is 63 mm. Finer sampling raises the number of peaks strictly above 570 mm from seven to eight. Timing accounts for only part of the gap between a modeled exceedance count and the gauge record.
+
+[![A histogram of increases in tidal peaks and the number exceeding each threshold under two sampling schedules](../assets/gallery/matter-tide-sampling.png)](../assets/gallery/matter-tide-sampling.png)
+
+### 68.51 A lottery and a fitted rule for the same 71 places
+
+The [National Supported Work calculation](../domains/economics/targeting/#national-supported-work) searches 259 feasible tree descriptions. Nominal and minimax regret criteria give identical offer probabilities under the assumed constraints. On held-out records the estimated gain over equal chances is 600 dollars per person. All three uncertainty ranges include zero.
+
+[![Scenario gains relative to the best available rule and three intervals for a paired earnings difference](../assets/gallery/matter-training-rule.png)](../assets/gallery/matter-training-rule.png)
+
+### 68.52 How far can a tree density map travel?
+
+In the [Barro Colorado Island plot](../domains/ecology/distributions/forest.md), a flexible surface predicts interleaved cells well. Excluding nearby training sites reverses the ranking. On the buffered strips this model predicts 7,235 stems in total. The simpler area model predicts 3,680 against 3,604 observed. The left map uses all observations for illustration.
+
+[![Tree locations and fitted intensity across a 50-hectare plot with prediction error under three spatial validation designs](../assets/gallery/matter-terrain-transfer.png)](../assets/gallery/matter-terrain-transfer.png)
+
 ## 69. Credits
 
 Section 63.19 uses [NASA Exoplanet Archive velocities](../domains/astronomy/radial_velocity/#hd-3651-and-the-keck-upgrade) from Fischer et al. and Howard and Fulton. Section 64.12 draws on [Božinović et al. (2021)](https://doi.org/10.2298/HEMIND210119021B) and the [NIST Bi–Sn assessment](https://www.metallurgy.nist.gov/phase/solder/bisn.html).
@@ -3755,3 +3803,5 @@ Sections 63.16, 67.24–25 and 68.32–36 use the [observation and geometry expe
 Sections 63.15, 64.8–9, 67.23 and 68.28–31 use the [boundaries and measurements experiments](gallery-experiments/README.md#boundaries-and-measurements). All eight figures reproduced byte for byte with GCC and Clang builds.
 
 Sections 63.19, 64.12, 67.29–30 and 68.44–47 use the [prediction and decision experiments](gallery-experiments/README.md#testing-predictions-and-decisions). All eight figures reproduced byte for byte with GCC Release and Clang sanitizer builds in the same plotting environment.
+
+Sections 63.20, 64.13, 67.31 and 68.48–52 use the [transfer experiments](gallery-experiments/README.md#checking-transfer-to-a-new-setting). GCC Release and Clang sanitizer builds reproduced all eight images byte for byte in the same plotting environment.

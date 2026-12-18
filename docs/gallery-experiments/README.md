@@ -1,5 +1,42 @@
 # Reproduce the numerical gallery
 
+## Checking transfer to a new setting
+
+Plates 111–118 use [transfer.py](transfer.py). Start at the repository root with the pinned foundations, a C++20 compiler, Node, curl and Python. The full rendering uses NumPy 2, SciPy, Matplotlib, pandas, h5py, Astropy, astropy-healpix 1.1.3, QuTiP 5.4.0 and rdata 1.1.0.
+
+```sh
+work=build/transfer
+mkdir -p "$work/tmp" "$work/cache"
+export TMPDIR="$PWD/$work/tmp" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+export XDG_CACHE_HOME="$PWD/$work/cache" MPLCONFIGDIR="$PWD/$work/cache/mpl"
+fields=build/field-methods
+node development/tools/check-field-methods.mjs --offline
+cmake --build "$fields/chemistry" --target example_chemistry_thermonet
+cmake --build "$fields/geography" --target example_geography_swot
+cmake --build "$fields/ecology" --target example_ecology_arizona example_ecology_forest_points
+cmake --build "$fields/tides" --target example_tides_charleston
+cmake --build "$fields/astronomy" --target example_astronomy_gw170817
+cmake --build "$fields/economics" --target example_economics_targeting
+cmake --build "$fields/physis" --target example_physis_thermal
+python3 docs/gallery-experiments/transfer.py "$fields" --fetch \
+  --vanillin "$work/chem" --lakes "$work/swot" --rings "$work/arizona" \
+  --tides "$work/charleston" --counterpart "$work/sky" --training "$work/jobs" \
+  --thermal --trees "$work/bei.rda"
+```
+
+Each option selects a separate calculation. Drop `--fetch` to work from cache and use `--output DIR` to change the destination. The numerical examples verify checksums of downloaded records. A changed upstream revision needs a separate review. The studies below identify data providers and limits on interpretation.
+
+| Plate | Calculation |
+|---|---|
+| 111 | [Almeida et al., NIST ThermoML](../../domains/chemistry/thermonet/). Compare five equilibrium fits and propagated errors with withheld fusion measurements. Constant heat capacity differences are used for the first three fits. |
+| 112 | [SWOT, USGS and Bureau of Reclamation](../../domains/geography/altimetry/swot.md). Rank differences in held-out stage RMSE. At Calamus compare the unadjusted linear-area volume changes with the gauge-based storage series. |
+| 113 | [AZ618](../../domains/ecology/tree_rings/arizona.md). Scale each tree by its own baseline and check both run lengths on complete annual trajectories for the 2002 cohort. |
+| 114 | [Charleston](../../domains/tides/charleston.md). Use six-minute samples nested around the hourly grid within the same predicted cycles and count strict exceedances. |
+| 115 | [GW170817](../../domains/astronomy/localization/gw170817.md). Optimize for one or more recoveries on each map. Look up the density by NESTED leaf on an equatorial grid for display. Use exact cell masses in the numerical calculation. |
+| 116 | [NSW earnings](../../domains/economics/targeting/). Plot a normal approximation, simultaneous bound and partial identification region separately. They rely on different assumptions. |
+| 117 | [Gerry and Segal example](https://github.com/huangwanhong-maker/physis/blob/92e2f69e5166886eb9eef11f94169f866762e2dd/quantum/thermal.md). Compare the first two heat cumulants per unit time with independent QuTiP solutions and numerical derivatives. |
+| 118 | [Barro Colorado Island](../../domains/ecology/distributions/forest.md). Display a full plot fit, clipping the color scale at 300 stems per hectare. Hold out each cell once under three designs. Use only the corresponding training data for each refit. |
+
 ## Testing predictions and decisions
 
 Plates 103–110 use [prospects.py](prospects.py). Start with the pinned foundation modules, C++20, Node, Python 3.11 or newer, NumPy, SciPy, Matplotlib, h5py, curl and Poppler's `pdftotext`. Run from the repository root.
