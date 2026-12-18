@@ -1,5 +1,7 @@
 # Geometric morphometrics of planar landmarks
 
+When only the contour is available, use [elliptic Fourier descriptors](outlines.md) to reconstruct a leaf boundary and measure asymmetry.
+
 For changes in local length, area and orientation from corresponding landmarks, use [thin-plate splines and strain](deformation.md). These preserve position and size.
 
 Use `<developmental_biology/growth/landmarks.hpp>` and link
