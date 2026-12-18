@@ -83,6 +83,18 @@ int main() {
   s.require("tangent rank two", modes.components.size() == 2);
   s.check("second mode variance", modes.components.at(1).variance - .00125, 1e-13);
   s.check("orthogonal axes", detail::inner(modes.components[0].axis, modes.components[1].axis).real(), 1e-13);
+  // The centered size is representable despite an overflowing raw span.
+  const double large = 9e307;
+  Shape line({-large, 0., large});
+  s.check("wide landmark range", line.centroid_size() / large - std::sqrt(2.), 5e-16);
+  const double tiny = 2 * std::numeric_limits<double>::denorm_min();
+  Shape miniature({-tiny, 0., tiny});
+  s.check("subnormal input still gives unit preshape", detail::norm(miniature.unit()) - 1, 5e-16);
+  s.check("subnormal self distance", distance(miniature, miniature), 5e-16);
+  s.check("invariance across extreme units", distance(line, miniature), 5e-16);
+  s.require("repeated large sizes do not create a regression", rejects([&] {
+              allometry(std::vector<Shape>(30, Shape({-1e200, 0., 1e200})));
+            }));
   s.require("reject coincident", rejects([] { Shape bad({1, 1, 1}); }));
   s.require("reject nonfinite", rejects([] { Shape bad({1, NAN, 2}); }));
   s.require("different landmarks", rejects([&] { distance(square, Shape({1, 2, 3})); }));

@@ -1,6 +1,7 @@
 #include <evolution/phylogeny/comparative.hpp>
 #include <calx/linalg/cholesky.hpp>
 #include <calx/verification/check.hpp>
+#include <array>
 #include <numeric>
 
 using namespace evolution::phylogeny;
@@ -181,6 +182,39 @@ int main() {
   s.require("bad index", invalid([](Tree& a) { a[0].children.push_back(500); }));
   s.require("disconnected", invalid([](Tree& a) { a[1].children.clear(); }));
 
+  s.require("inconsistent parent pointer", invalid([](Tree& a) { a[2].parent = 1; }));
+  s.require("cycle through root", invalid([](Tree& a) { a[3].children.push_back(0); }));
+  // Node numbering need not follow either traversal. Here the root
+  // follows both tips in storage order.
+  Tree shifted;
+  shifted.rooted = true;
+  shifted.root = 2;
+  shifted.nodes.resize(3);
+  shifted[2].children = {0, 1};
+  shifted[0].parent = shifted[1].parent = 2;
+  shifted[0].length = shifted[1].length = 1.;
+  Observations one{Normal{1., 0}, {}, {}};
+  Posterior far(shifted, one, {1.}, {1e25, 0});
+  s.check("exact observation far from fixed root", far.at(0).mean - 1., 0.);
+  one[0]->variance = 1e-40;
+  Posterior near_exact(shifted, one, {1.}, {1e25, 0});
+  s.check("positive variance far from fixed root", near_exact.at(0).mean - (1. + 1e-15), 3e-16);
+  shifted[0].length = shifted[1].length = 1e-40;
+  Observations pair{Normal{1., 0}, Normal{2., 0}, {}};
+  Posterior tight(shifted, pair, {1.}, {1e25, 1e50});
+  s.check("nonpreorder tree under diffuse distant prior", tight.at(2).mean - 1.5, 1e-15);
+  // Difference of the two measured tips has variance 2e-40.
+  s.check("short branches retain the measured contrast", tight.log_likelihood() / -2.5e39 - 1., 1e-15);
+  shifted[0].length = 1e30;
+  shifted[1].length = 1.;
+  const Trait extreme{1e30, 1., {}};
+  s.check("highly unequal tip precision", contrasts(shifted, extreme).root_mean - 2., 1e-15);
+  std::reverse(shifted[2].children.begin(), shifted[2].children.end());
+  s.check("highly unequal precision in reverse order", contrasts(shifted, extreme).root_mean - 2., 1e-15);
+  shifted[0].length = 1.;
+  Posterior draw(shifted, Observations(3), {1., std::log(2.), -1e25}, {1e25, 1.});
+  const auto sample = draw.draw(std::array{0., 0., 1.});
+  s.check("retain parent innovation despite rounding of large mean", sample[0] - draw.at(0).mean - .5, 5e-7);
   Tree star;
   star.rooted = true;
   star.add(-1);

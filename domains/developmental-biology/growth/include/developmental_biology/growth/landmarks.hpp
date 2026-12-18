@@ -6,6 +6,7 @@
 #include <complex>
 #include <limits>
 #include <numbers>
+#include <numeric>
 #include <stdexcept>
 #include <vector>
 
@@ -60,11 +61,35 @@ class Shape {
 public:
   explicit Shape(Landmarks points) : unit_(std::move(points)) {
     if (unit_.size() < 3) throw std::invalid_argument("at least three landmarks required");
-    centroid_ = detail::center(unit_);
-    size_ = detail::norm(unit_);
-    if (!(size_ > 0)) throw std::domain_error("coincident landmarks");
+    // A midpoint keeps both extremes representable even when the full
+    // coordinate range overflows. Normalize local differences before taking
+    // the norm, so rounding the physical size never rescales the unit shape.
+    double xmin = unit_[0].real(), xmax = xmin, ymin = unit_[0].imag(), ymax = ymin;
+    for (auto z : unit_) {
+      if (!std::isfinite(z.real()) || !std::isfinite(z.imag())) throw std::domain_error("nonfinite landmark");
+      xmin = std::min(xmin, z.real());
+      xmax = std::max(xmax, z.real());
+      ymin = std::min(ymin, z.imag());
+      ymax = std::max(ymax, z.imag());
+    }
+    const Complex origin{std::midpoint(xmin, xmax), std::midpoint(ymin, ymax)};
+    double span = 0;
+    for (auto& z : unit_) {
+      z -= origin;
+      span = std::max({span, std::abs(z.real()), std::abs(z.imag())});
+    }
+    if (!(span > 0)) throw std::domain_error("coincident landmarks");
+    const int exponent = std::ilogb(span);
+    auto shift = [](Complex z, int e) { return Complex{std::scalbn(z.real(), e), std::scalbn(z.imag(), e)}; };
+    for (auto& z : unit_)
+      z = shift(z, -exponent);
+    centroid_ = origin + shift(detail::center(unit_), exponent);
+    const double length = detail::norm(unit_);
+    size_ = std::scalbn(length, exponent);
+    if (!(size_ > 0 && std::isfinite(size_) && std::isfinite(centroid_.real()) && std::isfinite(centroid_.imag())))
+      throw std::domain_error("unrepresentable centroid or size");
     for (auto& p : unit_)
-      p /= size_;
+      p /= length;
   }
   const Landmarks& unit() const { return unit_; }
   double centroid_size() const { return size_; }
@@ -290,14 +315,22 @@ inline Allometry allometry(const std::vector<Shape>& sample) {
   const auto base = detail::training_mean(sample);
   Allometry out{base, 0, Landmarks(base.count()), Landmarks(base.count()), 0};
   std::vector<Landmarks> rows;
+  // Sum deviations from a reference log size. Summing a large constant
+  // over many individuals can manufacture variation in a constant sample.
+  const long double reference = std::log(static_cast<long double>(sample.front().centroid_size()));
+  long double mean = 0;
+  std::vector<long double> sizes;
   for (const auto& shape : sample) {
     rows.push_back(log_map(base, shape));
     detail::add(out.offset, 1. / sample.size(), rows.back());
-    out.mean_log_size += std::log(shape.centroid_size()) / sample.size();
+    sizes.push_back(std::log(static_cast<long double>(shape.centroid_size())) - reference);
+    mean += sizes.back();
   }
+  mean /= sample.size();
+  out.mean_log_size = double(reference + mean);
   double ss = 0;
   for (std::size_t j = 0; j < sample.size(); ++j) {
-    double x = std::log(sample[j].centroid_size()) - out.mean_log_size;
+    const double x = double(sizes[j] - mean);
     ss += x * x;
     detail::add(rows[j], -1, out.offset);
     detail::add(out.slope, x, rows[j]);
@@ -306,7 +339,7 @@ inline Allometry allometry(const std::vector<Shape>& sample) {
   for (auto& p : out.slope)
     p /= ss;
   for (std::size_t j = 0; j < sample.size(); ++j) {
-    double x = std::log(sample[j].centroid_size()) - out.mean_log_size;
+    const double x = double(sizes[j] - mean);
     detail::add(rows[j], -x, out.slope);
     out.residual_sum_squares += detail::inner(rows[j], rows[j]).real();
   }

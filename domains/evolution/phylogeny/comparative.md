@@ -41,7 +41,9 @@ for positive attraction.
 - `Posterior` integrates internal values by a postorder pass. Each subtree
   likelihood is a scalar Gaussian residual, constant or point constraint.
   Orthogonal rotations combine measurement and descendant residuals.
-  This avoids cancellation when the measurement error is very small.
+  Each residual retains its own center, preserving small differences between
+  measurements far from the prior mean. When a positive marginal variance
+  would round to zero in the result, the solver reports a range error.
   A preorder pass recovers all marginal means, variances and parent
   covariances. Both passes take linear time and storage. No recursion
   depth depends on the shape of the tree.

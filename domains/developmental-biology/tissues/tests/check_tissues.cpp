@@ -79,6 +79,10 @@ int main() {
   for (auto p : evaluate(sheet, Points(6, {.34, -.61})).hessian_vector)
     rigid += std::hypot(p[0], p[1]);
   s.check("translations in Hessian nullspace", rigid, 4e-14);
+  double rigid_large = 0;
+  for (auto p : evaluate(sheet, Points(6, {1e16, 1e16})).hessian_vector)
+    rigid_large += std::hypot(p[0], p[1]);
+  s.check("rigid perturbation cancels before contraction", rigid_large, 0.);
   auto translated = strip;
   for (auto& p : translated.positions) {
     p[0] += 1e10;
@@ -102,6 +106,9 @@ int main() {
   s.check("daughter area", b.area[0] - .25, 1e-15);
   s.check("target inheritance", split.cells[0].area_target + split.cells.back().area_target - 1, 1e-15);
   s.check("shape index inheritance", split.cells[0].perimeter_target - 2, 1e-15);
+  Sheet square{{{-1, -1}, {1, -1}, {1, 1}, {-1, 1}}, {{{0, 1, 2, 3}, 4, 8}}};
+  const auto rescaled = divide_cell(square, 0, {0, 0}, {0, 1e308});
+  s.check("division invariant to normal magnitude", evaluate(rescaled).area[0] - 2., 0.);
   Sheet patch{{{-.1, 0}, {.1, 0}, {-1, 1}, {1, 1}, {1, -1}, {-1, -1}},
               {{{0, 1, 3, 2}, 1, 4}, {{1, 0, 5, 4}, 1, 4}, {{0, 2, 5}, 1, 4}, {{1, 4, 3}, 1, 4}}};
   auto changed = exchange(patch, 0, 1, .3);
@@ -136,6 +143,21 @@ int main() {
   s.require("nested faces", rejects([&] {
               evaluate({{{0, 0}, {5, 0}, {0, 5}, {1, 1}, {2, 1}, {1, 2}}, {{{0, 1, 2}, 1, 4}, {{3, 4, 5}, 1, 4}}});
             }));
+  // An extra triangle joining existing interior junctions can be
+  // nested without containing a foreign vertex or crossing any edge.
+  Sheet hex;
+  Points inner{{2, 0}, {1, 2}, {-1, 2}, {-2, 0}, {-1, -2}, {1, -2}};
+  hex.positions = inner;
+  for (auto p : inner)
+    hex.positions.push_back({2 * p[0], 2 * p[1]});
+  hex.cells.push_back({{0, 1, 2, 3, 4, 5}, 1, 4});
+  for (std::size_t i = 0; i < 6; ++i) {
+    const auto j = (i + 1) % 6;
+    hex.cells.push_back({{j, i, i + 6, j + 6}, 1, 4});
+  }
+  s.check("complete interior fans", sum(evaluate(hex).area) - 48., 0.);
+  hex.cells.push_back({{0, 2, 4}, 1, 4});
+  s.require("reject disconnected wedge over complete fan", rejects([&] { evaluate(hex); }));
   s.require("wrong tangent dimension", rejects([&] { evaluate(strip, {{0, 0}}); }));
   return s.done();
 }

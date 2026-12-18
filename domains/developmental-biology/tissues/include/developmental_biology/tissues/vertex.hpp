@@ -63,6 +63,8 @@ inline Incidence validate(const Sheet& s) {
   Incidence t;
   t.stars.resize(x.size());
   t.boundary.resize(x.size());
+  // Each corner contributes the sector from its outgoing to its incoming ray.
+  std::vector<std::map<std::size_t, std::size_t>> links(x.size());
   std::set<Point2> distinct;
   for (auto p : x)
     if (!finite(p) || !distinct.insert(p).second) throw std::invalid_argument("vertices must be finite and distinct");
@@ -81,6 +83,7 @@ inline Incidence validate(const Sheet& s) {
       polygon.push_back(x[a]);
       t.edges.insert(edge(a, b));
       t.stars[a].push_back(c);
+      links[a].emplace(b, r[(i + r.size() - 1) % r.size()]);
     }
     // Translate before the shoelace sum to handle a distant coordinate origin.
     Points local;
@@ -89,7 +92,8 @@ inline Incidence validate(const Sheet& s) {
     const auto area = physis::computational_geometry::ring_area(local);
     if (!std::isfinite(area) || area <= 0) throw std::domain_error("cell must have positive signed area");
     for (std::size_t i = 0; i < x.size(); ++i)
-      if (std::find(r.begin(), r.end(), i) == r.end() && physis::computational_geometry::inside_ring(polygon, x[i]))
+      if (std::find(r.begin(), r.end(), i) == r.end() &&
+          physis::computational_geometry::inside_ring(local, delta(x[i], polygon.front())))
         throw std::domain_error("cell contains a foreign vertex");
   }
   std::vector<std::size_t> ends(x.size());
@@ -112,11 +116,27 @@ inline Incidence validate(const Sheet& s) {
         throw std::domain_error("crossing edges");
     }
   }
-  // Since interiors are disjoint, the incident sectors form a disk or a
-  // half-disk precisely when the vertex is used and has zero or two free rays.
+  // A full fan and an additional overlapping wedge can still have only
+  // two free rays. Traverse the link to require a single cycle or path.
   for (std::size_t i = 0; i < x.size(); ++i) {
     if (t.stars[i].empty() || (ends[i] && ends[i] != 2)) throw std::invalid_argument("disconnected or unused vertex star");
     t.boundary[i] = ends[i] != 0;
+    const auto& link = links[i];
+    auto start = link.begin()->first;
+    if (t.boundary[i]) {
+      for (const auto& sector : link)
+        if (!t.owner.contains({sector.first, i})) start = sector.first;
+    }
+    auto current = start;
+    std::size_t count = 0;
+    do {
+      const auto next = link.find(current);
+      if (next == link.end()) break;
+      current = next->second;
+      ++count;
+    } while (current != start && count <= link.size());
+    if (count != link.size() || (current == start) == t.boundary[i])
+      throw std::invalid_argument("disconnected vertex fan");
   }
   return t;
 }
@@ -155,8 +175,10 @@ inline Mechanics evaluate(const Sheet& sheet, const Points& direction = {}) {
       }
       grad_perimeter.push_back(p);
       delta_perimeter.push_back(q);
-      da += dot(g, d(i));
-      dp += dot(p, d(i));
+      // Subtract the rigid translation before summing the two derivatives.
+      const auto displacement = delta(d(i), d(r.front()));
+      da += dot(g, displacement);
+      dp += dot(p, displacement);
     }
     const double ka = cell.area_modulus, kp = cell.perimeter_modulus;
     const double pa = ka * (area - cell.area_target), pp = kp * (perimeter - cell.perimeter_target);
@@ -307,6 +329,11 @@ inline Sheet divide_cell(Sheet s, std::size_t index, Point2 origin, Point2 norma
   const auto mesh = validate(s);
   if (index >= s.cells.size() || !detail::finite(origin) || !detail::finite(normal) || !(length(normal) > 0))
     throw std::invalid_argument("invalid division plane");
+  // Only the direction defines the plane. Normalizing first prevents
+  // overflows in the difference of the two signed edge distances.
+  const auto scale = std::max(std::abs(normal[0]), std::abs(normal[1]));
+  for (auto& value : normal)
+    value /= scale;
   const auto parent = s.cells[index];
   const auto& ring = parent.vertices;
   std::array<Ring, 2> parts;

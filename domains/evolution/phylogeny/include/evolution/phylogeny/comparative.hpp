@@ -64,41 +64,55 @@ inline double narrow(long double x) {
   return double(x);
 }
 
+inline double variance(long double v) {
+  const double result = narrow(v);
+  if (v > 0 && result == 0) throw std::overflow_error("positive variance below representable range");
+  return result;
+}
+
+// Both weights are computed directly. Keep the smaller one even when
+// subtracting the larger from 1 would give zero.
+inline long double blend(long double x, long double y, long double wx, long double wy) {
+  return wx >= wy ? std::lerp(x, y, wy) : std::lerp(y, x, wx);
+}
+
 struct Step {
-  long double a, b, w;
+  long double a, moved, w;
 };
 inline Step transition(Diffusion d, double time) {
   const long double t = time, k = d.attraction;
   if (!k) return {1, 0, d.rate * t};
   const auto moved = -std::expm1(-k * t);
-  return {std::exp(-k * t), moved * d.optimum, d.rate * (-std::expm1(-2 * k * t)) / (2 * k)};
+  return {std::exp(-k * t), moved, d.rate * (-std::expm1(-2 * k * t)) / (2 * k)};
 }
 
-// On coordinates centred on their prior means the subtree likelihood is
-// exp(c-(p*x-h)^2/2) or exp(c) delta(x-value) for an exact observation.
+// The subtree likelihood is exp(c - (p*(x-center))^2/2) or
+// exp(c) delta(x-center). Storing its own center keeps small measured
+// differences resolvable even very far from the root prior mean.
 struct Likelihood {
-  long double c = 0, h = 0, p = 0;
-  std::optional<long double> point;
+  long double c = 0, center = 0, p = 0;
+  bool point = false;
   long double log_at(long double x) const {
-    const auto residual = p * x - h;
+    const auto residual = p * (x - center);
     return c - .5L * residual * residual;
   }
   void include(const Likelihood& other) {
     if (point && other.point) throw std::domain_error("singular exact observations on a deterministic branch");
     if (point)
-      c += other.log_at(*point);
+      c += other.log_at(center);
     else if (other.point) {
-      c = other.c + log_at(*other.point);
-      h = p = 0;
-      point = other.point;
+      c = other.c + log_at(other.center);
+      center = other.center;
+      p = 0;
+      point = true;
     } else {
-      // Givens rotation of the two scalar residual rows avoids subtracting
-      // two large log normalizers when measurements are nearly exact.
+      // Givens rotation of residuals. Compute the orthogonal residual
+      // from the difference of centers before multiplying by precision.
       const auto r = std::hypot(p, other.p);
       const auto cosine = r > 0 ? p / r : 1, sine = r > 0 ? other.p / r : 0;
-      const auto orthogonal = cosine * other.h - sine * h;
+      const auto orthogonal = std::min(p, other.p) * std::max(cosine, sine) * (center - other.center);
       c += other.c - .5L * orthogonal * orthogonal;
-      h = cosine * h + sine * other.h;
+      center = blend(center, other.center, cosine * cosine, sine * sine);
       p = r;
     }
   }
@@ -106,24 +120,47 @@ struct Likelihood {
 
 struct Update {
   Likelihood message;
-  long double offset, gain, variance;
+  long double prior_weight, data_weight, variance;
 };
 
-// Integrate x_child | x_parent and retain its conditional Gaussian.
-inline Update integrate(const Likelihood& l, long double a, long double w) {
-  if (l.point) {
-    const long double v = *l.point;
-    if (w == 0) {
-      if (a != 1) throw std::domain_error("singular observation of a fixed root");
-      return {l, 0, 1, 0};
-    }
-    const auto c = l.c - .5L * std::log(2 * std::numbers::pi_v<long double> * w);
-    return {{c, v / std::sqrt(w), a / std::sqrt(w), {}}, v, 0, 0};
+// Integrate x_child | x_parent. Compute the conditional mean on the
+// downward pass as a blend of the predicted mean and subtree center.
+inline Update integrate(const Likelihood& l, Step step, long double optimum) {
+  const auto [a, moved, w] = step;
+  if (l.point && w == 0) {
+    if (a != 1) throw std::domain_error("singular observation of a fixed root");
+    return {l, 0, 1, 0};
   }
-  const auto s = std::hypot(1.L, std::sqrt(w) * l.p);
-  const auto offset = w * (l.p / s) * (l.h / s);
-  const auto gain = (a / s) / s;
-  return {{l.c - std::log(s), l.h / s, a * (l.p / s), {}}, offset, gain, (w / s) / s};
+  long double c, p, prior_weight, data_weight, v;
+  if (l.point) {
+    c = l.c - .5L * std::log(2 * std::numbers::pi_v<long double> * w);
+    p = 1 / std::sqrt(w);
+    prior_weight = v = 0;
+    data_weight = 1;
+  } else {
+    const auto q = std::sqrt(w) * l.p, s = std::hypot(1.L, q);
+    c = l.c - std::log(s);
+    p = l.p / s;
+    prior_weight = (1 / s) / s;
+    data_weight = (q / s) * (q / s);
+    v = (w / s) / s;
+  }
+  Likelihood message{c, l.center, p};
+  if (p > 0) {
+    // Pull back the likelihood through the affine branch. Near the OU
+    // optimum, preserve its fixed point even when moved rounds to one.
+    if (a > 0) {
+      message.center = std::abs(l.center - optimum) <= .5L * std::abs(optimum)
+                           ? optimum + (l.center - optimum) / a
+                           : (l.center - moved * optimum) / a;
+      message.p = a * p;
+    }
+    if (!a || !message.p || !std::isfinite(message.center)) {
+      // A fixed root or a branch with no numerically resolvable memory.
+      message = {Likelihood{c, l.center, p}.log_at(moved * optimum)};
+    }
+  }
+  return {message, prior_weight, data_weight, v};
 }
 } // namespace detail
 
@@ -132,7 +169,7 @@ class Posterior {
     Normal state;
     int parent;
     double length;
-    double gain, variance;
+    long double gain, variance;
   };
   std::vector<Entry> entries_;
   std::vector<int> order_;
@@ -147,45 +184,41 @@ public:
     validate(root);
     if (data.size() != tree.size()) throw std::invalid_argument("one observation slot per node required");
     std::vector<Step> branches(data.size());
-    std::vector<long double> location(data.size()), conditional(data.size());
+    std::vector<long double> conditional(data.size());
     std::vector<Likelihood> messages(data.size());
     std::vector<Update> updates(data.size());
     for (auto i : order_) {
       const int parent = tree[i].parent;
       entries_[i].parent = parent;
       entries_[i].length = parent < 0 ? 0 : tree[i].length;
-      if (parent < 0) {
-        location[i] = root.mean;
-        branches[i] = {0, 0, root.variance};
-      } else {
-        const auto step = transition(model, tree[i].length);
-        branches[i] = step;
-        location[i] = step.a * location[parent] + step.b;
-      }
+      branches[i] = parent < 0 ? Step{0, 1, root.variance} : transition(model, tree[i].length);
       if (data[i]) {
         validate(*data[i]);
-        const long double z = data[i]->mean - location[i], v = data[i]->variance;
+        const long double z = data[i]->mean, v = data[i]->variance;
         if (v == 0)
-          messages[i].point = z;
+          messages[i] = {0, z, 0, true};
         else
-          messages[i] = {-.5L * std::log(2 * std::numbers::pi_v<long double> * v), z / std::sqrt(v), 1 / std::sqrt(v), {}};
+          messages[i] = {-.5L * std::log(2 * std::numbers::pi_v<long double> * v), z, 1 / std::sqrt(v)};
       }
     }
     for (auto it = order_.rbegin(); it != order_.rend(); ++it) {
       const auto i = *it;
-      updates[i] = integrate(messages[i], branches[i].a, branches[i].w);
+      updates[i] = integrate(messages[i], branches[i], i == tree.root ? root.mean : model.optimum);
       if (i != tree.root) messages[tree[i].parent].include(updates[i].message);
     }
-    log_likelihood_ = narrow(updates[tree.root].message.log_at(0));
+    log_likelihood_ = narrow(updates[tree.root].message.c);
     for (auto i : order_) {
       auto& entry = entries_[i];
       const auto& u = updates[i];
       const auto parent = entry.parent;
       const long double parent_var = parent < 0 ? 0 : entries_[parent].state.variance;
-      conditional[i] = u.offset + u.gain * (parent < 0 ? 0 : conditional[parent]);
-      entry.gain = narrow(u.gain);
-      entry.variance = narrow(u.variance);
-      entry.state = {narrow(location[i] + conditional[i]), narrow(u.variance + u.gain * u.gain * parent_var)};
+      const auto step = branches[i];
+      const long double prediction = parent < 0 ? root.mean :
+          blend(conditional[parent], model.optimum, step.a, step.moved);
+      conditional[i] = blend(prediction, messages[i].center, u.prior_weight, u.data_weight);
+      entry.gain = step.a * u.prior_weight;
+      entry.variance = u.variance;
+      entry.state = {narrow(conditional[i]), variance(u.variance + entry.gain * entry.gain * parent_var)};
     }
   }
   double log_likelihood() const { return log_likelihood_; }
@@ -193,18 +226,19 @@ public:
   double parent_covariance(std::size_t i) const {
     const auto& edge = entries_.at(i);
     if (edge.parent < 0) throw std::invalid_argument("root has no parent");
-    return edge.gain * entries_[edge.parent].state.variance;
+    return detail::narrow(edge.gain * entries_[edge.parent].state.variance);
   }
   // One independent standard normal per vertex produces a joint conditional draw.
   std::vector<double> draw(std::span<const double> normals) const {
     if (normals.size() != entries_.size()) throw std::invalid_argument("normal vector size");
     std::vector<double> out(normals.size());
+    std::vector<long double> deviations(normals.size());
     for (auto i : order_) {
       const auto& e = entries_[i];
       if (!std::isfinite(normals[i])) throw std::invalid_argument("nonfinite draw");
       const auto p = e.parent;
-      long double dx = p < 0 ? 0 : static_cast<long double>(out[p]) - entries_[p].state.mean;
-      out[i] = detail::narrow(e.state.mean + e.gain * dx + std::sqrt(e.variance) * normals[i]);
+      deviations[i] = (p < 0 ? 0 : e.gain * deviations[p]) + std::sqrt(e.variance) * normals[i];
+      out[i] = detail::narrow(e.state.mean + deviations[i]);
     }
     return out;
   }
@@ -219,10 +253,12 @@ public:
     const auto left = detail::transition(model_, t), right = detail::transition(model_, e.length - t);
     const auto v = right.a * right.a * left.w + right.w;
     const auto u = left.a * right.w / v, w = right.a * left.w / v;
-    const auto mean = (left.a * parent.mean + left.b) * right.w / v + w * (child.mean - right.b);
+    // 1-u-w in factored form retains the second-order OU bridge drift.
+    const auto drift = left.moved * right.moved / (1 + left.a * right.a);
+    const auto mean = u * parent.mean + w * child.mean + drift * model_.optimum;
     const auto variance =
         left.w * right.w / v + u * u * parent.variance + w * w * child.variance + 2 * u * w * parent_covariance(i);
-    return {detail::narrow(mean), detail::narrow(variance)};
+    return {detail::narrow(mean), detail::variance(variance)};
   }
 };
 
@@ -268,14 +304,14 @@ inline Contrasts contrasts(const Tree& tree, std::span<const std::optional<doubl
         sum += value * value;
         out.values.push_back(detail::narrow(value));
         const auto weight = current->variance / v;
-        current->mean += weight * (other.mean - current->mean);
+        current->mean = detail::blend(current->mean, other.mean, other.variance / v, weight);
         current->variance = weight * other.variance;
       }
   }
   if (out.values.empty()) throw std::invalid_argument("at least two measured tips required");
   const auto estimate = *summaries[tree.root];
   out.root_mean = detail::narrow(estimate.mean);
-  out.root_variance_factor = detail::narrow(estimate.variance);
+  out.root_variance_factor = detail::variance(estimate.variance);
   out.sum_squares = detail::narrow(sum);
   out.rate_ml = out.sum_squares / (out.values.size() + 1);
   out.rate_reml = out.sum_squares / out.values.size();
