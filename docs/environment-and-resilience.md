@@ -30,6 +30,7 @@ Each row links to available code or a domain guide. The comparison column sugges
 | Which sites or investments remain useful? | [Budgeted conservation](../domains/ecology/conservation/) and [adaptation pathways](../domains/climate-risk/pathways.md) | Stress test irreversible actions, lead times, changing prices and exposure. Distinguish preference weights, probabilities and service constraints. |
 | Can another set of priorities reverse the choice? | [Monotone additive preference models, adverse laws and expected shortfall](../domains/policy/robustness/) | State the ranges and inspect the weights or probabilities required to reverse each comparison. |
 | Which conditions are associated with failure? | [Rectangular scenario discovery](../domains/policy/discovery/) with weighted coverage and density | Lock the rule and test on withheld scenario families. Compare simpler single-factor rules and trees. |
+| Where can a route interruption change prices and resource use? | [Trade equilibrium, input–output links and pressure attribution](../domains/economics/equilibrium/) | Separate higher delivery costs from a rebated tariff. Check the geographic coverage of flows and compare the local derivative with a full equilibrium at the proposed shock. |
 | Who gains and who loses across households? | [Distribution and opportunity](../domains/economics/distribution/) with person weights, clustered survey inference, poverty decomposition, paired transitions and joint scenarios | Compare coverage with opportunity by circumstance and keep sampling variation separate from variation across scenarios. |
 | Who loses access or income during a disaster? | [Road and response networks](../domains/urban-risk-management/), [disruption, evacuation and vulnerability](../domains/disaster-risk/), [financing and household recovery](../domains/risk-management/) | Check displaced journeys, dependency on utilities, informal livelihoods, exclusion from transfers and recovery outside the observation window. |
 
@@ -90,13 +91,13 @@ For ex post evaluation, a [municipal heavy-rain study](https://nhess.copernicus.
 
 ## Reproducing the environmental checks
 
-Initialize Calx, Morphe, Physis, Tyche, Kinesis, Peira, Nomos and Syntaxis for the environment suite. For decision analysis also initialize Apodeixis and Tekmerion. Klimax is in this repository. The [runner](../development/tools/check-field-methods.mjs) needs Node.js, CMake and a C++20 toolchain. Run from the repository root.
+Initialize Calx, Morphe, Physis, Tyche, Kinesis, Peira, Nomos and Syntaxis for the environment suite. For decision analysis also initialize Apodeixis, Heuresis and Tekmerion. Klimax is in this repository. The [runner](../development/tools/check-field-methods.mjs) needs Node.js, CMake and a C++20 toolchain. Run from the repository root.
 
 ```sh
 node development/tools/check-field-methods.mjs --suite=environment --offline --verbose
 ```
 
-This builds the geography, climate, hydrology, ecology, air-quality, urban thermal, water restoration and climate-risk methods in their own CMake projects. Omit the suite filter for all field surveys. To include the optional World Bank catalogue comparison, populate the [registered cache](../data/registry/freetown-flood-risk.json) and allow the runner to use it.
+This builds the geography, climate, hydrology, ecology, air-quality, urban thermal, water restoration and climate-risk methods in their own CMake projects. Add `--suite=decisions` to include policy, household distribution and economic equilibrium. Omit the suite filter for all field surveys. To include the optional World Bank catalogue comparison, populate the [registered cache](../data/registry/freetown-flood-risk.json) and allow the runner to use it.
 
 ```sh
 python data/acquisition/fetch.py freetown-flood-risk

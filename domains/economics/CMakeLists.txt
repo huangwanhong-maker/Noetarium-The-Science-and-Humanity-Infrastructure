@@ -198,7 +198,19 @@ target_include_directories(economics_distribution INTERFACE ${CMAKE_CURRENT_SOUR
 target_compile_features(economics_distribution INTERFACE cxx_std_20)
 target_link_libraries(economics_distribution INTERFACE nomos::measurement nomos::games peira::surveys)
 
+# Multi-sector trade counterfactuals, local incidence and physical pressure changes.
+add_library(economics_equilibrium INTERFACE)
+add_library(economics::equilibrium ALIAS economics_equilibrium)
+target_include_directories(economics_equilibrium INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/equilibrium/include)
+target_compile_features(economics_equilibrium INTERFACE cxx_std_20)
+target_link_libraries(economics_equilibrium INTERFACE economics::production calx::solvers nomos::games)
+
 if(ECONOMICS_CHECKS)
+  add_executable(example_economics_equilibrium EXCLUDE_FROM_ALL equilibrium/examples/public.cpp)
+  target_link_libraries(example_economics_equilibrium PRIVATE economics::equilibrium)
+  foreach(topic benchmark markets response pressure exposure)
+    calx_add_check(check_economics_equilibrium_${topic} SOURCES equilibrium/tests/check_${topic}.cpp LIBRARIES economics::equilibrium)
+  endforeach()
   foreach(topic welfare change opportunity vulnerability)
     calx_add_check(check_economics_distribution_${topic} SOURCES distribution/tests/check_${topic}.cpp LIBRARIES economics::distribution)
   endforeach()
