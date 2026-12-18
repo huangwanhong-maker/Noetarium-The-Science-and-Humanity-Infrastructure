@@ -22,7 +22,7 @@ suites.set('fields', [
     'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
     'gaussian', 'gaussian_monitoring', 'periods', 'jacobian', 'flat_torus', 'causal_triangulation', 'fixed_area']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra', 'distribution',
-    'orbit_determination', 'asteroseismology', 'photometry', 'emission_lines', 'variability', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search', 'cosmology_expansion']],
+    'orbit_determination', 'asteroseismology', 'photometry', 'emission_lines', 'variability', 'transit_inference', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search', 'cosmology_expansion']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/chemistry', 'chemistry', ['activity', 'miscibility', 'titration', 'speciation', 'interface', 'confinement', 'transport', 'impedance',

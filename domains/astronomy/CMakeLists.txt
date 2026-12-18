@@ -65,6 +65,7 @@ add_library(astronomy::transits ALIAS astronomy_transits)
 target_include_directories(astronomy_transits INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/transits/include)
 target_compile_features(astronomy_transits INTERFACE cxx_std_20)
 target_link_libraries(astronomy_transits INTERFACE tyche::time_series tyche::probability calx::quadrature calx::random calx::scheduler)
+add_subdirectory(transit_inference)
 
 # stars: the grey surface of a star and its limb; what is left of stars, held up by degenerate matter: white
 # dwarfs, and neutron stars on the piecewise polytropes of Read et al. (2009).

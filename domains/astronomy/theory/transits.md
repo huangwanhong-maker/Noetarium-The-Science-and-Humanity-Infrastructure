@@ -3,6 +3,7 @@ title: Planets Crossing Their Stars
 status: draft
 implemented-by:
   - domains/astronomy/transits/
+  - domains/astronomy/transit_inference/
   - foundations/tyche/time_series/include/tyche/time_series/box_search.hpp
   - foundations/tyche/time_series/include/tyche/time_series/running.hpp
 references: [Winn2010, SeagerMallenOrnelas2003, MandelAgol2002, KovacsZuckerMazeh2002, Jenkins2002, PontZuckerQueloz2006, Thompson2018, Christiansen2016]
@@ -51,6 +52,10 @@ $$F(z) = 1 - \frac{\int_0^1 I\!\left(\sqrt{1 - r^2}\right) 2\kappa(r)\, r\, dr}{
 For $I(\mu)/I(1) = 1 - u_1(1 - \mu) - u_2(1 - \mu)^2$ the integral is Mandel and Agol's (2002) in elliptic integrals. It is computed here as it stands, for any law, with the substitution $r = m - h\cos\theta$ that turns the square-root ends of $\kappa$ and of $\mu$ at the limb into smooth ones. Against quadrature in thirty digits the error is below $10^{-12}$ in the checks' 56 cases.
 
 *Remark.* A uniform disc loses $k^2$. The Sun's is brighter at its middle by a fifth than on average, so the depth gives $k$ to some tenth until the limb is fitted. Long exposures blunt a short transit further, so the light is averaged over the exposure.
+
+### Measuring the shape from exposures
+
+[Transit inference](../transit_inference/) follows an eccentric orbit through each exposure and propagates the covariance of the stellar signal through the same integration. Fit instrumental baselines for individual events and compare assumptions about limb darkening and contaminating flux. In the [TrES-2b example](../transit_inference/kepler.md), four short-cadence transits determine the planet parameters. The fitted orbit is then tested against fourteen long-cadence events. The analysis uses the quiet parts of the later windows to choose the noise model.
 
 ## 3. How Strong a Dip Is
 
