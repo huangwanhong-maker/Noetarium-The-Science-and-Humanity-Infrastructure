@@ -24,21 +24,28 @@ inline void menu(const Laws& s, const std::vector<Values>& actions) {
 // The chosen mixture and its competitor must face the SAME joint law.
 inline Regret regret(const Laws& s, const std::vector<Values>& actions, const Values& mixture) {
   detail::menu(s, actions);
+  const long double total = std::accumulate(mixture.begin(), mixture.end(), 0.L);
   if (mixture.size() != actions.size() || !std::ranges::all_of(mixture, [](double x) { return x >= 0 && x <= 1; }) ||
-      std::abs(std::accumulate(mixture.begin(), mixture.end(), 0.) - 1) > 1e-9)
+      std::abs(total - 1) > 1e-9L)
     throw std::invalid_argument("action probabilities");
   Values v(s.size());
-  for (std::size_t i = 0; i < mixture.size(); ++i)
-    for (Mask k = 0; k < s.size(); ++k)
-      v[k] += mixture[i] * actions[i][k];
-  // Keep roundoff at a convex combination of ones inside the score range.
-  for (auto& x : v)
-    x = std::min(1., x);
+  // Normalize even an accepted rounded lottery. An excess probability
+  // would otherwise make identical actions appear to have negative regret.
+  for (Mask k = 0; k < s.size(); ++k) {
+    long double expected = 0;
+    for (std::size_t i = 0; i < mixture.size(); ++i)
+      expected += static_cast<long double>(mixture[i]) * actions[i][k];
+    v[k] = std::min(1., static_cast<double>(expected / total));
+  }
   Regret worst{-1, 0, {}};
   for (std::size_t i = 0; i < actions.size(); ++i) {
     auto gap = bounds(s, contrast(actions[i], v)).upper;
     if (gap.value > worst.value) worst = {gap.value, i, std::move(gap.mass)};
   }
+  // The maximum of the rival gaps is at least their mixture average,
+  // zero. Respect that analytic bound up to the population audit tolerance.
+  if (worst.value < -2e-8) throw std::runtime_error("negative regret beyond solver tolerance");
+  worst.value = std::max(0., worst.value);
   return worst;
 }
 

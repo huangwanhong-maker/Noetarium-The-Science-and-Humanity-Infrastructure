@@ -6,6 +6,18 @@ int main() {
   auto h = r.headcount(), all = r.adjusted(), clears = r.release(56);
   auto a = r.adjusted(1), b = r.adjusted(6), c = r.adjusted(56);
   auto shares = r.allocation(56);
+  // Clearing the sole monetary deficit accounts for the exit under every
+  // permutation, even if all six services belong to the package.
+  const auto full = r.allocation(63);
+  Laws six(6);
+  for (const auto& score : full)
+    six.check(score);
+  s.require("six-service allocation is an admissible score", full[0][1] == 1.);
+  s.require("six-service upper endpoint", bounds(six, full[0]).upper.value == 1.);
+  const CountingRule largest(std::vector<unsigned>(10, 1), 1);
+  const auto ten = largest.allocation(1023);
+  s.require("pivotal under every order at dimension cap", ten[9][512] == 1.);
+  s.require("ten interchangeable services", ten[9][1023] == .1);
   for (Mask i = 0; i < 64; ++i) {
     unsigned e = std::popcount(i & 6u), k = std::popcount(i & 56u);
     bool expected = (i & 1u) || e == 2 || k == 3 || (e && k >= 2);

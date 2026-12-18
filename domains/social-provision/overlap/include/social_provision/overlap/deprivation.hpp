@@ -59,23 +59,29 @@ public:
     if (package >= size()) throw std::invalid_argument("unknown package");
     std::vector<Values> out(dimensions(), Values(size()));
     auto factorial = [](int n) {
-      unsigned v = 1;
+      std::uint64_t v = 1;
       for (int j = 2; j <= n; ++j)
         v *= j;
       return v;
     };
     const int d = std::popcount(package);
+    const auto orders = factorial(d);
     for (unsigned j = 0; j < dimensions(); ++j) {
       const Mask bit = 1u << j;
       if (!(package & bit)) continue;
       const Mask others = package ^ bit;
+      // Count pivotal orders exactly. At most 10! fit in the numerator.
+      // Summing rounded shares can put a certain exit just above one.
+      std::vector<std::uint64_t> pivotal(size());
       for (Mask before = others;; before = (before - 1) & others) {
         const int k = std::popcount(before);
-        const double w = static_cast<double>(factorial(k)) * factorial(d - k - 1) / factorial(d);
+        const auto ways = factorial(k) * factorial(d - k - 1);
         for (Mask p = 0; p < size(); ++p)
-          if ((p & bit) && counted(p & ~before) && !counted(p & ~(before | bit))) out[j][p] += w;
+          if ((p & bit) && counted(p & ~before) && !counted(p & ~(before | bit))) pivotal[p] += ways;
         if (!before) break;
       }
+      for (Mask p = 0; p < size(); ++p)
+        out[j][p] = static_cast<double>(pivotal[p]) / static_cast<double>(orders);
     }
     return out;
   }

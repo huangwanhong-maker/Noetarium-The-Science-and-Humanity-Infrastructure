@@ -51,7 +51,7 @@ In [deprivation.hpp](include/social_provision/overlap/deprivation.hpp), `Countin
 * `headcount()` scores $h$. Its mean is $H$.
 * `adjusted()` scores $hc$. Its mean $M_0$ combines incidence with intensity. `conditional(s, rule.adjusted(), rule.headcount())` gives the range of intensity among those counted.
 * `adjusted(mask)` keeps the original threshold test and uses just the selected indicators in the censored score. Disjoint contributions add for the same law. Adding their separate upper bounds can exaggerate what is attainable.
-* `release(mask)` counts threshold exits when all selected deficits are cleared and everything else stays fixed. `allocation(mask)` averages incremental exits over all service orders using subset weights $k!(d-k-1)!/d!$ for a package of size $d$. These Shapley contributions sum to the package effect on each pattern, including substitutions and complementarities.
+* `release(mask)` counts threshold exits when all selected deficits are cleared and everything else stays fixed. `allocation(mask)` averages incremental exits over all service orders using subset weights $k!(d-k-1)!/d!$ for a package of size $d$. The calculation counts pivotal orders in integers and divides once per indicator and pattern. These Shapley contributions sum to the package effect on each pattern, including substitutions and complementarities.
 
 This follows the [Alkire–Foster counting framework](https://multidimensionalpoverty.org/chapter-5/). Thresholds, indicators, population weights and service scenarios are choices. A mechanical change in a score need not imply a causal improvement in welfare. The [joint-distribution discussion](https://multidimensionalpoverty.org/chapter-2/) explains why one indicator per data source generally leaves important overlaps unknown. `independent` constructs one product distribution for comparison. Check its compatibility with additional reports.
 
@@ -69,7 +69,7 @@ $$
 R(x)=\max_j\max_{p\in P}p^\top\left(g_j-\sum_i x_i g_i\right).
 $$
 
-Taking the best and worst ends of separate benefit intervals would allow the two choices to face different people. Here the same $p$ applies to both. A reported worst-case distribution and rival witness the regret. Benefits should already reflect any common objective and resource constraints. A lottery selects **one alternative independently of the unknown table**. A divisible implementation requires a separate physical argument for linearity.
+Taking the best and worst ends of separate benefit intervals would allow the two choices to face different people. Here the same $p$ applies to both. A reported worst-case distribution and rival witness the regret. Benefits should already reflect any common objective and resource constraints. A lottery selects **one alternative independently of the unknown table**. Entries must lie in $[0,1]$ and sum to one within $10^{-9}$. The calculation normalizes accepted entries by their sum before comparing scores. A divisible implementation requires a separate physical argument for linearity.
 
 `minimax` starts with an unrestricted probability simplex and a nonnegative regret variable. Each new worst-case witness adds a linear lower bound on regret for every mixture. The finite master problem supplies a lower bound on the optimum. Re-evaluating the proposed mixture over all compatible distributions supplies an upper bound. The routine requires the gap to close and throws if its iteration budget expires.
 

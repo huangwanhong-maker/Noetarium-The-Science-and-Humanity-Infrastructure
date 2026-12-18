@@ -15,6 +15,16 @@ int main() {
   near(s, "single choice", regret(u, choices, {1, 0, 0}).value, .5);
   auto r = minimax(u, {together, together});
   near(s, "identical score regret", r.worst.value, 0.);
+  Laws binary(1);
+  const std::vector<Values> equal{{.9, .9}, {.9, .9}};
+  for (double e : {-9e-10, 9e-10}) {
+    const Values rounded{.5, .5 + e};
+    auto same = regret(binary, equal, rounded);
+    s.check("rounded probabilities preserve zero regret", std::abs(same.value), 1e-15);
+    auto mixed = regret(binary, {{0, 0}, {1, 1}}, rounded);
+    s.check("normalize within input tolerance", std::abs(mixed.value - .5 / (1 + e)), 1e-15);
+  }
+  rejects(s, "rounding tolerance exceeded", [&] { regret(binary, equal, {.5, .500000002}); });
   auto a = sample({.3, .4});
   auto plan = minimax(a, {together, apart});
   // At p11=0 the cost of choosing overlap is .4. At .3 the reverse gap is .2.
