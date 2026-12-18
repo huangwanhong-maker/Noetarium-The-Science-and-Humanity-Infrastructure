@@ -3048,7 +3048,7 @@ Identify opposite edges of each cell. Both have unit area and one source. Changi
 
 ## 68. Environment, nature and resilience
 
-The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery and a municipal tree inventory. Freetown uses a public catastrophe model. The remaining examples in this section use synthetic inputs.
+The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery, municipal air sensors and a tree inventory. Freetown uses a public catastrophe model. The remaining examples in this section use synthetic inputs.
 
 ### 68.1 Hot days and heavy rain in Melbourne
 
@@ -3128,7 +3128,39 @@ A western district occupies 50% of a square kilometre. On a separate depth raste
 
 [![A synthetic flood overlapping part of a district and exposure estimates as the district boundary moves east](../assets/gallery/matter-overlay.png)](../assets/gallery/matter-overlay.png)
 
+### 68.14 Two warm days in Melbourne
+
+[Four sensors](../domains/urban-science/thermal/) measured air temperature on 20–21 January 2025. Over the two 07:00–19:00 periods, Birrarung Marr recorded 24.8 degree-hours above 30 °C and Batman Park 10.8. Both cover all 24 hours. Siting, height and gaps complicate comparisons across devices. The four urban sites cannot establish an urban–rural contrast.
+
+[![Two park temperature traces with daytime windows and a comparison of four sensors with coverage hours](../assets/gallery/matter-urban-air.png)](../assets/gallery/matter-urban-air.png)
+
+### 68.15 Which water main should be repaired first?
+
+[One crew](../domains/urban-risk-management/water/) can open the higher-flow branch first and leave 3.6 m³ unmet, or open the branch serving more people first and leave 4.5 m³ unmet. The latter reduces lost service from 225 to 150 equivalent person-hours. Each order restores full delivery after half an hour.
+
+[![Unmet litres per second and residents without service over an hour under two repair orders](../assets/gallery/matter-water-repairs.png)](../assets/gallery/matter-water-repairs.png)
+
+### 68.16 When does the reservoir fall short?
+
+A [scenario search](../domains/policy/discovery/) on 1,681 [reservoir simulations](../domains/hydrology/water_security.md) flags demand of at least 15,000 m³ per month combined with June–December inflow at most 122.5% of baseline. On a shifted grid of 1,600 cases the rule finds 85.9% of failures. Of the cases it flags, 81.4% fail. The curved trade-off between supply and demand leaves errors near two opposite corners.
+
+[![Training and held-out grids show missed failures on both sides of a rectangular rule and a region of false alarms](../assets/gallery/matter-failure-rule.png)](../assets/gallery/matter-failure-rule.png)
+
+### 68.17 Cost and regret under uncertain probabilities
+
+The [policy comparison](../domains/policy/robustness/) varies the probability mass that can move among four scenarios. At radius 0.20, plan A breaches the service requirement. Plan B has the smallest worst expected cost, 6.38 units. Plan C limits worst expected regret to 2.70 units compared with the best plan in each scenario. Increasing the radius further also rules out C.
+
+[![Maximum expected loss and regret for three plans as the uncertainty radius grows, with infeasible choices dashed](../assets/gallery/matter-policy-regret.png)](../assets/gallery/matter-policy-regret.png)
+
+### 68.18 Poverty in different futures
+
+Eight households in a [synthetic survey](../domains/economics/distribution/) represent 26 people. At a line of six units, 26.9% of people have mean future welfare below the line. Applying the line in each future and averaging the resulting shares gives 30.8%. A household with current welfare of 20 still has a one-in-four chance of falling below six in this example.
+
+[![Household poverty probabilities and two different ways to aggregate poverty rates under a range of thresholds](../assets/gallery/matter-household-risk.png)](../assets/gallery/matter-household-risk.png)
+
 ## 69. Credits
+
+Section 68.14 uses a subset of [Microclimate sensors data](https://data.melbourne.vic.gov.au/explore/dataset/microclimate-sensors-data/) by the City of Melbourne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The comparison masks gaps and conflicting values, interpolates and integrates by local clock window.
 
 Section 68.10 contains modified Copernicus Sentinel data (2020) from [Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_55HCU_20200316_0_L2A). Section 68.11 aggregates the [City of Melbourne Urban Forest inventory](../data/registry/melbourne-urban-forest.json), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -3310,4 +3342,4 @@ The five chemistry figures in §64 were drawn on 18 December 2026 by [render.py]
 
 The nine figures in section 65 were rendered on 18 December 2026 by [render.py](gallery-experiments/render.py). A separate build of the committed libraries reproduced all CSV tables and 1,800 × 990 PNGs byte-for-byte.
 
-Section 68 uses the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). A separate build with the pinned foundations reproduced all thirteen images byte for byte.
+Section 68 uses the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). A separate build with the pinned foundations reproduced all eighteen images byte for byte.

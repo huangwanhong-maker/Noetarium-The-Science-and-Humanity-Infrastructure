@@ -40,6 +40,20 @@ python docs/gallery-experiments/observations.py build/gallery-experiments --geog
 
 The first run reads a small scene window from [Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_55HCU_20200316_0_L2A). Pass `--imagery-cache DIR` to reuse the NumPy window from a prior validation. The [City of Melbourne tree inventory](../../data/registry/melbourne-urban-forest.json) may change on later retrievals. The renderer reads this through `--cache` and stores derived tables inside the gallery build. All four images are written to `--output`, by default `assets/gallery`.
 
+### Urban heat and decisions
+
+For [plates 47–51](../gallery.md#6814-two-warm-days-in-melbourne) also initialize Nomos, Apodeixis, Heuresis and Tekmerion. Keep the preceding foundations and Python dependencies. The [renderer](decisions.py) runs the [sensor comparison](../../domains/urban-science/thermal/tests/validate_melbourne.py) with the [City of Melbourne measurements](https://data.melbourne.vic.gov.au/explore/dataset/microclimate-sensors-data/). It downloads the observation window on first use and stores it under the build directory. Pass `--air-cache DIR` to reuse another copy.
+
+```sh
+cmake -S domains/urban-science -B build/urban-science -DCMAKE_BUILD_TYPE=Release
+cmake --build build/urban-science --target check_urban_thermal
+cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gallery-experiments --target plot_decisions
+python docs/gallery-experiments/decisions.py build/gallery-experiments
+```
+
+[The decision program](decisions.cpp) writes synthetic examples to `decisions-data` in the build. Plate 48 compares two orders of the same pipe repairs. Plate 49 varies monthly requests and June–December inflows for the [reservoir](../../domains/hydrology/water_security.md) and scores the trained rule on an interleaved grid. A failure means annual delivery below 95% of requested volume. Plate 50 imposes a 30% worst-case limit on service failure with the [four-state constraints](../../domains/policy/robustness/). Plate 51 uses the [eight-household survey](../../domains/economics/distribution/examples/survey.hpp), with person weights, price indices and an equivalence scale. The synthetic examples are separate calculations.
+
 ## Section 63 · Astronomy and spaceflight
 
 The [six additions to the astronomy gallery](../gallery.md#637-mixed-modes-in-a-red-giant) use plates 28–33. From the repository root, with the Calx, Morphe, Physis, Syntaxis and Tyche submodules initialized and NumPy and Matplotlib installed, run the following.

@@ -48,3 +48,16 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../foundations/peira/CMakeLists.txt")
 else()
   message(STATUS "Initialize Peira for plot_nature and plot_observations")
 endif()
+
+set(foundation_dir "${CMAKE_CURRENT_SOURCE_DIR}/../../foundations")
+if(EXISTS "${foundation_dir}/tekmerion/CMakeLists.txt" AND EXISTS "${foundation_dir}/nomos/CMakeLists.txt"
+   AND EXISTS "${foundation_dir}/apodeixis/CMakeLists.txt" AND EXISTS "${foundation_dir}/peira/CMakeLists.txt"
+   AND EXISTS "${foundation_dir}/kinesis/CMakeLists.txt" AND EXISTS "${foundation_dir}/heuresis/CMakeLists.txt")
+  add_subdirectory(../../domains/urban-risk-management urban-risk-management)
+  add_subdirectory(../../domains/policy policy)
+  add_subdirectory(../../domains/economics economics)
+  experiment(decisions hydrology::hydrology policy::robustness policy::discovery
+                       urban_risk_management::water economics::distribution)
+else()
+  message(STATUS "Initialize the policy, economics and urban foundations for plot_decisions")
+endif()
