@@ -87,6 +87,19 @@ inline double log_ratio(double x, double y) {
   return std::abs(x-y)<.5*y ? std::log1p((x-y)/y) : std::log(x)-std::log(y);
 }
 
+// Convex mixing-energy remainder old*log(old/next) + next - old.
+// The linear terms cancel. Resolve the quadratic term near equilibrium.
+inline long double mixing_loss(double old, double next) {
+  const long double delta = static_cast<long double>(next)-old;
+  if (std::abs(delta) < .5L*old) {
+    const long double r = delta/old;
+    if (std::abs(r) < 1e-3L)
+      return delta*r*(.5L+r*(-1.L/3+r*(.25L+r*(-.2L+r/6))));
+    return old*(r-std::log1p(r));
+  }
+  return static_cast<long double>(old)*log_ratio(old,next)+delta;
+}
+
 // B(s), B(-s) and their derivatives with respect to s for s >= 0.
 struct Bernoulli { double down, up, ddown, dup; };
 inline Bernoulli bernoulli(double s) {
@@ -109,8 +122,17 @@ struct Flux {
 // without exp(+|u|), retaining the concentration difference at small |u|.
 inline Flux fitted(double left, double right, double u) {
   const double x = std::abs(checked(u));
-  const auto b = bernoulli(x);
   const double a = u>=0 ? left : right, c = u>=0 ? right : left;
+  if (x > 700) {
+    // 1-exp(-x) is unity to working precision. Split the exponential
+    // so the concentration-weighted inflow can survive exp(-x) underflow.
+    const double e = std::exp(-.5*x), attenuated = a*e, down = (x*e)*e;
+    const double value = std::fma(-x,c,(x*e)*attenuated);
+    const double du = std::fma((1-x)*e,attenuated,-c);
+    if (u>=0) return {value,down,-x,du};
+    return {-value,x,-down,du};
+  }
+  const auto b = bernoulli(x);
   const double difference = x < .5 ? (a-c)+std::expm1(-x)*a : std::fma(std::exp(-x),a,-c);
   const double value = b.up*difference;
   const double du = b.ddown*a-b.dup*c;
@@ -140,8 +162,11 @@ inline double constant_field_flux(Species species, double left, double right, do
   if (!(left >= 0 && right >= 0 && std::isfinite(left) && std::isfinite(right) &&
         std::isfinite(drop) && length > 0 && std::isfinite(length) && temperature > 0 && std::isfinite(temperature)))
     throw std::invalid_argument("invalid constant-field segment");
-  const double vt = gas_constant*temperature/faraday;
-  return detail::checked((species.diffusion/length)*detail::fitted(left,right,species.charge*drop/vt).value);
+  const double vt = (gas_constant/faraday)*temperature;
+  if (species.charge && !(vt > 0)) throw std::range_error("unresolved thermal voltage");
+  const double jump = species.charge ? detail::checked(species.charge*(drop/vt)) : 0.;
+  const auto flux = detail::fitted(left,right,jump).value;
+  return detail::checked(static_cast<double>((static_cast<long double>(species.diffusion)/length)*flux));
 }
 
 // Monovalent, constant-field, zero-current voltage (right minus left).
@@ -149,17 +174,23 @@ inline double goldman_voltage(const std::vector<Species>& species, const Vector&
                              double temperature = 298.15) {
   if (left.size()!=species.size() || right.size()!=species.size() || !(temperature > 0 && std::isfinite(temperature)))
     throw std::invalid_argument("invalid Goldman reservoirs");
-  long double numerator = 0, denominator = 0;
+  long double numerator = 0, denominator = 0, difference = 0;
   for (std::size_t k=0; k<species.size(); ++k) {
     const auto ion = species[k];
     detail::validate_species(ion);
     if (!(std::abs(ion.charge)==1 && left[k]>=0 && right[k]>=0 && std::isfinite(left[k]) && std::isfinite(right[k])))
       throw std::invalid_argument("monovalent Goldman law requires nonnegative concentrations");
-    numerator += static_cast<long double>(ion.diffusion)*(ion.charge>0 ? left[k] : right[k]);
-    denominator += static_cast<long double>(ion.diffusion)*(ion.charge>0 ? right[k] : left[k]);
+    const long double a = ion.charge>0 ? left[k] : right[k];
+    const long double b = ion.charge>0 ? right[k] : left[k];
+    numerator += ion.diffusion*a;
+    denominator += ion.diffusion*b;
+    difference += ion.diffusion*(a-b);
   }
   if (!(numerator>0 && denominator>0)) throw std::domain_error("no finite Goldman reversal");
-  return detail::checked(static_cast<double>(gas_constant*temperature/faraday*(std::log(numerator)-std::log(denominator))));
+  const long double logarithm = std::abs(difference) < .5L*denominator
+                                  ? std::log1p(difference/denominator)
+                                  : std::log(numerator)-std::log(denominator);
+  return detail::checked(static_cast<double>((gas_constant/faraday)*temperature*logarithm));
 }
 
 class Channel {
@@ -407,9 +438,7 @@ class Channel {
       long double difference = 0;
       if (dt) for (std::size_t j=0; j<=n_; ++j) {
         difference += weight(j)*(c[j]-old[j]);
-        const long double divergence = static_cast<long double>(old[j])*detail::log_ratio(old[j],c[j])
-                                    + (c[j]-old[j]);
-        numerical += rt*dx_*weight(j)*divergence;
+        numerical += rt*dx_*weight(j)*detail::mixing_loss(old[j],c[j]);
       }
       const double rate = dt ? static_cast<double>(difference*dx_/dt) : 0.;
       r.material_residual.push_back(detail::checked(rate-flux[0]+flux[n_+1]));

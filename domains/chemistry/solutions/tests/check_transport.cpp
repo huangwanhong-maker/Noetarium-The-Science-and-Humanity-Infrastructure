@@ -42,10 +42,21 @@ void fluxes(Suite& s) {
   const double dx = 4e-9;
   s.check("zero field is Fick diffusion",constant_field_flux(ion,3.,8.,0.,dx)+2.5,1e-14);
   s.check("neutral solute ignores field",constant_field_flux({0,2e-9},3.,8.,.8,dx)+2.5,1e-14);
+  s.check("neutral solute avoids unneeded voltage scaling",constant_field_flux({0,2e-9},3.,8.,
+          std::numeric_limits<double>::max(),dx)+2.5,1e-14);
   s.check("Nernst partition gives zero flux",constant_field_flux(ion,2.,7.,vt*std::log(2./7),dx),1e-14);
   s.check("strong positive drift argument",constant_field_flux(ion,2.,7.,1000*vt,dx)+3500,1e-11);
   s.check("strong negative drift argument",constant_field_flux(ion,2.,7.,-1000*vt,dx)-1000,1e-11);
   s.check("tiny voltage at equal concentrations",constant_field_flux(ion,2.,2.,vt*1e-18,dx)/1e-18+1,1e-14);
+  // exp(-800) vanishes in double precision, while the product with
+  // the concentration and its potential derivative remain representable.
+  const double reference = 800*std::exp(std::log(1e100)-800);
+  s.check("resolved barrier inflow",constant_field_flux(ion,1e100,0.,800*vt,dx)/reference-.5,1e-12);
+  s.check("reversed barrier inflow",constant_field_flux(ion,0.,1e100,-800*vt,dx)/reference+.5,1e-12);
+  s.check("resolved barrier derivative",detail::fitted(1e100,0.,800.).derivative/reference+799./800,1e-12);
+  const double almost = std::nextafter(1.,2.), delta = almost-1;
+  s.check("one-ulp Goldman imbalance",goldman_voltage({ion},{1.},{almost})/(vt*std::log1p(delta))+1,1e-13);
+  s.check("positive mixing loss near equilibrium",double(detail::mixing_loss(1.,almost))/(delta*delta)-.5,1e-13);
   double reversal = 0, derivative = 0;
   for (double z : {-15.,-.02,-.008,0.,.005,.01,.3,15.}) {
     reversal = std::max(reversal,std::abs(constant_field_flux(ion,5.,3.,z*vt,dx)+

@@ -53,7 +53,7 @@ J_i=\frac{D_i}{\Delta x}\{B(u)c_L-B(-u)c_R\},\qquad
 B(u)=\frac{u}{e^u-1},\qquad B(0)=1 .
 $$
 
-`constant_field_flux` evaluates this expression for a single segment. Series expansions resolve small voltage differences. Exponential factors are evaluated on the decaying branch for large fields. The flux vanishes for the Boltzmann ratio $c_R/c_L=e^{-u}$. `goldman_voltage` gives the closed-form zero-current drop for monovalent ions subject to one constant field. The self-consistent calculation permits curvature of the potential, including charge from an immobile background.
+`constant_field_flux` evaluates this expression for a single segment. Series expansions resolve small voltage differences. Exponential factors are evaluated on the decaying branch for large fields. At extreme drift the concentration and the drift factor each absorb half the exponent, preserving inflow when the bare exponential would underflow. The flux vanishes for the Boltzmann ratio $c_R/c_L=e^{-u}$. `goldman_voltage` gives the closed-form zero-current drop for monovalent ions subject to one constant field. The self-consistent calculation permits curvature of the potential, including charge from an immobile background.
 
 The solver uses finite volumes and backward Euler. For each node, the Newton unknowns are reduced potential relative to the left end and $\ln(c_i^{n+1}/c_i^n)$. Analytical derivatives of the fitted flux, local material storage and Poisson equation are assembled into one banded system. [Calx band LU](../../../foundations/calx/numerics/linalg/include/calx/linalg/band.hpp) with partial pivoting solves it. Each trial must decrease the residual measured through the same inverse Jacobian. One last correction improves displacement-current accuracy. `Options` defaults to $10^{-11}$ absolute correction tolerance in these dimensionless variables and 60 updates. Range errors and nonconvergence raise exceptions. No timestep or mesh adaptation is hidden.
 
@@ -74,7 +74,7 @@ $$
 =\Delta t\,P-\sum_{\text{ports}} q^n\Delta V.
 $$
 
-The numerical loss $L_{\rm num}$ is a sum of nonnegative terms from backward Euler. At each node it includes $RT[c^n\ln(c^n/c^{n+1})+c^{n+1}-c^n]$ integrated with the control-volume weights for each species. The electric part is $\sum_{\rm intervals}\Delta x(\Delta D)^2/(2\epsilon)$. `residual` subtracts the left side from the right. With blocking ends and constant potential the free energy should decrease. The discrete work uses old electrode charge and new reservoir electrochemical potentials. It is a check of the time discretization, especially for prescribed jumps. Resolve the physical waveform before interpreting dissipated heat.
+The numerical loss $L_{\rm num}$ is a sum of nonnegative terms from backward Euler. At each node it includes $RT[c^n\ln(c^n/c^{n+1})+c^{n+1}-c^n]$ integrated with the control-volume weights for each species. For small relative changes the mixing term uses a series starting at quadratic order to avoid cancellation. The electric part is $\sum_{\rm intervals}\Delta x(\Delta D)^2/(2\epsilon)$. `residual` subtracts the left side from the right. With blocking ends and constant potential the free energy should decrease. The discrete work uses old electrode charge and new reservoir electrochemical potentials. It is a check of the time discretization, especially for prescribed jumps. Resolve the physical waveform before interpreting dissipated heat.
 
 ## Current research and scope
 
