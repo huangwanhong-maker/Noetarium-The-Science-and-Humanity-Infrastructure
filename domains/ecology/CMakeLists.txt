@@ -15,10 +15,13 @@
 #   connectivity   habitat as a network: the integral index and the probability of connectivity with the importance of each
 #                  patch split into its intra, flux and connector parts; least-cost distances on a resistance surface (morphe's
 #                  Dijkstra) and circuit theory's effective resistances and current (physis's Kirchhoff networks)
+#   accounts       physical extent, paired condition, carbon stock and service flows on matched grids
+#   occupancy      multi-season state changes, observation effort and conditional site counts
+#   conservation   target representation under budget and uncertain climate scenarios
 #
 # The domain declares geography, climate and evolution (module.json), whose C++ it does not yet use, and stands here on the
-# foundations: calx (linalg, random, verification), morphe (combinatorics), physis (discretisation), tyche (classes) and
-# peira. Inside Noetarium they are the sibling foundations, added here when no larger project has added them.
+# foundations: calx (linalg, optimisation, random, verification), morphe (combinatorics), physis (discretisation), tyche (classes) and
+# peira (detection). Inside Noetarium they are the sibling foundations, added here when no larger project has added them.
 
 cmake_minimum_required(VERSION 3.20)
 project(ecology LANGUAGES CXX)
@@ -84,3 +87,9 @@ ecology_module(connectivity LIBRARIES calx::linalg morphe::combinatorics physis:
 ecology_module(ecosystems)
 ecology_module(soils LIBRARIES calx::linalg)
 ecology_module(communities LIBRARIES calx::linalg)
+ecology_module(occupancy LIBRARIES peira::detection calx::optimisation calx::linalg)
+ecology_module(conservation)
+ecology_module(accounts LIBRARIES ecology::ecosystems)
+if(ECOLOGY_CHECKS)
+  target_link_libraries(check_ecology_conservation PRIVATE ecology::connectivity ecology::ecosystems ecology::occupancy)
+endif()

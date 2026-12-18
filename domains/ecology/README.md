@@ -1,6 +1,8 @@
 # ecology
 
-*Status: draft (2026-11-13; [ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Field, height 5, on geography, climate and evolution; C++ from the start, 144 checks.* Founded with code at the user's request, ahead of its place in tier 3, for the life of cities: its first object is a forest of individual trees, counted, named, measured once and planted by people; its theory note is [the-urban-forest.md](theory/the-urban-forest.md). Planned before then: Organisms among each other and in their environment: populations and their growth, the interactions that join species into communities, behaviour, biodiversity and its measures, the distributions of species and the biogeography that explains them, the flows of energy and matter through ecosystems, and the fisheries that harvest them. Behavioural ecology, biodiversity, biogeography and fisheries are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is tier 3.7 of the [README's order](../../README.md#46-the-order-of-implementation).
+*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its eleven C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
+
+For a landscape assessment, begin with [physical ecosystem accounts](accounts/) to separate changes in area, condition, data coverage, carbon stocks and actual service flows. Use [dynamic occupancy](occupancy/) when field visits can miss a species. Compare [conservation portfolios](conservation/) across scenarios, with explicit targets and costs. Each guide includes assumptions, a C++ example and an optional independent Python reference calculation.
 
 ## 1. Purpose
 
@@ -19,11 +21,27 @@
 | `populations` | Stage-classified models from vital rates (Lefkovitch); λ, the stable structure, reproductive values, sensitivities and elasticities to entries and to vital rates (calx's non-negative matrices); life expectancy by stage and R₀; projection with an input and its equilibrium; what a constant input sustains and its exact sensitivities; demographic stochasticity. Logistic, delayed and harvested growth, Fisher–KPP spread: planned | draft (24 checks) |
 | `forest` | A forest as an inventory of trees: allometry as declared schemes (biomass, roots, carbon; height and crown where a scheme states them), with the rank each estimate matched and the range of its source; composition against declared limits by rank; size classes; increments from one inventory; the stock of carbon; the forest's future with exact moments, the planting that holds carbon, and the stage model a forest implies; crowns on a grid, and the canopy the residents of each cell live under | draft (48 checks) |
 | `connectivity` | Habitat as a network: the integral index and the probability of connectivity with each patch's importance split into intra, flux and connector parts; least-cost distances (morphe's Dijkstra) and circuit theory's effective resistances and current on resistance grids (physis's Kirchhoff networks) | draft (22 checks) |
-| `communities` | Interacting populations: Lotka–Volterra and consumer–resource models, the replicator equation, food webs and the niche model, May's stability of random communities, assembly | planned |
+| `communities` | [Metapopulation capacity and community dynamics](communities/include/ecology/communities/communities.hpp), interior equilibria and stability bounds | draft (10 checks) |
+| `soils` | [Compartmental and microbial soil carbon models](soils/include/ecology/soils/soils.hpp), steady states, transit times and input changes | draft (11 checks) |
+| [`occupancy`](occupancy/) | Repeated surveys, transitions between seasons, detection, coefficient uncertainty and conditional site counts | draft (72 checks) |
+| [`conservation`](conservation/) | Budgeted portfolio search with required and excluded sites, coverage targets and alternative scenarios | draft (70 checks) |
+| [`accounts`](accounts/) | Spatial extent, condition on paired cells, changes in known carbon stocks and physical service delivery to users | draft (74 checks) |
 | `behaviour` | Behavioural ecology: optimal foraging and the marginal value theorem (Charnov 1976), movement as random walks read from tracks, evolutionary games of behaviour | planned |
-| `distributions` | Occurrences (GBIF, OBIS) against climate and terrain: species distribution models as point processes, ranges, biomes on climate's classes, island biogeography; occupancy from repeated surveys is peira's, used by the Urban Studio's plug-in | planned |
-| `ecosystems` | Ecosystem services on a grid of land cover, InVEST's four closed-form models (ADR 0109): carbon stored in four pools; habitat quality under threats decaying linearly or exponentially, with the half-saturation curve; the annual water yield by Budyko's curve in Fu's form; soil loss by RUSLE with McCool's L and S. Every coefficient declared by the caller. Planned: trophic levels, primary production from NDVI, nutrient cycles, ecosystem accounts (SEEA) | draft (17 checks) |
+| `distributions` | Occurrences (GBIF, OBIS) against climate and terrain: species distribution models as point processes, ranges, biomes on climate's classes, island biogeography; Peira supplies single-season detection models and `occupancy` covers transitions across seasons | planned |
+| `ecosystems` | Ecosystem services on a grid of land cover, InVEST's four closed-form models (ADR 0109): carbon stored in four pools; habitat quality under threats decaying linearly or exponentially, with the half-saturation curve; the annual water yield by Budyko's curve in Fu's form; soil loss by RUSLE with McCool's L and S. Every coefficient declared by the caller. Planned: trophic levels, primary production from NDVI, nutrient cycles | draft (17 checks) |
 | `fisheries` | Stock assessment: surplus production (Schaefer), stock and recruitment (Beverton–Holt, Ricker), yield per recruit, maximum sustainable yield | planned |
+
+### Run the checks
+
+With the Calx, Morphe, Physis, Tyche and Peira submodules present, run these commands from the repository root.
+
+```sh
+cmake -S domains/ecology -B build/ecology -DCMAKE_BUILD_TYPE=Release
+cmake --build build/ecology --parallel 2
+ctest --test-dir build/ecology --output-on-failure
+```
+
+The eleven programs exercise 381 checks. Add `-R '^check_ecology_(accounts|occupancy|conservation)$'` to the CTest command to select the three monitoring and planning programs. They need no external datasets.
 
 ## 3. Dependencies
 
@@ -34,9 +52,9 @@
 | evolution | Phylogeny (phylogenetic diversity), population genetics |
 | physis | `discretisation` (Kirchhoff networks, for circuits of habitat); later `dynamics`, `chemistry` (reaction–diffusion, for spread), `statistical_mechanics` (birth–death processes) |
 | tyche | `classes` (diversity and the number of classes, its decision 0017); later regression, spatial statistics and point processes |
-| peira | Imperfect detection (its decision 0008), through the API for occupancy; declared for surveys and cohorts |
+| peira | Survey observations, single-season comparisons and survey designs for imperfect detection |
 | morphe | `combinatorics` (shortest paths, for patches and least-cost distances) |
-| calx | `linalg` (non-negative matrices, its decision 0016), random numbers, verification |
+| calx | `linalg`, `optimisation`, random numbers and verification |
 
 Physiology will be declared when `ecosystems` needs photosynthesis, or the metabolic theory of ecology (Brown et al. 2004).
 
