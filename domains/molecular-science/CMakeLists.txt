@@ -120,7 +120,12 @@ endif()
 molecular_science_module(open_shell LIBRARIES molecular_science::electronic molecular_science::geometry)
 molecular_science_module(dft LIBRARIES molecular_science::electronic calx::quadrature)
 molecular_science_module(learned LIBRARIES molecular_science::geometry calx::linalg)
-molecular_science_module(quantum_dynamics LIBRARIES molecular_science::dft molecular_science::dynamics)
+molecular_science_module(quantum_dynamics LIBRARIES molecular_science::dft molecular_science::dynamics
+                         calx::transforms physis::quantum)
+if(MOLECULAR_SCIENCE_CHECKS)
+  calx_add_check(check_molecular_science_wavepackets SOURCES quantum_dynamics/tests/check_wavepackets.cpp
+                 LIBRARIES molecular_science::quantum_dynamics molecular_science::spectra)
+endif()
 molecular_science_module(pathways LIBRARIES molecular_science::geometry)
 molecular_science_module(kinetics LIBRARIES calx::linalg)
 if(MOLECULAR_SCIENCE_CHECKS)

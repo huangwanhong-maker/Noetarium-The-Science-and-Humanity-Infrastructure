@@ -39,7 +39,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`open_shell`](open_shell/) | Unrestricted Hartree–Fock, UMP2, spin diagnostics and analytic UHF forces for radicals, ions and symmetry breaking | draft |
 | [`dft`](dft/) | Restricted Kohn–Sham LDA, molecular grids and local exchange and correlation | draft |
 | [`learned`](learned/) | Invariant energy and force fitting, held-out energies and committee spread | draft |
-| [`quantum_dynamics`](quantum_dynamics/) | Electronic energy surfaces, finite-difference forces and small Born–Oppenheimer trajectories | draft |
+| [`quantum_dynamics`](quantum_dynamics/) | Electronic energy surfaces, finite-difference forces, Born–Oppenheimer trajectories and [coupled nuclear wavepackets, scattering and absorption](quantum_dynamics/wavepackets.md) | draft |
 | [`kinetics`](kinetics/) | Reversible and directed Markov state models, reactive paths, finite-window protocols, lag validation and grouped uncertainty | draft |
 | [`pathways`](pathways/) | Climbing-image nudged elastic band, saddle verification and basin connectivity checks | draft |
 | [`thermochemistry`](thermochemistry/) | Molecular partition functions, [rotors and rovibration](thermochemistry/nuclear.md), NASA7 fits, transition-state rates, Gibbs equilibrium and [thermodynamic response](thermochemistry/sensitivity.md) | draft |
@@ -54,7 +54,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | morphe | `combinatorics` (graphs, canonical forms, automorphisms), `topology` (cycles over ℤ/2), `algebra` (group actions, Burnside's and Pólya's counting, characters) |
 | syntaxis | `stacked`: words of simplices glued along faces, their canonical reading and their stochastic grammar (syntaxis's decision 0008) |
 | physis | point groups and their character tables, `geometry` (rotations), `mechanics` (motion from a discrete action), `quantum`, `chemistry` (reaction networks, mass action and their Markov chains), `statistical_mechanics` and SI constants |
-| calx | linear algebra and the symmetric eigenproblem, optimisation, Störmer–Verlet and RATTLE, special functions |
+| calx | linear algebra and the symmetric eigenproblem, optimisation, Störmer–Verlet and RATTLE, special functions and multidimensional FFTs |
 
 The general solvers live in the foundations. The small-order Boys recurrence used for s and p integrals is internal to the electronic model.
 
@@ -68,7 +68,7 @@ cmake --build build/molecules --parallel 3
 ctest --test-dir build/molecules --output-on-failure
 ```
 
-The C++ checks cover the graph and syntax libraries, energies and forces, dynamics, thermochemistry, correlated states, sampling and spectra. Optional PySCF comparisons read from `data/cache` or the directory named by `SCIENCE_CACHE`. For both fields, the [combined instructions](../chemistry/README.md) also build the energy calculator. The [methods survey](../chemistry/theory/computational-chemistry.md) gives the numerical comparisons and physical limits.
+The C++ checks cover the graph and syntax libraries, energies and forces, classical dynamics, [wavepacket propagation](quantum_dynamics/wavepackets.md), thermochemistry, correlated states, sampling and spectra. Optional PySCF comparisons read from `data/cache` or the directory named by `SCIENCE_CACHE`. For both fields, the [combined instructions](../chemistry/README.md) also build the energy calculator. The [methods survey](../chemistry/theory/computational-chemistry.md) gives the numerical comparisons and physical limits.
 
 The original two modules contribute 10 graph checks, including an RDKit comparison on 1,305 molecules, and 13 syntax checks. The study that founded the two modules, a grammar of QM9, ZINC250k and MOSES read at nested levels of context, a generation study and a semantic study of eight properties of QM9, is `research/experiments/2026-12-03-grammar-of-molecules/`; its paper is `docs/reports/2026-12-03-grammar-of-molecules/`, and the formal grammar and its variants are stated in its Sections 4 and 10 and summarised in [theory/molecules-as-words.md](theory/molecules-as-words.md).
 

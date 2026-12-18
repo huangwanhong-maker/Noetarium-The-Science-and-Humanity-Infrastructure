@@ -1,6 +1,13 @@
-# Born–Oppenheimer molecular dynamics
+# Molecular quantum dynamics
 
-The C++20 target `molecular_science::quantum_dynamics` turns a molecular electronic calculation into a force callback for [geometry](../geometry/README.md) and [dynamics](../dynamics/README.md). In [Born–Oppenheimer dynamics](https://pyscf.org/user/md.html) classical nuclei move on an electronic potential energy surface. This implementation recomputes the electronic state at each geometry. It is intended for small isolated molecules.
+The C++20 target `molecular_science::quantum_dynamics` offers two descriptions of nuclear motion.
+
+- [Coupled nuclear wavepackets](wavepackets.md) propagate complex amplitudes on one or more supplied diabatic surfaces in atomic units. The guide covers conical intersections, energy-resolved scattering, tunneling and vibronic absorption.
+- [Born–Oppenheimer molecular dynamics](include/molecular_science/quantum_dynamics/born_oppenheimer.hpp) calculates a single electronic surface and its forces on demand for a classical trajectory in nm and ps.
+
+## Born–Oppenheimer molecular dynamics
+
+`BornOppenheimer` turns a molecular electronic calculation into a force callback for [geometry](../geometry/README.md) and [dynamics](../dynamics/README.md). In [Born–Oppenheimer dynamics](https://pyscf.org/user/md.html) classical nuclei move on an electronic potential energy surface. This implementation recomputes the electronic state at each geometry. It is intended for small isolated molecules.
 
 ## From a bond minimum to a trajectory
 
@@ -38,11 +45,13 @@ The callback uses STO-3G for H through Ne. At each nuclear displacement the basi
 
 For each Cartesian coordinate define D(h) = [E(x+h) − E(x−h)]/(2h). The force is −D(h) for order 2 and −[4D(h) − D(2h)]/3 for order 4. Differences are taken in hartree before conversion to molar energy. The default `Options::step_nm` is 0.00005 and `order` is 4. One force call for N ≥ 2 takes 6N + 1 or 12N + 1 electronic calculations respectively. The virial is Σ (rᵢ − r₀) · Fᵢ, with the first nucleus as origin. The callback leaves any net force or torque from numerical errors visible.
 
-A failed SCF, unresolved displacement or collision at a stencil point aborts the calculation. The default SCF limits on changes in energy and density are 10⁻¹² hartree and 10⁻¹¹ per matrix element. Tighten them for difficult derivatives. Compare displacement sizes, DFT grid resolutions, nuclear time steps and conserved quantities separately. Very small differences amplify roundoff, incomplete SCF convergence and integration noise. A converged iteration may follow the wrong electronic state. State crossings, open shells, nonadiabatic transitions and nuclear quantum dynamics are outside scope. A near-degenerate reference can invalidate MP2.
+A failed SCF, unresolved displacement or collision at a stencil point aborts the calculation. The default SCF limits on changes in energy and density are 10⁻¹² hartree and 10⁻¹¹ per matrix element. Tighten them for difficult derivatives. Compare displacement sizes, DFT grid resolutions, nuclear time steps and conserved quantities separately. Very small differences amplify roundoff, incomplete SCF convergence and integration noise. A converged iteration may follow the wrong electronic state. The `BornOppenheimer` force callback excludes state crossings, open shells, nonadiabatic transitions and nuclear quantum dynamics. A near-degenerate reference can invalidate MP2.
 
 ## Checks
 
-[The numerical tests](tests/check_quantum_dynamics.cpp) use [analytic PySCF gradients](https://pyscf.org/pyscf_api_docs/pyscf.grad.html) for H₂ and distorted water at RHF, water at MP2, HeH⁺ with a complete two-electron active space, and H₂ using LDA with grid response enabled. The largest atomic force difference in the wave-function cases was 5.93 × 10⁻⁶ kJ mol⁻¹ nm⁻¹. For LDA the difference was 0.00371 kJ mol⁻¹ nm⁻¹ with the default grid. The tests also measure finite-difference order, net force and torque, the virial under coordinate scaling and failed calculations.
+The [wavepacket checks](tests/check_wavepackets.cpp) cover full quantum propagation, scattering amplitudes, conical intersections and vibrational line strengths. The [guide](wavepackets.md) details the reference models and reproduces the calculations.
+
+[The Born–Oppenheimer tests](tests/check_quantum_dynamics.cpp) use [analytic PySCF gradients](https://pyscf.org/pyscf_api_docs/pyscf.grad.html) for H₂ and distorted water at RHF, water at MP2, HeH⁺ with a complete two-electron active space, and H₂ using LDA with grid response enabled. The largest atomic force difference in the wave-function cases was 5.93 × 10⁻⁶ kJ mol⁻¹ nm⁻¹. For LDA the difference was 0.00371 kJ mol⁻¹ nm⁻¹ with the default grid. The tests also measure finite-difference order, net force and torque, the virial under coordinate scaling and failed calculations.
 
 For RHF/STO-3G H₂ with 1.008 Da per atom, a root of the analytic radial gradient gives 1.34591936 bohr. The [PySCF analytic Hessian](https://pyscf.org/pyscf_api_docs/pyscf.hessian.html) gives a harmonic stretch of 5480.7682 cm⁻¹. The computed stretch differs by 0.0002 cm⁻¹. These are finite-basis calculations, so agreement with the numerical reference does not imply spectroscopic accuracy.
 
