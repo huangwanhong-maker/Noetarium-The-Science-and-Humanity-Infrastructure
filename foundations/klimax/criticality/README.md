@@ -2,6 +2,8 @@
 
 A rounded peak in the susceptibility of a finite box may move as the box grows. Compare several sizes at fixed shape and boundary conditions, record the drift and ask how much independent information supports the intersection. These calculations require equilibrium samples at known inverse temperatures, or a joint density of states. For recovery rates from an observed time series see [Kinesis transitions](../../kinesis/transitions/).
 
+For repeated noisy measurements, the [relaxation guide](relaxation.md) shows how a shared external signal can bias a recovery estimate even when its statistical error looks small.
+
 Link `klimax::criticality`. The headers are pure C++20.
 
 ## A calculation with no sampling error

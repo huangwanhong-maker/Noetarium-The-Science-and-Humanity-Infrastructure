@@ -72,7 +72,10 @@ klimax_module(manifold
 
 klimax_module(fock)
 
-klimax_module(criticality)
+klimax_module(criticality LIBRARIES calx::optimisation)
+if(KLIMAX_CHECKS)
+  calx_add_check(check_klimax_relaxation SOURCES criticality/tests/check_relaxation.cpp LIBRARIES klimax::criticality)
+endif()
 
 klimax_module(normflow)
 
