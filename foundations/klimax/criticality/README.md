@@ -10,6 +10,8 @@ For a system whose activity can cease permanently, [finite absorbing rings](acti
 
 For a recorded sequence of bursts, [event catalogues and likelihood tests](bursts.md) examine how time resolution, missing data and detection thresholds change a comparison of size distributions.
 
+For repeated records, [time reversal](reversal.md) distinguishes a directional current in a hidden system from the part visible to a sensor. Compare several lags with a joint test over whole records.
+
 Link `klimax::criticality`. The headers are pure C++20.
 
 ## A calculation with no sampling error
