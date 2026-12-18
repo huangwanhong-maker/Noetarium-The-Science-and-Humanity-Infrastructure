@@ -9,6 +9,7 @@
 #               value of knowing which option is best (tyche's decision table over draws)
 #   adoption    adopt, reject or study first: EVPI and EVSI for a normal net value (tyche), the study worth doing, the robustness
 #               of the choice over bounds on a unit's worth
+#   pathways    monitoring and contingent adaptation with nested risk, pathwise budgets and service limits
 #
 # The domain stands on the foundations alone (module.json): tekmerion (warrant), peira (synthesis), nomos (appraisal), tyche
 # (decision), apodeixis (verdicts), morphe (acyclic relations), calx (random streams, verification), and physis as the siblings'
@@ -76,6 +77,17 @@ policy_module(adoption LIBRARIES policy::options tyche::decision)
 policy_module(learning LIBRARIES policy::change peira::survival)
 policy_module(discovery)
 policy_module(robustness LIBRARIES calx::optimisation)
+
+add_library(policy_pathways INTERFACE)
+add_library(policy::pathways ALIAS policy_pathways)
+target_include_directories(policy_pathways INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/pathways/include)
+target_compile_features(policy_pathways INTERFACE cxx_std_20)
+target_link_libraries(policy_pathways INTERFACE policy::robustness tyche::decision)
 if(POLICY_CHECKS)
+  foreach(topic risk planner audit capacity)
+    calx_add_check(check_policy_pathways_${topic} SOURCES pathways/tests/check_${topic}.cpp LIBRARIES policy::pathways)
+  endforeach()
+  add_executable(example_policy_baltimore EXCLUDE_FROM_ALL pathways/examples/baltimore.cpp)
+  target_link_libraries(example_policy_baltimore PRIVATE policy::pathways)
   target_link_libraries(check_policy_robustness PRIVATE tyche::decision)
 endif()

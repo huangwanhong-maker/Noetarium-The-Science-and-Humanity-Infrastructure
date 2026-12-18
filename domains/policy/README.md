@@ -2,7 +2,7 @@
 
 *Status: draft (2026-11-15).* A field at height 0 on the foundations, C++ from the start ([ADR 0114](../../development/decisions/0114-evidence-based-policy-and-interpretation-by-models.md)). It serves **use** and **research**: what a public intervention is meant to do, how far that is shown, whether it will work in a place, and whether to adopt it, reject it, or learn more first.
 
-For decisions under deep uncertainty, start with [scenario discovery](discovery/) to identify conditions associated with a service failure. Use [robust appraisal](robustness/) to compare plans under incomplete preferences or probability information. The [environment and resilience survey](../../docs/environment-and-resilience.md) connects these methods to physical and household outcomes.
+For decisions under deep uncertainty, start with [scenario discovery](discovery/) to identify conditions associated with a service failure. Use [robust appraisal](robustness/) to compare plans under incomplete preferences or probability information. [Adaptation pathways](pathways/) determine when to monitor and how to respond as new evidence arrives, given resource and service limits. The [environment and resilience survey](../../docs/environment-and-resilience.md) connects these methods to physical and household outcomes.
 
 ## 1. Concepts
 
@@ -23,6 +23,7 @@ For decisions under deep uncertainty, start with [scenario discovery](discovery/
 |---|---|---|
 | [`discovery`](discovery/) | Weighted search for interpretable failure regions in a scenario ensemble, with independent evaluation | draft |
 | [`robustness`](robustness/) | Necessary and possible preferences, worst regret, probability restrictions, expected shortfall and service constraints | draft |
+| [`pathways`](pathways/) | Sequential adaptation under partial observation, monitoring value, pathwise budgets, nested risk and the probability of any service breach | draft, 274 checks |
 | [`change`](change/include/policy/change/change.hpp) | Theories of change in a written form; links shown, not shown, or shown against; the strongest path and its weakest link by dynamic programming; gaps on every path; the support factors a path needs; Wright's rule and its enclosure | draft: 16 checks |
 | [`evidence`](evidence/include/policy/evidence/evidence.hpp) | A body of studies pooled by peira (random effects, the prediction interval, Egger's test) and graded by a declared scheme with factors read off the synthesis; set on a link of a theory | draft: 7 checks |
 | [`transfer`](transfer/include/policy/transfer/transfer.hpp) | Cartwright and Hardie's argument with the support factors of the theory's path; the effect to expect here, carried over or transported through strata | draft: 9 checks |
@@ -34,7 +35,7 @@ Planned: `monitoring` (the evaluation designed with the adoption: its power for 
 
 ## 3. Checks
 
-`node domains/policy/tests/run-tests.mjs` builds the C++ and runs its eight check programs (259 checks). They are held to answers known in closed form or by another route:
+`node domains/policy/tests/run-tests.mjs` builds the C++ and runs twelve check programs (533 checks). They are held to answers known in closed form or by another route.
 
 - the strongest path against every path enumerated on 300 random theories;
 - the enclosure against the corners of the coefficients' box;
@@ -45,6 +46,7 @@ Planned: `monitoring` (the evaluation designed with the adoption: its power for 
 - the size of the study against its neighbours;
 - the switching worth against a zero net value;
 - a programme of three invented participants whose every need, action state, result, claim and format is worked by hand, and the pace of completion against Kaplan and Meier's product by hand (24/35).
+- adaptive rules against exhaustive enumeration, local worst-case loss against linear programs, and information values against Tyche.
 
 The new decision methods have independent references in NumPy and SciPy. Run the following from the repository root with Calx, Morphe, Physis, Tyche, Peira, Nomos, Apodeixis and Tekmerion initialized.
 
@@ -53,6 +55,8 @@ node development/tools/check-field-methods.mjs --suite=decisions --offline --ver
 python domains/policy/robustness/tests/reference.py
 python domains/policy/discovery/tests/reference.py
 ```
+
+The [optional Baltimore example](pathways/#reproduce-and-test) uses public tide gauge measurements as stresses in a hypothetical infrastructure decision. It compares the chosen actions and scores with independent enumeration of all 117 feasible policies.
 
 ## 4. Dependencies
 
