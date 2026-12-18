@@ -116,12 +116,12 @@ try {
     const lean = join(root, 'formal', 'lean');
     const dest = join(build, 'lean');
     mkdirSync(join(dest, 'Noetarium', 'Mathematics'), { recursive: true });
-    for (const name of ['Finite', 'Word', 'Exchange', 'Readout', 'Reversal']) {
+    env.LEAN_PATH = dest;
+    for (const name of ['Finite', 'Word', 'Exchange', 'Readout', 'Reversal', 'Area', 'Risk']) {
       const stem = 'Noetarium/Mathematics/' + name + 'Certificates';
       run('lean', ['-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-DwarningAsError=true',
         '-o', join(dest, stem + '.olean'), stem + '.lean'], lean);
     }
-    env.LEAN_PATH = dest;
     run('lean', ['-DwarningAsError=true', 'Tests/FiniteCertificates.lean'], lean);
   }
 } finally {

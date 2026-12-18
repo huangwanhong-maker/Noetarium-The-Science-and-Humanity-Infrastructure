@@ -238,6 +238,8 @@ until the gap closes. `threshold` and `price` report the raw dual variables.
 At differentiable points, sensitivity to radius is $\lambda/\alpha$.
 Alternative support choices at ties can return different witnesses.
 
+The [Lean proofs](../../../formal/lean/Noetarium/Mathematics/#disaster-liquidity-and-upper-tails) check the exact transport reduction and both bounds for supplied certificates. They include the nonuniform cost example from the C++ tests.
+
 These are floating-point bounds. The default tolerance is
 $2\times10^{-8}$ times a cost scale from the range of net outlays,
 borrowing costs with zero reserve and line, and maximum setup fees.

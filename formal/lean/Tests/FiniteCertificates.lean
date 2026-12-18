@@ -5,6 +5,8 @@ import Noetarium.Mathematics.WordCertificates
 import Noetarium.Mathematics.ExchangeCertificates
 import Noetarium.Mathematics.ReadoutCertificates
 import Noetarium.Mathematics.ReversalCertificates
+import Noetarium.Mathematics.AreaCertificates
+import Noetarium.Mathematics.RiskCertificates
 
 open Lean Elab Command
 
@@ -16,7 +18,9 @@ run_cmd do
                    `Noetarium.Mathematics.WordCertificates,
                    `Noetarium.Mathematics.ExchangeCertificates,
                    `Noetarium.Mathematics.ReadoutCertificates,
-                   `Noetarium.Mathematics.ReversalCertificates]
+                   `Noetarium.Mathematics.ReversalCertificates,
+                   `Noetarium.Mathematics.AreaCertificates,
+                   `Noetarium.Mathematics.RiskCertificates]
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut reports := #[]
   for mod in modules do
@@ -137,3 +141,68 @@ example : squares (orientations [2,-1,5] 3) = 312 := by decide +kernel
 example : rewind Bool.not [false,false,true] = [false,true,true] := by decide +kernel
 
 end ReversalExamples
+
+namespace CoverageExamples
+open Bilateral
+private def bins := [false, true]
+private def a (i : Bool) : Rat := if i then 1 else 2
+private def w (i j : Bool) : Rat := if i && !j then 0 else 1
+private def x (i : Bool) : Rat := if i then 8 else 2
+private def avg (j : Bool) : Rat := if j then 5 else 2
+
+example : total bins (Area.push bins w x) = 12 ∧
+    total bins (fun i => (x i - 4)^2 * a i) = 24 ∧
+    total bins (fun j => (avg j - 4)^2 * total bins (fun i => w i j)) = 6 ∧
+    total bins (fun j => total bins (fun i => (x i - avg j)^2 * w i j)) = 18 := by
+  decide +kernel
+
+example : total bins (fun j => (avg j - 4)^2 * total bins (fun i => w i j)) ≤
+    total bins (fun i => (x i - 4)^2 * a i) := by
+  apply Area.reduced_variation bins a x bins w avg 4
+  · intro i _ j _
+    cases i <;> cases j <;> decide +kernel
+  · intro i _
+    cases i <;> decide +kernel
+  · intro j _
+    cases j <;> decide +kernel
+end CoverageExamples
+
+-- The nonuniform transport case in policy/liquidity/tests/check_liquidity.cpp.
+namespace TailExamples
+open Risk
+private def origins := [false, true]
+private def days := [0,1,2]
+private def p (i : Bool) : Rat := if i then 3/10 else 7/10
+private def c (i : Bool) (j : Nat) : Rat :=
+  if i then (if j = 0 then 1 else if j = 1 then 0 else 2)
+  else (if j = 0 then 0 else if j = 1 then 1 else 4)
+private def loss (j : Nat) : Rat := if j = 0 then 0 else if j = 1 then 10 else 30
+private def slack (i : Bool) : Rat := if i then 10 else 0
+private def m (i : Bool) (j : Nat) : Rat :=
+  if i then (if j = 0 then 0 else if j = 1 then 1/10 else 1/5) else 0
+private def free (i : Bool) (j : Nat) : Rat := if j = i.toNat then 1 else 0
+private def valid (t : Bool → Nat → Rat) := Tail origins days p c (3/10) (2/5) t
+
+example : valid m := by
+  refine ⟨?_, ?_, by decide +kernel, by decide +kernel⟩
+  · intro i _ j hj
+    simp [days] at hj
+    rcases hj with rfl|rfl|rfl <;> cases i <;> decide +kernel
+  · intro i _
+    cases i <;> decide +kernel
+
+example : incoming origins (complete days p m free) 0 = 7/10 ∧
+          incoming origins (complete days p m free) 1 = 1/10 ∧
+          incoming origins (complete days p m free) 2 = 1/5 ∧
+          score origins days m (fun _ => loss) / (3/10) = 70/3 := by decide +kernel
+
+example (t : Bool → Nat → Rat) (h : valid t) :
+    score origins days t (fun _ => loss) ≤ 70/3 * (3/10) := by
+  refine Rat.le_trans (Tail.dual h loss 0 10 slack (by decide +kernel) ?_ ?_) ?_
+  · intro i _
+    cases i <;> decide +kernel
+  · intro i _ j hj
+    simp [days] at hj
+    rcases hj with rfl|rfl|rfl <;> cases i <;> decide +kernel
+  · decide +kernel
+end TailExamples

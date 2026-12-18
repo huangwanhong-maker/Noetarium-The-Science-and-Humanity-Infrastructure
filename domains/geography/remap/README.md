@@ -51,6 +51,8 @@ $$
 
 On full coverage of the source by disjoint targets, summing $A_{ji}$ over $j$ gives $A_i$. This is the conservation identity. An average of equally weighted destination means has no such identity. Geographic masks alone do not reveal whether two coastlines agree at subpixel scale. Use finer geometry if the assumption of uniform coverage is unsuitable. Zero fractions exclude cells entirely, even in `totals`. Only zero-coverage entries may have nonfinite field values.
 
+The [Lean proofs](../../../formal/lean/Noetarium/Mathematics/#spatial-support-and-aggregation) cover these budgets, first moments, the transpose and the loss of spatial variation when averaging over larger cells. They take the overlaps as inputs.
+
 ### Geometry and reconstruction
 
 [Grid and plan](include/geography/remap/grid.hpp) separate longitude and latitude intersections. Memory for the plan scales with axis lengths and their one-dimensional contacts. Each application traverses the products of intersecting axis lists. A longitude axis spans at most one turn. Use an exact 360° span for periodic slopes. Multiple pieces of the same pair across a seam are combined, including their first moments.
