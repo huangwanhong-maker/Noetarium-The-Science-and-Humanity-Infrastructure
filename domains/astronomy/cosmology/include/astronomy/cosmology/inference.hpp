@@ -44,9 +44,21 @@ namespace astronomy::cosmology {
 class CorrelatedErrors {
  public:
   CorrelatedErrors() = default;
-  explicit CorrelatedErrors(const calx::linalg::Matrix& covariance) : n_(covariance.n), l_(covariance.n * (covariance.n + 1) / 2) {
+  explicit CorrelatedErrors(const calx::linalg::Matrix& covariance, double symmetry_tolerance = 1e-12)
+      : n_(covariance.n), l_(covariance.n * (covariance.n + 1) / 2) {
+    if (covariance.a.size() != n_ * n_ || !(symmetry_tolerance >= 0 && std::isfinite(symmetry_tolerance)))
+      throw std::invalid_argument("CorrelatedErrors: malformed matrix or invalid tolerance");
+    for (std::size_t i = 0; i < n_; ++i)
+      if (!(covariance(i, i) > 0 && std::isfinite(covariance(i, i))))
+        throw std::domain_error("CorrelatedErrors: expected positive finite variances");
     for (std::size_t j = 0; j < n_; j++)
-      for (std::size_t i = j; i < n_; i++) at(i, j) = covariance(i, j);
+      for (std::size_t i = j; i < n_; i++) {
+        const double a = covariance(i, j), b = covariance(j, i);
+        const double tolerance = symmetry_tolerance * std::sqrt(covariance(i, i)) * std::sqrt(covariance(j, j));
+        if (!(std::abs(a - b) <= tolerance))
+          throw std::domain_error("CorrelatedErrors: asymmetric or nonfinite covariance");
+        at(i, j) = a + (b - a) * .5;
+      }
     // by rows, so that the inner products run along memory
     for (std::size_t i = 0; i < n_; i++) {
       double* ri = &l_[i * (i + 1) / 2];
@@ -54,7 +66,7 @@ class CorrelatedErrors {
         const double* rj = &l_[j * (j + 1) / 2];
         double s = ri[j];
         for (std::size_t k = 0; k < j; k++) s -= ri[k] * rj[k];
-        if (i == j) { if (!(s > 0)) throw std::domain_error("CorrelatedErrors: a covariance that is positive"); ri[i] = std::sqrt(s); }
+        if (i == j) { if (!(s > 0 && std::isfinite(s))) throw std::domain_error("CorrelatedErrors: a covariance that is positive"); ri[i] = std::sqrt(s); }
         else ri[j] = s / rj[j];
       }
     }
@@ -62,6 +74,7 @@ class CorrelatedErrors {
   std::size_t size() const { return n_; }
   // L⁻¹ r, whose square is χ²
   std::vector<double> whiten(std::vector<double> r) const {
+    if (r.size() != n_) throw std::invalid_argument("CorrelatedErrors: one residual per observation");
     for (std::size_t i = 0; i < n_; i++) {
       const double* ri = &l_[i * (i + 1) / 2];
       double s = r[i];
@@ -113,6 +126,7 @@ class Supernovae {
  public:
   // Pantheon+'s table and covariance; those beyond `nearest` and of the Hubble flow.
   static Supernovae pantheon_plus(const std::string& table, const std::string& covariance, double nearest = 0.01) {
+    if (!(nearest >= 0 && std::isfinite(nearest))) throw std::invalid_argument("cosmology: invalid redshift cut");
     auto f = detail::open(table);
     std::string line, word;
     std::getline(f, line);
@@ -135,19 +149,23 @@ class Supernovae {
     auto g = detail::open(covariance);
     std::size_t n = 0;
     g >> n;
-    if (n != row) throw std::runtime_error("cosmology: a covariance of another size than the table");
+    if (!g || n != row || kept.empty()) throw std::runtime_error("cosmology: no selected supernovae or inconsistent table size");
     std::vector<double> all(n * n);
     for (double& v : all) if (!(g >> v)) throw std::runtime_error("cosmology: the covariance ends early");
     calx::linalg::Matrix c(kept.size());
-    for (std::size_t i = 0; i < kept.size(); i++) for (std::size_t j = 0; j < kept.size(); j++) c(i, j) = 0.5 * (all[kept[i] * n + kept[j]] + all[kept[j] * n + kept[i]]);
-    s.errors_ = CorrelatedErrors(c);
+    if (g >> word) throw std::runtime_error("cosmology: extra covariance entries");
+    for (std::size_t i = 0; i < kept.size(); i++) for (std::size_t j = 0; j < kept.size(); j++) c(i, j) = all[kept[i] * n + kept[j]];
+    // The published Pantheon+ triangles differ by up to 1.39e-6 in correlation units.
+    s.errors_ = CorrelatedErrors(c, 2e-6);
     s.ones_ = s.errors_.whiten(std::vector<double>(kept.size(), 1.0));
     for (const double v : s.ones_) s.norm_ += v * v;
     return s;
   }
   std::size_t size() const { return z_.size(); }
   const std::vector<double>& redshift() const { return z_; }
+  const std::vector<double>& heliocentric_redshift() const { return seen_; }
   const std::vector<double>& magnitude() const { return m_; }
+  const CorrelatedErrors& errors() const { return errors_; }
   struct Fit { double chi_squared = 0, magnitude = 0; };  // of (1), and M for the universe's own H₀
   Fit fit(const Distances& d) const {
     std::vector<double> r(z_.size());
@@ -181,6 +199,8 @@ class Oscillations {
     auto g = detail::open(covariance);
     calx::linalg::Matrix c(o.points_.size());
     for (double& v : c.a) if (!(g >> v)) throw std::runtime_error("cosmology: the covariance ends early");
+    std::string extra;
+    if (o.points_.empty() || g >> extra) throw std::runtime_error("cosmology: empty BAO sample or extra covariance entries");
     o.errors_ = CorrelatedErrors(c);
     o.covariance_ = c;
     return o;
@@ -188,6 +208,7 @@ class Oscillations {
   enum class Kind { mean, across, along };
   struct Point { double z = 0, value = 0; Kind kind = Kind::mean; };
   const std::vector<Point>& points() const { return points_; }
+  const CorrelatedErrors& errors() const { return errors_; }
   double error(std::size_t i) const { return std::sqrt(covariance_(i, i)); }
   static double expected(const Point& p, const Distances& d, double ruler) { return (p.kind == Kind::mean ? d.mean(p.z) : p.kind == Kind::across ? d.across(p.z) : d.along(p.z)) / ruler; }
   double chi_squared(const Distances& d, double ruler) const {
