@@ -2924,7 +2924,7 @@ A mask with two weighted caps mixes E into B even when the input B power vanishe
 
 ## 67. Shape, Response and Motion
 
-These six [numerical experiments](gallery-experiments/README.md) use small models with known constraints. The [C++ program](gallery-experiments/forms.cpp) checks those constraints before plotting.
+These twelve [numerical experiments](gallery-experiments/README.md) use small models with known constraints. The [first](gallery-experiments/forms.cpp) and [second](gallery-experiments/patterns.cpp) C++ programs check those constraints before plotting.
 
 ### 67.1 Circles and parabolas
 
@@ -2961,6 +2961,42 @@ In the [hyperbolic plane](https://github.com/huangwanhong-maker/physis/blob/d610
 The [trait model](../domains/evolution/phylogeny/comparative.md) conditions on the same three synthetic measurements twice. The right panel adds a tendency to return to zero. The curves show conditional means along each branch, and the bands include uncertainty at both endpoints. They describe a distribution of possible histories.
 
 [![Conditional mean and uncertainty along a tree under Brownian and Ornstein–Uhlenbeck models](../assets/gallery/matter-branches.png)](../assets/gallery/matter-branches.png)
+
+### 67.7 Spiral packing on a flower head
+
+On a spherical cap, repeated turns of $5/13$ of a revolution give exactly thirteen spokes. Changing the step by less than a degree to the golden angle gives a different [packing](../domains/developmental-biology/botany/). The minimum three-dimensional distance increases almost fourfold for these 377 points. The experiment fixes the radial placement and compares two angles.
+
+[![Sites on a spherical cap form thirteen spokes or a close-packed spiral pattern](../assets/gallery/matter-spirals.png)](../assets/gallery/matter-spirals.png)
+
+### 67.8 Two periods on a torus
+
+[Harmonic forms](https://github.com/huangwanhong-maker/physis/blob/62961d8cdbb2122d9d275776cf36b92110efb561/geometry/periods.md) integrate to one around one loop and zero around the other. The resulting chart wraps at both seams. Warm colours identify triangles that take up a larger share of area in the chart than on the surface.
+
+[![A triangulated torus and its periodic coordinates shaded by area change](../assets/gallery/matter-periods.png)](../assets/gallery/matter-periods.png)
+
+### 67.9 Changing the potential of one wall
+
+Two walls bound a [narrow slit](../domains/chemistry/solutions/confinement.md). The left wall stays at 40 mV. Equal potentials give a positive disjoining pressure, and opposite potentials give a negative one in this symmetric electrolyte. The curves on the right show the magnitudes.
+
+[![Potential profiles and magnitudes of attractive and repulsive pressure in an electrolyte](../assets/gallery/matter-walls.png)](../assets/gallery/matter-walls.png)
+
+### 67.10 Supporting a stellar density
+
+[Inverting a Plummer model](../domains/astronomy/stellar_dynamics/distribution.md) gives a negative distribution at high binding energy when the anisotropy radius drops below three quarters of the scale length. The moderate model on the right predicts a different velocity distribution along each of the three observing directions.
+
+[![Negative high-binding population in a radially biased model and three observable velocity profiles in a viable model](../assets/gallery/matter-orbits.png)](../assets/gallery/matter-orbits.png)
+
+### 67.11 Coupled quantum oscillators
+
+[Gaussian evolution](https://github.com/huangwanhong-maker/physis/blob/62961d8cdbb2122d9d275776cf36b92110efb561/quantum/gaussian.md) predicts the largest photon population for the largest reservoir squeezing. That same setting gives the largest transient peak in entanglement and the smallest late-time value among the three shown.
+
+[![Photon number increases monotonically while logarithmic negativity oscillates and approaches different limits](../assets/gallery/matter-oscillators.png)](../assets/gallery/matter-oscillators.png)
+
+### 67.12 Growth in two finitely presented groups
+
+Four possible first moves and three non-cancelling choices at every later step give $4\cdot3^{n-1}$ distinct words of length $n>0$ in the free group on two generators. Once the generators commute, the corresponding shell of the square lattice contains $4n$ points. The [word automaton](https://github.com/huangwanhong-maker/morphe/blob/63eaa64080cb2806a72a87f793cb63b1c56cf6e5/algebra/rewriting.md) obtains these counts by excluding all reducible factors.
+
+[![Distance shells of the square lattice and exact counts compared with a free group](../assets/gallery/matter-growth.png)](../assets/gallery/matter-growth.png)
 
 ## 68. Credits
 

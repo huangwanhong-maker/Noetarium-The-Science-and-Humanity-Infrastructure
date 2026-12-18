@@ -2,14 +2,15 @@
 
 ## Section 67 · Shape, response and motion
 
-The [six figures](../gallery.md#67-shape-response-and-motion) use synthetic
+The [twelve figures](../gallery.md#67-shape-response-and-motion) use synthetic
 inputs and thermal coefficients already in the library. Initialize calx,
 morphe, physis, syntaxis and tyche. No data download is needed.
 
 ```sh
 cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
-cmake --build build/gallery-experiments --target plot_forms
+cmake --build build/gallery-experiments --target plot_forms plot_patterns
 python docs/gallery-experiments/forms.py build/gallery-experiments
+python docs/gallery-experiments/patterns.py build/gallery-experiments
 ```
 
 [The generator](forms.cpp) writes tables in `forms-data` under the build
@@ -24,6 +25,15 @@ directory. [The renderer](forms.py) uses NumPy and Matplotlib and accepts
 | 17 | Evolve an open XX chain with symmetric sweeps, bond cap four and discarded weight target $10^{-14}$. Check one-particle probability and central-cut entropy at each output time. |
 | 18 | Compute intrinsic areas and geodesic tangents in the unit disk. Check Gauss–Bonnet for equilateral triangles with vertex radii from 0.005 to 0.99. |
 | 19 | Start from a normal root with mean zero and variance 0.25. Condition on three tips with measurement variance 0.015, diffusion rate 0.4 and attraction either zero or one. Check the marginal branch variances. |
+| 20 | Place 377 sites on a unit spherical cap with opening 1.15 radians. Recover both divergence angles from the positions. |
+| 21 | Cut a 44 by 24 torus mesh along axial and meridian periods. Check the signed chart area and each triangle orientation. |
+| 22 | Solve a monovalent electrolyte in 256 intervals at 141 separations. Check charge neutrality and the force direction. |
+| 23 | Invert a Plummer profile and integrate over unobserved velocities. Check normalization of all three projections. |
+| 24 | Compute two-mode covariances from vacuum. Check each mean photon number against the single-mode occupation law. |
+| 25 | Complete the square lattice presentation. Verify its confluence certificate and count canonical words in both groups. |
+
+[The second generator](patterns.cpp) writes `patterns-data` under the build
+directory. [Its renderer](patterns.py) supports the same output option.
 
 ## Section 66 · Tensors, photons and fields
 

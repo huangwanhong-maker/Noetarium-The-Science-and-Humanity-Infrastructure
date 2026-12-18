@@ -21,3 +21,5 @@ add_subdirectory(../../domains/developmental-biology developmental-biology)
 add_subdirectory(../../domains/evolution evolution)
 experiment(forms morphe::algebra physis::geometry physis::quantum
                  molecular_science::thermochemistry developmental_biology::tissues evolution::phylogeny)
+experiment(patterns morphe::algebra physis::geometry physis::quantum
+                    astronomy::stellar_dynamics chemistry::solutions developmental_biology::botany)
