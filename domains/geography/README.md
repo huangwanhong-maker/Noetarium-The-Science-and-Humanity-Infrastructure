@@ -10,6 +10,7 @@
 | Landscape analysis | Mapped patch structure, the effect of a single-cell change, coverage bounds and tests across thresholds | [draft in C++](landscape/) |
 | Change of support | Bayesian count disaggregation, exact control totals, joint uncertainty across target areas and a Melbourne census holdout | [draft in C++](disaggregation/) |
 | Spatial analysis | Conditional spatial scans for counts or binary marks, strata, Euclidean distances and travel-time catchments | [draft in C++](scan/) |
+| Terrain connectivity | Water levels, barrier crossings, area, volume and exact effects of closing individual links and cells | [draft in C++](terrain/) |
 | Physical geography | Geomorphology and terrain; rivers, drainage basins and the hydrological cycle on land; soils; biogeography | draft for terrain and drainage (JavaScript: `hydrology.js`: slope, depressions filled by Priority-Flood, D8 flow on the sphere, upstream area, watersheds and paths); the rest planned |
 | Remote sensing | Reflectance and radar backscatter, quality masks, spectral and polarimetric indices, composites, seasonal and radar change detection, interferometric coherence and area estimation from reference labels | draft for [optical imagery](remote_sensing/) and [synthetic aperture radar](remote_sensing/sar.md) |
 | Satellite time series | Bayesian analysis of multiple trend and seasonal changes, uncertain dates across observation gaps, posterior smoothing and held-out prediction | [draft in C++](trajectories/) |
@@ -24,6 +25,8 @@
 ## 3. Code
 
 Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. For sites, catchments and networks use [`geography::scan`](scan/) to compare local event counts with their denominators while accounting for the full window search. Use [`geography::landscape`](landscape/) for class-specific effective mesh size, bottlenecks, single-cell gains and losses, missing data and conditional block permutations. These C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
+
+Use [`geography::terrain`](terrain/) to measure the part of a low-lying region connected to specified water sources, with elevation and crossing uncertainty. The Melbourne example compares two adjacency rules on a terrain tile.
 
 Use [image persistence](landscape/persistence.md) to locate separate patches and enclosed gaps that survive uncertainty in site values and coverage. The worked satellite example reports core and possible areas across a threshold band.
 

@@ -85,6 +85,8 @@ the slope of Zevenbergen and Thorne's (1987) quadratic surface, one-sided at the
 
 ## 7. Limits
 
+The [static terrain calculation](../terrain/) answers a related question. Given a water level and a set of sources, it finds all reachable terrain, accounting for crossing heights and closures. Keeping all cells of a flat at one level is important there. The artificial increments used to obtain strict drainage here are unnecessary for a stage curve.
+
 - **Resolution.** On 10′ cells a river is a chain of cells and a valley narrower than a cell may be missed: a river may leave its basin through a pass the cells cannot see. On the flat divide between the Madeira and the Tapajós in Mato Grosso, the 10′ grid sends part of the Tapajós into the Madeira, and the Amazon at Óbidos receives 5.38 million km² against about 4.7 (+15 %), though the basin as a whole is right (6.20 against 6.2).
 - **Basins without an outlet.** Filling makes every basin drain to the sea: Lake Chad's basin and the hollows of the Sahara spill into the Niger, which then drains 6.6 million km² (2.1 in nature); Lake Eyre spills into Spencer Gulf. Basins that end inland are a separate question; Barnes et al. (2014) give a variant of Priority-Flood that labels basins, from which such outlets could be chosen.
 - **The Caspian** is an outlet, with the Volga's basin and the closed basins of Central Asia filled into it (6.6 million km² on the 10′ grid).
