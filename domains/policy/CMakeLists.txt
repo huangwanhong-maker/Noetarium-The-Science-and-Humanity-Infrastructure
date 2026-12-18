@@ -10,6 +10,7 @@
 #   adoption    adopt, reject or study first: EVPI and EVSI for a normal net value (tyche), the study worth doing, the robustness
 #               of the choice over bounds on a unit's worth
 #   pathways    monitoring and contingent adaptation with nested risk, pathwise budgets and service limits
+#   commitment  adaptive decisions under one unknown joint prior, with multiple guardrails on service and equity
 #
 # The domain stands on the foundations alone (module.json): tekmerion (warrant), peira (synthesis), nomos (appraisal), tyche
 # (decision), apodeixis (verdicts), morphe (acyclic relations), calx (random streams, verification), and physis as the siblings'
@@ -83,7 +84,17 @@ add_library(policy::pathways ALIAS policy_pathways)
 target_include_directories(policy_pathways INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/pathways/include)
 target_compile_features(policy_pathways INTERFACE cxx_std_20)
 target_link_libraries(policy_pathways INTERFACE policy::robustness tyche::decision)
+add_library(policy_commitment INTERFACE)
+add_library(policy::commitment ALIAS policy_commitment)
+target_include_directories(policy_commitment INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/commitment/include)
+target_compile_features(policy_commitment INTERFACE cxx_std_20)
+target_link_libraries(policy_commitment INTERFACE policy::pathways policy::robustness calx::optimisation)
 if(POLICY_CHECKS)
+  foreach(topic solver information enumeration)
+    calx_add_check(check_policy_commitment_${topic} SOURCES commitment/tests/check_${topic}.cpp LIBRARIES policy::commitment)
+  endforeach()
+  add_executable(example_policy_southwest EXCLUDE_FROM_ALL commitment/examples/southwest.cpp)
+  target_link_libraries(example_policy_southwest PRIVATE policy::commitment)
   foreach(topic risk planner audit capacity)
     calx_add_check(check_policy_pathways_${topic} SOURCES pathways/tests/check_${topic}.cpp LIBRARIES policy::pathways)
   endforeach()

@@ -2,7 +2,7 @@
 
 *Status: draft (2026-11-15).* A field at height 0 on the foundations, C++ from the start ([ADR 0114](../../development/decisions/0114-evidence-based-policy-and-interpretation-by-models.md)). It serves **use** and **research**: what a public intervention is meant to do, how far that is shown, whether it will work in a place, and whether to adopt it, reject it, or learn more first.
 
-For decisions under deep uncertainty, start with [scenario discovery](discovery/) to identify conditions associated with a service failure. Use [robust appraisal](robustness/) to compare plans under incomplete preferences or probability information. [Adaptation pathways](pathways/) determine when to monitor and how to respond as new evidence arrives, given resource and service limits. The [environment and resilience survey](../../docs/environment-and-resilience.md) connects these methods to physical and household outcomes.
+For decisions under deep uncertainty, start with [scenario discovery](discovery/) to identify conditions associated with a service failure. Use [robust appraisal](robustness/) to compare plans under incomplete preferences or probability information. [Adaptation pathways](pathways/) determine when to monitor and how to respond as new evidence arrives, given resource and service limits. For decisions committed in advance under a single uncertain law over correlated futures, [commitment](commitment/) optimizes the entire response rule with multiple service and equity limits. The [environment and resilience survey](../../docs/environment-and-resilience.md) connects these methods to physical and household outcomes.
 
 ## 1. Concepts
 
@@ -24,6 +24,7 @@ For decisions under deep uncertainty, start with [scenario discovery](discovery/
 | [`discovery`](discovery/) | Weighted search for interpretable failure regions in a scenario ensemble, with independent evaluation | draft |
 | [`robustness`](robustness/) | Necessary and possible preferences, worst regret, probability restrictions, expected shortfall and service constraints | draft |
 | [`pathways`](pathways/) | Sequential adaptation under partial observation, monitoring value, pathwise budgets, nested risk and the probability of any service breach | draft, 274 checks |
+| [`commitment`](commitment/) | Robust loss or regret over a joint law, value of early reports, group service limits and pathwise budgets. Deterministic rules and optional lotteries with independent replay. | draft, 400 checks |
 | [`change`](change/include/policy/change/change.hpp) | Theories of change in a written form; links shown, not shown, or shown against; the strongest path and its weakest link by dynamic programming; gaps on every path; the support factors a path needs; Wright's rule and its enclosure | draft: 16 checks |
 | [`evidence`](evidence/include/policy/evidence/evidence.hpp) | A body of studies pooled by peira (random effects, the prediction interval, Egger's test) and graded by a declared scheme with factors read off the synthesis; set on a link of a theory | draft: 7 checks |
 | [`transfer`](transfer/include/policy/transfer/transfer.hpp) | Cartwright and Hardie's argument with the support factors of the theory's path; the effect to expect here, carried over or transported through strata | draft: 9 checks |
@@ -35,7 +36,7 @@ Planned: `monitoring` (the evaluation designed with the adoption: its power for 
 
 ## 3. Checks
 
-`node domains/policy/tests/run-tests.mjs` builds the C++ and runs twelve check programs (533 checks). They are held to answers known in closed form or by another route.
+`node domains/policy/tests/run-tests.mjs` builds the C++ and runs fifteen check programs (933 checks). They are held to answers known in closed form or by another route.
 
 - the strongest path against every path enumerated on 300 random theories;
 - the enclosure against the corners of the coefficients' box;
@@ -47,6 +48,7 @@ Planned: `monitoring` (the evaluation designed with the adoption: its power for 
 - the switching worth against a zero net value;
 - a programme of three invented participants whose every need, action state, result, claim and format is worked by hand, and the pace of completion against Kaplan and Meier's product by hand (24/35).
 - adaptive rules against exhaustive enumeration, local worst-case loss against linear programs, and information values against Tyche.
+- single-prior commitments against exhaustive response mappings and a two-law convex hull, with distinct values for a report and a public lottery.
 
 The new decision methods have independent references in NumPy and SciPy. Run the following from the repository root with Calx, Morphe, Physis, Tyche, Peira, Nomos, Apodeixis and Tekmerion initialized.
 
@@ -57,6 +59,8 @@ python domains/policy/discovery/tests/reference.py
 ```
 
 The [optional Baltimore example](pathways/#reproduce-and-test) uses public tide gauge measurements as stresses in a hypothetical infrastructure decision. It compares the chosen actions and scores with independent enumeration of all 117 feasible policies.
+
+The [optional Southwest example](commitment/) uses paired precipitation and temperature histories for Colorado and New Mexico. It compares adaptive plans with a SciPy/HiGHS solution over all 681 response mappings, then replays the plans on a later decade.
 
 ## 4. Dependencies
 
@@ -82,4 +86,4 @@ Foundations only: tekmerion (`warrant`), peira (`synthesis`), nomos (`appraisal`
 
 - Whether a theory of change should be stated in apodeixis's language of cases, so that its links are defeasible rules and its support factors premises (the argument and the computation would then be one object).
 - Dependence between links' evidence (the same studies bearing on two links) is ignored by the weakest-link reading and by Wright's enclosure.
-- Options whose effects are correlated (a common cause of success) need joint draws.
+- The single-effect normal appraisal in `options` would benefit from joint sampling of correlated effects. `commitment` accepts correlated scenario inputs supplied by a separate model.
