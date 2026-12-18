@@ -13,13 +13,16 @@ for (const flag of options)
 
 const projects = [
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
-    'arithmetic_tensor', 'filtered_morse', 'steenrod']],
+    'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
-    'causal_dynamics', 'wilson_flow']],
+    'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'process_tensor', 'maxwell',
+    'surface_geometry', 'hyperbolic', 'parameterization']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra']],
-  ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization']],
+  ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
+    'multireference', 'casscf']],
+  ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth']],
 ];
 
 const tmp = join(build, 'tmp');
