@@ -1,5 +1,7 @@
 # Aqueous equilibrium
 
+[Coupled speciation and mineral equilibria](speciation.md) solve a shared multicomponent inventory with ionic complexes, multiple pure solids, mixing, precipitation energies and local sensitivities. Use this model for coupled calcium, carbonate and sulfate balances.
+
 [Buffer response and titrations](titration.md) extend this model to finite additions of acid or base, endpoint inversion and a fixed neutral carbon dioxide reservoir.
 
 [Interfacial electrostatics](interface.md) couples the bulk liquid to protonation, compact and diffuse layers, excess adsorption and differential capacitance.

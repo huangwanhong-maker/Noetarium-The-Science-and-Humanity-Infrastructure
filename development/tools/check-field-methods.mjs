@@ -22,7 +22,7 @@ suites.set('fields', [
     'orbit_determination', 'asteroseismology', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search', 'cosmology_expansion']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
-  ['domains/chemistry', 'chemistry', ['titration', 'interface', 'confinement', 'transport', 'impedance']],
+  ['domains/chemistry', 'chemistry', ['titration', 'speciation', 'interface', 'confinement', 'transport', 'impedance']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
     'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'exchange', 'switching', 'hamiltonian', 'vibronic']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'bilateral', 'trajectory', 'deformation', 'outlines', 'botany']],
