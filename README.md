@@ -4,7 +4,7 @@ An integrative infrastructure for learning, using and researching all domains of
 
 [Technical reports](#8-technical-reports) describe the infrastructure and its methods. The [computational methods guide](docs/computational-mathematics-and-fields.md) connects algebra, geometry, quantum fields, astronomy, genome analysis and molecular energies to [reproducible experiments](docs/gallery.md#66-tensors-photons-and-fields).
 
-[Shape, response and motion](docs/shape-response-and-motion.md) follows five fields from exact algebra and curved surfaces to quantum dynamics, molecular energies and tissue growth. [Twelve figures](docs/gallery.md#67-shape-response-and-motion) show what the calculations measure.
+[Shape, response and motion](docs/shape-response-and-motion.md) follows five fields from exact algebra and curved surfaces to quantum dynamics, molecular energies and tissue growth. [Fourteen figures](docs/gallery.md#67-shape-response-and-motion) show what the calculations measure.
 
 <p align="center">
 <a href="docs/gallery.md"><img src="assets/gallery/earth-20-plates.jpg" width="32%" alt="The tectonic plates in motion, in the Earth Atlas"></a>

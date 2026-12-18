@@ -2924,7 +2924,7 @@ A mask with two weighted caps mixes E into B even when the input B power vanishe
 
 ## 67. Shape, Response and Motion
 
-These twelve [numerical experiments](gallery-experiments/README.md) use small models with known constraints. The [first](gallery-experiments/forms.cpp) and [second](gallery-experiments/patterns.cpp) C++ programs check those constraints before plotting.
+These fourteen [numerical experiments](gallery-experiments/README.md) use small models with known constraints. The [first](gallery-experiments/forms.cpp), [second](gallery-experiments/patterns.cpp) and [third](gallery-experiments/resonance.cpp) C++ programs check those constraints before plotting.
 
 ### 67.1 Circles and parabolas
 
@@ -2997,6 +2997,18 @@ Two walls bound a [narrow slit](../domains/chemistry/solutions/confinement.md). 
 Four possible first moves and three non-cancelling choices at every later step give $4\cdot3^{n-1}$ distinct words of length $n>0$ in the free group on two generators. Once the generators commute, the corresponding shell of the square lattice contains $4n$ points. The [word automaton](https://github.com/huangwanhong-maker/morphe/blob/63eaa64080cb2806a72a87f793cb63b1c56cf6e5/algebra/rewriting.md) obtains these counts by excluding all reducible factors.
 
 [![Distance shells of the square lattice and exact counts compared with a free group](../assets/gallery/matter-growth.png)](../assets/gallery/matter-growth.png)
+
+### 67.13 Two vibrations shape a water spectrum
+
+Ionization of water in its vibrational ground state can leave the ion with many different combinations of stretch and bend. In this [two-mode harmonic calculation](../domains/molecular-science/spectra/vibronic.md), one stretch quantum and eight bend quanta carry 5.92% of the total Franck–Condon weight. The circles show individual contributions. The band sums all 1,225 states with an illustrative Gaussian width of 260 cm⁻¹. Frequencies, displacement and mixing follow [Wang et al.](https://doi.org/10.1103/PhysRevX.10.021060).
+
+[![Water ionization model showing probabilities of combinations of stretch and bend and the resulting broadened band](../assets/gallery/matter-vibronic.png)](../assets/gallery/matter-vibronic.png)
+
+### 67.14 A second minimum on the hexagonal lattice
+
+Identify opposite edges of each cell. Both have unit area and one source. Changing the lattice changes the critical points of the [periodic Green potential](https://github.com/huangwanhong-maker/physis/blob/83e9c5a4117839b4519cc710402fc78e4c777127/geometry/flat_torus.md). The square has one minimum and two saddles. The hexagonal lattice has two minima and three saddles. The two colour scales agree and saturate at 0.9 so the divergence at the source leaves the valleys visible.
+
+[![Contours of the Green potential on square and hexagonal flat tori with sources, saddles and minima marked](../assets/gallery/matter-green.png)](../assets/gallery/matter-green.png)
 
 ## 68. Credits
 

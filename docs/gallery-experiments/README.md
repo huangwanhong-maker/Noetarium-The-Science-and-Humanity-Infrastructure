@@ -2,15 +2,16 @@
 
 ## Section 67 · Shape, response and motion
 
-The [twelve figures](../gallery.md#67-shape-response-and-motion) use synthetic
-inputs and thermal coefficients already in the library. Initialize calx,
+The [fourteen figures](../gallery.md#67-shape-response-and-motion) use synthetic
+inputs, published water parameters and thermal coefficients already in the library. Initialize calx,
 morphe, physis, syntaxis and tyche. No data download is needed.
 
 ```sh
 cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
-cmake --build build/gallery-experiments --target plot_forms plot_patterns
+cmake --build build/gallery-experiments --target plot_forms plot_patterns plot_resonance
 python docs/gallery-experiments/forms.py build/gallery-experiments
 python docs/gallery-experiments/patterns.py build/gallery-experiments
+python docs/gallery-experiments/resonance.py build/gallery-experiments
 ```
 
 [The generator](forms.cpp) writes tables in `forms-data` under the build
@@ -31,9 +32,11 @@ directory. [The renderer](forms.py) uses NumPy and Matplotlib and accepts
 | 23 | Invert a Plummer profile and integrate over unobserved velocities. Check normalization of all three projections. |
 | 24 | Compute two-mode covariances from vacuum. Check each mean photon number against the single-mode occupation law. |
 | 25 | Complete the square lattice presentation. Verify its confluence certificate and count canonical words in both groups. |
+| 26 | Compute Franck–Condon factors for 1,225 states up to 48 total vibrational quanta. Check the largest factor and integrated probability before and after Gaussian broadening with $\sigma=260$ cm⁻¹. |
+| 27 | Evaluate the periodic potential on two unit-area tori on 181 by 181 grids. Check mean zero by quadrature, locate critical points and verify their values and Hessian signatures. |
 
 [The second generator](patterns.cpp) writes `patterns-data` under the build
-directory. [Its renderer](patterns.py) supports the same output option.
+directory. [Its renderer](patterns.py) supports the same output option. [The third generator](resonance.cpp) and [renderer](resonance.py) use `resonance-data`. The [water model](../../domains/molecular-science/spectra/vibronic.md) documents the angle convention for the published mode mixing. The [torus calculation](https://github.com/huangwanhong-maker/physis/blob/83e9c5a4117839b4519cc710402fc78e4c777127/geometry/flat_torus.md) uses a compensating background for a single source.
 
 ## Section 66 · Tensors, photons and fields
 
