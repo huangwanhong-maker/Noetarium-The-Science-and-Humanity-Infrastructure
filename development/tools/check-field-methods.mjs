@@ -30,7 +30,7 @@ suites.set('fields', [
     'aerosol', 'activation', 'partition', 'uptake', 'sections']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
     'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'exchange', 'switching', 'hamiltonian', 'vibronic',
-    'kinetics', 'driven', 'reactive', 'wavepackets']],
+    'kinetics', 'driven', 'reactive', 'wavepackets', 'reweighting', 'reweighting_profiles', 'reweighting_uncertainty']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'bilateral', 'trajectory', 'deformation', 'outlines', 'botany']],
 ]);
 suites.set('environment', [
