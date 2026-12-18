@@ -3,6 +3,7 @@
 #include <molecular_science/dynamics/integrate.hpp>
 #include <molecular_science/geometry/stationary.hpp>
 #include <molecular_science/mechanics/water.hpp>
+#include <molecular_science/open_shell/surface.hpp>
 #include <molecular_science/quantum_dynamics/born_oppenheimer.hpp>
 #include <molecular_science/thermochemistry/ideal_gas.hpp>
 
@@ -23,6 +24,9 @@ namespace {
 struct Options {
   std::string method;
   int charge = 0;
+  std::optional<int> spin;
+  std::optional<double> mixing;
+  std::optional<unsigned> degeneracy;
   bool relax = false, forces = false, modes = false;
   double temperature = 0;
   unsigned symmetry = 0;
@@ -51,6 +55,12 @@ Options parse(int argc, char** argv) {
     const std::string_view flag = argv[i];
     if (flag == "--charge")
       opt.charge = number<int>(next());
+    else if (flag == "--spin")
+      opt.spin = number<int>(next());
+    else if (flag == "--mix")
+      opt.mixing = number<double>(next());
+    else if (flag == "--degeneracy")
+      opt.degeneracy = number<unsigned>(next());
     else if (flag == "--forces")
       opt.forces = true;
     else if (flag == "--modes")
@@ -72,6 +82,13 @@ Options parse(int argc, char** argv) {
     } else
       throw std::invalid_argument("unrecognized option " + std::string(flag));
   }
+  const bool open = opt.method == "uhf" || opt.method == "ump2";
+  if (open != opt.spin.has_value() || (!open && opt.mixing))
+    throw std::invalid_argument("uhf and ump2 require --spin, only these methods accept --spin and --mix");
+  if (opt.degeneracy && (!opt.temperature || !*opt.degeneracy))
+    throw std::invalid_argument("positive --degeneracy requires --thermo");
+  if (open && opt.temperature && !opt.degeneracy)
+    throw std::invalid_argument("unrestricted thermochemistry requires an explicit electronic --degeneracy");
   return opt;
 }
 void coordinates(std::ostream& output, const geo::Positions& x) {
@@ -85,7 +102,12 @@ void run(const Options& opt, geo::Structure s) {
   auto masses = s.masses();
   std::optional<mm::ForceField> classical;
   std::optional<qd::BornOppenheimer> electronic;
-  if (opt.method == "tip3p") {
+  std::optional<ms::open_shell::Surface> unrestricted;
+  if (opt.spin) {
+    ms::open_shell::Options options;
+    options.mixing_angle = opt.mixing.value_or(0);
+    unrestricted.emplace(s.elements, *opt.spin, opt.charge, opt.method == "ump2", options);
+  } else if (opt.method == "tip3p") {
     if (opt.charge || s.elements.size() % 3) throw std::invalid_argument("TIP3P expects neutral O H H triplets");
     for (std::size_t i = 0; i < x.size(); ++i)
       if (s.elements[i] != (i % 3 == 0 ? 8 : 1)) throw std::invalid_argument("TIP3P requires explicit O H H order");
@@ -104,13 +126,19 @@ void run(const Options& opt, geo::Structure s) {
       throw std::invalid_argument("unknown energy model");
     electronic.emplace(s.elements, method, opt.charge);
   }
-  auto field = [&](const geo::Positions& p) { return electronic ? (*electronic)(p) : (*classical)(p); };
-  auto energy = [&]() { return electronic ? electronic->energy(x) : (*classical)(x).energy; };
+  auto field = [&](const geo::Positions& p) {
+    if (unrestricted) return (*unrestricted)(p);
+    return electronic ? (*electronic)(p) : (*classical)(p);
+  };
+  auto energy = [&]() {
+    if (unrestricted) return unrestricted->energy(x);
+    return electronic ? electronic->energy(x) : (*classical)(x).energy;
+  };
   std::ostringstream json;
   json << std::setprecision(14) << "{\n  \"model\": \"" << opt.method << "\",\n  \"charge_e\": " << opt.charge;
   if (opt.relax) {
     const auto start = energy();
-    auto fit = geo::minimise(field, x, .005, 500, electronic ? .0005 : .003);
+    auto fit = geo::minimise(field, x, .005, 500, !classical ? .0005 : .003);
     if (!fit.converged) throw std::runtime_error("minimization failed to converge");
     x = fit.positions;
     json << ",\n  \"initial_kj_mol\": " << start << ",\n  \"relaxation_iterations\": " << fit.iterations;
@@ -118,12 +146,23 @@ void run(const Options& opt, geo::Structure s) {
   const double e = energy();
   if (!std::isfinite(e)) throw std::runtime_error("invalid energy");
   json << ",\n  \"potential_kj_mol\": " << e;
-  if (electronic)
+  if (!classical)
     json << ",\n  \"basis\": \"STO-3G\",\n  \"total_hartree\": " << e / geo::hartree_kj_mol;
   else {
     const auto t = classical->detailed(x).terms;
     json << ",\n  \"terms_kj_mol\": {\"stretch\": " << t.bonds << ", \"bend\": " << t.angles
          << ", \"coulomb\": " << t.coulomb << ", \"lj\": " << t.lj << "}";
+  }
+  if (unrestricted) {
+    const auto hf = unrestricted->solve(x);
+    json << ",\n  \"uhf\": {\"spin_difference\": " << *opt.spin << ", \"alpha_electrons\": " << hf.alpha.occupied
+         << ", \"beta_electrons\": " << hf.beta.occupied << ", \"spin_squared\": " << hf.spin_squared
+         << ", \"spin_contamination\": " << hf.spin_contamination << ", \"hartree\": " << hf.energy
+         << ", \"iterations\": " << hf.iterations << ", \"residual\": " << hf.residual << ", \"mulliken_spin\": [";
+    for (std::size_t i = 0; i < hf.spin_populations.size(); ++i)
+      json << (i ? "," : "") << hf.spin_populations[i];
+    json << "]}";
+    if (opt.method == "ump2") json << ",\n  \"correlation_hartree\": " << e / geo::hartree_kj_mol - hf.energy;
   }
   json << ",\n  \"positions_nm\": ";
   coordinates(json, x);
@@ -143,11 +182,14 @@ void run(const Options& opt, geo::Structure s) {
     json << "],\n  \"zpe_kj_mol\": " << vib.zpe;
     if (opt.temperature) {
       auto molecule = thermo::from_modes(masses, geo::inertia(x, masses), nu, opt.symmetry);
+      molecule.electronic.front().degeneracy = opt.degeneracy.value_or(1);
       molecule.electronic_energy = e * 1000;
       auto gas = thermo::ideal_gas(molecule, opt.temperature);
-      json << ",\n  \"ideal_gas\": {\"temperature_k\": " << gas.temperature << ", \"pressure_pa\": " << gas.pressure
-           << ", \"enthalpy_kj_mol\": " << gas.enthalpy / 1000 << ", \"entropy_j_mol_k\": " << gas.entropy
-           << ", \"gibbs_kj_mol\": " << gas.gibbs / 1000 << ", \"cp_j_mol_k\": " << gas.cp << "}";
+      json << ",\n  \"ideal_gas\": {\"temperature_k\": " << gas.temperature
+           << ", \"electronic_degeneracy\": " << molecule.electronic.front().degeneracy
+           << ", \"pressure_pa\": " << gas.pressure << ", \"enthalpy_kj_mol\": " << gas.enthalpy / 1000
+           << ", \"entropy_j_mol_k\": " << gas.entropy << ", \"gibbs_kj_mol\": " << gas.gibbs / 1000
+           << ", \"cp_j_mol_k\": " << gas.cp << "}";
     }
   }
   if (opt.steps) {
@@ -169,8 +211,9 @@ void run(const Options& opt, geo::Structure s) {
 } // namespace
 int main(int argc, char** argv) {
   if (argc < 3 || std::string_view(argv[1]) == "--help") {
-    std::cout << "chemistry_energy {rhf|mp2|ci|lda|tip3p} FILE.xyz [--charge N] [--relax] [--forces] [--modes] "
-              << "[--thermo K SYMMETRY] [--md STEPS DT_PS K SEED]\n";
+    std::cout << "chemistry_energy {rhf|mp2|ci|lda|uhf|ump2|tip3p} FILE.xyz [--charge N] [--spin N [--mix RAD]] [--relax] "
+                 "[--forces] [--modes] "
+              << "[--thermo K SYMMETRY [--degeneracy N]] [--md STEPS DT_PS K SEED]\n";
     return argc == 2 && std::string_view(argv[1]) == "--help" ? 0 : 2;
   }
   try {

@@ -42,6 +42,6 @@ endif()
 option(CHEMISTRY_TOOLS "Build the XYZ energy calculator" ${CHEMISTRY_TOP_LEVEL})
 if(CHEMISTRY_TOOLS)
   add_executable(chemistry_energy tools/energy.cpp)
-  target_link_libraries(chemistry_energy PRIVATE molecular_science::quantum_dynamics
+  target_link_libraries(chemistry_energy PRIVATE molecular_science::quantum_dynamics molecular_science::open_shell
     molecular_science::mechanics molecular_science::thermochemistry)
 endif()
