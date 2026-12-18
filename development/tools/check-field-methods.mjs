@@ -15,6 +15,7 @@ suites.set('fields', [
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
     'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting',
     'sheaf_cochains', 'sheaf_laplacian', 'sheaf_intervals', 'sheaf_spectrum', 'sheaf_updates',
+    'matroid', 'bergman', 'tropical_cycles', 'matroid_chow', 'matroid_duality', 'matroid_hodge', 'matroid_simplicial',
     'arrangement', 'orlik_solomon', 'polynomial_matrix', 'canonical_forms', 'polynomial_modules', 'resolutions', 'monomial_betti',
     'graded_modules', 'derived', 'derived_reference', 'derived_intersection', 'extensions',
     'zigzag', 'zigzag_homology', 'bifiltration', 'cohomology_operations', 'cubical', 'bottleneck',
