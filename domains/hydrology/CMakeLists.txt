@@ -32,7 +32,17 @@ target_include_directories(hydrology_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/
 target_compile_features(hydrology_core INTERFACE cxx_std_20)
 target_link_libraries(hydrology_core INTERFACE calx::optimisation)
 
+add_library(hydrology_response INTERFACE)
+add_library(hydrology::response ALIAS hydrology_response)
+target_include_directories(hydrology_response INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(hydrology_response INTERFACE cxx_std_20)
+target_link_libraries(hydrology_response INTERFACE calx::linalg calx::special_functions)
+
 if(HYDROLOGY_CHECKS)
+  add_executable(example_hydrology_response EXCLUDE_FROM_ALL examples/response.cpp)
+  target_link_libraries(example_hydrology_response PRIVATE hydrology::response)
+  calx_add_check(check_hydrology_response_fit SOURCES tests/check_response_fit.cpp LIBRARIES hydrology::response)
+  calx_add_check(check_hydrology_response SOURCES tests/check_response.cpp LIBRARIES hydrology::response)
   foreach(topic river_oxygen river_treatment stream_metabolism metabolism_fit oxygen_monitor)
     calx_add_check(check_hydrology_${topic} SOURCES tests/check_${topic}.cpp LIBRARIES hydrology::hydrology)
   endforeach()
