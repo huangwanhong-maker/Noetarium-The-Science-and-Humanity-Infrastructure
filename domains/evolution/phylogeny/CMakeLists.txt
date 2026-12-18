@@ -5,7 +5,7 @@
 add_library(evolution_phylogeny INTERFACE)
 add_library(evolution::phylogeny ALIAS evolution_phylogeny)
 target_include_directories(evolution_phylogeny INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_link_libraries(evolution_phylogeny INTERFACE genomics::sequence calx::linalg calx::optimisation calx::special_functions calx::random
+target_link_libraries(evolution_phylogeny INTERFACE morphe::algebra genomics::sequence calx::linalg calx::optimisation calx::special_functions calx::random
                                                      calx::scheduler calx::cpu)
 
 if(EVOLUTION_CHECKS)

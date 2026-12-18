@@ -2,6 +2,8 @@
 
 *Status: draft. Field, height 1, on genomics.* The history of genomes: the trees of their descent, inferred from their sequences by distances, likelihood and parsimony; the genealogies and frequencies of variants in populations, by the coalescent and by Wright–Fisher; haplotypes read against a reference panel, as mosaics of it, to phase and impute them; and the signatures of selection, in coding sequences and in the length of haplotypes ([ADR 0043](../../development/decisions/0043-the-genome-infrastructure.md)). Drawn by the [Genome Workbench](../../applications/genome-workbench/)'s Trees and Populations views. Serves use, learning and research.
 
+[Algebraic quartets](phylogeny/quartet_algebra.md) use exact tensor flattenings, Fourier coordinates, edge recovery and resampling of aggregate binary counts.
+
 ## 1. Concepts
 
 - **A phylogeny is a tree metric, and a probability model on it.** A tree with lengths on its branches is a metric on its leaves satisfying the four-point condition; distance methods (UPGMA, neighbour joining) recover it from estimated distances. A continuous-time Markov chain on its branches makes it a probability model of the sequences at its leaves, whose likelihood Felsenstein's pruning computes as a sum–product, and parsimony as its tropical shadow.
