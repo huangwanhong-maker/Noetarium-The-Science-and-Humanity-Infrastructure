@@ -42,7 +42,7 @@ suites.set('environment', [
     'image_persistence', 'region_witnesses', 'connection', 'bottlenecks', 'routing', 'transport']],
   ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk', 'footprints']],
   ['domains/hydrology', 'hydrology', ['stormwater', 'inlets', 'inundation', 'response', 'response_fit', 'delivery', 'water_security', 'river_oxygen', 'river_treatment', 'stream_metabolism', 'metabolism_fit', 'oxygen_monitor']],
-  ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'forest_remeasurement',
+  ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'flux', 'forest_remeasurement',
     'forest_lidar', 'forest_allometry', 'forest_estimation', 'forest_calibration', 'forest_census', 'forest_deadwood',
     'forest_stand', 'forest_resilience', 'foodweb_trophic', 'foodweb_flows',
     'foodweb_uncertainty', 'foodweb_interactions', 'foodweb_stability', 'foodweb_seasonal']],
