@@ -17,7 +17,7 @@ const projects = [
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'process_tensor', 'maxwell',
     'surface_geometry', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
-    'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson']],
+    'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
