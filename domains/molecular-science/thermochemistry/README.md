@@ -1,5 +1,7 @@
 # Molecular thermochemistry and gas equilibrium
 
+[Equilibrium response](sensitivity.md) covers analytic composition derivatives, frozen and equilibrium heat capacities, sound speed and constant-enthalpy or constant-entropy temperature solves.
+
 Use the C++20 target `molecular_science::thermochemistry` for isolated-molecule
 thermal corrections, NASA seven-coefficient ideal gases, reaction properties,
 transition-state rates and equilibrium compositions. Temperatures are in K,
