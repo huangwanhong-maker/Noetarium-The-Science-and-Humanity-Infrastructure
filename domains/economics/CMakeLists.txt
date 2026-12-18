@@ -212,7 +212,19 @@ target_include_directories(economics_synthetic INTERFACE ${CMAKE_CURRENT_SOURCE_
 target_compile_features(economics_synthetic INTERFACE cxx_std_20)
 target_link_libraries(economics_synthetic INTERFACE calx::linalg calx::optimisation)
 
+# Residence and workplace choice with labour and housing market clearing.
+add_library(economics_commuting INTERFACE)
+add_library(economics::commuting ALIAS economics_commuting)
+target_include_directories(economics_commuting INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/commuting/include)
+target_compile_features(economics_commuting INTERFACE cxx_std_20)
+target_link_libraries(economics_commuting INTERFACE calx::linalg calx::solvers calx::quadrature)
+
 if(ECONOMICS_CHECKS)
+  add_executable(example_economics_commuting EXCLUDE_FROM_ALL commuting/examples/new_york.cpp)
+  target_link_libraries(example_economics_commuting PRIVATE economics::commuting)
+  foreach(topic choice markets incidence attribution)
+    calx_add_check(check_economics_commuting_${topic} SOURCES commuting/tests/check_${topic}.cpp LIBRARIES economics::commuting)
+  endforeach()
   add_executable(example_economics_california EXCLUDE_FROM_ALL synthetic/examples/california.cpp)
   target_link_libraries(example_economics_california PRIVATE economics::synthetic)
   foreach(topic sdid augmented inference sensitivity)

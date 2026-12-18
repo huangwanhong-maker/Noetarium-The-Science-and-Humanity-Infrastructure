@@ -49,7 +49,8 @@ suites.set('decisions', [
   ['domains/economics', 'economics', ['distribution_welfare', 'distribution_change',
     'distribution_opportunity', 'distribution_vulnerability', 'equilibrium_benchmark', 'equilibrium_markets',
     'equilibrium_response', 'equilibrium_pressure', 'equilibrium_exposure',
-    'synthetic_sdid', 'synthetic_augmented', 'synthetic_inference', 'synthetic_sensitivity']],
+    'synthetic_sdid', 'synthetic_augmented', 'synthetic_inference', 'synthetic_sensitivity',
+    'commuting_choice', 'commuting_markets', 'commuting_incidence', 'commuting_attribution']],
 ]);
 
 const selected = [];
