@@ -75,3 +75,5 @@ molecular_science_module(electronic LIBRARIES calx::linalg molecular_science::gr
 molecular_science_module(thermochemistry LIBRARIES physis::units calx::optimisation)
 molecular_science_module(dft LIBRARIES molecular_science::electronic calx::quadrature)
 molecular_science_module(learned LIBRARIES molecular_science::geometry calx::linalg)
+molecular_science_module(quantum_dynamics LIBRARIES molecular_science::dft molecular_science::dynamics)
+molecular_science_module(pathways LIBRARIES molecular_science::geometry)
