@@ -20,11 +20,13 @@ add_library(astrochemistry::lines ALIAS astrochemistry_lines)
 target_compile_features(astrochemistry_lines INTERFACE cxx_std_20)
 target_include_directories(astrochemistry_lines INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/lines/include)
 target_link_libraries(astrochemistry_lines INTERFACE astronomy::cosmology molecular_science::thermochemistry
-    calx::linalg calx::quadrature physis::units)
+    calx::linalg calx::optimisation calx::solvers calx::quadrature physis::units)
 if(ASTROCHEMISTRY_CHECKS)
   enable_testing()
-  calx_add_check(check_astrochemistry_lines SOURCES lines/tests/check_lines.cpp LIBRARIES astrochemistry::lines)
-  target_compile_definitions(check_astrochemistry_lines PRIVATE
-      SCIENCE_DATA="${CMAKE_CURRENT_SOURCE_DIR}/../../data/cache"
-      LINE_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/lines/tests/fixtures")
+  foreach(check lines observing)
+    calx_add_check(check_astrochemistry_${check} SOURCES lines/tests/check_${check}.cpp LIBRARIES astrochemistry::lines)
+    target_compile_definitions(check_astrochemistry_${check} PRIVATE
+        SCIENCE_DATA="${CMAKE_CURRENT_SOURCE_DIR}/../../data/cache"
+        LINE_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/lines/tests/fixtures")
+  endforeach()
 endif()

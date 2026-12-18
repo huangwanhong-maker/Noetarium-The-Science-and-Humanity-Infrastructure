@@ -34,3 +34,5 @@ int main() {
 ```
 
 The example uses 30 K gas with 3,000 para-H₂ and 1,000 ortho-H₂ molecules per cm³, 2 × 10¹⁶ CO molecules per cm² along the diameter, 2 km/s full width at half maximum and a 2.7255 K blackbody. Columns give the rest frequency in GHz, excitation temperature in K, line-centre optical depth, central brightness in K and velocity integral in K km/s. Each line is treated separately.
+
+See [observed flux and absorption thermometry](lines/observing.md) for a redshifted sphere and a fit to five quasar sightlines.
