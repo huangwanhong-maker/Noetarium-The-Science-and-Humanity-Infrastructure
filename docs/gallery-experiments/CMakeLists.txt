@@ -17,3 +17,7 @@ add_executable(plot_water ../../domains/molecular-science/spectra/water.cpp)
 target_link_libraries(plot_water PRIVATE molecular_science::spectra)
 experiment(fields morphe::algebra physis::quantum calx::linalg calx::random
                   molecular_science::polarization astronomy::cosmology)
+add_subdirectory(../../domains/developmental-biology developmental-biology)
+add_subdirectory(../../domains/evolution evolution)
+experiment(forms morphe::algebra physis::geometry physis::quantum
+                 molecular_science::thermochemistry developmental_biology::tissues evolution::phylogeny)

@@ -1,5 +1,30 @@
 # Reproduce the numerical gallery
 
+## Section 67 · Shape, response and motion
+
+The [six figures](../gallery.md#67-shape-response-and-motion) use synthetic
+inputs and thermal coefficients already in the library. Initialize calx,
+morphe, physis, syntaxis and tyche. No data download is needed.
+
+```sh
+cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gallery-experiments --target plot_forms
+python docs/gallery-experiments/forms.py build/gallery-experiments
+```
+
+[The generator](forms.cpp) writes tables in `forms-data` under the build
+directory. [The renderer](forms.py) uses NumPy and Matplotlib and accepts
+`--output DIR`. Use the executable directory for a multi-configuration build.
+
+| Plate | Calculation and check |
+|---|---|
+| 14 | Intersect $x^2+y^2=1$ and $y=x^2+p$ for rational shifts spaced by 1/40. Verify quotient dimension four and count isolated real roots at the two illustrated shifts. |
+| 15 | Recompute five gas species at 240 kPa every 5 K. Check elemental balance and the nonnegative equilibrium heat increment. |
+| 16 | Rotate the shared edge through 90° and reassign adjacent cells. Check that the oriented areas sum to four on both sides of the move. |
+| 17 | Evolve an open XX chain with symmetric sweeps, bond cap four and discarded weight target $10^{-14}$. Check one-particle probability and central-cut entropy at each output time. |
+| 18 | Compute intrinsic areas and geodesic tangents in the unit disk. Check Gauss–Bonnet for equilateral triangles with vertex radii from 0.005 to 0.99. |
+| 19 | Start from a normal root with mean zero and variance 0.25. Condition on three tips with measurement variance 0.015, diffusion rate 0.4 and attraction either zero or one. Check the marginal branch variances. |
+
 ## Section 66 · Tensors, photons and fields
 
 The [four experiments](../gallery.md#66-tensors-photons-and-fields) use only synthetic examples. With the submodules present, run the following commands from the repository root. No observation files are required. Python needs Matplotlib and NumPy.

@@ -2,7 +2,7 @@
 
 *Status: draft, 2026-12-18.*
 
-For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight), [computational chemistry](#64-computational-chemistry), [from molecules to the microwave sky](#65-from-molecules-to-the-microwave-sky) and [tensors, photons and fields](#66-tensors-photons-and-fields).
+For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight), [computational chemistry](#64-computational-chemistry), [from molecules to the microwave sky](#65-from-molecules-to-the-microwave-sky), [tensors, photons and fields](#66-tensors-photons-and-fields) and [shape, response and motion](#67-shape-response-and-motion).
 
 These are screenshots of the infrastructure's applications, the three atlases taken on 22 October 2026 from their local servers with the data of that day, the Spiking Simulator and the Complex Atlas on 23 October, the History Complex and the Genome Workbench on 24 October, the Economy Atlas on 24 October and again on 4 November, Cosmopoiesis on 30 October, the Urban Science Workbench on 31 October, and the Body Atlas on 4 November. The search case studies' figures (§13) were drawn on 5 November from their records' results.
 
@@ -2922,7 +2922,47 @@ A mask with two weighted caps mixes E into B even when the input B power vanishe
 
 [![Masked spin spectra and the recovered zero-mean B bands after coupling correction](../assets/gallery/matter-mask.png)](../assets/gallery/matter-mask.png)
 
-## 67. Credits
+## 67. Shape, Response and Motion
+
+These six [numerical experiments](gallery-experiments/README.md) use small models with known constraints. The [C++ program](gallery-experiments/forms.cpp) checks those constraints before plotting.
+
+### 67.1 Circles and parabolas
+
+A parabola touches the unit circle at two points when $p=-5/4$. Moving it slightly upwards produces four distinct real points. The [trace pairing](https://github.com/huangwanhong-maker/morphe/blob/2dc5b0eef3efa083a612c5e7dca3c163e9c2f660/algebra/finite_schemes.md) separates multiplicity from the number of distinct solutions. The two diagrams use the same rational polynomial system.
+
+[![Two parabolas on a unit circle and the distinct real root count as the vertical shift changes](../assets/gallery/matter-intersections.png)](../assets/gallery/matter-intersections.png)
+
+### 67.2 Heating a reacting gas
+
+At each temperature the five gas amounts minimize Gibbs energy subject to atom balance. [Differentiating the equilibrium conditions](../domains/molecular-science/thermochemistry/sensitivity.md) gives the heat required as composition changes. At 880 K the sample needs about 361 J/K in equilibrium and about 78 J/K if its composition is held fixed.
+
+[![Equilibrium composition and the difference between equilibrating and frozen heat capacities](../assets/gallery/matter-capacity.png)](../assets/gallery/matter-capacity.png)
+
+### 67.3 Four cells exchange neighbours
+
+A [T1 transition](../domains/developmental-biology/tissues/) changes which cells share the short edge in the middle. Its length and the outer boundary are fixed here. The total area stays at four while individual cell areas change by 0.48. Timing and direction of a biological rearrangement would require additional assumptions.
+
+[![Two diagrams of an explicit T1 move with four labelled cells and their areas](../assets/gallery/matter-cells.png)](../assets/gallery/matter-cells.png)
+
+### 67.4 Entanglement from a moving spin excitation
+
+The [matrix product state](https://github.com/huangwanhong-maker/physis/blob/d610f9ed1f629179bdc09bf4fb2433fc2f381d9e/quantum/matrix_product.md) starts with the centre spin flipped. As the excitation spreads, a cut near the centre becomes entangled earlier than one near an end. In this sector the entropy equals the binary entropy of the probability on either side of the cut.
+
+[![A probability map for an open spin chain and the entanglement entropies of three left blocks](../assets/gallery/matter-transport.png)](../assets/gallery/matter-transport.png)
+
+### 67.5 Measuring curvature from angles
+
+In the [hyperbolic plane](https://github.com/huangwanhong-maker/physis/blob/d610f9ed1f629179bdc09bf4fb2433fc2f381d9e/geometry/hyperbolic.md) of curvature −1, the angular deficit of a geodesic triangle equals its area. The program calculates area from two side lengths and their included angle, measures the angle sum from tangent vectors, then checks the identity for 198 triangles.
+
+[![Three hyperbolic triangles and the complementary curves of area and angle sum](../assets/gallery/matter-triangles.png)](../assets/gallery/matter-triangles.png)
+
+### 67.6 Inferring the past from three tips
+
+The [trait model](../domains/evolution/phylogeny/comparative.md) conditions on the same three synthetic measurements twice. The right panel adds a tendency to return to zero. The curves show conditional means along each branch, and the bands include uncertainty at both endpoints. They describe a distribution of possible histories.
+
+[![Conditional mean and uncertainty along a tree under Brownian and Ornstein–Uhlenbeck models](../assets/gallery/matter-branches.png)](../assets/gallery/matter-branches.png)
+
+## 68. Credits
 
 Section 65 uses data from the [Leiden Atomic and Molecular Database](https://home.strw.leidenuniv.nl/~moldata/CO.html), [Event Horizon Telescope Collaboration](https://github.com/eventhorizontelescope/2019-D01-01), [DESI](https://arxiv.org/abs/2503.14738), [Pantheon+](https://github.com/PantheonPlusSH0ES/DataRelease) and [LIGO and Virgo](../data/registry/gw170817-low-spin.json). The [experiment guide](gallery-experiments/) lists the inputs and numerical assumptions for each figure.
 
@@ -3026,7 +3066,7 @@ The screenshots are the infrastructure's, under its MIT licence, except the thre
 | The light of stars (§62) | NASA Kepler mission, long cadence, Data Release 25, from the Mikulski Archive for Space Telescopes (MAST) at STScI, doi:10.17909/T9488N; what is known of each star from the NASA Exoplanet Archive (`cumulative`, `q1_q17_dr25_stellar`), operated by the California Institute of Technology under contract with NASA | NASA science data, free of use; the mission, the archive and the data's DOI acknowledged |
 | Hanford and Livingston strain for GW150914 (§63.6) | [Gravitational Wave Open Science Center](https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/) (LIGO, Virgo and KAGRA), [data and references](../data/registry/gwosc-gw150914.json) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered and combined into a delay scan. |
 
-## 68. Making the Screenshots and Figures
+## 69. Making the Screenshots and Figures
 
 The screenshots were taken with headless Chrome at 1600 × 1000 pixels, driven over the DevTools protocol, and saved as JPEG. The pictures of §41.1 were taken by the Law Studio's drive of its theories (`applications/law-studio/tests/drive-theories.mjs`, at 1500 × 940). Those of §41.2 were taken by its drive of doctrines (`applications/law-studio/tests/drive-doctrine.mjs --model`, at 1500 × 940), on a server with a store of its own, the model asked once from the page with the key kept in the settings folder. The pictures of §43 were taken by the plug-in's drive (`applications/urban-studio/tests/drive-evidence.mjs`), which lays out the example in a scratch store, alters a file on disk and places a claim. Those of §44 were taken by `applications/urban-studio/tests/drive-population.mjs`, which begins a project from the Melbourne template, steps through the four readings, places a source and runs the plan. Those of §45 were taken by `applications/urban-studio/tests/drive-needs.mjs`, which begins a project from the Melbourne template, chooses a strategy on the loop, runs ten generations from the page, opens a need, places it on the map, reads and tests statements of its own, and, with NEEDS_MODEL set, asks a language model once with the key kept in the settings folder. The four earlier pictures at the start of §57 were taken by Koinonia's drive (`applications/koinonia/tests/drive.mjs`, at 1560 × 980) on a society made by `run_case.py four --size 96 --rounds 35 --regime "provision with duty" --free-rider "reads standing"`, with the stand-in for the models. The figures of §38 are SVG drawings of the schema, rendered by headless Chrome on warm paper at 1500 × 950 pixels and saved as JPEG.
 
