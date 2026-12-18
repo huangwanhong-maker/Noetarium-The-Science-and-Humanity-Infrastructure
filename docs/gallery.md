@@ -2890,6 +2890,12 @@ A [liquid equilibrium fit](../domains/chemistry/phases/liquids.md) uses spectros
 
 [![Two phase composition curves against spectroscopy and chromatography data with the extrapolation range shaded](../assets/gallery/matter-liquid-branches.png)](../assets/gallery/matter-liquid-branches.png)
 
+### 64.7 The last exit and the first arrival
+
+[Alanine dipeptide simulations](../domains/molecular-science/kinetics/) give an example of two very different time scales. The first-passage mean includes returns to the starting state. A successful path begins at the last departure. Longer intervals between observations hide some of those returns.
+
+[![Mean first-passage time with jackknife error bars in nanoseconds and successful path duration in picoseconds as the model lag changes](../assets/gallery/matter-passage.png)](../assets/gallery/matter-passage.png)
+
 ## 65. From Molecules to the Microwave Sky
 
 [Reproduce these nine figures](gallery-experiments/) or read the [method survey](chemistry-and-astronomy.md). Panels 4 and 6 use public telescope, survey and gravitational-wave observations. The other panels show calculated examples.
@@ -3094,6 +3100,24 @@ The [detector model](https://github.com/huangwanhong-maker/physis/blob/4c3865285
 
 [![Distributions of a capped count total and the original, biased and reweighted probabilities of individual records](../assets/gallery/matter-photon-records.png)](../assets/gallery/matter-photon-records.png)
 
+### 67.20 Snapshots and surviving paths
+
+Activity on a [finite ring](../foundations/klimax/criticality/activity.md) eventually ceases. A late snapshot of surviving runs has more mass near extinction than a sample from the interior of a much longer surviving trajectory. The second comparison conditions on survival past the observation.
+
+[![Survival and active fractions over time alongside two limiting distributions of the active count](../assets/gallery/matter-survival.png)](../assets/gallery/matter-survival.png)
+
+### 67.21 An interaction between two periods
+
+The [Riemann theta calculation](https://github.com/huangwanhong-maker/physis/blob/99642e725436b726beb5508ac420c346e9cf6f31/geometry/jacobian.md) uses the same characteristic and two diagonal entries in both panels. With a diagonal period matrix the sum separates into two odd functions. Their intersecting lines of zeros disappear when the off-diagonal coupling is introduced.
+
+[![Equal-scale magnitude contours of a genus-two theta function for diagonal and coupled period matrices](../assets/gallery/matter-theta.png)](../assets/gallery/matter-theta.png)
+
+### 67.22 A directional current hidden in binary data
+
+A [two-level detector](../foundations/klimax/criticality/reversal.md) observes a biased walk. Its first three frames cannot distinguish forward from reversed trajectories in the stationary ensemble. Four frames carry information. Label errors and slower sampling suppress it.
+
+[![A clockwise-biased six-state ring and the relative entropy of binary words of length two through eight](../assets/gallery/matter-camera.png)](../assets/gallery/matter-camera.png)
+
 ## 68. Environment, nature and resilience
 
 The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery, municipal air sensors and a tree inventory. Freetown uses a public catastrophe model. Further comparisons draw on radar images of Mozambique, Melbourne train schedules and trade between 30 economies. The other examples use synthetic inputs.
@@ -3236,7 +3260,35 @@ A [landscape analysis](../domains/geography/landscape/) follows connected patche
 
 [![Map of cells meeting an NDVI threshold and lower and upper bounds on largest patch area for two definitions of adjacency](../assets/gallery/matter-landscape.png)](../assets/gallery/matter-landscape.png)
 
+### 68.24 Which size distribution predicts later storms?
+
+The [Melbourne rainfall comparison](../foundations/klimax/criticality/bursts.md) groups consecutive wet hours into events. Adding an exponential taper improves the conditional fit during training. Its log score on later events falls below that of the simpler power law in four of seven years.
+
+[![Cumulative distribution errors for two rain event models and the difference in their predictive scores by year](../assets/gallery/matter-rain-events.png)](../assets/gallery/matter-rain-events.png)
+
+### 68.25 Vegetation recovery between satellite visits
+
+[Wallaby Creek satellite observations](../domains/geography/trajectories/) show a sharp decrease near the documented fire in 2009. The later growth pattern admits several plausible break dates. Forecasts from the model with breaks have larger squared errors over 2021–2025, even though their average log probability is higher.
+
+[![Observed vegetation and a smoothed level before and after the fire, followed by two forecasts on a closer scale](../assets/gallery/matter-wallaby.png)](../assets/gallery/matter-wallaby.png)
+
+### 68.26 How a coverage flag affects a service constraint
+
+A [hypothetical adaptation rule](../domains/policy/pathways/) uses a reading to decide whether to expand again. One historical period contains a flagged annual mean. With that period included, the estimated chance of a breach rises above the illustrative limit under stressed probabilities. Omitting the period reverses the choice.
+
+[![Five relative sea level histories and a 6.5 percent decision threshold compared with four modeled breach probabilities](../assets/gallery/matter-baltimore.png)](../assets/gallery/matter-baltimore.png)
+
+### 68.27 How tightly does the past constrain the comparison?
+
+A [California policy evaluation](../domains/economics/synthetic/) holds the date weights fixed and looks for other state weights that reproduce the fitted history. Even at zero tolerance, the mean difference can range from −17.28 to −11.69 packs per person per year. These bounds measure one source of sensitivity and leave the causal assumptions open.
+
+[![California and a weighted comparison before and after 1989 with the feasible range of annual differences as donor constraints are relaxed](../assets/gallery/matter-donor-history.png)](../assets/gallery/matter-donor-history.png)
+
 ## 69. Credits
+
+Section 64.7 derives kinetics from the [alanine dipeptide backbone dihedrals](https://markovmodel.github.io/mdshare/ALA2/) distributed by Freie Universität Berlin through mdshare. Section 68.24 aggregates [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api) from Copernicus ERA5 and related analyses, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Section 68.25 uses [Didan, MOD13Q1 V061](https://doi.org/10.5067/MODIS/MOD13Q1.061) through [ORNL DAAC site subsets](https://doi.org/10.3334/ORNLDAAC/1567) and [TESViS](https://doi.org/10.3334/ORNLDAAC/1600).
+
+Section 68.26 uses annual relative sea levels from the Permanent Service for Mean Sea Level, 2026, [Baltimore station 148](https://psmsl.org/data/obtaining/stations/148.php). Section 68.27 uses the [synthdid Proposition 99 panel](https://synth-inference.github.io/synthdid/reference/california_prop99.html).
 
 Section 63.14 uses NASA Kepler DR25 target pixels and aperture photometry from the [Mikulski Archive for Space Telescopes at STScI](https://archive.stsci.edu/missions/kepler/). NASA's Science Mission Directorate funded Kepler. Section 68.23 contains modified Copernicus Sentinel data (2020) from [Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_55HCU_20200316_0_L2A).
 
@@ -3429,3 +3481,5 @@ The nine figures in section 65 were rendered on 18 December 2026 by [render.py](
 Sections 68.1–18 use the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). Sections 63.13, 64.6 and 68.19–21 use the [observational comparisons](gallery-experiments/README.md#observational-comparisons). A separate build with the pinned foundations reproduced all 23 images byte for byte.
 
 Sections 67.15–19, 68.22–23 and 63.14 use [criticality, measurement and memory](gallery-experiments/README.md#criticality-measurement-and-memory). GCC and Clang builds reproduced the eight images byte for byte.
+
+Sections 67.20–22, 68.24–27 and 64.7 use the [finite records and observation experiments](gallery-experiments/README.md#finite-records-and-observation). All eight figures reproduced byte for byte with GCC and Clang builds.

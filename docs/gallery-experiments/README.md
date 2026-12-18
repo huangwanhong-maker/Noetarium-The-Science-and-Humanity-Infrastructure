@@ -1,5 +1,52 @@
 # Reproduce the numerical gallery
 
+## Finite records and observation
+
+Plates 65–72 cover [survival, theta functions and a detector](../gallery.md#6720-snapshots-and-surviving-paths), [molecular motion](../gallery.md#647-the-last-exit-and-the-first-arrival), [weather, vegetation and policy](../gallery.md#6824-which-size-distribution-predicts-later-storms). [The generator](readouts.cpp) writes tables inside a temporary build subdirectory created by [the renderer](readouts.py). Use `--output DIR` to change where the images are written. These commands assume a single-configuration build from the infrastructure root with the foundation submodules initialized, NumPy, SciPy and Matplotlib.
+
+```sh
+work=build/readouts
+fields=build/field-methods
+cmake -S docs/gallery-experiments -B "$work/gallery" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/gallery" --target plot_readouts plot_baltimore
+node development/tools/check-field-methods.mjs --suite=fields --suite=environment --offline
+python docs/gallery-experiments/readouts.py "$work/gallery" --fields "$fields"
+```
+
+The first three examples need no external observations.
+
+* **65** uses twelve sites with activation parameter 2 and a full initial ring. The left panel updates the conditional distribution in steps of 0.1 and accumulates log survival. The right panel compares the two [long-time laws](../../foundations/klimax/criticality/activity.md).
+* **66** evaluates the [genus-two theta function](https://github.com/huangwanhong-maker/physis/blob/99642e725436b726beb5508ac420c346e9cf6f31/geometry/jacobian.md) on a real 113 × 113 grid. The common imaginary diagonal is 0.72. The two half-characteristic vectors are both $(1/2,1/2)$. The generator checks the analytic truncation bound at each point. Roundoff near zeros is a separate source of error.
+* **67** uses the [stationary ring comparison](../../foundations/klimax/criticality/reversal.md) at three camera settings. The reference computes a second set of word probabilities using backward matrix products.
+
+### Optional observed and simulated records
+
+Each of the last five arguments below enables one more figure. The commands before rendering obtain the inputs and run separate numerical checks. The weather and MODIS services can revise earlier values. Consult the linked guides for the reference hashes and observation choices.
+
+```sh
+python data/acquisition/fetch.py open-meteo-hourly --profile melbourne
+rain=data/cache/open-meteo-hourly/melbourne/hourly.json
+python foundations/klimax/criticality/tests/rain_reference.py \
+  "$fields/klimax/check_klimax_bursts" --source "$rain"
+python domains/molecular-science/kinetics/tests/alanine.py \
+  "$fields/molecular_science/check_molecular_science_reactive" --cache "$work" --download
+python domains/geography/trajectories/tests/validate_wallaby.py \
+  "$fields/geography/trajectories/check_geography_trajectories" --cache "$work/site"
+curl -fL https://psmsl.org/data/obtaining/rlr.annual.data/148.rlrdata -o "$work/148.rlrdata"
+python domains/policy/pathways/tests/baltimore.py "$work/148.rlrdata" "$work/gallery/plot_baltimore"
+curl -fL https://raw.githubusercontent.com/synth-inference/synthdid/master/data/california_prop99.csv \
+  -o "$work/california.csv"
+python docs/gallery-experiments/readouts.py "$work/gallery" --fields "$fields" \
+  --rain "$rain" --alanine "$work" --wallaby "$work/site" \
+  --baltimore "$work/148.rlrdata" --california "$work/california.csv"
+```
+
+* **68** compares two [conditional event-size distributions](../../foundations/klimax/criticality/bursts.md) in Melbourne. The figure uses a 0.1 mm threshold and one-hour bins. Events spanning New Year within the test period keep their onset year.
+* **69** uses the [six-state kinetic model](../../domains/molecular-science/kinetics/) on two 250 ns simulations. Error bars use ten blocks, so transition counts that cross those block boundaries enter the main curves but are excluded from the jackknife.
+* **70** evaluates the [Wallaby Creek series](../../domains/geography/trajectories/) twice, with at most six breaks and with none. The smoother removes seasonal terms on training dates. Forecasts include seasonality. If the MODIS cache is missing the site reader requests it.
+* **71** compares one fixed monitored rule in both sample selections of the [Baltimore exercise](../../domains/policy/pathways/). The reader checks that the same actions are being compared. Fractional breaches use the nominal law or its nested stress set. These are probabilities within the specified historical scenarios.
+* **72** traces the [synthetic difference-in-differences](../../domains/economics/synthetic/) donor envelope on 61 tolerances. The plotted comparison includes the weighted pre-policy adjustment. Its range holds date weights fixed and allows all convex donor weights meeting the stated constraint in every pre-policy year.
+
 ## Criticality, measurement and memory
 
 [Plates 57–64](transitions.py) appear in sections [67.15–19](../gallery.md#6715-where-finite-lattices-agree), [68.22–23](../gallery.md#6822-an-unstable-sequence-of-stable-seasons) and [63.14](../gallery.md#6314-transit-depth-from-fitted-pixels). The synthetic calculations have no data downloads. From the root with Calx, Morphe, Physis, Tyche, Kinesis, Syntaxis and Peira initialized, install NumPy, Matplotlib and SciPy, then run
