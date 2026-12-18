@@ -1,13 +1,6 @@
-# The molecular-science domain's C++: molecules as graphs, and as words of simplices.
-# Header-only; each module a target molecular_science::<module>:
-#   graphs          atoms, bonds and valence; SMILES read and written; Kekulé forms, a canonical one among them; a key that the
-#                   placing of a ring's double bonds does not change; formulae
-#   syntax          a molecule as a stacked word of syntaxis (atoms as apexes of cones over vertices, edges and triangles; bonds and
-#                   virtual edges), the alphabet and the capacity that make a word a molecule, and the word read back
-#
-# The domain stands on the foundations alone (module.json): morphe (canonical labellings, blocks, elimination orders), syntaxis
-# (stacked words and their grammar) and calx (verification, random streams). Inside Noetarium they are the sibling foundations,
-# added here when no larger project has added them.
+# Molecular structures, potentials, motion, electronic and thermal energies, and kinetics.
+# Each header-only target exports molecular_science::<name>. Standalone tests use
+# the checked-in reference fixtures. See README.md for conventions and provenance.
 
 cmake_minimum_required(VERSION 3.20)
 project(molecular_science LANGUAGES CXX)
@@ -77,3 +70,5 @@ molecular_science_module(dft LIBRARIES molecular_science::electronic calx::quadr
 molecular_science_module(learned LIBRARIES molecular_science::geometry calx::linalg)
 molecular_science_module(quantum_dynamics LIBRARIES molecular_science::dft molecular_science::dynamics)
 molecular_science_module(pathways LIBRARIES molecular_science::geometry)
+molecular_science_module(reactions LIBRARIES molecular_science::graphs molecular_science::thermochemistry
+  physis::chemistry calx::integrators)
