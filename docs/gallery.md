@@ -2952,7 +2952,7 @@ The [matrix product state](https://github.com/huangwanhong-maker/physis/blob/d61
 
 ### 67.5 Measuring curvature from angles
 
-In the [hyperbolic plane](https://github.com/huangwanhong-maker/physis/blob/d610f9ed1f629179bdc09bf4fb2433fc2f381d9e/geometry/hyperbolic.md) of curvature −1, the angular deficit of a geodesic triangle equals its area. The program calculates area from two side lengths and their included angle, measures the angle sum from tangent vectors, then checks the identity for 198 triangles.
+In the [hyperbolic plane](https://github.com/huangwanhong-maker/physis/blob/2564cf459f81704c30ab29fb1604417b478b9d90/geometry/hyperbolic.md) of curvature −1, the angular deficit of a geodesic triangle equals its area. The program calculates area from two side lengths and their included angle, measures the angle sum from tangent vectors, then checks the identity for 198 triangles.
 
 [![Three hyperbolic triangles and the complementary curves of area and angle sum](../assets/gallery/matter-triangles.png)](../assets/gallery/matter-triangles.png)
 
