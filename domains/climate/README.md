@@ -23,6 +23,7 @@
 | [`adjustment`](adjustment/) | Seasonal empirical quantile mapping, additive temperature changes and separate precipitation occurrence and intensity adjustment | draft (C++) |
 | [`drought`](drought/) | FAO-56 grass reference evapotranspiration, monthly climatic water balance, seasonal gamma SPI and censored drought episodes | draft (C++) |
 | [`event_risk`](event_risk/) | Fixed-threshold climate events, bias-reduced regression, circulation-conditioned and standardized risks, extrapolation diagnostics and bounds on causal interpretations | draft (C++) |
+| [`reconstruction`](reconstruction/) | Seasonal trajectory ensembles, correlated observation errors, budgeted sensor placement and outage testing on [held-out Pacific temperatures](reconstruction/pacific.md) | draft (C++) |
 | [`footprints`](footprints/) | Regional hot and dry events, spatial patches and their evolution, dependence in simultaneous extent, analogue outlooks and verification on later years | draft (C++) |
 | `coupled` | The coupled ocean–atmosphere system | planned |
 | `variability` | Variability such as ENSO and the monsoons | planned |
@@ -67,8 +68,8 @@ The [footprint guide](footprints/) tracks where heat follows low rainfall and te
 
 ```sh
 cmake -S domains/climate -B build/climate -DCMAKE_BUILD_TYPE=Release
-cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought check_climate_event_risk check_climate_footprints
-ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought|event_risk|footprints)$' --output-on-failure
+cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought check_climate_event_risk check_climate_footprints check_climate_reconstruction check_climate_network
+ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought|event_risk|footprints|reconstruction|network)$' --output-on-failure
 ```
 
 All five test programs run offline. Each module guide links to its independent reference calculation.
