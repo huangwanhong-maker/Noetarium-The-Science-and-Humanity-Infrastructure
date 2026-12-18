@@ -168,7 +168,7 @@ From an initialized checkout, with Node.js, CMake, a C++20 compiler and the repo
 node development/tools/check-field-methods.mjs --offline --lean --verbose
 ```
 
-[The runner](../development/tools/check-field-methods.mjs) builds 21 C++ programs in six projects under `build/field-methods`. It sets a repository-local temporary directory. The offline flag points the optional data comparisons at a fresh empty cache. An offline run still requires the compiler and Lean toolchain to be installed. Omit `--lean` to check C++ alone. The Lean module uses Std and is checked directly without building the rest of the local formalization. The audit prints dependencies for twelve theorems. See [the proof scope](../formal/lean/Noetarium/Mathematics/README.md).
+[The runner](../development/tools/check-field-methods.mjs) builds the selected C++ test programs across the linked projects under `build/field-methods`. It sets a repository-local temporary directory. The offline flag points the optional data comparisons at a fresh empty cache. An offline run still requires the compiler and Lean toolchain to be installed. Omit `--lean` to check C++ alone. The Lean module uses Std and is checked directly without building the rest of the local formalization. The audit prints dependencies for twelve theorems. See [the proof scope](../formal/lean/Noetarium/Mathematics/README.md).
 
 The following optional comparisons use network access for the registered sources. Run these from the repository root with the default cache. For the independent chemistry tables the scripts need OpenMM or PySCF, NumPy and SciPy as described in their respective guides.
 

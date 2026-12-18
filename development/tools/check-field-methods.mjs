@@ -22,7 +22,7 @@ const projects = [
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
-    'multireference', 'casscf', 'sensitivity', 'coupled_cluster']],
+    'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth']],
 ];
 

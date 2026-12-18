@@ -62,6 +62,11 @@ molecular_science_module(syntax LIBRARIES molecular_science::graphs syntaxis::st
 
 molecular_science_module(geometry LIBRARIES molecular_science::graphs calx::linalg calx::optimisation)
 molecular_science_module(dynamics LIBRARIES molecular_science::geometry calx::integrators)
+if(MOLECULAR_SCIENCE_CHECKS)
+  calx_add_check(check_molecular_science_respa SOURCES dynamics/tests/check_respa.cpp
+                 LIBRARIES molecular_science::dynamics)
+  target_compile_definitions(check_molecular_science_respa PRIVATE MOLECULAR_SCIENCE_CACHE="${SCIENCE_ROOT}/data/cache")
+endif()
 molecular_science_module(mechanics LIBRARIES molecular_science::geometry)
 molecular_science_module(polarization LIBRARIES molecular_science::mechanics)
 if(MOLECULAR_SCIENCE_CHECKS)

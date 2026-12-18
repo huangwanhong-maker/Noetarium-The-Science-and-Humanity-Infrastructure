@@ -6,6 +6,7 @@ The force callback takes unwrapped positions in nm and returns a [potential eval
 |---|---|---|
 | Isolated system | `verlet(state, field, Step{dt}, steps, observer)` | Velocity Verlet, including optional [RATTLE](https://doi.org/10.1016/0021-9991(83)90014-1) bond constraints |
 | Thermal bath | `langevin(state, field, dt, steps, Bath{kelvin, friction}, rng, observer)` | [BAOAB](https://arxiv.org/abs/1304.3269) with exact Ornstein–Uhlenbeck noise, unconstrained |
+| Multiple time steps | [`respa` and `thermal_respa`](respa.md) | Reversible nested force groups, cached corrections, stochastic velocity rescaling and resonance checks |
 | Volume fluctuations | `volume_move(state, box, energy, kelvin, pressure_bar, width, rng)` | Isotropic Monte Carlo proposal for unconstrained atoms |
 | Structure and transport | [`analysis.hpp`](include/molecular_science/dynamics/analysis.hpp) | Pair distribution, mean squared displacement, velocity autocorrelation and two diffusion estimates |
 
