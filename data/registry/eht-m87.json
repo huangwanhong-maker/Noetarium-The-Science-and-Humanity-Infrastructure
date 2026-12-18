@@ -1,0 +1,20 @@
+{
+  "id": "eht-m87",
+  "domain": "astronomy",
+  "title": "First M87 Event Horizon Telescope results, calibrated Stokes I data",
+  "provider": "Event Horizon Telescope Collaboration",
+  "credit": "Event Horizon Telescope Collaboration et al. (2019)",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/eventhorizontelescope/2019-D01-01/master/EHTC_FirstM87Results_Apr2019_csv.tgz",
+      "file": "2017.csv.tgz",
+      "size": 1453358,
+      "sha256": "8fa8964ad5b1c80dd78bc3e023f849bb33312b2d8af95d6718439f529f361911"
+    }
+  ],
+  "format": "gzip tar archive of EHT-HOPS network-calibrated visibility CSV files with amplitudes and thermal uncertainties in Jy",
+  "coverage": "M87, both bands on 5, 6, 10 and 11 April 2017",
+  "licence": "ODC-PDDL 1.0 for the data. See https://github.com/eventhorizontelescope/2019-D01-01.",
+  "citation": "Event Horizon Telescope Collaboration et al. (2019), First M87 Event Horizon Telescope Results III, ApJL 875, L3. https://doi.org/10.3847/2041-8213/ab0c57",
+  "used_by": ["domains/astronomy (interferometry)"]
+}
