@@ -1,5 +1,60 @@
 # Reproduce the numerical gallery
 
+## Boundaries and measurements
+
+Plates 73–80 show how detector losses, spatial uncertainty and model choices affect reported measurements. The [C++ generator](boundaries.cpp) and [Python renderer](boundaries.py) use temporary tables in a build directory. The default run generates [two counter signals](../gallery.md#6723-what-a-missed-count-changes) and a [molecular collision](../gallery.md#648-the-speed-correction-in-a-molecular-collision) without downloading observations.
+
+Run from the repository root with the foundation submodules initialized. Use a single-configuration CMake build, Python with NumPy and Matplotlib and, for the six optional examples, Node.js, curl, SciPy and openpyxl. Set `--output DIR` to select a figure directory. The public examples may be selected independently.
+
+```sh
+work=build/boundaries
+mkdir -p "$work/tmp"
+export TMPDIR="$PWD/$work/tmp" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+cmake -S docs/gallery-experiments -B "$work/gallery" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/gallery" --target plot_boundaries
+python docs/gallery-experiments/boundaries.py "$work/gallery"
+```
+
+* **73** uses [two observed contacts](https://github.com/huangwanhong-maker/physis/blob/b6b1f6439318cba6a3af72a96685acc31e2bd998/quantum/currents.md) of one two-state system. At efficiency $p$, duration $T$ and total switching rate $w=4.3$, the generator verifies the normalized net noise against $1-p+p(1-e^{-wT})/(wT)$. The left panel uses the nonsingular covariance at positive lag and its right limit at zero.
+* **74** uses the [two-channel scattering example](../../domains/molecular-science/quantum_dynamics/wavepackets.md) with 2,048 grid points, a time step of 2 atomic units and an absorbing layer at each end. The picture samples every other grid point and every 25th time step. Red and blue mix by density, with overall strength proportional to the square root of total density. The scattering experiment continues for 8,400 steps. At 111 energies the generator checks incident contamination and probability balance.
+
+### Public inputs for plates 75–80
+
+The following commands fetch the source files into the ignored build tree and run the independent checks. The renderer reads prepared inputs only. The validation programs check archive digests where the source provides a fixed file. The satellite program reads small raster windows and checks the spectral indices against NumPy. Follow the [credits](../gallery.md#69-credits) and individual data guides when reusing the figures.
+
+```sh
+fields=build/field-methods
+node development/tools/check-field-methods.mjs --offline
+cmake --build "$fields/economics" --target example_economics_commuting
+cmake --build "$fields/chemistry" --target example_chemistry_ace
+cmake --build "$fields/hydrology" --target example_hydrology_connecticut
+python domains/geography/remote_sensing/tests/validate_scene.py \
+  "$fields/geography/remote_sensing/check_geography_remote_sensing" \
+  --cache "$work" --output "$work/scene.csv"
+python domains/geography/disaggregation/tests/validate_melbourne.py \
+  --binary "$fields/geography/disaggregation/check_geography_disaggregation" --cache "$work"
+python domains/economics/commuting/examples/new_york.py "$work/table1.xlsx" \
+  --fetch --exe "$fields/economics/example_economics_commuting"
+python domains/chemistry/aerosol/tests/ace.py "$work/ace" \
+  "$fields/chemistry/example_chemistry_ace" --download
+python domains/hydrology/tests/stream_observations.py "$work/streams" \
+  "$fields/hydrology/example_hydrology_connecticut" --download
+python domains/astronomy/emission_lines/tests/validate_sdss.py \
+  --binary "$fields/astronomy/emission_lines/check_astronomy_emission_lines" --cache "$work"
+python docs/gallery-experiments/boundaries.py "$work/gallery" --fields "$fields" \
+  --scene "$work/scene.csv" --abs "$work" --nyc "$work/table1.xlsx" \
+  --ace "$work/ace" --usgs "$work/streams" --sdss "$work"
+```
+
+| Plate | Source and interpretation |
+|---|---|
+| [75](../gallery.md#6828-where-a-connected-patch-is-guaranteed) | The [Melbourne Sentinel-2 window](../../domains/geography/landscape/persistence.md) uses side adjacency. Dark teal marks the largest certain core and orange its possible extension. Outside that extent, pale teal indicates other certain sites and gray identifies missing sites. |
+| [76](../gallery.md#6829-the-uncertainty-of-a-small-area-estimate) | The [Melbourne West holdout](../../domains/geography/disaggregation/melbourne.md) uses equal weight per small area and empirical cumulative distributions. Both mean predictions conserve the regional counts. |
+| [77](../gallery.md#6830-commuting-location-and-housing-supply) | The [five-borough model](../../domains/economics/commuting/) excludes workers who live or work outside New York City. Housing supply is shifted at fixed rent. Rent and employment then adjust together. |
+| [78](../gallery.md#649-cloud-condensation-nuclei-over-the-southern-ocean) | The [Southern Ocean measurements](../../domains/chemistry/aerosol/ace.md) are paired at five-minute resolution. Only the 2,008 later observations appear in the plot. Both fitted models use the same earlier records. |
+| [79](../gallery.md#6831-when-an-oxygen-interval-misses-the-observation) | The [Connecticut comparison](../../domains/hydrology/stream_metabolism.md) holds out dates from August onward. The left panel selects the French River 2015 day with median daily RMSE among 51 test days. The right panel uses pointwise intervals at 99 nominal levels, with C++ rates and the independent covariance calculation. |
+| [80](../gallery.md#6315-one-redshift-for-several-emission-lines) | The [SDSS fit](../../domains/astronomy/emission_lines/) uses plate 0266, MJD 51602, fiber 0015. The figures show two windows. All six line families enter the joint fit, with a local quadratic continuum in each of 18 sections. The catalog shift is opened after fitting. |
+
 ## Finite records and observation
 
 Plates 65–72 cover [survival, theta functions and a detector](../gallery.md#6720-snapshots-and-surviving-paths), [molecular motion](../gallery.md#647-the-last-exit-and-the-first-arrival), [weather, vegetation and policy](../gallery.md#6824-which-size-distribution-predicts-later-storms). [The generator](readouts.cpp) writes tables inside a temporary build subdirectory created by [the renderer](readouts.py). Use `--output DIR` to change where the images are written. These commands assume a single-configuration build from the infrastructure root with the foundation submodules initialized, NumPy, SciPy and Matplotlib.

@@ -2850,6 +2850,12 @@ The [Kepler-8 experiment](../domains/astronomy/photometry/#4-kepler-8-quarter-4)
 
 [![Folded flux of Kepler-8 during transit and central depths for the fitted profile and aperture sum by event number](../assets/gallery/matter-kepler-pixels.png)](../assets/gallery/matter-kepler-pixels.png)
 
+### 63.15 One redshift for several emission lines
+
+The [blind search](../domains/astronomy/emission_lines/#two-sdss-observations) fits line groups and local continua together. The oxygen and nitrogen doublets help test the identification. The fitted shift differs from the catalog by −0.54 km/s for this object. Local fluxes can differ more strongly because the continuum models differ.
+
+[![Oxygen, hydrogen and nitrogen peaks in an SDSS spectrum with the convolved joint fit and local continuum](../assets/gallery/matter-redshift.png)](../assets/gallery/matter-redshift.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -2895,6 +2901,18 @@ A [liquid equilibrium fit](../domains/chemistry/phases/liquids.md) uses spectros
 [Alanine dipeptide simulations](../domains/molecular-science/kinetics/) give an example of two very different time scales. The first-passage mean includes returns to the starting state. A successful path begins at the last departure. Longer intervals between observations hide some of those returns.
 
 [![Mean first-passage time with jackknife error bars in nanoseconds and successful path duration in picoseconds as the model lag changes](../assets/gallery/matter-passage.png)](../assets/gallery/matter-passage.png)
+
+### 64.8 The speed correction in a molecular collision
+
+A [nuclear wavepacket](../domains/molecular-science/quantum_dynamics/wavepackets.md) splits at an avoided crossing. Channel 0 has a higher potential on the right and a lower outgoing speed. Using the squared wave height alone overstates the transmitted fraction.
+
+[![Nuclear density in two channels over time and the effect of the speed correction on transmission](../assets/gallery/matter-packet-speed.png)](../assets/gallery/matter-packet-speed.png)
+
+### 64.9 Cloud condensation nuclei over the Southern Ocean
+
+In the [ACE-SPACE comparison](../domains/chemistry/aerosol/ace.md), fitting two particle classes lowers the training error but raises the error on later observations. Fixed hygroscopicity 0.60 performs better at some setpoints. Returning 12 unusually concentrated spectra to the sample changes the results substantially.
+
+[![Measured versus predicted concentrations and errors by supersaturation for three particle models](../assets/gallery/matter-aerosol.png)](../assets/gallery/matter-aerosol.png)
 
 ## 65. From Molecules to the Microwave Sky
 
@@ -3118,6 +3136,12 @@ A [two-level detector](../foundations/klimax/criticality/reversal.md) observes a
 
 [![A clockwise-biased six-state ring and the relative entropy of binary words of length two through eight](../assets/gallery/matter-camera.png)](../assets/gallery/matter-camera.png)
 
+### 67.23 What a missed count changes
+
+The [ordered correlations](https://github.com/huangwanhong-maker/physis/blob/b6b1f6439318cba6a3af72a96685acc31e2bd998/quantum/currents.md) of entries and exits decay at the same rate with different amplitudes. In a perfect record their count difference stays bounded. Independent missed events can make its variance grow with time.
+
+[![Two ordered contact correlations and net current noise for three detection efficiencies](../assets/gallery/matter-contacts.png)](../assets/gallery/matter-contacts.png)
+
 ## 68. Environment, nature and resilience
 
 The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery, municipal air sensors and a tree inventory. Freetown uses a public catastrophe model. Further comparisons draw on radar images of Mozambique, Melbourne train schedules and trade between 30 economies. The other examples use synthetic inputs.
@@ -3284,7 +3308,39 @@ A [California policy evaluation](../domains/economics/synthetic/) holds the date
 
 [![California and a weighted comparison before and after 1989 with the feasible range of annual differences as donor constraints are relaxed](../assets/gallery/matter-donor-history.png)](../assets/gallery/matter-donor-history.png)
 
+### 68.28 Where a connected patch is guaranteed
+
+The [nested-mask calculation](../domains/geography/landscape/persistence.md) holds the threshold anywhere between 0.45 and 0.55. The dark core stays connected under every allowed perturbation. The orange area may join it. The curves count guaranteed patches at individual thresholds.
+
+[![A side-connected 110.8 hectare core in Melbourne with possible extensions and counts across vegetation thresholds](../assets/gallery/matter-patch-core.png)](../assets/gallery/matter-patch-core.png)
+
+### 68.29 The uncertainty of a small-area estimate
+
+Two [count allocation models](../domains/geography/disaggregation/melbourne.md) preserve identical regional totals. Additional information on splits at a finer scale narrows intervals much more than it changes the error in the mean prediction.
+
+[![Cumulative distributions of census interval widths and absolute errors in 1,967 areas in Melbourne West](../assets/gallery/matter-census-width.png)](../assets/gallery/matter-census-width.png)
+
+### 68.30 Commuting, location and housing supply
+
+In a [five-borough model](../domains/economics/commuting/#new-york-city-example), a hypothetical disruption changes the relative attractiveness of Manhattan as a workplace and residence. Additional housing reverses the sign of its rent response. The experiment excludes workers crossing the city boundary.
+
+[![Modeled changes in employment and rents in each New York City borough under three transport and housing scenarios](../assets/gallery/matter-boroughs.png)](../assets/gallery/matter-boroughs.png)
+
+### 68.31 When an oxygen interval misses the observation
+
+A [stream metabolism model](../domains/hydrology/stream_metabolism.md#connecticut-field-comparison) receives the opening reading and environmental conditions for the rest of the day. Its nominal 90% bands cover just 38% to 61% of later readings across the five site-years.
+
+[![One day of dissolved oxygen in a Connecticut river and observed versus nominal interval coverage in five tests](../assets/gallery/matter-stream-coverage.png)](../assets/gallery/matter-stream-coverage.png)
+
 ## 69. Credits
+
+Section 63.15 uses an optical spectrum from the Sloan Digital Sky Survey, [DR17](https://www.sdss.org/science/publications/data-release-publications/), obtained through the [Science Archive Server](https://dr17.sdss.org/). See [survey acknowledgments](https://www.sdss4.org/collaboration/citing-sdss/).
+
+Section 64.9 pairs [Schmale et al. particle spectra](https://zenodo.org/records/2636700) with [Tatzelt et al. cloud condensation nuclei](https://zenodo.org/records/4415495), ACE-SPACE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The figure uses synchronized, screened observations and model predictions.
+
+Section 68.28 contains modified Copernicus Sentinel data (2020) from [Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_55HCU_20200316_0_L2A). Section 68.29 derives interval widths and errors from [2021 Census Mesh Block counts](https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021), Australian Bureau of Statistics, © Commonwealth of Australia, [CC BY 4.0](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer).
+
+Section 68.30 uses the US Census Bureau’s [2016–2020 ACS commuting flows](https://www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/). Section 68.31 uses [USGS Connecticut stream measurements](https://doi.org/10.5066/P9HW6IP1) from Izbicki and Morrison. The scenarios, model outputs and comparisons are independent analyses.
 
 Section 64.7 derives kinetics from the [alanine dipeptide backbone dihedrals](https://markovmodel.github.io/mdshare/ALA2/) distributed by Freie Universität Berlin through mdshare. Section 68.24 aggregates [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api) from Copernicus ERA5 and related analyses, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Section 68.25 uses [Didan, MOD13Q1 V061](https://doi.org/10.5067/MODIS/MOD13Q1.061) through [ORNL DAAC site subsets](https://doi.org/10.3334/ORNLDAAC/1567) and [TESViS](https://doi.org/10.3334/ORNLDAAC/1600).
 
@@ -3472,7 +3528,7 @@ Glossotheca's pictures (§61.1) were taken on 5 December 2026 in headless Chrome
 
 The four figures of §62 are not screenshots. They were drawn on 15 December 2026 by `python3 research/experiments/2026-12-15-planets-crossing-their-stars/figures.py`, at 1600 × 1000 pixels, from the experiment's results and, for the first, from Kepler-10's light curve in the data library's cache, flattened by the experiment's program.
 
-The astronomy figures in §63.1–6 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). The [gallery experiments](gallery-experiments/) cover §63.7–14. Each program exports the values used in the plot.
+The astronomy figures in §63.1–6 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). The [gallery experiments](gallery-experiments/) cover §63.7–15. Each program exports the values used in the plot.
 
 The first five chemistry figures in §64 were drawn on 18 December 2026 by [render.py](../domains/chemistry/figures/render.py) using numerical results from [experiment.cpp](../domains/chemistry/figures/experiment.cpp).
 
@@ -3483,3 +3539,5 @@ Sections 68.1–18 use the [environmental experiments](gallery-experiments/READM
 Sections 67.15–19, 68.22–23 and 63.14 use [criticality, measurement and memory](gallery-experiments/README.md#criticality-measurement-and-memory). GCC and Clang builds reproduced the eight images byte for byte.
 
 Sections 67.20–22, 68.24–27 and 64.7 use the [finite records and observation experiments](gallery-experiments/README.md#finite-records-and-observation). All eight figures reproduced byte for byte with GCC and Clang builds.
+
+Sections 63.15, 64.8–9, 67.23 and 68.28–31 use the [boundaries and measurements experiments](gallery-experiments/README.md#boundaries-and-measurements). All eight figures reproduced byte for byte with GCC and Clang builds.
