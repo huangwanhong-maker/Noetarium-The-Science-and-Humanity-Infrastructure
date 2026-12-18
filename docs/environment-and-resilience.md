@@ -12,6 +12,8 @@ Each row links to available code or a domain guide. The comparison column sugges
 
 | Decision or observation | Available calculation | Comparison or extension |
 |---|---|---|
+| How much land or population falls inside a footprint? | [Exact planar overlay](../domains/geography/overlay/) of polygon boundaries, population and hazard rasters | Change grid origin and resolution. Compare area weighting with ancillary weights and worst-case placement bounds. |
+| Where has spectral behaviour changed? | [Optical Earth observation](../domains/geography/remote_sensing/) with calibration, composites, seasonal departures and reference-sample area correction | Validate cloud masks, cross-sensor offsets, and omission and commission errors separately. |
 | Is a hot season unusual? | [Daily extremes](../domains/climate/extremes/) with calendar thresholds, coverage, runs, in-base bootstrapping, Sen slope and Mann–Kendall statistics | Test station moves, sensor drift, serial dependence and field significance. Compare local civil and UTC days. |
 | Will projected weather preserve the modelled signal? | [Empirical mapping and quantile delta mapping](../domains/climate/adjustment/) for temperature, wet frequency and intensity | Compare raw, historical mapping and change-preserving corrections on held-out years. Check temporal sequencing and joint humidity, heat and rainfall separately. |
 | Is drought driven by precipitation or evaporative demand? | [Seasonal gamma SPI and FAO-56 reference evapotranspiration](../domains/climate/drought/) with monthly water balances and drought runs | Compare soil moisture, streamflow, storage and vegetation anomalies with different response lags. SPI alone cannot detect a rise in demand at unchanged rainfall. |
@@ -83,7 +85,7 @@ Initialize Calx, Morphe, Physis, Tyche, Kinesis and Peira. Klimax is in this rep
 node development/tools/check-field-methods.mjs --suite=environment --offline --verbose
 ```
 
-This builds the climate, hydrology, ecology, air-quality and climate-risk methods in their own CMake projects. Omit the suite filter for all field surveys. To include the optional World Bank catalogue comparison, populate the [registered cache](../data/registry/freetown-flood-risk.json) and allow the runner to use it.
+This builds the geography, climate, hydrology, ecology, air-quality and climate-risk methods in their own CMake projects. Omit the suite filter for all field surveys. To include the optional World Bank catalogue comparison, populate the [registered cache](../data/registry/freetown-flood-risk.json) and allow the runner to use it.
 
 ```sh
 python data/acquisition/fetch.py freetown-flood-risk

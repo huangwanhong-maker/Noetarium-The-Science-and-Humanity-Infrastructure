@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.20)
+project(geography_remote_sensing LANGUAGES CXX)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  option(GEOGRAPHY_CHECKS "Build the remote sensing checks" ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+endif()
+if(NOT TARGET calx::linalg)
+  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../foundations/calx ${CMAKE_CURRENT_BINARY_DIR}/calx)
+endif()
+
+add_library(geography_remote_sensing INTERFACE)
+add_library(geography::remote_sensing ALIAS geography_remote_sensing)
+target_include_directories(geography_remote_sensing INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(geography_remote_sensing INTERFACE cxx_std_20)
+target_link_libraries(geography_remote_sensing INTERFACE calx::linalg)
+
+if(GEOGRAPHY_CHECKS)
+  enable_testing()
+  calx_add_check(check_geography_remote_sensing SOURCES tests/check_remote_sensing.cpp LIBRARIES geography::remote_sensing)
+endif()

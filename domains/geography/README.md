@@ -6,9 +6,9 @@
 
 | Branch | Scope | Status |
 |---|---|---|
-| Cartography and GIS | Map design; map projections; spatial data models (vector and raster); polygons on rasters and areas on the sphere; joins of data to places; zonal statistics (fields summarised over regions on the sphere); coordinate reference systems in practice; spatial analysis and spatial statistics | draft (JavaScript: `projections.js`, `raster.js`, `join.js`, `zonal.js`) |
+| Cartography and GIS | Map design; map projections; spatial data models (vector and raster); polygons on rasters and areas on the sphere; joins of data to places; zonal statistics (fields summarised over regions on the sphere); coordinate reference systems in practice; spatial analysis and spatial statistics | draft for [exact planar overlay and conservative remapping](overlay/) in C++ and projections, rasters, joins and spherical zonal statistics in JavaScript |
 | Physical geography | Geomorphology and terrain; rivers, drainage basins and the hydrological cycle on land; soils; biogeography | draft for terrain and drainage (JavaScript: `hydrology.js`: slope, depressions filled by Priority-Flood, D8 flow on the sphere, upstream area, watersheds and paths); the rest planned |
-| Remote sensing | Sensors and observing geometry; radiometric and geometric correction; classification of land cover | planned |
+| Remote sensing | Surface reflectance, quality masks, spectral indices, composites, seasonal change detection and area estimation from reference labels | draft for [optical Earth observation](remote_sensing/) |
 | Human geography | Population, settlement, land use, and human–environment interaction | draft for population (GHS-POP on a grid, `data/products/population_grid.py`, summed over regions by `zonal.js`; exposure to hazards in the Earth Atlas); the rest planned |
 | Other branches | Added as the work requires, for example historical geography | planned |
 
@@ -18,6 +18,16 @@
 - **Foundations:** physis (`geometry` for projections and geodesics, `radiation` for remote sensing); morphe (the topology of spatial data: planar subdivisions and complexes); calx.
 
 ## 3. Code
+
+Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. Both C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
+
+With Calx and Morphe initialized, run from the repository root.
+
+```sh
+cmake -S domains/geography -B build/geography -DCMAKE_BUILD_TYPE=Release
+cmake --build build/geography --parallel 2
+ctest --test-dir build/geography -V
+```
 
 `js/index.js` exports `projections.js`, `raster.js`, `join.js`, `zonal.js` and `hydrology.js`. The checks (projections against Šavrič et al. 2018, rasters, joins of the World Bank's economies to Natural Earth's countries, the land fraction, water in shaded relief; zonal statistics against closed forms on the sphere and GHS-POP against Japan's census; drainage of synthetic surfaces and of five great basins on ETOPO 2022) are run by:
 
@@ -34,8 +44,8 @@ node domains/geography/tests/run-tests.mjs
 ## 5. Candidate Bridges
 
 - `coasts`, joining geography and oceanography;
-- `hydrology`, joining geography and meteorology: the water cycle on land, from rain to runoff, on the drainage network that geography's `hydrology.js` draws from elevation.
+- [hydrology](../hydrology/) now joins geography and meteorology. Its water balance and routing models can use drainage areas computed by `hydrology.js`.
 
 ## 6. Used By
 
-navigation and climate (planned); the Earth Atlas.
+[Navigation](../navigation/), [climate](../climate/), [hydrology](../hydrology/), [ecology](../ecology/) and the Earth Atlas.
