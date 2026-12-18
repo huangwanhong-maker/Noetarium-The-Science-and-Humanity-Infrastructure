@@ -1,8 +1,10 @@
 # ecology
 
-*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its seventeen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
+*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its eighteen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
 
 For a landscape assessment, begin with [physical ecosystem accounts](accounts/) to separate changes in area, condition, data coverage, carbon stocks and actual service flows. Use [dynamic occupancy](occupancy/) when field visits can miss a species. Compare [conservation portfolios](conservation/) across scenarios, with explicit targets and costs. Each guide includes assumptions, a C++ example and an optional independent Python reference calculation.
+
+For mapped sightings and quadrats, use [species distributions](distributions/). The [Panama example](distributions/forest.md) compares neighboring cells and buffered holdouts, with a separate experiment on biased search effort.
 
 For a permanent forest plot, start with [remeasurement and inventory estimates](forest/analysis/). Use [tree allometry and uncertainty](forest/allometry/) for shared errors in aboveground carbon and stock change. The [direct harvest comparison](forest/allometry/harvest.md) evaluates four equations on 4,004 trees from 58 sites. Then use [forest dynamics](forest/dynamics/) for mortality, growth, carbon transfers and paired thinning scenarios. The [Rhode Island example](forest/dynamics/#rhode-island-application) checks model predictions against withheld US Forest Service revisits.
 
@@ -41,7 +43,7 @@ For exchange between land and atmosphere, use [tower carbon fluxes](flux/) to di
 | [`conservation`](conservation/) | Budgeted portfolio search with required and excluded sites, coverage targets and alternative scenarios | draft (70 checks) |
 | [`accounts`](accounts/) | Spatial extent, condition on paired cells, changes in known carbon stocks and physical service delivery to users | draft (74 checks) |
 | `behaviour` | Behavioural ecology: optimal foraging and the marginal value theorem (Charnov 1976), movement as random walks read from tracks, evolutionary games of behaviour | planned |
-| `distributions` | Occurrences (GBIF, OBIS) against climate and terrain: species distribution models as point processes, ranges, biomes on climate's classes, island biogeography; Peira supplies single-season detection models and `occupancy` covers transitions across seasons | planned |
+| [`distributions`](distributions/) | Joint counts, presence and relative intensity, campaign offsets, block uncertainty, buffered validation and inhomogeneous clustering | draft (393 checks) |
 | `ecosystems` | Ecosystem services on a grid of land cover, InVEST's four closed-form models (ADR 0109): carbon stored in four pools; habitat quality under threats decaying linearly or exponentially, with the half-saturation curve; the annual water yield by Budyko's curve in Fu's form; soil loss by RUSLE with McCool's L and S. Every coefficient declared by the caller. Planned: primary production from NDVI, nutrient cycles | draft (17 checks) |
 | `fisheries` | Stock assessment: surplus production (Schaefer), stock and recruitment (Beverton–Holt, Ricker), yield per recruit, maximum sustainable yield | planned |
 
@@ -55,7 +57,7 @@ cmake --build build/ecology --parallel 2
 ctest --test-dir build/ecology --output-on-failure
 ```
 
-The 28 programs exercise 1,485 checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|flux|tree_rings|forest_.*)$'` to the CTest command to select the fourteen monitoring, forest and planning programs. They need no external datasets.
+The 30 programs exercise 1,878 checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|flux|tree_rings|distribution.*|forest_.*)$'` to the CTest command to select the sixteen monitoring, forest and planning programs. They need no external datasets.
 
 ## 3. Dependencies
 
@@ -74,7 +76,7 @@ Physiology will be declared when `ecosystems` needs photosynthesis, or the metab
 
 ## 4. Used By
 
-The API's `science/ecology.hpp` composes it for any work's engine, and `science.ecology` asks it from Python. The Urban Studio's plug-in *Ecology and life* is its first work ([ADR 0102](../../development/decisions/0102-the-urban-studio.md)): Melbourne's 82,064 trees and New York's 2015 street-tree census through the data library's `urban_forest.py`. The Earth Atlas's vegetation (Sentinel-2's NDVI) and Köppen–Geiger classes are what `distributions` and `ecosystems` will read first.
+The API's `science/ecology.hpp` composes it for any work's engine, and `science.ecology` asks it from Python. The Urban Studio's plug-in *Ecology and life* is its first work ([ADR 0102](../../development/decisions/0102-the-urban-studio.md)): Melbourne's 82,064 trees and New York's 2015 street-tree census through the data library's `urban_forest.py`. The Earth Atlas's vegetation and Köppen–Geiger classes could supply additional predictors for `distributions` and `ecosystems`.
 
 ## 5. Open Questions
 

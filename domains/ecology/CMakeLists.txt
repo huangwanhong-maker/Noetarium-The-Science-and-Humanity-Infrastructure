@@ -21,6 +21,7 @@
 #                  Dijkstra) and circuit theory's effective resistances and current (physis's Kirchhoff networks)
 #   foodweb        trophic position and uncertainty, carbon throughflow, perturbations and stability
 #   accounts       physical extent, paired condition, carbon stock and service flows on matched grids
+#   distributions  quadrature-based species intensities, buffered validation and clustering
 #   occupancy      multi-season state changes, observation effort and conditional site counts
 #   conservation   target representation under budget and uncertain climate scenarios
 #
@@ -97,6 +98,7 @@ ecology_module(connectivity LIBRARIES calx::linalg morphe::combinatorics physis:
 ecology_module(ecosystems)
 ecology_module(soils LIBRARIES calx::linalg)
 ecology_module(communities LIBRARIES calx::linalg)
+ecology_module(distributions LIBRARIES calx::linalg)
 ecology_module(occupancy LIBRARIES peira::detection calx::optimisation calx::linalg)
 ecology_module(conservation)
 ecology_module(accounts LIBRARIES ecology::ecosystems)
@@ -108,6 +110,9 @@ target_compile_features(ecology_foodweb INTERFACE cxx_std_20)
 target_link_libraries(ecology_foodweb INTERFACE ecology::communities calx::linalg morphe::combinatorics)
 
 if(ECOLOGY_CHECKS)
+  add_executable(example_ecology_forest_points EXCLUDE_FROM_ALL distributions/examples/forest.cpp)
+  target_link_libraries(example_ecology_forest_points PRIVATE ecology::distributions)
+  calx_add_check(check_ecology_distribution_spatial SOURCES distributions/tests/check_spatial.cpp LIBRARIES ecology::distributions)
   add_executable(example_ecology_arizona EXCLUDE_FROM_ALL tree_rings/examples/arizona.cpp)
   target_link_libraries(example_ecology_arizona PRIVATE ecology::tree_rings)
   add_executable(example_ecology_harvard EXCLUDE_FROM_ALL flux/examples/harvard.cpp)
