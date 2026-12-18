@@ -52,6 +52,7 @@ inline double kinetic(const State& s) {
   double k = 0;
   for (std::size_t i = 0; i < s.x.size(); ++i)
     k += s.masses[i] * norm2(s.v[i]);
+  if (!std::isfinite(k)) throw std::overflow_error("kinetic energy overflow");
   return .5 * k;
 }
 inline Vec3 momentum(const State& s) {
@@ -153,8 +154,9 @@ Energy run(State& s, Force& force, const Step& h, std::size_t count, Middle midd
     remove_drift(next);
   }
   constrain(next, s.x, h, true);
+  Energy e{eval.energy, kinetic(next), eval.virial};
+  if (!std::isfinite(e.total())) throw std::overflow_error("initial energy overflow");
   s = next;
-  Energy e{eval.energy, kinetic(s), eval.virial};
   observe(std::size_t(0), std::as_const(s), std::as_const(e));
   for (std::size_t i = 0; i < count; ++i) {
     next = s;
@@ -167,6 +169,7 @@ Energy run(State& s, Force& force, const Step& h, std::size_t count, Middle midd
     constrain(next, s.x, h, true);
     next.time += h.dt;
     e = {eval.energy, kinetic(next), eval.virial};
+    if (!std::isfinite(e.total())) throw std::overflow_error("energy overflow during trajectory");
     std::swap(s, next);
     observe(i + 1, std::as_const(s), std::as_const(e));
   }

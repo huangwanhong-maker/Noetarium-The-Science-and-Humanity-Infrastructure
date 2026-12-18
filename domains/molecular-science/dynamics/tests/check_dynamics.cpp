@@ -110,5 +110,15 @@ int main() {
   State linear{{{}, {1, 0, 0}}, {{1, 0, 0}, {}}, {1, 1}};
   verlet(linear, free, {.001, {{0, 1, 1}}, 1e-11, 1}, 0);
   s.check("last allowed projection counts", norm(linear.v[0] - linear.v[1]), 1e-12);
+  State fast{{{}}, {{1e200, 0, 0}}, {1}};
+  bool overflow = false;
+  try { verlet(fast, free, {.001}, 1); }
+  catch (const std::overflow_error&) { overflow = true; }
+  s.require("reject infinite kinetic energy from finite velocity", overflow);
+  State unstable{{{1, 0, 0}}, {{}}, {1}};
+  overflow = false;
+  try { verlet(unstable, spring, {1e51}, 1); }
+  catch (const std::overflow_error&) { overflow = true; }
+  s.require("failed step preserves last finite state", overflow && unstable.time == 0 && unstable.x[0].x == 1);
   return s.done();
 }

@@ -3,7 +3,6 @@
 #include <astrochemistry/lines/excitation.hpp>
 #include <astronomy/cosmology/contents.hpp>
 #include <calx/linalg/cholesky.hpp>
-#include <calx/optimisation/minimise.hpp>
 #include <calx/solvers/roots.hpp>
 
 namespace astrochemistry::lines {
@@ -79,6 +78,11 @@ public:
     }
     factor_ = calx::linalg::cholesky(covariance);
     if (!factor_.positive_definite) throw std::invalid_argument("absorption covariance must be positive definite");
+    for (std::size_t i = 0; i < n; ++i) {
+      const double pivot = factor_.l(i, i) / std::sqrt(covariance(i, i));
+      if (!(pivot * pivot > 16 * n * std::numeric_limits<double>::epsilon()))
+        throw std::invalid_argument("numerically singular absorption covariance");
+    }
     weights_ = calx::linalg::cholesky_solve(factor_, std::vector<double>(n, 1.));
     information_ = std::accumulate(weights_.begin(), weights_.end(), 0.);
     if (!(information_ > 0 && std::isfinite(information_)))
@@ -139,13 +143,29 @@ inline TemperatureFit fit_cooling(std::span<const Thermometer> data, double toda
                                   double lo = -.5, double hi = .5) {
   if (!(lo < hi && std::isfinite(hi - lo))) throw std::invalid_argument("invalid cooling interval");
   auto chi = [&](double b) { return temperature_chi_squared(data, b, today); };
-  const auto fit = calx::optimisation::brent_minimise(chi, lo, hi);
+  // Root-finding on the score avoids comparing nearly identical objective
+  // values when an exceptionally precise measurement dominates the fit.
+  auto score = [&](double b) {
+    double sum = 0;
+    for (auto [z, t, minus, plus] : data) {
+      const double prediction = cmb(z, b, today);
+      const double error = prediction < t ? minus : plus;
+      sum -= prediction * std::log1p(z) / error * ((prediction - t) / error);
+    }
+    if (!std::isfinite(sum)) throw std::overflow_error("nonfinite temperature score");
+    return sum;
+  };
+  if (!(std::isfinite(chi(lo) + chi(hi)) && score(lo) < 0 && score(hi) > 0))
+    throw std::domain_error("cooling fit lacks an interior minimum");
+  const auto fit = calx::solvers::brent(score, lo, hi, 1e-16);
   if (!fit.converged) throw std::runtime_error("cooling fit did not converge");
   const double best = chi(fit.x);
   auto diff = [&](double b) { return chi(b) - best - 1; };
   if (diff(lo) < 0 || diff(hi) < 0) throw std::domain_error("cooling interval not bracketed");
-  auto lower = calx::solvers::brent(diff, lo, fit.x, 1e-10), upper = calx::solvers::brent(diff, fit.x, hi, 1e-10);
+  auto lower = calx::solvers::brent(diff, lo, fit.x, 1e-16), upper = calx::solvers::brent(diff, fit.x, hi, 1e-16);
   if (!lower.converged || !upper.converged) throw std::runtime_error("cooling profile did not converge");
+  if (!(lower.x < fit.x && upper.x > fit.x && std::abs(diff(lower.x)) < 1e-4 && std::abs(diff(upper.x)) < 1e-4))
+    throw std::runtime_error("insufficient precision for cooling interval");
   return {fit.x, lower.x, upper.x, best};
 }
 } // namespace astrochemistry::lines

@@ -115,6 +115,24 @@ inline Matrix collisions(const Species& s, const Cloud& c) {
 // Fix n_0=1, solve only excited levels and normalize afterwards. This avoids
 // recovering the least populated state by subtraction from unity.
 inline std::vector<double> populations(const Matrix& rates) {
+  // A pinned ground population only defines a unique solution if every
+  // state can return to it. Do not infer connectivity from rounded pivots.
+  std::vector<bool> reached(rates.n);
+  std::vector<std::size_t> stack{0};
+  reached[0] = true;
+  while (!stack.empty()) {
+    const auto j = stack.back();
+    stack.pop_back();
+    for (std::size_t i = 0; i < rates.n; ++i) {
+      if (!(rates(i, j) >= 0 && std::isfinite(rates(i, j)))) throw std::domain_error("invalid rate");
+      if (!reached[i] && rates(i, j) > 0) {
+        reached[i] = true;
+        stack.push_back(i);
+      }
+    }
+  }
+  if (std::ranges::find(reached, false) != reached.end())
+    throw std::domain_error("levels without a path to the ground state require a separate population model");
   Matrix a(rates.n - 1);
   std::vector<double> rhs(a.n);
   for (std::size_t i = 1; i < rates.n; ++i) {

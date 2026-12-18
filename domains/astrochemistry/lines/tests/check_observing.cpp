@@ -1,5 +1,6 @@
 #include <astrochemistry/lines/observing.hpp>
 #include <calx/verification/check.hpp>
+#include <calx/optimisation/minimise.hpp>
 
 #include <array>
 #include <filesystem>
@@ -65,6 +66,12 @@ int main() {
   data.front().plus = 0;
   s.require("zero uncertainty", rejects([&] { fit_cooling(data); }));
 
+  const auto narrow = fit_cooling(std::array{Thermometer{2.3, cmb(2.3, .123456789), 1e-10, 1e-10}});
+  s.check("narrow cooling profile", narrow.chi_squared, 1e-7);
+  s.require("resolved narrow profile", narrow.lower < narrow.beta && narrow.beta < narrow.upper);
+  calx::linalg::Matrix singular(2);
+  singular.a = {.01, .01, .01, .01};
+  s.require("reject rank-one covariance despite roundoff", rejects([&] { Absorption bad({0, 1}, {13, 13.1}, singular); }));
   calx::linalg::Matrix cov(3);
   cov.a = {.01, .002, .002, .002, .01, .002, .002, .002, .01};
   Absorption sample({0, 1, 2}, {13, 13, 13}, cov);

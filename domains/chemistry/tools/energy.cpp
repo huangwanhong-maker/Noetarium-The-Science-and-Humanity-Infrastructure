@@ -138,6 +138,7 @@ void run(const Options& opt, geo::Structure s) {
   json << std::setprecision(14) << "{\n  \"model\": \"" << opt.method << "\",\n  \"charge_e\": " << opt.charge;
   if (opt.relax) {
     const auto start = energy();
+    if (!std::isfinite(start)) throw std::runtime_error("invalid initial energy");
     auto fit = geo::minimise(field, x, .005, 500, !classical ? .0005 : .003);
     if (!fit.converged) throw std::runtime_error("minimization failed to converge");
     x = fit.positions;
@@ -198,7 +199,9 @@ void run(const Options& opt, geo::Structure s) {
     double initial = 0, drift = 0;
     auto last = md::verlet(state, field, {opt.dt}, opt.steps, [&](auto step, const auto&, md::Energy value) {
       if (!step) initial = value.total();
-      drift = std::max(drift, std::abs(value.total() - initial));
+      const double change = std::abs(value.total() - initial);
+      if (!std::isfinite(change)) throw std::overflow_error("energy change overflow");
+      drift = std::max(drift, change);
     });
     json << ",\n  \"nve\": {\"steps\": " << opt.steps << ", \"duration_ps\": " << state.time
          << ", \"initial_total_kj_mol\": " << initial << ", \"final_total_kj_mol\": " << last.total()

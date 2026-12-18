@@ -62,6 +62,15 @@ void references(calx::verification::Suite& s, const Species& co) {
 int main() {
   calx::verification::Suite s;
   auto atom = two_levels();
+  Species separate{"two isolated ladders",
+                   28,
+                   {{0, 1}, {1, 3}, {2, 5}, {3, 7}, {4, 9}},
+                   {{1, 0, 1e-4, 29.9792458}, {3, 2, 2e-4, 29.9792458}, {4, 3, 3e-4, 29.9792458}},
+                   {}};
+  s.require("rounded pivots cannot connect isolated ladders", fails([&] { solve(separate, {10, {}, 0, 1, 10}); }));
+  separate.partners = {{2, {10}, {{2, 1, {1e-10}}}}};
+  s.require("inactive collider cannot connect ladders", fails([&] { solve(separate, {10, {{2, 0}}, 0, 1, 10}); }));
+  s.require("active collisions connect ladders", solve(separate, {10, {{2, 1e6}}, 0, 1, 10}).population[4] > 0);
   Cloud c{20, {{2, 5000}}, 0, 2, 5};
   auto f = solve(atom, c);
   const double b = 1 / std::expm1(1.);

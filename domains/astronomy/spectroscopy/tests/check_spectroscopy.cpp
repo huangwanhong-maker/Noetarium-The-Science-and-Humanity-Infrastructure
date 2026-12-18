@@ -68,6 +68,25 @@ void spectrum(Suite& s) {
     }
   }
   s.check("broadened, shifted, integrated blend vs normal CDF", worst, 2e-7, "relative flux");
+  // Analytic cubic in x/scale. Test one-ulp half widths straddling a
+  // knot late in the template, ordinary detector widths and many spans.
+  constexpr double scale = 6e6;
+  const auto cubic = [](double u) { return .7 + .04*u + .3*u*u*u; };
+  Vec wave, flux;
+  for (int i = 0; i <= 100; ++i) {
+    wave.push_back(500 + .1*i);
+    flux.push_back(cubic(light*std::log1p((wave.back()-500.)/500.)/scale));
+  }
+  const sp::SpectralTemplate polynomial(wave, flux);
+  double integration = 0;
+  for (double offset : {0., 1250.}) {
+    const double x = polynomial.coordinate(wave[80]) + offset, u = x/scale;
+    for (double width : {1e-9, 1e-8, .001, 10., 500., 1e6}) {
+      const double expected = cubic(u) + .075*u*std::pow(width/scale,2);
+      integration = std::max(integration, std::abs(polynomial.sample(x,width)-expected));
+    }
+  }
+  s.check("local cubic pixel integrals across knots", integration, 2e-14);
   // Three independent bins. Only the central bin has absorption.
   const sp::NormalizedBin bins[] = {{499,500,1,.01}, {500,502,.5,.01}, {502,503,1,.01}};
   const auto m = sp::measure_line(bins);
@@ -174,7 +193,8 @@ void harps(Suite& s) {
       sp::Order order{{wave,flux[0]}, {}, 2};
       auto sorted = flux[j+1];
       std::sort(sorted.begin(), sorted.end());
-      const double scale = sorted[sorted.size()/2]; // equal fractional weight per window
+      const auto mid = sorted.size()/2;
+      const double scale = .5*(sorted[mid]+sorted[(sorted.size()-1)/2]); // NumPy median of the padded window
       for (std::size_t i = 12; i < 3012; ++i)
         order.pixels.push_back({wave[i],flux[j+1][i]/scale,1});
       epochs[j].push_back(std::move(order));
@@ -206,6 +226,18 @@ void validation(Suite& s) {
   s.require("zero velocity step", rejects([&]{ sp::fit_velocity(o, {-1,1,0}); }));
   o[0].pixels[0].sigma = 0;
   s.require("nonpositive active uncertainty", rejects([&]{ sp::fit_velocity(o, {-1,1,.2}); }));
+  Vec w;
+  for (int i = 0; i <= 100; ++i) w.push_back(500 + .1*i);
+  for (double resolving_power : {0., 115000.}) {
+    std::array<sp::Order,1> featureless{{{{w, Vec(w.size(),.73),resolving_power}, {}, 0}}};
+    auto& order = featureless.front();
+    for (int i = 1; i <= 95; ++i) order.pixels.push_back({w[i],.73+.001*std::sin(i),.001,500.});
+    s.check("constant template over a narrow pixel at a knot", order.spectrum(w[80],0.,1e-9)-.73, 0.);
+    s.require("no Doppler information in a nonunit constant template with noisy pixels",
+              rejects([&] { sp::fit_velocity(featureless, {-1000,1000,100}); }));
+    s.require("constant template still enforces pixel support",
+              rejects([&] { order.spectrum(w.front(),0.,500.); }));
+  }
 }
 }  // namespace
 

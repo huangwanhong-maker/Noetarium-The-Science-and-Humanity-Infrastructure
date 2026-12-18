@@ -46,6 +46,7 @@ if not water_run["nve"]["max_abs_energy_change_kj_mol"] < .1:
     raise AssertionError("water energy drift")
 run("ci", water, reject=True)
 run("tip3p", h2, reject=True)
+run("tip3p", water, "--md", 1, "1e50", 0, 42, reject=True)
 run("rhf", h2, "--charge", "+-1", reject=True)
 run("rhf", h2, "--charge", 1, reject=True)
 run("rhf", h2, "--md", 5, .1, reject=True)

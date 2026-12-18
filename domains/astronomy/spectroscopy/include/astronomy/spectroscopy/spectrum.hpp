@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <optional>
 #include <span>
 #include <stdexcept>
 #include <utility>
@@ -39,6 +40,7 @@ inline double gaussian_sigma(double resolving_power) {
 class SpectralTemplate {
   using Spline = calx::approximation::Spline;
   double reference_nm_ = 0;
+  std::optional<double> constant_;
   Spline flux_;
 
   // Sample the Gaussian integral of the input spline at the original knots.
@@ -87,6 +89,10 @@ class SpectralTemplate {
       if (!std::isfinite(flux[i])) throw std::invalid_argument("template requires finite flux");
       wavelength_nm[i] = coordinate(wavelength_nm[i]);
     }
+    // Broadening and pixel integration preserve a flat continuum exactly.
+    // Avoid making it appear to carry velocity information through roundoff.
+    if (std::all_of(flux.begin(), flux.end(), [&](double y) { return y == flux.front(); }))
+      constant_ = flux.front();
     flux_ = Spline(std::move(wavelength_nm), std::move(flux));
     if (resolving_power != 0) flux_ = convolve(flux_, gaussian_sigma(resolving_power));
   }
@@ -104,19 +110,25 @@ class SpectralTemplate {
   double sample(double x, double width = 0) const {
     if (!(width >= 0 && std::isfinite(width) && std::isfinite(x)))
       throw std::invalid_argument("invalid spectral sample");
-    if (width == 0) return flux_(x);
     const double a = x - .5 * width, b = x + .5 * width;
+    if (a < flux_.front() || b > flux_.back()) throw std::out_of_range("spectral sample outside template");
+    if (width == 0) return constant_ ? *constant_ : flux_(x);
     if (!(b > a)) throw std::invalid_argument("unrepresentable pixel width");
-    // Avoid cancellation of cumulative integrals for narrow pixels. Inside
-    // a single knot span a two-point Gauss rule integrates a cubic exactly.
-    if (width < 1e-6 * (flux_.back() - flux_.front()) && a >= flux_.front() && b <= flux_.back()) {
-      const auto next = std::upper_bound(flux_.nodes().begin(), flux_.nodes().end(), a);
-      if (next != flux_.nodes().end() && *next >= b) {
-        const double h = width / std::sqrt(12.);
-        return .5 * (flux_(x-h) + flux_(x+h));
-      }
+    if (constant_) return *constant_;
+    // Subtracting cumulative integrals loses accuracy far from the first
+    // knot, even for a pixel centred exactly on another knot. Split at
+    // each knot and integrate the local cubic by two-point Gauss quadrature.
+    const auto& nodes = flux_.nodes();
+    auto next = std::upper_bound(nodes.begin(), nodes.end(), a);
+    double left = a, mean = 0;
+    while (left < b) {
+      const double right = std::min(*next++, b);
+      const double length = right - left, mid = left + .5 * length, h = length / std::sqrt(12.);
+      const double part = .5 * flux_(mid-h) + .5 * flux_(mid+h);
+      mean = std::lerp(mean, part, length / (right - a));
+      left = right;
     }
-    return flux_.integral(a, b) / (b - a);
+    return mean;
   }
 
   double operator()(double wavelength_nm, double velocity = 0, double width = 0) const {
