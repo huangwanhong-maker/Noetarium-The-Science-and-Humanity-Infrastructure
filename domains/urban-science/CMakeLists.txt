@@ -116,6 +116,7 @@ urban_module(occupancy LIBRARIES urban::events urban::affinity nomos::agents tyc
 urban_module(exposure LIBRARIES calx::verification)
 urban_module(access LIBRARIES morphe::combinatorics nomos::measurement calx::verification)
 urban_module(transit LIBRARIES urban::access calx::random)
+urban_module(journeys LIBRARIES urban::access morphe::combinatorics)
 urban_module(openspace LIBRARIES urban::transit)
 urban_module(shelter LIBRARIES peira::surveys)
 urban_module(visitors LIBRARIES nomos::measurement)

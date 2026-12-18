@@ -37,7 +37,7 @@ suites.set('environment', [
     'forest_lidar', 'forest_estimation', 'forest_calibration']],
   ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways']],
   ['domains/air-quality', 'air_quality', ['monitoring']],
-  ['domains/urban-science', 'urban', ['thermal']],
+  ['domains/urban-science', 'urban', ['thermal', 'journeys']],
   ['domains/urban-risk-management', 'urban_risk_management', ['water']],
 ]);
 
@@ -63,6 +63,7 @@ const empty = options.has('--offline') ? mkdtempSync(join(build, 'empty-')) : nu
 if (empty) {
   env.SCIENCE_CACHE = empty;
   delete env.ASTRONOMY_STRIPE82;
+  delete env.URBAN_JOURNEYS_GTFS;
 } else if (env.SCIENCE_CACHE) env.SCIENCE_CACHE = resolve(env.SCIENCE_CACHE);
 
 function run(command, args, cwd = root) {
