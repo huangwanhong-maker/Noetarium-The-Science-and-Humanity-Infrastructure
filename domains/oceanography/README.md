@@ -8,6 +8,7 @@
 |---|---|---|
 | `physical` | Circulation and waves: the ocean column beneath a place (inertial period, mixed layer, sampling in time and depth); the propagation of wave energy; tsunami travel times, by shortest paths over the bathymetry | draft (JavaScript: `ocean.js`, `waves.js`, `tsunami.js`) |
 | `water` | The upper ocean's water as a body in it meets it: its density presumed from the range of surface seawater (1020–1030 kg/m³) and its near-surface current assumed, each realised for a world's seed, as fields (`presumed.hpp`, ADR 0059) | draft (C++) |
+| [`reef_heat`](reef_heat/) | Rolling satellite heat stress, consistency of overlapping reports, missing temperature bounds and transfer to reef loggers in [Palau](reef_heat/palau.md) | draft (C++) |
 | `seawater` | Seawater thermodynamics (TEOS-10), from which `water`'s density will follow where the water's temperature and salinity are known | planned |
 | `biogeochemistry` | Chemical and biological oceanography | planned |
 | `seafloor` | Bathymetry and the sea floor | planned |

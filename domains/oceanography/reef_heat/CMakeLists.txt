@@ -1,0 +1,12 @@
+add_library(oceanography_reef_heat INTERFACE)
+add_library(oceanography::reef_heat ALIAS oceanography_reef_heat)
+target_include_directories(oceanography_reef_heat INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(oceanography_reef_heat INTERFACE cxx_std_20)
+
+if(OCEANOGRAPHY_CHECKS)
+  foreach(topic stress reconcile transfer)
+    calx_add_check(check_oceanography_reef_${topic} SOURCES tests/check_${topic}.cpp LIBRARIES oceanography::reef_heat)
+  endforeach()
+endif()
+add_executable(example_oceanography_palau EXCLUDE_FROM_ALL examples/palau.cpp)
+target_link_libraries(example_oceanography_palau PRIVATE oceanography::reef_heat)

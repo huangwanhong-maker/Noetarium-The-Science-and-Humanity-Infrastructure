@@ -44,6 +44,8 @@ if(OCEANOGRAPHY_CHECKS)
   enable_testing()
 endif()
 
+add_subdirectory(reef_heat)
+
 # water: the ocean's water as a body meets it (presumed.hpp).
 add_library(oceanography_water INTERFACE)
 add_library(oceanography::water ALIAS oceanography_water)
