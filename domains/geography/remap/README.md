@@ -2,6 +2,8 @@
 
 A coastal cell is partly sea. Its sea-surface temperature, the wet area it contributes to an ocean mean and the total precipitation over its wet part have different denominators. This C++20 library keeps the intersection area, observed area and integral separately. It works on latitude and longitude edges on a sphere or reference ellipsoid, including globally shifted grids.
 
+For overlapping satellite observations or convex sky regions with great-circle edges, use the [spherical mosaic and common-support comparison](swaths.md) in this target.
+
 ## First transfer
 
 Link `geography::remap`. Longitudes increase eastwards, unwrapped across the date line. Latitudes increase northwards. Both use degrees. Input is row major with the western cell first in each row, starting in the south. Supply cell edges. If the product supplies centres, first decide whether a midpoint construction represents the actual support.
@@ -101,7 +103,7 @@ From the repository root with the foundation dependencies present, the offline c
 ```sh
 b=build/earth-next/remap
 cmake -S domains/geography/remap -B "$b/build" -DCMAKE_BUILD_TYPE=Release
-cmake --build "$b/build" --target check_geography_remap check_geography_reconstruction check_geography_remap_uncertainty example_geography_ocean
+cmake --build "$b/build" --target check_geography_remap check_geography_reconstruction check_geography_remap_uncertainty check_geography_arcs check_geography_mosaic example_geography_ocean
 ctest --test-dir "$b/build" --output-on-failure
 python3 domains/geography/remap/examples/ocean.py "$b/build/example_geography_ocean" --fetch
 ```
