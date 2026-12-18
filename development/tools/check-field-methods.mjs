@@ -17,6 +17,7 @@ suites.set('fields', [
     'polynomial_matrix', 'canonical_forms', 'polynomial_modules', 'resolutions', 'monomial_betti',
     'graded_modules', 'derived', 'derived_reference', 'derived_intersection', 'extensions',
     'zigzag', 'zigzag_homology', 'bifiltration', 'cohomology_operations', 'cubical', 'bottleneck',
+    'integral_persistence', 'integral_intervals', 'spectral_sequence', 'filtered_maps',
     'persistent_one', 'integral_one', 'circle_coordinates', 'torus_coordinates']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'records', 'currents', 'rare', 'noise', 'noise_fit', 'process_tensor', 'maxwell',
