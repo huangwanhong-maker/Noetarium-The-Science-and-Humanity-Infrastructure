@@ -1,5 +1,7 @@
 # Vibrational spectra from molecular trajectories
 
+For the fine structure of an electronic transition, see [vibronic bands](vibronic.md). These use two sets of harmonic modes and electronic dipole data.
+
 Use `molecular_science::spectra` to connect a [classical trajectory](../dynamics/README.md) to vibrational bands. The velocity spectrum describes motion of the atoms. The infrared (IR) spectrum describes motion that changes the **total electric dipole**. Relative line strengths can differ greatly between the two.
 
 ## An isolated flexible water molecule

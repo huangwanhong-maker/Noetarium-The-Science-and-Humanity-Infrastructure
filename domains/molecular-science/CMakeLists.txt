@@ -94,6 +94,8 @@ if(MOLECULAR_SCIENCE_CHECKS)
 endif()
 molecular_science_module(response LIBRARIES molecular_science::electronic)
 if(MOLECULAR_SCIENCE_CHECKS)
+  calx_add_check(check_molecular_science_vibronic SOURCES spectra/tests/check_vibronic.cpp
+                 LIBRARIES molecular_science::spectra molecular_science::response)
   target_compile_definitions(check_molecular_science_response PRIVATE MOLECULAR_SCIENCE_CACHE="${SCIENCE_ROOT}/data/cache")
 endif()
 molecular_science_module(multireference LIBRARIES molecular_science::electronic)

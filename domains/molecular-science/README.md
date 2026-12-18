@@ -27,7 +27,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`polarization`](polarization/polarization.md) | Direct and mutually induced dipoles with Thole damping, analytic forces, virial, stability and response | draft |
 | [`mesh`](mesh/) | Particle mesh Ewald energies, analytic forces and virial, grid refinement and timing against a direct sum | draft |
 | [`dynamics`](dynamics/) | Velocity Verlet, [multiple time steps and velocity rescaling](dynamics/respa.md), bond constraints, Langevin baths, Monte Carlo volume changes and trajectory statistics | draft |
-| [`spectra`](spectra/) | Vibrational and infrared spectra from velocities, dipoles and charge currents with sampling and aliasing checks | draft |
+| [`spectra`](spectra/) | [Vibronic absorption](spectra/vibronic.md) and classical vibrational and infrared spectra from velocities, dipoles and charge currents | draft |
 | [`sampling`](sampling/) | Umbrellas, metadynamics, free-energy estimators, window overlap and quantum path-integral Monte Carlo | draft |
 | [`exchange`](exchange/) | Temperature and [Hamiltonian replica exchange](exchange/hamiltonian.md), [nonequilibrium switching](exchange/switching.md), temperature reweighting, round trips and synchronized block uncertainty estimates | draft |
 | [Double factorization](electronic/factorization.md) | Compressed electron repulsion integrals, RHF and MP2 energies, operator normalization and storage ranks | draft |
