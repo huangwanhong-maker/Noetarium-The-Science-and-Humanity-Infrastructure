@@ -10,7 +10,7 @@ These are screenshots of the infrastructure's applications, the three atlases ta
 - Their science is the provisional JavaScript of the domains they draw on, tested against published references and closed-form answers in 422 checks, and the C++ of the foundations and of the metrology, geodesy, astronomy, geophysics, meteorology, navigation, neuroscience, history, genomics, evolution, economics, robotics, planetary-science, urban-science and anatomy domains, checked the same way.
 - Each caption says what is shown, where the data come from, and how the picture is made.
 
-Click an image to see it at full size. To run the applications yourself, see the READMEs of the [Earth Atlas](../applications/earth-atlas/README.md), the [Celestial Atlas](../applications/celestial-atlas/README.md), the [Brain Atlas](../applications/brain-atlas/README.md), the [Spiking Simulator](../applications/spiking-simulator/README.md), the [Complex Atlas](../applications/complex-atlas/README.md), the [History Complex](../applications/history-complex/README.md) and the [Genome Workbench](../applications/genome-workbench/README.md), the [Economy Atlas](../applications/economy-atlas/README.md), [Cosmopoiesis](../applications/cosmopoiesis-lab/README.md), the [Urban Science Workbench](../applications/urban-science-workbench/README.md) and the [Body Atlas](../applications/body-atlas/README.md).
+Click an image to see it at full size. To run the applications yourself, see the READMEs of the [Earth Atlas](../applications/earth-atlas/README.md), the [Celestial Atlas](../applications/celestial-atlas/README.md), the [Brain Atlas](../applications/brain-atlas/README.md), the [Spiking Simulator](../applications/spiking-simulator/README.md), the [Complex Atlas](../applications/complex-atlas/README.md), the [History Complex](../applications/history-complex/README.md) and the [Genome Workbench](../applications/genome-workbench/README.md), the [Economy Atlas](../applications/economy-atlas/README.md), [Cosmopoiesis](../applications/cosmopoiesis-lab/README.md), the [Urban Science Workbench](../applications/urban-science-workbench/README.md) and the [Fabrica](../applications/fabrica/README.md).
 
 ## 1. The Earth Atlas
 
@@ -706,7 +706,7 @@ Ten continuous searches of heuresis compared in the manner of COCO, on eight shi
 
 ### 13.3 Kepler's Third Law Rediscovered
 
-Genetic programming of heuresis (`programs`), typed by physical dimension and untyped, searches for the period of an orbit from ten orbits that JPL's DE440s gives: the nine planets about the Sun and the Moon about the Earth. Typed, it finds 2π√(a³/GM) on every seed. Untyped, in Kepler's own units, it finds T = a^{3/2}, which fails by a factor of 10⁹ once the units change. The record is [README.md](README.md).
+Genetic programming of heuresis (`programs`), typed by physical dimension and untyped, searches for the period of an orbit from ten orbits that JPL's DE440s gives: the nine planets about the Sun and the Moon about the Earth. Typed, it finds 2π√(a³/GM) on every seed. Untyped, in Kepler's own units, it finds T = a^{3/2}, which fails by a factor of 10⁹ once the units change. The record is [README.md](../research/experiments/2026-11-05-keplers-third-law/README.md).
 
 <table>
 <tr>
@@ -721,7 +721,7 @@ Genetic programming of heuresis (`programs`), typed by physical dimension and un
 
 ### 13.4 A Body Learns to Move
 
-The robotics domain's rabbit, 1.69 kg hopping on the Moon, has its controller's ten gains tuned by five searches of heuresis, and then its gains and its speed searched against the power it draws by NSGA-II and SMS-EMOA. A fall or a tip-over is a failure with its reason, and the body's physics is the domain's. The record is [README.md](README.md).
+The robotics domain's rabbit, 1.69 kg hopping on the Moon, has its controller's ten gains tuned by five searches of heuresis, and then its gains and its speed searched against the power it draws by NSGA-II and SMS-EMOA. A fall or a tip-over is a failure with its reason, and the body's physics is the domain's. The record is [README.md](../research/experiments/2026-11-05-a-body-learns-to-move/README.md).
 
 <table>
 <tr>
@@ -740,7 +740,7 @@ The robotics domain's rabbit, 1.69 kg hopping on the Moon, has its controller's 
 
 ### 13.5 Fronts in Three Objectives
 
-NSGA-II, NSGA-III, MOEA/D (Tchebycheff and PBI) and SMS-EMOA, all of heuresis's `multiobjective` module, on DTLZ1, DTLZ2 and DTLZ7 in three objectives and ZDT1 and ZDT3 in two, with 15 seeds each ([the record](README.md)). The pictures are drawn by `figures.py` from `results/`.
+NSGA-II, NSGA-III, MOEA/D (Tchebycheff and PBI) and SMS-EMOA, all of heuresis's `multiobjective` module, on DTLZ1, DTLZ2 and DTLZ7 in three objectives and ZDT1 and ZDT3 in two, with 15 seeds each ([the record](../research/experiments/2026-11-05-fronts-in-three-objectives/README.md)). The pictures are drawn by `figures.py` from `results/`.
 
 <table>
 <tr>
@@ -755,7 +755,7 @@ NSGA-II, NSGA-III, MOEA/D (Tchebycheff and PBI) and SMS-EMOA, all of heuresis's 
 
 ### 13.6 Repertoires of an Arm
 
-Quality-diversity on heuresis's planar arm of twelve joints ([the record](README.md)). Six searches look for the evenest arm for every place its tip can reach; every evaluation of every search is offered to one grid of 50 × 50 cells, so that all are measured alike. The pictures are drawn by `figures.py` from `results/`.
+Quality-diversity on heuresis's planar arm of twelve joints ([the record](../research/experiments/2026-11-05-repertoires-of-an-arm/README.md)). Six searches look for the evenest arm for every place its tip can reach; every evaluation of every search is offered to one grid of 50 × 50 cells, so that all are measured alike. The pictures are drawn by `figures.py` from `results/`.
 
 <table>
 <tr>
@@ -770,7 +770,7 @@ Quality-diversity on heuresis's planar arm of twelve joints ([the record](README
 
 ### 13.7 Rugged Landscapes
 
-Kauffman's NK landscapes of twenty bits, from smooth (k = 0) to uncorrelated (k = 19), each counted whole, all 2²⁰ points, by heuresis's `landscapes` module, and seven of heuresis's searches against them ([the record](README.md)). The pictures are drawn by `figures.py` from `results/`.
+Kauffman's NK landscapes of twenty bits, from smooth (k = 0) to uncorrelated (k = 19), each counted whole, all 2²⁰ points, by heuresis's `landscapes` module, and seven of heuresis's searches against them ([the record](../research/experiments/2026-11-05-rugged-landscapes/README.md)). The pictures are drawn by `figures.py` from `results/`.
 
 <table>
 <tr>
@@ -882,7 +882,7 @@ The blocks between Swanston and Russell Streets, Flinders Lane and Bourke Street
 - walks from homes to shops and open space, on urban science's district;
 - the mix of uses, by urban science's Definition 2.6.
 
-NSGA-III, MOEA/D, random search, NSGA-II and MAP-Elites search it, all on heuresis. This is a study of methods on a real place, not a planning proposal ([the record](README.md)).
+NSGA-III, MOEA/D, random search, NSGA-II and MAP-Elites search it, all on heuresis. This is a study of methods on a real place, not a planning proposal ([the record](../research/experiments/2026-11-05-designing-a-district/README.md)).
 
 <table>
 <tr>
@@ -909,7 +909,7 @@ NSGA-III, MOEA/D, random search, NSGA-II and MAP-Elites search it, all on heures
 
 ### 13.15 A District's Economy: the Problem
 
-The ground floors of the blocks between Swanston and Russell Streets, Flinders Lane and Bourke Street, in Melbourne's Hoddle Grid, are set as one problem for three studies. Their models of the people differ: none, a fluid with its circulation, and a field theory with an action. Each of the 61 frontages takes a kind and its weekday and weekend hours, and eleven links may be made. The value is the week's gross operating surplus: the margin on what passers spend at open frontages, with catalysis between neighbouring kinds from CLUE's co-location quotients and competition along a street. The people come from the City's counters, read as tides by the urban-science domain. A study supplies only the passers at each frontage and hour; the rest is shared ([the record](README.md)). This is a study of methods on a real place, not a planning proposal.
+The ground floors of the blocks between Swanston and Russell Streets, Flinders Lane and Bourke Street, in Melbourne's Hoddle Grid, are set as one problem for three studies. Their models of the people differ: none, a fluid with its circulation, and a field theory with an action. Each of the 61 frontages takes a kind and its weekday and weekend hours, and eleven links may be made. The value is the week's gross operating surplus: the margin on what passers spend at open frontages, with catalysis between neighbouring kinds from CLUE's co-location quotients and competition along a street. The people come from the City's counters, read as tides by the urban-science domain. A study supplies only the passers at each frontage and hour; the rest is shared ([the record](../research/experiments/2026-11-05-a-district-economy-the-problem/README.md)). This is a study of methods on a real place, not a planning proposal.
 
 <table>
 <tr>
@@ -920,7 +920,7 @@ The ground floors of the blocks between Swanston and Russell Streets, Flinders L
 
 ### 13.16 A District's Economy without a Model
 
-The first of three studies of [the shared problem](../2026-11-05-a-district-economy-the-problem/README.md): the people come from the data alone. Their passers at each frontage are kriged from the City's counters on tyche's Gaussian conditioning. A plan changes them only by a stated, cross-sectional correlation with the open establishments nearby, with no conservation and no network. The value is then searched as a black box by heuresis's GA, separable CMA-ES on a relaxation, Bayesian optimisation on a random embedding, MAP-Elites, NSGA-II and random search, at equal budgets over five seeds, with a GA started from the plan as built beside them ([the record](README.md)). This is a study of methods on a real place, not a planning proposal.
+The first of three studies of [the shared problem](../research/experiments/2026-11-05-a-district-economy-the-problem/README.md): the people come from the data alone. Their passers at each frontage are kriged from the City's counters on tyche's Gaussian conditioning. A plan changes them only by a stated, cross-sectional correlation with the open establishments nearby, with no conservation and no network. The value is then searched as a black box by heuresis's GA, separable CMA-ES on a relaxation, Bayesian optimisation on a random embedding, MAP-Elites, NSGA-II and random search, at equal budgets over five seeds, with a GA started from the plan as built beside them ([the record](../research/experiments/2026-11-05-a-district-economy-without-a-model/README.md)). This is a study of methods on a real place, not a planning proposal.
 
 <table>
 <tr>
@@ -2596,7 +2596,7 @@ Koinonia ([ADR 0169](../development/decisions/0169-koinonia.md), [ADR 0170](../d
 
 ### 57.1 Community Observatory
 
-Koinonia’s Observatory brings the energy and climate trials, the Sustainable Development Goals (SDG) book and the society workspace into one site. These pictures were taken from the local site on 29 November 2026. The book views show the work recorded at the time of capture. [Observatory guide](../applications/koinonia/README.md#2-use) · [ADR 0180](../development/decisions/0180-unified-koinonia-observatory.md)
+Koinonia’s Observatory brings the energy and climate trials, the Sustainable Development Goals (SDG) book and the society workspace into one site. These pictures were taken from the local site on 29 November 2026. The book views show the work recorded at the time of capture. [Observatory guide](../applications/koinonia/README.md#3-use) · [ADR 0180](../development/decisions/0180-unified-koinonia-observatory.md)
 
 <table>
 <tr>
