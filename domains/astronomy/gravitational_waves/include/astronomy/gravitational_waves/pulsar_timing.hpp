@@ -303,7 +303,8 @@ struct GridFit {
   PowerLaw mode;
   std::vector<double> log10_a, gamma;
 
-  // Interpolate between center CDF values, clipping to the end centers.
+  // Interpolate only between adjacent positive-mass centers. An inferred
+  // parameter needs resolution on both sides of the requested quantile.
   double quantile_log10_amplitude(double p) const { return quantile(log10_a,amplitude_mass,p); }
   double quantile_gamma(double p) const { return quantile(gamma,gamma_mass,p); }
 
@@ -311,14 +312,36 @@ struct GridFit {
   static double quantile(std::span<const double> x, std::span<const double> mass, double p) {
     if (!(p>=0 && p<=1) || x.empty() || mass.size()!=x.size())
       throw std::invalid_argument("PTA: invalid marginal or quantile");
-    double previous=0, sum=0;
+    detail::increasing(x);
+    std::size_t first=x.size(), last=0;
+    long double total=0;
     for (std::size_t i=0; i<x.size(); ++i) {
-      const double center=sum+.5*mass[i];
-      if (p<=center) return i ? std::lerp(x[i-1],x[i],(p-previous)/(center-previous)) : x.front();
+      if (!(mass[i]>=0 && std::isfinite(mass[i]))) throw std::invalid_argument("PTA: invalid cell mass");
+      if (mass[i]>0) {
+        first=std::min(first,i);
+        last=i;
+        total+=mass[i];
+      }
+    }
+    if (!(total>0 && std::isfinite(total))) throw std::invalid_argument("PTA: invalid marginal mass");
+    if (x.size()==1) return x.front();  // fixed parameter
+    if (first==last) throw std::domain_error("PTA: one populated cell, refine the grid");
+    if (p==0) return x[first];
+    if (p==1) return x[last];
+    const long double target=p*total;
+    long double previous=0, sum=0;
+    for (std::size_t i=first; i<=last; ++i) {
+      if (mass[i]==0) continue;
+      const long double center=sum+.5L*mass[i];
+      if (target==center) return x[i];
+      if (target<center) {
+        if (i==first || mass[i-1]==0) break;
+        return std::lerp(x[i-1],x[i],static_cast<double>((target-previous)/(center-previous)));
+      }
       previous=center;
       sum+=mass[i];
     }
-    return x.back();
+    throw std::domain_error("PTA: quantile not bracketed by supported cells, refine or extend the grid");
   }
 };
 

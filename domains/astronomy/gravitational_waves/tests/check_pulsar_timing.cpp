@@ -103,6 +103,36 @@ void compressed(Suite& s) {
   s.check("intersection of frequency support",high-low-3+std::log10(2.),1e-12);
   s.require("no posterior without grid support",rejects([&]{power_law_grid(spectrum,std::array{1.},std::array{2.},2);}));
   s.require("malformed bin count",rejects([&]{spectrum.log_likelihood(PowerLaw{1e-14},3);}));
+
+  // A narrow but continuous likelihood. Coarse grid posterior mass alone
+  // cannot distinguish any of the requested quantiles around the peak.
+  const double f=1e-8, a=PowerLaw{1e-15}.log10_rms(f,f);
+  const FreeSpectrum narrow({f},f,{a-.01,a+.01},{{0.,0.}});
+  const auto fixed=std::array{13./3};
+  const auto coarse=power_law_grid(narrow,std::array{-16.,-15.,-14.},fixed,1);
+  s.require("unresolved posterior with one populated amplitude cell",
+            coarse.amplitude_mass==Vec{0.,1.,0.} &&
+            rejects([&]{coarse.quantile_log10_amplitude(.05);}) &&
+            rejects([&]{coarse.quantile_log10_amplitude(.5);}) &&
+            rejects([&]{coarse.quantile_log10_amplitude(.95);}));
+  s.check("deliberately fixed slope remains fixed",coarse.quantile_gamma(.05)-fixed[0],0.);
+  s.require("continuous likelihood inside and outside narrow support",
+            narrow.log_likelihood(PowerLaw{std::pow(10.,-14.995)},1)==0. &&
+            std::isinf(narrow.log_likelihood(PowerLaw{std::pow(10.,-14.98)},1)));
+  Vec centers;
+  for (int i=-110; i<110; ++i) centers.push_back(-15.+(i+.5)*.0001);
+  const auto fine=power_law_grid(narrow,centers,fixed,1);
+  s.check("refined uniform lower quantile",fine.quantile_log10_amplitude(.05)+15.009,1e-12);
+  s.check("refined uniform upper quantile",fine.quantile_log10_amplitude(.95)+14.991,1e-12);
+  s.require("quantile endpoints omit empty margins",
+            fine.quantile_log10_amplitude(0.)==centers[10] &&
+            fine.quantile_log10_amplitude(1.)==centers[209]);
+  s.require("unbracketed tails require refinement",
+            rejects([&]{fine.quantile_log10_amplitude(.001);}) &&
+            rejects([&]{fine.quantile_log10_amplitude(.999);}));
+  auto gap=coarse;
+  gap.amplitude_mass={.5,0.,.5};
+  s.require("no interpolation across a zero-mass gap",rejects([&]{gap.quantile_log10_amplitude(.5);}));
 }
 
 void nanograv(Suite& s) {

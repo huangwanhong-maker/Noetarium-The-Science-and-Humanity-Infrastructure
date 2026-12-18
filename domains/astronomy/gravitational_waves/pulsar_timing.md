@@ -54,13 +54,17 @@ double median_A = std::pow(10.,fixed.quantile_log10_amplitude(.5));
 
 Following [Lamb, Taylor and van Haasteren](https://arxiv.org/abs/2303.15442), approximate the likelihood by a product of per-frequency marginal densities, interpolating linearly in log density as a function of log₁₀ RMS. The [original prior](https://arxiv.org/abs/2306.16213) is uniform in log power and hence uniform in log RMS. It contributes only an additive constant to the log likelihood inside support. A different prior would require dividing it out. The factors discard inter-bin correlations and absolute normalizations across competing spatial models. They cannot establish the presence or significance of HD correlations. `FreeSpectrum::log_likelihood` also accepts one predicted log₁₀ RMS per included bin for non-power-law fits such as those motivated by [piecewise reconstruction](https://arxiv.org/abs/2601.09481).
 
-**Check support before fitting.** The grid spans log₁₀(RMS/s) from −9 to −4. Unsupported models return −∞ and count as zero mass. For γ = 13/3, the minimum supported A from `supported_log10_amplitude` is 1.03×10⁻¹⁵ for 14 bins and 5.37×10⁻¹⁵ for 30. Using all 30 would exclude the region favored by the low frequencies. We use the first 14 harmonics, matching the common-process count of the 2023 analysis. The lowest frequency is 1.97682646 nHz and the baseline is 16.02978 yr. The grid above assigns equal prior mass to each cell. Quantiles interpolate marginal CDF values at cell centers.
+**Check support before fitting.** The grid spans log₁₀(RMS/s) from −9 to −4. Unsupported models return −∞ and count as zero mass. For γ = 13/3, the minimum supported A from `supported_log10_amplitude` is 1.03×10⁻¹⁵ for 14 bins and 5.37×10⁻¹⁵ for 30. Using all 30 would exclude the region favored by the low frequencies. We use the first 14 harmonics, matching the common-process count of the 2023 analysis. The lowest frequency is 1.97682646 nHz and the baseline is 16.02978 yr. The grid above assigns equal prior mass to each cell.
+
+The fit stores discrete posterior masses. Quantile estimates for a varied parameter interpolate between adjacent positive-mass centers, using the cumulative mass below each center plus half its own mass. A single populated cell on a varied axis, a missing tail bracket or interpolation across an empty gap raises `std::domain_error`. Refine the spacing, check the spectral support and extend the parameter range where appropriate. For p = 0 or 1 the method gives the first or last populated center on a resolved axis. An axis supplied with just one value is deliberately fixed. These checks leave the continuous log likelihood and its support unchanged. Verify convergence of reported intervals under grid refinement.
 
 | Approximate fit | Median A at 1/yr (90% equal-tailed interval), ×10⁻¹⁵ | Median γ (90% interval) |
 | --- | ---: | ---: |
 | 14 bins, fixed γ | 2.31 (1.82–2.93) | 13/3 fixed |
 | 5 bins, fixed γ | 2.14 (1.67–2.73) | 13/3 fixed |
 | 14 bins, free γ | 6.33 (3.46–10.79) | 3.25 (2.65–3.89) |
+
+As a resolution check, an independent NumPy calculation halved both grid spacings to 0.0025 in log₁₀ A and 0.01 in free γ. The changes to the 5th, 50th and 95th percentiles across the three fits were below 0.0012 in units of 10⁻¹⁵ for A and 0.00027 for γ. This measures grid sensitivity only.
 
 The [original direct 15-year timing analysis](https://arxiv.org/abs/2306.16213) reported 2.4 (1.8–3.1) ×10⁻¹⁵ for fixed γ. This is a scale comparison across different analyses. The free-slope amplitude changes substantially because the reference frequency lies above most of the informative frequencies.
 
