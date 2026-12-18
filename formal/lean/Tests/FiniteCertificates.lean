@@ -4,6 +4,7 @@ import Noetarium.Mathematics.FiniteCertificates
 import Noetarium.Mathematics.WordCertificates
 import Noetarium.Mathematics.ExchangeCertificates
 import Noetarium.Mathematics.ReadoutCertificates
+import Noetarium.Mathematics.ReversalCertificates
 
 open Lean Elab Command
 
@@ -14,7 +15,8 @@ run_cmd do
   let modules := #[`Noetarium.Mathematics.FiniteCertificates,
                    `Noetarium.Mathematics.WordCertificates,
                    `Noetarium.Mathematics.ExchangeCertificates,
-                   `Noetarium.Mathematics.ReadoutCertificates]
+                   `Noetarium.Mathematics.ReadoutCertificates,
+                   `Noetarium.Mathematics.ReversalCertificates]
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut reports := #[]
   for mod in modules do
@@ -101,3 +103,37 @@ example : ReadoutTrace ([(2,1,-1), (1,1,1)] : List (Rat × Rat × Rat))
     (h := 2) (r := 1) (y := -1) 1 (1/5) (by grind) (by grind)
     (t := [(1,1,1)]) (x := 1/6) (n := -1/6) (e := 49/30) (g := 5/6) (by grind)
   grind
+
+namespace ReversalExamples
+open Noetarium.Mathematics.FiniteCertificates.Reversal
+
+-- Integer counts on paths 01 and 10 with equal binary symbol error rates.
+private def paths := reports [false, true] 2
+private def traffic : List Bool → Nat
+  | [false, true] => 5
+  | [true, false] => 1
+  | _ => 0
+private def noisy (x y : Bool) := if x == y then 3 else 1
+private def recorded := record paths (sensor noisy) traffic
+
+example : distance paths traffic (traffic ∘ rewind id) = 8 ∧
+    total traffic paths = 6 := by decide +kernel
+
+example : distance paths recorded (recorded ∘ rewind id) = 64 ∧
+    total recorded paths = 96 := by decide +kernel
+
+example : distance paths recorded (recorded ∘ rewind id) ≤
+    distance paths traffic (traffic ∘ rewind id) * 4 ^ 2 := by
+  apply observed_words paths [false, true] noisy id id ?_ (by intros; rfl) 4 2 ?_ ?_ traffic
+  · exact List.Perm.cons _ (List.Perm.swap _ _ _)
+  · intro b
+    cases b <;> rfl
+  · intro xs hx
+    simp [paths, reports] at hx
+    rcases hx with rfl|rfl|rfl|rfl <;> rfl
+
+example : squares (orientations [2,-1,5] 3) = 312 := by decide +kernel
+
+example : rewind Bool.not [false,false,true] = [false,true,true] := by decide +kernel
+
+end ReversalExamples

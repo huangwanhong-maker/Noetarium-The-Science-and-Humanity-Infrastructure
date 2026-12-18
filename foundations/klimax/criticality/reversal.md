@@ -92,6 +92,10 @@ Use the same [hourly inputs, units, credit and checksum as the burst study](burs
 
 The largest raw total variation occurs with six symbols at 12-hour spacing. All three six-symbol catalogues contain unmatched words. The strongest adjusted comparison uses just two symbols at 12 hours. There are 12,770 light-to-dry pairs and 12,468 dry-to-light pairs there. The joint fraction is 34 of 65,536 orientations. This is a descriptive sensitivity experiment. Independent reversal of years would also reverse seasonal and diurnal forcing, and adjacent years can share anomalies. Weather model changes can alter the readout. None of the scores establishes an approaching transition.
 
+## Finite proofs
+
+[Lean certificates](../../../formal/lean/Noetarium/Mathematics/ReversalCertificates.lean) prove the total variation bound for integer path weights and rational memoryless sensors, including nontrivial parities. They establish the complementary-sign symmetry and exact second moment used above. They also explain the two blank scales in the ring. For stationary binary data, equality of the left and right `00` marginals forces equal probabilities for `001` and `100`. The same argument with `11` pairs equates `011` and `110`. Every other triple is its own reverse. This argument applies to the stationary law, while counts in one record can retain an endpoint effect. Run the [certificate audit](../../../formal/lean/Noetarium/Mathematics/) separately from the floating-point tests.
+
 ## Verification and literature
 
 ```sh

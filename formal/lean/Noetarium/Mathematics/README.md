@@ -1,13 +1,13 @@
 # Finite certificate identities
 
-The four modules below use Lean 4.36 and Std. The [field runner](../../../../development/tools/check-field-methods.mjs) includes them with `--lean`. To run the proofs and audit independently, start in the repository root.
+The five modules below use Lean 4.36 and Std. The [field runner](../../../../development/tools/check-field-methods.mjs) includes them with `--lean`. To run the proofs and audit independently, start in the repository root.
 
 ```sh
 root="$PWD/build/lean-certificates"
 mkdir -p "$root/Noetarium/Mathematics" "$root/tmp"
 export TMPDIR="$root/tmp"
 cd formal/lean
-for name in Finite Word Exchange Readout
+for name in Finite Word Exchange Readout Reversal
 do
   stem="Noetarium/Mathematics/${name}Certificates"
   lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true \
@@ -16,7 +16,7 @@ done
 LEAN_PATH="$root" lean -DwarningAsError=true Tests/FiniteCertificates.lean
 ```
 
-The [audit](../../Tests/FiniteCertificates.lean) inspects imported definitions and theorems in each module. It rejects new axioms and dependencies outside `propext`, `Classical.choice` and `Quot.sound`, including unfinished proof terms. It reports theorem dependencies including generated lemmas. Thirteen exact examples exercise assignment weights, conditional draws, the thermostat ledger, finite innovation moments and readout order using Lean's kernel.
+The [audit](../../Tests/FiniteCertificates.lean) inspects imported definitions and theorems in each module. It rejects new axioms and dependencies outside `propext`, `Classical.choice` and `Quot.sound`, including unfinished proof terms. It reports theorem dependencies including generated lemmas. Eighteen exact examples exercise assignment weights, conditional draws, the thermostat ledger, finite innovation moments, readout order, detector errors and time reversal using Lean's kernel.
 
 ## Algebra, fields and topology
 
@@ -58,5 +58,11 @@ For [switching paths](../../../../domains/molecular-science/exchange/switching.m
 ## Filtering and conditional moments
 
 [ReadoutCertificates.lean](ReadoutCertificates.lean) factors the two-readout Schur complement, proves agreement between sequential and joint conditioning with invertible pivots, and recovers total first and second moments for a finite normalized innovation distribution. The scalar trace proof equates any valid finite series of updates with information accumulation and completes the square for its residuals. The permutation theorem applies to independent observations of the **same static quantity**. It does not reorder measurements across physical evolution.
+
+## Time reversal under partial observation
+
+[ReversalCertificates.lean](ReversalCertificates.lean) proves a finite data processing inequality for [the detector comparison](../../../../foundations/klimax/criticality/reversal.md). Use integer path weights and encode each rational detector row by integer multiplicities summing to $k>0$. For words of length $m$, the total recorded mass grows by $k^m$. If the ensemble of possible paths is closed under reversal and the detector respects the state and symbol parities, the sum of absolute forward–backward differences grows by at most the same factor. Dividing by twice the respective total masses proves contraction of total variation. The caller supplies the list of possible paths, its closure under reversal and the row and parity certificates.
+
+The binary triple lemma explains a blind spot. Stationarity alone gives equal counts for each triple and its reverse when the supplied integer weights have exactly equal initial and terminal pair marginals. Empirical windows cut from a finite sequence can have different end pairs. The orientation lemmas prove that complementing all signs preserves the squared score and that the sum of squared signed differences over all orientations equals the orbit size times the sum of squares. The relative entropy inequality, calibration assumptions and significance of an observed time series require separate arguments.
 
 The modules do not verify the C++ parsers or floating-point arithmetic. A proof about a certificate explains which properties an implementation must check.
