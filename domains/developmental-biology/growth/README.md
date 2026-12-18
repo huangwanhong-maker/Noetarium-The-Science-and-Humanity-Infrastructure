@@ -1,5 +1,7 @@
 # Geometric morphometrics of planar landmarks
 
+For repeated observations at known ages, fit an [intrinsic shape trajectory](trajectory.md) and estimate speed and prediction error in radians.
+
 When only the contour is available, use [elliptic Fourier descriptors](outlines.md) to reconstruct a leaf boundary and measure asymmetry.
 
 For changes in local length, area and orientation from corresponding landmarks, use [thin-plate splines and strain](deformation.md). These preserve position and size.
