@@ -37,6 +37,8 @@ developmental_biology_module(botany morphe::algebra physis::geometry)
 if(DEVELOPMENTAL_BIOLOGY_CHECKS)
   calx_add_check(check_developmental_biology_deformation SOURCES growth/tests/check_deformation.cpp
                  LIBRARIES developmental_biology::growth)
+  calx_add_check(check_developmental_biology_bilateral SOURCES growth/tests/check_bilateral.cpp
+                 LIBRARIES developmental_biology::growth)
   calx_add_check(check_developmental_biology_trajectory SOURCES growth/tests/check_trajectory.cpp
                  LIBRARIES developmental_biology::growth)
   calx_add_check(check_developmental_biology_outlines SOURCES growth/tests/check_outlines.cpp

@@ -1,5 +1,7 @@
 # Geometric morphometrics of planar landmarks
 
+For paired landmarks and replicate digitizations, use [bilateral shape analysis](bilateral.md) to separate directional and individual asymmetry from measurement error.
+
 For repeated observations at known ages, fit an [intrinsic shape trajectory](trajectory.md) and estimate speed and prediction error in radians.
 
 When only the contour is available, use [elliptic Fourier descriptors](outlines.md) to reconstruct a leaf boundary and measure asymmetry.
