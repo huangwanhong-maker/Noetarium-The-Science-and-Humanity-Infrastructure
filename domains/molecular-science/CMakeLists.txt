@@ -83,6 +83,8 @@ molecular_science_module(sampling LIBRARIES molecular_science::geometry)
 molecular_science_module(exchange LIBRARIES molecular_science::dynamics molecular_science::sampling)
 molecular_science_module(electronic LIBRARIES calx::linalg molecular_science::graphs)
 if(MOLECULAR_SCIENCE_CHECKS)
+  calx_add_check(check_molecular_science_hamiltonian SOURCES exchange/tests/check_hamiltonian.cpp
+                 LIBRARIES molecular_science::exchange)
   calx_add_check(check_molecular_science_switching SOURCES exchange/tests/check_switching.cpp
                  LIBRARIES molecular_science::exchange)
   target_compile_definitions(check_molecular_science_switching PRIVATE MOLECULAR_SCIENCE_CACHE="${SCIENCE_ROOT}/data/cache")

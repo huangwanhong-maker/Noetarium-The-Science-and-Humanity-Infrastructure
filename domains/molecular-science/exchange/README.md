@@ -1,5 +1,7 @@
 # Temperature replica exchange
 
+[Hamiltonian exchange](hamiltonian.md) varies both temperature and interactions. It supports pair swaps, exact conditional assignments on small ladders and equilibrium hybrid Monte Carlo trajectories.
+
 [Nonequilibrium switching](switching.md) estimates free-energy differences from driven forward and reverse paths. It tracks protocol work, integration error and heat separately.
 
 The C++20 target `molecular_science::exchange` runs temperature replica-exchange molecular dynamics (REMD) on a common potential. It composes [Langevin propagation](../dynamics/) with Metropolis exchanges, tracks walker round trips and calls [sampling MBAR](../sampling/) to combine equilibrium configurations. The accompanying block jackknife keeps all temperature slots together when estimating uncertainty.

@@ -24,7 +24,7 @@ const projects = [
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/chemistry', 'chemistry', ['titration', 'interface', 'confinement', 'transport', 'impedance']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
-    'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'switching']],
+    'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'switching', 'hamiltonian']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'deformation', 'outlines', 'botany']],
 ];
 
