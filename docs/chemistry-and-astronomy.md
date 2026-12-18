@@ -8,6 +8,8 @@ The [nine figures](gallery.md#65-from-molecules-to-the-microwave-sky) use the im
 
 [Subsequent calculations](computational-mathematics-and-fields.md) include pulsar timing, masked polarization spectra, molecular induction and low-rank electronic structure.
 
+[Shape, response and motion](shape-response-and-motion.md) continues the electronic structure, molecular dynamics and equilibrium calculations and adds gravitational phase-space dynamics and geodesic optics.
+
 ## 1. Implementation map
 
 These are twelve independently testable additions. The permanent wave numbers continue each domain's earlier sequence.

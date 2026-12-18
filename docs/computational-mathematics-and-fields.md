@@ -6,6 +6,8 @@ Start with the quantity that would settle the question. For example, a polynomia
 
 The [mathematics map](mathematics.md) describes the division of work. The following survey distinguishes existing code, the new calculations in this series, and research directions still open. The linked guides contain runnable examples, conventions and validation limits. The literature list is selective. Dates on preprints denote proposed results, with independent comparisons identified separately. The [four numerical figures](gallery.md#66-tensors-photons-and-fields) use synthetic inputs.
 
+Continue with [shape, response and motion](shape-response-and-motion.md) for exact chain maps, prescribed curvature, memory channels, dynamical fermions, electronic correlation, titration, tissue mechanics and comparative morphology.
+
 ## 1. Implementation index
 
 Each row lists a new calculation. For the two Git submodules, use the commits pinned by this checkout. The local target names in the third column are executable CMake targets.
