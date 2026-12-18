@@ -55,7 +55,8 @@ suites.set('decisions', [
     'distribution_opportunity', 'distribution_vulnerability', 'equilibrium_benchmark', 'equilibrium_markets',
     'equilibrium_response', 'equilibrium_pressure', 'equilibrium_exposure',
     'synthetic_sdid', 'synthetic_augmented', 'synthetic_inference', 'synthetic_sensitivity',
-    'commuting_choice', 'commuting_markets', 'commuting_incidence', 'commuting_attribution']],
+    'commuting_choice', 'commuting_markets', 'commuting_incidence', 'commuting_attribution',
+    'adoption_group_time', 'adoption_events', 'adoption_inference', 'adoption_trends']],
 ]);
 
 const selected = [];

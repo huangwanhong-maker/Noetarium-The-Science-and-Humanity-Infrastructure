@@ -219,7 +219,20 @@ target_include_directories(economics_commuting INTERFACE ${CMAKE_CURRENT_SOURCE_
 target_compile_features(economics_commuting INTERFACE cxx_std_20)
 target_link_libraries(economics_commuting INTERFACE calx::linalg calx::solvers calx::quadrature)
 
+# Heterogeneous policy timing, conditional comparisons and trend sensitivity.
+add_library(economics_adoption INTERFACE)
+add_library(economics::adoption ALIAS economics_adoption)
+target_include_directories(economics_adoption INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/adoption/include)
+target_compile_features(economics_adoption INTERFACE cxx_std_20)
+target_link_libraries(economics_adoption INTERFACE tyche::regression calx::random calx::optimisation)
+
 if(ECONOMICS_CHECKS)
+  add_executable(example_economics_counties EXCLUDE_FROM_ALL adoption/examples/counties.cpp)
+  target_link_libraries(example_economics_counties PRIVATE economics::adoption)
+  foreach(topic group_time events inference trends)
+    calx_add_check(check_economics_adoption_${topic} SOURCES adoption/tests/check_${topic}.cpp LIBRARIES economics::adoption)
+  endforeach()
+  target_link_libraries(check_economics_adoption_events PRIVATE peira::quasi)
   add_executable(example_economics_commuting EXCLUDE_FROM_ALL commuting/examples/new_york.cpp)
   target_link_libraries(example_economics_commuting PRIVATE economics::commuting)
   foreach(topic choice markets incidence attribution)
