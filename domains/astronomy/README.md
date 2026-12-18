@@ -23,6 +23,7 @@ Explore the [twelve gallery examples](../../docs/gallery.md#63-astronomy-and-spa
 | [`variability`](variability/) | Multiband light curves, exposure-aware harmonic fits, competing periods and search calibration, including a Stripe 82 RR Lyrae star | draft (C++) |
 | [`spectroscopy`](spectroscopy/) | Stellar spectra, instrumental broadening, continuum fitting, Doppler velocities and HARPS observations | draft (C++) |
 | [`interferometry`](interferometry/) | Complex visibilities, closure measurements, direct synthesis and Högbom CLEAN, including M87 observations | draft (C++) |
+| [`high_energy`](high_energy/) | Joint gamma-ray spectra, control regions, energy migration and shared calibration with a five-instrument Crab study | draft (C++) |
 | [`localization`](localization/) | Multi-order sky and distance probabilities, overlapping observation fields and repeated visits for GW170817 | draft (C++) |
 | [`radial_velocity`](radial_velocity/) | Eccentric Keplerian signals, multiple instruments, exposure integration and correlated stellar activity, with a time split for HD 3651 | draft (C++) |
 | [`moving_groups`](moving_groups/) | Stellar group motions, correlated parallaxes, perspective expansion and prediction of Gaia radial velocities in the Pleiades | draft (C++) |
