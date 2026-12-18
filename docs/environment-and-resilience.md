@@ -118,6 +118,7 @@ A lumped bucket can conserve water and still allocate too much to evaporation. C
 
 The [UN ecosystem accounting framework](https://seea.un.org/en/methodology/ecosystem-accounting) links spatially defined assets, their condition and the services they supply. The [physical accounts guide](../domains/ecology/accounts/) implements selected balances. Work in physical units before choosing a valuation model.
 
+- For a [stratified plant survey](../domains/ecology/survey/dune.md), compare new plots with repeat visits under a fixed budget. Compute the probability of observing all priority taxa together. Even with a 35% minimum for each rare taxon, one feasible design recovers the three together only 4% of the time under the assumed detection model.
 - For land conversion, match the two grids and separate persistent classes from transitions. Give both gross flows and net changes. A net zero can conceal losses and gains in different places.
 - For a carbon stock, multiply each density by the valid area it represents. In the twelve-cell example the measured stock increases by 79 Mg C. Changed coverage explains 47 Mg C, with 12 from persistent classes and 20 from conversions. Including the entire 79 as a physical gain would misstate the result. Emissions require a process and transfers model.
 - For a service, define suppliers, actual users, physical limits, beneficiaries and period. Reconcile use with supply. Shared flood protection cannot be allocated like divisible water withdrawals. Check overlap with avoided damages before adding monetary benefits.

@@ -1,0 +1,12 @@
+add_library(ecology_survey INTERFACE)
+add_library(ecology::survey ALIAS ecology_survey)
+target_include_directories(ecology_survey INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(ecology_survey INTERFACE cxx_std_20)
+
+add_executable(example_ecology_dune EXCLUDE_FROM_ALL examples/dune.cpp)
+target_link_libraries(example_ecology_dune PRIVATE ecology::survey)
+if(ECOLOGY_CHECKS)
+  foreach(topic accumulation risk design)
+    calx_add_check(check_ecology_survey_${topic} SOURCES tests/check_${topic}.cpp LIBRARIES ecology::survey)
+  endforeach()
+endif()

@@ -87,6 +87,7 @@ endfunction()
 
 ecology_module(taxonomy LIBRARIES calx::random)
 ecology_module(biodiversity LIBRARIES ecology::taxonomy tyche::classes)
+add_subdirectory(survey)
 ecology_module(populations LIBRARIES calx::linalg calx::random)
 ecology_module(forest LIBRARIES ecology::taxonomy ecology::populations calx::random)
 add_subdirectory(forest/analysis)

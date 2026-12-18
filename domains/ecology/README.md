@@ -1,6 +1,6 @@
 # ecology
 
-*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its eighteen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
+*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its nineteen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
 
 For a landscape assessment, begin with [physical ecosystem accounts](accounts/) to separate changes in area, condition, data coverage, carbon stocks and actual service flows. Use [dynamic occupancy](occupancy/) when field visits can miss a species. Compare [conservation portfolios](conservation/) across scenarios, with explicit targets and costs. Each guide includes assumptions, a C++ example and an optional independent Python reference calculation.
 
@@ -28,6 +28,7 @@ For exchange between land and atmosphere, use [tower carbon fluxes](flux/) to di
 |---|---|---|
 | `taxonomy` | Individuals named at species, genus and family, a rank possibly unknown; tallies at a rank with the unnamed apart; a species given two genera refused; taxonomic distinctness Δ⁺, Λ⁺ and Δ* (Warwick and Clarke) and the funnel of random draws from a master list | draft (15 checks) |
 | `biodiversity` | An assemblage's Hill numbers of orders 0, 1, 2 at a rank, counted and estimated, with its coverage and Chao1 (tyche's `classes`); areas compared at one common coverage, set by the areas large enough; the partition among areas, equally weighted, with its overlaps | draft (18 checks) |
+| [`survey`](survey/) | Finite-plot species accumulation, correlated detections, joint recovery of priority lists and robust allocation of plots and repeat visits. The [Dutch dune meadow study](survey/dune.md) compares fixed budgets. | draft (98 checks) |
 | `populations` | Stage-classified models from vital rates (Lefkovitch); λ, the stable structure, reproductive values, sensitivities and elasticities to entries and to vital rates (calx's non-negative matrices); life expectancy by stage and R₀; projection with an input and its equilibrium; what a constant input sustains and its exact sensitivities; demographic stochasticity. Logistic, delayed and harvested growth, Fisher–KPP spread: planned | draft (24 checks) |
 | [`forest_analysis`](forest/analysis/) | Permanent plot remeasurement, pulse-aware lidar profiles, held-out biomass calibration, stratified estimates with auxiliary maps and small-area estimation | draft (230 checks) |
 | [`forest_allometry`](forest/allometry/) | Harvest calibration with site effects, shared uncertainty in stem and stand carbon, repeated inventories, equation mixtures, geographic validation and site-total prediction intervals | draft (118 checks) |
@@ -57,7 +58,7 @@ cmake --build build/ecology --parallel 2
 ctest --test-dir build/ecology --output-on-failure
 ```
 
-The 30 programs exercise 1,878 checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|flux|tree_rings|distribution.*|forest_.*)$'` to the CTest command to select the sixteen monitoring, forest and planning programs. They need no external datasets.
+The 33 programs exercise 1,976 checks. Use `-R '^check_ecology_survey_'` for the three sampling-design checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|flux|tree_rings|distribution.*|forest_.*)$'` to the CTest command to select the sixteen monitoring, forest and planning programs. They need no external datasets.
 
 ## 3. Dependencies
 
