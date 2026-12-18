@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <functional>
+#include <iostream>
 #include <limits>
 #include <random>
 #include <stdexcept>
@@ -489,6 +490,9 @@ int main() {
   service(s);
   assignments(s);
   disruptions(s);
-  if (const char* path = std::getenv("URBAN_JOURNEYS_GTFS")) melbourne(s, path);
+  if (const char* path = std::getenv("URBAN_JOURNEYS_GTFS"))
+    melbourne(s, path);
+  else
+    std::cout << "Optional Melbourne comparison skipped. Set URBAN_JOURNEYS_GTFS to the prepared TSV.\n";
   return s.done();
 }

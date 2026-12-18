@@ -99,7 +99,13 @@ if (empty) {
   env.SCIENCE_CACHE = empty;
   delete env.ASTRONOMY_STRIPE82;
   delete env.URBAN_JOURNEYS_GTFS;
-} else if (env.SCIENCE_CACHE) env.SCIENCE_CACHE = resolve(env.SCIENCE_CACHE);
+} else {
+  // CTest switches to the test directory. Interpret relative inputs at the caller.
+  for (const key of ['SCIENCE_CACHE', 'ASTRONOMY_STRIPE82', 'URBAN_JOURNEYS_GTFS']) {
+    if (env[key]) env[key] = resolve(env[key]);
+    else delete env[key];
+  }
+}
 
 function run(command, args, cwd = root) {
   const p = spawnSync(command, args, { cwd, env, stdio: 'inherit' });
@@ -125,10 +131,18 @@ try {
     const missing = tests.filter(name => !active.some(t => t.name === name));
     if (missing.length || registered.length !== tests.length)
       throw new Error('Missing, disabled or duplicate tests in ' + project + ' ' + missing.join(', '));
+    // A program skipped by a CTest property also gives a successful exit status.
+    // Require each selected program to run, even when optional observations are absent.
+    for (const test of active) {
+      if (test.properties.some(p => ['SKIP_RETURN_CODE', 'SKIP_REGULAR_EXPRESSION'].includes(p.name)))
+        throw new Error('Focused checks cannot use CTest skip properties. See ' + test.name);
+    }
     run('ctest', [...selection, '--no-tests=error', '--output-on-failure',
       ...(options.has('--verbose') ? ['-V'] : [])]);
     total += active.length;
   }
+  if (!options.has('--verbose'))
+    console.log('Use --verbose to see which optional reference comparisons ran or were skipped.');
   console.log(total + ' C++ test programs passed.');
   if (options.has('--lean')) {
     const lean = join(root, 'formal', 'lean');
