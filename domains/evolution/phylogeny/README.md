@@ -2,6 +2,8 @@
 
 *Status: draft. Module of the evolution domain.* The trees that relate aligned sequences, and the methods that infer them: trees as split systems and tree metrics, distances under models of substitution, trees from distances, the likelihood of a tree under a continuous-time Markov chain with its branch lengths, topology and parameters fitted, parsimony as its tropical shadow, the bootstrap, simulation along trees, and the molecular clock read from dated tips. The theory, with the reasoning behind each algorithm, is [theory/phylogeny.md](../theory/phylogeny.md). Serves use, learning and research.
 
+[Continuous comparative traits](comparative.md) covers Brownian and Ornstein–Uhlenbeck models on a supplied tree, missing observations, conditional ancestral distributions, independent contrasts and regression.
+
 ## 1. Concepts
 
 - **A tree is its splits.** A branch cuts the leaves in two; a tree is determined by its splits, and a set of splits is the set of a tree exactly when they are pairwise compatible (Buneman). Robinson–Foulds distance and majority-rule consensus are operations on split systems.
