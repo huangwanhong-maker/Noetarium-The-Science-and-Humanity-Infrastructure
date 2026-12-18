@@ -17,7 +17,7 @@ suites.set('fields', [
     'zigzag', 'zigzag_homology', 'bifiltration']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'process_tensor', 'maxwell',
-    'surface_geometry', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
+    'surface_geometry', 'whitney', 'vector_heat', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
     'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
     'gaussian', 'gaussian_monitoring', 'periods', 'flat_torus', 'causal_triangulation', 'fixed_area']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra', 'distribution',
