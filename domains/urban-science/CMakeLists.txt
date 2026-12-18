@@ -126,6 +126,7 @@ urban_module(interventions LIBRARIES urban::access peira::interference calx::ran
 urban_module(demand LIBRARIES tyche::spatial tyche::regression nomos::econometrics peira::design calx::random)
 urban_module(luti LIBRARIES urban::housing nomos::interaction nomos::games calx::random)
 urban_module(section LIBRARIES architecture::environment architecture::rules physis::computational_geometry)
+urban_module(thermal LIBRARIES urban::section physis::radiation)
 if(URBAN_SCIENCE_CHECKS)
   target_compile_definitions(check_urban_maintenance PRIVATE URBAN_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/maintenance/tests/fixtures")
 endif()

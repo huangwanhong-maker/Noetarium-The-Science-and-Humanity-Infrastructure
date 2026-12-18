@@ -35,6 +35,8 @@ suites.set('environment', [
     'forest_lidar', 'forest_estimation', 'forest_calibration']],
   ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways']],
   ['domains/air-quality', 'air_quality', ['monitoring']],
+  ['domains/urban-science', 'urban', ['thermal']],
+  ['domains/urban-risk-management', 'urban_risk_management', ['water']],
 ]);
 
 const selected = [];

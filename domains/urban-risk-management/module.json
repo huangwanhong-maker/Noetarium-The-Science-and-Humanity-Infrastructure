@@ -3,6 +3,7 @@
   "kind": "bridge",
   "status": "draft",
   "depends": [
+    "civil-engineering",
     "risk-management",
     "urban-science"
   ],

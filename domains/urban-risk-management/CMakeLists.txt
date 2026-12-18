@@ -5,8 +5,9 @@
 #               once by the forest of shortest paths, criticality and risk through risk management, redundancy by link-disjoint paths
 #   response    coverage by stations within a time under a state of the roads, backup coverage, what each station alone covers,
 #               and where to add stations over a hazard's scenarios, greedily with a bound
+#   water       pressure-driven service loss, restoration schedules and joint-outage scenarios
 #
-# The domain is a bridge over risk management and urban science (module.json): risk_management::criticality, urban::access (the
+# The domain is a bridge over civil engineering, risk management and urban science (module.json): risk_management::criticality, urban::access (the
 # network and its stitching), morphe (shortest paths, flows), calx (greedy submodular maximisation, verification).
 
 cmake_minimum_required(VERSION 3.20)
@@ -52,6 +53,10 @@ if(NOT TARGET urban::access)
   add_subdirectory(${SCIENCE_ROOT}/domains/urban-science ${CMAKE_CURRENT_BINARY_DIR}/urban-science)
 endif()
 
+if(NOT TARGET civil_engineering::water)
+  add_subdirectory(${SCIENCE_ROOT}/domains/civil-engineering ${CMAKE_CURRENT_BINARY_DIR}/civil-engineering)
+endif()
+
 if(URBAN_RISK_MANAGEMENT_CHECKS)
   enable_testing()
 endif()
@@ -70,3 +75,4 @@ endfunction()
 
 urban_risk_management_module(lifelines LIBRARIES risk_management::criticality urban::access morphe::combinatorics)
 urban_risk_management_module(response LIBRARIES urban_risk_management::lifelines calx::optimisation)
+urban_risk_management_module(water LIBRARIES civil_engineering::water risk_management::criticality)
