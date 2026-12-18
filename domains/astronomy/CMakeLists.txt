@@ -120,6 +120,7 @@ target_link_libraries(astronomy_variability INTERFACE calx::linalg calx::random)
 target_link_libraries(astronomy_spectroscopy INTERFACE physis::units calx::approximation calx::linalg calx::optimisation calx::solvers)
 target_link_libraries(astronomy_astrometry INTERFACE astronomy::transits physis::mechanics calx::optimisation calx::linalg calx::quadrature calx::solvers)
 add_subdirectory(moving_groups)
+add_subdirectory(radial_velocity)
 target_link_libraries(astronomy_celestial_dynamics INTERFACE physis::mechanics physis::gravitation
                       calx::transforms calx::solvers calx::differentiation)
 target_link_libraries(astronomy_stellar_dynamics INTERFACE physis::gravitation calx::quadrature calx::integrators)
