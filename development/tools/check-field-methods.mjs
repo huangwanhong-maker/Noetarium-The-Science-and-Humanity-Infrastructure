@@ -29,6 +29,7 @@ suites.set('fields', [
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'stochastic_gw_response', 'stochastic_gw_spectra', 'stochastic_gw_limits',
     'cosmology_spin_spectra', 'distribution',
     'rv_orbit', 'rv_profile', 'rv_search', 'rv_diagnostics', 'rv_mixture',
+    'localization_coverage', 'localization_posterior', 'localization_followup',
     'moving_groups_kinematics', 'moving_groups_inference', 'orbit_determination', 'asteroseismology', 'photometry', 'emission_lines', 'variability', 'transit_inference', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search', 'cosmology_expansion']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],

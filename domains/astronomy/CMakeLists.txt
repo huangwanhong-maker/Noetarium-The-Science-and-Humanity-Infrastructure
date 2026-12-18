@@ -125,6 +125,7 @@ target_link_libraries(astronomy_celestial_dynamics INTERFACE physis::mechanics p
                       calx::transforms calx::solvers calx::differentiation)
 target_link_libraries(astronomy_stellar_dynamics INTERFACE physis::gravitation calx::quadrature calx::integrators)
 target_link_libraries(astronomy_large_scale_structure INTERFACE astronomy::cosmology)
+add_subdirectory(localization)
 
 if(ASTRONOMY_CHECKS)
   foreach(module astrometry celestial_dynamics stellar_dynamics large_scale_structure)
