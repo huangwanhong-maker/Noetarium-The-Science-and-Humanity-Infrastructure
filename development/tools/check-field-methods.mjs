@@ -16,12 +16,12 @@ const projects = [
     'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'process_tensor', 'maxwell',
-    'surface_geometry', 'hyperbolic', 'parameterization']],
+    'surface_geometry', 'hyperbolic', 'parameterization', 'jacobi', 'wilson_fermion']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
-  ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra']],
+  ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
-    'multireference', 'casscf', 'sensitivity']],
+    'multireference', 'casscf', 'sensitivity', 'coupled_cluster']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth']],
 ];
 
