@@ -3048,7 +3048,7 @@ Identify opposite edges of each cell. Both have unit area and one source. Changi
 
 ## 68. Environment, nature and resilience
 
-The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne uses gridded reanalysis and Freetown uses a public catastrophe model. The other seven experiments use synthetic inputs.
+The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery and a municipal tree inventory. Freetown uses a public catastrophe model. The remaining examples in this section use synthetic inputs.
 
 ### 68.1 Hot days and heavy rain in Melbourne
 
@@ -3104,7 +3104,33 @@ In this [adaptation stress test](../domains/climate-risk/pathways.md#decisions-a
 
 [![Group service interruptions over 30 years and total discounted costs under three forcing scenarios](../assets/gallery/matter-pathways.png)](../assets/gallery/matter-pathways.png)
 
+### 68.10 Which observations survive the satellite mask?
+
+The [Sentinel-2 comparison](../domains/geography/remote_sensing/) uses 20 m cells near Melbourne on 16 March 2020. Of 16,384 cells, 13,331 pass both the scene classification and reflectance screens. Their mean normalized difference vegetation index is 0.439. The display stretch affects only the visible image. Gray cells in the index map have unknown values.
+
+[![Visible-band composite of Melbourne beside a vegetation index map with excluded cells in gray](../assets/gallery/matter-sentinel.png)](../assets/gallery/matter-sentinel.png)
+
+### 68.11 A cluster sensitive to the reporting grid
+
+The [conditional spatial scan](../domains/geography/scan/) compares short life assessments among 64,654 labelled city-managed trees, conditioning separately on street and park totals. Another 17,410 trees lack a written class. Shifting the 250 m grid by 125 m in both directions moves the strongest cluster. The 500 m grid also favours a different region from the original. All maps use the same set of search radii.
+
+[![Three maps of Melbourne colour the fraction of trees in the shortest life class and outline a different winning region on each grid](../assets/gallery/matter-tree-grid.png)](../assets/gallery/matter-tree-grid.png)
+
+### 68.12 Canopy structure and field plots
+
+A [lidar calibration](../domains/ecology/forest/analysis/) trained on 16 synthetic plots gives a root mean square error of 19.51 Mg/ha when whole blocks are withheld. The four external plots span one hectare. Direct stock estimates for the six possible samples of two plots range from 14 to 110.5 Mg. Correcting a fixed map with sampled residuals narrows that range to 54.8–69.7 Mg here. Both procedures recover 62.25 Mg on average.
+
+[![Predicted against measured aboveground biomass and six paired comparisons of direct and map-assisted inventory estimates](../assets/gallery/matter-forest-stock.png)](../assets/gallery/matter-forest-stock.png)
+
+### 68.13 Which residents are inside both boundaries?
+
+A western district occupies 50% of a square kilometre. On a separate depth raster, 48% of that square is flooded to at least half a metre. Multiplying the shares suggests that 240 of 1,000 residents are in the flooded part of the district. The [three-way intersection](../domains/geography/overlay/) gives 88. Both estimates assume a uniform population within the square.
+
+[![A synthetic flood overlapping part of a district and exposure estimates as the district boundary moves east](../assets/gallery/matter-overlay.png)](../assets/gallery/matter-overlay.png)
+
 ## 69. Credits
+
+Section 68.10 contains modified Copernicus Sentinel data (2020) from [Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_55HCU_20200316_0_L2A). Section 68.11 aggregates the [City of Melbourne Urban Forest inventory](../data/registry/melbourne-urban-forest.json), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 For section 68.1, weather data by [Open-Meteo.com](https://open-meteo.com/), from Copernicus ERA5, aggregated into daily and annual summaries as described in the [registry](../data/registry/open-meteo-hourly.json) and [method](../domains/climate/extremes/). For section 68.8, annual losses recalculated from the [Freetown Flood Risk Assessment](https://datacatalog.worldbank.org/search/dataset/0066934/freetown-sierra-leone-flood-risk-assessment), World Bank and JBA Risk Management with Freetown City Council. Both data sources are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -3284,4 +3310,4 @@ The five chemistry figures in §64 were drawn on 18 December 2026 by [render.py]
 
 The nine figures in section 65 were rendered on 18 December 2026 by [render.py](gallery-experiments/render.py). A separate build of the committed libraries reproduced all CSV tables and 1,800 × 990 PNGs byte-for-byte.
 
-Section 68 uses the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). A separate build with the pinned foundations reproduced all nine images byte for byte.
+Section 68 uses the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). A separate build with the pinned foundations reproduced all thirteen images byte for byte.

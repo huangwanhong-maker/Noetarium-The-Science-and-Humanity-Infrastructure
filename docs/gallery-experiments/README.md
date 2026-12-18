@@ -25,6 +25,21 @@ The scripts keep numerical tables under the supplied build directory. Pass `--ou
 
 The Melbourne and Freetown inputs are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits](../gallery.md#69-credits) and the [environmental methods survey](../environment-and-resilience.md) for assumptions and numerical checks.
 
+### GIS, satellite and forest observations
+
+[Plates 43–46](../gallery.md#6810-which-observations-survive-the-satellite-mask) also use SciPy and the geography check executables. The [renderer](observations.py) runs the independent [satellite comparison](../../domains/geography/remote_sensing/tests/validate_scene.py) and [inventory scans](../../domains/geography/scan/tests/validate_trees.py). [The two synthetic experiments](observations.cpp) enumerate plot pairs and move a district boundary across a flood raster.
+
+```sh
+python data/acquisition/fetch.py melbourne-urban-forest
+cmake -S domains/geography -B build/geography -DCMAKE_BUILD_TYPE=Release
+cmake --build build/geography --parallel 2 --target check_geography_scan check_geography_remote_sensing
+cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gallery-experiments --target plot_observations
+python docs/gallery-experiments/observations.py build/gallery-experiments --geography build/geography
+```
+
+The first run reads a small scene window from [Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_55HCU_20200316_0_L2A). Pass `--imagery-cache DIR` to reuse the NumPy window from a prior validation. The [City of Melbourne tree inventory](../../data/registry/melbourne-urban-forest.json) may change on later retrievals. The renderer reads this through `--cache` and stores derived tables inside the gallery build. All four images are written to `--output`, by default `assets/gallery`.
+
 ## Section 63 · Astronomy and spaceflight
 
 The [six additions to the astronomy gallery](../gallery.md#637-mixed-modes-in-a-red-giant) use plates 28–33. From the repository root, with the Calx, Morphe, Physis, Syntaxis and Tyche submodules initialized and NumPy and Matplotlib installed, run the following.
