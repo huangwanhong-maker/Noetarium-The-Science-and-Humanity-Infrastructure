@@ -22,6 +22,7 @@
 | [`extremes`](extremes/) | Daily heat, rainfall, spell and compound indices, calendar-day thresholds, in-base bootstrap and robust trends | draft (C++) |
 | [`adjustment`](adjustment/) | Seasonal empirical quantile mapping, additive temperature changes and separate precipitation occurrence and intensity adjustment | draft (C++) |
 | [`drought`](drought/) | FAO-56 grass reference evapotranspiration, monthly climatic water balance, seasonal gamma SPI and censored drought episodes | draft (C++) |
+| [`event_risk`](event_risk/) | Fixed-threshold climate events, bias-reduced regression, circulation-conditioned and standardized risks, extrapolation diagnostics and bounds on causal interpretations | draft (C++) |
 | `coupled` | The coupled ocean–atmosphere system | planned |
 | `variability` | Variability such as ENSO and the monsoons | planned |
 | `orbital_forcing` | Insolation and Milankovitch cycles | planned |
@@ -59,13 +60,15 @@ For a station or grid cell, start with the [daily records and coverage checks](e
 
 The [drought guide](drought/) compares precipitation deficits and reference evapotranspiration. It reports precipitation-only SPI and the signed climatic water balance. Use [hydrology](../hydrology/) for storage, runoff and routing.
 
+The [event risk guide](event_risk/) compares two climate states at a common mix of weather conditions. Its optional public example examines 147 Central England winters and shows why a warming association can change sign after adding calendar year. It also treats small ensemble counts and zero events.
+
 ```sh
 cmake -S domains/climate -B build/climate -DCMAKE_BUILD_TYPE=Release
-cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought
-ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought)$' --output-on-failure
+cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought check_climate_event_risk
+ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought|event_risk)$' --output-on-failure
 ```
 
-All three test programs run offline. Each module guide links to its independent reference calculation.
+All four test programs run offline. Each module guide links to its independent reference calculation.
 
 ## 4. Notes
 
