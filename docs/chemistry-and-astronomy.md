@@ -6,6 +6,8 @@
 
 The [nine figures](gallery.md#65-from-molecules-to-the-microwave-sky) use the implementations below. The literature selections describe further methods and their tests. The arXiv links identify manuscripts, some of which also have journal versions.
 
+[Subsequent calculations](computational-mathematics-and-fields.md) include pulsar timing, masked polarization spectra, molecular induction and low-rank electronic structure.
+
 ## 1. Implementation map
 
 These are twelve independently testable additions. The permanent wave numbers continue each domain's earlier sequence.

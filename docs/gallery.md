@@ -2900,13 +2900,13 @@ These [reproducible C++ experiments](gallery-experiments/README.md) use syntheti
 
 ### 66.1 Equal cut ranks, different geometric costs
 
-Place three sites on a 3–4–5 triangle. At dimension 1,024 the diagonal costs 60 and the upper bound for a sum of three restricted wires falls below 59.51. The resulting separation depends on Theorem 1.1 of the [December 2026 preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md). [The derivation](../foundations/morphe/algebra/arithmetic_tensor.md) explains the direction of the bound.
+Place three sites on a 3–4–5 triangle. At dimension 1,024 the diagonal costs 60 and the upper bound for a sum of three restricted wires falls below 59.51. The resulting separation depends on Theorem 1.1 of the [December 2026 preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md). [The derivation](https://github.com/huangwanhong-maker/morphe/blob/327dae9dd6684c944981c62239a0bc5bcdda83a3/algebra/arithmetic_tensor.md) explains the direction of the bound.
 
 [![A positive gap first appears at ten bits among the sampled powers of two](../assets/gallery/matter-labels.png)](../assets/gallery/matter-labels.png)
 
 ### 66.2 Photon antibunching
 
-After a photon leaves the two-level emitter, the pump must excite it again. The [counting calculation](../foundations/physis/quantum/open_algebra.md) gives a vanishing zero-delay correlation. Lowering the detector efficiency moves long-window count variance closer to the mean.
+After a photon leaves the two-level emitter, the pump must excite it again. The [counting calculation](https://github.com/huangwanhong-maker/physis/blob/b7635a3eb47a707929138b4fb82e464bd8ee3004/quantum/open_algebra.md) gives a vanishing zero-delay correlation. Lowering the detector efficiency moves long-window count variance closer to the mean.
 
 [![Recovery of the intensity correlation and count variance for two detection efficiencies](../assets/gallery/matter-counts.png)](../assets/gallery/matter-counts.png)
 

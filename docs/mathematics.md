@@ -2,6 +2,8 @@
 
 *Status: draft, 2026-10-23.* This document maps the mathematics the sciences need onto the infrastructure's foundation libraries, sets the order among them and among their modules, checks the map against the whole of mathematics, and fixes how the libraries' C++ is laid out, named, built and checked. The decision is [ADR 0035](../development/decisions/0035-the-mathematical-foundations.md); each foundation records its part in its own decision log. Only the modules the first simulations need are written (§11), and since [ADR 0039](../development/decisions/0039-complexes-symmetry-and-fields.md) those of complexes, symmetry and fields; the rest of the map is the plan, `planned` until a domain needs it.
 
+See the [computational methods survey and implementation index](computational-mathematics-and-fields.md) for the December 2026 algebra, topology, tensor geometry, field theory and application checks.
+
 ## 1. Principles of the Division
 
 The sciences share their mathematics, so it is written once, below the domains, in libraries that name no object in nature. Six principles divide it among them.
