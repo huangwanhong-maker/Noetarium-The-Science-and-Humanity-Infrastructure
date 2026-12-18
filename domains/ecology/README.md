@@ -1,8 +1,10 @@
 # ecology
 
-*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its thirteen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
+*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its fourteen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
 
 For a landscape assessment, begin with [physical ecosystem accounts](accounts/) to separate changes in area, condition, data coverage, carbon stocks and actual service flows. Use [dynamic occupancy](occupancy/) when field visits can miss a species. Compare [conservation portfolios](conservation/) across scenarios, with explicit targets and costs. Each guide includes assumptions, a C++ example and an optional independent Python reference calculation.
+
+For a permanent forest plot, start with [remeasurement and inventory estimates](forest/analysis/). Then use [forest dynamics](forest/dynamics/) for mortality, growth, carbon transfers and paired thinning scenarios. The [Rhode Island example](forest/dynamics/#rhode-island-application) checks model predictions against withheld US Forest Service revisits.
 
 For ecosystem networks, use [food webs and disturbance response](foodweb/) to separate feeding paths, material recycling and dynamic stability. The [Chesapeake Bay example](foodweb/#chesapeake-bay-application) examines diet uncertainty and reports the corrections needed to close the published carbon budgets.
 
@@ -22,6 +24,7 @@ For ecosystem networks, use [food webs and disturbance response](foodweb/) to se
 | `biodiversity` | An assemblage's Hill numbers of orders 0, 1, 2 at a rank, counted and estimated, with its coverage and Chao1 (tyche's `classes`); areas compared at one common coverage, set by the areas large enough; the partition among areas, equally weighted, with its overlaps | draft (18 checks) |
 | `populations` | Stage-classified models from vital rates (Lefkovitch); λ, the stable structure, reproductive values, sensitivities and elasticities to entries and to vital rates (calx's non-negative matrices); life expectancy by stage and R₀; projection with an input and its equilibrium; what a constant input sustains and its exact sensitivities; demographic stochasticity. Logistic, delayed and harvested growth, Fisher–KPP spread: planned | draft (24 checks) |
 | [`forest_analysis`](forest/analysis/) | Permanent plot remeasurement, pulse-aware lidar profiles, held-out biomass calibration, stratified estimates with auxiliary maps and small-area estimation | draft (230 checks) |
+| [`forest_dynamics`](forest/dynamics/) | Competing mortality and removal, repeated DBH estimates, competition, drought memory, carbon in trees, dead wood and products, fire, thinning and recovery under matched scenarios | draft (250 checks) |
 | `forest` | A forest as an inventory of trees: allometry as declared schemes (biomass, roots, carbon; height and crown where a scheme states them), with the rank each estimate matched and the range of its source; composition against declared limits by rank; size classes; increments from one inventory; the stock of carbon; the forest's future with exact moments, the planting that holds carbon, and the stage model a forest implies; crowns on a grid, and the canopy the residents of each cell live under | draft (48 checks) |
 | `connectivity` | Habitat as a network: the integral index and the probability of connectivity with each patch's importance split into intra, flux and connector parts; least-cost distances (morphe's Dijkstra) and circuit theory's effective resistances and current on resistance grids (physis's Kirchhoff networks) | draft (22 checks) |
 | [`foodweb`](foodweb/) | Feeding paths and diet bounds, resource loss, ecosystem throughflow, recycling, information measures, local community matrices, pulse and press responses, stationary variability and seasonal stability | draft (216 checks) |
@@ -45,7 +48,7 @@ cmake --build build/ecology --parallel 2
 ctest --test-dir build/ecology --output-on-failure
 ```
 
-The 21 programs exercise 827 checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|forest_.*)$'` to the CTest command to select the seven monitoring, forest analysis and planning programs. They need no external datasets.
+The 25 programs exercise 1,077 checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|forest_.*)$'` to the CTest command to select the eleven monitoring, forest and planning programs. They need no external datasets.
 
 ## 3. Dependencies
 
@@ -58,7 +61,7 @@ The 21 programs exercise 827 checks. Use `-R '^check_ecology_foodweb_'` for the 
 | tyche | `classes` (diversity and the number of classes, its decision 0017); later regression, spatial statistics and point processes |
 | peira | Survey observations, single-season comparisons and survey designs for imperfect detection |
 | morphe | `combinatorics` (shortest paths, for patches and least-cost distances) |
-| calx | `linalg`, `optimisation`, random numbers and verification |
+| calx | `linalg`, `optimisation`, `quadrature`, random numbers and verification |
 
 Physiology will be declared when `ecosystems` needs photosynthesis, or the metabolic theory of ecology (Brown et al. 2004).
 
@@ -74,7 +77,7 @@ The API's `science/ecology.hpp` composes it for any work's engine, and `science.
 - GBIF's occurrences carry CC0, CC BY or CC BY-NC record by record; the data library must keep each record's licence.
 - Urban questions compose ecology with urban science through the API, since ecology stands above it in the order; a bridge of urban ecology would hold what is neither's, when such content appears.
 - An allometry for southern trees (eucalypts, planes and elms by equations fitted to them), as a second declared scheme beside Jenkins et al.'s.
-- Growth and mortality measured from two inventories of a city, replacing the increments one inventory suggests.
+- Calibrating city-specific growth and mortality from revisits, with pruning, street reconstruction and removals recorded separately.
 
 ## 6. References
 

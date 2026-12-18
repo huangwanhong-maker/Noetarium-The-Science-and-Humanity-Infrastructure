@@ -12,6 +12,7 @@
 #                  height and crown where a scheme states them), diameter increments from one inventory, composition against
 #                  declared limits by rank (Santamour's 10-20-30 as one scheme), size structure, crowns on a grid, the forest's
 #                  future under removals and planting, and the stage model that a forest's rates imply
+#   forest_dynamics competing risks, diameter calibration, stand dynamics, disturbance, deadwood and products
 #   connectivity   habitat as a network: the integral index and the probability of connectivity with the importance of each
 #                  patch split into its intra, flux and connector parts; least-cost distances on a resistance surface (morphe's
 #                  Dijkstra) and circuit theory's effective resistances and current (physis's Kirchhoff networks)
@@ -85,6 +86,7 @@ ecology_module(biodiversity LIBRARIES ecology::taxonomy tyche::classes)
 ecology_module(populations LIBRARIES calx::linalg calx::random)
 ecology_module(forest LIBRARIES ecology::taxonomy ecology::populations calx::random)
 add_subdirectory(forest/analysis)
+add_subdirectory(forest/dynamics)
 ecology_module(connectivity LIBRARIES calx::linalg morphe::combinatorics physis::discretisation)
 ecology_module(ecosystems)
 ecology_module(soils LIBRARIES calx::linalg)
