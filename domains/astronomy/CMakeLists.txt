@@ -42,6 +42,8 @@ if(ASTRONOMY_CHECKS)
   enable_testing()
 endif()
 
+add_subdirectory(photometry)
+
 # ephemerides: DAF files, SPK ephemerides (types 2 and 3), binary PCK orientation (type 2), bodies.
 add_library(astronomy_ephemerides INTERFACE)
 add_library(astronomy::ephemerides ALIAS astronomy_ephemerides)
