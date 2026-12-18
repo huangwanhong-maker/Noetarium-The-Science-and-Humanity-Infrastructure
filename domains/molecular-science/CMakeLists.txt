@@ -77,6 +77,11 @@ molecular_science_module(spectra LIBRARIES molecular_science::dynamics molecular
 molecular_science_module(sampling LIBRARIES molecular_science::geometry)
 molecular_science_module(exchange LIBRARIES molecular_science::dynamics molecular_science::sampling)
 molecular_science_module(electronic LIBRARIES calx::linalg molecular_science::graphs)
+if(MOLECULAR_SCIENCE_CHECKS)
+  calx_add_check(check_molecular_science_factorization SOURCES electronic/tests/check_factorization.cpp
+                 LIBRARIES molecular_science::electronic)
+  target_compile_definitions(check_molecular_science_factorization PRIVATE MOLECULAR_SCIENCE_CACHE="${SCIENCE_ROOT}/data/cache")
+endif()
 molecular_science_module(thermochemistry LIBRARIES physis::units calx::optimisation)
 molecular_science_module(open_shell LIBRARIES molecular_science::electronic molecular_science::geometry)
 molecular_science_module(dft LIBRARIES molecular_science::electronic calx::quadrature)
