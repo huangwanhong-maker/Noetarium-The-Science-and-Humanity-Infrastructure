@@ -27,6 +27,17 @@ void thresholds(Suite& s) {
   auto hit = sensitivity(week, warm, 30, .5, 7);
   s.check("trigger discontinuity", hit.shift, 1e-12);
   s.check("one week at exactly one degree", hit.doses[0].weeks - 1., 1e-12);
+  // An exact decimal gate can fall between floating-point values.
+  // Use the centidegree path for observations published at that precision.
+  const auto exact = stress(std::vector<Range>(7, {3201, 3201}), {3101, 3101}, {7});
+  s.require("decimal measurements at the exact gate", exact[0].published.low == 100);
+  auto decimal = sensitivity(week, std::vector<double>(7, 32.01), 31.01, .5, 7);
+  const double represented = 32.01 - 31.01;
+  s.require("continuous gate uses the represented anomaly",
+            decimal.doses[0].weeks == (represented >= 1 ? represented : 0.));
+  warm.assign(7, std::nextafter(31., 30.));
+  const auto below = sensitivity(week, warm, 30., .5, 7);
+  s.require("one floating-point step below gate", below.doses[0].weeks == 0 && below.shift > 0);
   rejects(s, "invalid target", [&] { sensitivity(week, warm, 30, 0, 7); });
   rejects(s, "negative gate", [&] { sensitivity(week, warm, 30, 4, 7, -1); });
   week.back() = 5;
@@ -62,6 +73,12 @@ int main() {
   p.back().day = 0;
   rejects(s, "unordered series", [&] { fit(p, 1); });
   rejects(s, "forecast order", [&] { compare(p, m, 2); });
+  rejects(s, "nonfinite uncertainty input", [&] { u.mean_variance(std::numeric_limits<double>::quiet_NaN()); });
+  const std::array extreme{Pair{0, 1, 3}, Pair{1, 2, 3}};
+  const Calibration steep{0., 0., 1e90, 0., 0., 0.};
+  const auto scaled = compare(extreme, steep, 0);
+  s.check("finite SE when unscaled loss squares overflow", scaled.se / 1e180 - 1.5, 1e-12);
+  rejects<std::overflow_error>(s, "unrepresentable loss", [&] { compare(extreme, {0., 0., 1e200, 0., 0., 0.}, 0); });
   p.back().surface = std::numeric_limits<double>::infinity();
   rejects(s, "nonfinite temperature", [&] { fit(p, 1); });
   rejects(s, "unusable comparison", [&] { compare({}, m, 1); });

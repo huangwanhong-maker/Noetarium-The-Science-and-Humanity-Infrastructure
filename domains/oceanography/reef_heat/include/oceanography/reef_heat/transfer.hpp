@@ -20,8 +20,11 @@ struct Calibration {
   double offset_variance, covariance, slope_variance;
   double prediction(double x) const { return surface + offset + slope * (x - surface); }
   double mean_variance(double x) const {
+    if (!std::isfinite(x)) throw std::invalid_argument("nonfinite satellite predictor");
     const double d = x - surface;
-    return std::max(0., offset_variance + d * (2 * covariance + d * slope_variance));
+    const double v = offset_variance + d * (2 * covariance + d * slope_variance);
+    if (!std::isfinite(v)) throw std::overflow_error("nonfinite prediction variance");
+    return std::max(0., v);
   }
 };
 
@@ -107,11 +110,22 @@ inline Comparison compare(std::span<const Pair> pairs, const Calibration& model,
   }
   const double change = (linear - shifted) / n;
   if (!std::isfinite(change)) throw std::overflow_error("invalid forecast errors");
+  // Scale the centered loss differences before accumulating products.
+  // Squaring finite losses can overflow even when the final SE fits.
+  double scale = 0;
+  for (auto& d : delta) {
+    d -= change;
+    scale = std::max(scale, std::abs(d));
+  }
+  if (!std::isfinite(scale)) throw std::overflow_error("unrepresentable centered loss");
+  if (scale)
+    for (auto& d : delta)
+      d /= scale;
   double v = 0;
-  detail::bartlett(pairs, bandwidth,
-                   [&](std::size_t j, std::size_t i, double w) { v += w * (delta[j] - change) * (delta[i] - change); });
-  return {std::sqrt(raw / n), std::sqrt(shifted / n), std::sqrt(linear / n), change,
-          std::sqrt(std::max(0., v) / (n * (n - 1)))};
+  detail::bartlett(pairs, bandwidth, [&](std::size_t j, std::size_t i, double w) { v += w * delta[j] * delta[i]; });
+  const double se = scale * std::sqrt(std::max(0., v) / (n * (n - 1)));
+  if (!std::isfinite(v) || !std::isfinite(se)) throw std::overflow_error("nonfinite forecast uncertainty");
+  return {std::sqrt(raw / n), std::sqrt(shifted / n), std::sqrt(linear / n), change, se};
 }
 
 struct Heat {
@@ -122,6 +136,8 @@ struct Heat {
 // For each contiguous full window, evaluate unrounded degree heating weeks
 // and the smallest common temperature shift reaching a specified dose.
 // Missing dates break the window. Negative shifts denote cooling.
+// The gate compares binary floating-point anomalies without a tolerance.
+// For exact centidegree measurements and thresholds, use stress.hpp.
 struct Sensitivity {
   std::vector<Heat> doses;
   double shift;
