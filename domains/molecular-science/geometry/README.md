@@ -1,0 +1,11 @@
+# Coordinates, minima and vibrations
+
+The common interface uses nm, ps, daltons, elementary charges and kJ/mol. A potential accepts positions and returns `geometry::Evaluation{energy, forces, virial}`. Forces are **negative** Cartesian derivatives in kJ mol⁻¹ nm⁻¹. The scalar virial is minus the derivative of energy under a simultaneous logarithmic scaling of the coordinates and box. Use the [NIST conversion factors](https://physics.nist.gov/cuu/Constants/) when changing energy conventions. The electronic modules work in atomic units.
+
+[`read_xyz`](include/molecular_science/geometry/structure.hpp) reads one ordinary four-column XYZ frame in ångströms, converting to nm. `xyz` reverses the conversion. The input specifies elements and Cartesian positions only. `check_order` verifies the order against a graph with explicit hydrogens. Supply isotope masses yourself. `atomic_mass` uses [CIAAW abridged weights](https://ciaaw.org/abridged-atomic-weights.htm) through krypton. An orthorhombic `Box` wraps atoms or computes a nearest displacement. Keep bonded molecules whole for alignment, internal coordinates, inertia and vibrations.
+
+`align` minimizes the weighted squared distance for a **fixed correspondence** using [Horn's quaternion rotation](https://doi.org/10.1364/JOSAA.4.000629). It excludes reflections. `angle` and `dihedral` return radians. `inertia` returns the principal moments in dalton nm².
+
+[`minimise`](include/molecular_science/geometry/stationary.hpp) applies the Calx BFGS solver in scaled Cartesian coordinates to a small unconstrained system. Check `converged` and the largest force component. A local minimum depends on the initial conformation. This dense optimizer stores a matrix with (3N)² entries.
+
+`vibrations` differences the forces, reports asymmetry of the numerical Hessian and diagonalizes the symmetrized mass-weighted Hessian. Translation and independent infinitesimal rotation vectors are projected out by default. Use this option only for an isolated molecule near a stationary point. For an external potential use `remove_rigid=false`. Check the maximum force, repeat with a smaller step and inspect soft modes. Negative wavenumbers denote imaginary modes. The zero-point term sums real positive frequencies only. The [tests](tests/check_geometry.cpp) use an analytical dimer, a saddle and chiral coordinates.
