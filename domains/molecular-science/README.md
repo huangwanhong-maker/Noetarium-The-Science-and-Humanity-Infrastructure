@@ -26,6 +26,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`mechanics`](mechanics/) | Bonded interactions, Lennard-Jones and Coulomb energies, analytic forces, exclusions, neighbour lists, Ewald sums and flexible water | draft |
 | [`mesh`](mesh/) | Particle mesh Ewald energies, analytic forces and virial, grid refinement and timing against a direct sum | draft |
 | [`dynamics`](dynamics/) | Velocity Verlet, bond constraints, Langevin baths, Monte Carlo volume changes and trajectory statistics | draft |
+| [`spectra`](spectra/) | Vibrational and infrared spectra from velocities, dipoles and charge currents with sampling and aliasing checks | draft |
 | [`sampling`](sampling/) | Umbrellas, metadynamics, free-energy estimators, window overlap and quantum path-integral Monte Carlo | draft |
 | [`exchange`](exchange/) | Replica exchange, temperature reweighting, round trips and synchronized block uncertainty estimates | draft |
 | [`electronic`](electronic/) | Hückel, s and p Gaussian integrals, RHF, MP2, two-electron singlet CI, densities, charges and dipoles | draft |
