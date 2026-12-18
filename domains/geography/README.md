@@ -11,6 +11,7 @@
 | Spatial analysis | Conditional spatial scans for counts or binary marks, strata, Euclidean distances and travel-time catchments | [draft in C++](scan/) |
 | Physical geography | Geomorphology and terrain; rivers, drainage basins and the hydrological cycle on land; soils; biogeography | draft for terrain and drainage (JavaScript: `hydrology.js`: slope, depressions filled by Priority-Flood, D8 flow on the sphere, upstream area, watersheds and paths); the rest planned |
 | Remote sensing | Reflectance and radar backscatter, quality masks, spectral and polarimetric indices, composites, seasonal and radar change detection, interferometric coherence and area estimation from reference labels | draft for [optical imagery](remote_sensing/) and [synthetic aperture radar](remote_sensing/sar.md) |
+| Satellite time series | Bayesian analysis of multiple trend and seasonal changes, uncertain dates across observation gaps, posterior smoothing and held-out prediction | [draft in C++](trajectories/) |
 | Human geography | Population, settlement, land use, and human–environment interaction | draft for population (GHS-POP on a grid, `data/products/population_grid.py`, summed over regions by `zonal.js`; exposure to hazards in the Earth Atlas); the rest planned |
 | Other branches | Added as the work requires, for example historical geography | planned |
 
@@ -22,6 +23,8 @@
 ## 3. Code
 
 Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. For sites, catchments and networks use [`geography::scan`](scan/) to compare local event counts with their denominators while accounting for the full window search. Use [`geography::landscape`](landscape/) for class-specific effective mesh size, bottlenecks, single-cell gains and losses, missing data and conditional block permutations. These C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
+
+Use [`geography::trajectories`](trajectories/) to analyze an irregular history at a site or cell. The Wallaby Creek example compares 25 years of satellite vegetation indices with a documented disturbance and evaluates forecasts on five held-out years.
 
 With Calx and Morphe initialized, run from the repository root.
 

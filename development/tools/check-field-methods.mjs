@@ -31,7 +31,7 @@ suites.set('fields', [
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'bilateral', 'trajectory', 'deformation', 'outlines', 'botany']],
 ]);
 suites.set('environment', [
-  ['domains/geography', 'geography', ['overlay', 'remote_sensing', 'sar', 'scan', 'landscape']],
+  ['domains/geography', 'geography', ['overlay', 'remote_sensing', 'sar', 'scan', 'landscape', 'trajectories']],
   ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk']],
   ['domains/hydrology', 'hydrology', ['stormwater', 'water_security']],
   ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'forest_remeasurement',
