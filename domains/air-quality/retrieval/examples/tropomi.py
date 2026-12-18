@@ -179,6 +179,7 @@ def compare(product, exe):
               np.percentile(err, [50, 95, 100]))
         if np.percentile(err, 95) > .75 or err.max() > 2.:
             raise ValueError("archived retrieval identity outside example tolerance")
+    return clipped[ids], original[ids], actual[:, 2], actual[:, 3:5], w
 
 
 if __name__ == "__main__":

@@ -143,6 +143,7 @@ def validate(exe, counts):
     text = " ".join(map(str, prior))+"\n"
     results = subprocess.check_output([exe.resolve()], text=True, input=text)
     pending = set(product([0., .08], [.25, .35], [0, 1], [0, 1]))
+    comparisons = {}
     cache = {flag: policies(flag) for flag in (0, 1)}
     for line in results.splitlines():
         words = iter(line.split())
@@ -175,12 +176,14 @@ def validate(exe, counts):
         np.testing.assert_allclose(by_state[0]@prior, nominal, rtol=0., atol=1.e-8)
         adverse = [stress(v, prior, radius) for v in by_state]
         np.testing.assert_allclose(adverse, [score, a, b], rtol=0., atol=1.e-8)
+        comparisons[radius, cap, adaptive, lottery] = (nominal, score, (by_state@held)[0])
         print(radius, cap, "adaptive" if adaptive else "blind", "lottery" if lottery else "pure",
               "robust", np.round(adverse, 5), "nominal", round(nominal, 5),
               "held", np.round(by_state@held, 5), "cuts", cuts, "branches", branches, plan)
     if pending:
         raise ValueError(f"Missing comparisons {pending}")
     print("all 16 policy comparisons and 48 independent robustness audits passed")
+    return comparisons
 
 
 if __name__ == "__main__":

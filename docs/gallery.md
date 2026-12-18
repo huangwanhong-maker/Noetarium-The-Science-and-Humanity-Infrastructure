@@ -2856,6 +2856,12 @@ The [blind search](../domains/astronomy/emission_lines/#two-sdss-observations) f
 
 [![Oxygen, hydrogen and nitrogen peaks in an SDSS spectrum with the convolved joint fit and local continuum](../assets/gallery/matter-redshift.png)](../assets/gallery/matter-redshift.png)
 
+### 63.16 How a transit changes over a long exposure
+
+A [Kepler fit to four short-cadence events](../domains/astronomy/transit_inference/kepler.md) predicts fourteen later transits of TrES-2b. Holding the orbital parameters fixed, integrating over each long exposure reduces the residual χ² from 7,702.95 to 335.07. Both calculations fit a baseline in each later window.
+
+[![TrES-2b flux with the exposure-averaged and instantaneous predictions and residuals for each model](../assets/gallery/matter-transit-exposure.png)](../assets/gallery/matter-transit-exposure.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -3142,6 +3148,18 @@ The [ordered correlations](https://github.com/huangwanhong-maker/physis/blob/b6b
 
 [![Two ordered contact correlations and net current noise for three detection efficiencies](../assets/gallery/matter-contacts.png)](../assets/gallery/matter-contacts.png)
 
+### 67.24 The slow difference between sites
+
+A [two-site model](../foundations/klimax/fluctuations/indicators.md) approaches a spatial instability. Only the difference between sites slows. Its variance rises as the variance of the mean stays constant. An unknown constant at each sensor makes this slowly changing signal harder to distinguish.
+
+[![Variance of a site contrast and mean, with expected evidence under known and unknown sensor offsets](../assets/gallery/matter-contrast-mode.png)](../assets/gallery/matter-contrast-mode.png)
+
+### 67.25 A change of diagonals on a torus
+
+The [refinement experiment](https://github.com/huangwanhong-maker/physis/blob/a4fc315b532ab17918f1a92e4015caa58d93a669/geometry/bending.md#mesh-refinement-and-limits) holds the sampled vertex positions fixed. Alternating diagonals change how barycentric areas weight the local curvature. With 8,192 vertices the integrated energy still differs by 12.5% between triangulations.
+
+[![Curvature estimates in two rows of a mesh and three bending energy sequences as the torus is refined](../assets/gallery/matter-torus-bending.png)](../assets/gallery/matter-torus-bending.png)
+
 ## 68. Environment, nature and resilience
 
 The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery, municipal air sensors and a tree inventory. Freetown uses a public catastrophe model. Further comparisons draw on radar images of Mozambique, Melbourne train schedules and trade between 30 economies. The other examples use synthetic inputs.
@@ -3332,7 +3350,43 @@ A [stream metabolism model](../domains/hydrology/stream_metabolism.md#connecticu
 
 [![One day of dissolved oxygen in a Connecticut river and observed versus nominal interval coverage in five tests](../assets/gallery/matter-stream-coverage.png)](../assets/gallery/matter-stream-coverage.png)
 
+### 68.32 Can water reach the low terrain?
+
+In the [Melbourne terrain tile](../domains/geography/terrain/#melbourne-tile-experiment), 5.62 km² lies at or below a test level of 2 m. Paths across cell sides connect 5.02 km² of it to the selected edge cells. The experiment assumes a fixed water level with unlimited supply and time.
+
+[![Map of connected and isolated terrain on the Melbourne tile and cumulative area under two connection assumptions](../assets/gallery/matter-terrain-stage.png)](../assets/gallery/matter-terrain-stage.png)
+
+### 68.33 Five ways to divide a catchment
+
+Two [Freetown drainage calculations](../domains/geography/terrain/routing.md#freetown-comparison) route about 68–69% of the input to low cells. The sets of sites receiving at least 25 hectares of contributing area overlap by just 44% of their union. The five-way comparison varies the slope exponent and rule for flat areas.
+
+[![Freetown contributing area under steepest flow and multiple flow with equal splitting over flat exits](../assets/gallery/matter-split-drainage.png)](../assets/gallery/matter-split-drainage.png)
+
+### 68.34 What happens after a climate pattern changes?
+
+The [Southwest decision example](../domains/policy/commitment/) pairs early dryness with hot summers in Colorado and New Mexico. The observed distribution in the later decade lies outside the design limits. The fixed plan then does better than the monitored one under the assumed loss model.
+
+[![Joint summer temperature patterns and loss for fixed and monitored plans under design, adverse and later frequencies](../assets/gallery/matter-monitored-plan.png)](../assets/gallery/matter-monitored-plan.png)
+
+### 68.35 A satellite column with two profile assumptions
+
+In the [Athens comparison](../domains/air-quality/retrieval/#what-the-orbit-shows), the air mass factor changes while the observed scene stays fixed. The maps show tropospheric NO₂ columns. Estimating what people breathe at ground level requires a vertical profile and additional evidence.
+
+[![Operational and CAMS-adjusted nitrogen dioxide maps for one TROPOMI orbit with common color limits](../assets/gallery/matter-athens-column.png)](../assets/gallery/matter-athens-column.png)
+
+### 68.36 Predicting tree biomass at an unseen site
+
+A [comparison at 58 harvest sites](../domains/ecology/forest/allometry/harvest.md) holds out one site at a time. The composite equation combines diameter with height and wood density. The right panel shows how much uncertainty is missed if trees sharing a site are treated independently. These are totals over the harvested sample.
+
+[![Cumulative site prediction errors for two biomass equations and the ratio of uncertainty estimates with and without covariances](../assets/gallery/matter-harvest-errors.png)](../assets/gallery/matter-harvest-errors.png)
+
 ## 69. Credits
+
+Section 63.16 uses NASA Kepler observations of KIC 11446443 from [MAST](https://doi.org/10.17909/T9488N). Sections 67.24–25 are numerical examples with synthetic inputs.
+
+Sections 68.32–33 use [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) with SRTM and GMTED sources. See the [tile credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) and [local source inventory](../data/registry/aws-terrain-tiles.json). Section 68.34 uses [NOAA nClimDiv](https://doi.org/10.7289/V5M32STR) with hypothetical service and cost assumptions.
+
+Section 68.35 contains modified Copernicus Sentinel-5P data (2023) processed by KNMI, with CAMS regional information, supplied through [TEMIS](https://temis.pmc.knmi.cloud/airpollution/no2_cams.php). See the [retrieval credits and data description](../domains/air-quality/retrieval/). Section 68.36 uses the [harvest data](https://jeromechave.github.io/pantropical_allometry.htm) accompanying [Chave et al. (2014)](https://doi.org/10.1111/gcb.12629).
 
 Section 63.15 uses an optical spectrum from the Sloan Digital Sky Survey, [DR17](https://www.sdss.org/science/publications/data-release-publications/), obtained through the [Science Archive Server](https://dr17.sdss.org/). See [survey acknowledgments](https://www.sdss4.org/collaboration/citing-sdss/).
 
@@ -3539,5 +3593,7 @@ Sections 68.1–18 use the [environmental experiments](gallery-experiments/READM
 Sections 67.15–19, 68.22–23 and 63.14 use [criticality, measurement and memory](gallery-experiments/README.md#criticality-measurement-and-memory). GCC and Clang builds reproduced the eight images byte for byte.
 
 Sections 67.20–22, 68.24–27 and 64.7 use the [finite records and observation experiments](gallery-experiments/README.md#finite-records-and-observation). All eight figures reproduced byte for byte with GCC and Clang builds.
+
+Sections 63.16, 67.24–25 and 68.32–36 use the [observation and geometry experiments](gallery-experiments/README.md#observation-and-geometry). All eight figures reproduced byte for byte from separate GCC and Clang builds.
 
 Sections 63.15, 64.8–9, 67.23 and 68.28–31 use the [boundaries and measurements experiments](gallery-experiments/README.md#boundaries-and-measurements). All eight figures reproduced byte for byte with GCC and Clang builds.

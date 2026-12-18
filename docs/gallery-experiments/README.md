@@ -1,5 +1,55 @@
 # Reproduce the numerical gallery
 
+## Observation and geometry
+
+Plates 81–88 use the [C++ experiments](perspectives.cpp), [renderer](perspectives.py) and field examples. Run from the repository root with the foundation submodules initialized, a C++20 toolchain, NumPy and Matplotlib. The default run reproduces plates 81 and 82 offline. Pass `--output` to render to a different directory.
+
+```sh
+work=build/perspectives
+mkdir -p "$work/tmp" "$work/cache"
+export TMPDIR="$PWD/$work/tmp" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+export XDG_CACHE_HOME="$PWD/$work/cache" MPLCONFIGDIR="$PWD/$work/cache/mpl"
+cmake -S docs/gallery-experiments -B "$work/gallery" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/gallery" --target plot_perspectives
+python docs/gallery-experiments/perspectives.py "$work/gallery"
+```
+
+* [81](../gallery.md#6724-the-slow-difference-between-sites) compares a spatial contrast and mean in [two coupled sites](../../foundations/klimax/fluctuations/indicators.md). The right panel is a design expectation for a six-exposure schedule. Unknown baselines remove one direction per sensor.
+* [82](../gallery.md#6725-a-change-of-diagonals-on-a-torus) compares [bending estimators](https://github.com/huangwanhong-maker/physis/blob/a4fc315b532ab17918f1a92e4015caa58d93a669/geometry/bending.md) on the same torus. The left panel shows adjacent rows at 32 samples around the tube.
+
+### Public inputs for plates 83–88
+
+Select any subset of the observation options. The full comparison uses Node.js, `curl`, SciPy, Pillow, scikit-image, h5py, pyproj, Shapely 2 and batman-package 2.5.3. The examples verify source digests. The Kepler and harvest readers download missing source files into the specified caches. The climate example needs the 7 December 2026 NOAA state files used in the [policy comparison](../../domains/policy/commitment/). If the rotating archive has replaced them, omit `--southwest` and use the guide's frequency-table replay for the underlying model.
+
+```sh
+fields=build/field-methods
+node development/tools/check-field-methods.mjs --offline
+cmake --build "$fields/geography" --target example_geography_terrain example_geography_drainage
+cmake --build "$fields/policy" --target example_policy_southwest
+cmake --build "$fields/air_quality" --target example_air_quality_tropomi
+tiles=https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13
+curl -fL "$tiles/7393/5027.png" -o "$work/melbourne.png"
+curl -fL "$tiles/3794/3902.png" -o "$work/freetown.png"
+base=https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current
+curl -fL "$base/climdiv-pcpnst-v1.0.0-20261207" -o "$work/precipitation"
+curl -fL "$base/climdiv-tmaxst-v1.0.0-20261207" -o "$work/temperature"
+python domains/air-quality/retrieval/examples/tropomi.py "$work/member.nc" \
+  "$fields/air_quality/example_air_quality_tropomi" --fetch
+python docs/gallery-experiments/perspectives.py "$work/gallery" --fields "$fields" \
+  --melbourne "$work/melbourne.png" --freetown "$work/freetown.png" \
+  --southwest "$work/precipitation" "$work/temperature" --athens "$work/member.nc" \
+  --kepler "$work/kepler" --forest "$work/forest"
+```
+
+| Plate | Calculation and interpretation |
+|---|---|
+| [83](../gallery.md#6832-can-water-reach-the-low-terrain) | [Melbourne](../../domains/geography/terrain/#melbourne-tile-experiment) uses four-neighbour connectivity at the stored tile levels. The area curve weights cells by latitude. |
+| [84](../gallery.md#6833-five-ways-to-divide-a-catchment) | [Freetown](../../domains/geography/terrain/routing.md#freetown-comparison) compares contributing area on the same conditioned surface under D8 and slope-weighted splitting. Both maps use local distances. |
+| [85](../gallery.md#6834-what-happens-after-a-climate-pattern-changes) | [Colorado and New Mexico](../../domains/policy/commitment/) use fixed deterministic plans chosen before the later observations, with total variation radius 0.08 and separate service limits of 0.25. |
+| [86](../gallery.md#6835-a-satellite-column-with-two-profile-assumptions) | [NO₂ over Athens](../../domains/air-quality/retrieval/#what-the-orbit-shows) uses the same footprint intersections and color limits for both estimates. The recalculation uses the supplied CAMS air mass factors. |
+| [87](../gallery.md#6316-how-a-transit-changes-over-a-long-exposure) | [TrES-2b](../../domains/astronomy/transit_inference/kepler.md) uses the first stellar assumption in the guide. Both residual series use their own fitted baselines with the orbit held fixed. |
+| [88](../gallery.md#6836-predicting-tree-biomass-at-an-unseen-site) | [Harvest observations](../../domains/ecology/forest/allometry/harvest.md) compare errors across all 58 sites. The horizontal axis on the left uses an inverse hyperbolic sine transform to retain the largest error. |
+
 ## Boundaries and measurements
 
 Plates 73–80 show how detector losses, spatial uncertainty and model choices affect reported measurements. The [C++ generator](boundaries.cpp) and [Python renderer](boundaries.py) use temporary tables in a build directory. The default run generates [two counter signals](../gallery.md#6723-what-a-missed-count-changes) and a [molecular collision](../gallery.md#648-the-speed-correction-in-a-molecular-collision) without downloading observations.

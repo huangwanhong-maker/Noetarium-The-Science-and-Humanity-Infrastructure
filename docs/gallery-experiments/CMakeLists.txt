@@ -37,6 +37,7 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../foundations/kinesis/CMakeLists.txt"
   add_subdirectory(../../domains/climate-risk climate-risk)
   add_subdirectory(../../domains/air-quality air-quality)
   experiment(weather climate::extremes climate::drought climate::adjustment)
+  experiment(perspectives klimax::fluctuations physis::geometry astronomy::transit_inference calx::verification)
   experiment(environment climate_risk::pathways air_quality::monitoring)
 else()
   message(STATUS "Initialize Kinesis for plot_weather and plot_environment")
