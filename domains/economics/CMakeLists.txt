@@ -205,7 +205,21 @@ target_include_directories(economics_equilibrium INTERFACE ${CMAKE_CURRENT_SOURC
 target_compile_features(economics_equilibrium INTERFACE cxx_std_20)
 target_link_libraries(economics_equilibrium INTERFACE economics::production calx::solvers nomos::games)
 
+# Common-date policy evaluation with balanced panels.
+add_library(economics_synthetic INTERFACE)
+add_library(economics::synthetic ALIAS economics_synthetic)
+target_include_directories(economics_synthetic INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/synthetic/include)
+target_compile_features(economics_synthetic INTERFACE cxx_std_20)
+target_link_libraries(economics_synthetic INTERFACE calx::linalg calx::optimisation)
+
 if(ECONOMICS_CHECKS)
+  add_executable(example_economics_california EXCLUDE_FROM_ALL synthetic/examples/california.cpp)
+  target_link_libraries(example_economics_california PRIVATE economics::synthetic)
+  foreach(topic sdid augmented inference sensitivity)
+    calx_add_check(check_economics_synthetic_${topic} SOURCES synthetic/tests/check_${topic}.cpp LIBRARIES economics::synthetic)
+  endforeach()
+  target_link_libraries(check_economics_synthetic_sdid PRIVATE peira::quasi)
+  target_link_libraries(check_economics_synthetic_augmented PRIVATE peira::quasi)
   add_executable(example_economics_equilibrium EXCLUDE_FROM_ALL equilibrium/examples/public.cpp)
   target_link_libraries(example_economics_equilibrium PRIVATE economics::equilibrium)
   foreach(topic benchmark markets response pressure exposure)
