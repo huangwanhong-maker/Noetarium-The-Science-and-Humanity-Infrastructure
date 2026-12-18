@@ -4,6 +4,8 @@
 
 ## Scope
 
+- **[Satellite atmospheric retrievals](retrieval/README.md)** match gridded gas profiles to individual satellite observations, apply vertical sensitivity, propagate shared errors and solve Gaussian profile inversions. A checked Sentinel-5P overpass illustrates the effect of the assumed NO₂ profile over Athens.
+
 - **[Monitoring and population exposure](monitoring.md)** estimates a concentration surface from noisy instruments, compares it to inverse distance weighting on held-out blocks and evaluates how a new site would improve the population mean.
 
 - **Exact closed-form gas-phase checks (*Models of the Dynamics of Nature*, Part 3 §1):**
