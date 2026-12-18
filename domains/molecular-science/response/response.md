@@ -82,8 +82,8 @@ the stability of the reference against spin breaking. Test both sectors.
 | `roots[j].energy` | Vertical excitation energy $\omega_j$ in hartree |
 | `x` and `y` | Excitation and de-excitation amplitudes, virtual index fastest |
 | `relative_residual` | Norm of the two coupled residuals divided by frequency times the combined amplitude norm |
-| `dipole` | Electronic transition dipole $-\sqrt{2}\sum_{ia}(X+Y)_{ia}\langle i|\mathbf r|a\rangle$ for singlets, in e bohr |
-| `oscillator_strength` | $f_j=(2/3)\omega_j |\mathbf d_j|^2$ |
+| `dipole` | Electronic transition dipole $-\sqrt{2}\sum_{ia}(X+Y)_{ia}\langle i\mid\mathbf r\mid a\rangle$ for singlets, in e bohr |
+| `oscillator_strength` | $f_j=(2/3)\omega_j \lVert\mathbf d_j\rVert^2$ |
 | `natural_pairs(j)` | Occupied and virtual singular vectors of $X$, with weights normalized by its squared Frobenius norm |
 
 Following [Martin's natural transition orbitals](https://doi.org/10.1063/1.1558471),

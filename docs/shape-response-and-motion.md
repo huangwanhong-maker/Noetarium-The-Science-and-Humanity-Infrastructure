@@ -120,7 +120,7 @@ The [runner](../development/tools/check-field-methods.mjs) builds selected progr
 
 ## Verification record
 
-On 18 December 2026 the [tested revision](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/tree/d21e86aa7782e23db990e01a1105dbc1cf2f454f) pinned [Morphe](https://github.com/huangwanhong-maker/morphe/tree/8f5af1b560c0459a955d994d5a3b21483fb3a321) and [Physis](https://github.com/huangwanhong-maker/physis/tree/2564cf459f81704c30ab29fb1604417b478b9d90). The selected C++ programs passed with GCC 14.2 in both modes and with Clang 20.1 and cached references. Counts below distinguish individual assertions from executable programs. The broad suite includes the focused programs.
+On 18 December 2026 the [tested revision](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/tree/d21e86aa7782e23db990e01a1105dbc1cf2f454f) pinned [Morphe](https://github.com/huangwanhong-maker/morphe/tree/8f5af1b560c0459a955d994d5a3b21483fb3a321) and [Physis](https://github.com/huangwanhong-maker/physis/tree/2564cf459f81704c30ab29fb1604417b478b9d90). The selected C++ programs passed in both modes with GCC 14.2 and Clang 20.1. Each compiler reported the same per-program counts. Counts below distinguish individual assertions from executable programs. The broad suite includes the focused programs.
 
 | Project | Focused programs | Empty cache checks | With references | All CTest programs |
 |---|---:|---:|---:|---:|

@@ -51,11 +51,11 @@ $$
 
 | Output | Interpretation |
 |---|---|
-| `directional` | $nr\|\bar a\|^2$, common left–right shift |
+| `directional` | $nr\lVert\bar a\rVert^2$, common left–right shift |
 | `symmetric.between` | $B_s$, variation between symmetric specimen means |
 | `asymmetric.between` | $B_a$, individual deviations from the common left–right shift |
 | `symmetric.within`, `asymmetric.within` | $W_s,W_a$, replicate deviations |
-| `total` | The five terms above sum to $\sum_{ij}\|v_{ij}-\bar s\|^2$. Each recording is counted once. |
+| `total` | The five terms above sum to $\sum_{ij}\lVert v_{ij}-\bar s\rVert^2$. Each recording is counted once. |
 
 Under independent additive errors of equal covariance in the chosen tangent space, `measurement_variance` is the trace estimate $W_z/[n(r-1)]$. The corresponding `individual_variance` subtracts that estimate from $B_z/(n-1)$ and divides by $r$. Negative estimates remain visible. Check replication, digitization error and reference sensitivity before interpreting a small component.
 
