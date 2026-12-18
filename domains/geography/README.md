@@ -7,6 +7,7 @@
 | Branch | Scope | Status |
 |---|---|---|
 | Cartography and GIS | Map design; map projections; spatial data models (vector and raster); polygons on rasters and areas on the sphere; joins of data to places; zonal statistics (fields summarised over regions on the sphere); coordinate reference systems in practice; spatial analysis and spatial statistics | draft for [exact planar overlay and conservative remapping](overlay/) in C++ and projections, rasters, joins and spherical zonal statistics in JavaScript |
+| Spatial analysis | Conditional spatial scans for counts or binary marks, strata, Euclidean distances and travel-time catchments | [draft in C++](scan/) |
 | Physical geography | Geomorphology and terrain; rivers, drainage basins and the hydrological cycle on land; soils; biogeography | draft for terrain and drainage (JavaScript: `hydrology.js`: slope, depressions filled by Priority-Flood, D8 flow on the sphere, upstream area, watersheds and paths); the rest planned |
 | Remote sensing | Surface reflectance, quality masks, spectral indices, composites, seasonal change detection and area estimation from reference labels | draft for [optical Earth observation](remote_sensing/) |
 | Human geography | Population, settlement, land use, and human–environment interaction | draft for population (GHS-POP on a grid, `data/products/population_grid.py`, summed over regions by `zonal.js`; exposure to hazards in the Earth Atlas); the rest planned |
@@ -19,7 +20,7 @@
 
 ## 3. Code
 
-Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. Both C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
+Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. For sites, catchments and networks use [`geography::scan`](scan/) to compare local event counts with their denominators while accounting for the full window search. All three C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
 
 With Calx and Morphe initialized, run from the repository root.
 

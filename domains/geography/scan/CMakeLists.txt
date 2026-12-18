@@ -1,0 +1,8 @@
+add_library(geography_scan INTERFACE)
+add_library(geography::scan ALIAS geography_scan)
+target_include_directories(geography_scan INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(geography_scan INTERFACE cxx_std_20)
+target_link_libraries(geography_scan INTERFACE morphe::combinatorics calx::random)
+if(GEOGRAPHY_CHECKS)
+  calx_add_check(check_geography_scan SOURCES tests/check_scan.cpp LIBRARIES geography::scan)
+endif()
