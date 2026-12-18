@@ -1,6 +1,6 @@
 # Hydrology
 
-*Catchments, soil-water storage, channel routing, lake bifurcations, and urban stormwater runoff as a height-3 bridge over `geography` and `meteorology` ([ADR 0213](../../development/decisions/0213-natural-domains-and-canonical-reconstruction.md)).* Status: **draft**.
+*Catchments, water storage, channels, lakes, stormwater and river oxygen as a height-3 bridge over `geography` and `meteorology` ([ADR 0213](../../development/decisions/0213-natural-domains-and-canonical-reconstruction.md)).* Status: **draft**.
 
 ## Scope
 
@@ -11,6 +11,8 @@
 - **Urban stormwater pulse bridge:** Impervious-fraction runoff generator driving coupled urban event-flow and flood-resilience inquiries.
 - **[Urban stormwater and pollutant transport](stormwater.md)** combines Green–Ampt infiltration, mixed land cover, detention, gates, overflow, routing, finite-stock washoff and treatment. Compare paired alternatives under common storm scenarios and inspect intervals above a downstream capacity.
 - **[Reservoir operations and water security](water_security.md)** computes cyclic active storage and firm yield, simulates supply withdrawals with priority environmental flows and optional hedging, and separates shortage frequency, severity and recovery.
+- **[River oxygen and treatment](river_oxygen.md)** routes carbonaceous and nitrogenous oxygen demand through tributaries, locates continuous concentration minima and finds a least-cost combination of source reductions across hydraulic scenarios.
+- **[Stream metabolism and oxygen monitoring](stream_metabolism.md)** estimates production and respiration from diel oxygen measurements, checks gas exchange uncertainty and measures low-oxygen episodes. A [Connecticut field comparison](stream_metabolism.md#connecticut-field-comparison) tests prediction and interval coverage on 243 later days.
 
 ## Build and verify
 
@@ -22,11 +24,15 @@ cmake --build build/hydrology --parallel 2
 ctest --test-dir build/hydrology --output-on-failure
 ```
 
-The three programs run offline. Two optional Python scripts use SciPy and NumPy to reproduce independent numerical references.
+All eight programs run offline with 436 checks. Optional Python scripts use SciPy and NumPy to reproduce independent numerical references.
 
 ```sh
 python domains/hydrology/tests/stormwater_reference.py
 python domains/hydrology/tests/water_security_reference.py
+OPENBLAS_NUM_THREADS=1 python3 domains/hydrology/tests/river_reference.py
+OPENBLAS_NUM_THREADS=1 python3 domains/hydrology/tests/metabolism_reference.py
 ```
+
+The [optional field test](stream_metabolism.md#reproduce-and-verify) checks the C++ estimates against a dense Gaussian calculation on public USGS observations. It reports where simple baselines outperform the model and where uncertainty bands miss the target coverage.
 
 The event and reservoir models use different clocks. Convert runoff to a routed volume over a supply period before treating it as reservoir input. City inundation, treatment chemistry and pressurized pipe hydraulics require additional models.
