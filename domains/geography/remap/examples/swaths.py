@@ -110,7 +110,7 @@ def angle(poly):
     return ring(poly.exterior) - sum(map(ring, poly.interiors))
 
 
-def arrangement(rows):
+def arrangement(rows, *, retain=None):
     # Independent gnomonic overlay. Each minor arc projects to a line.
     # Node all edges at once, polygonize, index by an interior witness
     # and return each face to the sphere for geodesic area integration.
@@ -129,6 +129,8 @@ def arrangement(rows):
             continue
         ids = tuple(sorted(index.query(where, predicate="within")))
         zones[ids] = zones.get(ids, 0.) + angle(face)
+        if retain is not None:
+            retain.append((ids, face))
     return zones
 
 

@@ -2868,6 +2868,12 @@ The [analysis of released O1–O4a cross spectra](../domains/astronomy/stochasti
 
 [![Published and calculated gravitational-wave background limits at 25 Hz and their fractional differences across 27 power-law slopes](../assets/gallery/matter-gw-slope.png)](../assets/gallery/matter-gw-slope.png)
 
+### 63.18 Velocities across the Pleiades
+
+A [moving-cluster fit](../domains/astronomy/moving_groups/) uses astrometry to infer a common translation. The predicted radial component varies across the cluster. A subset of large discrepancies among 424 withheld spectra raises the RMS residual to 39.17 km/s even though the median absolute residual is 1.95 km/s.
+
+[![Model radial velocities across 1,127 candidate stars and cumulative residual distributions for all available spectra and a precision subset](../assets/gallery/matter-cluster-radial.png)](../assets/gallery/matter-cluster-radial.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -3416,7 +3422,55 @@ A [comparison at 58 harvest sites](../domains/ecology/forest/allometry/harvest.m
 
 [![Cumulative site prediction errors for two biomass equations and the ratio of uncertainty estimates with and without covariances](../assets/gallery/matter-harvest-errors.png)](../assets/gallery/matter-harvest-errors.png)
 
+### 68.37 Warm water inside a larger grid cell
+
+The [NOAA ocean comparison](../domains/geography/remap/) aggregates 0.25° analysed temperatures on 4 July 2024. Applying a 28 °C cutoff after averaging changes the area by −376,490 km². Transferring an indicator instead preserves the area of warm native cells.
+
+[![Global maps of coarse sea-surface temperature and the fraction of ocean within each cell at or above 28 degrees Celsius](../assets/gallery/matter-warm-support.png)](../assets/gallery/matter-warm-support.png)
+
+### 68.38 A common footprint for two overpasses
+
+The [Athens comparison](../domains/geography/remap/swaths.md) gives each observed location equal weight per unit area after averaging any repeated observations there. Only 8,588 of 9,746 km² have measurements on both days. Tropospheric column changes can reflect atmospheric conditions and retrieval differences as well as emissions.
+
+[![Footprint coverage on 20 and 21 June 2023 and local differences of tropospheric nitrogen dioxide where both visits have accepted measurements](../assets/gallery/matter-swath-change.png)](../assets/gallery/matter-swath-change.png)
+
+### 68.39 A delayed outlet in a laboratory street
+
+The [travel-time model](../domains/hydrology/response.md) routes simulated surface export to an outlet through the same fitted delay distribution in both experiments. This improves timing on two withheld rainfall rates. A conservative delay model cannot remove the remaining discrepancy in total volume.
+
+[![Measured hydrographs and two predictions with and without delay in laboratory storms of 30 and 80 millimetres per hour](../assets/gallery/matter-outlet-time.png)](../assets/gallery/matter-outlet-time.png)
+
+### 68.40 Earnings groups at home and at work
+
+With [Rhode Island job pairs](../domains/urban-science/segregation/) the tract-scale estimate suggests greater separation at work. County estimates reverse this ordering. For overlapping neighborhoods the reversal falls between the tested 2 km and 5 km radii. Nominal earnings bands and the population of jobs can also change over time.
+
+[![Home and workplace earnings divergence in Rhode Island at six spatial scales in 2019 and 2023](../assets/gallery/matter-jobs-scale.png)](../assets/gallery/matter-jobs-scale.png)
+
+### 68.41 A funding comparison over later seasons
+
+In a [Florida rainfall replay](../domains/policy/liquidity/rainfall.md), a single limit has the lowest modeled adverse upper-quarter cost. The contract allowing reinstatement has lower upper-quarter cost over 15 later seasons. Weather supplies the historical record. Bills, coverage and payment delays are scenarios.
+
+[![Costs for four illustrative index contracts in adverse fitting conditions and later seasons with unchanged fitted resources](../assets/gallery/matter-funding-seasons.png)](../assets/gallery/matter-funding-seasons.png)
+
+### 68.42 Forest change under alternate labels
+
+The [2011–2016 forest assessment](../domains/geography/map_audit/nlcd.md) uses the same 4,629 reference locations for three different interpretations. The 75% comparison mixes primary and alternate responses. The lower line at right varies recorded interpretations adversarially. It does not describe sampling probability.
+
+[![Estimated forest gains and losses, uncertainty of net change, and a sensitivity range that crosses zero](../assets/gallery/matter-forest-labels.png)](../assets/gallery/matter-forest-labels.png)
+
+### 68.43 Forest exchange through long observation gaps
+
+The [Harvard Forest reconstruction](../domains/ecology/flux/harvard.md) separately counts accepted observations, fills informed by similar weather and estimates relying on a seasonal model. The 120-day tests have higher prediction errors than the short omissions at all three turbulence thresholds.
+
+[![Hours of observed and filled carbon exchange and root mean square errors after seven-day and 120-day omissions](../assets/gallery/matter-carbon-outages.png)](../assets/gallery/matter-carbon-outages.png)
+
 ## 69. Credits
+
+Section 63.18 uses ESA Gaia DR3 through the Gaia Data Processing and Analysis Consortium and the [Pleiades candidate catalogue by Li, Pang and Tang](https://zenodo.org/records/6336049), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [selection and acknowledgements](../domains/astronomy/moving_groups/).
+
+Section 68.37 uses [NOAA OISST v2.1](https://doi.org/10.25921/RE9P-PT57). Section 68.38 contains modified Copernicus Sentinel-5P TROPOMI data (2023), processed by KNMI. See [credits for the two passes](../domains/geography/remap/swaths.md). Section 68.39 uses resampled records from [WASHTREET by Naves, Anta, Suárez and Puertas](https://zenodo.org/records/3935914), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with model predictions.
+
+Sections 68.40–43 draw respectively on [US Census Bureau LODES](https://lehd.ces.census.gov/data/lodes/LODES8/ri/od/), [NOAA GHCN-Daily](https://doi.org/10.7289/V5D21VHZ), [USGS NLCD reference data](https://doi.org/10.5066/P96HHBIE) and [Munger and Wofsy (2024), Harvard Forest HF004 version 36](https://doi.org/10.6073/pasta/56c6fe02a07e8a8aaff44a43a9d9a6a5).
 
 Section 63.17 uses [LVK release G2502630-v1](https://dcc.ligo.org/LIGO-G2502630/public) from the LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration. See the [O1–O3](https://arxiv.org/abs/2101.12130) and [O1–O4a analyses](https://arxiv.org/abs/2508.20721).
 
@@ -3635,6 +3689,8 @@ Sections 68.1–18 use the [environmental experiments](gallery-experiments/READM
 Sections 67.15–19, 68.22–23 and 63.14 use [criticality, measurement and memory](gallery-experiments/README.md#criticality-measurement-and-memory). GCC and Clang builds reproduced the eight images byte for byte.
 
 Sections 67.20–22, 68.24–27 and 64.7 use the [finite records and observation experiments](gallery-experiments/README.md#finite-records-and-observation). All eight figures reproduced byte for byte with GCC and Clang builds.
+
+Sections 63.18 and 68.37–43 use [coverage, delays and changing spatial scales](gallery-experiments/README.md#coverage-delays-and-changing-spatial-scales). All eight figures reproduced byte for byte with GCC Release and Clang sanitizer builds in the same plotting environment.
 
 Sections 63.17, 64.10–11 and 67.26–28 use the [uncertainty and external comparison experiments](gallery-experiments/README.md#uncertainty-and-external-comparisons). All six figures reproduced byte for byte with GCC Release and Clang sanitizer builds in the same plotting environment.
 

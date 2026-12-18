@@ -108,6 +108,7 @@ def run(cache, binary, spacing, save):
             np.savetxt(cache/f"responses-{nominal}-{spacing}.tsv",
                        np.column_stack((DT*np.arange(1, N+1), observed, pred.T)), delimiter="\t",
                        header="seconds measured_Ls direct_Ls delay_Ls cascade_Ls empirical_Ls")
+    return np.array(cases), routed, kernel
 
 
 if __name__ == "__main__":

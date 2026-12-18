@@ -1,5 +1,43 @@
 # Reproduce the numerical gallery
 
+## Coverage, delays and changing spatial scales
+
+Plates 95–102 use [support.py](support.py), the checked public readers and the C++ examples. Select any observation flags independently. The complete run uses the pinned foundation modules, C++20, Node, Python 3.11 or newer, NumPy, SciPy, Matplotlib, h5py, pyproj, Shapely 2, pandas, PyShp, curl and bsdtar with RAR5 support. From the repository root run
+
+```sh
+work=build/coverage
+mkdir -p "$work/tmp" "$work/cache"
+export TMPDIR="$PWD/$work/tmp" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+export XDG_CACHE_HOME="$PWD/$work/cache" MPLCONFIGDIR="$PWD/$work/cache/mpl"
+fields=build/field-methods
+node development/tools/check-field-methods.mjs --offline
+cmake --build "$fields/geography" --target example_geography_ocean example_geography_swaths example_geography_nlcd
+cmake --build "$fields/hydrology" --target example_hydrology_street example_hydrology_response
+cmake --build "$fields/urban" --target example_urban_rhode_island
+cmake --build "$fields/policy" --target example_policy_rainfall
+cmake --build "$fields/ecology" --target example_ecology_harvard
+cmake --build "$fields/astronomy" --target example_astronomy_pleiades
+python3 domains/hydrology/inundation/examples/street.py "$work/street" \
+  "$fields/hydrology/inundation/example_hydrology_street" --fetch --save
+python3 docs/gallery-experiments/support.py "$fields" --fetch \
+  --ocean "$work/summer.nc" --swaths "$work" --street "$work/street" \
+  --urban "$work/ri" --risk "$work/florida" --forest "$work/nlcd" \
+  --carbon "$work/harvard" --gaia "$work/cluster"
+```
+
+The first Python command creates the five-second records for `--street`. Run it once per surface model version. The second uses the same fields, independently compares numerical results or calls the checked adapters, and writes the gallery images. Pass `--output DIR` to use a separate output directory. Omit `--fetch` for a cached replay. The input guides give source versions, checksums and attribution. Some providers replace files over time.
+
+| Plate | Experiment |
+|---|---|
+| 95 | [NOAA OISST](../../domains/geography/remap/). Divide remapped temperature integrals and warm areas by the observed area per cell. Check every cell against direct aggregation and numerical quadrature. |
+| 96 | [Two Sentinel-5P orbits](../../domains/geography/remap/swaths.md). Match each combination of source identifiers in the spherical overlay to a planar gnomonic arrangement. Shade the resulting polygons by visit membership and the difference on shared ground. Colors saturate at ±55 µmol/m². |
+| 97 | [Street response](../../domains/hydrology/response.md). Take measured and simulated discharges from the 10 cm grid replay and route with a single set of nonnegative weights. |
+| 98 | [Commuting](../../domains/urban-science/segregation/). Use only the in-state primary job files for this comparison. Neighborhood mixes weight tracts by distance and population. |
+| 99 | [Funding](../../domains/policy/liquidity/rainfall.md). Use mode 2 for all packages. The held-out mean of the highest quarter uses the three largest costs and 75% of the fourth. |
+| 100 | [Forest labels](../../domains/geography/map_audit/nlcd.md). Preserve the paired sampling design and the simulated audit selection. The sensitivity endpoints allow each pixel's primary or alternate interpretation. |
+| 101 | [Tower flux](../../domains/ecology/flux/harvard.md). Tally directly accepted hours, fills with weather matches and model-only hours. Compare corrected predictions on withheld blocks using three turbulence thresholds. |
+| 102 | [Moving groups](../../domains/astronomy/moving_groups/). Project the sky-only common velocity along each line of sight before using measured radial velocities. Use the same fit for the high-precision subset. |
+
 ## Uncertainty and external comparisons
 
 Plates 89–94 use the checked C++ examples through [one renderer](evidence.py). Start with the [field runner](../../development/tools/check-field-methods.mjs) and the pinned submodules. The default run needs Python with NumPy and Matplotlib. All temporary files stay in the ignored build directory.

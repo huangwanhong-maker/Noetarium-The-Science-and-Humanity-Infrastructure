@@ -225,8 +225,8 @@ def verify(lines, data, k, mode):
     check(lower, ref.fun)
     check(adversary(losses, distance, radius, fraction), ref.fun)
     figures = np.stack([totals(y, package, x) for y in all_years])
-    for row in figures:
-        check(read(lines, "year"), row)
+    annual = np.stack([read(lines, "year") for _ in figures])
+    check(annual, figures)
     hold = figures[N:]
     ordered = np.sort(hold[:, -1])[::-1]
     upper_quarter = (ordered[:3].sum()+.75*ordered[3])/3.75
@@ -239,6 +239,7 @@ def verify(lines, data, k, mode):
         print("  holdout annual mean curtailment", hold[:, 3].mean())
         for y in [2017, 2020]:
             print(f"  {y} replay", np.round(hold[YEARS[N:].index(y)], 4))
+    return design, annual
 
 
 def main():

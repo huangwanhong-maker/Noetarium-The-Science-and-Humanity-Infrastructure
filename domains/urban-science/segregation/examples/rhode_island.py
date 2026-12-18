@@ -264,6 +264,12 @@ def main():
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--exe", type=Path, required=True)
     args = parser.parse_args()
+    _, count, text = experiment(args)
+    print(text, end="")
+    print(f"verified {count} quantities")
+
+
+def experiment(args):
     if not __debug__:
         raise ValueError("enable assertions")
     frames = [vintage(args.folder, year, args.fetch) for year in DIGEST]
@@ -290,6 +296,8 @@ def main():
         records[tag] = np.array(items, dtype=float)
     count = 0
 
+    checked = records.copy()
+
     def check(tag, *items):
         nonlocal count
         ref = np.concatenate([np.ravel(x) for x in items])
@@ -308,8 +316,7 @@ def main():
             snapshot(check, f"{key}_{t}_", x, border, distance if key == "tract" else None)
         longitudinal(check, key + "_", data)
     assert not records
-    print(result.stdout, end="")
-    print(f"verified {count} quantities")
+    return checked, count, result.stdout
 
 
 if __name__ == "__main__":

@@ -161,6 +161,7 @@ def accounts(lines, groups, pop, mapped, ref, alt, audits):
     def onehot(x):
         return np.eye(4)[codes(x)]
 
+    reported = {}
     names = ["opening", "closing", "gain", "loss", "gross", "net"]
     contrasts = [[0, 0, 1, 1], [0, 1, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0],
                  [0, 1, 1, 0], [0, 1, -1, 0]]
@@ -170,19 +171,22 @@ def accounts(lines, groups, pop, mapped, ref, alt, audits):
         print(f"{source} forest estimates, area and uncertainty in km²")
         for name, contrast in zip(names, contrasts):
             v = measure(lines, name, result, contrast)
+            reported[source, name] = v
             print(f"{name:10} {v[0]:12.2f}  {v[-1]:9.2f}")
         if source == "Primary":
             weight = np.repeat(AREA*pop/np.array(list(map(len, groups))), list(map(len, groups)))
             order = np.concatenate(groups)
             possible = np.column_stack([onehot(x)[order] @ contrasts[-1] for x in [ref, alt]])
             bounds = weight @ np.sort(possible, axis=1)
-            check(take(lines, "possible_net"), bounds)
+            reported["Primary", "sensitivity"] = take(lines, "possible_net")
+            check(reported["Primary", "sensitivity"], bounds)
             print("Net label sensitivity", bounds)
             print("Gain-loss covariance (km⁴)", result[1][0, 1, 2])
             print("Map net from the probability sample", weight @ (onehot(mapped)[order] @ contrasts[-1]))
         if source == "Simulated audit":
             print(f"{audits.sum()} retained primaries")
             print("Net sampling and review SE", np.sqrt(v[1:3]))
+    return reported
 
 
 def hits(groups, op):
