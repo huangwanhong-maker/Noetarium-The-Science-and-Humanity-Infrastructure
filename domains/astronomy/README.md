@@ -4,7 +4,7 @@
 
 Start with the [inventory, method survey and implementation waves](theory/methods-survey.md). It identifies the main libraries and data products, distinguishes existing implementations from recent work and lists the remaining research questions. Spacecraft trajectories and mission design are in [navigation](../navigation/).
 
-Explore the [six gallery examples](../../docs/gallery.md#63-astronomy-and-spaceflight) or go directly to [measuring stars in images](astrometry/imaging.md), [stellar tracks](stars/tracks.md), [stellar dynamics](stellar_dynamics/), [galaxy surveys and lensing](large_scale_structure/survey.md) and [coherent gravitational-wave inference](gravitational_waves/coherent.md).
+Explore the [twelve gallery examples](../../docs/gallery.md#63-astronomy-and-spaceflight) or go directly to [measuring stars in images](astrometry/imaging.md), [stellar tracks](stars/tracks.md), [stellar dynamics](stellar_dynamics/), [galaxy surveys and lensing](large_scale_structure/survey.md) and [coherent gravitational-wave inference](gravitational_waves/coherent.md).
 
 ## 1. Scope
 
@@ -64,7 +64,7 @@ cmake --build build/sky --parallel 4
 ctest --test-dir build/sky --output-on-failure
 ```
 
-To run just the stellar examples, append `-R 'stars_|stellar_|clusters|populations|encounters'` to the CTest command. Use `ctest --test-dir build/sky -V` to see individual checks and data skips. The [wave index](theory/methods-survey.md#2-implementation-waves) gives the other selectors.
+To run just the stellar examples, append `-R 'stars_|stellar_|asteroseismology|clusters|populations|encounters'` to the CTest command. Use `ctest --test-dir build/sky -V` to see individual checks and data skips. The [wave index](theory/methods-survey.md#2-implementation-waves) gives the earlier selectors. See [waves K–P](theory/methods-survey.md#6-from-sky-positions-to-expansion-tests) for the six newest checks and their independent references.
 
 The evolution and pulsation tests can use `data/cache/products/stellar-opacities/gs98.opacity`. Build it with `python data/products/stellar_opacities.py` after fetching `stellar-opacities`. The stellar initialization follows a sequence of temperature gradients from the adiabatic seed to full transport. Its [checks](stars/tests/check_evolution.cpp) cover a young one-solar-mass model and the surface boundary. The [track comparison](stars/tracks.md) adds calibration at 4.57 Gyr, mesh refinement and independent ASTEC and MIST benchmarks.
 

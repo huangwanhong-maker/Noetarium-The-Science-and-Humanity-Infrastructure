@@ -1,5 +1,26 @@
 # Reproduce the numerical gallery
 
+## Section 63 · Astronomy and spaceflight
+
+The [six additions to the astronomy gallery](../gallery.md#637-mixed-modes-in-a-red-giant) use plates 28–33. From the repository root, with the Calx, Morphe, Physis, Syntaxis and Tyche submodules initialized and NumPy and Matplotlib installed, run the following.
+
+```sh
+cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gallery-experiments --target plot_starlight plot_reconstruction plot_skies
+python docs/gallery-experiments/starlight.py build/gallery-experiments
+python docs/gallery-experiments/reconstruction.py build/gallery-experiments
+python data/acquisition/fetch.py desi-dr2-bao
+python docs/gallery-experiments/skies.py build/gallery-experiments
+```
+
+| Plates | Generator | What to vary |
+|---|---|---|
+| 28–29 | [Stellar modes and orbits](starlight.cpp) | Change the envelope rotation while holding the core rate fixed. Move the day of the forecast to see when the two sky positions separate. |
+| 30 | [Acoustic reconstruction](reconstruction.cpp) | Both 64³ fields use the same initial phases. Vary the 14 Mpc smoothing scale or the shell width. Correlations are averaged over populated bands, giving each equal weight. |
+| 31–33 | [Pulses, electron columns and expansion](skies.cpp) | Change the pulse mask, the extragalactic DM selection interval or the covariance length. Plate 33 uses the cached [DESI DR2 table](../../data/registry/desi-dr2-bao.json). |
+
+Each script runs its executable and keeps the CSVs in a subdirectory of the build directory. Pass `--output DIR` to render elsewhere. The sky script accepts `--cache DIR` pointing to a directory containing `desi-dr2-bao`. The noise seed is fixed. The exact normal draws and PNG bytes can depend on the C++ standard library and the Python rendering environment. The [earlier astronomy gallery](../../domains/astronomy/figures/) has its own reproduction steps.
+
 ## Section 67 · Shape, response and motion
 
 The [fourteen figures](../gallery.md#67-shape-response-and-motion) use synthetic

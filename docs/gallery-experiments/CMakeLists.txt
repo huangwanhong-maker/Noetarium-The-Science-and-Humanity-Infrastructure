@@ -24,3 +24,6 @@ experiment(forms morphe::algebra physis::geometry physis::quantum
                  molecular_science::thermochemistry developmental_biology::tissues evolution::phylogeny)
 experiment(patterns morphe::algebra physis::geometry physis::quantum
                     astronomy::stellar_dynamics chemistry::solutions developmental_biology::botany)
+experiment(starlight astronomy::stars astronomy::astrometry)
+experiment(reconstruction astronomy::large_scale_structure)
+experiment(skies astronomy::cosmology)

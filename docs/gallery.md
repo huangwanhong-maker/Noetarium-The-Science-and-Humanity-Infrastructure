@@ -2764,7 +2764,7 @@ Planets looked for in the light of stars, by the astronomy domain's `transits` o
 
 ## 63. Astronomy and Spaceflight
 
-These figures come from the numerical models in the [astronomy and navigation survey](../domains/astronomy/theory/methods-survey.md). Each links to its model and assumptions. The [reproduction guide](../domains/astronomy/figures/) includes commands for the C++ examples and the Python renderer.
+These figures come from the numerical models in the [astronomy and navigation survey](../domains/astronomy/theory/methods-survey.md). Each links to its model and assumptions. The [original six examples](../domains/astronomy/figures/) and the [next six experiments](gallery-experiments/) have C++ generators and Python renderers.
 
 ### 63.1 Three ways to share an orbit
 
@@ -2801,6 +2801,42 @@ The [model](../domains/astronomy/large_scale_structure/survey.md) uses the same 
 [![Timing and coherent likelihood for the two detectors during GW150914](../assets/gallery/astronomy-coherent.png)](../assets/gallery/astronomy-coherent.png)
 
 The [network comparison](../domains/astronomy/gravitational_waves/coherent.md) uses GWOSC strain from Hanford and Livingston. The fixed waveform gives a peak coherent signal-to-noise ratio of 23.90 when Hanford trails Livingston by 7.01 ms. Each point uses the best fit over a grid of directions, orientations and arrival times.
+
+### 63.7 Mixed modes in a red giant
+
+[![Period spacing and rotational splitting across several acoustic resonances](../assets/gallery/matter-mixed-modes.png)](../assets/gallery/matter-mixed-modes.png)
+
+The [synthetic star](../domains/astronomy/stars/asteroseismology.md) has 62 dipole modes. Their ordinary period gaps fall as low as 54.57 seconds. Stretching by the modeled trapping fraction recovers 79.32 seconds. The two rotation profiles have the same core rate, yet their splittings change in opposite directions near each pressure resonance.
+
+### 63.8 Three sightings, two possible orbits
+
+[![Two Kepler trajectories intersect three lines of sight before separating on the sky](../assets/gallery/matter-orbit-branches.png)](../assets/gallery/matter-orbit-branches.png)
+
+Both [light-time corrected orbits](../domains/astronomy/astrometry/orbit_determination.md) explain all three synthetic positions. They put the body at distances of 0.444 and 1.119 au from the observer on day zero. Their predicted sky positions differ by 5.36° on day 67.
+
+### 63.9 Recovering the acoustic pattern in matter
+
+[![Acoustic power oscillations and correlations with the initial density before and after reconstruction](../assets/gallery/matter-reconstruction.png)](../assets/gallery/matter-reconstruction.png)
+
+Two periodic simulations share the same initial phases. [Reconstruction](../domains/astronomy/large_scale_structure/reconstruction.md) raises the mean correlation with the initial density from 0.778 to 0.982 across the 26 plotted bands. The RMS error in the oscillatory to smooth power ratio falls from 3.31 to 0.37 percentage points. This figure uses narrower bands than the seven-shell regression test.
+
+### 63.10 Reversing a radio pulse’s delay
+
+[![Noisy dispersed pulse crossing a masked frequency band and the peak of its matched search](../assets/gallery/matter-burst.png)](../assets/gallery/matter-burst.png)
+
+An [eight-millisecond pulse](../domains/astronomy/cosmology/dispersion.md#measure-the-delay) crosses 64 frequency channels. The fit recovers the injected start at 35 ms in the highest band and a dispersion measure of 75 pc cm⁻³. The peak signal-to-noise ratio describes the winning template. Estimating the false alarm rate requires repeated noise experiments.
+
+### 63.11 Which radio bursts enter the sample?
+
+[![Dispersion and optical depth along the line of sight beside an illustrative selection window](../assets/gallery/matter-electron-column.png)](../assets/gallery/matter-electron-column.png)
+
+The [electron column](../domains/astronomy/cosmology/dispersion.md#integrate-and-fit-the-cosmic-contribution) reaches half its redshift-12 dispersion near redshift 3. Optical depth reaches its halfway point later along the same path, near redshift 4.6. In the separate population example, a cut between 500 and 850 pc cm⁻³ retains 71.7% of the bursts at redshift 0.65.
+
+### 63.12 How smooth is the distance curve?
+
+[![Posterior uncertainty bands for the difference between transverse distance slope and radial distance under two kernels](../assets/gallery/matter-expansion.png)](../assets/gallery/matter-expansion.png)
+
+The [consistency test](../domains/astronomy/cosmology/expansion.md) uses twelve anisotropic [DESI DR2 measurements](../data/registry/desi-dr2-bao.json). At redshift one, changing the covariance kernel increases the inferred standard deviation from 0.63 to 1.65. Each band shows pointwise uncertainty at fixed prior parameters. Measurements at the six marked redshifts contribute to both curves.
 
 ## 64. Computational Chemistry
 
@@ -3011,6 +3047,8 @@ Identify opposite edges of each cell. Both have unit area and one source. Changi
 [![Contours of the Green potential on square and hexagonal flat tori with sources, saddles and minima marked](../assets/gallery/matter-green.png)](../assets/gallery/matter-green.png)
 
 ## 68. Credits
+
+Section 63.12 uses [DESI DR2 acoustic distances and covariance](../data/registry/desi-dr2-bao.json) from the [DESI Collaboration](https://arxiv.org/abs/2503.14738). Sections 63.7–63.11 use synthetic examples.
 
 Section 65 uses data from the [Leiden Atomic and Molecular Database](https://home.strw.leidenuniv.nl/~moldata/CO.html), [Event Horizon Telescope Collaboration](https://github.com/eventhorizontelescope/2019-D01-01), [DESI](https://arxiv.org/abs/2503.14738), [Pantheon+](https://github.com/PantheonPlusSH0ES/DataRelease) and [LIGO and Virgo](../data/registry/gw170817-low-spin.json). The [experiment guide](gallery-experiments/) lists the inputs and numerical assumptions for each figure.
 
