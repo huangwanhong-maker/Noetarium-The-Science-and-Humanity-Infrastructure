@@ -8,6 +8,8 @@
 
 [Charged transport](transport.md) adds spatially resolved currents, blocking and reservoir boundaries, voltage steps and steady reversal potentials.
 
+[Channel impedance](impedance.md) linearizes ion transport about a stationary solution and resolves the complex response of the field, currents and concentrations.
+
 [`aqueous.hpp`](include/chemistry/solutions/aqueous.hpp) models independent acid families in a closed aqueous solution. Use molalities relative to 1 mol/kg. List each family's total, fully protonated charge and successive thermodynamic pKa values. The population vector follows that same protonation order. Spectators are explicit. Supply the sodium concentration separately for a sodium salt.
 
 ```cpp
