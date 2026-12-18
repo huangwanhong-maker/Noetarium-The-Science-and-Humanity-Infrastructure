@@ -18,13 +18,14 @@ const projects = [
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'process_tensor', 'maxwell',
     'surface_geometry', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
-    'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer', 'gaussian', 'periods', 'causal_triangulation', 'fixed_area']],
+    'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
+    'gaussian', 'gaussian_monitoring', 'periods', 'flat_torus', 'causal_triangulation', 'fixed_area']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra', 'distribution']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/chemistry', 'chemistry', ['titration', 'interface', 'confinement', 'transport', 'impedance']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
-    'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'switching', 'hamiltonian', 'vibronic']],
+    'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'exchange', 'switching', 'hamiltonian', 'vibronic']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'trajectory', 'deformation', 'outlines', 'botany']],
 ];
 
