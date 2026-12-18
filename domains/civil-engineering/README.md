@@ -14,6 +14,7 @@
 | Module | Scope | Status |
 |---|---|---|
 | `water` | EPANET's input files read and converted to SI; heads, pressures and flows at an instant (Hazen–Williams with EPANET's coefficient, Darcy–Weisbach with Swamee and Jain's friction factor, minor losses, pumps' curves fitted as EPANET fits them, check valves, closed links); demand-driven and pressure-driven demands (Wagner et al. 1988); isolated junctions found; a period simulated with patterns, tanks and simple controls; the age of the water in a steady state; Todini's resilience index; the criticality of each link | draft |
+| [`overflow`](overflow/README.md) | Combined sewer overflow capture, mixed storage and pump balances, delayed quality signals, maximum achievable load capture and measurement uncertainty, with a Berlin monitoring example | draft |
 | `structures` | Frames and trusses by the stiffness method; loads and their combinations | planned |
 | `transport` | Traffic on networks: assignment, signal timing, capacity | planned (urban science's `luti` holds equilibrium assignment) |
 | `drainage` | Stormwater and sewers: SWMM's kinematic and dynamic waves on networks of conduits and channels | planned |

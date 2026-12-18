@@ -1,0 +1,12 @@
+add_library(civil_engineering_overflow INTERFACE)
+add_library(civil_engineering::overflow ALIAS civil_engineering_overflow)
+target_include_directories(civil_engineering_overflow INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(civil_engineering_overflow INTERFACE cxx_std_20)
+
+add_executable(example_civil_engineering_berlin EXCLUDE_FROM_ALL examples/berlin.cpp)
+target_link_libraries(example_civil_engineering_berlin PRIVATE civil_engineering::overflow)
+if(CIVIL_ENGINEERING_CHECKS)
+  foreach(topic balance scheduling control uncertainty)
+    calx_add_check(check_civil_engineering_overflow_${topic} SOURCES tests/check_${topic}.cpp LIBRARIES civil_engineering::overflow)
+  endforeach()
+endif()

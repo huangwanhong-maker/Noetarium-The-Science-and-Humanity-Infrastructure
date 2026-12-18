@@ -52,6 +52,7 @@ suites.set('environment', [
     'image_persistence', 'region_witnesses', 'connection', 'bottlenecks', 'routing', 'transport']],
   ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk', 'footprints', 'reconstruction', 'network']],
   ['domains/tides', 'tides', ['harmonics', 'uncertainty', 'surges']],
+  ['domains/civil-engineering', 'civil_engineering', ['overflow_balance', 'overflow_scheduling', 'overflow_control', 'overflow_uncertainty']],
   ['domains/hydrology', 'hydrology', ['stormwater', 'inlets', 'inundation', 'response', 'response_fit', 'delivery', 'water_security', 'river_oxygen', 'river_treatment', 'stream_metabolism', 'metabolism_fit', 'oxygen_monitor']],
   ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'flux', 'tree_rings', 'distributions',
     'distribution_spatial', 'forest_remeasurement',
