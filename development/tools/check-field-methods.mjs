@@ -20,7 +20,7 @@ suites.set('fields', [
     'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
     'gaussian', 'gaussian_monitoring', 'periods', 'flat_torus', 'causal_triangulation', 'fixed_area']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra', 'distribution',
-    'orbit_determination', 'asteroseismology', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search', 'cosmology_expansion']],
+    'orbit_determination', 'asteroseismology', 'variability', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search', 'cosmology_expansion']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/chemistry', 'chemistry', ['titration', 'speciation', 'interface', 'confinement', 'transport', 'impedance']],
@@ -58,8 +58,10 @@ const tmp = join(build, 'tmp');
 mkdirSync(tmp, { recursive: true });
 const env = { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp };
 const empty = options.has('--offline') ? mkdtempSync(join(build, 'empty-')) : null;
-if (empty) env.SCIENCE_CACHE = empty;
-else if (env.SCIENCE_CACHE) env.SCIENCE_CACHE = resolve(env.SCIENCE_CACHE);
+if (empty) {
+  env.SCIENCE_CACHE = empty;
+  delete env.ASTRONOMY_STRIPE82;
+} else if (env.SCIENCE_CACHE) env.SCIENCE_CACHE = resolve(env.SCIENCE_CACHE);
 
 function run(command, args, cwd = root) {
   const p = spawnSync(command, args, { cwd, env, stdio: 'inherit' });
