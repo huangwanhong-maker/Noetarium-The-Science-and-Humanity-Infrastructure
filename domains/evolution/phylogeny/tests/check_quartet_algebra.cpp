@@ -67,6 +67,12 @@ int main() {
   s.require("empty observations", rejects([] { frequencies({}); }));
   s.require("invalid parameters", rejects([] { cfn(0, {1, 1, 1, 1, 2}); }));
   s.require("invalid distribution", rejects([] { score(0, {}); }));
+  c[0] = 7199999999999998ULL;
+  c[3] = c[12] = 1;
+  c[15] = 0;
+  s.require("refuse unresolved bootstrap tails", rejects([&] { bootstrap(c, 1, rng); }));
+  c[3] = c[12] = 0;
+  c[15] = 390;
   c[0] = UINT64_MAX;
   s.require("exact normalization of large counts", frequencies(c)[0] + frequencies(c)[15] == 1);
   s.require("bootstrap guard", rejects([&] { bootstrap(c, 30, rng); }));

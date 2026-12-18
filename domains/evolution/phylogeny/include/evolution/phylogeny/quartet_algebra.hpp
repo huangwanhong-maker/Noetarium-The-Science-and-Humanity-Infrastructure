@@ -143,12 +143,12 @@ struct Support {
   size_t tied = 0;
 };
 // Conditional binomial draws give a multinomial sample in 15 draws.
-// Counts are bounded so all marginal totals convert exactly to double.
+// Keep rare categories well above roundoff in the binomial sampler.
 template <class Generator> Support bootstrap(const Counts& c, size_t replicates, Generator& rng) {
   if (replicates == 0) throw std::invalid_argument("no bootstrap replicates");
   uint64_t n = 0;
   for (auto x : c) {
-    if (x > (uint64_t(1) << 53) - n) throw std::length_error("bootstrap count too large");
+    if (x > (uint64_t(1) << 31) - 1 - n) throw std::length_error("bootstrap count too large");
     n += x;
   }
   if (!n) throw std::invalid_argument("no observed patterns");
@@ -158,7 +158,9 @@ template <class Generator> Support bootstrap(const Counts& c, size_t replicates,
     auto remaining = n, weight = n;
     for (size_t j = 0; j < 15 && remaining; j++) {
       if (!c[j]) continue;
-      draw[j] = c[j] == weight ? remaining : std::binomial_distribution<long long>(remaining, double(c[j]) / weight)(rng);
+      const auto small = std::min(c[j], weight - c[j]);
+      const uint64_t k = small ? std::binomial_distribution<long long>(remaining, double(small) / weight)(rng) : 0;
+      draw[j] = c[j] == small ? k : remaining - k;
       weight -= c[j];
       remaining -= draw[j];
     }
