@@ -2886,6 +2886,12 @@ Two [GW170817 localization maps](../domains/astronomy/localization/gw170817.md) 
 
 [![Sky maps, numbered discrete telescope footprints and the counterpart star, covered only in the later calculation](../assets/gallery/matter-host-fields.png)](../assets/gallery/matter-host-fields.png)
 
+### 63.21 A common Crab spectrum across five instruments
+
+In the [joint Crab Nebula analysis](../domains/astronomy/high_energy/crab.md), adding curvature improves prediction for each instrument held out in turn. With nominal energy scales, FACT needs a source multiplier near 0.75 and H.E.S.S. needs 1.32. Each range fixes the spectral shape learned on four other instruments. These differences have several possible explanations.
+
+[![Log score gains from curvature and multipliers for source counts predicted for five instruments](../assets/gallery/matter-crab-counts.png)](../assets/gallery/matter-crab-counts.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -3244,6 +3250,24 @@ The [three-level calculation](https://github.com/huangwanhong-maker/physis/blob/
 
 [![Heat current and variance rate at four energy splittings under clustered and resolved descriptions](../assets/gallery/matter-heat-contact.png)](../assets/gallery/matter-heat-contact.png)
 
+### 67.32 A steady or declining earthquake background
+
+In the [Ridgecrest catalog](../foundations/klimax/triggering/), the fitted branching ratio is 0.838 with a constant background and 0.331 with Omori decay. For the declining background the later confidence set ends just below one. Omitting one event from a pair recorded a millisecond apart moves that endpoint above one. Neither calculation establishes criticality.
+
+[![Training estimates with profile support and later confidence sets for two backgrounds and five selections](../assets/gallery/matter-aftershock-ratio.png)](../assets/gallery/matter-aftershock-ratio.png)
+
+### 67.33 Consistency at two observed sites
+
+A [filtered sensor network](https://github.com/huangwanhong-maker/morphe/blob/4e4ede1e930aed37e062dfcd9f7540fee079d47e/topology/persistent_sheaf.md) assigns a cost to disagreements between readings. Minimize over unobserved sites. At stage one the reduced form is 6(a − b)²/5. At stage two the equal pair (1,1) costs 20/29 even though the observations are unchanged. A hidden value is still free.
+
+[![Contours of minimum weighted energy with a diagonal zero set on the left and a single zero on the right](../assets/gallery/matter-sensor-lifts.png)](../assets/gallery/matter-sensor-lifts.png)
+
+### 67.34 A later quantum channel can recover information
+
+The [driven qubit example](https://github.com/huangwanhong-maker/physis/blob/fb42249f9c2a6a71a4ce5766ffa0f91ea2a2a381/quantum/divisibility.md) tests whether physical processing of the earlier reduced output can reproduce the later one for all inputs. Between 1.5 and 3.08 the best approximation has half-diamond distance 0.533. An independently simulated measurement gives a lower bound of 0.484. This comparison concerns pairs of channels.
+
+[![Minimum channel distances between five simulated times and a comparison of model, sample estimate and independent lower bound](../assets/gallery/matter-channel-relay.png)](../assets/gallery/matter-channel-relay.png)
+
 ## 68. Environment, nature and resilience
 
 The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery, municipal air sensors and a tree inventory. Freetown uses a public catastrophe model. Further comparisons draw on radar images of Mozambique, Melbourne train schedules and trade between 30 economies. The other examples use synthetic inputs.
@@ -3560,6 +3584,30 @@ In the [Barro Colorado Island plot](../domains/ecology/distributions/forest.md),
 
 [![Tree locations and fitted intensity across a 50-hectare plot with prediction error under three spatial validation designs](../assets/gallery/matter-terrain-transfer.png)](../assets/gallery/matter-terrain-transfer.png)
 
+### 68.53 A transfer held for up to a minute
+
+The [Utrecht Centraal study](../domains/urban-science/reliability/utrecht.md) uses observed schedules with simulated passengers. The 60-second limit selected in January 2025 saves an average of 137 passenger-minutes per day in February under one load assumption. Leaving out 14 February reduces the average to just over two. The result depends on capacity, walking time and the clocks.
+
+[![January maximum regret at five hold limits and changes in daily passenger time during February](../assets/gallery/matter-holding-cost.png)](../assets/gallery/matter-holding-cost.png)
+
+### 68.54 Would equal allocation leave less unmet need?
+
+In a [Burkina Faso maize example](../domains/climate-risk/harvest.md), the combined index delivers almost 11% of a unit limit on five later harvests. Spreading that spending uniformly each year reduces the remaining shortfall by 0.19 to 0.25 percentage points. Using weather alone reverses the comparison. Payments and the need proxy are hypothetical.
+
+[![Payments relative to the design budget and changes in unmet need relative to an equal distribution of annual spending](../assets/gallery/matter-maize-support.png)](../assets/gallery/matter-maize-support.png)
+
+### 68.55 Which particle measurements carry information?
+
+Three [Baltimore aerosol fits](../domains/air-quality/receptor/) predict total mass from measured components. Removing sulfate raises the four-factor prediction error from 2.83 to 3.32 µg/m³. With sulfate, direct nonnegative regression reaches 2.54. The factor model offers additional structure at a cost in prediction accuracy here.
+
+[![Measured and predicted particulate mass and errors when sulfate is observed, downweighted or missing](../assets/gallery/matter-sulfate-test.png)](../assets/gallery/matter-sulfate-test.png)
+
+### 68.56 Where the fire comparison ends
+
+A [satellite disturbance rule](../domains/geography/burn_scar/fires.md) trained near Las Conchas marks cells with persistent changes in reflectance. In the California window, restricting the comparison to cells at least half covered by non-background MTBS classes lowers specificity from 85% to 30%. A disturbance can occur below the chosen severity threshold.
+
+[![A California grid of hits, misses and false alarms next to specificity inside and outside the mapped fire](../assets/gallery/matter-severity-window.png)](../assets/gallery/matter-severity-window.png)
+
 ## 69. Credits
 
 Section 63.19 uses [NASA Exoplanet Archive velocities](../domains/astronomy/radial_velocity/#hd-3651-and-the-keck-upgrade) from Fischer et al. and Howard and Fulton. Section 64.12 draws on [Božinović et al. (2021)](https://doi.org/10.2298/HEMIND210119021B) and the [NIST Bi–Sn assessment](https://www.metallurgy.nist.gov/phase/solder/bisn.html).
@@ -3803,5 +3851,7 @@ Sections 63.16, 67.24–25 and 68.32–36 use the [observation and geometry expe
 Sections 63.15, 64.8–9, 67.23 and 68.28–31 use the [boundaries and measurements experiments](gallery-experiments/README.md#boundaries-and-measurements). All eight figures reproduced byte for byte with GCC and Clang builds.
 
 Sections 63.19, 64.12, 67.29–30 and 68.44–47 use the [prediction and decision experiments](gallery-experiments/README.md#testing-predictions-and-decisions). All eight figures reproduced byte for byte with GCC Release and Clang sanitizer builds in the same plotting environment.
+
+Sections 63.21, 67.32–34 and 68.53–56 use the [assumption comparisons](gallery-experiments/README.md#when-assumptions-change-the-result). GCC Release and Clang sanitizer builds reproduced all eight figures byte for byte in the same plotting environment.
 
 Sections 63.20, 64.13, 67.31 and 68.48–52 use the [transfer experiments](gallery-experiments/README.md#checking-transfer-to-a-new-setting). GCC Release and Clang sanitizer builds reproduced all eight images byte for byte in the same plotting environment.

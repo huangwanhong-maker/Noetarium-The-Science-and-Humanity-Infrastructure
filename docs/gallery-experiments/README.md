@@ -1,5 +1,42 @@
 # Reproduce the numerical gallery
 
+## When assumptions change the result
+
+Plates 119–126 use [assumptions.py](assumptions.py), C++20, Node, curl and Python with NumPy 2, SciPy, pandas, Matplotlib, Pillow and Astropy. Start at the root with pinned foundations. The two simulated examples can run offline with just the plotting stack.
+
+```sh
+work=build/assumptions
+mkdir -p "$work/tmp" "$work/cache"
+export TMPDIR="$PWD/$work/tmp" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+export XDG_CACHE_HOME="$PWD/$work/cache" MPLCONFIGDIR="$PWD/$work/cache/mpl"
+fields=build/field-methods
+node development/tools/check-field-methods.mjs --offline
+cmake --build "$fields/klimax" --target example_klimax_triggering
+cmake --build "$fields/urban" --target example_urban_utrecht
+cmake --build "$fields/morphe" --target example_morphe_sheaf
+cmake --build "$fields/climate_risk" --target example_climate_risk_harvest
+cmake --build "$fields/air_quality" --target example_air_quality_baltimore
+cmake --build "$fields/geography" --target example_geography_burns
+cmake --build "$fields/physis" --target example_physis_divisibility
+cmake --build "$fields/astronomy" --target example_astronomy_crab
+python3 docs/gallery-experiments/assumptions.py "$fields" --fetch \
+  --quake "$work/ridgecrest" --rail "$work/utrecht" --sheaf --harvest "$work/bf.range" \
+  --particles "$work/baltimore" --burns "$work/modis" --quantum --crab "$work/crab"
+```
+
+Remove `--fetch` to require existing caches. The six observation adapters verify hashes. Any subset of the eight figure options works. Use `--output DIR` for a separate rendering. The linked studies specify data providers, selection criteria, fitting restrictions and independent checks.
+
+| Plate | Calculation |
+| --- | --- |
+| 119 | [CaltechDATA AWR v2](../../foundations/klimax/triggering/). Compare profile support for selected kernels with terminal confidence sets from a mixture of six kernels. Require each displayed union to be connected. The background and the initial history are assumptions. |
+| 120 | [Rijden de Treinen monthly archive](../../domains/urban-science/reliability/utrecht.md) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Select Utrecht services and simulate queues. Fix the January minimax regret choice and compare with no holds in February. |
+| 121 | [Filtered sensor sheaf](https://github.com/huangwanhong-maker/morphe/blob/4e4ede1e930aed37e062dfcd9f7540fee079d47e/topology/persistent_sheaf.md). Evaluate the exact reduced quadratic forms on a grid. Colors saturate at 12. Zero energy describes extendible boundary readings, independent of ambiguity at hidden sites. |
+| 122 | [Burkina Faso maize from CY-Bench](../../domains/climate-risk/harvest.md). Use the 8% training budget. Subtract the unmet need after targeted delivery from unmet need after an equal distribution of each year's delivered amount. |
+| 123 | [EPA Baltimore particulate matter example via ESAT](../../domains/air-quality/receptor/). Hold the fitted profiles constant while changing the reliability or availability of sulfate. The displayed ranges allow a weighted residual increase and have no nominal coverage. |
+| 124 | [MODIS reflectance and MTBS severity](../../domains/geography/burn_scar/fires.md). Display the 2020 window north-first in native grid order. Count every negative cell once in the first comparison. Split by map coverage in the other two. |
+| 125 | [Simulated qubit postprocessing](https://github.com/huangwanhong-maker/physis/blob/fb42249f9c2a6a71a4ce5766ffa0f91ea2a2a381/quantum/divisibility.md). Compare ten channel pairs. Zeros are rounded. Fit the selected pair and test an independently measured witness. |
+| 126 | [Joint Crab, Nigro et al.](../../domains/astronomy/high_energy/crab.md). Compare conditional ON-count log scores for the two unshifted fits. Estimate the multiplier against frozen predictions with and without training shifts. |
+
 ## Checking transfer to a new setting
 
 Plates 111–118 use [transfer.py](transfer.py). Start at the repository root with the pinned foundations, a C++20 compiler, Node, curl and Python. The full rendering uses NumPy 2, SciPy, Matplotlib, pandas, h5py, Astropy, astropy-healpix 1.1.3, QuTiP 5.4.0 and rdata 1.1.0.
