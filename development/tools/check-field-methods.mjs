@@ -26,7 +26,8 @@ suites.set('fields', [
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/chemistry', 'chemistry', ['activity', 'miscibility', 'titration', 'speciation', 'interface', 'confinement', 'transport', 'impedance']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
-    'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'exchange', 'switching', 'hamiltonian', 'vibronic']],
+    'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'exchange', 'switching', 'hamiltonian', 'vibronic',
+    'kinetics', 'driven', 'reactive']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'bilateral', 'trajectory', 'deformation', 'outlines', 'botany']],
 ]);
 suites.set('environment', [

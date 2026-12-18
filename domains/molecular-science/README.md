@@ -40,6 +40,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`dft`](dft/) | Restricted Kohn–Sham LDA, molecular grids and local exchange and correlation | draft |
 | [`learned`](learned/) | Invariant energy and force fitting, held-out energies and committee spread | draft |
 | [`quantum_dynamics`](quantum_dynamics/) | Electronic energy surfaces, finite-difference forces and small Born–Oppenheimer trajectories | draft |
+| [`kinetics`](kinetics/) | Reversible and directed Markov state models, reactive paths, finite-window protocols, lag validation and grouped uncertainty | draft |
 | [`pathways`](pathways/) | Climbing-image nudged elastic band, saddle verification and basin connectivity checks | draft |
 | [`thermochemistry`](thermochemistry/) | Molecular partition functions, [rotors and rovibration](thermochemistry/nuclear.md), NASA7 fits, transition-state rates, Gibbs equilibrium and [thermodynamic response](thermochemistry/sensitivity.md) | draft |
 | [`reactions`](reactions/) | Graph-balanced reversible gas mechanisms, detailed balance and stiff isothermal kinetics | draft |

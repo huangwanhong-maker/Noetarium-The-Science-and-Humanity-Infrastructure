@@ -122,5 +122,12 @@ molecular_science_module(dft LIBRARIES molecular_science::electronic calx::quadr
 molecular_science_module(learned LIBRARIES molecular_science::geometry calx::linalg)
 molecular_science_module(quantum_dynamics LIBRARIES molecular_science::dft molecular_science::dynamics)
 molecular_science_module(pathways LIBRARIES molecular_science::geometry)
+molecular_science_module(kinetics LIBRARIES calx::linalg)
+if(MOLECULAR_SCIENCE_CHECKS)
+  calx_add_check(check_molecular_science_driven SOURCES kinetics/tests/check_driven.cpp
+                 LIBRARIES molecular_science::kinetics)
+  calx_add_check(check_molecular_science_reactive SOURCES kinetics/tests/check_reactive.cpp
+                 LIBRARIES molecular_science::kinetics)
+endif()
 molecular_science_module(reactions LIBRARIES molecular_science::graphs molecular_science::thermochemistry
   physis::chemistry calx::integrators)
