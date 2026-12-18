@@ -54,6 +54,7 @@
 | `diversification` | The structure of regional economies and how it changed ([ADR 0166](../../development/decisions/0166-the-structure-of-regional-economies.md); theory note `theory/regional-structure.md`): a table of regions' employment by industry at two dates read, on nomos's `structure`, for each region's shift-share against its reference, related and unrelated variety, the industries held with their complexity, entries and exits, and the nearest industries not held; and whether relatedness density told the industries regions took up, as an area under the curve (tyche's Mann and Whitney) ([`diversification/`](diversification/include/economics/diversification/)) | draft |
 | `industry`, `adaptive` | The rest of the economics of evolution (ADR 0165): industry dynamics as populations and agents, later the Keynes + Schumpeter family; economies of learning agents. Built after their general methods are in the foundations (the survey *Evolutionary economics models and methods*, §7.5) | planned |
 | `prices` | Prices and demand in the textbook sense: revealed preference (Afriat), Slutsky, general equilibrium. Named `markets` until [ADR 0092](../../development/decisions/0092-the-markets-domain-and-agora.md): a market as buyers, offers and the kernel between them is the [markets](../markets/) domain's | planned |
+| [`principal`](principal/README.md) | Program effects under selection after assignment. Bounds on average gains, chances of improvement and quantiles among people selected under both assignments, with a Job Corps earnings example. | draft |
 | [`distribution`](distribution/README.md) | Household survey welfare, signed net wealth, poverty and inequality, growth incidence, access to services, paired counterfactuals and vulnerability across shocks. The [worked example](distribution/examples/survey.hpp) separates sampling uncertainty from variation across scenarios. | draft |
 
 ## 3. Conventions
@@ -104,6 +105,7 @@ The C++ is header-only, C++20, built with CMake (`CMakeLists.txt`), each module 
 | synthetic | Active-set balance certificates, duplicate histories, held-out forecasts, donor deletion, full assignment enumeration, trend and donor bounds, plus an optional public-data comparison with SciPy and the synthdid vignette |
 | cutoffs | Polynomial reproduction, exact bias and leverage, ties, cross-cutoff clusters, direct test inversion, finite-sample bounds, simultaneous bands and two optional public replications with SciPy and rdrobust |
 | equilibrium | Market and budget identities, symmetric tariffs and transport costs, input–output aggregation, shock reversals, first-order and adjoint responses and physical inventory changes against all factor orderings |
+| principal | Exact weighted trims, common-group allocation, partially observed outcome couplings, simultaneous bands and a public Job Corps evaluation against linear programs |
 | distribution | Independent finite differences by survey cluster, weighted rank boundaries, poverty decomposition under time reversal, paired Gini changes, exact attribution of access disparities and conditional risk under shocks |
 
 ## 6. Open Questions

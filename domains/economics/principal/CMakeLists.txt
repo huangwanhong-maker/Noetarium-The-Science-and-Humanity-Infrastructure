@@ -1,0 +1,13 @@
+add_library(economics_principal INTERFACE)
+add_library(economics::principal ALIAS economics_principal)
+target_include_directories(economics_principal INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(economics_principal INTERFACE cxx_std_20)
+
+add_executable(example_economics_job_corps EXCLUDE_FROM_ALL examples/job_corps.cpp)
+target_link_libraries(example_economics_job_corps PRIVATE economics::principal)
+if(ECONOMICS_CHECKS)
+  foreach(topic selection effects bands joint)
+    calx_add_check(check_economics_principal_${topic} SOURCES tests/check_${topic}.cpp LIBRARIES economics::principal)
+  endforeach()
+  target_link_libraries(check_economics_principal_joint PRIVATE calx::optimisation calx::random)
+endif()
