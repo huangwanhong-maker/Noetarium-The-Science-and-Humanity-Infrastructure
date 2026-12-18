@@ -21,7 +21,7 @@ Let D be the set of domains, and let d → e mean that domain d may depend on do
 height 0   metrology · neuroscience · history · genomics · economics · robotics · architecture · communities ·
            molecular-science · anatomy · physical-computing · demography · sociology · civil-engineering · musicology · philosophy · law · policy ·
            needs · risk-management · linguistics · computer-engineering
-height 1   geodesy · evolution · cell-biology · urban-science · medical-imaging · markets · industrial-ecology · diplomacy · allocation ·
+height 1   geodesy · evolution · chemistry · cell-biology · urban-science · medical-imaging · markets · industrial-ecology · diplomacy · allocation ·
            neuromorphic-computing
 height 2   astronomy · geophysics · geography · oceanography · meteorology ·
            microbiology · physiology · developmental-biology · social-provision · urban-risk-management
@@ -65,6 +65,7 @@ height 5   ecology · climate-risk
 | [molecular-science](molecular-science/) | field | Atoms and molecules: their graphs, shapes, energies and motions; proteins and nucleic acids in space; reactions between named molecules (ADR 0061); first `graphs` (SMILES, valence, canonical Kekulé forms) and `syntax`, a molecule as a word of simplices glued along faces on syntaxis's `stacked` (ADR 0208) | — | draft |
 | [geodesy](geodesy/) | field | The figure of the Earth, its gravity field and rotation, reference systems; places, distances, directions | metrology | draft |
 | [evolution](evolution/) | field | Phylogeny (distances, trees, likelihood, parsimony, the bootstrap, dating), population genetics (the coalescent, Wright–Fisher, diversity, linkage, structure), selection (dN/dS, McDonald–Kreitman) (ADR 0043) | genomics | draft |
+| [chemistry](chemistry/) | field | Aqueous equilibria, activity coefficients, solubility, electrochemical energies and diffusion currents | molecular-science | draft |
 | [cell-biology](cell-biology/) | field | The cell as a system: gene regulation, signalling and metabolism as networks, membranes and compartments, the cell cycle, the states of cells (ADR 0061) | genomics, molecular-science | planned |
 | [urban-science](urban-science/) | bridge | Streets as open systems, after the user's Street Oceanography: holdings and terrain, its dominance order and the departure from mixing; the effective terrain in time from declared hours; rhythm on the calendars' lattice; response to forcing; the affinity and catalysis of uses; kinematic streets, person-time, transit and circulation; the classification of segments (ADR 0060); a city's buildings and streets as one network of volumes and interfaces, and its events as a 2-complex (ADR 0067); a street's section along its length, between the faces that stand on it (ADR 0098) | architecture | draft |
 | [astronomy](astronomy/) | field | Ephemerides, astrometry, celestial and stellar dynamics, compact objects, gravitational waves, cosmology and [survey observables](astronomy/theory/methods-survey.md) | metrology, geodesy | draft |

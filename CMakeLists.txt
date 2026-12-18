@@ -38,6 +38,8 @@ set(LEGISLATION_CHECKS ${SCIENCE_CHECKS})
 set(NEUROSCIENCE_CHECKS ${SCIENCE_CHECKS})
 set(METROLOGY_CHECKS ${SCIENCE_CHECKS})
 set(GEODESY_CHECKS ${SCIENCE_CHECKS})
+set(MOLECULAR_SCIENCE_CHECKS ${SCIENCE_CHECKS})
+set(CHEMISTRY_CHECKS ${SCIENCE_CHECKS})
 set(ASTRONOMY_CHECKS ${SCIENCE_CHECKS})
 set(GEOPHYSICS_CHECKS ${SCIENCE_CHECKS})
 set(METEOROLOGY_CHECKS ${SCIENCE_CHECKS})
@@ -162,8 +164,9 @@ if(TARGET thesmos::chronicle)
 endif()
 add_subdirectory(domains/urban-science)
 add_subdirectory(domains/genomics)
-# molecular science (ADR 0208): molecules as graphs and as words of simplices, on morphe and syntaxis.
+# Molecular graphs, energies and trajectories, then bulk chemical observables.
 add_subdirectory(domains/molecular-science)
+add_subdirectory(domains/chemistry)
 # linguistics (ADR 0215): language in place and relation, a generative relational corpus with declared languages, on calx, morphe,
 # physis, tyche, peira, nomos, apodeixis, kategoria, archeion and symploke.
 if(TARGET nomos::relational)

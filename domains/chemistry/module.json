@@ -1,0 +1,7 @@
+{
+  "name": "chemistry",
+  "kind": "field",
+  "status": "draft",
+  "depends": ["molecular-science"],
+  "foundations": ["calx", "physis"]
+}

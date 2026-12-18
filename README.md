@@ -579,7 +579,7 @@ Fifty-eight domains: eighteen built, and ten more placed in the order as planned
 | Domain | Kind | Stands on | Scope | Priority |
 |---|---|---|---|---|
 | [molecular-science](domains/molecular-science/) | field | — | Atoms and molecules: their graphs, shapes, energies and motions; proteins and nucleic acids in space; reactions between named molecules and their rates ([ADR 0061](development/decisions/0061-the-domains-of-life.md)); begun with `graphs` and `syntax`, molecules as words of simplices ([ADR 0208](development/decisions/0208-a-grammar-of-molecules-whose-letters-are-simplices.md)) | 1.6 |
-| chemistry | field | molecular-science | Substances in bulk: equilibria, solutions, electrochemistry; inorganic, organic and analytical chemistry | 3.1 |
+| [chemistry](domains/chemistry/) | field | molecular-science | Bulk equilibria, solution speciation, electrochemical energies and currents | 3.1 |
 | condensed-matter | field | — | Crystals and their defects; electronic, magnetic and mechanical properties; materials | 4 |
 | nuclear-physics | field | — | Nuclides, their decays and reactions; radiometric dating | 4 |
 | particle-physics | field | — | The particles and their interactions; scattering | 4 |
