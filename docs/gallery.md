@@ -2974,6 +2974,12 @@ Fit sublimation and vaporization together, withholding two fusion measurements i
 
 [![Temperature and enthalpy estimates with one standard error under five heat capacity and uncertainty assumptions](../assets/gallery/matter-melting-fit.png)](../assets/gallery/matter-melting-fit.png)
 
+### 64.14 Can a decay model predict a weaker pulse?
+
+Fit ten wavelength bands in a [perovskite film](../domains/chemistry/transients/film.md) with four shared decay modes. At one tenth the excitation fluence, changing just the amplitudes gives a late prediction error of 1.025. Fitting the shared dynamics again lowers it to 0.300 in the same signal units. Neither fit identifies the microscopic cause.
+
+[![Late measurements near 775 nanometres and errors for ten spectral bands under two fits](../assets/gallery/matter-film-transfer.png)](../assets/gallery/matter-film-transfer.png)
+
 ## 65. From Molecules to the Microwave Sky
 
 [Reproduce these nine figures](gallery-experiments/) or read the [method survey](chemistry-and-astronomy.md). Panels 4 and 6 use public telescope, survey and gravitational-wave observations. The other panels show calculated examples.
@@ -3267,6 +3273,18 @@ A [filtered sensor network](https://github.com/huangwanhong-maker/morphe/blob/4e
 The [driven qubit example](https://github.com/huangwanhong-maker/physis/blob/fb42249f9c2a6a71a4ce5766ffa0f91ea2a2a381/quantum/divisibility.md) tests whether physical processing of the earlier reduced output can reproduce the later one for all inputs. Between 1.5 and 3.08 the best approximation has half-diamond distance 0.533. An independently simulated measurement gives a lower bound of 0.484. This comparison concerns pairs of channels.
 
 [![Minimum channel distances between five simulated times and a comparison of model, sample estimate and independent lower bound](../assets/gallery/matter-channel-relay.png)](../assets/gallery/matter-channel-relay.png)
+
+### 67.35 One long road changes the hierarchy
+
+The historical [five-city table](https://github.com/huangwanhong-maker/morphe/blob/34842e5a6aa9d77667e6a2a9e4e976e5419143e3/algebra/matroid_geometry.md#historical-road-distance-example) lists Cologne to Geneva as 1,662 km. A route through Paris totals 978 km. Keeping every entry, the best hierarchy needs a change of at least 574.5 km in one pair. Measuring errors as a percentage changes the set of optimal trees.
+
+[![Ten pairs of cities with circles at tabulated distances and squares at the fitted ultrametric under two error criteria](../assets/gallery/matter-road-hierarchies.png)](../assets/gallery/matter-road-hierarchies.png)
+
+### 67.36 What numerical refinement cannot fix
+
+On the [unit three-sphere](https://github.com/huangwanhong-maker/physis/blob/1c4597b6f8c2b7e113f38372ef050f485e7e9d0d/geometry/cartan.md), the differences between successive transport calculations fall by roughly a factor of 16 as steps double. For a gyroscope in Earth orbit the numerical drift agrees with the circular formula to 0.001 milliarcseconds per year. The mission model differs by about 15 in the same units.
+
+[![Convergence of the transported frame and displacement, then two circular calculations compared with Gravity Probe B](../assets/gallery/matter-frame-drift.png)](../assets/gallery/matter-frame-drift.png)
 
 ## 68. Environment, nature and resilience
 
@@ -3608,6 +3626,42 @@ A [satellite disturbance rule](../domains/geography/burn_scar/fires.md) trained 
 
 [![A California grid of hits, misses and false alarms next to specificity inside and outside the mapped fire](../assets/gallery/matter-severity-window.png)](../assets/gallery/matter-severity-window.png)
 
+### 68.57 Whose earnings can we compare?
+
+In the [Job Corps extract](../domains/economics/principal/#job-corps-example), the equal-weight estimate bounds the average gain among those who would work either way between $1.85 and $19.74 per week. Allowing up to 1% in each stratum to work only without the offer admits a negative mean. These bounds depend on the sampling and earnings assumptions.
+
+[![Intervals for average weekly earnings and the fraction gaining under seven selection and outcome definitions](../assets/gallery/matter-earnings-bounds.png)](../assets/gallery/matter-earnings-bounds.png)
+
+### 68.58 What six indicators leave unknown
+
+Withhold the aggregate poverty headcount in [67 complete World Bank records](../domains/social-provision/overlap/mpm.md). The range of feasible headcounts at fixed indicator rates spans almost 70 percentage points in Benin. An independence assumption misses eight reported rates by more than five points.
+
+[![Intervals for 67 published headcounts and independence errors plotted against the interval width](../assets/gallery/matter-service-overlap.png)](../assets/gallery/matter-service-overlap.png)
+
+### 68.59 One storm can dominate a control comparison
+
+Replay [22 Berlin overflow events](../domains/civil-engineering/overflow/berlin.md) through a hypothetical storage tank. The fitted gate admits 40.1 kg more chemical oxygen demand than passive storage in training. Almost all the difference comes from one storm. Across the later ten events it admits 13.2 kg less.
+
+[![Changes in admitted load by event and sensitivity to delayed readings, concentration errors and initial storage](../assets/gallery/matter-capture-gates.png)](../assets/gallery/matter-capture-gates.png)
+
+### 68.60 Missing satellite readings and heat at depth
+
+In the [Palau record](../domains/oceanography/reef_heat/palau.md), daily exposure reports recover the threshold status of all 154 hidden pixel-days. Weekly reports resolve none. In a separate calculation, the underwater record peaks at 7.49 °C-weeks against 4.53 at the surface for the same regional weights.
+
+[![Cumulative distributions of temperature interval widths and heat exposure at the surface and at reef depth](../assets/gallery/matter-reef-records.png)](../assets/gallery/matter-reef-records.png)
+
+### 68.61 Withholding a flight segment raises the error
+
+On [16 March 2022](../domains/climate/moisture/arctic.md), the 22 usable HALO soundings give a transport RMS error of 42.8 kg m⁻¹ s⁻¹ when withheld individually and 181.6 when withheld in four consecutive groups. The largest miss comes 13.3 km from a site sampled five and a half hours earlier. Group omission changes both time and spatial coverage.
+
+[![Arctic launch locations paired with prediction errors for individual and block omissions in time order](../assets/gallery/matter-arctic-flux.png)](../assets/gallery/matter-arctic-flux.png)
+
+### 68.62 A rare plant can be missed even on a return visit
+
+In the [Dutch meadow survey](../domains/ecology/survey/dune.md), one plan with a budget of 40 maximizes the smaller expected species count under two detection scenarios. It cannot observe all three rare taxa. Adding minimum detection requirements for each taxon raises the joint chance to 4% under cover-dependent detection.
+
+[![Expected richness by plot count and joint detection of three rare taxa under two budget policies](../assets/gallery/matter-meadow-design.png)](../assets/gallery/matter-meadow-design.png)
+
 ## 69. Credits
 
 Section 63.19 uses [NASA Exoplanet Archive velocities](../domains/astronomy/radial_velocity/#hd-3651-and-the-keck-upgrade) from Fischer et al. and Howard and Fulton. Section 64.12 draws on [Božinović et al. (2021)](https://doi.org/10.2298/HEMIND210119021B) and the [NIST Bi–Sn assessment](https://www.metallurgy.nist.gov/phase/solder/bisn.html).
@@ -3851,6 +3905,8 @@ Sections 63.16, 67.24–25 and 68.32–36 use the [observation and geometry expe
 Sections 63.15, 64.8–9, 67.23 and 68.28–31 use the [boundaries and measurements experiments](gallery-experiments/README.md#boundaries-and-measurements). All eight figures reproduced byte for byte with GCC and Clang builds.
 
 Sections 63.19, 64.12, 67.29–30 and 68.44–47 use the [prediction and decision experiments](gallery-experiments/README.md#testing-predictions-and-decisions). All eight figures reproduced byte for byte with GCC Release and Clang sanitizer builds in the same plotting environment.
+
+Sections 64.14, 67.35–36 and 68.57–62 use the [incomplete observation experiments](gallery-experiments/#decisions-with-incomplete-observations). The reproduction guide links each source, calculation and license where applicable.
 
 Sections 63.21, 67.32–34 and 68.53–56 use the [assumption comparisons](gallery-experiments/README.md#when-assumptions-change-the-result). GCC Release and Clang sanitizer builds reproduced all eight figures byte for byte in the same plotting environment.
 
