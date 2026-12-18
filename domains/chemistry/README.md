@@ -2,7 +2,7 @@
 
 *Draft · field at height 1 on [molecular science](../molecular-science/).*
 
-[Solution speciation](solutions/) follows proton exchange, electroneutrality and ionic strength. The [electrochemistry library](electrochemistry/) computes reaction energies, currents and diffusion-limited voltammograms. [Thermochemistry](../molecular-science/thermochemistry/) supplies molecular partition functions, gas properties and gas-phase equilibrium. Choose a consistent standard state before combining calculations.
+Start with [calculating energy from an XYZ file](examples/) or the [five numerical experiments](figures/). [Vapour–liquid equilibrium](phases/) includes a Peng–Robinson equation of state and isothermal flash calculations. [Solution speciation](solutions/) follows proton exchange, electroneutrality and ionic strength. The [electrochemistry library](electrochemistry/) computes reaction energies, currents and diffusion-limited voltammograms. [Thermochemistry](../molecular-science/thermochemistry/) supplies molecular partition functions, gas properties and gas-phase equilibrium. Choose a consistent standard state before combining calculations.
 
 ## Build and test
 
@@ -13,6 +13,8 @@ git submodule update --init foundations/calx foundations/morphe foundations/phys
 cmake -S domains/chemistry -B build/chemistry -DCMAKE_BUILD_TYPE=Release -DMOLECULAR_SCIENCE_CHECKS=ON
 cmake --build build/chemistry --parallel 3
 ctest --test-dir build/chemistry --output-on-failure
+python domains/chemistry/tests/check_energy.py build/chemistry/chemistry_energy
+build/chemistry/chemistry_energy rhf domains/chemistry/examples/h2.xyz --forces
 ```
 
 Use `ctest --test-dir build/chemistry -V` for detailed numerical residuals. All tests run offline with the stored fixtures. Optional reference generators have additional Python dependencies listed in each module. Each module is a header-only C++20 library such as `chemistry::solutions`. SI, molar and molecular units differ across the libraries. Each guide declares its input and output conventions.

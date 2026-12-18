@@ -29,3 +29,19 @@ endfunction()
 
 chemistry_module(solutions physis::units)
 chemistry_module(electrochemistry chemistry::solutions physis::units)
+chemistry_module(phases physis::units calx::solvers)
+
+option(CHEMISTRY_FIGURES "Build numerical gallery experiments" OFF)
+if(CHEMISTRY_FIGURES)
+  add_executable(chemistry_figures figures/experiment.cpp)
+  target_link_libraries(chemistry_figures PRIVATE chemistry::electrochemistry chemistry::phases
+    molecular_science::mechanics molecular_science::dynamics molecular_science::sampling
+    molecular_science::thermochemistry molecular_science::electronic)
+endif()
+
+option(CHEMISTRY_TOOLS "Build the XYZ energy calculator" ${CHEMISTRY_TOP_LEVEL})
+if(CHEMISTRY_TOOLS)
+  add_executable(chemistry_energy tools/energy.cpp)
+  target_link_libraries(chemistry_energy PRIVATE molecular_science::quantum_dynamics
+    molecular_science::mechanics molecular_science::thermochemistry)
+endif()

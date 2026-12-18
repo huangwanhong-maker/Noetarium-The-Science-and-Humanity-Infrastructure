@@ -2,7 +2,7 @@
 
 *Status: draft, 2026-12-18.*
 
-For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars) and [astronomy and spaceflight](#63-astronomy-and-spaceflight).
+For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight) and [computational chemistry](#64-computational-chemistry).
 
 These are screenshots of the infrastructure's applications, the three atlases taken on 22 October 2026 from their local servers with the data of that day, the Spiking Simulator and the Complex Atlas on 23 October, the History Complex and the Genome Workbench on 24 October, the Economy Atlas on 24 October and again on 4 November, Cosmopoiesis on 30 October, the Urban Science Workbench on 31 October, and the Body Atlas on 4 November. The search case studies' figures (§13) were drawn on 5 November from their records' results.
 
@@ -2802,7 +2802,41 @@ The [model](../domains/astronomy/large_scale_structure/survey.md) uses the same 
 
 The [network comparison](../domains/astronomy/gravitational_waves/coherent.md) uses GWOSC strain from Hanford and Livingston. The fixed waveform gives a peak coherent signal-to-noise ratio of 23.90 when Hanford trails Livingston by 7.01 ms. Each point uses the best fit over a grid of directions, orientations and arrival times.
 
-## 64. Credits
+## 64. Computational Chemistry
+
+These five experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
+
+### 64.1 Pulling the hydrogen molecule apart
+
+[![Hydrogen molecule potential energy curves and their differences from full configuration interaction](../assets/gallery/chemistry-bond.png)](../assets/gallery/chemistry-bond.png)
+
+The [two-electron calculation](../domains/molecular-science/electronic/) solves the singlet problem in a minimal Gaussian basis. Restricted Hartree–Fock misses the dissociation limit. The second-order correction eventually puts the energy below the exact value for that basis.
+
+### 64.2 Energy and structure in a model liquid
+
+[![Energy fluctuations over 12 ps and a peak at 0.371 nm in the pair distribution](../assets/gallery/chemistry-fluid.png)](../assets/gallery/chemistry-fluid.png)
+
+The [periodic simulation](../domains/molecular-science/dynamics/) starts from a close-packed lattice. After thermal equilibration the bath is removed. The first peak in the pair distribution marks the preferred separation of neighbouring atoms.
+
+### 64.3 Reconstructing a barrier from local samples
+
+[![Overlapping restrained distributions and a reconstructed double-well potential](../assets/gallery/chemistry-umbrella.png)](../assets/gallery/chemistry-umbrella.png)
+
+Each window favours one region of a known double well. The [multistate estimator](../domains/molecular-science/sampling/) combines the 13,200 independent samples. Agreement can be judged against the analytical curve.
+
+### 64.4 Two ways to probe a solution
+
+[![Ideal and activity-corrected acid titration next to a reversible cyclic voltammogram](../assets/gallery/chemistry-cells.png)](../assets/gallery/chemistry-cells.png)
+
+On the left, [ionic interactions](../domains/chemistry/solutions/) change the pH during neutralization. On the right, an independent [electrode simulation](../domains/chemistry/electrochemistry/) reverses the voltage sweep and follows diffusion of the redox pair.
+
+### 64.5 Pressure, temperature and composition
+
+[![Vapour fraction and phase compositions of methane and ethane, and carbon monoxide conversion versus temperature](../assets/gallery/chemistry-phases.png)](../assets/gallery/chemistry-phases.png)
+
+The [first calculation](../domains/chemistry/phases/) holds temperature fixed and finds which phases coexist. The [second](../domains/molecular-science/thermochemistry/) minimizes Gibbs energy for four specified gases. Other allowed species can change the conversion.
+
+## 65. Credits
 
 The screenshots are the infrastructure's, under its MIT licence, except the three that show Pangu-Weather's forecasts (§1.3: earth-15, earth-16 and earth-17). Those are shared under CC BY-NC-SA 4.0, the licence of the model's parameters: for learning and research, not for commercial use. The data in all of them keep their own licences.
 
@@ -2904,7 +2938,7 @@ The screenshots are the infrastructure's, under its MIT licence, except the thre
 | The light of stars (§62) | NASA Kepler mission, long cadence, Data Release 25, from the Mikulski Archive for Space Telescopes (MAST) at STScI, doi:10.17909/T9488N; what is known of each star from the NASA Exoplanet Archive (`cumulative`, `q1_q17_dr25_stellar`), operated by the California Institute of Technology under contract with NASA | NASA science data, free of use; the mission, the archive and the data's DOI acknowledged |
 | Hanford and Livingston strain for GW150914 (§63.6) | [Gravitational Wave Open Science Center](https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/) (LIGO, Virgo and KAGRA), [data and references](../data/registry/gwosc-gw150914.json) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered and combined into a delay scan. |
 
-## 65. Making the Screenshots and Figures
+## 66. Making the Screenshots and Figures
 
 The screenshots were taken with headless Chrome at 1600 × 1000 pixels, driven over the DevTools protocol, and saved as JPEG. The pictures of §41.1 were taken by the Law Studio's drive of its theories (`applications/law-studio/tests/drive-theories.mjs`, at 1500 × 940). Those of §41.2 were taken by its drive of doctrines (`applications/law-studio/tests/drive-doctrine.mjs --model`, at 1500 × 940), on a server with a store of its own, the model asked once from the page with the key kept in the settings folder. The pictures of §43 were taken by the plug-in's drive (`applications/urban-studio/tests/drive-evidence.mjs`), which lays out the example in a scratch store, alters a file on disk and places a claim. Those of §44 were taken by `applications/urban-studio/tests/drive-population.mjs`, which begins a project from the Melbourne template, steps through the four readings, places a source and runs the plan. Those of §45 were taken by `applications/urban-studio/tests/drive-needs.mjs`, which begins a project from the Melbourne template, chooses a strategy on the loop, runs ten generations from the page, opens a need, places it on the map, reads and tests statements of its own, and, with NEEDS_MODEL set, asks a language model once with the key kept in the settings folder. The four earlier pictures at the start of §57 were taken by Koinonia's drive (`applications/koinonia/tests/drive.mjs`, at 1560 × 980) on a society made by `run_case.py four --size 96 --rounds 35 --regime "provision with duty" --free-rider "reads standing"`, with the stand-in for the models. The figures of §38 are SVG drawings of the schema, rendered by headless Chrome on warm paper at 1500 × 950 pixels and saved as JPEG.
 
@@ -2971,3 +3005,5 @@ Glossotheca's pictures (§61.1) were taken on 5 December 2026 in headless Chrome
 The four figures of §62 are not screenshots. They were drawn on 15 December 2026 by `python3 research/experiments/2026-12-15-planets-crossing-their-stars/figures.py`, at 1600 × 1000 pixels, from the experiment's results and, for the first, from Kepler-10's light curve in the data library's cache, flattened by the experiment's program.
 
 The astronomy figures in §63 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). Each program exports the values used in the plot.
+
+The five chemistry figures in §64 were drawn on 18 December 2026 by [render.py](../domains/chemistry/figures/render.py) using numerical results from [experiment.cpp](../domains/chemistry/figures/experiment.cpp).
