@@ -1,0 +1,23 @@
+{
+  "id": "gw170817-low-spin",
+  "domain": "astronomy",
+  "title": "GW170817 source parameters from the low-spin PhenomPNRT analysis at the position of the electromagnetic counterpart",
+  "provider": "LIGO Scientific Collaboration and Virgo Collaboration, LIGO-P1800061-v11",
+  "credit": "GW170817 posterior samples from LIGO and Virgo, Abbott et al. (2019)",
+  "files": [
+    {
+      "url": "https://dcc.ligo.org/public/0150/P1800061/011/low_spin_PhenomPNRT_posterior_samples.dat.gz",
+      "file": "posterior.txt",
+      "gunzip": true,
+      "size": 995104,
+      "sha256": "664e0142ca4ac242f7ef5745556e70b9144c2384446b5ddef48aea22b8ea6762"
+    }
+  ],
+  "format": "Whitespace-separated text with a header and 3,952 draws. The luminosity_distance_Mpc column gives luminosity distance in Mpc under a distance-squared prior.",
+  "coverage": "GW170817 on 17 August 2017, fixed sky position of AT 2017gfo",
+  "licence": "Public data release. No explicit reuse licence stated on the DCC record. Keep the samples in the local cache.",
+  "citation": "Abbott, B. P., et al. (2019), Properties of the Binary Neutron Star Merger GW170817, Physical Review X 9, 011001, https://doi.org/10.1103/PhysRevX.9.011001. Data at https://dcc.ligo.org/LIGO-P1800061/public/.",
+  "used_by": [
+    "domains/astronomy (gravitational_waves)"
+  ]
+}

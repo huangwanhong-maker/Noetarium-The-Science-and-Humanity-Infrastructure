@@ -21,7 +21,7 @@ Explore the [six gallery examples](../../docs/gallery.md#63-astronomy-and-spacef
 | [`celestial_dynamics`](celestial_dynamics/) | Resonant angles and coorbital orbits, frequency analysis and the secular evolution of triples | draft (C++) |
 | [`stellar_dynamics`](stellar_dynamics/) | Galactic fields, orbits, action-based populations, projected Jeans moments, cluster mass spectra and regularized encounters | draft (C++) |
 | [`nuclear`](nuclear/include/astronomy/nuclear/) | Nuclides, reaction networks and energy release | draft (C++) |
-| [`gravitational_waves`](gravitational_waves/network.md) | Coalescence and tidal waveforms, calibrated detector response, timing maps, coherent likelihoods and null projections | draft (C++) |
+| [`gravitational_waves`](gravitational_waves/network.md) | Coalescence and tidal waveforms, calibrated detector response, timing maps, coherent likelihoods, null projections and [standard sirens](gravitational_waves/sirens.md) | draft (C++) |
 | [`cosmology`](cosmology/include/astronomy/cosmology/) | Expansion, nucleosynthesis, recombination, perturbations, matter and microwave spectra, particle meshes, haloes, cosmological inference and [uncalibrated BAO and supernova distances](cosmology/distance_likelihood.md) | draft (C++) |
 | [`large_scale_structure`](large_scale_structure/) | Indexed galaxy pairs, angular selection, redshift-space clustering, bispectra, finite-mock likelihoods and joint galaxy and shear spectra | draft (C++) |
 
