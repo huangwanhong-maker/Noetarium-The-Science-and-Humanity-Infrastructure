@@ -69,3 +69,4 @@ molecular_science_module(syntax LIBRARIES molecular_science::graphs syntaxis::st
 
 molecular_science_module(geometry LIBRARIES molecular_science::graphs calx::linalg calx::optimisation)
 molecular_science_module(dynamics LIBRARIES molecular_science::geometry calx::integrators)
+molecular_science_module(mechanics LIBRARIES molecular_science::geometry)
