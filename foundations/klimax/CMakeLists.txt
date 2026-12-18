@@ -84,6 +84,16 @@ if(KLIMAX_CHECKS)
   calx_add_check(check_klimax_relaxation SOURCES criticality/tests/check_relaxation.cpp LIBRARIES klimax::criticality)
 endif()
 
+klimax_module(zeros LIBRARIES klimax::criticality)
+if(KLIMAX_CHECKS)
+  foreach(topic IN ITEMS contour cumulants lee_yang)
+    calx_add_check(check_klimax_zeros_${topic} SOURCES zeros/tests/check_${topic}.cpp LIBRARIES klimax::zeros)
+  endforeach()
+  calx_add_check(check_klimax_zeros_sampling SOURCES zeros/tests/check_sampling.cpp LIBRARIES klimax::zeros calx::random)
+  add_executable(example_klimax_zeros EXCLUDE_FROM_ALL zeros/examples/ising.cpp)
+  target_link_libraries(example_klimax_zeros PRIVATE klimax::zeros)
+endif()
+
 klimax_module(fluctuations
   LIBRARIES kinesis::transitions calx::linalg)
 if(KLIMAX_CHECKS)

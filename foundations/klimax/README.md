@@ -19,6 +19,8 @@
 
 [Finite-size criticality](criticality/) supplements the renormalization calculations with a joint energy and order-parameter analysis. Estimate Binder crossings and their drift, propagate simulation uncertainty through the root solve and compare with an exactly counted periodic lattice.
 
+[Partition zeros](zeros/) follow Lee–Yang field and Fisher temperature zeros from the same histograms. Check contour counts, high cumulant estimates and crossing drift against an independent transfer matrix and a one-dimensional ring with no positive-temperature transition.
+
 | Module | Scope & Mathematical Core |
 |---|---|
 | `rg` | Laplacian Renormalization Group (Villegas et al. 2023) heat-kernel flow, spectral entropy, specific heat, semigroup error, and Galerkin Kadanoff supernodes; Wilsonian damped Newton–Raphson fixed points + Householder/Francis real Schur stability decomposition (`ising1d`, `wilson_fisher`); empirical multi-scale coupling beta-function & Jacobian flow estimator; Umegaki/Petz conditional-expectation KL loss & DPI $c$-curve monotonicity |
