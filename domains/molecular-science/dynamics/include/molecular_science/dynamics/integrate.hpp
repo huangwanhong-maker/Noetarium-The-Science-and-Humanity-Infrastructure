@@ -117,7 +117,7 @@ inline void drift(State& s, double dt) {
 // and the new gradients for tangent velocities at the end of the step.
 inline void constrain(State& s, const Positions& old, const Step& h, bool tangent) {
   if (h.bonds.empty()) return;
-  for (int k = 0; k < h.iterations; ++k) {
+  for (int k = 0; k <= h.iterations; ++k) {
     bool done = true;
     for (auto [i, j, r] : h.bonds) {
       const auto d = s.x[i] - s.x[j], g = tangent ? d : old[i] - old[j];
@@ -125,6 +125,7 @@ inline void constrain(State& s, const Positions& old, const Step& h, bool tangen
       const double denom = dot(g, d);
       if (!(denom > 0)) throw std::runtime_error("RATTLE rotation too large, reduce step");
       if (std::abs(residual) <= h.tolerance * r * r) continue;
+      if (k == h.iterations) throw std::runtime_error("RATTLE iterations exhausted");
       done = false;
       const double a = 1 / s.masses[i], b = 1 / s.masses[j];
       const Vec3 correction = g * (-residual / ((a + b) * denom * (tangent ? 1. : 2.)));
@@ -141,11 +142,16 @@ inline void constrain(State& s, const Positions& old, const Step& h, bool tangen
 }
 
 template <class Force, class Middle, class Observer>
-Energy run(State& s, Force& force, const Step& h, std::size_t count, Middle middle, Observer& observe) {
+Energy run(State& s, Force& force, const Step& h, std::size_t count, Middle middle, Observer& observe,
+           bool zero_momentum = false) {
   validate_step(s, h);
   auto eval = force(s.x);
   check(eval, s.x.size());
   State next = s;
+  if (zero_momentum) {
+    if (next.v.size() < 2) throw std::invalid_argument("need two atoms to fix momentum");
+    remove_drift(next);
+  }
   constrain(next, s.x, h, true);
   s = next;
   Energy e{eval.energy, kinetic(s), eval.virial};
@@ -191,7 +197,7 @@ Energy langevin(State& s, Force&& force, double dt, std::size_t steps, Bath bath
     if (bath.fix_momentum) remove_drift(a);
     detail::drift(a, dt / 2);
   };
-  return detail::run(s, force, Step{dt}, steps, middle, observe);
+  return detail::run(s, force, Step{dt}, steps, middle, observe, bath.fix_momentum);
 }
 
 // Atomic isotropic Metropolis move for an unconstrained fluid. Propose log(V)

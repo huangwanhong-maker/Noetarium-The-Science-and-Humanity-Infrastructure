@@ -104,5 +104,11 @@ int main() {
     if (i >= 2000) avg += cell.volume();
   }
   s.check("NPT ideal gas mean volume, includes Jacobian", avg / 38000 - 65, .32);
+  State moving{{{}, {1, 0, 0}}, {{1, 0, 0}, {}}, {1, 1}};
+  langevin(moving, free, .001, 1, {300, 0, true}, rng);
+  s.check("constrain COM before first drift", moving.x[0].x + moving.x[1].x - 1, 1e-12);
+  State linear{{{}, {1, 0, 0}}, {{1, 0, 0}, {}}, {1, 1}};
+  verlet(linear, free, {.001, {{0, 1, 1}}, 1e-11, 1}, 0);
+  s.check("last allowed projection counts", norm(linear.v[0] - linear.v[1]), 1e-12);
   return s.done();
 }

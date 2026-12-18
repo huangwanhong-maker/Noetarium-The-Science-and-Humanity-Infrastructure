@@ -67,5 +67,6 @@ int main() {
               read_xyz(in);
             }));
   s.require("refuse implicit hydrogen match", reject([&] { water.check_order({{{8, 0, 2}, {1}, {1}}, {}}); }));
+  s.require("unrepresentable Hessian step", reject([&] { vibrations(potential, fit.positions, masses, 1e-21); }));
   return s.done();
 }

@@ -41,14 +41,18 @@ inline double butler_volmer(double overpotential, double exchange, double alpha,
     return j;
   }
   double lo = std::min(0., overpotential), hi = std::max(0., overpotential);
-  for (int it = 0; it < 110; ++it) {
+  for (;;) {
     double eta = std::midpoint(lo, hi);
+    if (eta == lo || eta == hi) break;
     if (eta + resistance * current(eta) < overpotential)
       lo = eta;
     else
       hi = eta;
   }
-  return current(std::midpoint(lo, hi));
+  const double eta = std::midpoint(lo, hi), j = current(eta);
+  if (!std::isfinite(j) || std::abs(eta + resistance * j - overpotential) > 1e-10 * std::abs(overpotential))
+    throw std::range_error("unresolved ohmic drop");
+  return j;
 }
 
 struct Electrode {

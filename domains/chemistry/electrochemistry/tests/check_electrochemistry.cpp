@@ -48,5 +48,6 @@ int main() {
   s.require("no electrons", refuses([&] { nernst(1, 0, t, 0); }));
   s.require("nonphysical transfer coefficient", refuses([&] { butler_volmer(1, 1, 1.1, t); }));
   s.require("step sign", refuses([&] { voltammetry(e, std::vector<double>{0, 1}, -.01, .01, 100); }));
+  s.check("large resistance voltage balance", butler_volmer(.5, 1, .5, t, 1, 1e35) * 1e35 - .5, 1e-12);
   return s.done();
 }

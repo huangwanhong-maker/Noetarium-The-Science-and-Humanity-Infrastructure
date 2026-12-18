@@ -87,5 +87,11 @@ int main() {
   s.check("harmonic quantum potential energy", energy / 32000 / exact - 1, .045);
   s.check("centroid-virial quantum kinetic energy", kinetic / 32000 / exact - 1, .025);
   s.require("staging both accepts and rejects", accepted > 2000 && accepted < 34000);
+  s.check("BAR with a single high-energy clash", bar(Values{0, 0, 1e40}, Values{0, 0}).delta - std::log(1.5), 1e-11);
+  auto shifted = mbar({{1e16, -1e16}}, std::array<std::size_t, 1>{2});
+  auto combined = shifted.reweight(Values{1e16, -1e16});
+  s.check("large shared sample offsets", combined.effective_count - 2, 1e-12);
+  auto large = mbar({{0, 0}}, std::array<std::size_t, 1>{2}).reweight(Values{1e16, 1e16});
+  s.check("normalized despite target offset", large.mean(Values{1, 1}) - 1, 1e-12);
   return s.done();
 }

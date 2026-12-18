@@ -51,9 +51,14 @@ inline void validate(const Mixture& mix) {
 inline Solution evaluate(const Mixture& mix, double ph, double strength, Model model) {
   auto g = [&](double z) { return log_gamma(z, strength, model); };
   const double h = std::pow(10., -ph - g(1)), oh = std::pow(10., ph - mix.pkw - g(-1));
-  Solution state{ph, h, oh, (h + oh) / 2, h - oh, {}};
+  Solution state{ph, h, oh, (h + oh) / 2, 0, {}};
+  double compensation = 0;
   auto add = [&](double c, double z) {
-    state.charge_residual += c * z;
+    // Neumaier compensation retains small populations between cancelling terms.
+    const double before = state.charge_residual, term = c * z;
+    state.charge_residual += term;
+    compensation += std::abs(before) >= std::abs(term) ? (before - state.charge_residual) + term
+                                                       : (term - state.charge_residual) + before;
     state.strength += .5 * z * z * c;
   };
   for (auto ion : mix.spectators)
@@ -78,6 +83,7 @@ inline Solution evaluate(const Mixture& mix, double ph, double strength, Model m
     }
     state.populations.push_back(std::move(c));
   }
+  state.charge_residual = (state.charge_residual + compensation) + (h - oh);
   if (!std::isfinite(state.strength + std::abs(state.charge_residual))) throw std::domain_error("concentration overflow");
   return state;
 }
@@ -121,7 +127,8 @@ inline Precipitate precipitate(double cations, double anions, int a, int b, doub
     throw std::invalid_argument("invalid solubility inputs");
   const double upper = std::min(cations / a, anions / b);
   // Solve for the amount still dissolved, avoiding cancellation at low solubility.
-  const double c0 = std::max(0., cations - a * upper), d0 = std::max(0., anions - b * upper);
+  const double c0 = cations / a <= anions / b ? 0. : std::max(0., cations - a * upper);
+  const double d0 = anions / b <= cations / a ? 0. : std::max(0., anions - b * upper);
   auto residual = [&](double amount) {
     return a * std::log10(c0 + a * amount) + b * std::log10(d0 + b * amount) - log10_ksp;
   };

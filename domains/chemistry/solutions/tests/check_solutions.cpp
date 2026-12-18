@@ -46,5 +46,9 @@ int main() {
   s.require("Davies limit", refuses([] { speciate({{}, {{.8, 1}, {.8, -1}}}, Model::davies); }));
   s.require("negative input", refuses([] { speciate({{{-1., 0, {7}}}, {}}); }));
   s.require("invalid stoichiometry", refuses([] { precipitate(.1, .2, 0, 2, -10); }));
+  s.check("neutral spectators preserve tiny water charge", speciate({{}, {{.1, 1}, {.1, -1}}, 39}).ph - 19.5, 1e-12);
+  auto limiting = precipitate(.21, 1., 3, 1, -50);
+  s.check("trace limiting ion with excess counterion", 3 * std::log10(limiting.cation) + std::log10(limiting.anion) + 50,
+          1e-12);
   return s.done();
 }

@@ -70,13 +70,15 @@ Vibrations vibrations(Potential&& potential, Positions x, std::span<const double
   for (std::size_t i = 0; i < n; ++i) {
     auto& q = x[i / 3][i % 3];
     const auto q0 = q;
+    if (!(q0 + step > q0 && q0 - step < q0 && std::isfinite(q0 + step) && std::isfinite(q0 - step)))
+      throw std::invalid_argument("unresolved Hessian step");
     q = q0 + step;
     const auto plus = eval();
     q = q0 - step;
     const auto minus = eval();
     q = q0;
     for (std::size_t j = 0; j < n; ++j)
-      h(j, i) = (minus.forces[j / 3][j % 3] - plus.forces[j / 3][j % 3]) / (2 * step);
+      h(j, i) = (minus.forces[j / 3][j % 3] - plus.forces[j / 3][j % 3]) / ((q0 + step) - (q0 - step));
   }
   for (std::size_t i = 0; i < n; ++i)
     for (std::size_t j = 0; j <= i; ++j) {

@@ -59,13 +59,14 @@ inline Bennett bar(Series forward, Series reverse) {
   double hi =
       std::max(*std::max_element(forward.begin(), forward.end()), -*std::min_element(reverse.begin(), reverse.end()));
   double a = 0, b = 0, f = 0;
-  for (int it = 0; it < 100; ++it) {
+  for (;;) {
     f = std::midpoint(lo, hi);
     a = b = 0;
     for (auto w : forward)
       a += detail::fermi(w - f + m);
     for (auto w : reverse)
       b += detail::fermi(w + f - m);
+    if (a == b || f == lo || f == hi) break;
     if (a < b)
       lo = f;
     else
@@ -73,6 +74,7 @@ inline Bennett bar(Series forward, Series reverse) {
   }
   const double overlap = a / forward.size() + b / reverse.size();
   if (!(overlap > 1e-12)) throw std::domain_error("BAR has no resolvable overlap");
+  if (std::abs(a - b) > 1e-8 * (a + b)) throw std::domain_error("BAR root below numerical resolution");
   return {f, overlap};
 }
 struct Reweighted {
@@ -86,7 +88,7 @@ struct Reweighted {
 };
 struct Mbar {
   Values free_energy;
-  Values log_denominator;
+  Values log_denominator, reference; // per-sample denominators after subtracting the reference potential
   std::vector<Values> overlap;
   double gap;
   int iterations;
@@ -95,11 +97,18 @@ struct Mbar {
     if (target.size() != log_denominator.size()) throw std::invalid_argument("target size mismatch");
     Values p(target.size());
     for (std::size_t i = 0; i < p.size(); ++i)
-      p[i] = -target[i] - log_denominator[i];
-    const double logz = detail::lse(p);
+      p[i] = (reference[i] - target[i]) - log_denominator[i];
+    const double top = *std::max_element(p.begin(), p.end());
+    double total = 0;
+    for (double& a : p) {
+      a = std::exp(a - top);
+      total += a;
+    }
+    if (!(total > 0 && std::isfinite(total))) throw std::domain_error("invalid target weights");
+    const double logz = top + std::log(total);
     double sq = 0;
     for (auto& a : p) {
-      a = std::exp(a - logz);
+      a /= total;
       sq += a * a;
     }
     return {-logz, 1 / sq, std::move(p)};
@@ -126,12 +135,12 @@ inline Mbar mbar(const std::vector<Values>& u, std::span<const std::size_t> coun
   for (int it = 1; it <= limit; ++it) {
     for (std::size_t a = 0; a < n; ++a) {
       for (std::size_t i = 0; i < k; ++i)
-        col[i] = log_count[i] + f[i] - u[i][a];
+        col[i] = log_count[i] + f[i] - (u[i][a] - u[0][a]);
       denom[a] = detail::lse(col);
     }
     for (std::size_t i = 0; i < k; ++i) {
       for (std::size_t a = 0; a < n; ++a)
-        row[a] = -u[i][a] - denom[a];
+        row[a] = (u[0][a] - u[i][a]) - denom[a];
       next[i] = -detail::lse(row);
     }
     const double gauge = next.front();
@@ -141,7 +150,7 @@ inline Mbar mbar(const std::vector<Values>& u, std::span<const std::size_t> coun
       change = std::max(change, std::abs(next[i] - f[i]));
     }
     if (change < tolerance) {
-      Mbar result{f, denom, std::vector<Values>(k, Values(k)), 1, it};
+      Mbar result{f, denom, u[0], std::vector<Values>(k, Values(k)), 1, it};
       std::vector<Values> w;
       for (auto& state : u)
         w.push_back(result.reweight(state).probability);
