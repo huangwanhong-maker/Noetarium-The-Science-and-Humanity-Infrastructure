@@ -1,6 +1,6 @@
 # ecology
 
-*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its eleven C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
+*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its twelve C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
 
 For a landscape assessment, begin with [physical ecosystem accounts](accounts/) to separate changes in area, condition, data coverage, carbon stocks and actual service flows. Use [dynamic occupancy](occupancy/) when field visits can miss a species. Compare [conservation portfolios](conservation/) across scenarios, with explicit targets and costs. Each guide includes assumptions, a C++ example and an optional independent Python reference calculation.
 
@@ -19,6 +19,7 @@ For a landscape assessment, begin with [physical ecosystem accounts](accounts/) 
 | `taxonomy` | Individuals named at species, genus and family, a rank possibly unknown; tallies at a rank with the unnamed apart; a species given two genera refused; taxonomic distinctness Δ⁺, Λ⁺ and Δ* (Warwick and Clarke) and the funnel of random draws from a master list | draft (15 checks) |
 | `biodiversity` | An assemblage's Hill numbers of orders 0, 1, 2 at a rank, counted and estimated, with its coverage and Chao1 (tyche's `classes`); areas compared at one common coverage, set by the areas large enough; the partition among areas, equally weighted, with its overlaps | draft (18 checks) |
 | `populations` | Stage-classified models from vital rates (Lefkovitch); λ, the stable structure, reproductive values, sensitivities and elasticities to entries and to vital rates (calx's non-negative matrices); life expectancy by stage and R₀; projection with an input and its equilibrium; what a constant input sustains and its exact sensitivities; demographic stochasticity. Logistic, delayed and harvested growth, Fisher–KPP spread: planned | draft (24 checks) |
+| [`forest_analysis`](forest/analysis/) | Permanent plot remeasurement, pulse-aware lidar profiles, held-out biomass calibration, stratified estimates with auxiliary maps and small-area estimation | draft (230 checks) |
 | `forest` | A forest as an inventory of trees: allometry as declared schemes (biomass, roots, carbon; height and crown where a scheme states them), with the rank each estimate matched and the range of its source; composition against declared limits by rank; size classes; increments from one inventory; the stock of carbon; the forest's future with exact moments, the planting that holds carbon, and the stage model a forest implies; crowns on a grid, and the canopy the residents of each cell live under | draft (48 checks) |
 | `connectivity` | Habitat as a network: the integral index and the probability of connectivity with each patch's importance split into intra, flux and connector parts; least-cost distances (morphe's Dijkstra) and circuit theory's effective resistances and current on resistance grids (physis's Kirchhoff networks) | draft (22 checks) |
 | `communities` | [Metapopulation capacity and community dynamics](communities/include/ecology/communities/communities.hpp), interior equilibria and stability bounds | draft (10 checks) |
@@ -41,7 +42,7 @@ cmake --build build/ecology --parallel 2
 ctest --test-dir build/ecology --output-on-failure
 ```
 
-The eleven programs exercise 381 checks. Add `-R '^check_ecology_(accounts|occupancy|conservation)$'` to the CTest command to select the three monitoring and planning programs. They need no external datasets.
+The fifteen programs exercise 611 checks. Add `-R '^check_ecology_(accounts|occupancy|conservation|forest_.*)$'` to the CTest command to select the seven monitoring, forest analysis and planning programs. They need no external datasets.
 
 ## 3. Dependencies
 

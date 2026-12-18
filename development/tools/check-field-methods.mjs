@@ -31,7 +31,8 @@ suites.set('environment', [
   ['domains/geography', 'geography', ['overlay', 'remote_sensing']],
   ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment']],
   ['domains/hydrology', 'hydrology', ['stormwater', 'water_security']],
-  ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts']],
+  ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'forest_remeasurement',
+    'forest_lidar', 'forest_estimation', 'forest_calibration']],
   ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways']],
   ['domains/air-quality', 'air_quality', ['monitoring']],
 ]);
