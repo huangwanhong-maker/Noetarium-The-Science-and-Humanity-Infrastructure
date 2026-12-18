@@ -1,5 +1,7 @@
 # Temperature replica exchange
 
+[Nonequilibrium switching](switching.md) estimates free-energy differences from driven forward and reverse paths. It tracks protocol work, integration error and heat separately.
+
 The C++20 target `molecular_science::exchange` runs temperature replica-exchange molecular dynamics (REMD) on a common potential. It composes [Langevin propagation](../dynamics/) with Metropolis exchanges, tracks walker round trips and calls [sampling MBAR](../sampling/) to combine equilibrium configurations. The accompanying block jackknife keeps all temperature slots together when estimating uncertainty.
 
 For a finite-grid [particle mesh](../mesh/) field, keep the default `fix_momentum=false`. Residual forces from charge assignment can give the final kick a small net momentum even after the thermostat removes centre-of-mass motion. Check net force as the mesh is refined.

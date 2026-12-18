@@ -29,7 +29,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`dynamics`](dynamics/) | Velocity Verlet, [multiple time steps and velocity rescaling](dynamics/respa.md), bond constraints, Langevin baths, Monte Carlo volume changes and trajectory statistics | draft |
 | [`spectra`](spectra/) | Vibrational and infrared spectra from velocities, dipoles and charge currents with sampling and aliasing checks | draft |
 | [`sampling`](sampling/) | Umbrellas, metadynamics, free-energy estimators, window overlap and quantum path-integral Monte Carlo | draft |
-| [`exchange`](exchange/) | Replica exchange, temperature reweighting, round trips and synchronized block uncertainty estimates | draft |
+| [`exchange`](exchange/) | Replica exchange, [nonequilibrium switching](exchange/switching.md), temperature reweighting, round trips and synchronized block uncertainty estimates | draft |
 | [Double factorization](electronic/factorization.md) | Compressed electron repulsion integrals, RHF and MP2 energies, operator normalization and storage ranks | draft |
 | [`electronic`](electronic/) | Hückel, s and p Gaussian integrals, RHF, MP2, two-electron singlet CI, densities, charges and dipoles | draft |
 | [`response`](response/response.md) | Singlet and triplet CIS and TDHF excitations, oscillator strengths, transition orbitals, polarizabilities and dispersion | draft |
