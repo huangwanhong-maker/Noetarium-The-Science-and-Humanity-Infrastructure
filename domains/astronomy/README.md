@@ -24,7 +24,7 @@ Explore the [six gallery examples](../../docs/gallery.md#63-astronomy-and-spacef
 | [`stellar_dynamics`](stellar_dynamics/) | Galactic fields, orbits, action-based populations, projected Jeans moments, cluster mass spectra and regularized encounters | draft (C++) |
 | [`nuclear`](nuclear/include/astronomy/nuclear/) | Nuclides, reaction networks and energy release | draft (C++) |
 | [`gravitational_waves`](gravitational_waves/network.md) | Coalescence and tidal waveforms, calibrated detector response, timing maps, coherent likelihoods, null projections, [standard sirens](gravitational_waves/sirens.md) and [pulsar timing arrays](gravitational_waves/pulsar_timing.md) | draft (C++) |
-| [`cosmology`](cosmology/include/astronomy/cosmology/) | Expansion, nucleosynthesis, recombination, [neutral hydrogen at 21 cm](cosmology/hydrogen21.md), perturbations, matter and microwave spectra, particle meshes, haloes, cosmological inference and [uncalibrated BAO and supernova distances](cosmology/distance_likelihood.md) | draft (C++) |
+| [`cosmology`](cosmology/include/astronomy/cosmology/) | Expansion, nucleosynthesis, recombination, [neutral hydrogen at 21 cm](cosmology/hydrogen21.md), perturbations, matter and microwave spectra, [masked spin correlations](cosmology/spin_spectra.md), particle meshes, haloes, cosmological inference and [uncalibrated BAO and supernova distances](cosmology/distance_likelihood.md) | draft (C++) |
 | [`large_scale_structure`](large_scale_structure/) | Indexed galaxy pairs, angular selection, redshift-space clustering, bispectra, finite-mock likelihoods and joint galaxy and shear spectra | draft (C++) |
 
 ## 2. Dependencies
