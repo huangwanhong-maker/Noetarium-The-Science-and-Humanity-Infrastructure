@@ -55,7 +55,7 @@ suites.set('environment', [
     'forest_lidar', 'forest_allometry', 'forest_estimation', 'forest_calibration', 'forest_census', 'forest_deadwood',
     'forest_stand', 'forest_resilience', 'foodweb_trophic', 'foodweb_flows',
     'foodweb_uncertainty', 'foodweb_interactions', 'foodweb_stability', 'foodweb_seasonal']],
-  ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways']],
+  ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways', 'index_support', 'support_design']],
   ['domains/air-quality', 'air_quality', ['monitoring', 'retrieval_columns', 'retrieval_optimal', 'retrieval_footprints']],
   ['domains/urban-science', 'urban', ['thermal', 'journeys', 'reliability', 'bikeshare', 'services', 'heat_routes', 'heat_routes_shade', 'heat_routes_access',
     'segregation', 'segregation_assignment', 'segregation_bounds', 'segregation_change']],

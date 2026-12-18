@@ -9,6 +9,7 @@ Compare changing hazards, the people and assets exposed to them, and decisions t
 | How often will a threshold be exceeded? | [`climate_risk::hazards`](hazards.md) | Annual maxima, covariate-dependent frequency curves, conditional bootstrap and design-life risk |
 | Do high water and intense rain occur together? | [`climate_risk::compound`](hazards.md#compound-hazards) | A joint distribution for paired maxima and one-to-one event matching at specified time lags |
 | Who or what is exposed? | [`climate_risk::exposure`](pathways.md#losses-and-service) | Group damage and interruption, annual aggregate and largest occurrence, layered cover and empirical tail means |
+| Can an index direct support to regions facing large losses? | [`climate_risk::index_support`](index_support.md) | Trigger design, annual budgets, missed support, interval bounds and a [Burkina Faso maize example](harvest.md) |
 | When should a project change course? | [`climate_risk::pathways`](pathways.md#decisions-and-lead-times) | Persistent triggers, lead times, project cash flows, service constraints, dominance and worst-case regret |
 
 ## Run the checks
