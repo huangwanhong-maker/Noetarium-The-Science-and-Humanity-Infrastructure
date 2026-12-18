@@ -20,7 +20,7 @@ suites.set('fields', [
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'records', 'currents', 'rare', 'process_tensor', 'maxwell',
     'surface_geometry', 'bending', 'circle_bending', 'shape_relaxation', 'bending_modes', 'shape_uncertainty',
     'whitney', 'vector_heat', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
-    'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
+    'wilson_fermion', 'pseudofermion', 'uniformization', 'sheet_flow', 'sheet_solutions', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
     'gaussian', 'gaussian_monitoring', 'periods', 'jacobian', 'flat_torus', 'causal_triangulation', 'fixed_area']],
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra', 'distribution',
     'orbit_determination', 'asteroseismology', 'photometry', 'emission_lines', 'variability', 'transit_inference', 'reconstruction', 'cosmology_dispersion', 'cosmology_burst_search', 'cosmology_expansion']],
