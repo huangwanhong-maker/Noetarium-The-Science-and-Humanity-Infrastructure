@@ -8,6 +8,7 @@
 |---|---|---|
 | Cartography and GIS | Map design; map projections; spatial data models (vector and raster); polygons on rasters and areas on the sphere; joins of data to places; zonal statistics (fields summarised over regions on the sphere); coordinate reference systems in practice; spatial analysis and spatial statistics | draft for [exact planar overlay and conservative remapping](overlay/) in C++ and projections, rasters, joins and spherical zonal statistics in JavaScript |
 | Landscape analysis | Mapped patch structure, the effect of a single-cell change, coverage bounds and tests across thresholds | [draft in C++](landscape/) |
+| Geographic grids | Conservative mean and total transfer on an ellipsoid, subcell reconstruction, sensitivity to shared errors and fractional coverage | [draft in C++](remap/) |
 | Change of support | Bayesian count disaggregation, exact control totals, joint uncertainty across target areas and a Melbourne census holdout | [draft in C++](disaggregation/) |
 | Spatial analysis | Conditional spatial scans for counts or binary marks, strata, Euclidean distances and travel-time catchments | [draft in C++](scan/) |
 | Terrain connectivity | Water levels, barrier crossings, area, volume and exact effects of closing individual links and cells | [draft in C++](terrain/) |
