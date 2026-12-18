@@ -4,6 +4,8 @@ How much of a mapped class lies in connected patches? Which individual cells joi
 
 Use `geography::landscape` with C++20. The frame is a projected rectangle divided into equal cells, in **metres**. Supply horizontal width followed by vertical height. Reproject first when working with geographic coordinates. All site indices are row-major. A patch stays inside the open frame. Inferences about connections through the unobserved exterior require a larger frame.
 
+[Image persistence](persistence.md) extends this analysis to uncertain values and variable thresholds. It locates distinct patch and hole anchors and bounds the mass connected to each anchor.
+
 ## An example with a missing cell
 
 ```cpp

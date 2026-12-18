@@ -25,6 +25,8 @@
 
 Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. For sites, catchments and networks use [`geography::scan`](scan/) to compare local event counts with their denominators while accounting for the full window search. Use [`geography::landscape`](landscape/) for class-specific effective mesh size, bottlenecks, single-cell gains and losses, missing data and conditional block permutations. These C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
 
+Use [image persistence](landscape/persistence.md) to locate separate patches and enclosed gaps that survive uncertainty in site values and coverage. The worked satellite example reports core and possible areas across a threshold band.
+
 Use [`geography::disaggregation`](disaggregation/) to estimate counts under new boundaries and retain joint uncertainty when aggregating predicted areas. The [Melbourne validation](disaggregation/melbourne.md) tests predictions on 61 withheld source areas and reconstructions on 1,967 finer areas.
 
 Use [`geography::trajectories`](trajectories/) to analyze an irregular history at a site or cell. The Wallaby Creek example compares 25 years of satellite vegetation indices with a documented disturbance and evaluates forecasts on five held-out years.

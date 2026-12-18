@@ -8,5 +8,7 @@ target_include_directories(geography_landscape INTERFACE ${CMAKE_CURRENT_SOURCE_
 target_compile_features(geography_landscape INTERFACE cxx_std_20)
 target_link_libraries(geography_landscape INTERFACE klimax::criticality calx::random)
 if(GEOGRAPHY_CHECKS)
+  calx_add_check(check_geography_region_witnesses SOURCES tests/check_region_witnesses.cpp LIBRARIES geography::landscape geography::disaggregation)
+  calx_add_check(check_geography_image_persistence SOURCES tests/check_image_persistence.cpp LIBRARIES geography::landscape morphe::topology)
   calx_add_check(check_geography_landscape SOURCES tests/check_landscape.cpp LIBRARIES geography::landscape)
 endif()
