@@ -36,7 +36,7 @@ suites.set('fields', [
 suites.set('environment', [
   ['domains/geography', 'geography', ['overlay', 'disaggregation', 'remote_sensing', 'sar', 'scan', 'landscape', 'trajectories',
     'image_persistence', 'region_witnesses', 'connection', 'bottlenecks', 'routing', 'transport']],
-  ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk']],
+  ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk', 'footprints']],
   ['domains/hydrology', 'hydrology', ['stormwater', 'water_security', 'river_oxygen', 'river_treatment', 'stream_metabolism', 'metabolism_fit', 'oxygen_monitor']],
   ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'forest_remeasurement',
     'forest_lidar', 'forest_allometry', 'forest_estimation', 'forest_calibration', 'forest_census', 'forest_deadwood',
