@@ -1,4 +1,4 @@
-# Planar cell sheets and the geometry of landmarks.
+# Cell sheets, morphometrics and botanical growth.
 cmake_minimum_required(VERSION 3.20)
 project(developmental_biology LANGUAGES CXX)
 
@@ -33,6 +33,7 @@ endfunction()
 
 developmental_biology_module(tissues physis::computational_geometry)
 developmental_biology_module(growth calx::linalg)
+developmental_biology_module(botany morphe::algebra physis::geometry)
 if(DEVELOPMENTAL_BIOLOGY_CHECKS)
   calx_add_check(check_developmental_biology_deformation SOURCES growth/tests/check_deformation.cpp
                  LIBRARIES developmental_biology::growth)

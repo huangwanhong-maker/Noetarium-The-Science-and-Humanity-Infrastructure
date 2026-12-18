@@ -24,7 +24,7 @@ const projects = [
   ['domains/chemistry', 'chemistry', ['titration', 'interface', 'confinement']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
     'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa']],
-  ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'deformation', 'outlines']],
+  ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'deformation', 'outlines', 'botany']],
 ];
 
 const tmp = join(build, 'tmp');

@@ -2,9 +2,9 @@
 
 *Draft. Field at height 2, on cell biology.* How an organism forms from one cell: positions read from gradients, patterns that make themselves, clocks that segment a body, fates chosen and kept, tissues that grow and rearrange, and plants that grow by rewriting. Embryology, morphogenesis and regeneration are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is in tier 4 of the [README's order](../../README.md#46-the-order-of-implementation).
 
-The first executable modules cover [tissue mechanics](tissues/) and
-[landmark shape analysis](growth/). Their inputs are planar coordinates
-and cell boundaries. Both work with synthetic examples and require no
+The executable modules cover [tissue mechanics](tissues/), [shape
+analysis](growth/) and [botanical growth](botany/). They use coordinates,
+cell boundaries or growth rules. Their synthetic examples require no
 external data. See [decision 0258](../../development/decisions/0258-tissue-mechanics-and-shape.md).
 
 ## 1. Purpose
@@ -23,23 +23,23 @@ external data. See [decision 0258](../../development/decisions/0258-tissue-mecha
 | `clocks` | The segmentation clock: oscillators with delayed autorepression, their coupling and synchrony, the clock and wavefront, and the size of segments | planned |
 | `fate` | Fates as attractors of regulatory networks from cell biology, the landscape, decisions under noise; lineage trees from recorded barcodes | planned |
 | [`tissues`](tissues/) | Cell sheet energy, forces, directional stiffness, relaxation, T1 exchange and cell division | draft |
-| [`growth`](growth/) | Centroid size, Kendall shape geometry, tangent PCA and allometry | draft |
-| Plant architecture | L-systems, phyllotaxis and packing | planned |
+| [`growth`](growth/) | Kendall shape geometry, tangent PCA, allometry, local strain and elliptic Fourier contours | draft |
+| [`botany`](botany/) | L-systems, branching architecture, gap insertion, phyllotaxis and packing on curved surfaces | draft |
 
 ## 3. Dependencies
 
 | Source | What developmental biology uses from it |
 |---|---|
 | cell-biology | Regulatory networks, signalling, the cell cycle, the states of cells |
-| morphe | `formal` (rewriting, to be extended there to parallel rewriting for L-systems), `topology` (cell complexes and local moves on them) |
+| morphe | Exact integer matrices for parallel substitution counts and growth recurrences |
 | physis | `chemistry` (reaction–diffusion, Turing's condition), `continuum` (diffusion), `mechanics` (the forces of the vertex model), `dynamics` (delay equations, planned there) |
 | calx | Integrators, optimisation, linear algebra |
 
 ## 4. Building the examples and checks
 
-The header-only C++20 targets are `developmental_biology::tissues` and
-`developmental_biology::growth`. The current code uses physis planar
-geometry and calx linear algebra. The cell biology relationship is
+The header-only C++20 targets are `developmental_biology::tissues`,
+`developmental_biology::growth` and `developmental_biology::botany`.
+They use physis geometry, morphe algebra and calx linear algebra. The cell biology relationship is
 conceptual until that domain supplies a compatible state model.
 
 ```sh
