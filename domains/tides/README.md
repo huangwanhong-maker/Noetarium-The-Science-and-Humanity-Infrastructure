@@ -1,6 +1,12 @@
-# tides
+# Tides and coastal high waters
 
-*Status: planned. Bridge, height 3.* The tides of the ocean and the atmosphere, where astronomy, geodesy, oceanography and meteorology meet.
+*Draft, bridge at height 3.* Link `tides::analysis` for C++20 tools to analyze water levels and currents. The first two guides cover [harmonic estimation and surge dependence](analysis.md) and [three years at Charleston](charleston.md). Read sea levels on one vertical datum and times on one uniform clock. These offline research calculations have no operational flood warning or navigation function.
+
+```sh
+cmake -S domains/tides -B build/tides -DCMAKE_BUILD_TYPE=Release
+cmake --build build/tides --parallel 2
+ctest --test-dir build/tides --output-on-failure
+```
 
 ## 1. Scope
 
@@ -8,11 +14,15 @@
 |---|---|
 | `potential` | The tide-generating potential in spherical harmonics, the equilibrium tide, and the Doodson arguments |
 | `constituents` | Tidal constituents and nodal modulation |
-| `analysis` | Tidal analysis and prediction |
+| [`analysis`](analysis.md) | Implemented. Irregular harmonic regression, current ellipses, high-water cycles, surge dependence and threshold exposure |
 | `dynamic` | Dynamic ocean tides |
 | `atmospheric` | Atmospheric tides |
 
+The other four modules remain planned. Supply the constituent speeds, modulations, reference epoch, water levels and datum externally.
+
 ## 2. Dependencies
+
+The implemented checks and estimators use Calx verification and linear algebra. The full bridge has the following intended scientific inputs.
 
 | Source | What tides uses from it |
 |---|---|

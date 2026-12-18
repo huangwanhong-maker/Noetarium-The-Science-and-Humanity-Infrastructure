@@ -1,7 +1,7 @@
 {
   "name": "tides",
   "kind": "bridge",
-  "status": "planned",
+  "status": "draft",
   "depends": [
     "astronomy",
     "geodesy",

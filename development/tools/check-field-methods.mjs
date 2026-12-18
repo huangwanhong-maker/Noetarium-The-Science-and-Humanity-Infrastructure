@@ -45,6 +45,7 @@ suites.set('environment', [
     'remote_sensing', 'sar', 'interferometry', 'motion', 'scan', 'landscape', 'trajectories',
     'image_persistence', 'region_witnesses', 'connection', 'bottlenecks', 'routing', 'transport']],
   ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk', 'footprints', 'reconstruction', 'network']],
+  ['domains/tides', 'tides', ['harmonics', 'uncertainty', 'surges']],
   ['domains/hydrology', 'hydrology', ['stormwater', 'inlets', 'inundation', 'response', 'response_fit', 'delivery', 'water_security', 'river_oxygen', 'river_treatment', 'stream_metabolism', 'metabolism_fit', 'oxygen_monitor']],
   ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'flux', 'tree_rings', 'forest_remeasurement',
     'forest_lidar', 'forest_allometry', 'forest_estimation', 'forest_calibration', 'forest_census', 'forest_deadwood',
