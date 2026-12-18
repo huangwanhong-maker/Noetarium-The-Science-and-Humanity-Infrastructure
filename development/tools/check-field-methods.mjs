@@ -33,7 +33,7 @@ suites.set('fields', [
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/chemistry', 'chemistry', ['activity', 'miscibility', 'titration', 'speciation', 'interface', 'confinement', 'transport', 'impedance',
-    'aerosol', 'activation', 'partition', 'uptake', 'sections', 'alloys', 'alloys_equilibrium', 'alloys_transitions', 'alloys_balance', 'alloys_sensitivity',
+    'aerosol', 'activation', 'partition', 'uptake', 'sections', 'thermonet', 'thermonet_inference', 'alloys', 'alloys_equilibrium', 'alloys_transitions', 'alloys_balance', 'alloys_sensitivity',
     'isotopes', 'isotopes_inference']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
     'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'exchange', 'switching', 'hamiltonian', 'vibronic',

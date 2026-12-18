@@ -8,6 +8,8 @@ Start with [calculating energy from an XYZ file](examples/) or the [five numeric
 
 [Atmospheric aerosol chemistry](aerosol/) follows organic vapours into particles, including competition among size classes, changes in temperature and dilution. It connects dry composition to humidity growth and cloud activation. The [Southern Ocean observation study](aerosol/ace.md) compares alternative particle mixing assumptions on later expedition dates.
 
+[Thermochemical networks](thermonet/) reconcile calorimetry, equilibrium and heat-capacity measurements across temperatures, including shared measurement errors. An example predicts the melting temperature and fusion enthalpy of vanillin from vapor pressure and calorimetry.
+
 [Isotope mass spectrometry](isotopes/) predicts fine and unresolved isotope patterns, integrates finite-resolution ion signals, separates two known sources and compares measurements with uncertainty on both axes. The examples use noble-gas spectra and atmospheric nitrate.
 
 [Binary alloy equilibria](alloys/) connect composition and temperature to phase stability, chemical potentials, equilibrium heat capacity and latent heat. A tin–bismuth example compares predicted liquidus temperatures against differential scanning calorimetry.
