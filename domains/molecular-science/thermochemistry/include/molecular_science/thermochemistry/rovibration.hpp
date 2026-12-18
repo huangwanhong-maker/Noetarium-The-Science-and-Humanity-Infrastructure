@@ -224,10 +224,8 @@ inline MolecularState rovibrational_gas(const Molecule& molecule, const Rovibrat
     throw std::invalid_argument("expected a diatomic, explicit homonuclear spin weights and valid tolerance");
   nuclear_detail::positive(molecule.rotation_cm.front());
   nuclear_detail::positive(molecule.vibration_cm.front());
-  auto external = molecule;
-  external.rotation_cm.clear();
-  external.vibration_cm.clear();
-  external.symmetry = 1;
+  // The coupled spectrum already includes rotation, vibration and spin weights.
+  const Molecule external{molecule.molar_mass, {}, 1, {}, molecule.electronic, molecule.electronic_energy};
   auto state = ideal_gas(external, temperature, pressure);
   const auto q = levels.sum(temperature, spin.value_or(SpinWeights{}));
   if (!(q.angular_tail_bound <= tolerance && q.wall_weight <= tolerance && q.high_frequency_weight <= tolerance))

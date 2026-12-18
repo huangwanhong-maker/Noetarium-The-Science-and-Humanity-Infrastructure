@@ -160,6 +160,12 @@ void radial_checks(Suite& s) {
   s.require("angular and grid tail diagnostics", q.angular_tail_bound < 1e-12 &&
             q.wall_weight < 1e-15 && q.high_frequency_weight < 1e-15 && q.ceiling_over_kt > 190);
   const auto full = rovibrational_gas(hcl, levels, 298.15);
+  auto excited = hcl;
+  excited.electronic_energy = 42000.;
+  excited.electronic = {{0., 3}};
+  const auto triplet = rovibrational_gas(excited, levels, 298.15);
+  s.check("electronic origin preserved", triplet.enthalpy - full.enthalpy - 42000., 3e-10);
+  s.check("electronic degeneracy preserved", triplet.entropy - full.entropy - R * std::log(3.), 1e-12);
   s.check("coupled rotation and stretch counted once", full.cp - q.partition.cp - 2.5 * R, 3e-14);
   s.check("coupled ZPE included once", full.zero_point / (R * kelvin_per_cm) - 1482.2685, 2e-8);
   s.check("ideal gas identity", full.enthalpy - full.internal_energy - R * 298.15, 5e-12);
