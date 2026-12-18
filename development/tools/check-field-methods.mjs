@@ -20,7 +20,7 @@ suites.set('fields', [
     'integral_persistence', 'integral_intervals', 'spectral_sequence', 'filtered_maps',
     'persistent_one', 'integral_one', 'circle_coordinates', 'torus_coordinates']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
-    'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'records', 'currents', 'rare', 'noise', 'noise_fit', 'process_tensor', 'maxwell',
+    'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'records', 'currents', 'rare', 'noise', 'noise_fit', 'tomography', 'tomography_fit', 'process_tensor', 'maxwell',
     'surface_geometry', 'bending', 'circle_bending', 'shape_relaxation', 'bending_modes', 'shape_uncertainty',
     'whitney', 'vector_heat', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
     'wilson_fermion', 'pseudofermion', 'uniformization', 'sheet_flow', 'sheet_solutions', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
