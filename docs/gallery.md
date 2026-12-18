@@ -2,7 +2,7 @@
 
 *Status: draft, 2026-12-18.*
 
-For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight), [computational chemistry](#64-computational-chemistry) and [from molecules to the microwave sky](#65-from-molecules-to-the-microwave-sky).
+For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight), [computational chemistry](#64-computational-chemistry), [from molecules to the microwave sky](#65-from-molecules-to-the-microwave-sky) and [tensors, photons and fields](#66-tensors-photons-and-fields).
 
 These are screenshots of the infrastructure's applications, the three atlases taken on 22 October 2026 from their local servers with the data of that day, the Spiking Simulator and the Complex Atlas on 23 October, the History Complex and the Genome Workbench on 24 October, the Economy Atlas on 24 October and again on 4 November, Cosmopoiesis on 30 October, the Urban Science Workbench on 31 October, and the Body Atlas on 4 November. The search case studies' figures (§13) were drawn on 5 November from their records' results.
 
@@ -2894,7 +2894,35 @@ The two observables weight the modes differently. The peaks agree with a separat
 
 [![Velocity and charge-current peaks near the bending and stretching frequencies of flexible water](../assets/gallery/matter-water.png)](../assets/gallery/matter-water.png)
 
-## 66. Credits
+## 66. Tensors, Photons and Fields
+
+These [reproducible C++ experiments](gallery-experiments/README.md) use synthetic inputs. Each panel isolates an effect that can change how a calculation is interpreted.
+
+### 66.1 Equal cut ranks, different geometric costs
+
+Place three sites on a 3–4–5 triangle. At dimension 1,024 the diagonal costs 60 and the upper bound for a sum of three restricted wires falls below 59.51. The resulting separation depends on Theorem 1.1 of the [December 2026 preprint](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md). [The derivation](../foundations/morphe/algebra/arithmetic_tensor.md) explains the direction of the bound.
+
+[![A positive gap first appears at ten bits among the sampled powers of two](../assets/gallery/matter-labels.png)](../assets/gallery/matter-labels.png)
+
+### 66.2 Photon antibunching
+
+After a photon leaves the two-level emitter, the pump must excite it again. The [counting calculation](../foundations/physis/quantum/open_algebra.md) gives a vanishing zero-delay correlation. Lowering the detector efficiency moves long-window count variance closer to the mean.
+
+[![Recovery of the intensity correlation and count variance for two detection efficiencies](../assets/gallery/matter-counts.png)](../assets/gallery/matter-counts.png)
+
+### 66.3 Mutual induction in a charged pair
+
+[Induced dipoles](../domains/molecular-science/polarization/polarization.md) change the pair's energy and its response to a uniform field. The energy curve includes only induction. A minimum here gives no equilibrium bond length.
+
+[![Direct and mutual polarization energies and the response parallel and transverse to the separation](../assets/gallery/matter-dipoles.png)](../assets/gallery/matter-dipoles.png)
+
+### 66.4 What a partial sky does to polarization
+
+A mask with two weighted caps mixes E into B even when the input B power vanishes. [Correcting the band coupling](../domains/astronomy/cosmology/spin_spectra.md) recovers the input powers in the ensemble mean. An individual realization still fluctuates.
+
+[![Masked spin spectra and the recovered zero-mean B bands after coupling correction](../assets/gallery/matter-mask.png)](../assets/gallery/matter-mask.png)
+
+## 67. Credits
 
 Section 65 uses data from the [Leiden Atomic and Molecular Database](https://home.strw.leidenuniv.nl/~moldata/CO.html), [Event Horizon Telescope Collaboration](https://github.com/eventhorizontelescope/2019-D01-01), [DESI](https://arxiv.org/abs/2503.14738), [Pantheon+](https://github.com/PantheonPlusSH0ES/DataRelease) and [LIGO and Virgo](../data/registry/gw170817-low-spin.json). The [experiment guide](gallery-experiments/) lists the inputs and numerical assumptions for each figure.
 
@@ -2998,7 +3026,7 @@ The screenshots are the infrastructure's, under its MIT licence, except the thre
 | The light of stars (§62) | NASA Kepler mission, long cadence, Data Release 25, from the Mikulski Archive for Space Telescopes (MAST) at STScI, doi:10.17909/T9488N; what is known of each star from the NASA Exoplanet Archive (`cumulative`, `q1_q17_dr25_stellar`), operated by the California Institute of Technology under contract with NASA | NASA science data, free of use; the mission, the archive and the data's DOI acknowledged |
 | Hanford and Livingston strain for GW150914 (§63.6) | [Gravitational Wave Open Science Center](https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/) (LIGO, Virgo and KAGRA), [data and references](../data/registry/gwosc-gw150914.json) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered and combined into a delay scan. |
 
-## 67. Making the Screenshots and Figures
+## 68. Making the Screenshots and Figures
 
 The screenshots were taken with headless Chrome at 1600 × 1000 pixels, driven over the DevTools protocol, and saved as JPEG. The pictures of §41.1 were taken by the Law Studio's drive of its theories (`applications/law-studio/tests/drive-theories.mjs`, at 1500 × 940). Those of §41.2 were taken by its drive of doctrines (`applications/law-studio/tests/drive-doctrine.mjs --model`, at 1500 × 940), on a server with a store of its own, the model asked once from the page with the key kept in the settings folder. The pictures of §43 were taken by the plug-in's drive (`applications/urban-studio/tests/drive-evidence.mjs`), which lays out the example in a scratch store, alters a file on disk and places a claim. Those of §44 were taken by `applications/urban-studio/tests/drive-population.mjs`, which begins a project from the Melbourne template, steps through the four readings, places a source and runs the plan. Those of §45 were taken by `applications/urban-studio/tests/drive-needs.mjs`, which begins a project from the Melbourne template, chooses a strategy on the loop, runs ten generations from the page, opens a need, places it on the map, reads and tests statements of its own, and, with NEEDS_MODEL set, asks a language model once with the key kept in the settings folder. The four earlier pictures at the start of §57 were taken by Koinonia's drive (`applications/koinonia/tests/drive.mjs`, at 1560 × 980) on a society made by `run_case.py four --size 96 --rounds 35 --regime "provision with duty" --free-rider "reads standing"`, with the stand-in for the models. The figures of §38 are SVG drawings of the schema, rendered by headless Chrome on warm paper at 1500 × 950 pixels and saved as JPEG.
 

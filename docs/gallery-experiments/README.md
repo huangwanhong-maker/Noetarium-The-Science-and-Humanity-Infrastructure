@@ -1,4 +1,18 @@
-# Reproduce the nine figures in gallery section 65
+# Reproduce the numerical gallery
+
+## Section 66 · Tensors, photons and fields
+
+The [four experiments](../gallery.md#66-tensors-photons-and-fields) use only synthetic examples. With the submodules present, run the following commands from the repository root. No observation files are required. Python needs Matplotlib and NumPy.
+
+```sh
+cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gallery-experiments --target plot_fields
+python docs/gallery-experiments/fields.py build/gallery-experiments
+```
+
+[The C++ program](fields.cpp) writes CSV files to `fields-data` beneath the chosen build directory. [The renderer](fields.py) writes four figures in `assets/gallery`. The program checks the analytic two-level correlation, dipole stability and the recovered E and B bands before rendering. The tensor experiment compares a cost lower bound to a sum upper bound. It uses rational enclosures until the final conversion for plotting.
+
+## Section 65 · From molecules to the microwave sky
 
 [The figures](../gallery.md#65-from-molecules-to-the-microwave-sky) use C++20 experiments and a Python renderer. Run from the repository root. The renderer requires NumPy and Matplotlib. The reference environment used GCC 14.2 and Python 3.13. The C++ standard library controls the normal random draws in the exchange experiment. Other compilers, fonts and numerical libraries can change the rendered bytes.
 

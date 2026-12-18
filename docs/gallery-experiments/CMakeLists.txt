@@ -15,3 +15,5 @@ experiment(hydrogen astronomy::cosmology)
 experiment(exchange molecular_science::exchange calx::quadrature)
 add_executable(plot_water ../../domains/molecular-science/spectra/water.cpp)
 target_link_libraries(plot_water PRIVATE molecular_science::spectra)
+experiment(fields morphe::algebra physis::quantum calx::linalg calx::random
+                  molecular_science::polarization astronomy::cosmology)
