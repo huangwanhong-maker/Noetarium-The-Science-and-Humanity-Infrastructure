@@ -54,9 +54,11 @@ struct EnergyTerms {
 struct Breakdown { Evaluation state; EnergyTerms terms; };
 
 // Holds the neighbour cache. Give concurrent trajectories separate ForceField instances.
-class ForceField {
+template<class Reciprocal>
+class BasicForceField {
  public:
-  explicit ForceField(Parameters parameters, Nonbonded options = {})
+  template<class... Args>
+  explicit BasicForceField(Parameters parameters, Nonbonded options = {}, Args&&... reciprocal_options)
       : p_(std::move(parameters)), opt_(options) {
     validate();
     setup_pairs();
@@ -72,7 +74,7 @@ class ForceField {
       }
       if (!(std::abs(net) <= 1e-12 * absolute && std::isfinite(square)))
         throw std::invalid_argument("Ewald requires a neutral cell");
-      reciprocal_.emplace(*opt_.box, *opt_.ewald);
+      reciprocal_.emplace(*opt_.box, *opt_.ewald, std::forward<Args>(reciprocal_options)...);
       self_ = -coulomb_constant * opt_.ewald->alpha / std::sqrt(std::numbers::pi) * square;
     }
   }
@@ -116,7 +118,7 @@ class ForceField {
   Nonbonded opt_;
   std::map<Pair, PairScale> scales_;
   mutable std::optional<VerletList> list_;
-  std::optional<detail::ReciprocalSum> reciprocal_;
+  std::optional<Reciprocal> reciprocal_;
   std::vector<double> charges_;
   double self_ = 0;
 
@@ -280,4 +282,5 @@ class ForceField {
     out.state.virial += virial;
   }
 };
+using ForceField = BasicForceField<detail::ReciprocalSum>;
 }  // namespace molecular_science::mechanics
