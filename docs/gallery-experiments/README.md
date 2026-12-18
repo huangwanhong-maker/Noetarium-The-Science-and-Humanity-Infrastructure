@@ -2,7 +2,7 @@
 
 ## Decisions with incomplete observations
 
-Plates 127–135 use [subsets.py](subsets.py). Use pinned foundations, C++20, Node, curl and Python 3.10 or newer with NumPy 2, SciPy, Matplotlib, Pillow, pandas, SymPy, openpyxl, h5py, pyproj and rdata. From the repository root run
+Plates 127–136 use [subsets.py](subsets.py). Use pinned foundations, C++20, Node, curl and Python 3.10 or newer with NumPy 2, SciPy, Matplotlib, Pillow, pandas, SymPy, openpyxl, h5py, pyproj and rdata. From the repository root run
 
 ```sh
 work=build/subsets
@@ -20,13 +20,14 @@ cmake --build "$fields/oceanography" --target example_oceanography_palau
 cmake --build "$fields/climate" --target example_climate_arctic
 cmake --build "$fields/ecology" --target example_ecology_dune
 cmake --build "$fields/physis" --target example_physis_cartan
+cmake --build "$fields/social_provision" --target example_social_provision_mobility
 python3 docs/gallery-experiments/subsets.py "$fields" --fetch \
   --jobs "$work/jobs" --hierarchy "$work/roads" --film "$work/film" \
   --access "$work/access" --berlin "$work/berlin" --reef "$work/reef" \
-  --arctic "$work/flights" --dunes "$work/plots" --frames
+  --arctic "$work/flights" --dunes "$work/plots" --frames --mobility "$work/access"
 ```
 
-Each option can run separately. The eight observation readers check file digests. Remove `--fetch` to require local copies. The `--frames` example runs without downloads. Use `--output DIR` to compare another rendering without overwriting the figures. For derivations, original data credits and independent checks, follow the study links.
+Each option can run separately. The nine observation readers check file digests. Remove `--fetch` to require local copies. The `--frames` example runs without downloads. Use `--output DIR` to compare another rendering without overwriting the figures. For derivations, original data credits and independent checks, follow the study links.
 
 | Plate | Source and transformation |
 | --- | --- |
@@ -37,8 +38,9 @@ Each option can run separately. The eight observation readers check file digests
 | 131 | [Caradot, Matzinger and Sonnenberg, 2023](../../domains/civil-engineering/overflow/berlin.md), CC BY 4.0. Convert flows, replay a fixed inlet and compare event totals. The cautious rule is trained with ±20% assay uncertainty. |
 | 132 | [Lippert et al., 2026](../../domains/oceanography/reef_heat/palau.md), CC BY 4.0. Withhold seven satellite days at 22 pixels and compare interval widths by true threshold status. Use fixed southern and western weights in the separate exposure comparison. |
 | 133 | [George et al., 2024](../../domains/climate/moisture/arctic.md), PANGAEA 968900, CC BY 4.0. Project launch locations and withhold single soundings or time blocks from the space–time fit. Dashed lines connect launches in order. |
-| 134 | [Jongman, ter Braak and van Tongeren, 1987 via vegan](../../domains/ecology/survey/dune.md). Compare recorded richness with a hypothetical cover-dependent observation model. The protected curve begins at the first feasible budget. |
+| 134 | [Jongman, ter Braak and van Tongeren, 1987 via vegan](../../domains/ecology/survey/dune.md). Compare recorded richness with a hypothetical cover-dependent observation model. The protected curve begins at the first feasible budget on the tested grid. |
 | 135 | [Physis transport and Gravity Probe B](https://github.com/huangwanhong-maker/physis/blob/1c4597b6f8c2b7e113f38372ef050f485e7e9d0d/geometry/cartan.md). Compare maximum absolute component changes under refinement. Use published geodetic drift magnitudes from Everitt et al. (2011) with the quoted measurement uncertainty. |
+| 136 | [EHCVM summaries in the World Bank historical workbook](../../domains/social-provision/overlap/mobility.md). Compare 2018 with 2021 under two retention assumptions. Check the minimum change for a closed population against the maximum shared mass using a second linear program. |
 
 ## When assumptions change the result
 

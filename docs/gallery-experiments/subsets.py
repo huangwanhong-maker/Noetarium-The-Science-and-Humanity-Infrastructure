@@ -1,10 +1,11 @@
-"""Plates 127–135. Decisions and estimates under incomplete observation."""
+"""Plates 127–136. Decisions and estimates under incomplete observation."""
 import argparse
 from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from assumptions import reader, cached, output
 from render import ROOT, INK, SOFT, OCEAN, RUST, TEAL, PURPLE, PAPER, plate, finish, np
@@ -344,19 +345,69 @@ def frames(fields, out):
            "orbit around a spherical, nonrotating Earth.", out)
 
 
+def mobility(fields, path, fetch, out):
+    # The standalone replay imports its sibling workbook reader.
+    folder = ROOT/"domains/social-provision/overlap/examples"
+    sys.path.insert(0, str(folder))
+    try:
+        m = reader("domains/social-provision/overlap/examples/mobility.py")
+    finally:
+        sys.path.pop(0)
+    cases = m.scenarios(path, fetch)
+    command = fields/"social_provision/overlap/example_social_provision_mobility"
+    payload = "".join(" ".join(map(str, [i, rho, *x, *y]))+"\n" for i, (_, rho, x, y) in enumerate(cases))
+    values = {}
+    for row in output(command, payload).splitlines():
+        measure, i, lo, hi = row.split()
+        values[measure, int(i)] = float(lo), float(hi)
+    # A lower-dimensional LP maximizes the mass shared at both dates.
+    pairs = cases[::2]
+    payload = "".join(" ".join(map(str, [i, 2, *x, *y]))+"\n" for i, (_, _, x, y) in enumerate(pairs))
+    text = subprocess.check_output([command, "--stable"], text=True, input=payload)
+    for i, line in zip(range(len(pairs)), text.splitlines(), strict=True):
+        tag, index, shared = line.split()
+        if tag != "stable" or int(index) != i:
+            raise ValueError("unexpected shared profile result")
+        np.testing.assert_allclose(float(shared)+values["move", 2*i][0], 1, atol=2e-8, rtol=0)
+    fig, a, b = plate(136, "Household surveys   /   West Africa, 2018 and 2021",
+                      "Who crossed the poverty threshold?",
+                      "Allow 10% turnover and no threshold exits are required. In five economies some residents must still change at least one indicator.")
+    fig.subplots_adjust(left=.173, right=.962, wspace=.16, bottom=.223)
+    names = ["Benin", "Burkina Faso", "Côte d’Ivoire", "Guinea-Bissau", "Mali", "Niger", "Senegal", "Togo"]
+    for i in range(8):
+        for j, (name, color, marker) in enumerate([("All retained", OCEAN, "s"), ("90% retained", RUST, "o")]):
+            index = 2*i+j
+            y = i+(-.15 if not j else .15)
+            a.plot(values["exit", index], [y]*2, color=color, lw=2.35, marker="|", ms=7, mew=1.6)
+            x = values["move", index][0]
+            b.hlines(y, 0, x, color=color, lw=1.8)
+            b.plot(x, y, marker=marker, color=color, ms=6, label=name if not i else None)
+    a.set_yticks(range(8), names)
+    b.set_yticks(range(8), [""]*8)
+    for ax in a, b:
+        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+        ax.set_ylim(7.67, -1.28)
+    a.set(title="Crossed below the threshold", xlabel="Feasible share of retained people", xlim=(-.015, .61))
+    b.set(title="At least one indicator changed", xlabel="Minimum share of retained people", xlim=(-.009, .22),
+          xticks=[0, .05, .10, .15, .20])
+    b.legend(loc="upper center", bbox_to_anchor=(.5, 1.045), ncol=2)
+    finish(fig, "survey-turnover", "World Bank   /   EHCVM summaries in MPM. Retention describes the population in both years. "
+           "Individual histories are unknown.", out)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fields", type=Path, help="Build tree of check-field-methods.mjs")
     parser.add_argument("--output", type=Path, default=ROOT/"assets/gallery")
     parser.add_argument("--fetch", action="store_true", help="Allow downloads for missing observations")
-    for fn in [jobs, hierarchy, film, access, berlin, reef, arctic, dunes]:
+    for fn in [jobs, hierarchy, film, access, berlin, reef, arctic, dunes, mobility]:
         parser.add_argument("--"+fn.__name__, type=Path)
     for fn in [frames]:
         parser.add_argument("--"+fn.__name__, action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     chosen = False
-    for fn in [jobs, hierarchy, film, access, berlin, reef, arctic, dunes, frames]:
+    for fn in [jobs, hierarchy, film, access, berlin, reef, arctic, dunes, frames, mobility]:
         path = getattr(args, fn.__name__)
         if path:
             chosen = True

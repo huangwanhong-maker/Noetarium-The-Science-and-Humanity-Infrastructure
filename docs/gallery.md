@@ -3640,13 +3640,13 @@ Withhold the aggregate poverty headcount in [67 complete World Bank records](../
 
 ### 68.59 One storm can dominate a control comparison
 
-Replay [22 Berlin overflow events](../domains/civil-engineering/overflow/berlin.md) through a hypothetical storage tank. The fitted gate admits 40.1 kg more chemical oxygen demand than passive storage in training. Almost all the difference comes from one storm. Across the later ten events it admits 13.2 kg less.
+Replay [22 Berlin overflow events](../domains/civil-engineering/overflow/berlin.md) through a hypothetical storage tank. The fitted gate admits 40.1 kg more chemical oxygen demand than passive storage in training. The entire training gain comes from the eighth storm. Across the later ten events it admits 13.2 kg less.
 
 [![Changes in admitted load by event and sensitivity to delayed readings, concentration errors and initial storage](../assets/gallery/matter-capture-gates.png)](../assets/gallery/matter-capture-gates.png)
 
 ### 68.60 Missing satellite readings and heat at depth
 
-In the [Palau record](../domains/oceanography/reef_heat/palau.md), daily exposure reports recover the threshold status of all 154 hidden pixel-days. Weekly reports resolve none. In a separate calculation, the underwater record peaks at 7.49 °C-weeks against 4.53 at the surface for the same regional weights.
+In the [Palau record](../domains/oceanography/reef_heat/palau.md), daily exposure reports recover the threshold status of all 154 hidden pixel-days. Weekly reports resolve none. In a separate calculation, the underwater record peaks at 7.49 °C-weeks against 4.52 at the surface for the same regional weights.
 
 [![Cumulative distributions of temperature interval widths and heat exposure at the surface and at reef depth](../assets/gallery/matter-reef-records.png)](../assets/gallery/matter-reef-records.png)
 
@@ -3661,6 +3661,12 @@ On [16 March 2022](../domains/climate/moisture/arctic.md), the 22 usable HALO so
 In the [Dutch meadow survey](../domains/ecology/survey/dune.md), one plan with a budget of 40 maximizes the smaller expected species count under two detection scenarios. It cannot observe all three rare taxa. Adding minimum detection requirements for each taxon raises the joint chance to 4% under cover-dependent detection.
 
 [![Expected richness by plot count and joint detection of three rare taxa under two budget policies](../assets/gallery/matter-meadow-design.png)](../assets/gallery/matter-meadow-design.png)
+
+### 68.63 Who crossed the poverty threshold?
+
+Across [eight EHCVM comparisons](../domains/social-provision/overlap/mobility.md), hypothetical turnover of 10% can explain each change in the poverty headcount without anyone crossing below the threshold. For five economies the six indicator rates still require changes among continuing residents. The published tables contain no individual links.
+
+[![Bounds on exits and the smallest fraction with a changed indicator profile at two assumed levels of retention](../assets/gallery/matter-survey-turnover.png)](../assets/gallery/matter-survey-turnover.png)
 
 ## 69. Credits
 
@@ -3906,7 +3912,7 @@ Sections 63.15, 64.8–9, 67.23 and 68.28–31 use the [boundaries and measureme
 
 Sections 63.19, 64.12, 67.29–30 and 68.44–47 use the [prediction and decision experiments](gallery-experiments/README.md#testing-predictions-and-decisions). All eight figures reproduced byte for byte with GCC Release and Clang sanitizer builds in the same plotting environment.
 
-Sections 64.14, 67.35–36 and 68.57–62 use the [incomplete observation experiments](gallery-experiments/#decisions-with-incomplete-observations). The reproduction guide links each source, calculation and license where applicable.
+Sections 64.14, 67.35–36 and 68.57–63 use the [incomplete observation experiments](gallery-experiments/#decisions-with-incomplete-observations). The reproduction guide links each source, calculation and license where applicable.
 
 Sections 63.21, 67.32–34 and 68.53–56 use the [assumption comparisons](gallery-experiments/README.md#when-assumptions-change-the-result). GCC Release and Clang sanitizer builds reproduced all eight figures byte for byte in the same plotting environment.
 
