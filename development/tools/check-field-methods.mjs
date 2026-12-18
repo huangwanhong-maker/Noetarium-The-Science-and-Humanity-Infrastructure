@@ -68,6 +68,7 @@ suites.set('decisions', [
     'equilibrium_response', 'equilibrium_pressure', 'equilibrium_exposure',
     'synthetic_sdid', 'synthetic_augmented', 'synthetic_inference', 'synthetic_sensitivity',
     'commuting_choice', 'commuting_markets', 'commuting_incidence', 'commuting_attribution',
+    'targeting_scores', 'targeting_learning', 'targeting_evaluation', 'targeting_allocation', 'targeting_randomization',
     'cutoffs', 'adoption_group_time', 'adoption_events', 'adoption_inference', 'adoption_trends']],
 ]);
 

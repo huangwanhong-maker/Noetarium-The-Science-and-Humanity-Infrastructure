@@ -232,6 +232,8 @@ target_include_directories(economics_cutoffs INTERFACE ${CMAKE_CURRENT_SOURCE_DI
 target_compile_features(economics_cutoffs INTERFACE cxx_std_20)
 target_link_libraries(economics_cutoffs INTERFACE peira::quasi calx::linalg calx::random tyche::probability)
 
+add_subdirectory(targeting)
+
 if(ECONOMICS_CHECKS)
   add_executable(example_economics_cutoffs EXCLUDE_FROM_ALL cutoffs/examples/evaluation.cpp)
   target_link_libraries(example_economics_cutoffs PRIVATE economics::cutoffs)
