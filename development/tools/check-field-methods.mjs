@@ -1,5 +1,5 @@
-// Run the mathematical methods survey's C++ checks and optional Lean audit.
-// From the root, node development/tools/check-field-methods.mjs [--offline] [--lean] [--verbose]
+// Run the field surveys' C++ checks and optional Lean audit.
+// From the root, node development/tools/check-field-methods.mjs [--suite=environment] [--offline] [--lean] [--verbose]
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -8,10 +8,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const build = join(root, 'build', 'field-methods');
 const options = new Set(process.argv.slice(2));
-for (const flag of options)
-  if (!['--lean', '--offline', '--verbose'].includes(flag)) throw new Error('Unknown option ' + flag);
-
-const projects = [
+const suites = new Map();
+suites.set('fields', [
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
     'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting',
     'polynomial_matrix', 'canonical_forms']],
@@ -28,7 +26,22 @@ const projects = [
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
     'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'exchange', 'switching', 'hamiltonian', 'vibronic']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth', 'bilateral', 'trajectory', 'deformation', 'outlines', 'botany']],
-];
+]);
+suites.set('environment', [
+  ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment']],
+  ['domains/hydrology', 'hydrology', ['stormwater', 'water_security']],
+  ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts']],
+  ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways']],
+  ['domains/air-quality', 'air_quality', ['monitoring']],
+]);
+
+const selected = [];
+for (const flag of options) {
+  if (flag.startsWith('--suite=') && suites.has(flag.slice(8))) selected.push(flag.slice(8));
+  else if (!['--lean', '--offline', '--verbose'].includes(flag))
+    throw new Error('Unknown option ' + flag + '. Available suites are ' + [...suites.keys()].join(', '));
+}
+const projects = (selected.length ? selected : [...suites.keys()]).flatMap(key => suites.get(key));
 
 const tmp = join(build, 'tmp');
 mkdirSync(tmp, { recursive: true });

@@ -44,6 +44,9 @@ set(ASTROCHEMISTRY_CHECKS ${SCIENCE_CHECKS})
 set(ASTRONOMY_CHECKS ${SCIENCE_CHECKS})
 set(GEOPHYSICS_CHECKS ${SCIENCE_CHECKS})
 set(METEOROLOGY_CHECKS ${SCIENCE_CHECKS})
+foreach(module CLIMATE ECOLOGY HYDROLOGY AIR_QUALITY CIVIL_ENGINEERING RISK_MANAGEMENT URBAN_RISK_MANAGEMENT DISASTER_RISK CLIMATE_RISK)
+  set(${module}_CHECKS ${SCIENCE_CHECKS})
+endforeach()
 set(NAVIGATION_CHECKS ${SCIENCE_CHECKS})
 set(HISTORY_CHECKS ${SCIENCE_CHECKS})
 set(GENOMICS_CHECKS ${SCIENCE_CHECKS})
@@ -197,3 +200,7 @@ add_subdirectory(domains/planetary-science)
 # climate (ADR 0135): the energy balance with its ice-albedo feedback and the overturning in two boxes, the first models of the
 # domain with folds in nature, read in its checks by kinesis's detectors of critical transitions.
 add_subdirectory(domains/climate)
+# Water, monitoring and adaptation build on the same climate and risk targets.
+foreach(domain hydrology air-quality civil-engineering risk-management urban-risk-management disaster-risk climate-risk)
+  add_subdirectory(domains/${domain})
+endforeach()
