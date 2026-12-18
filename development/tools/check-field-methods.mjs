@@ -40,6 +40,7 @@ suites.set('environment', [
 ]);
 
 suites.set('decisions', [
+  ['domains/policy', 'policy', ['discovery', 'robustness']],
   ['domains/economics', 'economics', ['distribution_welfare', 'distribution_change',
     'distribution_opportunity', 'distribution_vulnerability']],
 ]);

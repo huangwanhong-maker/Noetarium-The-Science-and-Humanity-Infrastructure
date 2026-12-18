@@ -74,3 +74,8 @@ policy_module(transfer LIBRARIES policy::change peira::synthesis tekmerion::warr
 policy_module(options LIBRARIES apodeixis::kernel nomos::appraisal tyche::decision calx::random)
 policy_module(adoption LIBRARIES policy::options tyche::decision)
 policy_module(learning LIBRARIES policy::change peira::survival)
+policy_module(discovery)
+policy_module(robustness LIBRARIES calx::optimisation)
+if(POLICY_CHECKS)
+  target_link_libraries(check_policy_robustness PRIVATE tyche::decision)
+endif()
