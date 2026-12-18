@@ -6,6 +6,8 @@ For repeated noisy measurements, the [relaxation guide](relaxation.md) shows how
 
 For spatial data, [site percolation](percolation.md) follows connected regions through a threshold sweep and estimates winding probabilities, slopes and Monte Carlo uncertainty on periodic lattices.
 
+For a system whose activity can cease permanently, [finite absorbing rings](activity.md) compare extinctions, late snapshots among survivors and the interior of long-lived paths. Inspect the effect of size on moment ratios and lifetimes.
+
 Link `klimax::criticality`. The headers are pure C++20.
 
 ## A calculation with no sampling error
