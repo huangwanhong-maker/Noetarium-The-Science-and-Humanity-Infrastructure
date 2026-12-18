@@ -146,6 +146,31 @@ their overlap and dipole but receive zero absorption. `gaussian(grid, sigma_cm)`
 broadens each positive line with a unit-area Gaussian of the specified
 standard deviation. A finite window or coarse sampling can lose area.
 
+### Strongly displaced single mode
+
+For one mode with exactly equal frequencies, the program switches to
+the [associated Laguerre form of the displaced oscillator](https://pmc.ncbi.nlm.nih.gov/articles/PMC6156675/).
+This avoids a loss of closure seen in the general recurrence at high
+simultaneous occupations. Let \(s=J_{11}\in\{-1,1\}\),
+\(\alpha=d/\sqrt2\), \(S=\alpha^2\), and index the initial and final
+quanta by \(i,j\). The first row and column follow the signed Poisson
+amplitudes \(F_{0j}=e^{-S/2}\alpha^j/\sqrt{j!}\) and
+\(F_{i0}=e^{-S/2}(-s\alpha)^i/\sqrt{i!}\).
+Along each fixed occupation difference the normalized recurrence is
+
+\[
+ \sqrt{ij}F_{ij}=s(i+j-1-S)F_{i-1,j-1}
+ -\sqrt{(i-1)(j-1)}F_{i-2,j-2}.
+\]
+
+For example, take one 850 cm⁻¹ mode on each surface, \(J=1\), shift
+`std::sqrt(40.) / oscillator_scale(850.)` and options `{128, 256, 300.}`.
+The Huang–Rhys factor is 20. The signed overlap from 128 to 181 quanta
+is −0.01170800165. Negating the shift and reversing the transition gives
+the same signed value. These high-occupation tests compare against
+80-digit `mpmath.laguerre` evaluations. They exercise the overlap table
+independently of the tiny thermal population of such initial states.
+
 ## Truncation and computational limits
 
 - Initial and final cutoffs count total quanta separately. At positive

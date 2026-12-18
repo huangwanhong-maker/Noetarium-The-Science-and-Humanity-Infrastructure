@@ -226,6 +226,16 @@ class FranckCondon {
         kernel_(i, j) = kernel_(j, i) = z;
       }
     }
+    if (n == 1 && initial_[0] == final_[0]) {
+      // Equal frequencies give a pure displacement, optionally reflected.
+      // Use its exact linear and mixed coefficients on both coordinate axes.
+      displacement_sign_ = std::copysign(1., model.rotation(0, 0));
+      linear_[1] = d[0] / std::numbers::sqrt2;
+      linear_[0] = -displacement_sign_ * linear_[1];
+      kernel_(0, 0) = kernel_(1, 1) = 0.;
+      kernel_(1, 0) = kernel_(0, 1) = displacement_sign_;
+      log_vacuum_ = -.5L * linear_[1] * linear_[1];
+    }
     // K is a reflection because C = D^T D. Loss of that invariant
     // diagnoses a numerically singular combination of mode frequencies.
     for (std::size_t i = 0; i < 2 * n; ++i)
@@ -302,7 +312,16 @@ class FranckCondon {
         const auto& b = result.final[j];
         const auto id = i * nf + j;
         if (!id) overlap[id] = std::exp(log_vacuum_);
-        else {
+        else if (displacement_sign_ && i && j) {
+          // The normalized associated-Laguerre recurrence follows a diagonal
+          // of fixed |i-j|. It avoids cancellation between successively
+          // raised displacement amplitudes at high simultaneous occupations.
+          const auto stride = nf + 1;
+          long double value = displacement_sign_ * (i + j - 1 + 2 * log_vacuum_) * overlap[id - stride];
+          if (i > 1 && j > 1)
+            value -= std::sqrt(static_cast<long double>((i - 1) * (j - 1))) * overlap[id - 2 * stride];
+          overlap[id] = value / std::sqrt(static_cast<long double>(i * j));
+        } else {
           // Lower a maximally occupied mode, using this pair's already
           // computed one- and two-step predecessors in row-major order.
           std::size_t pivot = 0;
@@ -358,7 +377,7 @@ class FranckCondon {
   std::vector<double> initial_, final_, linear_;
   calx::linalg::Matrix kernel_;
   long double log_vacuum_;
-  double delta_zpe_ = 0., relaxation_ = 0.;
+  double delta_zpe_ = 0., relaxation_ = 0., displacement_sign_ = 0.;
 };
 
 } // namespace molecular_science::spectra

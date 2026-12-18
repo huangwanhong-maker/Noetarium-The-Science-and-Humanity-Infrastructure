@@ -79,6 +79,31 @@ void elementary(Suite& s) {
   s.check("final completeness limited by initial truncation", warm.captured_probability - warm.initial_population, 8e-16);
 }
 
+void overtones(Suite& s) {
+  // Equal-frequency displacement with Huang-Rhys factor 20. Independent
+  // associated Laguerre values computed in mpmath with 80 decimal digits.
+  const double shift = std::sqrt(40.) / oscillator_scale(850.);
+  const auto forward = FranckCondon({{850.}, {850.}, Matrix::identity(1), {shift}})
+      .absorption(20000., {{1., 0., 0.}}, {128, 256, 300.});
+  const auto reverse = FranckCondon({{850.}, {850.}, Matrix::identity(1), {-shift}})
+      .absorption(20000., {{1., 0., 0.}}, {256, 128, 300.});
+  s.check("high-overtone negative amplitude", forward.at(128, 181).overlap + .011708001652406317, 3e-14);
+  s.check("high-overtone positive amplitude", forward.at(127, 174).overlap - .05807709071009201, 3e-14);
+  s.check("high-overtone diagonal", forward.at(128, 128).overlap - .06656379699172667, 3e-14);
+  s.check("hot band lowering transition", forward.at(103, 96).overlap - .017641455055120735, 3e-14);
+  s.check("signed reciprocity at odd occupation difference",
+          forward.at(128, 181).overlap - reverse.at(181, 128).overlap, 3e-15);
+  s.check("reversing displacement changes odd sign",
+          forward.at(103, 96).overlap + reverse.at(103, 96).overlap, 3e-15);
+  auto flip = Matrix::identity(1);
+  flip(0, 0) = -1.;
+  const auto reflected = FranckCondon({{850.}, {850.}, flip, {shift}})
+      .absorption(20000., {{1., 0., 0.}}, {128, 181});
+  s.check("reflected initial coordinate changes odd initial sign",
+          reflected.at(127, 174).overlap + forward.at(127, 174).overlap, 3e-15);
+  s.check("large-displacement thermal closure", forward.captured_probability - 1., 2e-14);
+}
+
 Duschinsky coupled() { return {{540., 1220.}, {750., 980.}, rotate(.47), {.018, -.013}}; }
 
 void quadrature(Suite& s) {
@@ -276,6 +301,7 @@ void invalid(Suite& s) {
 int main() {
   Suite s;
   elementary(s);
+  overtones(s);
   quadrature(s);
   water_reference(s);
   aligned_modes(s);
