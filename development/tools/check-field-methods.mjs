@@ -10,7 +10,7 @@ const build = join(root, 'build', 'field-methods');
 const options = new Set(process.argv.slice(2));
 const suites = new Map();
 suites.set('fields', [
-  ['foundations/klimax', 'klimax', ['criticality', 'relaxation', 'percolation', 'absorbing', 'bursts', 'reversal']],
+  ['foundations/klimax', 'klimax', ['criticality', 'relaxation', 'percolation', 'absorbing', 'bursts', 'reversal', 'fluctuations', 'exposure']],
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
     'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting',
     'polynomial_matrix', 'canonical_forms', 'polynomial_modules', 'resolutions', 'monomial_betti',

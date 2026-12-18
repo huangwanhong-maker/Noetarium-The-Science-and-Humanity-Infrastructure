@@ -84,6 +84,12 @@ if(KLIMAX_CHECKS)
   calx_add_check(check_klimax_relaxation SOURCES criticality/tests/check_relaxation.cpp LIBRARIES klimax::criticality)
 endif()
 
+klimax_module(fluctuations
+  LIBRARIES kinesis::transitions calx::linalg)
+if(KLIMAX_CHECKS)
+  calx_add_check(check_klimax_exposure SOURCES fluctuations/tests/check_exposure.cpp LIBRARIES klimax::fluctuations)
+endif()
+
 klimax_module(normflow)
 
 klimax_module(induce

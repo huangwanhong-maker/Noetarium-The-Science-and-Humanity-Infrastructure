@@ -30,6 +30,8 @@ AC+CA^\top+Q=0,\qquad C_Y(h)=H e^{Ah}C H^\top\quad(h>0)
 $$
 for an instantaneous linear sensor $H$ with independent white observation error. Add the measurement covariance at zero lag. If the noise fails to excite a slow direction, or the observation projects it away, a real loss of stability can be nearly invisible. The spatial mean can suppress a growing pattern whose perturbations sum to zero. A nonnormal drift can also amplify finite perturbations as every eigenmode decays. [Recent work on dimensionality and inertia](https://arxiv.org/abs/2609.01164) and [the distinction between tipping and Turing patterns](https://www.sciencedirect.com/science/article/pii/S016727892600196X) motivate checking both the loading of a measured mode and its dynamics.
 
+A spatial average can miss a slowing mode altogether. In the [two-site calculation](../foundations/klimax/fluctuations/) the variance of the mean stays at 3.75 while expected variance across the sites rises from 1.67 to 867.84. The difference between sites becomes slow. A common shock driving both sites equally leaves it unexcited. Before interpreting an empirical trend, compare [fluctuations with spatial differences in the equilibrium](https://arxiv.org/abs/2608.15476), specify the observation windows and ask which [dispersion rates can be estimated from noisy data](https://arxiv.org/abs/2510.01959).
+
 **A controlled failure.** In the [count experiment](gallery.md#6717-a-shared-input-and-an-apparent-slowdown) the true multiplier is 0.91. With a shared periodic drive the pooled estimate is 0.97479 with trial jackknife standard error 0.00079. Centering synchronized trials by time gives 0.90152 with standard error 0.00607. The first fit looks far more precise. Synchronization makes the second comparison possible. Removing a common response would be a poor choice if it were the scientific target.
 
 **Current research.** One [variance-based proposal](https://arxiv.org/abs/2602.10817) compares linear with diverging power-law trends. A [likelihood approach](https://arxiv.org/abs/2607.05976) estimates a model-based indicator. A [learned detector](https://www.nature.com/articles/s42005-025-02172-4) uses surrogate historical sequences. Evaluate each with the same forcing ranges, masks, chronology and false-alarm budget. Include nulls with a change in measurement quality alone. A [2026 assessment of non-equilibrium warnings](https://arxiv.org/abs/2609.10378) discusses limits of the slowly moving equilibrium picture. An estimate conditional on one bifurcation model cannot supply an unconditional date for a transition.
@@ -88,14 +90,15 @@ A useful warning changes a feasible decision before the event. Compare complete 
 
 ### Reproduce the core checks
 
-Initialize the foundation submodules and use a C++20 toolchain. The first command set runs just the six criticality test programs. The broader [field runner](../development/tools/check-field-methods.mjs) also exercises related environmental and policy modules and audits the [finite certificates](../formal/lean/Noetarium/Mathematics/).
+Initialize the foundation submodules and use a C++20 toolchain. The first command set runs just the eight criticality test programs. The broader [field runner](../development/tools/check-field-methods.mjs) also exercises related environmental and policy modules and audits the [finite certificates](../formal/lean/Noetarium/Mathematics/).
 
 ```sh
 cmake -S foundations/klimax -B build/criticality -DCMAKE_BUILD_TYPE=Release
 cmake --build build/criticality --target check_klimax_criticality check_klimax_relaxation \
-  check_klimax_percolation check_klimax_absorbing check_klimax_bursts check_klimax_reversal
+  check_klimax_percolation check_klimax_absorbing check_klimax_bursts check_klimax_reversal \
+  check_klimax_fluctuations check_klimax_exposure
 ctest --test-dir build/criticality --output-on-failure \
-  -R '^check_klimax_(criticality|relaxation|percolation|absorbing|bursts|reversal)$'
+  -R '^check_klimax_(criticality|relaxation|percolation|absorbing|bursts|reversal|fluctuations|exposure)$'
 node development/tools/check-field-methods.mjs --offline --lean
 ```
 

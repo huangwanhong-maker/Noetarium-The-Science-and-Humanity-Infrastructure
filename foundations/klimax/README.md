@@ -15,6 +15,8 @@
 
 ## 2. Modules
 
+[Spatial fluctuations](fluctuations/) examines how a perturbation grows or decays on a graph, which modes a noise source excites, and which a set of overlapping exposures can resolve.
+
 [Finite-size criticality](criticality/) supplements the renormalization calculations with a joint energy and order-parameter analysis. Estimate Binder crossings and their drift, propagate simulation uncertainty through the root solve and compare with an exactly counted periodic lattice.
 
 | Module | Scope & Mathematical Core |
