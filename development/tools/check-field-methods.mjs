@@ -12,9 +12,9 @@ const suites = new Map();
 suites.set('fields', [
   ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
     'arithmetic_tensor', 'filtered_morse', 'steenrod', 'finite_schemes', 'exterior', 'integer_modules', 'chain_maps', 'cosets', 'rewriting',
-    'polynomial_matrix', 'canonical_forms']],
+    'polynomial_matrix', 'canonical_forms', 'zigzag', 'zigzag_homology', 'bifiltration']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
-    'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'process_tensor', 'maxwell',
+    'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'process_tensor', 'maxwell',
     'surface_geometry', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
     'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
     'gaussian', 'gaussian_monitoring', 'periods', 'flat_torus', 'causal_triangulation', 'fixed_area']],
