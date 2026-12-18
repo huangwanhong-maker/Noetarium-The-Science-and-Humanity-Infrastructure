@@ -2,6 +2,7 @@
 #include <array>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <numbers>
@@ -154,7 +155,8 @@ void binned(Suite& s) {
 // tests the angular transform alone, without a Planck likelihood model.
 void planck(Suite& s) {
 #ifdef SCIENCE_DATA
-  const auto path=std::filesystem::path(SCIENCE_DATA)/"planck-2018-spectra"/"ee-binned.txt";
+  const char* override_cache = std::getenv("SCIENCE_CACHE");
+  const auto path=std::filesystem::path(override_cache ? override_cache : SCIENCE_DATA)/"planck-2018-spectra"/"ee-binned.txt";
 #else
   const std::filesystem::path path;
 #endif

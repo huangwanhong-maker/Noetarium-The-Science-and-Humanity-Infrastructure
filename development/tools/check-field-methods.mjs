@@ -1,0 +1,62 @@
+// Run the mathematical methods survey's C++ checks and optional Lean audit.
+// From the root, node development/tools/check-field-methods.mjs [--offline] [--lean] [--verbose]
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const build = join(root, 'build', 'field-methods');
+const options = new Set(process.argv.slice(2));
+for (const flag of options)
+  if (!['--lean', '--offline', '--verbose'].includes(flag)) throw new Error('Unknown option ' + flag);
+
+const projects = [
+  ['foundations/morphe', 'morphe', ['ideals', 'graded', 'lie', 'stabilizer_chain', 'complex_geometry',
+    'arithmetic_tensor', 'filtered_morse', 'steenrod']],
+  ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
+    'causal_dynamics', 'wilson_flow']],
+  ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra']],
+  ['domains/genomics', 'genomics', ['comparative_reference_archive']],
+  ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra']],
+  ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization']],
+];
+
+const tmp = join(build, 'tmp');
+mkdirSync(tmp, { recursive: true });
+const env = { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp };
+const empty = options.has('--offline') ? mkdtempSync(join(build, 'empty-')) : null;
+if (empty) env.SCIENCE_CACHE = empty;
+else if (env.SCIENCE_CACHE) env.SCIENCE_CACHE = resolve(env.SCIENCE_CACHE);
+
+function run(command, args, cwd = root) {
+  const p = spawnSync(command, args, { cwd, env, stdio: 'inherit' });
+  if (p.error) throw p.error;
+  if (p.status !== 0) throw new Error(command + ' failed with ' + (p.signal || p.status));
+}
+
+try {
+  let total = 0;
+  for (const [project, prefix, names] of projects) {
+    const dir = join(build, prefix);
+    const tests = names.map(name => 'check_' + prefix + '_' + name);
+    run('cmake', ['-S', project, '-B', dir, '-DCMAKE_BUILD_TYPE=Release']);
+    run('cmake', ['--build', dir, '--config', 'Release', '--parallel', env.CMAKE_BUILD_PARALLEL_LEVEL || '2',
+      '--target', ...tests]);
+    run('ctest', ['--test-dir', dir, '-C', 'Release', '--no-tests=error', '--output-on-failure',
+      '-R', '^(' + tests.join('|') + ')$', ...(options.has('--verbose') ? ['-V'] : [])]);
+    total += tests.length;
+  }
+  console.log(total + ' C++ test programs passed.');
+  if (options.has('--lean')) {
+    const lean = join(root, 'formal', 'lean');
+    const dest = join(build, 'lean');
+    mkdirSync(join(dest, 'Noetarium', 'Mathematics'), { recursive: true });
+    const stem = 'Noetarium/Mathematics/FiniteCertificates';
+    run('lean', ['-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-o', join(dest, stem + '.olean'), stem + '.lean'], lean);
+    env.LEAN_PATH = dest;
+    run('lean', ['Tests/FiniteCertificates.lean'], lean);
+  }
+} finally {
+  if (empty) rmSync(empty, { recursive: true, force: true });
+}

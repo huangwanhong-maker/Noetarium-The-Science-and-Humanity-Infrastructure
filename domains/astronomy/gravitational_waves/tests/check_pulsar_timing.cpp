@@ -2,6 +2,7 @@
 #include <array>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <numeric>
 #include <stdexcept>
@@ -137,7 +138,8 @@ void compressed(Suite& s) {
 
 void nanograv(Suite& s) {
 #ifdef SCIENCE_DATA
-  const auto path=std::filesystem::path(SCIENCE_DATA)/"nanograv-15yr"/"hd.txt";
+  const char* override_cache = std::getenv("SCIENCE_CACHE");
+  const auto path=std::filesystem::path(override_cache ? override_cache : SCIENCE_DATA)/"nanograv-15yr"/"hd.txt";
 #else
   const std::filesystem::path path;
 #endif

@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <exception>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <limits>
@@ -130,7 +131,8 @@ void compare(Suite& s, const Integrals& mol, const std::string& label, Options o
 
 void external(Suite& s) {
 #ifdef MOLECULAR_SCIENCE_CACHE
-  const auto cache = std::filesystem::path(MOLECULAR_SCIENCE_CACHE);
+  const char* override_cache = std::getenv("SCIENCE_CACHE");
+  const auto cache = std::filesystem::path(override_cache ? override_cache : MOLECULAR_SCIENCE_CACHE);
 #else
   auto root = std::filesystem::absolute(__FILE__);
   for (int i = 0; i < 5; ++i) root = root.parent_path();
