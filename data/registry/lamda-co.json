@@ -1,0 +1,20 @@
+{
+  "id": "lamda-co",
+  "domain": "astrochemistry",
+  "title": "CO rotational levels, radiative transitions and de-excitation by para and ortho molecular hydrogen",
+  "provider": "Leiden Atomic and Molecular Database (LAMDA)",
+  "credit": "LAMDA, CDMS and JPL spectroscopy, Yang et al. (2010) collision rates",
+  "files": [
+    {
+      "url": "https://home.strw.leidenuniv.nl/~moldata/datafiles/co.dat",
+      "file": "co.dat",
+      "size": 444204,
+      "sha256": "04911ae0eda8b1a3cb6c98ef29f70869694aed68b7983fae68cf8e3184f71c37"
+    }
+  ],
+  "format": "LAMDA ASCII, single isotope 12C16O with separate p-H2 and o-H2 tables",
+  "coverage": "J = 0–40, 2–3000 K",
+  "licence": "Cite the database and original data sources. See https://home.strw.leidenuniv.nl/~moldata/CO.html. Raw file kept in the local cache.",
+  "citation": "Schöier et al. (2005), A&A 432, 369. van der Tak et al. (2020), Atoms 8, 15. Yang et al. (2010), ApJ 718, 1062.",
+  "used_by": ["domains/astrochemistry"]
+}

@@ -487,7 +487,7 @@ The domains are ordered by what each may depend on:
 ```
 height 5   ecology · climate-risk
 height 4   climate
-height 3   tides · navigation · air-sea · planetary-science · disaster-risk
+height 3   astrochemistry · tides · navigation · air-sea · planetary-science · disaster-risk
 height 2   astronomy · geophysics · geography · oceanography · meteorology ·
            microbiology · physiology · developmental-biology · social-provision · urban-risk-management
 height 1   geodesy · evolution · chemistry · cell-biology · urban-science · medical-imaging · markets · industrial-ecology · allocation ·
@@ -566,6 +566,7 @@ Fifty-eight domains: eighteen built, and ten more placed in the order as planned
 | [oceanography](domains/oceanography/) | field | geodesy | The ocean column, waves, seawater, the sea floor, tsunami travel times | built |
 | [meteorology](domains/meteorology/) | field | geodesy | Atmospheric dynamics, our own models, cyclones, fire weather, heat, settling of ash | built |
 | [climate](domains/climate/) | bridge | meteorology, oceanography, geography, astronomy, air-sea | Climate classes; the energy balance with its ice–albedo feedback and the overturning in two boxes, the first models with folds in nature, on which detectors of critical transitions are held ([ADR 0135](development/decisions/0135-detectors-of-critical-transitions.md)); later orbital forcing | built |
+| [astrochemistry](domains/astrochemistry/) | bridge | molecular-science, astronomy | Molecular excitation and the transfer of rotational line radiation in interstellar gas | built |
 | [tides](domains/tides/) | bridge | astronomy, geodesy, oceanography, meteorology | The tide-generating potential, ocean and atmospheric tides, tidal analysis and prediction | 2.2 |
 | [air-sea](domains/air-sea/) | bridge | meteorology, oceanography | Exchange of momentum, heat, water and gases at the sea surface | 2.3 |
 | [navigation](domains/navigation/) | bridge | astronomy, geodesy, geography | The catalogue of the Solar System's frames, satellites' orbits by SGP4, the attitude of vehicles; astrodynamics: orbits designed, moved, met and found from tracking, transfers and tours between the planets, low-thrust legs and station-keeping near the Moon ([ADR 0254](development/decisions/0254-astrodynamics.md), proposed); later celestial navigation, charts and routes, satellite positioning | built |
@@ -723,7 +724,7 @@ The domains built, those of tiers 1 to 3, and the other domains of life, in the 
 ```
 height 5   ecology³ · climate-risk
 height 4   climate
-height 3   tides² · navigation · air-sea² · geology³ · planetary-science · disaster-risk
+height 3   astrochemistry · tides² · navigation · air-sea² · geology³ · planetary-science · disaster-risk
 height 2   astronomy · geophysics · geography · oceanography · meteorology · cryosphere³ ·
            microbiology⁴ · physiology⁴ · developmental-biology⁴ · social-provision · urban-risk-management
 height 1   geodesy · evolution · drug-discovery¹ · chemistry³ · cell-biology³ · epidemiology³ · urban-science · markets · industrial-ecology · allocation ·

@@ -1,0 +1,7 @@
+{
+  "name": "astrochemistry",
+  "kind": "bridge",
+  "status": "draft",
+  "depends": ["molecular-science", "astronomy"],
+  "foundations": ["calx", "physis"]
+}

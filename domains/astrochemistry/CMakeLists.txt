@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.20)
+project(astrochemistry LANGUAGES CXX)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  set(ASTROCHEMISTRY_TOP ON)
+  if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
+  endif()
+endif()
+option(ASTROCHEMISTRY_CHECKS "Check astrochemistry" ${ASTROCHEMISTRY_TOP})
+
+if(NOT TARGET astronomy::cosmology)
+  add_subdirectory(../astronomy astronomy)
+endif()
+if(NOT TARGET molecular_science::thermochemistry)
+  add_subdirectory(../molecular-science molecular-science)
+endif()
+
+add_library(astrochemistry_lines INTERFACE)
+add_library(astrochemistry::lines ALIAS astrochemistry_lines)
+target_compile_features(astrochemistry_lines INTERFACE cxx_std_20)
+target_include_directories(astrochemistry_lines INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/lines/include)
+target_link_libraries(astrochemistry_lines INTERFACE astronomy::cosmology molecular_science::thermochemistry
+    calx::linalg calx::quadrature physis::units)
+if(ASTROCHEMISTRY_CHECKS)
+  enable_testing()
+  calx_add_check(check_astrochemistry_lines SOURCES lines/tests/check_lines.cpp LIBRARIES astrochemistry::lines)
+  target_compile_definitions(check_astrochemistry_lines PRIVATE
+      SCIENCE_DATA="${CMAKE_CURRENT_SOURCE_DIR}/../../data/cache"
+      LINE_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/lines/tests/fixtures")
+endif()
