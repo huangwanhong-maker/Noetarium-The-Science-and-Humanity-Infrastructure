@@ -1,5 +1,64 @@
 # Reproduce the numerical gallery
 
+## Observational comparisons
+
+[Plates 52–56](measurements.py) combine public measurements or schedules with modeled quantities in sections [63.13](../gallery.md#6313-an-rr-lyrae-star-and-its-daily-alias), [64.6](../gallery.md#646-the-liquid-compositions-after-separation) and [68.19–21](../gallery.md#6819-a-radar-change-over-búzi). The inputs are independent. Run any subset of the five renderer invocations. Initialize the foundations listed for section 68 including those for decisions, and install NumPy, SciPy and Matplotlib. Use the repository root as the working directory.
+
+```sh
+work=build/observational-comparisons
+mkdir -p "$work"
+cmake -S docs/gallery-experiments -B "$work/gallery" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/gallery" --target plot_measurements plot_trade
+```
+
+### Star and liquid
+
+[The first C++ calculation](measurements.cpp) searches 29,481 frequencies, then refits the leading peak and daily alias with six harmonics in each filter. Points and curves in a filter have the same offset, the empirical mean of its measurements. The [Stripe 82 preparation](../../domains/astronomy/variability/tests/fixtures/stripe82.py) verifies the source archives before extracting star 1019544.
+
+```sh
+python domains/astronomy/variability/tests/fixtures/stripe82.py --output "$work" --download
+python docs/gallery-experiments/measurements.py "$work/gallery" --star "$work/stripe82-1019544.tsv"
+```
+
+The [phase comparison](../../domains/chemistry/phases/liquids.md) reads a NIST ThermoML record. The renderer fits two models with fixed nonrandomness parameters, checks their supporting tangents and plots the predictions at the experimental temperatures. The initial download populates the local cache.
+
+```sh
+cmake -S domains/chemistry -B "$work/chemistry" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/chemistry" --target check_chemistry_miscibility
+python domains/chemistry/phases/tests/thermoml.py "$work/chemistry/check_chemistry_miscibility" \
+  --download --cache "$work/chemistry"
+python docs/gallery-experiments/measurements.py "$work/gallery" --liquid "$work/chemistry"
+```
+
+### Radar, trains and trade
+
+The [Búzi radar comparison](../../domains/geography/remote_sensing/sar.md) fetches image windows from Digital Earth Africa on its first run. Each panel applies the Benjamini–Yekutieli adjustment separately at 0.05. The results depend on the assumed effective number of looks per 4 × 4 block.
+
+```sh
+cmake -S domains/geography -B "$work/geography" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/geography" --target check_geography_sar
+python docs/gallery-experiments/measurements.py "$work/gallery" --radar "$work/geography"
+```
+
+For rail use the [Victoria GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule) metropolitan train archive described in the [routing comparison](../../domains/urban-science/journeys/README.md#melbourne-metropolitan-rail). This figure uses `2.zip` with SHA-256 `8073a432b5454a76370e47f1b5cab73ffc17cf62005888bd4f8ad1df5ed10a27`. A current timetable may no longer include the date shown. The generator expects 225 stations and 1,858 linked runs. It computes local map coordinates from latitude and longitude differences relative to Box Hill. Distances are illustrative and do not enter the routing calculation.
+
+```sh
+python domains/urban-science/journeys/tests/fixtures/melbourne.py \
+  --feed data/cache/transit-feeds/melbourne/2.zip --date 2026-12-02 \
+  --output "$work/melbourne.tsv" --stations "$work/stations.tsv"
+python docs/gallery-experiments/measurements.py "$work/gallery" --rail "$work"
+```
+
+The [trade example](../../domains/economics/equilibrium/README.md#a-30-economy-trade-experiment) uses Peter Herman's 2006 purchases. The [reference script](../../domains/economics/equilibrium/tests/reference.py) checks the file and compares all modeled values with an independent solution before writing the plotting table. The local prediction exponentiates the linearized log change. All changes are relative to the sample baseline.
+
+```sh
+curl -fsSL 'https://gist.githubusercontent.com/peter-herman/13b056e52105008c53faa482db67ed4a/raw/83898713b8c695fc4c293eaa78eaf44f8e880a85/sample_gravity_data.csv' \
+  -o "$work/purchases.csv"
+python docs/gallery-experiments/measurements.py "$work/gallery" --trade "$work/purchases.csv"
+```
+
+Use `--output DIR` to change where images are saved. Prepared files, CSV tables and downloaded data remain in the ignored build directory.
+
 ## Section 68 · Environment, nature and resilience
 
 For [plates 34–42](../gallery.md#68-environment-nature-and-resilience) initialize Calx, Morphe, Physis, Syntaxis, Tyche, Kinesis and Peira and install NumPy and Matplotlib. The acquisition step uses the [historical weather](../../data/registry/open-meteo-hourly.json) and [Freetown flood](../../data/registry/freetown-flood-risk.json) registries. Review the terms and storage requirements there. Skip the download if these records are already cached.

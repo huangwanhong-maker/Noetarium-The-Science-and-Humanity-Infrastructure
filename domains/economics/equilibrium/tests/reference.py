@@ -106,7 +106,7 @@ def decompose(revenue, output):
     print("pressure total and scale, geography, sector, technique", amount(range(4)), phi)
 
 
-def sample(path, binary):
+def sample(path, binary, output=None):
     assert sha256(path.read_bytes()).hexdigest() == "026ece80efcd8fda631d9b16f832271067772a86d7a615622e220e91dd5ac4c1"
     with path.open(encoding="utf-8") as file:
         rows = list(DictReader(file))
@@ -148,6 +148,12 @@ def sample(path, binary):
     actual = np.loadtxt(StringIO(process.stdout))
     np.testing.assert_allclose(actual, expected, rtol=0., atol=2e-9)
     print("maximum difference", np.max(abs(actual - expected), axis=0))
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open("w", encoding="utf-8") as out:
+            print("code,domestic,wage,price,consumption,local_log", file=out)
+            for code, share, values in zip(countries, f.diagonal() / expenses, actual):
+                print(code, share, *values, sep=",", file=out)
     for code in ("AUS", "BRA", "CAN", "USA"):
         print(code, actual[countries.index(code)])
 
@@ -156,9 +162,12 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--sample", type=Path)
     parser.add_argument("--binary", type=Path)
+    parser.add_argument("--output", type=Path, help="optional CSV of verified sample results")
     args = parser.parse_args()
+    if args.output and not args.sample:
+        parser.error("--output requires the public sample")
     if bool(args.sample) != bool(args.binary):
         parser.error("provide both --sample and --binary, or neither")
     two_region()
     if args.sample:
-        sample(args.sample, args.binary)
+        sample(args.sample, args.binary, args.output)

@@ -56,8 +56,11 @@ if(EXISTS "${foundation_dir}/tekmerion/CMakeLists.txt" AND EXISTS "${foundation_
   add_subdirectory(../../domains/urban-risk-management urban-risk-management)
   add_subdirectory(../../domains/policy policy)
   add_subdirectory(../../domains/economics economics)
+  experiment(measurements astronomy::variability urban::journeys)
+  add_executable(plot_trade ../../domains/economics/equilibrium/examples/public.cpp)
+  target_link_libraries(plot_trade PRIVATE economics::equilibrium)
   experiment(decisions hydrology::hydrology policy::robustness policy::discovery
                        urban_risk_management::water economics::distribution)
 else()
-  message(STATUS "Initialize the policy, economics and urban foundations for plot_decisions")
+  message(STATUS "Initialize the policy, economics and urban foundations for plot_decisions, plot_measurements and plot_trade")
 endif()

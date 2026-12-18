@@ -2838,9 +2838,15 @@ The [electron column](../domains/astronomy/cosmology/dispersion.md#integrate-and
 
 The [consistency test](../domains/astronomy/cosmology/expansion.md) uses twelve anisotropic [DESI DR2 measurements](../data/registry/desi-dr2-bao.json). At redshift one, changing the covariance kernel increases the inferred standard deviation from 0.63 to 1.65. Each band shows pointwise uncertainty at fixed prior parameters. Measurements at the six marked redshifts contribute to both curves.
 
+### 63.13 An RR Lyrae star and its daily alias
+
+A [five-filter period search](../domains/astronomy/variability/) uses 269 Stripe 82 observations of star 1019544. The preferred period of 0.62244675 days is close to the published 0.62244683 days. A second peak differs by about one cycle per day. For that period, points in the same phase scatter more widely. Holding out entire nights at fixed candidate frequencies also favors the longer period.
+
+[![Folded u, g, r, i and z magnitudes at the preferred period and a competing daily alias, with fitted periodic curves](../assets/gallery/matter-stellar-alias.png)](../assets/gallery/matter-stellar-alias.png)
+
 ## 64. Computational Chemistry
 
-These five experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
+These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
 
 ### 64.1 Pulling the hydrogen molecule apart
 
@@ -2871,6 +2877,12 @@ On the left, [ionic interactions](../domains/chemistry/solutions/) change the pH
 [![Vapour fraction and phase compositions of methane and ethane, and carbon monoxide conversion versus temperature](../assets/gallery/chemistry-phases.png)](../assets/gallery/chemistry-phases.png)
 
 The [first calculation](../domains/chemistry/phases/) holds temperature fixed and finds which phases coexist. The [second](../domains/molecular-science/thermochemistry/) minimizes Gibbs energy for four specified gases. Other allowed species can change the conversion.
+
+### 64.6 The liquid compositions after separation
+
+A [liquid equilibrium fit](../domains/chemistry/phases/liquids.md) uses spectroscopy to estimate the two compositions that coexist when water and 2-methyltetrahydrofuran separate. The solvent-rich phase has a mean absolute error of 0.0049 in the fit with α = 0.30 and 0.0232 on the reserved chromatography measurements. The latter include higher temperatures and pressures. The model omits liquid pressure dependence.
+
+[![Two phase composition curves against spectroscopy and chromatography data with the extrapolation range shaded](../assets/gallery/matter-liquid-branches.png)](../assets/gallery/matter-liquid-branches.png)
 
 ## 65. From Molecules to the Microwave Sky
 
@@ -3048,7 +3060,7 @@ Identify opposite edges of each cell. Both have unit area and one source. Changi
 
 ## 68. Environment, nature and resilience
 
-The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery, municipal air sensors and a tree inventory. Freetown uses a public catastrophe model. The remaining examples in this section use synthetic inputs.
+The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery, municipal air sensors and a tree inventory. Freetown uses a public catastrophe model. Further comparisons draw on radar images of Mozambique, Melbourne train schedules and trade between 30 economies. The other examples use synthetic inputs.
 
 ### 68.1 Hot days and heavy rain in Melbourne
 
@@ -3158,7 +3170,29 @@ Eight households in a [synthetic survey](../domains/economics/distribution/) rep
 
 [![Household poverty probabilities and two different ways to aggregate poverty rates under a range of thresholds](../assets/gallery/matter-household-risk.png)](../assets/gallery/matter-household-risk.png)
 
+### 68.19 A radar change over Búzi
+
+The [radar comparison](../domains/geography/remote_sensing/sar.md) uses 16,384 blocks of Sentinel-1 observations over Mozambique on 13 and 19 March 2019. Increasing the assumed number of independent looks narrows the model distribution for a given mean return. The same scene then produces more detections. These are candidates for further investigation. Several processes besides flooding can darken a radar return.
+
+[![Three views of the same area with zero, 252 and 1,190 blocks flagged under three assumptions about speckle](../assets/gallery/matter-radar-looks.png)](../assets/gallery/matter-radar-looks.png)
+
+### 68.20 One more change of train
+
+Starting at Box Hill at 07:45, a passenger can reach 42 stations, including the origin, in an hour without changing trains. [Scheduled transfers](../domains/urban-science/journeys/) increase the count to 139 with one change and 158 with two. This calculation merges platforms and requires three minutes per change. It uses the published timetable for 2 December 2026, without actual delays or journeys to and from stations.
+
+[![Stations around Box Hill shaded by minimum boardings and cumulative reachable stations by time allowed](../assets/gallery/matter-rail-access.png)](../assets/gallery/matter-rail-access.png)
+
+### 68.21 Trade costs and consumption
+
+In a [30-economy simulation](../domains/economics/equilibrium/), all international trade cost factors rise by 10%. Modelled real consumption per worker falls by 0.8% to 6.5%. A first-order approximation generally overstates the loss here. Only purchases inside the sample enter the calculations. This is a hypothetical shock to a one-sector model with fixed transfers.
+
+[![Consumption losses against domestic purchase shares and comparison of local responses with the full nonlinear equilibrium](../assets/gallery/matter-trade-cost.png)](../assets/gallery/matter-trade-cost.png)
+
 ## 69. Credits
+
+Section 63.13 uses the [Stripe 82 RR Lyrae photometry of Sesar and colleagues](https://doi.org/10.1088/0004-637X/708/1/717) via astroML. Section 64.6 compares two measurement series from [Glass and colleagues, NIST ThermoML](https://trc.nist.gov/ThermoML/10.1016/j.fluid.2016.11.004.html).
+
+Section 68.19 contains modified Copernicus Sentinel data (2019), processed by [Digital Earth Africa](https://docs.digitalearthafrica.org/en/latest/data_specs/Sentinel-1_specs.html). Section 68.20 aggregates train services from the Victorian Department of Transport and Planning's [GTFS Schedule](https://opendata.transport.vic.gov.au/dataset/gtfs-schedule), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Section 68.21 uses the 2006 cross-section of [Peter Herman's trade sample](https://gist.github.com/peter-herman/13b056e52105008c53faa482db67ed4a).
 
 Section 68.14 uses a subset of [Microclimate sensors data](https://data.melbourne.vic.gov.au/explore/dataset/microclimate-sensors-data/) by the City of Melbourne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The comparison masks gaps and conflicting values, interpolates and integrates by local clock window.
 
@@ -3336,10 +3370,10 @@ Glossotheca's pictures (§61.1) were taken on 5 December 2026 in headless Chrome
 
 The four figures of §62 are not screenshots. They were drawn on 15 December 2026 by `python3 research/experiments/2026-12-15-planets-crossing-their-stars/figures.py`, at 1600 × 1000 pixels, from the experiment's results and, for the first, from Kepler-10's light curve in the data library's cache, flattened by the experiment's program.
 
-The astronomy figures in §63 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). Each program exports the values used in the plot.
+The astronomy figures in §63.1–6 were rendered on 18 December 2026 from numerical examples by [render.py](../domains/astronomy/figures/render.py). The [gallery experiments](gallery-experiments/) cover §63.7–13. Each program exports the values used in the plot.
 
-The five chemistry figures in §64 were drawn on 18 December 2026 by [render.py](../domains/chemistry/figures/render.py) using numerical results from [experiment.cpp](../domains/chemistry/figures/experiment.cpp).
+The first five chemistry figures in §64 were drawn on 18 December 2026 by [render.py](../domains/chemistry/figures/render.py) using numerical results from [experiment.cpp](../domains/chemistry/figures/experiment.cpp).
 
 The nine figures in section 65 were rendered on 18 December 2026 by [render.py](gallery-experiments/render.py). A separate build of the committed libraries reproduced all CSV tables and 1,800 × 990 PNGs byte-for-byte.
 
-Section 68 uses the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). A separate build with the pinned foundations reproduced all eighteen images byte for byte.
+Sections 68.1–18 use the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). Sections 63.13, 64.6 and 68.19–21 use the [observational comparisons](gallery-experiments/README.md#observational-comparisons). A separate build with the pinned foundations reproduced all 23 images byte for byte.
