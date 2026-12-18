@@ -27,6 +27,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`mesh`](mesh/) | Particle mesh Ewald energies, analytic forces and virial, grid refinement and timing against a direct sum | draft |
 | [`dynamics`](dynamics/) | Velocity Verlet, bond constraints, Langevin baths, Monte Carlo volume changes and trajectory statistics | draft |
 | [`sampling`](sampling/) | Umbrellas, metadynamics, free-energy estimators, window overlap and quantum path-integral Monte Carlo | draft |
+| [`exchange`](exchange/) | Replica exchange, temperature reweighting, round trips and synchronized block uncertainty estimates | draft |
 | [`electronic`](electronic/) | Hückel, s and p Gaussian integrals, RHF, MP2, two-electron singlet CI, densities, charges and dipoles | draft |
 | [`open_shell`](open_shell/) | Unrestricted Hartree–Fock, UMP2, spin diagnostics and analytic UHF forces for radicals, ions and symmetry breaking | draft |
 | [`dft`](dft/) | Restricted Kohn–Sham LDA, molecular grids and local exchange and correlation | draft |
