@@ -24,6 +24,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | `syntax` | Molecules as words of simplices: the alphabet (element, charge and valence as an atom's label; bond orders in the canonical Kekulé form as an edge's) and the capacity (valence, order as weight) that make a stacked word of syntaxis a molecule; a molecule read as its canonical word or refused with the reason; a word read back as a molecule ([ADR 0208](../../development/decisions/0208-a-grammar-of-molecules-whose-letters-are-simplices.md)) | draft |
 | [`geometry`](geometry/) | Cartesian units, XYZ, internal coordinates, cell geometry, proper-rotation alignment, relaxation, mass-weighted modes and zero-point energy | draft |
 | [`mechanics`](mechanics/) | Bonded interactions, Lennard-Jones and Coulomb energies, analytic forces, exclusions, neighbour lists, Ewald sums and flexible water | draft |
+| [`polarization`](polarization/polarization.md) | Direct and mutually induced dipoles with Thole damping, analytic forces, virial, stability and response | draft |
 | [`mesh`](mesh/) | Particle mesh Ewald energies, analytic forces and virial, grid refinement and timing against a direct sum | draft |
 | [`dynamics`](dynamics/) | Velocity Verlet, bond constraints, Langevin baths, Monte Carlo volume changes and trajectory statistics | draft |
 | [`spectra`](spectra/) | Vibrational and infrared spectra from velocities, dipoles and charge currents with sampling and aliasing checks | draft |
