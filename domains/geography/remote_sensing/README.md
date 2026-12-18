@@ -1,6 +1,9 @@
-# Optical Earth observation
+# Optical and radar Earth observation
 
-The C++20 target `geography::remote_sensing` turns calibrated imagery into spectral indicators, temporal composites, seasonal anomalies and reference-adjusted area estimates. Include `<geography/remote_sensing/remote_sensing.hpp>` or individual headers. The only library dependency is `calx::linalg` for pivoted QR and covariance matrices.
+The C++20 target `geography::remote_sensing` covers both optical imagery and [synthetic aperture radar](sar.md). Include `<geography/remote_sensing/remote_sensing.hpp>` or individual headers. The library uses Calx linear algebra, special functions and quadrature.
+
+- Use the [radar guide](sar.md) for multiplicative speckle, change in calibrated power, polarimetry, repeat-pass phase and complex covariance tests. It includes a paired Sentinel-1 example around Búzi, Mozambique.
+- The optical workflow below covers spectral indicators, temporal composites, seasonal anomalies and a Sentinel-2 example over Melbourne. The [area estimation](#4-estimate-reference-adjusted-area) step applies to classified maps from either sensor.
 
 A useful resilience question is how much vegetated area might have been lost, where cloud and shadow hide the answer, and where to send an independent survey. These are three different quantities. A clear-pixel area summary bounds the spatial support of a threshold. A temporal monitor can prioritize inspection. Reference labels from a probability sample support estimates for the target population. The [World Bank's *Quality Unknown*](https://documents1.worldbank.org/curated/en/537481566459193718/pdf/Quality-Unknown-The-Invisible-Water-Crisis.pdf#page=25) also discusses the role of remote sensing in water monitoring. Optical reflectance alone cannot establish potability, pollutant concentrations, ecological condition or a causal mechanism.
 
