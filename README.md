@@ -596,7 +596,7 @@ Fifty-eight domains: eighteen built, and ten more placed in the order as planned
 | [ecology](domains/ecology/) | field | geography, climate, evolution | Populations, communities, behaviour; biodiversity, the distributions of species and biogeography; ecosystems; fisheries. Built: individuals named at their ranks and their distinctness; diversity counted and estimated, areas at one coverage; stage-classified populations and what a constant input sustains; a forest of individual trees with declared allometry and limits, its future and its canopy; connectivity of habitat by patches and circuits ([ADR 0101](development/decisions/0101-ecology-founded-the-urban-forest.md)) | begun |
 | [microbiology](domains/microbiology/) | field | genomics, evolution, cell-biology | Bacteria, archaea and viruses: growth, pangenomes, systematics, microbiomes, phages, infection within a host | 4 |
 | [physiology](domains/physiology/) | field | cell-biology, neuroscience | Organisms as regulated systems: excitable tissues, circulation, respiration, homeostasis, immunity, energetics; the physiology of plants | 4 |
-| [developmental-biology](domains/developmental-biology/) | field | cell-biology | How an organism forms: gradients and positional information, Turing patterns, segmentation clocks, fates, tissues as cell complexes, growth by rewriting | 4 |
+| [developmental-biology](domains/developmental-biology/) | field | cell-biology | [Tissue mechanics](domains/developmental-biology/tissues/) and [landmark shape analysis](domains/developmental-biology/growth/), with patterning, clocks and fate planned | 4 |
 
 **Health.**
 

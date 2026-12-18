@@ -183,6 +183,7 @@ add_subdirectory(domains/geodesy)
 add_subdirectory(domains/evolution)
 # ecology (ADR 0101): taxonomy, biodiversity, populations, the forest and connectivity, on the foundations.
 add_subdirectory(domains/ecology)
+add_subdirectory(domains/developmental-biology)
 add_subdirectory(domains/astronomy)
 add_subdirectory(domains/astrochemistry)
 foreach(domain geophysics meteorology oceanography)

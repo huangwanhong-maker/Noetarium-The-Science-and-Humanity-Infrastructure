@@ -1,6 +1,11 @@
 # developmental-biology
 
-*Status: planned. Field, height 2, on cell biology.* How an organism forms from one cell: positions read from gradients, patterns that make themselves, clocks that segment a body, fates chosen and kept, tissues that grow and rearrange, and plants that grow by rewriting. Embryology, morphogenesis and regeneration are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is in tier 4 of the [README's order](../../README.md#46-the-order-of-implementation).
+*Draft. Field at height 2, on cell biology.* How an organism forms from one cell: positions read from gradients, patterns that make themselves, clocks that segment a body, fates chosen and kept, tissues that grow and rearrange, and plants that grow by rewriting. Embryology, morphogenesis and regeneration are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is in tier 4 of the [README's order](../../README.md#46-the-order-of-implementation).
+
+The first executable modules cover [tissue mechanics](tissues/) and
+[landmark shape analysis](growth/). Their inputs are planar coordinates
+and cell boundaries. Both work with synthetic examples and require no
+external data. See [decision 0258](../../development/decisions/0258-tissue-mechanics-and-shape.md).
 
 ## 1. Purpose
 
@@ -17,8 +22,9 @@
 | `patterning` | Morphogen gradients by synthesis, diffusion and decay, their scaling and precision; positional information; Turing patterns of named systems (Gierer–Meinhardt) on physis's reaction–diffusion | planned |
 | `clocks` | The segmentation clock: oscillators with delayed autorepression, their coupling and synchrony, the clock and wavefront, and the size of segments | planned |
 | `fate` | Fates as attractors of regulatory networks from cell biology, the landscape, decisions under noise; lineage trees from recorded barcodes | planned |
-| `tissues` | Epithelia as 2-complexes of cells: the vertex model's energy, T1 transitions and divisions as moves on the complex, the statistics of packing | planned |
-| `growth` | Growth and form: L-systems and their growth functions, phyllotaxis and the golden angle (Vogel 1979), allometry | planned |
+| [`tissues`](tissues/) | Cell sheet energy, forces, directional stiffness, relaxation, T1 exchange and cell division | draft |
+| [`growth`](growth/) | Centroid size, Kendall shape geometry, tangent PCA and allometry | draft |
+| Plant architecture | L-systems, phyllotaxis and packing | planned |
 
 ## 3. Dependencies
 
@@ -29,9 +35,22 @@
 | physis | `chemistry` (reaction–diffusion, Turing's condition), `continuum` (diffusion), `mechanics` (the forces of the vertex model), `dynamics` (delay equations, planned there) |
 | calx | Integrators, optimisation, linear algebra |
 
-## 4. Used By
+## 4. Building the examples and checks
 
-No work uses it yet.
+The header-only C++20 targets are `developmental_biology::tissues` and
+`developmental_biology::growth`. The current code uses physis planar
+geometry and calx linear algebra. The cell biology relationship is
+conceptual until that domain supplies a compatible state model.
+
+```sh
+cmake -S domains/developmental-biology -B build/developmental-biology -DCMAKE_BUILD_TYPE=Release
+cmake --build build/developmental-biology --parallel 2
+ctest --test-dir build/developmental-biology --output-on-failure
+```
+
+The optional `python domains/developmental-biology/tests/reference.py`
+uses SymPy and NumPy to regenerate four independent comparisons.
+It reads and writes no datasets.
 
 ## 5. Open Questions
 
