@@ -68,6 +68,7 @@ An open quantum system adds a choice of measurement instrument. A small relaxati
 | Calculation | Control |
 |---|---|
 | [Stationary projection and resolved jumps](https://github.com/huangwanhong-maker/physis/blob/99642e725436b726beb5508ac420c346e9cf6f31/quantum/open_algebra.md) | Separate conserved operators from long-lived transients. Compare steady flux with ordered correlations. |
+| [Stationary current spectra](https://github.com/huangwanhong-maker/physis/blob/b6b1f6439318cba6a3af72a96685acc31e2bd998/quantum/currents.md) | Check a detector with zero overlap on the slow mode. Separate simultaneous noise from ordered correlations and account for sampling aliases in repeated exposures. |
 | [Finite detector records](https://github.com/huangwanhong-maker/physis/blob/99642e725436b726beb5508ac420c346e9cf6f31/quantum/records.md) | Recompute the full record distribution with finite efficiency, feedback and saturation. The exposure model assumes zero dead time. Compare with the unconditioned evolution. |
 | [Structured environments](https://github.com/huangwanhong-maker/physis/blob/99642e725436b726beb5508ac420c346e9cf6f31/quantum/heom.md) | Converge bath representation and hierarchy depth independently. A control pulse can reveal memory hidden in a single decay. |
 | [Molecular transition paths](../domains/molecular-science/kinetics/) | After coarse graining, compare implied relaxation, first passage and the duration of successful paths across time lags. Test on held-out trajectories. |
