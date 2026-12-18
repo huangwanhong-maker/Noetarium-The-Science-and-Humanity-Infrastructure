@@ -1,5 +1,7 @@
 # Molecular thermochemistry and gas equilibrium
 
+[Nuclear thermochemistry](nuclear.md) treats discrete levels, periodic hindered rotors and coupled diatomic rotation and vibration. It shows how to replace harmonic contributions without double counting them.
+
 [Equilibrium response](sensitivity.md) covers analytic composition derivatives, frozen and equilibrium heat capacities, sound speed and constant-enthalpy or constant-entropy temperature solves.
 
 Use the C++20 target `molecular_science::thermochemistry` for isolated-molecule

@@ -24,6 +24,7 @@ The [earlier survey](computational-mathematics-and-fields.md) covers polynomial 
 | Quantity | Model | Independent check |
 |---|---|---|
 | Energy drift and heat exchange | [Nested reversible force groups and stochastic velocity rescaling](../domains/molecular-science/dynamics/respa.md) | Match an OpenMM trajectory at fixed force groups. Then vary the outer time step at fixed inner resolution to detect resonances. |
+| Nuclear level contributions to molecular free energies | [Periodic internal rotation and diatomic rovibration](../domains/molecular-science/thermochemistry/nuclear.md) | Check symmetry sectors against Mathieu values and radial levels against a finite-difference calculation. Remove the corresponding harmonic or rigid-rotor contribution before adding the new levels. |
 | Heat capacity and temperature at given enthalpy or entropy | [Ideal-gas composition response](../domains/molecular-science/thermochemistry/sensitivity.md) differentiates equilibrium at fixed elemental inventories. | Compare with Cantera at matched reference states and with a perturbed equilibrium. Check the element balance after differentiating it. |
 | Buffer capacity and endpoint dose | [Titration](../domains/chemistry/solutions/titration.md) distinguishes dilution, activity corrections and a fixed neutral carbon reservoir. | Match freshwater cases to PyCO2SYS with the same equilibrium constants. Check Davies derivatives separately by perturbation. |
 

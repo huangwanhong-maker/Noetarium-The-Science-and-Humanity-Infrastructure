@@ -103,8 +103,10 @@ molecular_science_module(coupled_cluster LIBRARIES molecular_science::multirefer
 if(MOLECULAR_SCIENCE_CHECKS)
   target_compile_definitions(check_molecular_science_coupled_cluster PRIVATE MOLECULAR_SCIENCE_CACHE="${SCIENCE_ROOT}/data/cache")
 endif()
-molecular_science_module(thermochemistry LIBRARIES physis::units calx::optimisation)
+molecular_science_module(thermochemistry LIBRARIES physis::units calx::optimisation calx::linalg)
 if(MOLECULAR_SCIENCE_CHECKS)
+  calx_add_check(check_molecular_science_nuclear SOURCES thermochemistry/tests/check_nuclear.cpp
+                 LIBRARIES molecular_science::thermochemistry)
   calx_add_check(check_molecular_science_sensitivity SOURCES thermochemistry/tests/check_sensitivity.cpp
                  LIBRARIES molecular_science::thermochemistry)
 endif()

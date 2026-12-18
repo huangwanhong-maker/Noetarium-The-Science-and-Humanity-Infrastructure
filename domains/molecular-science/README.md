@@ -41,7 +41,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`learned`](learned/) | Invariant energy and force fitting, held-out energies and committee spread | draft |
 | [`quantum_dynamics`](quantum_dynamics/) | Electronic energy surfaces, finite-difference forces and small Born–Oppenheimer trajectories | draft |
 | [`pathways`](pathways/) | Climbing-image nudged elastic band, saddle verification and basin connectivity checks | draft |
-| [`thermochemistry`](thermochemistry/) | Molecular partition functions, NASA7 fits, transition-state rates, Gibbs equilibrium and [thermodynamic response](thermochemistry/sensitivity.md) | draft |
+| [`thermochemistry`](thermochemistry/) | Molecular partition functions, [rotors and rovibration](thermochemistry/nuclear.md), NASA7 fits, transition-state rates, Gibbs equilibrium and [thermodynamic response](thermochemistry/sensitivity.md) | draft |
 | [`reactions`](reactions/) | Graph-balanced reversible gas mechanisms, detailed balance and stiff isothermal kinetics | draft |
 | `biopolymers` | Proteins and nucleic acids in space: residues and chains; PDB and mmCIF; backbone dihedrals and Ramachandran's map; secondary structure from hydrogen bonds (DSSP); contact maps; structural alignment and the TM-score; lattice models of folding | planned |
 
