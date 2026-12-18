@@ -21,6 +21,7 @@ const projects = [
   ['domains/astronomy', 'astronomy', ['pulsar_timing', 'cosmology_spin_spectra']],
   ['domains/genomics', 'genomics', ['comparative_reference_archive']],
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
+  ['domains/chemistry', 'chemistry', ['titration']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
     'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa']],
   ['domains/developmental-biology', 'developmental_biology', ['tissues', 'growth']],
