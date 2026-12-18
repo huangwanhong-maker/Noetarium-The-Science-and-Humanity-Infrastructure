@@ -1,0 +1,14 @@
+import Noetarium.Mathematics.FiniteCertificates
+
+#print axioms Noetarium.Mathematics.FiniteCertificates.combine_vanishes
+#print axioms Noetarium.Mathematics.FiniteCertificates.membership_sound
+#print axioms Noetarium.Mathematics.FiniteCertificates.elimination
+#print axioms Noetarium.Mathematics.FiniteCertificates.bracket_map
+#print axioms Noetarium.Mathematics.FiniteCertificates.local_maps
+#print axioms Noetarium.Mathematics.FiniteCertificates.binary_edge_minor
+#print axioms Noetarium.Mathematics.FiniteCertificates.quartet_relations
+#print axioms Noetarium.Mathematics.FiniteCertificates.internal_edge
+#print axioms Noetarium.Mathematics.FiniteCertificates.contracted_connection
+#print axioms Noetarium.Mathematics.FiniteCertificates.antisymmetric_derivative
+#print axioms Noetarium.Mathematics.FiniteCertificates.boundary_equivalence
+#print axioms Noetarium.Mathematics.FiniteCertificates.dyadic_residual
