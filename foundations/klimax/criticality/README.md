@@ -8,6 +8,8 @@ For spatial data, [site percolation](percolation.md) follows connected regions t
 
 For a system whose activity can cease permanently, [finite absorbing rings](activity.md) compare extinctions, late snapshots among survivors and the interior of long-lived paths. Inspect the effect of size on moment ratios and lifetimes.
 
+For a recorded sequence of bursts, [event catalogues and likelihood tests](bursts.md) examine how time resolution, missing data and detection thresholds change a comparison of size distributions.
+
 Link `klimax::criticality`. The headers are pure C++20.
 
 ## A calculation with no sampling error
