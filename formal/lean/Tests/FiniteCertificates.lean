@@ -1,22 +1,103 @@
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
 import Noetarium.Mathematics.FiniteCertificates
+import Noetarium.Mathematics.WordCertificates
+import Noetarium.Mathematics.ExchangeCertificates
+import Noetarium.Mathematics.ReadoutCertificates
 
-#print axioms Noetarium.Mathematics.FiniteCertificates.combine_vanishes
-#print axioms Noetarium.Mathematics.FiniteCertificates.membership_sound
-#print axioms Noetarium.Mathematics.FiniteCertificates.elimination
-#print axioms Noetarium.Mathematics.FiniteCertificates.bracket_map
-#print axioms Noetarium.Mathematics.FiniteCertificates.local_maps
-#print axioms Noetarium.Mathematics.FiniteCertificates.binary_edge_minor
-#print axioms Noetarium.Mathematics.FiniteCertificates.quartet_relations
-#print axioms Noetarium.Mathematics.FiniteCertificates.internal_edge
-#print axioms Noetarium.Mathematics.FiniteCertificates.contracted_connection
-#print axioms Noetarium.Mathematics.FiniteCertificates.antisymmetric_derivative
-#print axioms Noetarium.Mathematics.FiniteCertificates.boundary_equivalence
-#print axioms Noetarium.Mathematics.FiniteCertificates.dyadic_residual
-#print axioms Noetarium.Mathematics.FiniteCertificates.cone_square
-#print axioms Noetarium.Mathematics.FiniteCertificates.cone_cycle
-#print axioms Noetarium.Mathematics.FiniteCertificates.homotopy_filling
-#print axioms Noetarium.Mathematics.FiniteCertificates.shear_inverse
-#print axioms Noetarium.Mathematics.FiniteCertificates.shear_commutes
-#print axioms Noetarium.Mathematics.FiniteCertificates.gauss_update
-#print axioms Noetarium.Mathematics.FiniteCertificates.plucker4
-#print axioms Noetarium.Mathematics.FiniteCertificates.plucker4_chart
+open Lean Elab Command
+
+/- Print the public theorem dependencies and reject additional axioms,
+including placeholders, anywhere in the audited modules. -/
+run_cmd do
+  let env ← getEnv
+  let modules := #[`Noetarium.Mathematics.FiniteCertificates,
+                   `Noetarium.Mathematics.WordCertificates,
+                   `Noetarium.Mathematics.ExchangeCertificates,
+                   `Noetarium.Mathematics.ReadoutCertificates]
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut reports := #[]
+  for mod in modules do
+    let some idx := env.getModuleIdx? mod | throwError "module {mod} was not imported"
+    let mut count := 0
+    for (name, info) in env.constants do
+      if env.getModuleIdxFor? name != some idx then continue
+      if let .axiomInfo _ := info then throwError "unexpected axiom {name}"
+      unless info.isTheorem || info.isDefinition do continue
+      let axioms ← collectAxioms name
+      for dep in axioms do
+        unless allowed.contains dep do throwError "{name} depends on {dep}"
+      if info.isTheorem && !name.isInternal then
+        reports := reports.push s!"{name} depends on {axioms}"
+        count := count + 1
+    if count == 0 then throwError "no theorems in {mod}"
+  for msg in reports.qsort (· < ·) do logInfo msg
+  logInfo m!"Audited {reports.size} theorem declarations including generated lemmas."
+
+open Noetarium.Mathematics.FiniteCertificates
+set_option autoImplicit false
+
+private def matrix (i j : Nat) : Nat := 3*i+j+1
+example : (assignmentOrders 3 [0,1,2]).length = 6 := by decide +kernel
+example : assignmentPartition matrix 0 [0,1,2] = 450 := by decide +kernel
+example : assignmentPartition matrix 0 [2,1,0] = 450 := by decide +kernel
+example : assignmentWeight matrix 0 [2,1,0] = 105 := by decide +kernel
+
+private def weights (i j : Nat) : Rat := (matrix i j : Rat)
+private def transition (i : Nat) (s : List Nat) (j : Nat) : Rat :=
+  weights i j * assignmentPartition weights (i+1) (s.erase j) / assignmentPartition weights i s
+
+example : assignmentPath transition 0 [0,1,2] [2,1,0] = 7/30 := by decide +kernel
+example : assignmentPath transition 0 [2,1,0] [0,1,2] = 1/10 := by decide +kernel
+example : assignmentWeight weights 0 [0,1,2] * assignmentPath transition 0 [0,1,2] [2,1,0] =
+    assignmentWeight weights 0 [2,1,0] * assignmentPath transition 0 [2,1,0] [0,1,2] := by decide +kernel
+example : ((assignmentOrders 3 [0,1,2]).map (assignmentPath transition 0 [0,1,2])).sum = 1 := by decide +kernel
+
+example : let c : Rat := 3/5
+          let s : Rat := 4/5
+          let v : Rat := 2
+          let ξ : Rat := -1
+          let u := c*v+s*ξ
+          let η := c*ξ-s*v
+          u = 2/5 ∧ η = -11/5 ∧ c*(-u)+s*η = -2 ∧ c*η-s*(-u) = -1 ∧
+            u*u-v*v = -96/25 ∧ ξ*ξ-η*η = -96/25 := by decide +kernel
+example : let E := fun i : Nat => (1+3*i : Rat)
+          let J := fun i : Nat => (2+3*i : Rat)
+          let heat : Rat := -96/25
+          let wp := fun i => J i-E i
+          let ws := fun i => E (i+1)-J i-heat
+          switchingSum wp 2 + switchingSum ws 2 = 342/25 := by decide +kernel
+
+-- Equal weights on four signs integrate the required moments exactly.
+example (p m n x y u v : Rat) :
+    let t : List (Rat × Rat × Rat) :=
+      [(1/4,1,1), (1/4,1,-1), (1/4,-1,1), (1/4,-1,-1)]
+    readout_sum t (fun r s => m+x*r+y*s) = m ∧
+    readout_sum t (fun r s => (p - (x*u + y*v)) +
+      (m+x*r+y*s)*(n+u*r+v*s)) = p + m*n := by
+  apply readout_total_moments <;> simp only [readout_sum] <;> grind
+
+-- A unit-variance prior and two unit-noise observations of z and 2z.
+example : ReadoutTrace ([(1,1,1), (2,1,-1)] : List (Rat × Rat × Rat))
+    1 0 (1/6) (-1/6) (11/6) (1/6) := by
+  have last := ReadoutTrace.step (a := (1/2 : Rat)) (m := 1/2)
+    (h := 2) (r := 1) (y := -1) 1 (1/3) (by grind) (by grind) (.done _ _)
+  have both := ReadoutTrace.step (a := (1 : Rat)) (m := 0)
+    (h := 1) (r := 1) (y := 1) 1 (1/2) (by grind) (by grind)
+    (t := [(2,1,-1)]) (x := 1/6) (n := -1/6) (e := 4/3) (g := 1/3) (by grind)
+  grind
+
+-- Reversing acquisition changes the intermediate variance to 1/5.
+example : ReadoutTrace ([(2,1,-1), (1,1,1)] : List (Rat × Rat × Rat))
+    1 0 (1/6) (-1/6) (11/6) (1/6) := by
+  have last := ReadoutTrace.step (a := (1/5 : Rat)) (m := -2/5)
+    (h := 1) (r := 1) (y := 1) 1 (5/6) (by grind) (by grind) (.done _ _)
+  have var : (1/5 : Rat) - 1/5*1*(5/6)*1*(1/5) = 1/6 := by grind
+  have mean : (-2/5 : Rat) + 1/5*1*(5/6)*(1-1*(-2/5)) = -1/6 := by grind
+  rw [var, mean] at last
+  have energy : (1/5 : Rat)*(-1-2*0)*(-1-2*0) + 49/30 = 11/6 := by grind
+  have norm : (1/5 : Rat)*(5/6) = 1/6 := by grind
+  have both := ReadoutTrace.step (a := (1 : Rat)) (m := 0)
+    (h := 2) (r := 1) (y := -1) 1 (1/5) (by grind) (by grind)
+    (t := [(1,1,1)]) (x := 1/6) (n := -1/6) (e := 49/30) (g := 5/6) (by grind)
+  grind

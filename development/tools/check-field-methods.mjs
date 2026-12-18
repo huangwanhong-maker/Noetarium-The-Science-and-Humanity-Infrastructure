@@ -50,19 +50,32 @@ try {
     run('cmake', ['-S', project, '-B', dir, '-DCMAKE_BUILD_TYPE=Release']);
     run('cmake', ['--build', dir, '--config', 'Release', '--parallel', env.CMAKE_BUILD_PARALLEL_LEVEL || '2',
       '--target', ...tests]);
-    run('ctest', ['--test-dir', dir, '-C', 'Release', '--no-tests=error', '--output-on-failure',
-      '-R', '^(' + tests.join('|') + ')$', ...(options.has('--verbose') ? ['-V'] : [])]);
-    total += tests.length;
+    const selection = ['--test-dir', dir, '-C', 'Release', '-R', '^(' + tests.join('|') + ')$'];
+    // --no-tests=error alone misses a partially registered suite.
+    const listing = spawnSync('ctest', [...selection, '--show-only=json-v1'], { env, encoding: 'utf8' });
+    if (listing.error) throw listing.error;
+    if (listing.status !== 0) throw new Error(listing.stderr || 'CTest listing failed for ' + project);
+    const registered = JSON.parse(listing.stdout).tests;
+    const active = registered.filter(t => !t.properties.some(p => p.name === 'DISABLED' && p.value));
+    const missing = tests.filter(name => !active.some(t => t.name === name));
+    if (missing.length || registered.length !== tests.length)
+      throw new Error('Missing, disabled or duplicate tests in ' + project + ' ' + missing.join(', '));
+    run('ctest', [...selection, '--no-tests=error', '--output-on-failure',
+      ...(options.has('--verbose') ? ['-V'] : [])]);
+    total += active.length;
   }
   console.log(total + ' C++ test programs passed.');
   if (options.has('--lean')) {
     const lean = join(root, 'formal', 'lean');
     const dest = join(build, 'lean');
     mkdirSync(join(dest, 'Noetarium', 'Mathematics'), { recursive: true });
-    const stem = 'Noetarium/Mathematics/FiniteCertificates';
-    run('lean', ['-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-o', join(dest, stem + '.olean'), stem + '.lean'], lean);
+    for (const name of ['Finite', 'Word', 'Exchange', 'Readout']) {
+      const stem = 'Noetarium/Mathematics/' + name + 'Certificates';
+      run('lean', ['-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-DwarningAsError=true',
+        '-o', join(dest, stem + '.olean'), stem + '.lean'], lean);
+    }
     env.LEAN_PATH = dest;
-    run('lean', ['Tests/FiniteCertificates.lean'], lean);
+    run('lean', ['-DwarningAsError=true', 'Tests/FiniteCertificates.lean'], lean);
   }
 } finally {
   if (empty) rmSync(empty, { recursive: true, force: true });
