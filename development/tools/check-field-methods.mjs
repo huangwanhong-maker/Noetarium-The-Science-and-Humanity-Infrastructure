@@ -26,6 +26,7 @@ suites.set('fields', [
     'divisibility', 'divisibility_data', 'divisibility_prediction', 'divisibility_probes', 'noise', 'noise_fit', 'tomography', 'tomography_fit', 'process_tensor', 'maxwell',
     'thermal', 'thermal_generator', 'thermal_transport', 'thermal_populations', 'thermometry',
     'surface_geometry', 'bending', 'circle_bending', 'shape_relaxation', 'bending_modes', 'shape_uncertainty',
+    'cartan', 'cartan_forms', 'spin_connection', 'development', 'observer_tides', 'circular_holonomy',
     'whitney', 'vector_heat', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
     'wilson_fermion', 'pseudofermion', 'uniformization', 'sheet_flow', 'sheet_solutions', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
     'gaussian', 'gaussian_monitoring', 'periods', 'jacobian', 'flat_torus', 'causal_triangulation', 'fixed_area']],
