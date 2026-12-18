@@ -73,6 +73,50 @@ Taking the best and worst ends of separate benefit intervals would allow the two
 
 `minimax` starts with an unrestricted probability simplex and a nonnegative regret variable. Each new worst-case witness adds a linear lower bound on regret for every mixture. The finite master problem supplies a lower bound on the optimum. Re-evaluating the proposed mixture over all compatible distributions supplies an upper bound. The routine requires the gap to close and throws if its iteration budget expires.
 
+## Comparing successive populations
+
+A fall in a rate need not count the people who crossed a threshold. Departures, arrivals and movements in both directions all enter the change. [Mobility](include/social_provision/overlap/mobility.hpp) lets the two cross-sections have different sizes. Use a consistent definition and ordering of the indicators in both. The [eight-economy example](mobility.md) uses published rates and assumes two possible retention levels.
+
+```cpp
+#include <social_provision/overlap/mobility.hpp>
+#include <iostream>
+
+int main() {
+  using namespace social_provision::overlap;
+  Laws first(1), last(1);
+  first.observe(first.event(1), .60);
+  last.observe(last.event(1), .40);
+  Mobility flow(first, last);
+  auto exits = flow.score([](Mask i, Mask j) { return i && !j; });
+  auto change = flow.score([](Mask i, Mask j) { return i != j; });
+  auto report = flow.bounds(exits);
+  std::cout << report.lower.value << ' ' << report.upper.value << '\n';
+  flow.observe(change, .31, .46);
+  auto linked = flow.bounds(exits);
+  std::cout << linked.lower.value << ' ' << linked.upper.value << '\n';
+  std::cout << common_profiles({first, last}).fraction << '\n';
+}
+```
+
+With no turnover, exits minus entries equal 0.20. Either group can be large. Exits span 0.20 to 0.60 until the additional information on the total change narrows that interval to 0.255–0.33. Each `TransitionPlan` gives a separate witness. The value for another score on that witness is `mean(plan.joint, score)`.
+
+For `Mobility(first, last, a, b)` let $a,b$ be the shares of the two populations made up of the **same people**. They default to one. If 80 of 100 earlier residents are among 125 later residents, use $a=0.8$ and $b=0.64$. Let $X$ be a joint distribution of their paired profiles, with rows at the first date and columns at the last. The full distributions are
+
+$$
+p_0 = a X\mathbf{1}+d,\qquad p_1 = b X^\top\mathbf{1}+u,
+\qquad \sum d_i=1-a,\quad \sum u_j=1-b.
+$$
+
+The programs optimize $\sum C_{ij} X_{ij}$ subject to nonnegativity, the two sets of reports and any additional `observe` constraints on $X$. The returned `joint` is row-major and sums to one. `departures` and `arrivals` are the unnormalized $d,u$ in the units of their respective dates. Every permitted linkage gives such variables, and any feasible solution describes a population with the stated transitions and unmatched groups. This gives sharp bounds for divisible population mass. Do not apply bounds from a linked subsample to all retained people without justifying representativeness.
+
+### How much could remain unchanged?
+
+`common_profiles` needs only the cross-sectional reports. It finds the largest common mass $c$ across two to 32 dates. In every wave $t$ write $p_t=c+r_t$, with $c,r_t\geq0$ and $\sum p_t=1$. Maximize $\sum c_i$. The common component must then equal the pointwise minimum of the returned populations. The code checks this equality. For two fixed distributions this total equals one minus their total variation distance. With incomplete reports the optimization also chooses the distributions. For two equally sized populations, one minus the optimum equals the minimum share with a different profile if everyone is retained. With more dates a different pair can overlap at each comparison. Three uniform distributions supported respectively on $\{A,B\},\{A,C\},\{B,C\}$ share half their mass in pairs and none across all three.
+
+This is a compatibility test. The same profile at two dates does not establish uninterrupted service in between. The result ignores additional linked evidence unless it is supplied to the paired calculation. [Work on synthetic panels](https://www.sciencedirect.com/science/article/pii/S0304387813001521) considers additional information and modelling assumptions. Here the reported moments and the specified population shares are the inputs.
+
+`Mobility` handles up to six binary dimensions and 128 paired constraints. `common_profiles` uses at most 8,192 columns, 512 rows and two million row-by-column entries before introducing simplex slack variables. It avoids forming a tensor over dates. For very small retained shares or rare conditioning events, change the reporting precision and check whether the result is stable relative to solver tolerances. A numerical failure or a near-zero infeasible result needs investigation.
+
 ## Verification and scope
 
 [Lean proofs](../../../formal/lean/Noetarium/Mathematics/OverlapCertificates.lean) establish the four-cell construction, shared-reading criterion, six-indicator cutoff and adversarial lower bound for exact arithmetic. The dense Calx simplex implementation solves the finite programs. Each solve checks nonnegative masses, row residuals, dual signs, reduced costs and primal–dual agreement with absolute tolerance $2\times10^{-8}$. These are floating-point consistency checks. Rare conditioning events and incompatible rounded reports warrant particular care. Invalid input raises `invalid_argument`, infeasibility raises `domain_error`, and failed numerical audits raise `runtime_error`. The implementation limits dense tables to ten indicators and 128 reports, menus to 64 actions or survey items and exhaustive design to 65,536 affordable subsets. Time and storage grow exponentially in the number of binary indicators.

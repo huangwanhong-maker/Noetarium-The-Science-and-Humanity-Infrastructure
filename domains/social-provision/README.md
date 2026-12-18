@@ -15,7 +15,7 @@
 |---|---|---|
 | `households` | Equivalence scales as declared schemes (OECD-modified, original, square root, any power); equivalised income; the value of unpaid work by generalist and specialist replacement cost and by opportunity cost (UNECE 2017); full income; time poverty against a declared line, with its rate and gap | draft (18 checks) |
 | `care` | People needing care from a population by age and a prevalence, with hours a week; scenarios of compression and expansion; supply, informal (from time use) and formal; the gap and the share met; the care diamond; support ratios; the change of need split exactly among size, age structure and prevalence by the Shapley value (nomos) | draft (16 checks) |
-| [`overlap`](overlap/) | Joint service deficits from published rates, sharp bounds on threshold crossings, survey design, minimax regret and a [World Bank workbook comparison](overlap/mpm.md) | draft |
+| [`overlap`](overlap/) | Joint service deficits from published rates, sharp bounds on threshold crossings, survey design, minimax regret and a [World Bank workbook comparison](overlap/mpm.md) plus [mobility bounds across surveys](overlap/mobility.md) | draft |
 | `services` | Public services as provision: who is reached, at what cost, with what left unmet (composing urban science's access through the API) | planned |
 | `commons` | Common-pool resources and their governance: games of provision and appropriation (nomos), Ostrom's design principles as declared rules | planned |
 

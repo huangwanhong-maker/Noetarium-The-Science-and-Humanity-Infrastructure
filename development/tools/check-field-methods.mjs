@@ -70,7 +70,7 @@ suites.set('environment', [
 ]);
 
 suites.set('decisions', [
-  ['domains/social-provision', 'social_provision', ['overlap', 'overlap_deprivation', 'overlap_information', 'overlap_regret']],
+  ['domains/social-provision', 'social_provision', ['overlap', 'overlap_deprivation', 'overlap_information', 'overlap_regret', 'overlap_mobility']],
   ['domains/policy', 'policy', ['discovery', 'robustness', 'pathways_risk', 'pathways_planner', 'pathways_audit', 'pathways_capacity',
     'commitment_solver', 'commitment_information', 'commitment_enumeration', 'liquidity']],
   ['domains/economics', 'economics', ['distribution_welfare', 'distribution_change',
