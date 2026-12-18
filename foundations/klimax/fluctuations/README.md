@@ -122,6 +122,10 @@ For a common window of width $u$, add the two time orderings with $\phi_2(uA_k)$
 
 `condition` takes a covariance for observations followed by queries, and the observed residuals after subtracting a known mean. It returns Gaussian log likelihood, residuals whitened in the supplied order and the conditional means and covariance of the queries. A query before the end of the data gives a smoothed estimate. Positive query error variance predicts a new noisy measurement. Supply zero query variance for a latent projection. The observed block must be numerically positive definite. Duplicate noiseless observations should be combined outside the solve. Parameters learned on the same data require additional uncertainty assessment.
 
+## From exposures to inference
+
+[Quadratic indicators and Gaussian model comparison](indicators.md) account for correlated observation windows, fixed differences among sites and reporting errors. In a six-exposure example, allowing separate unknown site baselines reduces the expected evidence for a slower spatial contrast from 16.83 to 0.89 nats.
+
 ## Verification and limits
 
 ```sh

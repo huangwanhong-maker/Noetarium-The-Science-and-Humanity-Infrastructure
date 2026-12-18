@@ -87,6 +87,8 @@ endif()
 klimax_module(fluctuations
   LIBRARIES kinesis::transitions calx::linalg)
 if(KLIMAX_CHECKS)
+  calx_add_check(check_klimax_indicators SOURCES fluctuations/tests/check_indicators.cpp LIBRARIES klimax::fluctuations)
+  calx_add_check(check_klimax_inference SOURCES fluctuations/tests/check_inference.cpp LIBRARIES klimax::fluctuations)
   calx_add_check(check_klimax_exposure SOURCES fluctuations/tests/check_exposure.cpp LIBRARIES klimax::fluctuations)
 endif()
 

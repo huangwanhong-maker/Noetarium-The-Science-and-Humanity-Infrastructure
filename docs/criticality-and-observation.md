@@ -10,6 +10,7 @@ A forest looks less green after a fire. A series of wet hours forms a burst. A l
 |---|---|---|
 | Does recovery from a small perturbation slow? | Dominant decay rate in physical time, with an observation model | [Kinesis transitions](https://github.com/huangwanhong-maker/kinesis/tree/89f29c96c6148c131c3d0ed8e71caf9cf1c7fd74/transitions) and [repeated trials](../foundations/klimax/criticality/relaxation.md). Change the observation fraction, noise spectrum and treatment of shared inputs. |
 | Can a system fail to follow a moving equilibrium? | Path of the forcing, lag and basin membership under alternative ramp speeds | [Climate rate experiments](../domains/climate/rtipping/include/climate/rtipping/rtipping.hpp) and [basin overturning](../domains/climate/overturning/include/climate/overturning/overturning.hpp). Compare a sequence of frozen equilibria with the driven path. |
+| Would a proposed monitor distinguish two mechanisms? | Expected log likelihood ratio after removing nuisance baselines, sampling covariance of reported indicators | [Spatial and temporal indicators](../foundations/klimax/fluctuations/indicators.md). Keep recording errors and the reporting schedule in both models. |
 | Is a finite system approaching a continuous equilibrium transition? | Dimensionless moment ratios and response peaks across sizes | [Ising densities of states](../foundations/klimax/criticality/). Separate finite-size drift, correlation between samples and overlap of reweighted histograms. |
 | When do connected patches span a region? | Crossing or winding probability, connectivity, loss upon removal | [Percolation](../foundations/klimax/criticality/percolation.md) and [landscape connectivity](../domains/geography/landscape/). Compare a periodic reference with the actual mask, grid and neighborhood. |
 | Can activity persist indefinitely? | Survival, extinction hazard, conditional law, interior occupancy | [Absorbing rings](../foundations/klimax/criticality/activity.md). Vary size and observation horizon independently. |
@@ -90,15 +91,15 @@ A useful warning changes a feasible decision before the event. Compare complete 
 
 ### Reproduce the core checks
 
-Initialize the foundation submodules and use a C++20 toolchain. The first command set runs just the eight criticality test programs. The broader [field runner](../development/tools/check-field-methods.mjs) also exercises related environmental and policy modules and audits the [finite certificates](../formal/lean/Noetarium/Mathematics/).
+Initialize the foundation submodules and use a C++20 toolchain. The first command set runs just the ten criticality test programs. The broader [field runner](../development/tools/check-field-methods.mjs) also exercises related environmental and policy modules and audits the [finite certificates](../formal/lean/Noetarium/Mathematics/).
 
 ```sh
 cmake -S foundations/klimax -B build/criticality -DCMAKE_BUILD_TYPE=Release
 cmake --build build/criticality --target check_klimax_criticality check_klimax_relaxation \
   check_klimax_percolation check_klimax_absorbing check_klimax_bursts check_klimax_reversal \
-  check_klimax_fluctuations check_klimax_exposure
+  check_klimax_fluctuations check_klimax_exposure check_klimax_indicators check_klimax_inference
 ctest --test-dir build/criticality --output-on-failure \
-  -R '^check_klimax_(criticality|relaxation|percolation|absorbing|bursts|reversal|fluctuations|exposure)$'
+  -R '^check_klimax_(criticality|relaxation|percolation|absorbing|bursts|reversal|fluctuations|exposure|indicators|inference)$'
 node development/tools/check-field-methods.mjs --offline --lean
 ```
 
