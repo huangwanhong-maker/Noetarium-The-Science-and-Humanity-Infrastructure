@@ -226,7 +226,17 @@ target_include_directories(economics_adoption INTERFACE ${CMAKE_CURRENT_SOURCE_D
 target_compile_features(economics_adoption INTERFACE cxx_std_20)
 target_link_libraries(economics_adoption INTERFACE tyche::regression calx::random calx::optimisation)
 
+add_library(economics_cutoffs INTERFACE)
+add_library(economics::cutoffs ALIAS economics_cutoffs)
+target_include_directories(economics_cutoffs INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/cutoffs/include)
+target_compile_features(economics_cutoffs INTERFACE cxx_std_20)
+target_link_libraries(economics_cutoffs INTERFACE peira::quasi calx::linalg calx::random tyche::probability)
+
 if(ECONOMICS_CHECKS)
+  add_executable(example_economics_cutoffs EXCLUDE_FROM_ALL cutoffs/examples/evaluation.cpp)
+  target_link_libraries(example_economics_cutoffs PRIVATE economics::cutoffs)
+  calx_add_check(check_economics_cutoffs SOURCES cutoffs/tests/check_cutoffs.cpp LIBRARIES economics::cutoffs)
+
   add_executable(example_economics_counties EXCLUDE_FROM_ALL adoption/examples/counties.cpp)
   target_link_libraries(example_economics_counties PRIVATE economics::adoption)
   foreach(topic group_time events inference trends)
