@@ -4,6 +4,8 @@
 
 A low area behind a ridge may be dry at a given water level. A depression beyond a single low pass can become connected all at once. This module computes the first level at which a horizontal water surface can reach each site from a specified source. It also measures the sensitivity to elevation uncertainty, missing links and alternative paths.
 
+[Routing and source attribution](routing.md) uses this surface for a different question. Starting with water or a tracer at each cell, how much reaches a channel or a selected outlet?
+
 ## Example with a sill
 
 Five sites lie in a row. A boundary at site 0 supplies water. The crossing between sites 2 and 3 has a sill at height 4. Use a common vertical datum. For heights in metres and areas in square metres, volumes are cubic metres.

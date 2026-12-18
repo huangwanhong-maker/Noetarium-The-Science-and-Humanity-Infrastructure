@@ -26,7 +26,7 @@
 
 Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. For sites, catchments and networks use [`geography::scan`](scan/) to compare local event counts with their denominators while accounting for the full window search. Use [`geography::landscape`](landscape/) for class-specific effective mesh size, bottlenecks, single-cell gains and losses, missing data and conditional block permutations. These C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
 
-Use [`geography::terrain`](terrain/) to measure the part of a low-lying region connected to specified water sources, with elevation and crossing uncertainty. The Melbourne example compares two adjacency rules on a terrain tile.
+Use [`geography::terrain`](terrain/) to measure the part of a low-lying region connected to specified water sources, with elevation and crossing uncertainty. The Melbourne example compares two adjacency rules on a terrain tile. [Contributing area and downstream transport](terrain/routing.md) compare five drainage choices around Freetown.
 
 Use [image persistence](landscape/persistence.md) to locate separate patches and enclosed gaps that survive uncertainty in site values and coverage. The worked satellite example reports core and possible areas across a threshold band.
 
