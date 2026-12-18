@@ -72,8 +72,11 @@ klimax_module(manifold
 
 klimax_module(fock)
 
-klimax_module(criticality LIBRARIES calx::optimisation)
+if(NOT TARGET klimax::criticality)
+  add_subdirectory(criticality)
+endif()
 if(KLIMAX_CHECKS)
+  calx_add_check(check_klimax_criticality SOURCES criticality/tests/check_criticality.cpp LIBRARIES klimax::criticality)
   calx_add_check(check_klimax_percolation SOURCES criticality/tests/check_percolation.cpp LIBRARIES klimax::criticality calx::random)
   calx_add_check(check_klimax_relaxation SOURCES criticality/tests/check_relaxation.cpp LIBRARIES klimax::criticality)
 endif()

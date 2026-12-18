@@ -7,6 +7,7 @@
 | Branch | Scope | Status |
 |---|---|---|
 | Cartography and GIS | Map design; map projections; spatial data models (vector and raster); polygons on rasters and areas on the sphere; joins of data to places; zonal statistics (fields summarised over regions on the sphere); coordinate reference systems in practice; spatial analysis and spatial statistics | draft for [exact planar overlay and conservative remapping](overlay/) in C++ and projections, rasters, joins and spherical zonal statistics in JavaScript |
+| Landscape analysis | Mapped patch structure, the effect of a single-cell change, coverage bounds and tests across thresholds | [draft in C++](landscape/) |
 | Spatial analysis | Conditional spatial scans for counts or binary marks, strata, Euclidean distances and travel-time catchments | [draft in C++](scan/) |
 | Physical geography | Geomorphology and terrain; rivers, drainage basins and the hydrological cycle on land; soils; biogeography | draft for terrain and drainage (JavaScript: `hydrology.js`: slope, depressions filled by Priority-Flood, D8 flow on the sphere, upstream area, watersheds and paths); the rest planned |
 | Remote sensing | Reflectance and radar backscatter, quality masks, spectral and polarimetric indices, composites, seasonal and radar change detection, interferometric coherence and area estimation from reference labels | draft for [optical imagery](remote_sensing/) and [synthetic aperture radar](remote_sensing/sar.md) |
@@ -16,11 +17,11 @@
 ## 2. Dependencies
 
 - **Domains:** geodesy, for reference systems and the figure of the Earth.
-- **Foundations:** physis (`geometry` for projections and geodesics, `radiation` for remote sensing); morphe (the topology of spatial data: planar subdivisions and complexes); calx.
+- **Foundations:** physis (`geometry` for projections and geodesics, `radiation` for remote sensing); morphe (the topology of spatial data: planar subdivisions and complexes), Calx and Klimax for numerical methods and lattice connectivity.
 
 ## 3. Code
 
-Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. For sites, catchments and networks use [`geography::scan`](scan/) to compare local event counts with their denominators while accounting for the full window search. All three C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
+Use [`geography::overlay`](overlay/) to intersect a polygon with different raster grids. Counts, intensities and categorical land change have different aggregation rules. For satellite products use [`geography::remote_sensing`](remote_sensing/) to calibrate bands, screen pixels, track changes and distinguish mapped area from sampled evidence. For sites, catchments and networks use [`geography::scan`](scan/) to compare local event counts with their denominators while accounting for the full window search. Use [`geography::landscape`](landscape/) for class-specific effective mesh size, bottlenecks, single-cell gains and losses, missing data and conditional block permutations. These C++20 libraries use explicit spatial support. The caller must supply compatible projections and align imagery before combining bands.
 
 With Calx and Morphe initialized, run from the repository root.
 

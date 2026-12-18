@@ -1,0 +1,12 @@
+if(NOT TARGET klimax::criticality)
+  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../foundations/klimax/criticality ${CMAKE_CURRENT_BINARY_DIR}/criticality)
+endif()
+
+add_library(geography_landscape INTERFACE)
+add_library(geography::landscape ALIAS geography_landscape)
+target_include_directories(geography_landscape INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(geography_landscape INTERFACE cxx_std_20)
+target_link_libraries(geography_landscape INTERFACE klimax::criticality calx::random)
+if(GEOGRAPHY_CHECKS)
+  calx_add_check(check_geography_landscape SOURCES tests/check_landscape.cpp LIBRARIES geography::landscape)
+endif()
