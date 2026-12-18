@@ -64,3 +64,5 @@ endfunction()
 
 social_provision_module(households LIBRARIES calx::linalg)
 social_provision_module(care LIBRARIES nomos::games)
+social_provision_module(overlap LIBRARIES calx::optimisation)
+add_subdirectory(overlap)

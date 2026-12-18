@@ -1,0 +1,7 @@
+if(SOCIAL_PROVISION_CHECKS)
+  foreach(topic deprivation information regret)
+    calx_add_check(check_social_provision_overlap_${topic} SOURCES tests/check_${topic}.cpp LIBRARIES social_provision::overlap)
+  endforeach()
+endif()
+add_executable(example_social_provision_mpm EXCLUDE_FROM_ALL examples/mpm.cpp)
+target_link_libraries(example_social_provision_mpm PRIVATE social_provision::overlap)
