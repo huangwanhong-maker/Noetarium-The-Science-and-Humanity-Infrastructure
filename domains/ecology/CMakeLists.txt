@@ -15,6 +15,7 @@
 #   forest_allometry hierarchical tree allometry and joint carbon uncertainty
 #   forest_dynamics competing risks, diameter calibration, stand dynamics, disturbance, deadwood and products
 #   flux           seasonal eddy covariance partitioning, observation gaps and carbon budgets
+#   tree_rings     tree-ring chronologies, growth recovery and climate memory
 #   connectivity   habitat as a network: the integral index and the probability of connectivity with the importance of each
 #                  patch split into its intra, flux and connector parts; least-cost distances on a resistance surface (morphe's
 #                  Dijkstra) and circuit theory's effective resistances and current (physis's Kirchhoff networks)
@@ -91,6 +92,7 @@ add_subdirectory(forest/analysis)
 add_subdirectory(forest/allometry)
 add_subdirectory(forest/dynamics)
 ecology_module(flux LIBRARIES calx::linalg tyche::regression)
+ecology_module(tree_rings LIBRARIES calx::linalg calx::random)
 ecology_module(connectivity LIBRARIES calx::linalg morphe::combinatorics physis::discretisation)
 ecology_module(ecosystems)
 ecology_module(soils LIBRARIES calx::linalg)
@@ -106,6 +108,8 @@ target_compile_features(ecology_foodweb INTERFACE cxx_std_20)
 target_link_libraries(ecology_foodweb INTERFACE ecology::communities calx::linalg morphe::combinatorics)
 
 if(ECOLOGY_CHECKS)
+  add_executable(example_ecology_arizona EXCLUDE_FROM_ALL tree_rings/examples/arizona.cpp)
+  target_link_libraries(example_ecology_arizona PRIVATE ecology::tree_rings)
   add_executable(example_ecology_harvard EXCLUDE_FROM_ALL flux/examples/harvard.cpp)
   target_link_libraries(example_ecology_harvard PRIVATE ecology::flux)
   foreach(topic trophic flows uncertainty interactions stability seasonal)

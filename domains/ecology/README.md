@@ -1,10 +1,12 @@
 # ecology
 
-*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its sixteen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
+*Draft. Field, height 5, on geography, climate and evolution.* The domain began with the [urban forest](theory/the-urban-forest.md) and individual tree inventories ([ADR 0101](../../development/decisions/0101-ecology-founded-the-urban-forest.md)). Its seventeen C++20 modules cover field observations, populations, communities, ecosystem services and landscape decisions. The broader research agenda is in [ADR 0061](../../development/decisions/0061-the-domains-of-life.md).
 
 For a landscape assessment, begin with [physical ecosystem accounts](accounts/) to separate changes in area, condition, data coverage, carbon stocks and actual service flows. Use [dynamic occupancy](occupancy/) when field visits can miss a species. Compare [conservation portfolios](conservation/) across scenarios, with explicit targets and costs. Each guide includes assumptions, a C++ example and an optional independent Python reference calculation.
 
 For a permanent forest plot, start with [remeasurement and inventory estimates](forest/analysis/). Use [tree allometry and uncertainty](forest/allometry/) for shared errors in aboveground carbon and stock change. The [direct harvest comparison](forest/allometry/harvest.md) evaluates four equations on 4,004 trees from 58 sites. Then use [forest dynamics](forest/dynamics/) for mortality, growth, carbon transfers and paired thinning scenarios. The [Rhode Island example](forest/dynamics/#rhode-island-application) checks model predictions against withheld US Forest Service revisits.
+
+For annual growth records, use [tree rings](tree_rings/) to check core alignment, estimate recovery under incomplete follow-up and separate growth persistence from delayed climate responses. The [Arizona case](tree_rings/arizona.md) evaluates 35 later years of ponderosa pine observations.
 
 For ecosystem networks, use [food webs and disturbance response](foodweb/) to separate feeding paths, material recycling and dynamic stability. The [Chesapeake Bay example](foodweb/#chesapeake-bay-application) examines diet uncertainty and reports the corrections needed to close the published carbon budgets.
 
@@ -29,6 +31,7 @@ For exchange between land and atmosphere, use [tower carbon fluxes](flux/) to di
 | [`forest_allometry`](forest/allometry/) | Harvest calibration with site effects, shared uncertainty in stem and stand carbon, repeated inventories, equation mixtures, geographic validation and site-total prediction intervals | draft (118 checks) |
 | [`forest_dynamics`](forest/dynamics/) | Competing mortality and removal, repeated DBH estimates, competition, drought memory, carbon in trees, dead wood and products, fire, thinning and recovery under matched scenarios | draft (250 checks) |
 | [`flux`](flux/) | Eddy covariance screening, seasonal response models, partial identification of gross fluxes, carbon budgets and blocked validation | draft (124 checks) |
+| [`tree_rings`](tree_rings/) | Annual growth, crossdating, signal strength, tree-level recovery, censoring bounds, climate memory and paired scenarios | draft (166 checks) |
 | `forest` | A forest as an inventory of trees: allometry as declared schemes (biomass, roots, carbon; height and crown where a scheme states them), with the rank each estimate matched and the range of its source; composition against declared limits by rank; size classes; increments from one inventory; the stock of carbon; the forest's future with exact moments, the planting that holds carbon, and the stage model a forest implies; crowns on a grid, and the canopy the residents of each cell live under | draft (48 checks) |
 | `connectivity` | Habitat as a network: the integral index and the probability of connectivity with each patch's importance split into intra, flux and connector parts; least-cost distances (morphe's Dijkstra) and circuit theory's effective resistances and current on resistance grids (physis's Kirchhoff networks) | draft (22 checks) |
 | [`foodweb`](foodweb/) | Feeding paths and diet bounds, resource loss, ecosystem throughflow, recycling, information measures, local community matrices, pulse and press responses, stationary variability and seasonal stability | draft (216 checks) |
@@ -52,7 +55,7 @@ cmake --build build/ecology --parallel 2
 ctest --test-dir build/ecology --output-on-failure
 ```
 
-The 27 programs exercise 1,319 checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|flux|forest_.*)$'` to the CTest command to select the thirteen monitoring, forest and planning programs. They need no external datasets.
+The 28 programs exercise 1,485 checks. Use `-R '^check_ecology_foodweb_'` for the six food-web programs. Add `-R '^check_ecology_(accounts|occupancy|conservation|flux|tree_rings|forest_.*)$'` to the CTest command to select the fourteen monitoring, forest and planning programs. They need no external datasets.
 
 ## 3. Dependencies
 
