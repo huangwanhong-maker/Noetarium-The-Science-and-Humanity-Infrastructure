@@ -4,6 +4,8 @@ A rounded peak in the susceptibility of a finite box may move as the box grows. 
 
 For repeated noisy measurements, the [relaxation guide](relaxation.md) shows how a shared external signal can bias a recovery estimate even when its statistical error looks small.
 
+For spatial data, [site percolation](percolation.md) follows connected regions through a threshold sweep and estimates winding probabilities, slopes and Monte Carlo uncertainty on periodic lattices.
+
 Link `klimax::criticality`. The headers are pure C++20.
 
 ## A calculation with no sampling error
