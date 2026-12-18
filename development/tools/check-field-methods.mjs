@@ -17,7 +17,7 @@ suites.set('fields', [
     'graded_modules', 'derived', 'derived_reference', 'derived_intersection', 'extensions',
     'zigzag', 'zigzag_homology', 'bifiltration', 'cohomology_operations', 'cubical', 'bottleneck']],
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
-    'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'records', 'currents', 'process_tensor', 'maxwell',
+    'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'records', 'currents', 'rare', 'process_tensor', 'maxwell',
     'surface_geometry', 'bending', 'circle_bending', 'shape_relaxation', 'bending_modes', 'shape_uncertainty',
     'whitney', 'vector_heat', 'hyperbolic', 'parameterization', 'jacobi', 'geodesic_shooting',
     'wilson_fermion', 'pseudofermion', 'uniformization', 'vlasov_poisson', 'polarized_transfer', 'geodesic_transfer',
