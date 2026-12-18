@@ -1,25 +1,26 @@
-# climate-risk
+# Climate risk and adaptation
 
-*Status: planned ([ADR 0129](../../development/decisions/0129-risk-management-urban-risk-and-disaster-risk.md)). Bridge, height 5, over risk management and climate.* The risks a changing climate brings: hazards whose frequency and severity move with the climate, exposure that grows and moves, and the losses and their financing over decades rather than a year. At the user's word, it is risk management's second specialisation beside urban risk management.
+*Draft. Bridge over [climate](../climate/) and [risk management](../risk-management/) under [decision 0129](../../development/decisions/0129-risk-management-urban-risk-and-disaster-risk.md).*
 
-## 1. Scope
+Compare changing hazards, the people and assets exposed to them, and decisions that can change as observations arrive. The [environment and resilience survey](../../docs/environment-and-resilience.md) places these calculations alongside catchment, biodiversity, air pollution and service models.
 
-| Module | Scope |
-|---|---|
-| `hazards` | Exceedance curves that move with a climate's state: return periods under scenarios of warming, shifts and scalings of a curve, their uncertainty | 
-| `exposure` | Exposure over decades: people and assets in places whose hazards change | 
-| `transition` | The risks of the transition: assets stranded by policy and prices | 
-| `adaptation` | Adaptation pathways: measures, their tipping points and the decision of when to switch | 
+| Question | C++20 target | What it computes |
+|---|---|---|
+| How often will a threshold be exceeded? | [`climate_risk::hazards`](hazards.md) | Annual maxima, covariate-dependent frequency curves, conditional bootstrap and design-life risk |
+| Do high water and intense rain occur together? | [`climate_risk::compound`](hazards.md#compound-hazards) | A joint distribution for paired maxima and one-to-one event matching at specified time lags |
+| Who or what is exposed? | [`climate_risk::exposure`](pathways.md#losses-and-service) | Group damage and interruption, annual aggregate and largest occurrence, layered cover and empirical tail means |
+| When should a project change course? | [`climate_risk::pathways`](pathways.md#decisions-and-lead-times) | Persistent triggers, lead times, project cash flows, service constraints, dominance and worst-case regret |
 
-## 2. Dependencies
+## Run the checks
 
-| Source | What climate risk uses from it |
-|---|---|
-| risk-management | Criticality over scenarios, the layers of a loss and their financing |
-| climate | Climate classes, the energy balance and orbital forcing; later its scenarios |
-| tyche | Exceedance curves, layers |
-| calx | Verification |
+From the repository root, with the Calx, Morphe, Physis, Tyche, Kinesis and Klimax submodules initialized, run
 
-## 3. Open Questions
+```sh
+cmake -S domains/climate-risk -B build/climate-risk -DCMAKE_BUILD_TYPE=Release
+cmake --build build/climate-risk --parallel 2
+ctest --test-dir build/climate-risk -V
+```
 
-- Whether disaster risk's curves under a changing climate belong here or there: provisionally here, with disaster risk reading a curve for a given year.
+Use `python data/acquisition/fetch.py freetown-flood-risk` for the optional comparison against simulated losses in the [World Bank/JBA Freetown catalogue](../../data/registry/freetown-flood-risk.json). The C++ checks run without Python or downloads. `SCIENCE_CACHE` can name another cache directory.
+
+The models keep concentration, physical hazard, loss, expenditure and service measures distinct. The project comparisons are conditional stress tests. The domain currently leaves policy-driven asset stranding, hazard-model calibration to a specific place, engineering safety standards and official project ratings to separate assessments.

@@ -1,7 +1,7 @@
 {
   "name": "climate-risk",
   "kind": "bridge",
-  "status": "planned",
+  "status": "draft",
   "depends": [
     "risk-management",
     "climate"
