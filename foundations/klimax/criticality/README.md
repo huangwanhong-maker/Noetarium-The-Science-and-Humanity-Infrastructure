@@ -14,6 +14,8 @@ For repeated records, [time reversal](reversal.md) distinguishes a directional c
 
 Link `klimax::criticality`. The headers are pure C++20.
 
+The [cross-field survey](../../../docs/criticality-and-observation.md) links these examples to environmental monitoring, resilience, molecular dynamics and open quantum systems.
+
 ## A calculation with no sampling error
 
 ```cpp

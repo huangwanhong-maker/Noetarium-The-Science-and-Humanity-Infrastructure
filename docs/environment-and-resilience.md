@@ -45,6 +45,8 @@ Each row links to available code or a domain guide. The comparison column sugges
 
 ## Working from observations
 
+See [criticality and the observation process](criticality-and-observation.md) for tests of recovery, spatial connectivity, bursts and possible warning signals under changes in monitoring.
+
 **Declare the study population and observation process.** A monitor, satellite footprint, survey plot, catchment and administrative unit average over different places and times. Record the observation window, support, coordinate system, vertical reference, area convention, population year, sensor, quality masks and source version. Keep zero, below detection, unvisited and unavailable distinct. A shift in sampled geography can change a city average even when every measured location is unchanged.
 
 **Construct matched comparisons.** Area fractions conserve quantities such as counts only under a declared within-cell allocation. Intensive values such as concentration require weights appropriate to the estimand. For a resident-weighted mean, use people in each valid overlap. Report excluded population. Never silently assign the measured mean to unmeasured neighbourhoods. Report both fixed geography and current boundaries where administrative changes matter.

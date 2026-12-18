@@ -41,6 +41,8 @@ The [reversible factorization of Tuckerman et al.](https://doi.org/10.1063/1.463
 
 ## Physics
 
+The [criticality survey](criticality-and-observation.md) connects finite systems, noisy sensors and recorded transitions. It includes an evaluation protocol for early warnings.
+
 | Problem | Implemented representation | A useful falsification test |
 |---|---|---|
 | Entanglement after a quench | [Matrix product states and local gate evolution](https://github.com/huangwanhong-maker/physis/blob/77c88d3edb9dce7b96ed87889a173a36511addfe/quantum/matrix_product.md) on pure, open-ended qubit chains | At fixed time step increase the retained rank. At fixed rank refine the time step. Compare both limits with the dense register. |
