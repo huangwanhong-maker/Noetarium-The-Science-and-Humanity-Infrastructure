@@ -18,6 +18,7 @@
 | Radar deformation | Referenced InSAR time series, correlated errors, ambiguity checks, line-of-sight fusion and GNSS agreement | [draft in C++](deformation/) |
 | Inland water altimetry | Lake level calibration by repeat track, area–elevation storage change, correlated uncertainty and bounds between overpasses | [draft in C++](altimetry/) |
 | Satellite time series | Bayesian analysis of multiple trend and seasonal changes, uncertain dates across observation gaps, posterior smoothing and held-out prediction | [draft in C++](trajectories/) |
+| Burn scars | Seasonal spectral loss, uncertain first detections with cloud gaps, sustained recovery and agreement with severity maps | [draft in C++](burn_scar/) |
 | Human geography | Population, settlement, land use, and human–environment interaction | draft for population (GHS-POP on a grid, `data/products/population_grid.py`, summed over regions by `zonal.js`; exposure to hazards in the Earth Atlas); the rest planned |
 | Other branches | Added as the work requires, for example historical geography | planned |
 
@@ -41,6 +42,8 @@ Use [`geography::deformation`](deformation/) to infer motion from a network of u
 Use [`geography::altimetry`](altimetry/) to match lake observations to gauges, infer storage changes and bound the time below a level between measurements. The [SWOT case](altimetry/swot.md) checks 97 US lakes against later gauges and compares Calamus Reservoir storage changes with Reclamation records.
 
 Use [`geography::trajectories`](trajectories/) to analyze an irregular history at a site or cell. The Wallaby Creek example compares 25 years of satellite vegetation indices with a documented disturbance and evaluates forecasts on five held-out years.
+
+Use [`geography::burn_scar`](burn_scar/) to test persistent departures from historical reflectance indices when observations are masked. The [two-fire study](burn_scar/fires.md) calibrates in New Mexico, checks a held-out California site against Landsat-based severity maps, and tracks five summers of recovery.
 
 Use [`geography::map_audit`](map_audit/) for a probability sample with two-date reference labels. The [USGS case](map_audit/nlcd.md) reconciles mapped and sampled land-cover change and tests how alternate interpretations affect the sign of net upland forest change.
 

@@ -46,7 +46,7 @@ suites.set('fields', [
 suites.set('environment', [
   ['foundations/tyche', 'tyche', ['assimilation', 'ensemble', 'local']],
   ['domains/geography', 'geography', ['overlay', 'disaggregation', 'map_audit', 'remap', 'reconstruction', 'remap_uncertainty', 'arcs', 'mosaic',
-    'remote_sensing', 'sar', 'altimetry', 'interferometry', 'motion', 'scan', 'landscape', 'trajectories',
+    'remote_sensing', 'sar', 'altimetry', 'burn_scar', 'interferometry', 'motion', 'scan', 'landscape', 'trajectories',
     'image_persistence', 'region_witnesses', 'connection', 'bottlenecks', 'routing', 'transport']],
   ['domains/climate', 'climate', ['extremes', 'drought', 'adjustment', 'event_risk', 'footprints', 'reconstruction', 'network']],
   ['domains/tides', 'tides', ['harmonics', 'uncertainty', 'surges']],
