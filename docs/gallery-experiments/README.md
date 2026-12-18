@@ -1,5 +1,30 @@
 # Reproduce the numerical gallery
 
+## Section 68 · Environment, nature and resilience
+
+For [plates 34–42](../gallery.md#68-environment-nature-and-resilience) initialize Calx, Morphe, Physis, Syntaxis, Tyche, Kinesis and Peira and install NumPy and Matplotlib. The acquisition step uses the [historical weather](../../data/registry/open-meteo-hourly.json) and [Freetown flood](../../data/registry/freetown-flood-risk.json) registries. Review the terms and storage requirements there. Skip the download if these records are already cached.
+
+```sh
+python data/acquisition/fetch.py open-meteo-hourly freetown-flood-risk
+cmake -S docs/gallery-experiments -B build/gallery-experiments -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gallery-experiments --parallel 2 --target plot_weather plot_water_security plot_nature plot_environment
+python docs/gallery-experiments/weather.py build/gallery-experiments
+python docs/gallery-experiments/water_security.py build/gallery-experiments
+python docs/gallery-experiments/nature.py build/gallery-experiments
+python docs/gallery-experiments/environment.py build/gallery-experiments
+```
+
+The scripts keep numerical tables under the supplied build directory. Pass `--output DIR` to write figures separately. Weather and environment also accept `--cache DIR` to locate registered data. A revised weather archive or different font and plotting versions may change the rendered figures.
+
+| Plates | Inputs and comparison |
+|---|---|
+| [34–35](weather.cpp) | [Open-Meteo hourly data](https://open-meteo.com/) near Melbourne, from Copernicus ERA5, aggregated on UTC days. Synthetic temperature adjustment, SPI and FAO-56 demand use a separate 40-year reference. |
+| [36–37](water_security.cpp) | Synthetic urban storm including recession, tracer and bypass, then two monthly policies with the same inflows. |
+| [38–39](nature.cpp) | Synthetic repeated visits to 320 sites and a separate eight-site conservation decision under three futures. |
+| [40–42](environment.cpp) | Nine synthetic stations and 384 population cells, the [World Bank and JBA Freetown simulated loss table](https://datacatalog.worldbank.org/search/dataset/0066934/freetown-sierra-leone-flood-risk-assessment) by area, and a separate synthetic 30-year pathways experiment. |
+
+The Melbourne and Freetown inputs are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits](../gallery.md#69-credits) and the [environmental methods survey](../environment-and-resilience.md) for assumptions and numerical checks.
+
 ## Section 63 · Astronomy and spaceflight
 
 The [six additions to the astronomy gallery](../gallery.md#637-mixed-modes-in-a-red-giant) use plates 28–33. From the repository root, with the Calx, Morphe, Physis, Syntaxis and Tyche submodules initialized and NumPy and Matplotlib installed, run the following.

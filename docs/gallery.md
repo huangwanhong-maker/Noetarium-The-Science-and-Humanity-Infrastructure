@@ -1,8 +1,8 @@
 # Gallery
 
-*Status: draft, 2026-12-18.*
+*Status: draft, 2026-12-19.*
 
-For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight), [computational chemistry](#64-computational-chemistry), [from molecules to the microwave sky](#65-from-molecules-to-the-microwave-sky), [tensors, photons and fields](#66-tensors-photons-and-fields) and [shape, response and motion](#67-shape-response-and-motion).
+For numerical experiments, see [planets crossing their stars](#62-planets-crossing-their-stars), [astronomy and spaceflight](#63-astronomy-and-spaceflight), [computational chemistry](#64-computational-chemistry), [from molecules to the microwave sky](#65-from-molecules-to-the-microwave-sky), [tensors, photons and fields](#66-tensors-photons-and-fields), [shape, response and motion](#67-shape-response-and-motion) and [environment, nature and resilience](#68-environment-nature-and-resilience).
 
 These are screenshots of the infrastructure's applications, the three atlases taken on 22 October 2026 from their local servers with the data of that day, the Spiking Simulator and the Complex Atlas on 23 October, the History Complex and the Genome Workbench on 24 October, the Economy Atlas on 24 October and again on 4 November, Cosmopoiesis on 30 October, the Urban Science Workbench on 31 October, and the Body Atlas on 4 November. The search case studies' figures (§13) were drawn on 5 November from their records' results.
 
@@ -3046,7 +3046,67 @@ Identify opposite edges of each cell. Both have unit area and one source. Changi
 
 [![Contours of the Green potential on square and hexagonal flat tori with sources, saddles and minima marked](../assets/gallery/matter-green.png)](../assets/gallery/matter-green.png)
 
-## 68. Credits
+## 68. Environment, nature and resilience
+
+The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne uses gridded reanalysis and Freetown uses a public catastrophe model. The other seven experiments use synthetic inputs.
+
+### 68.1 Hot days and heavy rain in Melbourne
+
+The [daily extremes calculation](../domains/climate/extremes/) counts 56 days in 2025 when the highest sampled hourly temperature exceeded its seasonal 90th percentile. The largest one-day rainfall in the 2009–2025 record was 60.6 mm in 2022. The largest five-day total was 93.7 mm in 2011. These are UTC days from a reanalysis grid near Melbourne. The ten-year reference through 2018 is a teaching example, too short for a standard climate normal.
+
+[![Daily temperatures against seasonal thresholds in 2025 and paired rainfall maxima for 17 years](../assets/gallery/matter-weather.png)](../assets/gallery/matter-weather.png)
+
+### 68.2 The same rain, a larger water deficit
+
+Both synthetic years receive 1,110 mm of rain. A uniform 4 °C rise leaves the three-month standardized precipitation index unchanged. With fixed wind, relative humidity and sunlight, the annual balance of rain minus [reference evapotranspiration](../domains/climate/drought/) drops from −182 to −340 mm. Reference demand describes short grass under the FAO assumptions.
+
+[![Precipitation index and cumulative water balance for two temperatures at the same rainfall](../assets/gallery/matter-drought.png)](../assets/gallery/matter-drought.png)
+
+### 68.3 Where does the stormwater go?
+
+A synthetic storm drops 63.25 mm on one hectare. A 500 m² [retention cell](../domains/hydrology/stormwater.md) cuts the volume above a drain capacity of 75 L/s from 126.6 to 61.2 m³. Of 1,298 g mobilized, 923 g leave the site, 258 enter soil and 117 are treated. The cell delays some discharge until after the four hours shown.
+
+[![Outlet flows during a storm and a stacked mass balance for a tracer with and without retention](../assets/gallery/matter-stormwater.png)](../assets/gallery/matter-stormwater.png)
+
+### 68.4 Smaller shortages over a longer period
+
+Early rationing in this [reservoir experiment](../domains/hydrology/water_security.md) reduces the worst monthly shortfall from 13,200 to about 8,900 m³. Cumulative demand left unmet increases from 25,250 to about 31,840 m³. Both strategies meet the downstream flow target. Shortages span three and five observed months and are still underway in December.
+
+[![Water stored each month and shortages for full requests versus early rationing](../assets/gallery/matter-water-security.png)](../assets/gallery/matter-water-security.png)
+
+### 68.5 When fewer sightings reflect fewer visits
+
+In season seven only 19.4% of 320 simulated sites record a sighting during their single visit. [Dynamic occupancy](../domains/ecology/occupancy/) uses repeat visits in other seasons to estimate imperfect detection. Smoothing across all 14 seasons gives 59.3% occupancy that season, near the simulated 59.4%. The interval holds the fitted parameters fixed.
+
+[![Changes in sightings as survey effort changes, alongside estimated and simulated occupancy](../assets/gallery/matter-occupancy.png)](../assets/gallery/matter-occupancy.png)
+
+### 68.6 Protecting habitat across futures
+
+Eight possible sites contribute to three targets. With a budget of eight cost units, [maximizing the minimum](../domains/ecology/conservation/) raises the worst scenario's score from 29.3% to 54.7%. The weighted mean drops from 62.3% to 59.6%. Each budget allows a new portfolio, so increasing the budget can hurt a scenario when optimizing the mean.
+
+[![Mean and worst-case conservation plans evaluated under three scenarios and at varying budgets](../assets/gallery/matter-conservation.png)](../assets/gallery/matter-conservation.png)
+
+### 68.7 Where would one more monitor help?
+
+The [air-quality surface](../domains/air-quality/monitoring.md) combines nine noisy readings with distance from a synthetic arterial road. On a 100 m candidate grid, adding one station near a cluster of residents cuts the variance of the population mean by 51% under the model. The peak concentration and the largest local uncertainty lie elsewhere.
+
+[![Maps of fine particles, point uncertainty and expected variance reduction from an added station](../assets/gallery/matter-monitoring.png)](../assets/gallery/matter-monitoring.png)
+
+### 68.8 How much damage comes from the worst years?
+
+The [Freetown flood simulation](../domains/climate-risk/pathways.md#freetown-example) assigns losses to 1,715 of 10,000 years. Averaging across all years yields US$808,905. The worst hundred years account for 50.9% of losses. Annual total and largest-event return levels come from separately ranked series. The catalogue measures modelled risk.
+
+[![Annual aggregate return levels and cumulative fractions of simulated losses for Freetown](../assets/gallery/matter-freetown.png)](../assets/gallery/matter-freetown.png)
+
+### 68.9 Build now or wait for a signal?
+
+In this [adaptation stress test](../domains/climate-risk/pathways.md#decisions-and-lead-times), a staged plan costs least under the two weaker forcings. Under the strongest forcing it commits to more protection in year five and delivers in year eight, then matches the full build's service. Building in full at the outset saves about $815,000 in that future. All three futures, local responses and costs are illustrative.
+
+[![Group service interruptions over 30 years and total discounted costs under three forcing scenarios](../assets/gallery/matter-pathways.png)](../assets/gallery/matter-pathways.png)
+
+## 69. Credits
+
+For section 68.1, weather data by [Open-Meteo.com](https://open-meteo.com/), from Copernicus ERA5, aggregated into daily and annual summaries as described in the [registry](../data/registry/open-meteo-hourly.json) and [method](../domains/climate/extremes/). For section 68.8, annual losses recalculated from the [Freetown Flood Risk Assessment](https://datacatalog.worldbank.org/search/dataset/0066934/freetown-sierra-leone-flood-risk-assessment), World Bank and JBA Risk Management with Freetown City Council. Both data sources are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Section 63.12 uses [DESI DR2 acoustic distances and covariance](../data/registry/desi-dr2-bao.json) from the [DESI Collaboration](https://arxiv.org/abs/2503.14738). Sections 63.7–63.11 use synthetic examples.
 
@@ -3152,7 +3212,7 @@ The screenshots are the infrastructure's, under its MIT licence, except the thre
 | The light of stars (§62) | NASA Kepler mission, long cadence, Data Release 25, from the Mikulski Archive for Space Telescopes (MAST) at STScI, doi:10.17909/T9488N; what is known of each star from the NASA Exoplanet Archive (`cumulative`, `q1_q17_dr25_stellar`), operated by the California Institute of Technology under contract with NASA | NASA science data, free of use; the mission, the archive and the data's DOI acknowledged |
 | Hanford and Livingston strain for GW150914 (§63.6) | [Gravitational Wave Open Science Center](https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/) (LIGO, Virgo and KAGRA), [data and references](../data/registry/gwosc-gw150914.json) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered and combined into a delay scan. |
 
-## 69. Making the Screenshots and Figures
+## 70. Making the Screenshots and Figures
 
 The screenshots were taken with headless Chrome at 1600 × 1000 pixels, driven over the DevTools protocol, and saved as JPEG. The pictures of §41.1 were taken by the Law Studio's drive of its theories (`applications/law-studio/tests/drive-theories.mjs`, at 1500 × 940). Those of §41.2 were taken by its drive of doctrines (`applications/law-studio/tests/drive-doctrine.mjs --model`, at 1500 × 940), on a server with a store of its own, the model asked once from the page with the key kept in the settings folder. The pictures of §43 were taken by the plug-in's drive (`applications/urban-studio/tests/drive-evidence.mjs`), which lays out the example in a scratch store, alters a file on disk and places a claim. Those of §44 were taken by `applications/urban-studio/tests/drive-population.mjs`, which begins a project from the Melbourne template, steps through the four readings, places a source and runs the plan. Those of §45 were taken by `applications/urban-studio/tests/drive-needs.mjs`, which begins a project from the Melbourne template, chooses a strategy on the loop, runs ten generations from the page, opens a need, places it on the map, reads and tests statements of its own, and, with NEEDS_MODEL set, asks a language model once with the key kept in the settings folder. The four earlier pictures at the start of §57 were taken by Koinonia's drive (`applications/koinonia/tests/drive.mjs`, at 1560 × 980) on a society made by `run_case.py four --size 96 --rounds 35 --regime "provision with duty" --free-rider "reads standing"`, with the stand-in for the models. The figures of §38 are SVG drawings of the schema, rendered by headless Chrome on warm paper at 1500 × 950 pixels and saved as JPEG.
 
@@ -3223,3 +3283,5 @@ The astronomy figures in §63 were rendered on 18 December 2026 from numerical e
 The five chemistry figures in §64 were drawn on 18 December 2026 by [render.py](../domains/chemistry/figures/render.py) using numerical results from [experiment.cpp](../domains/chemistry/figures/experiment.cpp).
 
 The nine figures in section 65 were rendered on 18 December 2026 by [render.py](gallery-experiments/render.py). A separate build of the committed libraries reproduced all CSV tables and 1,800 × 990 PNGs byte-for-byte.
+
+Section 68 uses the [environmental experiments](gallery-experiments/README.md#section-68--environment-nature-and-resilience). A separate build with the pinned foundations reproduced all nine images byte for byte.
