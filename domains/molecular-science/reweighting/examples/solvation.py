@@ -15,7 +15,6 @@ import tempfile
 import zipfile
 
 import numpy as np
-from pymbar import MBAR
 from scipy.optimize import root
 from scipy.special import softmax
 
@@ -127,8 +126,7 @@ def variances(derivative, counts, width):
     return np.array(result)
 
 
-def compare(z, leg, exe, cut):
-    grid, counts, u, native = data(z, leg, cut)
+def solve(exe, grid, counts, u, native):
     k = len(grid)
     buf = io.StringIO()
     print(k, *counts, file=buf)
@@ -136,7 +134,14 @@ def compare(z, leg, exe, cut):
     np.savetxt(buf, grid, fmt="%.17g")
     np.savetxt(buf, native, fmt="%.17g")
     output = subprocess.check_output([exe.resolve()], input=buf.getvalue(), text=True)
-    rows = [np.fromstring(line, sep=" ") for line in output.splitlines()]
+    return [np.fromstring(line, sep=" ") for line in output.splitlines()]
+
+
+def compare(z, leg, exe, cut):
+    from pymbar import MBAR
+    grid, counts, u, native = data(z, leg, cut)
+    k = len(grid)
+    rows = solve(exe, grid, counts, u, native)
     f, diag, first, last = rows[:4]
     print(leg, "lambda", grid, "counts", counts)
     print("gap, residual, Newton steps, endpoint weight counts", diag)

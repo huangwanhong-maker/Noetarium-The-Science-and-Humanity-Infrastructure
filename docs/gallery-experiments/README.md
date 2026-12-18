@@ -1,5 +1,44 @@
 # Reproduce the numerical gallery
 
+## Uncertainty and external comparisons
+
+Plates 89–94 use the checked C++ examples through [one renderer](evidence.py). Start with the [field runner](../../development/tools/check-field-methods.mjs) and the pinned submodules. The default run needs Python with NumPy and Matplotlib. All temporary files stay in the ignored build directory.
+
+```sh
+work=build/evidence
+mkdir -p "$work/tmp" "$work/cache"
+export TMPDIR="$PWD/$work/tmp" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+export XDG_CACHE_HOME="$PWD/$work/cache" MPLCONFIGDIR="$PWD/$work/cache/mpl"
+fields=build/field-methods
+node development/tools/check-field-methods.mjs --suite=fields --offline
+cmake --build "$fields/klimax" --target example_klimax_zeros
+python3 docs/gallery-experiments/evidence.py "$fields"
+```
+
+* Plate 89 uses the [Lee–Yang calculations](../../foundations/klimax/zeros/) on square tori of side 2–7 and periodic chains of 4–63 sites. Compare systems at the stated couplings. A ring has no finite-temperature critical point here.
+* Plate 90 uses the same [sampling experiment](../../foundations/klimax/zeros/#quantify-sampling-uncertainty) as the offline test, with the generator in `--sample` mode. The ellipses have unit Mahalanobis radius about zero error using the two average covariance estimates. They illustrate scale, without asserting nominal interval coverage.
+
+### Public inputs for plates 91–94
+
+Pass any subset of the four paths. SciPy and curl are needed for the full run. Use `--fetch` for a first download and omit it afterwards. The readers check SHA-256 digests. The alchemtest wheel is read as a ZIP without installation. To write figures outside the gallery use `--output DIR`.
+
+```sh
+cmake --build "$fields/physis" --target example_physis_noise
+cmake --build "$fields/molecular_science" --target example_molecular_science_solvation
+cmake --build "$fields/chemistry" --target example_chemistry_isotopes
+cmake --build "$fields/astronomy" --target example_astronomy_stochastic_lvk
+python3 docs/gallery-experiments/evidence.py "$fields" --fetch \
+  --diamond "$work/diamond" --solvation "$work/alchemtest.whl" \
+  --nitrate "$work/nitrate" --lvk "$work/lvk"
+```
+
+| Plate | Source, calculation and check |
+|---|---|
+| 91 | [Diamond spin experiment](https://github.com/huangwanhong-maker/physis/blob/7854d30e9370f161f6d7984673bcae75cacfe82a/quantum/noise.md). Plot 48-pulse data and predictions trained on the five shorter sequences. Verify the mean absolute errors on both withheld traces. |
+| 92 | [Benzene trajectories](../../domains/molecular-science/reweighting/#benzene-hydration-example). Plot the MBAR free energy along each leg. Reverse the sum for comparison with thermodynamic integration and the quoted experimental value. Sampling errors use a Bartlett width of 50 saved frames. The independent solver comparison in the guide needs PyMBAR. |
+| 93 | [Aerosol nitrate pairs](../../domains/chemistry/isotopes/). Compare instrument pairs with reported uncertainties in both axes. The reader checks slopes, intercepts and reduced chi-square against a standardized singular value decomposition. |
+| 94 | [Gravitational-wave background](../../domains/astronomy/stochastic_gw/). Use the LVK log-uniform amplitude limits for all 27 slopes. The comparison uses a common O4a mask on all spectra in addition to native masks, with 8.1% calibration uncertainty in a single gain. |
+
 ## Observation and geometry
 
 Plates 81–88 use the [C++ experiments](perspectives.cpp), [renderer](perspectives.py) and field examples. Run from the repository root with the foundation submodules initialized, a C++20 toolchain, NumPy and Matplotlib. The default run reproduces plates 81 and 82 offline. Pass `--output` to render to a different directory.

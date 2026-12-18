@@ -149,10 +149,12 @@ def paired(exe, cache, fetch):
         oxygen = read("Data/Fig6/aerosol_esiorbitrap.csv")
     stream = StringIO()
     expected = []
+    series = {}
     keys = ("d15N", "d18O", "D17O")
     for key in keys:
         labels = [key + "_" + k for k in ("Bacteria", "Orbitrap", "Bacteria_SD", "Orbitrap_SD")]
         data = np.array([[float(r[k]) for k in labels] for r in pairs if all(r[k] != "NA" for k in labels)])
+        series[key] = data
         print(len(data), file=stream)
         np.savetxt(stream, data)
         x, y, sx, sy = data.T
@@ -177,7 +179,8 @@ def paired(exe, cache, fetch):
         print(row["d17O"], row["d18O"], file=stream)
     output = subprocess.check_output([exe, "--pairs"], input=stream.getvalue(), text=True)
     results = output.splitlines()
-    np.testing.assert_allclose(np.loadtxt(results[:3]), expected, rtol=3e-9, atol=3e-10)
+    fit = np.loadtxt(results[:3])
+    np.testing.assert_allclose(fit, expected, rtol=3e-9, atol=3e-10)
     for key, (n, bias, a, b, va, vb, cov, red) in zip(keys, expected):
         print(f"{key}  n={n}  mean difference {bias:+.5f}  intercept {a:+.5f}  "
               f"slope {b:.6f}  nominal slope SE {np.sqrt(vb):.5f}  reduced chi2 {red:.5f}")
@@ -186,6 +189,7 @@ def paired(exe, cache, fetch):
     if len(discrepancy) != 24 or discrepancy.max() > .05*(2 + .52) + 1e-12:
         raise AssertionError("Oxygen anomaly outside the rounding tolerance")
     print(f"24 oxygen anomalies, maximum discrepancy {discrepancy.max():.4f} per mil")
+    return series, dict(zip(keys, fit))
 
 
 if __name__ == "__main__":

@@ -2862,6 +2862,12 @@ A [Kepler fit to four short-cadence events](../domains/astronomy/transit_inferen
 
 [![TrES-2b flux with the exposure-averaged and instantaneous predictions and residuals for each model](../assets/gallery/matter-transit-exposure.png)](../assets/gallery/matter-transit-exposure.png)
 
+### 63.17 Upper limits for a stochastic background
+
+The [analysis of released O1–O4a cross spectra](../domains/astronomy/stochastic_gw/) uses a shared frequency mask and one uncertain calibration gain. Its 95% upper limits differ from the collaboration’s by as much as 10.7%. The calculation checks a simplified model and cannot isolate the source of that discrepancy.
+
+[![Published and calculated gravitational-wave background limits at 25 Hz and their fractional differences across 27 power-law slopes](../assets/gallery/matter-gw-slope.png)](../assets/gallery/matter-gw-slope.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -2919,6 +2925,18 @@ A [nuclear wavepacket](../domains/molecular-science/quantum_dynamics/wavepackets
 In the [ACE-SPACE comparison](../domains/chemistry/aerosol/ace.md), fitting two particle classes lowers the training error but raises the error on later observations. Fixed hygroscopicity 0.60 performs better at some setpoints. Returning 12 unusually concentrated spectra to the sample changes the results substantially.
 
 [![Measured versus predicted concentrations and errors by supersaturation for three particle models](../assets/gallery/matter-aerosol.png)](../assets/gallery/matter-aerosol.png)
+
+### 64.10 Two routes to the same simulation result
+
+In the [benzene hydration calculation](../domains/molecular-science/reweighting/#benzene-hydration-example), the free energies for removing charges and turning off van der Waals interactions largely cancel. Reweighting and thermodynamic integration differ by less than their paired sampling error. The comparison with experiment exposes a much larger discrepancy.
+
+[![Free energies in two decoupling stages and the discrepancy between two computational estimates and the experimental hydration energy](../assets/gallery/matter-hydration.png)](../assets/gallery/matter-hydration.png)
+
+### 64.11 Nitrate isotope pairs from two instruments
+
+The [errors-in-variables calibration](../domains/chemistry/isotopes/) allows both measurements to move within their uncertainty scales. Oxygen-18 measurements show greater residual dispersion than those scales explain, even after fitting a linear relationship.
+
+[![Paired nitrogen-15 and oxygen-18 measurements of aerosol nitrate with uncertainty bars and calibration lines](../assets/gallery/matter-nitrate.png)](../assets/gallery/matter-nitrate.png)
 
 ## 65. From Molecules to the Microwave Sky
 
@@ -3160,6 +3178,24 @@ The [refinement experiment](https://github.com/huangwanhong-maker/physis/blob/a4
 
 [![Curvature estimates in two rows of a mesh and three bending energy sequences as the torus is refined](../assets/gallery/matter-torus-bending.png)](../assets/gallery/matter-torus-bending.png)
 
+### 67.26 Field zeros and a nonzero edge
+
+The [first Lee–Yang zero](../foundations/klimax/zeros/) moves towards the real field axis on a square torus at its critical temperature. The one-dimensional comparison behaves similarly at first, yet converges to a nonzero distance. The right panel follows crossings of the first two zeros’ ratio at adjacent square sizes.
+
+[![First imaginary field zero against number of spins and crossing temperatures for adjacent sizes of square lattices](../assets/gallery/matter-partition-edge.png)](../assets/gallery/matter-partition-edge.png)
+
+### 67.27 What shuffling hides about a complex zero
+
+Permuting each [simulated record](../foundations/klimax/zeros/#quantify-sampling-uncertainty) keeps its full histogram. The scatter of the fitted root between records is unchanged. Randomly mixing the observations across blocks lowers the estimated variance of the real part by a factor of about 15.
+
+[![Scatter and covariance ellipses for partition zeros, and distributions of estimated variance using contiguous or mixed blocks](../assets/gallery/matter-block-variance.png)](../assets/gallery/matter-block-variance.png)
+
+### 67.28 Predicting a spin echo with more pulses
+
+The [noise model](https://github.com/huangwanhong-maker/physis/blob/7854d30e9370f161f6d7984673bcae75cacfe82a/quantum/noise.md) uses 250 measurements on a single spin in diamond. Eight frequency bands and a white floor allow a much closer prediction of the two dips on longer sequences. The approximate shape is more reliable here than the inferred height of any one frequency band.
+
+[![Spin measurements at 48 pulses in two delay windows with predictions from a white floor and a banded noise spectrum](../assets/gallery/matter-diamond-delay.png)](../assets/gallery/matter-diamond-delay.png)
+
 ## 68. Environment, nature and resilience
 
 The [methods survey](environment-and-resilience.md) relates the experiments to observation, infrastructure and adaptation decisions. Melbourne examples use gridded reanalysis, satellite imagery, municipal air sensors and a tree inventory. Freetown uses a public catastrophe model. Further comparisons draw on radar images of Mozambique, Melbourne train schedules and trade between 30 economies. The other examples use synthetic inputs.
@@ -3382,6 +3418,12 @@ A [comparison at 58 harvest sites](../domains/ecology/forest/allometry/harvest.m
 
 ## 69. Credits
 
+Section 63.17 uses [LVK release G2502630-v1](https://dcc.ligo.org/LIGO-G2502630/public) from the LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration. See the [O1–O3](https://arxiv.org/abs/2101.12130) and [O1–O4a analyses](https://arxiv.org/abs/2508.20721).
+
+Section 64.10 uses Ian Kenney’s [benzene trajectories and the experimental comparison](https://alchemtest.readthedocs.io/en/latest/gmx.html) distributed with alchemtest. Section 64.11 plots pairs from [W. W. Walters’ aerosol nitrate data](https://zenodo.org/records/17386838) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with fitted calibrations.
+
+Sections 67.26–27 use exact histograms and simulations. Section 67.28 uses [Martina et al. (2023)](https://doi.org/10.1088/2632-2153/acd2a6), with the [diamond spin traces](https://github.com/trianam/noiseSpectroscopyNV/tree/8fd086ca9b08ca7142ac441cb7c95999e58b3bee/experimentalData/experimental_data_2021/) and new fitted models.
+
 Section 63.16 uses NASA Kepler observations of KIC 11446443 from [MAST](https://doi.org/10.17909/T9488N). Sections 67.24–25 are numerical examples with synthetic inputs.
 
 Sections 68.32–33 use [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) with SRTM and GMTED sources. See the [tile credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) and [local source inventory](../data/registry/aws-terrain-tiles.json). Section 68.34 uses [NOAA nClimDiv](https://doi.org/10.7289/V5M32STR) with hypothetical service and cost assumptions.
@@ -3593,6 +3635,8 @@ Sections 68.1–18 use the [environmental experiments](gallery-experiments/READM
 Sections 67.15–19, 68.22–23 and 63.14 use [criticality, measurement and memory](gallery-experiments/README.md#criticality-measurement-and-memory). GCC and Clang builds reproduced the eight images byte for byte.
 
 Sections 67.20–22, 68.24–27 and 64.7 use the [finite records and observation experiments](gallery-experiments/README.md#finite-records-and-observation). All eight figures reproduced byte for byte with GCC and Clang builds.
+
+Sections 63.17, 64.10–11 and 67.26–28 use the [uncertainty and external comparison experiments](gallery-experiments/README.md#uncertainty-and-external-comparisons). All six figures reproduced byte for byte with GCC Release and Clang sanitizer builds in the same plotting environment.
 
 Sections 63.16, 67.24–25 and 68.32–36 use the [observation and geometry experiments](gallery-experiments/README.md#observation-and-geometry). All eight figures reproduced byte for byte from separate GCC and Clang builds.
 
