@@ -104,6 +104,34 @@ void overtones(Suite& s) {
   s.check("large-displacement thermal closure", forward.captured_probability - 1., 2e-14);
 }
 
+void unequal_overtones(Suite& s) {
+  // Independent 90-decimal recurrence with frequency ratio a^2 = nu_f/1000
+  // and d = sqrt(40)*a. A one-ulp change used to flip the sign of F(110,73).
+  const double shift = std::sqrt(40.) / oscillator_scale(1000.);
+  const auto near = std::nextafter(1000., 1001.);
+  const auto close = FranckCondon({{1000.}, {near}, Matrix::identity(1), {shift}})
+      .absorption(200000., {{1., 0., 0.}}, {110, 110, 300.});
+  s.check("one-ulp unequal-frequency overtone", close.at(110, 73).overlap - .07927643159579250, 2e-13);
+
+  const FranckCondon model({{1000.}, {850.}, Matrix::identity(1), {shift}});
+  const auto band = model.absorption(200000., {{}, {{1., 0., 0.}}}, {256, 256, 300.});
+  s.check("unequal-frequency negative amplitude", band.at(110, 72).overlap + .02032716299632704, 2e-13);
+  s.check("unequal-frequency high progression", band.at(181, 128).overlap - .06258568097125076, 2e-13);
+  s.check("unequal-frequency exchanged occupations", band.at(128, 181).overlap - .04526126496151666, 2e-13);
+  s.check("unequal-frequency maximum degree", band.at(256, 256).overlap + .05509943859186130, 2e-13);
+  const double coordinate = (std::sqrt(110.) * band.at(109, 72).overlap +
+                             std::sqrt(111.) * band.at(111, 72).overlap) / std::numbers::sqrt2;
+  s.check("high-overtone dipole via oscillator ladder", band.at(110, 72).transition[0] - coordinate, 2e-12);
+  const auto reverse = FranckCondon({{850.}, {1000.}, Matrix::identity(1), {-shift}})
+      .absorption(200000., {{1., 0., 0.}}, {128, 181});
+  s.check("unequal-frequency reciprocity", reverse.at(128, 181).overlap - band.at(181, 128).overlap, 2e-13);
+  auto reflection = Matrix::identity(1);
+  reflection(0, 0) = -1.;
+  const auto reflected = FranckCondon({{1000.}, {850.}, reflection, {shift}})
+      .absorption(200000., {{1., 0., 0.}}, {55, 107});
+  s.check("unequal-frequency reflected coordinate", reflected.at(55, 107).overlap + .13168634098467733, 2e-13);
+}
+
 Duschinsky coupled() { return {{540., 1220.}, {750., 980.}, rotate(.47), {.018, -.013}}; }
 
 void quadrature(Suite& s) {
@@ -302,6 +330,7 @@ int main() {
   Suite s;
   elementary(s);
   overtones(s);
+  unequal_overtones(s);
   quadrature(s);
   water_reference(s);
   aligned_modes(s);

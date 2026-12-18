@@ -171,6 +171,45 @@ the same signed value. These high-occupation tests compare against
 80-digit `mpmath.laguerre` evaluations. They exercise the overlap table
 independently of the tiny thermal population of such initial states.
 
+### One mode with unequal frequencies
+
+Even a one-ulp difference in the two frequencies selects this case.
+When both bases include excited states, the general raising recurrence
+can accumulate large cancellation errors. The row sum can still be below
+one when individual amplitudes have the wrong sign. Instead the code
+integrates the full table using [Gauss–Hermite quadrature](https://dlmf.nist.gov/3.5).
+
+Write \(y=ax+d\), \(c=1/\sqrt{1+a^2}\), \(s=ac\). Substitution of
+\(x=c(\sqrt{2}z-sd)\) gives \(y=\sqrt{2}sz+c^2d\). The product of
+the two Gaussian envelopes becomes a constant times \(e^{-z^2}\).
+For maximum occupations \(I,J\), the remaining polynomial has degree
+at most \(I+J\). A rule of order \(M=\lfloor(I+J)/2\rfloor+1\) therefore
+integrates every requested overlap exactly in exact arithmetic.
+
+The nodes are [Jacobi matrix eigenvalues](https://doi.org/10.1090/S0025-5718-69-99647-1)
+with off-diagonal entries \(\sqrt{k/2}\). One Newton refinement uses
+normalized Hermite functions \(g_n(x)=e^{-x^2/2}H_n(x)/\sqrt{2^n n!}\).
+Their common normalization cancels in the scaled formula
+
+\[
+ F_{ij}=\sqrt{2c|s|}\sum_{k=1}^{M}
+ \frac{g_i(x_k)g_j(y_k)}{M\,g_{M-1}(z_k)^2}.
+\]
+
+This evaluates the product using bounded functions without multiplying
+tiny quadrature weights by large exponentials. It preserves the sign of
+a reflected mode. If either occupation cutoff is zero, the original
+one-sided recurrence suffices.
+
+For an initial 1000 cm⁻¹ oscillator with shift
+`std::sqrt(40.) / oscillator_scale(1000.)`, increasing the final frequency
+by one floating-point increment gives \(F_{110,73}=0.0792764315957925\).
+A final frequency of 850 cm⁻¹ gives \(F_{110,72}=-0.0203271629963270\).
+The tests compare these values and occupations through 256 with the
+generating-function recurrence evaluated in 90-digit decimal arithmetic.
+They also test reciprocal transforms, reflected axes and a dipole matrix
+element against the oscillator raising and lowering identity.
+
 ## Truncation and computational limits
 
 - Initial and final cutoffs count total quanta separately. At positive
@@ -188,7 +227,10 @@ independently of the tiny thermal population of such initial states.
   The default budget is 250,000 pairs, with hard limits of one million
   pairs, two million occupation entries per basis, 96 modes and 256
   quanta per basis. Preflight rejects larger requests. Tiny amplitudes
-  can underflow and cancellation can degrade weak lines.
+  can underflow and cancellation can degrade weak lines. The one-mode
+  treatments above do not extend to general mode mixing. At high simultaneous
+  multimode occupations check important individual amplitudes independently.
+  Integrated sum rules alone cannot certify them.
 - The model assumes two harmonic surfaces and an isolated transition.
   Strong anharmonicity, large-amplitude motion, unresolved state mixing,
   nonadiabatic dynamics, rotational structure and environmental broadening

@@ -162,6 +162,55 @@ struct Basis {
     for (unsigned k = 0; k <= cap; ++k) generate(generate, 0, k);
   }
 };
+
+// Hermite functions in oscillator coordinates, omitting the common pi^(-1/4).
+// Splitting the Gaussian delays underflow when high polynomials restore part
+// of a small tail. The normalized functions stay bounded during quadrature.
+inline void hermite_functions(long double x, std::vector<long double>& values) {
+  const auto scale = std::exp(-.25L * x * x);
+  values[0] = scale;
+  if (values.size() > 1) values[1] = std::numbers::sqrt2_v<long double> * x * scale;
+  for (std::size_t i = 2; i < values.size(); ++i) {
+    const auto inv = 1.L / i;
+    values[i] = std::sqrt(2 * inv) * x * values[i - 1] - std::sqrt(1 - inv) * values[i - 2];
+  }
+  for (auto& value : values) value *= scale;
+}
+
+// One-mode overlaps with y = a*x+d. For unequal frequencies raising the
+// two occupations against each other can amplify roundoff exponentially.
+// Integrate their product in the common Gaussian coordinate. Each node
+// contributes a rank-one matrix of bounded oscillator functions.
+inline void single_mode_overlaps(std::vector<long double>& overlap, std::size_t ni, std::size_t nf,
+                                 long double a, long double d) {
+  const auto order = (ni + nf) / 2;  // largest polynomial degree is ni + nf - 2
+  calx::linalg::Matrix jacobi(order);
+  for (std::size_t k = 1; k < order; ++k) jacobi(k, k - 1) = std::sqrt(.5 * k);
+  const auto roots = calx::linalg::symmetric_eigen(jacobi).values;
+  const auto norm = std::hypot(1.L, a);
+  const auto c = 1 / norm, s = a / norm;
+  const auto factor = std::sqrt(2 * c * std::abs(s));
+  std::vector<long double> h(order + 1), left(ni), right(nf);
+  for (std::size_t k = 0; k < (order + 1) / 2; ++k) {
+    const bool middle = 2 * k + 1 == order;
+    long double z = middle ? 0.L : roots[k];
+    // Refine the polynomial root once. Evaluate the Christoffel weight
+    // times exp(z^2) directly instead of rescaling tiny eigenvector entries.
+    hermite_functions(z, h);
+    z -= h[order] / (std::sqrt(2.L * order) * h[order - 1]);
+    hermite_functions(z, h);
+    const auto weight = factor / (order * h[order - 1] * h[order - 1]);
+    for (int side = 0; side < (middle ? 1 : 2); ++side) {
+      const auto t = std::numbers::sqrt2_v<long double> * (side ? -z : z);
+      hermite_functions(c * (t - s * d), left);
+      hermite_functions(s * t + c * c * d, right);
+      for (std::size_t i = 0; i < ni; ++i) {
+        const auto p = weight * left[i];
+        for (std::size_t j = 0; j < nf; ++j) overlap[i * nf + j] += p * right[j];
+      }
+    }
+  }
+}
 } // namespace vibronic_detail
 
 class FranckCondon {
@@ -225,6 +274,10 @@ class FranckCondon {
         if (!std::isfinite(z)) throw std::range_error("unresolved oscillator transform");
         kernel_(i, j) = kernel_(j, i) = z;
       }
+    }
+    if (n == 1) {
+      single_scale_ = a(0, 0);
+      single_shift_ = d[0];
     }
     if (n == 1 && initial_[0] == final_[0]) {
       // Equal frequencies give a pure displacement, optionally reflected.
@@ -301,6 +354,8 @@ class FranckCondon {
 
     long double retained = 0., captured = 0., strength = 0.;
     std::vector<long double> overlap(ni * nf);
+    const bool integrated = n == 1 && !displacement_sign_ && ni > 1 && nf > 1;
+    if (integrated) single_mode_overlaps(overlap, ni, nf, single_scale_, single_shift_);
     for (std::size_t i = 0; i < ni; ++i) {
       const auto& a = result.initial[i];
       const long double population = t == 0 ? (i == 0 ? 1.L : 0.L)
@@ -311,7 +366,7 @@ class FranckCondon {
       for (std::size_t j = 0; j < nf; ++j) {
         const auto& b = result.final[j];
         const auto id = i * nf + j;
-        if (!id) overlap[id] = std::exp(log_vacuum_);
+        if (!integrated && !id) overlap[id] = std::exp(log_vacuum_);
         else if (displacement_sign_ && i && j) {
           // The normalized associated-Laguerre recurrence follows a diagonal
           // of fixed |i-j|. It avoids cancellation between successively
@@ -321,7 +376,7 @@ class FranckCondon {
           if (i > 1 && j > 1)
             value -= std::sqrt(static_cast<long double>((i - 1) * (j - 1))) * overlap[id - 2 * stride];
           overlap[id] = value / std::sqrt(static_cast<long double>(i * j));
-        } else {
+        } else if (!integrated) {
           // Lower a maximally occupied mode, using this pair's already
           // computed one- and two-step predecessors in row-major order.
           std::size_t pivot = 0;
@@ -377,6 +432,7 @@ class FranckCondon {
   std::vector<double> initial_, final_, linear_;
   calx::linalg::Matrix kernel_;
   long double log_vacuum_;
+  double single_scale_ = 0., single_shift_ = 0.;
   double delta_zpe_ = 0., relaxation_ = 0., displacement_sign_ = 0.;
 };
 
