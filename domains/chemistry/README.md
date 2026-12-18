@@ -2,6 +2,8 @@
 
 *Draft · field at height 1 on [molecular science](../molecular-science/).*
 
+The [method survey](theory/computational-chemistry.md) compares classical approaches with 2025–26 research. [Decision 0257](../../development/decisions/0257-molecular-motion-and-chemical-energies.md) describes the two libraries.
+
 Start with [calculating energy from an XYZ file](examples/) or the [five numerical experiments](figures/). [Vapour–liquid equilibrium](phases/) includes a Peng–Robinson equation of state and isothermal flash calculations. [Solution speciation](solutions/) follows proton exchange, electroneutrality and ionic strength. The [electrochemistry library](electrochemistry/) computes reaction energies, currents and diffusion-limited voltammograms. [Thermochemistry](../molecular-science/thermochemistry/) supplies molecular partition functions, gas properties and gas-phase equilibrium. Choose a consistent standard state before combining calculations.
 
 ## Build and test
@@ -17,4 +19,4 @@ python domains/chemistry/tests/check_energy.py build/chemistry/chemistry_energy
 build/chemistry/chemistry_energy rhf domains/chemistry/examples/h2.xyz --forces
 ```
 
-Use `ctest --test-dir build/chemistry -V` for detailed numerical residuals. All tests run offline with the stored fixtures. Optional reference generators have additional Python dependencies listed in each module. Each module is a header-only C++20 library such as `chemistry::solutions`. SI, molar and molecular units differ across the libraries. Each guide declares its input and output conventions.
+The combined release build passed 563 checks across 16 programs, with 483 in molecular science and 80 in chemistry. The calculator examples run separately. Use `ctest --test-dir build/chemistry -V` for detailed numerical residuals. All tests run offline with the stored fixtures. Optional reference generators have additional Python dependencies listed in each module. Each module is a header-only C++20 library such as `chemistry::solutions`. SI, molar and molecular units differ across the libraries. Each guide declares its input and output conventions.
