@@ -59,6 +59,7 @@ suites.set('environment', [
   ['domains/ecology', 'ecology', ['occupancy', 'conservation', 'accounts', 'flux', 'tree_rings', 'distributions',
     'distribution_spatial', 'survey_accumulation', 'survey_risk', 'survey_design', 'forest_remeasurement',
     'forest_lidar', 'forest_allometry', 'forest_estimation', 'forest_calibration', 'forest_census', 'forest_deadwood',
+    'connectivity', 'passage', 'corridors', 'traces',
     'forest_stand', 'forest_resilience', 'foodweb_trophic', 'foodweb_flows',
     'foodweb_uncertainty', 'foodweb_interactions', 'foodweb_stability', 'foodweb_seasonal']],
   ['domains/climate-risk', 'climate_risk', ['hazards', 'compound', 'exposure', 'pathways', 'index_support', 'support_design']],
