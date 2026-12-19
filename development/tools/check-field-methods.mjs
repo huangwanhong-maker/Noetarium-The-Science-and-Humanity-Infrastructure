@@ -24,6 +24,7 @@ suites.set('fields', [
   ['foundations/physis', 'physis', ['covariant', 'kahler', 'open_algebra', 'counting', 'scalar_hmc',
     'causal_dynamics', 'wilson_flow', 'registers', 'matrix_product', 'heom', 'records', 'currents', 'rare',
     'divisibility', 'divisibility_data', 'divisibility_prediction', 'divisibility_probes', 'noise', 'noise_fit', 'tomography', 'tomography_fit', 'process_tensor', 'maxwell',
+    'relaxation', 'transient', 'spectral_clusters', 'susceptibility', 'metastability',
     'thermal', 'thermal_generator', 'thermal_transport', 'thermal_populations', 'thermometry',
     'surface_geometry', 'bending', 'circle_bending', 'shape_relaxation', 'bending_modes', 'shape_uncertainty',
     'cartan', 'cartan_forms', 'spin_connection', 'development', 'observer_tides', 'circular_holonomy',
