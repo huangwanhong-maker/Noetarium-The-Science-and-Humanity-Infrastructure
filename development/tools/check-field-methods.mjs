@@ -18,6 +18,7 @@ suites.set('fields', [
     'matroid', 'bergman', 'tropical_cycles', 'matroid_chow', 'matroid_duality', 'matroid_hodge', 'matroid_simplicial',
     'arrangement', 'orlik_solomon', 'polynomial_matrix', 'canonical_forms', 'polynomial_modules', 'resolutions', 'monomial_betti',
     'graded_modules', 'derived', 'derived_reference', 'derived_intersection', 'extensions',
+    'grid_morphisms', 'grid_intervals', 'grid_decomposition', 'grid_obstructions',
     'zigzag', 'zigzag_homology', 'bifiltration', 'cohomology_operations', 'cubical', 'bottleneck',
     'integral_persistence', 'integral_intervals', 'spectral_sequence', 'filtered_maps',
     'persistent_one', 'integral_one', 'circle_coordinates', 'torus_coordinates']],
