@@ -38,7 +38,16 @@ target_include_directories(hydrology_response INTERFACE ${CMAKE_CURRENT_SOURCE_D
 target_compile_features(hydrology_response INTERFACE cxx_std_20)
 target_link_libraries(hydrology_response INTERFACE calx::linalg calx::special_functions)
 
+add_library(hydrology_inflow INTERFACE)
+add_library(hydrology::inflow ALIAS hydrology_inflow)
+target_include_directories(hydrology_inflow INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/inflow/include)
+target_compile_features(hydrology_inflow INTERFACE cxx_std_20)
+target_link_libraries(hydrology_inflow INTERFACE hydrology::hydrology)
+
 if(HYDROLOGY_CHECKS)
+  add_executable(example_hydrology_merced EXCLUDE_FROM_ALL inflow/examples/merced.cpp)
+  target_link_libraries(example_hydrology_merced PRIVATE hydrology::inflow)
+  calx_add_check(check_hydrology_inflow SOURCES inflow/tests/check_inflow.cpp LIBRARIES hydrology::inflow)
   add_executable(example_hydrology_delivery EXCLUDE_FROM_ALL examples/delivery.cpp)
   target_link_libraries(example_hydrology_delivery PRIVATE hydrology::response)
   add_executable(example_hydrology_response EXCLUDE_FROM_ALL examples/response.cpp)

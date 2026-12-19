@@ -234,6 +234,7 @@ target_link_libraries(economics_cutoffs INTERFACE peira::quasi calx::linalg calx
 
 add_subdirectory(targeting)
 add_subdirectory(principal)
+add_subdirectory(railchoice)
 
 if(ECONOMICS_CHECKS)
   add_executable(example_economics_cutoffs EXCLUDE_FROM_ALL cutoffs/examples/evaluation.cpp)
