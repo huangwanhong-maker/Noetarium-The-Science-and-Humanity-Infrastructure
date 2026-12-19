@@ -20,6 +20,7 @@ Explore the [twelve gallery examples](../../docs/gallery.md#63-astronomy-and-spa
 | `black_holes` | The shadows of Kerr black holes on the sky: the angular gravitational radius, the shadow's diameter for any spin and inclination and its range (2√27 to 4(1 + √2) θ_g), and the two imaged holes, M87* and Sgr A*, against their rings | draft (C++: `shadows.hpp`, on physis's `gravitation`; ADR 0251, proposed) |
 | [`emission_lines`](emission_lines/) | Joint spectroscopic redshift, gas dispersion and fluxes, blended lines, blind-search calibration and two SDSS spectra | draft (C++) |
 | [`photometry`](photometry/) | Image subtraction, point source extraction and uncertainty in time series of stellar fluxes | draft (C++) |
+| [`reverberation`](reverberation/) | Optical echoes, shared calibration errors, lag probabilities and held-out Hβ measurements in 13 seasons of NGC 5548 | draft (C++) |
 | [`variability`](variability/) | Multiband light curves, exposure-aware harmonic fits, competing periods and search calibration, including a Stripe 82 RR Lyrae star | draft (C++) |
 | [`spectroscopy`](spectroscopy/) | Stellar spectra, instrumental broadening, continuum fitting, Doppler velocities and HARPS observations | draft (C++) |
 | [`interferometry`](interferometry/) | Complex visibilities, closure measurements, direct synthesis and Högbom CLEAN, including M87 observations | draft (C++) |
