@@ -40,7 +40,7 @@ suites.set('fields', [
   ['domains/evolution', 'evolution', ['phylogeny_quartet_algebra', 'phylogeny_comparative']],
   ['domains/chemistry', 'chemistry', ['activity', 'miscibility', 'titration', 'speciation', 'interface', 'confinement', 'transport', 'impedance',
     'aerosol', 'activation', 'partition', 'uptake', 'sections', 'transients', 'thermonet', 'thermonet_inference', 'alloys', 'alloys_equilibrium', 'alloys_transitions', 'alloys_balance', 'alloys_sensitivity',
-    'isotopes', 'isotopes_inference']],
+    'isotopes', 'isotopes_inference', 'powder', 'powder_inference']],
   ['domains/molecular-science', 'molecular_science', ['polarization', 'factorization', 'response',
     'multireference', 'casscf', 'sensitivity', 'coupled_cluster', 'respa', 'nuclear', 'exchange', 'switching', 'hamiltonian', 'vibronic',
     'kinetics', 'driven', 'reactive', 'wavepackets', 'reweighting', 'reweighting_profiles', 'reweighting_uncertainty']],

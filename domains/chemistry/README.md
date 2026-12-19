@@ -16,6 +16,8 @@ Start with [calculating energy from an XYZ file](examples/) or the [five numeric
 
 [Binary alloy equilibria](alloys/) connect composition and temperature to phase stability, chemical potentials, equilibrium heat capacity and latent heat. A tin–bismuth example compares predicted liquidus temperatures against differential scanning calorimetry.
 
+[Powder X-ray diffraction](powder/) predicts lines from crystal structures, integrates finite detector bins and estimates phase abundances from measured reference patterns. The [mixture study](powder/mixtures.md) checks a single calibration against seven separately weighed mineral mixtures and tests an omitted phase.
+
 ## Build and test
 
 From the repository root initialize the required foundation submodules, then configure this domain. Turning on molecular checks includes both libraries.
