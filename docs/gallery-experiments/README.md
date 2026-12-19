@@ -1,5 +1,26 @@
 # Reproduce the numerical gallery
 
+## Time sampling, dependence and delayed responses
+
+Plates 137–139 use [choices.py](choices.py). From the repository root with the foundation submodules initialized, use CMake, C++20, Node, curl and Python with NumPy, SciPy and Matplotlib.
+
+```sh
+work=build/time-sampling
+fields=build/field-methods
+mkdir -p "$work/tmp" "$work/cache"
+export TMPDIR="$PWD/$work/tmp" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+export MPLCONFIGDIR="$PWD/$work/cache"
+node development/tools/check-field-methods.mjs --offline
+cmake --build "$fields/climate" --target example_climate_ghent
+cmake --build "$fields/astronomy" --target example_astronomy_ngc5548
+cmake --build "$fields/klimax" --target example_klimax_pacific
+python3 docs/gallery-experiments/choices.py "$fields" --fetch \
+  --ghent "$work/ghent" --echoes "$work/ngc5548" --pacific "$work/pacific" \
+  --output "$work/plates"
+```
+
+Omit `--fetch` to require existing caches. Each study can be selected separately. The [Ghent study](../../domains/climate/humid_heat/ghent.md) credits Hellebosch et al. under CC BY 4.0 and details the daytime selection and humidity permutations. The [AGN Watch replay](../../domains/astronomy/reverberation/ngc5548.md) compares before and after restoring withheld line measurements. The [Pacific study](../../foundations/klimax/passages/pacific.md) describes the historical NOAA PSL series checksum and the observation schedules. Independent numerical checks are in the linked guides.
+
 ## Decisions with incomplete observations
 
 Plates 127–136 use [subsets.py](subsets.py). Use pinned foundations, C++20, Node, curl and Python 3.10 or newer with NumPy 2, SciPy, Matplotlib, Pillow, pandas, SymPy, openpyxl, h5py, pyproj and rdata. From the repository root run

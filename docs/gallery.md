@@ -2892,6 +2892,12 @@ In the [joint Crab Nebula analysis](../domains/astronomy/high_energy/crab.md), a
 
 [![Log score gains from curvature and multipliers for source counts predicted for five instruments](../assets/gallery/matter-crab-counts.png)](../assets/gallery/matter-crab-counts.png)
 
+### 63.22 Ten observations change a lag estimate
+
+The [NGC 5548 study](../domains/astronomy/reverberation/ngc5548.md) retains the continuum and withholds the final quarter of the Hβ measurements. In season 12 restoring ten measurements moves the mean delay from 39 days to 11. Both estimates assume a six-day response width and the same finite grid.
+
+[![Seasonal Hβ delay estimates before and after restoring the final line measurements, with a large shift in season 12.](../assets/gallery/matter-line-echoes.png)](../assets/gallery/matter-line-echoes.png)
+
 ## 64. Computational Chemistry
 
 These experiments connect [molecular calculations](../domains/molecular-science/) to [bulk chemistry](../domains/chemistry/). The [reproduction guide](../domains/chemistry/figures/) explains how to generate the numerical data and figures.
@@ -3667,6 +3673,18 @@ In the [Dutch meadow survey](../domains/ecology/survey/dune.md), one plan with a
 Across [eight EHCVM comparisons](../domains/social-provision/overlap/mobility.md), hypothetical turnover of 10% can explain each change in the poverty headcount without anyone crossing below the threshold. For five economies the six indicator rates still require changes among continuing residents. The published tables contain no individual links.
 
 [![Bounds on exits and the smallest fraction with a changed indicator profile at two assumed levels of retention](../assets/gallery/matter-survey-turnover.png)](../assets/gallery/matter-survey-turnover.png)
+
+### 68.64 When humidity moves with the day
+
+The [paired Ghent stations](../domains/climate/humid_heat/ghent.md) record different daytime wet-bulb temperatures. Permuting intact humidity profiles gives a wider spread of exposure counts than permuting each clock time separately. Derived from [Hellebosch et al.](https://doi.org/10.5281/zenodo.13785282), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[![Wet-bulb temperatures over pavement and under canopy alongside two distributions of exposure counts.](../assets/gallery/matter-ghent-days.png)](../assets/gallery/matter-ghent-days.png)
+
+### 68.65 How many crossings survive annual sampling?
+
+In the [Niño 3.4 study](../foundations/klimax/passages/pacific.md), annual snapshots retain fewer than half the six crossings visible monthly, on average across starting phases. A seasonal reconstruction still falls short. The thresholds describe excursions in this index.
+
+[![Observed and reconstructed counts by sampling interval with the distributions under quarterly and annual observation.](../assets/gallery/matter-pacific-crossings.png)](../assets/gallery/matter-pacific-crossings.png)
 
 ## 69. Credits
 
