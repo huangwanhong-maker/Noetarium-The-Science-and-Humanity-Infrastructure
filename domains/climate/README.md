@@ -26,6 +26,7 @@
 | [`reconstruction`](reconstruction/) | Seasonal trajectory ensembles, correlated observation errors, budgeted sensor placement and outage testing on [held-out Pacific temperatures](reconstruction/pacific.md) | draft (C++) |
 | [`footprints`](footprints/) | Regional hot and dry events, spatial patches and their evolution, dependence in simultaneous extent, analogue outlooks and verification on later years | draft (C++) |
 | [`moisture`](moisture/) | Atmospheric water vapor and its transport from vertical profiles, convergence across spherical boundaries and moving surveys, prediction checks on [two Arctic research flights](moisture/arctic.md) | draft (C++) |
+| [`humid_heat`](humid_heat/) | Pressure-dependent wet bulb, instrument uncertainty and joint frequency under alternative temperature–moisture dependence, with [paired observations in Ghent](humid_heat/ghent.md) | draft (C++) |
 | `coupled` | The coupled ocean–atmosphere system | planned |
 | `variability` | Variability such as ENSO and the monsoons | planned |
 | `orbital_forcing` | Insolation and Milankovitch cycles | planned |
@@ -69,13 +70,15 @@ The [footprint guide](footprints/) tracks where heat follows low rainfall and te
 
 The [moisture guide](moisture/) follows water vapor through the atmosphere. Its [dropsonde study](moisture/arctic.md) compares transport across a survey boundary with convergence estimated from local wind and humidity gradients, then tests sensitivity to missing flight segments.
 
+The [humid heat guide](humid_heat/) estimates thermodynamic wet bulb and separates temperature and moisture contributions. The [Ghent example](humid_heat/ghent.md) checks nearby instruments, compares canopy and pavement sites and shows how keeping a day's humidity readings together changes threshold counts.
+
 ```sh
 cmake -S domains/climate -B build/climate -DCMAKE_BUILD_TYPE=Release
-cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought check_climate_event_risk check_climate_footprints check_climate_reconstruction check_climate_network check_climate_moisture
-ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought|event_risk|footprints|reconstruction|network|moisture)$' --output-on-failure
+cmake --build build/climate --target check_climate_extremes check_climate_adjustment check_climate_drought check_climate_event_risk check_climate_footprints check_climate_reconstruction check_climate_network check_climate_moisture check_climate_humid_heat
+ctest --test-dir build/climate -R '^check_climate_(extremes|adjustment|drought|event_risk|footprints|reconstruction|network|moisture|humid_heat)$' --output-on-failure
 ```
 
-All eight test programs run offline. Each module guide links to its independent reference calculation.
+All nine test programs run offline. Each module guide links to its independent reference calculation.
 
 ## 4. Notes
 
