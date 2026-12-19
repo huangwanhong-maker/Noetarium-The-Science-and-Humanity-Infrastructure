@@ -1,10 +1,18 @@
 #include "oxygen_checks.hpp"
 #include <hydrology/river_oxygen.hpp>
+#include <limits>
 #include <random>
 
 namespace {
 using namespace hydrology::oxygen;
 void equilibrium(Suite& s) {
+  // Standard pressure polynomial evaluated independently with 55 decimal digits.
+  constexpr double tol = std::numeric_limits<long double>::digits > 53 ? 2e-14 : 3e-12;
+  s.check("standard at 0 C", saturation_mg_l(0) - 14.620833700218102, tol);
+  s.check("standard at 20 C", saturation_mg_l(20) - 9.092426042885877, tol);
+  s.check("standard at 40 C", saturation_mg_l(40) - 6.412721786220670, tol);
+  volatile double measured = 20;
+  s.check("runtime and constant temperature", saturation_mg_l(measured) - saturation_mg_l(20), 1e-13);
   s.check("USGS saturation at freezing", saturation_mg_l(0) - 14.621, .0005);
   s.check("USGS saturation 20 Celsius", saturation_mg_l(20) - 9.092, .0005);
   s.check("saturation at 86 kPa", saturation_mg_l(20, 86) - 7.685584298495646, 2e-11);

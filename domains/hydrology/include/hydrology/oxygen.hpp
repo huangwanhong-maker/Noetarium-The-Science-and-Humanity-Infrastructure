@@ -33,8 +33,13 @@ inline double saturation_mg_l(double celsius, double pressure_kpa = 101.325) {
   const double p = pressure_kpa / 101.325;
   detail::require(p >= .5 && p <= 1.1, "oxygen: pressure outside 0.5 to 1.1 atmospheres");
   const double r = 1 / (273.15 + celsius);
-  const double standard =
-      std::exp(-139.34411 + r * (1.575701e5 + r * (-6.642308e7 + r * (1.243800e10 - 8.621949e11 * r))));
+  // The large alternating terms nearly cancel. Make each rounding explicit
+  // for both folded constants and runtime inputs, using guard digits where available.
+  const long double u = 1 / (273.15L + celsius);
+  long double log_standard = std::fma(-8.621949e11L, u, 1.243800e10L);
+  log_standard = std::fma(log_standard, u, -6.642308e7L);
+  log_standard = std::fma(log_standard, u, 1.575701e5L);
+  const double standard = static_cast<double>(std::exp(std::fma(log_standard, u, -139.34411L)));
   const double vapor = std::exp(11.8571 - r * (3840.70 + 216961 * r));
   const double theta = .000975 + celsius * (-1.426e-5 + 6.436e-8 * celsius);
   return standard * (p - vapor) * (1 - theta * p) / ((1 - vapor) * (1 - theta));
