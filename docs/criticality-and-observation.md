@@ -8,6 +8,7 @@ A forest looks less green after a fire. A series of wet hours forms a burst. A l
 
 | Question | Quantity to compare | Implementation and main check |
 |---|---|---|
+| How many crossings are hidden by sparse observations? | Complete excursions, returns, unresolved departures and transition probabilities | [Finite-record paths](../foundations/klimax/passages/) and [Pacific anomalies](../foundations/klimax/passages/pacific.md). Reconstruct a coarsened monthly series and check the count distribution with a generating function. |
 | Does a change signal arrive in time? | Predictive evidence, lead windows, false alerts and unobserved follow-up | [Online monitoring](../foundations/klimax/warnings/) separates a departure from a conditional model from a timely event warning. |
 | Does recovery from a small perturbation slow? | Dominant decay rate in physical time, with an observation model | [Kinesis transitions](https://github.com/huangwanhong-maker/kinesis/tree/89f29c96c6148c131c3d0ed8e71caf9cf1c7fd74/transitions) and [repeated trials](../foundations/klimax/criticality/relaxation.md). Change the observation fraction, noise spectrum and treatment of shared inputs. |
 | Can a system fail to follow a moving equilibrium? | Path of the forcing, lag and basin membership under alternative ramp speeds | [Climate rate experiments](../domains/climate/rtipping/include/climate/rtipping/rtipping.hpp) and [basin overturning](../domains/climate/overturning/include/climate/overturning/overturning.hpp). Compare a sequence of frozen equilibria with the driven path. |

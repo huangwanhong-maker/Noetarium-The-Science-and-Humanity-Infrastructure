@@ -15,6 +15,8 @@
 
 ## 2. Modules
 
+[Transition paths in finite records](passages/) distinguish complete passages, returns and censoring under changing transition probabilities. The [Pacific study](passages/pacific.md) compares monthly observations with coarser schedules.
+
 [Event triggering](triggering/) estimates continuous-time branching feedback against changing background activity. It checks decay-time selection under a conditional Poisson null and scores fixed models on later Ridgecrest events.
 
 [Online warnings](warnings/) compare sequential evidence and the timing of alerts with changing noise, simulated slowing and archival pressure measurements.
