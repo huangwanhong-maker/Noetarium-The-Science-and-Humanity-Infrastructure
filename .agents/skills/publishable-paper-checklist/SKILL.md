@@ -38,18 +38,24 @@ Apply this checklist before finalizing or sealing any publishable academic paper
 6. **Strict top-of-page float placement:**
    - Place every `figure`, `figure*`, `table`, and `table*` with `[!t]` (or `[t]`). Prohibit `[h]`, `[ht]`, `[htbp]`, `[tbp]`, `[b]`, `[p]`, and `[H]`.
 
-7. **Zero figure rendering errors (mandatory visual check):**
+7. **Zero figure rendering errors (mandatory visual check, subagent-isolated):**
    - Style TikZ diagrams in restrained classical academic monochrome/subtle-neutral lines with generous node clearance (`>= 8 mm`), non-overlapping orthogonal routing, and `fill=white` behind edge labels.
-   - Render Page 1, Page 2, every figure page, every table page, and the final page via `pdftoppm -png -r 150`, inspect every image with `read_file` to verify zero overlapping arrows, zero clipped labels, and clean top-of-page placement, then delete all temporary PNGs.
+   - Render Page 1, Page 2, every figure page, every table page, and the final page via `pdftoppm -png -r 150` into `/tmp/qa_<paper>/`, **delegate image inspection (`read_file` on rendered PNGs) to a disposable `research` subagent** (in batches keeping each subagent well below Antigravity's 24 MB inline media request budget so rendered images never accumulate in the main conversation history), verify zero overlapping arrows, zero clipped labels, and clean top-of-page placement, then delete all temporary PNGs.
 
 8. **Prominent License Statement and AI Disclosure Statement near Page 1 or Page 2:**
    - Place dedicated, clearly titled `\paragraph{License.}` and `\paragraph{AI Disclosure Statement.}` notices on **Page 1 or Page 2** (top of Page 2 in academic papers; Page 2 copyright/colophon page in book-length reports and legislative proposals).
    - License standard: **`CC BY-NC 4.0`** (`https://creativecommons.org/licenses/by-nc/4.0/`) for `[academic paper]`; **`CC BY 3.0 IGO`** (`https://creativecommons.org/licenses/by/3.0/igo/`) for `[book-length report]` and `[legislative proposal]`.
    - AI disclosure standard: Explicitly state which AI / language-model / multi-agent workflows assisted preparation, bind verification claims to sealed ledgers, and affirm sole human author responsibility.
 
-9. **Minimalist covers, brand-neutral scholarly framing, and substantive abstracts:**
+9. **Minimalist covers, brand-neutral scholarly framing, standard citations, and elegant substantive abstracts:**
    - Keep book/report covers clean and uncluttered (strictly title, subtitle, author, and understated year/series label; exclude SHA-256 hashes, dataset/unit counts, and internal infrastructure branding such as `"NOETARIUM FLAGSHIP"` or promotional mentions of `"Noetarium"`).
-   - Devote every Abstract / Executive Overview strictly to scholarly substance: background, motivation, objectives, central questions (framed declaratively), methodology, core findings, and contributions. Keep build pass counts, programming language versions (`C++20`), compiler flags, SHA-256 checksums, and internal codebase names out of abstracts and strictly inside the technical/reproducibility appendix.
+   - Devote every Abstract / Executive Overview strictly to elegant scholarly substance: intellectual background, motivation, objectives, core philosophical and theoretical considerations, methodology, principal conceptual insights, and broad contributions. Exclude citations, internal series numbers (never write `(Monograph XII)`, `Monograph~XIII`, `M-I..M-XIV`, or `completing our three-monograph trilogy`), low-level numeric/parameter clutter (such as sweep arrays like $n \in \{16, 32, 48, 64\}$, grid sizes, seed/step counts, micro-timings, raw percentage dumps, programming-language versions, SHA-256 checksums, and internal codebase names); place granular benchmark numbers and reproducibility minutiae strictly inside the empirical sections, tables, and appendices.
+   - Cite all prior or companion works strictly through standard author-year BibTeX citations (`\citep{...}` / `\citet{...}`) with clean standalone titles in `.bib` (never append `(Monograph I)`..`(Monograph XIV)` suffixes or refer to companion papers by internal series numbers in prose, tables, or figure labels).
+
+10. **Comprehensive foundational depth, philosophical clarity, and rich mechanism/procedural figures (zero artificial page cap; >= 40 dense pages for full monographs/standalone program papers):**
+    - Never artificially compress major standalone papers to ~18--20 pages; develop full foundational depth (**not less than `40` dense, high-substance pages** for every standalone paper in the 53-paper series, with zero filler).
+    - Clearly present necessary background, intellectual lineage, philosophical foundations, self-contained mathematical preliminaries, worked examples, and complete step-by-step proofs.
+    - Pair empirical figures with multiple dedicated **mechanism diagrams and procedural flowcharts** (typically 4+ mechanism/procedural figures alongside 4+ empirical figures, totaling 8--10 crisp vector figures) so core structures, transition rules, obstructions, and algorithms are visually clear.
 
 ## Execution Workflow
 

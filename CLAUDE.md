@@ -235,7 +235,7 @@ height 4   climate
 height 3   tides · navigation · air-sea · planetary-science · disaster-risk
 height 2   astronomy · geophysics · geography · oceanography · meteorology · microbiology · physiology · developmental-biology · social-provision · urban-risk-management
 height 1   geodesy · evolution · cell-biology · urban-science · medical-imaging · markets · industrial-ecology · diplomacy · allocation · neuromorphic-computing
-height 0   metrology · neuroscience · history · genomics · economics · robotics · architecture · communities · molecular-science · anatomy · physical-computing · demography · sociology · civil-engineering · musicology · philosophy · law · policy · needs · risk-management · linguistics · computer-engineering
+height 0   metrology · neuroscience · history · genomics · economics · robotics · architecture · communities · molecular-science · anatomy · physical-computing · demography · sociology · civil-engineering · musicology · philosophy · law · policy · needs · risk-management · linguistics · computer-engineering · optimization
 ```
 
 A bridge is a domain with several fields beneath it. A new domain is placed in the order by what it may depend on.
@@ -443,7 +443,7 @@ A domain directory contains:
 
 - Record decisions that shape structure, conventions or tooling in `development/decisions/NNNN-slug.md`, using the template in the index.
 - Never rewrite a record. A new record supersedes or amends it, and the old record's status is updated to point to the new one. Paths in old records are as they were written; ADR 0026 maps them to the present.
-- Records so far: 0001–0216, 0218, 0223, 0224, 0249, 0251, 0254 (0205 to 0212, 0215, 0216, 0218, 0223, 0224, 0249, 0251 and 0254 proposed, awaiting the user's review). Records 0001–0024 were written in the first laboratory, which the infrastructure absorbed; 0025 founded this repository.
+- Records so far: 0001–0249, 0251 and 0254 (0205 to 0212, 0215, 0216, 0218, 0223, 0224, 0249, 0251 and 0254 proposed, awaiting the user's review). Records 0001–0024 were written in the first laboratory, which the infrastructure absorbed; 0025 founded this repository.
 
 ### 6.4 Release Notes
 

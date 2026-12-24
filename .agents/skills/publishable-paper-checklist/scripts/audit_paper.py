@@ -56,6 +56,14 @@ SLASH_OR_AMP_LIST_RE = re.compile(r"(?:/|\\&)")
 # Gate 6: Strict top-of-page float placement
 FLOAT_BEGIN_RE = re.compile(r"\\begin\{(figure|table)\*?\}(?:\[([^\]]*)\])?")
 
+# Gate 9b: Internal series-number self-citations prohibited in standalone scholarly manuscripts
+GATE9_SERIES_PATTERNS = [
+    (re.compile(r"\bMonographs?[\s~]+(?:[IVX]+|\d+)\b"), "internal series-number label ('Monograph I..XIV'); use standard author-year \\citep{...}"),
+    (re.compile(r"\bM-(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV)\b"), "internal series shorthand ('M-I..M-XIV'); use domain name or \\citep{...}"),
+    (re.compile(r"\b(?:Ten|Eleven|Twelve|Thirteen|Fourteen|Fifteen)-Monograph\b", re.IGNORECASE), "internal series count label; use standalone domain framing"),
+    (re.compile(r"\((?:VIII|IX|XI|XII|XIII|XIV|XV)\)"), "parenthetical internal series numeral ('(XIII)/(XIV)'); remove series numbering"),
+]
+
 
 def strip_tex_comments(line: str) -> str:
     """Remove unescaped TeX comments from a line."""
@@ -110,6 +118,7 @@ def audit_sources(paper_dir: Path) -> dict[str, list[str]]:
         "gate5_question_prose": [],
         "gate5_keyword_titles": [],
         "gate6_hard": [],
+        "gate9_series_hard": [],
         "template_checks": [],
     }
 
@@ -151,6 +160,13 @@ def audit_sources(paper_dir: Path) -> dict[str, list[str]]:
                             f"{loc}: \\begin{{{env}}}[{opt or ''}] must use [!t] or [t]"
                         )
 
+            # Gate 9b (No internal series-number self-citations in prose/titles/tables)
+            if not is_figure_file:
+                line_no_code = re.sub(r"\\(?:code|nolinkurl|label|ref|eqref|cite[a-z]*)\{[^}]*\}", "", line)
+                for pat, msg in GATE9_SERIES_PATTERNS:
+                    if pat.search(line_no_code):
+                        findings["gate9_series_hard"].append(f"{loc}: {msg} -> {line.strip()[:100]}")
+
             # Gate 5 (Headings)
             if not is_figure_file:
                 for m in HEADING_RE.finditer(line):
@@ -181,17 +197,24 @@ def audit_sources(paper_dir: Path) -> dict[str, list[str]]:
                             f"{loc}: interrogative sentence in prose -> {line.strip()[:110]}"
                         )
 
-    # Check BibTeX and README for em dashes
+    # Check BibTeX and README for em dashes, and BibTeX for internal series labels
     for extra in bib_files + readme_files:
         rel = extra.relative_to(paper_dir).as_posix()
         for idx, raw in enumerate(extra.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
             if GATE3_UNICODE_EM.search(raw) or (extra.suffix == ".bib" and GATE3_TEX_EM.search(raw)):
                 findings["gate3_hard"].append(f"{rel}:{idx}: em dash detected -> {raw.strip()[:100]}")
+            if extra.suffix == ".bib":
+                for pat, msg in GATE9_SERIES_PATTERNS:
+                    if pat.search(raw):
+                        findings["gate9_series_hard"].append(f"{rel}:{idx}: {msg} -> {raw.strip()[:100]}")
 
-    # House template checks on manuscript.tex
+    # House template checks & citation-free abstract check on manuscript.tex
     ms = paper_dir / "manuscript.tex"
     if ms.exists():
         ms_text = ms.read_text(encoding="utf-8", errors="replace")
+        ab_m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", ms_text, re.S)
+        if ab_m and re.search(r"\\cite[a-z]*\{", ab_m.group(1)):
+            findings["gate9_series_hard"].append("manuscript.tex: citation command inside abstract (keep abstracts citation-free)")
         if r"\pagestyle{plain}" not in ms_text:
             findings["template_checks"].append("manuscript.tex missing \\pagestyle{plain}")
         if "983765" not in ms_text.upper() and "983765" not in ms_text.lower():
@@ -228,6 +251,20 @@ def extract_pdf_pages(pdf_path: Path) -> list[str] | None:
         return [(p.extract_text() or "") for p in reader.pages]
     except Exception:
         pass
+
+    if shutil.which("pdftotext"):
+        proc = subprocess.run(
+            ["pdftotext", str(pdf_path.resolve()), "-"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if proc.returncode == 0 and proc.stdout:
+            pages = proc.stdout.split("\x0c")
+            if pages and not pages[-1].strip():
+                pages.pop()
+            return pages
 
     if shutil.which("wsl"):
         win_path = str(pdf_path.resolve()).replace("\\", "/")
@@ -352,6 +389,7 @@ def main() -> int:
     report_bucket("Gate 5b: Interrogative sentences in prose", src["gate5_question_prose"], hard=False)
     report_bucket("Gate 5c: Possible keyword-list-like titles", src["gate5_keyword_titles"], hard=False)
     report_bucket("Gate 6: Non-top float placement specifiers", src["gate6_hard"], hard=True)
+    report_bucket("Gate 9b: Internal series-number self-citations / abstract citations", src["gate9_series_hard"], hard=True)
     report_bucket("House template checks (LIMF)", src["template_checks"], hard=False)
 
     # Stray PNG check
@@ -406,6 +444,7 @@ def main() -> int:
         + len(src["gate3_hard"])
         + len(src["gate5_question_titles"])
         + len(src["gate6_hard"])
+        + len(src["gate9_series_hard"])
         + len(stray_pngs)
         + (0 if log_ok else 1)
         + (0 if pdf_ok else 1)

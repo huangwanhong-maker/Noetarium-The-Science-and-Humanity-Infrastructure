@@ -17,8 +17,18 @@ See api/README.md.
 
 from __future__ import annotations
 
-from .client import ApiError, Client
-from .local import Local
-
 __version__ = "0.1.0"
-__all__ = ["ApiError", "Client", "Local", "__version__"]
+__all__ = ["__version__"]
+
+try:
+    from .client import ApiError, Client
+    __all__.extend(["ApiError", "Client"])
+except ImportError:
+    ApiError = None  # type: ignore[assignment]
+    Client = None  # type: ignore[assignment]
+
+try:
+    from .local import Local
+    __all__.append("Local")
+except ImportError:
+    Local = None  # type: ignore[assignment]

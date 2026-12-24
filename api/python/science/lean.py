@@ -18,7 +18,9 @@ Every verification returns a structured certificate dict mirroring `apodeixis::l
 
 from __future__ import annotations
 
+import base64
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -32,10 +34,86 @@ FORMAL_LEAN_DIR = ROOT / "formal" / "lean"
 
 STANDARD_LEAN_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 
+# Exact Lean 4.36.0 kernel-environment-derived registry (Phase VIII / v5),
+# derived directly via Environment.getModuleIdxFor? + env.header.moduleNames
+# + ConstantInfo + Lean.collectAxioms across all 45 project modules
+# (43 declaration-bearing modules + 2 import roots: Noetarium, CaseStudies).
+KERNEL_AUDIT_REGISTRY: dict[str, object] = {
+    "schema_version": "phase8-lean-audit-v1",
+    "derived_from_lean_environment": True,
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "totals": {
+        "total_audited_declarations": 1060,
+        "distinct_audited_declarations": 1060,
+        "lean_theorem_count": 1059,
+        "lean_def_count": 1,
+        "non_theorem_declarations": [
+            {
+                "name": "Noetarium.Category.assemble_epi",
+                "module": "Noetarium.Category.Factorization",
+                "kind": "def",
+                "axioms": ["propext", "Classical.choice", "Quot.sound"],
+            }
+        ],
+        "project_modules_total": 45,
+        "declaration_bearing_modules": 43,
+        "import_root_modules": ["CaseStudies", "Noetarium"],
+        "zero_axiom_count": 110,
+        "standard_axiom_count": 950,
+        "sorry_count": 0,
+        "custom_axiom_count": 0,
+    },
+    "per_module_theorem_counts": {
+        "CaseStudies.EvolutionaryArchiveGovernance": {"total_audited": 8, "theorem_count": 8, "def_count": 0, "zero_axiom": 1, "standard_axiom": 7, "sorry_count": 0, "custom_axiom_count": 0},
+        "CaseStudies.UNCLOS121": {"total_audited": 12, "theorem_count": 12, "def_count": 0, "zero_axiom": 2, "standard_axiom": 10, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.AlgebraicSpaces": {"total_audited": 7, "theorem_count": 7, "def_count": 0, "zero_axiom": 4, "standard_axiom": 3, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.ClosureLattice": {"total_audited": 37, "theorem_count": 37, "def_count": 0, "zero_axiom": 0, "standard_axiom": 37, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.Diagram": {"total_audited": 1, "theorem_count": 1, "def_count": 0, "zero_axiom": 1, "standard_axiom": 0, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.Factorization": {"total_audited": 16, "theorem_count": 15, "def_count": 1, "zero_axiom": 4, "standard_axiom": 12, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.GenerativeInvariantTaxonomy": {"total_audited": 38, "theorem_count": 38, "def_count": 0, "zero_axiom": 1, "standard_axiom": 37, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.MorphogeneticCultivation": {"total_audited": 41, "theorem_count": 41, "def_count": 0, "zero_axiom": 0, "standard_axiom": 41, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.Procedural": {"total_audited": 3, "theorem_count": 3, "def_count": 0, "zero_axiom": 1, "standard_axiom": 2, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.ProcessMining": {"total_audited": 30, "theorem_count": 30, "def_count": 0, "zero_axiom": 4, "standard_axiom": 26, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.ProofGenerativity": {"total_audited": 31, "theorem_count": 31, "def_count": 0, "zero_axiom": 0, "standard_axiom": 31, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.RepairElegance": {"total_audited": 47, "theorem_count": 47, "def_count": 0, "zero_axiom": 1, "standard_axiom": 46, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.RevisionRights": {"total_audited": 35, "theorem_count": 35, "def_count": 0, "zero_axiom": 0, "standard_axiom": 35, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Category.Sheaf": {"total_audited": 3, "theorem_count": 3, "def_count": 0, "zero_axiom": 0, "standard_axiom": 3, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.ConstraintStress": {"total_audited": 32, "theorem_count": 32, "def_count": 0, "zero_axiom": 0, "standard_axiom": 32, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.DeformationModuli": {"total_audited": 34, "theorem_count": 34, "def_count": 0, "zero_axiom": 5, "standard_axiom": 29, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.DualEvolutionaryVerification": {"total_audited": 35, "theorem_count": 35, "def_count": 0, "zero_axiom": 0, "standard_axiom": 35, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.HorizonEntrenchment": {"total_audited": 39, "theorem_count": 39, "def_count": 0, "zero_axiom": 0, "standard_axiom": 39, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.MaintenanceThermodynamics": {"total_audited": 31, "theorem_count": 31, "def_count": 0, "zero_axiom": 0, "standard_axiom": 31, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.MorphogeneticEA": {"total_audited": 34, "theorem_count": 34, "def_count": 0, "zero_axiom": 0, "standard_axiom": 34, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.PhysicalProofEngines": {"total_audited": 32, "theorem_count": 32, "def_count": 0, "zero_axiom": 8, "standard_axiom": 24, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.ProofSpacetime": {"total_audited": 20, "theorem_count": 20, "def_count": 0, "zero_axiom": 6, "standard_axiom": 14, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.Renormalization": {"total_audited": 17, "theorem_count": 17, "def_count": 0, "zero_axiom": 7, "standard_axiom": 10, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Field.VerificationInvariants": {"total_audited": 27, "theorem_count": 27, "def_count": 0, "zero_axiom": 11, "standard_axiom": 16, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Grammar.CWBridge": {"total_audited": 12, "theorem_count": 12, "def_count": 0, "zero_axiom": 5, "standard_axiom": 7, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Kernel.Verdict": {"total_audited": 1, "theorem_count": 1, "def_count": 0, "zero_axiom": 1, "standard_axiom": 0, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Logic.FixationEscape": {"total_audited": 28, "theorem_count": 28, "def_count": 0, "zero_axiom": 0, "standard_axiom": 28, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Logic.Sequent": {"total_audited": 2, "theorem_count": 2, "def_count": 0, "zero_axiom": 2, "standard_axiom": 0, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.AIScienceVerification": {"total_audited": 47, "theorem_count": 47, "def_count": 0, "zero_axiom": 0, "standard_axiom": 47, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.ClaimVitality": {"total_audited": 19, "theorem_count": 19, "def_count": 0, "zero_axiom": 2, "standard_axiom": 17, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.DyingProofDetection": {"total_audited": 41, "theorem_count": 41, "def_count": 0, "zero_axiom": 1, "standard_axiom": 40, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.Framework": {"total_audited": 4, "theorem_count": 4, "def_count": 0, "zero_axiom": 0, "standard_axiom": 4, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.MetaTree": {"total_audited": 15, "theorem_count": 15, "def_count": 0, "zero_axiom": 1, "standard_axiom": 14, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.MortalInvariants": {"total_audited": 30, "theorem_count": 30, "def_count": 0, "zero_axiom": 5, "standard_axiom": 25, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.OpenCIC": {"total_audited": 32, "theorem_count": 32, "def_count": 0, "zero_axiom": 6, "standard_axiom": 26, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.OpenFormalismsSynthesis": {"total_audited": 20, "theorem_count": 20, "def_count": 0, "zero_axiom": 0, "standard_axiom": 20, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Semantics.SearchOpenLanguage": {"total_audited": 51, "theorem_count": 51, "def_count": 0, "zero_axiom": 2, "standard_axiom": 49, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Social.BioConstraintClosure": {"total_audited": 29, "theorem_count": 29, "def_count": 0, "zero_axiom": 2, "standard_axiom": 27, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Social.CoemergentEvaluation": {"total_audited": 33, "theorem_count": 33, "def_count": 0, "zero_axiom": 0, "standard_axiom": 33, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Social.EcosystemBowTie": {"total_audited": 7, "theorem_count": 7, "def_count": 0, "zero_axiom": 3, "standard_axiom": 4, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Social.HumanistGovernance": {"total_audited": 35, "theorem_count": 35, "def_count": 0, "zero_axiom": 8, "standard_axiom": 27, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Social.LegalInterpretationFibers": {"total_audited": 32, "theorem_count": 32, "def_count": 0, "zero_axiom": 7, "standard_axiom": 25, "sorry_count": 0, "custom_axiom_count": 0},
+        "Noetarium.Social.SocialFact": {"total_audited": 12, "theorem_count": 12, "def_count": 0, "zero_axiom": 9, "standard_axiom": 3, "sorry_count": 0, "custom_axiom_count": 0},
+    },
+}
+
 _DIAG_RE = re.compile(r"^(.*?):(\d+):(\d+):\s*(error|warning|info)(?:\([^)]*\))?:\s*(.*)$")
 _LAKE_DIAG_RE = re.compile(r"^(error|warning|info):\s*(.*?):(\d+):(\d+):\s*(.*)$")
-_NO_AXIOMS_RE = re.compile(r"^'([^']+)'\s+does not depend on any axioms\s*$")
-_DEP_AXIOMS_RE = re.compile(r"^'([^']+)'\s+depends on axioms:\s*\[(.*)\]\s*$")
+_NO_AXIOMS_RE = re.compile(r"^'(.+)'\s+does not depend on any axioms\s*$")
+_DEP_AXIOMS_RE = re.compile(r"^'(.+)'\s+depends on axioms:\s*\[(.*)\]\s*$")
 
 
 def _sha256_text(text: str) -> str:
@@ -87,7 +165,7 @@ def toolchain_info(lean_dir: Path = FORMAL_LEAN_DIR) -> dict[str, object]:
     """Check whether Lean 4 and Lake are reachable for the repository's pinned `lean-toolchain`."""
     src = _to_runner_path(lean_dir)
     proc = _run_shell(
-        'export PATH="$HOME/.elan/bin:$PATH"\n'
+        'export PATH="${ELAN_HOME:-$HOME/.elan}/bin:$HOME/.elan/bin:$PATH"\n'
         f'cd "{src}"\n'
         "command -v lean >/dev/null 2>&1 || exit 127\n"
         "lean --version\n"
@@ -109,7 +187,7 @@ def sync_workspace(lean_dir: Path = FORMAL_LEAN_DIR, workdir: str | None = None)
     wd = workdir or default_workdir()
     src = _to_runner_path(lean_dir)
     script = f"""set -euo pipefail
-export PATH="$HOME/.elan/bin:$PATH"
+export PATH="${{ELAN_HOME:-$HOME/.elan}}/bin:$HOME/.elan/bin:$PATH"
 SRC="{src}"
 DST="{wd}"
 mkdir -p "$DST"
@@ -294,7 +372,7 @@ def build_library(
     wd = workdir or default_workdir()
     target_args = " ".join(targets)
     script = f"""set -euo pipefail
-export PATH="$HOME/.elan/bin:$PATH"
+export PATH="${{ELAN_HOME:-$HOME/.elan}}/bin:$HOME/.elan/bin:$PATH"
 cd "{wd}"
 lake build {target_args}
 """
@@ -326,12 +404,9 @@ def check_source(
     if not safe_name.endswith(".lean"):
         safe_name += ".lean"
 
-    # Pass source safely via base64 so no shell escaping issues can corrupt Unicode operators (⊢, ∧, →, ∘).
-    import base64
-
     b64 = base64.b64encode(normalized.encode("utf-8")).decode("ascii")
     script = f"""set -euo pipefail
-export PATH="$HOME/.elan/bin:$PATH"
+export PATH="${{ELAN_HOME:-$HOME/.elan}}/bin:$HOME/.elan/bin:$PATH"
 cd "{wd}"
 mkdir -p ".noetarium_checks"
 python3 -c 'import base64, pathlib, sys; pathlib.Path(sys.argv[1]).write_bytes(base64.b64decode(sys.argv[2]))' ".noetarium_checks/{safe_name}" "{b64}"
@@ -346,3 +421,161 @@ lake env lean ".noetarium_checks/{safe_name}"
         "workdir": wd,
     }
     return cert
+
+
+def audit_kernel_environment(
+    lean_dir: Path = FORMAL_LEAN_DIR,
+    workdir: str | None = None,
+    *,
+    sync_first: bool = False,
+    timeout: int = 300,
+) -> dict[str, object]:
+    """Query Lean 4's live kernel environment for every `#print axioms` entry in `Tests/AuditAll.lean`.
+
+    Uses `Environment.find?`, `Environment.getModuleIdxFor?`, `env.header.moduleNames`,
+    `ConstantInfo` (`thmInfo` vs `defnInfo`), and `Lean.collectAxioms` directly in Lean 4 so
+    declaration counts, defining modules, declaration kinds, and axiom sets are 100% kernel-derived.
+    """
+    if sync_first:
+        sync_workspace(lean_dir=lean_dir, workdir=workdir)
+    audit_path = lean_dir / "Tests" / "AuditAll.lean"
+    if not audit_path.exists():
+        raise FileNotFoundError(f"Expected Lean audit file at {audit_path}")
+    audit_names = [
+        ln.strip()[len("#print axioms ") :]
+        for ln in audit_path.read_text(encoding="utf-8").splitlines()
+        if ln.strip().startswith("#print axioms ")
+    ]
+    if len(audit_names) != len(set(audit_names)):
+        raise ValueError("Duplicate `#print axioms` entry detected in Tests/AuditAll.lean")
+
+    lean_names = ",\n  ".join(f"`{name}" for name in audit_names)
+    meta_source = f"""import Noetarium
+import CaseStudies
+import Lean
+
+open Lean
+
+private def auditNames : List Name := [
+  {lean_names}
+]
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let mut rows : List String := []
+  for n in auditNames do
+    let some ci := env.find? n
+      | throwError "Declaration not found in kernel environment: {{n}}"
+    let kind := match ci with
+      | .thmInfo _ => "theorem"
+      | .defnInfo _ => "def"
+      | .axiomInfo _ => "axiom"
+      | .opaqueInfo _ => "opaque"
+      | .quotInfo _ => "quot"
+      | .inductInfo _ => "inductive"
+      | .ctorInfo _ => "ctor"
+      | .recInfo _ => "recursor"
+    let modName := match env.getModuleIdxFor? n with
+      | some idx => toString (env.header.moduleNames[idx.toNat]!)
+      | none => "<current>"
+    let axs ← Lean.collectAxioms n
+    let axList := axs.toList.map toString
+    let axJson := "[" ++ String.intercalate "," (axList.map (fun s => "\\"" ++ s ++ "\\"")) ++ "]"
+    rows := rows ++ ["{{\\"name\\":\\"" ++ toString n ++ "\\",\\"module\\":\\"" ++ modName ++ "\\",\\"kind\\":\\"" ++ kind ++ "\\",\\"axioms\\":" ++ axJson ++ "}}"]
+  IO.println ("KERNEL_AUDIT_JSON:[" ++ String.intercalate "," rows ++ "]")
+"""
+
+    cert = check_source(
+        meta_source,
+        filename="_KernelEnvironmentAudit.lean",
+        sync_first=False,
+        lean_dir=lean_dir,
+        workdir=workdir,
+        timeout=timeout,
+    )
+    if cert["exit_code"] != 0:
+        raise RuntimeError(f"Lean kernel environment audit failed:\n{cert['raw_output']}")
+
+    json_payload = None
+    for ln in str(cert["raw_output"]).splitlines():
+        if ln.startswith("KERNEL_AUDIT_JSON:"):
+            json_payload = ln[len("KERNEL_AUDIT_JSON:") :]
+            break
+    if json_payload is None:
+        raise RuntimeError("Lean kernel environment audit emitted no KERNEL_AUDIT_JSON payload")
+
+    rows: list[dict[str, object]] = json.loads(json_payload)
+    per_mod: dict[str, dict[str, int]] = {}
+    non_theorems: list[dict[str, object]] = []
+    zero_ax = 0
+    std_ax = 0
+    sorry_cnt = 0
+    custom_cnt = 0
+
+    for row in rows:
+        mod = str(row["module"])
+        kind = str(row["kind"])
+        axs = [str(a) for a in row["axioms"]]  # type: ignore[union-attr]
+        has_sorry = any("sorryAx" in a for a in axs)
+        custom = [a for a in axs if a not in STANDARD_LEAN_AXIOMS and "sorryAx" not in a]
+        rec = per_mod.setdefault(
+            mod,
+            {
+                "total_audited": 0,
+                "theorem_count": 0,
+                "def_count": 0,
+                "zero_axiom": 0,
+                "standard_axiom": 0,
+                "sorry_count": 0,
+                "custom_axiom_count": 0,
+            },
+        )
+        rec["total_audited"] += 1
+        if kind == "theorem":
+            rec["theorem_count"] += 1
+        else:
+            if kind == "def":
+                rec["def_count"] += 1
+            non_theorems.append(row)
+        if has_sorry:
+            rec["sorry_count"] += 1
+            sorry_cnt += 1
+        if custom:
+            rec["custom_axiom_count"] += 1
+            custom_cnt += 1
+        if not axs:
+            rec["zero_axiom"] += 1
+            zero_ax += 1
+        elif not has_sorry and not custom:
+            rec["standard_axiom"] += 1
+            std_ax += 1
+
+    project_modules = sorted(
+        ".".join(p.relative_to(lean_dir).with_suffix("").parts)
+        for p in lean_dir.rglob("*.lean")
+        if ".lake" not in p.parts
+        and not p.relative_to(lean_dir).parts[0] == "Tests"
+    )
+    import_roots = sorted(m for m in project_modules if m not in per_mod)
+
+    return {
+        "ok": sorry_cnt == 0 and custom_cnt == 0 and len(rows) == len(audit_names),
+        "schema_version": "phase8-lean-audit-v1",
+        "derived_from_lean_environment": True,
+        "toolchain": lean_toolchain_text(lean_dir),
+        "totals": {
+            "total_audited_declarations": len(rows),
+            "distinct_audited_declarations": len({str(r["name"]) for r in rows}),
+            "lean_theorem_count": sum(r["theorem_count"] for r in per_mod.values()),
+            "lean_def_count": sum(r["def_count"] for r in per_mod.values()),
+            "non_theorem_declarations": non_theorems,
+            "project_modules_total": len(project_modules),
+            "declaration_bearing_modules": len(per_mod),
+            "import_root_modules": import_roots,
+            "zero_axiom_count": zero_ax,
+            "standard_axiom_count": std_ax,
+            "sorry_count": sorry_cnt,
+            "custom_axiom_count": custom_cnt,
+        },
+        "per_module_theorem_counts": dict(sorted(per_mod.items())),
+    }
