@@ -1,0 +1,12 @@
+# `ecology::agroecology` (ADR 0263)
+
+Pure header-only C++20 agro-ecological and policy perturbative probing module inside *The Science* (`domains/ecology/agroecology/`), directly composing `klimax::probing` (`ADR 0262`) and `ecology::soils` (`ADR 0213`).
+
+## Subsystems
+
+1. **Six-Factor Four-Timescale Schur Decimation & RothC Soil Memory** (`build_agro_six_factor_model`, `analyze_agro_schur_confounding`): calibrates four regional archetypes from official Grade A FAOSTAT and World Bank Sovereign ESG medians, couples 4-pool active RothC and nonlinear microbial SOC credal envelopes, and quantifies short-horizon (1--3 yr) harvest confounding via frequency-domain Schur elimination and Mori--Zwanzig memory integration.
+2. **Subsidy Fading Test & Plural Standing** (`evaluate_subsidy_fading`): tracks uncollapsed six-factor profiles $(H, S, W, F, B, L)$ across ON and OFF phases to separate extractive input-subsidy crutches from catalytic locally bundled SIPs + PES + liquidity support.
+3. **Non-Commutative Policy Bundling & Sequencing** (`evaluate_policy_bundling_and_sequencing`): exhaustively evaluates all 16 combinations of `{SIP, PES, Credit, SubRepurp}`, extracts bilinear/cubic synergies ($\Phi^{(2)}, \Phi^{(3)}$), computes the non-commutative sequencing commutator $\|[T_{\mathrm{bridge}}, T_{\mathrm{subcut}}]\|_F$, and contrasts bridge-first safe sequencing against distress-inducing shock withdrawal.
+4. **Causal-Reach Non-Fungibility, Three Criticality Predicates & Section 3.5 Watershed Leakage** (`build_watershed_two_complex`, `evaluate_watershed_spillovers_and_criticality`): applies discrete Hodge decomposition on a 16-vertex, 24-edge, 7-face watershed two-complex ($\chi = -1, \beta_1 = 2$) to quantify cross-jurisdictional frontier leakage alongside the 20--25% versus <10% semi-natural habitat bottleneck threshold.
+5. **Phase-Matched Seasonal Resonance & Multi-Channel Criticality** (`evaluate_seasonal_resonance_and_criticality`): quantifies planting/lean-season timing multipliers, non-normal soil--debt shear surges ($\mathcal{K}(A) > 1$), drought/price-shock $R$-tipping, and Active-Probe Collapse precautionary handoffs.
+6. **Ethical Agro-Ecological Field Probing Gate & Soil-Credal Twin Certifier** (`check_ethical_agro_probe`, `certify_agro_twin`): enforces `EP1`--`EP5` plus non-withholding control prohibitions, customary land-tenure recognition, and uncollapsed plural standing profiles.

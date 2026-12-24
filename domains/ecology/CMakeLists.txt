@@ -24,6 +24,7 @@
 #   distributions  quadrature-based species intensities, buffered validation and clustering
 #   occupancy      multi-season state changes, observation effort and conditional site counts
 #   conservation   target representation under budget and uncertain climate scenarios
+#   agroecology    six-factor four-timescale agro-ecological and policy perturbative probing composing klimax::probing and ecology::soils (ADR 0263)
 #
 # The domain declares geography, climate and evolution (module.json), whose C++ it does not yet use, and stands here on the
 # foundations: calx (linalg, optimisation, random, verification), morphe (combinatorics), physis (discretisation), tyche (classes, mixed) and
@@ -68,6 +69,9 @@ endif()
 if(NOT TARGET peira::weighting)
   add_subdirectory(${SCIENCE_ROOT}/foundations/peira ${CMAKE_CURRENT_BINARY_DIR}/peira)
 endif()
+if(NOT TARGET klimax::probing)
+  add_subdirectory(${SCIENCE_ROOT}/foundations/klimax ${CMAKE_CURRENT_BINARY_DIR}/klimax)
+endif()
 
 if(ECOLOGY_CHECKS)
   enable_testing()
@@ -103,6 +107,7 @@ ecology_module(distributions LIBRARIES calx::linalg)
 ecology_module(occupancy LIBRARIES peira::detection calx::optimisation calx::linalg)
 ecology_module(conservation)
 ecology_module(accounts LIBRARIES ecology::ecosystems)
+ecology_module(agroecology LIBRARIES klimax::probing ecology::soils calx::linalg)
 
 add_library(ecology_foodweb INTERFACE)
 add_library(ecology::foodweb ALIAS ecology_foodweb)
