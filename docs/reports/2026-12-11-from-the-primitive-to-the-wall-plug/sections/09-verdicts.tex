@@ -1,0 +1,73 @@
+\section{Effect of Accounting Boundaries on Comparative Verdicts}
+\label{sec:verdicts}
+
+\subsection{Changes after Including System Overheads}
+
+Including system overheads changes the comparison with the matched digital baseline. The following distribution contrasts
+verdicts based on core energy with those based on the complete accounting boundary:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Superior & Inferior & Undecided & No comparison \\
+\midrule
+at the core & \val{vc-superior} & \val{vc-inferior} & \val{vc-undecided} & \val{vc-none} \\
+at the wall plug & \val{vp-superior} & \val{vp-inferior} & \val{vp-undecided} & \val{vp-none} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent where there is no comparison when a side's core is missing, or when the run gives the baseline no operations to
+match. Expressed as transitions, of the \val{vc-superior} substrates superior at the core, \val{t-superior-superior} stay superior at
+the wall plug, \val{t-superior-undecided} become undecided and \val{t-superior-inferior} inferior. Of those inferior at the core,
+\val{t-inferior-inferior} stay so and \val{t-inferior-undecided} become undecided; none becomes superior. Of those with no
+comparison at the core, \val{t-none-inferior} are inferior at the wall plug, \val{t-none-undecided} undecided and
+\val{t-none-superior} superior, and \val{t-none-none} have none; of those undecided at the core, \val{t-undecided-superior}
+becomes superior and \val{t-undecided-inferior} inferior.
+
+Most changes reduce the substrate's apparent advantage, consistent with Corollary~\ref{cor:verdicts} when omitted stages lie on
+the substrate's side. Other changes reflect overheads on the baseline's side. A substrate can gain at the wall plug when the baseline's overheads (its instruction
+overhead, its memory traffic, its standby) grow faster than the substrate's: the skyrmion track is undecided at the core and
+superior at the wall plug, since the baseline's stages around its core outgrow the track's. Figure~\ref{fig:verdicts}
+places every account that has both ratios.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{verdicts.pdf}
+\caption{The ratio of the baseline's energy to the substrate's at the core against the same at the wall plug, each a cross of
+its intervals; \vsup{} superior, \vinf{} inferior, \vund{} undecided at the wall plug. Points below the diagonal have a lower
+ratio at the wall plug than at the core.}
+\label{fig:verdicts}
+\end{figure}
+
+\subsection{Evidential Support for Energy Advantages}
+
+The \val{vp-superior} substrates superior at the wall plug are listed in Table~\ref{tab:superior} with their ratios and the
+stages they leave out. Of the \val{vp-superior}, \val{sup-declared} hold only \emph{on what is declared}: a stage missing on
+the substrate's side could overturn them, and in \val{sup-missing-embodied} it is the making of the device. Only one rests
+on a complete account: the interferometer mesh, superior by \val{mesh-ratio} at the wall plug against \val{mesh-core-ratio}
+at the core. Every inferior verdict is complete. In all, \val{standing-complete} verdicts are complete and
+\val{standing-declared} hold on what is declared.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{The substrates superior to the matched baseline at the wall plug: the ratio of the baseline's energy to theirs at the
+wall plug and at the core (a dash denotes that the core is not compared), and the stages missing on their side.}
+\label{tab:superior}
+\begin{tabularx}{\textwidth}{@{}lllY@{}}
+\toprule
+Substrate & Ratio at the wall plug & Ratio at the core & Missing stages \\
+\midrule
+\tablebody{tables/superior.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The observed advantages arise from replacing digital work together with its associated overheads. They are photonic, spintronic, memristive and probabilistic substrates whose
+primitive replaces many of a processor's operations with a physical process that moves no bits (a matrix product in light or
+in a crossbar, a vote among spin waves, a sample by a junction's own noise), or slow physical systems that perform in one run what a
+processor would perform in many steps (the overturning that holds a bit, heat waves that meet). What they replace is less the
+processor's arithmetic than the overhead that each of its operations carries: Section~\ref{sec:moves} shows that the baseline's
+arithmetic is at most \val{bl-core-hi-max} of its own account, and that no superior verdict here survives a hard-wired circuit
+in the processor's place. The intervals are wide, spanning several orders of magnitude, because those of the declared figures are; a verdict
+holds over the whole of each interval, which is what justifies stating it.

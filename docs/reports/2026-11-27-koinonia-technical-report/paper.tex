@@ -1,0 +1,139 @@
+% The Agent Community Infrastructure of Noetarium: Design, Implementation and Case Studies
+% A technical report, written directly in LaTeX, on thesmos, the communities domain, the API's composition, the work Koinonia and the
+% record of its two case studies. Build with build.ps1 (XeLaTeX and BibTeX in WSL). Every number that reports a result is set by the
+% macro \val from numbers.tex, which values.py writes from the code, the checks' outputs and the records; an undefined value stops the
+% build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\newfontfamily\greekfont{GFS Didot}[Scale=MatchLowercase]
+\newcommand{\gr}[1]{{\greekfont #1}}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% A warm, gentle palette; the figures' inks keep a contrast of at least 4.5 against the paper.
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{rose}{HTML}{B0587A}
+\definecolor{rosepale}{HTML}{F5E4EA}
+\definecolor{lichen}{HTML}{557A4E}
+\definecolor{lichenpale}{HTML}{E4EEE1}
+\definecolor{amber}{HTML}{9C6F24}
+\definecolor{amberpale}{HTML}{F3EAD7}
+\definecolor{brick}{HTML}{A4473F}
+\definecolor{violet}{HTML}{6252A3}
+\definecolor{violetpale}{HTML}{E8E4F4}
+\definecolor{slate}{HTML}{3F6E8C}
+\definecolor{slatepale}{HTML}{E1EAF0}
+\definecolor{muted}{HTML}{6E6273}
+\definecolor{paperfill}{HTML}{FBF7F4}
+\tikzset{box/.style={draw=ink, rounded corners=1.5pt, fill=paperfill, align=center, font=\footnotesize, inner sep=4pt},
+         lab/.style={font=\scriptsize, text=ink, align=center},
+         flow/.style={-{Stealth[length=2.2mm]}, draw=ink, line width=0.5pt}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={The Agent Community Infrastructure Of Noetarium: Design, Implementation And Case Studies},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Technical report},
+  pdfkeywords={institutions, constitutions as data, multi-agent systems, language-model agents, mandates, commitments, hash-chained journals, provenance, participatory budgeting}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for the key #1}\fi}
+\input{numbers.tex}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{caveat}{Caveat}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\arr}[1]{\textsf{#1}}
+\newcommand{\usd}[1]{\$#1}
+
+\title{The Agent Community Infrastructure Of Noetarium:\\ Design, Implementation And Case Studies}
+\author{Wanhong HUANG}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\textbf{Keywords:} institutions; constitutions as data; multi-agent systems; language-model agents; mandates; commitments;
+hash-chained journals; Merkle trees; provenance; participatory budgeting; Sustainable Development Goals.
+
+\clearpage
+{\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.0ex \@plus -.6ex \@minus -.2ex}{0.9ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\small
+\setlength{\parskip}{0.25\baselineskip}
+\input{sections/00-front.tex}
+\clearpage}
+\input{sections/00-summary.tex}
+\clearpage
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\input{sections/01-introduction.tex}
+\input{sections/02-thesmos.tex}
+\input{sections/03-domain.tex}
+\input{sections/04-api.tex}
+\input{sections/05-koinonia.tex}
+\input{sections/06-book.tex}
+\input{sections/07-record.tex}
+\input{sections/08-cases.tex}
+\input{sections/08b-completion.tex}
+\input{sections/09-verification.tex}
+\input{sections/10-costs.tex}
+\input{sections/11-limits.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/12-appendices.tex}
+
+\end{document}

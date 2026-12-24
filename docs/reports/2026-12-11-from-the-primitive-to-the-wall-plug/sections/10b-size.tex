@@ -1,0 +1,278 @@
+\section{Scaling and Seed Dependence of Comparative Performance}
+\label{sec:size}
+
+Problem size and random initialisation determine whether the preceding comparisons generalise beyond their default
+configuration. The scaling study reruns ten experiments over specified size ranges, and the seed study evaluates reservoir
+performance over twenty seeds. These analyses obtain new simulator workloads; the sensitivity studies of
+Section~\ref{sec:moves} reevaluated fixed workloads.
+
+\subsection{Energy Scaling with Problem Size}
+
+Table~\ref{tab:sizes} and Figure~\ref{fig:sizes} give, for each experiment, the verdict at each size and the low end of its
+ratio at the smallest and largest. The profiles retain their declared parameters, isolating the workload's dependence on
+problem size. The resulting patterns distinguish amortisation, optical-loss windows, memory limits, exponential references
+and matched scaling.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{The verdict at the wall plug at each size of problem, in the order of the sizes, and the low end of the ratio at the
+smallest and the largest.}
+\label{tab:sizes}
+\begin{tabularx}{\textwidth}{@{}L{43mm}Yp{30mm}rr@{}}
+\toprule
+Experiment & Sizes & Verdicts & $\underline R$, smallest & $\underline R$, largest \\
+\midrule
+\tablebody{tables/sizes.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{sizes.pdf}
+\caption{The ratio of the baseline's account to the substrate's at the wall plug as each problem grows: the band runs from the
+ratio's low end to its high end, the mark at its geometric middle gives the verdict (\vsup{} superior, \vund{} undecided,
+\vinf{} inferior), and the line is parity. Both axes are logarithmic.}
+\label{fig:sizes}
+\end{figure}
+
+\paragraph{Amortisation of conversion and memory costs.} A product in a substrate needs converters and memory in proportion to its
+width, while the processor's work grows as the square of the width. The memristive crossbar's ratio grows from \val{xb-lo-4} to
+\val{xb-lo-64} as its tile's side increases from 4 to 64, its low end doubling with each doubling of the side (by \val{xb-step-last}
+at the last), since its memory and converters lead its account. The interferometer mesh's grows from \val{mesh-lo-2} at 2 modes,
+undecided, to \val{mesh-lo-32} at 32. However, its heaters, whose number grows as the square of its width like the processor's
+work, lead its account from 4 modes, and the high end of its ratio levels off: it grows by a factor of only
+\val{mesh-hi-step-last} from 16 to 32 modes. The mesh's advantage approaches a ceiling over the observed sizes
+(Section~\ref{sec:direction}). The optics before the converters of ch.~34 cost the same at every frame
+size, since one passive layer compresses each frame onto the same converters, while the digital work grows as the square of
+the frame's side, and their ratio therefore grows from \val{pre-lo-16}, undecided, to \val{pre-lo-256}. The growth, however, carries
+a penalty that the account does not register. The crossbar's worst column error grows from \val{xb-err-4} to \val{xb-err-64}. The wires are not the
+cause: they add at most \val{xb-wire-max}. Its converter's full scale is set for the worst case, $n g_{\max}$ times the largest
+voltage, while the currents of signed inputs grow only as $\sqrt n$, so that a step of the converter becomes a larger part of a typical
+current as the tile widens. The mesh's reported fidelity falls from \val{mesh-fid-2} to \val{mesh-fid-32}, but the measure is
+narrower than it appears. Its phase, splitter and crosstalk errors are zero by default, so the matrix it realises is exactly the one
+specified for it, scaled by $t^{D}$, $t$ the amplitude through one interferometer at \val{mzi-loss-db}~dB and $D$ the depth; the
+fidelity $1 - \lVert R - A\rVert_F/\lVert A\rVert_F$ is then $t^{D}$, the insertion loss alone (checked to $10^{-12}$ at every
+size). A known gain removes this loss, and its cost is already booked in the core, whose light grows as $1/t^{2D}$. How the mesh's accuracy
+falls with its errors switched on is measured in Section~\ref{sec:accuracy}. The account books one result of the run's quality, not one result of a
+fixed quality. A verdict that does not state the accuracy at which it was made leaves unspecified what it is a verdict on. The coherent Ising machine's ratio also
+grows, since its digital annealer's work grows as $n^2$ times its restarts, though from far below parity. Its account is led by the
+standby of its cavity and pump, and the high end of its ratio grows from \val{cim-hi-4} at 4 spins to \val{cim-hi-20} at 20,
+still more than two decades short of parity.
+
+\paragraph{Finite operating windows under optical loss.} Chapter~33 of the monograph places a lossy window around the product of light: wider
+products amortise their converters until the light lost in a mesh $N$ stages deep, which grows as $e^{\gamma N}$, dominates.
+Against its declared digital MAC of 1.5~pJ the window runs from $N = \val{wall-lower}$ to $N = \val{wall-upper}$, with its least
+energy per MAC at $N = \val{wall-optimal}$. At the wall plug the verdict is superior up to a width of \val{wall-last-sup} and
+inferior from \val{wall-first-inf}, where the largest stage is the \val{wall-1024-dominant}: the laser that must launch the
+light the mesh will lose. The upper edge of the window survives the account; its lower edge does not. At a width of 4 the
+product is already superior because the reference includes a processor's instruction costs and standby allocation alongside
+its arithmetic (Section~\ref{sec:moves}). The account moves the window's lower edge and leaves its upper
+edge where the physics places it. At a width of 4{,}096 the low end of the ratio is below $10^{-30}$: no overhead on
+the digital side, however large, compensates for an exponential loss.
+
+\paragraph{Memory traffic as a limit on scaling gains.} The p-bits' ratio falls from \val{pbits-lo-6} at 6
+spins to \val{pbits-lo-20} at 20, superior throughout. Both sides make the same updates, and every anneal finds the ground state
+at each size. Each p-bit update reads its unit's row of couplings, $n - 1$ of them at 8 bits, and that reading leads its
+account. A digital update costs $2(n-1)$ operations for the local field and 29 more for the response and the draw, and reads its row
+at 32 bits. As $n$ grows the fixed 29 weigh proportionally less, and the ratio falls toward the ratio of what each side spends on one
+coupling: two operations and 32 bits for the processor, 8 bits for the p-bits (Section~\ref{sec:direction}). At large $n$ the
+p-bits' advantage is determined by the energy each side spends in reading a coupling, not by the energy of a p-bit update.
+
+\paragraph{Dependence on exponential reference algorithms.} The oscillator Ising machine's ratio grows from
+\val{osc-lo-6} at 6 vertices, undecided, to \val{osc-lo-14} at 14. Its probability of finding the maximum cut falls to
+\val{osc-succ-14} at 14 vertices, so it is run \val{osc-reps-14} times, but its baseline, exhaustive search, doubles with every
+vertex. Section~\ref{sec:moves} booked it against an annealer at its own odds instead; there its ratio grows only with the graph.
+The quantum reservoir's ratio grows by about \val{qr-growth} per qubit, since its baseline emulates a state of $2^N$ amplitudes
+whose every step is a product with a $2^N \times 2^N$ matrix. It is inferior at every size simulated, from 2 to 6 qubits.
+Extrapolated at the same rate, the high end of its ratio would reach parity at about \val{qr-turn-hi} qubits and its low end at
+about \val{qr-turn-lo}. These are extrapolations of the model's trend, beyond the sizes the account books, and they omit
+the measurement shots that a larger register requires. Meanwhile its error on NARMA2 falls from \val{qr-nrmse-2} at 2 qubits, worse
+than the delay line's \val{qr-line}, to \val{qr-nrmse-6} at 6.
+
+\paragraph{Matched scaling of substrate and reference costs.} The photonic delay reservoir's ratio is the same at every number of virtual nodes, from 5 to
+200, and its verdict undecided at each. A delay loop time-multiplexes its nodes, so its time and its energy grow with them, as
+does its digital emulation. Its error on NARMA10 falls from \val{dr-err-5} to \val{dr-err-200} with the nodes, with no change in
+its standing. The diffractive network's ratio grows from 11 at 4 pixels per side to 15 at 16 and then remains constant. Its cost and the
+digital product it replaces depend only on its lit pixels and its detectors, and the run lights at most 16. What the further
+pixels increase the set of reachable maps while leaving the energy ratio unchanged. The rank of the Jacobian of the network's map with respect to its masks counts the
+independent ways the masks can change the map. While every pixel is lit, the map's rows stay orthonormal and the rank stays at
+$2MN - M^2$, short of the $2MN_\text{in}$ that ch.~32 assigns. With dark pixels beside the lit ones it reaches the full
+\val{dn-rank-max}, from \val{dn-sat} pixels. The account prices the map the device computes, not the maps it could reach, and
+the two questions are separate.
+
+What a size study adds to a verdict is its direction. A claim of advantage made at one size conveys little unless it states to which
+of these five kinds the substrate belongs, and against what growth of the baseline.
+
+\subsection{Asymptotic Classification of Energy Ratios}
+\label{sec:direction}
+
+The asymptotic ratio depends on the leading growth terms of the substrate and reference accounts. Under the following
+assumptions, the workload determines the exponents and the declared parameters determine their coefficients. This separates
+structural scaling from uncertainty in component costs.
+
+\begin{proposition}[Asymptotic direction]
+\label{prop:direction}
+Index a comparison by a size $N$ on fixed parameter boxes with monotonicity directions independent of $N$, and let each
+side's total at each corner of its box be a finite sum of terms
+$c_j N^{a_j} e^{b_j N}$, where the exponents are set by the workload and the coefficients $c_j \ge 0$ by the figures. Let
+$(b_{\mathrm{sub}}, a_{\mathrm{sub}})$ and $(b_{\mathrm{base}}, a_{\mathrm{base}})$ be the lexicographically largest exponent
+pairs on each side, and suppose their coefficients are positive at both corners. Then, as $N \to \infty$:
+\begin{enumerate}
+  \item if $(b_{\mathrm{base}}, a_{\mathrm{base}}) > (b_{\mathrm{sub}}, a_{\mathrm{sub}})$, both ends of the ratio grow without
+  bound, and the verdict is eventually superior;
+  \item if $(b_{\mathrm{base}}, a_{\mathrm{base}}) < (b_{\mathrm{sub}}, a_{\mathrm{sub}})$, both ends tend to zero, and the
+  verdict is eventually inferior;
+  \item if the pairs are equal, the limiting endpoints are
+  \[
+  \begin{aligned}
+  \underline R_\infty&=c_{\mathrm{base}}(y^-)/c_{\mathrm{sub}}(x^+),\\
+  \overline R_\infty&=c_{\mathrm{base}}(y^+)/c_{\mathrm{sub}}(x^-).
+  \end{aligned}
+  \]
+  The verdict tends to $v(\underline R_\infty,\overline R_\infty)$ unless an endpoint equals 1.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The corners $x^\pm$ and $y^\pm$ do not depend on $N$, since the directions $d_k$ are those of the figures. At a fixed corner,
+every term other than the leading one has a smaller pair of exponents and is $o(N^{a} e^{bN})$. Each total, divided by
+$N^{a}e^{bN}$, therefore tends to its leading coefficient. The ends of the ratio are quotients of totals at fixed corners
+(Equation~\eqref{eq:ratio-ends}), so they behave as $N^{a_{\mathrm{base}} - a_{\mathrm{sub}}}
+e^{(b_{\mathrm{base}} - b_{\mathrm{sub}})N}$ times a positive constant.
+\end{proof}
+
+\begin{corollary}[Homogeneous scaling]
+\label{cor:homogeneous}
+Suppose the repetition counts and operating parameters are independent of $N$, and every nonzero stage of both accounts is
+homogeneous of degree one under the specified workload scaling. In particular, embodied energy remains in the amortised
+regime, where $Lu/(nt)\ge1$, and any fixed per-result charges either vanish or scale proportionally with the workload.
+Then the energy ratio is independent of $N$ over that regime.
+\end{corollary}
+
+\begin{proof}
+By the stated homogeneity assumption, the totals have the forms $E_{\mathrm{sub}}(N,x)=N F_{\mathrm{sub}}(x)$ and
+$E_{\mathrm{base}}(N,y)=N F_{\mathrm{base}}(y)$ on their fixed parameter boxes, with positive $F_{\mathrm{sub}}$ and
+$F_{\mathrm{base}}$. The common factor cancels pointwise and therefore also in the extrema of the ratio. The conditions on
+repetitions, fixed charges and amortisation ensure that those mechanisms introduce no additional scale dependence.
+\end{proof}
+
+The baseline's order is that of the larger of its operations and its memory traffic. Its core and the supply's losses are
+proportional to its operations; its control, standby and embodied energy to its duration, which is its operations at one per
+nanosecond; and its memory to its bits. Table~\ref{tab:orders} gives the substrates' orders, derived from their workloads
+(Appendix~\ref{app:families}), and the limit the proposition assigns.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{The order in the size of each side's account and the limit of the verdict, for the experiments of
+Table~\ref{tab:sizes}. The substrate's terms are named by what they book; $r$ is a side's number of repetitions, and
+$\bar s$ and $r_{95}$ the sweeps and restarts of the coherent Ising machine's digital descent.}
+\label{tab:orders}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}L{33mm}>{\raggedright\arraybackslash}Y>{\raggedright\arraybackslash}L{27mm}>{\raggedright\arraybackslash}L{37mm}@{}}
+\toprule
+Experiment (size) & Substrate terms & Baseline terms & Asymptotic case \\
+\midrule
+mesh (modes $N$) & converters and memory $N$; heaters $N^2$; light $N\,10^{0.02N}$, at 0.1~dB an interferometer and
+depth $2N$ & $N^2$ & level, then inferior (case 2) \\
+crossbar (side $n$) & converters and memory $n$; the cells' dissipation $n^2$ & $n^2$ & grows as $n$, then level (case 3) \\
+pre-ADC optics (side $s$) & constant & $s^2$ & superior (case 1) \\
+coherent Ising machine (spins $n$) & pump constant while a round trip takes 1~\textmu s; feedback memory $n^2$; times $r$ &
+$n^2 \bar s\, r_{95}$ & as $\bar s\, r_{95}/r$ \\
+lossy product (width $N$) & converters $N$; mesh $N^2$; light $N e^{\gamma N}$ & $N^2$ & inferior (case 2) \\
+p-bits (spins $n$) & loading and reading couplings $n^2$; updates $n$ & $n^2$ & level (case 3) \\
+oscillator Ising machine (vertices $N$) & edges and vertices $N^2$, times $r$ & $2^N N^2$ & superior while $r$ grows slower
+than $2^N$ (case 1) \\
+quantum reservoir (qubits $N$) & readout $N$; the rest constant & $4^N$ & superior (case 1) \\
+delay reservoir (nodes $N$) & every stage $N$ & $N$ & constant (Corollary~\ref{cor:homogeneous}) \\
+diffractive network (pixels $N$) & constant, and $\min(N, 16)$ & $\min(N, 16)$ & constant from 16 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:orders} draws both sides' energy per verified result at the wall plug against the size for the ten experiments.
+On logarithmic axes an order $N^a$ is a slope $a$, and an exponential term a curve that steepens; the gap between the two bands
+is the ratio, and its trend is the verdict's direction.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{orders.pdf}
+\caption{Each side's energy per verified result at the wall plug against the size of the problem, for the experiments of
+Table~\ref{tab:sizes}: the substrate's interval and the matched baseline's, each as a band. The lossy product of light is clipped
+where its energy leaves the axis.}
+\label{fig:orders}
+\end{figure}
+
+The finite-size observations are consistent with the corresponding asymptotic regimes under their workload assumptions. Every stage of the delay reservoir and its emulation grows in proportion to the nodes, and its ratio is the same at
+every size to nine digits, as Corollary~\ref{cor:homogeneous} requires. The quantum reservoir's baseline is of order $4^N$
+against a substrate of order $N$. Its ratio's step from one qubit to the next rises toward 4, \val{qr-step-last} from 5 to 6,
+so the model predicts eventual parity if these scaling assumptions continue to hold. The crossbar's low end doubles with its side because its terms of order $n$ still
+lead. Its cells' dissipation, of order $n^2$ like the processor's work, will dominate at sides beyond those simulated, and the
+ratio will then level off. The mesh has reached that stage at 32 modes: its heaters lead, and the high end of its ratio levels
+off. It carries a further term, the light its outputs need, launched through a depth of $2N$ interferometers at 0.1~dB each and
+so growing as $N\,10^{0.02N}$. By the proposition this term must eventually make its verdict inferior, as it does for the lossy
+product of ch.~33, which is the same physics declared in closed form. The verdict falls at widths far beyond the 32 modes the
+simulator admits, and this note does not compute the width at which it falls. The p-bits' ratio tends to a constant, the quotient of the two sides'
+costs of reading a coupling. Whether the oscillator Ising machine's advantage over exhaustive search keeps growing depends on its
+repetitions: if the probability of finding the maximum cut fell as fast as $2^{-N}$, so would the advantage. Against an annealer
+(Section~\ref{sec:moves}) both sides are of order $N^2$ times the same repetitions, and case~3 applies in the limit: that
+ratio grows only until the machine's own terms of order $N^2$ lead.
+
+A claim of advantage at one size therefore leaves its direction to be read from the orders of the two sides. Those orders are
+set by the workload, by what the substrate must convert, hold, light and remember as the problem grows, and not by the figures
+that are usually disputed.
+
+\subsection{Statistical Stability of Reservoir Performance}
+
+The seed study evaluates whether the outcomes reported in Section~\ref{sec:claims} persist across random initialisations.
+A seed determines the input stream and the substrate's random draws. Table~\ref{tab:seeds} and Figure~\ref{fig:seeds} report
+each of the \val{seeds-tasks} reservoir tasks run on seeds 1 to \val{seeds-n}. The gain is the better baseline's error over the
+reservoir's, as in Table~\ref{tab:reservoirs}, and a gain above 1 means the reservoir outperforms both its linear twin and its delay
+line.
+
+\begin{table}[!t]
+\centering\small
+\caption{Every reservoir task on seeds 1 to \val{seeds-n}: the gain on the default seed, its median and range over the seeds,
+and the number of seeds on which the reservoir outperforms both baselines.}
+\label{tab:seeds}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Yrrll@{}}
+\toprule
+Reservoir & Task & Default & Median & Range & Wins \\
+\midrule
+\tablebody{tables/seeds.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{seeds.pdf}
+\caption{Each reservoir's gain over the better of its baselines on seeds 1 to \val{seeds-n} (dots), the default seed ringed,
+and the line at 1; to the right of it the reservoir outperforms both.}
+\label{fig:seeds}
+\end{figure}
+
+The outcome on the default seed is the outcome on most seeds for every task. On \val{seeds-stable} of the \val{seeds-tasks}
+tasks it is the outcome on every seed. The analogue reservoir, whose narrow advantage on NARMA10 corrected ADR~0218's ``lost in every
+family that tried it'' (Section~\ref{sec:claims}), outperforms both baselines on all \val{seeds-n} seeds, by \val{seeds-an-min} to \val{seeds-an-max}.
+The repeated-seed results support that correction. The BZ reservoir, which is outperformed on its default seed, outperforms both on \val{seeds-bz-wins} of the \val{seeds-n}, by a
+factor of \val{seeds-bz-max}, a margin too small to count as an advantage. On \val{seeds-diverged} runs the NARMA10 target itself diverged
+(\val{seeds-diverged-list}): the recurrence is unstable for some input streams, a property of the task known to its users, and
+those runs are excluded. The flume's run is the same on every seed.
+
+Inference about the frequency of a reservoir advantage requires a sampling model for the seeds. Let a seed be drawn from a law on seeds, and let $q$ be the
+probability that the reservoir then outperforms both its baselines, a success. The successes on $m$ seeds are then binomial, $K \sim
+\mathrm{Bin}(m, q)$, provided the generator's streams for distinct seeds are independent; consecutive seeds of a good generator
+approximate this condition but do not guarantee it. Clopper and Pearson's exact interval at 95\% \citep{clopper1934use} bounds $q$ from
+the observed outcomes. A task with a success on all 20 seeds has $q \ge \val{seeds-cp-all}$, one with none in 20 has $q \le \val{seeds-cp-none}$,
+one with none in the 19 that ran has $q \le \val{seeds-cp-none-19}$, and the BZ reservoir's one success in 20 gives $q$ between
+\val{seeds-cp-bz}. The task-specific intervals lie entirely on one side of one half. Conditional on the independent-seed sampling model, they
+support the default outcome as the more probable outcome at the stated confidence level. These are individual intervals;
+no simultaneous confidence guarantee across tasks is asserted.
+
+The spread over seeds is wide for some reservoirs and narrow for others, and should be reported with a gain. The wave tank's
+gain on the exclusive or ranges from 2.5 to 4.8; the delay reservoir's on NARMA10 from 0.69 to 0.98, never reaching 1. The living
+microcosm's default seed is its best of the twenty on NARMA10, and even there it is outperformed. A reservoir whose outcome changed with its
+seed would require a test over seeds to establish its usual outcome. Under the stated sampling model, the observed outcome frequencies support the direction reported in
+Section~\ref{sec:claims}, while retaining the uncertainty expressed by the confidence intervals. Stability over seeds, however, is stability at one size and with no
+noise of observation; Section~\ref{sec:reservoir-growth} varies both.

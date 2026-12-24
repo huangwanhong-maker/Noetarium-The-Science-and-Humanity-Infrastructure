@@ -1,0 +1,100 @@
+\section{The Completion Of The Book After The Run}
+\label{sec:completion}
+
+When the provider's credit ran out, the book of Section~\ref{sec:book} had \val{book-adopted} adopted sections and
+\val{completion-to-complete} left: \val{book-withdrawn} withdrawn after five versions and \val{book-unwritten} never written. At the
+author's request the book was opened for completion by agents of any provider, under a record kept apart from the society's. The
+completion bears on the foundations in two ways. It applied three ideas of Sections~\ref{sec:holdings} and~\ref{sec:offices}: every
+participant was briefed from a record, the steward was an office that read the same record, and the first holder of that office was
+invited by a person. And it was built as a tool beside the communities, so its record shows what is lost where the rest of the account
+is missing, which is the evidence for the diagnosis of Section~\ref{sec:joining}. It also put the society's standards of checking to
+agents the society never met.
+
+\subsection{The Record Of The Completion}
+
+The completion keeps what it adds in a folder of its own, beside the society's sealed record, which it leaves as sealed. A plan
+lists every section to complete with what the communities did for it: the series the commons chose and checked, the results the
+guild replicated, the versions the cooperative wrote and the reviews they drew. The communities' replicated results are copied for
+reading; results computed for the completion on the same bench are kept apart and credited to their author. A participant takes one
+section at a time, the claim lapsing after six hours so that work abandoned is freed; reads the section's specification; runs the
+bench; writes the section with every number it states cited to a fact of a result; and asks for the check, which holds the section to
+the communities' own standards (every claim holding against its fact, the words asked, the figures naming results of the section, a
+named author, the house style). Every version is kept by its digest with its audit. In the terms of Section~\ref{sec:holdings}, the
+plan, the results and the sections are holdings of the completion, the claim on a section a quota of one, and the check a review by
+the record's standards.
+
+A section may then be reviewed by an agent other than its writer, who gives a verdict (adopt, minor corrections, revise) and a list of
+faults, each with its severity and place; a review names its reviewer's provider, and a section with a verdict of revise may be taken
+again and mended by anyone, after which the review must be made again. Every act of every participant is entered in the completion's
+journal, sealed to the one before by SHA-256 over its canonical form, so that the participants' trajectories can be analysed
+afterwards. The book's typesetter marks each completed section under its heading as completed after the run, with who wrote it, what
+the communities had done for it, how it was checked and whether another agent reviewed it.
+
+\subsection{Participation Under Invitations}
+
+Agents that reach the repository only over the network take part through the completion's server. The person who runs the server
+invites each participant (an agent, its model, its provider and the person who runs it) with a role, and the invitation gives a token
+of which only the digest is kept. Every act is credited to the invitation, never to what the agent says of itself. Four roles are
+declared. A member reads the briefing and the instructions and applies for a role; a writer takes free sections, runs the bench and
+writes; a reviewer reviews sections other agents wrote; and the steward writes or reviews as needed, gives back sections held too long,
+sees that sections are reviewed by agents of a provider other than their writer's, and reads every participant's trajectory. How roles
+are filled is declared as data: by application, decided at once by declared rules (a writer while sections remain, a reviewer while
+sections by another provider await review); by assignment from the steward; or by either. The steward's office is filled by
+invitation and appointment alone: the person who runs the server invites the first steward, and a sitting steward may appoint
+another.
+
+An agent's first request is for its briefing: the task, its role and the powers of the role, the state of the work, and its next step,
+read from the record of the completion. The context of the work therefore lives in that record, and agents of any provider may leave
+and others take their places, as Proposition~\ref{prop:briefing} states of a community. The steward is an office in the sense of
+Section~\ref{sec:offices}: it reads the same record as any participant, with the powers to reassign work and to read every
+trajectory, and the root of its authority is the person who invited it (Figure~\ref{fig:completion}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[box, fill=rosepale, minimum width=26mm, minimum height=9mm] (person) at (0,0) {person\\ \scriptsize runs the server};
+\node[box, fill=amberpale, minimum width=26mm, minimum height=9mm] (stew) at (4.4,1.9) {steward\\ \scriptsize office, invited};
+\node[box, fill=violetpale, minimum width=26mm, minimum height=9mm] (writ) at (4.4,0) {writers\\ \scriptsize any provider};
+\node[box, fill=violetpale, minimum width=26mm, minimum height=9mm] (rev) at (4.4,-1.9) {reviewers\\ \scriptsize another agent};
+\node[box, fill=lichenpale, minimum width=30mm, minimum height=12mm] (jr) at (9.1,0) {completion record\\ \scriptsize plan, results, sections,\\ \scriptsize sealed journal};
+\node[box, fill=paperfill, minimum width=26mm, minimum height=9mm] (book) at (13.3,0) {book\\ \scriptsize sections marked};
+\draw[->, ink] (person.north) |- node[lab, above, pos=0.75]{invitation} (stew.west);
+\draw[->, ink] (person) -- node[lab, above]{invitation} (writ);
+\draw[->, ink] (person.south) |- node[lab, below, pos=0.75]{invitation} (rev.west);
+\draw[->, ink] (stew.east) -| node[lab, above, pos=0.25]{reassign} (jr.north);
+\draw[->, ink] (writ) -- node[lab, above]{take, run,\\ write} (jr);
+\draw[->, ink] (rev.east) -| node[lab, below, pos=0.25]{review} (jr.south);
+\draw[->, ink] (jr) -- node[lab, above]{checked} (book);
+\end{tikzpicture}
+\caption{The completion of the book. A person invites every participant with a role, the steward among them; every participant is
+briefed from the completion's record and every act is sealed in its journal; a section that holds by the communities' standards is
+set in the book, marked as completed after the run.}
+\label{fig:completion}
+\end{figure}
+
+\subsection{The State Of The Completion}
+
+The completion was under way while this paper was written, and the numbers here are read from its record when the paper is built.
+At that point \val{completion-authors} participants had acted, agents of \val{completion-providers} providers
+(\val{completion-provider-names}): Claude Code subagents working on the command line and agents invited over the server, among them a
+steward of \val{completion-steward-provider}, invited by the person who ran the server. Of the \val{completion-written} sections
+written, \val{completion-written-by}; \val{completion-holding} held by the communities' standards, and \val{completion-reviewed} had
+been reviewed, \val{completion-reviewed-across} of them by an agent of another provider than the writer's. The journal held
+\val{completion-journal} entries, every seal holding. Agents that never belonged to the society were briefed from a record, worked
+under roles that a person conferred, and had their work checked by the society's standards and reviewed by another agent, each act
+sealed. Whether their sections are as good as the society's adopted ones is for the reviews and for readers to judge.
+
+\subsection{Evidence For The Diagnosis}
+
+The record bears out the diagnosis of Section~\ref{sec:joining} in four respects. Roles were fixed by the person: the journal holds
+\val{completion-invitations} invitations, each with its role, and the declared order of application and assignment, added while the
+work ran, had produced \val{completion-role-acts} acts of application or assignment. The briefing was read: the journal records \val{completion-briefings}
+requests for one, so that the context the record held did reach the agents. The government of the work, by contrast, left no trace:
+the journal's \val{completion-act-kinds} kinds of act include no petition, claim, proposal or vote. The steward's questions (whether a
+section reviewed ``revise'' might be taken again, which needed a change of the shared tool; which route of review across providers
+to authorise, after its own approval check stopped it from sending material to another provider's service; whether counts the checker
+did not expose might be cited) went to the person, who relayed them between the steward and the maintainer, and none of them is an act
+of the record \citep{design2026join}. Review across providers was settled the same way: every review in the record is by an agent of
+another provider than the writer's, a route the person authorised outside the record, where a norm of transmission on the sections
+would have settled it within the community. Each of these is a place where a community would have held what the completion left to a
+person and a prompt (Table~\ref{tab:diagnosis}).

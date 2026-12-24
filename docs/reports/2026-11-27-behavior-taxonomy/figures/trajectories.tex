@@ -1,0 +1,31 @@
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=2.0cm,y=0.67cm,font=\small\sffamily]
+  \draw[->,ink] (0,0) -- (4.38,0);
+  \draw[->,ink] (0,0) -- (0,4.95);
+  \node[anchor=west,font=\small\sffamily] at (0,5.27) {Buffer Occupancy (MiB)};
+  \node[anchor=west,font=\small\sffamily] at (4.45,0) {Time (s)};
+  \foreach \t in {0,1,2,3,4}{
+    \draw[ink] (\t,0) -- ++(0,-.1);
+    \node[anchor=north] at (\t,-.13) {\t};
+  }
+  \foreach \v in {1,2,3,4}{
+    \draw[ink] (0,\v) -- ++(-.05,0);
+    \node[anchor=east] at (-.08,\v) {\v};
+  }
+  \draw[black!65,densely dotted,thick] (0,3) -- (4.14,3);
+  \node[anchor=west,font=\footnotesize\sffamily] at (4.18,3) {Threshold};
+  \draw[accent,very thick] (0,1) -- (2,2) -- (4,1);
+  \draw[ink,thick,dashed] (0,1) -- (1,4) -- (2,2) -- (3.05,1.10) -- (4,1);
+  \foreach \t/\v in {0/1,2/2,4/1}
+    \filldraw[draw=black,fill=white,line width=1.1pt] (\t,\v) circle[radius=2.7pt];
+  \draw[accent,very thick] (-.05,-1.02) -- ++(.38,0);
+  \node[anchor=west,font=\footnotesize\sffamily] at (.39,-1.02) {Trajectory A};
+  \draw[ink,thick,dashed] (1.65,-1.02) -- ++(.38,0);
+  \node[anchor=west,font=\footnotesize\sffamily] at (2.09,-1.02) {Trajectory B};
+  \filldraw[draw=black,fill=white,line width=1.1pt] (3.43,-1.02) circle[radius=2.7pt];
+  \node[anchor=west,font=\footnotesize\sffamily] at (3.52,-1.02) {Observation};
+\end{tikzpicture}
+\caption{Sampled Buffer Occupancy And Two Compatible Trajectories. Both hypothetical paths reproduce the three observations. Only trajectory B crosses the stipulated threshold between observations.}
+\label{fig:sampled-trajectories}
+\end{figure}

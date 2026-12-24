@@ -1,0 +1,29 @@
+# Builds the paper:  powershell -NoProfile -File .\build.ps1
+# The numbers are written from the kept results, the pre-build check is run, and XeLaTeX and BibTeX run in WSL.
+# The outputs are paper.pdf and a copy under the paper's title. Auxiliary files are kept in .build/.
+$ErrorActionPreference = 'Stop'
+$packagePath = $PSScriptRoot
+$buildPath = Join-Path $packagePath '.build'
+New-Item -ItemType Directory -Path $buildPath -Force | Out-Null
+$pdfName = 'Towards a Generative Ecology of Projects.pdf'
+
+Push-Location -LiteralPath $packagePath
+try {
+    & python numbers.py
+    if ($LASTEXITCODE -ne 0) { throw 'numbers.py failed.' }
+    & python check.py
+    if ($LASTEXITCODE -ne 0) { throw 'check.py found a value, a citation, a figure or a label that is missing.' }
+    & wsl --exec xelatex '-interaction=nonstopmode' '-halt-on-error' '-output-directory=.build' 'paper.tex' > (Join-Path $buildPath 'xelatex-pass-1.txt')
+    if ($LASTEXITCODE -ne 0) { throw 'XeLaTeX pass 1 failed. See .build/xelatex-pass-1.txt.' }
+    Copy-Item -LiteralPath (Join-Path $packagePath 'references.bib') -Destination (Join-Path $buildPath 'references.bib') -Force
+    & wsl --cd (Join-Path $packagePath '.build') --exec bibtex 'paper' > (Join-Path $buildPath 'bibtex.txt')
+    if ($LASTEXITCODE -ne 0) { throw 'BibTeX failed. See .build/bibtex.txt.' }
+    for ($passNumber = 2; $passNumber -le 4; $passNumber++) {
+        & wsl --exec xelatex '-interaction=nonstopmode' '-halt-on-error' '-output-directory=.build' 'paper.tex' > (Join-Path $buildPath "xelatex-pass-$passNumber.txt")
+        if ($LASTEXITCODE -ne 0) { throw "XeLaTeX pass $passNumber failed. See .build/xelatex-pass-$passNumber.txt." }
+    }
+    Copy-Item -LiteralPath (Join-Path $buildPath 'paper.pdf') -Destination (Join-Path $packagePath 'paper.pdf') -Force
+    Copy-Item -LiteralPath (Join-Path $buildPath 'paper.pdf') -Destination (Join-Path $packagePath $pdfName) -Force
+    Write-Output 'Built paper.pdf.'
+}
+finally { Pop-Location }

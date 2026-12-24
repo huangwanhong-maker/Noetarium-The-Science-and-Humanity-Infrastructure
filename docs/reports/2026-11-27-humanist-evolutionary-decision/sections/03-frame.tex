@@ -1,0 +1,364 @@
+\section{A Formal Frame}
+\label{sec:frame}
+
+The frame states the objects of the method and the conditions a decision procedure must meet to be humanist in the sense of the
+thesis. It is kept small: a subject, a history, a reading, a mechanism of value formation, a value structure, a decision problem and
+its standing. Each object corresponds to something the infrastructure computes, which Section~\ref{sec:realisation} names, and each
+proposition below is stated with the hypotheses it needs.
+
+\subsection{Subjects, Histories And Readings}
+
+\begin{definition}[Subject]
+A \emph{subject} $S$ is a party of a declared kind (a person, an organisation, a population, a community, an operative or a
+community of operatives) to which records are attributed under a declared criterion of sameness. Two subjects whose records coincide
+remain two until a declared criterion joins them.
+\end{definition}
+
+The kinds follow the ground of the companion paper, in which a party's kind is part of every act it makes and an operative is an
+identity under which a program acts \citep{huang2026foundations}. The criterion of sameness follows the Generative Relational framework:
+identity is indexed to a criterion, and coincidence of traces leaves identity open.
+
+\begin{definition}[Record, History]
+A \emph{record} is a tuple $r = (x, t, s, g, b)$ of an act, decision, statement or episode of practice $x$ attributed to the subject,
+its instant $t$, its source $s$, its grade $g \in \{\mathrm{A}, \mathrm{B}, \mathrm{C}\}$ and its body $b$. A record of grade
+A comes from a structured source, one of grade B from a named text with its passage, and one of grade C is proposed by a language model
+or another source whose warrant is still to be shown. A \emph{history} of $S$ is a finite sequence $H = (r_1, \dots, r_n)$ of records ordered by instant,
+and $H_{\le t}$ is its prefix up to $t$. The histories of $S$ form a set $\mathcal{H}_S$ closed under prefixes.
+\end{definition}
+
+The grades are those of the history domain, where every statement carries who says it with a grade and a reader takes a layer whose
+default is the established alone \citep{adr0110}. A history is manifestational: it holds records, and the values they manifest belong to the relational register.
+
+\begin{definition}[Value Structure]
+A \emph{value structure} is a tuple $V = (P, \rho, \Pi, R)$. $P$ is a finite set of \emph{principles}, each $p \in P$ a preorder
+$\preceq_p$ on a set $\mathcal{O}$ of outcomes; principles are kept apart, each its own order. $\rho$ assigns to each
+open term $o$ of a declared vocabulary $T$ a nonempty set $\rho(o) \subseteq \mathrm{Rd}(o)$ of admissible readings, each with its
+source among authority, convention, analyst, data and proposal. $\Pi$ is a set of \emph{procedural commitments}: who has standing,
+by which rule and unit of count a matter is decided, and the routes for claims and exit. $R$ is a \emph{repertoire}, a grammar whose
+language is the set of options the subject can state.
+\end{definition}
+
+The four components answer the four places the thesis names: principles direct how outcomes are judged, readings how open terms are
+read, procedural commitments who decides and how, and the repertoire which options are generated. The sources of readings are those
+of tekmerion's construal, which orders them by a declared ranking of kinds so that a reading that binds sets aside those beneath it
+\citep{adr0126}.
+
+\begin{definition}[Reading Of A History]
+A \emph{reading} is a declared map $\kappa$ from records to \emph{value evidence}: items $e = (c, \mathrm{supp}(e), \kappa, g_e, s_e)$
+of a claim $c$ about a component of a value structure, the records $\mathrm{supp}(e) \subseteq H$ it rests on, the reading that made it,
+its grade and its source. The grade of an item is at most the highest grade among the records it rests on, and an item proposed by a
+language model has grade C whatever it rests on.
+\end{definition}
+
+A reading is an interpretation in the Generative Relational sense: it crosses from the manifestational register, where records are, to
+the relational register, where values are, under a criterion it must declare. Its open terms (what counts as a decision of the
+community, which acts are practice and which are exception) are themselves points with readings, so that a reading of a history can
+be construed like any other finding.
+
+\subsection{Mechanisms Of Value Formation}
+
+\begin{definition}[Mechanism Of Value Formation]
+A \emph{mechanism of value formation} is a pair $M = (V_0, \sigma)$ of an initial value structure and a step map $\sigma$ that takes a
+value structure and a record to a value structure. It defines $M(H)$ for every history by the fold
+\begin{equation}
+M(()) = V_0, \qquad M(H \cdot r) = \sigma\bigl(M(H), r\bigr).
+\label{eq:fold}
+\end{equation}
+The value structure of $S$ at $t$ is $V_S(t) = M(H_{\le t})$. $M$ is \emph{stable over a period} when $\sigma$ is unchanged over it.
+A \emph{second-order revision} replaces $\sigma$ by another step map, under the subject's constitutional rules.
+\end{definition}
+
+\begin{remark}
+Every function of histories can be written as a fold, with the state taken to be the history itself; the definition is therefore fully
+general, and its content lies in the declaration of $\sigma$. A mechanism is stable while its outputs evolve: the same $\sigma$
+gives different values as the history lengthens. This is the precise sense in which the thesis speaks of a stable mechanism of value
+formation. A tradition in MacIntyre's sense is a mechanism whose step map is itself argued over; a second-order revision is the record
+of that argument's conclusion.
+\end{remark}
+
+The infrastructure already holds mechanisms of this form. A community's relational state in thesmos is a fold over its sealed chronicle
+\citep{adr0167}, and thesmos reads four facets of a norm from a chronicle: its regularity, the share of applicable episodes in which
+conduct conforms; its operation, the number of decisions that invoked it; its adoption, an act of amendment naming it; and its
+justification, the reasons recorded for it and the challenges to it. A norm invoked before any act adopts it is marked operative and
+unadopted, and one adopted and left uninvoked adopted and inoperative (\file{foundations/thesmos/norms}). These two marks are exactly the
+divergence between practised and declared values that the next proposition makes decisive.
+
+\subsection{Decision Problems And Standing}
+
+\begin{definition}[Decision Problem]
+A \emph{decision problem} is a tuple $\mathcal{P} = (O, E, T, I, \mathrm{rule})$ of options $O$, evidence $E$ of their effects (studies,
+models, records, each graded), a finite set $T$ of open terms, the finite interpretation space $I = \prod_{o \in T} \mathrm{Rd}(o)$ of
+complete choices of reading, and a declared rule of decision.
+\end{definition}
+
+\begin{definition}[Standing Of A Finding]
+A \emph{finding} $\varphi$ is a claim about an option (that it serves its purpose, that it meets a standard, that it is permitted), and
+$D(\varphi) \subseteq I$ is the set of interpretations under which it holds. For a nonempty set $A \subseteq I$ of admissible
+interpretations, the class of $\varphi$ over $A$ is
+\begin{equation}
+\mathrm{cls}_A(\varphi) =
+\begin{cases}
+\cl & \text{if } A \subseteq D(\varphi),\\
+\un & \text{if } A \cap D(\varphi) = \emptyset,\\
+\ar & \text{otherwise.}
+\end{cases}
+\end{equation}
+For affected subjects $S_1, \dots, S_k$ with admissible sets $A_1, \dots, A_k$ read from their value structures, the \emph{standing
+profile} of $\varphi$ is the tuple $\bigl(\mathrm{cls}_{A_1}(\varphi), \dots, \mathrm{cls}_{A_k}(\varphi)\bigr)$.
+\end{definition}
+
+The class is apodeixis's derivability relative to an interpretation, $\Gamma \vdash_\iota \varphi$, read over the admissible
+interpretations, where clear corresponds to Hart's core of settled meaning and arguable to his penumbra \citep{hart1958}; the standing
+of a finding in tekmerion's construal combines the class with the finding's evidence and rivals \citep{adr0126}.
+
+\subsection{Humanist Conditions}
+
+\begin{definition}[Humanist Decision Procedure]
+\label{def:humanist}
+A decision procedure for $\mathcal{P}$ concerning subjects $S_1, \dots, S_k$ is \emph{humanist} when it meets seven conditions.
+(H1) \emph{Values as evidence:} each value structure it uses enters as value evidence read from $H_{S_i}$ under a declared reading, with
+provenance and grade, and an item of grade C is shown as proposed and leaves every standing as it was. (H2) \emph{Generation from repertoires:}
+options are generated from the subjects' repertoires $R_i$ and from proposals from outside credited to their sources, and the
+procedural commitments $\Pi_i$ bound what may be proposed. (H3) \emph{Fit and justification apart:} each option is assessed by its fit to
+the evidence of effects and by its justification under each $V_{S_i}$, and the two answers are kept apart. (H4) \emph{Retention with
+lineage:} what is kept (options, readings, decisions) is archived with its lineage and is revisable, and every reading carries a term
+after which it lapses unless renewed. (H5) \emph{Plural standing:} the standing profile of each decision is reported, aggregation
+across subjects follows a declared procedure, and principles are kept apart. (H6) \emph{Exit and claims:} every subject has a declared
+route for claims against a decision and a declared exit. (H7) \emph{Separation of use and warrant:} a decision taken under a reading is
+recorded as such, and counts as evidence of the reading's use alone, apart from its warrant.
+\end{definition}
+
+The first six conditions spell out the thesis; the seventh is required by Proposition~\ref{prop:selfconfirm}. Conditions (H2), (H3) and
+(H5) follow the author's monograph in keeping evidence, normative commitment and authority apart \citep{huang2026humanist}; condition (H3)
+follows Dworkin's two dimensions of interpretation, fit and justification, which the law domain computes for doctrines
+\citep{dworkin1986,adr0133}. Figure~\ref{fig:coupling} shows how history, value formation, evidence and decision are coupled.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=9mm and 12mm]
+\node[box, fill=amberpale, minimum width=31mm, minimum height=11mm] (H) {History $H_S$\\[1pt]{\scriptsize records, grades, sources}};
+\node[box, fill=violetpale, minimum width=31mm, minimum height=11mm, right=16mm of H] (M) {Mechanism $M=(V_0,\sigma)$\\[1pt]{\scriptsize declared reading $\kappa$}};
+\node[box, fill=rosepale, minimum width=31mm, minimum height=11mm, right=16mm of M] (V) {Value structure $V_S$\\[1pt]{\scriptsize $P,\ \rho,\ \Pi,\ R$}};
+\node[box, fill=lichenpale, minimum width=31mm, minimum height=11mm, below=17mm of V] (G) {Generation\\[1pt]{\scriptsize options from $R$}};
+\node[box, fill=lichenpale, minimum width=31mm, minimum height=11mm, below=17mm of M] (A) {Assessment\\[1pt]{\scriptsize fit and justification}};
+\node[box, fill=slatepale, minimum width=31mm, minimum height=11mm, below=17mm of H] (E) {Evidence of effects $E$\\[1pt]{\scriptsize studies, models, grades}};
+\node[box, fill=paperfill, minimum width=31mm, minimum height=11mm, below=17mm of A] (D) {Decision\\[1pt]{\scriptsize standing profile, procedure $\Pi$}};
+\draw[arr] (H) -- node[lab, above] {read} (M);
+\draw[arr] (M) -- node[lab, above] {yields} (V);
+\draw[arr] (V) -- node[lab, right] {repertoire} (G);
+\draw[arr] (G) -- node[lab, above] {options} (A);
+\draw[arr] (E) -- node[lab, above] {effects} (A);
+\draw[arr] (V.south west) -- node[lab, sloped, above=2pt, pos=0.55] {readings, principles} (A.north east);
+\draw[arr] (A) -- node[lab, right] {verdicts} (D);
+\draw[back] (D.west) -- ($(D.west -| E.west)+(-7mm,0)$) |- node[lab, pos=0.25, left, align=right] {recorded,\\ marked as\\ decided} (H.west);
+\end{tikzpicture}
+\caption{The coupling of history, value formation, evidence and decision. A declared mechanism reads the value structure from the
+subject's history; the structure's repertoire generates options, its readings and principles assess them beside the evidence of effects,
+and its procedural commitments govern the decision, which returns to the history marked as decided under the reading (condition H7).}
+\label{fig:coupling}
+\end{figure}
+
+\subsection{A Worked Example}
+
+A small constructed example shows the objects at work. Three communities consider an option $x$, a district heating network with thermal
+storage, under a finding $\varphi$: that $x$ is affordable and resilient. Two open terms carry the finding. \emph{Affordable} has the readings
+$a_{10}$, an energy bill below a tenth of household income, and $a_{6}$, below six hundredths; \emph{resilient} has the readings $r_{50}$, service
+kept through the flood of a fifty-year return period, and $r_{100}$, through that of a hundred-year period. The interpretation space $I$ has four
+elements. The evidence of effects says that $x$ costs the median household eight hundredths of its income and keeps service through the
+hundred-year flood, so $D(\varphi) = \{(a_{10}, r_{50}), (a_{10}, r_{100})\}$.
+
+Each community's admissible readings are read from its history. An energy cooperative whose general meetings have set member tariffs against the
+tenth-of-income line for a decade admits $a_{10}$ only, and either flood reading. A forum of residents of informal settlements whose petitions have
+named energy bills above six hundredths of income as the harm it exists to remedy admits $a_6$ only. A guild of grid engineers whose standards
+require service through the hundred-year flood admits $r_{100}$ only, and leaves affordability open. Each reading is value evidence of grade B
+resting on named records: the cooperative's minutes, the forum's petitions, the guild's standards. Table~\ref{tab:example} gives the result.
+
+\begin{table}[h]
+\centering
+\small
+\caption{The constructed example: each community's admissible interpretations, the class of the finding that $x$ is affordable and resilient,
+and the class after the option is varied to $y$, the same network with a tariff capped at six hundredths of income for the lowest incomes.}
+\label{tab:example}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Community & Admissible interpretations & Class for $x$ & Class for $y$ \\
+\midrule
+Cooperative & $(a_{10}, r_{50}), (a_{10}, r_{100})$ & $\cl$ & $\cl$ \\
+Forum & $(a_{6}, r_{50}), (a_{6}, r_{100})$ & $\un$ & $\cl$ \\
+Guild & $(a_{6}, r_{100}), (a_{10}, r_{100})$ & $\ar$ & $\cl$ \\
+Union of the three & all four & $\ar$ & $\cl$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The standing profile of $\varphi$ for $x$ is $(\cl, \un, \ar)$, and its class over the union is $\ar$, as Proposition~\ref{prop:union} below
+requires. The pivotal point is affordability: changing its reading alone changes whether the finding holds. A procedure that pooled the readings
+into one score would report an option of middling worth; the profile reports that the option is clear for the cooperative, untenable for the
+forum and arguable for the guild, and that the disagreement turns on what counts as affordable. The forum's repertoire, read from its history,
+includes social tariffs among the remedies it has asked for, so generation from it proposes $y$, the same network with a tariff capped at six
+hundredths of income for the lowest incomes. If the evidence shows the cap within reach, $D$ grows to all four interpretations and the profile
+becomes $(\cl, \cl, \cl)$. The forum's history has directed both the reading of the open term and the generation of the option that answers it.
+
+\subsection{Propositions}
+
+\begin{proposition}[Reproducibility Of A Value Reading]
+\label{prop:reproduce}
+Let $M$ be declared, and let a history be kept in a hash-chained journal in which each entry's seal is the digest of the previous seal
+and of the entry. Assume that the digest is injective on the entries considered. Then (a) any two readers whose journals verify
+against the same head and who apply $M$ obtain the same value structure; (b) two readers who apply $M$ and obtain different structures
+hold journals that differ, and verification names the first entry at which they differ; (c) two readers who hold the same journal and
+obtain different structures apply different mechanisms.
+\end{proposition}
+
+\begin{proof}
+Under the assumption the head determines every entry, by induction from the last seal backwards, so the two journals hold the same
+sequence of records; $M(H)$ is a function of that sequence by \eqref{eq:fold}, which gives (a). If the structures differ the sequences
+differ, by (a); comparing seals in order finds the first index at which they disagree, which gives (b). Part (c) is the contrapositive
+of (a) with the journal fixed.
+\end{proof}
+
+The proposition is the warrant for treating a value reading as public evidence: a disagreement about what a subject's values are is
+located either in the record or in the declared mechanism, and both can be inspected. It is the same property that makes a community's
+relational state in thesmos a function of its chronicle.
+
+\begin{proposition}[Insufficiency Of Declarations]
+\label{prop:declarations}
+Let $\mathrm{decl} : \mathcal{H} \to \mathcal{D}$ assign to a history its declarations (a constitution, a mission, a charter), let
+$J(V) \subseteq O$ be the options justified under a value structure $V$, and let $H_1, H_2$ be histories with
+$\mathrm{decl}(H_1) = \mathrm{decl}(H_2)$ and $J(M(H_1)) \cap J(M(H_2)) = \emptyset$. Then every rule $f : \mathcal{D} \to O$ fails to
+choose a justified option for at least one of $H_1, H_2$.
+\end{proposition}
+
+\begin{proof}
+$f(\mathrm{decl}(H_1)) = f(\mathrm{decl}(H_2))$; for it to be justified for both it would lie in $J(M(H_1)) \cap J(M(H_2))$, which is
+empty.
+\end{proof}
+
+The argument is that of the author's representation-dependent decision insufficiency \citep{huang2026humanist}, applied to values: two
+communities with the same constitution may have formed different practices, and a procedure that reads the constitution alone treats
+them alike. The symmetric statement holds for a map from histories to conduct: a procedure that reads conduct alone fails communities
+whose endorsed values differ while their habits coincide. The method therefore reads both, and keeps them apart, as thesmos's marks of
+operative and adopted norms do.
+
+\begin{proposition}[Standing Under The Union Of Readings]
+\label{prop:union}
+Let $A_1, \dots, A_k$ be nonempty subsets of a finite interpretation space $I$, let $A = \bigcup_i A_i$, and let $D \subseteq I$ be the
+interpretations under which a finding $\varphi$ holds. Then (a) $\mathrm{cls}_A(\varphi) = \cl$ exactly when $\mathrm{cls}_{A_i}(\varphi)
+= \cl$ for every $i$; $\mathrm{cls}_A(\varphi) = \un$ exactly when $\mathrm{cls}_{A_i}(\varphi) = \un$ for every $i$; and
+$\mathrm{cls}_A(\varphi) = \ar$ otherwise. (b) Adding a subject, $A' = A \cup A_{k+1}$, either keeps the class or makes it arguable; in
+particular a clear finding stays clear or becomes arguable, and so does an untenable one. (c) If $\bigcap_i A_i$ is nonempty, the class over it is $\cl$ whenever
+$\mathrm{cls}_{A_j}(\varphi) = \cl$ for some single $j$.
+\end{proposition}
+
+\begin{proof}
+(a) $A \subseteq D$ exactly when every $A_i \subseteq D$, and $A \cap D = \emptyset$ exactly when every $A_i \cap D = \emptyset$. (b) If
+$\varphi$ is clear over $A$ and $A_{k+1} \subseteq D$ it stays clear; otherwise $A'$ meets $D$ (through $A$) and leaves it (through
+$A_{k+1}$), so it is arguable. The case of $\un$ is symmetric. (c) $\bigcap_i A_i \subseteq A_j \subseteq D$.
+\end{proof}
+
+\begin{interpretation}
+Pooling the subjects' readings by union is the cautious pooling: a finding is reported clear only when it is clear under every subject's own
+readings. By (b), a reader who adds readings, honestly or because captured, can make a finding arguable, which
+obstructs; making an untenable finding clear is beyond its reach. Pooling by intersection does the opposite: by (c) any one subject for
+whom the finding is clear makes it clear over the intersection, whatever the others read. The standing profile carries more than either pooling, and condition (H5) asks for the
+profile.
+\end{interpretation}
+
+\begin{proposition}[Kinds Retained By An Archive Kept By Kind]
+\label{prop:kinds}
+Let $k : O \to K$ assign each option a kind and $q : O \to \mathbb{R}$ a quality, and let an archive keep at most one option of each kind,
+admitting a candidate when its kind's cell is empty or when it is better than the cell's incumbent, which it then replaces. Then (a) the
+set of kinds occupied is non-decreasing; and (b) at every time each occupied cell holds the best candidate of its kind seen so far. (c) Under
+selection that keeps the $\mu$ best options by a fixed weighted sum of the subjects' justification scores, there are candidates and
+weights for which every option of some kind is removed although the best option of that kind is undominated in the subjects' scores.
+\end{proposition}
+
+\begin{proof}
+(a) An admission either fills an empty cell or replaces an incumbent in the same cell, and every occupied cell stays occupied. (b) By induction on
+admissions: a candidate better than the incumbent replaces it, and a candidate at most as good leaves the best seen in place. (c) Take two
+subjects, the options $x$, $y$, $z$ with scores $(1, 0)$, $(0, 1)$ and $(0.6, 0.6)$, the weights $(\tfrac12, \tfrac12)$ and $\mu = 1$, and
+let an option's kind be the set of subjects for whom its score is highest among the three: $\{1\}$ for $x$, $\{2\}$ for $y$ and the
+compromise kind for $z$. The weighted sums are $0.5$, $0.5$ and $0.6$, so only $z$ survives, while $x$ and $y$ are each undominated: $x$
+is best for the first subject and $y$ for the second.
+\end{proof}
+
+When the kind of an option is its standing profile across the affected subjects, an archive kept by kind keeps the best option found for
+every profile reached: the best that is clear for the first community and untenable for the second beside the best of the opposite
+profile and the best compromise. This is the sense in which quality-diversity keeps value-kinds plural \citep{pugh2016}. The archive
+reports the plurality; the procedure of Section~\ref{sec:communities} decides among it.
+
+\begin{proposition}[Self-Confirmation Of A Reading Fed By Its Own Decisions]
+\label{prop:selfconfirm}
+Let options be of two kinds $a$ and $b$, let a reading set $v_t = (n_a + \alpha)/(n_a + n_b + 2\alpha)$ with $\alpha > 0$, where $n_a$ and
+$n_b$ count the decisions of each kind in the history up to $t$, and let the rule choose $a$ when $v_t > \tfrac12$, $b$ when
+$v_t < \tfrac12$ and a fixed kind when $v_t = \tfrac12$. If every record appended after $t_0$ is a decision taken under this rule and
+$v_{t_0} \ne \tfrac12$, then the kind favoured at $t_0$ is chosen at every later step, and $v_t$ moves strictly and monotonically towards
+$1$ or $0$ accordingly.
+\end{proposition}
+
+\begin{proof}
+$v_t > \tfrac12$ exactly when $n_a > n_b$. If $n_a > n_b$ at $t$, the rule chooses $a$, and $n_a + 1 > n_b$ at $t + 1$; by induction $a$ is
+chosen at every step. With $n = n_a + n_b$, $v$ rises from $(n_a + \alpha)/(n + 2\alpha)$ to $(n_a + 1 + \alpha)/(n + 1 + 2\alpha)$, an
+increase exactly when $n_b + \alpha > 0$, which holds; and $v_t \to 1$ as $n_a \to \infty$ with $n_b$ fixed. The case $n_b > n_a$ is
+symmetric.
+\end{proof}
+
+\begin{corollary}[Separation Of Use And Warrant]
+If the step map ignores records marked as decided under the reading, the reading is constant along such decisions, and it changes only
+through records produced outside the rule: acts of other parties, contestation, exit, new evidence.
+\end{corollary}
+
+The proposition is the simplest form of the path dependence that historical institutionalism describes \citep{arthur1989,pierson2000}: a
+procedure that reads values from a history to which its own decisions are added confirms whatever it first favoured. Condition (H7)
+blocks this channel by requiring that decisions taken under a reading be marked, and the architecture of
+Section~\ref{sec:realisation} gives the reading block an input that tells it which acts the loop itself decided.
+
+\begin{proposition}[Weight Of One Origin In A Reading Counted By Origin]
+\label{prop:origin}
+Let a reading aggregate records by origin under a declared criterion: each origin contributes the mean of a bounded score over its
+records, with scores in $[0, 1]$, and the reading is the mean over the $O$ origins counted. Then all the records of one origin together
+move the reading by at most $1/O$, whatever their number.
+\end{proposition}
+
+\begin{proof}
+The reading is $\frac{1}{O}\sum_{u} m_u$ with each $m_u \in [0, 1]$; changing every record of one origin changes one term by at most $1$.
+\end{proof}
+
+The proposition restates the counts by origin of the companion paper for readings of value \citep{huang2026foundations}. Its force depends
+on the criterion: under the criterion of control, the origin of an agent is the first party along the chain of control that is a person,
+an organisation or a community; under the criterion of provision, it is the provider and model the agent runs. Agents of many lenders running one provider's
+model are many origins under the first criterion and one under the second, and a value that every such agent expresses may be the
+provider's prior. Section~\ref{sec:book} applies the distinction to the book written by communities.
+
+\subsection{Conjectures}
+
+\begin{conjecture}[Divergence Of Prediction And Endorsement]
+\label{conj:endorsement}
+For subjects with a recorded procedure of endorsement, the reading of a history that best predicts the subject's held-back acts differs,
+on some open term, from the reading the subject endorses through its procedure; and decisions taken under endorsed readings receive a
+higher standing in the subject's own later review than decisions taken under readings chosen for prediction.
+\end{conjecture}
+
+The conjecture states Taylor's distinction between habit and strong evaluation as a testable claim. If it holds, predictive validity is
+necessary for a value reading to count as evidence of what a subject does and insufficient for it to count as the subject's values, and
+the method needs both a prequential test and an endorsement. The planned experiment of Section~\ref{sec:energy} is designed to test it.
+
+\begin{conjecture}[Recombination Across Repertoires]
+\label{conj:recombination}
+Options made by recombining the repertoires of subjects with different histories reach standing profiles that are clear for more of the
+subjects than options generated from any single repertoire, more often than options from single repertoires do.
+\end{conjecture}
+
+This conjecture is the formal counterpart of a fusion of horizons. It is false if recombination yields options that each community finds
+alien, and the experiment measures which.
+
+\subsection{Repertoires As Grammars Learned From Histories}
+
+The repertoire component deserves a word, since it is where history becomes generative. A subject's repertoire can be learned from its
+history as a grammar: the infrastructure learns grammars of event records whose words are the stars of an event complex, prices them
+prequentially, compresses the lives of participants into straight-line grammars and grows new histories from the grammar learned
+\citep{adr0168,adr0171}. Learned so, a repertoire assigns every option a code length $\nu_S(o) = -\log_2 \Pr_{R_S}(o)$, its surprise under
+the subject's history. Options with short codes are familiar, options with long codes novel. Conservatism and innovation become
+measurable: a procedure can report the code length of what it adopts, and can reserve part of its population for options whose code
+length exceeds a declared bound, which keeps the horizon of expectation in Koselleck's sense open while the space of experience directs
+the search.

@@ -1,0 +1,138 @@
+\section{Scope and Architecture of the Integrative Workbench}
+\label{sec:workbench}
+
+\subsection{Simulator Coverage across Substrate Families}
+
+The workbench integrates the simulators in the physical-computing domain of an open scientific-software infrastructure.
+The domain describes a substrate as a computer and maps a task onto it through a pipeline modelled on retargetable
+compilers: a task specification, an optional intermediate representation, a compiler, a schedule, a runtime and a backend.
+The simulator provides the initial backend for each implemented family.
+
+Tables~\ref{tab:families}--\ref{tab:families-rest} identify the simulated substrates and the climate applications proposed in their source texts.
+Thermal, geophysical, plasma and infrastructure models extend the domain's original classification; a provisional language
+family covers discourse and social systems. Robot swarms remain outside the implemented simulator collection.
+Figures~\ref{fig:gallery}--\ref{fig:gallery-3} illustrate the coverage through trajectories evaluated at the experiments' defaults, including
+circulation, reaction-network states, oscillation, hysteresis, attractors, annealing and adoption. The common representation
+is a dynamical state paired with a declared readout that specifies its computational interpretation.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{gallery-1.pdf}
+\caption{Representative model trajectories for fluid, chemical, molecular, thermal, mechanical and soft-matter systems. Curves use the stored default configurations, with variables and units supplied by the simulators.}
+\label{fig:gallery}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{gallery-2.pdf}
+\caption{Representative model trajectories for photonic, spintronic, memristive, probabilistic, analogue-electronic and quantum systems. These are numerical realisations of the declared models.}
+
+\label{fig:gallery-2}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{gallery-3.pdf}
+\caption{Representative model trajectories for living, learning, geophysical, plasma, infrastructure and provisional language systems. Their task interpretations depend on the encoding and readout specified for each experiment.}
+
+\label{fig:gallery-3}
+\end{figure}
+
+\begin{table}[!t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Scope of the substrate models and the climate applications proposed in the source texts.}
+\label{tab:families}
+\begin{tabular}{@{}L{25mm}L{78mm}L{48mm}@{}}
+\toprule
+Family & Simulated substrates & Proposed climate roles \\
+\midrule
+fluids & wave tanks and flumes as reservoirs, a rotating annulus, the two-box overturning, capillary mazes and memories, bubble and Coandă logic, Phillips's machine, Faraday waves, walking droplets, foams, a river's division of a flood & analogue models of the ocean and atmosphere, tipping of the overturning, observing networks, water management \\
+chemical & the Oregonator and BZ media, coupled BZ cells, reaction networks run exactly and on dual rails, electrochemical oscillators, a thermochemical latch, chemical sensors warning of a fold & sensors that compute, early warning, low-power reservoirs \\
+molecular & strand displacement, seesaw gates, the PEN predator--prey, self-assembly that records its history & molecular sensing and diagnostics \\
+thermal & thermal diodes and transistors, radiative switches under the sky, phase-change cells, heat waves that compute, waste heat as a reservoir & computing with waste heat, passive control of buildings \\
+mechanical & elastic reservoirs, snap-through latches, hysterons, metronomes, resonant filters, transition waves, fatigue & structural sensing, vibration harvesting \\
+soft matter & active nematics braided by traps, hydrogel and liquid-crystal cells & sensing, low-energy displays \\
+photonics & interferometer meshes, diffractive networks, delay reservoirs, coherent Ising machines, Kerr combs, correlators, optics before the converters & matrix products for models and emulators, sensing before conversion \\
+spintronics & spin-torque oscillators, stochastic junctions, majority gates, skyrmion tracks, memory cells & reservoirs and sampling at low power \\
+memristive & crossbars, bounded and HP memristors, ionic channels, Mott oscillators & matrix products in memory \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Substrate-model scope and proposed applications, continuing Table~\ref{tab:families}.}
+\label{tab:families-rest}
+\begin{tabular}{@{}L{25mm}L{78mm}L{48mm}@{}}
+\toprule
+Family & Simulated substrates & Proposed climate roles \\
+\midrule
+probabilistic & p-bits, Boltzmann learning, thermodynamic solvers & sampling for ensembles and uncertainty \\
+analogue electronics & Lorenz's machine, oscillator Ising machines, analogue reservoirs & solvers of differential equations \\
+quantum & variational eigensolvers, cluster-state gates, Rydberg arrays, a fault-tolerant plant, spin reservoirs & chemistry of catalysts (nitrogenase's cofactor), optimisation \\
+living & microbial reservoirs, \emph{Physarum}, stomata, gene circuits, bioelectric patterns, quorum sensing, biosensors, mycelium & biosensing, adaptive networks, plants as computers \\
+learning networks & resistor, tube and spring networks that learn by local rules & self-adjusting infrastructure \\
+geophysical & an observer of a growing medium, the seismic coda of the crust, enhanced rock weathering & monitoring of the subsurface, carbon removal \\
+plasma & an Alfv\'en waveguide, a tearing mode and its coils & control of fusion devices \\
+infrastructure & a grid that averages its deficit, the delay a controller may have, a district's heating loops as a delay line & computing with the grid and the city \\
+language (provisional) & belief diffusion, concept complexes, discourse chains, framing, grammars, semantic energy, social tipping & social systems and their tipping \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Specification of the Experiment Interface}
+
+An \emph{experiment} supplies a common interface between a family-specific simulator and the workbench. Its specification
+identifies the substrate, implementation header, model, sources and task, together with parameter ranges and defaults.
+It also selects an energy profile, a matched digital baseline and a rule for repetition. The available digital references
+represent a scalar core at 45~nm using 32-bit floating-point arithmetic or, for results with few bits, 8-bit integers.
+Repetition is specified as averaging to a target error, repeated attempts to a stated confidence, or a single run.
+
+A run returns named values and units, series and fields for visualisation, and assessments of claims from the source texts.
+A claim record identifies the statement and its source location, assigns a verdict of holds, fails or undecided, and reports
+the numerical basis for that verdict. The result also states the model's limits and the \emph{workload} used by the energy
+account in Section~\ref{sec:account}. This workload records duration, primitive dissipation where computed (otherwise
+operation counts), input and output samples and bits, erased bits, error or success probability, delivered drive power and
+memory traffic. Reference operation counts and memory traffic specify the digital computation against which the result is
+compared. These declarations make the task and accounting assumptions inspectable alongside the simulator output.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm,
+  sm/.style={draw=ink, rounded corners=1.5pt, fill=white, inner sep=3pt, align=center, font=\footnotesize,
+    minimum width=42mm, minimum height=13mm},
+  dat/.style={sm, draw=rule, fill=white}]
+  \node[dat] (decl) at (0,0) {experiment declared:\\substrate, model, sources,\\parameters, task, rule};
+  \node[sm] (sim) at (54,0) {simulator:\\the domain's C++\\on the foundations' laws};
+  \node[dat] (res) at (108,0) {result: values, series,\\claims with verdicts,\\limits, workload};
+  \node[dat] (prof) at (0,-26) {profile: keys with\\intervals, grades\\and sources};
+  \node[sm] (acc) at (54,-26) {energy account:\\bounds and missing terms};
+  \node[dat] (base) at (108,-26) {matched baseline:\\a digital processor's\\profile and workload};
+  \node[dat] (ver) at (54,-48) {verdicts at the core\\and at the wall plug:\\superior, inferior, undecided};
+  \draw[arrow] (decl) -- node[lab, above=1pt] {run} (sim);
+  \draw[arrow] (sim) -- (res);
+  \draw[arrow] (res.south west) -- node[lab, sloped, above=1pt] {workload} (acc.north east);
+  \draw[arrow] (res) -- node[lab] {its digital\\operations} (base);
+  \draw[arrow] (prof) -- (acc);
+  \draw[arrow] (acc) -- (ver);
+  \draw[arrow] (base.south) |- node[lab, pos=0.25] {its account} (ver.east);
+\end{tikzpicture}
+\caption{The contract of an experiment and what is made of it. A run returns a result whose workload the account books under
+the experiment's profile; the same workload, read as the operations and memory traffic a digital processor would need, books the
+matched baseline; the two accounts give the verdicts of Section~\ref{sec:verdicts}. The diagram separates experiment declarations, simulator outputs and comparative accounting.}
+\label{fig:contract}
+\end{figure}
+
+\subsection{Software Integration through Shared Foundations}
+
+The simulators compose physical laws from the infrastructure's theoretical-physics foundation. Readout fitting and
+comparisons with the linear twin and delay line use its inference foundation (Section~\ref{sec:baselines}). Shared
+implementations provide a consistent basis for laws and statistical procedures used across families.
+
+The API composes these simulators through separately compiled family engines and an energy-accounting engine. Family-level
+compilation confines rebuilds to the affected implementation. A Python client combines an experiment run with its energy
+account; the study reported here uses that client. The Emerging Computing Workbench exposes the same composition through
+parameter controls, output visualisations, stage-level accounts, physical bounds and records of assumptions. Its Hardware
+view extends the account to the device systems introduced in Section~\ref{sec:hardware}.

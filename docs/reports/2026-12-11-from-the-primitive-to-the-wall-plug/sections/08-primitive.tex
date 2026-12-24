@@ -1,0 +1,138 @@
+\section{Decomposition of Energy per Verified Result}
+\label{sec:primitive}
+
+\subsection{Core Energy as a Share of the Total}
+
+The energy decomposition establishes how much of a verified result is attributable to the computational primitive.
+A positive lower energy bound is available for \val{n-costed} of the \val{n-experiments} experiments. The
+\val{n-uncosted} remaining experiments (\val{n-uncosted-language} in the provisional language family and
+\val{n-uncosted-other} elsewhere) omit energy information or express it in a form the account cannot evaluate. Of the costed accounts, \val{n-core-booked} book a core and
+\val{n-core-missing} do not: their profiles leave the primitive undeclared, most often (\val{core-missing-chem} times) in the
+chemical and molecular families, whose texts give the free energy of a reaction but not the energy of the run in which it
+computes. For accounts with a priced core (Figure~\ref{fig:shares}), the arithmetic midpoint of its share enclosure is below one percent in
+\val{core-below-1pc} of \val{n-core-booked} accounts and less than a thousandth in \val{core-below-01pc}; the median share is
+\val{core-share-median}, and the least \val{core-share-min}. It exceeds half the total in \val{core-above-half} cases, indexed in Appendix~\ref{app:traceability}. These are substrates whose primitive is itself costly (a melting wax pixel, a Mott switch, a phase
+change, a thermal diode carrying its heat) or whose profiles declare little else.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{shares.pdf}
+\caption{The primitive's share of one verified result, for every account that books a core, ordered by the midpoint of the
+share; each line is the share's enclosure (the quotient of the stages' ends) and each dot its midpoint.}
+\label{fig:shares}
+\end{figure}
+
+\subsection{Dominant and Missing System Costs}
+
+Dominant stages identify the system costs that constrain improvements to energy efficiency. Table~\ref{tab:stages} and
+Figures~\ref{fig:stages}--\ref{fig:stages-4} identify the largest stage at the midpoints of the declared parameters. The waiting between results (\stage{idle}) is largest in \val{dom-idle} accounts, the controller in
+\val{dom-control}, the drive, the consumables and the making of the device in \val{dom-drive}, \val{dom-consumables} and
+\val{dom-embodied}, and the core in only \val{dom-core}. The stage most often missing is \stage{embodied}, in
+\val{miss-embodied} accounts: the energy of making a substrate is rarely stated, and for substrates made in a laboratory it is
+often not known. In all, \val{n-with-missing} of the costed accounts have at least one stage missing, so that their totals are
+lower bounds.
+
+Figure~\ref{fig:dominant} crosses each account's family with its largest stage. The waiting leads in \val{dom-fluids-idle} of the
+\val{dom-fluids-n} fluid accounts, and is the most frequent largest stage in \val{dom-fam-idle} of the \val{dom-fam-n} families.
+Chemical substrates are led instead by what they use up and what they are made of: \stage{consumables} in \val{dom-chem-cons}
+and \stage{embodied} in \val{dom-chem-emb} of \val{dom-chem-n} accounts, the reagents of a run and the making of a reactor. The
+spintronic substrates are led by \stage{\val{dom-spin-stage}} in \val{dom-spin-n} of \val{dom-spin-total}: the bits moved to
+and from memory cost more than any other stage, the junctions' switching included. The core leads somewhere in only \val{dom-core-fams} families.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.94\textwidth,height=0.45\textheight,keepaspectratio]{dominant.pdf}
+\caption{The largest stage of each account at its midpoints, by family: each cell counts the accounts of that family led by that
+stage, toned by the count in the stage's ink.}
+\label{fig:dominant}
+\end{figure}
+
+That the waiting dominates so often reflects how the substrates are used, not their physics. A substrate that waits
+draws its standby power for $(1-u)/u$ of its active time, and the profiles declare utilisations, when they declare any, from a
+tenth to nine tenths, as is common for a data centre's servers \citep{barroso2018datacenter}; at a tenth, the waiting is nine
+times the active time. Figure~\ref{fig:utilisation} shows six accounts as the utilisation varies: the energy per result of a
+substrate whose idle stage dominates falls in proportion to $1/u$ until the active stages take over, and that of one whose
+consumables or core dominate changes little.
+
+\begin{table}[!t]
+\centering\small
+\caption{The stages: how often each is the largest of an account at its midpoints, and how often it is missing.}
+\label{tab:stages}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Times largest & Times missing \\
+\midrule
+\tablebody{tables/stages.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{stages-1.pdf}
+\caption{Stage contributions at parameter midpoints, grouped by experiment. Darkness represents the logarithm of the stage share; hatching marks missing terms, a dash an explicitly zero term and a circle the largest stage. These point summaries accompany the interval-valued accounts.}
+\label{fig:stages}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{stages-2.pdf}
+\caption{Stage contributions at parameter midpoints, grouped by experiment. Darkness represents the logarithm of the stage share; hatching marks missing terms, a dash an explicitly zero term and a circle the largest stage. These point summaries accompany the interval-valued accounts.}
+
+\label{fig:stages-2}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{stages-3.pdf}
+\caption{Stage contributions at parameter midpoints, grouped by experiment. Darkness represents the logarithm of the stage share; hatching marks missing terms, a dash an explicitly zero term and a circle the largest stage. These point summaries accompany the interval-valued accounts.}
+
+\label{fig:stages-3}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{stages-4.pdf}
+\caption{Stage contributions at parameter midpoints, grouped by experiment. Darkness represents the logarithm of the stage share; hatching marks missing terms, a dash an explicitly zero term and a circle the largest stage. These point summaries accompany the interval-valued accounts.}
+
+\label{fig:stages-4}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{utilisation.pdf}
+\caption{Energy per result at the midpoints as the utilisation varies, over its value at full use, for six substrates. Idle and
+embodied energy fall as $1/u$; the other stages are unchanged.}
+\label{fig:utilisation}
+\end{figure}
+
+\subsection{Sensitivity to Declared Parameters}
+
+The tornado of each account ranks its keys by how far the total's logarithm moves across each key's interval. Over the
+\val{n-tornado} accounts with a tornado, the key at the top is the controller's power in \val{top1-control-power}, the
+standby power in \val{top1-idle-power}, the utilisation in \val{top1-utilisation} and the consumables' energy in
+\val{top1-consumable-energy} (Table~\ref{tab:tornado}); the utilisation is among the top three in \val{top3-utilisation}, and
+the facility's $\PUE$ in \val{top3-pue}. Overhead parameters therefore dominate sensitivity of the total.
+
+\begin{table}[!t]
+\centering\small
+\caption{The keys that move an account most: how often each is first in its account's tornado, and how often among the first
+three.}
+\label{tab:tornado}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Key & Code & Times first & Times in top three \\
+\midrule
+\tablebody{tables/tornado.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evidence Grades and Measurement Priorities}
+
+Of the \val{grades-total} figures in the \val{grades-profiles} profiles the accounts use, \val{grades-c} are of grade C,
+declared with a reason; \val{grades-b} are of grade B, and none is of grade A, measured. Every key at the top of a tornado
+(\val{top1-grade-c} of \val{n-tornado}) is of grade C. With a stage counted as declared when any figure it reads at a value
+above zero is of grade C, the median share of an account's total, at its midpoints, that lies in declared stages is
+\val{declared-share-median}, and in \val{declared-share-one} of \val{declared-share-n} accounts it is the whole. The dependence on declared inputs limits empirical interpretation and identifies priorities for measurement
+(Section~\ref{sec:climate}).

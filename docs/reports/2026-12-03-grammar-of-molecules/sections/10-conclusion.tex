@@ -1,0 +1,37 @@
+\section{Conclusion}\label{sec:conclusion}
+
+A molecule of treewidth at most three can be written one atom at a time, each atom the apex of an edge, a triangle or a
+tetrahedron glued along a face of what is already there, with rings as fans of triangles on edges that are no bonds.
+Stated formally, this is a grammar of hyperedge replacement whose nonterminals are faces with a count of the cones they
+carry, with three schemata of productions (a root, a glue, a close); its derivations in the order of growth correspond
+one to one to words, its richer contexts are application conditions, and valence can be carried in its nonterminals
+exactly. With a canonical reading, a molecule is one word over an alphabet of a few dozen letters. Only cages of
+treewidth three that cannot stay connected while they are written are left out, \val{residue-qm9}, \val{residue-zinc} and
+\val{residue-moses} molecules in collections of \val{n-qm9}, \val{n-zinc} and \val{n-moses}.
+
+On such words a stochastic grammar was read at nested levels of context and priced in bits on molecules it had not
+seen. Within a collection, each level saves bits: the parent of a face most, the valence left more than the length of
+a ring, and the number of atoms so far a few bits more. That last level also moves the body of the law of drawn sizes
+to the collection's. Across collections the richer contexts cost bits, and a neural model of strings remains well
+ahead. By Courcelle's theorem none of these contexts enlarges what can be derived: the ladder is a ladder of laws,
+not of languages.
+
+On the side of meaning, eight properties of QM9 were read as sums over the parts of a derivation. Among molecules made
+of the same atoms and bonds, which no function of those parts can tell apart, the productions of the derivation
+together with the productions they came from tell \val{told-energy-parent} of the differences in atomisation energy and
+\val{told-gap-parent} of those in the HOMO--LUMO gap. In the energies they do better than any function of atoms and
+bonds could. Molecules sharing every production and every parent can still differ widely when their pieces are
+assembled differently, as when two carbonyls are conjugated in one and apart in the other. Molecules sharing a whole
+canonical word agree to the archive's last digit.
+
+The hypothesis that a derivation decides what a molecule means therefore holds in degrees, measured here, and is
+bounded by the equivalence the grammar quotients by. A grammar of constitutions gives mirror images one derivation, so
+the hypothesis in its strongest form, isomorphic structures told apart by their generation, needs a finer grammar. Three
+were stated formally: letters that carry the orientation of the simplex they complete, nonterminals that are orbits of
+faces under the symmetries of the molecule so far, and labels that carry the rigid motion placing each apex. The first is
+built: on ZINC250k its oriented words are exactly as many as the configurations, every pair of stereoisomers that shared
+a word now has two, a reflection reverses every sign, and a sign costs nearly its whole bit given its local context. In
+the second, the choice between two enantiotopic faces of a symmetric molecule is a recorded step of one bit, the bit that
+separates the glycerol phosphates of bacteria and of archaea. Learning grammars of configurations and of conformations
+on these readings, their algebra of operators, and the historical reading of derivations as syntheses or foldings, are
+the work this paper leaves open.

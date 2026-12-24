@@ -1,0 +1,86 @@
+\section{Introduction}\label{sec:introduction}
+
+\subsection{The Continuation of Generativity}
+
+A living thing is generative: it goes on producing what is new, what holds and what is its own, and it continues
+to do so beyond its own life. The author's working papers characterise this continuation in two routes. The
+generativity of living processes continues through recursive renewal, and through relations that enable activity
+across participants \citep{huang2026mechanism}; life is a historically constituted object whose organisation tends
+to the continuation of its generativity, and reproduction and historically consequential coupling extend generative
+activity beyond the original organism \citep{huang2026prolonging}. This paper concerns the first route in one of its
+forms. A genome is small beside the organism it specifies. Reproduction copies the small thing faithfully and grows
+the large one again, through a development, a dynamical process that depends on its context
+\citep{alberch1991,pigliucci2010}, draws on a finite budget \citep{stearns1992} and runs on inherited machinery
+\citep{cavaliersmith2000}. What is carried from one generation to the next
+is a compact material of high generativity, and the body is made again from it.
+
+\subsection{The Evolution of a Large Project}
+
+Projects made by people and by language-model agents are now large: a repository of many libraries, a research
+programme with its records, a body of papers. Evolutionary methods applied to such projects meet their size. A
+direct encoding makes the whole project the chromosome, so that every evaluation, and every copy, handles the whole. Genetic improvement evolves edits to an existing program in place of the program itself \citep{petke2018}.
+Systems in which a language model proposes the variations evolve functions, whole files and agent repositories, each
+candidate being the artefact or a patch to it \citep{lehman2022,romeraparedes2024,novikov2025,zhang2025}. Generative and developmental encodings evolve a compact generator, a
+grammar, an L-system or a pattern-producing network, from which a large phenotype is grown
+\citep{oneill2001,hornby2002,stanley2007}; their formalisms are designed in advance for a class of phenotypes, and
+their advantage holds on regular problems and fades on irregular ones \citep{clune2011}.
+
+The thesis of this paper is that a large project can be evolved through the material from which it can be generated
+again. A weighted grammar is the first candidate. It is compact and compositional; its derivation serves as a
+development; and grammar induction recovers a grammar from what it generated, with a theory of the trade between
+replaying a sample and generalising beyond it \citep{stolcke1994,grunwald2007,delahiguera2010}. When a project is
+made by agents, the record of its acts is itself a structure that a grammar can describe, a complex whose vertices are
+events of many kinds, whose edges are couplings and whose faces are primitives, after the author's
+event--coupling--primitive model, in which a complex records generated structure and a separate generative grammar
+states the transformations it admits \citep{huang2026prolonging,huang2026cw}: which agent asked which
+agent for what, what a person asked, what was generated, committed and accepted, and how the workspace grew from a
+list of publications into a body of work. A grammar of that record encodes the process that made the project, as a
+genome encodes a development, and the variations of evolution then act on the process.
+
+\subsection{Contributions}
+
+\begin{enumerate}
+\item An account of the mechanisms by which life prolongs generativity through heritable material and development,
+each paired with an algorithmic counterpart and with the limit of the analogy (Section~\ref{sec:life}).
+\item A formal language of records (Section~\ref{sec:grammars}): an ontology of events; records as typed
+event--coupling--primitive complexes, their schema a category verified by the infrastructure's foundation of category
+theory; grammars of records with their terminals, nonterminals and productions; derivation and reduction; invariance
+under a group; and induction by compression and merging.
+\item Representations of a record and two versions of its grammar (Section~\ref{sec:versions}): a geometric version,
+a variant of the geometric graph grammars of \citet{fiser2016} that reads a record drawn in the plane of time and lanes
+and tells the rhythm of work from its tempo; and a spin-foam version, which weighs each derivation by a state sum over
+the record's 2-complex, measures the record's closed shells, factorises over a derivation when faces stay within
+productions, becomes a probabilistic grammar when tilted by relative weights, and is computed by elimination along the
+derivation when faces cross productions.
+\item A model of what a grammar is worth and costs (Section~\ref{sec:model}): development by a machinery under an
+environment, with draws keyed by address; generativity at a time and accumulated; evolution over materials with reserved
+acts kept as holes; the cost of re-derivation; and the debt of generativity as a divergence.
+\item Prototypes (Section~\ref{sec:prototypes}) that check three propositions of the model on enumerated and sampled cases,
+evolve a project through three epochs of its environment with the cost of re-derivation counted, induce grammars from
+a real record, induce a grammar of records from records of a planted grammar by compression and merging, induce the
+geometric version from records drawn in lanes, and compute the spin-foam version exactly, checking the propositions of
+both versions.
+\item A discussion of the engineering challenges, of the limits of the thesis, and of the channels by which
+generativity is carried outside the individual, the subject of the companion paper \citep{huang2026outside}
+(Section~\ref{sec:discussion}).
+\end{enumerate}
+
+Twelve propositions and two corollaries are proved in Appendix~\ref{app:proofs}.
+
+\subsection{The Scope of the Claims}\label{sec:scope}
+
+The claims are those of a design with measurable criteria. A record of a project supplies positive examples only,
+so that generalisation must come from a prior or from negative evidence \citep{gold1967}; the smallest grammar of a
+sample is hard to find \citep{charikar2005}; and the divergence between two stochastic grammars is undecidable in
+general \citep{delahiguera2014}. The model therefore defines its quantities exactly and computes them, where it
+computes them, on surrogates whose nature it states.
+
+\subsection{Organisation}
+
+Section~\ref{sec:background} places the paper among the work it draws on. Section~\ref{sec:life} reads the
+mechanisms of continuation. Section~\ref{sec:grammars} states the formal language of records,
+Section~\ref{sec:versions} its representations and the geometric and spin-foam versions of its grammar, and
+Section~\ref{sec:model} the model of generativity, development and evolution; Section~\ref{sec:prototypes} reports
+the prototypes, and Section~\ref{sec:discussion} discusses challenges, limits and the companion paper.
+Appendix~\ref{app:proofs} holds the proofs, Appendix~\ref{app:reproduction} the settings of the prototypes, and
+Appendix~\ref{app:preparation} the preparation of the paper.

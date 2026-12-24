@@ -1,0 +1,284 @@
+\section{The Formal Model}\label{sec:model}
+
+The model is an ecosystem: populations that each keep a practice, lineages that each hold a generative material,
+carriers outside the lineages, and relations among the populations. Generativity is measured as it is in the companion
+paper, by what is new, holds and is the project's own \citep{huang2026grammars}; here the practice of a population
+decides what holds, and the ecosystem's generativity is the extent to which its populations go on meeting the needs of
+their practices as the practices change. Proofs are in Appendix~\ref{app:proofs}.
+
+\subsection{Practices, Materials and Development}
+
+\begin{definition}[Practice and needs]\label{def:practice}
+Let $\Sigma$ be a finite set of kinds of event, with a start $\vdash$ and an end $\dashv$, and let $\mathcal{B} =
+(\Sigma \cup \{\vdash\}) \times (\Sigma \cup \{\dashv\})$ be the set of \emph{transitions}. A \emph{record} is a word
+$r = r_1 \cdots r_n$ over $\Sigma$, and its transitions are $\beta(r) = \{(\vdash, r_1), (r_1, r_2), \dots, (r_{n-1},
+r_n), (r_n, \dashv)\}$. A \emph{practice} is a set $\pi \subseteq \mathcal{B}$ of allowed transitions; a record
+\emph{holds} under $\pi$, written $r \models \pi$, when $\beta(r) \subseteq \pi$, and a record that fails is refused
+at its first transition outside $\pi$. A \emph{segmentation} cuts each record into \emph{units}, consecutive
+subwords that the practice treats as pieces of work. The \emph{needs} of $\pi$ form a finite set $N(\pi)$ of words that
+hold under $\pi$, the units of work the practice asks for; a set of records \emph{meets} a need when the need is a unit
+of a record of the set that holds.
+\end{definition}
+
+The language $L(\pi) = \{r : r \models \pi\}$ is strictly 2-local, the lowest level of the local branch of the
+subregular hierarchy \citep{rogers2011}: membership is decided by the transitions alone. In the prototypes a unit is a cycle of work
+beginning with an ask, and a practice is assembled from components: the alternatives of work it admits, whether a
+review is required, optional or absent, and whether a note is required, optional or absent
+(Section~\ref{sec:p-setting}).
+
+\begin{definition}[Material, development and continuation]\label{def:material}
+A \emph{material} is a weighting $w : \mathcal{B} \to [0, \infty)$; its \emph{held} transitions are $H(w) = \{b :
+w(b) \ge \theta\}$ for a threshold $\theta > 0$, and it is the weighted right-linear grammar with a start
+$\langle \vdash \rangle$ and a nonterminal $\langle x \rangle$ for each kind $x$, whose production $\langle x \rangle \to
+y\,\langle y \rangle$ has weight $w(x, y)$ and whose production $\langle x \rangle \to \varepsilon$ has weight
+$w(x, \dashv)$. \emph{Development} draws a record by a walk from $\vdash$ that chooses each next kind with
+probability proportional to the weights of the held transitions leaving the current one, until it reaches $\dashv$,
+reaches a cap on length, or reaches a kind whose leaving transitions all lie below the threshold; its \emph{cost} is
+the number of events it develops. A lineage
+\emph{continues} by
+\begin{enumerate}[label=(\roman*)]
+\item reinforcement: each transition of a record that held gains $\rho$, and each transition before the refused one
+of a record that failed, or of a record left unfinished, gains $\rho'$, since the report shows it allowed;
+\item pruning: the refused transition of a record that failed is set to zero;
+\item mutation and decay: with probability $\mu$ one transition drawn uniformly from those of the practices'
+components is raised to a held weight, and every weight is multiplied by $\delta \in (0, 1)$;
+\item replacement: with probability $\chi$ the lineage whose records held least is replaced by a founder, a copy of the
+lineage whose records held most with one mutation, which takes the place of the founder's mutation of step (iii).
+\end{enumerate}
+\end{definition}
+
+A lineage thus learns its practice from its own evidence, positive and negative, as an informant teaches
+\citep{gold1967}: a refused transition is pruned at once, and a transition that records cease to use fades
+geometrically, below
+the threshold after $\lfloor \log(\theta / w) / \log \delta \rfloor + 1$ generations from a weight $w \ge \theta$. A practice that changes
+leaves the lineage's material stale, and a practice that returns finds it forgotten.
+
+\subsection{Carriers}
+
+\begin{definition}[Carriers]\label{def:carriers}
+Let each population $k$ have lineages $I_k$. The carriers are:
+\begin{enumerate}[label=(\alph*)]
+\item a \emph{journal} $J_k$ of static records: each generation every lineage deposits some of its records that held;
+each entry is sealed, $s_i = \mathrm{SHA\text{-}256}(s_{i-1} \,\|\, c_i)$ for its content $c_i$, survives each
+generation with probability $a$, and is read by a uniform choice among the live entries; a reader that verifies
+recomputes the seal and refuses an entry whose content was altered; a read record's transitions gain $u$ in the
+reader's material;
+\item a \emph{seed bank} of generators: periodically the material of the lineage whose records held most is deposited,
+sealed; a founder develops a few trial records from each of several banked materials and from the copy it would
+otherwise take, and keeps the material whose trials held most, a re-recognition by development;
+\item \emph{shared experience}: within a population, each lineage's refusals prune the refused transitions in every
+lineage, and the transitions of each lineage's records that held gain $u$ in the others';
+\item a \emph{commons} $Q$ across populations: each lineage submits some of its records that held; a submission of
+population $k$ is admitted when it holds under the practice of an evaluator $e$ seated with probability $E_e$, the
+power of $e$; a reader of population $k$ reads with probability $A_k$, its access, chooses a source population $l$
+with probability proportional to its trust $T_{kl}$ (its own records with weight one), and takes up a record of $l$
+admitted to $Q$; entries survive each generation with probability $a_Q$.
+\end{enumerate}
+\end{definition}
+
+\subsection{Relations among Populations}
+
+\begin{definition}[Relations]\label{def:relations}
+Let $q_k$ be the share of population $k$'s submissions admitted in a generation, with $q_k = 0$ when $k$'s
+submissions in a generation number zero, and $\tilde{q}_k$ its exponentially smoothed value, the \emph{recognition} of $k$. Each
+relation is a switch, set or left fixed in each arm of the prototypes. The relations are:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{power} $E \in \Delta^{K-1}$, which follows recognition: $E'_k = (1 - \eta) E_k + \eta\, E_k \tilde{q}_k /
+\langle E, \tilde{q} \rangle$;
+\item the \emph{budget} of development, $N_k = N B_k$ records in all for population $k$, rounded to a whole number per
+lineage, with $B = E$ when the budget follows power and $B_k = 1/K$ otherwise; and the \emph{access}
+$A_k = \tilde{q}_k / \max_l \tilde{q}_l$ when access follows recognition, $A_k = 1$ otherwise;
+\item \emph{trust} $T_{kl} \in [T_{\min}, 1]$, which rises by $\lambda^{+}$ for each record of $k$ that holds and contains
+transitions that $k$ took up from $l$, and falls by $\lambda^{-}$ for each record of $k$ refused at such a transition;
+\item \emph{dependence}: records with a survey need a service that a partner population $p$ maintains at a cost of
+$m_c$ records per generation, which it does while its budget is at least $m$, its \emph{maintenance threshold}; the
+partner's own records are exempt from it;
+\item \emph{accountability}: a refused submission is appealed with probability $\alpha$ to a second evaluator drawn
+uniformly among the others; every share of power is capped at $c$; and floors give $B_k = \varphi/K + (1 - \varphi)E_k$
+and $A_k = \varphi_A + (1 - \varphi_A)\tilde{q}_k / \max_l \tilde{q}_l$;
+\item \emph{responsible closure}: a partner that withdraws hands its service on to those who depend on it, after a
+delay during which the service is lacking, each of whom then maintains it at a cost; under closure a withdrawal is
+final.
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+  lin/.style={circle, draw=sage, fill=sagepale, minimum size=7.5mm, inner sep=0pt, font=\scriptsize},
+  car/.style={draw=ink, rounded corners=2pt, inner sep=3pt, font=\scriptsize, align=center, minimum height=7mm},
+  pop/.style={circle, draw=ink, fill=paperfill, minimum size=8mm, inner sep=0pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=1.5mm]}, ink},
+  darr/.style={-{Stealth[length=1.5mm]}, ink, dashed},
+  lab/.style={font=\scriptsize, text=ink, fill=white, inner sep=1pt}]
+% (a) a population
+\draw[ink!50, rounded corners=4pt] (0, 0) rectangle (6.9, 5.35);
+\node[font=\scriptsize, anchor=west] at (0, 5.65) {(a) a population $k$};
+\foreach \i/\x in {1/1.0, 2/2.45, 3/3.9, 4/5.4} {\node[lin] (w\i) at (\x, 3.75) {$w_{\i}$};}
+\draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}, sage, thick] (w1.north) to[bend left=22] node[lab, above=1pt, text=sage] {shared experience} (w4.north);
+\node[car, fill=orchidpale] (prac) at (3.2, 2.3) {practice $\pi_k$};
+\foreach \i in {1,...,4} {\draw[arr] (w\i.south) -- (prac.north);}
+\node[car, fill=sandpale] (jour) at (1.3, 0.75) {journal $J_k$};
+\node[car, fill=slatepale] (bank) at (5.4, 0.75) {seed bank};
+\draw[arr] (prac.south west) -- node[lab, pos=0.45] {held} (jour.north east);
+\draw[darr] (jour.north) -- node[lab, left=1pt, pos=0.5] {read} (w1.south);
+\draw[arr] ([xshift=2.5mm]w4.south) -- node[lab, right=1pt, pos=0.5] {deposit} ([xshift=2.5mm]bank.north);
+\draw[darr] ([xshift=-2.5mm]bank.north) -- node[lab, left=1pt, pos=0.5] {revive} ([xshift=-2.5mm]w4.south);
+% (b) the ecosystem
+\begin{scope}[xshift=11.0cm, yshift=2.3cm]
+\node[font=\scriptsize, anchor=west] at (-3.6, 3.35) {(b) the ecosystem};
+\node[car, fill=orchidpale] (Q) at (0, 0) {commons $Q$\\ evaluator seated $\propto E$};
+\node[pop] (p1) at (90:2.05) {1};
+\node[pop] (p2) at (162:2.05) {2};
+\node[pop] (p3) at (234:2.05) {3};
+\node[pop] (p4) at (306:2.05) {4};
+\node[pop, fill=sandpale] (p5) at (18:2.05) {5};
+\foreach \i in {1,...,5} {\draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}, ink] (p\i) -- (Q);}
+\draw[-{Stealth[length=1.4mm]}, rose, dotted, thick] (p5) to[bend left=30] (p4);
+\draw[-{Stealth[length=1.4mm]}, rose, dotted, thick] (p5.east) .. controls (3.6,-1.2) and (0.9,-3.7) .. node[lab, pos=0.22, right=3pt, text=rose] {service} (p3.south);
+\draw[-{Stealth[length=1.4mm]}, rose, dotted, thick] (p5.north) .. controls (2.7,3.75) and (-2.7,3.75) .. (p2.north);
+\end{scope}
+\end{tikzpicture}
+\caption{The model. (a) A population: its lineages hold materials $w_i$ and develop records that its practice judges;
+records that held go to the population's sealed journal and are read again; the best material is deposited in a seed
+bank, from which founders revive materials by trial development; lineages share their evaluations. (b) The ecosystem:
+each population submits records to a commons, admitted by an evaluator seated in proportion to power, and reads from
+it according to its access and its trust in each source; power follows recognition, access follows recognition and
+budgets follow power, and population 5 maintains a service, the survey, on which the populations whose work includes a
+survey depend, populations 2, 3 and 4 in epoch 1.}
+\label{fig:model}
+\end{figure}
+
+Power here is power over evaluation and over the conditions of continuation, which the model operationalises from
+the sources of power the author's working paper names, control over the conditions through which projects continue
+among them \citep{huang2026evaluative}: an evaluator seated with probability $E_e$ decides by its own practice which
+contributions enter the commons, and a budget proportional to $E_k$ decides how much each population can go on
+developing. Recognition feeds power, and power feeds recognition, since a population whose practice resembles the
+powerful evaluators' is admitted more often. Accountability operationalises the bounded, answerable authority that
+the same paper argues for as a hearing for what was refused, a bound on any one population's share, and floors under
+every population's continuation and access.
+
+\begin{definition}[Generativity of an ecosystem]\label{def:measures}
+The \emph{recall} $R_k(t)$ of population $k$ in generation $t$ is the share of the needs of its practice met by its
+records of that generation. The \emph{generativity of the ecosystem} is $\bar{R}(t) = K^{-1} \sum_k R_k(t)$. Over an
+epoch, with $\bar{R}_k$ the mean of $R_k(t)$ over its generations, the ecosystem's \emph{worst-off} value is
+$\min_k \bar{R}_k$ and its \emph{inequality} the Gini coefficient of $(\bar{R}_k)$; after a change of practices at
+$t_0$ a population's \emph{recovery time} is the least $s$ for which the mean of $R_k$ over $t_0 + s, \dots,
+t_0 + s + 2$ reaches $0.75$, censored at the next change. Its \emph{cost} is the number of events developed, trials
+included.
+\end{definition}
+
+\subsection{Propositions}
+
+\begin{proposition}[Lifetime with an exterior carrier]\label{prop:lifetime}
+Let a production be held by a lineage and copied into an exterior carrier. In each generation, a production that the
+lineage has lost while its copy survives is taken up at the start with probability $u$; a held production is expressed and then lost by the
+lineage with probability $\ell \in (0, 1]$; and the copy survives with probability $a \in [0, 1)$, independently. The
+expected number of generations in which the production is expressed is
+\[
+  V(\ell, a, u) = \frac{\bigl(1 - a(1 - \ell)\bigr)\bigl(1 - a(1 - u)\bigr)}{\ell\,(1 - a)\bigl(1 - a(1 - \ell)(1 - u)\bigr)} .
+\]
+$V \ge 1/\ell$, with equality exactly when $a = 0$ or $u = 0$; $V$ increases in $a$ when $u > 0$, and in $u$ when
+$a > 0$; and $V \le 1/\ell + a / (1 - a)$, with equality at $u = 1$.
+\end{proposition}
+
+The proposition states the archival function in numbers: exteriority is the copy that survives the lineage's loss,
+task-dependent persistence is $a$, and later availability and uptake together are $u$. When $a = 0$ or $u = 0$, the
+production lives as long as the lineage keeps it, $1/\ell$ generations on average; when both are positive, its
+generative life grows with the carrier's persistence, beyond every bound as $a$ approaches one, and is bounded by the
+lineage's own expected holding plus the carrier's expected remaining life, $1/\ell + a/(1 - a)$, a bound reached when
+uptake is certain.
+
+\begin{proposition}[Text and informant]\label{prop:transfer}
+Let a lineage of population $k$ hold the transitions $H$, and let a population $l$ have the practice $\pi_l$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Records.} Taking up transitions $X \subseteq \pi_l$ from records that hold under $\pi_l$ keeps the
+lineage's valid language or enlarges it: $L(H) \cap L(\pi_k) \subseteq L(H \cup X) \cap L(\pi_k)$; its invalid language $L(H
+\cup X) \setminus L(\pi_k)$ grows when $X$ adds transitions outside $\pi_k$ to a path of $H \cup X$ from $\vdash$ to
+$\dashv$.
+\item \emph{Evaluations.} Pruning transitions $Y \subseteq H \setminus \pi_l$ that $l$ has refused keeps each
+language or shrinks it. It leaves the lineage's held allowed transitions $H \cap \pi_k$ intact exactly when $Y \cap \pi_k =
+\emptyset$, and this holds for every set of refusals from $l$ exactly when $H \cap \pi_k \subseteq \pi_l$.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[A common frame]\label{cor:frame}
+Shared experience within a population of one practice keeps every allowed transition. Across populations, the
+allowed transitions that the refusals of $l$ prune from $k$ are exactly those of $\pi_k \setminus \pi_l$ that $k$ holds
+and at which records of $l$'s lineages were refused; the refusals may also prune transitions outside $\pi_k$.
+\end{corollary}
+
+Records and evaluations are thus asymmetric. A record can only add what it shows, so it keeps every valid record of
+a lineage and may cost it precision; an evaluation can only remove, so it keeps or shrinks the invalid language, and
+may cost a valid record, and with it precision, when the frame of the evaluator differs from the reader's. This is the formal side of the author's
+distinction between evidential warrant and the frame of comparison \citep{huang2026partial}: a refusal is warranted
+for the practice under which it was made.
+
+\begin{proposition}[What a commons carries]\label{prop:commons}
+If every record admitted to a commons holds under the practice $\pi_e^{(t)}$ of the evaluator $e$ that admitted it, at
+its time $t$ of admission, then a lineage that takes up records from the commons takes up only transitions of
+$\bigcup_{(e, t) \in S} \pi_e^{(t)}$, where $S$ is the set of evaluators and times of admission of the records it takes
+up. In particular, when one population $j$ admits every record and its practice stays $\pi_j$, the commons carries only
+transitions of $\pi_j$, and a need of another population that uses a transition outside $\pi_j$ must be met by
+that population's own material, its own carriers or discovery; a commons whose entries persist also carries what was
+admitted before such a concentration.
+\end{proposition}
+
+\begin{proposition}[Lock-in of recognition-following power]\label{prop:lockin}
+Let $s_{kl}$ be the probability that a submission of population $k$ is admitted by evaluator $l$, so that recognition
+is $q = SE$, and let power follow recognition with $\eta \in (0, 1]$, as in Definition~\ref{def:relations}(a) without
+smoothing.
+\begin{enumerate}[label=(\alph*)]
+\item If $s_{kk} > s_{lk}$ for every $l \ne k$, the concentration of all power on $k$ is asymptotically stable, with
+multipliers $(1 - \eta) + \eta\, s_{lk} / s_{kk} < 1$ in the directions of the other populations.
+\item If recognition is exclusive, $s_{kl} = 0$ for $k \ne l$, and $E_k(0) s_{kk}$ has a unique maximiser $k^*$,
+then $E(t) \to e_{k^*}$.
+\item With $s_{kk} = 1$, an appeal of each refused submission with probability $\alpha$ to a second evaluator drawn
+uniformly among the others leaves the concentration on $k$ asymptotically stable whenever $s_{lk} < 1$ and $\alpha
+\bar{s}_{l,-k} < 1$ for every $l \ne k$, where $\bar{s}_{l,-k}$ is the mean of $s_{lm}$ over $m \ne k$.
+\item A cap $c \ge 1/K$ on every share keeps $\max_k E_k \le c$, so that at least $\lceil 1/c \rceil$ populations hold
+power.
+\end{enumerate}
+\end{proposition}
+
+A concentration on a population whose practice admits its own records strictly better than any other population's
+is a trap once reached (part (a)): the evaluator in power admits what resembles its practice, its recognition stays
+high and its power grows. In the prototypes, population 5's practice admits population 3's cycles as fully as its own,
+so a concentration on 5 is invaded by 3. Which population is trapped depends on where the dynamics start and on how
+widely each practice is recognised, whatever the generativity of its practice for the ecosystem. An appeal secures a
+hearing and leaves the trap in place;
+only a bound on authority keeps power plural. When the budget follows power, the trap also decides who can go on
+developing, and the next proposition follows.
+
+\begin{proposition}[Dominance that undermines itself]\label{prop:undermining}
+Let the budget follow power, $N_k = N E_k$, let a partner $p$ maintain a service while $N E_p \ge m > 0$, and let a
+population $j \ne p$ have needs that require the service. If $E(t) \to e_j$, then from some generation on the service
+is withdrawn and $j$'s recall on those needs is zero for as long as $E_j > 1 - m/N$. With a floor
+$\varphi \ge mK/N$ on budgets, the service is maintained for every $E$; with responsible closure, the needs of $j$
+that require the service can be met again once the service is handed on.
+\end{proposition}
+
+Concentrated power thus starves the partners that the powerful depend on, and the loss falls on the powerful
+themselves when their practice returns to needing the partner. The three remedies of symbiosis appear as rules: a
+floor that keeps the partner able to maintain its service, the analogue of sanctions that keep a partner supplying; a
+handing on of the service, the analogue of absorbing the partner's material; and, outside the model, a return to
+autonomy.
+
+\begin{remark}[Integrity converts corruption into loss]
+If each entry of a journal is altered with probability $c'$ per generation and a reader verifies seals, an altered
+entry is refused except with the probability of a collision of SHA-256, and the journal acts as one whose entries
+survive with probability $a(1 - c')$ and carry only unaltered content; a reader that skips verification takes up
+the altered content, which usually adds a transition outside every practice and occasionally makes a combination that
+another practice allows. Verification therefore trades the variation that
+corruption brings for precision, and the prototypes measure both sides.
+\end{remark}
+
+\begin{remark}[The generator as the carrier of context-free generativity]
+For context-free materials, the efficient carrier between lineages is the generator itself: under standard
+cryptographic assumptions, membership queries leave context-free grammars hard to learn \citep{angluin1995}, and they
+lack characteristic samples of polynomial size \citep{delahiguera1997}, so that examples, answers to a learner's
+queries and a teacher's choice of examples all fall short of carrying them efficiently. A generator handed over needs an
+interpreter shared by its maker and its reader \citep{vetsigian2006}, and transfers best when it is self-contained
+\citep{jain1999}. The companion paper's grammars are such generators
+\citep{huang2026grammars}.
+\end{remark}

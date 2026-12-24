@@ -1,0 +1,12 @@
+Edition: technical report
+PDF: 18 A4 pages; matching title typography, author email and date-free title block.
+Keywords: evidence-based policy making; evolutionary governance; categorical verification; provenance; policy transfer.
+Front matter: {"title_abstract_keywords": 1, "report_note_usage_licence_notice": 2, "ai_assistance": 3, "introduction": 4}
+Visual review: rendered report pages reviewed in contact sheets, including licence and AI-assistance pages.
+Caption pages: {"Figure 1:": 6, "Figure 2:": 6, "Figure 3:": 9, "Figure 4:": 9, "Figure 5:": 11, "Figure 6:": 13, "Figure 7:": 14, "Table 1:": 16}
+Layout: plain page style, top floats after introductory prose, numbered equations and semantic references.
+Fonts: embedded; details in pdf-fonts.txt.
+XeLaTeX log: missing-glyph, overfull-box and unresolved-reference checks passed.
+Browser: desktop/mobile layout and internal references passed; [{"width": 1440, "figures": 7, "imagesLoaded": true, "math": 49, "references": 13, "numberedEquations": 11, "brokenReferences": 0, "scrollWidth": 1440}, {"width": 390, "figures": 7, "imagesLoaded": true, "math": 49, "references": 13, "numberedEquations": 11, "brokenReferences": 0, "scrollWidth": 390}]
+Word: keywords, front-matter content, explicit page breaks, figures and native equations checked structurally.
+Licence: CC BY 4.0 for author-original report text and diagrams; existing associated-material terms retained.

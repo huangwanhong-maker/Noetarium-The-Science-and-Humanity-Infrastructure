@@ -1,0 +1,35 @@
+declaration: humanist version 2; 24 kinds, 17 types, 15 blocks (4 boundaries), 31 wires (6 to the next turn)
+check [constraint] the architecture is named and versioned: holds
+check [constraint] names are distinct: holds
+check [constraint] there are registers and stages, each stage ordered and in a declared register: holds
+check [constraint] kinds form a forest without cycles, each in a declared register: holds
+check [constraint] every type lies in a declared register: holds
+check [constraint] every block yields a declared kind that is no example, at a declared stage: holds
+check [constraint] every block yields a kind in its stage's register: holds
+check [constraint] every port has a declared type, and every output's type lies in its block's register: holds
+check [constraint] a boundary has outputs and no inputs; every other block has inputs and outputs: holds
+check [constraint] wires join an output to an input of the same type: holds
+check [constraint] every input is fed by exactly one wire: holds
+check [constraint] every output feeds a wire: holds
+check [constraint] a wire going forward within a turn reaches the next stage, or a later stage of its own register: holds
+check [constraint] the wires within a turn form no cycle: holds
+check [constraint] every law is known, and a referred block lies in the highest register: holds
+check [category] Registers is a category: holds (from 2 generators and 0 equations, completed into 0 rules: 3 objects, 6 arrows; the identities' laws and associativity hold at every instance)
+check [category] Registers is thin: holds (no two arrows are parallel)
+check [category] Kinds is a category: holds (from 23 generators and 0 equations, completed into 0 rules: 24 objects, 97 arrows; the identities' laws and associativity hold at every instance)
+check [category] Kinds is thin: holds (no two arrows are parallel)
+check [category] Fact is a terminal object of Kinds: holds (it has exactly one arrow from every object)
+check [category] InRegister is a functor Kinds → Registers: holds (it keeps the ends of every arrow, every identity and every composite)
+check [category] Stages is a category: holds (from 3 generators and 0 equations, completed into 0 rules: 4 objects, 10 arrows; the identities' laws and associativity hold at every instance)
+check [category] Stages is thin: holds (no two arrows are parallel)
+check [category] Step is a category: holds (from 25 generators and 0 equations, completed into 0 rules: 15 objects, 282 arrows; the identities' laws and associativity hold at every instance)
+check [category] StageOf is a functor Step → Stages: holds (it keeps the ends of every arrow, every identity and every composite)
+constraints: 15
+categorical: 10
+held: 25 of 25
+revision: holds (blocks added: Archive, Valuation; blocks changed: Interpretation, Evaluation, PolicyMaking; wires added: Constitution.terms -> Valuation.terms, Archive.history -> Valuation.history, Valuation.values -> Interpretation.values, Valuation.values -> Evaluation.values, Valuation.values -> PolicyMaking.values, Decision.intervention -> Valuation.decided next; kinds added: Valuation; types added: History, Values)
+difference: blocks added: Archive, Valuation; blocks changed: Interpretation, Evaluation, PolicyMaking; wires added: Constitution.terms -> Valuation.terms, Archive.history -> Valuation.history, Valuation.values -> Interpretation.values, Valuation.values -> Evaluation.values, Valuation.values -> PolicyMaking.values, Decision.intervention -> Valuation.decided next; kinds added: Valuation; types added: History, Values
+blocks added: 2
+wires added: 6
+wires removed: 0
+admitted: yes

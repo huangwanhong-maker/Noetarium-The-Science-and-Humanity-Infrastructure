@@ -1,0 +1,28 @@
+% Written by numbers.py: the regimes in tiers of the order decided across seeds.
+\begin{tikzpicture}[x=1cm, y=1cm,
+  reg/.style={draw=ink, fill=paperfill, rounded corners=2pt, inner sep=3pt, font=\scriptsize, align=center, minimum width=31mm, minimum height=9mm},
+  bad/.style={reg, fill=rosepale}, good/.style={reg, fill=sagepale},
+  tier/.style={draw=ink!35, dashed, rounded corners=4pt, inner sep=4pt},
+  dom/.style={-{Stealth[length=1.8mm]}, ink!70, thick}]
+\node[good] (n0x0) at (0.00,0.00) {fixed relations};
+\node[tier, fit=(n0x0)] (t0) {};
+\node[good] (n1x0) at (0.00,-1.55) {dependence,\\ fixed relations};
+\node[tier, fit=(n1x0)] (t1) {};
+\node[good] (n2x0) at (-1.80,-3.10) {trust adapting};
+\node[good] (n2x1) at (1.80,-3.10) {power over\\ admission};
+\node[tier, fit=(n2x0) (n2x1)] (t2) {};
+\node[good] (n3x0) at (-1.80,-4.65) {accountable\\ power};
+\node[reg] (n3x1) at (1.80,-4.65) {dependence,\\ accountable power};
+\node[tier, fit=(n3x0) (n3x1)] (t3) {};
+\node[reg] (n4x0) at (0.00,-6.20) {power over\\ admission and access};
+\node[tier, fit=(n4x0)] (t4) {};
+\node[bad] (n5x0) at (-3.60,-7.75) {power over admission,\\ access and budget};
+\node[bad] (n5x1) at (0.00,-7.75) {dependence,\\ unaccountable power};
+\node[bad] (n5x2) at (3.60,-7.75) {dependence,\\ with closure};
+\node[tier, fit=(n5x0) (n5x1) (n5x2)] (t5) {};
+\draw[dom] (t0.south) -- (t1.north);
+\draw[dom] (t1.south) -- (t2.north);
+\draw[dom] (t2.south) -- (t3.north);
+\draw[dom] (t3.south) -- (t4.north);
+\draw[dom] (t4.south) -- (t5.north);
+\end{tikzpicture}

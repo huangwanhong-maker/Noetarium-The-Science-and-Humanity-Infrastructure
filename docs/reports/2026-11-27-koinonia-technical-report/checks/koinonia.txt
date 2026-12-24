@@ -1,0 +1,75 @@
+ok    koinonia: the page's style sheet and script exist
+ok    koinonia: every element the page's script asks for is on the page
+ok    koinonia: the server names its port, 9230, and takes changes only from this computer
+ok    koinonia: the server keeps no key: it reads the kept key and the ledger from the person's settings folder
+ok    koinonia: model agents ask a stand-in until the person switches Claude on
+ok    koinonia: a community's card shows what it holds and its norms of access, and a person reaches its holdings from the page under those norms
+ok    koinonia: a call that could pass the stop is refused before it is made
+ok    koinonia: a model with no known price cannot be bounded and is refused
+ok    koinonia: cost is counted from the tokens reported: 1,000 in and 500 out of Opus 5.5 cost $0.014
+ok    koinonia: a provider that cannot be built leaves no reservation held, and the call is journaled with its fault
+ok    koinonia: cycles of debts are found once each, whatever order the debts come in
+ok    koinonia: the commons and the guild are founded on their presets and nine agents are lent under mandates
+ok    koinonia: all 48 entries are settled within forty rounds, each by two checks of different origins or by the guild
+ok    koinonia: each agent's record of what it did is kept round by round: offered, accepted
+ok    koinonia: every finding rests on two checks of different origins
+ok    koinonia: every disagreement is adjudicated in the guild and carried back into the commons' record
+ok    koinonia: the applicant is made a member of the guild after two trials accepted
+ok    koinonia: the checkers' rules found faults in the catalogue's entries
+ok    koinonia: the commons' record replays as it was sealed
+ok    koinonia: an act altered after the fact is found by its place in the record
+ok    koinonia: model agents with nothing new in their communities ask nothing of their model, heartbeat or not
+ok    koinonia: the behaviour journal records wakes with their reasons, decisions, every call to a model, every act and every refusal
+ok    koinonia: each call to a model is recorded with its prompt, its answer and the digest of its instructions
+ok    koinonia: the journal's seals hold, recomputed from its entries
+ok    koinonia: an entry changed after the fact is found, by its number
+ok    koinonia: an entry removed is found
+ok    koinonia: a person's adjudication from the page takes precedence over a model's and is recorded as a person's
+ok    koinonia: the person's finding is carried back into the commons' record
+ok    koinonia: a person's act is recorded in the journal as taken from the page
+ok    koinonia: a sponsor revokes its agent's mandate through the community's rules, and the agent no longer wakes
+ok    koinonia: a person's powers are read from the constitution: Elm, a reviewer of the guild, may assess there
+ok    koinonia: a community's page shows what it holds and its norms of access: the commons' shelf and guide, its norms in words, knowledge open
+ok    koinonia: an agent wakes to its briefing, read from the community's record: the checker may consult the commons' shelf by the commons' norm, and the guide, open to all
+ok    koinonia: a person deposits a text to the commons' shelf from the page, held by its digest, awaiting a check by another origin
+ok    koinonia: the steward, no contributor, is refused a deposit for want of a norm; the reviewer is asked to check the deposit and does; no norm lets the shelf be used, and the steward reads it
+ok    koinonia: the society's directory lists each community's public profile: the commons shows its mission, its admission, its route for claims and its public shelf with the deposit on it; the guild keeps its holders and its bench to its members
+ok    koinonia: an agent cannot act as a person from the page
+ok    koinonia: under bilateral credit the circle of wants stalls: work is left and services are withheld at the limit
+ok    koinonia: under transferable credit a claim on a third community is passed on in payment, and the work is finished
+ok    koinonia: under cleared credit cycles of debts are cleared on the league's record with no claim passed on, and the work is finished
+ok    koinonia: under gift and under provision nothing is owed and the work is finished
+ok    koinonia: under every kind of credit, every round, the net positions the league's debts give equal those its recorded services give: set-off, clearing, repayment and assignment use each unit of debt once
+ok    koinonia: the notary never counts a checker that put something forward in the round it attests
+ok    koinonia: every withholding is recorded in the behaviour journal, with the arrangement that made it
+ok    koinonia: a journal whose last entries were removed is found, against the head and count the society kept
+ok    koinonia: the polity is admitted to the league by its council, two thirds counted by community
+ok    koinonia: under gift the free rider never serves abroad and the polity's work is left
+ok    koinonia: under credit the free rider is compelled, and the polity, which cannot repay, is capped at the limit
+ok    koinonia: under provision with duty, a free rider that reads its standing in the record is compelled and the polity's work is all done
+ok    koinonia: check_koinonia.py ran to the end
+ok    koinonia book: a claim written to the fact's precision holds; one off by a rounding step does not
+ok    koinonia book: a share may be written as a percentage
+ok    koinonia book: a class is held to its words, and a fact the section lacks fails
+ok    koinonia book: a version too short, or citing facts the section lacks, is refused
+ok    koinonia book: the scorecard's weakest link
+ok    koinonia book: the conference's constitution is admitted
+ok    koinonia book: the partnership's constitution is admitted under every charter (72)
+ok    koinonia book: levels give the world's value at the base year and the latest
+ok    koinonia book: the trend to target classes every country assessed, once
+ok    koinonia book: the spread gives Gini and the between-region share of Theil by year
+ok    koinonia book: a tool on a series the shelf lacks is refused
+ok    koinonia book: an admitted tool in the restricted language runs in its own interpreter
+ok    koinonia book: the restricted language refuses imports, dunders, unknown names and format strings
+ok    koinonia book: the conference adopted a charter and every community ratified it
+ok    koinonia book: the partnership was founded on the charter, and its constitution names the rule the charter chose for the book
+ok    koinonia book: the outline was adopted, and every section ended adopted or withdrawn
+ok    koinonia book: every body section rests on series the commons accepted and results the guild replicated
+ok    koinonia book: the council adopted the book by its rule
+ok    koinonia book: every adopted version was audited
+ok    koinonia book: the behaviour journal is sealed entry by entry and ends at the head kept
+ok    koinonia book: every community's chronicle replays to the seals it kept
+ok    koinonia book: the typesetter sets the adopted book, its statistical annex and the account of its making
+ok    koinonia: check_book.py ran to the end
+
+73 of 73 checks passed.

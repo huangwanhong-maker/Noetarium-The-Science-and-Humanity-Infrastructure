@@ -1,0 +1,172 @@
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:selection}.} Fix the rules of the payers, and let $H_t$ be the history after round
+$t$: the observations and acts of rounds $1$ to $t$. For two variants $x$ and $x'$ in one block the laws of $H_t$
+are equal for every $t$, by induction. $H_0$ is empty. If the laws of $H_{t-1}$ are equal, the observations of
+round $t$ are drawn from $\kappa^t(x, H_{t-1}; \cdot) = \kappa^t(x', H_{t-1}; \cdot)$, and the acts of round $t$ by rules that depend on the variant only through $H_{t-1}$ and these observations, so the laws of $H_t$ are equal. The energy that reaches the maker is a function of the history: what the payers transfer is among their
+acts, and an escrow releases according to a fact, which is among the observations. (1) follows. (2) Equal laws have
+equal expectations, whatever other quantity distinguishes the variants. (3) If every $\kappa^t$ depends on $x$ only
+through $m(x)$, variants equal in $m$ are indistinguishable and the expected payment is a function of $m$; if it
+increases with $m$, the variant with the greater $m$ has the greater expected income, whatever its $q$. (4) Write
+$\kappa'$ for the joint laws with the further payer or observation, whose histories $h'$ hold the new observations
+and acts as well. The hypothesis is that the earlier observations keep their laws: every history $h$ of the first
+system is the part of some $h'$, and for each such $h'$ the law of the earlier observations under
+$\kappa'^{\,t}(x, h'; \cdot)$ is $\kappa^t(x, h; \cdot)$. If two variants have equal $\kappa'$ for every round and
+history, the laws of their earlier observations are equal as well, so that they were indistinguishable before:
+classes can only split. A class splits exactly when two of its members differ in $\kappa'$ for some round and
+history, by the definition. The law of the new observation alone may be equal for both. Let an earlier observation
+be a fair coin under two variants of one block, and let the new observation equal it under one variant and its
+opposite under the other: each observation is a fair coin under both variants, the joint laws differ, and a payer who pays when the two agree pays one variant with probability one and the other with probability zero. (5) The income $Y$ is a function of the
+history with values in an interval of width $B$, and for two laws $\mu$ and $\nu$ and such a function,
+$\big|\int Y\,d\mu - \int Y\,d\nu\big| \le B\,\sup_A |\mu(A) - \nu(A)|$. \qed
+
+\paragraph{Proposition~\ref{prop:parts}.} Follow the mass that is of type $i_t$ in turn $t$ for every $t$. It
+begins as $N_0 / K$ with $K = \prod_j K_j$. In turn $t$ it is multiplied by $w_{i_t}(t)$. Between turns $t$ and
+$t+1$ the share of the mass of type $i_t$ that becomes type $i_{t+1}$ is $\prod_j \tau_j$, where $\tau_j = 1 -
+\mu_j$ if part $j$ is unchanged and $\tau_j = \mu_j/(K_j - 1)$ if it changes, since the parts change independently
+and each change is spread equally over the other alternatives of its part. Over the $T - 1$ steps part $j$
+contributes $(1-\mu_j)^{T-1-S_j}(\mu_j/(K_j-1))^{S_j}$. Variation conserves the whole, so $N_T$ is at least the
+mass followed:
+\[
+N_T \;\ge\; \frac{N_0}{\prod_j K_j}\;\prod_{t=1}^{T} w_{i_t}(t)\;\prod_{j=1}^{J}(1-\mu_j)^{T-1-S_j}\Big(\frac{\mu_j}{K_j-1}\Big)^{S_j}.
+\]
+Taking logarithms and dividing by $T$ gives the result. \qed
+
+\paragraph{Corollary~\ref{cor:rates}.} Each bracket depends on its own $\mu_j$ alone. For $1 \le S_j \le T-2$ its
+derivative vanishes at $\mu_j = S_j/(T-1)$, which lies in the open interval and is where the bracket is least; for $S_j = 0$ or $S_j = T-1$ the bracket is monotone on the open interval, and its infimum is approached only at an end. For the second statement, let $T \ge 3$, so that $M \ge 1$, and let the
+population consist initially of $M^J$ equal parts, one for each vector of rates in $\{2^{-1}, \dots, 2^{-M}\}^J$,
+each passing its vector to its descendants. With $\mu_j^{*} = S_j/(T-1)$ and $S_j \ge 1$, choose for each $j$ the
+rate $\mu_j' = 2^{-m_j}$ with $\mu_j^{*}/2 \le \mu_j' \le \mu_j^{*}$; such a rate exists among those offered, since
+$2^{-M} \le 1/(T-1) \le \mu_j^{*} \le 1$. The part with that vector starts with $N_0 / M^J$ and evolves in isolation from the others, so the bound of Proposition~\ref{prop:parts} holds for it with the rates $\mu_j'$ and a
+further term $J \ln M / T$. Replacing $\mu_j'$ by $\mu_j^{*}$ in the bracket of part $j$ costs at most
+$S_j \ln 2 / T$, since $\ln(1/\mu_j') \le \ln(2/\mu_j^{*})$ and $\ln(1/(1-\mu_j')) \le \ln(1/(1-\mu_j^{*}))$. \qed
+
+\paragraph{The caveat of Proposition~\ref{prop:parts}.} At a common rate $\mu$ the difference of the two prices is
+$J\ln(1/\mu) + \ln\prod_j(K_j-1) - \ln(1/\mu) - \ln(K-1)$, which is the expression given. It is positive for
+$\mu < 1/3$ because $(K-1)/\prod_j (K_j-1) \le 3^{J-1}$ for every $J \ge 2$ and $K_j \ge 2$, with equality only for
+two parts of two alternatives each: for $J = 2$ the ratio is $(K_1K_2-1)/((K_1-1)(K_2-1)) \le 3$, and for $J \ge 3$
+it is less than $\prod_j K_j/(K_j-1) \le 2^J < 3^{J-1}$. \qed
+
+\paragraph{Proposition~\ref{prop:focus}.} (1) $G(b) - G(p) = \sum_e p(e)\ln(b(e)/p(e)) = -\KL{p}{b}$, the terms in
+$o$ cancelling. If $b(e) = 0 < p(e)$ the sum is $-\infty$. (2) The lineage with focus $b_k$ begins as $\pi_k N_0$
+and is multiplied in turn $t$ by $w_k(t) = b_k(e_t)\,o(e_t)$. The whole is at least this lineage, so for every
+realisation $\tfrac1T\ln(N_T/N_0) \ge \tfrac1T\sum_t \ln w_k(t) - \ln(1/\pi_k)/T$ for each $k$. Taking
+expectations, $\E[\tfrac1T \ln(N_T/N_0)] \ge G(b_k) - \ln(1/\pi_k)/T$ for each $k$, and hence for the greatest.
+\qed
+
+\paragraph{The model of Section~\ref{sec:reseeding}.} The presence of a rule is a Markov chain on two states with
+transition probabilities $\lambda$ from present to absent and $\rho$ from absent to present. Its stationary
+probability of presence is $\rho/(\lambda+\rho)$ and its second eigenvalue is $1 - \lambda - \rho$, which gives the
+expression. If one body that passes its check is kept whenever one exists, the rule is lost in development only
+when all $k$ bodies lose it, an event whose probability is $\lambda_d^{\,k}$ for independent developments that each
+lose it with probability $\lambda_d$, is at most $\lambda_d$ in every case, and is at least $\lambda_d^{\,k}$ when
+the developments are positively dependent, as bodies from one genome are. \qed
+
+\section{A Site Declaration in Outline}\label{app:site}
+
+The declaration below is an outline of the form, for a small programming project. It is illustrative, and a parser for it remains to be written.
+
+{\small
+\begin{verbatim}
+site: refcode
+rung: 1
+materials:
+  code:        {decided_by: [build, checks, reference], versions: {harness: 1}}
+  description: {decided_by: [regeneration]}
+  prose:       {decided_by: persons}
+claims:
+  passes:      {object: "the unit's checks",          refuted_by: run}
+  agrees:      {object: "a reference in the harness", refuted_by: input}
+  kills:       {object: "a set of injected faults",   refuted_by: sample}
+  regenerates: {object: "the unit's checks",          refuted_by: sample,
+                developments: 5, at_least: 4, share: 1.0, against: identity}
+units:
+  refcode:     {genome: units/refcode/GENOME.md, bound_characters: 3000,
+                body: units/refcode/}
+channels:
+  sources:     [{who: maintainer, budget: 500}]
+  witnesses:   [{who: "users of the register", feed: issues,
+                 chain: {collected_by: users, classified_by: maintainer}}]
+  references:  [{name: "the register's published rules", held_as: reference.py}]
+focus:
+  declared_by: maintainer
+  classes:     {correctness: 0.5, new_codes: 0.3, speed: 0.1, elsewhere: 0.1}
+reserved:      [merge, release, admit_feed, admit_witness, change_site, post_need]
+founding:
+  roles:       [maker, challenger, sequencer]
+  origins:     [model_family_a, model_family_b]
+terms:
+  may_leave:   [code, description]
+  provider:    "the maintainer's own account"
+\end{verbatim}
+}
+
+\section{Terms}\label{app:terms}
+
+\begin{description}[style=nextline,leftmargin=1.2em,itemsep=1pt]
+\item[Garden] An instance of the framework for one project.
+\item[Ground] The invariant program that advances the state of a garden: it conserves energy, seals the journal,
+runs procedures, holds escrows and confines acts.
+\item[Site] The declaration by which people fit a garden to one project.
+\item[Lineage] An agent with a genome, an account of energy, a memory and a term, and its descendants.
+\item[Unit] A part of a project with an interface, a genome and a body.
+\item[Genome, body] A bounded text, and what a model develops from it.
+\item[Organ] A named part of a genome. A unit genome has six: identity, laws, exemplars, development, regulation
+and perception.
+\item[Sequencing, development] Writing a genome from a body; writing a body from a genome.
+\item[Patching, reseeding] Changing a body directly; developing it again from its genome.
+\item[Claim, stake] A sentence for which a procedure decides whether an input is a counterexample; the energy that
+its maker loses if it is refuted.
+\item[Fact] The recorded outcome of a procedure, deterministic or sampled.
+\item[Payer] A party whose acts move energy to a maker or from one.
+\item[Focus] The partition of the states of the environment by the response that they call for, with weights.
+\item[Source, witness, steward] The roles of people at the boundary: those who want and pay, those who take part in
+the evidential chain, those who answer for the garden.
+\item[Seat] An account that a person holds inside a garden.
+\item[Reserved act] An act that only a person performs.
+\item[Rung] A level of mechanism, from facts alone to several gardens.
+\item[Standing] The record of what has been done to establish or refute a statement.
+\end{description}
+
+\section{Materials and Recomputation}\label{app:materials}
+
+The design, its survey, the prototypes and the case studies are kept in the repository of the science
+infrastructure, \url{https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure}, under \file{development/ideas/2026-11-20-a-generative-ecology-of-projects/}; the numbers of this paper are computed from the results of its commit \file{1325f99}. The record of the
+prototypes and the record of the case studies give every result, with the runs that failed, the departures from
+the plan and the corrections made after each reading. The programs that work without calls to a model run again from their folders
+and reproduce the kept results: the measurement of the checks by mutants, the evaluation of every development, the
+runs of the ground, the analysis, the calibration of the theory site, the numerical checks of the formal
+statements, and the recomputation of the \val{b-bound-now} bound sentences. The stages of the case studies that
+called a model keep what they received. The prototypes keep less: the lines of the first, the counts of the
+others and one sample body. Of the chains of reseeding only the counts were kept, and their genomes and bodies are lost.
+
+Every number that the text sets by a program is written to \file{numbers.tex} by \file{numbers.py} from those
+results, and the build stops when a value is missing. Three limits apply. Some of these numbers are counts that the
+assistant recorded by hand and that lie beyond recomputation: the \val{b-first-bound} sentences and \val{b-first-faults} faults of the first binding, whose rows are lost, and the counts of the reading by hand, of the independent
+review and of the readings of the papers. The count of \val{study-calls} calls is a sum in which the developments
+of the third unit are taken at one call each, in the absence of their ledger. And some small counts and
+parameters of design are written in the text as words. The nine figures are copies of those drawn for the design,
+and the two that show results are drawn from the same data. Most references that carry a DOI or an arXiv
+identifier were written by a script from the records that those identifiers resolve to; a few were entered by hand
+with their identifiers, and books and reports were entered by hand. Every statement about a cited work was then checked against the work by four further sessions of the same model, against its full text where it is openly available and otherwise against its abstract or a published summary. Of the 113 works cited by this paper and its companion, 96 support the statements as written; for 16 the statements were narrowed to what the work says; and one primer could not be read, its point resting also on the works cited with it.
+
+\section{Preparation of the Paper}\label{app:preparation}
+
+The proposal, the problem that it addresses and the intuitions that guided the design are the author's. Beyond the
+ten intuitions of the earlier paper, three belong to this one: that the framework for one infrastructure, for a
+programming project, for any project and for a theoretical system with its papers is one framework, whose instances
+differ in the focus of the knowledge of the environment that they reconstruct; that inquiry should stay with the
+person, so that in theoretical work the person remains inside; and that every project should keep something compact
+and highly generative, as a genome is, which preserves the generativity of a candidate, varies in evolution and may
+in part control it. The author also set the order of the work: case studies before any paper, and an examination
+for error before writing.
+
+Working from these in dialogue with the author, the assistant proposed the formalisation, the propositions and
+their proofs, wrote and ran the prototypes, the plan and programs of the case studies and the numerical checks,
+searched and summarised the literature through search agents, and drafted the manuscript, the figures and the
+supporting records. A second session of the same model, given the documents, the programs and the results without
+the first session's conclusions, reviewed them for error, and two further sessions, briefed in the same way, each
+read one of the two papers drafted from the records. Section~\ref{sec:readings} reports what each found, since the
+errors of the assistant's own records bear on how far any such record can be trusted. The design record in the
+project repository preserves the course of the dialogue, including the points at which the assistant amended the
+author's intuitions.

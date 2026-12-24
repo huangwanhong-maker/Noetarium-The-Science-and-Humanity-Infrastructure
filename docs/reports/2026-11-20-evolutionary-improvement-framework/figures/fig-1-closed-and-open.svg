@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 292" width="720" height="292" role="img" aria-label="Closed recursion and recursion through an environment">
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#3F3247"/></marker>
+    <marker id="lilac" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#6C57A6"/></marker>
+    <marker id="orchid" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#93497F"/></marker>
+    <marker id="rose" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#B04A72"/></marker>
+    <marker id="moss" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#4B7254"/></marker>
+    <marker id="sand" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#8F7242"/></marker>
+    <marker id="mute" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#6A5A75"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#4F78A8"/></marker>
+    <style>
+      text { font-family: 'Source Serif 4', Georgia, 'Cambria Math', 'STIX Two Text', serif; fill: #241B2B; }
+    </style>
+  </defs>
+  <rect width="720" height="292" fill="#FFFFFF"/>
+  <text x="8" y="20" font-size="15" text-anchor="start" font-weight="600">a</text>
+  <rect x="44" y="70" width="128" height="40" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="108" y="94.42" font-size="13" text-anchor="middle">agent</text>
+  <path d="M92,70 C92,40 124,40 124,68" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="108" y="34" font-size="12" text-anchor="middle">self-modification</text>
+  <rect x="44" y="190" width="128" height="48" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="108" y="211.5" font-size="13" text-anchor="middle">evaluator</text>
+  <text x="108" y="225.5" font-size="11" text-anchor="middle" fill="#3F2D44">utility U, fixed</text>
+  <path d="M84,110 V188" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="78" y="153" font-size="12" text-anchor="end">candidate</text>
+  <path d="M132,190 V112" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="138" y="153" font-size="12" text-anchor="start">score</text>
+  <text x="244" y="20" font-size="15" text-anchor="start" font-weight="600">b</text>
+  <rect x="262" y="34" width="256" height="244" rx="18" fill="#FCFAFE" stroke="#6C57A6" stroke-width="1.1" stroke-dasharray="5 3.5"/>
+  <text x="274" y="52" font-size="11.5" text-anchor="start" fill="#6A5A75">membrane</text>
+  <rect x="322" y="92" width="136" height="40" rx="20" fill="#F9F0F5" stroke="#93497F" stroke-width="1"/>
+  <text x="390" y="116.42" font-size="13" text-anchor="middle">lineages</text>
+  <rect x="322" y="212" width="136" height="40" rx="20" fill="#F9F0F5" stroke="#93497F" stroke-width="1"/>
+  <text x="390" y="236.42" font-size="13" text-anchor="middle">infrastructure</text>
+  <path d="M390,134 V210" fill="none" stroke="#93497F" stroke-width="1.1" marker-start="url(#orchid)" marker-end="url(#orchid)"/>
+  <text x="398" y="176" font-size="12" text-anchor="start">production, use</text>
+  <path d="M372,92 C372,64 408,64 408,90" fill="none" stroke="#93497F" stroke-width="1.1" marker-end="url(#orchid)"/>
+  <text x="390" y="60" font-size="12" text-anchor="middle">variation</text>
+  <rect x="596" y="104" width="112" height="116" rx="8" fill="#ECF3ED" stroke="#4B7254" stroke-width="1.1" stroke-dasharray="5 3.5"/>
+  <text x="652" y="142" font-size="13" text-anchor="middle" font-weight="600">environment</text>
+  <text x="652" y="164" font-size="12" text-anchor="middle">state ε</text>
+  <text x="652" y="184" font-size="12" text-anchor="middle">partly observed</text>
+  <path d="M596,120 H521" fill="none" stroke="#4B7254" stroke-width="1.1" marker-end="url(#moss)"/>
+  <text x="558" y="114" font-size="12" text-anchor="middle">demand</text>
+  <path d="M596,152 H521" fill="none" stroke="#4B7254" stroke-width="1.1" marker-end="url(#moss)"/>
+  <text x="558" y="146" font-size="12" text-anchor="middle">records</text>
+  <path d="M519,200 H594" fill="none" stroke="#4B7254" stroke-width="1.1" marker-end="url(#moss)"/>
+  <text x="557" y="194" font-size="12" text-anchor="middle">harvest</text>
+  <path d="M632,104 C632,76 672,76 672,102" fill="none" stroke="#4B7254" stroke-width="1.1" marker-end="url(#moss)"/>
+  <text x="652" y="68" font-size="12" text-anchor="middle">exogenous change</text>
+</svg>

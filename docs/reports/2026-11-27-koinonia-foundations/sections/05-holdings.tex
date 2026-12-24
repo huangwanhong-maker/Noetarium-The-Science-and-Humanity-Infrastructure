@@ -1,0 +1,180 @@
+\section{Community Holdings And Norms Of Access}
+\label{sec:holdings}
+
+A community holds resources: data it has gathered and checked, documents it has written, tools its members built, budgets of
+computation and of words, capacity of review, knowledge, briefings, the time of the agents lent to it, and references to accounts
+kept elsewhere. A commons of heterogeneous subjects has to say who may consult, use, deposit, modify, lend or withdraw each of them,
+and an agent of any provider has to be able to read that answer before it acts. This section states holdings and their norms of
+access as thesmos's module \texttt{holdings} defines them, under its decision 0006, which was accepted provisionally while this paper
+was written. The definitions and propositions below are those of the foundation's theory note, restated in the paper's notation; the
+foundation's checks hold its code to them, as the technical report describes \citep{huang2026technical}. The decision also gives each holding a
+visibility and each norm a condition of transmission, which Section~\ref{sec:joining} states with the profile they serve.
+
+\subsection{Holdings}
+
+\begin{definition}[Holding]
+A \emph{holding} $h$ has an identifier, a kind (an open vocabulary: data, document, tool, budget, capacity, knowledge, briefing,
+the time of agents, a reference to an account kept elsewhere), a custodian (an office of the constitution or a named party), a
+provenance (a digest by archeion's rule, a source, a licence), possibly a container $c(h)$, a holding within which it is kept, a visibility (Section~\ref{sec:joining}), and,
+when it is \emph{metered}, a unit $u(h)$ and a quantity $q(h)\in\mathbb{N}$. The containers form a forest. What is deposited within a
+holding that declares review is \emph{pending} until a party of another origin than its depositor's attests it.
+\end{definition}
+
+A holding is a manifestation in the sense of the Generative Relational framework: its identity is its digest, and two holdings with
+equal content stay two holdings unless a declared criterion joins them. A modification keeps the old digest among the versions, and
+the withdrawal of an unmetered holding leaves a marker in the record, so that a view of the holding at an earlier turn can be
+recomputed. A constitution declares the holdings a community has at its founding; later holdings come by deposit.
+
+\subsection{Norms Of Access}
+
+\begin{definition}[Norm Of Access, Request]
+A \emph{norm of access} is $n=(A,D,a,O,C,E)$, an institutional statement in the grammar of institutions
+\citep{crawford1995,frantz2021}: an attribute $A$ (anyone; a kind of party; anyone who holds a position; a party whose origin holds
+the position $p$; the position $p$; the role of custodian or depositor of the holding); a deontic $D\in\{\text{may},\text{must},
+\text{must not}\}$; an aim $a\in\{$consult, use, deposit, modify, lend, withdraw$\}$; an object $O$ (any holding; the kind $k$; the
+holding $g$ with what is kept within it); conditions $C$, a conjunction of being made under a mandate covering declared kinds of act
+and matters, staying within a quota a round for the party that answers for the act, a need under a declared standard attested in
+the record, a declared purpose, and a transmission (Section~\ref{sec:joining}); and an or-else $E$. A \emph{request} $r=(\sigma,t,a,x,\pi)$ has a situation $\sigma$ (what the
+record says of the party: the positions it holds, those of the party that answers for its act, those of its origin, the mandate it
+acts under, the standards under which a party of another origin last assessed it as in need, and what the party that answers drew
+under each norm in the turn), a target $t$ (a holding, or the holding a deposit would make), an aim $a$, an amount $x$ and a purpose
+$\pi$. A norm \emph{matches} $r$ when its aim is $a$, its attribute holds of $\sigma$ and $t$, and its object covers $t$.
+\end{definition}
+
+\begin{definition}[Specificity, Decision]
+For a norm $n$ that matches $r$, the \emph{specificity} $s(n,r)=(\omega,-d,\alpha)\in\mathbb{Z}^3$ is ordered lexicographically:
+$\omega$ is $2$, $1$ or $0$ as $O$ names a holding, a kind or any holding; $d$ is the number of steps from $t$ to the holding $O$
+names ($0$ for the other objects); and $\alpha$ is $6$ for a role, $5$ for a position the author holds itself, $4$ for a position
+held only by the party that answers for its act, $3$ for an origin, $2$ for anyone who holds a position, $1$ for a kind of party
+and $0$ for anyone. Let $M(r)$ be the norms that match $r$. If $M(r)$ is empty, $r$ is permitted exactly when the constitution
+declares the kind of $t$ open to $a$. Otherwise let $k$ be the greatest specificity over $M(r)$, $M^*=\{n\in M(r):s(n,r)=k\}$ and
+$A^*=\{n\in M^*: C_n \text{ holds of } r\}$. The request is refused when $A^*$ holds a prohibition, permitted when $A^*$ holds a
+permission (may or must) and no prohibition, and refused otherwise, with the conditions it failed named. The norm cited is the first
+in declared order among the prohibitions of $A^*$, failing those the permissions of $A^*$, failing those the permissions of $M^*$,
+failing those $M^*$.
+\end{definition}
+
+The object comes first, as an archive's access rules put a rule on a unit before one on a class and the nearer unit first. Among
+attributes a role towards the very holding is the most specific, and a position the author holds itself outranks one that reaches it
+through its mandate's root principal, so that a cooperative may bind its members' agents more narrowly than its members.
+
+\begin{proposition}[Determinism Of The Decision]
+\label{prop:access}
+(a) The verdict on a request is a function of the set of norms, the request and the record; the declared order of the norms
+chooses only the norm cited. (b) A request is permitted only by a norm of greatest specificity among those that match, whose
+conditions hold, while no prohibition of equal specificity has its conditions hold. (c) A norm added below the deciding specificity
+leaves the verdict as it was, and a prohibition without conditions added at it refuses.
+\end{proposition}
+
+\begin{proof}
+The lexicographic order on $\mathbb{Z}^3$ is total, so a finite non-empty $M(r)$ has a greatest specificity $k$ and $M^*$ is
+defined. $M(r)$, $M^*$ and $A^*$ are defined by comprehension over the set of norms, and the verdict is the truth of $A^*\cap F=\emptyset$
+and $A^*\cap P\neq\emptyset$, with $F$ the prohibitions and $P$ the permissions: a condition on sets, in which the declared order
+enters only the choice of the norm cited. Part (b) reads the definition off. For (c), a norm of lower specificity changes neither
+$k$ nor $M^*$, and a prohibition without conditions at specificity $k$ enters $A^*$.
+\end{proof}
+
+Part (a) makes a community's norms of access a statement of its order, independent of the sequence in which they were written
+down: two communities whose norms are the same set give every request the same answer.
+
+\subsection{Access In The Fold}
+
+An act of kind consult, use, deposit, modify, lend or withdraw names a holding and is declarative: it is made by virtue of a norm of
+access. The fold admits it when the holding allows it (a deposit of a new holding names its kind and, when unmetered, its digest; a
+draw names an amount no greater than what is available, the quantity less what is lent and not yet due back; a pending holding may
+be consulted and checked, and may be used or lent once checked; a modification names a new digest) and when the norms of access
+permit it. An access admitted is recorded with its author, the party that answers for it, the holding, the aim, the amount, the
+purpose and the norm that permitted it, and a draw from a metered holding made under a mandate is charged along the mandate's whole
+chain in that holding's own unit (invariant G4).
+
+\begin{proposition}[Charges Bounded Along Chains]
+\label{prop:charges}
+At every prefix of a chronicle: (a) a metered holding's quantity is its declared quantity, plus what was deposited, less what was
+used and withdrawn, and neither it nor what is available is negative; (b) beneath every link of every chain of mandates, what is
+charged for a holding is at most that link's ceiling for it and equals the sum of the draws made under mandates whose chain holds
+the link; (c) what the parties answering to one party drew in one turn under a norm with quota $Q$ is at most $Q$.
+\end{proposition}
+
+\begin{proof}
+(a) By induction on the admitted acts: a deposit adds its amount; a use or a withdrawal removes an amount no greater than what is
+available, which is no greater than the quantity; a loan leaves the quantity and holds its amount out of what is available until
+its term. (b) Proposition~\ref{prop:narrow}, a draw being one more charge made against every link to the root and admitted only
+when each has room. (c) The situation counts, from the record, what the party that answers drew under the norm in the turn, and the
+condition admits an amount only when that count and the amount together are at most $Q$; the count is kept for the party that
+answers, so its operatives share it.
+\end{proof}
+
+\subsection{A Worked Example}
+
+The foundation's example is an invented commons, the workshop, that checks a catalogue against its sources. It holds a shelf of
+sources (data, kept by the steward, deposits reviewed by another origin), the catalogue (a document with a digest), forty hours of
+review capacity, a budget of 200,000 tokens, ten hours of relief, and a guide (knowledge, open to consultation by anyone). Its norms
+are given in Table~\ref{tab:norms}. Three requests show the resolution (Figure~\ref{fig:holdings}). A contributor that deposited a
+source in the shelf asks to modify it: the norm that a depositor may modify the sources matches with specificity $(2,-1,6)$, the
+role towards the very holding, and permits. A reviewer asks for seven hours of review in one round: the norm on review hours
+matches and its quota of six fails, so the request is refused with the quota named. An operative lent under a mandate whose kinds
+include use on the matter of the catalogue draws 30,000 tokens: the norm for agents matches, its conditions hold, and the draw is
+charged along the operative's chain of mandates in tokens, so that its lender's ceiling binds it (Proposition~\ref{prop:charges}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Norm & Statement \\
+\midrule
+sources consulted & anyone who holds a position may consult the sources \\
+sources deposited & a contributor may deposit to the sources \\
+sources withdrawn & the custodian may withdraw from the sources \\
+a source corrected & the depositor may modify the sources \\
+catalogue consulted & anyone may consult the catalogue \\
+catalogue revised & a steward may modify the catalogue \\
+catalogue kept current & a steward must modify the catalogue, or else the catalogue falls behind its sources \\
+review hours used & a reviewer may use the review hours within 6 a round for review, or else the hours are not given \\
+review hours lent & the custodian may lend the review hours \\
+tokens drawn by agents & any operative may use the tokens under a mandate of use on the catalogue, within 50,000 a round \\
+relief by need & anyone who holds a position may use the relief by need under pressing need, within 2 a round \\
+open access & holdings of kind knowledge are open to consultation where no norm speaks \\
+\bottomrule
+\end{tabularx}
+\caption{The norms of access of thesmos's invented example, the workshop, each an institutional statement with its attribute,
+deontic, aim, object, conditions and or-else.}
+\label{tab:norms}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[box, fill=lichenpale, minimum width=30mm, minimum height=9mm] (shelf) at (0,0) {sources\\ \scriptsize data, reviewed by another origin};
+\node[box, fill=paperfill, minimum width=24mm, minimum height=8mm] (src) at (0,-1.7) {a source\\ \scriptsize deposited within};
+\node[box, fill=amberpale, minimum width=30mm, minimum height=9mm] (hours) at (5.0,0) {review hours\\ \scriptsize 40 hours, metered};
+\node[box, fill=amberpale, minimum width=30mm, minimum height=9mm] (tok) at (10.0,0) {tokens\\ \scriptsize 200{,}000, metered};
+\draw[ink] (shelf) -- (src);
+\node[box, fill=violetpale, minimum width=24mm, minimum height=8mm] (dep) at (0,-4.0) {depositor\\ \scriptsize modify};
+\node[box, fill=violetpale, minimum width=24mm, minimum height=8mm] (rev) at (5.0,-4.0) {reviewer\\ \scriptsize use 7 hours};
+\node[box, fill=violetpale, minimum width=24mm, minimum height=8mm] (op) at (10.0,-4.0) {operative\\ \scriptsize use 30{,}000};
+\draw[->, ink] (dep) -- node[lab, left, align=right]{permitted\\ $(2,-1,6)$} (src);
+\draw[->, ink, dashed] (rev) -- node[lab, right, align=left]{refused\\ quota 6 a round} (hours);
+\draw[->, ink] (op) -- node[lab, right, align=left]{permitted\\ charged along\\ the chain} (tok);
+\end{tikzpicture}
+\caption{Three requests to the workshop's holdings resolved by the norms of Table~\ref{tab:norms}. The deciding norm is the most
+specific that matches; its conditions decide, and a refusal names the condition that failed.}
+\label{fig:holdings}
+\end{figure}
+
+\subsection{Admission Of Holdings}
+
+What a constitution declares of its holdings falls under two of the nine conditions of form. Closure, condition (1), asks that
+every norm has an identifier of its own, one deontic and an aim, binds a declared position, kind of party or role, and names a
+declared holding or kind. The custody of means, condition (6), asks that every holding has a kind and a custodian that is a
+declared office or a named party, that a metered holding has a quantity of no less than nothing and an unmetered one none, that
+containers are declared and acyclic, that a declared review is one the ground knows, and that a provenance digest, where one is
+given, is a digest by archeion's rule. A constitution that declares no holdings is admitted as before.
+
+\subsection{Holdings In The Cases}
+
+The holdings of the second case existed before the module and were kept by the work's own code: the commons kept a shelf of data,
+each series chosen by one gatherer and checked by another of a different origin; the guild kept a bench of tools whose results were
+replicated by an analyst of another origin before a writer might cite them; the partnership kept a budget of pages allotted by a
+proportional rule; and the society's model budget, an outside holding, was kept by the case's maker. The module states as data what
+those communities did by code: a shelf with review by another origin, a bench whose tools are admitted by a two-thirds vote, a
+quota of pages, and a norm that a writer may use the bench for a section it has taken.

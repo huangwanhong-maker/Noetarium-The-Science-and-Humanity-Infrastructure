@@ -1,0 +1,91 @@
+\section{Principles Drawn from Life}\label{sec:principles}
+
+The earlier design took eight principles from natural evolution. The author's third intuition asks for more of the
+same kind, and each principle below was set against the literature by a survey, together with its limits. The
+survey confirmed the bibliographic record of each work. For this part it read an abstract for about two fifths of
+the works, and its accounts of the rest came from the prior knowledge of the agent that searched; every statement made here about a work was later checked against the work itself (Appendix~\ref{app:materials}).
+
+\subsection{The Compact Generative Core}
+
+A genome is short beside the organism that it helps to produce. It is a description read by a machinery in an
+environment, and the organism is developed afresh in each generation. The compactness has a reason on the side of
+heredity: the rate of error in copying that selection can tolerate falls as the length copied grows, by the error
+threshold, whose position depends on the landscape \citep{eigen1971,bull2005}. It has a consequence on the side of form: a
+description that reuses its parts generates bodies with regularity, which is what the generative and indirect
+encodings of evolutionary computation exploit \citep{stanley2003,hornby2002,oneill2001}.
+
+An agent built on a language model stands in the same condition for a further reason. Each of its acts is developed
+from a bounded text, which is what it reads at the start of a turn. Whatever in a project is to shape the work of
+such agents must pass through that bound. The context of a turn is the bottleneck through which every act of
+development passes, and work driven by prompts therefore has a genome, designed or undesigned.
+
+Compactness is relative. The shortest description of a text is in general uncomputable, and a
+description is short only relative to its reader, a point that the principle of minimum description length makes
+for classes of models \citep{rissanen1978}. A genome in this framework is short for a given model, which
+supplies from its own training what the genome leaves unsaid. Section~\ref{sec:reseeding} and the studies show what
+that supply is worth and what it costs.
+
+\subsection{Germ and Body}
+
+In many organisms a line of cells set apart carries heredity, and the body that feeds and defends it is rebuilt in
+each generation and discarded \citep{buss1987,kirkwood1977}. Development from a single cell limits conflict among the cell lineages of a body and partitions genetic variation among individuals \citep{grosberg2007}, and a bottleneck in the number of mitochondria passing through the germ line strengthens selection against deleterious mutations by increasing the variance in fitness among hosts \citep{bergstrom1998}. A lineage that only
+copies its body accumulates deleterious change without remedy \citep{muller1964}.
+
+A body of work that is only ever patched is such a lineage. Software engineering has its own names for the result:
+aging, debt and erosion \citep{parnas1994,cunningham1992,li2015}. Plants show the alternative as a pair: clonal growth, which multiplies one individual, and sexual reproduction by seed, the two drawing on the same resources \citep{vallejomarin2010}. The framework gives a unit of work both (Section~\ref{sec:genomes}).
+
+\subsection{Control of Evolution from within the Genome}
+
+Parts of a genome bear on how it varies. Alleles that raise the rate of mutation spread with the beneficial changes
+that they cause \citep{sniegowski1997,taddei1997}. Some loci of pathogens, the contingency loci, are highly mutable, which lets a population explore variants suited to unpredictable features of its hosts \citep{moxon1994}, and stress raises rates of mutation \citep{galhardo2007}. Loci of
+self-incompatibility decide with whom a plant may cross \citep{takayama2005}, modifiers set the rate of
+recombination \citep{otto2002}, and organelles are commonly inherited from one parent \citep{birky2001}.
+
+The earlier design placed this control in the organ of reproduction, which writes the genome of the offspring and
+so varies itself. The present design adds what the first prototype showed to be necessary: the organ must say where
+variation falls and how much in each part, since a model left to choose varied the same place each time
+(Section~\ref{sec:prototypes}).
+
+\subsection{Modularity, Neutrality and Succession}
+
+Complex systems that evolve are nearly decomposable \citep{simon1962}. The theory of facilitated variation gives a
+mechanism for organisms: conserved core processes, robust and versatile, linked weakly by regulation, so that few regulatory changes are needed to yield a viable and selectable change of form \citep{kirschner1998,gerhart2007}; changes of form arise largely from cis-regulatory changes in the expression of conserved developmental proteins \citep{carroll2008}. The theory of designed artefacts says the same of them: design rules
+that are visible and stable let hidden modules vary \citep{parnas1972,baldwin2000}. Modularity is produced under
+conditions. It arose in simulation when goals varied in a modular way and shared structure, and under a cost on
+connections; under pressure for performance alone it failed to arise \citep{kashtan2005,parter2008,clune2013}.
+Proposition~\ref{prop:parts} states what modular variation buys and under what condition.
+
+Many genotypes yield one phenotype, and a population can drift among them without loss while its reach changes
+\citep{schuster1994,wagner2005,wagner2008}; structures of different make whose functions overlap, wholly or in part, underlie both robustness and the capacity to change \citep{edelman2001,whitacre2010}. Both have counterparts in work. A change
+that preserves behaviour is neutral variation. And a result that stands in several forms of different make, as a
+derivation, a program, a measurement and a sentence, is degenerate in the biologists' sense; agreement among such
+forms is the robustness that the philosophy of science describes \citep{wimsatt1981}.
+
+Life arrives on bare ground in an order, and the first comers change the conditions for those that follow, easing
+their way, hindering it or leaving it unaffected \citep{connell1977}. A project met for the first time is bare
+ground of this kind, and a population is founded on it in stages (Section~\ref{sec:founding}).
+
+\subsection{Limits of the Analogy}\label{sec:limits-analogy}
+
+Five limits are carried by the design.
+
+\emph{Evolvability as an adaptation is unsettled.} Whether selection favours the capacity to evolve, or that
+capacity is a by-product, remains open, and selection presses rates of mutation downward, weakly in small
+populations \citep{pigliucci2008,sniegowski2006,lynch2016}. Gardens are small populations. The selection of rates
+of variation is therefore stated as a hypothesis.
+
+\emph{A sheltered controller degenerates.} Sex chromosomes that have ceased to recombine, the Y and the W, lose many of their genes over time \citep{charlesworth2005}. The author's analogy between the part of a genome that governs
+evolution and a sex chromosome is taken with this caution: that part is kept whole at recombination, and it remains subject to variation and selection at its own rate.
+
+\emph{A reported bias of mutation toward unimportant regions is contested} and is left aside
+\citep{monroe2022,liu2022}.
+
+\emph{Transmission through a learner converges to the learner's prior.} Chains of learners that sample from their
+posterior forget their data and return their prior \citep{griffiths2007}. Chains of language models develop
+attractors and biases of content \citep{perez2024,acerbi2023}, and models trained on their own output lose the
+tails of their distributions unless earlier data are kept beside the new \citep{shumailov2024,gerstgrasser2024}.
+Renewal of a unit through a model is such a chain. Section~\ref{sec:reseeding} treats it, and the design keeps
+bodies and the record beside genomes for this reason.
+
+\emph{Agreement among independent forms is weaker than it appears.} Versions developed independently from one specification fail together far more often than independence predicts, as was shown for programmers \citep{knight1986}, and among versions written by coding agents many joint failures trace to where the specification is hard or ambiguous \citep{ron2026}, and different models were found to agree in a large share of the
+cases where both err \citep{kim2025}, so that forms made by one model, or by several, count as dependent.

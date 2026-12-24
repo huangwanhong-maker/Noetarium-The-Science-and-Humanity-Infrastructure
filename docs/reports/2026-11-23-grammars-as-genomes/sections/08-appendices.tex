@@ -1,0 +1,254 @@
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:reduction}.} (a) Let $H \Leftarrow_{m, p} H'$ add the cell $e$ on the images of the
+boundary events. The replacement $H'[e / R]$ removes $e$ and glues a copy of $R$ at those images; the copy and $m(R)$
+agree on the boundary, and $m$ restricted to the cells other than the boundary events is a bijection onto the cells
+that the reduction removed, preserving kinds and incidences. The condition on the cells of $R$ other than its boundary
+events ensures that the removed cells were incident only to cells of $m(R)$, so that every face, coupling and
+nonterminal cell outside the occurrence keeps the cells it was incident to, the rest is unchanged, and $H'[e / R]
+\cong H$.
+Conversely, after $G \Rightarrow_{e, p} H$ the cells of the copy of $R$ other than its boundary events are new and
+incident only to cells of the copy, and the copy is injective because a nonterminal cell is attached to distinct
+events; so the copy is an occurrence, and its reduction removes exactly what the replacement added. (b) If $H \in
+L(\Gamma)$, take a derivation tree of $H$ and reduce in post-order, children before parents. When a node is reached,
+every nonterminal cell of its right-hand side has been restored by the reductions of its children, so that the copy
+of the right-hand side stands in the current complex, and its cells other than its boundary events are incident only
+to its cells, since everything below it has been folded into those cells and every face of a right-hand side lies
+along couplings of the same right-hand side; by (a) the node's reduction applies, and the last reduction yields $Z$.
+Conversely, a sequence of reductions from $H$ to $Z$, read in reverse, is by (a) a sequence of derivation steps from
+$Z$ to $H$. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:invariance}.} The procedure's choices depend only on keys and on an order that $g$
+preserves; keys are invariant under $g$, so that the procedure makes, on $g \cdot H$, the choice that corresponds under
+$g$ to its choice on $H$ at every step, by induction on the steps. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:replay}.} Each compression step adds one nonterminal with one production whose
+right-hand side uses the labels present at that step, all created earlier, which gives the order. A step replaces
+occurrences by reductions, so that by Proposition~\ref{prop:reduction}(a) re-expanding the new cells restores the
+complex as it stood before the step. By induction on the steps in reverse, expanding each production of $S$ rebuilds its
+record; since every nonterminal has one production and the order is acyclic, each production of $S$ has exactly one
+derivation tree, and the language is $\mathcal{R}$. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:merging}.} The renaming $\phi$ that sends $Y$ to $X$ and every other label to itself
+sends each production of $\Gamma$ to a production of $\Gamma_{X \leftarrow Y}$ with the same right-hand side up to the
+renaming of its nonterminal cells; applied node by node to a derivation tree, it gives a derivation tree of the merged
+grammar, and since terminal cells are unchanged the yield is the same. Hence $L(\Gamma) \subseteq L(\Gamma_{X
+\leftarrow Y})$. If a production of the merged $X$ contains a cell labelled $X$, the grammar derives trees of every
+depth along that cycle, and when each expansion adds a terminal cell the yields grow without bound. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:geometric}.} (a) Let $g = (a, b, \pi)$. The map $t \mapsto at + b$ with $a > 0$ keeps
+the order of times and their ties, and $g$ keeps kinds, so the listing of the positions by time with ties broken by
+kind, well defined because the positions of each kind fall at distinct instants, is the same for $g \cdot Q$ as for
+$Q$; the normalised times are unchanged, since $(at_i + b - at_1 - b) / (at_k + b - at_1 - b) = q_i$, and so is the
+degenerate case. The relabelling of lanes by first appearance depends only on which positions of the listing share a
+lane, which the injective map $\pi$ preserves; the couplings and faces between positions are unchanged. Hence
+$\kappa_\sigma(g \cdot Q) = \kappa_\sigma(Q)$ in exact arithmetic, and Proposition~\ref{prop:invariance} applies.
+(b) Since times increase strictly along causal couplings, the listing by time is a linear extension of the causal
+order, which the couplings in the key determine; since distinct actors have distinct lanes, the lanes relabelled by
+first appearance determine the actors up to renaming; and the kinds, couplings and faces in the key give the typed
+complex. These determine the key of $Q$ under renaming and monotone maps of time. The case of tempo follows from (a).
+If $[q_i/\sigma] = [q'_i/\sigma] = m$, both $q_i/\sigma$ and $q'_i/\sigma$ lie in $[m - \tfrac12, m + \tfrac12]$, so that
+$|q_i - q'_i| \le \sigma$; normalised times that differ by more than $\sigma$ therefore give different keys. For two
+positions at distinct instants the normalisation sends their times to $0$ and $1$, whatever they were, since the
+positive affine maps of the line act transitively on ordered pairs of distinct points. (c) Proposition~\ref{prop:replay}
+gives the exact replay of the kinds, and each placement keeps its map of lanes and so the lanes; the canonical listing
+gives the order. An event internal to an application with placement $(a, b, \pi)$, at its $i$-th position, had the
+time $b + a q_i$, with $b$ the time of the application's first event and $a$ its span, and is replayed at $b +
+a\sigma[q_i/\sigma]$; since $1/\sigma$ is an integer, $\sigma[q_i/\sigma]$ lies in $[0, 1]$, and since $|q_i -
+\sigma[q_i/\sigma]| \le \sigma/2$, the error is at most $a\sigma/2$. Each event is internal to exactly one application,
+whose placement is kept, and a boundary event keeps its own place. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:spinfoam}.} Write $\chi_j(x) = e^{2\pi i jx/N}$. Expanding each face's weight as $w(x)
+= \sum_j \hat{c}(j)\chi_j(x)$ and multiplying out,
+\[
+  \prod_f w\Bigl(\sum_e [f : e] U_e\Bigr) = \sum_{j : F \to \mathbb{Z}_N} \prod_f \hat{c}(j_f) \prod_e
+  \chi_{(\partial j)_e}(U_e), \qquad (\partial j)_e = \sum_f [f : e]\, j_f,
+\]
+since $\prod_f \chi_{j_f}(\sum_e [f : e] U_e) = \prod_e \chi_{\sum_f [f:e] j_f}(U_e)$. The average of $\chi_m(u)$ over
+$u \in \mathbb{Z}_N$ is $1$ when $m \equiv 0$ and $0$ otherwise, and the variables are averaged independently, so
+that only the labellings with $\partial j = 0$ remain. The map $\partial$ is the boundary map $C_2(K; \mathbb{Z}_N) \to
+C_1(K; \mathbb{Z}_N)$, and since the boundary of a face is a closed path, $\partial \partial = 0$; with cells of
+dimension at most two, $\ker \partial = Z_2(K; \mathbb{Z}_N) = H_2(K; \mathbb{Z}_N)$. Every term is positive, and the
+labelling $j = 0$ contributes $\hat{c}(0)^{|F|}$, which gives $\hat{Z}(K) \ge 1$ with equality exactly when $H_2 = 0$.
+For $w(k) = e^{\beta \cos(2\pi k / N)}$ the coefficients are $\hat{c}(j) = \sum_{m \in \mathbb{Z}} I_{j + mN}(\beta) >
+0$, by the expansion $e^{\beta \cos\theta} = \sum_n I_n(\beta) e^{in\theta}$ in modified Bessel functions sampled at
+$\theta = 2\pi k / N$; for $N = 2$, $\hat{c}(0) = \cosh\beta$ and $\hat{c}(1) = \sinh\beta$, and a 2-cycle over
+$\mathbb{Z}_2$ is a set of faces each of whose couplings lies in an even number of them. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:local}.} Replacement adds a disjoint copy of a right-hand side and identifies only
+boundary events (Definition~\ref{def:derivation}), so every coupling of $K$ is created by exactly one application, and
+every face of $R_\nu$ runs along couplings created by $\nu$. The boundary map of $K$ is therefore block diagonal, one
+block for each application, and its kernel is the direct sum of the blocks' kernels, which gives (a). In the state sum
+the weight of a face of $R_\nu$ depends only on the variables of couplings created by $\nu$; the average of a product
+of functions of disjoint sets of independent variables is the product of their averages, and a coupling outside
+every face contributes the factor one, so that $\bar{Z}(K) = \prod_\nu \bar{Z}(R_\nu)$. Dividing by $\hat{c}(0)^{|F|} =
+\prod_\nu \hat{c}(0)^{|F_\nu|}$ gives the relative form, and since the applications of one production are isomorphic
+copies of its right-hand side, with the same incidence numbers, $\hat{Z}(R_\nu) = \hat{Z}_{p_\nu}$. \hfill$\square$
+
+\paragraph{Corollary~\ref{cor:tilt}.} By Proposition~\ref{prop:local}, $P(t)\hat{Z}(\mathrm{yield}(t)) = \prod_\nu
+w(p_\nu)\hat{Z}_{p_\nu} = \prod_\nu w'(p_\nu)$, and the sum of this weight over all derivation trees is the inside value
+$Z'(S)$ of the start, positive and finite by hypothesis, as are the inside values of every label, which satisfy $Z'(X) =
+\sum_{p = (X, R)} w'(p) \prod_{Y \in R} Z'(Y)$ by splitting a tree at its root. The weights $w''$ of the productions of
+$X$ then sum to $Z'(X) / Z'(X) = 1$. For a tree $t$, $\prod_\nu w''(p_\nu) = \prod_\nu w'(p_\nu) \cdot \prod_\nu
+\prod_{Y \in R_\nu} Z'(Y) \big/ \prod_\nu Z'(X_\nu)$, where each node other than the root is a child of exactly one
+node, so that the inside values cancel in pairs and leave $\prod_\nu w'(p_\nu) / Z'(S)$, the normalised tilted
+probability of $t$; summed over all trees it is one, so the grammar with weights $w''$ is consistent and has the
+tilted distribution \citep{smith2007}. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:closure}.} With faces across applications the boundary map couples the blocks, so
+that a 2-cycle may meet several applications, as the prism of Figure~\ref{fig:spinfoam}(b) does, and (a) and (b) can
+fail. For the elimination, say that a node holds the couplings created by its application and those assigned to it;
+let the scope of a node be the variables it holds together with the interfaces of its children, and its interface the
+variables of its scope that some face assigned outside its subtree uses. Each face lies in the scope of the node it is
+assigned to: each of its variables is held there or below, and if below, the child whose subtree holds it passes it
+up, since the face is assigned outside that child's subtree. A variable stays in the scopes of the nodes from the one
+that holds it up to the highest node to which a face using it is assigned, a path in the tree. The scopes therefore form a tree decomposition of the dependence between the
+variables and the faces, and summing each variable at the highest node of its path, after multiplying in the faces
+assigned there and the messages of the children, computes the sum of the product over all configurations by the
+distributive law \citep{dechter1999,aji2000}; dividing by $N^{|E|}$ gives $\bar{Z}(K)$. Each node enumerates the
+assignments of its scope, $N^{s_\nu}$ in number. \hfill$\square$
+
+\paragraph{Remark on keyed draws.} Let $p$ and $q$ be the old and new weights at a node, and let the draw be
+$\arg\min_i \xi_i / p_i$ before and $\arg\min_i \xi_i / q_i$ after, with the same exponential variables $\xi_i$. Both
+choose $i$ exactly when $\xi_j \ge \xi_i \max(p_j / p_i, q_j / q_i)$ for every $j \ne i$, an event of probability
+$\bigl(\sum_j \max(p_j / p_i, q_j / q_i)\bigr)^{-1}$, the exponential variables being independent; summing over $i$
+gives $J$. Since $\max(p_j / p_i, q_j / q_i) \le \max(p_j, q_j) / \min(p_i, q_i)$, each term is at least $\min(p_i,
+q_i) / \sum_j \max(p_j, q_j)$, and summing, $J \ge \sum_i \min(p_i, q_i) / \sum_j \max(p_j, q_j) = (1 - \mathrm{TV}) /
+(1 + \mathrm{TV})$; hence $P(\text{change}) = 1 - J \le 2\,\mathrm{TV} / (1 + \mathrm{TV})$. In the example of the
+Remark, in the limit $\epsilon \to 0$, only the second production is drawn by both, with probability $1/3$, so that a
+draw changes with probability $2/3 = 2 \cdot \tfrac12 / (1 + \tfrac12)$. If only production $k$ is reweighted, with
+$q_i = c\, p_i$ for $i \ne k$, then for $i \ne k$ the condition reads $\xi_j \ge \xi_i p_j / p_i$ for $j \ne k$ and
+$\xi_k \ge \xi_i \max(p_k / p_i, q_k / q_i)$. If $q_k \ge p_k$, then $q_k / q_i \ge p_k / p_i$, so that a draw of $i \ne k$ after the change implies
+the same draw before; and a draw of $k$ before implies a draw of $k$ after, since $\xi_k / q_k \le \xi_k / p_k \le
+\xi_j / p_j \le \xi_j / q_j$ for $j \ne k$. The draw therefore changes exactly when $k$ is drawn after and another
+production before, with probability $q_k - p_k$; if $q_k <
+p_k$, symmetrically with probability $p_k - q_k$. In both cases this is the total variation, the least probability of
+change under any coupling. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:bounds}.} The integrand $n_t(x)\, h(x)\, o(x)$ is a product of three factors in $[0,
+1]$, so it lies in $[0, 1]$ and is at most each factor; taking expectations under $P_G$ gives (a). Under the hypothesis
+of (b), $n_t(x) = 0$ for $P_G$-almost every $x$. If $P_G = U$, then $o(x) = \tfrac12$ wherever $P_G(x) > 0$, and
+$\Gen_t(G) = \tfrac12\,\E_U[n_t h] \le \tfrac12\,\E_U h$, which gives (c). For (d), write $f = n_t\, h\, o$; the sum of
+$f$ over the distinct records among $n$ draws is at most the sum of $f$ over the $n$ draws, whose expectation is $n
+\Gen_t(G)$; and when $P_G$ is concentrated on one record, $D_n$ holds that record alone, and $f \le 1$. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:reserved}.} Let a material be guard-sound. A restricted operator leaves its locked
+productions unchanged, so each keeps its internal events of kinds $\rho$ and $\theta$ with the coupling of kind
+$\gamma$ between them. It may add an exact copy of a locked production of a guard-sound material with the same guards;
+the copy is locked and, being exact, has the same property. It writes events of the kinds $\rho$ and $\theta$ only
+into such copies, so every event of kind $\theta$ in the new material still lies in a locked
+production that has the property; and since locked productions, the copies included, are left unchanged by every
+later restricted operator, the property persists. By induction on the number of applications every reachable material
+is guard-sound. In a derivation, every event other than the start's boundary events is created as an internal event of
+the production that expands its parent's cell, and the start's boundary events are of other kinds; an event of kind
+$\theta$ is therefore created by a locked production, together with an internal event of kind $\rho$ and a coupling of
+kind $\gamma$ from it, all new at that application. Replacement keeps every terminal cell, so the coupling stands in
+the derived record. Development leaves events of the reserved kind $\rho$ as holes, filled only by a person.
+\hfill$\square$
+
+\paragraph{Proposition~\ref{prop:cost}.} Under the stated re-derivation, a mutation of $p$ costs $|U_p(D)|$, the
+number of leaves below some node expanded by $p$, nested occurrences counted once. A leaf $\ell$ lies in $U_p(D)$
+exactly when $p$ expands some node on the path from the root to $\ell$. Hence $\sum_{p \in P} |U_p(D)| = \sum_{p}
+\sum_{\ell} \mathbf{1}[\ell \in U_p(D)] = \sum_{\ell} d(\ell) = N \bar d$, and under the uniform choice of $p$,
+$\E[\kappa] = N \bar d / |P|$. The production at the root lies on every path, so $d(\ell) \ge 1$ and $\bar d \ge 1$.
+Keyed draws make the subtrees of the parent outside the regions identical in the child, since their addresses, the
+identities of their productions and their seeds are unchanged, and a mutation of a right-hand side leaves the races
+of other labels unchanged; this licenses re-deriving the regions alone. \hfill$\square$
+
+\paragraph{Corollary~\ref{cor:locality}.} For $k \ge 1$, in the grammar $S \to X_0 X_0$, $X_i \to X_{i+1} X_{i+1}$
+for $i < k - 1$, $X_{k-1} \to a\, b$, every production lies on every path from the root to a leaf, so that $U_p(D)$ is
+every leaf for every $p$, and every mutation re-derives all $N = 2^{k+1}$ symbols; the prototype uses this grammar
+with $k = 8$. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:debt}.} The map $\mu$ is a deterministic channel, and the data processing inequality
+for $f$-divergences states that $D_f(P K \,\|\, Q K) \le D_f(P \,\|\, Q)$ for every channel $K$
+\citep{cover2006,polyanskiy2017}. For strictness, let $G$ have $S \to A \mid B$, $A \to a$, $B \to b$, with weights
+$(0.9, 0.1)$ under $P$ and $(0.1, 0.9)$ under $Q$, and let $\mu(a) = \mu(b)$: the records differ, with relative
+entropy $0.9 \ln 9 + 0.1 \ln \tfrac19 = 0.8 \ln 9 \approx 1.758$ nats, and the manifestations agree with probability
+one. The chain rule for relative entropy gives the last statement. \hfill$\square$
+
+\section{The Prototypes and Their Reproduction}\label{app:reproduction}
+
+The programs are in \file{development/ideas/2026-11-23-grammars-as-genomes/prototypes/} of the repository and write
+their results to \file{results/}. The schema of records is \file{schema/records.cat} beside them, with kategoria's
+answers and its drawings in \file{schema/figures/}, made by the Category Studio's tool \file{draw-schema.mjs}. The
+survey is in \file{survey/}, in five parts; every entry with a registered identifier was checked against its registry,
+and the books without one are marked. The paper's numbers are written from the results by \file{numbers.py} in the
+paper's folder, which also holds the main statements made in words about the results, so that a change of a result
+stops the build.
+
+\begin{itemize}
+\item \file{p1_exact.py}: the data processing inequality on \val{p1-trials} random acyclic grammars of four
+nonterminals with two or three productions each, every tree enumerated (seed 20261123); the cost of re-derivation on a
+modular grammar of 32 modules and on the maximally shared grammar, both of \val{p1-n} symbols, 400 mutations each (seed
+11); the reserved acts in \val{p1-res-lineages} lineages of \val{p1-res-steps} random variations (seed 7).
+\item \file{p2_evolution.py}: three epochs, budgets of \val{p2-budget} units each, $\mu = \val{p2-mu}$, $\lambda =
+\val{p2-lambda}$, strings capped at \val{p2-cap} symbols, \val{p2-seeds} seeds, two rules for ties; the needs and
+starting projects are drawn from the seed alone, so that every encoding and environment starts alike, and epochs 1 and 2
+are one experiment in every environment.
+\item \file{p3_record.py}: needs git; reads \texttt{git log --no-merges --no-renames --name-status} of the repository
+and of each attached submodule, maps every path to a kind of act, splits each repository's commits from its first
+release note at 80\% (so that the single commit of each of \val{p3-git-singletons} repositories with one commit falls
+in the held-out part), fits the grammars of kinds by expectation and maximisation with smoothed counts and eight
+restarts (seed 23), and samples 20,000 commits from each grammar (seed 5).
+\item \file{p4_act_grammar.py}: \val{p4-train} training and \val{p4-test} held-out records from the planted grammar
+(seed 2026), Re-Pair at the thresholds 3, 10 and 30, $k$-tails for $k = 1$ to $4$ on raw and compressed records, the
+two-part code over the candidates, and 20,000 samples from each grammar (seed 5).
+\item \file{p5_geometric.py}: the planted grammar's records drawn in lanes (seed 2027), compression keyed by
+$\kappa_\sigma$ and by the order alone, \val{p5-inv-trials} random affine maps of time and permutations of the agents'
+lanes, and the same records drawn again without jitter.
+\item \file{p6_spin_foams.py}: state sums over $\mathbb{Z}_2$, $\mathbb{Z}_3$ and $\mathbb{Z}_4$ by brute force, by the
+spin-foam sum and by elimination along derivation trees (seed 20261124); the tilted grammar over every derivation of at
+most four cycles; prisms of closure faces.
+\end{itemize}
+
+Each program needs Python 3.12 and its standard library, and runs in seconds to minutes on a laptop; the schema needs
+the Category Studio's engine, built by its recipe.
+
+\section{Preparation of the Paper}\label{app:preparation}
+
+The idea and its direction are the author's, given in conversation on 23 November 2026. The author proposed that the
+mechanism by which life prolongs generativity, the conditions of its continuation, be simulated in evolutionary
+algorithms: each individual holds a compact material of high generativity, as a genome, in place of a chromosome
+that is the whole solution, and a large project is evolved through the material that generated it. The author named
+generative grammars with weighted rules as a strong candidate, and stochastic dynamical models as another, and judged
+the topic worth a formal model and a paper. The author proposed that, for fully autonomous work, the relational
+structure of prompts in space and time (which agent gave which agent which prompt, what a person gave and received,
+generation and commitment, and the change of context from a list of publications to a workspace and new papers) be
+kept as a heterogeneous graph and read by geometric or topological graph grammars into a formal language that takes
+part in evolution as a genome does. The author observed that regenerating a project from a grammar costs time and
+resources, as a living thing does in growing from a cell, and asked that this be discussed in the paper; asked that
+the mechanisms by which life prolongs generativity be presented; and decided that the channels outside the
+individual (symbols made by people so that others can continue from them, coexistence, and propagation through
+shared experience as between teacher and student, with the archive infrastructure they need) be the subject of a
+second paper. The author asked for serious surveys.
+
+On reading the first draft, the author found it insufficiently formal, its rules, terminals, nonterminals, derivation
+and reduction left unstated, and its figures too few and badly laid out; named the geometric graph grammars of
+\citet{fiser2016}, which the infrastructure implements, as a candidate, with a variant or a topological grammar needed;
+and asked that the nodes of a record be heterogeneous events, with an ontology of events investigated, verified and
+drawn by category theory, and that a paper on generative grammars of 2-complexes and spin foams be added if the
+author's earlier work left it to be set out formally.
+
+For the final revision the author asked that the paper show how a record may be represented and how versions of a
+generative grammar model it, a geometric version and a spin-foam version among them, with the form of their rules and
+of their derivations and with prototypes, every figure and table publishable; that useful insights of five working
+papers the author had just published be integrated
+\citep{huang2026evaluative,huang2026norms,huang2026archival,huang2026partial,huang2026jurisprudential}; and that the
+second paper treat the channels outside the individual together, in an evolutionary framework read as the
+prolongation of generativity, by a simulation of a relational ecosystem whose relations among populations, their
+structure of power among them, adapt and shape the evolution that follows, teaching being one example among several.
+The grammar of 2-complexes and spin foams, first planned as a paper of its own, is presented here as a version of the
+grammar of records.
+
+The assistant proposed the formal model: the restatement of records as typed event complexes after the author's
+event--coupling--primitive model, the ontology and the schema as categories, the grammars of records, their derivation
+and reduction, their invariance, their induction, the representations of a record and the two versions of its grammar,
+the definitions, propositions and proofs; the reading of the biology; the prototypes and the schema's script; and the
+text and figures. Sessions of the same model wrote the five parts of the survey and verified the identifiers, and
+three others examined the drafts for error. Their findings were corrected in this version: among them a false bound,
+gaps in two proofs, an ill-typed running example and an artefact of a prototype's rule for ties in the first two, and
+in the third a cause given for the fifth prototype's extra rules that a rerun refuted, a check reported over forty
+records that covered thirty-nine, prototypes assigned to representations other than those they read, and gaps in the definitions
+of the geometric version, each recorded with its correction in the design folder. The author's reading of the paper,
+and the author's decision on what to keep, are to follow.

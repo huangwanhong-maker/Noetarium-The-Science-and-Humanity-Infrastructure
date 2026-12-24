@@ -1,0 +1,424 @@
+\section{The Ground Of Institutions: \texttt{thesmos}}
+\label{sec:thesmos}
+
+\subsection{Scope, Modules And Dependencies}
+
+thesmos (\gr{θεσμός}, what is laid down) is the foundation that computes with institutions: what every science of institutions
+needs, whatever the institution is \citep{thesmos2026}. It is C++20, header-only, one CMake target \texttt{thesmos::<module>} for
+each of its \val{thesmos-modules} modules, listed in Table~\ref{tab:thesmos}, and its checks run as programs on calx's
+\texttt{verification} (Section~\ref{sec:verification}). Its \val{thesmos-decisions} decision records fix its scope
+(0002), its first modules (0003), crossings and votes counted for those who answer (0004), institutional statements (0005), and holdings with the
+norms of access to them (0006).
+It depends on archeion for the sealed journal and Merkle trees, symploke for JSON read exactly, morphe for exact rationals and the
+reader of grammars in BNF, apodeixis for verdicts, calx for the report of its checks, and kategoria in the check of its schema.
+Its invariants, from its \file{CLAUDE.md}, are five: the fold reads an act's envelope and never its body; every act is answered
+for by a person, an organisation or a community; a constitution is data, and an amendment that would leave it inadmissible is
+refused; a refused act leaves the state and the journal as they were; and the library is pure (no input beyond strings a caller
+has read, no global state, no network).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{26mm}Y@{}}
+\toprule
+Module & Content\\
+\midrule
+\texttt{kernel} & parties of declared kinds; control and provision; origins under a criterion\\
+\texttt{mandates} & chains that only narrow and their faults; envelopes charged along the chain; slices; the faults of control; exposure after a revocation\\
+\texttt{acts} & the five forces, the ground's \val{thesmos-kinds} kinds of act, the typed envelope and its canonical text\\
+\texttt{commitments} & the life of a commitment; obligations of one class cleared by set-off and shortened by novation\\
+\texttt{procedures} & units of count, exact shares, decision rules, sensitivity to the declared relation of control\\
+\texttt{holdings} & what a community holds, and norms of access in the grammar of institutions resolved by declared specificity\\
+\texttt{constitutions} & the written form \texttt{noetarium.constitution/1}, admission by \val{admission-conditions} conditions of form, recognised against executable powers\\
+\texttt{chronicle} & the fold on the constitution's own rules, access to holdings, seals, replay, the relational digest, the briefing; the schema of the ground\\
+\texttt{norms} & the four facets of a norm and their two marks\\
+\texttt{statements} & rules in words read by a grammar in BNF; a constitution's rules as statements; duties measured over a chronicle\\
+\texttt{crossings} & acts between chronicles with receipts; heads witnessed by notaries; exit with the record\\
+\bottomrule
+\end{tabularx}
+\caption{The modules of thesmos, in the order of their dependence.}
+\label{tab:thesmos}
+\end{table}
+
+\subsection{Parties, Control And Origins}
+\label{sec:parties}
+
+\begin{definition}[Party]
+A \emph{party} is an identifier with one declared kind in the set $\mathcal{K}$ of four kinds: person, organisation,
+operative and community. An \emph{operative} is an identity under which a program acts, today a session of a language model with
+its tools. A party is \emph{answerable} when its kind is person, organisation or community.
+\end{definition}
+
+\begin{definition}[Control, Provision, Origin]
+\emph{Control} is a declared partial function $c$ from operatives to parties, the party that holds an operative's credentials and
+configuration; \emph{provision} names an operative's provider and model. The \emph{origin} of a party $x$ under control is
+$o(x)=x$ when $x$ is not an operative or $c(x)$ is undeclared, unknown or already visited, and $o(x)=o(c(x))$ otherwise; under
+provision it is the operative's provider.
+\end{definition}
+
+Control is a function: joint control is declared as control by one party, an organisation of the controllers.
+\texttt{mandates::control\_faults} reports a controller that is unknown and operatives that control one another in a cycle.
+
+\begin{remark}
+Sameness of origin is sameness under a named criterion. Two operatives whose traces coincide stay two origins until a declared
+relation joins them; this is what lets a decision report whether its result turns on who controls whom
+(Section~\ref{sec:counts}).
+\end{remark}
+
+\subsection{Mandates, Chains And Envelopes}
+\label{sec:mandates}
+
+\begin{definition}[Mandate, Chain]
+A \emph{mandate} is $m=(\pi_m,\eta_m,K_m,M_m,a_m,[f_m,t_m],\delta_m,p_m,\sigma_m)$: a principal and a holder, the kinds of act and
+the matters it covers, an allowance $a_m(r)$ for each resource $r$ in that resource's own unit, a term in turns, whether it may
+be delegated, its parent, and a slice $\sigma_m(r)$, the most that may be charged of $r$ between two checks of its status. The
+\emph{chain} of $m$ is $m_0,\dots,m_k=m$ with $m_{i-1}=p_{m_i}$ and $m_0$ without a parent. The chain \emph{stands} when
+(i) $\pi_{m_0}$ is answerable; (ii) $\pi_{m_i}=\eta_{m_{i-1}}$ and $\delta_{m_{i-1}}$ for $i\ge 1$; (iii) $K_{m_i}\subseteq
+K_{m_{i-1}}$, $M_{m_i}\subseteq M_{m_{i-1}}$, $a_{m_i}(r)\le a_{m_{i-1}}(r)$ for every $r$ in the domain of $a_{m_i}$ (which lies
+in the domain of $a_{m_{i-1}}$), and $[f_{m_i},t_{m_i}]\subseteq[f_{m_{i-1}},t_{m_{i-1}}]$; and (iv) no link is revoked.
+\end{definition}
+
+\texttt{mandates::faults} returns every reason for which a chain carries no authority, so that a refusal names its cause. The
+party that answers for an act under $m$ is $\pi_{m_0}$, the root principal; the fold calls it the act's \emph{bearer}.
+
+\begin{proposition}[Charges Along The Chain]
+\label{prop:envelopes}
+If a charge of $x$ units of $r$ under $m$ is admitted only when every link $l$ of the chain of $m$ satisfies $u(l,r)+x\le a_l(r)$,
+and is then added to $u(l,r)$ for every link, then the use charged beneath any link never exceeds its allowance.
+\end{proposition}
+
+The proof is induction on the admitted charges \citep[Proposition 2]{thesmos2026}. With allowances charged apart the bound fails:
+two children of 80 under a root of 100 admit 160, which a check of \texttt{mandates} reproduces. The fold also refuses a charge
+made under any mandate other than the act's own, a negative charge, and the charges of one act that exceed the mandate's slice.
+
+\begin{proposition}[Exposure After A Revocation]
+Let one verifier, remote from the place where a mandate's status is kept, check the status at fixed windows and admit at most
+$\sigma$ of a resource between two checks. What it admits after a revocation is at most $\min(B,\sigma)$, $B$ the allowance
+remaining.
+\end{proposition}
+
+\texttt{mandates::exposure} runs this as a process. A community's own fold keeps the status, and so knows a revocation at the act
+that enters it.
+
+\subsection{Acts And Their Envelopes}
+\label{sec:acts}
+
+\begin{definition}[Act]
+An \emph{act} has an author, a kind of the ground with its force, a turn, an optional instant in UTC, an optional mandate, a
+typed envelope of fields, the first holders a founding names, the mandate an act of kind \texttt{mandate} issues, the charges it
+makes, and a free \emph{body}.
+\end{definition}
+
+The forces are Searle's five classes of illocution \citep{searle1979}. Table~\ref{tab:kinds} lists the ground's
+\val{thesmos-kinds} kinds by force, as \texttt{acts::ground()} declares them.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{22mm}L{10mm}Y@{}}
+\toprule
+Force & Kinds & Kinds of act\\
+\midrule
+expressive & \val{thesmos-kinds-expressive} & \val{thesmos-kinds-list-expressive}\\
+assertive & \val{thesmos-kinds-assertive} & \val{thesmos-kinds-list-assertive}\\
+directive & \val{thesmos-kinds-directive} & \val{thesmos-kinds-list-directive}\\
+commissive & \val{thesmos-kinds-commissive} & \val{thesmos-kinds-list-commissive}\\
+declarative & \val{thesmos-kinds-declarative} & \val{thesmos-kinds-list-declarative}\\
+\bottomrule
+\end{tabularx}
+\caption{The kinds of act of the ground and their forces.}
+\label{tab:kinds}
+\end{table}
+
+\texttt{acts::envelope} writes an act's \emph{canonical text}: author, kind, turn, instant and mandate, then every field in the
+order of its name, the holders, the mandate granted with all its parts, and the charges, each value written as
+\texttt{key:length:value;}. Since every value carries its key and its length, the text parses back uniquely, and two envelopes
+have one text exactly when they are equal. The body is left out of the canonical text. Duties, powers and every other
+consequence follow from envelopes alone, so an instruction carried in a body (a prompt injected into a message) has no effect on
+any community's state.
+
+\subsection{Commitments, Set-Off And Novation}
+\label{sec:commitments}
+
+A commitment binds a debtor to a creditor for a matter, after Singh's social commitments \citep{singh1999}. Its debtor is the
+bearer of the act that made it, so an agent's commitment is owed by the party that lent the agent. Figure~\ref{fig:commitment}
+gives its life as the fold enforces it. Overdue is a mark on an active commitment past its due turn, kept apart from the status.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[st/.style={box, minimum width=19mm, minimum height=7mm}, x=1mm, y=1mm]
+\node[st] (cond) at (0,20) {conditional};
+\node[st] (act) at (34,20) {active};
+\node[st] (pres) at (68,20) {presented};
+\node[st, fill=lichenpale] (dis) at (102,20) {discharged};
+\node[st] (hand) at (68,0) {handed over};
+\node[st, fill=slatepale] (rel) at (102,0) {released};
+\node[st, fill=rosepale] (can) at (34,0) {cancelled};
+\node[st, fill=slatepale] (wd) at (0,0) {withdrawn};
+\draw[flow] (cond) -- node[lab, above] {take} (act);
+\draw[flow] (act) -- node[lab, above] {deliver} (pres);
+\draw[flow] (pres) -- node[lab, above] {accept} (dis);
+\draw[flow] (act) -- node[lab, above, sloped, pos=0.55] {hand over} (hand);
+\draw[flow] (act) -- node[lab, left] {cancel} (can);
+\draw[flow] (cond) -- node[lab, left] {cancel} (wd);
+\draw[flow] (hand) -- node[lab, below] {release} (rel);
+\draw[flow] (pres) -- node[lab, right, pos=0.3] {release} (rel);
+\draw[flow] (can.south) to[bend right=14] node[lab, below] {release} (rel.south);
+\node[lab] at (-14,26) {offer};
+\draw[flow] (-14,23.5) -- (cond.north west);
+\node[lab] at (20,30) {commit};
+\draw[flow] (20,27.5) -- (act.north west);
+\end{tikzpicture}
+\caption{The life of a commitment in the fold. An offer is conditional until taken; a commitment made by \texttt{commit} is
+active at once. The debtor's side delivers, hands over or cancels; the creditor's side accepts what was presented, releases an
+active, presented, handed-over or cancelled commitment (the release from active is left out of the drawing), or assigns an active
+or presented claim to another party, which keeps the status and changes the creditor.}
+\label{fig:commitment}
+\end{figure}
+
+\begin{proposition}[Set-Off And Novation]
+\label{prop:setoff}
+Let $o(i,j)\ge 0$ be whole-number obligations of one class, $n(i)=\sum_j o(i,j)-\sum_j o(j,i)$ the net obligation of $i$, and
+$N=\sum_i\max(0,n(i))$. (1) Cancelling a common amount around a cycle keeps every $n(i)$. (2) Cancelling cycles to exhaustion
+leaves an acyclic residual, (3) of volume at least $N$. (4) Replacing ``$i$ owes $j$, $j$ owes $k$'' by ``$i$ owes $k$'' as far as
+it goes ends with volume exactly $N$, every party purely a debtor or purely a creditor.
+\end{proposition}
+
+The proof is in the theory note \citep[Proposition 5]{thesmos2026}; \texttt{commitments::set\_off} and
+\texttt{commitments::novate} implement (2) and (4), the cycles found by depth-first search in the order of the parties' names.
+
+\subsection{Units Of Count And Decision Rules}
+\label{sec:counts}
+
+\begin{definition}[Count]
+A \emph{ballot} is a voter, its \emph{bearer} (the root principal of the voter's mandate, or the voter) and its sense. Under the
+unit \emph{operative} each ballot counts one. Under the unit \emph{origin}, ballots are grouped by the origin of their bearer, and
+each origin $g$ weighs one, divided equally among its voters, so that its weight in favour is $y_g/v_g$; the share in favour is
+$\frac{1}{O}\sum_g y_g/v_g$ over the $O$ origins counted. The units \emph{person} and \emph{community} do the same over origins of
+that kind alone.
+\end{definition}
+
+Shares are exact rationals (morphe's \texttt{Rational}). The rules the kernel knows are \emph{any one} (share above nought),
+\emph{majority} (above one half), \emph{two thirds} (at least), \emph{unanimity} and \emph{consensus}, the last read as no counted
+unit holding a vote against. Counting a ballot for its bearer (decision 0004) makes an envoy who votes under a community's mandate
+vote for the community.
+
+\begin{proposition}[Counts By Origin]
+(a) Every origin weighs one whatever the number of its voters. (b) When an origin whose voters vote alike replaces them by any
+number of voters that vote as they did, the share in favour is unchanged. (c) When an origin's voters divide, adding voters to it
+moves the share by at most $1/O$.
+\end{proposition}
+
+The statement first written in the design omitted the condition of (b); the independent reading of the design found it, and
+the restated proposition is the one implemented and checked \citep[Proposition 6]{thesmos2026}. \texttt{procedures::sensitivity}
+counts a decision under the declared relation of control and with every relation of control removed, and reports whether the
+result \emph{turns}.
+
+\subsection{Constitutions As Data}
+\label{sec:constitutions}
+
+A constitution is written in the form \texttt{noetarium.constitution/1}, a JSON object read exactly by symploke. Its parts follow
+Ostrom's seven kinds of rules \citep{ostrom2005}: positions with the kinds of party that may hold them, boundary rules of entry
+and exit, choice rules (who may, must and must never make which kinds of act, in which scenes, with a duty's condition, term and
+consequence), aggregation (each decision with its body, rule, unit of count and tempo), and payoff and scope; beside them, bodies,
+scenes, conversions between registers, receiving capacity, forms of circulation, a route for claims, the custody of means with any
+reserve, preserved properties, a rule of amendment for each level with what is entrenched, a policy of records, and tempi.
+\texttt{constitutions::admission} admits a constitution by form alone, under the nine conditions of Table~\ref{tab:admission}, and
+judges nothing of its substance.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{6mm}Y@{}}
+\toprule
+No. & Condition of form\\
+\midrule
+1 & Closure: every position, body, scene and rule the constitution names exists in it\\
+2 & Every decision has a body, a rule and a declared unit of count, and its body can be filled (one of its positions has a rule of entry)\\
+3 & Every level (operational, collective choice, constitutional) has a rule of amendment, and what is entrenched is named\\
+4 & The route for claims is declared, possibly empty\\
+5 & Every conversion between registers is listed\\
+6 & The custody of means is declared, and every executable power is recognised by a choice rule or held as a declared reserve with its scope and term\\
+7 & The properties preserved through amendments are declared\\
+8 & Receiving capacity and the forms of circulation are declared, each form one of the ground's six\\
+9 & The policy of records is declared\\
+\bottomrule
+\end{tabularx}
+\caption{The conditions of form under which a constitution is admitted (\texttt{constitutions::admission}).}
+\label{tab:admission}
+\end{table}
+
+The fold reads the written form itself through five views: whether some choice rule names a kind of act (\texttt{mentions}),
+whether a position may make it (\texttt{permits}) or must never (\texttt{forbids}), whether a kind of party may hold a position
+(\texttt{may\_hold}), and the turns a tempo makes a proposal wait (\texttt{wait}; by default nought for operative, one for
+deliberative and three for constitutional decisions). An amendment applies a declared change (a conversion, a position opened, a
+decision's rule or unit of count, receiving capacity, a compact ratified) to a copy of the constitution, and is refused when the
+copy fails admission. \texttt{constitutions::powers} reports, for each party, the powers it may and can use, those it can use with
+no rule that empowers it (overreach), and those it is empowered to use without the means (unsupported).
+
+\subsection{The Fold Of A Chronicle}
+\label{sec:fold}
+
+\begin{definition}[Chronicle, State]
+A community's \emph{chronicle} is the sequence of the acts it admitted, each sealed in archeion's journal. Its \emph{state} holds
+the declared parties, the constitution in force, the positions held with their turn of entry, the mandates and revocations, the
+commitments, grants, claims, proposals with their ballots, assessments, and what each mandate has been charged.
+\end{definition}
+
+\texttt{chronicle::step} advances the state by one act, or refuses it with a reason and changes nothing. It applies the six
+tests of Table~\ref{tab:step} in order, and the first that fails gives the reason of the refusal.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{6mm}L{24mm}Y@{}}
+\toprule
+No. & Test & What must hold\\
+\midrule
+1 & form & the kind is one of the ground's, and the body holds no unit separator\\
+2 & order & the act is no earlier than the last in the chronicle, by its instant, else by its turn written to twelve digits\\
+3 & authority & the author is a known party; an operative acts only under a mandate; the mandate exists, is held by the author, its chain stands, and it covers the act's kind, matter and turn\\
+4 & choice & where some choice rule names the kind, a holder of a position the rules empower (the author, or the act's bearer) makes it, and no holder of a position a rule forbids it\\
+5 & effect & the kind's own conditions hold on a trial of its effect: a founding is the first act; a join meets its boundary rule; an admission, vote or amendment is decided by the constitution's own body, rule, unit of count and tempo; a commitment's transition is one of Figure~\ref{fig:commitment}; an answer comes from a member of the route for claims who is party to neither side and of another origin than the party claimed against\\
+6 & charges & every charge is under the act's own mandate, non-negative, within the mandate's slice, and has room under every link of its chain\\
+\bottomrule
+\end{tabularx}
+\caption{The tests \texttt{chronicle::step} applies to an act, in order.}
+\label{tab:step}
+\end{table}
+
+Only then is the effect applied, the charges added along the chains, and the act appended to the journal as the entry
+(instant, author, kind, canonical envelope, body). archeion seals entry $e_k$ to the one before:
+\[
+s_k=\mathrm{SHA256}\bigl(s_{k-1}\,\|\,\mathtt{0x00}\,\|\,w_k\,\mathtt{0x1f}\,a_k\,\mathtt{0x1f}\,\kappa_k\,\mathtt{0x1f}\,
+E_k\,\mathtt{0x1f}\,b_k\,\mathtt{0x1f}\bigr),\qquad s_0=\mathrm{SHA256}(\varepsilon),
+\]
+with $w_k$ the instant, $a_k$ the author, $\kappa_k$ the kind, $E_k$ the canonical envelope and $b_k$ the body
+\citep{haber1991}.
+
+\begin{proposition}[Determinism Of The Fold]
+Given the declared parties with their relation of control, the constitution at the founding and a chronicle that seals, the state
+is determined. Two chronicles that differ only in bodies give the same state and different seals.
+\end{proposition}
+
+\texttt{step} is a function of the state and the envelope, and the body enters the seal alone; induction on the chronicle gives
+the result \citep[Proposition 1]{thesmos2026}. \texttt{chronicle::relational\_digest} is the SHA-256 of a canonical text of
+everything the fold computes, the journal and bodies left out, so two replays can be compared by one digest.
+\texttt{chronicle::replay} folds a record again from the parties and the founding constitution and returns a verdict: every act
+admitted again and sealed as recorded, or the place of the first act that is refused or seals otherwise.
+
+\subsection{Norms And Institutional Statements}
+\label{sec:statements}
+
+A norm has four facets that vary apart \citep{design2026}. \emph{Regularity} is the share of applicable episodes in which
+conduct conforms; \emph{operation} the number of decisions that cite the norm; \emph{adoption} an amendment naming it; and
+\emph{justification} the reasons recorded for it and the claims against it. \texttt{norms::facets} reads the four from a
+chronicle and marks a norm invoked with no adoption \emph{operative, unadopted}, and one adopted and never invoked
+\emph{adopted, inoperative}.
+
+A regulative statement has the parts of the grammar of institutions \citep{crawford1995,frantz2021}: an attribute (a position),
+a deontic, an aim (a kind of act of the ground), an object, the act that calls for a duty, its term and an or-else. Its written
+form is read by morphe's Earley reader \citep{earley1970} from this grammar, whose aims are generated from the ground's kinds:
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framerule=0.4pt,rulecolor=\color{muted}]
+statement ::= attribute " " deontic " " aim object? trigger? within? orelse? "."? ;
+deontic   ::= "must never" | "must" | "may" ;
+aim       ::= "acknowledge" | "accept" | ... | "vote" ;
+trigger   ::= " after " ("a " | "an ") event ;
+event     ::= "claim" | "delivery" | "offer" | "proposal" | "request" | "commitment" | "handover" ;
+within    ::= " within " number " round" "s"? ;
+orelse    ::= " or else " rest ;
+\end{Verbatim}
+A text outside the language is refused with the column where it stops and what could follow; a statement read writes itself
+back unchanged. \texttt{statements::of} reads a constitution's choice rules as statements, and \texttt{statements::norm} turns a
+duty with a condition and a term into a norm: each act of the condition is an episode, which conforms when a holder of the
+attribute makes the aim on the same matter within the term. A prohibition's episodes are the acts it forbids, which never
+conform.
+
+\subsection{Holdings And The Norms Of Access}
+\label{sec:holdings}
+
+A community holds resources of many kinds, and its parties reach them by norms; thesmos's decision 0006, at the author's request
+that a community hold resources with norms that say how to reach them, adds the module \texttt{holdings} and gives the fold and
+the briefing their part \citep{thesmos2026}.
+
+\begin{definition}[Holding]
+A \emph{holding} has an identifier, a kind from an open vocabulary (data, documents, tools, budgets, capacity, knowledge,
+briefings, the time of agents, references to accounts kept elsewhere), a custodian (an office of the constitution or a named
+party), a provenance (a SHA-256 digest by archeion's rule, a source, a licence), possibly a container among the holdings, the
+containers forming a forest, and, when it is metered, a unit and a quantity in $\mathbb{N}$. What is deposited within a holding
+that declares review is \emph{pending} until a party of another origin than its depositor's attests it.
+\end{definition}
+
+\begin{definition}[Norm Of Access]
+A \emph{norm of access} is $n=(A,D,a,O,C,E)$ in the parts of the grammar of institutions \citep{crawford1995,frantz2021}: an
+attribute $A$ (anyone, a kind of party, anyone who holds a position, a party whose origin holds a position, a position, or the role
+of custodian or depositor), a deontic $D$ (may, must, must not), an aim $a$ (consult, use, deposit, modify, lend, withdraw), an
+object $O$ (any holding, a kind, or a holding with what is kept within it), conditions $C$ (under a mandate of given kinds and
+matters, within a quota a round for the party that answers, by need under a declared standard attested in the record by another
+origin, for a declared purpose) and an or-else $E$.
+\end{definition}
+
+Among the norms that match a request, the most specific decide. The specificity of a matching norm is the triple
+$s(n,r)=(\omega,-d,\alpha)\in\mathbb{Z}^3$ ordered lexicographically, with $\omega$ equal to 2, 1 or 0 as $O$ names a holding, a
+kind or any holding, $d$ the number of steps from the holding requested to the holding $O$ names, and $\alpha$ from 6 for a role
+down through a position the author holds, a position held only by the party that answers for its act, an origin, anyone who holds
+a position and a kind of party to 0 for anyone. At the greatest specificity a prohibition whose conditions hold refuses; otherwise a
+permission whose conditions hold permits; otherwise the request is refused with the conditions it failed named. Where no norm
+speaks the request is refused, unless the constitution declares the holding's kind open to the aim. \texttt{holdings::decide}
+implements this resolution.
+
+\begin{proposition}[Determinism Of The Decision]
+The verdict is a function of the set of norms, the request and the record, the declared order of the norms choosing only the norm
+cited; a request is permitted only by a norm of greatest specificity whose conditions hold while no prohibition of equal
+specificity has its conditions hold; a norm added below the deciding specificity leaves the verdict as it was.
+\end{proposition}
+
+A holding's \emph{visibility} is public, members' (the default) or shown to named offices; it says who may know of the holding and
+read its description, while reading its content is an act under the norms. A norm may also say whether what is reached may be
+\emph{transmitted} to a service outside the community, another provider of models for instance, named in the act's field
+\texttt{transmit}: a permission silent on transmission permits none, and a prohibition silent on it forbids whatever is sent.
+
+The proof is in the theory note \citep[Proposition 8]{thesmos2026}. The ground gains five declarative kinds of act made by virtue
+of a norm of access (consult, deposit, modify, lend and withdraw), and \texttt{use} serves both grants and holdings. The fold holds
+the constitution's holdings from the founding and admits an act of access only when the holding allows it and the norms permit it:
+a draw names an amount no greater than what is available (the quantity less what is lent and not yet due back), a pending holding
+may be consulted and checked, a modification keeps the old digest among the versions, and a draw under a mandate is charged along
+the mandate's whole chain in the holding's own unit, so that what is charged beneath every link stays within its ceiling
+\citep[Proposition 9]{thesmos2026}. Every access admitted is recorded with its author, the party that answers for it, the holding,
+the aim, the amount, the purpose and the norm that permitted it, and holdings and accesses enter the relational digest. A
+constitution declares its holdings and norms in the parts \texttt{holdings} and \texttt{access} of its written form, and their
+form falls within the existing conditions of closure and of the custody of means, so admission keeps its nine conditions.
+
+The \emph{briefing} (\file{chronicle/briefing.hpp}) is what a party that enters a community learns from its record: the mission,
+the positions it holds, the kinds of act the rules and its mandate leave open to it, every holding on which a norm speaks to it with
+what it may do there and by which norm, the duties the norms lay on it, and the open work the record shows (deposits to check,
+offers to take, commitments owed, deliveries to accept, claims to answer, proposals to vote on). One sweep over the norms gives the
+same entries as deciding every holding and aim in turn \citep[Proposition 10]{thesmos2026}. A leader is an office, briefed from
+the same record as anyone, and the context of the work lives in the record, never in an agent. The \emph{profile}
+(\file{chronicle/profile.hpp}) is what a reader may know of a community without joining it: its mission, its admission policy and
+route for claims (always shown), and each further part its policy of records shows that reader, among them its offices and their
+holders, its posted work, its public holdings and their norms, and its compacts. The public profile, read with no reader, is what a
+directory lists; the ground fixes no policy of what is public, and each community declares its own.
+
+\subsection{Crossings, Notaries And Exit}
+\label{sec:crossings}
+
+A chronicle's tree is the Merkle tree of RFC 6962 \citep{merkle1988,rfc6962} over leaves $s_k\,\mathtt{0x1e}\,E_k$, and its
+\emph{head} is the pair (number of entries, root). A crossing act is entered in the sender's chronicle like any other. The
+receiver enters an attestation naming the act's seal and the digest of its envelope, and returns a \emph{receipt}: that leaf with
+its proof of inclusion under the receiver's head. \texttt{crossings::verify} checks a receipt against the sender's chronicle: the
+act stands there with that seal and envelope, the attestation names both, and its leaf is under the head given. A notary keeps
+the heads it has witnessed and accepts a later head only with a proof of consistency, so a community that rewrote an entry it
+had shown cannot have its next head witnessed. A party that leaves takes every act that concerns it with its proof of inclusion,
+and anyone who knows the head can check each.
+
+\subsection{The Schema Of The Ground}
+\label{sec:schema}
+
+The rules of answerability are also stated as equations of a finitely presented category (\file{schema/ground.cat}): tables are
+objects, references arrows (\val{schema-arrows} of them), and the rules \val{schema-equations} equations, among them
+\begin{gather*}
+\mathit{root}\circ\mathit{root}=\mathit{root},\qquad
+\mathit{bearer}\circ\mathit{act}=\mathit{principal}\circ\mathit{root}\circ\mathit{under},\\
+\mathit{debtor}=\mathit{bearer}\circ\mathit{made\_in},\qquad
+\mathit{kept\_by}\circ\mathit{in\_chronicle}\circ\mathit{sent}=\mathit{sender}.
+\end{gather*}
+A record is a functor from this category to finite sets, every reference a total function. kategoria answers whether a given
+record is such a functor and names the equation a faulty record breaks: the schema's sample record holds, and a record in which
+an agent is entered as the debtor of its own commitment fails rule 7, since the sponsor answers.

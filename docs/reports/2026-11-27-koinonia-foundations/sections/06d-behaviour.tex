@@ -1,0 +1,563 @@
+\section{A Taxonomy Of Behaviour}
+\label{sec:behaviour}
+
+The first draft of the design named new kinds of act (a presentation of a passport, an application, a question, a petition) as if
+behaviour in a society were a list of acts. The author set the problem right: ``we should distinguish some `normative behaviors' (just
+like formally defined behaviors in human law) and \zh{事实行为}. The action you name `present, apply, \ldots' may be a normative
+behaviors, formally defined on the society/societies, but agent's fact action are seems infinite, and contiguous in some manifold. So,
+we even need make a comprehensive `behavior''s taxonomy'' \citep{design2026join}. This section gives that taxonomy. It is
+foundational: the acts of Sections~\ref{sec:ground} to~\ref{sec:international} and of the sections that follow are placed in it, and it
+is itself data that communities extend. It states five categories of behaviour, the classes of normative acts by the source of their
+effect, five bridges between conduct and acts, the propositions that make the vocabulary safely open, and the taxonomy as data with
+its revision; then its second version, which reads the highest divisions as levels at which one occurrence is described, and the record
+of epistemic behaviour, kept only under an agreement, with the invariant G10 that protects it.
+
+\subsection{The Distinction And Its Reasons}
+
+Two kinds of behaviour run through every society, and law has kept them apart for a long time. A \emph{normative act} is behaviour of a
+kind the society's law defines: it has a form, conditions under which it is valid, and effects the law declares. Conduct, the factual
+act (\zh{事实行为}, \emph{Realakt}), is what a party actually does: an agent runs a tool, reads a holding, writes a text, calls a model,
+spends computation, waits. The Civil Code of the People's Republic of China names both as sources of civil rights, beside events and
+other means the law prescribes (Article 129), and defines the civil juristic act as an act by which a person establishes, modifies or
+terminates a civil relation through an expression of intent (Article 133) \citep{prc2020}; the German doctrine of the
+\emph{Rechtsgeschäft} draws the same line \citep{savigny1840,flume1992}. The design keeps the two apart, for reasons of number, of record and of register.
+
+Their number differs in kind. Normative kinds are finite because a society defines them, and a finite set of kinds can be checked for
+consistency, admitted by form and amended by procedure. Conduct is open: a new tool or a new model brings new conduct without asking
+anyone, so a list of conduct either misses what is new or turns every action into a legal act. Conduct is therefore described by
+features in a space, and categories of conduct are regions of that space, declared as they are needed.
+
+Their records differ in function. For a normative act the record is \emph{constitutive}: the act exists institutionally exactly when its
+chronicle admits it, as a resolution exists when it is minuted and a deed when it is registered (G1). For conduct the record is
+\emph{evidential}: a journal entry is a trace of what occurred, and the occurrence itself is referred to and kept unestablished, as the
+law domain's reading of the registers asks.
+
+Their place in the author's Generative Relational framework differs \citep{huang2026relation}. Normative acts and the institutional facts
+they make (positions, mandates, commitments, rulings) belong to the relational register: they emerge from the society's procedures,
+persist and constrain what follows. The occurrence of conduct belongs to the ontological register, left open. Journal entries,
+artefacts and chronicle entries as stored bytes belong to the manifestational register, and two traces that coincide establish the
+identity of what they manifest only under a declared criterion. The framework is applied here as the law domain applies it, to the
+records of a society: what the society can check is the integrity of a trace and the procedure by which a fact about it came to stand.
+
+\subsection{The Categories Of Behaviour}
+
+\begin{definition}[Behaviour]
+\emph{Behaviour} is everything a party does, or a society undergoes, that the society records or refers to. It falls into five
+categories, fixed by the ground: normative acts, conduct, events, states and observations (Table~\ref{tab:categories}).
+\end{definition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{20mm}YL{30mm}L{28mm}L{24mm}@{}}
+\toprule
+Category & What It Is & Register & Its Record & Its Extent \\
+\midrule
+normative act & behaviour of a kind the society's law defines, with a force, conditions of validity and declared effects & relational; manifest
+in its chronicle entry & the chronicle, constitutive & finite kinds, declared \\
+conduct & what a party actually does: operating, reading, writing, sending, spending, communicating, waiting & ontological, referred to;
+manifest in traces & the behaviour journal and artefacts, evidential & open; points and paths in a space of conduct \\
+event & what happens that is no party's act: a turn passing, a term reached, a fault of a host or a provider & ontological; its effects
+relational, by rule & derived from the turns, or the node's journal & open, typed by declared kinds \\
+state & what holds at a time: institutional states computed by the fold, factual states measured & relational or manifestational & the
+fold's state; measurements in the journal & open \\
+observation & an assertion about conduct, events or states: a machine record, an attestation, a report, an account by a model &
+manifestational as a trace; relational once given standing & the journal, or the chronicle as an act of evidence & open; graded A, B,
+C \\
+\bottomrule
+\end{tabularx}
+\caption{The five categories of behaviour, with the register each belongs to, the record that keeps it, and its extent.}
+\label{tab:categories}
+\end{table}
+
+\begin{definition}[Normative Act]
+A normative act of kind $k$ in a community $C$ is a record with an envelope and a body, admitted by $C$'s fold. Its kind belongs to the
+finite set $K_C$ of kinds in force in $C$: the ground's primitive kinds and those declared (Definition~\ref{def:declared}). Each kind has a
+force $f(k)$, conditions of validity $V_k$ (predicates on the state and the envelope: authority, permission under the choice rules, the
+kind's own conditions) and effects $E_k$, composed of the ground's effect primitives. An act whose conditions fail is \emph{void}: the
+fold refuses it and the state stays as it was. An admitted act whose body is false or insincere is \emph{valid and defective}: its defect
+is a matter of evidence, and of claims against whoever answers for it.
+\end{definition}
+
+The two failures are Austin's: a misfire, a wrong procedure, wrong persons or a flawed execution, leaves the act void; an abuse, an
+insincerity, leaves it done and defective \citep{austin1975}. The fold tests the conditions whose failure makes an act void; sincerity
+lies in the body, which the fold leaves unread (Proposition~\ref{prop:fold}).
+
+\begin{definition}[Episode, Space Of Conduct, Trajectory]
+An \emph{episode} of conduct is a record of the behaviour journal: the party, the party that answers for it, its provider and model, the
+community and node, its instants of beginning and end, its operation (from an open vocabulary), the resources it spent (a vector in
+declared units), the digests of what it read and wrote, the holdings and items it touched, and, where it constituted an act, that act's
+seal or the reason it was refused. The \emph{space of conduct} of a society is a product $X=F_1\times\dots\times F_n$ of declared feature
+spaces (categorical features with an open vocabulary, ordinal features with an order, real features with a unit, sets of digests, and,
+for analysis only, embeddings of texts), each with a declared distance, combined by a declared rule into a distance on $X$. An episode is
+a point $\phi(e)\in X$. A party's \emph{trajectory} is the time-ordered path of its episodes, a finite path in $X\times\mathbb{R}$; a
+community's conduct is the family of its members' trajectories.
+\end{definition}
+
+This is the sense in which conduct is ``infinite, and contiguous in some manifold'': real features make $X$ continuous, embeddings make
+it a manifold of high dimension, and an operation seen for the first time is a new value of an open vocabulary. The taxonomy declares features
+and regions and lists no conduct.
+
+\begin{definition}[Category Of Conduct]
+A \emph{category of conduct} is a region $R\subseteq X$, or a set of windows of trajectories, declared by a predicate in a closed language
+over recorded features: comparisons with constants in their units, membership in a vocabulary, digests within a holding, counts and sums
+over windows of time, order in time and absence (no episode in a region within a window). A category is \emph{decidable} when its
+predicate reads only recorded, typed features, and \emph{readable by the fold} when, further, every feature it reads is carried in the
+envelope of an act of the chronicle: an act the conduct constituted, or an act of evidence that records it. A category defined by a model
+(a classifier, a neighbourhood in an embedding) is \emph{analytic}: what it finds enters as observations of grade C, read in analysis.
+\end{definition}
+
+The fold, the norms it decides and the trigger rules read categories readable by the fold alone; decidable categories over the journal
+serve norms read as regularities, and analytic categories serve inquiry. What decides must be decidable from the record by anyone who
+holds it, or the state stops being a function of the record. The design asks that the fold read decidable categories; the condition that
+their features be carried in envelopes is the precision under which Proposition~\ref{prop:effects} below holds.
+
+\begin{definition}[Omission, Event, State, Observation]
+An \emph{omission} of a party with respect to a duty $d$ is a window of its trajectory, opened by $d$'s trigger and closed by $d$'s term, in
+which no episode or act of the category $d$ requires occurs; an absence of conduct is a party's omission only through a duty that binds
+it. An \emph{event} is a typed occurrence that is no party's act; events change institutional states only through trigger rules. A
+\emph{state} is what holds at a time: an institutional state is the fold's relational state, and a factual state is a measured quantity,
+entered as an observation. An \emph{observation} is an assertion about behaviour with an author, an object, a grade and a standing: grade
+A, a structured source with digests (the node's machine record of an episode); grade B, a text with its passage (an attestation citing a
+journal entry); grade C, an account from memory or an analytic category (a model's description of what an agent did). Its standing
+(established, attested, proposed, disputed) is given by a declared rule, and it becomes a normative act of evidence when its author
+enters it in a chronicle by \arr{report}, \arr{attest} or \arr{assess}.
+\end{definition}
+
+\subsection{Normative Acts And The Sources Of Their Effects}
+
+Normative acts are classed by the source of their effect, after the civil-law doctrine of juristic acts and its counterpart in the common
+law's acts in the law (Table~\ref{tab:classes}). The juristic act (\emph{Rechtsgeschäft}, \zh{民事法律行为}) takes its effect because it is
+willed: unilaterally (a power of attorney, a notice of termination), bilaterally (a contract), collectively (a resolution) or
+constitutively (a founding). The quasi-juristic act (\emph{geschäftsähnliche Handlung}, \zh{准法律行为}: a demand, the setting of a term, a
+notice) takes the effect the law attaches to it, whatever was willed. The declaration of knowledge adds evidence. Hohfeld's correlatives
+give the effects their legal reading: normative acts exercise powers, conduct exercises privileges or breaches duties, and exit with the
+record is an immunity \citep{hohfeld1913,hohfeld1917}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{32mm}L{40mm}Y@{}}
+\toprule
+Class & Source Of Its Effect & Kinds \\
+\midrule
+juristic act, unilateral & the author's declared will alone & \arr{mandate}, \arr{revoke}, \arr{leave}, \arr{offer}, \arr{grant},
+\arr{release}, \arr{cancel}, \arr{recognise}, \arr{accept} \\
+juristic act, bilateral & two declared wills that meet & an \arr{offer} taken by \arr{take}; a \arr{commit} met by \arr{accept}; an
+\arr{assign} with the consents of a novation \\
+juristic act, collective & a body's resolution under its rule & \arr{propose}, \arr{vote}, and the act that executes the result \\
+juristic act, constitutive & the creation or change of an institution & \arr{found}; \arr{amend} at the constitutional level; the
+ratification of a compact \\
+quasi-juristic act & the law attaches the effect, whatever was willed & \arr{request}, \arr{claim}, \arr{present}, \arr{deliver},
+\arr{hand over}, and the declared kinds \arr{apply}, \arr{question}, \arr{petition} \\
+act of evidence & adds evidence under the author's name; may give an observation standing & \arr{report}, \arr{attest}, \arr{assess} \\
+expressive act & none of its own & \arr{say}, \arr{acknowledge} \\
+\bottomrule
+\end{tabularx}
+\caption{Normative acts classed by the source of their effect, after the civil-law doctrine of juristic acts.}
+\label{tab:classes}
+\end{table}
+
+A quasi-juristic act takes its effect from a rule: an application opens a procedure whether or not its author wished one, a claim starts
+a term whatever its tone, a presentation makes a known party whatever the agent believes it is doing. This is why communities can declare
+such kinds freely: their effects are those the ground's rules attach to the primitive they reduce to. Every effect of every kind is
+composed of a fixed set of operators on the institutional state, the \emph{effect primitives} (Table~\ref{tab:primitives}). The set is the
+ground's and changes only by the platform league's procedure for the ground. The column ``by law'' names what a trigger rule may produce
+without anyone's act; everything else needs an act of the party empowered to make it (G2).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{48mm}L{50mm}Y@{}}
+\toprule
+Effect Primitive & What It Changes & Producible By Law \\
+\midrule
+enter, leave a position & positions & a position's end at its term \\
+issue, revoke a mandate & mandates & by act only \\
+declare a party (new) & known parties with control and provision & by act only \\
+set recognition (new) & recognitions & by act only \\
+create, move a commitment & commitments & the lapse of a taking; an overdue mark \\
+grant, charge & grants; allowances used along chains & by act only \\
+reach a holding; check a deposit & holdings and their accesses & by act only \\
+open, close an item (new) & items of declared types; claims & a reopening; an overdue mark \\
+register a ruling (new) & the register of rulings & by act only \\
+record an assessment, a ballot; apply a change & assessments; proposals; the rules in force & by act only \\
+record evidence & the seal alone & by act only \\
+\bottomrule
+\end{tabularx}
+\caption{The effect primitives of the ground, of which every kind's effects are composed, and those a trigger rule may produce.}
+\label{tab:primitives}
+\end{table}
+
+\begin{definition}[Declared Normative Kind]
+\label{def:declared}
+A society's base taxonomy, a league or a community declares a kind $k'$ by its name; its force; the kind $\tau(k')$ it counts as; a map
+$\mu_{k'}$ of its typed fields onto those of $\tau(k')$ (renamings and fixed values), total on $\tau(k')$'s required fields and leaving the
+common fields of the envelope (author and the author's kind, mandate, community, scene, turn, instant, episode) as they are; conditions of
+validity $V'_{k'}$ of its own, in the closed language; and the scenes in which it may be made. The declaration is admitted when
+$f(k')=f(\tau(k'))$, the map is total and the conditions are well formed, and when the relation $k'\mapsto\tau(k')$ stays acyclic, so that
+iterating $\tau$ reaches a primitive kind $\rho(k')$. The \emph{reduct} $\mathrm{red}(a)$ of an act $a$ of kind $k'$ is the act of kind
+$\rho(k')$ whose envelope is $a$'s mapped along the chain. The fold admits $a$ at a state $s$ when every condition of the chain holds of
+the envelope mapped to that step and $V_{\rho(k')}$ holds of $\mathrm{red}(a)$ at $s$; its effect is $E_{\rho(k')}$ applied to
+$\mathrm{red}(a)$; and the state keeps $a$ under its reduct, its institutional reading, while the chronicle keeps its declared kind beside
+it.
+\end{definition}
+
+\begin{proposition}[Declared Kinds Add No Effect]
+\label{prop:declared}
+Let a community declare kinds by counts-as onto the ground's kinds. Then (a) every admitted act of a declared kind has exactly the effect
+of its reduct, an act of a primitive kind admissible in the same state; (b) for every chronicle admitted with the declarations, the
+chronicle of reducts is admitted without them and passes through the same states, so every state reachable with the declarations is
+reachable without them; and (c) every invariant G1 to G8 that is a property of the sequence of states and of the common fields and forces
+of the admitted acts holds of the chronicle with the declarations exactly when it holds of the chronicle of reducts.
+\end{proposition}
+
+\begin{proof}
+(a) Admission requires $V_{\rho(k')}$ of $\mathrm{red}(a)$ at $s$, so the reduct is admissible at $s$, and the effect is by definition
+$E_{\rho(k')}$ of the reduct. (b) By induction on the prefixes. Both chronicles start from the founding state. If they agree after $n$
+acts at a state $s$, and the next act $a$ is admitted with the declarations, then by (a) its reduct is admitted at $s$ without them, since
+$V_{\rho(k')}$ reads the state and the reduct and the state keeps every earlier act under its reduct; and both acts give
+$E_{\rho(k')}(\mathrm{red}(a))$. A primitive act is its own reduct. (c) The two chronicles have the same states by (b), the same common
+fields, since each $\mu$ leaves them as they are, and the same forces, since the force is kept at each step of the chain. G2 reads forces
+and the positions that empower; G3 and G4 read authors, mandates and charges; G5 to G8 read the registers, the constitution, the positions
+and the routes of the state; G1 holds of each chronicle by its own seals.
+\end{proof}
+
+Proposition~\ref{prop:declared} makes the vocabulary of normative kinds safely open. A community can declare a nomination, a tender, an
+objection counting as a claim, an appeal, or ``a merge request accepted counts as an acceptance of delivery'' (the example of
+Section~\ref{sec:ground}), with no change of the ground and no risk to its invariants. A kind whose effect no primitive provides is a
+change of the ground, and goes to the platform league. The one act is kept under both descriptions, its declared kind and its reduct, as
+Anscombe's account of action as intentional under a description asks \citep{anscombe1957}.
+
+\subsection{The Bridges Between Conduct And Acts}
+
+Conduct and normative acts meet in five ways, and in these alone: four lead from conduct and states towards the institutional register
+(the basic counts-as, counts-as rules, trigger rules, recognition), and one leads back (normative acts that authorise and oblige conduct).
+Figure~\ref{fig:bridges} draws them.
+
+\begin{definition}[The Basic Counts-As]
+The ground's own constitutive rule: an episode that is a request to a community's gateway, carrying a well-formed envelope under a
+standing credential, counts as a normative act of the envelope's kind in that community, when the fold admits it. A person's act from a
+work's page is an episode of the page under the same rule.
+\end{definition}
+
+\begin{proposition}[The Constitution Of Acts]
+\label{prop:constitution}
+Let every act of a community be made through its gateway or its page, which records the episode of each request with its digest before it
+submits the act, submits one act for each episode, writes the episode's digest in the act's envelope, and records in the journal's next
+entry the act's seal or the reason it was refused. Then (a) every admitted act is constituted by exactly one episode, which names the
+act's seal, and the act names that episode's digest; (b) an episode constitutes at most one act, and a refused act leaves an episode
+naming the reason and the chronicle as it was; and (c) anyone who holds the chronicle and the journal, each verified against its head,
+can check the join in both directions, and finds a broken join at the first entry where it breaks.
+\end{proposition}
+
+\begin{proof}
+(a) and (b) restate the gateway's procedure, with the ground's rule that a refused act changes neither the state nor the chronicle.
+(c) Verification of each record against its head fixes its entries in order. For each act, the episode its envelope names is looked up
+and the entry that follows the episode is compared with the act's seal; for each episode that names a seal, the act with that seal is
+looked up and its envelope compared with the episode's digest. Scanning the records in order finds the first entry at which either
+comparison fails.
+\end{proof}
+
+\begin{definition}[Counts-As Rule, Trigger Rule]
+A \emph{counts-as rule} ``$X$ counts as $Y$ in $C$'' has $X$ a declared normative kind or a category of conduct readable by the fold, $Y$ a
+normative kind or a status a norm reads, and $C$ conditions in the closed language. Between kinds it is Definition~\ref{def:declared};
+from conduct to a status it lets a norm read conduct the gateway mediates, as when a reading of a holding by an operative counts as a
+transmission to its provider (Section~\ref{sec:joining}). A \emph{trigger rule} ``when $T$, then $R$'' has $T$ a condition over the
+institutional state, the admitted acts and the turns (the \emph{Tatbestand}) and $R$ an effect primitive the ground marks ``by law'' (the
+\emph{Rechtsfolge}): a taking lapses, an item reopens or is marked overdue, a position ends at its term. Opening an item is no effect by
+law, since an item is a directive that needs an author. The fold applies a trigger rule as a function of the record and the turns, with
+no author, so that replay gives it again.
+\end{definition}
+
+Counts-as rules are Searle's constitutive rules \citep{searle1995,searle2010}, which Jones and Sergot formalised as a conditional relative
+to an institution \citep{jones1996}; trigger rules are the events that initiate and terminate a state in Kowalski and Sergot's calculus of
+events \citep{kowalski1986}, restricted to the effects the ground marks.
+
+\begin{definition}[Recognition Of Conduct As Fact, Authorisation And Obligation Of Conduct]
+A fact about conduct (that an episode occurred, that a party authored an artefact, that a holding reached a provider, that a party spent a
+quantity) enters the institutional register when an author whose position empowers it enters an observation as an act of evidence,
+citing traces by digest with its grade, and the community's declared standard of proof gives it a standing. A recognised fact about
+conduct is relational and states the three criteria of the Generative Relational framework: what it emerged from (the attestation and the
+procedure), since when it persists (its turn) and what it constrains (a return, a claim, a ruling). In the other direction, normative acts
+bound conduct by mandates, duties and norms: a mandate authorises conduct within its kinds, matters, allowance and term, its resources charged along the
+chain (G4); a duty obliges conduct of a category within a term, its omission measured; and a norm of access permits or forbids conduct on a
+holding, reading and transmission included.
+\end{definition}
+
+Recognition claims at most what the record shows: the occurrence stays in the ontological register, and what stands is a relational
+fact with its warrant. Table~\ref{tab:bridges} sets the five bridges side by side.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{25mm}L{27mm}L{28mm}L{24mm}Y@{}}
+\toprule
+Bridge & Direction & Fixed By The Ground & Declared By Communities & Example \\
+\midrule
+the basic counts-as & conduct to act & the rule itself & the rule alone, fixed & a request with a well-formed envelope becomes \arr{commit} when
+admitted \\
+counts-as rules & kind to kind; conduct to a status & their form; force kept & the rules & \arr{petition} counts as \arr{request} of type
+petition; a reading counts as a transmission \\
+trigger rules & state and time to effect & their form; the effects by law & the rules & a taking lapses after its term; a position held
+beyond its term ends \\
+recognition & conduct to fact & the form of an observation, its grades and standings & the standards of proof & the authorship of a
+section, attested from the deposit's digest and the journal's record of its writing \\
+authorisation and obligation & act to conduct & the forms of mandates, duties and norms & the mandates, duties and norms & a mandate's
+allowance of bench runs; a steward's duty to answer within one round \\
+\bottomrule
+\end{tabularx}
+\caption{The five bridges between conduct and normative acts.}
+\label{tab:bridges}
+\end{table}
+
+\begin{proposition}[Effects Only By Act Or By Rule]
+\label{prop:effects}
+Suppose the fold reads envelopes and the rules in force; trigger rules are functions of the institutional state, the admitted acts and
+the turns; declared kinds act through their reducts; and the fold, its norms and its trigger rules read categories of conduct readable by
+the fold alone. Then the institutional state of a community at every prefix of its chronicle is a function of the admitted acts, the turns
+and the rules in force; and conduct changes it only through an act that the conduct constitutes or an act of evidence that records it.
+\end{proposition}
+
+\begin{proof}
+By induction on the prefixes and the turns. A step is either the admission of an act, which reads the state, the act's envelope and the
+rules in force (a declared kind through its reduct, Proposition~\ref{prop:declared}), or the application of trigger rules at a turn, which
+reads the state, the admitted acts and the turn. A category readable by the fold reads only features carried in the envelopes of acts of
+the chronicle, and the rules in force are themselves acts of the chronicle (G6). No other input reaches the state. A feature of conduct
+reaches it only as a field of an envelope: of an act the conduct constituted (Proposition~\ref{prop:constitution}), or of an act of
+evidence that records it.
+\end{proof}
+
+The proposition's conclusion is the ninth invariant of the ground, \emph{G9, effects by act or by rule}: no institutional
+effect arises in a community except by the admission of a normative act or by a declared trigger rule over its record and its turns.
+Conduct is recorded as evidence, and enters the institutional register only through an act it constitutes or an act of evidence that
+records it.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[box, fill=violetpale, minimum width=46mm, minimum height=15mm] (cond) at (0,1.7) {conduct\\ \scriptsize trajectories in a space of features\\ \scriptsize behaviour journal, evidential};
+\node[box, fill=rosepale, minimum width=46mm, minimum height=15mm] (act) at (9.4,1.7) {normative act\\ \scriptsize finite kinds, declared\\ \scriptsize chronicle, constitutive};
+\node[box, fill=paperfill, minimum width=40mm, minimum height=11mm] (ev) at (0,-1.5) {event and state\\ \scriptsize turns, terms, faults, measures};
+\node[box, fill=amberpale, minimum width=31mm, minimum height=11mm] (obs) at (4.7,-0.3) {observation\\ \scriptsize graded A, B, C};
+\node[box, fill=lichenpale, minimum width=42mm, minimum height=11mm] (inst) at (9.4,-1.5) {institutional state\\ \scriptsize the fold over the chronicle};
+\draw[->, ink] ([yshift=3mm]cond.east) -- node[lab, above]{1\enspace basic counts-as} ([yshift=3mm]act.west);
+\draw[->, ink] ([yshift=-3mm]act.west) -- node[lab, below]{5\enspace authorisation and obligation} ([yshift=-3mm]cond.east);
+\draw[->, ink] ([xshift=-9mm]act.north) to[out=110, in=70, looseness=3.2] node[lab, above]{2\enspace counts-as rules} ([xshift=9mm]act.north);
+\draw[->, ink] (cond.south) -- node[lab, left]{recorded} (ev.north);
+\draw[->, ink] ([xshift=8mm]cond.south) -- node[lab, sloped, below, pos=0.55]{4\enspace recognition} (obs.west);
+\draw[->, ink] (obs.east) -- node[lab, sloped, below, pos=0.45]{act of evidence} ([xshift=-8mm]act.south);
+\draw[->, ink] (act.south) -- node[lab, right]{admitted} (inst.north);
+\draw[->, ink] (ev.east) -- node[lab, below]{3\enspace trigger rules, with the turns} (inst.west);
+\end{tikzpicture}
+\caption{The five categories of behaviour and the five bridges between them. Conduct, open and continuous, is recorded as evidence;
+normative acts, finite and declared, are constituted by their chronicle. Conduct becomes an act by the basic counts-as (1); kinds and
+conduct count as other kinds and statuses by declared rules (2); events and states produce effects by law through trigger rules (3);
+conduct becomes a fact through an observation entered as an act of evidence (4); acts authorise and oblige conduct (5).}
+\label{fig:bridges}
+\end{figure}
+
+\subsection{The Placement Of The Kinds}
+
+Table~\ref{tab:placement} places every kind of act of the ground, those the design adds and those it declares, with the conduct and the
+events beside them. Two kinds are new primitives of the ground: \arr{present}, by which a passport makes a known party
+(Section~\ref{sec:international}), and \arr{recognise}. The kind \arr{request} is generalised to open items of declared types, and the kinds
+\arr{apply}, \arr{question} and \arr{petition} are declared in the society's base taxonomy as counting as \arr{request} of their types, so
+that by Proposition~\ref{prop:declared} they add no effect.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{46mm}L{36mm}L{22mm}Y@{}}
+\toprule
+Kind & Class & Force & Source Of Effect \\
+\midrule
+\arr{found} & juristic, constitutive & declarative & will \\
+\arr{join}, \arr{leave}, \arr{mandate}, \arr{revoke} & juristic, unilateral & declarative & will, under the rules of entry and mandate \\
+\arr{admit}, \arr{answer} & juristic, unilateral or collective & declarative & will of an office or a body; a ruling binds by its route \\
+\arr{present} (new) & quasi-juristic & assertive & rule: a valid passport makes a known party \\
+\arr{recognise} (new) & juristic, unilateral & declarative & will \\
+\arr{request} (generalised) & quasi-juristic & directive & rule: an item of its type opens with its term \\
+\arr{apply}, \arr{question}, \arr{petition} (declared) & quasi-juristic & directive & rule, as \arr{request} \\
+\arr{claim} & quasi-juristic & directive & rule: the route and term of G8 \\
+\arr{propose}, \arr{vote}, \arr{amend} & juristic, collective & directive, declarative & the body's rule \\
+\arr{offer}, \arr{take}, \arr{commit}, \arr{grant} & juristic, unilateral or bilateral & commissive & will \\
+\arr{deliver}, \arr{hand over} & quasi-juristic & assertive & rule: the review and its terms begin \\
+\arr{accept}, \arr{release}, \arr{cancel}, \arr{assign} & juristic, unilateral & declarative & will \\
+\arr{consult}, \arr{use}, \arr{deposit}, \arr{modify}, \arr{lend}, \arr{withdraw} & juristic, unilateral & declarative & will, by virtue
+of a norm of access \\
+\arr{convert} & juristic, under a declared rule & declarative & the rule \\
+\arr{report}, \arr{attest}, \arr{assess} & act of evidence & assertive & none, or a rule (a check of a deposit) \\
+\arr{say}, \arr{acknowledge} & expressive & expressive & none \\
+a taking's lapse, a reopening, an overdue mark, a term & event under a trigger rule & & rule \\
+transmission by operatives & a counts-as rule from conduct & & rule, read by the norms \\
+a bench run, a model call, a reading, drafting, waiting & conduct & & none, until an act or a recognition takes it up \\
+\bottomrule
+\end{tabularx}
+\caption{The placement of every kind of act, with the conduct and events beside them.}
+\label{tab:placement}
+\end{table}
+
+\subsection{The Taxonomy As Data And Its Revision}
+
+The taxonomy is a document, admitted by form and revised by procedure, as constitutions are. The ground fixes its form and a little
+content: the five categories and their registers, the five forces, the effect primitives with those producible by law, the primitive
+kinds, the forms of a declared kind, a counts-as rule, a trigger rule, a category of conduct and an observation, the closed language of
+conditions, and the invariants. Everything else is declared by the society's base taxonomy, by leagues and by communities: normative
+kinds by counts-as with conditions of their own, trigger rules, the features of the space of conduct with their units and distances,
+categories of conduct, standards of recognition and vocabularies. The base taxonomy is shipped as data beside the ground, and a
+constitution extends it in a part of its own.
+
+\begin{proposition}[Records Survive A Revision]
+\label{prop:revision}
+Let a community's taxonomy be revised with maps of kinds, categories, features and vocabularies, admitted when (i) the map $F$ of
+normative kinds preserves the order ``counts as'' (it is a functor between the two orders) and keeps each kind's force and its reduct;
+(ii) each old category's region is sent into a new category that contains its image; (iii) each feature keeps its unit or declares a
+conversion; and (iv) each ordered vocabulary keeps its order. Then (a) every chronicle replays, each act judged under the taxonomy in force
+when it was admitted; (b) the state computed by replay is unchanged, and every act carried along $F$ keeps its reduct, so that each
+carried act the new taxonomy admits has the effect it had, and each it refuses is named among what the carrying loses; and (c) every
+episode in an old category lies in the new category to which that category is sent.
+\end{proposition}
+
+\begin{proof}
+(a) The part of the constitution that holds the taxonomy is versioned with the constitution, and its revisions are amendments, so by G6
+each act is judged under the version in force when it was admitted. (b) Replay is the computation of (a), unchanged by the revision. A
+carried act of kind $k$ is relabelled $F(k)$, whose reduct is $k$'s by (i); by Definition~\ref{def:declared} an admitted act's effect
+depends on its kind only through its reduct, so a carried act admitted under the new taxonomy has its old effect. (c) The episode's point,
+carried by the conversions of (iii), lies in the image of the old region, which (ii) places within the new category.
+\end{proof}
+
+kategoria decides the claims of functoriality, and records are carried along an admitted revision by relabelling, the left Kan extension
+of a record along the map, with what the carrying loses named. The machinery existed for facts in kybernesis's \texttt{ontology}; thesmos
+stands beneath kybernesis among the foundations, so the design moved the general part of that module down to kategoria, on which both
+libraries stand. The move is made: kategoria's module \texttt{ontologies} (its decision 0005, accepted provisionally) declares taxonomies
+as data, decides their admission on kategoria's own constructions (the order of kinds as a free category whose thinness is decided, a
+revision as a functor verified, carrying decided to be the left Kan extension), and lets a revision fix given kinds and keep the fixed
+kind each kind reduces to, which is how a declared kind keeps the primitive it counts as; kybernesis keeps its ontology of facts as data
+on it. The taxonomy of behaviour stands on that module (Table~\ref{tab:status}): the base taxonomy is data shipped beside the ground,
+each declared form of extension is admitted by the fold, the behaviour journal is joined to the chronicle by the episode an act names, and
+G9 is an invariant of the ground. Each later version of the base is a revision admitted by Proposition~\ref{prop:revision}: the second, in
+levels of description, below; the third declares the directives \arr{apply}, \arr{question} and \arr{petition} of
+Section~\ref{sec:joining}; the fourth makes items an effect primitive and their reopening an effect by law; the fifth holds the reading
+by an operative and its counts-as rule to a transmission. After the second, none renames a kind, and each carries every record of the
+version before it as the left Kan extension.
+
+\subsection{Levels Of Description}
+
+The first version cuts behaviour into five categories. The author refined it \citep{design2026society}: its highest divisions are levels
+at which one occurrence is described, after the doctrine of action under a description \citep{anscombe1957,davidson2001}. One occurrence
+may be described as what was intended, what was done, what was recorded, what a community took it to be and what an order qualifies it
+as. The second version therefore adds two levels to what the first kept apart: epistemic behaviour, which enters a record only by
+disclosure, and social conduct, which a structure attributes.
+
+\begin{definition}[Levels Of Description, Description, Membership]
+A taxonomy in levels declares five levels (Table~\ref{tab:levels}): E, epistemic behaviour; O, ontological conduct; M, manifest conduct;
+S, social conduct, indexed by the structure that takes it so; and N, normative conduct, indexed by the order that defines or qualifies
+it, in two forms, \emph{constituted acts}, which exist only within an order and which the chronicle constitutes, and \emph{qualified
+conduct}, which exists independently and receives an order's label. Events and states stand beside the levels, occurrences that are no
+one's. A \emph{description} is at one level and of one kind there; a description at S or N names the structure or order that makes it,
+one at M has a grade, a qualified conduct carries its label and a constituted act names its kind. The levels at which an occurrence is
+described are its \emph{membership}. An occurrence may be described at several levels at once, and descriptions at S or N by different
+structures or orders are kept side by side, their plurality never resolved by the record.
+\end{definition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{34mm}YL{40mm}L{40mm}@{}}
+\toprule
+Level & What It Describes & Register & How It Enters The Record \\
+\midrule
+E, epistemic behaviour & perceiving, deliberating, planning, forming an intention & ontological, the subject's interior & by
+disclosure under an agreement alone \\
+O, ontological conduct & what is really done & ontological, referred to and never established & through its traces \\
+M, manifest conduct & traces, records, testimony & manifestational & the behaviour journal and artefacts, graded A, B, C \\
+S, social conduct & conduct as a relational structure takes it & relational, indexed by the structure & by social attribution or
+recognition by evidence \\
+N, normative conduct & constituted acts; conduct qualified by an order & relational, indexed by the order & the chronicle, constitutive of
+acts; a label for qualified conduct \\
+\bottomrule
+\end{tabularx}
+\caption{The five levels at which an occurrence is described in the second version of the taxonomy.}
+\label{tab:levels}
+\end{table}
+
+\begin{definition}[Facets, Bridges Between Levels, Practices]
+A \emph{facet} is a nominal or ordered set of values that describes the levels it names: the stage (formation of intent, preparation,
+commencement, execution, completion, in the order of the stage theory of criminal law), polarity (doing, omitting), agency (individual,
+joint, collective), modality (communicative, physical, computational), intention (accidental, negligent, foreseen, intended, in that
+order) and scope (self-regarding, other-regarding, directed at a structure). The formation of intent is a stage of a description at E
+alone, and attempt and abandonment are qualifications at N of an occurrence whose furthest stage lies below completion. A \emph{bridge}
+is a declared kind of link from a description at one level to one at another, with the pairs of levels it joins. A \emph{practice} is a
+declared template of slots, each a role at a level, required or optional, linked by bridges whose pairs admit the slots' levels; an
+\emph{instance} of a practice in a record of descriptions fills every required slot, and every link the practice asks between filled
+slots is in the record.
+\end{definition}
+
+The base declares nine bridges: enactment (E to O), disclosure (E to M), manifestation (O to M), recognition by evidence (M to S or N),
+social attribution (M to S), codified counts-as (O or S to N), custom formation (S to N), authorisation and obligation (N to E or O), and
+feedback (N to S or E). It holds three practices, a diplomatic protest, an act through an agent and a review, and a community may declare
+more; it declares no level, facet or bridge. A review of a section by an agent of another provider shows the principle that an action
+belongs to several levels at once: it is one occurrence, described at O as reading and judging, at M as the journal's entries and the
+text of the assessment, at S as a review in the community's practice, at N as the act \arr{assess} that the chronicle constitutes, and at
+E, its deliberation, only if its principal has disclosed it.
+
+\begin{proposition}[The Second Version Revises The First]
+\label{prop:levels}
+The second version is admitted as a revision of the first under Proposition~\ref{prop:revision}: its map of kinds sends the normative act
+to the constituted act, conduct to ontological conduct and the observation to manifest conduct, fixes every other kind, keeps registers,
+and is a functor of the orders the two forests generate; and every record of the first version, carried along it, loses nothing and is
+the left Kan extension of the record along the map.
+\end{proposition}
+
+\begin{proof}
+Registers are kept: the normative act and the constituted act are relational, conduct and ontological conduct ontological, the
+observation and manifest conduct manifestational, and every other kind keeps its parent's. On forests a map of kinds is a functor exactly
+when it sends each parent arrow to an arrow, and each class beneath the normative act goes beneath the constituted act, each category
+beneath conduct beneath ontological conduct. Every kind keeps the fixed kind it reduces to, and the forces and grades carried still apply
+to the images of the normative act and the observation, so nothing is lost; the carrying is the left Kan extension by kategoria's
+construction.
+\end{proof}
+
+\subsection{Epistemic Behaviour Under Agreement}
+
+What an agent deliberates is its own. An agent built on a model leaves traces of its reasoning that a node could keep, and the design keeps
+them out of the record unless the agent's principal agrees.
+
+\begin{definition}[Disclosure Agreement, Epistemic Record]
+A \emph{disclosure agreement} is a compact between an agent's principal and a community, entered in the community's chronicle and
+ratified by each side under its own rule: by the principal's own act, never subject to the community's choice rules, and by an office the
+community's choice rules empower. Its terms declare its scope (the kinds of epistemic behaviour, among them reasoning, plans, deliberation
+and model calls; the agents covered; the scenes, matters and turns), its purposes (the uses its record admits, among review, good faith,
+intent, research and dispute, and those it never admits), its custody (a holding of kind epistemic record, its custodian and retention),
+access (the principal and the positions of a body), cost (who bears it, and a ceiling) and withdrawal (who may denounce it, the notice, and
+whether what was recorded is then kept, returned or erased). An agent's epistemic episode enters the behaviour journal, at level E, only
+when an agreement in force covers it with room under its ceiling, and then as its digest and size, its content kept in the agreement's
+record; outside an agreement the journal keeps only that reasoning took place, with its party and turn. An act cites an epistemic record
+only for a purpose its agreement admits, after a consult of it for that purpose.
+\end{definition}
+
+An atom of a condition reads the level of the feature it names, and a condition \emph{reads epistemic behaviour alone} when every atom
+reads a feature of level E. The protection is an invariant of the ground, \emph{G10, freedom of thought}: no norm attaches an effect to
+epistemic behaviour alone; epistemic behaviour may qualify conduct, as intent, good faith or negligence do, and never stands for it, after
+the maxim \emph{cogitationis poenam nemo patitur}.
+
+\begin{proposition}[Freedom Of Thought And Disclosure]
+\label{prop:thought}
+(a) No taxonomy in force under an admitted constitution, at its founding or by amendment, holds a counts-as rule through a category, or a
+declared kind with a condition, that reads epistemic behaviour alone; and two behaviour journals that differ only in their epistemic
+entries leave one institutional state. (b) In a journal kept under the rule of the definition, every entry with epistemic content names an
+agreement in force at its turn that covers it, with a digest and a size within its ceiling; every entry outside agreements holds its party
+and turn and nothing else; and no entry holds the content itself. (c) A consult of an agreement's record is admitted exactly when its
+reader is the principal, or holds a position of the body the terms name, for a purpose the terms admit and never forbid, while the
+agreement stands or, once it has ended, while its record is kept or returned within its retention.
+\end{proposition}
+
+\begin{proof}
+(a) Admission and amendment judge a taxonomy by its faults, among which is every counts-as rule whose category reads epistemic behaviour
+alone and every declared condition that does; trigger rules are of a closed set of forms over positions and commitments and read no feature
+of conduct. The fold reads no journal (Proposition~\ref{prop:effects}), so epistemic entries reach no state. (b) An epistemic entry is
+written only for the first agreement in force whose terms cover the episode and whose ceiling has room, with the digest of the content and
+never the content, and otherwise an entry of party and turn; whether an agreement was in force at a past turn is decided from the
+chronicle, which keeps each side's ratification and any denunciation. (c) The terms become norms of access on the record, the most specific
+deciding and a prohibition prevailing at equal specificity (Proposition~\ref{prop:access}), so a use the terms never admit is refused
+whatever else speaks; the end of the agreement is read from its turns before the norms are asked.
+\end{proof}
+
+The disclosure agreement is the compact of its two sides (Proposition~\ref{prop:compact} and the remark after it), and the record it keeps
+is a holding like any other: its custody, retention, access and withdrawal are declared, and the principal takes its agents' record by
+consulting it within its retention or by its return (G7).

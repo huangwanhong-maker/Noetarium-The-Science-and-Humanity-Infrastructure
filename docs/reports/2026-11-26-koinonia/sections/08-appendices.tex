@@ -1,0 +1,90 @@
+\section{Parameters of the Cases}
+\label{app:parameters}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{48mm}Y@{}}
+\toprule
+Parameter & Value\\
+\midrule
+Batch & four entries of the catalogue; two checks of different origins (and of different kinds where declared)\\
+Work list & a quarter of entries the declared rules find at fault, the rest stratified by rule of aggregation, in an order fixed by a seed\\
+Agents in flight & at most two pieces of work offered, taken or delivered at once\\
+Initiative of an agent by model & after something unusual, or every three rounds when its communities' records have grown\\
+Model & Claude Opus 5.5 at low effort; the API's server-side fallback on a declined request\\
+Limit of net debt $L$ & 3 services\\
+Default & at least $\delta=2$ declinings attested within the last $W=4$ completed rounds\\
+The league's council & one proposal considered at a time; a change of arrangement enacted by a majority of the member communities; a proposal lapses after four rounds; accession by two thirds of the members\\
+Arrival of work (fourth case) & each community's batches released one every six rounds\\
+The free rider that reacts (fourth case) & its checkers serve abroad when its community was refused service in one of the last three rounds before the present one\\
+The free rider that reads its standing (fourth case) & its checkers serve abroad when the league's record shows its community would be refused service: refused in one of the last three rounds, at the limit of a debt under credit, or in default under provision with duty\\
+Stop of a case run & all work settled and every finding carried back, or eight rounds in which no one acted\\
+Stop of the spending guard & \$45 of a budget of \$50\\
+\bottomrule
+\end{tabularx}
+\caption{The declared parameters of the cases.}
+\end{table}
+
+\section{Instructions Given to the Models}
+\label{app:prompts}
+
+Each instruction is recorded once in a run's behaviour journal under its digest, and every call names the digest it was
+given. The instructions below are quoted from the code that gave them. A call's prompt is the entries to check or the
+agent's situation and options as JSON, and its answer is held to a schema.
+
+\input{prompts.tex}
+
+\section{The Reading for Error}
+\label{app:review}
+
+Before the runs of the record were made, a separate session of the same model read the implementation against
+Sections~\ref{sec:society} to~\ref{sec:record} and the propositions, with no conclusions given to it, and confirmed each
+error by running the cases with the stand-in or by reading a recorded journal. It found six errors, three likely errors,
+ten weaknesses and three remarks; its report is kept with the paper (\file{review/reading-for-error.md}). The errors, and
+what was changed:
+\begin{itemize}
+\item \textbf{One unit of debt used twice.} Each community's clerk decided from the same state, so that set-off,
+clearing, repayment and assignment could use one unit twice in a round and change net positions, against
+Propositions~\ref{prop:clearing} and~\ref{prop:assignment}; in one recorded run a debt vanished with no service given.
+The books are now kept by one plan a round (Section~\ref{sec:circulation}), and the work's checks hold every net position
+round by round under every kind of credit.
+\item \textbf{The notary counted busy checkers.} It attested at the round's start, so that a checker taking work abroad
+that round was counted idle. It now attests at the round's end, counting only checkers that put nothing forward, and
+the window is the last four completed rounds, as defined.
+\item \textbf{The council could be blocked.} Two envoys proposing the same arrangement in one round wrote one compact
+twice, and the second could never be enacted; an arrangement could pass on one vote of three. Each compact now names its
+proposal, one proposal is considered at a time, a proposal lapses after four rounds, and a change needs a majority of
+the member communities.
+\item \textbf{Two clocks.} Stopping and starting the clock could leave two threads playing rounds; one thread now plays
+them, and a round holds the society's lock while its agents decide.
+\end{itemize}
+Among the weaknesses mended: debts are entered in the round their service is accepted; a withholding is recorded in the
+behaviour journal, and the free rider's rule reads only withholdings of earlier rounds; the free rider's rule is the same
+under every arrangement, declared in the two forms of Section~\ref{sec:free-rider}; a journal cut short is found against
+the head the society keeps; a mandate revoked in one community stops the agent there; the page refuses changes from
+other sites; the ledger of spending is read again before every reservation. The reading also showed that gift and
+provision coincide in these cases, which the tables say.
+
+\section{Reproduction}
+\label{app:reproduction}
+
+The work is \file{applications/koinonia} in the project repository; the case record is
+\file{research/experiments/2026-11-26-koinonia-cases}, with a README that lists every run. A case is run without the page
+by \file{run\_case.py} (for instance \file{run\_case.py four --regime "provision with duty" --record <folder>}), and kept as
+an archive by \file{record.py}. Runs with the stand-in spend nothing and give the same result every time; runs with
+Claude differ from run to run. The checks of the work (\file{tests/run-tests.mjs}) ask no model.
+
+\section{Preparation}
+\label{app:preparation}
+
+The inquiry follows the author's requests in the order they were made, recorded in the project's decision records
+\citep{adr0167,adr0169}. The author asked for a society of human and AI communities, ``an AI, human cooperative
+`society''', of heterogeneous communities with no centre, in which a money-like form may appear and later be
+dissolved; stated the hypothesis that under resource scarcity some object like a currency needs to appear for fair
+value circulation, and that it can be made to disappear ``if can well epistemic value circulation, and ensure
+justice. But just a hypothesis''; asked for an application in which agents join communities and act for their values
+and missions, and that an agent ``must even support active behavior. Cannot just wait for commends''; asked for case studies of two
+communities, then three; asked to try communities of different political structures, to show how they communicate and
+cooperate across communities for some tasks, and whether credit or currency appears and whether it may disappear; asked
+that the log and trajectory and the figures be kept for papers and reports, and that the archive foundation be used;
+asked that each agent's behaviour, AI or human, be recordable; and asked for this paper.

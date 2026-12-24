@@ -1,0 +1,53 @@
+% Build with python3 build.py and a XeLaTeX/BibTeX installation.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=22mm,bottom=23mm,footskip=11mm]{geometry}
+\usepackage{fontspec,booktabs,tabularx,array,amsmath,xcolor,tikz,titlesec,fancyhdr,enumitem,caption,flafter,xurl,natbib,hyperref,bookmark}
+\input{figures/style}
+\setmonofont{Latin Modern Mono}[Scale=0.90]
+\hypersetup{unicode=true,colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,pdftitle={A Taxonomy Of Behaviors On Human-AI Communities Foundation Design},pdfsubject={A conceptual and archival study of behavior in human and AI communities},pdflang={en}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 0.8pt minus 0.8pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\setlist[itemize]{leftmargin=1.35em,itemsep=2.6pt,topsep=2pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newenvironment{grid}{\par\small\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4.5pt}}{\par}
+\newcommand{\lead}[1]{\textbf{#1.}\enspace}
+\newcommand{\term}[1]{\textsf{\bfseries\color{ink}#1}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{0.55em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{15pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setcitestyle{numbers,square,comma}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{3pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.08}
+\setlength{\textfloatsep}{13pt}
+\setlength{\floatsep}{10pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily\color{ink}Behavior In Human--AI Communities}\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newcommand{\artifact}[2]{\href{https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/8bdd29a0628617c8cfd4e65ce00add6105129449/#1}{#2}}
+\newcommand{\pathtext}[1]{{\small\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\input{sections/introduction}
+\input{sections/context}
+\input{sections/levels}
+\input{sections/legal-social}
+\input{sections/epistemic}
+\input{sections/manifestation}
+\input{sections/social}
+\input{sections/facets}
+\input{sections/refusal}
+\input{sections/archival-audit}
+\input{sections/diplomacy}
+\input{sections/representation}
+\input{sections/disclosure}
+\input{sections/community-practices}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/materials}
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{refs/references}
+\end{document}

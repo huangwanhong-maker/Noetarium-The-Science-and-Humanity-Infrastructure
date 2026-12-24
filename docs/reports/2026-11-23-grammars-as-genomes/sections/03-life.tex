@@ -1,0 +1,136 @@
+\section{The Mechanisms by Which Life Prolongs Generativity}\label{sec:life}
+
+This section reads, from developmental biology and the theory of evolvability, the mechanisms by which living
+things carry their generativity from one generation to the next through heritable material and development. Each
+mechanism is paired with what an algorithm can take from it, and with the point where the analogy ends.
+Table~\ref{tab:mechanisms} collects them.
+
+\subsection{Description and Constructor}
+
+Von Neumann separated a self-reproducing automaton into a description and a constructor that reads it: the
+description is copied without being interpreted and is interpreted without being copied \citep{vonneumann1966}.
+The genome is such a description, and the cell its constructor. Life maintains itself as an organisation that
+produces its own components \citep{varela1974}, and Rosen's metabolism--repair systems state the closure by which an
+organism makes what makes it \citep{rosen1958,letelier2006,hofmeyr2021}. For an algorithm, the grammar is copied
+verbatim and expressed by a development that reads it; variation acts on the copy, selection on what the
+development makes. The limit: an organism's constructor is itself made by the organism, whereas the machinery that
+expresses a grammar, the agents and their models, is made and changed outside the project.
+
+\subsection{Development as Expression}
+
+The map from genotype to phenotype is a development, a dynamical process with its own constraints, and the
+metaphor of a blueprint misdescribes it \citep{alberch1991,maynardsmith1985,pigliucci2010}. Lindenmayer's systems
+modelled the growth of filamentous organisms by rules \citep{lindenmayer1968}, and the maps of such processes are biased towards simple outputs
+\citep{dingle2018,johnston2022}. The code in the narrow sense covers only the step from the heritable material to
+its first products; what follows is development, stochastic and dependent on context \citep{godfreysmith2000}.
+For an algorithm, the derivation of a grammar is the code, and the realisation of its acts by agents is the
+development. Canalisation buffers development against perturbation and stores variation hidden from selection until the buffer is relaxed \citep{waddington1942,rutherford1998,siegal2002}; plasticity lets a development
+answer its environment, and variants first produced by plasticity can later be fixed in the heritable material
+\citep{westeberhard2003}. A development that repairs what the grammar gets wrong, agents correcting a derived
+act, is the counterpart of plasticity, and a repair that recurs can be consolidated into a production.
+
+\subsection{Conserved Cores and Facilitated Variation}
+
+Animal bodies are built by a toolkit of regulatory genes redeployed in new places and times
+\citep{carroll2008,jacob1977}. Developmental gene regulatory networks are hierarchies whose deep kernels have been
+conserved since the Cambrian, while their peripheral switches change readily \citep{davidson2006}. Conserved core
+processes, weak regulatory linkage, exploratory behaviour and compartmentation make random variation yield
+functional novelty \citep{kirschner1998,gerhart2007}. For an algorithm: productions near the start symbol change
+rarely and under stronger evidence, productions near the terminals freely; the weights and the contexts of a
+production are the regulatory part, mutated more often than its right-hand side. Modularity, the condition under
+which a change in one part leaves the others working, raises evolvability \citep{wagner1996}; it arises under goals
+that vary around shared subgoals \citep{kashtan2005} and under costs on connection \citep{clune2013}, which act as
+regularisation by which development learns to generalise \citep{kouvaris2017}. Robust phenotypes with large neutral
+networks reach many neighbours \citep{wagner2008,payne2019}, so that variations that leave the project unchanged
+keep a population diverse at zero cost in fitness.
+
+\subsection{Duplication and Divergence}
+
+Duplication of genes and of whole genomes supplies redundant copies released from selection, which diverge and
+acquire new functions \citep{ohno1970}; complementary losses of subfunctions preserve both copies
+\citep{force1999}; most duplicates are lost within a few million years \citep{lynch2000}; and duplication resolves a
+conflict between two uses of one gene \citep{conant2008,innan2010}. For an algorithm, duplicating a nonterminal and
+letting the copy diverge adds capacity while keeping what the grammar already does. Duplicates in a grammar are free to keep, so that the loss which keeps genomes compact must be supplied by an explicit operator of deletion.
+
+\subsection{A Second Heritable Layer}
+
+Regulatory and epigenetic states pass between generations beside the sequence, with their own rates and their own inducibility
+\citep{jablonka2009,jablonka2014}, though in mammals most such marks are erased at each generation, robust
+transmission being documented in plants and nematodes \citep{heard2014}, and prions carry a heritable state in a protein's fold
+\citep{true2000}. For an algorithm, weights and activation flags carried beside the productions adapt over a few
+generations without rewriting the grammar, and may be reset at reproduction with exemptions.
+
+\subsection{The Economy of Development}
+
+Development and reproduction draw on a finite budget shared with maintenance \citep{stearns1992,williams1966}; the
+number and the provision of offspring trade against each other \citep{smith1974}; the soma receives only enough maintenance to function through its expected life \citep{kirkwood1977}; and the rate of development scales with size and temperature
+\citep{gillooly2002}. Many variants are stopped early and cheaply: on one hypothesis, organisms produce more zygotes than they rear and abort
+the weaker, which pays when quality can be judged early \citep{kozlowski1989}, and checkpoints make the later events of the cell cycle wait on the completion of the earlier \citep{hartwell1989}. For an
+algorithm, the cost of development enters the theory as one of its quantities (Section~\ref{sec:cost}): a candidate
+is derived from the top down and discarded at a coarse stage, a child reuses its parent's development wherever its
+material is unchanged, and the generativity of a grammar is weighed against the cost of expressing it.
+
+\subsection{Germ and Soma}
+
+Weismann separated the germ line, which carries the heritable material, from the soma, which it builds and which
+dies \citep{weismann1893}. Animals specify their germ cells either by inherited determinants or by induction later in development \citep{extavour2003}, and where a germ line is set apart it suppresses conflict between cell lineages within the organism, while plants,
+fungi and many colonial animals keep germ and soma together \citep{buss1987,michod2007}. For an algorithm, the grammar is the
+germ line and the developed project the soma: the project can be discarded, and what the agents learn while
+developing it reaches the grammar only through selection or through an explicit, recorded consolidation. The limit:
+an agent that persists across generations and edits the grammar is a unit with its own propagation, in Buss's
+sense, inside the project, and the conflicts that the germ line resolved in organisms are present again.
+
+\subsection{Inherited Machinery and Provision}
+
+Every cell comes from a cell \citep{virchow1855}: the egg carries the machinery that reads the genome, the
+cortical structure of a ciliate is inherited by templating \citep{beisson1965}, membranes are inherited as membranes
+\citep{cavaliersmith2000}, and the first divisions of an embryo run on maternal provision until the zygote's own
+genome takes over \citep{tadros2009}. A synthetic genome was booted in the living cell of a related species \citep{gibson2010}. For an
+algorithm, a grammar compresses a project only relative to the machinery that expresses it, and an offspring
+grammar runs at first on its parent's developed workspace. Compactness is therefore relative: it is the length of
+the project's description given the machinery \citep{li2019}, and a change of the machinery shifts the expression
+of every grammar at once.
+
+\subsection{Fidelity and the Limit of Heritable Length}
+
+A replicator copied with a given error rate can carry only a bounded quantity of information, Eigen's error
+threshold \citep{eigen1971}, a bound relaxed by neutrality \citep{kun2005}. Unlimited heredity came with templates
+that copy modular sequences, and the major transitions grouped heritable units while suppressing conflict among
+them \citep{maynardsmith1995,szathmary2006}. Genomes are compact in their functional part under strong selection and,
+on a comparative argument that has been challenged, bloat under drift in small populations
+\citep{lynch2003,lynch2007,giovannoni2005}. For an algorithm, digital
+copying is exact, so the error threshold becomes a chosen mutation rate; and a costly development keeps populations
+small, the regime in which drift dominates, so that compactness must be enforced by an explicit cost on length.
+
+\subsection{The Limits of the Analogy}
+
+Three limits govern the rest of the paper. First, the developmental system carries heredity as much as the genome
+does \citep{griffiths2001}: a grammar is a compact description of a project only relative to its agents, tools and
+conventions, and the share of generativity that resides in the grammar, against the share that resides in the
+machinery, must be measured. Second, the mechanisms of evolvability were selected over deep time in large
+populations; an algorithm's budget is too short to wait for them, and they are better built into its operators and tested.
+Third, agents can plan as well as tinker \citep{jacob1977}, so that the algorithm mixes evolution with design, and
+the contribution of each must be kept apart.
+
+\begin{table}[t]
+\centering\small
+\caption{Mechanisms by which life prolongs generativity through heritable material, and their counterparts.}
+\label{tab:mechanisms}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}YY@{}}
+\toprule
+Mechanism & Counterpart in the algorithm & Limit of the analogy \\
+\midrule
+Description and constructor & The grammar copied verbatim and expressed by a development & The machinery is made outside the project \\
+Development & Derivation as the code; realisation by agents as development & Realisation is stochastic and depends on the model's version \\
+Canalisation and plasticity & Repairs made by agents, consolidated into productions when they recur & Consolidation must be recorded and reviewed \\
+Conserved cores & Mutability graded by depth; weights and contexts as the regulatory part & The core is chosen by people at the outset \\
+Modularity & Costs on length and dependencies; goals that vary around shared subgoals & The variation must itself be modular; the cost is the designer's \\
+Duplication and divergence & Duplication of a nonterminal, balanced by deletion & Duplicates are free to keep \\
+Second heritable layer & Weights and flags beside the productions, reset with exemptions & Its persistence is a design choice \\
+Economy of development & Staged development, reuse of the parent's development, generativity per cost & Prediction from a partial development is an empirical property \\
+Germ and soma & Grammar as germ line, project as soma & Persistent agents are units with their own propagation \\
+Inherited machinery & Compactness relative to the machinery; offspring start on the parent's workspace & A change of model shifts every expression \\
+Fidelity & Mutation rate chosen; explicit cost on length & Small populations drift \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,307 @@
+\section{Circulation Between Communities}
+\label{sec:circulation}
+
+\subsection{Separate Registers}
+
+The word ``credit'' compresses six objects, as the author's discussion of commitments and monetary change sets out
+\citep{huang2026commitments}: evidence of contribution, a judgement of reliability, a permission to use a resource, a claim to a
+particular service, a balance of mutual credit, and general purchasing power. In the ground each is a type. Contribution evidence
+is a set of acts of delivery, acceptance and use; a judgement is an assessment; a permission is a grant or an allowance; a service
+claim is a commitment; a balance is a view over commitments of one class; general purchasing power is a balance together with rules
+of access that read it and spend it across many services. By G5 every conversion between them is an act citing a declared rule, so
+that three hundred accepted deliveries leave every position and grant as they were until a rule converts them. Volunteer computing
+keeps the first separation in practice: its unit of donated computation is a record of contribution, kept apart from purchasing
+power \citep{design2026}.
+
+\subsection{Gates}
+
+\begin{definition}[Gate]
+\label{def:gate}
+The access rule of a service is a list of conditions, each reading a quantity and possibly spending it. A condition that reads a
+quantity the party has accumulated and spends it is a \emph{personal purchasing-power gate}, whatever the unit is called; one that
+reads such a quantity as a threshold is a \emph{standing gate}. A condition that reads only the party's attested conduct within a
+declared window of $W$ rounds, relative to the capacity the community knows, spends nothing and lapses $W$ rounds after the last
+occasion attested, is a \emph{gate of conduct of window $W$}. The others are gates of membership, allocation by need, queue,
+rotation, lot and open access.
+\end{definition}
+
+A money-like instrument is thus a view of the record joined to a gate: a balance is a function of the record, and what makes it
+money-like is a rule of access that reads and spends it. The author's discussion of post-labour participation gives the criterion
+that sharpens the definition: a unit earned by contribution and spent on access keeps a personal purchasing-power gate even if it
+is called reputation or made non-transferable \citep{huang2026postlabor,design2026}. A gate of conduct of window one reads conduct in
+the round and is the case the design record exempts as a gate of membership by conduct. A gate of conduct of a longer window reads a
+count of occasions over several rounds as a threshold, and is a standing gate in the letter of the definition, with three
+differences: nothing is spent, nothing is transferable, and the count lapses by itself.
+
+\subsection{Services, Debts And Positions}
+
+\begin{definition}[Service, Debts, Positions]
+Let $C$ be the communities of a league and $h(a)\in C$ the home of an agent $a$, the community whose member lent it. A
+\emph{service} from $p$ to $t$, $p\neq t$, is a piece of work by an agent with $h(a)=p$ that $t$ accepted. The league keeps a finite
+multiset $D$ of \emph{active} unit debts $(t,p)$, read ``$t$ owes $p$ one service'', with multiplicity $m_D(t,p)$. The \emph{net
+position} of $c$ is $N(c)=\sum_x m_D(x,c)-\sum_x m_D(c,x)$, and the \emph{bilateral position} of $t$ towards $p$ is
+$b(t,p)=m_D(t,p)-m_D(p,t)$. A debt whose repayment has been presented leaves $D$ at once and is accepted at the next books.
+\end{definition}
+
+\begin{definition}[Arrangements]
+\label{def:arrangements}
+A league declares by a compact one of six arrangements, and its council changes the compact by its own rule. Let $L\ge1$ be a
+declared limit of net debt. Under \arr{gift} services are reported, $D$ stays empty and debts left from an earlier arrangement are
+released. Under \arr{credit} an agent of $p$ may serve $t$ only while $b(t,p)<L$; a service from $p$ to $t$ repays the oldest debt
+$(p,t)$ if one exists and otherwise enters $(t,p)$; mutual debts are set off. Under \arr{transferable credit}, as under credit, and a
+community $c$ with $b(c,x)\ge L-1$ that holds a claim $(y,c)$, $y\notin\{c,x\}$, may pay one debt $(c,x)$ by assigning the claim to
+$x$, which becomes $(y,x)$. Under \arr{cleared credit}, as under credit, and directed cycles of three or more communities in $D$ are
+cleared, each creditor on a cycle releasing one unit. Under \arr{provision}, as under gift, agents serve by need: their home first,
+then the community with the most work arrived and open. Under \arr{provision with duty}, as under provision, an agent may serve $t$
+only while $t$ is not in default (Definition~\ref{def:default}).
+\end{definition}
+
+\begin{definition}[Books Kept By Rounds]
+\label{def:books}
+The league keeps its books once a round. Let $D_r$ be the active debts at the start of round $r$ and $S_r$ the services given in
+round $r$, each admitted by a gate that reads $D_r$. At the end of round $r$ the books apply to $D_r$ and $S_r$, each unit of $D_r$
+taking part in at most one operation, in this order: (i) each service $(p,t)$ of $S_r$ repays the oldest unused debt $(p,t)$ of
+$D_r$ if one exists and otherwise enters a new debt $(t,p)$; (ii) unused mutual debts of $D_r$ are set off, a unit each way, as
+often as both remain; (iii) under cleared credit, directed cycles of three or more communities among the unused units of $D_r$ are
+found greedily, in an order fixed by the communities' names, and cleared, each unit in at most one cycle; (iv) under transferable
+credit, for each pair $(c,x)$ with $b_{D_r}(c,x)\ge L-1$, once a round, $c$ pays an unused debt $(c,x)$ by assigning an unused claim
+$(y,c)$ of $D_r$, $y\notin\{c,x\}$, to $x$. $D_{r+1}$ is what remains of $D_r$ with the new debts of (i). Under gift and provision
+every debt of $D_r$ is released and none is entered.
+\end{definition}
+
+This is the plan by which Koinonia keeps the books (\file{applications/koinonia/koinonia/circulation.py}, \texttt{plan}), stated
+as mathematics. Two features matter for what follows. A round's own services enter the books only at its end, so the gate reads the
+debts as they stood when the round began; and the books read only debts active before the round's own entries, so a debt entered
+in round $r$ can be set off or cleared at the earliest in round $r+1$. In Koinonia a service is an offer accepted, and an offer made
+in one round may be accepted in a later one; the gate reads the debts when the offer is made. The model takes the round of offer and
+the round of acceptance to be one, and where they differ the bounds below hold with $m$ counting the offers made on a pair in one
+round.
+
+\begin{definition}[Declined Capacity, Default]
+\label{def:default}
+At the end of each round $r$ the league's notary attests, for each community $c$, the number $a_r(c)$ of checkers with home $c$ that
+put nothing forward in round $r$, have nothing offered, taken or delivered after it, could do no open batch at home, and could do an
+open batch in another community where they hold a working place and may serve. A community is \emph{in default} in round $r$ if
+$\sum_{r-W\le s<r}a_s(c)\ge\delta$, for a declared window $W$ and threshold $\delta$; in the cases $W=\val{window}$ and
+$\delta=\val{default}$.
+\end{definition}
+
+The gate of provision with duty is therefore a gate of conduct of window $W$ in the sense of Definition~\ref{def:gate}.
+
+\subsection{Propositions On The Arrangements}
+
+\begin{proposition}[The Stall Of Bilateral Credit In A Circle Of Wants]
+\label{prop:circle}
+Let $c_1,\dots,c_n$, $n\ge3$, be communities whose agents can serve only the next community in the circle (indices modulo $n$), each
+needing work only from the one before, with no debt among them at the start. Under credit with limit $L$, kept by rounds,
+$b(c_{i+1},c_i)$ never decreases and equals the number of services $c_i$ has given $c_{i+1}$; $c_i$ gives $c_{i+1}$ at most $L-1+m$
+services, $m$ the largest number given on that pair in one round; and every community whose need exceeds $L-1+m$ is left with work.
+\end{proposition}
+
+\begin{proof}
+Since $c_{i+1}$ never serves $c_i$, no debt $(c_i,c_{i+1})$ arises, none is repaid by a service from $c_i$, and set-off, which needs
+debts in both directions between two communities, never applies; clearing and assignment are absent under credit. Each service
+from $c_i$ to $c_{i+1}$ enters $(c_{i+1},c_i)$, so $b(c_{i+1},c_i)$ equals the services given. The gate admits services in a round
+only when the position at the round's start is below $L$, that is at most $L-1$, and that round adds at most $m$.
+\end{proof}
+
+\begin{remark}
+With one service a round on each pair the bound is $L$, as the earlier paper states it \citep{huang2026credit}. In the circle of
+Section~\ref{sec:league}, with $L=\val{limit}$, each pair carried \val{tri-credit-pair} services under credit before it stalled: the
+offers made in the round in which the limit was reached were completed.
+\end{remark}
+
+\begin{proposition}[Net Positions Under Clearing]
+\label{prop:clearing}
+Clearing a directed cycle of $D$ leaves $N(c)$ unchanged for every $c$, and repeated clearing ends with no directed cycle of three or
+more communities among the units of $D$.
+\end{proposition}
+
+\begin{proof}
+A community on the cycle loses one debt owed to it and one debt it owes; a community off it loses neither. Each clearing removes at
+least three units from the finite multiset $D$, so the process ends, and it ends exactly when no such cycle remains.
+\end{proof}
+
+\begin{proposition}[Assignment, Net Positions And Leverage]
+\label{prop:assignment}
+When $c$ pays a debt $(c,x)$ by assigning a claim $(y,c)$ to $x$, $N$ is unchanged for every community, $b(c,x)$ and $b(y,c)$ fall
+by one, $b(y,x)$ rises by one, and $D$ holds one unit fewer.
+\end{proposition}
+
+\begin{proof}
+The two units $(c,x)$ and $(y,c)$ become one, $(y,x)$. The community $c$ loses a claim and a debt; $x$ gains a claim on $y$ and loses
+one on $c$; $y$ owes the same number of units, to a different creditor. The bilateral positions follow from the same count.
+\end{proof}
+
+A community near its limit towards $x$ assigns because the payment lowers $b(c,x)$, the position $x$'s gate reads. Under the credit
+arrangements a debt is enforced by the creditor's withholding of service, and Proposition~\ref{prop:assignment} says that a claim
+passed on moves the means of enforcement to the new creditor. Proposition~\ref{prop:binds} says when that means has force.
+
+\begin{proposition}[The Reach Of Withholding]
+\label{prop:binds}
+Under any arrangement that sanctions by withholding service (credit in its three forms and provision with duty), the sanction
+changes no act available to a community at a round at which it has no open work that another community's agents could do.
+\end{proposition}
+
+\begin{proof}
+The only effect of the sanction is that agents of other communities may not serve the community. An agent serves it only by
+offering to do an open batch of its work; with none open, no such offer exists, sanctioned or not.
+\end{proof}
+
+\begin{proposition}[The Notary Tells Cannot From Will Not]
+\label{prop:notary}
+A community with no checkers of its own is never attested and never in default. A community in default had, within the window, at
+least $\delta$ attested occasions on which one of its checkers sat idle while work it could do and was free to do lay open in
+another community, and none at home.
+\end{proposition}
+
+\begin{proof}
+$a_r(c)$ counts checkers with home $c$; with none, it is zero at every round. The second statement restates
+Definition~\ref{def:default}.
+\end{proof}
+
+\begin{proposition}[Set-Off And Novation]
+\label{prop:novation}
+Let $o(i,j)\ge0$ be whole-number obligations of one class in which set-off is agreed, and let the net obligation of party $i$ be
+$N_i=\sum_j o(i,j)-\sum_j o(j,i)$, what it owes less what it is owed. (a) Cancelling a common amount around any cycle leaves every
+$N_i$ as it was. (b) When cycles are cancelled to exhaustion, the residual is acyclic, and its volume is at least
+$\sum_i\max(0,N_i)$. (c) On that residual, replacing ``$i$ owes $j$ and $j$ owes $k$'' by ``$i$ owes $k$'' with the consent of the
+three, as far as it goes, leaves a residual of volume exactly $\sum_i\max(0,N_i)$ in which every party is purely a debtor or purely
+a creditor, with every $N_i$ as it was.
+\end{proposition}
+
+\begin{proof}
+(a) A cycle enters and leaves each of its parties once. (b) Acyclicity holds by construction, and each party with $N_i>0$ owes at
+least $N_i$ in the residual. (c) Each replacement removes its amount from two obligations and adds it to one, so the volume falls by
+at least one unit and the process ends; it preserves every $N_i$ for the reason of (a), and it adds an edge only where a path existed,
+so the residual stays acyclic and $i\neq k$ throughout. At the end every party has obligations in one direction only, hence every
+debtor owes exactly its net obligation.
+\end{proof}
+
+The clause ``on that residual'' is needed: applied before cycles are cancelled, a replacement on a two-cycle in which $i$ owes $j$
+and $j$ owes $i$ makes $i$ owe itself. The design record checked the proposition on 500 random graphs, on which set-off left on
+average 0.62 of the volume and novation 0.44 \citep{design2026}, and Appendix~\ref{app:checks} holds it again on
+\val{check-novation-instances} graphs drawn otherwise. Practice agrees in kind: in Sardex's invoices of 2019 cycles held 23.1\% of
+the invoiced value \citep{fleischman2020}. Figure~\ref{fig:arrangements} draws four arrangements on a circle of three.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\footnotesize}]
+\tikzset{comm/.style={circle, draw=ink, fill=paperfill, minimum size=8mm, inner sep=0pt, font=\scriptsize}}
+\begin{scope}[xshift=0cm]
+  \node[comm] (a1) at (90:1.05) {$c_1$}; \node[comm] (b1) at (-30:1.05) {$c_2$}; \node[comm] (c1) at (210:1.05) {$c_3$};
+  \draw[->, thick, rose] (b1) to[bend right=25] node[lab, right, xshift=2pt]{$L$} (a1);
+  \draw[->, thick, rose] (c1) to[bend right=25] node[lab, below]{$L$} (b1);
+  \draw[->, thick, rose] (a1) to[bend right=25] node[lab, left, xshift=-2pt]{$L$} (c1);
+  \node[lab] at (0,-1.95) {credit};
+  \node[lab, text=muted] at (0,-2.35) {debts at the limit};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+  \node[comm] (a2) at (90:1.05) {$c_1$}; \node[comm] (b2) at (-30:1.05) {$c_2$}; \node[comm] (c2) at (210:1.05) {$c_3$};
+  \draw[->, thick, lichen, dashed] (b2) to[bend right=25] (a2);
+  \draw[->, thick, lichen, dashed] (c2) to[bend right=25] (b2);
+  \draw[->, thick, lichen, dashed] (a2) to[bend right=25] (c2);
+  \node[lab, text=lichen] at (0,0) {cleared};
+  \node[lab] at (0,-1.95) {cleared credit};
+  \node[lab, text=muted] at (0,-2.35) {cycle released};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+  \node[comm] (a3) at (90:1.05) {$c_1$}; \node[comm] (b3) at (-30:1.05) {$c_2$}; \node[comm] (c3) at (210:1.05) {$c_3$};
+  \draw[->, thick, violet] (c3) to[bend right=25] (b3);
+  \draw[->, thick, violet, dashed] (c3) to[bend left=35] node[lab, left, xshift=-2pt]{assigned} (a3);
+  \node[lab] at (0,-1.95) {transferable credit};
+  \node[lab, text=muted] at (0,-2.35) {claim passed on};
+\end{scope}
+\begin{scope}[xshift=12.6cm]
+  \node[comm] (a4) at (90:1.05) {$c_1$}; \node[comm] (b4) at (-30:1.05) {$c_2$}; \node[comm] (c4) at (210:1.05) {$c_3$};
+  \draw[->, thick, slate] (a4) to[bend left=25] (b4);
+  \draw[->, thick, slate] (b4) to[bend left=25] (c4);
+  \draw[->, thick, slate] (c4) to[bend left=25] (a4);
+  \node[lab] at (0,-1.95) {provision};
+  \node[lab, text=muted] at (0,-2.35) {served by need};
+\end{scope}
+\end{tikzpicture}
+\caption{Four arrangements on a circle of three communities whose wants run $c_1\to c_2\to c_3\to c_1$. Under credit the debts
+(arrows from debtor to creditor) reach the limit on every pair and the gates close; under cleared credit the cycle of debts is
+released; under transferable credit $c_2$ pays its debt to $c_1$ by assigning its claim on $c_3$, which becomes a debt of $c_3$ to
+$c_1$; under provision services (arrows from provider to served) follow need and nothing is owed.}
+\label{fig:arrangements}
+\end{figure}
+
+\subsection{Functions Of An Instrument}
+
+A money-like instrument performs several functions at once, and the record offers a substitute for each, with something left over
+(Table~\ref{tab:functions}). Privacy is the function the substitutes serve least: an anonymous token can stay silent where a record
+identifies its parties. Kocherlakota showed, in a class of environments with limited commitment, that what money implements, memory
+implements \citep{kocherlakota1998}; replacing a token by an identified record moves power to whoever keeps and reads it, which is
+the design record's inference \citep{design2026}. With persons, in the one experiment the design record's search found to compare
+them, tokens sustained cooperation better than a public record of past actions \citep{bigoni2020}. Both results bound what the next
+section proposes.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Function & Substitute On The Record & Remainder \\
+\midrule
+mediating exchange between parties whose wants differ & cycles and chains found in a clearing round & the risk that a long cycle
+breaks before it closes \\
+deferring reciprocity & open commitments within declared limits & the limit expresses trust \\
+a unit of account & each resource in its own unit; a conversion declared for one purpose & commensuration stays a decision \\
+allocating rival capacity & guards, quotas, queues, rotation, need and lot, with reasons & the allocator's discretion and
+legitimacy \\
+settlement among strangers & recognition, mandates, receipts on both sides & suppliers outside the society, paid in outside money \\
+keeping the ability to acquire later & pools and floors that hold the future for members & personal accumulation, which is what a
+personal gate is \\
+privacy of the holder & unconditioned allowances; selective disclosure & a record identifies its parties \\
+compressing information for a decision & the record, read by capable agents & evidence obtained and reported truthfully \\
+\bottomrule
+\end{tabularx}
+\caption{Functions of a money-like instrument, the substitute the record offers for each, and what each substitute leaves.}
+\label{tab:functions}
+\end{table}
+
+\subsection{The Tests Of Dissolution}
+
+\begin{definition}[Mediation Profile]
+For a community, a boundary, a function and a period, the \emph{mediation profile} is the share of discharges by mode: performance
+in a cycle, provision from a pool, gift, credit carried, transfer of an instrument, outside money.
+\end{definition}
+
+The author's paper on relational currency separates three transitions: a wider distribution of the capacity to issue, the
+substitution of one function, and functional dissolution, in which participants obtain a specified service independently of a
+privileged issuer, with safeguards and judgement intact \citep{huang2026relationalcurrency,design2026}. The design record makes the
+last computable. A claim that an instrument is dissolved for a service $s$ in a community over a period holds when the seven tests
+of Table~\ref{tab:tests} pass. The claim is local to a service and a period, and it can be lost again: a shortage or the end of a
+sponsor's support returns the gate.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+& Test & Condition \\
+\midrule
+1 & gate & the access rule of $s$ is free of personal purchasing-power gates and of standing gates on accumulated quantities; in the
+strict sense a gate of conduct passes only with a window of one round, in the weak sense with any declared finite window \\
+2 & complements & the resources and work behind $s$ are funded over the period, the keeping of the record included \\
+3 & inherited claims & each claim open under the earlier arrangement is performed, released by its holder, novated with consent, or
+retained and serviced \\
+4 & migration & payment has stayed where it was or ended, with no move to an intermediary or an outside account \\
+5 & exclusion & the population served is at least as wide as before \\
+6 & capture & several routes stay open, and every office, score and platform is optional \\
+7 & withdrawal & with the instrument withdrawn and everything else held, the service continues, in a drill or a bounded trial \\
+\bottomrule
+\end{tabularx}
+\caption{The seven tests of dissolution for a service and a period. The strict and the weak sense differ only in test 1.}
+\label{tab:tests}
+\end{table}
+
+\begin{definition}[Dissolution In The Strict And The Weak Sense]
+An instrument is dissolved for a service over a period \emph{in the strict sense} when the seven tests pass with test 1 admitting
+gates of conduct of window one only, and \emph{in the weak sense} when they pass with test 1 admitting gates of conduct of any
+declared finite window.
+\end{definition}
+
+Provision with duty as Koinonia implements it reads a window of \val{window} rounds and a threshold of \val{default}, so it
+dissolves an instrument in the weak sense at most. Whether the weak sense counts as dissolution is a question of the reading of
+``personal gate'', which the paper leaves to the author and to the communities that adopt the tests.

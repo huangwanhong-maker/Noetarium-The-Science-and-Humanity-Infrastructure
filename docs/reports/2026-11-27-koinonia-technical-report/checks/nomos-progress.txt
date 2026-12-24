@@ -1,0 +1,26 @@
+ok    the compound rate of 10 to 12.1 over two years is 0.1: 8.327e-17 (limit 1e-12)
+ok    halved in five years toward zero: x̂_2030 = 12.5: 1.776e-15 (limit 1e-09)
+ok    ... ρ = 0.875: 0.000e+0 (limit 1e-12)
+ok    ... moderate progress, but acceleration needed
+ok    raised from 80 to 90 toward 100: ρ = (90·√(9/8) − 80)/20: 2.109e-15 (limit 1e-12)
+ok    ... moderate progress (ρ ≈ 0.773)
+ok    a quantity to be lowered that rose is regression (ρ < 0)
+ok    the classes at their floors: 0.95 on track, below it moderate; 0.5 moderate; 0.1 marginal; 0 stagnation; below 0 regression
+ok    without a target, a quantity raised: 2% on track, 1.25% moderate, 0.5% marginal, 0 stagnation, a fall regression
+ok    ... a quantity lowered: −2% on track, −1.25% moderate, a rise regression
+ok    a series without a target is classed by its rate (3% a year raised: on track)
+ok    a baseline at the target: the best class if the latest is at or beyond it, else regression
+ok    a latest value beyond the target is the target met
+ok    ... met even while it falls toward the target
+ok    a baseline beyond the target that fell back from it is regression, not progress
+ok    the baseline is the base year when observed, the latest the last observed
+ok    ... else the earliest year after it
+ok    a series with nothing after the base year is refused
+ok    ... and one with a single year from it
+ok    the rate, ρ (relatively) and the class do not change with the unit (300 random series): 4.563e-15 (limit 1e-09)
+ok    a compound path that reaches its target in 2030 gives ρ = 1 (300 random series): 2.787e-12 (limit 1e-09)
+ok    a baseline at zero, or a negative value, is refused
+ok    a target year before the latest is refused
+ok    a scheme with as many names as floors is refused
+
+24 of 24 checks passed.

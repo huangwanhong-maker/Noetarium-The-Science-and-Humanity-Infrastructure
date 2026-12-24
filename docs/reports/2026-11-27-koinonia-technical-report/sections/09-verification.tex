@@ -1,0 +1,150 @@
+\section{Verification}
+\label{sec:verification}
+
+\subsection{Checks By Layer}
+
+Every layer has checks that ask no model: the model agents ask a stand-in and the ledger is kept in memory. Table~\ref{tab:checks}
+gives the counts as the suites reported them on 27 November 2026, their outputs kept in the report's \file{checks/} and their
+commands in Appendix~\ref{app:reproduction};
+\val{checks-all} checks in all, every one passing.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{28mm}L{12mm}Y@{}}
+\toprule
+Suite & Checks & What it holds\\
+\midrule
+thesmos & \val{checks-thesmos} & every module against worked records: chains and their faults, Proposition~\ref{prop:envelopes} and its counterexample, set-off and novation, counts by origin, admission and refusals by condition, the fold on a worked record of \val{check-worked-acts} acts, replay and an altered act found by its place, the schema answered by kategoria, receipts, consistency and exit, statements read and written back; norms of access decided by specificity, nearer holdings first, transmission and visibility, Propositions 8 to 10 on random registers and chronicles, the profile\\
+communities domain & \val{checks-communities} & the six presets admitted, gates, provision and market, returns, recognition, compacts and notaries, a league run on the first league's constitution, claims and recusal, every preset's holdings and norms of access, what each order shows and sends outside, a lent agent's first run on the commons preset, the jar's record in a chronicle of \val{check-jar-acts} acts agreeing with its tallies and replaying\\
+API: communities & \val{checks-api-communities} & the presets admitted at the edge and a breach found under its condition, a lent agent's record run and replayed, an altered act found, a decision that turns on undeclared control, the jar's means equal to the domain's, holdings, accesses, briefings and public profiles at the edge, transmission outside, and draws by quota from a pooled holding\\
+API: progress & \val{checks-api-progress} & the trend to target, classes counted and weighted, the spread and its parts, convergence, breaks and links\\
+nomos: progress & \val{checks-nomos-progress} & the compound rate by hand, quantities halved and raised toward a target, regression and a baseline beyond the target, the classes at their floors, invariance under a change of unit, refusals\\
+Koinonia & \val{checks-koinonia} & the page and the server's rules, the ledger's refusal before a call, two communities settling \val{check-two-entries} entries, the journal's seals and an entry changed or removed found, a person's adjudication taking precedence, revocation, the circle under five arrangements, net positions round by round under every kind of credit, the notary, accession, the free rider and the polity, a community's holdings on its page, an agent's briefing, refusals for want of a norm, and the society's directory of public profiles\\
+the book, dry & \val{checks-book} & audits of claims to their precision, the scorecard, the conference's constitution and all \val{charter-space} partnerships admitted, the bench's tools, the restricted language's refusals, a dry run from conference to an adopted book, its journal and chronicles, the typesetter\\
+\bottomrule
+\end{tabularx}
+\caption{The checks of each layer, as their suites report them.}
+\label{tab:checks}
+\end{table}
+
+\subsection{The Reading For Error Of The Cases}
+\label{sec:reading-cases}
+
+Before the cases' record was made, a separate session of the same model read the implementation against the cases paper's
+definitions and propositions, with no conclusions given to it, and confirmed each error by running the cases with the stand-in or
+by reading a recorded journal (\file{docs/reports/2026-11-26-koinonia/review/reading-for-error.md}). It found six errors, three
+likely errors, ten weaknesses and three remarks. Table~\ref{tab:reading-cases} gives the errors and likely errors with what was
+changed; every run of the record was made afterwards, and the earlier runs were discarded.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{8mm}YY@{}}
+\toprule
+No. & Finding & Mending in the code\\
+\midrule
+F1, F2 & each clerk decided from the same state, so set-off, clearing, repayment and assignment could use one unit of debt twice; a debt vanished with no service given in one recorded run & the books kept once a round by one plan, each unit used once, payments by assignment entered after their assignment is admitted; a check holds every net position round by round\\
+F3 & the notary attested at the round's start, counting checkers that took work abroad that round & attestation at the round's end, counting checkers that put nothing forward\\
+F4 & the default's window was three rounds where four were declared & the last four completed rounds\\
+F5 & two envoys proposing one arrangement in one round wrote one compact twice and blocked the council & each compact names its proposal; one proposal considered at a time; a proposal lapses after four rounds\\
+F6 & an arrangement could be enacted on its proposer's vote alone & a majority of the member communities, counted by bearer\\
+F7 & provision with duty did not serve by need, and work not yet arrived counted as open & order by need under both kinds of provision; open work counts batches arrived\\
+F16 & stopping and starting the clock could leave two threads playing rounds & one thread for each start, a stopped thread ending at its next turn by its generation\\
+F17 & agents decided outside the lock while a page's act changed the state & a round holds the society's lock while its agents decide; a person's act waits for it\\
+\bottomrule
+\end{tabularx}
+\caption{The errors and likely errors the reading found in Koinonia, and their mending.}
+\label{tab:reading-cases}
+\end{table}
+
+Among the weaknesses, these were mended: debts are entered in the round their service is accepted; a withholding is entered in the
+behaviour journal, and the free rider's rule reads only withholdings of earlier rounds; the free rider's rule is the same under
+every arrangement, declared in its two forms; a journal cut short is found against the head and count the society keeps; a run
+begins in a fresh folder, so two runs never share a journal; the clock's stopping and a person's acts are entered in the journal
+with how they came; an agent whose mandate is revoked in one community stops acting there; the server refuses changes from other
+sites; and the ledger reads its file again before every reservation and prices a call at the model that answered. The reading
+also showed that gift and provision coincide in these cases, which the tables say. One part of its finding F19 stands in the
+present code: the asker builds its provider outside the guard that settles a call, so a provider that fails to be built leaves its
+reservation held and no entry in the journal (Section~\ref{sec:limits}).
+
+\subsection{The Reading For Error Of The Book}
+\label{sec:reading-book}
+
+The book's code (\file{partnership.py}, \file{authors.py}, \file{book.py}, \file{bench.py}, \file{bookcase.py}, \file{typeset.py},
+the changes to the society and the agents, and the progress composition) was read by an independent session after the pilot and
+while the first full run was in its 25th round
+(\file{research/experiments/2026-11-26-koinonia-book/review/reading-for-error.md}). It found thirteen errors and eight risks, each
+with a scenario of failure. The run was stopped, every finding was mended, and the case was run again from the start; the stopped
+run is kept as the first attempt. Table~\ref{tab:reading-book} gives the errors and their mending.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{7mm}YY@{}}
+\toprule
+No. & Finding & Mending in the code\\
+\midrule
+E1 & an analysis of a second round named no section and stalled & the round's suffix is read\\
+E2 & a choice of series dropped whole could never be made again & a new choice is a new item\\
+E3 & an overview adopted subject to minor corrections stayed uncorrected & the editor corrects it, and it is audited\\
+E4 & the overview was asked once, and a failed call left it unasked & its guard is cleared on failure\\
+E5 & reviewers' votes were borne by their communities, so counting by origin merged two peers & a reviewer's seat is open and its mandate comes from who lent it; the secretary assigns who reviews; the unit stays origin\\
+E6 & decisions were read from the votes cast with no quorum, so one envoy's yes carried a unanimity & a decision needs every member's vote, or four quiet rounds\\
+E7 & a refused charter was adopted again & refused charters are kept and stay refused\\
+E8 & a rejected outline looped & its proposal is numbered by round, and envoys answer each opening once\\
+E9 & under the editor regime versions that nobody read were withdrawn & reviews are read in order, an editor reads four a round, and a review nobody has read is extended\\
+E10 & the trend to target classed a reversal past the target as on track & nomos's decision 0019 classes it as regression\\
+E11 & the restricted language could be escaped through a generator's frame & attributes held to an allowlist; powers above 64 refused\\
+E12 & an amendment for more pages raised a chapter's cost without its words & the pages are spread over its sections\\
+E13 & the secretary changed the book before its acts were admitted, and threads read the book while another wrote it & a review whose proposal never reached the record is opened again; the book is read through copies\\
+\bottomrule
+\end{tabularx}
+\caption{The errors the reading found in the code of the book case, and their mending.}
+\label{tab:reading-book}
+\end{table}
+The risks concerned numbers in claims written with scale words, significant figures or a Unicode minus (every number is now read
+with the half-width of its last digit, and a section past the most versions keeps its adoption with errata), a tool shadowing one
+of the bench's, LaTeX broken by the writers' text, a petition stuck before the council, the replicating analyst's origin left out
+of recusal, amendments that shifted indices, units without a weight in the spread, and tools reading series the commons had not
+accepted; each was answered in the code.
+
+\subsection{Failures Found While Running}
+\label{sec:failures}
+
+The book's pilot (six sections, \val{pilot-calls} calls, \usd{\val{pilot-usd}}) showed versions a third of the length asked and
+reviewers marking rounding as a fault, and \val{pilot-schema-refused} of its calls were refused by the provider because a schema
+left an object's \texttt{additionalProperties} unset; the instructions and schemas were changed. The first full attempt
+(\val{first-calls} calls, \usd{\val{first-usd}}) was stopped for the reading for error. In the run itself, \val{book-interventions}
+changes came from outside the society, each recorded where it happened (\texttt{book.call.interventions}) and in the book's last
+annex, and the run was carried on in \val{book-invocations} invocations of \file{run\_book.py}, one after each change.
+Table~\ref{tab:interventions} gives them with who made each: Claude Code, which built the case and which the record calls the
+case's maker; the author, Wanhong Huang, who set the budget for the run's models; and the provider.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{13mm}L{21mm}Y@{}}
+\toprule
+Round & By & Change\\
+\midrule
+\val{int-1} & Claude Code & writing by parts: asked for a long section in one answer, the writers returned about a third of the words asked, and the keeper had released \val{int-released} of \val{int-released-of} versions for length; the six writers on Opus moved to Sonnet\\
+\val{int-2} & Claude Code & the reviewers' form of faults: in \val{int-unscored} reviews no statement of the scorecard had been scored as met, though the comments mostly called the numbers correct; levels and recommendations follow from the faults by a declared rule; the reviewers outside the guild moved to Haiku\\
+\val{int-3} & Claude Code & what each call carries trimmed\\
+\val{int-4} & Claude Code & each tool's summary says how its result is read\\
+\val{int-5} & Claude Code & a rule of re-review\\
+\val{int-6} & the author & half the words for the sections still to draft, to keep within the budget\\
+\val{int-7} & Claude Code & a fault in the case's own code mended: the reviewers' answers were limited to \val{int-limit-before} tokens, which reviewers on Haiku passed with their reasoning and lists of faults; the limit became \val{int-limit-after}\\
+\val{int-8} & the author & the book to finish what is in hand within \usd{\val{int-budget}}\\
+\val{int-9} & Claude Code & the same fault in the limits of the overview and the proposals, raised to \val{int-limits-closing}; the editors moved to Sonnet\\
+\val{calls-credit-first} to \val{book-rounds} & the provider & every call refused for want of credit (\val{calls-credit} calls), which ended the run\\
+\bottomrule
+\end{tabularx}
+\caption{The changes made to the book's run from outside the society, as \texttt{book.call.interventions} records them.}
+\label{tab:interventions}
+\end{table}
+
+The behaviour journal shows the fault of round \val{int-7} to be larger than the note made when it was mended. The note counted
+the calls cut off since round \val{int-6}; the journal records \val{calls-cut-reviewer} of the run's \val{calls-reviewer} review calls cut off at
+their limit, from round \val{calls-cut-reviewer-first}, the round after the form of faults was introduced, to round
+\val{calls-cut-reviewer-last}, \val{calls-cut-reviewer-before93} of them before round \val{int-6}; each was paid for and asked again, and
+the panel waited on them (Figure~\ref{fig:progress}). Across all roles \val{calls-cut} calls were cut off at their limits
+(\val{calls-cut-reviewer} reviewers', \val{calls-cut-editor} editors' and \val{calls-cut-writer} writers'), costing
+\usd{\val{calls-cut-usd}}. Every change Claude Code made mended an instrument (a form, a limit, a summary), and the rules the society had chosen stayed as
+it chose them.

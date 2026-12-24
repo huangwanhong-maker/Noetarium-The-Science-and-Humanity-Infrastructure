@@ -1,0 +1,135 @@
+ok    the origin of an operative is the first party along control that is not an operative
+ok    an operative whose controller is undeclared is its own origin, by declaration
+ok    under provision the origin is the declared provider
+ok    a declared relation of control without faults has none reported
+ok    operatives that control one another, and an unknown controller, are faults of the declaration
+ok    a chain with a widening or misissued link carries no authority, and a standing chain gives its holder no more than any link above it (272 standing, 128 refused)
+ok    a chain whose root principal is an operative is refused: nobody answers
+ok    a revoked link defeats the chain
+ok    use under every mandate stays within its ceiling, the root's use is the sum admitted, and a refused charge changes nothing (200 random trees)
+ok    independent ceilings of 80 under a root of 100 admit 160; charged along the chain they admit 80 (Proposition 2)
+ok    what a remote verifier admits after a revocation is at most one slice and at most the budget (Proposition 3; 2,000 random cases)
+ok    charged 10 a turn, revoked at turn 5 and checked every 50 turns, a mandate loses 450 with no slice and 50 with a slice of 100: 450, 50
+ok    the common reduction is 4 and leaves A owing B 2 and B owing C 1 (Commitments paper, Equations 7 and 8)
+ok    gross obligations fall from 15 to 3, net obligations stay 2, -1, -1
+ok    a later obligation of 3 from C to A clears to A owing B 1 and C owing A 2
+ok    novation leaves A owing 1 to B and 1 to C, in one step
+ok    on 500 random graphs every net obligation is kept, the residual is acyclic, cleared and left add up, the residual is at least N, and after novation nobody both owes and is owed and the volume is exactly N; set-off leaves on average 0.652 of the volume, novation 0.470
+ok    the shares left agree with the sketch's (0.62 and 0.44, a different random stream) within 0.04: set-off leaves on average 0.652 of the volume, novation 0.470
+ok    an origin whose voters vote alike weighs one however many operatives it runs: the share by origin stays 1/3
+ok    seven identities of one operator against two give 7/9 by operative (Political Authority, Equation 8)
+ok    with control undeclared the seven count as seven origins: the count rests on the declaration
+ok    a divided origin that adds a voter moves the share (3/4 to 5/6): the corrected Proposition 6 bounds the move by 1/O
+ok    copies added to one origin never move the share by more than 1/O (500 random electorates)
+ok    by person only persons' origins count (1/2); by community only communities' (1); by origin all four origins (3/4)
+ok    majority and two thirds pass at 3/4, unanimity and consensus fail on one objection, any one passes
+ok    a decision that turns on a declared relation of control is reported as turning (1/3 declared, 5/7 undeclared)
+ok    anyone who holds a position may consult the shelf, and a party holding none is refused for want of a norm: no norm permits bo to consult the shelf, and no open access is declared for its kind
+ok    a contributor may deposit within the shelf, and a prohibition of equal specificity prevails when its condition holds: the norm "no advertising" forbids it: contributor must not deposit to the shelf for advertising.
+ok    a norm on the holding itself is nearer than one on what it is kept within, and decides: the norm "item kept" forbids it: anyone must not consult the item.
+ok    its custodian, the holder of the office that keeps it, may withdraw it, and no one else: no norm permits ana to withdraw the shelf, and no open access is declared for its kind
+ok    a prohibition on the bench itself is more specific than a permission on its kind: applicants are refused, others permitted: the norm "bench closed to applicants" forbids it: applicant must not use the bench.
+ok    within a quota of 30 a round, a member who drew 20 may draw 10 and is refused 11, the quota named: the norm "pool by quota" permits it only within 30 a round: its quota is 30 words a round, of which 20 is drawn
+ok    by need under a declared standard: refused until the record attests the need, then permitted: the norm "pool by need" permits it only by need under pressing need: the record attests no need under "pressing need"
+ok    under a mandate of given kinds and matters: refused while its mandate lacks the matter, then permitted: the norm "pool for agents" permits it only under a mandate of use on writing: its mandate does not cover the matter writing
+ok    a position the author holds itself outranks one reaching it through the party that answers for it: a member's hand draws within the hands' quota: the norm "pool for hands" permits it only within 10 a round: its quota is 10 words a round, of which 0 is drawn
+ok    transmission: a permission sends only where it says, and one silent on it sends nowhere; a prohibition of sending forbids only what is sent: the norm "shelf read and sent" permits it only, sent to provider-a: it would be sent to provider-b, outside those the norm permits / the norm "bench never sent" forbids it: anyone must not consult the bench, sent anywhere outside. / the norm "shelf consulted" permits it only: it would be sent outside the community, to provider-a, which the norm does not permit
+ok    visibility: the public is seen by anyone, the members' by anyone holding a position, an office's by its holders alone
+ok    where no norm speaks, a kind declared open is open to its aims alone: no norm permits bo to use the guide, and no open access is declared for its kind
+ok    the verdict and its level do not depend on the order of the norms (Proposition 8; 95051 requests on 3,000 random registers): 0
+ok    the norm cited is the first of its class, in declared order, at the deciding level: 0
+ok    the verdict equals the definition read literally: 0
+ok    a norm less specific than the deciding level changes no verdict, and a prohibition added at that level refuses: 0 / 0
+ok    every refusal names the norm that decides it, or the absence of any: 0
+ok    the briefing's one sweep over the norms lists every target and aim on which a norm speaks or open access applies, each with decide's verdict, norm and reason (Proposition 10; 31643 pairs, 7192 listed): 0
+ok    norms are written in words: contributor may deposit to the shelf. / member may use the pool within 30 a round. / any operative may use the pool under a mandate of use on writing.
+ok    the written form is read: three holdings, one kept by a party, one metered, each with its visibility, three norms with their conditions and a transmission, a kind declared open: a party whose origin holds member may use the pool under a mandate of use on writing within 2000 a round for writing or else the draw is returned.
+ok    a breach of form is found: a norm naming an undeclared holding, aim, position or kind, or declared twice, a holding shown to an undeclared office (closure); a holding kept by no office, within a cycle, with a malformed digest or an unknown review (the custody of means): 11 of 11
+ok    a digest is made by archeion's rule
+ok    the illustrative constitution is read
+ok    its parts are read: four positions, five decisions, four scenes, a route for claims and the custody of means
+ok    it is admitted by form
+ok    a breach of each of the nine conditions is found under that condition: 9 of 9
+ok    a power held with no rule behind it is overreach
+ok    and is admitted once declared as a reserve with its scope and term
+ok    a norm of access naming an undeclared holding is a fault of closure, and a holding kept by no office a fault of the custody of means
+ok    the workshop keeps its custody of means to its steward and its holders to its members, the rest public; a route for claims kept from the public, and a part shown to an undeclared office, are refused
+ok    text that is not JSON is refused with its line and column
+ok    the founder who kept the credentials can do what no rule lets them do
+ok    the elected coordinator holds rights without the means
+ok    a member's rights and means agree
+ok    the workshop declares seven holdings and eleven norms of access, and is admitted
+ok    the founding holds what the constitution declares
+ok    a contributor deposits a source within the sources, which awaits its check; a party holding no position is refused for want of a norm, and a deposit without a digest by archeion's rule is refused: no norm permits lab-k to deposit a new data within the sources, and no open access is declared for its kind / a deposit names the digest of what it deposits: SHA-256, 64 lower-case hexadecimal digits
+ok    the depositor's own agent cannot check its deposit; a reviewer of another origin can: a deposit is checked by a party of another origin than its depositor's
+ok    its depositor may correct it, keeping the version before, and another contributor may not: no norm permits resident to modify the src-1, and no open access is declared for its kind
+ok    the custodian withdraws it and a marker stays; its depositor may not, and it is consulted no more: no norm permits mei to withdraw the src-1, and no open access is declared for its kind
+ok    a reviewer draws 4 review hours, is refused 3 more in the round by the quota of 6, refused without the declared purpose, and draws 3 the round after: the norm "review hours used" permits it only within 6 a round for review: its quota is 6 hours a round, of which 4 is drawn / the norm "review hours used" permits it only within 6 a round for review: it declares no purpose
+ok    a loan of 30 hours until round 5 leaves 3 available until its term, and all 33 after it: the holding review hours has 3 hours available
+ok    an agent draws 30,000 tokens under its mandate, charged along its chain; is refused more in the round by the quota, and the round after by its mandate's allowance of 50,000; a person is refused, the norm binding operatives: the norm "tokens drawn by agents" permits it only under a mandate of use on catalogue within 50000 a round: its quota is 50000 tokens a round, of which 30000 is drawn / the allowance of tokens under m-agent is exhausted
+ok    relief by need: refused until a reviewer attests the need, then 2 hours within the quota; a steward's attestation of its own need counts for nothing: the norm "relief by need" permits it only within 2 a round by need under pressing need: the record attests no need under "pressing need"
+ok    the guide, of a kind declared open to consultation, is consulted with no norm and not used; the catalogue is revised by the steward alone: no norm permits resident to use the guide, and no open access is declared for its kind / no norm permits mei to modify the catalogue, and no open access is declared for its kind
+ok    every access is recorded with who, which holding, what, how much, for what purpose and the norm that permitted it: 11
+ok    what a norm permits to be sent outside is sent and recorded so; the catalogue, whose norm is silent on transmission, is read within and never sent: the norm "catalogue consulted" permits it only: it would be sent outside the community, to a model provider, which the norm does not permit
+ok    a replay of the record gives the same relational state, holdings and accesses included: every act is admitted again and seals as recorded
+ok    a reviewer's briefing gives the mission, review hours to use for review with the norm and the quota left, and a deposit to check: permitted by the norm "review hours used": reviewer may use the review hours within 6 a round for review or else the hours are not given.
+ok    the depositor is not asked to check its own deposit; an agent is told it may draw tokens under its mandate; the steward is told its duty: permitted by the norm "tokens drawn by agents": any operative may use the tokens under a mandate of use on catalogue within 50000 a round.
+ok    each party's briefing lists exactly the holdings and aims on which a norm speaks to it or open access applies, each with decide's verdict and norm (Proposition 10; 528 pairs): 0
+ok    the public profile gives the mission, the admission policy and the route for claims, the public holdings alone and the work posted, and keeps the holders and the custody of means from the public
+ok    a member sees the holders and the members' holdings; the steward, the office the accounts are shown to, sees them and the custody of means
+ok    an outsider's briefing names only what is public
+ok    a metered holding's quantity is what was declared and deposited less what was used and withdrawn, never negative, nor what is available (Proposition 9; 40 random chronicles, 735 draws admitted, 8243 acts refused): 0
+ok    what is drawn beneath any link of a chain stays within its ceiling and equals the draws made beneath it: 0 / 0
+ok    a quota a round is never passed by the operatives of one party together, and a refused act changes nothing: 0 / 0
+ok    the worked record has 37 acts
+ok    act 4: an operative with no mandate is refused: an operative acts only under a mandate
+ok    act 13: a charge beyond the allowance is refused: the allowance of tokens under m-mei-1 is exhausted
+ok    act 14: the handover within the allowance is admitted: admitted
+ok    act 17: after revocation the operative's act is refused: m-mei-1 is revoked
+ok    act 26: a conversion with no declared rule is refused: no rule in force declares this conversion
+ok    act 34: the amendment fails counted by origin (two origins of four in favour): the proposal has not passed under the rule in force
+ok    acts 36 and 37: it passes once a third origin agrees, and the declared conversion makes the sponsor a member: admitted / admitted
+ok    exactly five acts are refused, 32 admitted
+ok    the first commitment is discharged, the second released, and the sponsor is the debtor of both
+ok    the outsider's claim is answered on the declared route
+ok    a steward against whom a claim is made may not answer it: the body recuses its member: a party to the claim may not answer it
+ok    tokens charged along the chain are 1,950,000 of 2,000,000
+ok    the same six votes give 2/3 by operative and 1/2 by origin
+ok    a replay of the record admits every act again and gives the same state and head: every act is admitted again and seals as recorded
+ok    the journal verifies by archeion's rule
+ok    replacing every body leaves the relational state as it was
+ok    and changes the seals, so the replacement is found
+ok    an altered act is found on replay, by its place: act 5 does not seal as recorded: it, or something before it, was changed
+ok    a refused act leaves the state and the journal as they were
+ok    eight sequences of the life of a commitment end where they should
+ok    six acts outside the life of a commitment are refused and change nothing (acceptance before presentation, by a stranger; performance by the creditor; an offer taken by another; release of a discharged commitment; cancellation by the creditor)
+ok    leaving a position leaves the commitment owed
+ok    three hundred accepted deliveries and as many assessments change no position and no grant
+ok    with no declared rule the conversion is refused; once an amendment, itself an act, declares it, the conversion is made by an act that is recorded: admitted
+ok    an amendment that would leave the constitution inadmissible is refused, though it passed: the amendment would leave the constitution inadmissible (condition 1: a boundary rule names the position ghost, which the constitution lacks)
+ok    a charge beyond the mandate's slice is refused, and a charge under another's mandate is refused: the charge of tokens exceeds the slice of m / a charge is made under the act's own mandate
+ok    the schema's script is read
+ok    kategoria answers every statement of the schema as the script expects (6 statements, 4 meant to fail)
+ok    the regularity is 19 of 20
+ok    a rule invoked in ten decisions with no act of adoption is marked operative, unadopted
+ok    after its adoption the mark goes
+ok    a rule adopted and never invoked is marked adopted, inoperative, and has no regularity
+ok    the crossing act is entered in the sender's chronicle
+ok    the receiver enters its attestation of the act and returns a receipt: admitted
+ok    the sender verifies the receipt against the receiver's head: each side holds the other's proof: the act stands in the sender's chronicle and the receiver's attestation of it is under the receiver's head
+ok    an attestation by a party whom the receiver's rules do not empower is refused: no position held permits this kind of act
+ok    a receipt that names another act, or an attestation altered after it was entered, fails
+ok    a later head is consistent with the head a notary witnessed (7 then 13 entries)
+ok    a chronicle that rewrote an entry it had shown gives no proof of consistency with the witnessed head
+ok    the member leaves with the acts that concern it (12), each under the head anyone may know
+ok    an act altered in the record taken away fails against the head
+ok    and a portion checked against another head fails
+ok    a duty is read into its attribute, deontic, aim, object, condition, term and or-else
+ok    and written back, it reads as the same statement: steward must answer claim after a claim within 1 round or else the claim stands unanswered on the card.
+ok    a prohibition is read, spaces as written
+ok    a text that is not a statement is refused with where it stops, and so is an aim that is no kind of act of the ground: at column 9, after "steward ": unexpected 's'; expected one of 'may', 'must never' or 'must' / at column 16, after "steward must le": unexpected 'v'; expected one of 'ave' (of 'leave') or 'nd' (of 'lend')
+ok    a constitution's choice rules are read as statements: the steward's duty to answer a claim within one round among them: steward must answer claim after a claim within 1 round.
+ok    its regularity is measured from the record: two of four claims answered within their term
+ok    a prohibition's episodes are the acts it forbids: one notary's vote, never conforming
+
+133 of 133 checks passed.

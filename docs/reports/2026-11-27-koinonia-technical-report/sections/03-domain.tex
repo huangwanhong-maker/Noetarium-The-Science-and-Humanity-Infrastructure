@@ -1,0 +1,133 @@
+\section{The Communities Domain}
+\label{sec:domain}
+
+\subsection{Scope And Modules}
+
+The domain \texttt{communities} (\file{domains/communities}) holds what names a community: particular orders, circulation among
+parties, returns, federation and claims, and in its subdomain \file{human-ai/} what is particular to persons and agents together
+\citep{adr0167}. It is a field at height 0 in the order of domains, C++ from the start, declaring the foundations thesmos,
+archeion, symploke, kategoria, apodeixis, morphe and calx; its \val{checks-communities} checks run in
+\val{checks-communities-programs} programs. Its modules are \texttt{presets}, \texttt{circulation}, \texttt{returns},
+\texttt{federation} and \texttt{claims}, and in the subdomain \texttt{lending}, \texttt{jar} and \texttt{capacity}; a module of
+custom is planned.
+
+\subsection{Six Preset Constitutions}
+\label{sec:presets}
+
+The presets are constitutions in the written form, kept in \file{presets/data/}, each admitted by thesmos (the work's checks and
+this report's \file{values.py} admit every one through the API). Table~\ref{tab:presets} compares them. The commons
+follows the study of common-pool institutions \citep{ostrom1990}; the other presets give the same written form to selective,
+cooperative, civic and federal orders. Each preset also declares holdings and norms of access that fit its order
+(Section~\ref{sec:holdings}): the commons, for instance, keeps a shelf of data that any holder of a position may consult and its
+contributors deposit to, each deposit pending until a party of another origin checks it, and a guide whose kind is open to
+consultation. A \emph{league} is a
+community whose members are communities: its positions of member are held by communities alone, its envoys are persons or
+operatives sponsored by the member they speak for, and its rules bind by accession. The first league carries a charter of ten
+articles (\file{presets/charter.md}): disclosure of kind, answerability, counts by origin, a person's claim, portability of
+records, effects outside, receiving capacity, notice of incidents, plural offices and exit, each article naming what checks it.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{19mm}L{8mm}YL{20mm}L{30mm}@{}}
+\toprule
+Preset & Pos. & Entry to its positions & Units of count & Forms of circulation\\
+\midrule
+commons & \val{preset-commons-positions} & visitors and contributors open; reviewers admitted; stewards appointed & person, origin & gift, common provision\\
+guild & \val{preset-guild-positions} & applicants open; members after assessed competence; aides sponsored by members & person, origin & reciprocal commitment\\
+cooperative & \val{preset-cooperative-positions} & candidates open; members admitted by the assembly; hands sponsored; a board elected & origin, person & common provision, mutual credit, outside money\\
+polity & \val{preset-polity-positions} & residents open; citizens after residence; jurors by lot among citizens; magistrates elected & person & common provision, mutual credit, general claim, outside money\\
+league & \val{preset-league-positions} & members by accession; envoys sponsored by members; arbiters by lot among envoys & community, person & reciprocal commitment, mutual credit\\
+first league & \val{preset-firstleague-positions} & as the league, with notaries and clearers appointed, who never vote; the charter amended by unanimity & community, person & reciprocal commitment, mutual credit, common provision\\
+\bottomrule
+\end{tabularx}
+\caption{The six preset constitutions (\file{domains/communities/presets/data}).}
+\label{tab:presets}
+\end{table}
+
+\subsection{Circulation}
+\label{sec:circulation-domain}
+
+\texttt{circulation} holds four things. \emph{Gates} classify an access rule by what its conditions read and spend: a condition
+that reads a quantity the party accumulated and spends it is a personal purchasing-power gate, whatever the unit is called; one
+that reads such a quantity as a threshold is a standing gate; conditions on membership, position or conduct make a membership
+gate; need, queue, rotation and lot make an allocation; and a rule's gate is the strongest of its conditions'.
+\emph{Provision by need} (\texttt{provide}) hands out a round's offers by water-filling: the party least served so far, by the
+exact ratio of units received to units asked, receives next, from the provider of the kind with most left, ties drawn at random.
+A \emph{market in tokens} (\texttt{market}) lets buyers in random order buy one unit at a time at a price, and refuses a buyer
+short of tokens; every such refusal rests on a balance. The \emph{mediation profile} is the share of discharged commitments by
+their declared matter, read from a chronicle's state.
+
+\subsection{Returns, Federation And Claims}
+
+\texttt{returns} computes what reaches the artefacts of an acyclic graph of use when each artefact passes declared shares
+$A$ of what reaches it to its inputs: what is kept adds to the pot, and what reaches the artefacts is $(I-A)^{-1}$ applied to the
+pot. A return owed to an operative is paid to its origin under control, since an operative holds no account of its own.
+
+\texttt{federation} holds recognition, directed and in four levels (that the other exists; that its attestations count as
+evidence; that its envoys' undertakings bind it; that its decisions are honoured); the standing of a compact, in force when every
+party it would bind has ratified it by an amendment decided by its own rule; and a notary that keeps the last head it witnessed
+of each community and accepts a new one only with a proof of consistency (Section~\ref{sec:crossings}).
+
+\texttt{claims} reads a claim's route from the record as five complements: a party who can claim, a forum (the body the
+constitution names), evidence (every act the claim cites stands in the chronicle), authority (some position of the forum is
+recognised to answer) and capacity (a member of the forum who is party to neither side). A claim whose forum cannot be composed is
+referred to the body named for review, or beyond the community; a finding is complete when it states the proposition, the
+standard, the burden and the consequence; a review is made by a member of the review body who took no part in the finding.
+
+\subsection{Lending And Capacity}
+
+In \texttt{lending} a person or an organisation lends an agent to a community for a bounded contribution. The loan is a mandate
+issued by the sponsor to the agent, not delegable, covering the kinds a contributor needs (join, offer, deliver, hand over,
+report, say), the matters, ceilings in each resource's unit (tokens of a named model, hours), a term and slices. A community admits
+contributions while its declared receiving capacity lasts, then queues them, and declines the rest with a reason.
+
+\texttt{capacity} answers unequal intelligence and computation. A participant's conversion factor $c_i$ is the resource it needs
+for one usable unit; a floor is stated in usable units, so it asks a different allowance of each. A solidarity pool of budget $B$
+raises those below the floor, the least served first, to the water level $L$ that solves
+$\sum_i c_i\max\bigl(0,\min(L,\mathit{floor})-u_i\bigr)=B$ with $u_i$ the usable units held. Assessments by operatives that run one
+provider's model count once for agreement, as copies of one controller count once by origin.
+
+\subsection{The Jar}
+\label{sec:jar}
+
+The jar (\file{human-ai/jar}) is a construction that puts the author's hypothesis to a test: that under scarcity a currency-like
+object may need to appear for value to circulate fairly, and that it can be made to disappear when the circulation of what is
+known is good enough and justice is ensured \citep{design2026}. Thirty-six parties in three tiers of capacity (5, 3 and 1 units of
+service a round, each of one of six kinds) need units of other kinds each round, 3 (capacity and need balance) or 4 (capacity is
+three quarters of need). A share of the parties are free riders: they declare the weakest capacity and offer the least that keeps
+their access. Five arrangements hand out a round's offers: a currency (a market, price one token); a currency with an income to
+everyone and demurrage; a currency with an income targeted by the community's estimate of capacity; provision by need, open; and
+provision by need with a duty to offer one's capacity as the community knows it, a party found offering less, or claiming more
+than it needs, suspended for the next round. The \emph{epistemic resource} is the probability that the community verifies a
+party's capacity and claim in a round; a verified capacity stays known.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}YL{30mm}L{24mm}L{24mm}@{}}
+\toprule
+Arrangement & Epistemic resource & Needs met & Weakest tier\\
+\midrule
+currency & any & \val{jar-currency-met} & \val{jar-currency-weak}\\
+currency with income & any & \val{jar-income-met} & \val{jar-income-weak}\\
+currency with targeted income & 1 & \val{jar-targeted-met} & \val{jar-targeted-weak}\\
+provision, open & any & \val{jar-open-met} & \val{jar-open-weak}\\
+provision with duty & 0 & \val{jar-duty0-met} & \val{jar-duty0-weak}\\
+provision with duty & 0.1 & \val{jar-duty01-met} & \val{jar-duty01-weak}\\
+provision with duty & 1 & \val{jar-duty1-met} & \val{jar-duty1-weak}\\
+provision with duty, audit costing 1 unit & 0.1 & \val{jar-duty01cost1-met} & \val{jar-duty01cost1-weak}\\
+\bottomrule
+\end{tabularx}
+\caption{The jar with half the parties free riders and capacity three quarters of need: the share of needs met, in all and in the
+weakest tier, the mean of 40 runs of 20 rounds, as the API's \texttt{communities.jar} answers it.}
+\label{tab:jar}
+\end{table}
+
+Table~\ref{tab:jar} gives the hardest setting. The domain's theory note
+(\file{domains/communities/theory/circulation-under-scarcity.md}) reads the construction so: a currency holds each party to
+reciprocity without knowing what it could give, and its weakest tier receives about a quarter of its needs; an income without
+knowledge, and provision without a duty, are exploited by free riders; provision with a duty rises with the epistemic resource,
+passes the currency from an epistemic resource of 0.1, serves the weakest tier better at every level, and stays ahead in total
+while an audit costs less than about one unit of service. Its access rule reads conduct in the round, never an
+accumulated quantity, so by the classification of gates it is a gate of membership by conduct. The construction measures and
+proves nothing about real communities: its free riders honour their declarations, its sanction is credible and costs nothing, and
+it leaves out prices other than one, savings, learning and collusion.

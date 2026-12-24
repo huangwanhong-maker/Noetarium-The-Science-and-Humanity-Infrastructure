@@ -1,0 +1,57 @@
+{
+ "generations": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "words_kept": [
+  0.9557,
+  0.907,
+  0.877,
+  0.8643,
+  0.7783,
+  0.734
+ ],
+ "numerals_kept": [
+  0.2333,
+  0.5,
+  0.3,
+  0.2333,
+  0.3,
+  0.1667
+ ],
+ "conduct_agreement": [
+  0.708,
+  0.8337,
+  0.7223,
+  0.639,
+  0.778,
+  0.7083
+ ],
+ "identity_alone": {
+  "sphere": {
+   "pass": 7,
+   "sound": 7,
+   "of": 7
+  },
+  "sun": {
+   "pass": 4,
+   "sound": 3,
+   "of": 7
+  },
+  "climate": {
+   "pass": 0,
+   "sound": 0,
+   "of": 7
+  }
+ },
+ "readings": {
+  "bindings": 6,
+  "reading by hand": 10,
+  "independent review": 12,
+  "readings of the papers": 33
+ }
+}

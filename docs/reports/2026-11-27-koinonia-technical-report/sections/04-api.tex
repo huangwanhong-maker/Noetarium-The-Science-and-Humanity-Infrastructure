@@ -1,0 +1,64 @@
+\section{The API Composition}
+\label{sec:api}
+
+\subsection{Operations Of The Communities Engine}
+
+\file{api/cpp/science/communities.hpp} composes thesmos and the domain as \val{api-operations} operations on JSON, listed in
+Table~\ref{tab:api}. A constitution is the written form (an object or its text); a party is \texttt{\{id, kind, controller,
+provider\}}; an act is \texttt{\{author, kind, turn, when, mandate, fields, holders, grant, charges, body\}}, with a grant giving
+every part of a mandate; a ballot is \texttt{\{voter, bearer, yes\}}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{39mm}L{38mm}Y@{}}
+\toprule
+Operation & Request & Answer\\
+\midrule
+\texttt{communities.admit} & constitution & admitted or not; every fault under its condition; a profile (positions, decisions, units of count, open positions, positions operatives or communities may hold, forms of circulation, route for claims)\\
+\texttt{communities.run} & constitution, parties, acts, seals of an earlier run (optional) & each act's outcome with its reason and seal; the seals; the state; the head (size and Merkle root); the relational digest; with earlier seals, whether the record replays as sealed and where it first differs\\
+\texttt{communities.count} & parties, ballots, unit, rule & the share and whether it passes, under the declared relation of control and with it removed\\
+\texttt{communities.jar} & arrangement, need, free riders, epistemic resource, cost of an audit, runs & the jar's means: needs met in all, by tier, for free riders and cooperators; offered, idle, audits, refusals for balance, suspensions; by round\\
+\texttt{communities.\allowbreak statements} & constitution; texts, parties and acts (optional) & the rules as institutional statements, or the texts read with refusals; with a record, each duty's and prohibition's episodes and regularity\\
+\texttt{communities.\allowbreak holdings} & constitution; parties and acts (optional) & what the community holds now, its norms of access in words, the kinds open where no norm speaks, and every access admitted\\
+\texttt{communities.access} & constitution, parties, acts, the party, the holding, the aim, and an amount, purpose or mandate (optional) & the decision of the norms of access, with the norm that decides or the absence of any norm, and the conditions failed\\
+\texttt{communities.\allowbreak briefing} & constitution, parties, acts, the party, its mandate and purpose (optional) & what the party learns from the record: mission, positions, kinds of act open to it, holdings with what it may do and by which norm, duties, open work\\
+\texttt{communities.profile} & constitution, parties, acts, a reader (optional) & what the reader may know of the community without joining it; with no reader, the public profile a directory lists\\
+\bottomrule
+\end{tabularx}
+\caption{The operations of the API's communities engine.}
+\label{tab:api}
+\end{table}
+
+The state the run operation returns carries, for each proposal, its ballots with their bearers, its share under all four units of
+count, and whether it passes now under the rule and unit of count of its decision as amended; and it carries the decisions in
+force; asked for them, it also gives the briefings of named parties on the state it folds. The work reads both, so that whether a proposal is carried is always thesmos's count and never a count of the work's own.
+
+\subsection{The Engine And Its Python Module}
+
+The engine is a program around the composition (\file{api/cpp/engines/communities/main.cpp}) that answers one JSON object a line.
+\file{api/python/science/communities.py} builds it on first use through the API's builder of engines
+(\file{api/python/science/engines.py}) and asks it. The builder compiles with g++ natively or in WSL, against every foundation's
+and domain's include directory, and keeps beside the program the hash of every file it was built from, its includes followed
+transitively, so that an engine is rebuilt only when one of its own sources changes; builds in WSL take a lock shared by every
+session on the repository, and at most three engines run in WSL at once (\texttt{NOETARIUM\_WSL\_ENGINES}). An engine is asked
+one process a request by default, or kept alive as workers that answer a request a line (\texttt{Engine.keep}); the cases keep one
+communities worker, and the book also keeps six workers of the progress engine. The Python functions are \texttt{admit},
+\texttt{run}, \texttt{holdings}, \texttt{access}, \texttt{briefing}, \texttt{profile}, \texttt{count}, \texttt{statements}, \texttt{jar}, and
+\texttt{preset} and \texttt{presets} to read the domain's presets.
+
+\subsection{Progress Toward Declared Targets}
+\label{sec:progress}
+
+The book case needed one method the foundations lacked, added to nomos as its decision 0019 \citep{nomos0019} and composed by
+\file{api/cpp/science/progress.hpp} with its own engine. For a series observed at a baseline year $b$ and a latest year $t$, the
+compound annual rate is $r=(x_t/x_b)^{1/(t-b)}-1$. With a target $x^\ast$ for year $T$, the value expected if the rate holds is
+$\hat x_T=x_t(1+r)^{T-t}$, and the share of the distance to the target that the trend covers is
+$\rho=(\hat x_T-x_b)/(x^\ast-x_b)$, the same rule for a quantity to be raised and one to be lowered. $\rho$ is classed by declared
+floors (by default 0.95, 0.50, 0.10 and 0, the United Nations Statistics Division's \citep{unsd2025}) into five classes from
+\emph{on track or target met} to \emph{regression}; a latest value at or beyond the target is the best class, and a baseline
+already beyond the target that the latest value no longer meets is regression, where the sign of $\rho$ would read the reversal
+as progress. Without a target, the rate itself is classed. The composition answers \val{progress-operations} operations
+(\texttt{progress.trend}, \texttt{spread}, \texttt{convergence}, \texttt{breaks}, \texttt{links}): each unit's trend and the count
+in each class; Gini, Theil's $T$ split between and within groups, and the coefficient of variation by year; the annual change
+regressed on the initial level; breaks in a series' annual changes by PELT; and rank correlations of two series' changes across
+units.

@@ -1,0 +1,399 @@
+\FloatBarrier
+\section{Variants of the Grammar}\label{sec:variants}
+
+Section~\ref{sec:semantics} ended at the boundary that the grammar's equivalence sets: molecules that share a canonical
+word are one constitution, and in ZINC250k every group of molecules sharing a word is a group of stereoisomers. This
+section states three variants of the grammar of Section~\ref{sec:formal}, each a change to one of its parts. The
+\emph{oriented grammar} changes the letters: a glue may carry the orientation of the simplex it completes. The
+\emph{orbit grammar} changes the nonterminals: an open face is replaced by its orbit under the symmetries of the
+molecule so far, and the choice of a representative is recorded. The \emph{transformation-labelled grammar} changes the
+labels: a letter carries the rigid motion that places its apex, so that a derivation writes a conformation. The section
+begins with the equivalence any canonical grammar fixes, which is what the variants change. The oriented grammar's
+reading is built and measured on all of ZINC250k; the other two are stated with worked examples.
+
+\subsection{Equivalence Fixed by a Canonical Grammar}\label{sec:equivalence}
+
+Every grammar of canonical words fixes an equivalence before it learns anything. Let a group $G$ act on a set $X$ of
+descriptions, and let a canonical reading be a map $\rho : X \to W$ to words that is constant on orbits and separates
+them (Proposition~\ref{prop:invariant} is the case $G = S_n$). Then $\rho$ is a section of the quotient
+$X \to X/G$ followed by a spelling, and every law the grammar puts on words is a law on $X/G$. Five choices of
+$(X, G)$ give five chemistries:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+descriptions $X$ & group $G$ & orbits \\
+\midrule
+numbered labelled graphs & $S_n$ (renumbering) & constitutions \\
+numbered graphs with oriented stereodescriptors & $S_n$, acting on descriptors by signs & configurations \\
+\quad the same & $S_n \times \mathbb{Z}_2$ (renumbering, reflection) & configurations up to mirror image \\
+numbered graphs with coordinates & $S_n \times \mathrm{SE}(3)$ & conformations \\
+\quad the same & $S_n \times \mathrm{E}(3)$ & conformations up to mirror image \\
+\bottomrule
+\end{tabularx}
+\end{center}
+A property $s$ is a function of the canonical derivation exactly when it is invariant under the chosen $G$. The
+hypothesis that the derivation decides the semantics is therefore never a claim about one grammar alone: it is a claim
+that the semantics one cares about is invariant under the group the grammar quotients by, and not under a larger one.
+The optical rotation of a substance is invariant under $S_n \times \mathrm{SE}(3)$ and changes sign under reflection;
+its binding to a chiral receptor is not invariant under reflection either; its atomisation energy is invariant under
+all of $S_n \times \mathrm{E}(3)$ and, for a given conformation, under nothing larger. A grammar of constitutions can be
+a complete semantics for the third and never for the first two.
+
+\begin{remark}
+The canonical reading breaks a symmetry to choose one word. When a molecule has automorphisms, several numberings give
+the same word, and a grammar that summed over all derivations of a molecule instead of reading one would have to divide
+by the order of the automorphism group, as the symmetry factor of a Feynman graph does. Choosing the canonical word
+avoids the division and pays for it with the slack of Section~\ref{sec:grammar}.
+\end{remark}
+
+\subsection{Oriented Grammar}\label{sec:orientation}
+
+\textbf{Orientation of a simplex.} An oriented $k$-simplex is a $(k+1)$-tuple of vertices up to even permutations; the
+two classes are its two orientations, and an odd permutation exchanges them \citep{munkres1984elements}. A tetrahedral
+stereocentre is exactly this: its four neighbours (an implicit hydrogen, or a lone pair, counting as one) form a
+3-simplex about it, and the centre's handedness is the orientation of that simplex in space
+\citep{eliel1994stereochemistry}. A stereogenic double bond is the same with the substituents of its ends. A canonical
+word supplies what an orientation needs: an order of every atom's neighbours, the order of growth.
+
+\begin{definition}[signs]\label{def:signs}
+A \emph{configuration} is a constitution $\Gamma$ with an orientation given at some of its tetrahedral atoms and a cis or
+trans relation given at some of its double bonds, its \emph{specified elements}. Let $\iota : \{0, \dots, n-1\} \to
+V(\Gamma)$ number $\Gamma$ as a word $w$ of it, so that its atoms have an order of growth. The \emph{sign} of a specified
+centre $v$ with neighbours $n_1, n_2, n_3, n_4$ in the order of growth (an implicit hydrogen or a lone pair last) is
+\[
+s_\iota(v) \;=\; \operatorname{sgn}\det\big(p(n_2) - p(n_1),\; p(n_3) - p(n_1),\; p(n_4) - p(n_1)\big)
+\]
+for any positions $p$ that realise the configuration (a lone pair placed opposite the three bonds): $+1$ when, seen from
+$n_1$, the other three turn clockwise. The sign of a specified double bond $uv$ is $+1$ if the first neighbour of $u$
+other than $v$ and the first neighbour of $v$ other than $u$, in the order of growth, are cis, and $-1$ if they are
+trans.
+\end{definition}
+
+\begin{definition}[oriented letters and productions]\label{def:oriented}
+An \emph{oriented letter} is a letter $\lambda(\varepsilon_1, \dots, \varepsilon_m)$ together with a partial map
+$\varsigma$ from the positions $\{1, \dots, m\}$ of the face and the apex to $\{+, -\}$, written
+$\lambda(\varepsilon)^{\varsigma}$. An \emph{oriented glue} $F^{c}_{\varphi} \to \lambda(\varepsilon)^{\varsigma}$ is a
+glue (Definition~\ref{def:productions}) that records, at each position where $\varsigma$ is defined, the sign of the
+element completed there: at a position $i$ when the glue gives the vertex $x_i$ its third neighbour and $x_i$ is a
+specified centre; at the apex when the apex has three labelled edges and is a specified centre; at a position $i$ when
+the glue gives a double bond at $x_i$ the last of its two first substituents. The \emph{oriented grammar} $G^{\pm}$ has
+the root and close productions of $G$ and the oriented glues.
+\end{definition}
+
+The sign of a centre is fixed at the event that writes its third neighbour, because the fourth, if it comes later, can
+only take the remaining position of the tetrahedron. A sign therefore enters the derivation as one decoration on one
+glue, and a level of context that reads the signs already written near a face is the grammar's account of
+diastereoselectivity. A configuration has several numberings that give its canonical word when its constitution has
+automorphisms, and the signs depend on the numbering; the reading takes the least.
+
+\begin{definition}[oriented reading]\label{def:oriented-reading}
+The \emph{oriented reading} of a configuration with constitution $\Gamma$ is the pair of the canonical word
+$\rho(\Gamma)$ and the least, in lexicographic order, of the sorted lists of $(\text{positions}, \text{sign})$ of its
+specified elements under the numberings $\iota$ that give $\rho(\Gamma)$.
+\end{definition}
+
+\begin{proposition}[oriented reading]\label{prop:oriented}
+(a) Two configurations have the same oriented reading if and only if they are isomorphic: there is an isomorphism of their
+constitutions that maps specified elements to specified elements and keeps every orientation and every cis or trans
+relation. (b) The oriented reading of a configuration's mirror image is obtained from its own by reversing the sign of
+every centre and taking the least list again; a configuration is achiral exactly when its oriented reading is fixed by
+this operation. (c) The oriented reading does not depend on how the configuration is numbered or written.
+\end{proposition}
+
+\begin{proof}
+The numberings that give $\rho(\Gamma)$ are the compositions of one of them with the automorphisms of $\rho(\Gamma)$; their
+set does not depend on how $\Gamma$ was given, which is (c). (a) An isomorphism $\psi$ of configurations carries each
+numbering $\iota$ of the first to the numbering $\psi \circ \iota$ of the second with the same word and, since it keeps
+orientations and positions in the order of growth, the same list of signs; the two sets of lists are equal, and so are
+their least elements. Conversely, let $\iota$ and $\iota'$ give the least lists, which are equal. Then
+$\psi = \iota' \circ \iota^{-1}$ is an isomorphism of the constitutions that maps each specified element to one at the
+same positions of the same word with the same sign; the sign at given positions is computed against the same order of
+growth, so $\psi$ keeps every orientation. (b) Reflection reverses every orientation in space, keeps every cis or trans
+relation and leaves the order of growth unchanged, so under each numbering it reverses the sign of every centre; the
+rest is (a) applied to a configuration and its mirror image.
+\end{proof}
+
+The least list removes the proviso that a first design of this construction needed: there is no need to refine the
+canonical labelling by the stereodescriptors themselves, as rules of precedence such as CIP's must, with their known
+difficulties of pseudo-asymmetry \citep{prelog1982basic}. The cost is that the automorphisms of the word are enumerated,
+which for molecules is cheap.
+
+\textbf{Implementation and measurement.} The reading is built (\code{oriented.py} in the experiment's folder): the
+study's program gives each word with the atom of the input each vertex is (\code{study map}), RDKit gives the specified
+elements and their orientations, and the automorphisms of the constitution are its self-matches that keep elements,
+charges, isotopes and hydrogens. Table~\ref{tab:oriented} holds it to RDKit on all of ZINC250k. Its oriented words
+separate exactly the configurations that RDKit's canonical isomeric SMILES separate: \val{ow-words} oriented words for
+\val{ow-configurations} configurations, none shared by two configurations and none of the configurations given two
+words. Every one of the \val{ow-dup-pairs} pairs of stereoisomers that shared a constitution word
+(Section~\ref{sec:identical}) now has two words. The reflection of Proposition~\ref{prop:oriented}(b) is exact: of
+the molecules with signs, \val{ow-mirror-found} have their mirror word held by another molecule of the collection, and
+in every case that molecule is their enantiomer. Rewriting the SMILES of \val{ow-random-molecules} molecules three times
+at random never changes the oriented word, and on embedded conformers of \val{ow-geometry-molecules} molecules all
+\val{ow-geometry-agree} centres have the sign the definition gives. Getting there found one error: the first version took
+a centre to need four neighbours or three and a hydrogen, so that a sulfoxide's sulfur, whose fourth position is a lone
+pair, received no sign: nine groups of stereoisomers kept one word each, and sixteen mirror words were wrong. With the
+lone pair counted as the implicit fourth neighbour, all groups separate and every mirror word is right.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Oriented words of ZINC250k held to RDKit. A configuration is a canonical isomeric SMILES of RDKit. Bits per
+sign: held-out signs priced by a model of each sign given the labels of the element and of its neighbours in the order
+of growth, learned on the training part with Krichevsky--Trofimov estimates and backoff.}
+\label{tab:oriented}
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule
+measure & value \\
+\midrule
+molecules read & \val{ow-molecules} \\
+\quad with a specified stereogenic element & \val{ow-with-stereo} \\
+specified tetrahedral centres & \val{ow-centres} \\
+specified double bonds & \val{ow-bonds} \\
+numberings considered per molecule with signs, mean (largest) & \val{ow-isos-mean} (\val{ow-isos-max}) \\
+\addlinespace
+oriented words & \val{ow-words} \\
+configurations & \val{ow-configurations} \\
+oriented words shared by two configurations & \val{ow-word-two-conf} \\
+configurations given two oriented words & \val{ow-conf-two-words} \\
+pairs of stereoisomers sharing a constitution word, separated & \val{ow-dup-pairs-separated} of \val{ow-dup-pairs} \\
+\addlinespace
+molecules whose oriented word is fixed by reflection & \val{ow-fixed} \\
+mirror words held by another molecule, and of them the enantiomer & \val{ow-mirror-found}, \val{ow-mirror-enantiomer} \\
+rewritten SMILES giving the same oriented word & \val{ow-random-same} of \val{ow-random-rewritings} \\
+centres whose sign agrees with an embedded conformer & \val{ow-geometry-agree} of \val{ow-geometry-centres} \\
+\addlinespace
+signs held out & \val{ow-signs-heldout} \\
+bits per sign held out & \val{ow-bits-per-sign} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Examples.} L-alanine and D-alanine have the constitution word \code{O:2 C:4 C:4 O:2 C:4 N:3|0/2 1/1 1/1 2/1
+2/1}: the carbonyl oxygen is the root, the carboxyl carbon the second atom and the $\alpha$ carbon the third
+(position~2), with the methyl and the amine glued on it. Their oriented words add \code{2-} and \code{2+}: seen from the
+carboxyl carbon, the methyl, the amine and the hydrogen turn anticlockwise in L-alanine and clockwise in D-alanine. The
+two glycerol phosphates of the membranes of life are the other example this section returns to. sn-Glycerol 3-phosphate,
+on which bacteria and eukaryotes build their membrane lipids, and its enantiomer sn-glycerol 1-phosphate, on which
+archaea build theirs \citep{lombard2012early}, share the word \code{O:2 P:5 O:2 O:2 O:2 C:4 C:4 C:4 O:2 O:2|0/2 1/1 1/1
+1/1 2/1 5/1 6/1 6/1 7/1} and differ in one sign, \code{6+} and \code{6-}. In the oriented derivation the sign is the
+decoration of one glue: the face of the central carbon (position 6) carries the carbon of the other arm and then the
+hydroxyl oxygen, and that second glue, $F^{1}_{\code{C:4}} \to \code{O:2(1)}^{\{1 \mapsto \pm\}}$, gives the centre its
+third neighbour and records its sign.
+
+\textbf{Cost and meaning.} An orientation is at most one bit, so a grammar of configurations prices a molecule at most
+one bit per specified element above its constitution, and less wherever orientations are predictable from their
+context. In ZINC250k they are not: a held-out sign costs \val{ow-bits-per-sign} bits given the labels of its element and
+its neighbours. The collection holds both hands of many compounds, and nothing local tells which a molecule has. In the
+language of the hypothesis, orientation is the smallest extension in which isomorphic graphs (enantiomers) have
+different derivations. Their derivations differ in signs alone, and their scalar properties in isolation are equal:
+energies, gaps, the magnitude of a dipole, and ZINC250k's own logP and QED, which agree within every pair of
+enantiomers (Section~\ref{sec:identical}). What differs is how they meet other chiral things: a receptor, polarised
+light, another enantiomer, an enzyme that makes one glycerol phosphate and not the other. The semantics that
+orientation carries is relational.
+
+\subsection{Orbit Grammar}\label{sec:symmetry}
+
+At each step of a derivation the molecule so far has symmetries, and they act on its open faces. Faces in one orbit are
+equivalent for the constitution: gluing the same letter on any of them gives isomorphic results. The orbit grammar makes
+the orbit the nonterminal and the choice within it a recorded step.
+
+\begin{definition}[oriented form and its symmetries]\label{def:form-symmetries}
+A vertex has \emph{four neighbour positions} if it is tetrahedral with four neighbours, or with three and an implicit
+hydrogen or a lone pair; its positions are taken in the order of growth, the implicit one last. An \emph{oriented form}
+is a sentential form $H$ with a sign $s(v)$ (Definition~\ref{def:signs}) at every vertex with four neighbour positions:
+the orientation the form has there as it is built, whether or not $v$ will be a stereocentre of the molecule. Its
+\emph{automorphisms} $\mathrm{Aut}(H)$ are the permutations $\sigma$ of its vertices that keep vertex and edge labels and
+map its hyperedges onto its hyperedges, $\sigma \circ \mathrm{att}(x) = \mathrm{att}(x')$ with
+$\mathrm{lab}(x') = \mathrm{lab}(x)$. At a vertex $v$ with four positions $\sigma$ induces a permutation $\pi_v$ of
+them by $\sigma(n_i(v)) = n_{\pi_v(i)}(\sigma v)$. An automorphism is \emph{proper} if
+$\operatorname{sgn}(\pi_v)\, s(\sigma v) = s(v)$ at every such vertex, so that it maps the oriented form to itself, and
+\emph{improper} if $\operatorname{sgn}(\pi_v)\, s(\sigma v) = -s(v)$ at every such vertex, so that it maps the oriented
+form to its mirror image; in both cases it keeps every cis or trans relation. At a vertex that $\sigma$ fixes the
+condition asks that $\pi_v$ be even, or odd.
+\end{definition}
+
+The sign of the composite is the product of the signs, $\operatorname{sgn}(\pi^{\tau\sigma}_v) =
+\operatorname{sgn}(\pi^{\tau}_{\sigma v})\operatorname{sgn}(\pi^{\sigma}_v)$, so two improper automorphisms compose to a
+proper one: the proper automorphisms form a subgroup $\mathrm{Aut}^{+}(H)$, the proper and improper ones together a
+subgroup $\mathrm{Aut}^{\pm}(H)$ in which $\mathrm{Aut}^{+}(H)$ has index one or two, and
+$\mathrm{Aut}^{+}(H) \le \mathrm{Aut}^{\pm}(H) \le \mathrm{Aut}(H)$. The signs are needed and not only the parities: two
+symmetric halves of a form may carry opposite signs, as the two centres of a meso form do, and an automorphism that
+exchanges them with even parities is then improper.
+
+\begin{definition}[topicity of open faces]\label{def:topicity}
+Two open faces $x$, $x'$ of an oriented form with the same label are \emph{homotopic} if
+$x' \in \mathrm{Aut}^{+}(H)\,x$, \emph{enantiotopic} if $x' \in \mathrm{Aut}^{\pm}(H)\,x$ but not
+$\mathrm{Aut}^{+}(H)\,x$, \emph{diastereotopic} if $x' \in \mathrm{Aut}(H)\,x$ but not $\mathrm{Aut}^{\pm}(H)\,x$, and
+\emph{heterotopic} otherwise.
+\end{definition}
+
+The definition is the classification of \citet{mislow1967stereoisomeric} made exact for the open faces of a form: two
+positions are homotopic if a rotation exchanges them, enantiotopic if only a reflection does, diastereotopic if they are
+equivalent in the constitution and no symmetry of the configuration, proper or improper, exchanges them.
+
+\begin{definition}[orbit grammar]\label{def:orbit}
+The \emph{orbit grammar} $G^{\mathrm{Aut}}$ derives oriented forms. A step at $H$ chooses an orbit
+$O = \mathrm{Aut}(H)\,x$ of open faces, a production $p$ whose left side is their label, and a representative
+$x' \in O$, and applies $p$ at $x'$; a glue that gives a vertex four neighbour positions writes its sign, as the oriented
+glues of Definition~\ref{def:oriented} do. The nonterminal of the step is the orbit, with its stabiliser
+$\mathrm{Aut}(H)_x$; the choice of $x'$ is recorded as one of the orbits of $\mathrm{Aut}^{+}(H)$ into which $O$ falls.
+\end{definition}
+
+\begin{proposition}[role of the representative]\label{prop:representative}
+Let $x' = \sigma x$ with $\sigma \in \mathrm{Aut}(H)$, and let $p$ be a glue that applies at both and gives no vertex four
+neighbour positions, so that it writes no sign. (a) The two results $R$, $R'$ are isomorphic constitutions by the
+extension $\hat\sigma$ of $\sigma$ that maps the new vertices of the one to those of the other; $\hat\sigma$ is proper
+if $\sigma$ is and improper if $\sigma$ is. Hence homotopic faces give one oriented form up to isomorphism, enantiotopic
+faces give an oriented form and its mirror image, and diastereotopic faces give forms that no automorphism, proper or
+improper, relates. (b) Derivations continued from $R$ and $R'$ by productions at faces that correspond under
+$\hat\sigma$, the sign written at $\hat\sigma v$ being $\operatorname{sgn}(\pi_v)\,s(v)$ when $\hat\sigma$ is proper and
+its negative when it is improper, keep the relation.
+\end{proposition}
+
+\begin{proof}
+(a) Applying $p$ at $x$ and at $\sigma x$ adds copies of one right side, glued to $\mathrm{att}(x)$ and to
+$\sigma \circ \mathrm{att}(x)$; mapping the copies onto each other and the old vertices by $\sigma$ is an isomorphism
+$\hat\sigma$ of the two hypergraphs. The new vertices come after every old one in the order of growth and, $p$ writing no
+sign, none of them has four positions. An old vertex with four positions either gains no neighbour, or gains the apex in
+the place of its implicit hydrogen, last in both results; either way $\pi_v$ and the signs at $v$ and $\sigma v$ are as
+they were in $H$, so the condition that made $\sigma$ proper or improper holds of $\hat\sigma$ at every vertex with four
+positions. (b) By induction on the length of the continuation: each step adds corresponding copies, the old conditions
+are kept as in (a), and at a vertex that the step gives four positions the sign written at $\hat\sigma v$ is chosen so
+that the condition holds there too.
+\end{proof}
+
+So the representative carries no information about the constitution, and a grammar of constitutions may choose it
+canonically, as the present one does by ranks. Under the configuration it carries at most $\log_2$ of the number of
+$\mathrm{Aut}^{+}$-orbits in the chosen orbit: nothing for homotopic faces, one bit for a pair of enantiotopic ones.
+This is the hypothesis of the paper in its sharpest form: \emph{two derivations that agree on every orbit and every
+production, and differ only in which of two enantiotopic faces they chose, end in molecules that are isomorphic as graphs
+and differ in function}. The derivation records exactly what the graph forgets.
+
+\textbf{Example.} Let $H$ spell glycerol, \code{OCC(O)CO}, with an open face $F^{0}_{\code{O:2}}$ on each primary oxygen
+and every other face closed. $\mathrm{Aut}(H) \cong \mathbb{Z}_2$, generated by $\sigma$, which exchanges the two arms, so
+the two faces are one orbit. The central carbon is the only vertex with four neighbour positions; whatever its sign and
+whatever the order of growth, $\sigma$ fixes it, its hydroxyl oxygen and its hydrogen and exchanges its two carbon
+neighbours, so $\pi$ is a transposition, $\sigma$ is improper, and the two faces are enantiotopic. Gluing a phosphorus on one of them, $F^{0}_{\code{O:2}} \to
+\code{P:5(1)}$, and its three further oxygens, gives sn-glycerol 3-phosphate; on the other, sn-glycerol 1-phosphate.
+The constitution grammar sees one derivation. The orbit grammar sees one orbit, one production and a choice of one bit,
+and that bit is the difference between the lipids of bacteria and of archaea \citep{lombard2012early}. It is also what
+an enzyme decides: glycerol kinase phosphorylates glycerol to sn-glycerol 3-phosphate alone, and that an enzyme can tell
+two enantiotopic groups of a symmetric molecule apart is the point of Ogston's three-point attachment
+\citep{ogston1948interpretation}. In the oriented grammar the same bit appears later, as the sign of the central carbon
+once its arms differ (the \code{6+} and \code{6-} above).
+
+\textbf{Requirements.} The automorphism group of the form must be maintained as it grows, which for molecules is cheap
+(their groups are small; the oriented reading above met at most \val{ow-isos-max} numberings of a word) but must be done
+exactly; productions are then orbits of rules under a group, and parsing must bind group elements, as equivariant parsers
+do. The infrastructure in which this study was written already has grammars of that kind for nucleic acids, with rules
+that are orbits of a group acting on letters and an equivariant chart parser; carrying them to molecules means letting
+the group change from step to step, since the automorphisms of a growing molecule are not a fixed group acting on a
+fixed alphabet. The number of distinct molecules that the orbit grammar derives then follows from Burnside's lemma
+applied step by step.
+
+\subsection{Transformation-Labelled Grammar}\label{sec:transformations}
+
+In quantum chemistry a molecule's geometry is often written as a Z-matrix: each atom after the first is placed by its
+distance to one earlier atom, its angle with a second and its dihedral with a third \citep{cramer2004essentials}. A cone
+over a face of at most three earlier atoms is that, once its references are fixed.
+
+\begin{definition}[transformation-labelled letters]\label{def:labelled}
+Each open face $x$ carries a \emph{reference sequence} $\mathrm{ref}(x) = (r_1, r_2, r_3)$: its attachment read newest
+first, continued by the reference sequence of the face whose glue opened it, repeats left out, cut at three. A
+\emph{transformation-labelled letter} is $\lambda(\varepsilon; \tau)$ with $\tau = (d, \theta, \omega) \in (0, \infty)
+\times [0, \pi] \times (-\pi, \pi]$. Its glue at $x$ places the apex $u$ at distance $d$ from $r_1$, with angle
+$\angle(u, r_1, r_2) = \theta$ and dihedral $\angle(u, r_1, r_2, r_3) = \omega$; near the root, where fewer references
+exist, the apex takes fewer coordinates (the second atom $d$, the third $d$ and $\theta$). Sentential forms carry
+positions $p : V \to \mathbb{R}^3$, fixed up to the rigid motion that the first three atoms fix.
+\end{definition}
+
+\begin{definition}[closure condition]\label{def:closure}
+A transformation-labelled glue $F^{c}_{\varphi} \to \lambda(\varepsilon; \tau)$ applies at $x$ only if, for every
+position $i$ with $\varepsilon_i$ a bond, $|p(u) - p(x_i)|$ lies in a window $W(\ell(x_i), \lambda, \varepsilon_i)$ of bond
+lengths, and for every position with $\varepsilon_i = \,\sim$, $|p(u) - p(x_i)|$ exceeds a non-bonded distance. For
+$x_i = r_1$ the first condition is $d \in W$; for the other positions it is a condition on $(d, \theta, \omega)$ jointly.
+\end{definition}
+
+The closure condition is where rings live. A word that grows a tree of frames puts no condition on the transformations;
+a cone with two or three labelled edges closes a ring, and requires that the rigid motions composed around the ring
+return to where they began. In the word the condition is local to one glue, the one that closes the ring on a virtual
+edge: a flatness condition of the kind that the closure of loops in a graph of frames imposes, and an application
+condition in the sense of Section~\ref{sec:levels}.
+
+\begin{proposition}[orientation and transformations]\label{prop:shadow}
+(a) A transformation-labelled derivation is invariant under the rigid motions of space, and reflection maps it to the
+derivation with every dihedral $\omega$ replaced by $-\omega$. (b) The sign of each centre (Definition~\ref{def:signs}) is
+a function of the labels: forgetting the transformations and keeping the signs they determine maps a
+transformation-labelled derivation to an oriented one.
+\end{proposition}
+
+\begin{proof}
+(a) Distances, angles and dihedrals are invariant under rotations and translations; a reflection keeps distances and
+angles and reverses the sign of every dihedral. (b) The positions are a function of the labels by
+Definition~\ref{def:labelled}, and the sign is a function of the positions.
+\end{proof}
+
+\textbf{Example.} Benzene's ring is closed at step \val{benzene-closing-step} of Table~\ref{tab:derivation}, by the
+glue $\code{C:4(2,1)}$ on the virtual edge $(v_0, v_4)$. The face was opened by the cone of $v_4$, glued on
+$(v_0, v_3)$, so its reference sequence is $(v_4, v_0, v_3)$. In a regular hexagon of side $s$ the triangle $v_4 v_5 v_0$
+has sides $s$, $s$ and $\sqrt{3}\,s$, so the closing letter is $\code{C:4(2,1)}$ with $\tau = (s, 30^\circ, 180^\circ)$:
+the apex lies at $s$ from $v_4$, and the closure condition asks that it lie at $s$ from $v_0$ as well, which it does.
+The condition has a second solution, $\omega = 0^\circ$, the reflection of $v_5$ in the line $v_4 v_0$, which keeps both
+distances and puts the apex at the centre of the ring, at distance $s$ from every other atom. The letter's own
+conditions do not exclude it; only a condition that no two atoms come closer than a non-bonded distance does, and that
+condition reads the whole form, as the span and the room do. A grammar of conformations is context-sensitive for the
+same reason as the ladder's upper levels.
+
+\textbf{Attributes and the space of derivations.} The positions are attributes in the sense of
+\citet{knuth1968semantics}: inherited down the derivation tree from the faces' references, with the closure condition a
+semantic condition on the glue that closes a ring. A property of a conformation, an energy for instance, is then a
+semantic function of the labelled derivation, which is the form the hypothesis takes when the grammar reaches the
+conformation. With continuous labels the derivations of one oriented word form a space: the discrete word is a base
+point and the labels a fibre, cut down by the closure conditions to a real algebraic variety whose points are the
+molecule's conformations. Over all words this is a bundle of varieties over a discrete set. This is a precise version of
+the idea, from which this study began, that syntax and semantics might be embedded in a smooth space: the space is not a
+single manifold but a manifold for each derivation, and a property such as an energy is a function on each. A grammar
+with continuous labels gives each fibre a density (normal in $d$ and $\theta$, a mixture of von Mises laws in $\omega$
+for the rotamers), conditioned on closure, and the Fisher information of its parameters a Riemannian metric on the space
+of laws \citep{amari1998natural}. The Fisher score of the discrete grammar \citep{jaakkola1998exploiting} is already, for
+a grammar with one derivation per object, a reweighted vector of the parts of Definition~\ref{def:parts}, on which the
+additive readings of Section~\ref{sec:semantics} are linear functionals. The curved space, and the question whether the
+hyperbolic geometry suited to trees \citep{nickel2017poincare} fits derivations better than the flat one, were not built.
+
+\subsection{Composition of the Variants}\label{sec:composed}
+
+The variants change different parts of the grammar and compose. Forgetting the transformations, keeping the signs they
+determine, maps transformation-labelled derivations onto oriented ones (Proposition~\ref{prop:shadow}); forgetting the
+signs maps oriented derivations onto derivations of the constitution grammar; and forgetting the representatives maps
+orbit derivations onto derivations of the constitution grammar, the canonical one choosing them by ranks:
+\[
+G^{\tau} \;\longrightarrow\; G^{\pm} \;\longrightarrow\; G \;\longleftarrow\; G^{\mathrm{Aut}}.
+\]
+By Proposition~\ref{prop:oriented} the fibre of $G^{\pm} \to G$ over the canonical derivation of a constitution is its
+set of configurations, with at most $2^{s}$ elements for $s$ stereogenic elements and fewer where the constitution has
+symmetries; the fibre of $G^{\tau} \to G^{\pm}$ is the variety of conformations of a configuration. Table~\ref{tab:variants}
+sets the four grammars side by side.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The constitution grammar and its three variants: the part each changes, its alphabet and nonterminals, the
+equivalence its canonical words respect, and what was done with it here.}
+\label{tab:variants}
+\begin{tabularx}{\linewidth}{@{}l YYYY@{}}
+\toprule
+component & $G$ (Section~\ref{sec:formal}) & $G^{\pm}$ & $G^{\mathrm{Aut}}$ & $G^{\tau}$ \\
+\midrule
+part changed & none & letters & nonterminals & labels \\
+\addlinespace
+terminal alphabet & letters $\lambda(\varepsilon)$ & $\lambda(\varepsilon)^{\varsigma}$, signs on completed elements &
+letters $\lambda(\varepsilon)$ & $\lambda(\varepsilon; d, \theta, \omega)$ \\
+\addlinespace
+nonterminals & $F^c_\varphi$ & $F^c_\varphi$ & orbits of faces under $\mathrm{Aut}(H)$, with a recorded representative &
+$F^c_\varphi$ with reference sequences \\
+\addlinespace
+equivalence of words & renumbering: constitutions & renumbering acting on signs: configurations &
+renumbering, the symmetry breaking kept & renumbering and rigid motions: conformations \\
+\addlinespace
+status & built, measured & reading built, measured & stated & stated \\
+\bottomrule
+\end{tabularx}
+\end{table}

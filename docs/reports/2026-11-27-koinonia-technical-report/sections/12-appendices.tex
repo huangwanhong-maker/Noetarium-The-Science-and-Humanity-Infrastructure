@@ -1,0 +1,64 @@
+\section{Reproduction}
+\label{app:reproduction}
+
+From the repository's root, with Python 3.12, Node 22 and g++ (natively or in WSL); the engines are built on first use.
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framerule=0.4pt,rulecolor=\color{muted}]
+# the checks of each layer; no model is asked
+node development/tools/run-cpp.mjs foundations/thesmos thesmos
+node domains/communities/tests/run-tests.mjs
+python api/tests/check_communities.py
+python api/tests/check_progress.py
+node applications/koinonia/tests/run-tests.mjs
+
+# cases without the page, and their records
+python applications/koinonia/run_case.py three --size 60 --regime credit --record <folder>
+python applications/koinonia/run_case.py four --size 96 --free-rider "reads standing" \
+       --regime "provision with duty" --record <folder>
+python applications/koinonia/record.py research/experiments/2026-11-26-koinonia-cases
+python applications/koinonia/run_book.py --dry --rounds 120
+python applications/koinonia/record_book.py <society folder> <run folder>
+
+# this report
+powershell -NoProfile -File docs/reports/2026-11-27-koinonia-technical-report/build.ps1
+\end{Verbatim}
+Runs with the stand-in spend nothing and give the same result every time; runs with Claude (\texttt{--models}) ask through the
+ledger in the person's settings folder, with the key kept there as \texttt{koinonia}, and differ from run to run. The report's
+\file{values.py} verifies both records and reads every number; \texttt{values.py --checks} runs the suites again first and keeps
+their outputs in \file{checks/}.
+
+\section{Declared Parameters}
+\label{app:parameters}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{62mm}Y@{}}
+\toprule
+Parameter & Value\\
+\midrule
+Tempi of decisions & operative 0, deliberative 1, constitutional 3 turns\\
+Batch of the catalogue & four entries; two checks of different origins, and of different kinds where declared\\
+Work an agent holds at once & \val{in-flight} pieces offered, taken or delivered\\
+Batches a keeper keeps posted & \val{open-at-once}\\
+Initiative of an agent by model & after something unusual, or every few rounds when its communities' records have grown\\
+Limit of net debt $L$ & \val{limit} services\\
+Default & at least $\delta=\val{default}$ declinings attested within the last $W=\val{window}$ completed rounds\\
+Lapse of a proposal of circulation & \val{lapse} rounds\\
+Stop of a case run & all work settled and every finding carried back, or eight rounds in which no one acted\\
+Stop of the clock & six rounds in which no one acted, or a fault\\
+Charters & $\val{charter-space}$ (coordination, infrastructure, evaluation, book)\\
+Quiet rule & a proposal is carried \val{quiet} rounds after it opened if it passes among the votes cast\\
+Rotation of the chair & \val{rotation} rounds\\
+Prose pages allotted & \val{prose-pages}, with \val{annex-pages} for the annexes\\
+Words of a section & $\min(\text{\val{most-words}},\max(500,\mathit{pages}\cdot\val{words-per-page}))$\\
+Versions before withdrawal & \val{most-versions}\\
+Scorecard & \val{scorecard} statements, levels fails, partly, meets, aggregated by the weakest link\\
+Regimes of review & \val{regimes}: editor, peers, panel, forum\\
+Audit & one claim in \val{audit-share}, at least two, of each adopted version\\
+Tools of the bench & \val{bench-tools}: levels, coverage, trend, spread, convergence, breaks, links\\
+Restricted language & \val{restricted-nodes} node types, \val{restricted-names} names, \texttt{math} and \texttt{statistics}, \val{restricted-timeout} seconds\\
+Parallel decisions in the book's run & \val{book-parallel}\\
+Spending guard & reserve at the largest cost; refuse a call that could pass the stop\\
+\bottomrule
+\end{tabularx}
+\caption{The declared parameters of the work and the cases, read from the code.}
+\end{table}

@@ -1,0 +1,111 @@
+\section{Background and Related Work}\label{sec:background}
+
+The paper draws on six bodies of work, surveyed in five verified parts kept in the design folder of the repository
+(Appendix~\ref{app:reproduction}). This section states what each establishes and where the paper stands against it.
+
+\subsection{Generative and Developmental Encodings}
+
+Evolving a compact generator in place of the phenotype is the definition of an indirect encoding, and it is decades
+old. Grammatical evolution maps an integer genome through a grammar to a program
+\citep{ryan1998,oneill2001}, and grammar-guided genetic programming constrains programs by a context-free grammar
+\citep{whigham1995,mckay2010}. Developmental encodings grow a network or a body from rules: cellular encoding
+\citep{gruau1992}, evolved creatures \citep{sims1994}, generative representations built on L-systems
+\citep{lindenmayer1968,hornby2002}, and compositional pattern-producing networks with their extension to the weights
+of large networks \citep{stanley2007,stanley2009}, classified as artificial embryogeny \citep{stanley2003}; compressed
+encodings evolve the coefficients of a transform in place of the weights \citep{koutnik2013}, and neural cellular
+automata grow a pattern from a seed by local rules \citep{mordvintsev2020}. The grammar itself has been evolved: by a
+meta-grammar \citep{oneill2004}, with weights carried by each individual \citep{megane2022}, as a hypergraph grammar
+that generates a population of graphs \citep{luerssen2007}, and as a stochastic grammar learnt from the selected
+individuals of each generation \citep{shan2004}. Two cautions come with these results. Indirect encodings excel on
+regular problems and lose their advantage over direct encodings as regularity falls, which hybrids with direct edits
+remedy \citep{clune2011}; and a single change of a grammatical genome is often either neutral or disruptive
+\citep{rothlauf2006}. In most of this work development is either free or a fixed simulation, outside the account of cost.
+
+\subsection{The Evolution of Large Existing Artefacts}
+
+Genetic improvement evolves edits relative to a large existing program in place of the program
+\citep{petke2018}: patches repaired real bugs \citep{weimer2009,legoues2012}, and a large program read as a grammar of
+its lines was made many times faster by evolving lists of edits that respect the grammar \citep{langdon2015}. This is
+the nearest prior art: a compact object of variation relative to a large artefact. There the grammar is a copy of the program, line by line, used to keep edits valid, and it stays as taken from the program: unweighted, uncompressed and fixed through the search. Repairs found this way can overfit the tests that select them \citep{smith2015}, and random search over the
+same edits is a baseline that a method must beat \citep{qi2014}. Incremental evaluation reuses the evaluation of a
+parent where a child is unchanged \citep{langdon2021}, and fitness inheritance and surrogates reduce the number of
+full evaluations \citep{smith1995,jin2005}.
+
+\subsection{Language-Model Agents in Evolutionary Search}
+
+Language models now propose the variations of evolutionary search. Evolution through large models showed a model
+mutating programs \citep{lehman2022}; FunSearch evolved programs that found new constructions in combinatorics
+\citep{romeraparedes2024}; AlphaEvolve evolves whole files of code under a cascade of evaluations of rising cost
+\citep{novikov2025}; the Darwin Gödel Machine evolves an archive of coding agents that edit their own code
+\citep{zhang2025}, and the Huxley--Gödel Machine scores an agent by the performance of its descendants
+\citep{wang2025}; in the evolution of heuristics a model turns a short description into code \citep{liu2024}, a form of
+development. In all of these but the evolution of heuristics each candidate is the artefact itself or a patch to it, so that what
+passes between generations is the artefact; in the evolution of heuristics a description of one function is inherited
+with its code, a material whose form is designed in advance and whose development is at the scale of one function.
+
+\subsection{Geometric Graph Grammars and Categorical Rewriting}
+
+Geometric graph grammars learn rules from one plane graph by compression, identifying patterns up to similarity, and
+generate graphs with them \citep{fiser2016}; the infrastructure's foundation of geometric grammars implements them
+and adds exact replay through connections recorded per instance, categories of rules by a coarse key, probabilistic
+and context-sensitive forms, a syntax analyser that records its parse forests, and grammars whose words are
+2-simplices. Graph transformation by double pushouts has a theory of its own
+\citep{ehrig2006}, extended to every adhesive category, toposes among them \citep{lack2005}; schemas stated as categories
+and their instances as functors give databases a categorical semantics, with migration of instances along functors
+\citep{spivak2012}, and the attributed instances of such schemas, with their rewriting, are implemented as data
+structures \citep{patterson2022,brown2022}.
+
+\subsection{State Sums, Spin Foams and Drawings of Records}
+
+An abelian gauge model on an oriented cell complex has a state sum that expands into a sum over closed chains of
+faces with coefficients in the dual group \citep{drouffe1983}, the abelian case of the duality between lattice gauge
+theory \citep{wilson1974,kogut1979} and spin foams, which holds for non-abelian groups on lattices with representations
+as labels \citep{oeckl2001} and which spin-foam models of topological field theory share \citep{baez2000}; the
+Ponzano--Regge and Turaev--Viro state sums are its classical cases \citep{ponzano1968,turaev1992}. Group field
+theories generate 2-complexes as Feynman graphs weighed by spin-foam amplitudes \citep{boulatov1992,reisenberger2001},
+and the melonic graphs of tensor models are counted by the inside equation of a one-nonterminal grammar
+\citep{bonzom2011}. A state sum on a complex is computed exactly by eliminating variables along a tree decomposition,
+at a cost exponential in its width \citep{dechter1999,aji2000}, and languages of hyperedge replacement have bounded
+tree-width \citep{courcelle2012}. A weighted grammar with a finite partition function has a probabilistic form with
+the same distribution \citep{smith2007}, whose partition function is computed by Newton's method
+\citep{nederhof2008partition,etessami2009}. Process mining draws event logs in the plane of time and cases or
+resources \citep{song2007}, and BPMN draws processes in lanes chosen by the modeller \citep{omg2011}.
+
+\subsection{Grammar Induction and the Discovery of Processes}
+
+Grammar-based compression finds a small grammar of a sample: Sequitur and Re-Pair replace repeated patterns by rules
+\citep{nevillmanning1997,larsson2000}, grammars are universal codes \citep{kieffer2000}, and the smallest grammar is
+hard to find and to approximate \citep{charikar2005}. Induction by description length and Bayesian model merging
+trade the replay of a sample against generalisation beyond it
+\citep{rissanen1978,stolcke1994,grunwald2007,delahiguera2010}, and fragment grammars infer what to store and what to compute from
+the distribution of use \citep{odonnell2015}. Graph grammars are induced by compression \citep{cook1994,jonyer2004},
+extracted from decompositions \citep{aguinaga2019}, typed so that every member generated is valid
+\citep{kajino2019}, and learnt from few examples under the quality of what they generate \citep{guo2022}. Process
+mining discovers models of processes from event logs \citep{vanderaalst2016,leemans2013}, now for logs whose events
+touch objects of several types \citep{ghahfarokhi2021}, and provenance records name the agents, activities and
+derivations of what was made \citep{moreau2013}. Inducing a generative grammar whose productions are the acts of people and agents in such a record remained, as far as the survey found, an open task.
+
+\subsection{The Genotype--Phenotype Map and Evolvability}
+
+Evolvability depends on the map from genotype to phenotype \citep{wagner1996}, and such maps are strongly biased
+towards simple phenotypes \citep{dingle2018,johnston2022}, organised in neutral networks that keep innovations near
+\citep{schuster1994,wagner2008}. Kolmogorov complexity and description length state compactness relative to a machine
+\citep{li2019}, and compression implies generalisation in the sense of learning theory \citep{blumer1987}. Averaged over all problems, all search algorithms perform alike \citep{wolpert1997}; variation and selection on aggregate scores reach only the targets learnable from statistical queries \citep{valiant2009}; and strong open-endedness requires undecidability \citep{hernandezorozco2018}.
+These results fix the limits within which the model states its claims.
+
+\subsection{The Companion Papers}
+
+The companion proposal of a generative ecology of projects describes a population of language-model agents that
+improves a body of work by evolution, with people in defined roles and acts reserved to them; it carries a project by
+compact texts from which its parts can be developed again \citep{huang2026generative}. The companion discussion
+paper names the cost of prolonging a person's generativity by such a process, the debt of generativity
+\citep{huang2026debt}. The present paper gives those compact texts a formal model as grammars, and the debt a
+measure.
+
+\subsection{The Contribution against Prior Work}
+
+Against this work the paper claims three things, as a proposal with the evidence of its prototypes and as far as the
+survey found: a weighted grammar of typed event complexes as the inherited material of a whole project made by people
+and agents, with its ontology verified as a category; such a grammar induced from the record of their acts, in place
+of being designed or evolved from scratch; and an account of the cost of re-derivation, with staged screening named as
+its next part, together with the acts that only persons may perform, kept by the operators. It leaves open whether a compact grammar of a project is generative in general.

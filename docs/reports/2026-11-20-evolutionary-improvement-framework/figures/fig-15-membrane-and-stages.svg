@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="The membrane, the steward and the stages">
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#3F3247"/></marker>
+    <marker id="lilac" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#6C57A6"/></marker>
+    <marker id="orchid" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#93497F"/></marker>
+    <marker id="rose" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#B04A72"/></marker>
+    <marker id="moss" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#4B7254"/></marker>
+    <marker id="sand" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#8F7242"/></marker>
+    <marker id="mute" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#6A5A75"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#4F78A8"/></marker>
+    <style>
+      text { font-family: 'Source Serif 4', Georgia, 'Cambria Math', 'STIX Two Text', serif; fill: #241B2B; }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="#FFFFFF"/>
+  <text x="8" y="20" font-size="15" text-anchor="start" font-weight="600">a</text>
+  <rect x="14" y="28" width="372" height="320" rx="18" fill="#FCFAFE" stroke="#6C57A6" stroke-width="1.1" stroke-dasharray="5 3.5"/>
+  <text x="26" y="46" font-size="11.5" text-anchor="start" fill="#6A5A75">membrane</text>
+  <rect x="28" y="54" width="80" height="102" rx="4" fill="#F9F0F5" stroke="#93497F" stroke-width="1"/>
+  <text x="68" y="72" font-size="13" text-anchor="middle" font-weight="600">ℓ₁</text>
+  <rect x="36" y="80" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="68" y="93.24" font-size="11" text-anchor="middle">genome</text>
+  <rect x="36" y="104" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="68" y="117.24" font-size="11" text-anchor="middle">memory</text>
+  <rect x="36" y="128" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="68" y="141.24" font-size="11" text-anchor="middle">world</text>
+  <rect x="116" y="54" width="80" height="102" rx="4" fill="#F9F0F5" stroke="#93497F" stroke-width="1"/>
+  <text x="156" y="72" font-size="13" text-anchor="middle" font-weight="600">ℓ₂</text>
+  <rect x="124" y="80" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="156" y="93.24" font-size="11" text-anchor="middle">genome</text>
+  <rect x="124" y="104" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="156" y="117.24" font-size="11" text-anchor="middle">memory</text>
+  <rect x="124" y="128" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="156" y="141.24" font-size="11" text-anchor="middle">world</text>
+  <rect x="204" y="54" width="80" height="102" rx="4" fill="#F9F0F5" stroke="#93497F" stroke-width="1"/>
+  <text x="244" y="72" font-size="13" text-anchor="middle" font-weight="600">ℓ₃</text>
+  <rect x="212" y="80" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="244" y="93.24" font-size="11" text-anchor="middle">genome</text>
+  <rect x="212" y="104" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="244" y="117.24" font-size="11" text-anchor="middle">memory</text>
+  <rect x="212" y="128" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="244" y="141.24" font-size="11" text-anchor="middle">world</text>
+  <rect x="292" y="54" width="80" height="102" rx="4" fill="#F9F0F5" stroke="#93497F" stroke-width="1" stroke-dasharray="5 3.5"/>
+  <text x="332" y="72" font-size="13" text-anchor="middle" font-weight="600">ℓ₄</text>
+  <rect x="300" y="80" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="332" y="93.24" font-size="11" text-anchor="middle">genome</text>
+  <rect x="300" y="104" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="332" y="117.24" font-size="11" text-anchor="middle">memory</text>
+  <rect x="300" y="128" width="64" height="19" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="332" y="141.24" font-size="11" text-anchor="middle">world</text>
+  <text x="200" y="174" font-size="11.5" text-anchor="middle" fill="#6A5A75">carrying, challenge, escrow, division</text>
+  <rect x="28" y="186" width="344" height="28" rx="2.5" fill="#F0ECF6" stroke="#6C57A6" stroke-width="1"/>
+  <text x="200" y="204.08" font-size="12" text-anchor="middle">content store, append-only</text>
+  <rect x="28" y="226" width="344" height="108" rx="2.5" fill="#F6F1E8" stroke="#8F7242" stroke-width="1"/>
+  <text x="200" y="246" font-size="13" text-anchor="middle" font-weight="600">ground</text>
+  <rect x="44" y="256" width="92" height="26" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="90" y="272.91" font-size="11.5" text-anchor="middle">scheduler</text>
+  <rect x="148" y="256" width="84" height="26" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="190" y="272.91" font-size="11.5" text-anchor="middle">harness</text>
+  <rect x="244" y="256" width="112" height="26" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="300" y="272.91" font-size="11.5" text-anchor="middle">journal</text>
+  <rect x="44" y="292" width="150" height="26" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="119" y="308.91" font-size="11.5" text-anchor="middle">ledger of energy</text>
+  <rect x="206" y="292" width="150" height="26" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="281" y="308.91" font-size="11.5" text-anchor="middle">ledger of facts</text>
+  <rect x="452" y="36" width="86" height="24" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="495" y="52.08" font-size="12" text-anchor="middle">sources</text>
+  <rect x="452" y="64" width="86" height="24" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="495" y="80.08" font-size="12" text-anchor="middle">witnesses</text>
+  <rect x="452" y="92" width="86" height="28" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="495" y="110.42" font-size="13" text-anchor="middle">steward</text>
+  <path d="M452,48 H389" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="420" y="42" font-size="11.5" text-anchor="middle">demand</text>
+  <path d="M452,76 H389" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="420" y="70" font-size="11.5" text-anchor="middle">records</text>
+  <path d="M387,106 H450" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="419" y="100" font-size="11.5" text-anchor="middle">harvest</text>
+  <rect x="452" y="174" width="86" height="34" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="495" y="195.42" font-size="13" text-anchor="middle">bedrock</text>
+  <path d="M495,120 V172" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="489" y="150" font-size="11.5" text-anchor="end">review</text>
+  <path d="M452,200 H374" fill="none" stroke="#6C57A6" stroke-width="1.2" marker-end="url(#lilac)"/>
+  <text x="413" y="194" font-size="11.5" text-anchor="middle">rebase</text>
+  <rect x="444" y="262" width="100" height="34" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="494" y="283.25" font-size="12.5" text-anchor="middle">observatory</text>
+  <path d="M372,279 H442" fill="none" stroke="#6C57A6" stroke-width="1.3" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="408" y="273" font-size="11.5" text-anchor="middle">record</text>
+  <path d="M538,106 H556 V318 H374" fill="none" stroke="#B04A72" stroke-width="1.1" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#rose)"/>
+  <text x="566" y="190" font-size="11.5" text-anchor="middle" transform="rotate(90 566 190)">stop</text>
+  <text x="584" y="20" font-size="15" text-anchor="start" font-weight="600">b</text>
+  <rect x="586" y="28" width="126" height="320" rx="8" fill="#F0ECF6" stroke="#6C57A6" stroke-width="1"/>
+  <text x="596" y="46" font-size="13" text-anchor="start" font-weight="600">gardens</text>
+  <text x="596" y="61" font-size="11" text-anchor="start" fill="#6A5A75">migration</text>
+  <rect x="594" y="100" width="110" height="240" rx="8" fill="#F9F0F5" stroke="#93497F" stroke-width="1"/>
+  <text x="604" y="118" font-size="13" text-anchor="start" font-weight="600">garden</text>
+  <text x="604" y="133" font-size="11" text-anchor="start" fill="#6A5A75">several sources</text>
+  <rect x="602" y="172" width="94" height="160" rx="8" fill="#FCF4F7" stroke="#B04A72" stroke-width="1"/>
+  <text x="612" y="190" font-size="13" text-anchor="start" font-weight="600">terrarium</text>
+  <text x="612" y="205" font-size="11" text-anchor="start" fill="#6A5A75">few lineages</text>
+  <rect x="610" y="244" width="78" height="80" rx="8" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="620" y="262" font-size="13" text-anchor="start" font-weight="600">jar</text>
+  <text x="620" y="277" font-size="11" text-anchor="start" fill="#6A5A75">synthetic</text>
+</svg>

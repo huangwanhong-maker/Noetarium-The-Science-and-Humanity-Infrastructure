@@ -1,0 +1,34 @@
+﻿Verification date: 2026-11-19 (Asia/Tokyo)
+Noetarium HEAD:
+259bf8af9c58e35f9a30e3d6a7cce982dc43062d
+kybernesis HEAD:
+f0393add1d848b2383e30c7efb7717f20c2cef42
+kybernesis working tree (empty means clean):
+Pinned source submodules:
+ 7bfb101e16b2ad959b1d6803d5ca100cbd67c66c applications/cosmopoiesis-lab (heads/master)
+ 585f4d778123e422de2126b5f27b0df6319d6c64 domains/neuroscience (heads/main)
+ 62a252118f769757448245972d2726023d6e7fa5 foundations/apodeixis (heads/main)
+ 10cec0cba74f5e7caf07ecb88e31e8d995e768cd foundations/archeion (heads/main)
+ d4bf4fe1184fd05c4be4acc1fdec82d6f2b8d35a foundations/calx (heads/main)
+ 10b108adfa6e62e608f83f5c919ce60133869f84 foundations/eikon (heads/main)
+ 191f820d5677bca4d4b328c8021badd675942f19 foundations/heuresis (heads/main)
+-a925f1c9c119d53daad56d1e09afc58d6d5d6967 foundations/kategoria
+ 084652492d3686d06a0b70bfa4e7a8ffdc432d59 foundations/kinesis (heads/main)
+ f0393add1d848b2383e30c7efb7717f20c2cef42 foundations/kybernesis (heads/main)
+ 827e55b57ca1e6093b36d6e6989dd6cc1cf71a0a foundations/morphe (heads/main)
+ 61a022b7f83a4df40f008892a5adbe8279f3c4f7 foundations/nomos (heads/main)
+ df05116cd2a10b389c8e417eff6eea9180f27c7d foundations/peira (heads/main)
+ c3e7466de7137885e0a31c2d8e102a262d5af870 foundations/physis (heads/main)
+ 73266a001eb9829a923036f668d533c44d5009d4 foundations/symploke (heads/main)
+ 5cb14015f294ab654314a1bff9fda2e888cc2685 foundations/syntaxis (heads/main)
+ a03372701089f9df7d2a0db45133f5d4b0ffa3ea foundations/tekmerion (heads/main)
+ a03773ff81110846135d5f2b6c0b478e7d4a100f foundations/tyche (heads/main)
+ ec185f3171de0f4232e439b4dd0428000d08f38a foundations/zetesis (heads/main)
+Tool versions:
+Python 3.12.10
+v22.17.0
+Final shared-workspace observation:
+Noetarium HEAD advanced during preparation to de3206b27e928861d8c47e3067cb02029612ec5e (ADR 0134).
+kybernesis remains f0393add1d848b2383e30c7efb7717f20c2cef42, clean.
+Concurrent untracked foundations/kinesis/transitions/ was left untouched.
+The manuscript and verification claims remain pinned to the recorded initial snapshot.

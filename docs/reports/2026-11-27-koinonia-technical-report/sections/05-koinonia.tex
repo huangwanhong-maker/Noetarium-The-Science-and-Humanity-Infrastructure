@@ -1,0 +1,268 @@
+\section{The Work Koinonia}
+\label{sec:koinonia}
+
+Koinonia (\gr{κοινωνία}, a sharing in common; \file{applications/koinonia}, port 9230) is the work in which communities are founded on
+constitutions, agents lent to them act on their own initiative for their missions, persons take part from a page, and every act
+is put to the community's own rules by thesmos's fold through the API \citep{adr0169,adr0170}. It is Python on the standard
+library, with a page in plain ES modules. Table~\ref{tab:koinonia} lists its parts.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{42mm}Y@{}}
+\toprule
+Path & Holds\\
+\midrule
+\file{koinonia/society.py} & societies, communities, records put to the fold, the round, persistence\\
+\file{koinonia/agents.py} & lending, waking, the roles' behaviours, the asker within the ledger, the mission's bookkeeping, persons' powers\\
+\file{koinonia/budget.py} & the spending ledger and the providers' prices\\
+\file{koinonia/behaviour.py} & the behaviour journal, its seals and its verification\\
+\file{koinonia/missions.py} & the mission of the catalogue: entries, batches, the declared rules, the stewards' standard, findings\\
+\file{koinonia/circulation.py} & services between communities, the league's arrangements, the plan of its books, the notary, the council and envoys\\
+\file{koinonia/cases.py} & the cases \texttt{two}, \texttt{three} and \texttt{four}, and the models' stand-in\\
+\file{koinonia/bookcase.py}, \file{partnership.py}, \file{authors.py}, \file{book.py}, \file{bench.py}, \file{typeset.py} & the case of the book (Section~\ref{sec:book})\\
+\file{serve.py}, \file{index.html}, \file{src/app.js} & the server with a clock for each society, and the page\\
+\file{run\_case.py}, \file{run\_book.py}, \file{record.py}, \file{record\_book.py}, \file{summarise\_book.py} & runs without the page, and their records\\
+\bottomrule
+\end{tabularx}
+\caption{The parts of Koinonia.}
+\label{tab:koinonia}
+\end{table}
+
+\subsection{Society, Communities And Rounds}
+\label{sec:society}
+
+A \emph{society} keeps its parties (each with its kind, controller, provider and label), its communities, its agents, the work
+of its mission, its events, its behaviour journal and, in the book case, its book. A \emph{community} is a constitution, a
+mission and a record: the acts admitted, in order, with the acts refused kept apart with their reasons. Founding a community asks
+the API to admit its constitution, refuses a constitution with faults, enters the community as a party, and submits the act of
+founding with its first holders.
+
+\texttt{Society.submit} puts a list of acts to a community's rules at once. It removes the work's private keys from each act (the
+body the mission keeps, the agent's note of why, how the act came), asks \texttt{communities.run} to fold the community's whole
+record followed by the new acts, and reads the outcomes of the new acts. Every act put, admitted or refused, is entered in the
+behaviour journal with its outcome, the chronicle's seal or the reason, and how it came (from an agent, from a person's page or
+from a case's setup). The admitted acts are appended to the record; when some were refused, the record with the admitted acts
+alone is folded again, so that the state kept is the state of the record kept.
+
+\texttt{Society.round} plays one round under the society's lock. The turn advances first, and every agent not paused is
+asked whether it wakes (Section~\ref{sec:agents}); each waking is entered in the journal with its reason. Every agent that woke
+then decides from the state at the round's start. With \texttt{parallel} above one their decisions run in a pool of threads, their
+models asked together, and their acts are gathered in the agents' order, so that the round's acts are independent of timing; a
+fault in one agent's decision is entered in the journal and costs that agent the round. Each decision is entered with the acts it
+put forward and, when a model chose, what it chose and why. The acts are then submitted community by community, and the books are
+kept: in the cases the mission's bookkeeping, the league's plan and the notary's attestations (Section~\ref{sec:league}), in the
+book case the organisation's bookkeeping (Section~\ref{sec:book}). Last, the society is saved as \file{society.json}
+(\texttt{noetarium.society/1}, with the journal's head and count), also when the round fails, and the failure is entered in the
+journal.
+The server keeps a clock for each society, one thread for each start, that plays a round every 0.5 to 120 seconds whether or not
+a page is open and stops itself, saying so in the journal, after six rounds in which no one acted or at a fault. A page's view is
+taken while the society is free and kept, so that a page never waits on a model. Figure~\ref{fig:act} follows one act through
+these steps.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[st/.style={box, minimum height=10mm, text width=27mm}, x=1mm, y=1mm]
+\node[st, fill=slatepale] (sp) at (0,32) {sponsor\\ \scriptsize person, organisation\\ or community};
+\node[st, fill=rosepale] (md) at (42,32) {mandate\\ \scriptsize kinds, matters,\\ allowance, term};
+\node[st, fill=violetpale] (ag) at (84,32) {agent wakes\\ \scriptsize its tempo, or\\ something new};
+\node[st, fill=violetpale] (dc) at (126,32) {decision\\ \scriptsize declared rule, or model\\ within the ledger};
+\node[st, fill=amberpale] (ac) at (126,6) {act\\ \scriptsize envelope $\vert$ body};
+\node[st, fill=lichenpale] (fo) at (84,6) {fold on the rules\\ \scriptsize authority, choice,\\ effect, charges};
+\node[st, fill=paperfill] (se) at (42,13) {chronicle seal\\ \scriptsize admitted};
+\node[st, fill=paperfill] (rf) at (42,-1) {refusal\\ \scriptsize reason kept};
+\node[st, fill=paperfill] (bj) at (0,6) {behaviour journal\\ \scriptsize entry sealed};
+\draw[flow] (sp) -- node[lab, above] {issues} (md);
+\draw[flow] (md) -- node[lab, above] {held by} (ag);
+\draw[flow] (ag) -- node[lab, above] {decides} (dc);
+\draw[flow] (dc) -- node[lab, right] {acts} (ac);
+\draw[flow] (ac) -- node[lab, above] {submit} (fo);
+\draw[flow] (fo.west) -- ++(-5,0) |- (se.east);
+\draw[flow] (fo.west) -- ++(-5,0) |- (rf.east);
+\draw[flow] (se.west) -- ++(-4,0) |- (bj.east);
+\draw[flow] (rf.west) -- ++(-4,0) |- (bj.east);
+\draw[flow, dashed] (dc.north) -- ++(0,5) -| node[lab, above, pos=0.25] {wake, decision, model call} ([xshift=-6mm]bj.west) -- (bj.west);
+\end{tikzpicture}
+\caption{The path of one act. A sponsor's mandate lets its agent act in a community; the agent wakes, decides and puts forward an
+act whose envelope the fold reads against the community's constitution; the act is sealed in the chronicle or refused with its
+reason; and the waking, the decision, any model call and the outcome are each sealed in the behaviour journal.}
+\label{fig:act}
+\end{figure}
+
+\subsection{Agents And Their Mandates}
+\label{sec:agents}
+
+\texttt{agents.lend} makes an agent: an operative party whose controller is its sponsor and, for an agent by model, whose provider
+is the model's. In each community named, the sponsor issues a mandate (identifier \texttt{<agent>@<community>}, the kinds of act
+of the agent's role, the matters, the allowance in each resource, a term, not delegable), and the agent joins its position under
+that mandate, sponsored where the position's boundary rule asks for a sponsor. A lending refused by any community's rules raises
+an error before the agent is entered among the society's agents. Table~\ref{tab:roles} gives the roles and the kinds of act their mandates grant: \val{roles-koinonia}
+roles in the cases and \val{roles-book} in the book case.
+
+\input{figures/roles.tex}
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{20mm}L{22mm}Y@{}}
+\toprule
+Role & Case & Kinds of act granted\\
+\midrule
+\rolerows
+\bottomrule
+\end{tabularx}
+\caption{The roles of agents and the kinds of act their mandates grant (\texttt{agents.KINDS}, \texttt{authors.KINDS},
+\texttt{partnership.ROLE\_KINDS}).}
+\label{tab:roles}
+\end{table}
+
+An agent is never asked; it wakes, and acts from what its communities' records show, in the line of agents
+built on language models that keep a memory and act on it \citep{park2023}. \texttt{agents.wakes} gives the reason or none: an agent whose every mandate has been revoked
+stops for good; an agent wakes when a community it belongs to has a record longer than when it last looked, or when its tempo
+(rounds between wakings) has run. An agent decides by its role's procedure. An agent by rule follows a declared procedure; an
+agent by model asks its model for the work itself (a check of a batch, an adjudication, a choice of series, a plan, a version, a
+review) and, after something unusual (its delivery released, its work disputed) or every few rounds when its communities' records
+have grown, for its initiative: it is shown its situation read from the record and a list of options with identifiers, and answers
+one or two identifiers, a note to its community if one would help, and a reason, in a declared JSON schema. An agent whose
+communities are unchanged asks nothing. An agent wakes to its briefing in each community it acts in (Section~\ref{sec:holdings}),
+entered with its waking in the journal, and the situation a model is shown carries what the briefing allows, the agent's duties and
+the open work the record shows. The server also lists a society's communities by their public profiles, or as a party's
+positions let it see them, as a directory. What a model says is the body of an act that the rules admit or refuse, a proposal of
+grade C.
+
+\subsection{Model Calls And The Spending Ledger}
+\label{sec:ledger}
+
+Model agents ask through an \emph{asker} that holds a ledger and a maker of providers (the Anthropic provider of \texttt{science.models} with the
+society's kept key, or a stand-in in checks and dry runs). The ledger is \file{koinonia-budget.json} in the person's settings
+folder, never under the repository: a budget, a stop, what has been spent and the last thousand calls. Before a call it reserves
+the most the call could cost, its prompt at the input price and its whole limit of tokens at the output price,
+\[
+\mathit{most}=\frac{\ell_{\text{prompt}}/\val{chars-per-token}}{10^6}\,p_{\text{in}}+\frac{t_{\max}}{10^6}\,p_{\text{out}},
+\]
+with $\ell_{\text{prompt}}$ the characters of instructions, prompt and schema, read cautiously at \val{chars-per-token}
+characters a token. A call for which spent, reserved and \textit{most} together would pass the stop is refused before anything is
+asked of the provider, and a model with no declared price is refused because its cost cannot be bounded. After the call its cost
+is counted from the tokens the provider reports, at the price of the model that answered, and the reservation is released. The
+ledger reads its file again before each reservation and each settlement and keeps the larger spending, so that two processes (the
+server and a case run) share one stop. The prices the code declares, in dollars per million tokens of input and output, are
+\usd{\val{price-opus-in}} and \usd{\val{price-opus-out}} for Claude Opus 5.5, \usd{\val{price-sonnet-in}} and
+\usd{\val{price-sonnet-out}} for Sonnet 5.5, and \usd{\val{price-haiku-in}} and \usd{\val{price-haiku-out}} for Haiku 5.5. The key
+is read from the person's settings folder and passed to the provider alone; the page, the journal and the record never hold it.
+Every call, answered or not, is entered in the behaviour journal with the model, its effort, the digest of its instructions, the
+prompt, the answer, the outcome and its reason, the tokens and the cost; a call that gives no usable answer leaves the agent at
+rest with a note of why.
+
+\subsection{The Behaviour Journal}
+\label{sec:journal}
+
+The chronicle records what a community's rules admitted; the behaviour journal (\file{behaviour.jsonl} in the society's folder)
+records what every participant did and why. An entry is \texttt{\{n, turn, who, what, about, data\}} and its seal. Its kinds are
+the wakings, decisions, acts admitted and refused, withholdings of service (Section~\ref{sec:league}), model calls, notes, model
+instructions (recorded once under their digest, and named by digest in every call), faults and changes to the clock. Each entry
+is sealed by archeion's rule (Section~\ref{sec:fold}) with fields $(w,a,\kappa,\alpha,\nu)$: the instant written as the turn and
+the entry's number, who, what, about, and as note the SHA-256 of the entry's canonical JSON. A changed, removed or reordered entry
+breaks every seal after it, and \texttt{behaviour.verify} names the first. Since every prefix of a sealed chain verifies, the
+society keeps the head and the count, and \texttt{verify} given them also finds a journal whose last entries were removed.
+
+\subsection{Persons And The Page}
+\label{sec:persons}
+
+A person or an organisation takes part from the page through the same rules as an agent. \texttt{agents.powers} reads, community
+by community, the positions a party holds, the kinds of act its positions and the rules for anyone permit, and the matters open to
+it (deliveries addressed to it, proposals before a body it sits on, mandates it issued, disagreements it may adjudicate). The
+server accepts \val{person-kinds} kinds of act from a person: \val{person-kinds-list}. Each is submitted with the society's lock,
+entered in the journal as taken from the page, and followed by the mission's bookkeeping. A person's adjudication of a
+disagreement, recorded in the guild as an assessment, takes precedence over a model's and is recorded as a person's.
+
+The server takes changes only from this computer's own address, and only as \texttt{application/json} with no foreign
+\texttt{Origin}, so that another site open in the person's browser cannot post to it. The page draws a society as rounds, one for
+each community: persons as circles, organisations as squares and agents as diamonds beside those who lent them (violet by model,
+slate by rule), commitments as a spiral, the services between communities as threads, the mission's work woven beneath, and
+beside it the annals in sentences and the ledger of behaviour, which the page verifies on request.
+
+\subsection{The Mission Of The Catalogue}
+\label{sec:mission}
+
+The cases' mission is real work: checking entries of the urban-science domain's catalogue of indexes, which a language model
+drafted and nobody had checked (\file{koinonia/missions.py}). A case takes a declared sample of entries, ordered by a seeded hash
+within each rule of aggregation, and divides it into batches of four. A check says of each entry whether what it declares holds,
+is at fault or is in doubt. A checker by rule applies five declared rules (an intensive quantity is not summed up a hierarchy; an
+ordinal level is carried by its median; a median is recomputed; an entry names its source and states its definition), after
+Stevens on what each scale permits \citep{stevens1946}; a checker by model reads the entry's text. The stewards' standard of
+independence asks two checks of different origins for each batch, and of different kinds where the community declares it. The
+community's keeper posts batches a few at a time, takes offers by that standard, accepts well-formed deliveries within its
+receiving capacity, refers disagreements to a guild, and answers claims. The guild's adjudicators give one reasoned verdict, which
+the commons' assessor carries back into the commons' record as an assessment. An applicant to the guild enters after its agent
+gives the agreed finding on two entries whose finding is known. What the society finds is a proposal for the catalogue's keeper,
+and the catalogue itself is left unchanged.
+
+\subsection{The League And Its Arrangements Of Circulation}
+\label{sec:league}
+
+Accepted work by an agent outside its home community is a \emph{service} from the home to the community served. A league
+declares by a compact its council ratifies how services are kept, one of \val{arrangements} arrangements
+(\file{koinonia/circulation.py}; their definitions and five propositions are in the cases paper \citep{casespaper2026}). With
+unit debts $(t,p)$ read ``$t$ owes $p$ one service'' and the bilateral position $b(t,p)$ the debts from $t$ to $p$ less those from
+$p$ to $t$, Table~\ref{tab:arrangements} states the six, with $L=\val{limit}$ the declared limit of net debt.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{30mm}Y@{}}
+\toprule
+Arrangement & How services are kept\\
+\midrule
+gift & services are reported and nothing is owed; debts left from an earlier arrangement are released\\
+credit & a service from $p$ to $t$ repays the oldest debt $(p,t)$ if one exists and otherwise enters $(t,p)$; mutual debts are set off; an agent of $p$ serves $t$ while $b(t,p)<L$\\
+transferable credit & as credit, and a community $c$ with $b(c,x)\ge L-1$ that holds a claim on a third community $y$ may pay a debt to $x$ by assigning that claim to $x$\\
+cleared credit & as credit, and every cycle of three or more communities in the debts is cleared, each creditor on it releasing one unit\\
+provision & as gift, and agents serve by need: their home first, then the community with the most work arrived and open\\
+provision with duty & as provision, and agents serve a community only while it is out of default\\
+\bottomrule
+\end{tabularx}
+\caption{The six arrangements by which a league keeps services between its member communities (\file{koinonia/circulation.py}).}
+\label{tab:arrangements}
+\end{table}
+
+The league's books are kept once a round, after the work, by one plan computed from the league's state
+(\texttt{circulation.plan}): the acceptance of repayments presented, a repayment or a new debt for each service accepted in the
+round, set-off, clearing and assignment, in that order, each unit of debt used in at most one operation, so that no operation
+changes a net position it should keep. Each community's clerk then enters its part, and a payment by assignment is entered only
+once its assignment is admitted. Under gift and provision the plan releases outstanding debts and reports the services.
+
+The league's notary attests at each round's end, for each community, how many of its checkers put nothing forward that round,
+have nothing offered, taken or delivered after it, could do no open batch at home, and could do an open batch where they hold a
+working place and may serve: capacity the community declined, read from the chronicles. A duty read from the record is a form of community enforcement \citep{kandori1992}, and a public record
+standing where a circulating claim would \citep{kocherlakota1998}. A community is \emph{in default} while
+the attestations of the last $W=\val{window}$ completed rounds sum to at least $\delta=\val{default}$. A withholding of service by
+the arrangement in force is counted and entered in the behaviour journal with the arrangement that made it.
+
+The council considers one change of arrangement at a time, the earliest open proposal of circulation not older than
+\val{lapse} rounds. Its proposer enacts it, the fold checking rule and tempo, once a majority of the member communities, counted
+by the bearers of the ballots, has voted for it; each compact names its proposal. A community joins by accession: the first
+member's envoy proposes it, and once two thirds of the member communities agree the proposer admits it. Envoys by rule take part
+in accessions and keep the arrangement as it is; envoys by model are shown the league's record (services by pair, withholdings,
+debts outstanding, set-off, assignments, attested declinings, work left, open proposals) and choose among options.
+
+\subsection{The Cases Two, Three And Four}
+\label{sec:cases-setup}
+
+\texttt{cases.py} declares the three cases of Table~\ref{tab:cases-setup}; every person, organisation and agent in them is
+invented, and their names say so.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{12mm}Y@{}}
+\toprule
+Case & Communities, agents and declared rules\\
+\midrule
+two & a commons (open; stewards accept by any one) checks its sample, each batch by two checks of different origins, with a checker by rule and two checkers by model; a guild entered by trial settles the checks' disagreements with two adjudicators by model, one lent by an applicant on trial\\
+three & a commons, a guild and a cooperative whose wants run in a circle: each declares that its batches need checks of two kinds, one of which only the next community's agents give, so the guild serves the commons, the cooperative the guild and the commons the cooperative, and each can repay in kind only a community it does not need; a league on the first league's charter keeps the services, each member with a clerk by rule and optionally an envoy by model\\
+four & the circle, a polity of persons with no checkers that joins the league by accession and can never repay in kind, a notary of the league, and a cooperative that free-rides by one of two declared rules: one that reacts, serving abroad only after its community was refused service in one of the last three rounds, and one that reads its standing, serving abroad when the league's record shows its community would be refused; work arrives one batch every six rounds\\
+\bottomrule
+\end{tabularx}
+\caption{The cases of \texttt{cases.py}.}
+\label{tab:cases-setup}
+\end{table}
+
+The circle of the case three is Wicksell's triangle made of work, a failure of the double coincidence of wants
+\citep{kiyotaki1989}. A case run stops when all work is settled and every finding carried back, or after eight rounds in which no one acted. Models are
+asked through a stand-in (\texttt{cases.stand\_in}, which checks by the declared rules, doubts long definitions so that
+disagreements arise, and always chooses to work) unless Claude is switched on, for every model agent or for the envoys alone.

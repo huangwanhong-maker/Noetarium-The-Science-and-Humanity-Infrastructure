@@ -1,0 +1,196 @@
+\section{Formal Results}\label{sec:results}
+
+The nine propositions of the earlier paper stand. Three results are added, with proofs in
+Appendix~\ref{app:proofs}. They concern what a population can select, what it can reach, and what a focus costs
+(Figure~\ref{fig:resolutions}). A simple model of renewal through a model follows.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig-3-three-resolutions.pdf}
+\caption{Three resolutions: of perception, of selection and of variation. (a) The square stands for the states of
+the environment. The focus of a project partitions them into classes of states that call for the same response
+(tinted cells), and each witness distinguishes a partition of its own (lines). A boundary of the focus that lies off every witness's line is unresolved. (b) The square stands for the variants of an artefact, partitioned by their
+quality (tinted cells). The harness and a challenger are payers, and each distinguishes a partition of the
+variants. Selection acts along the boundaries that some payer distinguishes, and across the remainder quality
+drifts (Proposition~\ref{prop:selection}). (c) A genome in four parts whose best alternatives change at different
+rates. Variation part by part prices a change in part $j$ at $\ln((K_j-1)/\mu_j)$, and the total price is least
+when each part varies at the rate at which its best alternative changes (Proposition~\ref{prop:parts} and
+Corollary~\ref{cor:rates}). The figure is schematic.}
+\label{fig:resolutions}
+\end{figure}
+
+\subsection{Resolution of Selection}
+
+Let $X$ be a set of variants of an artefact. A \emph{payer} is any party whose acts move energy to a maker or from
+one: a source, a carrier, a challenger, who takes a stake, a person, or an escrow whose condition is a fact. Over a period the payers of a set $P$ act
+in rounds $t = 1, \dots, n$. In each round every payer receives an observation of the variant, which comprises the
+facts and records about it that reach the payer and whatever the payer can itself tell of it, and then acts. An
+observation may be random, as a sampled fact or the outcome of a challenger's search is, and it may depend on what
+was done before, as a fact that a payer asks for does. Write $\kappa^t(x, h; \cdot)$ for the joint law of the
+observations of round $t$ when the variant is $x$ and the history of earlier observations and acts is $h$. Two
+variants are \emph{indistinguishable to} $P$ when $\kappa^t(x, h; \cdot) = \kappa^t(x', h; \cdot)$ for every round
+and every history, and $\Pi_P$ is the partition of $X$ into the classes of this relation. Where every observation
+is a function $o_p(x)$ of the variant alone, the classes are the common level sets of the maps $o_p$.
+
+\begin{proposition}[selection acts through what payers distinguish]\label{prop:selection}
+Suppose that every payer's act in a round depends on the variant only through the history and that payer's
+observations, by a rule that may be random.
+\begin{enumerate}
+\item Two variants in one block of $\Pi_P$ bring their makers the same law of payments.
+\item For every quantity $q$ on $X$, the expected incomes of two variants in one block are equal whatever their
+difference in $q$.
+\item If the laws $\kappa^t$ depend on a variant only through a measure $m(x)$, then two variants equal in $m$ are
+selected alike, and where the expected payment increases with $m$, a variant higher in $m$ and lower in $q$ is
+favoured.
+\item A further payer, or a further observation open to a payer, that leaves the earlier observations their laws
+can only refine $\Pi_P$. It splits a block exactly when, for some round and history, the joint law of the
+observations of the round, the new one included, differs between two variants of the block. The law of the new observation taken alone may be the same for both.
+\item If the income of a maker over the period, stakes lost included, lies in an interval of width $B$, the
+expected incomes of two variants differ by at most $B$ times the total variation distance between the laws of
+their histories.
+\end{enumerate}
+\end{proposition}
+
+\begin{interpretation}
+The proposition is the counterpart, for selection, of the earlier paper's proposition on plural observation.
+Witnesses settle what a garden can perceive of the world, and payers settle what it can select among its works. A difference in quality that every payer misses drifts. The third part is the pursuit of a measure in place of the
+quality that it was meant to indicate \citep{campbell1979}, stated as a consequence of what the payers see. The
+fifth part is the first in degrees: selection between two variants is as weak as what the payers see of them is
+alike, in one block or in two, which is the case of facts that are sampled.
+\end{interpretation}
+
+Three conclusions for design follow. The harness alone induces a partition, and the part of a need that it decides
+is the part on which its partition is as fine as the partition by quality; where it is coarser, selection waits for
+payers who see more, and for needs that lie beyond procedure those are people. Challengers refine the partition: a
+counterexample is an observation that separates two variants which passed the same checks, which is why a check that always passes leaves every variant in one block, and why the strength of checks is itself claimed. And a payer adds to
+selection only what its observations hold beyond those of the payers present, by the fourth and fifth parts,
+whether in their own law or in their dependence on the others. For agents of one origin this is little, and still something: ten agents tuned from one model forecast like about 1.4 independent ones \citep{begin2026}, and
+in the case studies two challengers of one family, each set on the same \val{faulty} faulty functions, refuted
+\val{cheap-refuted} and \val{careful-refuted} of them, with \val{refuted-both} in common, so that the weaker
+added \val{weaker-added} to what the stronger found. Payers are counted by what they add, and diversity of origin
+is sought for that reason.
+
+The proposition also bounds the generality of the framework. A project can be improved by selection among agents as
+far as the partition of its payers reaches, and by people beyond it.
+
+\subsection{Variation Part by Part}
+
+Let a type be a tuple $i = (i^1, \dots, i^J)$ of parts, part $j$ having $K_j \ge 2$ alternatives, so that there are
+$K = \prod_j K_j$ types, present initially in equal shares. In turn $t$ type $i$ is multiplied by $w_i(t) > 0$.
+After growth, for each part $j$, a share $\mu_j$ of every type, with $0 < \mu_j < 1$, changes that part and is
+spread equally over its $K_j - 1$ other alternatives, the parts changing independently of one another. Types are
+followed as shares of a whole of size $N_t$, as in the earlier paper.
+
+\begin{proposition}[the price of tracking, part by part]\label{prop:parts}
+For every sequence of types $i_1, \dots, i_T$ in which part $j$ changes $S_j$ times,
+\begin{equation}
+\frac1T \ln\frac{N_T}{N_0} \;\ge\; \frac1T\sum_{t=1}^{T} \ln w_{i_t}(t) \;-\; \frac1T \sum_{j=1}^{J}\Big[\ln K_j +
+S_j \ln\frac{K_j - 1}{\mu_j} + (T - 1 - S_j)\ln\frac{1}{1-\mu_j}\Big].
+\label{eq:parts}
+\end{equation}
+\end{proposition}
+
+\begin{corollary}[rates by part]\label{cor:rates}
+For $1 \le S_j \le T - 2$ the bracket of part $j$ in \eqref{eq:parts} is least at $\mu_j = S_j/(T-1)$: in the
+bound, each part should vary at the rate at which the best alternative for that part changes. For $T \ge 3$ and
+$S_j \ge 1$ for every $j$, let $M = \lceil \log_2(T-1) \rceil$, and let the population consist initially of $M^J$
+equal parts, one for each vector of rates in $\{2^{-1}, \dots, 2^{-M}\}^J$, each part passing its vector to its
+descendants. Its growth then satisfies \eqref{eq:parts} at the rates $S_j/(T-1)$ with a further loss of at most
+$\sum_j (S_j \ln 2 + \ln M)/T$.
+\end{corollary}
+
+\begin{interpretation}
+Under variation of the whole type at one rate, the earlier paper prices every change at $\ln((K-1)/\mu)$, the
+logarithm of all the alternatives of the whole. Under variation part by part a change in part $j$ is priced at
+$\ln((K_j - 1)/\mu_j)$, the logarithm of the alternatives of that part. Both prices are terms of lower bounds on
+growth, so that the comparison is of what the two schemes guarantee. In its bound, a genome divided into parts that
+vary independently pays for each change within the part concerned. This is the formal content of modular
+organisation, of an organ of reproduction that varies organ by organ, and of the author's intuition that part of a
+genome governs evolution: the rates by part are that part.
+\end{interpretation}
+
+\begin{caveat}
+The comparison favours variation part by part when the best type changes in one part at a time. When the
+environment demands coordinated changes of several parts at once, the prices add, and the bound of the modular
+genome is the weaker of the two. A change of all $J$ parts together is priced at $\sum_j \ln((K_j - 1)/\mu_j)$,
+which at a common rate $\mu$ exceeds the price $\ln((K-1)/\mu)$ under variation of the whole by
+\[
+(J-1)\ln\frac1\mu \;-\; \ln\frac{K-1}{\prod_j (K_j-1)},
+\]
+an amount that is positive for every rate below one third, and every turn without a change is paid for $J$ times.
+A weaker bound leaves the growth itself open, and the numerical check below is what shows a loss, in one model.
+The decomposition into parts must follow the structure of the changes of the environment, which is the condition
+under which modularity arose in the simulations cited in Section~\ref{sec:principles}, and the decomposition is
+itself under selection.
+\end{caveat}
+
+A numerical check in a model of three parts with four alternatives each bears out both sides. With the parts
+changing one at a time, at rates of 0.02, 0.002 and 0.0002 a turn, variation part by part at each part's own rate
+lost \val{p4-lost-parts} nats of growth a turn against the type that matches at every turn, which grows by
+\val{p4-matched}, where variation of the whole at its best single rate lost \val{p4-lost-whole}; every growth was
+at least its bound. With all three parts changing together, at two rates of change, variation part by part at the
+rate of change lost \val{coord-parts-slow} and \val{coord-parts-fast} nats a turn where variation of the whole at
+its best single rate lost \val{coord-whole-slow} and \val{coord-whole-fast}.
+
+\subsection{The Cost of a Focus}
+
+Take the model in which the earlier paper states the worth of a signal: the environment is in state $e$ with
+probability $p(e)$, independently in each turn; a lineage places a share $b(e)$ of its effort on the type suited to
+$e$; the share placed on the state that occurs is multiplied by $o(e) > 0$ and the remainder is lost; and the
+long-run rate of growth is $G(b) = \sum_e p(e)\ln(b(e)\,o(e))$ \citep{kelly1956}.
+
+\begin{proposition}[a focus is a prior]\label{prop:focus}
+\begin{enumerate}
+\item $G(b) = G(p) - \KL{p}{b}$, where $D$ is the relative entropy. The cost of a focus $b$ in a world $p$ is
+$\KL{p}{b}$ per turn, and it is infinite when $b(e) = 0 < p(e)$ for some state.
+\item Let $K$ founders with foci $b_1, \dots, b_K$ be present in initial shares $\pi_1, \dots, \pi_K > 0$, each
+lineage keeping its focus. Then for every $T$ the expected rate of growth of the whole satisfies
+\[
+\E\Big[\frac1T \ln \frac{N_T}{N_0}\Big] \;\ge\; \max_k \Big(G(b_k) - \frac{\ln(1/\pi_k)}{T}\Big),
+\]
+which for equal shares is $\max_k G(b_k) - \ln K / T$.
+\end{enumerate}
+\end{proposition}
+
+\begin{interpretation}
+To write a focus into a founder is to give it a prior. A wrong prior costs its distance from the world in every
+turn, and a prior that excludes a state costs everything when the state comes. A population of founders with
+different foci does as well as the best of them at a price that vanishes with time: the logarithm of the inverse of
+the best founder's initial share, which is the logarithm of their number when they start equal. The error of that best focus remains. It is paid in every turn, and only a founder whose focus is the world's is free of it.
+The two rules for founders of Section~\ref{sec:focus} are these two statements. When the distribution of the world itself
+moves, the best focus moves with it, and the population follows it by variation of the organ of perception at the
+price that Proposition~\ref{prop:parts} states.
+\end{interpretation}
+
+\subsection{Reseeding and the Copier's Prior}\label{sec:reseeding}
+
+Reseeding passes a unit through a model twice in each generation: once to write its genome, once to develop its
+body. A simple model shows what such a chain keeps. Let a unit have rules particular to it. In one reseeding
+without an anchor, a rule present is lost with probability $\lambda$, and a rule absent returns with probability
+$\rho$, the probability that the model supplies it unasked. The expected share of the rules present after $g$
+generations is
+\[
+\frac{\rho}{\lambda + \rho} + \Big(1 - \frac{\rho}{\lambda+\rho}\Big)(1 - \lambda - \rho)^g ,
+\]
+which tends to $\rho/(\lambda+\rho)$, the balance of loss and unasked return. For a rule that is particular to the
+unit $\rho$ is near zero, and the rule is eventually lost. Where transmission is absent, so that a rule is present
+in each generation with probability $\rho$ whatever came before ($\lambda + \rho = 1$), the limit is $\rho$ itself,
+the share that the model's own habits supply: this is the convergence of iterated learning to the learner's prior
+in its smallest form \citep{griffiths2007}. Where copying is faithful the share kept is greater than the habits
+alone would give, and it is still lost in the end when $\rho$ is zero.
+
+A check on a rule changes the chain. Let each generation develop $k$ bodies from its genome and keep one that
+passes the check. A rule that the genome states is then lost in development only when all $k$ bodies drop it. If
+one development drops it with probability $\lambda_d \le \lambda$ and the developments were independent, this would
+have probability $\lambda_d^{\,k}$. They are dependent, since bodies developed from one genome by one model
+fail together where the genome is weak, and the probability lies between $\lambda_d^{\,k}$ and $\lambda_d$. The
+bound is for one rule held by a check of its own. Where the body kept is the one that passes most of many checks,
+as in the second prototype, a given rule can be lost more often than $\lambda_d$, since a body that drops it may
+pass more of the others. A rule that the genome itself has dropped shows in the same generation, since a body then passes only if the model supplies the rule unasked: the genome fails its claim \claim{regenerates}, and the body from which it was sequenced
+stands. A rule outside every check lacks this protection.
+
+Three provisions follow. The laws and exemplars of a genome carry what is particular to a unit, and the checks hold
+it. Bodies and the record are kept beside genomes, so that a rule lost from a genome can be found again;
+accumulation of earlier material beside the new is what prevented collapse in the study of recursive training
+cited above \citep{gerstgrasser2024}. And reseeding is one mode of two. Section~\ref{sec:prototypes} reports what
+the second prototype observed of each term, and one respect in which it corrects the model.

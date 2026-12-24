@@ -1,0 +1,170 @@
+\section{The Machinery Of The Book Case}
+\label{sec:book}
+
+The case \texttt{book} asks communities with no organisation above them to write together a global analysis of the Sustainable
+Development Goals with proposals, a book planned at about 560 two-column pages, and to decide among themselves whether and how to
+organise, who evaluates and how, and how the shared infrastructure may grow \citep{adr0172,designbook2026}. The design record
+proposed five communities joined in a league; the implementation, which this section describes, begins with four communities and
+no league, so that the first question the society meets is whether to organise at all.
+
+\subsection{Communities And Agents Of The Case}
+
+\texttt{bookcase.setup} founds four communities on presets: a commons of data (gatherers lent by many origins choose and check
+series), a guild of analysts (analysts plan, run and replicate analyses), a cooperative of writers (writers draft and revise) and
+a forum of the affected, a polity of persons, which convenes a conference founded on a constitution derived from the first
+league's. It lends \val{book-agents} agents, every one under a mandate from an invented person, organisation or community:
+\val{book-role-gatherer} gatherers, \val{book-role-analyst} analysts and \val{book-role-writer} writers on Claude Sonnet 5.5 (six
+writers were lent on Opus and moved to Sonnet in round \val{int-1}); \val{book-role-reviewer} reviewers lent by members of every community
+to sit in whatever organisation is founded (\val{book-reviewers-haiku} on Haiku and \val{book-reviewers-sonnet} on Sonnet as the
+run ended); \val{book-role-envoy} envoys on Opus; \val{book-role-voice} voices on Haiku, two for each community, members of its
+deciding body; \val{book-role-bookkeeper} keepers by rule; and, once the organisation was founded, a secretary, an auditor and an
+editor for each office holder (\val{book-role-secretary}, \val{book-role-auditor} and \val{book-role-editor}). The shelf is the
+World Bank's catalogue of \val{wdi-indicators} indicators \citep{wdi}, read from its bulk file by
+\file{data/products/sdg\_shelf.py}; the bench is the API's progress engine (Section~\ref{sec:progress}).
+
+\subsection{Conference, Charter And Founding}
+\label{sec:conference}
+
+A charter fixes four things: coordination (a standing secretariat or a chair rotating among the members), the rule by which the
+council admits a tool to the shared bench (majority, two thirds, unanimity), who reviews at first (the editor, peers of the guild,
+a panel of every member, the forum), and the rule for adopting the book (majority, two thirds, unanimity): a space of
+$\val{charter-coordination}\cdot\val{charter-infrastructure}\cdot\val{charter-evaluation}\cdot\val{charter-book}=\val{charter-space}$
+charters, every one of which the work's checks admit as a constitution. Envoys propose charters and vote at the conference. A
+charter is adopted by unanimity counted by community, or, after three proposals for each community convened or nine rounds
+without one, by the declared fallback of two thirds. Each community then ratifies the adopted charter by its own constitutional
+decision, through the voices of members of its deciding body: the first voice proposes the ratification, both vote, and the fold
+counts the ballots by the community's own rule and unit of count.
+
+For charters, ratifications, the outline and its amendments, tools, the proposals and the book, a proposal is
+\emph{carried} when it passes under the rule and unit in force among the votes cast
+(thesmos's count, read from the API's state) and every member of the deciding body has voted, or after \val{quiet} rounds open,
+after which silence is no veto; a declared rule of the case, added after the reading for error found that a decision read from
+the votes cast alone let one envoy's vote carry a unanimity. When every community has answered, or four rounds have passed, the
+organisation is founded among those that ratified if they are at least $\max(2,\lceil 2n/3\rceil)$ of the $n$ convened; otherwise
+the conference reopens with the refusals on its record. The organisation, named the partnership, is a community founded on
+\texttt{partnership.league\_constitution(charter)}: the first league's constitution with a secretariat, open seats of reviewer
+whose holders' ballots are borne by those who lent them, a scene of review, and the decisions \emph{adopt outline}, \emph{amend
+outline} and \emph{adopt proposals} (majority by community), \emph{admit tool} (the charter's rule by community), \emph{adopt book}
+(the charter's rule by community) and \emph{adopt section} (majority by origin of the reviewers). Its offices (secretary, auditor,
+editor) are lent by the secretariat or, under a rotating chair, by each member, the office passing every \val{rotation} rounds.
+
+\subsection{Outline, Amendments And Allotment Of Pages}
+
+The editor drafts a zero outline (a title, chapters of five kinds: overview, goal, region, theme, proposals, each with sections,
+questions, targets and pages). The secretary puts it before the council, which envoys amend by proposals of five kinds (add a
+chapter, add a section, drop a section, change a question, more pages) and vote on; each envoy also names the chapters its
+community approves for pages. When the amendments are settled the secretary applies the passed ones in the order proposed, drops
+last and from the end so that indices stay true, and allots the prose pages (\val{prose-pages}) by the Method of Equal Shares over
+the members' approvals \citep{peters2021,aziz2021}, run by the API's allocation composition and completed; a chapter left
+unfunded keeps two pages a section. The outline so amended and allotted is put to the council, and adopted or reopened. Each
+section is then asked for $\min(\text{\val{most-words}},\max(500,\,\mathit{pages}\cdot w))$ words, with $w$ words a page, first 950 and
+\val{words-per-page} from round \val{int-6} at the author's decision to keep within the budget.
+
+\subsection{Stages Of A Section}
+
+Every stage is held in the community whose work it is, by Koinonia's cycle of request, offer, take, deliver and accept or release:
+a keeper posts an item, agents offer, the keeper takes an offer (a second one of another origin than the first, where the stage
+is checked), the agent delivers a body, and the keeper accepts a well-formed body or releases it with the reason.
+Figure~\ref{fig:stages} gives the stages.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[st/.style={box, minimum height=10mm, text width=19mm, font=\scriptsize}, x=1mm, y=1mm]
+\node[st, fill=slatepale] (da) at (0,26) {data\\ \scriptsize commons: choice\\ and check};
+\node[st, fill=lichenpale] (an) at (34,26) {analysis\\ \scriptsize guild: plan\\ and replication};
+\node[st, fill=amberpale] (dr) at (68,26) {draft\\ \scriptsize cooperative:\\ writing by parts};
+\node[st, fill=violetpale] (re) at (102,26) {review\\ \scriptsize partnership:\\ fault lists, votes};
+\node[st, fill=paperfill] (co) at (136,26) {corrections\\ \scriptsize minor faults only};
+\node[st, fill=amberpale] (rv) at (68,2) {revision\\ \scriptsize parts the faults\\ point to};
+\node[st, fill=rosepale] (ad) at (136,2) {adopted\\ \scriptsize audited};
+\node[st, fill=paperfill] (wd) at (102,2) {withdrawn\\ \scriptsize after five versions};
+\draw[flow] (da) -- node[lab, above] {series} (an);
+\draw[flow] (an) -- node[lab, above] {results} (dr);
+\draw[flow] (dr) -- node[lab, above] {version} (re);
+\draw[flow] (re) -- node[lab, above] {minor} (co);
+\draw[flow] (co) -- node[lab, right] {corrected} (ad);
+\draw[flow] (re) -- node[lab, above, sloped] {adopt} (ad);
+\draw[flow] (re) -- node[lab, above, sloped] {revise} (rv);
+\draw[flow] (rv) -- node[lab, left] {version} (dr);
+\draw[flow] (re) -- node[lab, right] {fifth} (wd);
+\draw[flow, dashed] (ad.south) -- ++(0,-6) -| node[lab, below, pos=0.25] {audit finds a wrong number} (rv.south);
+\end{tikzpicture}
+\caption{The stages of a section. Each is held in one community; a section reopened by the audit returns to revision, and one past
+its fifth version keeps its adoption with the audit's findings printed as errata.}
+\label{fig:stages}
+\end{figure}
+
+At the stage of data a gatherer chooses one to five series for the section from candidates the shelf proposes, and a gatherer of
+another origin keeps or drops each and may add; the series kept, at most six, are the section's, and a choice whose every series
+was dropped sends the section back to a new choice under a new item. At the stage of analysis an analyst plans four to eight steps
+of the bench's tools on the section's series and the work runs them; an analyst of another origin is shown the plan run again,
+judges each step sound or unsound, and may add steps. A result of the plan is kept only when its tool refused nothing and the second
+analyst judged it sound and reproduced it, and a step the second analyst added is kept as that analyst's result. A result carries
+the tool, its parameters, the digests of the series it read, a summary, its \emph{facts} (named numbers a writer may cite and the
+auditor check) and a figure's data.
+
+At the stage of drafting a writer plans the section's parts (two to six, each with its words and the results it rests on) and writes
+each part in its own call, so that a long section is written at its length (\texttt{authors.write}). A version states its text, its
+claims (each citing a fact of the section's results), the figures it names, its proposals and its gaps, and the keeper releases a
+version shorter than about four fifths of the words asked, or one with more than a fifth of its claims citing no fact of the section.
+The secretary then opens each accepted version to the reviewers the regime in force assigns and proposes its adoption under
+\emph{adopt section} (Section~\ref{sec:review}). A revision rewrites only the parts the reviewers' faults point to and keeps the
+others with their claims; corrections answer minor faults, and the section is then adopted without another review. The auditor
+checks every adopted version (Section~\ref{sec:audit}), and a section whose fifth version fails is withdrawn.
+
+\subsection{Review, Recusal And The Rule In Force}
+\label{sec:review}
+
+The regime of review is a compact of the partnership: the editor alone; two peers of the guild of different origins; a panel of
+one reviewer from each member; or the forum's reviewers. The charter names the first, and envoys may propose another, or change
+the rule of \emph{adopt section}, when the record gives them a reason. \texttt{partnership.assign} picks the reviewers of a version
+under the regime in force, the least loaded first, and recuses every reviewer of the origin that wrote the version or analysed or
+replicated its section's results; where the regime's every reviewer is recused, a panel reviews, recorded so.
+
+A reviewer lists the version's faults, at most ten, each against a statement of the scorecard (S1 accuracy, S2 answer, S3
+inference, S4 limits, S5 craft), with where it is, what is wrong and the correction, and a severity: minor (a few words or a
+number, or an unsupported claim of cause to be labelled as context) or major (a statement the facts contradict, or the question
+left unanswered). A number rounded from its fact is correct. From the faults the work derives the levels and the recommendation
+by the scorecard's declared rule (\texttt{authors.judged}): a statement meets with no fault against it, fails with three major
+faults or more, and is partly met otherwise; a version with no fault is adopted, with minor faults only adopted once corrected,
+and with a major fault revised. The review's level is the weakest link of its statements' levels \citep{stevens1946}. The reviewer
+then votes yes when the recommendation is adopt or minor. The secretary reads the proposal's passing from thesmos's count under
+the rule in force, once every assigned reviewer has voted or the review has stood six rounds; a review nobody has read is
+extended. From round \val{int-5} a reviewer of a revision first judges whether each fault found before is mended, and adds a new fault
+only if it is major and introduced by the revision.
+
+\subsection{The Audit}
+\label{sec:audit}
+
+At each round's end the auditor in office checks one claim in \val{audit-share}, at least two, of every version adopted that
+round, picked by a hash of the version's identifier. \texttt{book.claim\_holds} reads every number written in a claim's value
+with the half-width of its last written digit (42.9 is $42.9\pm0.05$; 223,000 is $223{,}000\pm500$, its trailing zeros read as
+rounding; 7.9 billion is $7.9\times10^9\pm5\times10^7$), and holds the claim when some number equals the fact it cites, or the
+fact times a hundred, within that half-width; a fact in words is held to its words. A version with a wrong number is reopened;
+one already at its fifth version keeps its adoption, with the findings printed beside it as errata.
+
+\subsection{Petitions And The Restricted Language}
+\label{sec:petitions}
+
+Any working agent may attach a petition to a delivery: for \emph{data}, a series the catalogue lacks, recorded as a gap of the
+shelf that no tool fills; or for a \emph{tool}, a computation over series the shelf holds that no tool of the bench makes. Its
+community's envoy carries a petition for a tool to the council as a proposal under \emph{admit tool}, or declines it; a petition
+whose carrying never reached the council's record goes back to its envoy after three rounds. A tool the council admitted is built
+by an analyst of the guild and checked on its declared cases by an analyst of another origin; a tool found sound is admitted to
+the bench, and its results answer in the shape of the bench's own.
+
+A tool is a pure function \texttt{tool(data, params)} in a subset of Python (\texttt{bench.Restricted}). Its syntax tree is held
+to an allowlist of \val{restricted-nodes} node types; its attributes to an allowlist of the methods of lists, dictionaries,
+strings and sets and the functions of \texttt{math} and \texttt{statistics}, so that a generator's frame and the like are
+unreachable; its names to \val{restricted-names} built-in names and those it binds; imports to \texttt{math} and
+\texttt{statistics} under their own names; and a constant exponent to at most 64. It runs in a separate interpreter started with
+\texttt{-I}, given only the series its parameters name (each held to the series the commons accepted), with a limit of
+\val{restricted-timeout} seconds, and must answer facts and a summary as JSON.
+
+\subsection{Parallel Decisions And The Typesetter}
+
+Agents decide in parallel within a round, \val{book-parallel} at a time in the run, and the progress engine is kept alive in six
+processes, so that analysts run their plans at once. The typesetter (\file{koinonia/typeset.py}) sets the adopted book in two
+columns from the record and writes none of it: the adopted versions as the writers wrote them, their light markup read as LaTeX;
+each figure a version names, drawn from its result's data; the statistical annex from the series the commons accepted; and an
+annex on how the book was made, read from the society's record.

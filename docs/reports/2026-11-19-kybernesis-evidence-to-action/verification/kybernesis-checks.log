@@ -1,0 +1,164 @@
+﻿ok    clear and probable holds by a standard of both
+ok    arguable fails a standard asking clear
+ok    arguable holds a standard asking only arguable
+ok    an interval straddling the threshold is undecided
+ok    an interval above the threshold holds
+ok    an interval at or below the threshold fails
+ok    untenable fails a standard of both whatever the probability
+ok    a proposal is undecided by every standard, however clear and probable
+ok    checks together: undecided when one is undecided and none fails
+ok    checks together: fail when one fails, naming it
+ok    on an ordinal scale a comparison of means is not meaningful: its truth changes under the admissible transformation x -> -e^(-x) (true before, false after)
+ok    on an ordinal scale a comparison of medians is meaningful
+ok    on an interval scale a comparison of means is meaningful
+ok    on an interval scale a ratio of values is not meaningful
+ok    on a ratio scale a ratio of values is meaningful
+ok    on an interval scale a ratio of differences is meaningful
+ok    on a nominal scale difference is meaningful
+ok    on a nominal scale order is not meaningful
+ok    the transformations tried are admissible on their scale
+ok    the support commutes with every map, on 200 random laws (supp is natural)
+ok    a law pushed forward is a law
+ok    the support of a Dirac law is its point
+ok    the standard architecture's script is read
+ok    it reads with no fault
+ok    its declaration: 3 registers, 4 stages, 23 kinds (5 examples), 15 types, 13 blocks (3 boundaries), 25 wires (5 to the next turn)
+ok    it prints back to itself: read(print(a)) = a
+ok    the standard architecture is admitted
+ok    kategoria answers its categorical claims (at least 9): 10 claims
+ok    every wire within a turn goes forward in the stages: StageOf is a functor Step -> Stages
+ok    the kinds have one terminal kind, Fact
+ok    a statement that is wrong is reported with its line: at column 19, after "block X yields at ": unexpected 's'; expected one of 'at' or [ \t]
+ok    and the other statements are still read
+ok    a block left open is reported
+ok    a wire backwards within a turn passes every constraint: StageOf is a functor Step → Stages [fails]: no functor sends these objects and arrows as asked: what is given contradicts a composite
+ok    and kategoria refuses it: StageOf is no functor: StageOf is a functor Step → Stages [fails]: no functor sends these objects and arrows as asked: what is given contradicts a composite
+ok    a block yielding an example is refused: every block yields a declared kind that is no example, at a declared stage [fails]: the block Evaluation yields the example Need: examples are what operators yield, not elements of the loop | the categorical claims [undecided]: they need a declaration whose names, kinds and wires are well formed: every block yields a declared kind that is no example, at a declared stage does not hold
+ok    an input fed by no wire is refused (and the output that fed it feeds nothing): every input is fed by exactly one wire [fails]: the input Interpretation.terms is fed by no wire | every output feeds a wire [fails]: the output Constitution.terms feeds nothing
+ok    a law no checker knows is refused: every law is known, and a referred block lies in the highest register [fails]: the block Evaluation obeys the law monotone, which no checker knows
+ok    a cycle of kinds is refused, and the categorical claims are not attempted: kinds form a forest without cycles, each in a declared register [fails]: the kind Fact lies under itself | the categorical claims [undecided]: they need a declaration whose names, kinds and wires are well formed: kinds form a forest without cycles, each in a declared register does not hold
+ok    the record given the system's state directly is refused, though StageOf is still a functor: the rule is of paths, not of functors: a wire going forward within a turn reaches the next stage, or a later stage of its own register [fails]: the wire System.state -> Evaluation.truth passes from before (Ontological) to recorded (Relational), over the stages between
+ok    a kind under an example is refused: examples are leaves: kinds form a forest without cycles, each in a declared register [fails]: the kind Hazard is under the example Risk: examples are leaves, declared with their operators | the categorical claims [undecided]: they need a declaration whose names, kinds and wires are well formed: kinds form a forest without cycles, each in a declared register does not hold
+ok    a block at a stage of another register is refused: every block yields a kind in its stage's register [fails]: the block Estimation yields Estimate (Relational) at observed (Manifestational) | every port has a declared type, and every output's type lies in its block's register [fails]: the output Estimation.belief is of Belief (Relational), and its block is in Manifestational | StageOf is a functor Step → Stages [fails]: no functor sends these objects and arrows as asked: what is given contradicts a composite
+ok    a revision made in code prints and reads back
+ok    a revision adding a block of transfer is admitted, its difference named: blocks added: Transfer; wires added: Practice.practice -> Transfer.practice, Transfer.carried -> PolicyMaking.practice; wires removed: Practice.practice -> PolicyMaking.practice
+ok    a revision removing interpretation without rewiring is refused: the revised architecture is not admitted: wires join an output to an input of the same type: the wire Evidence.words -> Interpretation.words enters Interpretation, which is no block
+ok    a revision that does not raise the version is refused
+ok    the report names the architecture and every check
+ok    the schema's script is read
+ok    kategoria answers every statement of the schema as the script expects (42 statements, 11 meant to fail)
+ok    the kinds the architecture's blocks yield are the schema's, ordered alike: the inclusion is a functor, full and faithful
+ok    the exact possibilistic filter is admitted to Estimation: 7 checks hold
+ok    its soundness is decided by kategoria in the model of the world: both sides are one matrix of 8 × 16
+ok    the estimator that takes a trace at its word is refused: not sound: the law sound holds of face value: the two sides differ at output 2, input 0: 1 and 0
+ok    without a world, soundness is undecided and the admission is too
+ok    a deterministic evaluation is admitted to Evaluation (total and deterministic): 7 checks hold
+ok    an evaluation that answers a belief two ways is refused by the law deterministic: the law deterministic holds of a coin: the two sides differ at output 1, input 2: 0 and 1
+ok    a method with other ports than its block's is refused
+ok    a method that throws on an input is refused, the input named: the method answers every representative input with a value of each output's type: on belief = a law on {dry}, readings = strict, operators = exposure, standards = half it throws: not implemented
+ok    a method of the record put into a referred block is refused
+ok    a method of the world fills it: 6 checks hold
+ok    after a revision that changes its block's ports, the evaluation carried over is refused: the method's ports are the block's: its inputs differ from the block's
+ok    after a revision that adds a block elsewhere, it is still admitted
+ok    an admission is written as an entry of the report
+ok    every block of the standard architecture is filled by a predefined method, and all 13 are admitted
+ok    the possibilistic filter is admitted to Estimation: 7 checks hold
+ok    the face-value estimator is refused: it is not sound: the law sound holds of face value: the two sides differ at output 4, input 0: 1 and 0
+ok    construal is admitted to Interpretation: 6 checks hold
+ok    precedents are admitted to Interpretation: 6 checks hold
+ok    HSVI is admitted to Policy: 6 checks hold
+ok    construal sets aside the conventional reading for the authority's: strict, and clear
+ok    precedents after 3 strict and 7 loose readings under Dirichlet(1): 4/12 strict, 8/12 loose
+ok    exceedance under both readings, shallow 0.6 and deep 0.4: a concern, arguable, its probability in [0.4, 1]
+ok    under the strict reading, dry 0.5 and shallow 0.5: no concern, untenable, probability 0
+ok    the Bayes filter is Bayes's rule: after an alarm, waiting, from a uniform prior, (0.1, 0.6, 1.0)/1.7
+ok    evidence of probability zero under the belief is a contradiction: the belief predicted, untenable
+ok    HSVI protects a district believed deep and waits in one believed dry
+ok    300 turns with the Bayes filter and the threshold rule are run: every block applied 300 times, in the order Constitution, Proposals, Practice, System, Collection, Evidence, Interpretation, Estimation, Evaluation, PolicyMaking, Policy, Decision, Realisation
+ok    the true state is never outside the belief estimated from what was observed: 0 turns lost it
+ok    the policy protects on some turns and waits on others: 86 turns of 300 protected
+ok    a run is the same when repeated with its seed
+ok    with the possibilistic filter the truth is never lost
+ok    with the face-value estimator, which admission refuses, the truth is lost on some turns: 94 turns of 300 lost it
+ok    evaluations along the run come with every standing and with intervals of probability: 1 clear, 95 arguable, 204 untenable, 96 intervals
+ok    a revision adding a block of transfer runs once its methods are carried over and the block filled: every block applied 50 times, in the order Constitution, Proposals, Practice, System, Collection, Evidence, Interpretation, Estimation, Evaluation, Transfer, PolicyMaking, Policy, Decision, Realisation
+ok    an architecture that is not admitted is refused before any turn
+ok    a block left without a method is refused before any turn
+ok    a trajectory opens on the standard architecture and verifies: 0 entries, 1 acts sealed, head b40c0786c21f…
+ok    the first values of the wires carried to the next turn are recorded; a wire that does not exist is refused
+ok    before anything is observed, Collection waits on the world, and what follows waits on it
+ok    observing at a block the world does not feed is refused
+ok    once Collection is observed, the turn is filled by the methods with nothing waiting: entry 3
+ok    turn 1 is filled
+ok    a person whose role is not empowered enters a proposal, which does not replace the current value: entry 22; a proposal: the role guest may not fill Evaluation; it awaits a review
+ok    a reviewer without the role is refused
+ok    accepted by the lead, the proposal becomes the record's: entry 23
+ok    what a method made from the replaced value is stale: its input from Evaluation (entry 18) has since been replaced by entry 23
+ok    a turn run again recomputes what methods made after it, and nothing is stale: 3 recomputed
+ok    the evidence of turn 1 allows some states and not others
+ok    an estimate that excludes every state the evidence allows is refused
+ok    a file is recorded by its digest
+ok    an estimate narrower than the evidence is entered with the remark, the computed value kept beside it: entry 27; it leaves out states the evidence allows: dry (a judgement beyond the evidence)
+ok    the person's evaluation resting on the old estimate is reported stale, never recomputed
+ok    a refused policy holds its block, and the decision waits on it
+ok    filled by the lead, the decision follows
+ok    an ill-typed entry is refused
+ok    a branch is taken from the main line at turn 1
+ok    the branch reads what it inherits as the main line stood
+ok    re-reading turn 1 on the branch: turn 0 shared, Interpretation differs, the persons' entries resting on the old reading reported stale there, the main line untouched: 1 outputs differ at turn 1
+ok    a turn before the branch was taken cannot be written on it
+ok    a second branch is taken from turn 0
+ok    on it, the methods after Interpretation recompute turn 0 and carry the change into turn 1, where the persons' entries are reported: Decision@0 Estimation@0 Evaluation@0 Policy@0 PolicyMaking@0 PolicyMaking@1 recomputed, 3 reported stale, 2 outputs differ at turn 0
+ok    every value a method made replays from its recorded inputs: 33 replayed
+ok    a method that has changed under its name is found by replay
+ok    the record verifies: 42 entries, 50 acts sealed, head 5b8d01de5c17…
+ok    an altered entry, an altered value, a reordered journal and a missing entry are each found: entry 5 has been altered since it was made | the value kept under 115be5c1c41f… is not the value of that digest | the journal: entry 7 does not seal to the one before: it, or something before it, was changed | the journal seals an act the record does not hold (method from the start/1/PolicyMaking)
+ok    what rests on the amendment, on the minutes and on the visitor's proposal is found
+ok    the record as PROV has no fault, and the decision's lineage reaches what was observed: 36 entities in its lineage
+ok    a role the rules do not empower may not choose a block's method
+ok    a method not among the block's alternatives is refused
+ok    on the branch the chosen method fills Estimation from turn 0, the person's estimate at turn 1 reported stale, the main line unchanged: no law of the river is agreed
+ok    a choice is sealed: the record verifies and replays with the alternatives, and a choice altered afterwards is found: the choice of Bayes filter for Estimation is not the one the journal sealed
+ok    the boundaries carried to the next turn: by a role not empowered as proposals, by an empowered one as entries saying where they came from, once only: 3 proposals, 3 carried
+ok    a revision of the architecture is sealed, and later entries carry it
+ok    an act dated before the record's last is refused
+ok    both systems and the lens are well formed
+ok    a next state that is no law, an action realised by none, a state not read: each refused, named: from reach·heed·most under prepare its next state is no law over its states | it realises none by no action of the target | it interprets 7 states of 8
+ok    pushing a belief along the identity leaves it, along a constant lens gathers it on one state
+ok    in laws the worst pair is preparing where refuges are far and people heed, at 0.5: 0.5
+ok    within 0.15 the square commutes exactly where refuges are within reach
+ok    in relations the square fails, kategoria naming where the target reaches what the source does not: the two sides differ at output 1, input 0: 1 and 0; from reach·heed·most under prepare, reach·heed·few
+ok    restricted to where refuges are within reach and people ignore the warning, the square holds in relations: both sides are one matrix of 8 × 16
+ok    a system onto itself by the identity commutes in relations and in laws
+ok    the assessment is made: it will work here: arguable, probability in [0.5, 1]
+ok    it will work here is arguable, shown within 15 minutes and open within 10: under within 15 minutes (convention): shown, the target is believed only where the square commutes | under within 10 minutes (analyst): open, probability 0.5 that the square commutes where the target is
+ok    its measure is the interval [0.5, 1] of the probability that the square commutes where the target is: probability in [0.5, 1]
+ok    refuges within reach is the support factor: sufficient and necessary, arguable for the target, probability in [0.5, 1]: refuges within reach (computed) is arguable for the target, probability probability in [0.5, 1]; the square commutes exactly where it holds (where it holds: reach·heed·most, reach·heed·few, reach·ignore·most, reach·ignore·few)
+ok    heeding a warning is neither sufficient nor necessary for the square, and its probability is 0.6 under both readings: people heed a warning (declared) is arguable for the target, probability probability in [0.6, 0.6]; the square does not follow it (where it holds: reach·heed·most, reach·heed·few, far·heed·most, far·heed·few)
+ok    with a tolerance of 0.05 the target's 0.9 no longer passes for the source's certainty: within reach is no longer sufficient
+ok    under the reading of 15 minutes alone it will work here is clear, with probability 1
+ok    a target believed far from refuges under every reading: untenable
+ok    a reading whose belief is no law is refused before anything is assessed
+ok    the carried policy prepares in the target when the source's policy would, read through the lens
+ok    both versions of the ontology of facts read
+ok    an ontology prints back to itself
+ok    version 1 is admitted: its constraints hold and kategoria answers its claims
+ok    version 2 is admitted
+ok    a statement that does not read is refused with its line: at column 13, after "kind Odd und": unexpected 'r'; expected 'er' (of 'under')
+ok    a kind more about what obtains than the kind it is a kind of is refused, and kategoria is not asked: a kind is never more about what obtains than the kind it is a kind of: Claim (Ontological) is a kind of Trace (Manifestational)
+ok    a kind of an undeclared kind is refused: kinds form a forest without cycles: Stray is a kind of Nowhere, which is not declared
+ok    an axis required where it does not apply is refused: every axis has values and applies to declared kinds, required only where it applies: grade is required for Finding, to which it does not apply
+ok    an ontology with two roots is refused by kategoria: its kinds have no terminal object: the registers and the kinds are orders, the kinds have one root, and the register of a kind is a functor of their orders: Kinds has a terminal object: no object has exactly one arrow from every object
+ok    a record that fits the ontology has no problem
+ok    a record that does not fit has each problem named: 7 problems
+ok    the mapping reads
+ok    the revision is admitted, kategoria deciding that the map of kinds is a functor of their orders: 7 checks hold
+ok    what the revision changes is said by name: 8 changes
+ok    a revision that moves a kind to another register is refused
+ok    a revision whose map of kinds is no functor (a decision made a proposal, outside the institutional) is refused by kategoria: Revision is a functor OldKinds → NewKinds: no functor sends these objects and arrows as asked: what is given contradicts a composite
+ok    a revision that reverses an ordered axis is refused
+ok    carried along the revision, the occurrence is an event and asserted is now claimed
+ok    what the revision does not keep is said: the scope of facts, the construal's link
+ok    what the revision now requires and the record lacks is named: the proposal's standing: standing is required for Proposal and not given
+
+162 of 162 checks passed.

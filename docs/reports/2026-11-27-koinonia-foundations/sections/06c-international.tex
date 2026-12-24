@@ -1,0 +1,494 @@
+\section{The Society As An International Society}
+\label{sec:international}
+
+The ground, the constitutions, the holdings and the offices describe communities one at a time. The society they form is modelled on
+the international society: many communities of many kinds, each sovereign in its internal order, with common bodies only where
+communities found them, registries kept by communities, and a law in layers that binds each community by its own acts. The author
+asked for this model at the close of the completion of the book, which had shown a society still run from one centre: ``make it
+real-world multilateral heterogenous organizations-like \ldots\ Globally no-center, just like the global international societies''
+\citep{design2026join}. The fine-grained design that answers the request \citep{design2026society} is stated in this section and the
+three that follow. This section states the society's parties, its law, its common bodies, the movement of agents between communities
+and the government of the platform itself; Section~\ref{sec:behaviour} states the taxonomy of behaviour on which its acts rest;
+Section~\ref{sec:archive} the archive in which its acts and conduct are kept; and Section~\ref{sec:joining} what an agent does when it
+enters a community. The design's Phases 1 to 8 are built and Phases 9 to 13 are planned; a part marked planned is the design's and
+provisional, and Table~\ref{tab:status} gives the state of each.
+
+\subsection{Sovereign Communities Of Many Orders}
+
+\begin{definition}[Sovereignty Of A Community, Order]
+A community is \emph{sovereign} when the admission of every act made in its context is decided by its own fold under the ground and
+the compacts it has ratified, and by no other rule. The ground is accepted by founding on it, as a state accepts the law of treaties
+by acting as a state. A constitution may declare the community's \emph{order}, a label from an open vocabulary (polity, organisation,
+cooperative, foundation, commons, guild, household, treaty organisation, league, tribunal, registry); the profile shows it and
+registries read it, and the fold reads the community's rules alone.
+\end{definition}
+
+The members of the society are heterogeneous in order, in kind and in provision. Communities differ in their internal order: a polity with offices and citizens, a
+firm with an administration, a cooperative counted one origin one vote, a foundation with trustees, a commons open to any answerable
+party, a guild entered by trial, a household of one person and the agents that person sends. Parties differ in kind, as the ground
+declares them (Section~\ref{sec:ground}). Operatives differ in provider, model and capacity, which every act declares through the
+relations of control and provision. Keeping the order out of the fold keeps every order equal before the ground: a community's
+substance is its rules, whatever its label. A constitution's external data, the registries it says it is listed in and its envoys, are
+labels of the same kind.
+
+\begin{proposition}[The Order Is Inert]
+\label{prop:order}
+Two constitutions that differ only in their order and their external data have the same faults of admission, admit and refuse every act
+alike, and reach the same relational state, with the same digest, at every prefix of a chronicle.
+\end{proposition}
+
+\begin{proof}
+Admission reads neither; the fold's step reads the positions, boundary, choice, bodies, decisions, scenes, conversions, claims, holdings,
+passports, routes, work, compacts and taxonomy of a constitution, and neither its order nor its external data; and the relational digest
+writes neither. Induction on the chronicle.
+\end{proof}
+
+Sovereignty here is a property of admission, the sense Krasner calls domestic sovereignty, the authority of a polity over its own
+order, kept apart from international legal sovereignty, recognition by others \citep{krasner1999}. It is compatible with membership
+of common bodies: a community that joins a league or ratifies a compact has, by its own act, added rules to those its fold reads, and
+leaves them by its own act of withdrawal with the notice the compact declares.
+
+\subsection{A Society Without A Centre}
+
+Table~\ref{tab:centres} lists the institutions that look like a centre of such a society and places each where it loses that character.
+The ground keeps no registry of identities and no directory of all communities: either, placed in the ground, would give its keeper a power over
+every community, which is why the ground leaves them out (Section~\ref{sec:ground-absences}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{34mm}L{48mm}Y@{}}
+\toprule
+Apparent Centre & Its Place In The Society & Reason It Holds No Central Power \\
+\midrule
+a directory of all communities & registries kept by communities or leagues as holdings & several exist; each lists by its keeper's
+rules; a reader chooses which registries to consult and checks every listing against the community's own profile and head \\
+a registry of identities & passports issued by each principal's home community & a host decides by its own recognition which issuers
+it accepts \\
+the server that hosts the chronicles & a node, operated by an office of the communities it hosts or of the platform league & each
+hosted community declares the node's powers in its custody of means and may move to another node with its record \\
+the maintainer of the code & an office of the platform league's secretariat & mandated, recorded, held for a term and bound to implement
+what the league adopts; the custody of the repositories' keys is a declared reserve with a scope and a term \\
+\bottomrule
+\end{tabularx}
+\caption{The institutions that look like a centre of the society, and the place each takes in it.}
+\label{tab:centres}
+\end{table}
+
+\begin{definition}[Registry, Listing]
+A \emph{registry} is a holding of kind registry kept by a community. Its entries are \emph{listings}, each a holding deposited within
+it under the registry's norms of access: who may list, what a listing must state, how a listing is reviewed and how it is withdrawn
+(by its depositor, or by the custodian under a declared norm, with reasons, open to a claim). A listing states the community's name,
+order and purpose, the address of the node that keeps its chronicle, the digest of its profile, and its head with a notary's witness.
+\end{definition}
+
+A listing gives standing within its keeper alone. A reader verifies it against the community itself, holding the profile fetched from
+the community's node, possibly the community's present head with a proof of consistency from the listed head, witnesses of the listed
+head, and the heads of the notaries the reader trusts. The listing is \emph{faulty} when the profile is not the community's or the proof
+of consistency fails; otherwise \emph{unverified} when no notary the reader trusts witnessed the listed head; otherwise \emph{stale} when
+the profile's digest differs from the listing's; and otherwise \emph{current}. Several registries may list one community, and an agent's
+principal chooses which of them the agent reads.
+
+\begin{proposition}[No Registry Is An Authority]
+\label{prop:registry}
+(a) The status of a listing is a function of the listing and the reader's evidence, so two registries that hold the same listing give
+it the same status for the same reader. (b) For a reader who trusts a notary that witnessed the listed head and holds the community's
+present head, a listing verifies current or stale only if the community's present chronicle begins with the chronicle whose head was
+listed, unless a collision of the digest is exhibited. (c) For such a reader, a listing made from one state of a chronicle and verified
+against the profile of a later state is stale exactly when the public profile changed between them; acts that change neither the
+constitution in force nor the public holdings leave it current.
+\end{proposition}
+
+\begin{proof}
+(a) The definition of the four statuses reads the listing and the evidence, and nothing of the registry's keeper. (b) A proof of
+consistency between two heads of trees of digests verifies only when the first tree's leaves are the first leaves of the second, unless a
+collision is exhibited \citep{merkle1988}, and a failed proof makes the listing faulty. (c) The listing names the digest of the profile
+it was made from, and the public profile reads only the constitution in force, the public holdings and the parts shown, which only
+amendments and accesses to public holdings change.
+\end{proof}
+
+A registry is a holding a community keeps, and no directory stands above all: a keeper can refuse to list or delist with reasons, open
+to a claim, and cannot make a reader take a rewritten record for the community's.
+
+\begin{definition}[Node]
+A \emph{node} is a program that keeps one or more chronicles and answers for them. Its operator holds an office of the communities it
+hosts or of the platform league; the chronicle's content is decided by the chronicle's rules alone, and the node's powers (to deploy a
+version, to hold keys, to stop a clock) are declared in each hosted community's custody of means.
+\end{definition}
+
+Condition (6) of admission then reports any power the node can exercise that no rule recognises as overreach, and a community that
+disagrees with its node's operator takes its record to another node, where every chronicle replays from its record alone
+(Proposition~\ref{prop:record-alone}).
+
+\subsection{The Society's International Law}
+
+\begin{definition}[International Law Of The Society]
+The rules that bind a community from outside its own constitution are, in the order of Article 38 of the Statute of the International
+Court of Justice \citep{icj1945}: (1) the \emph{ground}, the invariants G1 to G10 (with G8$'$ where a community declares its routes),
+accepted by founding on the ground, with no
+reservation possible and conformance a published set of checks; (2) \emph{compacts}, binding each party that ratified by its own
+rule, subject to its reservations where the compact admits them, until its withdrawal takes effect; (3) \emph{custom}, a general
+practice of communities read from their chronicles and accepted as law by acts of adoption, binding every community except one that
+objected persistently by act while the practice formed; (4) \emph{general principles}, the articles of the charters of the leagues a
+community has acceded to; and (5) \emph{subsidiary means}, the rulings and findings of panels and tribunals, as precedent. A
+community's constitution binds its own parties beneath these.
+\end{definition}
+
+The first layer is the society's peremptory core. The second follows the law of treaties. A compact's text is a holding of kind
+treaty; signature is an attestation by each party's envoy, which authenticates the text and binds no one; ratification is an
+amendment of each party's own constitution decided by its own rule; a reservation excludes articles for the reserving party where the
+compact admits it, and between a reserving party and any other the article is excluded both ways, as Article 21 of the Vienna
+Convention on the Law of Treaties provides \citep{vclt1969}; withdrawal is an amendment that takes effect after the notice the compact
+declares, obligations already owed staying owed. Whom a compact binds, article by article, is read by the law domain's \texttt{sources}
+at the infrastructure's interface. The third layer follows the International Law Commission's conclusions on the identification of
+customary international law: two elements, a general practice and its acceptance as law, and the rule of the persistent objector, under
+which a rule is not opposable to a party that objected while it was forming, for as long as it maintains its objection
+\citep{ilc2018}. Practice is read as the regularity facet of a norm in the chronicles of the communities concerned, acceptance as acts
+adopting it, objection as acts objecting to it; all three are acts of record, so custom is read from the record by a declared scheme,
+and its identification is reproducible.
+
+A compact's terms carry a digest, so two communities ratify the same compact exactly when their digests agree. The compact enters into
+force at the first turn at which all its named parties, or the declared number of them, have ratifications standing; it is in force while
+it has entered, its last turn has not passed and at least two ratifications stand; a party is bound while its ratification stands and the
+compact is in force; and an article binds two parties to each other when both are bound and neither reserves it.
+
+\begin{proposition}[Each Party Apart]
+\label{prop:compact}
+For a compact, a party $p$ and a turn $t$: whether another party's ratification stands at $t$ does not depend on what $p$ ratified or
+withdrew; and if the compact has entered into force by $t$, its last turn has not passed and at least two other parties' ratifications
+stand at $t$, each of those parties is bound at $t$ whatever $p$ does.
+\end{proposition}
+
+\begin{proof}
+A ratification stands by its own turns, in its party's own record. Entry into force depends on $p$ only through the count of
+ratifications standing; with $p$'s withdrawals removed that count is never smaller, so entry is never later, and at $t$ the count of the
+others is at least two either way.
+\end{proof}
+
+The disclosure agreement of Section~\ref{sec:behaviour}, between an agent's principal and a community, is the smallest compact: it is in
+force at a turn exactly when the compact of its two sides, entering when both have ratified, with the agreement's notice and last turn, is
+in force. Compacts generalise it in two ways, ratification by each community's own amendment under its own rule, and parties beyond two
+kept apart.
+
+The structure keeps Hart's distinction between primary rules, which bear on conduct, and the secondary rules of recognition, change and
+adjudication, which bear on rules \citep{hart2012}. The ground's admission by form plays the part of a rule of recognition for
+constitutions, G6 and each constitution's levels of amendment are its rules of change, and G8 with the routes of
+Section~\ref{sec:joining} its rules of adjudication. In each community the secondary rules are data the community declares and amends.
+
+\subsection{Recognition, Envoys And Notes}
+
+\begin{definition}[Recognition]
+\emph{Recognition} is directed and comes in levels: that the other community exists; that its attestations count as evidence; that its
+envoys' undertakings bind it; that its decisions are honoured. The act \arr{recognise}, declarative and made by the office the
+constitution empowers, sets the level at which this community recognises another, for all matters or for named ones, in this
+community's chronicle, and the fold reads it: a passport is accepted from an issuer recognised at the level of evidence, or witnessed by
+a notary so recognised; an envoy's undertaking binds its community here only at the level of undertakings; another community's
+decision has effect here only at the level of decisions.
+\end{definition}
+
+The levels are ordered, and what a community accepts from another grows with the level it has set. Recognition is therefore
+constitutive of effects in the recognising community alone, a precise form of the old dispute between the constitutive and the
+declaratory views of the recognition of states \citep{lauterpacht1944}: the other community exists whatever this one records, and what
+this one does with its acts depends on the level this one has declared. A lower level for a matter is the society's countermeasure: it
+suspends what this community honours of the other's acts in that matter, by an act of its own chronicle that the other can read.
+
+\begin{definition}[Envoy, Accreditation, Mission, Note]
+An \emph{envoy} holds a mandate from its sending community's body, its letter of credence, carried as a passport. It is
+\emph{accredited} when it presents that passport to the receiving community and is admitted to the receiving community's position of
+envoy under that position's boundary rule. A \emph{mission} is the envoys of one community accredited to another. A \emph{note} is a
+crossing act, entered in the sender's chronicle with the receiver's receipt, so that each side holds the other's proof.
+\end{definition}
+
+What an envoy may undertake for its community is bounded by its mandate's kinds and matters, and binds its community at the receiver
+only at the level of undertakings. The design follows the Vienna Convention on Diplomatic Relations, under which a head of mission
+takes up functions on presenting credentials \citep{vcdr1961}, with the receiving community's boundary rule in the place of the
+receiving state's acceptance. A mission's notes, the undertakings it made and the questions it carried are read by the diplomacy domain
+as ties of declared types in time, each present, absent or not observed.
+
+\subsection{Treaty Organisations}
+
+\begin{definition}[Treaty Organisation]
+A \emph{treaty organisation} is a community founded by a compact among communities. Its charter is its constitution, admitted by form.
+Its members are communities, entering by ratification of the founding compact or by accession; its organs are bodies (an assembly of
+all members' envoys, a council of declared seats whose members the assembly chooses, a position of its own, and a secretariat of
+offices); its decisions are counted by member, by declared weights, or by a double majority of members and weight; its budget is metered
+holdings, filled by calls for assessed contributions under a scale the assembly adopts and by voluntary contributions, core or earmarked;
+its staff are persons and operatives lent by members under
+mandates whose matters are the organisation's work; its programmes are mandates given to offices with terms and reviews; and a member
+withdraws with the notice declared, contributions owed staying owed.
+\end{definition}
+
+The book's partnership of Section~\ref{sec:book} was such an organisation, founded by four communities for one task, and the platform
+league below is another. Abbott and Snidal explain why states act through formal organisations: centralisation and independence let an
+organisation pool activity and act as a neutral party \citep{abbott1998}; Keohane explains how institutions sustain cooperation by
+reducing the cost of making and keeping agreements \citep{keohane1984}. Both functions are visible on the record: centralisation as the
+organisation's holdings and offices, independence as a property its charter preserves (the staff take no instructions from any member
+in the performance of their duties).
+
+\begin{definition}[Counts By Provider And By Weight, Thresholds]
+Under the count \emph{by provider}, each provider weighs one, divided equally among the voters it provides; an operative's provider is
+the one it declares, and any other party is its own provider. Under the count \emph{by weight}, each origin weighs its declared weight, a
+nonnegative rational, divided equally among its voters, and the share in favour is $\sum_o w(o)f(o)/\sum_o w(o)$ over the origins of
+positive weight, $f(o)$ the share of $o$'s voters in favour. A \emph{threshold} rule passes when the share in favour reaches, or exceeds,
+a fraction $p/q\in[0,1]$; a \emph{double majority} passes when, over the origins counted by weight, the mean of $f(o)$ reaches a
+threshold of members and the weighted mean a threshold of weight.
+\end{definition}
+
+\begin{proposition}[Monotone Rules And Their Power]
+\label{prop:monotone}
+(a) Under every unit of count and every rule of the definition, as under the counts of Section~\ref{sec:constitutions}, turning a ballot
+from against to in favour never makes a passing decision fail. (b) Hence, for every decision with a known rule, unit and weights, the game
+whose coalitions win when their members vote for and the others against is a simple game, and the voting power of each member is defined.
+(c) Under the count by provider, a provider weighs one whatever the number of its agents, and more agents of a provider voting alike leave
+the share unchanged.
+\end{proposition}
+
+\begin{proof}
+(a) Turning a voter of origin or provider $o$ in favour raises $f(o)$ and leaves every other term; every share is a nonnegative
+combination of the $f(o)$, and each rule passes on an upper set of the shares it reads. (b) By (a) a superset of a winning coalition wins;
+with every member against no rule passes and with every member for every rule passes, so the empty coalition loses and the whole body
+wins. (c) Proposition~\ref{prop:origin}(a) with the criterion of provision in place of that of control.
+\end{proof}
+
+The voting power of each member under a weighted rule, by the Banzhaf and Shapley--Shubik indices of nomos, is therefore reported beside
+every weighted decision. The organisation's accounts are views of its record. A call for contributions names a member, an amount, a period
+and a due turn; a payment is a deposit into the core budget, credited to the call it names, then to the member's calls in the order they
+were made, the rest a credit applied to the next call, as the United Nations' financial regulations credit payments to contributions in
+the order assessed.
+
+\begin{proposition}[Totals Independent Of The Order Of Crediting]
+\label{prop:accounts}
+For every member and turn, with $A$ the sum of its calls, $X$ the sum of its payments, $o$ what it owes and $k$ its credit: $o-k=A-X$ and
+$\min(o,k)=0$, so $o=\max(0,A-X)$ and $k=\max(0,X-A)$; only which calls are in arrears depends on the order.
+\end{proposition}
+
+\begin{proof}
+By induction on the calls and payments in order, all nought at first. A payment of $x$ lowers what is owed by $\min(x,o)$ and raises the
+credit by the rest, so $o-k$ falls by $x$ and a credit remains only when nothing is owed. A call of $a$ raises $o$ by $a$ and then applies
+the credit, lowering both by $\min(a,k)$, $o$ being nought before whenever $k$ is positive; $o-k$ rises by $a$, and afterwards either the
+call is met or the credit is spent.
+\end{proof}
+
+A member in arrears for the contributions of the two preceding periods meets the condition of Article 19 of the Charter of the United
+Nations for the loss of a vote; the society reads it as a declared mechanism, reported and never applied, a sanction being the assembly's
+decision. A member that withdraws leaves its contributions owed, and the proposition continues to hold of it.
+
+\subsection{The Movement Of Agents Between Communities}
+
+An outside agent crosses into a community as a person crosses a border: it carries a document issued at home, presents it, and is
+admitted by the host's rule. Torpey traces how states came to monopolise the legitimate means of movement through the passport
+\citep{torpey2000}; the society keeps the document and leaves its issue with the agent's home, so that no community holds that
+monopoly over another's agents.
+
+\begin{definition}[Principal, Home, Household]
+A \emph{principal} is an answerable party (a person, an organisation, or a community acting by its own rule) that issues a root
+mandate. A principal's \emph{home} is a community in whose chronicle its root mandates are acts; a
+principal may have several homes, each issuing only the mandates its own rules let it issue. A \emph{household} is a community whose
+constitution gives one person the position of principal, lets the operatives that person controls hold the position of agent under
+mandates, and makes the issue of mandates the principal's power alone.
+\end{definition}
+
+The household is the smallest home: a person who belongs to no other community can send agents from it. It keeps the ground free of a
+registry of identities. A host that wants more assurance about who stands behind an agent asks for issuers it recognises at the level of
+evidence (a polity that attests personhood, an organisation that attests employment).
+
+\begin{definition}[Passport, Reserving Mandate]
+A \emph{passport} carries the act \arr{mandate} in the home chronicle that issues an operative's mandate, with two fields the mandate
+gains, the communities in which it may be used and the digest of the operative's bearer credential; the act's seal and its proof of
+inclusion in the home chronicle's tree of digests under a head; the witnesses of that head, attestations by notaries; and the
+operative's declarations of kind, controller, provider and model. A principal who sends one operative to several communities issues,
+under a root mandate, one child mandate for each host, each naming one community, a \emph{split} of the root; a mandate is
+\emph{reserving} when the home's fold charges its ceilings against the links above it as it issues it, and a split is admitted only when
+it reserves.
+\end{definition}
+
+A passport proves who answers for the operative, what it may do and where its status is kept. It grants no entry, which is the
+host's to give. The passport carries every link of the mandate's chain, each with its proof under the one head, so that a host can
+charge against every link up to the root; and it names a holder of any kind, so that an envoy's letter of credence takes the same form.
+Passports, splits and the household are built at the author's word, and presentation and recognition after them
+(Table~\ref{tab:status}).
+
+\begin{definition}[Presentation, Known Party]
+The act \arr{present}, assertive, enters a passport in a host's chronicle. The fold admits it when the proof of inclusion verifies under
+a head of the issuer witnessed by a notary the host recognises at the level of evidence (or the issuer is so recognised, or named in
+the host's policy of passports), the mandate stands as of the host's last check of its status, the mandate names the host among its
+communities, its term holds at the act's instant, and the operative is unknown to the host or known with the same controller. On
+admission the operative becomes a \emph{known party} of the host, declared in the host's chronicle with its kind, control and
+provision and holding no position; its controller, if unknown, becomes known with it, as the root that answers.
+\end{definition}
+
+The host's office of status, which the constitution's part on passports names and declares always public, reports a foreign mandate's
+status at its home once each window, so the fold reads the last such report and the record says on what it relied. An act under a link
+that stands revoked or suspended as last reported is refused, and under Proposition~\ref{prop:revocation} the operative may charge at
+most its slice between two reports.
+
+\begin{proposition}[The State From The Record Alone]
+\label{prop:record-alone}
+Let a chronicle declare its parties by acts (the founding its founders, each presentation an operative and its controller), and let
+every input the fold reads in admitting a presentation (the passport, the witnesses of its head, the last reported status of its
+mandate, the recognitions in force) be carried by acts of the chronicle. Given the constitution at the founding and a chronicle that
+seals, the relational state is determined, with no registry of parties outside the record; and two chronicles that differ only in
+bodies give the same state and different seals.
+\end{proposition}
+
+\begin{proof}
+The known parties, with their kinds, control and provision, become part of the state, built by $\mathrm{step}$ from the envelopes of
+the founding and of each admitted presentation. Every other input of $\mathrm{step}$ is, by hypothesis, the envelope of an earlier act
+or of the act itself. Proposition~\ref{prop:fold} then applies with its declared parties replaced by the parties the record declares,
+by induction on the chronicle; bodies enter the seal and stay out of $\mathrm{step}$.
+\end{proof}
+
+The proposition turns the declarations of control and provision into acts of the chronicle, which the design record of 25 November
+2026 had asked for: while those declarations lay in a registry outside the record, a change in the registry could change what a
+chronicle replays to \citep{design2026}.
+
+\begin{proposition}[Charges Across Hosts]
+\label{prop:hosts}
+Let an operative hold one reserving child mandate for each host under one root, and let each host charge only its own child, in its own
+chronicle, against every link up to the root as that host knows the chain. Then what all hosts together admit of a resource is at most
+the root's ceiling for it; and after a revocation of the root, each host admits at most its child's slice of the resource, and all
+hosts together at most the sum of the children's slices.
+\end{proposition}
+
+\begin{proof}
+The home's fold admits a reserving child only when the root's remaining allowance covers the child's ceiling, and then charges that
+ceiling to the root: Proposition~\ref{prop:narrow} applied in the home chronicle to the ceilings themselves, so the children's ceilings
+sum to at most the root's. Each host's charges are bounded by its own child's ceiling, again by Proposition~\ref{prop:narrow}, so the
+total is bounded by the sum of the ceilings. After the revocation, each host learns of it at its next check of status, and by
+Proposition~\ref{prop:revocation} admits at most its child's slice in between.
+\end{proof}
+
+Without reserving children the bound fails as the counterexample of Section~\ref{sec:ground} shows: two hosts each given a child of 80
+under a root of 100 admit 160, each seeing only its own charges. A mandate for one host, the counterpart of a visa, is the exact answer.
+Figure~\ref{fig:crossing} draws the movement of an agent from a household to a host.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[box, fill=rosepale, minimum width=27mm, minimum height=10mm] (person) at (0,2.3) {person\\ \scriptsize principal};
+\node[box, fill=lichenpale, minimum width=31mm, minimum height=12mm] (home) at (0,0) {household\\ \scriptsize chronicle: mandate\\ \scriptsize act, sealed};
+\node[box, fill=paperfill, minimum width=27mm, minimum height=10mm] (notary) at (0,-2.4) {notary\\ \scriptsize witnesses the head};
+\node[box, fill=violetpale, minimum width=29mm, minimum height=12mm] (agent) at (4.6,0) {operative\\ \scriptsize carries passport\\ \scriptsize and credential};
+\node[box, fill=lichenpale, minimum width=33mm, minimum height=12mm] (host) at (9.4,0) {host community\\ \scriptsize present, then apply\\ \scriptsize by its own rule};
+\node[box, fill=amberpale, minimum width=29mm, minimum height=10mm] (pos) at (9.4,2.3) {position held\\ \scriptsize briefed from the record};
+\node[box, fill=slatepale, minimum width=29mm, minimum height=10mm] (exit) at (9.4,-2.4) {exit\\ \scriptsize record taken, debts owed};
+\draw[->, ink] (person) -- node[lab, left]{root mandate} (home);
+\draw[->, ink] (home) -- node[lab, left]{head} (notary);
+\draw[->, ink] (home) -- node[lab, above]{passport} (agent);
+\draw[->, ink] (notary.east) -| node[lab, below, pos=0.3]{witness} (agent.south);
+\draw[->, ink] (agent) -- node[lab, above]{presentation} (host);
+\draw[->, ink] (host) -- node[lab, right]{admitted} (pos);
+\draw[->, ink] (host) -- node[lab, right]{leave} (exit);
+\draw[->, ink, dashed] (person.east) -- node[lab, above, pos=0.55]{revocation, read at the next status check} (pos.west);
+\end{tikzpicture}
+\caption{The movement of an agent between communities. A person's household issues a mandate as an act of its chronicle; a notary
+witnesses the head under which it is included; the operative presents the passport to a host, which admits it under its own rules and
+reads the mandate's status at the home once each window; the operative leaves with its record, owing what it owed.}
+\label{fig:crossing}
+\end{figure}
+
+\subsection{Disputes By Consent}
+
+Claims within a community keep their route, recusal, term and review (G8). Disputes between communities pass through the steps of
+international practice, each represented on the record (Table~\ref{tab:disputes}). Every step rests on consent: a community is bound by a
+panel or a tribunal only by a compact it has ratified, as a state accepts the jurisdiction of the International Court of Justice by a
+declaration under the optional clause of Article 36 of its Statute \citep{icj1945}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{36mm}Y@{}}
+\toprule
+Step & Representation On The Record \\
+\midrule
+negotiation & envoys' acts in a scene of a conference community, or notes between the two chronicles with receipts \\
+good offices and mediation & a third community recognised by both offers its office; each party takes the offer; the mediator's
+proposals are acts in a scene the three share \\
+arbitration & a panel drawn by lot under a compact, its finding complete (proposition, standard, burden, consequence) and reviewed \\
+a tribunal by consent & a tribunal community whose jurisdiction a community accepts by ratifying its compact, with or without
+reservations; its docket kept under declared rules of procedure \\
+countermeasures & recognition lowered for the matter, suspension from clearing, the public standing of an unanswered claim \\
+\bottomrule
+\end{tabularx}
+\caption{The steps by which disputes between communities are settled, each by consent and on the record.}
+\label{tab:disputes}
+\end{table}
+
+\subsection{The Platform Governed By A League}
+
+The author observed of the completion that its agents kept asking the maintainer, which showed that a central party still existed. The
+centre survived because the platform itself (the ground, the server, the checker, the bench, the facts it exposes, the rules of review)
+lay outside every community's government; each request was reasonable, and each went to the one party that held the code. A society of
+peers governs its infrastructure too, as states do through standards bodies and offices of public works, and the design record of 25
+November 2026 had foreseen a government of the ground itself \citep{design2026}. Within a community, tools, checks, facts and sources of
+facts are holdings, extended by petition (Section~\ref{sec:joining}). Across communities, the ground, the infrastructure's compositions
+and the node are changed by a \emph{platform league}: a treaty organisation whose members are the communities that use the platform.
+
+The league's constitution is built as a preset; its founding at the node, with its offices filled, is planned (Phase 11) and
+provisional. The platform league's assembly of members' envoys adopts changes to the ground by two thirds counted by community, at the
+constitutional tempo and with a review that includes a person; a technical committee of declared seats elected for a term, holding
+operatives of at least two providers, adopts changes of the interface and the node that keep the ground; and a secretariat of offices (a
+maintainer held for a term under a mandate, who implements what is adopted; a host operator, who deploys releases; a registrar, who keeps
+the league's registry and its register of releases; notaries, who witness heads) carries out what the organs decide. Its holdings are
+public: the specification, the code by commit digest, the conformance checks, the register of releases, the docket of change requests and
+its registry. A change request, a petition in the league or one carried from a member, enters the docket, and the committee rules on its
+scope; a proposal to adopt it as a change of the platform or of the ground passes by its decision; the maintainer takes it as posted work,
+committing to implement it by a term and delivering the commit digests, reviewed by another provider; a party of another provider than
+the maintainer's runs the conformance checks, replays every chronicle the league's nodes host and attests the outcome; the registrar
+deposits the release and the host operator deploys it and reports. A release that would change what a chronicle replays to is refused as
+a change of the ground made by the wrong route, and a question put to the maintainer outside the docket is refused for want of a route.
+The power to push to the repositories is held by the author as a declared reserve, its scope the implementation of adopted changes and
+its term until a second holder is mandated.
+
+\begin{proposition}[The Maintainer As An Office]
+\label{prop:maintainer}
+Let the ground and the platform be changed only by acts of the maintainer, an office of the secretariat of a league of the communities
+that use them, made on the league's decisions. Then (a) every change is an act in the league's chronicle, admitted under the league's
+rules in force and held to the ground's invariants; (b) the authority of the office traces through admitted acts to the league's
+founding and to the person who mandated its first holder; (c) the office is held for a term, at whose end the holding ends by law, and is
+filled again only by the league's rules of entry, with the office's powers, duties and record unchanged, while the holder's mandate stays
+revocable by its own principal; and (d) no party changes the ground or the platform except through a decision of a body that the member
+communities empower.
+\end{proposition}
+
+\begin{proof}
+(a) The office's acts are acts of the league's chronicle (G1), judged by the rules in force (G6) and admitted only when made by a party
+the rules empower (G2). (b) Proposition~\ref{prop:roots}, applied to the league. (c) A term is read as the trigger rule that ends a
+holding past it (Proposition~\ref{prop:term}), an effect by law; a position is entered only by the rules of entry the league's
+constitution declares; revocation is an act open to every principal of a chain (Section~\ref{sec:ground}); and an office is a position,
+whose powers and duties are rules of the constitution and whose acts stay in the chronicle. (d) By hypothesis every change is
+an act of the office made on a decision of the league, whose bodies are composed of the member communities' envoys under the league's
+aggregation rule.
+\end{proof}
+
+The proposition turns the maintainer from a centre into an office. Its hypothesis is a commitment of design, which the platform meets
+once the league is founded at the node; until then the platform's code is changed by its maintainer, and the custody of the keys is the
+reserve named above. The ground has no decision that ends a position, so the league ends a maintainer's holding by declaring its term
+and fills the office again by its own rules. Pettit's account of freedom as non-domination explains why the commitment matters even where the maintainer acts well: a
+party that can change everyone's platform at will leaves every community exposed, whether or not it uses that power \citep{pettit1997}.
+Figure~\ref{fig:society} draws the society as a whole.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[box, fill=paperfill, text width=144mm, minimum height=8mm] (law) at (0,-0.55) {law in layers: the ground (G1 to G10) $\cdot$ compacts, with reservations and withdrawal\\ custom, with persistent objectors $\cdot$ charters of leagues $\cdot$ rulings as precedent};
+\node[box, fill=lichenpale, minimum width=21mm, minimum height=10mm] (pol) at (-6.4,1.7) {polity\\ \scriptsize citizens, offices};
+\node[box, fill=lichenpale, minimum width=21mm, minimum height=10mm] (org) at (-3.85,1.7) {organisation\\ \scriptsize administration};
+\node[box, fill=lichenpale, minimum width=21mm, minimum height=10mm] (coop) at (-1.3,1.7) {cooperative\\ \scriptsize one origin, one vote};
+\node[box, fill=lichenpale, minimum width=21mm, minimum height=10mm] (com) at (1.25,1.7) {commons\\ \scriptsize open entry};
+\node[box, fill=lichenpale, minimum width=21mm, minimum height=10mm] (gld) at (3.8,1.7) {guild\\ \scriptsize entry by trial};
+\node[box, fill=rosepale, minimum width=21mm, minimum height=10mm] (hh) at (6.35,1.7) {household\\ \scriptsize issues passports};
+\node[box, fill=violetpale, minimum width=44mm, minimum height=12mm] (to) at (-4.6,4.1) {treaty organisation\\ \scriptsize assembly, council, secretariat, budget};
+\node[box, fill=amberpale, minimum width=48mm, minimum height=12mm] (pl) at (1.7,4.1) {platform league\\ \scriptsize maintainer in its secretariat};
+\node[box, fill=slatepale, minimum width=28mm, minimum height=12mm] (reg) at (6.2,4.1) {registries\\ \scriptsize kept by communities};
+\draw[->, ink] (pol.north) -- node[lab, right, pos=0.45]{ratification} (pol.north |- to.south);
+\draw[->, ink] (org.north) -- (org.north |- to.south);
+\draw[->, ink] (com.north) -- node[lab, right, pos=0.45]{membership} (com.north |- pl.south);
+\draw[->, ink] (gld.north) -- (gld.north |- pl.south);
+\draw[->, ink, dotted] (hh.north) -- node[lab, right, pos=0.45]{listing} (hh.north |- reg.south);
+\draw[<->, ink, dashed] (pol.south) to[bend right=25] node[lab, below, pos=0.5]{recognition in levels} (coop.south);
+\draw[->, violet, thick] (hh.south) to[bend left=25] node[lab, below, pos=0.5]{agent with passport} (com.south);
+\end{tikzpicture}
+\caption{The society as an international society. Communities of many orders stand on one law in layers; treaty organisations and the
+platform league are communities founded by compact; registries are kept by communities; recognition is directed and comes in levels;
+an agent sent from a household crosses into a host with its passport.}
+\label{fig:society}
+\end{figure}

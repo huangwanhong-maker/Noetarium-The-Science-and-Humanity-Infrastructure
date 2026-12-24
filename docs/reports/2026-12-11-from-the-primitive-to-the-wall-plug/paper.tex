@@ -1,0 +1,207 @@
+% Technical Note: Towards Simulators of Emerging Computing and Their Energy Profiling from an Integrative Dynamical Systems View.
+% Written directly in LaTeX. Build with build.sh (XeLaTeX and BibTeX). Every number that reports a result is set by the macro
+% \val from numbers.tex, and every table of results is input from tables/, both written by values.py from the results kept
+% in the study's record (research/experiments/2026-12-11-from-the-primitive-to-the-wall-plug/results); an undefined value
+% stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf,BoldItalicFont=lmmonolt10-boldoblique.otf]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing,shapes.geometric}
+\definecolor{citepink}{HTML}{983765}
+\definecolor{ink}{HTML}{222222}
+\definecolor{rule}{HTML}{8C8C8C}
+\definecolor{paper}{HTML}{F7F1EE}
+% The stages' inks, as the figures and the workbench give them (figures.py, STAGE_INKS)
+\definecolor{stcore}{HTML}{B8577A}\definecolor{streadout}{HTML}{1F99C7}\definecolor{stencoding}{HTML}{7F5F96}
+\definecolor{stmemory}{HTML}{5469B4}\definecolor{stdrive}{HTML}{C18434}\definecolor{stcontrol}{HTML}{917CA2}
+\definecolor{stcooling}{HTML}{1C8580}\definecolor{stconsumables}{HTML}{617209}\definecolor{stidle}{HTML}{8C654F}
+\definecolor{stembodied}{HTML}{6E9A65}\definecolor{stverification}{HTML}{9A9196}
+\tikzset{
+  box/.style={draw=ink, rounded corners=1.5pt, fill=white, inner sep=5pt, align=center, font=\small, text width=#1},
+  box/.default={34mm},
+  arrow/.style={-{Stealth[length=2.2mm]}, draw=ink, thin},
+  lab/.style={font=\footnotesize, fill=white, inner sep=1.5pt, align=center}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=citepink,urlcolor=citepink]{hyperref}
+\usepackage{bookmark}
+
+\newcommand{\paperkeywords}{physical computing, unconventional computing, dynamical systems, reservoir computing, energy accounting, wall-plug energy, interval analysis, thermodynamics of computation, climate computing}
+
+\hypersetup{
+  pdftitle={Technical Note: Towards Simulators of Emerging Computing and Their Energy Profiling from an Integrative Dynamical Systems View},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Technical note},
+  pdfkeywords={\paperkeywords}}
+
+\pagestyle{plain}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+% Pages are filled to the foot: a paragraph's skip may stretch a little, and a page of floats alone is made only when
+% its floats nearly fill it, so that a tall figure otherwise heads a page with text beneath it.
+\setlength{\parskip}{0.5\baselineskip plus 3pt minus 1pt}
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{0}
+\setcounter{totalnumber}{3}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value named #1}\fi}
+\input{numbers}
+\makeatletter
+% A table's body, read by TeX's own \input so that \bottomrule may follow it inside the table
+\newcommand{\tablebody}[1]{\@@input #1 }
+\makeatother
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{lemma}[definition]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{caveat}{Caveat}
+
+% Identifiers in type of fixed width, which may break after a dot or an underscore (experiments' ids and profiles' keys are long)
+\ExplSyntaxOn
+\tl_new:N \l__note_code_tl
+\NewDocumentCommand{\code}{m}{
+  \tl_set:Nn \l__note_code_tl {#1}
+  \tl_replace_all:Nnn \l__note_code_tl {.} {.\allowbreak}
+  \tl_replace_all:Nnn \l__note_code_tl {\_} {\_\allowbreak}
+  \tl_replace_all:Nnn \l__note_code_tl {-} {-\allowbreak}
+  \tl_replace_all:Nnn \l__note_code_tl {/} {/\allowbreak}
+  \texttt{\l__note_code_tl}
+}
+\ExplSyntaxOff
+% The marks of a verdict, drawn so that no font need hold them: superior, inferior, undecided
+\DeclareRobustCommand{\vsup}{\tikz[baseline=0pt]\fill[ink] (0,0) -- (1.3ex,0) -- (0.65ex,1.15ex) -- cycle;}
+\DeclareRobustCommand{\vinf}{\tikz[baseline=0pt]\fill[ink] (0,1.15ex) -- (1.3ex,1.15ex) -- (0.65ex,0) -- cycle;}
+\DeclareRobustCommand{\vund}{\tikz[baseline=0pt]\draw[ink, line width=0.5pt] (0.6ex,0) -- (1.2ex,0.6ex) -- (0.6ex,1.2ex) -- (0,0.6ex) -- cycle;}
+\newcommand{\stage}[1]{\textit{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{E}
+\DeclareMathOperator{\PUE}{PUE}
+
+\title{\LARGE\textbf{Technical Note: Towards Simulators of\\ Emerging Computing and Their Energy Profiling\\ from an Integrative Dynamical Systems View}}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+\textbf{Background.} Physical computing uses the dynamics of a material system to realise a computational task. Assessing its
+energy requirements requires a consistent account of the task, output accuracy, utilisation and supporting equipment.
+Comparisons based on the computational primitive alone leave these conditions unresolved.
+
+\textbf{Methods.} We develop a framework that combines dynamical models with interval-valued energy accounts. Restricted
+encoding and readout maps specify the computation, while declared error and success criteria define the accounting workload.
+The account includes signal conversion, control, communication, thermal management, waiting, verification and amortised
+fabrication. Parameters retain their evidence grades and sources, and incomplete accounts identify their missing terms.
+For coordinatewise monotone models, we establish endpoint bounds; models with competing parameter effects receive enclosing
+bounds. Sensitivity analysis relates comparative verdicts to stage contributions, baseline assumptions and utilisation.
+Model-based studies examine device-level systems, matrix products under declared error targets, and reservoir performance under
+changes in size, random seed and observation noise.
+
+\textbf{Results.} The arithmetic midpoint of the core-share enclosure is below 1\% in \val{core-below-1pc} of
+\val{n-core-booked} evaluated accounts with a priced core. Controllers, standby power and thermal equipment frequently determine the estimate. Comparisons
+change when the digital baseline includes its own overheads or uses a task-specific circuit. Energy intervals for competing
+matrix-product implementations overlap even when each implementation improves on its declared scalar reference. Accuracy
+requirements further restrict feasible operating points: phase errors accumulate in the optical mesh, and the crossbar
+requires increasing converter precision as its size grows. Reservoir gains depend on the task and operating regime;
+observation noise removes the gains found at the tested low-noise operating points.
+
+\textbf{Implications.} Energy claims for emerging computing require explicit system boundaries, workload definitions,
+accuracy criteria and reference algorithms. The present estimates are conditional on model structure and predominantly
+assumed parameter ranges. Calibration should prioritise the parameters that determine comparative verdicts, particularly
+controller power, standby power and the utilisation of the displaced digital hardware. The framework supports auditable
+comparisons and identifies the measurements needed to strengthen them.
+
+\medskip
+{\noindent\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\textbf{Keywords:} \paperkeywords\par}
+\end{abstract}
+
+\paragraph{License.} Copyright © 2026 Wanhong HUANG. The text and diagrams are offered under the
+\href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons Attribution-NonCommercial 4.0 International
+licence (CC BY-NC 4.0)}. The software and results behind the note keep the project repository's MIT licence. The monograph
+it tests is the author's own, under CC BY 3.0 IGO.
+
+\paragraph{AI Disclosure Statement.} Claude (Anthropic), operating as a coding agent under the author's direction, assisted
+with simulator implementation, the original numerical studies, figures and the initial manuscript. Codex (OpenAI), with
+parallel editorial and technical review agents, assisted with the subsequent academic revision, including the abstract,
+argument structure, mathematical assumptions, proofs, diagrams and document verification. This revision uses the recorded
+study outputs and does not constitute an independent replication or hardware measurement. Computational claims remain tied
+to the study's recorded inputs, outputs and checks (Appendix~\ref{app:reproduction}). The human author directs the inquiry,
+accepts the arguments and retains sole scholarly responsibility for the manuscript and its circulation.
+
+\input{sections/00-front}
+\tableofcontents
+
+\input{sections/01-introduction}
+\input{sections/02-dynamical}
+\input{sections/03-workbench}
+\input{sections/04-account}
+\input{sections/05-hardware}
+\input{sections/05a-verification}
+\input{sections/06-implementation}
+\input{sections/07-claims}
+\input{sections/08-primitive}
+\input{sections/09-verdicts}
+\input{sections/10-systems}
+\input{sections/10a-moves}
+\input{sections/10b-size}
+\input{sections/10c-onetask}
+\input{sections/10d-accuracy}
+\input{sections/10e-reservoirs}
+\input{sections/11-climate}
+\input{sections/12-limits}
+\input{sections/13-conclusion}
+
+\begingroup
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\appendix
+\input{sections/14-appendices}
+\input{sections/16-validation}
+
+\end{document}

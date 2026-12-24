@@ -1,0 +1,67 @@
+\section{Stochastic Grammar}\label{sec:grammar}
+
+A \emph{stochastic grammar} puts a law on the productions of Section~\ref{sec:formal}. At each step of a derivation in
+the order of growth it reads a context $\gamma_l(H, x)$ at the face $x$ in front (Section~\ref{sec:levels}) and draws an
+\emph{outcome} $o$: a letter to glue, or $\dashv$ to close the face (at the start, a root letter). One machine,
+\code{Growth}, replays a canonical word into these steps, its \emph{events}, and grows a word from drawn events, so that
+what a grammar is asked to predict, and from what, is the same in learning and in sampling. A grammar \emph{at level
+$l$} is the law $P_l(o \mid \gamma_l)$; the probability of a derivation is the product of the probabilities of its
+events.
+
+\subsection{Probability Law and Estimation}
+
+Each level backs off to the one before by a hierarchical Dirichlet scheme \citep{mackay1995hierarchical}. With
+$c_l = \gamma_l(H, x)$ the context at level $l$ and $o$ an outcome,
+\[
+P_l(o \mid c_l) \;=\; \frac{n(c_l, o) + \alpha_l\, P_{l-1}(o \mid c_{l-1})}{n(c_l) + \alpha_l},
+\qquad
+P_{-1}(o \mid m) \;=\; \frac{n(o)}{N_m + \eta_m},
+\]
+where $n$ counts events of the training words, $N_m$ those at faces of $m$ atoms, and $\eta_m/(N_m + \eta_m)$ is
+kept for a letter never seen on a face of that size. The escape is set in closed form by leave-one-out,
+$\eta = S(N-1)/(N-S)$ for $S$ the outcomes seen once, and each $\alpha_l$ by leave-one-out over a grid from
+$10^{-3}$ to $10^{3}$. There is nothing else to fit: every probability is a ratio of counts.
+
+A grammar may be \emph{conditioned on what fits}: letters that would overload their apex or an atom of the face are
+given probability nought and the rest are renormalised. By Proposition~\ref{prop:validity} every complete word of a
+conditioned grammar is a molecule.
+
+The bits of a word are $-\log_2$ of the product of the probabilities of its events. A production the grammar never
+saw costs the escape and is counted apart, since the letter itself is then not paid for; such molecules are reported
+with every result.
+
+\subsection{Code Length of Canonical Words}
+
+A grammar gives a probability to a word, and a molecule has many words, of which the reading is one. The bits of the
+reading therefore bound the bits of the molecule from above:
+\[
+-\log_2 P(\text{molecule}) \;=\; -\log_2 \sum_{w \text{ spells it}} P(w) \;\le\; -\log_2 P(\text{its reading}).
+\]
+The sum is not computed here. Instead we measure the slack that matters for a code. Let $c$ be the probability that a
+word drawn from the grammar is complete, spells a molecule, and is the canonical reading of the molecule it spells.
+The law restricted to such words and divided by $c$ is a law on molecules, and under it every molecule costs
+$\log_2(1/c)$ fewer bits than its reading. We estimate $c$ by drawing words and reading back what they spell
+(Section~\ref{sec:generation}), and report the bits of readings with this correction beside them.
+
+\subsection{Branching-Process Structure of the Context-Free Level}
+
+\begin{proposition}\label{prop:branching}
+The context-free grammar estimated by relative frequency from a finite collection of words is a multitype
+Galton--Watson process whose types are the faces. Its mean matrix has spectral radius below one, and the expected
+number of atoms of a word and its expected bits are the collection's means.
+\end{proposition}
+
+The first part is the theorem of \citet{chi1999statistical} for probabilistic context-free grammars; the second
+follows from counting faces by the type that opened them (Appendix~\ref{app:proofs}). So the mean size is right by
+construction. The \emph{law} of sizes is another matter: the total progeny of a branching process near criticality
+is broad, whatever the sizes in the collection were. A grammar that reads the span or the room is no longer a
+branching process, since events at two faces depend on each other through the molecule; but no face oversees the
+whole, and the same breadth is to be expected.
+
+\begin{caveat}
+Valence here is read from the state of the molecule, not carried in the nonterminals as Proposition~\ref{prop:budgets}
+could carry it. In the encoding of
+\citet{kajino2019molecular}, where atoms are hyperedges, an atom is made by one rule with all its bonds and valence
+costs nothing. With atoms as vertices, an atom lies on several faces waiting in the queue, and the valence it has left
+is shared among them: the law then depends on the order in which faces are served, which is why that order is fixed.
+\end{caveat}

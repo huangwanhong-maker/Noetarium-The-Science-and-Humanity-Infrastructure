@@ -1,0 +1,137 @@
+\section{Comparison of Substrates for Matrix--Vector Multiplication}
+\label{sec:onetask}
+
+Choosing hardware for a climate-model emulator requires direct comparisons between candidate substrates on a common task.
+The analysis therefore compares implementations of an $N\times N$ matrix--vector product, a major component of
+machine-learned emulators. The candidate models are the interferometer mesh (Clements's rectangle \citep{clements2016optimal}, a complex matrix set by its singular value
+decomposition), the memristive crossbar (a tile of conductances read through its
+wires, solved exactly by Kirchhoff's laws) and the lossy product of ch.~33 (an analytical model of a product of light with its
+converters, every figure the chapter's). The comparisons use $N$ values of \val{one-sizes}, within the mesh simulator's admitted range.
+
+\subsection{Comparison with a Common Digital Reference}
+
+The mesh's matched baseline is a complex product in fp32, more than the common task requires. Here all three are booked against
+one baseline, the int8 processor performing the same real product: $2N^2$ operations, with the $N^2$ weights and the two vectors read
+once at 8 bits. The crossbar's and the lossy product's own matched baselines are exactly this one, and the checks confirm that the three
+baselines' accounts are equal at each size. Table~\ref{tab:onetask} gives the verdicts and each run's own accuracy.
+
+\begin{table}[!t]
+\centering\small
+\caption{One $N \times N$ product on three substrates, each against the int8 processor performing the same real product: the verdict
+at the wall plug and the low end of its ratio, and each run's accuracy in its own measure (the mesh's fidelity to the matrix
+specified for it, which with its errors at their default zero is its insertion loss alone; the crossbar's worst column error; the
+bits that the lossy product's detected light supports, of the 8 its converters are declared at).}
+\label{tab:onetask}
+\begin{tabular}{@{}rllllll@{}}
+\toprule
+& \multicolumn{2}{l}{Interferometer mesh} & \multicolumn{2}{l}{Memristive crossbar} & \multicolumn{2}{l}{Lossy product} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$N$ & Verdict & Fidelity & Verdict & Error & Verdict & Bits \\
+\midrule
+\tablebody{tables/one-task.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against the processor all three gain with $N$, as Section~\ref{sec:size} found for each alone. The mesh is undecided at
+$N = 4$ (low end \val{one-mesh-lo-4}) and superior from 8, its low end reaching \val{one-mesh-lo-32} at 32. The crossbar's low
+end runs from \val{one-xb-lo-4} to \val{one-xb-lo-32}, and the lossy product's from \val{one-wall-lo-4} to
+\val{one-wall-lo-32}. Their standings differ. The mesh's account is complete. The crossbar declares no energy of making and the
+lossy product no standby, so their verdicts hold only on what is declared. Their accuracies are not measured alike here
+(Section~\ref{sec:accuracy} measures the first two with their errors switched on). The mesh's
+fidelity, \val{one-mesh-fid-4} at 4 and \val{one-mesh-fid-32} at 32, is its insertion loss and nothing else, since its
+fabrication errors are zero by default (Section~\ref{sec:size}): up to a known gain its product is exact. The crossbar's worst
+column error, \val{one-xb-err-4} at 4 and \val{one-xb-err-32} at 32, is its converter's rounding at a worst-case full scale. The
+lossy product's detected light supports \val{one-wall-bits} bits at every width, short of the 8 its converters are declared
+at, a photon-budget estimate of precision: ch.~33's claim that it supports 8 bits fails. Digital energy is priced with int8 operations; quantisation and accumulation error for its real-valued output remain outside
+the simulation. The comparison therefore retains substrate-specific quality measures.
+
+\subsection{Pairwise Energy Ratios with Shared Parameters}
+
+Where the model identifies a common component parameter, the induced dependence between substrate accounts must be retained
+in their energy ratio. The mesh and the crossbar declare
+\val{one-mesh-xb-ntied} figures over the same interval from the same source: \val{one-mesh-xb-tied}. The mesh and the lossy
+product share \val{one-mesh-wall-tied}, and the crossbar and the lossy product \val{one-xb-wall-tied}. Treated independently, such a
+figure could take its low end on one side and its high end on the other: one converter technology at its best in the mesh and
+at its worst in the crossbar, one facility at two efficiencies. Independent interval division then yields an enclosure that can include inconsistent combinations of the shared
+parameters. The following condition permits evaluation of the exact ratio range with those parameters tied.
+
+\begin{proposition}[Shared figures]
+\label{prop:shared}
+Let two accounts $E_1$ and $E_2$ be positive on the box $B = B_T \times B_1 \times B_2$, where $E_i$ depends on the shared
+figures $x_T \in B_T$ and on its own figures $x_i \in B_i$, and each satisfies the hypothesis of
+Proposition~\ref{prop:exact}. Suppose that each shared figure $t$ enters each $E_i$, all other figures fixed, as an affine
+function of $g_t(t)$, where $g_t$ is the same monotone function on both sides. Then the range of $E_1/E_2$ over $B$ is
+\[
+\Big[\, \min_{v} \frac{\min_{B_1} E_1(v, \cdot)}{\max_{B_2} E_2(v, \cdot)},\ \ \max_{v} \frac{\max_{B_1} E_1(v, \cdot)}{\min_{B_2} E_2(v, \cdot)} \,\Big],
+\]
+the extrema over the vertices $v$ of $B_T$. Each inner extremum is attained at a corner of $B_i$ by Proposition~\ref{prop:exact}.
+\end{proposition}
+
+\begin{proof}
+Fix every figure but one shared figure $t$ and write $s = g_t(t)$. Then $E_1/E_2 = (\alpha + \beta s)/(\gamma + \delta s)$ with
+$\gamma + \delta s > 0$ on the interval, whose derivative $(\beta\gamma - \alpha\delta)/(\gamma + \delta s)^2$ has one sign;
+so the ratio is monotone in $t$. Given any point of $B$, move the shared figures one at a time to whichever end of their
+intervals does not lower the ratio; it does not decrease, and ends at a vertex $v$ of $B_T$. Hence the supremum over $B$ is the
+largest, over the vertices, of the supremum over $B_1 \times B_2$ with $x_T = v$. With $x_T$ fixed the two accounts share no
+figure, so that supremum is $\max E_1(v, \cdot) / \min E_2(v, \cdot)$, each attained at a corner. The infimum is symmetric.
+\end{proof}
+
+The shared figures here meet the condition. A converter's figure of merit, the memory's energy per bit, the energy of making
+and the $\PUE$ enter every stage they reach linearly. The utilisation and the lifetime enter as affine functions of their
+reciprocals: the idle stage through $(1 - u)/u$, the embodied through $n t/(L u)$, whenever a run is shorter than the device's
+life used, as every run here is by many orders of magnitude (Appendix~\ref{app:formulas}). The study also checks the conclusion against the
+engines. At \val{one-checks} random interior points of the shared figures for each pair and size, \val{one-checks-all} in
+all, the exact range with those figures pinned lies inside the range the vertices give.
+
+Table~\ref{tab:onepairs} and Figure~\ref{fig:onetask} give the comparisons. Treating the shared figures as one narrows each ratio
+by \val{one-narrow-min} to \val{one-narrow-max} decades but decides none of the comparisons. At every size, each pair is undecided on the
+declared figures: the three substrates, each superior to the processor at most sizes, cannot be ranked against one another. The missing stages could act in one direction only. The crossbar's making, if declared, could only raise its total, and the
+lossy product's standby only its own; on what is declared, every comparison is open.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{onetask.pdf}
+\caption{One $N \times N$ product on three substrates. Left: each substrate's energy per product at the wall plug beside the
+int8 processor's, as intervals with their geometric middles. Right: the ratio of each pair's totals (the first named over the
+second), with the figures both declare alike taken as one figure (dark) and with every figure treated independently (light); the line is
+parity.}
+\label{fig:onetask}
+\end{figure}
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{The three substrates against one another: the range of the ratio of their totals at the wall plug (the first named
+over the second) with the figures they declare alike taken as one, the enclosure with every figure treated independently, and the single
+figures whose measurement could decide the comparison, each pinned at the end of its interval that would decide it
+(\textsuperscript{=} a shared figure, \textsuperscript{1} the first substrate's, \textsuperscript{2} the second's).}
+\label{tab:onepairs}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}L{37mm}r>{\raggedright\arraybackslash}L{19mm}>{\raggedright\arraybackslash}L{19mm}Y@{}}
+\toprule
+Pair & $N$ & Shared figures as one & Every figure independent & Decisive single measurement \\
+\midrule
+\tablebody{tables/one-task-pairs.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The ranges have a direction. As $N$ grows, the mesh's range shifts toward a higher energy for the mesh: against the crossbar its low end rises from \val{one-mesh-xb-lo-4} to \val{one-mesh-xb-lo-32}, and against the lossy product
+from \val{one-mesh-wall-lo-4} to \val{one-mesh-wall-lo-32}. Its holding power and its laser, the stages that lead
+its account, grow with the number of interferometers, $N(N - 1)$, and with the light lost along a deeper mesh. At $N = 32$ a
+single measurement could establish that the mesh costs more than either. Against the crossbar the deciding figure is the converters' shared figure of merit
+at its low end, or the crossbar's detector energy at its low end. Against the lossy product any of \val{one-mesh-wall-32-decides}
+figures could decide it, among them the memory's energy at its low end and the mesh's own converters at their high end. Between the
+crossbar and the lossy product no single figure decides at any size. No single figure could establish the mesh as the lower in energy of a
+pair.
+
+\subsection{Decision Criteria for a Fixed Computational Task}
+
+Superiority to a common processor establishes no ordering among the candidate substrates. Their pairwise comparison must
+also preserve shared parameters: treating them independently widens the enclosure by up to \val{one-narrow-max} decades
+and can conceal a decided comparison. In the present case, the energy intervals leave the candidates unranked. Their
+reported accuracies likewise lack a common measurement basis: one records
+only a loss that a gain undoes, because the mesh's fabrication errors are switched off; one records a converter's rounding at a
+worst-case range; one is a budget of photons. A choice among them depends on their accuracies being measured alike, each substrate with its
+own errors switched on, at the accuracy the task requires; the account then states what each costs at that accuracy.
+Section~\ref{sec:accuracy} does so for the mesh and the crossbar. For an emulator whose products are hundreds wide, none of the three, as modelled here,
+reaches that width: the mesh admits 32 modes, and ch.~33's window closes at $N = \val{wall-upper}$.

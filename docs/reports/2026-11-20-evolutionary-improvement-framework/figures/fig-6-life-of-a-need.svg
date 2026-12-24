@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-label="The life of a need as a sequence of acts">
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#3F3247"/></marker>
+    <marker id="lilac" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#6C57A6"/></marker>
+    <marker id="orchid" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#93497F"/></marker>
+    <marker id="rose" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#B04A72"/></marker>
+    <marker id="moss" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#4B7254"/></marker>
+    <marker id="sand" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#8F7242"/></marker>
+    <marker id="mute" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#6A5A75"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#4F78A8"/></marker>
+    <style>
+      text { font-family: 'Source Serif 4', Georgia, 'Cambria Math', 'STIX Two Text', serif; fill: #241B2B; }
+    </style>
+  </defs>
+  <rect width="720" height="440" fill="#FFFFFF"/>
+  <line x1="62" y1="42" x2="62" y2="430" stroke="#B5A7BF" stroke-width="0.9" stroke-dasharray="2 3"/>
+  <rect x="16" y="12" width="92" height="28" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="62" y="30.25" font-size="12.5" text-anchor="middle">source</text>
+  <line x1="181.2" y1="42" x2="181.2" y2="430" stroke="#B5A7BF" stroke-width="0.9" stroke-dasharray="2 3"/>
+  <rect x="135.2" y="12" width="92" height="28" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="181.2" y="30.25" font-size="12.5" text-anchor="middle">producer</text>
+  <line x1="300.4" y1="42" x2="300.4" y2="430" stroke="#B5A7BF" stroke-width="0.9" stroke-dasharray="2 3"/>
+  <rect x="254.39999999999998" y="12" width="92" height="28" rx="2.5" fill="#F6F1E8" stroke="#8F7242" stroke-width="1"/>
+  <text x="300.4" y="30.25" font-size="12.5" text-anchor="middle">ground</text>
+  <line x1="419.6" y1="42" x2="419.6" y2="430" stroke="#B5A7BF" stroke-width="0.9" stroke-dasharray="2 3"/>
+  <rect x="373.6" y="12" width="92" height="28" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="419.6" y="30.25" font-size="12.5" text-anchor="middle">challenger</text>
+  <line x1="538.8" y1="42" x2="538.8" y2="430" stroke="#B5A7BF" stroke-width="0.9" stroke-dasharray="2 3"/>
+  <rect x="492.79999999999995" y="12" width="92" height="28" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="538.8" y="30.25" font-size="12.5" text-anchor="middle">carrier</text>
+  <line x1="658" y1="42" x2="658" y2="430" stroke="#B5A7BF" stroke-width="0.9" stroke-dasharray="2 3"/>
+  <rect x="612" y="12" width="92" height="28" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="658" y="30.25" font-size="12.5" text-anchor="middle">steward</text>
+  <path d="M65,72 H297.4" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="181.2" y="66" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">1 need, bounty</text>
+  <path d="M184.2,106 H297.4" fill="none" stroke="#6C57A6" stroke-width="1.1" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="240.79999999999998" y="100" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">2 artefact</text>
+  <path d="M184.2,140 H297.4" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="240.79999999999998" y="134" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">3 claim, stake</text>
+  <rect x="276.4" y="160" width="48" height="22" rx="2.5" fill="#F6F1E8" stroke="#8F7242" stroke-width="1"/>
+  <text x="300.4" y="174.91" font-size="11.5" text-anchor="middle">fact</text>
+  <text x="268.4" y="175" font-size="11.5" text-anchor="end">4</text>
+  <path d="M416.6,214 H303.4" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="360" y="208" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">5 counterexample</text>
+  <path d="M303.4,248 H416.6" fill="none" stroke="#8F7242" stroke-width="1.1" marker-end="url(#sand)"/>
+  <text x="360" y="242" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">6 verdict</text>
+  <path d="M297.4,282 H184.2" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="240.79999999999998" y="276" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">7 bounty</text>
+  <path d="M535.8,316 H303.4" fill="none" stroke="#3F3247" stroke-width="1.1" marker-end="url(#ink)"/>
+  <text x="419.59999999999997" y="310" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">8 carrying, premium</text>
+  <path d="M297.4,350 H184.2" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="240.79999999999998" y="344" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">9 premium</text>
+  <path d="M303.4,384 H655" fill="none" stroke="#6C57A6" stroke-width="1.1" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="479.2" y="378" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">10 record</text>
+  <path d="M655,418 H184.2" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="419.6" y="412" font-size="11.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">11 payment on harvest</text>
+</svg>

@@ -1,0 +1,13 @@
+\begin{figure}[!t]\centering
+\begin{tikzpicture}[font=\small\sffamily,box/.style={draw=accent,fill=soft,rounded corners=2pt,align=center,minimum height=11mm,text width=32mm},arrow/.style={-{Stealth[length=2.2mm]},draw=ink}]
+\node[box] (s) at (0,0) {Delegate's\\Spoken Objection};
+\node[box] (a) at (4.6,0.95) {Chair's\\Live Hearing};
+\node[box] (b) at (4.6,-0.95) {Recorder's\\Audio Capture};
+\node[box] (c) at (9.2,-0.95) {Remote Member's\\Later Playback};
+\node[box,dashed,fill=white] (m) at (9.2,0.95) {Remote Member's\\Muted Live Feed};
+\draw[arrow] (s.east) -- (a.west);
+\draw[arrow] (s.east) -- (b.west);
+\draw[arrow] (b.east) -- (c.west);
+\end{tikzpicture}\par
+\caption{Auditory Access To A Delegate's Objection. Arrows identify paths through which its sound reached a witness or recorder. The dashed box marks the live channel through which the remote member received no audio.}\label{fig:objection}
+\end{figure}

@@ -1,0 +1,156 @@
+% Generative Grammar Representations
+% A proposal paper with a formal model and prototypes, written directly in LaTeX. Build with build.ps1 (XeLaTeX
+% and BibTeX). Every number that reports a result is set by the macro \val from numbers.tex, which numbers.py
+% writes from the results the prototypes keep in the design folder of the repository; an undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,patterns,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% A warm, gentle palette; the figures' inks keep a contrast of at least 4.5 against the paper.
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{orchid}{HTML}{9B5A8F}
+\definecolor{orchidpale}{HTML}{F1E3EE}
+\definecolor{rose}{HTML}{B5476F}
+\definecolor{rosepale}{HTML}{F7DDE6}
+\definecolor{sage}{HTML}{4F7A5A}
+\definecolor{sagepale}{HTML}{E2EEE4}
+\definecolor{sand}{HTML}{8A6A2F}
+\definecolor{paperfill}{HTML}{FBF7FA}
+\tikzset{
+  act/.style={draw=ink, fill=paperfill, rounded corners=1.5pt, minimum height=8mm, minimum width=12mm, inner sep=2pt, align=center, font=\footnotesize},
+  reserved/.style={act, fill=rosepale, double=paperfill, double distance=1.1pt},
+  nonterm/.style={draw=orchid, fill=orchidpale, dashed, rounded corners=3pt, minimum height=8mm, minimum width=14mm, inner sep=2pt, align=center, font=\footnotesize},
+  art/.style={circle, fill=ink, inner sep=1.3pt},
+  ext/.style={circle, draw=ink, fill=white, inner sep=0.6pt, font=\scriptsize},
+  flow/.style={-{Stealth[length=1.7mm]}, ink, thick},
+  thin flow/.style={-{Stealth[length=1.5mm]}, ink},
+  note/.style={font=\scriptsize, text=ink, align=center}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={Generative Grammar Representations for Autonomous Evolutionary Algorithms in Large-Scale Projects},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Proposal paper},
+  pdfkeywords={generative grammar, evolutionary computation, generative encoding, genotype-phenotype map, development, grammar induction, process mining, language-model agents, generativity, evolvability}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for the key #1}\fi}
+\input{numbers.tex}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\Gen}{\mathrm{Gen}}
+\newcommand{\Dev}{\mathrm{Dev}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Generative Grammar Representations for Autonomous Evolutionary Algorithms in Large-Scale Projects}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Living things continue by copying a compact heritable material and growing from it, through a costly development,
+a body far larger than the material itself. This proposal paper carries that mechanism into the evolution of
+large projects, such as a codebase, a research programme or a body of writing made by people and language-model
+agents. Each individual of the population holds a compact generative material, a weighted grammar, from which a
+development derives a project; variation and selection act on the grammar. When a project is made by agents, the
+grammar may be induced from the record of its acts: which agent asked which agent for what, what a person asked,
+what was generated, committed and accepted, and how the workspace grew. The paper reads, from the biology of
+development and evolvability, the mechanisms by which life prolongs generativity through heritable material, each
+with what an algorithm can take from it and where the analogy ends. Its major part is formal. A record is an
+event--coupling--primitive complex whose vertices are events of many kinds, typed by an ontology; the schema of
+records is a category, verified by the infrastructure's foundation of category theory. A grammar of records has
+terminals, nonterminals and productions that replace a nonterminal cell at its boundary events; derivation generates
+records, reduction parses them, a group fixes when two patterns are one rule, and induction compresses records and
+merges what it found. Two versions of the grammar follow from two representations of a record: a geometric version,
+a variant of the geometric graph grammars of Fiser and colleagues, reads a record drawn in the plane of time and lanes
+and tells the rhythm of work from its tempo; a spin-foam version weighs each derivation by a state sum over the
+record's 2-complex, which weighs its closed shells, factorises over the derivation when faces stay within productions,
+and turns a weighted grammar into a probabilistic one with the same distribution. A model of worth and cost follows:
+development by a machinery under an environment, with draws keyed by address; generativity, the expected product of
+being new, holding and being the project's own; reserved acts that only persons perform, kept as holes in every
+derivation; the cost of re-derivation; and the debt of generativity as a divergence, bounded below by its manifest
+part. Twelve propositions are proved. Prototypes at small scale check seven of them and a corollary, evolve a project through three
+epochs of its environment with the cost of re-derivation counted, induce grammars from the commit records of
+\val{p3-repos} repositories, recover a grammar close to a planted one from its records, induce the geometric version
+from records drawn in lanes, and compute the spin-foam version exactly. A companion paper takes up the channels by
+which generativity is carried outside the individual.
+\end{abstract}
+
+\textbf{Keywords:} generative grammar; evolutionary computation; generative encoding; genotype--phenotype map;
+development; grammar induction; process mining; language-model agents; generativity; evolvability.
+
+\clearpage
+% The front note stands on one page: its unnumbered headings are set closer than those of the body.
+{\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.1ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.3\baselineskip}
+\input{sections/00-front.tex}
+\clearpage}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\bigskip
+
+\input{sections/01-introduction.tex}
+\input{sections/02-background.tex}
+\input{sections/03-life.tex}
+\input{sections/04-grammars.tex}
+\input{sections/045-versions.tex}
+\input{sections/05-generativity.tex}
+\input{sections/06-prototypes.tex}
+\input{sections/07-discussion.tex}
+
+\appendix
+\input{sections/08-appendices.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

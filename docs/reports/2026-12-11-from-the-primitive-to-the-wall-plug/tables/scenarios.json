@@ -1,0 +1,68 @@
+[
+ {
+  "label": "as booked, against the matched baseline",
+  "superior": 14,
+  "undecided": 18,
+  "inferior": 80
+ },
+ {
+  "label": "every fp32 baseline made int8",
+  "superior": 14,
+  "undecided": 18,
+  "inferior": 80
+ },
+ {
+  "label": "baseline's arithmetic 1,000 times cheaper",
+  "superior": 14,
+  "undecided": 18,
+  "inferior": 80
+ },
+ {
+  "label": "its controller, memory and standby 1,000 times cheaper",
+  "superior": 14,
+  "undecided": 15,
+  "inferior": 83
+ },
+ {
+  "label": "its making 1,000 times cheaper",
+  "superior": 14,
+  "undecided": 17,
+  "inferior": 81
+ },
+ {
+  "label": "the whole baseline 10 times cheaper",
+  "superior": 6,
+  "undecided": 23,
+  "inferior": 83
+ },
+ {
+  "label": "the whole baseline 100 times cheaper",
+  "superior": 1,
+  "undecided": 23,
+  "inferior": 88
+ },
+ {
+  "label": "a hard-wired circuit in its place",
+  "superior": 0,
+  "undecided": 24,
+  "inferior": 88
+ },
+ {
+  "label": "substrate used 1% of the time, baseline always busy",
+  "superior": 12,
+  "undecided": 16,
+  "inferior": 84
+ },
+ {
+  "label": "both used 1% of the time",
+  "superior": 21,
+  "undecided": 10,
+  "inferior": 81
+ },
+ {
+  "label": "every figure at its midpoint (a point estimate)",
+  "superior": 22,
+  "undecided": 0,
+  "inferior": 90
+ }
+]

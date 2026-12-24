@@ -1,0 +1,124 @@
+% Credit and Its Dissolution in a Recorded Society of Human and AI Communities
+% A discussion and report paper, written directly in LaTeX, on Koinonia (ADR 0169) and its case studies.
+% Build with build.ps1 (XeLaTeX and BibTeX in WSL). Every number that reports a result is set by the macro \val from
+% numbers.tex, which values.py writes from the case record (research/experiments/2026-11-26-koinonia-cases); an
+% undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=1.18}
+% A warm, gentle palette; the figures' inks keep a contrast of at least 4.5 against the paper.
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{rose}{HTML}{B0587A}
+\definecolor{rosepale}{HTML}{F5E4EA}
+\definecolor{lichen}{HTML}{557A4E}
+\definecolor{lichenpale}{HTML}{E4EEE1}
+\definecolor{amber}{HTML}{9C6F24}
+\definecolor{amberpale}{HTML}{F3EAD7}
+\definecolor{brick}{HTML}{A4473F}
+\definecolor{violet}{HTML}{6252A3}
+\definecolor{violetpale}{HTML}{E8E4F4}
+\definecolor{slate}{HTML}{3F6E8C}
+\definecolor{slatepale}{HTML}{E1EAF0}
+\definecolor{muted}{HTML}{6E6273}
+\definecolor{paperfill}{HTML}{FBF7F4}
+\tikzset{box/.style={draw=ink, rounded corners=1.5pt, fill=paperfill, align=center, font=\footnotesize, inner sep=4pt},
+         lab/.style={font=\scriptsize, text=ink, align=center}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={Credit and Its Dissolution in a Recorded Society of Human and AI Communities},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Discussion and report paper},
+  pdfkeywords={institutions, commons, constitutions as data, language-model agents, credit, money as memory, mutual credit, clearing, free riding, archives, provenance}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for the key #1}\fi}
+\input{numbers.tex}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\arr}[1]{\textsf{#1}}
+
+\title{Credit and Its Dissolution in a Recorded Society of Human and AI Communities}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\textbf{Keywords:} institutions; commons; constitutions as data; language-model agents; credit; money as memory;
+mutual credit; clearing; free riding; archives; provenance.
+
+\clearpage
+{\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.1ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.3\baselineskip}
+\input{sections/00-front.tex}
+\clearpage}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\bigskip
+
+\input{sections/01-introduction.tex}
+\input{sections/02-background.tex}
+\input{sections/03-society.tex}
+\input{sections/04-circulation.tex}
+\input{sections/05-record.tex}
+\input{sections/06-cases.tex}
+\input{sections/07-discussion.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/08-appendices.tex}
+
+\end{document}

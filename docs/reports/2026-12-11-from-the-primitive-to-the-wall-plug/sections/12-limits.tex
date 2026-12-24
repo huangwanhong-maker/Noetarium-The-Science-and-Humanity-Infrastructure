@@ -1,0 +1,64 @@
+\section{Evidential and Methodological Limits}
+\label{sec:limits}
+
+\paragraph{Declared parameters bound the empirical interpretation.} Every energy estimate is computed from a model or a declared
+parameter. The profiles use grade-C assumptions; device parameters carry grades B or C. The formal
+verdicts hold throughout their declared intervals under the account's hypotheses. Their empirical relevance depends on whether
+those intervals adequately represent the intended hardware and operating conditions.
+
+\paragraph{Simulator fidelity is conditional on the underlying model.} The simulators inherit their models' approximations,
+including strip theory's treatment of wakes, reduced reaction kinetics and idealised device behaviour. Checks against a model
+establish implementation consistency within that model. Transfer to a physical substrate requires separate validation.
+
+\paragraph{Implementation discrepancies remain in the reported record.} Reading the adapters alongside their simulators for
+Appendix~\ref{app:families} identified discrepancies that the existing checks had missed. The active-nematic run disables
+self-propulsion and noise; its ten repetitions are identical, so a success proportion of 1 supplies only a deterministic
+consistency check. The observer workload counts samples from two sensors although the run reads one, overstating readout
+requirements. The slime-mould account takes core power from a separate two-source run and applies it to the six-source network.
+The microcosm adapter expresses integration steps and dilution rates per hold, whereas the simulator interprets them per day;
+the units coincide at the default one-day hold. The elastic reservoir leaves boundedness of its NARMA10 stream unchecked.
+The Kerr-comb model string omits the dispersion factor of ½ present in its simulator. The waste-heat reservoir uses a declared
+stand-in flux law. The reported results retain these discrepancies to preserve correspondence with the recorded execution;
+correction and re-execution constitute further domain work.
+
+\paragraph{Operating-point coverage limits extrapolation.} The default catalogue study evaluates each experiment at its
+specified operating point. The size study repeats ten workloads over problem size (Section~\ref{sec:size}), accounting for a
+result at the quality achieved by each run; accuracy varies across that study. Matched-tolerance accounting is confined to the
+crossbar, where converter width varies and cell programming is exact. The digital product's numerical error is unmodelled; int8 operand precision alone does not establish a relative product-error bound.
+The comparison therefore matches a declared analogue-error target to a stated digital energy model. Mesh fabrication error is evaluated separately from
+calibration energy, and the lossy optical product lacks an error model (Section~\ref{sec:accuracy}). The reservoir study varies
+size for eight reservoirs and observation noise for four, using five seeds per condition
+(Section~\ref{sec:reservoir-growth}). Size and noise are evaluated separately. The quantum reservoir's approach to parity
+extrapolates beyond the accounted sizes. Latency enters through declared comparison deadlines and has no separate scaling
+study. Cross-substrate comparison uses a matrix product on three implementations (Section~\ref{sec:onetask}); conclusions about
+pairwise substrate ordering are restricted to that task.
+
+\paragraph{Baseline selection remains scenario-dependent.} The digital reference is a scalar 45~nm core using 32-bit floating
+point or 8-bit integers. Accelerator and learned-algorithm baselines require further study (Section~\ref{sec:climate}).
+Workload estimates of digital operations and memory traffic come from each substrate's adapter. For the Ising comparisons,
+these estimates can represent exhaustive search or annealing with restarts; the reference is accounted as succeeding on every
+attempt. The alternative processors, specialised circuits, annealer success rates and delay lines in Section~\ref{sec:moves}
+are declared scenarios with grade-C parameters. The reservoir's trained readout is a digital weighted sum assigned to the
+controller's declared power budget; its operations have no separate energy entry.
+
+\paragraph{Additive device models restrict coupled behaviour.} Hardware parameters are independent except for explicit ties
+through zones, supplies, sources and drive devices. Transient thermal dynamics, load dependence beyond the device model, and
+feedback between processing speed and cooling require additional declarations or coupled models.
+
+\paragraph{System assemblies provide case studies.} Device-level accounts cover three systems selected from three of the
+eighteen substrate families. The parameter sweeps also omit fault records attached to their evaluated points
+(Section~\ref{sec:systems}), limiting interpretation of the swept regions.
+
+\paragraph{Seed variation receives descriptive analysis.} The seed study evaluates twenty seeds per reservoir and reports
+counts and ranges. These summaries have no associated significance test. Two diverging NARMA10 streams are excluded from
+the reported comparisons.
+
+\paragraph{Environmental coverage is confined to energy.} Robot-swarm simulation remains unimplemented, and the language family
+retains provisional status. The domain separately records material supply, toxicity, reuse, operating conditions and end of
+life; this study evaluates energy alone. Emissions assessment requires the additional data identified in
+Section~\ref{sec:climate}.
+
+\paragraph{Source authorship limits independent confirmation.} The assessed claims originate in the author's texts, and the
+simulators were developed by an agent under the author's direction. A failed claim is reported as a finding about those texts;
+a supported claim establishes consistency within this development process. Independent review and physical measurement are
+required for external confirmation.

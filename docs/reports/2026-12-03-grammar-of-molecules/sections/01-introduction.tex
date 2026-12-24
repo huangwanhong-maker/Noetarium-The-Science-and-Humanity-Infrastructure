@@ -1,0 +1,88 @@
+\section{Introduction}\label{sec:introduction}
+
+\subsection{Motivation}
+
+A structural formula is a sentence. It is well formed or it is not (carbon takes four bonds, a ring must close), and
+when it is well formed it means something: the substance boils at some temperature, absorbs at some wavelength, binds
+or does not bind a protein. Chemists have long spoken of both sides. The rules of valence are a syntax in all but
+name, and group additivity \citep{benson1958additivity} is a compositional semantics: a property of the whole is a sum
+over its parts, corrected where the parts are strained by how they are joined.
+
+The question of this paper is how far a \emph{generative grammar} carries both sides. A grammar says how well-formed
+sentences are made, step by step; a stochastic grammar says also which are likely; and a compositional semantics reads
+a meaning off the steps. For strings the theory is old. For molecules, which are graphs with cycles, three things have
+to be decided before the question can be put: what a letter is, what a derivation is, and which derivation is
+\emph{the} derivation of a molecule.
+
+\subsection{Approach}
+
+\textbf{Alphabet.} A molecule is written one atom at a time. Each atom after the first is the apex of
+a cone over a \emph{face} already present: one earlier atom, or two that are joined, or three that are pairwise
+joined. The cone joins the apex to each atom of its face by a bond, or by a \emph{virtual} edge that is no bond. A cone
+over one atom is an edge, over two a triangle, over three a tetrahedron, so the molecule is a complex of simplices of
+dimension one to three glued along faces. A chain is a sequence of edges. A ring is a fan of triangles: benzene is one
+bond and four triangles, whose three chords are virtual. A cage is built with tetrahedra.
+
+\textbf{Derivation.} Faces wait in a queue; at the face in front either a
+cone is glued or the face is closed. Those events, in order, are the derivation, and the context of an event is what
+can be read of the molecule so far.
+
+\textbf{Canonical form.} Of the many ways to write a molecule, one is chosen by rules that depend only on
+the molecular graph, so that a molecule is one word and its probability under a grammar is a number that can be
+computed and compared.
+
+None of this is new mathematics. The graphs that can be written with faces of at most $k$ atoms are the graphs of
+treewidth at most $k$; the word is a tree decomposition and an elimination order \citep{rose1970triangulated,
+bodlaender1998partial}; a grammar that glues cones is a hyperedge replacement grammar of bounded rank
+\citep{drewes1997hyperedge}; and grammars read off the tree decompositions of molecules exist
+\citep{kajino2019molecular,kraev2019probabilistic,sun2025foundation}. What those grammars do differently is keep a
+ring whole, as one letter. Their alphabets then grow with the collection, a ring system never seen cannot be derived,
+and a molecule has many derivations among which none is preferred. Section~\ref{sec:related} sets out the differences.
+
+\subsection{Contributions}
+
+\begin{enumerate}
+\item \textbf{Normal form and residue.} Molecules as words of simplices of dimension at most three, one
+atom to a production, with a canonical reading (Section~\ref{sec:words}). The exact treewidth of every molecule of
+three collections is computed, and the molecules that have no such reading are counted and explained
+(Section~\ref{sec:corpora}): the reading asks that the molecule stay connected while it is written, and a few cages of
+treewidth three, cubane among them, cannot meet that within faces of three atoms.
+\item \textbf{Formal grammar.} The grammar that derives the words, stated as a grammar of hyperedge replacement: a
+terminal alphabet of simplices, nonterminals that are faces with a count, three schemata of productions (a root, a glue
+of one simplex on a face, the closing of a face), sentential forms, derivations and the language
+(Section~\ref{sec:formal}). Derivations in a fixed order of growth correspond one to one to words, so that a molecule's
+canonical reading is one derivation; the levels of context are functions on sentential forms; valence, read from the
+molecule as it grows, can instead be carried in the nonterminals as budgets, which gives the language of valid molecules
+by hyperedge replacement explicitly. The grammars learned from three collections are counted and listed.
+\item \textbf{Context levels evaluated by code length.} A stochastic grammar at nested levels: the face alone, which is
+context-free; the letter that opened the face, a refinement that is still context-free; the length of the ring a
+closure would make and the valence left on the face's atoms, which read the state of the molecule; and the number of
+atoms so far, the one context that is not local. Each level is judged by the bits it needs for molecules it did not
+learn from, within a collection and across collections (Section~\ref{sec:ladder}). We say what those bits are a code
+of, and measure the slack.
+\item \textbf{Generative capacity of context.} By Courcelle's theorem the constraints of valence and of ring size
+keep a language of bounded treewidth context-free. Context therefore changes the probabilities and the size of the
+grammar, never the set of molecules that can be derived (Section~\ref{sec:courcelle}). The ladder is a ladder of laws.
+\item \textbf{Sampling evaluation.} Molecules drawn from each level are judged by an independent
+toolkit: their validity, their repetition, their sizes and how far their distribution lies from held-out molecules
+(Section~\ref{sec:generation}). The grammars of local context get the sizes of molecules wrong, and we show why and
+what repairs it.
+\item \textbf{Compositional semantics by rung.} Eight computed properties of QM9 are read as sums over the parts of a derivation,
+at levels that parallel the ladder (Section~\ref{sec:semantics}). The test of interest compares molecules made of
+exactly the same atoms and bonds: any difference between them is, by construction, a matter of how they are put
+together, and we measure how much of it the derivation's productions tell.
+\item \textbf{Grammar variants.} The grammar fixes an equivalence before it learns anything: renumbering, so that mirror
+images share a derivation. Three variants that carry more are stated formally, each a change to one part of the grammar
+(Section~\ref{sec:variants}): letters that carry an orientation, nonterminals that are orbits under the symmetries of
+the molecule so far, and letters labelled by the rigid motion that places their apex. The first is built: on all of
+ZINC250k its words separate exactly the configurations RDKit separates, every pair of stereoisomers among them.
+\end{enumerate}
+
+\subsection{Scope}
+
+The grammar is not a competitive generative model. Its richest level needs \val{moses-ratio-lm} times the bits that a
+neural language model of SMILES strings needs (Section~\ref{sec:ladder}), and the paper says so with the numbers. The grammar is offered as an instrument: a
+small, exact description of local chemical syntax whose every probability is a ratio of counts, against which one can
+ask how much of a collection's regularity is local, how much a given context is worth, and how much of a property
+follows from composition alone. Nor is it claimed that simplices are the right alphabet; Section~\ref{sec:discussion}
+discusses others.

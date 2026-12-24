@@ -1,0 +1,214 @@
+\section{Energy Accounting for Verified Results}
+\label{sec:account}
+
+\subsection{Formulation of the Account from Profiles and Workloads}
+
+The unit of account is a \emph{verified result}, defined by a task's required answer, accuracy and checking procedure.
+This unit connects energy expenditure to the computational specification. Repeated noisy runs may be averaged to reach a
+target error, a stochastic solver may require repeated attempts to reach a declared confidence, and the output may require
+a digital check. The account prices these requirements from the workload and the declared profile; its calculation is
+distinct from executing the task's verifier.
+
+\begin{definition}[Profile, workload, account]
+\label{def:account}
+A \emph{profile} $P$ is a finite set of keys $k$, each with an interval $I_k = [\ell_k, u_k]$, a grade (A measured, B
+derived from a datasheet, a published measurement or a model, C declared) and a source. A \emph{workload} $W$ is what one run
+reports (Section~\ref{sec:workbench}). Write $x \in B = \prod_k I_k$ for a point of the box of declared figures. The
+\emph{account} books one verified result in eleven stages $s \in \mathcal J$, $E(x) = \sum_{s} E_s(x)$, with the
+repetitions
+\begin{equation}
+\label{eq:repetitions}
+n=\begin{cases}
+\max\!\left\{1,\Big\lceil (\sigma/\tau)^2 \Big\rceil\right\},
+  & \text{averaging to root-mean-square error }\tau,\\[3pt]
+\Big\lceil \dfrac{\ln\delta}{\ln(1-p)}\Big\rceil,
+  & \text{success with confidence }1-\delta,
+\end{cases}
+\end{equation}
+or $n = 1$ when repetition is unnecessary. The averaging rule assumes independent, zero-mean errors with variance at most
+$\sigma^2$, with $\sigma \ge 0$ and target root-mean-square error $\tau > 0$. The success rule assumes independent attempts
+with a fixed success probability $p \in (0,1)$ and a target failure probability $\delta \in (0,1)$; a stated lower bound on
+$p$ gives a conservative repetition count. For $p=1$, a single attempt suffices. For $p=0$, no finite repetition count
+meets the success target.
+\end{definition}
+
+The averaging rule controls random error under its stated assumptions. A persistent bias requires a separate contribution
+to the error budget. When a simulator reports an aggregate prediction error, applying this rule additionally assumes that
+the reported error represents the repeatable random component to be reduced. These assumptions belong to the accounting
+scenario and require validation for a physical implementation.
+
+The stage structure follows the physical implementation in Figure~\ref{fig:square}, extending from the primitive to its
+supporting equipment. It separates costs grouped within the monograph's earlier account \citep{huang2026eccc}:
+
+\begin{enumerate}
+  \item \stage{encoding}: converting each input into the medium, by a digital-to-analogue converter at Walden's figure of merit
+  and a transducer at its efficiency;
+  \item \stage{core}: the primitive, the energy the run dissipates where the model computes it, otherwise operations times energy
+  per operation, otherwise power times duration;
+  \item \stage{readout}: reading each output, by a detector at its efficiency and an analogue-to-digital converter;
+  \item \stage{memory and I/O}: bits moved to and from memory and to a host;
+  \item \stage{drive}: what holds the medium in its working state (bias, fields, phase heaters, pumps) at its source's
+  efficiency, and the losses of the source that feeds the primitive (a laser's wall-plug inefficiency), so that the core keeps
+  only the primitive's energy;
+  \item \stage{control}: the classical controller, running with each run, and calibration spread over the results between
+  calibrations;
+  \item \stage{cooling}: lifting the heat left at a cold stage to the room, at a fraction of Carnot's coefficient;
+  \item \stage{consumables}: the embodied energy of what a run uses up (reagents, cells, cryogens), over the runs it serves;
+  \item \stage{idle}: the standby power while the substrate waits between results;
+  \item \stage{verification}: the digital check of a result;
+  \item \stage{embodied}: making the device and its materials, spread over the results of its lifetime.
+\end{enumerate}
+
+The per-run stages carry the factor $n$; the electrical stages (all but consumables and embodied) carry the facility's
+$\PUE$; idle carries $(1-u)/u$ of the active time at utilisation $u$. With $L>0$, $0<u\le1$ and $t\ge0$, the embodied-energy
+allocation uses the lifetime share $\min\{1,n t/(L u)\}$. This convention allocates at most the declared fabrication and
+materials energy to a result when its required service time exhausts the assumed lifetime. Appendix~\ref{app:formulas}
+gives every stage's formula and Appendix~\ref{app:keys} the
+\val{n-keys} keys a profile may declare, with each one's stage, unit and direction.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=-1mm,
+  stagebox/.style={draw=ink,fill=white,text width=27mm,minimum height=5mm,inner sep=2pt,align=left,font=\footnotesize},
+  desc/.style={text width=59mm,align=left,font=\footnotesize,anchor=west},
+  factor/.style={text width=43mm,align=left,font=\footnotesize,anchor=west}]
+  \node[font=\small\bfseries,anchor=west] at (0,-8) {Stage};
+  \node[font=\small\bfseries,anchor=west] at (35,-8) {Accounted process};
+  \node[font=\small\bfseries,anchor=west] at (100,-8) {Allocation factor};
+  \draw[rule] (0,-4)--(150,-4);
+  \foreach \name/\y/\description/\allocation in {
+    Core/0/primitive dissipation/{$n$},
+    Encoding/7/input conversion/{$n s_{\rm in}$},
+    Readout/14/output detection and conversion/{$n s_{\rm out}$},
+    {Memory and I/O}/21/data transfer and storage/{$n$},
+    Drive/28/maintenance of the working medium/{$n$},
+    Control/35/sequencing and calibration/{run and calibration shares},
+    Idle/42/waiting between accepted results/{$nt(1-u)/u$},
+    Verification/49/declared output checking/{per accepted result},
+    Cooling/56/heat removal between thermal zones/{$Q(T_h/T_c-1)/f$},
+    Consumables/63/material consumed during trials/{$n/\mathrm{reuse}$},
+    Embodied/70/fabrication and material allocation/{$\min\{1,nt/(Lu)\}$}} {
+      \node[stagebox,anchor=west] at (0,\y) {\name};
+      \node[desc] at (35,\y) {\description};
+      \node[factor] at (100,\y) {\allocation};
+  }
+\end{tikzpicture}
+\caption{Structure of the energy account. Repetitions $n$, sample counts, utilisation $u$, lifetime $L$ and reuse determine
+how process costs are assigned to an accepted result. Cooling depends on its declared heat load and efficiency. The facility
+multiplier applies to the electrical terms. Embodied energy uses the capped lifetime allocation in the implementation.
+Appendix~\ref{app:formulas} gives the full formulas and their units.}
+\label{fig:stages-chain}
+\end{figure}
+
+\subsection{Treatment of Missing and Zero Costs}
+
+A stage whose cost is unspecified is reported as \emph{missing}, and its unknown contribution remains outside the numerical
+sum. The reported total then provides a lower bound on the complete account. A stage explicitly declared zero carries a
+reason: for example, the reference profile may prescribe arithmetic without a separate check, operation at room temperature
+may remove the need for a cold stage, or digital inputs may require no conversion. These declarations distinguish an
+assumed absence of expenditure from a gap in the evidence. A photonic controller or a reactor's incubator can therefore
+remain visible as an unresolved cost even when a numerical estimate is unavailable.
+
+\subsection{Exact Bounds under Monotone Parameter Dependence}
+
+The intervals assigned to the inputs define a box of admissible parameter values. Bounding a function over such a box
+generally requires care with repeated variables, whose dependencies can widen an interval enclosure
+\citep{moore2009introduction,jaulin2001applied}. The profile account has a stronger property: consistent monotone dependence
+across stages makes the extremal totals attainable at specified corners.
+
+\begin{proposition}[Exactness]
+\label{prop:exact}
+Let every key $k$ have a direction $d_k \in \{+1, -1\}$ such that every stage $E_s$ is nondecreasing in $x_k$ when $d_k =
++1$ and nonincreasing when $d_k = -1$, the other keys fixed. Write $x^-$ for the corner with $x_k = \ell_k$ where $d_k = +1$
+and $x_k = u_k$ otherwise, and $x^+$ for its opposite. Then each $E_s$ and the whole $E$ attain their minimum and maximum
+over $B$ at $x^-$ and $x^+$:
+\[
+E(B) \subseteq [E(x^-), E(x^+)], \quad \text{both ends attained,} \qquad
+\min_B E = \sum_s \min_B E_s, \quad \max_B E = \sum_s \max_B E_s .
+\]
+\end{proposition}
+
+\begin{proof}
+For any $x \in B$, move the coordinates one at a time from $x$ to $x^-$. Each move takes $x_k$ to the end of $I_k$ that does
+not increase any $E_s$, by the hypothesis on $d_k$; hence $E_s(x^-) \le E_s(x)$ for every $s$, and likewise $E_s(x^+) \ge
+E_s(x)$. The ends are attained, since $x^\pm \in B$. One corner minimises every stage at once, so the minimum of the sum is
+the sum of the minima, and similarly for the maximum.
+\end{proof}
+
+The profile formulas satisfy this hypothesis by construction. Energies, powers, durations, bits, errors, the $\PUE$, the confidence
+and the hot temperature have $d_k = +1$; efficiencies, the utilisation, reuse, the lifetime, the cold temperature, Carnot's
+fraction, the results per calibration, the target error and the probability of success have $d_k = -1$. Each enters every
+stage in its one direction, through products, quotients and the monotone step functions $\lceil\cdot\rceil$ and
+$\max(1,\cdot)$. Utilisation enters both idle and embodied energy in the decreasing direction. Numerical checks evaluate
+the stage bounds at corners and at interior points of 300 random boxes.
+
+Ratios require a separate dependency analysis. A stage's share of the total uses parameters present in both its numerator
+and denominator, so division of their interval endpoints gives an enclosure. For positive totals on independent substrate
+and baseline boxes, the ratio of the accounts has exact endpoint bounds because it is monotone in each total.
+
+\subsection{Comparison with Matched Digital Baselines}
+
+The digital comparison applies the same accounting structure to the reference operations and memory traffic declared by
+the experiment's workload. Its reference hardware is a scalar core at 45~nm, using Horowitz's
+figures for 45~nm at 0.9~V \citep{horowitz2014computing}: in 32-bit floating point (\val{n-baseline-fp32} experiments) an
+addition 0.9~pJ and a multiplication 3.7~pJ at the core, or in 8-bit integers, for results that carry few bits
+(\val{n-baseline-int8}), 0.03~pJ and 0.2~pJ; in either, an instruction's overhead of 10~pJ to 70~pJ booked as control, memory
+from an 8~KB SRAM's 0.16~pJ a bit to DRAM's 40~pJ a bit, a declared standby power and utilisation, the power supply's losses,
+the energy of making the die, and the facility's $\PUE$ from 1.1 to 1.6 \citep{barroso2018datacenter}. This construction
+includes supporting costs on the digital side as well as on the substrate side. For positive totals, with $R =
+E_{\text{baseline}}/E_{\text{substrate}}$ over the product of the two boxes, a substrate is \emph{superior} when $\min R > 1$,
+\emph{inferior} when $\max R < 1$ and \emph{undecided} otherwise. The same ratio of the two cores alone gives the verdict a
+report of the primitive would give.
+
+\begin{corollary}[Verdicts on declared stages]
+\label{cor:verdicts}
+A missing stage can only raise its side's total. Hence a verdict \emph{superior} can be overturned only by a stage missing on
+the substrate's side, and a verdict \emph{inferior} only by one missing on the baseline's.
+\end{corollary}
+
+\begin{proof}
+Each stage is nonnegative, so booking a missing stage can only raise its account's total and both ends of its interval.
+Raising $E_{\text{substrate}}$ lowers $R$ and cannot turn $\max R < 1$ into anything else; raising $E_{\text{baseline}}$
+raises $R$ and cannot turn $\min R > 1$ into anything else.
+\end{proof}
+
+The workbench marks a verdict susceptible to a missing contribution as holding \emph{on what is declared}. It uses
+\emph{complete} when the corollary establishes robustness to the reported missing stages. This status concerns the
+accounting comparison under the declared model and bounds.
+
+\subsection{Physical Lower Bounds on Stage Energy}
+
+Physical lower bounds provide consistency checks for the stages to which their assumptions apply
+(Figure~\ref{fig:floors}):
+
+\begin{itemize}
+  \item $k_B T \ln 2$ per bit erased in the core \citep{landauer1961irreversibility,bennett1982thermodynamics,wolpert2019stochastic},
+  or carried through a channel with thermal noise at encoding and in memory \citep{shannon1949communication};
+  \item for a current read to relative precision $\epsilon$ in a steady state, the thermodynamic uncertainty relation's
+  $2 k_B T / \epsilon^2$ \citep{barato2015thermodynamic,gingrich2016dissipation};
+  \item $8 k_B T \cdot \mathrm{SNR}$ per conversion of $b$ effective bits, $\mathrm{SNR} = 1.5 \cdot 4^b$, the floor set by a
+  sampling capacitor's $k_B T/C$ noise \citep{murmann2008ad}, or $\mathrm{SNR}$ photons of energy $h\nu$ per optical reading;
+  \item Carnot's work for the heat lifted at cooling, and the Gibbs energy a reaction consumes for consumables.
+\end{itemize}
+
+An account whose declared stage energy lies below its applicable floor is flagged as a profile fault. Control, verification
+and device fabrication retain an unspecified physical lower bound in this account. The power delivered into the medium at
+unit efficiency serves as a reference for source losses. Idle energy has a zero lower bound, corresponding to the idealised
+possibility of switching off a waiting substrate.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{floors.pdf}
+\caption{Stage energy intervals for the interferometer-mesh profile (\code{photonics.mesh}). Vertical ticks mark
+applicable physical floors; the cross is the drive's unit-efficiency reference. The computed core energy exceeds its
+Landauer bound and lies below the principal overheads.}
+\label{fig:floors}
+\end{figure}
+
+\subsection{Sensitivity to Utilisation and Parameter Uncertainty}
+
+Sensitivity analysis complements the interval bounds. A utilisation curve evaluates energy per result while holding the
+remaining profile parameters at their midpoints; in this account, increasing utilisation reduces idle and embodied energy.
+A tornado plot ranks parameters by the change in the logarithm of the total as each moves across its interval with the
+others fixed at their midpoints. Positive intervals use geometric midpoints, $\sqrt{\ell_k u_k}$, to accommodate figures
+spanning orders of magnitude. Section~\ref{sec:primitive} examines these diagnostics.

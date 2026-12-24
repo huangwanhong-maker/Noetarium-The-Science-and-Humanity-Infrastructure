@@ -1,0 +1,455 @@
+\section{Prototypes}\label{sec:prototypes}
+\input{figures/trajectories.tex}
+
+Two programs test the model at small scale. The first checks the propositions against simulation, enumeration and
+random instances; the second simulates the ecosystem. Both are written in Python with the standard library alone, and
+are kept with their results in the design folder of the repository (Appendix~\ref{app:reproduction}). Every draw of
+the simulation comes from the arm and the seed, and the initial materials from the seed alone, so that arms with the
+same seed start alike; sets are iterated in sorted order, so that a rerun gives the same numbers. Every number below is
+a median over \val{seeds} seeds except where it is said otherwise. Two arms are compared on the same seeds: the text gives the
+median of the paired differences and the $p$ of Wilcoxon's signed-rank test \citep{wilcoxon1945}, and calls a
+difference established when the test rejects equality at the \val{alpha} level.
+
+\subsection{Checks of the Propositions}\label{sec:p-checks}
+
+Table~\ref{tab:checks} lists the checks. The lifetime of Proposition~\ref{prop:lifetime} was simulated
+\val{lt-n} times at each of \val{lt-settings} settings of $(\ell, a, u)$, and the largest standardised difference
+between the mean and the closed form was \val{lt-z}, within what chance gives over that many comparisons
+(Figure~\ref{fig:lifetime}); on a grid of settings the closed form kept every inequality the proposition states. The
+transfers of Proposition~\ref{prop:transfer} were checked on \val{tr-trials} random practices and held sets over the
+\val{universe} transitions of the prototype's practices, comparing languages on all records of up to \val{tr-events}
+events. Proposition~\ref{prop:lockin} was checked on random matrices of recognition. Started within $0.05$ of a
+concentration, the map returned to it in \val{c1-ret} of \val{c1-n} cases; in the remaining one, a second population's
+records were recognised by the resident's norm at \val{c1-ex-inv} against \val{c1-ex-self} for the resident's own, the
+start lay outside the basin, and started within $0.01$ the map returned. Under exclusive recognition the predicted
+population took all power in every case. With appeals, on matrices whose other recognitions reach $0.99$, the
+multiplier at every concentration lay below one, at most \val{c4-mult}, and the map with appeals, started within $0.01$
+of the concentration, returned to it in \val{c4-ret} of \val{c4-n} cases, within \val{c4-steps} generations.
+
+\begin{table}[t]
+\centering\small
+\caption{Checks of the propositions.}
+\label{tab:checks}
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}YL{3.7cm}@{}}
+\toprule
+Statement & Cases & Result \\
+\midrule
+Lifetime (Proposition~\ref{prop:lifetime}) & \val{lt-settings} settings, \val{lt-n} simulated lifetimes each; a grid of $19 \times 20 \times 21$ settings & largest $|z|$ \val{lt-z}; every inequality kept \\
+Text and informant (Proposition~\ref{prop:transfer}) & \val{tr-trials} random practices and held sets, languages to \val{tr-events} events & held in all; invalid language grew in \val{tr-pos-grew}, allowed transitions pruned in \val{tr-neg-harm} \\
+Strict self-recognition (Proposition~\ref{prop:lockin}(a)) & \val{c1-n} starts within $0.05$ of a concentration, $\eta \in \{1, 0.1\}$ & returned in \val{c1-ret} \\
+Exclusive recognition (Proposition~\ref{prop:lockin}(b)) & \val{c2-n} random instances, $\eta \in \{1, 0.1\}$ & predicted in \val{c2-ok} \\
+Appeal (Proposition~\ref{prop:lockin}(c)) & \val{c4-n} random matrices with perfect self-recognition and other recognition up to $0.99$; the map iterated from within $0.01$ of a concentration & multiplier below one in \val{c4-ok}; returned in \val{c4-ret} \\
+The prototype's matrix & recognition of single cycles, equal power at the start & population \val{c3-winner} takes all power \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/lifetime.tex}
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth, height=5.4cm, xmin=0, xmax=1, ymin=0, ymax=13.5, xlabel={\footnotesize uptake $u$},
+  ylabel={\footnotesize generations expressed}, xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(1.03,0.5)}, anchor=west, draw=none}, legend cell align=left]
+\addplot[ink, thick, dashdotted, domain=0:1, samples=2] {1/0.3}; \addlegendentry{$a = 0$}
+\addplot[slate, thick, dashed, domain=0:1, samples=60] {(1-0.5*0.7)*(1-0.5*(1-x))/(0.3*0.5*(1-0.5*0.7*(1-x)))}; \addlegendentry{$a = 0.5$}
+\addplot[rose, thick, domain=0:1, samples=60] {(1-0.9*0.7)*(1-0.9*(1-x))/(0.3*0.1*(1-0.9*0.7*(1-x)))}; \addlegendentry{$a = 0.9$}
+\addplot[only marks, mark=*, mark size=1.6pt, ink] coordinates {\ltptszero}; \addlegendentry{simulated}
+\addplot[only marks, mark=*, mark size=1.6pt, slate, forget plot] coordinates {\ltptshalf};
+\addplot[only marks, mark=*, mark size=1.6pt, rose, forget plot] coordinates {\ltptsnine};
+\end{axis}
+\end{tikzpicture}
+\caption{The generative lifetime of a production with an exterior carrier (Proposition~\ref{prop:lifetime}), for a
+lineage that loses it with probability $\ell = 0.3$ a generation: the closed form against the carrier's persistence $a$
+and the uptake $u$, with the means of simulated lifetimes. With $a = 0$ the production is expressed for $1/\ell$
+generations; with a carrier of persistence $0.9$ and certain uptake, for $1/\ell + a/(1 - a)$.}
+\label{fig:lifetime}
+\end{figure}
+
+\subsection{The Setting}\label{sec:p-setting}
+
+Five populations keep practices over the kinds A ask, D draft, K check, P a parallel draft and survey, M merge, S
+survey, R review, C accept, T commit and N note. A practice's cycle is an ask, a piece of work from the practice's
+alternatives (DK, PM, SK or D), a review if required or allowed, an acceptance, a commit and a note if required or
+allowed; its needs are its cycle forms. In epoch 2, at generation \val{G-epoch}, every work alternative of every
+practice rotates, DK to PM, PM to SK, SK to D and D to DK; in epoch 3 the practices of epoch 1 return
+(Table~\ref{tab:practices}). Each work alternative taken up in epoch 2 already belongs to another population's practice
+in epoch 1. Of the \val{needs2} needs of epoch 2, \val{needs2-orphan} lie outside every other population's earlier practice
+taken whole; each of their transitions belongs to some practice of epoch 1, for some of them only to the population's own.
+Each population has \val{M} lineages and a budget of \val{N0} records per lineage and generation when budgets are
+equal, \val{N} in all; materials start from the practices of epoch 1. The rotation keeps mutual recognition: the share
+of one population's cycles that another's practice admits is the same in both epochs (Table~\ref{tab:recognition}),
+and population \val{rec-top}, whose cycles population 5's practice admits as fully as its own, is recognised most
+widely.
+
+\begin{table}[t]
+\centering\small
+\caption{The practices of the five populations in epochs 1 and 3, and in epoch 2 after the rotation of their work
+alternatives, with the number of their needs.}
+\label{tab:practices}
+\input{figures/practices.tex}
+\begin{tabular}{@{}cllccll@{}}
+\toprule
+ & \multicolumn{4}{c}{Epochs 1 and 3} & \multicolumn{2}{c}{Epoch 2} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Population & Work & Review & Note & Needs & Work & Needs \\
+\midrule
+\practicerows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Recognition between practices: the share of the cycles of the row's population that hold under the column's
+practice, in every epoch, and its mean over the columns, the recognition a population receives under equal power.}
+\label{tab:recognition}
+\input{figures/recognition.tex}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Evaluator} & \\
+\cmidrule(lr){2-6}
+Population & 1 & 2 & 3 & 4 & 5 & Mean \\
+\midrule
+\recognitionrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Carriers through a Change and Its Return}\label{sec:p-carriers}
+
+Seven arms compare the carriers under fixed and equal relations: none, each carrier alone, static records with the
+commons, and all four (Table~\ref{tab:b1}, Figure~\ref{fig:b1}). Left to themselves, the lineages keep their practices
+while they hold, with a slow loss of variety; after the change their recall falls to \val{none-r2}, with
+\val{none-cens2} of the populations unrecovered at the end of the epoch, and when the old practices return their
+material is forgotten: recall \val{none-r3}. Static records restore a practice that returns, recall \val{records-r3}
+with a median recovery of \val{records-rec3} generation, and also raise recall through the change, to
+\val{records-r2} (a median paired difference of \val{d-records-none-recall2}, \val{p-records-none-recall2}); the
+journal takes in every generation's records that held, those of the new practice among them. Generators kept in a seed
+bank restore part of a returning practice, \val{generators-r3} (\val{d-generators-none-recall3} over none,
+\val{d-generators-records-recall3} against static records), as founders re-recognise banked materials when lineages
+are replaced. Shared experience, pooling refusals and successes among a population's lineages, raises recall through
+the change, \val{experience-r2} against \val{none-r2} (\val{d-experience-none-recall2},
+\val{p-experience-none-recall2}), and at the return, \val{experience-r3} against \val{none-r3}
+(\val{d-experience-none-recall3}, \val{p-experience-none-recall3}), with its median recovery still beyond the epoch.
+The shared commons carries the populations through both, \val{workspace-r2} and \val{workspace-r3}, drawing on what
+other populations hold, at a cost in precision while the practices hold, \val{workspace-p1} against
+\val{records-p1} (\val{d-workspace-records-precision1}, \val{p-workspace-records-precision1}), as foreign transitions
+are read and refused. Static records add to the commons what returns, \val{rws-r3} against \val{workspace-r3}
+(\val{d-rws-workspace-recall3}, \val{p-rws-workspace-recall3}); through the change the two stay within the spread
+across seeds (\val{rws-r2} and \val{workspace-r2}, \val{p-rws-workspace-recall2}). All four carriers together give the
+most, \val{all-r2} and \val{all-r3}, above static records with the commons by \val{d-all-rws-recall2} and
+\val{d-all-rws-recall3} (\val{p-all-rws-recall3} for both), with the worst-off population at \val{all-w2} and
+\val{all-w3}.
+
+\begin{table}[t]
+\centering\small
+\caption{Carriers through a change of practices and its return: recall of the ecosystem in each epoch (quartiles in
+brackets), precision, the median recovery after the change and after the return with the share of populations
+unrecovered at the epoch's end, and the cost in thousands of events developed. A median recovery of more than
+\val{recovery-last} generations means that most populations and runs stay unrecovered at the epoch's end.}
+\label{tab:b1}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccr@{}}
+\toprule
+ & \multicolumn{3}{c}{Recall} & Precision & \multicolumn{2}{c}{Recovery} & Cost \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-7}
+Carriers & Epoch 1 & Epoch 2 & Epoch 3 & 1; 2; 3 & Change & Return & \\
+\midrule
+None & \val{none-r1} & \val{none-r2} (\val{none-r2-q}) & \val{none-r3} (\val{none-r3-q}) & \val{none-p1}; \val{none-p2}; \val{none-p3} & \val{none-rec2}; \val{none-cens2} & \val{none-rec3}; \val{none-cens3} & \val{none-cost} \\
+Static records & \val{records-r1} & \val{records-r2} (\val{records-r2-q}) & \val{records-r3} (\val{records-r3-q}) & \val{records-p1}; \val{records-p2}; \val{records-p3} & \val{records-rec2}; \val{records-cens2} & \val{records-rec3}; \val{records-cens3} & \val{records-cost} \\
+Generators & \val{generators-r1} & \val{generators-r2} (\val{generators-r2-q}) & \val{generators-r3} (\val{generators-r3-q}) & \val{generators-p1}; \val{generators-p2}; \val{generators-p3} & \val{generators-rec2}; \val{generators-cens2} & \val{generators-rec3}; \val{generators-cens3} & \val{generators-cost} \\
+Shared experience & \val{experience-r1} & \val{experience-r2} (\val{experience-r2-q}) & \val{experience-r3} (\val{experience-r3-q}) & \val{experience-p1}; \val{experience-p2}; \val{experience-p3} & \val{experience-rec2}; \val{experience-cens2} & \val{experience-rec3}; \val{experience-cens3} & \val{experience-cost} \\
+Shared workspace & \val{workspace-r1} & \val{workspace-r2} (\val{workspace-r2-q}) & \val{workspace-r3} (\val{workspace-r3-q}) & \val{workspace-p1}; \val{workspace-p2}; \val{workspace-p3} & \val{workspace-rec2}; \val{workspace-cens2} & \val{workspace-rec3}; \val{workspace-cens3} & \val{workspace-cost} \\
+Records and workspace & \val{rws-r1} & \val{rws-r2} (\val{rws-r2-q}) & \val{rws-r3} (\val{rws-r3-q}) & \val{rws-p1}; \val{rws-p2}; \val{rws-p3} & \val{rws-rec2}; \val{rws-cens2} & \val{rws-rec3}; \val{rws-cens3} & \val{rws-cost} \\
+All four & \val{all-r1} & \val{all-r2} (\val{all-r2-q}) & \val{all-r3} (\val{all-r3-q}) & \val{all-p1}; \val{all-p2}; \val{all-p3} & \val{all-rec2}; \val{all-cens2} & \val{all-rec3}; \val{all-cens3} & \val{all-cost} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\textwidth, height=6.2cm, xmin=0, xmax=179, ymin=0, ymax=1.05, xlabel={\footnotesize generation},
+  ylabel={\footnotesize recall of the ecosystem}, xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  xtick={0,30,60,90,120,150,180}, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=7,
+  draw=none, /tikz/every even column/.append style={column sep=0.12cm}}, legend cell align=left]
+\draw[ink!35, dashed] (axis cs:60,0) -- (axis cs:60,1.05);
+\draw[ink!35, dashed] (axis cs:120,0) -- (axis cs:120,1.05);
+\addplot[ink!60, thick, dashdotted] coordinates {\trnone}; \addlegendentry{none}
+\addplot[sand, thick] coordinates {\trrecords}; \addlegendentry{records}
+\addplot[slate, thick, densely dashed] coordinates {\trgenerators}; \addlegendentry{generators}
+\addplot[sage, thick, dotted] coordinates {\trexperience}; \addlegendentry{experience}
+\addplot[orchid, thick, dashed] coordinates {\trworkspace}; \addlegendentry{workspace}
+\addplot[ink, thick, densely dashdotdotted] coordinates {\trrws}; \addlegendentry{records, workspace}
+\addplot[rose, very thick] coordinates {\trall}; \addlegendentry{all four}
+\node[font=\scriptsize, text=ink!70, anchor=south] at (axis cs:30,0.02) {epoch 1};
+\node[font=\scriptsize, text=ink!70, anchor=south] at (axis cs:90,0.02) {epoch 2};
+\node[font=\scriptsize, text=ink!70, anchor=south] at (axis cs:150,0.02) {epoch 3};
+\end{axis}
+\end{tikzpicture}
+\caption{The recall of the ecosystem by generation under each carrier, medians over \val{seeds} seeds. The practices
+change at generation \val{G-epoch} and return at generation 120.}
+\label{fig:b1}
+\end{figure}
+
+\subsection{The Integrity and Persistence of Records}\label{sec:p-integrity}
+
+Two arms alter each entry of the journals with probability \val{p-corruption} a generation. A reader that verifies the
+seals refused \val{rcv-detected} altered entries in a run and kept the precision of a practice that returns at
+\val{rcv-p3}; a reader that skips verification took up \val{rcu-altered} altered records, with precision \val{rcu-p3}
+(\val{d-rcv-rcu-precision3}, \val{p-rcv-rcu-precision3}). The altered records also act as variation: recall through
+the change was \val{rcu-r2} without verification against \val{rcv-r2} with it (\val{d-rcu-rcv-recall2},
+\val{p-rcu-rcv-recall2}). Both lose part of what the journal kept for the return, recall \val{rcu-r3} and \val{rcv-r3}
+against \val{records-r3} without corruption (\val{d-records-rcu-recall3} and \val{d-records-rcv-recall3}, each
+\val{p-records-rcv-recall3}), as the Remark on integrity states. Verification thus keeps what is read true; variation
+belongs to the operators of variation, where it can be stated and measured.
+
+A sweep of the journal's persistence $a$ from \val{pers-lo} to \val{pers-hi} shows what memory buys
+(Figure~\ref{fig:persistence}). Recall when the old practice returns rises at every step, from \val{pers-r3-lo} to
+\val{pers-r3-hi} (\val{d-pers-r3}, \val{p-pers-r3}). Precision through the change is lower with the most persistent
+journal than with the least, \val{pers-p2-lo} against \val{pers-p2-hi} (\val{d-pers-p2}, \val{p-pers-p2}), and falls
+unevenly in between; across the six settings, Page's test for a falling trend \citep{page1963} gives $z =
+\val{pers-p2-page-z}$, \val{pers-p2-page-p}. Recall through the change stays between \val{pers-r2-lo} and
+\val{pers-r2-hi}, its trend within the spread across seeds (\val{pers-r2-page-p}). Persistence thus buys the recovery
+of what returns, at a small cost in precision under what is new, and an archive that serves both needs a reader that
+weighs what it reads by the conditions it was made under, which the model leaves to further work.
+
+\begin{figure}[t]
+\centering
+\input{figures/persistence.tex}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.62\textwidth, height=5.6cm, xmin=7, xmax=1500, ymin=0.25, ymax=1.0,
+  xlabel={\footnotesize expected life of a record in the journal, $1/(1 - a)$ generations},
+  ylabel={\footnotesize share}, xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(1.03,0.5)}, anchor=west, draw=none}, legend cell align=left]
+\addplot[rose, thick, mark=*, mark size=1.5pt, error bars/.cd, y dir=both, y explicit, error bar style={rose, thin}]
+  coordinates {\persrthree}; \addlegendentry{recall, epoch 3}
+\addplot[slate, thick, dashed, mark=square*, mark size=1.4pt, error bars/.cd, y dir=both, y explicit,
+  error bar style={slate, thin, solid}] coordinates {\perspprectwo}; \addlegendentry{precision, epoch 2}
+\addplot[sage, thick, dotted, mark=triangle*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit,
+  error bar style={sage, thin, solid}] coordinates {\persrtwo}; \addlegendentry{recall, epoch 2}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{The persistence of the journal against what it buys and costs, with static records as the only carrier:
+recall when the old practice returns, and precision and recall through the change, medians with their interquartile
+ranges over \val{seeds} seeds. The three series are drawn a little apart along the axis.}
+\label{fig:persistence}
+\end{figure}
+
+\subsection{Relations of Power}\label{sec:p-power}
+
+Six arms keep all four carriers and vary the relations, each adding a relation to the one before
+(Table~\ref{tab:b2}, Figure~\ref{fig:b2}). With trust adapting and power fixed, populations learn to read less from
+one another, mean trust falling from \val{trust-t1} in epoch 1 to \val{trust-t3} in epoch 3, and recall through the
+change is a little lower than under fixed relations (\val{d-trust-all-recall2}, \val{p-trust-all-recall2}). When
+power over admission also follows recognition, with access to the commons and budgets kept equal, power concentrates
+on population 3, the most widely recognised, in \val{adm-wins3} of \val{seeds} runs, and recall stays at
+\val{adm-r2} and \val{adm-r3}, close to fixed relations (\val{d-adm-all-recall2} through the change,
+\val{p-adm-all-recall2}). This is consistent with Proposition~\ref{prop:commons} taken at the times of admission: the
+commons carries what its evaluators admitted, and the entries admitted before the concentration persist, at
+$a_Q = \val{p-commons-persist}$ a generation. When access to the commons also follows recognition, the populations
+whose records evaluator 3 refuses lose their reading of the commons, \val{admacc-reads} reads in a run against
+\val{all-reads}, and recall through the change falls to \val{admacc-r2} (\val{d-admacc-adm-recall2},
+\val{p-admacc-adm-recall2}), recovering at the return, \val{admacc-r3}. When the budget follows power as well,
+population 3 takes all power in every run and the other populations lose the conditions of their continuation:
+recall falls to \val{adaptive-r2} and \val{adaptive-r3}, one population of five, the worst-off at \val{adaptive-w2},
+and the Gini coefficient at \val{adaptive-g3}. Accountable power, with appeals, a cap of \val{p-cap-power} and floors
+on budget and access, keeps the ecosystem plural, recall \val{accountable-r2} and \val{accountable-r3} against
+\val{all-r2} and \val{all-r3} under fixed relations, a small cost (\val{d-accountable-all-recall2} and
+\val{d-accountable-all-recall3}, each \val{p-accountable-all-recall3}); of \val{acc-appeals} appeals in a run,
+\val{acc-appeals-won} (\val{acc-appeal-share}) succeeded. Figure~\ref{fig:pops} shows each population's recall under
+power over admission, access and budget and under accountable power.
+
+\begin{table}[t]
+\centering\small
+\caption{Regimes of relations, all four carriers present: recall of the ecosystem, the recall of its worst-off
+population and the Gini coefficient of the populations' recall, both taken over the populations' epoch means, and the
+largest share of power at the end of each epoch.}
+\label{tab:b2}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Recall} & Worst-off & Gini & Largest \\
+\cmidrule(lr){2-4}
+Relations & Epoch 1 & Epoch 2 & Epoch 3 & 2; 3 & 2; 3 & share 1; 3 \\
+\midrule
+Fixed & \val{all-r1} & \val{all-r2} & \val{all-r3} & \val{all-w2}; \val{all-w3} & \val{all-g2}; \val{all-g3} & \val{all-maxp1}; \val{all-maxp3} \\
+Trust adapting & \val{trust-r1} & \val{trust-r2} & \val{trust-r3} & \val{trust-w2}; \val{trust-w3} & \val{trust-g2}; \val{trust-g3} & \val{trust-maxp1}; \val{trust-maxp3} \\
+Power over admission & \val{adm-r1} & \val{adm-r2} & \val{adm-r3} & \val{adm-w2}; \val{adm-w3} & \val{adm-g2}; \val{adm-g3} & \val{adm-maxp1}; \val{adm-maxp3} \\
+Power over admission and access & \val{admacc-r1} & \val{admacc-r2} & \val{admacc-r3} & \val{admacc-w2}; \val{admacc-w3} & \val{admacc-g2}; \val{admacc-g3} & \val{admacc-maxp1}; \val{admacc-maxp3} \\
+Power over admission, access and budget & \val{adaptive-r1} & \val{adaptive-r2} & \val{adaptive-r3} & \val{adaptive-w2}; \val{adaptive-w3} & \val{adaptive-g2}; \val{adaptive-g3} & \val{adaptive-maxp1}; \val{adaptive-maxp3} \\
+Accountable power & \val{accountable-r1} & \val{accountable-r2} & \val{accountable-r3} & \val{accountable-w2}; \val{accountable-w3} & \val{accountable-g2}; \val{accountable-g3} & \val{accountable-maxp1}; \val{accountable-maxp3} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=left, width=0.505\textwidth, height=5.6cm, xmin=0, xmax=179, ymin=0, ymax=1.05,
+  xlabel={\footnotesize generation}, ylabel={\footnotesize largest share of power}, xtick={0,60,120,180},
+  xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize}, title={\footnotesize (a) power},
+  legend style={font=\scriptsize, at={(1.12,-0.3)}, anchor=north, legend columns=5, draw=none,
+  /tikz/every even column/.append style={column sep=0.32cm}}, legend cell align=left]
+\draw[ink!35, dashed] (axis cs:60,0) -- (axis cs:60,1.05);
+\draw[ink!35, dashed] (axis cs:120,0) -- (axis cs:120,1.05);
+\addplot[ink!60, thick, dashdotted, domain=0:179, samples=2] {0.2}; \addlegendentry{fixed}
+\addplot[slate, thick, densely dashed] coordinates {\pwadm}; \addlegendentry{admission}
+\addplot[orchid, thick, dashed] coordinates {\pwadmacc}; \addlegendentry{admission, access}
+\addplot[rose, thick] coordinates {\pwadaptive}; \addlegendentry{admission, access, budget}
+\addplot[sage, thick, dotted] coordinates {\pwaccountable}; \addlegendentry{accountable}
+\end{axis}
+\begin{axis}[at={(left.east)}, anchor=west, xshift=1.3cm, width=0.505\textwidth, height=5.6cm, xmin=0, xmax=179,
+  ymin=0, ymax=1.05, xlabel={\footnotesize generation}, ylabel={\footnotesize recall of the ecosystem},
+  xtick={0,60,120,180}, xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  title={\footnotesize (b) recall}]
+\draw[ink!35, dashed] (axis cs:60,0) -- (axis cs:60,1.05);
+\draw[ink!35, dashed] (axis cs:120,0) -- (axis cs:120,1.05);
+\addplot[ink!60, thick, dashdotted] coordinates {\trall};
+\addplot[slate, thick, densely dashed] coordinates {\tradm};
+\addplot[orchid, thick, dashed] coordinates {\tradmacc};
+\addplot[rose, thick] coordinates {\tradaptive};
+\addplot[sage, thick, dotted] coordinates {\traccountable};
+\end{axis}
+\end{tikzpicture}
+\caption{Relations of power, all four carriers present: (a) the largest share of power, (b) the recall of the
+ecosystem, by generation, medians over \val{seeds} seeds, for fixed relations, power over admission following
+recognition, the same with access following recognition, power over admission, access and budget, and accountable
+power.}
+\label{fig:b2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=left, width=0.505\textwidth, height=5.2cm, xmin=0, xmax=179, ymin=-0.03, ymax=1.05,
+  xlabel={\footnotesize generation}, ylabel={\footnotesize recall of a population}, xtick={0,60,120,180},
+  xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  title={\footnotesize (a) power over admission, access and budget},
+  legend style={font=\scriptsize, at={(1.12,-0.3)}, anchor=north, legend columns=5, draw=none,
+  /tikz/every even column/.append style={column sep=0.32cm}}, legend cell align=left]
+\addplot[ink, thick] coordinates {\popadaptivea}; \addlegendentry{population 1}
+\addplot[orchid, thick, densely dashed] coordinates {\popadaptiveb}; \addlegendentry{population 2}
+\addplot[rose, very thick] coordinates {\popadaptivec}; \addlegendentry{population 3}
+\addplot[sage, thick, dotted] coordinates {\popadaptived}; \addlegendentry{population 4}
+\addplot[sand, thick, dashdotted] coordinates {\popadaptivee}; \addlegendentry{population 5}
+\end{axis}
+\begin{axis}[at={(left.east)}, anchor=west, xshift=1.3cm, width=0.505\textwidth, height=5.2cm, xmin=0, xmax=179,
+  ymin=-0.03, ymax=1.05, xlabel={\footnotesize generation}, ylabel={\footnotesize recall of a population},
+  xtick={0,60,120,180}, xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  title={\footnotesize (b) accountable power}]
+\addplot[ink, thick] coordinates {\popaccountablea};
+\addplot[orchid, thick, densely dashed] coordinates {\popaccountableb};
+\addplot[rose, very thick] coordinates {\popaccountablec};
+\addplot[sage, thick, dotted] coordinates {\popaccountabled};
+\addplot[sand, thick, dashdotted] coordinates {\popaccountablee};
+\end{axis}
+\end{tikzpicture}
+\caption{The recall of each population by generation, medians over \val{seeds} seeds: (a) under power over admission,
+access and budget, where population 3 takes all power and the others lose their budgets within the first epoch; (b)
+under accountable power, where every population continues.}
+\label{fig:pops}
+\end{figure}
+
+\subsection{Dependence and Responsible Closure}\label{sec:p-dependence}
+
+In four further arms every population's records with a survey need a service that population \val{partner}
+maintains; the partner's own records are exempt. Under fixed relations the partner maintains it throughout, at a cost,
+and recall stays at \val{depfixed-r2} and \val{depfixed-r3}. Under power over admission, access and budget, power
+concentrates on population 3 in \val{depad-wins1} of \val{seeds} runs by the end of epoch 1, the partner's budget falls
+below its maintenance threshold and it withdraws in every run, and in a median run the service is lacking in
+\val{depad-svc1} of epoch 1 already (Figure~\ref{fig:dependence}). Where population 3 holds power, its practice in
+epoch 2, a draft alone, works free of the survey, and it continues; its practice of epoch 1, survey and check, needs the
+survey in every cycle. When that practice returns, the service is lacking through the whole of epoch 3 in
+\val{depad-lacking3} runs: in the \val{depad-pop3-starved} of them in which population 3 dominates, every one of its
+records stops at the survey and its recall is zero, and in the other \val{depad-starved-other}, where
+population 2 or 4 dominates, the dominant population meets about half of its needs, those its practice meets free of the
+survey. The recall of the ecosystem falls to \val{depadaptive-r3}. In \val{depad-svc-returned} runs the partner's
+service was available for part of epoch 3, and in \val{depad-partner-won} the partner itself came to dominate. The
+dominant population has starved the partner it depends on, as Proposition~\ref{prop:undermining} states. With
+responsible closure the partner hands its service on when it withdraws, in all \val{depclosure-transferred} runs, and
+population 3 meets its needs again when its practice returns, recall \val{depclosure-r3}, one population of five. Under
+accountable power the budget floor keeps the partner able to maintain its service in every run, and recall is
+\val{depaccountable-r2} and \val{depaccountable-r3}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=left, width=0.505\textwidth, height=5.4cm, xmin=0, xmax=179, ymin=-0.03, ymax=1.05,
+  xlabel={\footnotesize generation}, ylabel={\footnotesize recall of the ecosystem}, xtick={0,60,120,180},
+  xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize}, title={\footnotesize (a) recall},
+  legend style={font=\scriptsize, at={(1.12,-0.3)}, anchor=north, legend columns=4, draw=none,
+  /tikz/every even column/.append style={column sep=0.32cm}}, legend cell align=left]
+\draw[ink!35, dashed] (axis cs:60,-0.03) -- (axis cs:60,1.05);
+\draw[ink!35, dashed] (axis cs:120,-0.03) -- (axis cs:120,1.05);
+\addplot[ink!60, thick, dashdotted] coordinates {\trdepfixed}; \addlegendentry{fixed}
+\addplot[rose, thick] coordinates {\trdepadaptive}; \addlegendentry{unaccountable}
+\addplot[orchid, thick, densely dashed] coordinates {\trdepclosure}; \addlegendentry{with closure}
+\addplot[sage, thick, dotted] coordinates {\trdepaccountable}; \addlegendentry{accountable}
+\end{axis}
+\begin{axis}[at={(left.east)}, anchor=west, xshift=1.3cm, width=0.505\textwidth, height=5.4cm, xmin=0, xmax=179,
+  ymin=-0.03, ymax=1.05, xlabel={\footnotesize generation}, ylabel={\footnotesize share of runs with the service},
+  xtick={0,60,120,180}, xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+  title={\footnotesize (b) the service}]
+\draw[ink!35, dashed] (axis cs:60,-0.03) -- (axis cs:60,1.05);
+\draw[ink!35, dashed] (axis cs:120,-0.03) -- (axis cs:120,1.05);
+\addplot[rose, thick] coordinates {\svdepadaptive};
+\addplot[orchid, thick, densely dashed] coordinates {\svdepclosure};
+\end{axis}
+\end{tikzpicture}
+\caption{Dependence on a maintained partner, over \val{seeds} seeds: (a) the median recall of the ecosystem under four
+regimes; (b) the share of runs in which the service is available, under unaccountable power and under responsible
+closure, where the service handed on counts as available. Under fixed relations and accountable power the service is
+available throughout.}
+\label{fig:dependence}
+\end{figure}
+
+\subsection{The Regimes Ordered by Evidence}\label{sec:p-order}
+
+The regimes differ on several measures at once, and a single score would hide what each costs. Following the author's
+inquiry into evidence-based partial orders \citep{huang2026partial}, Figure~\ref{fig:order} orders the
+\val{order-regimes} regimes of relations on four measures, each taken per run: recall through the change, recall when
+the old practice returns, the recall of the worst-off population in either epoch, and equality, one less the mean Gini
+coefficient of the two epochs. A regime is better than another on a measure when the paired differences across the
+seeds have a positive median and the signed-rank test rejects equality at the \val{alpha} level, and it lies above the
+other when it is better on some measure and every measure on which the two differ favours it. Of the \val{order-all-pairs} pairs, \val{order-pairs} are so
+ordered; the relation is transitive, and it falls into \val{order-tiers} tiers, each regime of a tier lying above every
+regime of the tiers below. Fixed relations stand alone at the top; dependence under fixed relations comes next; then
+trust adapting and power over admission with access kept whole; then accountable power, with and without dependence;
+then power over admission and access; and at the foot the three regimes in which the budget follows unaccountable
+power. Adding the cost of development as a fifth measure, fewer events being better, leaves \val{order-pairs-cost}
+pairs ordered. The concentrated regimes develop as many records as fixed relations, each shorter,
+\val{adaptive-epr} and \val{depadaptive-epr} events a record against \val{all-epr}, because population 3's practice
+omits the review and, under dependence, its records stop at the survey. The order thus records that concentrated power
+is cheaper in the way a shorter practice is cheaper, and keeps the other comparisons open where the evidence leaves
+them open.
+
+\begin{figure}[t]
+\centering
+\input{figures/order.tex}
+\caption{The \val{order-regimes} regimes of relations in the tiers of their order on four measures, recall through
+the change, recall when the old practice returns, the worst-off population's recall and equality, decided across
+\val{seeds} seeds by paired signed-rank tests at the \val{alpha} level. An arrow from one tier to the next means that
+every regime of the upper tier lies above every regime of the lower; regimes side by side in a tier are incomparable.
+A regime is tinted sage where the median recall of its worst-off population is at least \val{tint-good}, rose where
+it is below \val{tint-bad}, and left plain between.}
+\label{fig:order}
+\end{figure}
+
+\subsection{Findings and Open Tasks of the Prototypes}\label{sec:p-findings}
+
+The checks confirm the propositions on the cases simulated, enumerated and drawn at random. In the ecosystem each
+carrier serves a different change: static records serve the return of a practice, a commons the arrival of one that
+others already hold, shared experience a population's own adaptation, modestly, through the change and at the return,
+and generators a part of the return at the cost of trial development. Power that follows recognition concentrates,
+as the check of the prototype's matrix shows. Over admission alone, with access kept whole, the concentration costs
+little, since the commons keeps what was admitted before it; when access follows recognition, the populations refused
+lose the commons through the change; and when the budget follows power, it removes the populations themselves.
+Bounded, answerable authority keeps the ecosystem plural at a small cost. A dominant population that depends on a
+partner it starves loses its own capacity when its practice returns to the partner's service, and keeps it when the
+service is handed on. The open tasks are the populations' practices drawn from real records, readers of archives that
+weigh records by the conditions they were made under, cross-population shared experience with its common frame
+tested, generators induced by the companion paper's methods in place of copied materials, the accountable bundle taken
+apart into its appeal, cap and floors, and the institutions of review that the author's working papers describe, in
+place of the model's fixed rules of appeal and bounds.

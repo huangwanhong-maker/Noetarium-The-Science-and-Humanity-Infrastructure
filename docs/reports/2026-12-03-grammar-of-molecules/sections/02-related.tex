@@ -1,0 +1,73 @@
+\section{Related Work}\label{sec:related}
+
+A survey made for this study is kept with the experiment's record; it lists 143 references, each marked by how it was
+checked, and searches that found nothing. This section gives what bears on the claims.
+
+\subsection{Molecular Grammars}
+
+\textbf{String grammars.} \citet{kusner2017grammar} decode molecules through the productions of a context-free grammar of
+SMILES \citep{weininger1988smiles}; the grammar guarantees the syntax of the string and not the chemistry.
+\citet{dai2018syntax} add attributes that carry ring-bond matching and valence, and SELFIES
+\citep{krenn2020selfies} is a string language every word of which is a molecule, by rules whose state is the valence
+left. These are grammars of a linear notation of the graph.
+
+\textbf{Hypergraph grammars.} \citet{kajino2019molecular} is the nearest predecessor. A molecule is a hypergraph whose
+hyperedges are atoms and whose nodes are bonds; a hyperedge replacement grammar is read off tree decompositions of
+the molecules of a collection; valence holds by construction, since an atom is made by one rule that carries all its
+bonds. On ZINC the grammar has 2,031 rules and derives 99.68\% of 5,000 test molecules; it has no probabilities and
+serves as the decoder of a variational autoencoder. \citet{kraev2019probabilistic} make such a grammar probabilistic,
+with rule probabilities conditional on the parent rule, and use it as a prior for a neural policy; they report
+distributional scores of its samples and no likelihood. \citet{guo2022data} learn a grammar from tens of molecules by
+contracting hyperedges, \citet{sun2024representing} a context-sensitive grammar over motifs, and
+\citet{sun2025foundation} build a clique tree of a triangulated molecule and turn it into a hyperedge replacement
+grammar. Two months before this study, \citet{huang2026higher} presented a context-free grammar on combinatorial
+complexes whose cells are motifs, as a ``higher-order'' grammar of molecules, with benchmarks at scale.
+
+\textbf{Comparison.} All of these, like the grammar here, come from a tree decomposition. In
+all of them a ring, or a larger motif, is one bag of the decomposition and so one letter; the width is unbounded and
+the alphabet is learned and open. Here the bags are simplices of at most four atoms, every production adds one atom,
+and a ring of any size is a sequence of triangles on virtual edges, so the alphabet is small and closed under ring
+systems never seen. None of the grammars above defines a canonical derivation, reports the code length of held-out
+molecules, or conditions a rule on the length of the ring it would close. Against \citet{huang2026higher} in
+particular: simplices of a chordal completion against motif cells; a bounded width with a stated residue; an explicit
+probability law measured in bits against a grammar inside a neural model.
+
+\subsection{Graph Grammars from Tree Decompositions}
+
+\citet{aguinaga2016growing,aguinaga2019learning} read a hyperedge replacement grammar off a clique tree of a network,
+make it probabilistic by counting rules and sample from it; \citet{wang2018growing} refine its nonterminals by latent
+states and judge the refinement by the likelihood of held-out graphs. The method of evaluation used here is theirs.
+Their graphs are unlabelled networks, their nonterminals carry only the size of a separator, and a graph has no
+preferred derivation. The correspondence between hyperedge replacement and tree decompositions is in the handbook
+literature \citep{drewes1997hyperedge}; the recognition and the canonical representation of partial 3-trees are
+\citeauthor{arnborg1986characterization}'s (\citeyear{arnborg1986characterization,arnborg1992canonical}); and
+$k$-trees were described as acyclic simplicial complexes by \citet{harary1968acyclic}.
+
+\subsection{Treewidth of Molecular Graphs}
+
+That molecules have small treewidth has been observed since \citet{yamaguchi2003graph}, who found all but one of 9,712
+compounds of KEGG LIGAND within width three, and it is used for mining \citep{horvath2013efficient} and for chemical
+descriptors, where \citet{conrado2023combinatorial} invoke Courcelle's theorem and report heuristic widths for PubChem.
+Junction trees in molecular generation \citep{jin2018junction} use clusters of unbounded size, and
+\citet{ahn2022spanning} generate a spanning tree with residual ring-closing edges under valence masks, the neural form
+of a pending ring closure.
+
+\subsection{Code-Length Evaluation of Probabilistic Grammars}
+
+A probabilistic context-free grammar estimated by relative frequency is a subcritical branching process
+\citep{booth1973applying,chi1999statistical}, and annotating a nonterminal with its parent is a refinement that leaves
+the grammar context-free \citep{johnson1998pcfg}. Rules with application conditions and with context are studied for
+graph grammars \citep{habel1996graph,drewes2015contextual}. For molecules, bits per molecule are reported for
+chemical language models by \citet{balaji2025large}: 25.6 on MOSES at 32 million parameters. Graph diffusion models
+report a variational bound over ordered labelled graphs \citep{vignac2023digress}, which is not comparable with a code
+on canonical descriptions.
+
+\subsection{Additive Property Models}
+
+Benson's group additivity \citep{benson1958additivity,cohen1993estimation} estimates thermochemical properties as
+sums over groups (an atom with its neighbours) with corrections for rings and for interactions between groups that are
+not neighbours. On quantum-chemical data the bag of bonds \citep{hansen2015machine} is the modern relative. The
+Fisher score of a generative model \citep{jaakkola1998exploiting} embeds an object by the gradient of its
+log-likelihood; for a grammar with one derivation per object it is a reweighted vector of production counts, on which
+an additive property is a linear functional. Section~\ref{sec:semantics} measures additive readings rung by rung and
+claims no more than that.

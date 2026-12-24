@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392" role="img" aria-label="Flows of energy and cycles of knowledge">
+  <defs>
+    <marker id="ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#3F3247"/></marker>
+    <marker id="lilac" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#6C57A6"/></marker>
+    <marker id="orchid" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#93497F"/></marker>
+    <marker id="rose" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#B04A72"/></marker>
+    <marker id="moss" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#4B7254"/></marker>
+    <marker id="sand" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#8F7242"/></marker>
+    <marker id="mute" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#6A5A75"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,1.2 L10,5 L0,8.8 z" fill="#4F78A8"/></marker>
+    <style>
+      text { font-family: 'Source Serif 4', Georgia, 'Cambria Math', 'STIX Two Text', serif; fill: #241B2B; }
+    </style>
+  </defs>
+  <rect width="720" height="392" fill="#FFFFFF"/>
+  <rect x="96" y="16" width="610" height="30" rx="2.5" fill="#F0ECF6" stroke="#6C57A6" stroke-width="1"/>
+  <text x="401" y="36" font-size="12.5" text-anchor="middle">record: content store, append-only</text>
+  <line x1="96" y1="362" x2="706" y2="362" stroke="#6A5A75" stroke-width="1"/>
+  <text x="704" y="379" font-size="12" text-anchor="end">dissipation</text>
+  <circle cx="36" cy="190" r="24" fill="#F5E2EA" stroke="#B04A72" stroke-width="1.1"/>
+  <text x="36" y="194" font-size="12" text-anchor="middle">source</text>
+  <rect x="116" y="173" width="76" height="34" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="154" y="194.42" font-size="13" text-anchor="middle">needs</text>
+  <rect x="244" y="173" width="96" height="34" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="292" y="194.42" font-size="13" text-anchor="middle">producers</text>
+  <rect x="392" y="98" width="90" height="34" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="437" y="119.42" font-size="13" text-anchor="middle">carriers</text>
+  <rect x="468" y="262" width="104" height="34" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="520" y="283.42" font-size="13" text-anchor="middle">challengers</text>
+  <rect x="596" y="173" width="110" height="34" rx="2.5" fill="#FFFFFF" stroke="#3F3247" stroke-width="1"/>
+  <text x="651" y="194.42" font-size="13" text-anchor="middle">decomposers</text>
+  <path d="M290,207 V360" fill="none" stroke="#6A5A75" stroke-width="0.9" marker-end="url(#mute)"/>
+  <path d="M424,132 V360" fill="none" stroke="#6A5A75" stroke-width="0.9" marker-end="url(#mute)"/>
+  <path d="M520,296 V360" fill="none" stroke="#6A5A75" stroke-width="0.9" marker-end="url(#mute)"/>
+  <path d="M668,207 V360" fill="none" stroke="#6A5A75" stroke-width="0.9" marker-end="url(#mute)"/>
+  <text x="660" y="330" font-size="11.5" text-anchor="end">upkeep, metabolism</text>
+  <path d="M60,190 H114" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="88" y="183" font-size="11.5" text-anchor="middle">demand</text>
+  <path d="M192,190 H242" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="217" y="183" font-size="11.5" text-anchor="middle">bounty</text>
+  <path d="M392,115 C356,118 338,140 322,171" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="366" y="153" font-size="11.5" text-anchor="start">premium</text>
+  <path d="M316,207 C350,252 404,274 466,279" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="350" y="268" font-size="11.5" text-anchor="end">stake</text>
+  <path d="M482,112 C540,116 584,140 612,171" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="572" y="100" font-size="11.5" text-anchor="middle">premium</text>
+  <path d="M36,214 C50,300 210,300 262,209" fill="none" stroke="#B04A72" stroke-width="1.2" marker-end="url(#rose)"/>
+  <text x="140" y="294" font-size="11.5" text-anchor="middle">seed</text>
+  <path d="M256,46 V171" fill="none" stroke="#6C57A6" stroke-width="1.3" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="250" y="112" font-size="11.5" text-anchor="end">reading</text>
+  <path d="M284,171 V48" fill="none" stroke="#6C57A6" stroke-width="1.3" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="290" y="104" font-size="11.5" text-anchor="start">artefact,</text>
+  <text x="290" y="118" font-size="11.5" text-anchor="start">claim</text>
+  <path d="M437,96 V48" fill="none" stroke="#6C57A6" stroke-width="1.3" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="443" y="76" font-size="11.5" text-anchor="start">adoption</text>
+  <path d="M530,260 V48" fill="none" stroke="#6C57A6" stroke-width="1.3" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="536" y="196" font-size="11.5" text-anchor="start">counter-</text>
+  <text x="536" y="210" font-size="11.5" text-anchor="start">example</text>
+  <path d="M632,171 V48" fill="none" stroke="#6C57A6" stroke-width="1.3" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="638" y="92" font-size="11.5" text-anchor="start">lesson</text>
+  <path d="M692,48 V171" fill="none" stroke="#6C57A6" stroke-width="1.3" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="686" y="134" font-size="11.5" text-anchor="end">remains</text>
+  <path d="M16,332 H50" fill="none" stroke="#B04A72" stroke-width="1.4" marker-end="url(#rose)"/>
+  <text x="56" y="336" font-size="11.5" text-anchor="start">energy</text>
+  <path d="M16,352 H50" fill="none" stroke="#6C57A6" stroke-width="1.3" stroke-dasharray="1.4 3.2" stroke-linecap="round" marker-end="url(#lilac)"/>
+  <text x="56" y="356" font-size="11.5" text-anchor="start">knowledge</text>
+</svg>

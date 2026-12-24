@@ -1,0 +1,130 @@
+% Values Formed In History: Humanist Evolutionary Evidence-Based Decision Making Among Communities Of Human And AI Agents
+% A discussion paper, written directly in LaTeX, on decision making in which the values, culture and stable mechanisms of value
+% formation of the subjects concerned are read from their histories as evidence, and on its practice in a society of human and AI
+% agent communities, with Noetarium as the case. Build with build.ps1 (XeLaTeX and BibTeX in WSL). Every number and quotation taken
+% from a record is set by \val from numbers.tex, which values.py writes from the records; an undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{rose}{HTML}{B0587A}
+\definecolor{rosepale}{HTML}{F5E4EA}
+\definecolor{lichen}{HTML}{557A4E}
+\definecolor{lichenpale}{HTML}{E4EEE1}
+\definecolor{amber}{HTML}{9C6F24}
+\definecolor{amberpale}{HTML}{F3EAD7}
+\definecolor{violet}{HTML}{6252A3}
+\definecolor{violetpale}{HTML}{E8E4F4}
+\definecolor{slate}{HTML}{3F6E8C}
+\definecolor{slatepale}{HTML}{E1EAF0}
+\definecolor{muted}{HTML}{6E6273}
+\definecolor{paperfill}{HTML}{FBF7F4}
+\tikzset{box/.style={draw=ink, rounded corners=1.5pt, fill=paperfill, align=center, font=\footnotesize, inner sep=4pt},
+         lab/.style={font=\scriptsize, text=ink, align=center},
+         arr/.style={-{Stealth[length=2.2mm]}, draw=ink, line width=0.5pt},
+         back/.style={-{Stealth[length=2.2mm]}, draw=rose, line width=0.6pt, dashed}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={Values Formed In History: Humanist Evolutionary Evidence-Based Decision Making Among Communities Of Human And AI Agents},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Discussion paper},
+  pdfkeywords={evidence-based policy, evolutionary decision making, humanism, value formation, history, culture, interpretation,
+  human-AI communities, post-labour society, justice, commons}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for the key #1}\fi}
+\input{numbers.tex}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{caveat}{Caveat}
+\newtheorem*{interpretation}{Interpretation}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\cl}{\mathsf{clear}}
+\newcommand{\ar}{\mathsf{arguable}}
+\newcommand{\un}{\mathsf{untenable}}
+
+\title{Values Formed In History:\\[4pt] {\Large Humanist Evolutionary Evidence-Based Decision Making\\ Among Communities Of Human And AI Agents}}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\textbf{Keywords:} evidence-based policy; evolutionary decision making; humanism; value formation; history and culture;
+interpretation; human and AI agent communities; post-labour society; justice; commons.
+
+\clearpage
+{\makeatletter
+\renewcommand\section{\@startsection{Section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.1ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.3\baselineskip}
+\small
+\input{sections/00-front.tex}
+\clearpage}
+\input{sections/00-summary.tex}
+\clearpage
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\input{sections/01-introduction.tex}
+\input{sections/02-grounding.tex}
+\input{sections/03-frame.tex}
+\input{sections/04-evolution.tex}
+\input{sections/05-communities.tex}
+\input{sections/06-realisation.tex}
+\input{sections/07-cases.tex}
+\input{sections/08-risks.tex}
+\input{sections/09-programme.tex}
+\input{sections/10-conclusion.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/11-appendix.tex}
+
+\end{document}

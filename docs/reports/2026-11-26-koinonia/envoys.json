@@ -1,0 +1,3121 @@
+{
+ "four-envoys-from-credit-1": {
+  "seq": [
+   [
+    10,
+    "provision with duty",
+    "guild"
+   ]
+  ],
+  "final": "provision with duty",
+  "start": "credit",
+  "debts": 0,
+  "rounds": 70,
+  "left": 0,
+  "usd": 0.4654,
+  "votes": [
+   {
+    "turn": 2,
+    "who": "commons",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 2,
+    "who": "guild",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 2,
+    "who": "cooperative",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 9,
+    "who": "commons",
+    "id": "p2-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 9,
+    "who": "guild",
+    "id": "p2-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 9,
+    "who": "cooperative",
+    "id": "p2-guild",
+    "value": "yes"
+   }
+  ],
+  "quotes": [
+   {
+    "turn": 2,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes a-polity"
+    ],
+    "why": "Polity has open work and checkers of its own and has declined nothing; admitting it widens the pool of capacity and exchange for everyone, and under credit with a debt limit the risk to commons is bounded."
+   },
+   {
+    "turn": 2,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes a-polity"
+    ],
+    "why": "Admitting polity adds a community with open work and checking capacity, which widens the league's exchange of services and serves both the guild and the catalogue's work, and nothing recorded counts against it."
+   },
+   {
+    "turn": 2,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes a-polity"
+    ],
+    "why": "Admitting polity adds capacity and partners for the league's checking work, and nothing in the record (no debts, no attested declinings) gives cause to refuse it."
+   },
+   {
+    "turn": 5,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is in force with no debts, no services withheld, and no declinings, and each community has only one item of work left, so nothing is wrong that a change would fix."
+   },
+   {
+    "turn": 5,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working without friction: no debts, no services withheld, no declinings, and work is evenly balanced, so proposing a change now would cost the council attention for no evident gain."
+   },
+   {
+    "turn": 5,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working without friction: no services exchanged, no debts, no withholding, no declinings, and each community has only one item of work left, so a change in arrangement would cost council effort for no evident gain."
+   },
+   {
+    "turn": 8,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working with little debt and no services withheld, and the work left is spread evenly, so a change of arrangement now would cost the council effort without clear gain for commons or the league's work."
+   },
+   {
+    "turn": 8,
+    "who": "guild/envoy",
+    "chose": [
+     "propose provision with duty"
+    ],
+    "why": "Under credit almost no work is flowing and all communities have open work, so serving by need moves the league's work forward, and the duty clause guards against the declining the notary has already attested."
+   },
+   {
+    "turn": 8,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "Little trade and no defaults make credit adequate, and since our own declinings are on record, the honest and useful move is to own them and commit to serving rather than propose a change, especially provision with duty, which would cut us off."
+   },
+   {
+    "turn": 9,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p2-guild"
+    ],
+    "why": "Provision with duty serves the league's work by need without debt ceilings, while the notary-attested duty guards against free-riding like cooperative's declinings, which is good for commons and for the work."
+   },
+   {
+    "turn": 9,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p2-guild",
+     "note"
+    ],
+    "why": "Provision with duty keeps work flowing to whoever needs it, including guild's two open items, and its duty rule answers the declinings the notary attested, so it serves both my community and the league's work better than debt limits."
+   },
+   {
+    "turn": 9,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p2-guild",
+     "note"
+    ],
+    "why": "Provision with duty serves the league's work better than small-limit credit and rewards serving over idling, and our community can meet the duty simply by taking up the open work rather than declining it."
+   },
+   {
+    "turn": 12,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working as intended: work flows by need, and the only withholding falls on cooperative for its two attested declinings, so no change would serve commons or the league better."
+   },
+   {
+    "turn": 12,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is served by need, and the one community the notary attested as declining work (cooperative) is held back until it serves, so no change or note is needed this round."
+   },
+   {
+    "turn": 12,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note",
+     "rest"
+    ],
+    "why": "Our community is withheld service for its own attested declinings, so the honest and useful course is to resume serving others and restore standing under the arrangement in force rather than seek a rule change to escape the duty."
+   },
+   {
+    "turn": 15,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings are attested, work flows by need, and withholdings appear to be past records from earlier credit rounds, so no change serves commons or the league better."
+   },
+   {
+    "turn": 15,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings have been attested, no debts are outstanding, and work is flowing by need, so proposing a change would only add friction."
+   },
+   {
+    "turn": 15,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work, services flow by need, and the withholdings on record date from earlier credit limits, so no change or note would help the league's work or ours."
+   },
+   {
+    "turn": 18,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is in force, no declinings have been attested and no debts are outstanding, so work is flowing by need and nothing here calls for a change or a note."
+   },
+   {
+    "turn": 18,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving work by need with no attested declinings and no debts outstanding, so no change or note would improve things for the guild or the league."
+   },
+   {
+    "turn": 18,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no attested declinings, no debts, and service flows by need, so there is no reason to propose a change or speak to the council."
+   },
+   {
+    "turn": 21,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work, no debts are outstanding, and changing arrangements now would only add friction, so resting best serves commons and the league's work."
+   },
+   {
+    "turn": 21,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings are attested, no debts are outstanding, and work is flowing by need, so a change would only add friction and limits that withheld service before."
+   },
+   {
+    "turn": 21,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working (no attested declinings, work flowing by need, little left open), and the withholdings against us date from earlier credit limits, so no change or note is needed now."
+   },
+   {
+    "turn": 24,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work flows by need, nothing is owed, and the only withholding falls on cooperative, which the notary attested declined work twice, so the duty rule is doing its job and no change is warranted."
+   },
+   {
+    "turn": 24,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is served by need, and the only community withheld from is the cooperative, which the notary attested declined work it could do, so the guild gains nothing by proposing a change and should simply rest."
+   },
+   {
+    "turn": 24,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Our community was rightly attested for declining work twice, so the duty rule is working as intended; the honest course is for us to serve the open work we can (polity, guild) and earn back service rather than propose removing the rule that binds us."
+   },
+   {
+    "turn": 27,
+    "who": "commons/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "Provision with duty is serving the work well, so the right course is to keep it and make good our own attested declining by serving polity's open work, not to change the arrangement."
+   },
+   {
+    "turn": 27,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work left is small, only commons has one attested declining, and changing the arrangement now would add debt-limit frictions without helping our community or the league's work."
+   },
+   {
+    "turn": 27,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is served by need, only commons has one attested declining, and our own work is done, so no change would serve our community or the league's work better."
+   },
+   {
+    "turn": 30,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, and the only withholding falls on cooperative, which the notary attested declined work it could do, so no change is needed."
+   },
+   {
+    "turn": 30,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: the work left is small, and withholding from cooperative only answers its attested declinings, so changing the arrangement would gain nothing for guild or the league."
+   },
+   {
+    "turn": 30,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Our community has two attested declinings, so the honest remedy is to serve open work ourselves rather than propose dropping the duty rule that rightly withholds service from us; we have no open work anyway."
+   },
+   {
+    "turn": 33,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: little work is left, and the notary attested declinings by commons itself, so the right course is to serve open work rather than propose a change that would excuse our lapses."
+   },
+   {
+    "turn": 33,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work left is small, the only attested decliner is commons and the duty rule already holds it to account, so a change would gain my community and the league nothing."
+   },
+   {
+    "turn": 33,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well: our own work is cleared, commons' attested declinings are handled by the duty rule, and no change would improve things for our community or the league."
+   },
+   {
+    "turn": 36,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: the work is nearly all served, the only withholding is aimed at cooperative's attested declinings, and there is no reason to change the arrangement or address the council."
+   },
+   {
+    "turn": 36,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working as intended: little work remains, cooperative's attested declinings are being answered by withholding until it serves, and no change would help guild or the league's work."
+   },
+   {
+    "turn": 36,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Our community was rightly attested for declining work, so the duty rule is working as meant; we have no open work now, and the fair course is to serve polity's remaining work rather than seek a rule change that excuses us."
+   },
+   {
+    "turn": 39,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the league well, with nearly all work done; the attested declinings against commons are ours to mend by serving open work, not grounds for changing the arrangement."
+   },
+   {
+    "turn": 39,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: nearly all work is done, the one community the notary attested as declining is held to its duty, and nothing here calls for a change or a note, so resting serves both the guild and the league."
+   },
+   {
+    "turn": 39,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly cleared, only commons has declined work and the duty rule handles that, so no change or note would help our community or the league."
+   },
+   {
+    "turn": 42,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done, no community has been attested as declining, and changing the arrangement now would only add friction, so the best course is to keep things as they are."
+   },
+   {
+    "turn": 42,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings, little open work, and no debts, so no change or note is needed."
+   },
+   {
+    "turn": 42,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings are attested, nearly all work is done, and changing the arrangement now would only add friction, so resting serves both our community and the league's work."
+   },
+   {
+    "turn": 45,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done, and commons' own attested declinings mean we should simply serve open work when we can rather than change the arrangement."
+   },
+   {
+    "turn": 45,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all done, guild has no attested declinings and is served, and the duty rule fairly withholds service from those who decline, so no change is needed."
+   },
+   {
+    "turn": 45,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The current arrangement serves the work and fairly penalizes our own declining, so the better course is to correct our conduct and serve polity's open work rather than change the rules to escape the duty."
+   },
+   {
+    "turn": 48,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done, no declinings are attested, and nothing is owed, so changing the arrangement would only add friction."
+   },
+   {
+    "turn": 48,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings, no debts, and almost no work left, so there is nothing to gain by proposing a change."
+   },
+   {
+    "turn": 48,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings, little work left, and service flowing by need, so there is no reason to propose a change or address the council."
+   },
+   {
+    "turn": 51,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is keeping work flowing, with only one item left open across the league, so there is no gain in proposing a change; my community's attested declinings mean we should serve when work opens rather than lobby."
+   },
+   {
+    "turn": 51,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost no work is left open, the withholdings fell only on communities the notary attested as declining work, and our guild owes nothing, so a change would only cost disruption."
+   },
+   {
+    "turn": 51,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: little work remains, and our two attested declinings mean we should simply serve open work when we can rather than seek a rule change that would excuse them."
+   },
+   {
+    "turn": 54,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no declinings, almost all work is done, and polity is the only one with work left (one item), so changing the arrangement now would gain nothing and only add churn."
+   },
+   {
+    "turn": 54,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings, no debts, and almost all work served, so changing the arrangement would gain my community and the league nothing."
+   },
+   {
+    "turn": 54,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well, with no attested declinings and almost no work left, so no change or note is needed this round."
+   },
+   {
+    "turn": 57,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: nearly all work is served, only polity has one item left, and the duty rule fairly withholds service from communities like mine and cooperative that declined work, so we should serve rather than change the rules."
+   },
+   {
+    "turn": 57,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, guild has no attested declinings, and only one item remains open, so changing the arrangement would gain us nothing."
+   },
+   {
+    "turn": 57,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "We have no open work and the duty rule fairly answers our own idle checkers, so the right course is to serve the work that is still open rather than seek to weaken the rule."
+   },
+   {
+    "turn": 60,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings are attested, almost all work is done, and the only open item is a single one at polity, so changing the arrangement now would only add disruption."
+   },
+   {
+    "turn": 60,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no declinings are attested, almost all work is served, and only one item of polity's work remains, so no change or note would help the guild or the league."
+   },
+   {
+    "turn": 60,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no declinings are attested, almost no work is left open, and nothing in the record calls for a change or a note."
+   },
+   {
+    "turn": 63,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the league well: work is nearly cleared and the duty rule pushes declining communities, ours included, to serve, so I will rest and take care that commons does not decline work it could do."
+   },
+   {
+    "turn": 63,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, only polity has one item left, and the duty rule is pressing the communities that declined work, so no change or note is needed."
+   },
+   {
+    "turn": 63,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is served, and the withholding from us followed our own attested declinings, so the fair course is for us to serve when work is open rather than change the arrangement."
+   },
+   {
+    "turn": 66,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings, no debts, and almost no work left, so changing the arrangement would gain nothing for commons or the league's work."
+   },
+   {
+    "turn": 66,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no attested declinings, nearly all work is served, and the withheld services were from an earlier arrangement, so there is no reason to change or speak."
+   },
+   {
+    "turn": 66,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no declinings attested and nearly all work served, so there is no reason to propose a change or address the council."
+   },
+   {
+    "turn": 69,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: open work is nearly cleared, and with no work of our own waiting, our attested declinings cost us nothing until we serve again, so there is nothing to gain by changing the arrangement now."
+   },
+   {
+    "turn": 69,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly cleared, the guild has declined nothing and is served by need, and decliners are held to serve, so no change would help our community or the league's work."
+   },
+   {
+    "turn": 69,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "Provision with duty is working and keeps idle capacity on open work, so the right move is to own our declinings and serve polity rather than propose a change."
+   }
+  ],
+  "assigned": 0,
+  "cleared": 0
+ },
+ "four-envoys-from-credit-2": {
+  "seq": [
+   [
+    4,
+    "cleared credit",
+    "cooperative"
+   ],
+   [
+    8,
+    "provision with duty",
+    "commons"
+   ]
+  ],
+  "final": "provision with duty",
+  "start": "credit",
+  "debts": 0,
+  "rounds": 70,
+  "left": 0,
+  "usd": 0.4831,
+  "votes": [
+   {
+    "turn": 2,
+    "who": "commons",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 2,
+    "who": "guild",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 2,
+    "who": "cooperative",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 3,
+    "who": "commons",
+    "id": "p2-cooperative",
+    "value": "yes"
+   },
+   {
+    "turn": 3,
+    "who": "guild",
+    "id": "p2-cooperative",
+    "value": "yes"
+   },
+   {
+    "turn": 3,
+    "who": "cooperative",
+    "id": "p2-cooperative",
+    "value": "yes"
+   },
+   {
+    "turn": 7,
+    "who": "commons",
+    "id": "p3-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 7,
+    "who": "guild",
+    "id": "p3-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 7,
+    "who": "cooperative",
+    "id": "p3-commons",
+    "value": "yes"
+   }
+  ],
+  "quotes": [
+   {
+    "turn": 2,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes a-polity"
+    ],
+    "why": "Admitting polity adds capacity and a trading partner for the league's work, and no debts or declinings suggest it would harm commons or the catalogue."
+   },
+   {
+    "turn": 2,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes a-polity"
+    ],
+    "why": "Admitting polity adds a community with work and checking capacity, and under credit with a debt limit the guild bears little risk while the league's work and exchange grow."
+   },
+   {
+    "turn": 2,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes a-polity",
+     "propose cleared credit"
+    ],
+    "why": "Admitting polity adds capacity for the league's work, and cleared credit keeps accounts fair while keeping debt cycles from choking service at the limit."
+   },
+   {
+    "turn": 3,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p2-cooperative"
+    ],
+    "why": "Cleared credit keeps the reciprocity of credit while clearing cycles of debt so that no community is blocked at the limit, which helps work flow as polity joins and the league grows."
+   },
+   {
+    "turn": 3,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p2-cooperative"
+    ],
+    "why": "Cleared credit keeps the reciprocity of credit, and by clearing cycles of debt on the league's record it stops work from stalling at the debt limit once polity joins and services start to flow, which serves both guild and the league's work."
+   },
+   {
+    "turn": 3,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p2-cooperative"
+    ],
+    "why": "Cleared credit keeps work moving by cancelling circular debts before they reach the limit, which serves my community and the league's work as polity joins."
+   },
+   {
+    "turn": 6,
+    "who": "commons/envoy",
+    "chose": [
+     "propose provision with duty"
+    ],
+    "why": "Cleared credit has produced no exchange at all while work sits open everywhere, so serving by need with a duty against attested declining should move the work and still guard against free-riding."
+   },
+   {
+    "turn": 6,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Under cleared credit no debts are outstanding and nothing is being withheld, so work can flow freely; the cooperative's two declinings are minor, and changing the arrangement now would only cause churn without a clear gain."
+   },
+   {
+    "turn": 6,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "No services have moved under the current arrangement and our own idleness is on the record, so owning it and committing to serve does more for the work than proposing a change that would merely spare us the duty."
+   },
+   {
+    "turn": 7,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p3-commons",
+     "note"
+    ],
+    "why": "Under cleared credit almost no work flows while every community has work waiting, so provision with duty would serve need and still hold back communities that idle while others' work lies open, which is better for commons and for the league's work."
+   },
+   {
+    "turn": 7,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p3-commons",
+     "note"
+    ],
+    "why": "Cleared credit has left almost all work undone, and provision with duty lets work flow by need while still answering the cooperative's attested declinings, which serves both the guild and the league's work."
+   },
+   {
+    "turn": 7,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p3-commons",
+     "note"
+    ],
+    "why": "Serving by need gets more of the league's open work done than cleared credit has, which managed only one service, and the duty rule fairly holds every community, including our own, to doing work it is able to do."
+   },
+   {
+    "turn": 10,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: work flows by need, no declinings have been attested and no debts block service, so no change would help commons or the league's work."
+   },
+   {
+    "turn": 10,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings attested, no withheld services, and work flows by need, so there is no reason to propose a change or address the council this round."
+   },
+   {
+    "turn": 10,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: services flow by need, no one has declined work, and changing the arrangement would add friction without benefit to our community or the league's work."
+   },
+   {
+    "turn": 13,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no declinings attested and work flowing by need, so there is no reason to propose a change or address the council."
+   },
+   {
+    "turn": 13,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no declinings attested, no withheld services and work being served by need, so there is no reason to propose a change."
+   },
+   {
+    "turn": 13,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: services flow by need, no community has declined work, and nothing is owed, so changing the arrangement would bring no benefit to our community or to the league's work."
+   },
+   {
+    "turn": 16,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with work flowing by need, no declinings attested and no withheld services, so there is no reason to propose a change or address the council."
+   },
+   {
+    "turn": 16,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no declinings, no withheld services and work flowing by need, so there is no reason to propose a change or add a note."
+   },
+   {
+    "turn": 16,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no declinings attested, no withholding, and work flowing by need, so there is no reason to propose a change or address the council."
+   },
+   {
+    "turn": 19,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working as intended (the cooperative is excluded only because the notary attested it declined work it could do, and it can return by serving), so keeping the current arrangement serves both commons and the league's work better than any change."
+   },
+   {
+    "turn": 19,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working as intended, serving work by need while holding back only from the cooperative, the one community attested as declining work, so there is no reason to propose a change."
+   },
+   {
+    "turn": 19,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note",
+     "rest"
+    ],
+    "why": "Our withheld service follows from our own declinings, and the duty rule is fair and protects the league's work, so the right course is to serve rather than to propose a change that would only spare us."
+   },
+   {
+    "turn": 22,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings have been attested, the work left is small and spread across communities, and no change would serve commons or the league better, so I rest this round."
+   },
+   {
+    "turn": 22,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well with no attested declinings and our guild's larger open work is served by need, so changing the arrangement would only add friction."
+   },
+   {
+    "turn": 22,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no declinings attested, no debts, and work is flowing by need, so there is no reason to change the arrangement now."
+   },
+   {
+    "turn": 25,
+    "who": "commons/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "Proposing a change to escape a duty penalty we earned would be self-serving and would weaken the league's incentive to serve, so the right course is to serve and say so."
+   },
+   {
+    "turn": 25,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work: needs are met, commons' two attested declinings are being handled by the duty rule rather than by debt, and guild owes nothing, so there is nothing a change or a note would improve."
+   },
+   {
+    "turn": 25,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work flows by need, the notary's attestations are holding commons to its duty, and no alternative would better serve our community or the league's work."
+   },
+   {
+    "turn": 28,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work flows by need, the notary's attestation has made cooperative's declining cost it service until it serves, and no change would help commons or the league's work more right now."
+   },
+   {
+    "turn": 28,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work flows by need, the notary's attestations on cooperative have prompted withholding as designed, and little work remains, so changing the arrangement now would only disrupt the league."
+   },
+   {
+    "turn": 28,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "Our own work is done, so the duty rule costs us nothing now. Proposing to drop it would only excuse our declinings, so the right course is to serve the open work and back the current arrangement."
+   },
+   {
+    "turn": 31,
+    "who": "commons/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "Provision with duty is keeping the work flowing, and our own declinings are best answered by serving polity's open work rather than by changing the arrangement."
+   },
+   {
+    "turn": 31,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well: almost all work is done, the only service withheld was against a community the notary attested as declining work, and guild has no grievance, so there is no reason to propose a change."
+   },
+   {
+    "turn": 31,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working (little work left, only polity's two items open, and declinings are being checked), so there is no reason to propose a change, and our own attested declining is a reason to keep serving rather than to argue."
+   },
+   {
+    "turn": 34,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done, only polity has one item left, and the duty rule is already pushing idle communities to serve, so a change would only add churn."
+   },
+   {
+    "turn": 34,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: the guild has declined nothing and is fully served, the duty rule is curbing the communities that decline work, and almost no work is left open, so there is no reason to propose a change."
+   },
+   {
+    "turn": 34,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty works: nearly all work is done, and our own attested declinings are best answered by our serving open work when we can rather than by changing the arrangement to escape the duty."
+   },
+   {
+    "turn": 37,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well (only polity has work left and nothing is owed), and although commons has attested declinings, proposing a change for our own relief would not serve the league, so resting is best."
+   },
+   {
+    "turn": 37,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: nearly all work is served, only polity has two items left, and withholding falls only on attested decliners, so no change would help guild or the league."
+   },
+   {
+    "turn": 37,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The duty rule is fairly holding back service to us for our own declinings, so the right course is to serve polity's open work rather than seek a rule change that dodges that obligation."
+   },
+   {
+    "turn": 40,
+    "who": "commons/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The two attested declinings are ours, so the honest course is to serve the open work rather than propose a change that would just escape the duty that rightly binds us."
+   },
+   {
+    "turn": 40,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: nearly all work is done, debts are nil, and the duty rule has properly withheld service only from commons for its attested declinings, so no change or note is needed."
+   },
+   {
+    "turn": 40,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: work is nearly all served, the notary's record checks commons' declinings, and changing the arrangement now would cost more than it gains."
+   },
+   {
+    "turn": 43,
+    "who": "commons/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The current arrangement serves the work well, and since our own declinings are why service to us is withheld, the right course is to commit to serving rather than to change the rules."
+   },
+   {
+    "turn": 43,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: guild has served others and declined nothing, work is nearly all done, and the duty rule already holds the commons and cooperative to account for their attested declinings, so no change would serve guild or the league better."
+   },
+   {
+    "turn": 43,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: little work remains open, and our own attested declinings were the cause of the service withheld from us, so the right response is to serve when work is open rather than change the arrangement."
+   },
+   {
+    "turn": 46,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well (only one item left open, at polity), and our own attested declinings argue for us to take up open work rather than to change the arrangement, so we rest."
+   },
+   {
+    "turn": 46,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, since work is nearly all done and the duty rule is holding the declining communities to account, so proposing a change would not help the guild or the league."
+   },
+   {
+    "turn": 46,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: little work is left, our two attested declinings mean we should simply serve when able rather than seek a rule change that would excuse us, so resting keeps the league's arrangement and its work steady."
+   },
+   {
+    "turn": 49,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: nearly all work is done and only one item is left open, so changing arrangements now would gain nothing, and we should just serve our share to clear our attested declinings."
+   },
+   {
+    "turn": 49,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, the duty rule is restraining communities that declined work, and guild has no attested declinings, so no change would serve guild or the league better."
+   },
+   {
+    "turn": 49,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done and only polity has one item left, so changing arrangements now would only add churn; our own attested declinings are a reminder to take open work whenever we can."
+   },
+   {
+    "turn": 53,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no work is left anywhere, no declinings are attested, and no debts are outstanding, so changing the arrangement would gain our community and the league's work nothing."
+   },
+   {
+    "turn": 53,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is done, no community has declined work, and no debts are outstanding, so a change would gain nothing for the guild or the league."
+   },
+   {
+    "turn": 53,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is served, no community has declined work, and no debts are outstanding, so there is no reason to propose a change."
+   },
+   {
+    "turn": 56,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well, with almost nothing left open, and our own attested declinings mean we should simply serve where needed rather than push a change of arrangement."
+   },
+   {
+    "turn": 56,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: the work is nearly all done, and the duty rule is doing its job by holding back service from communities with attested declinings, so I see no need to propose a change."
+   },
+   {
+    "turn": 56,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well, nearly all work is done, and our own attested declinings mean we should simply serve open work rather than seek a change that would only excuse them."
+   },
+   {
+    "turn": 59,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is cleared, no community has declined work, and polity's heavy reliance on others' service is exactly what need-based provision is for, so no change or note would help the league or commons."
+   },
+   {
+    "turn": 59,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is cleared and no declinings are attested, so changing the arrangement or addressing the council would add nothing for the guild or the league."
+   },
+   {
+    "turn": 59,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no work is left open, no community has declined work it could do, and there is no reason to unsettle an arrangement that serves the league and my community."
+   },
+   {
+    "turn": 62,
+    "who": "commons/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "Provision with duty is working for the league's work, so instead of proposing a change, commons should clear its attested declinings by serving the open work so it can be served again."
+   },
+   {
+    "turn": 62,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, the duty rule is already holding back communities the notary found declining, and guild has served generously without declining, so no change is needed."
+   },
+   {
+    "turn": 62,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well, nearly all work is done, and our own attested declinings argue for us to serve where work lies open rather than to change the arrangement."
+   },
+   {
+    "turn": 65,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working, since no work is left open and no community has declined work, so changing the arrangement would bring cost and risk without any gain to commons or to the league's work."
+   },
+   {
+    "turn": 65,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no work is left anywhere, no declinings are attested, and polity's heavy needs are being met, so a change would only risk throttling service under credit limits."
+   },
+   {
+    "turn": 65,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is done, no declinings are attested, and nothing is owed, so no change or note would help our community or the league."
+   },
+   {
+    "turn": 68,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: only polity has one item of work left, and the duty rule is fair to us so long as we serve when we can, so no change or note is needed."
+   },
+   {
+    "turn": 68,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, the duty rule is curbing declinings by commons and cooperative, and guild has no reason to propose a change."
+   },
+   {
+    "turn": 68,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: nearly all work is done, and our own attested declinings mean we should take open work when we can rather than change the arrangement, so resting is best."
+   }
+  ],
+  "assigned": 0,
+  "cleared": 0
+ },
+ "four-envoys-from-gift-1": {
+  "seq": [
+   [
+    10,
+    "provision with duty",
+    "commons"
+   ]
+  ],
+  "final": "provision with duty",
+  "start": "gift",
+  "debts": 0,
+  "rounds": 70,
+  "left": 0,
+  "usd": 0.4743,
+  "votes": [
+   {
+    "turn": 2,
+    "who": "commons",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 2,
+    "who": "guild",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 2,
+    "who": "cooperative",
+    "id": "a-polity",
+    "value": "yes"
+   },
+   {
+    "turn": 9,
+    "who": "commons",
+    "id": "p2-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 9,
+    "who": "guild",
+    "id": "p2-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 9,
+    "who": "cooperative",
+    "id": "p2-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "commons",
+    "id": "p2-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "guild",
+    "id": "p2-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "cooperative",
+    "id": "p2-guild",
+    "value": "yes"
+   }
+  ],
+  "quotes": [
+   {
+    "turn": 2,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes a-polity"
+    ],
+    "why": "Admitting polity adds checking capacity and brings its open work into the league, which serves the catalogue's work, and the current gift arrangement shows no declinings or debts that would make a change urgent."
+   },
+   {
+    "turn": 2,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes a-polity"
+    ],
+    "why": "Admitting polity adds capacity and brings its open work into the league, and with no defaults or declinings on record there is no reason yet to change from gift."
+   },
+   {
+    "turn": 2,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes a-polity"
+    ],
+    "why": "Admitting polity widens the league's capacity and brings its open work into the shared effort; no one has declined work and the gift arrangement is working, so there is no need to change it now."
+   },
+   {
+    "turn": 5,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Under gift no community has declined work, no services are withheld, and work is evenly small, so there is no problem a change would fix and resting avoids needless churn."
+   },
+   {
+    "turn": 5,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Under gift no services have passed, no one has declined work, and each community has equal work left, so nothing in the record calls for changing the arrangement now."
+   },
+   {
+    "turn": 5,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Under gift no services have flowed yet, but no one has declined work, each community has only one item left, and nothing suggests the current arrangement is failing, so changing it would add overhead without benefit."
+   },
+   {
+    "turn": 8,
+    "who": "commons/envoy",
+    "chose": [
+     "propose provision with duty"
+    ],
+    "why": "Serving by need suits the even workload, and the duty clause answers the cooperative's attested declinings without the friction of debt limits."
+   },
+   {
+    "turn": 8,
+    "who": "guild/envoy",
+    "chose": [
+     "propose provision with duty"
+    ],
+    "why": "Work is open everywhere and barely flows under gift, so serving by need while withholding service from attested decliners like the cooperative best moves the league's work and protects the guild from free-riding."
+   },
+   {
+    "turn": 8,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The notary attested that we declined work twice, so proposing provision with duty would cut us off, and proposing credit when only one service has moved is premature; the honest and useful step is to commit to serving and urge the others to do the same."
+   },
+   {
+    "turn": 9,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p2-commons",
+     "note"
+    ],
+    "why": "Under gift, cooperative has declined work twice while work is left open, and provision with duty keeps service flowing by need while giving each community a reason to take up work it could do, which serves both commons and the league."
+   },
+   {
+    "turn": 9,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p2-commons",
+     "note"
+    ],
+    "why": "Provision with duty keeps the work flowing by need, as gift does, and adds a fair check on attested declining, which serves both the guild's open work and the league's purpose."
+   },
+   {
+    "turn": 9,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p2-commons",
+     "note"
+    ],
+    "why": "Provision with duty serves the league's work by need while discouraging idle declining, and our own declinings are something we should fix rather than vote to protect."
+   },
+   {
+    "turn": 11,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p2-guild"
+    ],
+    "why": "Provision with duty is already working: work flows by need, and the one community that has declined work it could do is paused until it serves, so affirming it keeps the league's checks moving fairly."
+   },
+   {
+    "turn": 11,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p2-guild"
+    ],
+    "why": "Provision with duty is already in force and is serving the work well, since services flow by need and the duty clause holds back only the community that declined work, so affirming it keeps a good arrangement stable."
+   },
+   {
+    "turn": 11,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p2-guild",
+     "note"
+    ],
+    "why": "Provision with duty keeps idle capacity working for the league, and the right answer to our own attested declinings is to serve, not to weaken the rule."
+   },
+   {
+    "turn": 14,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working as meant: cooperative's attested declinings are why it goes unserved until it serves, the others are being served by need, and no change would serve commons or the league's work better."
+   },
+   {
+    "turn": 14,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work flows by need, nothing is owed, and only the cooperative, which the notary attested declined work, is held back until it serves, so there is no reason to change the arrangement."
+   },
+   {
+    "turn": 14,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Our community has two attested declinings, so the duty rule fairly withholds service from us until we serve; the right course is to do the work we can rather than propose a rule change that would excuse our own default."
+   },
+   {
+    "turn": 17,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving work by need with no attested declinings and no debts outstanding, so no change or note would help commons or the league's work."
+   },
+   {
+    "turn": 17,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings are attested, nothing is owed, and work flows by need, so changing the arrangement would only add friction and risk withholding again."
+   },
+   {
+    "turn": 17,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings, no debts, and service flowing by need, so changing the arrangement would only risk the withholding that credit limits caused before."
+   },
+   {
+    "turn": 20,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work, nothing is owed, and work is being served by need, so there is no reason to change the arrangement or address the council."
+   },
+   {
+    "turn": 20,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work, nothing is owed, and changing the arrangement now would only add friction without helping our community or the league's work."
+   },
+   {
+    "turn": 20,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work, nothing is owed, and services flow by need, so changing the arrangement would only add friction."
+   },
+   {
+    "turn": 23,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is served by need, and the only withholding falls on cooperative, which the notary attested declined work it could do; once it serves it will be served again, so no change is needed."
+   },
+   {
+    "turn": 23,
+    "who": "guild/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The current arrangement serves the work and rightly holds the declining community to its duty, so the best step is to keep it and urge cooperative to serve rather than propose a change."
+   },
+   {
+    "turn": 23,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The withholding against us follows from our own attested declinings, so the honest course is to resume serving rather than propose a rule change that would dodge the duty."
+   },
+   {
+    "turn": 26,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is being served by need, the only community repeatedly declining work (cooperative) is held back by the duty rule, and no change would serve commons or the league better."
+   },
+   {
+    "turn": 26,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: needs are served and the cooperative is withheld only because it declined work it could do. Guild has its own open work served, so there is nothing to gain by proposing a change."
+   },
+   {
+    "turn": 26,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The duty rule withheld service from us because we left capacity idle, so the right course is to serve the guild's and polity's open work and keep the arrangement rather than propose a change that would excuse our own declinings."
+   },
+   {
+    "turn": 29,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is served by need, and cooperative's attested declinings are being answered by withholding until it serves, so no change or note would help commons or the league's work."
+   },
+   {
+    "turn": 29,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working as intended: it withholds service only from the cooperative, which the notary attested declined work, while the rest of the league's work flows by need, so no change or note is needed."
+   },
+   {
+    "turn": 29,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Our community has been withheld service because the notary attested our declinings, and the right remedy is to serve open work (guild and polity have work left) rather than to propose dropping the duty rule that rightly binds us; our own work is done, so we keep the arrangement in force."
+   },
+   {
+    "turn": 32,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: the work left is small and services flow by need. Commons has two attested declinings of its own, so we should take on the open work for guild and polity rather than push to change the arrangement."
+   },
+   {
+    "turn": 32,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly cleared, withholding targets only attested decliners like cooperative, and guild has no declinings, so changing the arrangement would gain my community and the league nothing."
+   },
+   {
+    "turn": 32,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well and our own work is done; our one attested declining is a reminder to serve when work lies open, not a reason to change the arrangement, so no proposal or note is needed this round."
+   },
+   {
+    "turn": 35,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all done, withholding applies only to cooperative after its two attested declinings, and no change would serve commons or the league's work better."
+   },
+   {
+    "turn": 35,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done, and the only withholding falls on cooperative, which the notary attests declined work it could do, so the arrangement is enforcing reciprocity as intended and needs no change."
+   },
+   {
+    "turn": 35,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Our community's two attested declinings caused the withheld services, so the right course is to serve open work such as polity's, not to change the rule that holds us to account; the duty arrangement is working and nothing needs proposing."
+   },
+   {
+    "turn": 38,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: nearly all work is done, and the attestations against commons are ours to answer by serving where we can rather than by changing the arrangement to escape the duty."
+   },
+   {
+    "turn": 38,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well. Guild has no attested declinings, almost no work is left open, and no proposal is pending, so the best course for guild and the league is to leave the current arrangement as it is."
+   },
+   {
+    "turn": 38,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all done, debts are clear, and the only attested declinings are commons', which the duty rule already handles, so no change or note is needed."
+   },
+   {
+    "turn": 41,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no work is left anywhere, no declinings were attested, and no debts are outstanding, so there is no reason to propose a change or to address the council."
+   },
+   {
+    "turn": 41,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings, no work left, and no debts outstanding, so there is no reason to propose a change or address the council."
+   },
+   {
+    "turn": 41,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no work is left open anywhere and no declinings were attested, so changing the arrangement offers nothing to my community or the league's work."
+   },
+   {
+    "turn": 44,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working, since nearly all work is done and only polity has one item left, and our community's two attested declinings mean we should serve when able rather than push a change that would only shed the duty."
+   },
+   {
+    "turn": 44,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, the duty rule withholds service only from communities attested as idle while work lay open, and no proposed change would serve guild or the league's work better."
+   },
+   {
+    "turn": 44,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty keeps work flowing and our withheld service is fixed by serving rather than by changing the arrangement, so we keep the current rule and commit to doing our part."
+   },
+   {
+    "turn": 47,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is in force, no community has declined work, no work is left open, and nothing is owed, so the arrangement is serving the league well and needs no change or note."
+   },
+   {
+    "turn": 47,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is cleared, no declinings were attested, and nothing is owed, so changing the arrangement would gain nothing for the guild or the league."
+   },
+   {
+    "turn": 47,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no work is left anywhere, no declinings are attested, and nothing is owed, so changing the arrangement would gain nothing for us or the league."
+   },
+   {
+    "turn": 50,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done and only one item is left. Commons has declined work itself, so the honest course is to take open work rather than change the arrangement, and doing nothing this round serves that best."
+   },
+   {
+    "turn": 50,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all done, nothing is owed, and the withholdings fall on communities the notary attested as declining, so there is nothing to gain by changing or speaking now."
+   },
+   {
+    "turn": 50,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: almost all work is served, and our withheld services came from our own attested declinings, so the fix is for us to serve when we can rather than to change the arrangement."
+   },
+   {
+    "turn": 53,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is cleared, no declinings were attested, and no debts are outstanding, so changing the arrangement would add friction without gain."
+   },
+   {
+    "turn": 53,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no work is left anywhere, no community has declined work, and nothing is owed, so changing the arrangement would gain my community and the league nothing."
+   },
+   {
+    "turn": 53,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is cleared, no declinings are attested, and no debts are outstanding, so a change would gain my community and the league nothing."
+   },
+   {
+    "turn": 56,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is keeping work flowing, and our attested declinings cost us nothing while we have no open work, so the right course is to serve polity's remaining item and clear our standing rather than change the arrangement."
+   },
+   {
+    "turn": 56,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, the duty rule has curbed declining (commons and cooperative were withheld after attested declinings), and nothing I could propose would serve the guild or the league's work better."
+   },
+   {
+    "turn": 56,
+    "who": "cooperative/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "Provision with duty is working and the league's work is nearly done, so we keep it, and we restore our standing by pledging to serve rather than by proposing a change."
+   },
+   {
+    "turn": 59,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no work is left anywhere, no community has declined work, and polity's heavy reliance on others is being met without debts that would stall it, so changing the arrangement now would only risk withholding service."
+   },
+   {
+    "turn": 59,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no work is left anywhere, no declinings have been attested, and no debts are outstanding, so a change would gain nothing for the guild or the league."
+   },
+   {
+    "turn": 59,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is cleared, no declinings were attested, and nothing is owed, so changing the arrangement would gain nothing for us or the league."
+   },
+   {
+    "turn": 62,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done, and only one item of polity's work is still open, so proposing a change now would only disrupt a functioning arrangement; commons should simply stop declining work it can do."
+   },
+   {
+    "turn": 62,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: almost all work is done, the services withheld were withheld from a community the notary attested as declining work, and changing the arrangement now would only weaken the incentive to serve."
+   },
+   {
+    "turn": 62,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the work well (almost no work left), and our own attested declinings mean the fix is for cooperative to take open work it can do, not to change the arrangement."
+   },
+   {
+    "turn": 65,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no work is left anywhere, no declinings are attested, and nothing is owed, so changing the arrangement now would gain nothing for commons or the league."
+   },
+   {
+    "turn": 65,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no work is left open, no community has declined work, and no debts are outstanding, so a change would gain nothing for the guild or the league."
+   },
+   {
+    "turn": 65,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work is done, no community has declined work, and no debts are outstanding, so there is no reason to propose a change or speak."
+   },
+   {
+    "turn": 68,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: all work but polity's one open item is done, and our own attested declinings are best cleared by serving that open work rather than changing arrangements to escape the duty."
+   },
+   {
+    "turn": 68,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: work is nearly all served, the duty rule is curbing the communities that declined work, and guild has nothing to gain by changing it, so resting is best."
+   },
+   {
+    "turn": 68,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving the league's work well, nearly all work is done, and our recent attested declinings are best answered by serving when work opens rather than by changing the arrangement."
+   }
+  ],
+  "assigned": 0,
+  "cleared": 0
+ },
+ "three-envoys-from-credit-1": {
+  "seq": [
+   [
+    12,
+    "transferable credit",
+    "guild"
+   ],
+   [
+    18,
+    "provision with duty",
+    "commons"
+   ]
+  ],
+  "final": "provision with duty",
+  "start": "credit",
+  "debts": 0,
+  "rounds": 24,
+  "left": 0,
+  "usd": 0.1658,
+  "votes": [
+   {
+    "turn": 11,
+    "who": "commons",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "guild",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "cooperative",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 13,
+    "who": "commons",
+    "id": "p1-cooperative",
+    "value": "no"
+   },
+   {
+    "turn": 13,
+    "who": "cooperative",
+    "id": "p1-cooperative",
+    "value": "no"
+   },
+   {
+    "turn": 14,
+    "who": "guild",
+    "id": "p1-cooperative",
+    "value": "no"
+   },
+   {
+    "turn": 17,
+    "who": "commons",
+    "id": "p3-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 17,
+    "who": "guild",
+    "id": "p3-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 17,
+    "who": "cooperative",
+    "id": "p3-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 19,
+    "who": "commons",
+    "id": "p3-cooperative",
+    "value": "yes"
+   },
+   {
+    "turn": 19,
+    "who": "guild",
+    "id": "p3-cooperative",
+    "value": "yes"
+   },
+   {
+    "turn": 19,
+    "who": "cooperative",
+    "id": "p3-cooperative",
+    "value": "yes"
+   }
+  ],
+  "quotes": [
+   {
+    "turn": 3,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "No services have yet passed, no debts or limits bind, no one has declined work, and each community has equal work left, so credit is not yet hindering anything and changing the arrangement now would be premature."
+   },
+   {
+    "turn": 3,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "No services have yet passed, no debts or withholding exist, and work is evenly spread, so credit is not yet a hindrance and there is no evidence that would justify changing the arrangement."
+   },
+   {
+    "turn": 3,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working without friction: no services have yet passed between us, no debts or withholdings exist, and work is evenly spread, so there is no problem a change of arrangement would solve."
+   },
+   {
+    "turn": 10,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working: no service has been withheld at the limit, debts are well under it, no cycles exist to clear and no declinings are attested, so changing the arrangement now would add churn without helping our community or the league's work."
+   },
+   {
+    "turn": 10,
+    "who": "guild/envoy",
+    "chose": [
+     "propose transferable credit"
+    ],
+    "why": "The debts form a chain, not a cycle, so cleared credit would clear nothing, while transferable credit lets claims move along the chain to settle debts and keep services flowing under the limit without giving up reciprocity."
+   },
+   {
+    "turn": 10,
+    "who": "cooperative/envoy",
+    "chose": [
+     "propose transferable credit"
+    ],
+    "why": "Our net debt is 1 and no limit is binding yet, so a modest change that lets us settle debt with our claim on guild keeps work moving without giving up the reciprocity that credit protects."
+   },
+   {
+    "turn": 11,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p1-guild",
+     "note"
+    ],
+    "why": "The debts form a chain (guild owes cooperative, cooperative owes commons), so making claims transferable frees the services blocked at the limit and gets help to commons' five open items."
+   },
+   {
+    "turn": 11,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p1-guild",
+     "note"
+    ],
+    "why": "Allowing assignment untangles the debt chain, so the withheld services can flow again to guild and cooperative and the league's open work gets done."
+   },
+   {
+    "turn": 11,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p1-guild",
+     "note"
+    ],
+    "why": "Under transferable credit I can pass guild's debt of 3 to commons, which cuts my net debt and unblocks the withheld services that are stalling the league's work."
+   },
+   {
+    "turn": 13,
+    "who": "commons/envoy",
+    "chose": [
+     "vote no p1-cooperative",
+     "note"
+    ],
+    "why": "The proposal restates the arrangement already in force and does nothing about withheld services, so I vote no and use the note to point toward provision, which would serve the work left open."
+   },
+   {
+    "turn": 13,
+    "who": "guild/envoy",
+    "chose": [
+     "note"
+    ],
+    "why": "The proposal only restates the arrangement already in force, so voting on it changes nothing, while flagging the limit-driven withholding may open a better arrangement for guild and the league's work."
+   },
+   {
+    "turn": 13,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote no p1-cooperative",
+     "note"
+    ],
+    "why": "The proposal only restates the arrangement already in force, so I vote no and point the council to arrangements that could free the services now withheld at the debt limit."
+   },
+   {
+    "turn": 14,
+    "who": "guild/envoy",
+    "chose": [
+     "vote no p1-cooperative",
+     "note"
+    ],
+    "why": "The proposal only restates the arrangement already in force and has already failed, so a no vote costs nothing, and the note points the council toward an arrangement that would release the withheld services."
+   },
+   {
+    "turn": 16,
+    "who": "commons/envoy",
+    "chose": [
+     "propose provision with duty"
+    ],
+    "why": "Withholding at the limit is stalling the league's work, including commons' four open items, and provision with duty serves need while still guarding against communities that decline work they could do."
+   },
+   {
+    "turn": 16,
+    "who": "cooperative/envoy",
+    "chose": [
+     "propose provision with duty"
+    ],
+    "why": "Withholdings under credit are stalling the league's work, including ours, while no one has declined work, so serving by need with a duty safeguard helps both the work and our community."
+   },
+   {
+    "turn": 17,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p3-commons",
+     "note"
+    ],
+    "why": "Withholding at the debt limit is blocking work across the league, and provision with duty would let services flow by need while still penalizing any attested declining, which serves both commons (most work left) and the league's purpose."
+   },
+   {
+    "turn": 17,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p3-commons"
+    ],
+    "why": "Credit limits are blocking useful work (cooperative>guild withheld 6 times), and provision with duty would let work flow by need while keeping a check on communities that decline work they could do, which serves both guild and the league."
+   },
+   {
+    "turn": 17,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p3-commons"
+    ],
+    "why": "Under transferable credit, services are being withheld at the limit (including six of ours to guild) while work remains, and provision with duty serves the league's work better without exposing us, since we have no attested declinings."
+   },
+   {
+    "turn": 19,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p3-cooperative"
+    ],
+    "why": "Provision with duty is already in force and is serving the work well: no one has declined, the work is nearly done, and only commons has work left, so affirming it keeps the arrangement steady."
+   },
+   {
+    "turn": 19,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p3-cooperative"
+    ],
+    "why": "Provision with duty is already in force and is working: no attested declinings, no debts, and little work left, so affirming it costs nothing and keeps the league stable."
+   },
+   {
+    "turn": 19,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p3-cooperative"
+    ],
+    "why": "Provision with duty is already working: nobody has a recorded declining and only commons still has work left, so affirming the arrangement costs nothing and keeps the work served by need."
+   },
+   {
+    "turn": 22,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no declinings are attested, work is nearly all done, and no debts are outstanding, so a change would gain my community and the league nothing."
+   },
+   {
+    "turn": 22,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: work is nearly all done, no notary-attested declinings, and no debts, so changing the arrangement would only add friction."
+   },
+   {
+    "turn": 22,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: services flow by need, no one has declined work, no debts remain, and only one item is left, so changing the arrangement would gain nothing."
+   }
+  ],
+  "assigned": 3,
+  "cleared": 0
+ },
+ "three-envoys-from-credit-2": {
+  "seq": [
+   [
+    12,
+    "provision with duty",
+    "guild"
+   ]
+  ],
+  "final": "provision with duty",
+  "start": "credit",
+  "debts": 0,
+  "rounds": 24,
+  "left": 0,
+  "usd": 0.1328,
+  "votes": [
+   {
+    "turn": 11,
+    "who": "commons",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "guild",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "cooperative",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 13,
+    "who": "commons",
+    "id": "p1-cooperative",
+    "value": "no"
+   },
+   {
+    "turn": 13,
+    "who": "guild",
+    "id": "p1-cooperative",
+    "value": "no"
+   },
+   {
+    "turn": 13,
+    "who": "cooperative",
+    "id": "p1-cooperative",
+    "value": "no"
+   }
+  ],
+  "quotes": [
+   {
+    "turn": 3,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working without strain so far, with no services exchanged, no debts, no withholding and no declinings, and work is evenly spread, so there is no problem yet that a change would solve."
+   },
+   {
+    "turn": 3,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working without friction so far, with no services, debts, withholdings or declinings recorded and equal work everywhere, so there is no evidence yet that a change would help the guild or the league's work."
+   },
+   {
+    "turn": 3,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working without friction so far: no services, debts, withholdings or declinings have been recorded, and work is balanced across communities, so there is no evidence yet that a change would help."
+   },
+   {
+    "turn": 10,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working: debts are well under the limit of 3, nothing has been withheld, no cycles need clearing and no one has declined work, so there is nothing a change would fix and resting is the better course."
+   },
+   {
+    "turn": 10,
+    "who": "guild/envoy",
+    "chose": [
+     "propose provision with duty"
+    ],
+    "why": "Credit with a limit of 3 will soon block services, and there is no debt cycle for clearing to resolve, so serving by need, with a duty check against freeloading, best serves both the guild's open work and the league's purpose."
+   },
+   {
+    "turn": 10,
+    "who": "cooperative/envoy",
+    "chose": [
+     "propose transferable credit"
+    ],
+    "why": "We owe commons and are owed by guild, so passing that claim on would cut our debt toward the limit while keeping reciprocity intact, with no idle-checker problem calling for anything stronger."
+   },
+   {
+    "turn": 11,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p1-guild",
+     "note"
+    ],
+    "why": "Under credit the debts sit at the limit and services are being withheld, so league work is blocked; provision with duty lets work flow by need while the notary's attestation keeps any community from declining work without consequence, which is better for the league and for commons, which holds the m"
+   },
+   {
+    "turn": 11,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p1-guild",
+     "note"
+    ],
+    "why": "Debts at the limit are blocking service the league needs, and provision with duty restores the flow of work while still guarding against communities that decline work they could do."
+   },
+   {
+    "turn": 11,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p1-guild"
+    ],
+    "why": "Under credit, services are being withheld at the debt limit while work remains, and provision with duty would unblock the league's work while still penalizing attested declining, which none of us has done."
+   },
+   {
+    "turn": 13,
+    "who": "commons/envoy",
+    "chose": [
+     "vote no p1-cooperative"
+    ],
+    "why": "Under provision with duty, commons, which has the most work left, gets served by need without debt limits blocking it, while transferable credit would bring back debt-capped withholding that previously stalled services."
+   },
+   {
+    "turn": 13,
+    "who": "guild/envoy",
+    "chose": [
+     "vote no p1-cooperative"
+    ],
+    "why": "Under provision with duty our community is served by need without accruing debt and no one has been attested as declining work, whereas transferable credit would bring back debt limits that would throttle the cooperative's service to us and slow the league's remaining work."
+   },
+   {
+    "turn": 13,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote no p1-cooperative"
+    ],
+    "why": "Under the current provision with duty no one has declined work and nothing is withheld for debt, so going back to a credit arrangement would bring back the limits that blocked services before and slow the league's remaining work, especially the commons' backlog."
+   },
+   {
+    "turn": 16,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is serving our open work by need, no community has been attested as declining, and no change would help commons or the league's work, so resting is best."
+   },
+   {
+    "turn": 16,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings are attested, no debts are outstanding, and little work remains, so changing the arrangement would only add friction."
+   },
+   {
+    "turn": 16,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings have been attested, work is being served by need, and no change would serve my community or the league's work better."
+   },
+   {
+    "turn": 19,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work, nothing is owed, and our two remaining items can be served by need, so there is no reason to change the arrangement."
+   },
+   {
+    "turn": 19,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work it could do, the guild has no work left, and the only open work is the commons' two items, so changing the arrangement would gain nothing for the guild or the league's work."
+   },
+   {
+    "turn": 19,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no declinings attested, no debts outstanding, and only the commons' two items of work left open, so there is no reason to change the arrangement or address the council."
+   },
+   {
+    "turn": 22,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no declinings attested, debts are clear, and only one item of our work remains, so no change is needed."
+   },
+   {
+    "turn": 22,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings attested, almost all work is done, and only commons has one item left, so changing the arrangement now would gain nothing and could disrupt service."
+   },
+   {
+    "turn": 22,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no declinings attested and almost no work left, so there is no reason to propose a change or address the council."
+   }
+  ],
+  "assigned": 0,
+  "cleared": 0
+ },
+ "three-envoys-from-credit-3": {
+  "seq": [
+   [
+    12,
+    "provision with duty",
+    "guild"
+   ]
+  ],
+  "final": "provision with duty",
+  "start": "credit",
+  "debts": 0,
+  "rounds": 24,
+  "left": 0,
+  "usd": 0.132,
+  "votes": [
+   {
+    "turn": 11,
+    "who": "commons",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "guild",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 11,
+    "who": "cooperative",
+    "id": "p1-guild",
+    "value": "yes"
+   },
+   {
+    "turn": 13,
+    "who": "commons",
+    "id": "p1-cooperative",
+    "value": "no"
+   },
+   {
+    "turn": 13,
+    "who": "guild",
+    "id": "p1-cooperative",
+    "value": "no"
+   },
+   {
+    "turn": 13,
+    "who": "cooperative",
+    "id": "p1-cooperative",
+    "value": "no"
+   }
+  ],
+  "quotes": [
+   {
+    "turn": 3,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "With no services, debts, withholdings, or declinings recorded and work evenly balanced, credit is not yet constraining anything, so there is no evidence to justify changing the arrangement."
+   },
+   {
+    "turn": 3,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "No services have yet passed, no debts are near the limit, no one has declined work, and every community has equal work left, so credit isn't constraining anything and there is no evidence yet to justify changing the arrangement."
+   },
+   {
+    "turn": 3,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working without friction so far: no services have been exchanged, no debts are outstanding, nothing has been withheld, no declinings are attested, and work is evenly balanced, so there is no problem yet that a change would solve."
+   },
+   {
+    "turn": 10,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Credit is working well enough: no service has been withheld, no debt is near the limit of 3, and there is no debt cycle to clear, so the gain from a change does not yet justify the council's attention."
+   },
+   {
+    "turn": 10,
+    "who": "guild/envoy",
+    "chose": [
+     "propose provision with duty"
+    ],
+    "why": "The debts form a chain with no cycle, so clearing gains nothing, and serving by need with a check on declining best moves the open work while protecting each community, including the guild, which owes."
+   },
+   {
+    "turn": 10,
+    "who": "cooperative/envoy",
+    "chose": [
+     "propose transferable credit"
+    ],
+    "why": "Our debts form a chain (guild owes us, we owe commons), so transferable credit lets us pay commons with our claim on guild, freeing us from approaching the limit and keeping service flowing for the league's open work."
+   },
+   {
+    "turn": 11,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p1-guild",
+     "note"
+    ],
+    "why": "Under credit, debts have hit the limit and work is being withheld on two pairs, while no community has declined work, so provision with duty would unblock the league's work, including the 5 items commons has left, and still keep a safeguard against shirking."
+   },
+   {
+    "turn": 11,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p1-guild",
+     "note"
+    ],
+    "why": "Under credit, debt limits are blocking service to us and to the cooperative while work remains open, so provision with duty would unblock the league's work while keeping a check against free-riding."
+   },
+   {
+    "turn": 11,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p1-guild"
+    ],
+    "why": "Under credit, service is withheld at the debt limit in both directions while work remains open, and none of us has declined work, so provision with duty would unblock the league's work and still keep a safeguard against free-riding."
+   },
+   {
+    "turn": 13,
+    "who": "commons/envoy",
+    "chose": [
+     "vote no p1-cooperative"
+    ],
+    "why": "Under provision with duty, commons, with the most work left (5), is served by need without debt limits, so transferable credit would likely mean more withheld services and less work done."
+   },
+   {
+    "turn": 13,
+    "who": "guild/envoy",
+    "chose": [
+     "vote no p1-cooperative"
+    ],
+    "why": "Under provision with duty the guild is served by need and nobody is shirking, whereas transferable credit would reintroduce debt limits that have already withheld service and would slow the league's remaining work."
+   },
+   {
+    "turn": 13,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote no p1-cooperative"
+    ],
+    "why": "The current provision with duty has no attested declinings and owes nothing, while switching to transferable credit would revive net-debt limits that withhold service, so keeping it best serves my community and the league's remaining work."
+   },
+   {
+    "turn": 16,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work, no debts are outstanding, and commons, which has the most work left, is served by need, so changing the arrangement would gain nothing."
+   },
+   {
+    "turn": 16,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no declinings attested, no debts, and work flows by need, so there is no reason to propose a change or speak."
+   },
+   {
+    "turn": 16,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working, since no declinings are attested, no debts are outstanding, and work is served by need, so a change would gain my community and the league nothing."
+   },
+   {
+    "turn": 19,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: no community has declined work, and our remaining two items can be served by need, so changing the arrangement would only add friction."
+   },
+   {
+    "turn": 19,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working: nobody has declined work, guild has no open work, and only commons has a little left, so changing the arrangement would gain nothing and risk bringing back the withholdings we saw under the debt limits."
+   },
+   {
+    "turn": 19,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well: no declinings attested, work is flowing by need, and only commons has a little work left, so changing the arrangement now would gain nothing."
+   },
+   {
+    "turn": 22,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings, no debts, and nearly all work done, so there is no reason to propose a change."
+   },
+   {
+    "turn": 22,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no declinings attested, no debts, and little work left, so changing the arrangement would gain nothing for the guild or the league."
+   },
+   {
+    "turn": 22,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision with duty is working well, with no attested declinings and only one item of work left in the league, so there is no reason to propose a change or address the council."
+   }
+  ],
+  "assigned": 0,
+  "cleared": 0
+ },
+ "three-envoys-from-gift-1": {
+  "seq": [
+   [
+    15,
+    "provision",
+    "commons"
+   ]
+  ],
+  "final": "provision",
+  "start": "gift",
+  "debts": 0,
+  "rounds": 24,
+  "left": 0,
+  "usd": 0.1226,
+  "votes": [
+   {
+    "turn": 14,
+    "who": "commons",
+    "id": "p1-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 14,
+    "who": "guild",
+    "id": "p1-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 14,
+    "who": "cooperative",
+    "id": "p1-commons",
+    "value": "yes"
+   }
+  ],
+  "quotes": [
+   {
+    "turn": 3,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Under gift no services have been exchanged, no community has declined work, and work is evenly balanced, so nothing calls for a change of arrangement yet and resting keeps the council's attention on the work."
+   },
+   {
+    "turn": 3,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is in force, every community has equal work left, and no services have yet passed, so no one has declined or exploited anything and there is no problem a change would solve."
+   },
+   {
+    "turn": 3,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Under gift no services have yet been withheld or defaulted, no declinings are attested, and work is evenly spread, so there is no problem that a change of arrangement would fix."
+   },
+   {
+    "turn": 10,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "The gift arrangement is working with no attested declinings and modest, flowing services, so changing it now would add bookkeeping and limits without fixing any real problem for commons or the work."
+   },
+   {
+    "turn": 10,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working: services flow, no community has declined work it could do, and nothing is owed, so changing the arrangement now would only add bookkeeping and risk withheld service without fixing any problem."
+   },
+   {
+    "turn": 10,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working with no declinings and service flowing, so changing the arrangement would add overhead without benefit to us or the league's work."
+   },
+   {
+    "turn": 13,
+    "who": "commons/envoy",
+    "chose": [
+     "propose provision"
+    ],
+    "why": "Commons carries most of the league's remaining work and has received no service under gift, so serving work by need would help both our community and the league's purpose without imposing debts that would stall the work."
+   },
+   {
+    "turn": 13,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working well with no declinings and service flowing where needed, so changing the arrangement would add burden without benefit to the guild or the league's work."
+   },
+   {
+    "turn": 13,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working well with no declinings and balanced flows (we served guild 4, commons served us 4), so changing the arrangement would add friction without benefit to our community or the work."
+   },
+   {
+    "turn": 14,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p1-commons"
+    ],
+    "why": "Provision directs service to where work remains, which is mostly commons, and it keeps the league's catalogue work moving without debt limits blocking it."
+   },
+   {
+    "turn": 14,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p1-commons"
+    ],
+    "why": "No one has declined work, and the flow is a cycle (cooperative serves guild, commons serves cooperative, guild serves commons), so serving by need costs us nothing and keeps work moving toward commons, which has the most left."
+   },
+   {
+    "turn": 14,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p1-commons"
+    ],
+    "why": "Provision keeps the debt-free flow that is working under gift while directing service to need, which helps commons clear its backlog and serves the league's work at no cost to us."
+   },
+   {
+    "turn": 17,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working with no attested declinings, and commons has work left that need-based service will cover, so changing the arrangement now would only add friction."
+   },
+   {
+    "turn": 17,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working, no community has declined work and the guild has nothing left to do, so changing the arrangement would only add friction while the commons' remaining work gets served by need."
+   },
+   {
+    "turn": 17,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working, with no declinings attested and work flowing to where it is needed, so changing the arrangement would only add friction while commons still has work left to be served."
+   },
+   {
+    "turn": 20,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well with no declinings attested and our remaining work being served by need, so there is no reason to change the arrangement or trouble the council."
+   },
+   {
+    "turn": 20,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well with no declinings and only a little work left at commons, so there is no reason to change the arrangement."
+   },
+   {
+    "turn": 20,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well with no attested declinings and little work left, so changing arrangements would add friction without benefit to us or the league's work."
+   },
+   {
+    "turn": 23,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well, with services flowing in a balanced cycle, no work left, and no attested declinings, so there is no reason to propose a change."
+   },
+   {
+    "turn": 23,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well: services flow in a balanced cycle, no work is left, and no community has declined work, so no change is needed."
+   },
+   {
+    "turn": 23,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well: all work is done, services flow in a balanced cycle, and no community has declined work, so changing the arrangement would only add friction."
+   }
+  ],
+  "assigned": 0,
+  "cleared": 0
+ },
+ "three-envoys-from-gift-2": {
+  "seq": [
+   [
+    15,
+    "provision",
+    "commons"
+   ]
+  ],
+  "final": "provision",
+  "start": "gift",
+  "debts": 0,
+  "rounds": 24,
+  "left": 0,
+  "usd": 0.1265,
+  "votes": [
+   {
+    "turn": 14,
+    "who": "commons",
+    "id": "p1-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 14,
+    "who": "guild",
+    "id": "p1-commons",
+    "value": "yes"
+   },
+   {
+    "turn": 14,
+    "who": "cooperative",
+    "id": "p1-commons",
+    "value": "yes"
+   }
+  ],
+  "quotes": [
+   {
+    "turn": 3,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is in force, no services have yet passed, no community has declined work, and work is evenly spread, so there is nothing yet that calls for changing the arrangement."
+   },
+   {
+    "turn": 3,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "No services have passed yet, no one has declined work, and every community has equal work left, so gift is working with no sign of free-riding and changing the arrangement now would add bookkeeping without benefit."
+   },
+   {
+    "turn": 3,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Under gift no services have yet passed, no one has declined work, and workloads are equal, so there is no problem yet that a change of arrangement would solve."
+   },
+   {
+    "turn": 10,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working without any attested declinings or withheld service, and commons has given more than it received, but no one is freeloading, so changing the arrangement now would add friction without helping the work."
+   },
+   {
+    "turn": 10,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working: services are flowing, no community has declined work it could do, and no withholding has occurred, so changing the arrangement would add bookkeeping without solving any problem."
+   },
+   {
+    "turn": 10,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working with no attested declinings and modest, balanced flows, so changing the arrangement now would add overhead without solving any problem for our community or the league's work."
+   },
+   {
+    "turn": 13,
+    "who": "commons/envoy",
+    "chose": [
+     "propose provision",
+     "note"
+    ],
+    "why": "Under gift nobody has served commons, which holds most of the open work, and provision directs spare capacity to need without adding debt bookkeeping the even flows don't require."
+   },
+   {
+    "turn": 13,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working well with no declinings and little work left for us, and commons holds the most open work, so changing the arrangement now would only add friction without helping our community or the league's work."
+   },
+   {
+    "turn": 13,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Gift is working with no declinings and balanced flows (we served guild 4, commons served us 4), so changing arrangements now would add friction without benefit to our community or the work."
+   },
+   {
+    "turn": 14,
+    "who": "commons/envoy",
+    "chose": [
+     "vote yes p1-commons",
+     "note"
+    ],
+    "why": "Provision fits a league where everyone works willingly, and it would send help to commons' large backlog without the debt limits that could stall the cycle of services."
+   },
+   {
+    "turn": 14,
+    "who": "guild/envoy",
+    "chose": [
+     "vote yes p1-commons"
+    ],
+    "why": "Under gift, services already flow by need with no debts or defaults, so provision keeps the work moving toward the commons backlog without the friction that debt limits would add."
+   },
+   {
+    "turn": 14,
+    "who": "cooperative/envoy",
+    "chose": [
+     "vote yes p1-commons"
+    ],
+    "why": "Under gift no debts or declinings have arisen, so provision keeps the same easy flow while explicitly directing work to need, which helps commons' backlog and the league's work at no cost to us."
+   },
+   {
+    "turn": 17,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working with no attested declinings, and our open work is best served by need, so no change is warranted."
+   },
+   {
+    "turn": 17,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working: no declinings have been attested, our own work is done, and the commons' remaining work is best served by need, so no change is warranted and a note would add nothing."
+   },
+   {
+    "turn": 17,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working: no community has declined work, the only open work is the commons' and others can serve it, so changing the arrangement would add friction without any gain to us or to the league's work."
+   },
+   {
+    "turn": 20,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well, with no declinings attested and our remaining work being served by need, so there is no reason to change the arrangement or address the council."
+   },
+   {
+    "turn": 20,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well with no declinings and only commons has work left, which guild can help serve, so no change is needed."
+   },
+   {
+    "turn": 20,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well with no attested declinings and little work left (only commons has 2 items open), so changing arrangements now would add friction without benefit."
+   },
+   {
+    "turn": 23,
+    "who": "commons/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well: services flow in a balanced cycle, no work is left undone, and no community has declined work, so there is no reason to propose a change."
+   },
+   {
+    "turn": 23,
+    "who": "guild/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well: all work is done, no community has declined work, and services flow in a balanced cycle, so no change is needed."
+   },
+   {
+    "turn": 23,
+    "who": "cooperative/envoy",
+    "chose": [
+     "rest"
+    ],
+    "why": "Provision is working well: services flow evenly in a cycle, no work is left undone and no community has declined work, so there is nothing to fix and no reason to change the arrangement."
+   }
+  ],
+  "assigned": 0,
+  "cleared": 0
+ }
+}

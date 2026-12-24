@@ -1,0 +1,47 @@
+\section{Submission, Release And Withholding In Koinonia}
+\label{sec:archival-audit}
+
+The Koinonia archive records requests submitted to a community, releases given institutional effect, and occasions when the arrangement kept an agent from offering work. To examine how the choice of unit affects the resulting account, the audit covers the complete journals of the five deterministic three-community runs with a catalogue size of 60. In each run the commons, guild, and cooperative exchange services through the same league under a different declared arrangement. The archived cases use deterministic substitutes for the model checkers. Section~\ref{sec:materials} locates the case descriptions and the records from which the counts were calculated.
+
+\subsection{Units Of Observation And Record Checks}
+
+A \emph{submission} is one behavior-journal entry labeled \texttt{act} or \texttt{refused}. Each entry refers to an evaluation under a named community's rules. The first label records admission and the second records refusal. The denominator includes setup, with 35 submissions at turn zero in each arrangement. A \emph{release submission} is a submission whose act kind is \texttt{release}. Service withholding has its own entry type, \texttt{withheld}, which records an agent being kept from serving a target under the arrangement. It counts logged occasions. An agent can encounter the same service restriction on successive occasions.
+
+The audit reads the journals, terminal society records, and summaries directly from the pinned Git revision. It checks each payload against its archive manifest and recomputes the behavior-entry seals through the recorded terminal head and count. For each community it separately reconciles the admitted sequence and the refused sequence with the corresponding terminal records, matching round, actor, act kind and fields, and the engine reason for each refusal. These checks establish agreement among stored representations. The stored records share a software origin. Their agreement provides no independent testimony about the content of the findings.
+
+Table~\ref{tab:archival-outcomes} reports the units separately. Across 5,157 journal entries, 1,066 submissions reached the rules. Restricting a search to admitted acts retrieves 1,057 of those submissions. For the specific question of attempted release, the same restriction retrieves 12 of 21.
+
+\begin{table}[!t]
+\centering
+\caption{Journal Counts By Arrangement In Five Deterministic Three-Community Runs}
+\label{tab:archival-outcomes}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Submissions} & \multicolumn{2}{c}{Release Submissions} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Arrangement & Rounds & Total & Admitted & Refused & Total & Admitted & Withheld \\
+\midrule
+Gift                & 24 & 211 & 209 & 2 &  2 &  0 &  0 \\
+Bilateral credit    & 29 & 188 & 187 & 1 &  1 &  0 & 93 \\
+Transferable credit & 24 & 230 & 228 & 2 &  2 &  0 &  2 \\
+Cleared credit      & 24 & 226 & 224 & 2 & 14 & 12 & 24 \\
+Provision           & 24 & 211 & 209 & 2 &  2 &  0 &  0 \\
+\midrule
+Total               &    & 1,066 & 1,057 & 9 & 21 & 12 & 119 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Institutional Venue, Timing And Grounds Of Decision}
+
+The 12 admitted releases occurred in the league under cleared credit. Three community clerks each submitted four releases, with \texttt{cleared} recorded in the act field specifying the basis of the transaction. The nine refused releases occurred in the guild. The same rule-driven keeper supplied a reason concerning the form of the findings. The guild engine gave the closure of the commitment as its reason for refusal. A reason can thus specify the basis of a transaction, express the operative's explanation, or state the engine's ground for its decision. A search that pools reason strings without their source or role would conflate them.
+
+Figure~\ref{fig:release-rounds} locates all 21 attempted releases by arrangement, round and institutional outcome. The nine refusals concern two commitment identifiers. One recurs in all five arrangements at round 16, the other in four arrangements at round 23. Cleared credit also produces four groups of three admissions to the league. A search of admitted acts recovers the four clusters unique to cleared credit while omitting the two recurring clusters of refused attempts. This loss affects the apparent timing and institutional venue of the activity as well as the total count.
+
+\input{figures/release-rounds}
+
+The five runs share agent procedures and initial work. The gift and provision behavior journals contain identical bytes. Both rows appear because the denominator in Table~\ref{tab:archival-outcomes} is the archived arrangement. Bilateral credit ends at round 29 while the other runs end at round 24. Every release in the five journals falls within the ten rounds shown in Figure~\ref{fig:release-rounds}. The counts describe the recorded histories, with two recurring commitment identifiers accounting for all nine refusals. Bilateral credit records 93 withholding occasions and one refusal of a submitted act. An audit confined to formal refusals would therefore give little indication of how often service was withheld.
+
+The supplementary script \texttt{analysis/audit.py} reproduces the counts in \texttt{results.tsv} and the entry numbers, venues, commitments, and three reason fields for each release in \texttt{release-events.tsv}. Running it with \texttt{--check} compares both outputs byte for byte with the distributed tables.

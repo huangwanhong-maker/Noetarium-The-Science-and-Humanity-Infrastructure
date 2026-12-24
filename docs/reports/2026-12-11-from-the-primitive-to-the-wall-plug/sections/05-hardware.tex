@@ -1,0 +1,211 @@
+\section{Device Systems and Their Thermal Environment}
+\label{sec:hardware}
+
+\subsection{Formulation of the Device System Account}
+
+A device-level description resolves the equipment and physical connections underlying a stage-based profile. A photonic
+chip may require a laser and its thermoelectric cooler, modulators, amplified photodiodes, converters, a host link, a
+controller and a heater maintaining the chip above a variable room temperature. A superconducting processor requires
+refrigeration stages and room-temperature electronics; a chemical reactor requires an incubator, pumps and observation
+equipment. These components interact through power supplies and heat loads. A shared condition such as ambient temperature
+can also increase one contribution while reducing another. The device system account represents these dependencies
+explicitly.
+
+\begin{definition}[System]
+\label{def:system}
+A \emph{system} is $S = (\mathcal E, Z, D, \varphi, \zeta, \sigma, \rho)$, where $\mathcal E$ is the environment (conditions
+such as the ambient temperature and the facility's $\PUE$); $Z$ the thermal zones, each held at a temperature or following
+the ambient; $D$ the devices, each of a kind $\kappa(d)$ whose model computes its energy from its parameters $\theta_d$;
+$\varphi(d) \in D \cup \{\text{wall}\}$ the supply that feeds $d$; $\zeta(d) \in Z$ the zone $d$ dissipates into; $\sigma(d)$
+the stage it books to; and $\rho$ the roles that tie devices together (a source supplies a core, a refrigerator cools one zone
+and rejects to another, a drive carries the power the run delivers into the medium).
+\end{definition}
+
+An admissible system has finite device and zone sets. Supply paths are acyclic and terminate at the wall, and the graph of
+refrigeration dependencies admits an evaluation order from colder to warmer stages. The parameter box lies within the
+domains of the device models: temperatures and lifetimes are positive, efficiencies lie in $(0,1]$, utilisation lies in
+$(0,1]$, and energy contributions are nonnegative. The declared topology and model choices remain fixed over this box.
+
+Parameters, environmental conditions and zone temperatures are represented by \emph{variables}: intervals with evidence
+grades and sources. An optional exponential, linear or Arrhenius law relates a quantity to a condition or zone temperature,
+as with temperature-dependent laser thresholds and leakage currents. Write $x \in B$ for a point of the box of variables.
+At $x$, a model computes active energy per verified result $e_d(x)$, waiting energy per result $w_d(x)$, allocated embodied
+energy $m_d(x)$ and heat $h_d(x)$ released into its zone. The waiting term is an energy allocation over the waiting interval,
+so it has the same units as the other terms in the account.
+
+A refrigerator $r$ reads the heat $Q_\zeta(x)$ arriving in the zone it cools and rejects the sum of that heat and its input
+work into the next zone. Evaluation follows the refrigeration dependencies, so the load of a warmer stage includes the
+rejection from colder stages. With
+$\varphi^*(d)$ the chain of supplies from $d$ to the wall and $\eta_q$ a supply's efficiency,
+\begin{equation}
+\label{eq:system}
+E(x) = \sum_{d \in D} \bigg[ \frac{\PUE^{[d \text{ electrical}]}}{\prod_{q \in \varphi^*(d)} \eta_q(x)} \big( e_d(x) + w_d(x)
+\big) + m_d(x) \bigg],
+\end{equation}
+and the stage $s$ is the same sum over the devices with $\sigma(d) = s$.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  device/.style={draw=ink,fill=white,text width=43mm,minimum height=12mm,inner sep=3pt,align=center,font=\small},
+  supply/.style={-{Stealth[length=2mm]},draw=ink,thin,densely dotted},
+  heat/.style={-{Stealth[length=2mm]},draw=ink,thin,dashed},
+  signal/.style={-{Stealth[length=2mm]},draw=ink,thin}]
+  \node[device] (readout) at (0,0) {Readout and control\\ambient zone $T_2$};
+  \node[device] (amplifier) at (0,-28) {Amplifier\\intermediate zone $T_1$};
+  \node[device] (core) at (0,-56) {Computing substrate\\cold zone $T_0$};
+  \node[device] (sink) at (88,0) {Ambient thermal sink\\$T_2>T_1>T_0$};
+  \node[device] (warm) at (88,-28) {Warm refrigeration stage\\rejects $Q_1+W_{12}$};
+  \node[device] (cold) at (88,-56) {Cold refrigeration stage\\rejects $Q_0+W_{01}$};
+  \node[device,text width=65mm] (power) at (44,29) {Wall supply and facility boundary\\efficiencies $\eta_q$ and multiplier $\PUE$};
+  \draw[signal] (core) -- node[lab,left]{signal} (amplifier);
+  \draw[signal] (amplifier) -- node[lab,left]{signal} (readout);
+  \draw[heat] (core) -- node[lab,above]{load $Q_0$} (cold);
+  \draw[heat] (cold) -- node[lab,right]{load $Q_1=Q_0+W_{01}$} (warm);
+  \draw[heat] (warm) -- node[lab,right]{heat rejection} (sink);
+  \draw[supply] (power.south west) -| (readout.north);
+  \draw[supply] (power.east) -- (128,29) -- (128,-28) -- (warm.east);
+  \draw[supply] (128,-28) -- (128,-56) -- (cold.east);
+  \node[font=\footnotesize,align=center] at (44,-75)
+    {solid: signal path\qquad dashed: thermal path\qquad dotted: supply path};
+\end{tikzpicture}
+\caption{Distinct signal, thermal and supply relationships in a schematic cold-device system. Work delivered to a cold
+refrigeration stage joins the heat passed to the warmer stage. Supply efficiencies and facility overhead are applied at
+their stated boundaries. The diagram illustrates the dependencies used in Equation~\eqref{eq:system}; the supplied
+superconducting example specifies its own devices and loads.}
+\label{fig:system}
+\end{figure}
+
+\subsection{Model Conditions for Monotone Energy Evaluation}
+
+The model registry describes sources, cores, converters, detectors, memories, links, controllers and the other supporting
+components enumerated in Appendix~\ref{app:kinds}, which contains \val{n-kinds} device kinds. A model specifies its computed
+quantities, the inputs it reads and the direction of each dependence. Interval evaluation relies on the following obligations:
+
+\begin{itemize}
+  \item[\textbf{M1}] each of $e_d, w_d, m_d, h_d$ is monotone in every input it reads, in the direction it declares, and $h_d$
+  moves with $e_d$ or not at all;
+  \item[\textbf{M2}] its branches depend on which inputs are declared, never on their values;
+  \item[\textbf{M3}] it reads every input through the account's reader, which records each use and its direction.
+\end{itemize}
+
+A variable is \emph{mixed} when its uses have opposing directions. Ambient temperature provides a typical example: a
+heater maintaining a higher setpoint draws less as the ambient rises, while refrigeration rejecting heat into the ambient
+draws more. The common-direction hypothesis of Proposition~\ref{prop:exact} then ceases to apply. The next result supplies
+an enclosure and an attained inner interval for this setting.
+
+\subsection{Bounds for Shared Variables with Opposing Effects}
+
+\begin{proposition}[Exactness and enclosure]
+\label{prop:enclosure}
+Let every model satisfy M1--M3.
+\begin{enumerate}
+  \item If no variable is mixed, $E$ attains its minimum and maximum over $B$ at two opposite corners, and the account's
+  interval is exact.
+  \item Otherwise let $M$ be the mixed variables. Partition their box into cells $C$. On each cell put every use of a mixed
+  variable at the end of the cell that its direction requires, and every other variable at its corner; this gives
+  $\underline{E}(C) \le \min_C E$ and $\overline{E}(C) \ge \max_C E$. The total at the cell's midpoint with the other variables
+  at their corners is a value $E(\hat x^\mp_C)$ attained in $B$. Hence
+  \[
+  \min_C \underline{E}(C) \le \min_B E \le \min_C E(\hat x^-_C), \qquad \max_C E(\hat x^+_C) \le \max_B E \le \max_C
+  \overline{E}(C),
+  \]
+  and where every model is continuous in the mixed variables both bounds converge to the range as the cells shrink.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Each use of a variable moves its device's energy in one direction by M1, and every variable's uses agree. Hence moving one
+coordinate at a time to the end its uses require lowers every device's energy at once. The zones' heats move with their
+devices' energies, also by M1, so each refrigerator's energy is least at that corner too. The supplies' efficiencies and the
+$\PUE$ enter Equation~\eqref{eq:system} in one direction by construction. The remainder is the argument of
+Proposition~\ref{prop:exact}.
+
+(2) Write $E(x) = F(x_{u_1}, x_{u_2}, \ldots)$ with one argument for each use $u$ of a variable. $F$ is monotone in each
+argument by M1, and M2 keeps its form fixed over $B$. Setting each argument to the end of its cell that its direction requires
+bounds $F$, and hence $E$, on the cell. $E(\hat x_C)$ is a value of $E$ at a point of $B$, so it lies between $\min_B E$ and
+$\max_B E$. As the cells' diameters go to zero the arguments for the uses of one variable converge, and since $F$ is
+uniformly continuous on a compact box, $\overline{E}(C) - \underline{E}(C) \to 0$.
+\end{proof}
+
+The account reports the outer enclosure together with an \emph{inner} interval formed from attained values and identifies
+the mixed variables. The minimum energy lies between the two lower endpoints, and the maximum lies between the two upper
+endpoints. Proposition~\ref{prop:exact} is recovered when the stage formulas have consistently directed dependencies.
+Box subdivision is a standard method for tightening interval enclosures \citep{moore2009introduction,jaulin2001applied}.
+The recorded input uses in M1--M3 identify the variables requiring subdivision within this accounting architecture.
+
+\subsection{Equivalence of Profile and Device Accounts}
+
+\begin{proposition}[Profiles as systems]
+\label{prop:profile}
+For every profile $P$ there is a system $S_P$ whose variables are $P$'s keys with their directions, with a device for each
+part of a stage whose figures $P$ declares (the input converter and transducer, the core, the output converter and detector,
+the memory, the drive and the source that feeds the core, the controller, the refrigerator, the consumables, the standby draw,
+the verifier and the fabrication). No variable of $S_P$ is mixed, and $E_{S_P}(x) = E_P(x)$ stage by stage for every $x \in
+B$.
+\end{proposition}
+
+\begin{proof}
+Decompose each stage formula in Appendix~\ref{app:formulas} into the contributions of its constituent devices, retaining
+the same parameters, repetition rule and lifetime allocation. Assign each contribution to the matching device model in
+the zone at the profile's temperature (and the cold stage's zone for the core's heat), supplied from the wall, with the
+profile's $\PUE$ as the environment's. The refrigerator is given the profile's
+Carnot fraction, cold and hot temperatures and the heat the profile sends to its cold stage, so that its model computes the
+cooling stage's formula. Each device books to the stage it came from, and each key keeps the direction it has in the profile,
+which is shared by its uses in the stage formulas; hence no variable is mixed, and the sums agree term by term.
+\end{proof}
+
+The implementation constructs this translation and checks the identity on the domain's \val{n-profiles} profiles at both
+endpoints of each stage, with and without repetitions. The study repeats the comparison for the example systems in
+Section~\ref{sec:systems}. The proposition establishes a common account for the two representations and permits a profile
+to be decomposed into explicit devices.
+
+\subsection{Energy Composition in Refrigeration Cascades}
+
+\begin{proposition}[Composition of cascades]
+\label{prop:cascade}
+Let heat $Q>0$ arrive at $T_0>0$ and be lifted by refrigerators in turn through $T_0 < T_1 < \cdots < T_k$, stage $i$ working
+at a fraction $f_i \in (0, 1]$ of Carnot's coefficient and rejecting what it lifted and what it drew into the zone of the
+next. Then the work drawn by the whole cascade is
+\[
+W = Q \bigg[ \prod_{i=1}^{k} \Big( 1 + \frac{T_i/T_{i-1} - 1}{f_i} \Big) - 1 \bigg] \;\ge\; Q \Big( \frac{T_k}{T_0} - 1
+\Big),
+\]
+with equality if and only if every $f_i = 1$: an ideal cascade costs exactly one Carnot lift from $T_0$ to $T_k$.
+\end{proposition}
+
+\begin{proof}
+Write $Q_0 = Q$ and $Q_i$ for the heat rejected by stage $i$. Stage $i$ lifts $Q_{i-1}$ from $T_{i-1}$ to $T_i$ and draws
+$W_i = Q_{i-1}(T_i/T_{i-1} - 1)/f_i$, rejecting $Q_i = Q_{i-1} + W_i = Q_{i-1}\big(1 + (T_i/T_{i-1}-1)/f_i\big)$. By the
+conservation of energy the work drawn is $W = \sum_i W_i = Q_k - Q_0$, which is the product stated. Each factor is at least
+$T_i/T_{i-1}$, since $T_i/T_{i-1} - 1 > 0$ and $f_i \le 1$, with equality exactly when $f_i = 1$; and the product of the
+lower bounds telescopes to $T_k/T_0$.
+\end{proof}
+
+For a dilution unit coupled to a pulse tube, the colder stage's rejection becomes the warmer stage's load. The ideal Carnot
+lift from the coldest temperature to the room bounds the total work from below. The result assumes a positive heat load;
+at zero load the displayed expression is zero for any admissible fractions. A refrigerator represented by constant input
+power, such as a compressor model, is charged that power over its operating time, with its declared cooling capacity checked
+against the required load.
+
+\subsection{Consistency Conditions for System Accounts}
+
+Consistency checks address dependencies that an unstructured sum of device costs would omit.
+
+\begin{enumerate}
+  \item \textbf{Unique allocation of delivered power.} Power delivered into the medium, such as optical power in a mesh or
+  heat entering a reactor, is assigned to the drive with role \emph{run}. This rule prevents duplicate charges across drives.
+  \item \textbf{Identification of unresolved cooling.} A zone maintained below ambient temperature while receiving heat
+  requires a declared cooling path. A missing path produces a fault and an unresolved cooling cost.
+  \item \textbf{Enforcement of cooling capacity.} A refrigerator whose required heat lift exceeds its declared capacity
+  produces a fault.
+\end{enumerate}
+
+\subsection{Device Presets and Evidence Provenance}
+
+Device catalogues provide parameterised presets for optical and electronic components, memories and links, controllers,
+power supplies, refrigeration, heaters, pumps, observation equipment and fabrication. The collection contains
+\val{n-presets} presets, each associated with a model kind and declared parameters. Among its \val{device-grades-total}
+figures, \val{device-grades-b} have grade B provenance from a datasheet or published measurement with a page or section
+reference, and \val{device-grades-c} have grade C provenance. Section~\ref{sec:systems} examines systems assembled from
+these presets.

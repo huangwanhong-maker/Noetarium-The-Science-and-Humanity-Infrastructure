@@ -1,0 +1,152 @@
+\section{What Passes Between Communities}
+\label{sec:circulation}
+
+\subsection{Services, Debts and Arrangements}
+
+\begin{definition}[Service]
+Let $C$ be the communities of a society and $h(a)\in C$ the home of an agent $a$, the community whose member lent it. A
+\emph{service} from $p$ to $t$, $p\neq t$, is a piece of work by an agent with $h(a)=p$ that the community whose work it
+is accepted: a check of a batch owned by $t$, or an adjudication of a disagreement in $t$'s work.
+\end{definition}
+
+\begin{definition}[Debts and positions]
+A league keeps a finite multiset $D$ of unit debts, each a pair $(t,p)$ read ``$t$ owes $p$ one service''. The
+\emph{net position} of $c$ is $N(c)=|\{(x,c)\in D\}|-|\{(c,x)\in D\}|$, and the \emph{bilateral position} of $t$
+towards $p$ is $b(t,p)=|\{(t,p)\in D\}|-|\{(p,t)\in D\}|$.
+\end{definition}
+
+A league declares by a compact which of six arrangements keeps services; its council changes the compact by its own
+rule, a proposal passing when a majority of the member communities have voted for it, one proposal considered at a time
+and a proposal unpassed after four rounds lapsing; the arrangement in force is read from the league's record.
+
+\begin{definition}[Arrangements]
+Let $L\ge 1$ be a declared limit of net debt.
+\begin{enumerate}[label=(\roman*)]
+\item \arr{gift}: services are reported; $D$ stays empty, debts left from an earlier arrangement being released; any agent
+may serve any community.
+\item \arr{credit}: a service from $p$ to $t$ discharges the oldest debt $(p,t)$ if one exists, and otherwise adds
+$(t,p)$ to $D$; mutual debts $(x,y)$ and $(y,x)$ are set off, each creditor releasing one; an agent of $p$ may serve
+$t$ only while $b(t,p)<L$.
+\item \arr{transferable credit}: as credit, and a community $c$ with $b(c,x)\ge L-1$ that holds a claim $(y,c)$, $y\ne
+x$, may pay one debt $(c,x)$ by assigning the claim to $x$, which becomes $(y,x)$.
+\item \arr{cleared credit}: as credit, and every directed cycle of three or more communities in $D$ is cleared, each
+creditor on it releasing one unit.
+\item \arr{provision}: as gift, and agents serve by need: their home first, then the community with the most work
+arrived and open.
+\item \arr{provision with duty}: as provision, and an agent may serve $t$ only while $t$ is not in default
+(Definition~\ref{def:default}).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Declined capacity, default]
+\label{def:default}
+At the end of each round $r$, after the round's acts, the league's notary attests, for each community $c$, the number
+$a_r(c)$ of checkers with home $c$ that put nothing forward in round $r$, have nothing offered, taken or delivered after
+it, could do no open batch at home, and could do an open batch in another community where they hold a working place and
+may serve. A community is \emph{in default} when agents decide in round $r$ if $\sum_{r-W\le s<r}a_s(c)\ge\delta$, the
+attestations of the last $W$ completed rounds, for a declared window $W$ and threshold $\delta$ ($W=4$, $\delta=2$ in
+the cases).
+\end{definition}
+
+Every quantity in these definitions is read from the communities' chronicles: positions and mandates from their
+records, work in flight from their commitments, open work from what their keepers posted, debts and attestations from
+the league's record. Nothing a community says of itself enters them.
+
+\subsection{Books Kept by One Plan}
+
+The league's books are kept once a round, after the round's work, by one plan computed from the league's state: the
+acceptance of repayments presented, a repayment or a new debt for each service accepted in the round, set-off, clearing
+and assignment, in that order, each unit of debt taking part in at most one operation. Each community's clerk then
+enters its part, and a payment by assignment is entered only once its assignment is admitted. A debt is thus entered in
+the round its service is accepted, and no operation uses a unit another operation of the same round has used. Under
+every kind of credit, the net positions the league's debts give equal, round by round, those the recorded services give;
+the work's checks hold the implementation to this, which Propositions~\ref{prop:clearing} and~\ref{prop:assignment}
+state of the arrangements.
+
+\subsection{Five Propositions}
+
+The propositions state what the arrangements imply under the conditions they name; the cases then measure how the
+dynamics of a society with timing, capacity and declared behaviours plays out.
+
+\begin{proposition}[Bilateral credit stalls a circle of wants]
+\label{prop:circle}
+Let $c_1,\dots,c_n$, $n\ge3$, be communities such that agents of $c_i$ can do work only for $c_{i+1}$ (indices mod $n$)
+and $c_{i+1}$ needs work only from $c_i$. Under credit with limit $L$, $c_i$ gives $c_{i+1}$ at most $L$ services, and
+every community whose need exceeds $L$ services is left with work.
+\end{proposition}
+
+\begin{proof}
+Since $c_{i+1}$ never serves $c_i$, no debt $(c_i,c_{i+1})$ arises and none is discharged by a service from $c_i$; each
+service from $c_i$ to $c_{i+1}$ adds $(c_{i+1},c_i)$. Set-off needs a debt in each direction between the same two
+communities, which never exist; assignment and clearing are absent under credit. So $b(c_{i+1},c_i)$ equals the number
+of services given, and agents of $c_i$ stop serving when it reaches $L$.
+\end{proof}
+
+\begin{remark}
+In Koinonia the limit is applied when an agent offers; work offered before the limit was reached is completed, so the
+number of services given can exceed $L$ by the offers in flight at that moment. Under credit applied as stated, a service
+adds a debt only when no debt runs the other way, so mutual debts arise only after an assignment, a change of arrangement
+or within a round; set-off has work to do only then. The cases depart from a pure circle in one respect: the guild
+settles disagreements for the communities it does not otherwise serve.
+\end{remark}
+
+\begin{proposition}[Clearing keeps every net position and leaves no cycle]
+\label{prop:clearing}
+Clearing a directed cycle of $D$ leaves $N(c)$ unchanged for every $c$, and repeated clearing ends with $D$ acyclic in
+its cycles of three or more communities.
+\end{proposition}
+
+\begin{proof}
+A community on the cycle loses one debt owed to it and one debt it owes; a community off it loses neither. Each clearing
+removes at least three units from the finite multiset $D$, so the process ends, and it ends exactly when no such cycle
+remains.
+\end{proof}
+
+In the circle of Proposition~\ref{prop:circle}, every $n$ consecutive services, one by each community, form a cycle;
+under cleared credit they are cleared, and no bilateral position need reach $L$.
+
+\begin{proposition}[Assignment keeps net positions and moves leverage]
+\label{prop:assignment}
+When $c$ pays a debt $(c,x)$ by assigning a claim $(y,c)$ to $x$, $N$ is unchanged for every community, while
+$b(y,c)$ falls by one and $b(y,x)$ rises by one.
+\end{proposition}
+
+\begin{proof}
+$c$ loses a claim and a debt; $x$ gains a claim on $y$ and loses one on $c$; $y$ owes the same number of units, to a
+different creditor. The bilateral positions follow from the same count.
+\end{proof}
+
+Under the credit arrangements a debt is enforced by the creditor's withholding of service. Proposition~\ref{prop:assignment}
+says that a claim passed on moves the means of enforcement to the new creditor; Proposition~\ref{prop:binds} says
+when that means has force.
+
+\begin{proposition}[Withholding binds only while the withheld needs]
+\label{prop:binds}
+Under any arrangement that sanctions by withholding service (credit in its three forms and provision with duty), the
+sanction changes no act available to a community $f$ at any round at which $f$ has no open work that another
+community's agents could do.
+\end{proposition}
+
+\begin{proof}
+The only effect of the sanction is that agents of other communities may not serve $f$. An agent serves $f$ only by
+offering to do an open batch of $f$'s, or an adjudication of a disagreement in $f$'s work; with none open, no such offer
+exists, sanctioned or not.
+\end{proof}
+
+\begin{proposition}[The notary tells cannot from will not]
+\label{prop:notary}
+A community with no checkers of its own is never attested and never in default. A community in default had, within the
+window, at least $\delta$ attested occasions on which one of its checkers sat idle while work it could do and was free
+to do lay open in another community, and none at home.
+\end{proposition}
+
+\begin{proof}
+$a_r(c)$ counts checkers with home $c$; with none, it is zero at every round. The second statement restates
+Definition~\ref{def:default}.
+\end{proof}
+
+Under provision with duty a community that cannot serve is therefore served by need, while one that will not is
+withheld from as long as its default stands. By Proposition~\ref{prop:binds}, the withholding has force only while the
+defaulter has work of its own that others must do, and a default lapses $W$ rounds after the last attested declining, so
+that a defaulter which serves for a while is served again. Whether it then keeps serving depends on how it reads its own
+standing; Section~\ref{sec:cases} declares two rules and measures both.

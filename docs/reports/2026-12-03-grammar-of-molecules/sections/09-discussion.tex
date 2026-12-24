@@ -1,0 +1,136 @@
+\FloatBarrier
+\section{Discussion}\label{sec:discussion}
+
+The grammar of Section~\ref{sec:formal} and its variants of Section~\ref{sec:variants} are points in a space of
+grammars. This section places them in three wider settings: the non-commutative algebra in which the growth, its
+quotient and its symmetries are naturally written; other alphabets, which decide what a letter can mean; and derivations
+that are histories rather than readings. Nothing in this section is built or measured unless it says so.
+
+\subsection{Operator-Algebraic Formulation}\label{sec:operators}
+
+The quotient of Proposition~\ref{prop:invariant}, and the variants of Section~\ref{sec:variants}, have a natural home
+in non-commutative algebra. Four correspondences are worth stating; each is a reading of known mathematics, not a result of this study.
+
+\textbf{Fock-space representation.} An event consumes the open face it is served at and creates the faces its cone opens. With
+$a_f$ and $a_f^\dagger$ the annihilation and creation operators of a face of type $f$, satisfying
+$[a_f, a_g^\dagger] = \delta_{fg}$, the context-free level is the multitype branching process of
+Proposition~\ref{prop:branching}, and its generator is the polynomial
+\[
+\mathcal{H} \;=\; \sum_f \sum_o p(o \mid f)\,\Bigl(\prod_{g \in \mathrm{open}(o, f)} a_g^\dagger\; a_f \;-\; a_f^\dagger a_f\Bigr)
+\]
+on the Fock space of face types, in the representation of \citet{doi1976second} and \citet{peliti1985path}. The
+levels that read the span, the room or the size break this form: an event's rate then depends on the molecule so far,
+not on the face's type alone, and the generator no longer factors over independent modes. It is an element of the
+\emph{rule algebra} of graph rewriting \citep{behr2016stochastic}, in which rules compose non-commutatively and act on
+a vector space whose basis is graphs up to isomorphism. That basis is exactly the quotient by $S_n$.
+
+\textbf{Isotypic components.} Numbered graphs on $n$ atoms span a representation of
+$S_n$, and the group algebra $\mathbb{C}[S_n]$, a non-commutative semisimple algebra, splits it into isotypic
+components \citep{serre1977linear}. Passing to constitutions keeps the invariants, the component of the trivial
+representation: the bosonic, symmetrised part. An orientation transforms by the sign of a permutation of a centre's
+neighbours, the sign representation of the symmetric group on four letters: an oriented simplex is an element of an
+exterior power, which anticommutes. So the question of what symmetry information a grammar carries has an algebraic
+form: which isotypic components of the representations of the symmetry groups involved the grammar keeps. A grammar of
+constitutions keeps the trivial one; the oriented grammar keeps, at each stereogenic element, the sign. The orbit
+grammar's classes of automorphisms (Definition~\ref{def:form-symmetries}) are read off the same character: an
+automorphism of the form is proper when the sign character is $+1$ on the permutation it induces at every centre, and
+improper when it is $-1$ at every centre, so that topicity is the restriction of the sign representation to the
+automorphisms of the molecule so far.
+
+\textbf{Trace monoid.} Two events at faces that share no atom and whose contexts do not read each other
+could be performed in either order. Derivations modulo these commutations form a trace monoid, a partially commutative
+monoid \citep{cartier1969problemes,diekert1995book}, and the canonical reading picks one linear order of each trace,
+first come, first served. The Foata normal form would instead group the derivation into steps of mutually independent
+events, a parallel derivation; its depth measures how far the molecule's construction can be parallelised and is a
+property of the derivation that no multiset of parts sees.
+
+\textbf{Locality of observables.} The properties of Section~\ref{sec:semantics}
+are expectations of operators. The total energy of a system of independent electrons is $\mathrm{Tr}\,(P H)$ with $H$
+the one-electron Hamiltonian and $P$ the projector on occupied orbitals; in a system with a gap, $P$ decays
+exponentially with distance \citep{kohn1996density}, so the trace is a sum of local contributions, which is why
+energies are nearly additive over parts and their corrections local. A frontier orbital energy is not a trace but an
+edge of the spectrum of $H$, and in the simplest model, Hückel's \citep{huckel1931quantentheoretische,
+gutman1986mathematical}, the gap of a conjugated system is a difference of two eigenvalues of the graph's adjacency
+matrix, which depends on how far conjugation reaches and is not a sum over local parts. A dipole moment is the magnitude
+of a vector sum, which depends on the directions of its terms, which a graph does not record. The order of
+Section~\ref{sec:semantics} (energies told best, frontier orbitals about half, the dipole least) is the order this
+predicts, and the pair of molecules that share all their productions and parents and differ by 2.9~eV in the gap
+differ exactly in whether two carbonyls are conjugated. The prediction is testable at once: a rung whose parts are the
+spectra of the conjugated subsystems of the molecule so far should tell much of what the derivation's parts leave open
+in the gap and little of what they leave open in the energy. It was not run.
+
+\subsection{Alternative Alphabets}\label{sec:alphabets}
+
+Simplices of at most four atoms are one alphabet among several, and the choice decides what a letter can mean.
+
+\textbf{Hyperedge atoms.} In \citet{kajino2019molecular} an atom is a hyperedge with all its bonds as tentacles, so
+valence holds by construction and no context is needed for it. The price is that a ring is never made by one rule, and
+rings are recovered from how rules are glued. Our levels of room are what one pays for keeping atoms as vertices.
+
+\textbf{Cellular motifs.} A ring can be one 2-cell, with a boundary of its length, rather than a fan of
+triangles, and a molecule a regular CW complex \citep{bodnar2021cellular}; a motif can be a cell of higher rank, as in
+the combinatorial complexes of \citet{huang2026higher}. The alphabet then grows with what is seen and a ring system
+never seen has no letter, but a letter means a ring, and an aromatic ring's properties attach to one letter instead of
+four triangles and three virtual edges.
+
+\textbf{Linear notations.} SMILES \citep{weininger1988smiles} and SELFIES \citep{krenn2020selfies} are linear words. Their
+derivations are left to right, their equivalence is equality of strings, and a molecule has many; a canonical SMILES
+plays the part of our canonical reading. Language models of strings learn the long-range regularities that a
+local grammar does not, and the gap in bits of Section~\ref{sec:ladder} is a measure of how much that is.
+
+\textbf{Reaction rules.} If the productions are reaction rules, a derivation is a synthesis: a route from
+purchasable molecules to a target, of the kind retrosynthetic analysis searches \citep{corey1991logic}, and graph
+rewriting by double pushouts is its formal setting \citep{andersen2016software}. Here the equivalence of derivations is
+no longer the equivalence of the product, since many routes give one molecule, and the hypothesis acquires its
+historical reading (Section~\ref{sec:histories}).
+
+\textbf{Geometric simplices and foams.} Letters can be simplices of a triangulation of space rather than of the graph,
+with coordinates; and the events of a reaction network in time can be read as a foam, a typed 2-complex swept in time,
+whose grammars the same software holds for other domains. Both carry transformations in the sense of
+Section~\ref{sec:transformations}.
+
+\textbf{Width.} A reading of width four would take every molecule of the residue; the price is letters over four atoms
+and a larger alphabet, for a few dozen cages in three collections.
+
+\subsection{Historical Derivations}\label{sec:histories}
+
+The hypothesis was put as an explanation of how isomorphic structures can have different functions. Corollary~
+\ref{cor:no-isomorphic} says what such an explanation requires: if two molecules are isomorphic at the level the
+grammar quotients by, their canonical derivations are equal, so a difference in function must lie either in a finer
+structure or outside the molecule. A derivation that is a history (a synthesis, an assembly, a folding) can be
+many-to-one onto structures at any level, and then the question is whether the history leaves a trace in a finer
+structure that the function depends on. Chemistry and biology have clear cases in which it does: a kinetic product and
+a thermodynamic one of the same constitution and different configuration; polymorphs, one substance crystallised into
+different solids by different conditions; and prions, proteins of one sequence that fold into conformations of
+different function, the difference propagated by templating \citep{prusiner1998prions}. In each the isomorphism is at a
+coarse level (constitution, or sequence), the history fixes the finer level (configuration, packing, fold), and the
+function follows the finer level. A precise form of the hypothesis is therefore: \emph{there is a level of description
+$L^\ast$ at which function is a function of the structure; histories determine structures at $L^\ast$; and isomorphism at
+any coarser level $L < L^\ast$ does not determine function}. A grammar tests it when its derivations reach $L^\ast$. The
+present grammar reaches the constitution, and Section~\ref{sec:semantics} measured how much of eight properties is
+already fixed there and by which parts of the derivation; its oriented reading reaches the configuration
+(Section~\ref{sec:orientation}), where a kinetic and a thermodynamic product of one constitution are already two words.
+
+\subsection{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Constitution.} The grammar learned and measured is a grammar of constitutions. The oriented reading of
+Section~\ref{sec:orientation} is built and held to RDKit on ZINC250k, but no grammar of configurations was learned over
+it beyond the local price of a sign; the orbit and transformation-labelled grammars are stated, with worked examples, and
+not built; no geometry and no conformers enter any measurement.
+\item \textbf{Stereochemistry read.} The oriented reading covers tetrahedral centres (lone pairs included) and double
+bonds, as RDKit specifies them; axial, planar and helical chirality, atropisomers and the stereochemistry of
+octahedral centres are not read.
+\item \textbf{Semantic corpus.} The properties are QM9's, computed by one functional on one geometry per
+molecule, for molecules of at most nine heavy atoms. Whether the order of properties holds for larger molecules, or for
+measured properties, is untested.
+\item \textbf{Solver tolerance.} The additive readings are ridge regressions solved to a cap of steps;
+exact solutions would do at least as well.
+\item \textbf{Code of readings.} The code is an upper bound on the code of molecules, corrected by the measured
+canonical share but not by summing over derivations.
+\item \textbf{Generative performance.} A neural model of strings needs markedly fewer bits, and the grammars of
+local context draw sizes badly; the size level repairs the body of the law of sizes and not its tail.
+\item \textbf{Residue.} Cages without a connected order of width three are refused, not modelled.
+\item \textbf{Status of the correspondences.} The readings of Section~\ref{sec:operators} are interpretations; only
+the prediction about conjugation is stated in a form that a computation could refute.
+\end{itemize}

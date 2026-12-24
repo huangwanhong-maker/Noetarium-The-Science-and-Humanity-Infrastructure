@@ -1,0 +1,70 @@
+key	status	verified_date	primary_record	corrections	remark
+abel2023	PARTLY	2026-11-20	https://arxiv.org/abs/2307.11046		arXiv record matches authors/title/year; NeurIPS 2023 venue not stated in the arXiv record
+agrawal2026	PARTLY	2026-11-20	https://arxiv.org/abs/2507.19457		Authors (17) and title match arXiv (first posted 2025-07); ICLR 2026 oral status not confirmed by any record opened
+altera2024	VERIFIED	2026-11-20	https://arxiv.org/abs/2411.00114		Corporate author Altera.AL plus 13 named authors; posted 2024-10-31 (id 2411)
+andrae2010	VERIFIED	2026-11-20	https://doi.org/10.1103/PhysRevLett.104.218102		Crossref title capitalised "Entropy Production of Cyclic Population Dynamics"; 218102 is the article number, Crossref gives no page range
+arthur1989	VERIFIED	2026-11-20	https://doi.org/10.2307/2234208		
+ash2020	VERIFIED	2026-11-20	https://arxiv.org/abs/1910.08475		arXiv journal_ref: 2020 Advances in Neural Information Processing Systems (vol 33); preprint dated 2019
+ashby1956	PARTLY	2026-11-20	https://openlibrary.org/works/OL169933W		Open Library confirms author, title, first published 1956; publisher Chapman & Hall and place London not shown in catalogue record
+ashery2025	VERIFIED	2026-11-20	https://doi.org/10.1126/sciadv.adu9368		eadu9368 is the article number
+aygun2025	VERIFIED	2026-11-20	https://arxiv.org/abs/2509.06503	author: Aygün, Eser and others -> Aygün, Eser and Belyaeva, Anastasiya and Comanici, Gheorghe and others	42 authors on arXiv
+baker2025	VERIFIED	2026-11-20	https://arxiv.org/abs/2503.11926	author: Baker, Bowen and others -> Baker, Bowen and Huizinga, Joost and Gao, Leo and Dou, Zehao and Guan, Melody Y. and Madry, Aleksander and Zaremba, Wojciech and Pachocki, Jakub and Farhi, David	
+baksneppen1993	VERIFIED	2026-11-20	https://doi.org/10.1103/PhysRevLett.71.4083		
+balduzzi2018	VERIFIED	2026-11-20	https://proceedings.neurips.cc/paper/2018/hash/cdf1035c34ec380218a8cc9a43d438f9-Abstract.html		NeurIPS 2018 (vol 31) page confirmed; arXiv 1806.02643 authors/title match
+balduzzi2019	VERIFIED	2026-11-20	https://proceedings.mlr.press/v97/balduzzi19a.html	pages: (missing) -> 434--443	PMLR 97, ICML 2019; arXiv 1901.08106 authors match
+bansal2025	VERIFIED	2026-11-20	https://arxiv.org/abs/2510.25779	title: Magentic Marketplace -> Magentic Marketplace: An Open-Source Environment for Studying Agentic Markets ; author: Bansal, Gagan and others -> Bansal, Gagan and Hua, Wenyue and Huang, Zezhou and others	24 authors on arXiv
+baum1999	VERIFIED	2026-11-20	https://doi.org/10.1023/A:1007593124513		
+benchcapon2003	VERIFIED	2026-11-20	https://doi.org/10.1093/logcom/13.3.429		
+bostrom2014	PARTLY	2026-11-20	https://openlibrary.org/works/OL17319280W		Open Library confirms Bostrom, Superintelligence, first published 2014; publisher (Oxford University Press) not shown in the search record
+branke2002	VERIFIED	2026-11-20	https://doi.org/10.1007/978-1-4615-0911-0		Crossref series: Genetic Algorithms and Evolutionary Computation
+campbell1979	VERIFIED	2026-11-20	https://doi.org/10.1016/0149-7189(79)90048-X		
+candogan2011	VERIFIED	2026-11-20	https://doi.org/10.1287/moor.1110.0500		
+cao2026	VERIFIED	2026-11-20	https://arxiv.org/abs/2607.09560		Posted 2026-07-10, 2 authors
+chan2024	VERIFIED	2026-11-20	https://arxiv.org/abs/2410.07095		Entry is the arXiv preprint (2024); the work was later presented at ICLR 2025 (not confirmed in the record opened)
+chastain2014	VERIFIED	2026-11-20	https://doi.org/10.1073/pnas.1406556111		
+chaudhari2017	VERIFIED	2026-11-20	https://arxiv.org/abs/1710.11029		Later published (ITA 2018) - not checked
+chen2026continual	VERIFIED	2026-11-20	https://arxiv.org/abs/2610.25858		Posted 2026-10-19
+chen2026diversity	VERIFIED	2026-11-20	https://doi.org/10.18653/v1/2026.findings-acl.13		Crossref lists author Zou Qingyun with family/given swapped; entry form Zou, Qingyun is fine
+chen2026rsi	VERIFIED	2026-11-20	https://arxiv.org/abs/2607.07663		Posted 2026-07-08
+cobb1990	UNVERIFIED	2026-11-20			Crossref found only Cobb and Grefenstette 1993 (DOI 10.21236/ada294075), a different report; NRL Memorandum Report 6760 (1990) record not opened
+connell1978	VERIFIED	2026-11-20	https://doi.org/10.1126/science.199.4335.1302		
+cover1991	VERIFIED	2026-11-20	https://doi.org/10.1111/j.1467-9965.1991.tb00002.x		
+dacosta2008	VERIFIED	2026-11-20	https://doi.org/10.1145/1389095.1389272		
+david1985	UNVERIFIED	2026-11-20			JSTOR blocked (bot challenge) and Crossref has no record for this 1985 AER Papers and Proceedings article; vol 75 no 2 pp 332-337 unconfirmed
+deepmind2025fsf	VERIFIED	2026-11-20	https://deepmind.google/blog/strengthening-our-frontier-safety-framework/		Page shows September 22, 2025 and update note April 17, 2026; page title there is "Google DeepMind strengthens the Frontier Safety Framework" (entry title differs slightly)
+deepmind2026alphaevolve	VERIFIED	2026-11-20	https://deepmind.google/blog/alphaevolve-impact/		Page dated May 7, 2026; page title "AlphaEvolve: Gemini-powered coding agent scaling impact across fields" differs from entry title
+deepmind2026modelcard	PARTLY	2026-11-20	https://deepmind.google/models/model-cards/gemini-4-argon/		Page opened, title "Gemini 4 Argon - Model Card"; publication year not shown on page
+dejong2004	VERIFIED	2026-11-20	https://doi.org/10.1162/106365604773955139		
+ding2026	VERIFIED	2026-11-20	https://arxiv.org/abs/2608.05179		arXiv id 2608.05179 but record shows published date 2026-06-29, which is unusual for an August id; fields otherwise agree
+dohare2024	VERIFIED	2026-11-20	https://doi.org/10.1038/s41586-024-07711-7		
+donaldson2010	VERIFIED	2026-11-20	https://doi.org/10.1111/j.1600-0706.2009.17781.x		
+douceur2002	VERIFIED	2026-11-20	https://doi.org/10.1007/3-540-45748-8_24		LNCS vol 2429 is the proceedings volume (IPTPS 2002); Crossref record lists no volume
+duan2026	VERIFIED	2026-11-20	https://arxiv.org/abs/2609.11873		35 authors, entry list agrees
+dwass1969	VERIFIED	2026-11-20	https://doi.org/10.2307/3212112		
+eglash2016	VERIFIED	2026-11-20	https://doi.org/10.5209/rev_TEKN.2016.v13.n2.52847		
+eigen1971	VERIFIED	2026-11-20	https://doi.org/10.1007/BF00623322		Crossref journal title "Die Naturwissenschaften"
+elliott2014	VERIFIED	2026-11-20	https://doi.org/10.1371/journal.pmed.1001603		
+eth2025	PARTLY	2026-11-20	https://www.forethought.org/research/will-ai-r-and-d-automation-cause-a-software-intelligence-explosion		Page opened; Eth and Davidson listed as authors, but only a date of 2024-10-15 found in page source, so year 2025 not confirmed
+faldor2024	VERIFIED	2026-11-20	https://arxiv.org/abs/2405.15568		Later published at ICLR 2025 - not checked
+fang2025	VERIFIED	2026-11-20	https://arxiv.org/abs/2508.07407		15 authors, match
+fernando2024	VERIFIED	2026-11-20	https://proceedings.mlr.press/v235/fernando24a.html		PMLR 235:13481-13544 confirmed
+ficici1998	UNVERIFIED	2026-11-20			Crossref returned only a different Ficici and Pollack paper (2001); Artificial Life VI chapter pp 238-247 not located
+fortunato2018	VERIFIED	2026-11-20	https://doi.org/10.1126/science.aao0185		eaao0185 is the article number
+fretwell1970	VERIFIED	2026-11-20	https://doi.org/10.1007/BF01601953		Crossref issued date shows 1969-03 (online) but Acta Biotheoretica vol 19 is the 1970 volume; keep 1970
+freund1997	VERIFIED	2026-11-20	https://doi.org/10.1006/jcss.1997.1504		
+frisch1995	PARTLY	2026-11-20	https://openlibrary.org/search.json?q=frisch+turbulence+kolmogorov		Open Library: U. Frisch, Turbulence, Cambridge University Press, 1995; subtitle not shown in catalogue record
+gao2026	VERIFIED	2026-11-20	https://arxiv.org/abs/2507.21046		27 authors, entry list agrees; arXiv posted 2025-07-28; TMLR 2026 venue not shown in the arXiv record
+georgiev2025	VERIFIED	2026-11-20	https://arxiv.org/abs/2511.02864		
+good1965	VERIFIED	2026-11-20	https://doi.org/10.1016/S0065-2458(08)60418-0		Crossref issued year is 1966 for Advances in Computers vol 6 (volume dated 1965 in many citations); keep or change per house style
+googlecloud2026	VERIFIED	2026-11-20	https://cloud.google.com/blog/products/ai-machine-learning/alphaevolve-is-available-for-everyone		Page shows July 10, 2026
+gottweis2025	VERIFIED	2026-11-20	https://arxiv.org/abs/2502.18864		Current arXiv title is "Accelerating scientific discovery with Co-Scientist" (v1 title was "Towards an AI co-scientist"); arXiv record links the Nature 2026 version (see gottweis2026); 51 authors, first three Gottweis, Weng, Daryin match entry
+gottweis2026	VERIFIED	2026-11-20	https://doi.org/10.1038/s41586-026-10644-y		Nature 655(8122):487-496, 2026; 51 authors, first four match entry
+grefenstette1992	UNVERIFIED	2026-11-20			Crossref rate-limited and no record opened; PPSN 2 pp 137-144 not confirmed
+grosberg2007	VERIFIED	2026-11-20	https://doi.org/10.1146/annurev.ecolsys.36.102403.114735		
+gunderson2002	PARTLY	2026-11-20	https://openlibrary.org/works/OL9831847W		Open Library confirms editors Gunderson and Holling, Panarchy, 2002; publisher Island Press not shown in search record
+guo2024	VERIFIED	2026-11-20	https://arxiv.org/abs/2309.08532		OpenAlex lists ICLR as venue; arXiv posted 2023-09
+hardt2023	VERIFIED	2026-11-20	https://doi.org/10.1214/25-sts986	note: To appear in Statistical Science -> Statistical Science 40(3):417-436, 2025, doi 10.1214/25-STS986	Published; arXiv 2310.16608 authors match
+harris1963	PARTLY	2026-11-20	https://openlibrary.org/works/OL4649472W		Open Library confirms Harris, The Theory of Branching Processes, 1963; publisher Springer not shown in record
+hayek1945	UNVERIFIED	2026-11-20			JSTOR blocked and Crossref has no usable record for AER 35(4) 519-530
+he2026	VERIFIED	2026-11-20	https://arxiv.org/abs/2610.14662		Posted 2026-10-10
+henrich2004	VERIFIED	2026-11-20	https://doi.org/10.1016/S0167-2681(03)00094-5		

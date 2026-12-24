@@ -1,0 +1,93 @@
+\section{Introduction}\label{sec:introduction}
+
+\subsection{From One Infrastructure to Any Project}
+
+Agents built on large language models can now read a body of work, change it and run its checks. A population of
+such agents, working continually under limited direction, could therefore improve a project over a long period, and
+the question is how such a population should be organised. Most present methods answer with a closed loop: an agent
+modifies an artefact and an evaluator fixed in advance returns a score. An earlier proposal paper argued that this
+loop is the wrong model for a science infrastructure whose worth is decided by a world outside it, a world that is
+large, changing, altered by what the infrastructure produces, and known only through evidence
+\citep{huang2026ecology}. It proposed an ecology in which evaluation is distributed among the parties: agents carry one another's work, stake
+resources on claims that others may refute, and meet the outside as demand and as records that carry the chain of
+their witnesses.
+
+This paper asks how far that design extends. The author's proposal was that it extends to any programming project,
+then to any project, and to a theoretical system with its papers, on the ground that the evolution in question is
+driven by prompts and a prompt can address any material. The paper's answer has two parts. Variation does extend to
+every project in this way, since a model can vary any text. Selection extends on a further condition. It requires something beyond the reach of the agents selected, and projects differ greatly in how much of what matters
+to them can be decided in that manner. The framework therefore generalises through what a project can expose to
+refutation, and Proposition~\ref{prop:selection} states the limit as a result: a population selects among its works at most as finely as those who pay for them can tell the works apart.
+
+\subsection{The Proposal in Brief}
+
+The four tasks that the author set (a revision for the science infrastructure, a version for any programming
+project, a version for any project, and a version for theory and the writing of papers) are treated as one
+framework and four declarations. An instance of the framework has three layers, distinguished by who may change
+them. The \emph{ground} is an invariant program: it conserves a resource, keeps a sealed record, runs procedures
+that anyone can run again, holds promises in escrow and confines every act. It is silent about tests, proofs and data. The \emph{site} is the declaration by which people fit an instance to one project: its kinds of material
+and what decides statements about each, its kinds of claim, its channels to the outside, its focus, and the acts
+that only persons perform. The \emph{evolving layer} is everything that the agents write.
+
+Four ideas are added to the earlier design. The first is that every unit of a project has a \emph{genome} and a
+\emph{body}: a bounded text, and the materials that a model develops from it. The earlier design gave a genome to each agent, while the project was inherited as whole working copies. The author's intuition that a
+project should keep something compact and highly generative is taken here in its strong form, and the adequacy of a
+genome becomes a claim like any other: that the unit can be developed again from it. The second idea is the
+\emph{focus} of a project, the partition of the states of the world by the response that they call for, with
+weights. Two projects in one world differ in their foci. A focus enters where the world already enters, and in the
+founders of the population, and it is kept out of evaluation, where it would be the fitness function that the
+earlier design removed. The third idea is that mechanism comes in \emph{rungs}, from facts alone to several
+gardens joined by migration, each of use without those above it, so that a project adopts the lowest rung that answers its failure. The fourth
+is that persons hold \emph{reserved acts}, which differ by site. Every site reserves the crossings of its boundary.
+A site of inquiry reserves more: the question, the reading, the acceptance and the signature remain with the
+person, following the author's position that inquiry stays with the person.
+
+\subsection{Contributions}
+
+The paper makes four contributions.
+
+The first is the framework itself (Sections~\ref{sec:principles} and~\ref{sec:framework}): the three layers, the
+genome and body of a unit with the two modes of change that they allow, the kinds of claim by kind of material, the
+focus, the roles and seats of persons, the rungs, and the founding of a population on whatever materials a project
+has.
+
+The second is a set of formal results (Section~\ref{sec:results}). Selection acts through what payers distinguish,
+stated for observations that may be random and may depend on what was done before, with a bound in total variation
+for variants that are distinguished only in part. A lower bound on growth under variation part by part prices each
+change by the alternatives of the part concerned; in that bound each part should vary at its own rate of change;
+and the bound is the weaker of the two when the world demands coordinated changes, where one numerical model shows
+a loss. A focus is a prior, whose error costs its relative entropy to the world in every turn, and a population of
+founders with different foci does as well as the best of them at a price that vanishes with time, the error of
+that best focus remaining. A simple model of renewal through a model shows what a chain of such renewals keeps.
+
+The third is evidence at small scale (Section~\ref{sec:evidence}). Four prototypes tested the suppositions on which
+the design most depends. Three case studies followed, at the author's word that the design be shown to work before
+any paper was written: on three units of code of a real repository, on the documents of the design itself, and on a
+fragment of a theoretical corpus. They were made from a plan written beforehand, to which one unit was added after
+the first results, and ten consequences for the design follow from them.
+
+The fourth concerns method. The second case study bound the numbers of the prototypes' record to their data and
+found errors in it. The author then asked that everything be examined for error, and two further readings were
+made: by hand, of every number outside the bindings, and by a second session of the same model that was given the materials without the first session's conclusions. When this paper and its companion had been drafted, each was read in the same way
+by a further session. Each reading found what the one before had passed, and Section~\ref{sec:readings} reports them all, because their result is itself evidence for a thesis of the design: an account written by the party that did the work has the standing of a claim, and the meaning given to a count, like the fitness of a measure, needs a reader other than its writer.
+
+\subsection{Conditions of Applicability}
+
+Where a check decides what matters, a fixed evaluator is adequate and an ecology around it is overhead. The methods
+that optimise an artefact given as text all take such an evaluator as an input: an objective in TextGrad
+\citep{yuksekgonul2024}, a trace with feedback in Trace \citep{cheng2024}, a metric in DSPy \citep{khattab2023},
+and a scoring program in the systems that evolve code \citep{romera2024,novikov2025}. They are the right
+instruments for a project that has a trustworthy metric.
+
+The framework is for a body of work with three properties together: its worth is decided outside it by parties who
+disagree; some measure of that worth can be gamed; and the outside changes. The closed loop is its limiting case, a site with one source and every need decidable, closed to witnesses, and the rungs of Section~\ref{sec:rungs} let a project
+stop where its need stops.
+
+\subsection{Organisation}
+
+Section~\ref{sec:background} places the proposal among existing work. Section~\ref{sec:principles} states the
+principles drawn from living systems and their limits. Section~\ref{sec:framework} gives the framework, and
+Section~\ref{sec:results} its formal results. Section~\ref{sec:sites} reads four kinds of project as sites.
+Section~\ref{sec:evidence} reports the prototypes, the case studies and the readings for error.
+Section~\ref{sec:discussion} discusses risks, limits and the order of further work. The appendices give the proofs,
+a site declaration in outline, the terms, and the materials from which the results can be recomputed.

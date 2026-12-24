@@ -1,0 +1,62 @@
+\section*{Note}
+\addcontentsline{toc}{section}{Note}
+
+This paper reports a study made in one working session inside Noetarium, the Science and Humanity Infrastructure, an
+open repository of scientific software. The grammar is implemented there (the foundation library syntaxis, module
+\code{stacked}; the molecular-science domain, modules \code{graphs} and \code{syntax}), and every number in the paper
+is read from the record of the experiment by a script. It is a draft, circulated for discussion and criticism.
+
+\section*{Conditions of Use}
+\addcontentsline{toc}{section}{Conditions of Use}
+
+\textbf{Research use.} The manuscript is intended for scholarly discussion, criticism and revision; work that builds
+on it should state which definitions it adopts and which it alters.
+
+\textbf{Licence.} Copyright © 2026 Wanhong HUANG. The author's original text and diagrams are offered under the
+\href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons Attribution-NonCommercial 4.0 International
+licence (CC BY-NC 4.0)}: they may be shared and adapted for non-commercial purposes, with the author credit, the
+source and licence links, the supplied notices and an indication of modifications retained. The programs and results
+behind the paper are kept in the project repository under its MIT licence. Third-party materials retain their own
+terms: QM9 is in the public domain (CC0), ZINC250k as distributed in the repository of \citet{gomez2018automatic} is under
+the Apache 2.0 licence, and MOSES is under the MIT licence; none is reproduced here.
+
+\section*{Notice}
+\addcontentsline{toc}{section}{Notice}
+
+\textbf{Interpretive and evidential scope.} The propositions are elementary and are proved in the text or in
+Appendix~\ref{app:proofs}. The measurements are of three public collections of small organic molecules and of one
+family of grammars; they say nothing of molecules of larger treewidth, of stereochemistry beyond what the oriented
+reading of Section~\ref{sec:orientation} separates (no grammar of configurations or conformations was learned), or of
+materials, polymers and proteins. The comparison with other generative models is by numbers their authors
+report under protocols that differ; where the protocols differ the text says so.
+
+\textbf{Related scholarship and priority.} The mathematics of partial $k$-trees and of hyperedge replacement is
+classical, and molecular hypergraph grammars exist \citep{kajino2019molecular,kraev2019probabilistic}. Section
+\ref{sec:related} states what this paper takes from them and what it adds; their authors keep their priority. A survey
+made for this study is kept in the repository with a mark on each reference saying how it was checked; statements about
+cited works rest on their texts where these could be read and on their abstracts otherwise.
+
+\section*{Disclosure of AI Assistance}
+\addcontentsline{toc}{section}{Disclosure of AI Assistance}
+
+Claude (Anthropic), working as a coding agent in the author's repository, did most of the work this paper reports, at
+the author's direction. The ideas that started it are the author's (Appendix~\ref{app:preparation}): that chemistry
+has a space of syntax and a space of semantics; that molecular structures arise by a generative procedure from which
+their semantics emerge, so that probabilistic context-free and context-sensitive grammars are worth trying, with an
+embedding of syntax and semantics on a space such as a smooth manifold; that an alphabet of simplices is a good one
+and one among others; and the hypothesis that the structure of the generation process, like a syntax tree, also
+decides the semantics. So are the corrections that gave the hypothesis its present form: that ``identical'' has no
+meaning until an equivalence is stated and the conditions under which it holds; that identical derivations must not
+end in structures that are isomorphic yet different, such as mirror images, without breaking the definition; that
+grammars carrying symmetry, isomorphism and transformation information are the valuable extension; and that the
+question bears on non-commutative operator algebras. On reading a draft, the author also required that the formal grammar
+be presented in full, as a main part of the paper, and that the variants carrying symmetry and transformation
+information be presented formally as well. The assistant proposed the formal construction (the stacked word, its canonical reading, the
+grammar of hyperedge replacement and its variants, the levels of context, the remark on what context can and cannot
+add), wrote the software and its checks, chose and ran the
+case studies, and drafted the text and figures. A further session of the same model surveyed the literature and
+corrected several claims of the first design. No part of the text was written by the author by hand at the time of
+this draft. A proof, a program or a reading of the literature produced with a model can contain mistakes; the checks
+described in Appendix~\ref{app:reproduction} have limited evidential authority. The author directs the inquiry and
+retains responsibility for the claims, the references and the decision to circulate. Independent expert review remains
+appropriate.

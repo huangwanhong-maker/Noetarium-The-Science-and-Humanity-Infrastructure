@@ -1,0 +1,311 @@
+\section{Worked Examples and a Validation Protocol}
+\label{app:validation}
+
+\subsection{Purpose and Status of the Worked Examples}
+
+The examples below make the formal assumptions operational. Their values are constructed for analytical illustration and
+are separate from the study outputs reported in the main results. They show how to verify representation maps, repetition
+rules, shared uncertainties and thermal accounts before applying the framework to measured hardware. Their arithmetic
+can be checked directly from the stated equations. They introduce neither additional experimental observations nor
+estimates of a particular commercial device.
+
+The associated validation protocol separates specification checks, implementation verification and empirical calibration.
+This separation is useful when an implementation reproduces the numerical result of a manuscript yet inherits assumptions
+that remain experimentally unresolved. A numerical agreement establishes the calculation represented by that agreement.
+The experimental question concerns the adequacy of the underlying model for the intended operating conditions.
+
+\subsection{A Costed Representation of a Matrix Product}
+
+Consider the task $C(m)=Am$ on $K=\{m\in\mathbb R^2:\|m\|_2\leq r\}$, with
+\[
+A=\begin{pmatrix}1&2\\0&1\end{pmatrix}.
+\]
+Choose an encoding $E(m)=a m$, with $a>0$, and readout $R(s)=s/a$. In an ideal realisation,
+$\Phi(E(m))=A(am)$, and hence $R\Phi E(m)=Am$. The abstract and physical descriptions commute exactly under these
+declared maps.
+
+Now let the physical model use $A+\Delta A$, an additive disturbance $\eta$, encoding error $\xi$ and readout error
+$\nu$. Its realised output is
+\[
+\widehat C(m)
+=\frac{(A+\Delta A)(am+\xi)+\eta}{a}+\nu.
+\]
+If $\|\Delta A\|_2\leq q_A$, $\|\xi\|_2\leq q_E$, $\|\eta\|_2\leq q_\Phi$ and
+$\|\nu\|_2\leq q_R$, then
+\begin{equation}
+\label{eq:worked-matrix-error}
+\|\widehat C(m)-Am\|_2
+\leq q_A r+
+\frac{(\|A\|_2+q_A)q_E+q_\Phi}{a}+q_R.
+\end{equation}
+For this matrix, $\|A\|_2=1+\sqrt2$. Equation~\eqref{eq:worked-matrix-error} follows by expanding the error and
+applying the induced-norm inequality. It supplies a sufficient acceptance condition when its right-hand side is at most
+the task tolerance.
+
+The scale $a$ has a physical meaning. Increasing it can reduce the relative contribution of selected additive disturbances,
+while changing signal energy, saturation constraints and converter requirements. A complete design comparison therefore
+optimises the scale subject to an admissible operating range and prices the resulting encoding and readout. Declaring a
+larger amplitude as a free numerical parameter would suppress part of the physical comparison.
+
+The bound is deliberately explicit about the error norm and input radius. An average error over randomly selected inputs
+addresses a distributional task, while Equation~\eqref{eq:worked-matrix-error} addresses the stated bounded domain.
+Comparisons between the mesh and crossbar should identify which of these criteria they use. The matched-accuracy studies
+in the main text use the error statistics returned by their particular simulators and retain that interpretation.
+
+\subsection{Bias and Correlation in Repeated Readings}
+
+Let a reading have persistent bias $b=0.02$, random standard deviation $\sigma=0.1$ and a root-mean-square target
+$\tau=0.025$. Under uncorrelated zero-mean random errors, Proposition~\ref{prop:bias-repetition} requires
+\[
+n=\left\lceil\frac{0.1^2}{0.025^2-0.02^2}\right\rceil=45.
+\]
+The target $\tau=0.01$ is unattainable by averaging this unchanged estimator because its persistent bias already exceeds
+the tolerance. Calibration or a different estimator is required. Charging repeated trials alone would give a finite
+numerical cost for a result that the specified procedure cannot attain.
+
+If the random components instead have a common pairwise correlation $c\in[0,1]$, their average has variance
+\begin{equation}
+\label{eq:worked-correlated-average}
+\operatorname{Var}(\bar\xi_n)
+=\sigma^2\!\left(c+\frac{1-c}{n}\right).
+\end{equation}
+This follows by inserting $n(n-1)/2$ identical covariance terms $c\sigma^2$ into
+Equation~\eqref{eq:averaging-general}. The limiting mean-square error is $b^2+c\sigma^2$. At $c=0.1$, the example's
+limiting root-mean-square error is $\sqrt{0.0004+0.001}$, approximately $0.0374$, so the original target $0.025$ also
+requires a changed observation model.
+
+This calculation identifies what a repetition declaration must say: the accepted error metric, the component reduced by
+averaging, its dependence across trials and any persistent bias. A precision target expressed in bits additionally needs
+the relation between those bits, the signal range and the chosen error criterion. Converter resolution and output accuracy
+can then be compared in compatible units.
+
+For a success-based task with conditional per-attempt success probability at least $p_0=0.8$ and allowed failure
+probability $\delta=0.01$, three attempts suffice because $(1-0.8)^3=0.008$. This calculation concerns the attempt model.
+The success test, resetting procedure and cost of failed attempts are part of its experimental specification. If each
+attempt changes the material or consumes reagents, the account also includes those changes in its drive, calibration or
+consumable terms.
+
+\subsection{Stage Shares and an Improvement Bound}
+
+Suppose a stage has energy $e\in[20,40]$ and the remaining stages have energy $r\in[50,70]$, in a common declared unit.
+With independent ranges, the total lies in $[70,110]$. Its stage share obeys
+\begin{equation}
+\label{eq:worked-share}
+\frac{20}{20+70}\leq\frac{e}{e+r}\leq\frac{40}{40+50}.
+\end{equation}
+The upper bound is $4/9$. Making this stage free at a fixed operating point changes the total-energy improvement factor to
+\[
+\frac{e+r}{r}=\frac{1}{1-e/(e+r)}\leq\frac{9}{5}.
+\]
+The complement in the denominator matters: the stage's high end and the total's low end generally occur at different
+parameter values. A share is a ratio within one account, and its bounds should preserve that relationship.
+
+This bound also states the domain of the argument. A positive lower bound on the remainder yields a finite maximum factor.
+If the remainder can vanish while the stage remains positive, making the stage free can produce an unbounded idealised
+factor. That limiting case needs an explicit model interpretation, especially when it arises from missing declarations.
+A missing remainder has an unresolved cost; it does not supply evidence for a physical zero.
+
+The result is local to a specified improvement. A new primitive may also change readout precision, cooling, data movement
+or utilisation. Such a redesign belongs to a new account in which the affected terms are updated together. The share bound
+is appropriate when the stated intervention changes the selected stage while the remaining account is fixed.
+
+\subsection{Completeness and the Direction of a Comparison}
+
+Continue the constructed example with substrate energy $E_{\rm s}\in[70,110]$ and a complete digital-reference account
+$E_{\rm d}\in[120,180]$. Equation~\eqref{eq:independent-comparison-bound} gives
+\[
+\rho=\frac{E_{\rm d}}{E_{\rm s}}
+\in\left[\frac{12}{11},\frac{18}{7}\right].
+\]
+The lower endpoint exceeds one, so the substrate is superior over this declared rectangular uncertainty model, provided
+the task accuracy and latency criteria also hold.
+
+Now introduce an omitted substrate stage whose justified range is $[0,50]$. The substrate total expands to $[70,160]$,
+and the ratio enclosure becomes $[3/4,18/7]$. The robust verdict is unresolved. The original known-stage calculation is
+still a valid calculation, but its comparison is conditional on the omitted stage's cost. A declaration of completeness
+must therefore identify the included processes and the grounds for treating an absent process as zero or missing.
+
+The direction reverses for an omitted digital cost. If the substrate is complete and an additional digital stage has
+nonnegative energy, the ratio can only increase at a fixed operating point. These directional statements support the
+standing labels used in the workbench. They also show why completeness needs to be stated on each side of a comparison.
+An uncertain term on one side has a different consequence from the same term on the other.
+
+\subsection{Shared Parameters in Competing Accounts}
+
+Let competing energy models depend on a common operating parameter $x\in[1,3]$:
+\[
+E_1(x)=x+1,\qquad E_2(x)=2x+1.
+\]
+The separate ranges are $E_1\in[2,4]$ and $E_2\in[3,7]$. Treating the accounts as independent gives the broad ratio
+enclosure $E_2/E_1\in[3/4,7/2]$. Keeping the shared variable yields
+\begin{equation}
+\label{eq:worked-shared-ratio}
+\frac{E_2(x)}{E_1(x)}=\frac{2x+1}{x+1},\qquad
+\frac{\mathrm d}{\mathrm dx}\frac{2x+1}{x+1}=\frac{1}{(x+1)^2}>0.
+\end{equation}
+Its exact range is therefore $[3/2,7/4]$. The shared-parameter comparison resolves the order that the independent enclosure
+leaves open.
+
+This improvement comes from a justified dependency. In a matched-task comparison, the same externally imposed utilisation
+may be shared, while separate controllers can have independent uncertain powers. Identical numerical ranges for those
+powers supply no physical reason to identify them. A reporting record should identify common variables by their physical
+or scenario meaning, and document which uncertainty remains independent.
+
+Dependencies can also be constrained without being equalities. For instance, a calibrated efficiency may depend on
+temperature through a measured curve and uncertain coefficients. The joint feasible set then replaces the Cartesian
+product of their marginal ranges. The interval algorithm must enclose that set or state the relaxation it uses. An outer
+enclosure remains conservative, while an attained witness must satisfy the actual dependency constraints.
+
+\subsection{Competing Effects of an Ambient Condition}
+
+A small analytical model illustrates the difference between an enclosing bound and an attained range. Let a normalised
+ambient variable satisfy $a\in[0,1]$, with opposing contributions
+\[
+H(a)=(1-a)^2,\qquad C(a)=a^2.
+\]
+Their total is
+\[
+E(a)=H(a)+C(a)=2(a-1/2)^2+1/2,
+\]
+whose exact range is $[1/2,1]$. Bounding the two occurrences of $a$ independently yields the outer interval $[0,2]$.
+The lower endpoint combines the minimum of $H$ at $a=1$ with the minimum of $C$ at $a=0$, a combination the shared ambient
+cannot realise. Evaluating $a=0$, $1/2$ and $1$ provides attained witnesses for the exact extrema in this example.
+
+Subdivision tightens the outer bound by restricting both occurrences to the same cell. Continuity makes the difference
+between the independent-use extrema shrink with cell width. This is the mechanism in
+Proposition~\ref{prop:enclosure}; its guarantee depends on the declared directions and model domain. A dense plot of the
+total is useful diagnostically, while the enclosure and feasible witnesses supply the mathematical range statement.
+
+For hardware, the opposing terms can arise when a mount needs heating below its set point and refrigeration above it.
+The physical models differ from the illustrative quadratics, but the shared-variable issue is the same. Capacity limits
+and permitted temperature ranges remain feasibility conditions. A sweep crossing such a limit should identify the invalid
+region and retain the range certificate only on its stated admissible domain.
+
+\subsection{Refrigeration Cascades and Supply Losses}
+
+Consider heat $Q=1$~J lifted from $T_0=4$~K through $T_1=40$~K to $T_2=300$~K. An ideal refrigerator operating directly
+between the end temperatures requires
+\[
+W_{02}=Q(T_2/T_0-1)=74\text{ J}.
+\]
+For ideal cascaded stages, the first requires $W_{01}=9$~J and rejects $Q_1=Q+W_{01}=10$~J at $T_1$. The second requires
+$W_{12}=10(300/40-1)=65$~J. Their total is again $74$~J. The rejected work of the cold stage becomes part of the warm
+stage's heat load.
+
+If the stages operate at fractions $f_1=1/2$ and $f_2=1/4$ of their ideal coefficients of performance, the stated model
+gives $W_{01}=18$~J and $Q_1=19$~J, followed by $W_{12}=494$~J. The cascade then requires $512$~J before its supply losses
+and facility multiplier. These values are consequences of the assumed stage efficiencies; they are separate from any
+empirical characterisation of a cryostat.
+
+With supply efficiency $\eta=0.8$ and facility multiplier $\PUE=1.2$, an electrical load of $512$~J corresponds to
+$512\PUE/\eta=768$~J under the account's boundary convention. Reusing a facility multiplier whose measurement already
+includes the explicitly priced refrigeration would count that process twice. The system boundary should specify whether
+the multiplier represents the remaining facility overhead or an encompassing measurement, and adjust the explicit device
+terms accordingly.
+
+This example also clarifies the role of steady operating conditions. Heat-lifting work per result is evaluated at the
+declared temperatures and load. Initial cool-down, thermal storage and transient conduction require additional models or
+allocated setup costs. The steady account should identify their treatment when used for a deployment estimate.
+
+\subsection{Utilisation and Lifetime Allocation}
+
+Let a computation take $t=1$~s while the device is active, with utilisation $u=1/2$. Under the account's schedule, its
+allocated cycle lasts $t/u=2$~s, including one second of waiting. A standby draw of $2$~W contributes $2$~J during that
+waiting interval. The scheduling assumption connects a device-level power to an energy per accepted result.
+
+Suppose fabrication energy is $M=100$~J and the declared lifetime is $L=1000$~s. The expected number of results is
+$N_{\rm life}=Lu/t=500$, yielding $M/N_{\rm life}=0.2$~J per result under equal allocation. The implementation uses
+the convention
+\begin{equation}
+\label{eq:worked-embodied}
+E_{\rm embodied}
+=\frac{M}{\max\{1,Lu/(nt)\}}
+=M\min\!\left\{1,\frac{nt}{Lu}\right\}.
+\end{equation}
+The cap assigns at most the full fabrication energy to the declared result. It is an allocation convention, whose
+interpretation becomes important when the expected lifetime throughput falls below one result. A deployment study should
+report how this regime is treated and whether the workload is physically feasible within the proposed lifetime.
+
+The utilisation parameter describes the displaced reference machine as well as the proposed substrate. A scalar processor
+continuously shared among jobs has a different allocation from a dedicated processor waiting for occasional inputs.
+Comparative claims should state both schedules. The sensitivity studies in the main text show how strongly this premise
+can affect the account, and identify utilisation measurement as a practical research priority.
+
+\subsection{A Validation Sequence for a Hardware Study}
+
+An empirical extension can begin with a task contract and a boundary diagram. The contract fixes the input distribution
+or domain, target output, tolerance, latency and success criterion. The diagram identifies the substrate, supporting
+devices, thermal zones, power supplies and the external processes included in facility overhead. Together they determine
+which measured quantities belong to the result and which require an allocation rule.
+
+Implementation verification then checks the mathematical model in layers. The encoding and readout should be tested on
+inputs with independently known outputs. Integrators should be compared with analytical cases or refined resolutions
+where available. Conservation residuals and device constraints should accompany trajectories. The energy ledger should
+be tested with hand-calculable systems, profile-to-device translations and shared-variable cases. A fault should identify
+the declaration or operating condition responsible for it.
+
+Calibration relates the model to a selected apparatus. A parameter record should include its measurement procedure,
+units, instrument uncertainty, operating range, temperature, rate and relationship to other measured quantities. Repeated
+observations assess variability and drift. A manufacturer-supplied value retains its stated conditions; transferring it
+to another operating point requires a model and uncertainty allowance. The evidence grade records the origin of a figure,
+while its interval and dependency model express the uncertainty used in the comparison.
+
+Validation should reserve operating conditions that were not used to select model structure or fit parameters. The
+assessment reports both the task error and the energy residual under those conditions. Systematic residual patterns
+can indicate a missing mechanism or an inappropriate allocation boundary. Parameter uncertainty and structural model
+discrepancy should be reported separately so that an apparently narrow interval remains interpretable.
+
+For reservoir studies, the corresponding sequence separates hyperparameter selection, readout fitting and confirmation.
+Input histories and target indices are documented explicitly. Washout, sample alignment, regularisation and baseline
+feature lengths are held fixed within a comparison or varied through a stated design. Repeated seeds quantify variation
+under that design; they do not substitute for a new input distribution or hardware sample. Observation noise should be
+introduced through a declared channel with its units and dependence structure.
+
+The final comparison uses matched acceptance criteria and an explicit reference algorithm. Where multiple operating
+points are feasible, it reports the resulting error, latency and energy trade-offs. A low-energy configuration meeting
+a relaxed tolerance is interpreted within that tolerance. A hardware advantage can then be associated with the task
+contract and operating region over which the comparison is supported.
+
+\subsection{Evidence Records and Reproducible Interpretation}
+
+A useful comparison record contains the task contract, parameter definitions, source identifiers, measurement or
+declaration dates, uncertainty ranges and dependency constraints. It also contains the simulator configuration, numerical
+settings, accepted output criterion, baseline algorithm, energy boundary and status of missing stages. The record links
+these inputs to the outputs and the checks used to interpret them.
+
+The study behind this paper already separates stored numerical outputs from generated tables and figures. The revision
+preserves those outputs and strengthens the conditions under which their interpretation is valid. The analytical examples
+in this appendix can be reproduced from their formulas. They provide tests for extensions of the accounting software,
+while calibrated hardware studies would supply a different class of evidence.
+
+For a finite confirmation sample, the sampling assumptions should accompany any risk statement. For example,
+Equation~\eqref{eq:zero-failure-bound} gives a one-sided upper violation probability of approximately $0.00994$ at 95\%
+confidence after 300 independent trials with zero observed violations. This is an illustrative calculation, separate from
+the paper's reservoir seed counts and simulator claim checks. It concerns the declared input distribution and a fixed
+procedure assessed without further selection on the confirmation outcomes.
+
+The practical aim is a chain of inspectable commitments: what computation is required, which physical model realises it,
+how correctness is assessed, which processes are priced, and which uncertainties can change the conclusion. Reporting
+that chain gives formal propositions, simulations and measurements distinct evidential roles within a coherent comparison.
+
+
+\subsection{Experiment-Level Traceability}
+\label{app:traceability}
+
+The following identifiers retain the connection between selected aggregate findings and their experiment records. They
+are supplementary indexes to the reported cases; the underlying numerical values and case definitions are unchanged.
+
+\paragraph{Accounts with a dominant computational core.} The cases whose core-share enclosure has an arithmetic midpoint above one half are:
+\begin{quote}\small\raggedright
+\val{core-above-half-list}.
+\end{quote}
+Their interpretation depends on the declared supporting stages and the availability of a primitive-energy estimate, as
+explained in Section~\ref{sec:primitive}.
+
+\paragraph{Advantages introduced by midpoint selection.} The additional superior verdicts obtained when the selected
+intervals are replaced by their geometric midpoints occur in:
+\begin{quote}\small\raggedright
+\val{mid-und-sup-list}.
+\end{quote}
+The interval comparison retains the unresolved operating configurations represented by these cases. Their midpoint
+verdicts describe the selected point estimates, as discussed in Section~\ref{sec:moves}.

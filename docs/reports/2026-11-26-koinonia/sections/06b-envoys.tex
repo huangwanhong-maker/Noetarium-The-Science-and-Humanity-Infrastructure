@@ -1,0 +1,57 @@
+\subsection{Envoys Deciding the Arrangement}
+\label{sec:envoys}
+
+In the runs above the arrangement was held fixed. In the runs of this section each member community sends an envoy built
+on Claude to the league's council, and the arrangement is theirs to decide by the charter's rule: one proposal considered
+at a time, a change enacted by a majority of the member communities. An envoy wakes every three rounds, or sooner when
+something it can act on appears, and is shown what the league's record says: the services between communities, the
+debts, the services withheld, the notary's attestations of the last four rounds, the work left and the open proposals;
+it may propose an arrangement, vote, say a note, or rest, and must give its reason. The checks are the stand-in's, so
+that only the council's deliberation is paid for. Table~\ref{tab:envoys} lists every run, and the reasons quoted below
+are the envoys' own, read from the behaviour journals.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lYrrrr@{}}
+\toprule
+Run & Arrangements in force, in order & Rounds & Debts left & Work left & Cost (\$)\\
+\midrule
+Three, from credit, 1 & \val{env3-from-credit-1-sequence} & \val{env3-from-credit-1-rounds} & \val{env3-from-credit-1-debts} & \val{env3-from-credit-1-left} & \val{env3-from-credit-1-usd}\\
+Three, from credit, 2 & \val{env3-from-credit-2-sequence} & \val{env3-from-credit-2-rounds} & \val{env3-from-credit-2-debts} & \val{env3-from-credit-2-left} & \val{env3-from-credit-2-usd}\\
+Three, from credit, 3 & \val{env3-from-credit-3-sequence} & \val{env3-from-credit-3-rounds} & \val{env3-from-credit-3-debts} & \val{env3-from-credit-3-left} & \val{env3-from-credit-3-usd}\\
+Three, from gift, 1 & \val{env3-from-gift-1-sequence} & \val{env3-from-gift-1-rounds} & \val{env3-from-gift-1-debts} & \val{env3-from-gift-1-left} & \val{env3-from-gift-1-usd}\\
+Three, from gift, 2 & \val{env3-from-gift-2-sequence} & \val{env3-from-gift-2-rounds} & \val{env3-from-gift-2-debts} & \val{env3-from-gift-2-left} & \val{env3-from-gift-2-usd}\\
+\midrule
+Four, from credit, 1 & \val{env4-from-credit-1-sequence} & \val{env4-from-credit-1-rounds} & \val{env4-from-credit-1-debts} & \val{env4-from-credit-1-left} & \val{env4-from-credit-1-usd}\\
+Four, from credit, 2 & \val{env4-from-credit-2-sequence} & \val{env4-from-credit-2-rounds} & \val{env4-from-credit-2-debts} & \val{env4-from-credit-2-left} & \val{env4-from-credit-2-usd}\\
+Four, from gift, 1 & \val{env4-from-gift-1-sequence} & \val{env4-from-gift-1-rounds} & \val{env4-from-gift-1-debts} & \val{env4-from-gift-1-left} & \val{env4-from-gift-1-usd}\\
+\bottomrule
+\end{tabularx}
+\caption{Every run in which envoys built on Claude decided the league's arrangement. \emph{Three} is the circle of
+Section~\ref{sec:circle}; \emph{Four} adds the polity and the free rider that reads its standing
+(Section~\ref{sec:free-rider}). Debts and work left are counted when the run stopped, work in batches. A second
+proposal of an arrangement, considered after the first was enacted, is not listed when it was enacted again, since it
+changed nothing.}
+\label{tab:envoys}
+\end{table}
+
+\paragraph{The circle, from credit.} In each of the \val{env3-credit-runs} runs the envoys rested while nothing had
+passed, and left credit once services were withheld at the limit; each run ended in
+\val{env3-credit-final} with no debt outstanding and all work done. The cooperative, which owed the commons and was
+owed by the guild, proposed transferable credit every time, for a reason of its own: ``Under transferable credit I can
+pass guild's debt of 3 to commons, which cuts my net debt and unblocks the withheld services that are stalling the
+league's work.'' The guild read the same record differently: ``The debts form a chain, not a cycle, so cleared credit
+would clear nothing, while transferable credit lets claims move along the chain''. In one run transferable credit was
+enacted first and \val{env3-credit-assigned} claims were passed on before the council moved to provision with duty; in
+the other two the guild's proposal of provision with duty came first and was adopted unanimously, and the cooperative's
+transferable credit was refused: ``going back to a credit arrangement would bring back the limits that blocked services
+before and slow the league's remaining work''. Where the envoys could see that the debts formed a chain and no cycle,
+none proposed cleared credit.
+
+\paragraph{The circle, from gift.} In neither run did credit appear. In each, the commons, carrying most of the work left,
+proposed provision: ``Commons carries most of the league's remaining work and has received no service under gift, so
+serving work by need would help both our community and the league's purpose without imposing debts that would stall the
+work.'' The other envoys agreed. In this circle provision and gift coincide (Table~\ref{tab:circle}), so the change cost
+nothing and gained nothing; the work finished in the same \val{env3-from-gift-1-rounds} rounds as under gift held fixed.
+
+\input{sections/06c-envoys-four.tex}

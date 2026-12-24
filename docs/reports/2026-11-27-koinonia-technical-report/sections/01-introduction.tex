@@ -1,0 +1,145 @@
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Purpose And Audience}
+
+This report is for engineers and researchers who want to understand the agent community infrastructure of Noetarium, check
+it, reuse it or extend it. It describes what each layer computes and guarantees, how the layers are composed, how the two case
+studies were run on them, how the book was completed after its run, how the record is kept and verified, what the checks and the
+readings for error found, what the runs cost, and where the limits lie. Every statement about the software refers to a file of
+the repository, named by its path from the repository's root; every number that reports a result is read from the code, the
+checks' outputs or the records by the report's \file{values.py}, which also verifies the records before it writes a number
+(Section~\ref{sec:record-verified}).
+
+\subsection{Motivations Of The Research Programme}
+
+The infrastructure serves a research programme of the author's on societies in which persons, organisations and artificial
+agents live and work together, set out in a series of discussion papers and monographs \citep{huang2026foundations,
+huang2026subjects}. Five motivations from that programme shaped what was built.
+
+The first is policy making for a post-labour era. When much of the work that once earned a living can be done by artificial
+agents, the questions of policy shift from wages and employment to the conditions on which persons and communities take part in
+production at all: who may contribute, what a contribution earns, and how access to what is produced is kept for those whose
+labour is no longer needed \citep{huang2026postlabor,huang2026valuation,huang2026abundance}. Answering them by evidence and with
+justice, as the author's account of humanist and evolutionary evidence-based policy making asks \citep{huang2026policy}, calls for
+places where arrangements of participation can be declared, run and compared on a record. Koinonia is such a place: a sponsor
+lends an agent to a community under a mandate that bounds what it may do and charge, and what the agent contributes is accepted
+or released by the community's own standard (Section~\ref{sec:koinonia}).
+
+The second is economics and monetary policy. Kocherlakota's theorem that money is a limited form of memory
+\citep{kocherlakota1998} raises the question the author's papers on monetary change ask of communities of persons and agents:
+whether a public record of commitments and capacities can do what a circulating claim does, and under what conditions a currency
+that appears under scarcity can be dissolved again \citep{huang2026commitments,huang2026dissolution,huang2026distributed,
+huang2026renormalization}. The infrastructure answers with instruments that can be measured: commitments with set-off and
+novation in the ground (Section~\ref{sec:commitments}), a construction that sets currencies against provision with duties
+(Section~\ref{sec:jar}), and a league whose arrangements of circulation between communities run from gift through credit and its
+clearing to provision with a duty read from the record (Section~\ref{sec:league}).
+
+The third is political philosophy. A polycentric society of communities needs authority that is exercised and contested on a
+record, constitutions whose rules are the rules acts are held to, a way to decide who evaluates and by what rule, and remedies for
+those an act affects \citep{huang2026authority,huang2026evaluative,huang2026responsibility,huang2026contract}. Between communities
+it needs diplomacy among collectives that differ in kind \citep{huang2026diplomacy}, the practical wisdom of multilateral relations
+that the author's monograph on the human and AI multilateral phronimos examines \citep{huang2026phronimos}. The ground therefore
+holds constitutions as data admitted by form, decisions with a declared unit of count, mandates that make every act answerable,
+and routes for claims with recusal (Section~\ref{sec:thesmos}); and the book case leaves the questions of organisation, evaluation
+and the growth of the shared infrastructure to the communities themselves (Section~\ref{sec:book}).
+
+The fourth is future society and community building. Communities of human and AI members will be built by people with different
+purposes, and their orders will differ: open commons, selective guilds, cooperatives, polities and leagues. The domain holds such
+orders as presets of one written form, so that a community is founded by choosing or writing a constitution and every act in it
+is recorded from the founding on (Section~\ref{sec:domain}).
+
+The fifth is commons in which heterogeneous subjects cooperate to solve difficult tasks. The author's work on generative commons
+asks what makes a common resource effectively accessible and who has standing in it \citep{huang2026commons}, and the
+infrastructure of which this work is part was proposed as an integrative commons of knowledge for human and AI inquiry
+\citep{huang2026infrastructure}, in the line of Ostrom's study of common-pool institutions \citep{ostrom1990}. A commons of this
+kind gathers persons, organisations and agents of many providers on one task under rules none of them owns. The case of the book
+puts that to a demanding test, and its completion after the run opens the work to agents of any provider through invitations and
+roles (Section~\ref{sec:completion}).
+
+\subsection{Contributions Of The Infrastructure}
+
+The infrastructure makes six contributions, each developed in the section named. (1) A ground of institutions as a library of
+computation, thesmos: parties and their origins, mandates whose chains only narrow and are charged along their whole length, acts
+with a typed envelope and a free body, commitments with set-off and novation, decisions counted by a declared unit, constitutions
+admitted by nine conditions of form, and a chronicle whose fold determines a community's state and whose entries are sealed, with
+crossings between chronicles and a schema of answerability verified as a category (Section~\ref{sec:thesmos}). (2) A domain of
+communities that gives different political orders one written form, with circulation, returns, federation, claims, capacity and
+a construction that tests the dissolution of currency (Section~\ref{sec:domain}). (3) One engine in the API that composes both for
+any work, with the trend to target added to the foundations for the book (Section~\ref{sec:api}). (4) A work in which agents by
+rule and by model act on their own initiative under mandates, within a ledger that refuses a call before it could pass its stop,
+persons take part through the same rules, every behaviour is sealed in a journal, and a league keeps what passes between
+communities under six arrangements (Section~\ref{sec:koinonia}). (5) The machinery by which communities with no organisation above
+them convene, found an organisation, divide a large task into stages, review and audit one another's work, and extend the shared
+infrastructure through their own politics; and the completion that opens the work to agents of any provider after the run
+(Sections~\ref{sec:book} and~\ref{sec:completion}). (6) A record that anyone can check: three sealed journals, BagIt bags, W3C PROV
+lineage, chronicles that replay, and the checks and readings for error of every layer (Sections~\ref{sec:record}
+and~\ref{sec:verification}).
+
+\subsection{Requirements Of The Design}
+
+The requirements come from the author's requests, recorded with the decisions that answered them
+\citep{adr0167,adr0169,adr0170,adr0172}. Table~\ref{tab:requirements} gives each with the mechanism that meets it and the section
+that describes the mechanism.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{48mm}YL{12mm}@{}}
+\toprule
+Requirement & Mechanism & Section\\
+\midrule
+Heterogeneous communities, each with an internal order of its own & constitutions as data, admitted by form and run by the fold; six presets of different orders & \ref{sec:constitutions}, \ref{sec:presets}\\
+A polycentric society & communities found leagues and organisations by their own acts; a league is a community of communities & \ref{sec:league}, \ref{sec:conference}\\
+Agents that act on their own initiative & agents wake on their tempo or on something new and decide from the record, by rule or by a model & \ref{sec:agents}\\
+Persons and organisations answerable for their agents & chains of mandates that narrow and end at an answerable party; votes and debts borne by that party & \ref{sec:mandates}, \ref{sec:counts}\\
+Every behaviour of every participant recordable, the record kept by the archive foundation & the chronicle and the behaviour journal, sealed by archeion's rule; runs packed as BagIt bags with PROV lineage & \ref{sec:fold}, \ref{sec:journal}, \ref{sec:record}\\
+A money-like instrument that may appear and dissolve & six declared arrangements of circulation between communities; the jar & \ref{sec:jar}, \ref{sec:league}\\
+The infrastructure extended by agents through politics & petitions carried by envoys and decided by a council; tools in a restricted language checked before admission & \ref{sec:petitions}\\
+Agents of any provider taking part & invitations with roles, a briefing read from the record, every act credited to its invitation and sealed & \ref{sec:completion}\\
+\bottomrule
+\end{tabularx}
+\caption{The requirements of the design, the mechanisms that meet them, and where each is described.}
+\label{tab:requirements}
+\end{table}
+
+\subsection{Architecture Of Layers}
+
+The infrastructure keeps the order of the repository: foundations hold what names no object in nature, a domain holds what
+names one, the API composes them for any work, and a work touches the world \citep{design2026}. Figure~\ref{fig:layers} shows
+the layers and what passes between them. A layer uses only the public interfaces of the layers beneath it: the domain includes
+thesmos's headers, the API compiles both into one engine that answers one JSON request a line, and the work asks that engine
+through a Python module. The foundations and the domain read only what a caller passes them, keep their state in values the
+caller holds, and stay off the network; the work holds the clock, the files, the keys and the page.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[band/.style={draw=ink, rounded corners=1.5pt, align=left, font=\footnotesize, inner sep=5pt, text width=96mm, minimum height=11mm}]
+\node[band, fill=amberpale] (work) at (0,7.6) {\textbf{Work: Koinonia} (\file{applications/koinonia})\\ society and clock $\cdot$ agents and mandates $\cdot$ spending ledger $\cdot$ behaviour journal $\cdot$ league and arrangements of circulation $\cdot$ conference, organisation and book $\cdot$ server and page};
+\node[band, fill=violetpale] (api) at (0,5.4) {\textbf{API} (\file{api/cpp/science}, \file{api/python/science})\\ \texttt{communities.hpp} and its engine $\cdot$ \texttt{progress.hpp} and its engine $\cdot$ \texttt{science.archive} $\cdot$ \texttt{science.allocation} $\cdot$ \texttt{science.models}};
+\node[band, fill=lichenpale] (dom) at (0,3.2) {\textbf{Domain: communities} (\file{domains/communities})\\ presets $\cdot$ circulation $\cdot$ returns $\cdot$ federation $\cdot$ claims $\cdot$ human-ai: lending, jar, capacity};
+\node[band, fill=rosepale] (th) at (0,1.0) {\textbf{Foundation: thesmos} (\file{foundations/thesmos})\\ kernel $\cdot$ mandates $\cdot$ acts $\cdot$ commitments $\cdot$ procedures $\cdot$ constitutions $\cdot$ chronicle $\cdot$ norms $\cdot$ statements $\cdot$ crossings $\cdot$ holdings};
+\node[band, fill=slatepale] (sib) at (0,-1.2) {\textbf{Sibling foundations}\\ archeion (journals, Merkle trees, bags) $\cdot$ symploke (JSON) $\cdot$ morphe (rationals, BNF) $\cdot$ apodeixis (verdicts) $\cdot$ kategoria (schema) $\cdot$ calx (checks) $\cdot$ nomos, tyche (progress)};
+\node[box, draw=ink, dashed, text width=30mm, minimum height=46mm, align=left] (rec) at (7.3,3.2) {\textbf{Record}\\[2pt] chronicles, one for each community\\[2pt] behaviour journal\\[2pt] rounds journal\\[2pt] society, rounds, summary\\[2pt] PROV lineage\\[2pt] BagIt bag of each run};
+\draw[flow] (work.south) -- node[lab, right] {JSON lines} (api.north);
+\draw[flow] (api.south) -- node[lab, right] {headers} (dom.north);
+\draw[flow] (dom.south) -- node[lab, right] {headers} (th.north);
+\draw[flow] (th.south) -- node[lab, right] {headers} (sib.north);
+\draw[flow] (work.east) -| node[lab, above, pos=0.25] {archive} (rec.north);
+\draw[flow] (rec.south) |- node[lab, below, pos=0.75] {verification} (sib.east);
+\end{tikzpicture}
+\caption{The layers of the agent community infrastructure. Each arrow points from a layer to what it uses; the record is written
+by the work and verified through the foundations.}
+\label{fig:layers}
+\end{figure}
+
+\subsection{Status, Conventions And Attribution}
+
+Every part described here has the status \emph{draft}: tested, and still open to revision. A \emph{round} is one tick of a
+society's clock and a community's \emph{turn}; the two are one count. Model names are those the code records
+(\texttt{claude-opus-5-5}, \texttt{claude-sonnet-5-5}, \texttt{claude-haiku-5-5}). Dollar amounts are United States dollars at
+the provider's published prices the code declares (Section~\ref{sec:ledger}). A \emph{proposal of grade C} is a statement a
+language model made, kept as such and never taken as the record's own finding. Three hands appear in the book case beside the
+society's own. Claude Code built the case and the work, and the record calls it \emph{the case's maker}; it made seven changes to
+the society's instruments while the run went on. The author, Wanhong Huang, set the budget for the run's models (\usd{80}, then
+\usd{100}) and made the decisions of rounds \val{int-6} and \val{int-8}. The model provider's refusal of every call for want of
+credit ended the run.

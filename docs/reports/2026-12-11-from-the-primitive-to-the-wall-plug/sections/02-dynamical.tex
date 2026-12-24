@@ -1,0 +1,187 @@
+\section{Dynamical Formulation of Physical Computation}
+\label{sec:dynamical}
+
+\subsection{Computation under Restricted Encoding and Readout}
+
+Attributing a computation to a physical system requires a specified relation between its dynamics and an abstract task.
+Putnam's argument shows that a suitably chosen interpretation of an open physical system can realise any finite automaton;
+the interpretive map can therefore carry the computational burden \citep{putnam1988representation}. A substantive account
+restricts the admissible encodings and readouts in advance, together with their cost
+\citep{horsman2014when,jaeger2023toward}.
+
+\begin{definition}[A physical computer]
+\label{def:computer}
+A \emph{physical computer} is a tuple $(\mathcal S, \Phi_u, \mathcal M, C, E, R, \varepsilon)$: a substrate with states
+$\mathcal S$ and its evolution $\Phi_u : \mathcal S \to \mathcal S$ under a control $u$; an abstract model $C : \mathcal M \to
+\mathcal M$ on a space with a metric $d$; an encoding $E : \mathcal M \to \mathcal S$ and a readout $R : \mathcal S \to
+\mathcal M$; and a tolerance $\varepsilon$. It \emph{computes $C$ on $K \subseteq \mathcal M$} when the square of
+Figure~\ref{fig:square} commutes within $\varepsilon$:
+\begin{equation}
+\label{eq:square}
+d\big(R(\Phi_u(E(m))),\ C(m)\big) \le \varepsilon \qquad \text{for all } m \in K .
+\end{equation}
+It is \emph{non-trivial} when $E$ and $R$ belong to a class fixed in advance and of lower cost than $C$: linear readouts for
+reservoirs, a fixed change of variables for analogues.
+\end{definition}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[node distance=22mm and 44mm]
+  \node[box=34mm] (m) {$\mathcal M$\\abstract input space};
+  \node[box=34mm,right=of m] (cm) {$\mathcal M$\\abstract output space};
+  \node[box=34mm,below=of m] (s) {$\mathcal S$\\encoded\\state};
+  \node[box=34mm,below=of cm] (ps) {$\mathcal S$\\evolved\\state};
+  \draw[arrow] (m) -- node[lab,above] {target map $C$} (cm);
+  \draw[arrow] (m) -- node[lab,left] {encoding $E$} (s);
+  \draw[arrow] (s) -- node[lab,below] {dynamics $\Phi_u$} (ps);
+  \draw[arrow] (ps) -- node[lab,right] {readout $R$} (cm);
+  \node[font=\footnotesize,align=center] at ($(m)!0.5!(ps)$)
+    {$R\circ\Phi_u\circ E\approx_{\varepsilon}C$\\on the declared domain $K$};
+\end{tikzpicture}
+\caption{Representation of a physical computation (Definition~\ref{def:computer}). Nodes denote spaces, so the readout
+lands in the abstract output space while its value may differ from $C(m)$ by the permitted tolerance. The energy account
+prices the physical path through encoding, substrate dynamics and readout, together with supporting equipment. The abstract
+map specifies the target and the reference computation.}
+\label{fig:square}
+\end{figure}
+
+This formulation makes the admissible classes of $E$ and $R$, the tolerance $\varepsilon$, the input set $K$ and the
+verification procedure part of a computational claim. The present study examines the energy required to realise and assess
+that claim, including the equipment supporting the substrate.
+
+\subsection{Computational Modes and Their Verification Criteria}
+
+The relation between physical dynamics and an abstract task takes several forms. The following classification distinguishes
+the object of verification in each form.
+
+\begin{enumerate}
+  \item \textbf{Analogue, by conjugacy.} The substrate obeys the target's law up to a change of variables $h$, $h \circ
+  \Phi^t_{\mathcal S} = \Phi^t_{\text{target}} \circ h$. Phillips's hydraulic machine of the economy \citep{phillips1950mechanical},
+  a rotating annulus of water for the atmosphere's baroclinic waves \citep{fultz1959studies,hide1975sloping} and Shannon's
+  differential analyser \citep{shannon1941mathematical} are of this kind. It is verified by the law through $h$, and then holds
+  for every input at once.
+  \item \textbf{Reservoir, by training.} A driven substrate $s_{t+1} = F(s_t, u_t)$ is read by a trained readout $y_t = W
+  \psi(s_t)$. The echo state property makes the state asymptotically determined by the input history. Approximation of causal,
+  time-invariant filters with fading memory additionally requires the hypotheses of the relevant model-class universality
+  theorem, including its restrictions on dynamics, input domain and readouts
+  \citep{boyd1985fading,jaeger2001echo,maass2002real,grigoryeva2018echo}. Predictive performance is assessed on held-out inputs.
+  \item \textbf{Programmed, by design.} The dynamics are designed to carry out a given computation: chemical reaction networks
+  computing the semilinear functions \citep{chen2014deterministic}, DNA strand displacement realising any reaction network up to
+  its rates \citep{soloveichik2010dna}, a mesh realising any unitary \citep{reck1994experimental}, p-bits sampling a Boltzmann law
+  \citep{camsari2017stochastic}. It is verified against the program's specification.
+  \item \textbf{Learning, by the substrate's own rules.} A network of resistors, pipes or springs adjusts its own conductances
+  by a local rule comparing a free state with a gently clamped one \citep{scellier2017equilibrium,stern2021supervised}. It is
+  verified by the rule's convergence and the filter learnt.
+\end{enumerate}
+
+\subsection{Requirements for Simulating and Producing Dynamics}
+
+Climate applications use a substrate both to \emph{simulate} a target phenomenon and to \emph{produce} physical dynamics
+for investigation. These uses impose different requirements on repeatability. In input-driven reservoir computing, the echo
+state property expresses the loss of dependence on the initial state for a given input history; uniform contraction is a
+sufficient condition for that property \citep{yildiz2012revisiting}. Feeding predicted outputs back as inputs provides a route from trained prediction to
+autonomous generation of a chaotic flow \citep{pathak2018model}. A substrate that physically produces chaos remains sensitive
+to its initial state, and its repeatability is assessed through statistics.
+
+Transfer between a substrate and a target depends on the dynamical properties they share. Local normal forms near the
+corresponding generic bifurcations account for shared behaviour such as critical slowing down before a fold
+\citep{scheffer2009early}. Invariant measures, Lyapunov spectra and the locations and types of bifurcation consequently
+provide criteria for comparison. A rotating, differentially heated annulus governed by the Navier--Stokes equations
+physically exhibits baroclinic instability, including processes resolved only approximately in a mathematical model. This
+capacity to realise the target dynamics constitutes a substrate's \emph{depth}. Its \emph{breadth} is the class of laws it can
+be configured to realise: Shannon's general-purpose analogue computer generates exactly the solutions of polynomial ordinary
+differential equations \citep{shannon1941mathematical,graca2003analog}, and continuous chemical reaction networks realise
+any of them after a dual-rail encoding \citep{fages2017strong}.
+
+\subsection{Baseline Comparisons for Reservoir Readouts}
+\label{sec:baselines}
+
+A reservoir's contribution is assessed relative to the predictive information already available in its input history.
+A linear readout of delayed raw inputs accounts for substantial performance on NARMA10 \citep{atiya2000new}, while
+nonlinear state transformations can either improve or degrade the fit. The comparisons in this study therefore hold the
+task, split and penalty fixed across the substrate, its \emph{linear twin} (the same system with its nonlinearity removed)
+and a \emph{tapped delay line} on the raw input. The readouts use ridge regression with an unpenalised intercept, and
+performance above both baselines defines a positive reservoir gain for that task.
+
+The comparison is implemented in tyche, the infrastructure's foundation of inference (decision 0037), to provide a common
+procedure across substrate families. Next-generation reservoir computing \citep{gauthier2021next} and analyses of memory
+capacity \citep{dambre2012information} provide additional digital comparators for assessing performance at equal cost.
+
+\begin{definition}[Readout comparison]
+\label{def:readout}
+Assume finite state and target values, nonempty training and test index sets, a positive variance of the target on the test
+rows, and $\lambda>0$; the limit below is taken through positive penalties.
+Let $u_1, \dots, u_T$ be an input, $y_t$ a target, and $X$ a matrix whose row $x_t \in \R^N$ is a state after $u_t$. With a
+washout $w$ and a training end $t_e$, the \emph{ridge readout} $(\hat\beta, \hat b)$ minimises
+$\sum_{w \le t < t_e} (\beta^\top x_t + b - y_t)^2 + \lambda\|\beta\|^2$, its intercept unpenalised, and its \emph{error} is
+\[
+\mathrm{NRMSE}(X) = \Big(\sum_{t_e \le t \le T} \big(\hat\beta^\top x_t + \hat b - y_t\big)^2 \Big/ \sum_{t_e \le t \le T} (y_t -
+\bar y)^2\Big)^{1/2},
+\]
+Here $\bar y$ is the test-row mean. The \emph{delay line} stores the most recent $L$ inputs, with rows
+\[
+x^{\rm line}_t=(u_t,u_{t-1},\ldots,u_{t-L+1}),
+\]
+using zero padding before the input starts. The \emph{linear twin} removes the substrate's nonlinearity under the definition
+specified by the experiment (Appendix~\ref{app:reservoirs}). The \emph{gain} is
+\[
+g = \min\big\{\mathrm{NRMSE}(X_{\mathrm{twin}}),\ \mathrm{NRMSE}(X_{\mathrm{line}})\big\} \big/ \mathrm{NRMSE}(X),
+\]
+and the reservoir \emph{outperforms} its baselines when $g > 1$.
+\end{definition}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm,
+  sm/.style={draw=ink, rounded corners=1.5pt, fill=white, inner sep=3pt, align=center, font=\footnotesize,
+    minimum height=9.5mm, minimum width=#1},
+  sm/.default={34mm},
+  head/.style={font=\footnotesize\itshape, text=ink, align=center}]
+  \node[sm=17mm] (u) at (0,0) {input\\$u_1, \dots, u_T$};
+  \node[sm] (twin) at (38,18) {linear twin\\states $X_{\mathrm{twin}}$};
+  \node[sm] (res) at (38,0) {substrate, nonlinear\\states $X$};
+  \node[sm] (line) at (38,-18) {delay line of $L$ taps\\rows $(u_t, \dots, u_{t-L+1})$};
+  \foreach \r/\y in {twin/18, res/0, line/-18} {
+    \node[sm=27mm] (fit-\r) at (79,\y) {ridge readout\\$\hat\beta, \hat b$ on $w \le t < t_e$};
+    \draw[arrow] (\r.east) -- (fit-\r.west);
+  }
+  \node[sm=27mm] (e-twin) at (117,18) {$\mathrm{NRMSE}(X_{\mathrm{twin}})$};
+  \node[sm=27mm] (e-res) at (117,0) {$\mathrm{NRMSE}(X)$};
+  \node[sm=27mm] (e-line) at (117,-18) {$\mathrm{NRMSE}(X_{\mathrm{line}})$};
+  \foreach \r in {twin, res, line} { \draw[arrow] (fit-\r.east) -- (e-\r.west); }
+  \draw[arrow] (u.east) -- (res.west);
+  \draw[arrow] (u.east) -- ++(4,0) |- (twin.west);
+  \draw[arrow] (u.east) -- ++(4,0) |- (line.west);
+  \node[sm=100mm, fill=white, draw=rule] (g) at (79,-40)
+    {$g = \min\{\mathrm{NRMSE}(X_{\mathrm{twin}}),\ \mathrm{NRMSE}(X_{\mathrm{line}})\} \,/\, \mathrm{NRMSE}(X)$\\the
+    reservoir outperforms its baselines when $g > 1$};
+  \foreach \r in {twin, res, line} { \draw[ink, thin] (e-\r.east) -- (136,0 |- e-\r.east); }
+  \draw[arrow] (136,18) -- (136,-40) -- (g.east);
+  \node[head] at (38,30) {alternative state representations};
+  \node[head] at (79,30) {same split, washout and $\lambda$};
+  \node[head] at (117,30) {held-out rows $t_e \le t \le T$};
+\end{tikzpicture}
+\caption{The readout comparison of Definition~\ref{def:readout}. The same input drives the substrate, its linear twin and a
+tapped delay line; one ridge readout is fitted to each on the training rows and judged on the held-out rows, and the gain $g$ is
+the better baseline's error over the substrate's. A reservoir outperforms its baselines when $g > 1$.}
+\label{fig:readout}
+\end{figure}
+
+\begin{proposition}[Sufficiency of a delay line]
+\label{prop:fir}
+If, on the rows from the washout on, every column of $X$ is an affine function of $(u_t, u_{t-1}, \dots, u_{t-L+1})$, then as
+$\lambda \to 0$ the delay line of $L$ taps fits the training rows at least as well as $X$.
+\end{proposition}
+
+\begin{proof}
+On the training rows the columns of $X$ and the constant lie in the span of the delay line's columns and the constant. Hence every
+affine readout of $X$ is also an affine readout of the delay line, and the least residual over the larger span is no larger. As $\lambda
+\to 0$ the ridge solution tends to the least-squares solution of least norm, whose residual is the least.
+\end{proof}
+
+For an affine state of finite memory, the proposition identifies a delay line whose affine readouts include those of the
+substrate on the training rows. Test performance remains a separate empirical comparison. A linear twin with memory that
+decays within the chosen delay window approximates this setting, helping explain the close errors in
+Table~\ref{tab:reservoirs}. An affine readout of either linear representation cannot represent a product of inputs in
+general. NARMA's target contains $1.5\,u_{t+1-n}u_t$ (Equation~\eqref{eq:narma}), which identifies a component for which a
+nonlinear representation can contribute.

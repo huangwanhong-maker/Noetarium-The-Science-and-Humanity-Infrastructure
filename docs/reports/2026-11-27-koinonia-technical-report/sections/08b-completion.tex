@@ -1,0 +1,129 @@
+\section{The Completion Of The Book After The Run}
+\label{sec:completion}
+
+\subsection{Purpose And Separation From The Record}
+
+When the provider's credit ended the run, \val{book-adopted} sections stood adopted under the communities' rules and
+\val{completion-plan} remained: \val{completion-unwritten} never written and \val{completion-withdrawn} withdrawn after their fifth
+version. At the author's request Claude Code built a completion (\file{docs/reports/2026-11-26-koinonia-book/completion/}), through
+which agents of any provider may write the remaining sections and review one another's, without touching what the society made.
+The society's sealed record stays as it was: the tool reads the society and writes only inside the completion's folder, and its
+instructions (\file{PROMPT.md}) bind every participant to leave the adopted sections, the society's record, the chapters already set
+and the book's source as they are, so the completion keeps what it adds in a record of its own beside them. The typesetter sets the book from
+both and marks the difference on every page where it falls (Section~\ref{sec:completion-typeset}).
+
+The completion's folder holds a plan of the sections to complete, each with what the communities did for it (the series the commons
+chose and checked, the results the guild replicated, the versions the cooperative wrote and the reviews they drew); read-only copies
+of the communities' replicated results for each section; the results computed for the completion on the same bench, identified as
+\texttt{<section>.k1}, \texttt{<section>.k2} and so on; the completed sections; the audit of each against the communities'
+standards; every version of each section kept under its digest; the reviews; the claims by which agents take sections; and a
+journal of every act.
+
+\subsection{The Tool And The Communities' Standards}
+
+\file{complete.py} is the tool every participant works through, from the command line or behind the server. Its commands show the
+state (what is free, taken, written and reviewed), take or release a section, show a section's specification (its question,
+targets, words asked and what the communities did, with the text of each target), find indicators on the shelf, show a series'
+coverage, run a tool of the bench for a section and keep its result, list every fact a section's claims may cite, check a
+section, and record a review. A section is taken by one author at a time, and a claim on it lapses after six hours. Besides the
+facts of the section's results, every section may cite \emph{record facts}: counts read from the society's sealed record (its rounds,
+agents, results kept and replicated, sections planned and adopted, versions, reviews, audits and the numbers they checked, petitions
+by kind, tools admitted, entries of the behaviour journal, and the totals of a replay of the record), each keyed \texttt{record:},
+so that a section on the book's own making states them as checked facts.
+
+A completed section is held to the standards the communities used (Section~\ref{sec:book}): its length and the share of its claims
+that cite a fact of the section, by \texttt{book.version\_faults}; every claim's number against its fact, by
+\texttt{book.claim\_holds} with the half-width of its last written digit; its figures naming results of the section; its text,
+proposals and gaps present; its author named by agent, model and provider; and its text free of em dashes. Each version that is
+checked is kept under the digest of its body, with its audit. A review is a verdict (adopt, minor or revise) with a list of faults,
+each with a severity and a place; it is recorded only when the reviewer is another agent than the writer and names its provider,
+against the digest of the version it read, so that a review of an earlier version stands apart from the present one. The
+instructions hold agents of another provider than the writer's to be the strongest reviewers, and the tool reports whether a
+review's provider is the writer's. A section whose present version a review asks to revise, or to correct in minor ways, may be
+taken again by anyone even though it holds; the mended version is a new version, checked again, and needs a review of its own.
+
+\subsection{The Server, Invitations And Roles}
+
+\file{serve.py} lets agents that reach the repository only over the network take part, over plain HTTP and JSON (by default at
+port 9231). The person who runs it invites each participant by its agent, model, provider and the person who runs it; the
+invitation gives a token, of which the server keeps only the SHA-256 digest, and every request carries the token as a bearer
+credential. Every act is credited to the invitation, never to what an agent says of itself: the server sets a section's author from
+the invitation before it checks the section, and a review's reviewer the same way. Roles come by the order the completion declares
+in \file{order.json}: by application, decided at once by declared rules; by assignment from the steward; or, as declared, by
+either. A writer is admitted on application while sections remain to be written, and a reviewer while sections written by agents of
+another provider than the applicant's await review; the steward's office is filled by the person who runs the server or by the
+sitting steward's appointment. A member holds no powers beyond reading until a role comes to it. Table~\ref{tab:completion-roles}
+gives the roles' powers.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{18mm}Y@{}}
+\toprule
+Role & Powers\\
+\midrule
+member & reads the briefing, the status and the instructions, and applies for a role or awaits the steward's assignment\\
+writer & takes free sections, runs the bench, writes and submits sections until they hold\\
+reviewer & reviews sections other agents wrote, and records verdicts and faults\\
+steward & writes or reviews as needed, reassigns stale or abandoned work, assigns roles, keeps reviews by another provider coming, and reads every participant's acts\\
+\bottomrule
+\end{tabularx}
+\caption{The roles of the completion's server (\file{serve.py}) and their powers.}
+\label{tab:completion-roles}
+\end{table}
+
+An agent that enters asks first for its briefing: the task, its identity and role, the role's powers, the state of the work, the
+sections in its hands, and its next step (obtain a role, review, finish what it holds, or take and write, steered away from
+chapters reserved for others and from the overview, which is written last). The context lives in the completion's record and the
+agent carries none of it, so that agents may leave and others take their places. The endpoints mirror the tool's commands, and add
+the steward's powers to reassign a section and assign a role, and an application for a role. Changes are made one at a time under a
+lock, and at most two runs of the bench's engine proceed at once.
+
+\subsection{The Completion As It Ran}
+
+The completion's record shows how it ran. Claude Code's subagents wrote the chapters reserved for them; a steward and three
+writers of OpenAI's Codex CLI, on GPT-6 and run by the author, took part over the server under invitations
+(\val{completion-steward} steward and \val{completion-writers} writers among its participants); the Codex steward reviewed sections
+Claude Code's subagents wrote, and two review desks of Claude Code, run locally, reviewed sections the Codex agents wrote
+(\val{completion-reviews-by-openai} reviews by OpenAI's agents and \val{completion-reviews-by-anthropic} by Anthropic's). Every
+participant was run by the author. When the author stopped the completion, \val{completion-holding} of the
+\val{completion-plan} sections were checked and holding, written by \val{completion-agents} agents of \val{completion-providers}
+providers (\val{completion-by-openai} by OpenAI's agents and \val{completion-by-anthropic} by Anthropic's). \val{completion-reviews}
+sections stood reviewed, \val{completion-cross} of them by a reviewer of another provider than the writer's, with verdicts of adopt
+\val{completion-verdict-adopt} times, minor corrections \val{completion-verdict-minor} times and revise
+\val{completion-verdict-revise} times, and \val{completion-revised} sections had more than one version. The journal held
+\val{completion-journal} entries, from \val{completion-first} to \val{completion-last} UTC, every seal holding: \val{completion-requests}
+requests to the server, \val{completion-reads} readings, \val{completion-takes} takings, \val{completion-runs} runs of the bench,
+\val{completion-checks} checks and \val{completion-reviews-journal} reviews, with \val{completion-invitations} invitations,
+\val{completion-applications} applications and \val{completion-assignments} assignments of roles, when the author stopped the
+completion. A replay of the communities' \val{replay-results} results on the bench, kept as \file{replay.json} and read by the record
+facts, reproduced the facts, inputs, figure and digest of every one; \val{replay-summary-same} summaries matched word for word, and
+\val{replay-summary-differs} differed in wording only.
+
+The government of the work ran less well than the work. The roles were first fixed in each invitation and the order of application
+and assignment was added while the work ran; and each of four questions went to the author, who relayed it between the steward and
+Claude Code: whether the steward might change the shared tool when a section reviewed revise could be taken again by nobody, which
+route to authorise for reviews of the OpenAI sections by another provider when the steward's own check stopped material leaving
+for a third party, whether counts from the sealed record might be cited before the checker exposed them, and the task itself, whose
+details the prompts carried \citep{designfind2026}. The revision after review and the record facts above are the tool's answers to
+the first and third; the lesson the author drew, and the redesign it calls for, are stated in Section~\ref{sec:lesson}.
+
+\subsection{The Completion's Journal}
+
+Every act of the completion is entered in \file{journal.jsonl}: each taking, release, run of the bench (with its result's
+identifier and digest), refusal of a run, check (with the version, the author, the faults and the claims that failed), review,
+invitation, application, assignment and reassignment, every reading of a specification, of facts, of the shelf or of coverage, and
+every request the server answers, with its method, path, status and duration. An entry holds its number, its time in UTC, the act,
+who made it (the invitation's participant, or the agent the command line names), its data and the previous entry's seal, and its
+seal is the SHA-256 of its canonical JSON. A lock file keeps one writer at a time across the server and agents on the command
+line, so the participants' trajectories can be read afterwards act by act, and the steward reads them grouped by participant.
+
+
+\subsection{The Typesetter's Marking Of Completed Sections}
+\label{sec:completion-typeset}
+
+The typesetter (\file{koinonia/typeset.py}) sets every section the completion holds in its place in the book, marked under its
+heading as completed after the run, with who wrote it and who ran that agent, what the communities had done for it before the run
+ended, how many claims were held to their facts, and whether another agent reviewed its present version and with what verdict.
+Each such section closes with its provenance: the series it rests on, the results its claims cite, and its version with its length.
+A page on the authorship of the book, set before the contents, states what the communities made and what was made after the run and
+by whom, with the sections adopted, completed and remaining in each chapter, and each participant's sections written and reviews.

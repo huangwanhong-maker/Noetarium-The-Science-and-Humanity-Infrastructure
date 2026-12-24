@@ -1,0 +1,163 @@
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:lifetime}.} Let the states at the start of a generation be $H$ (held, copy present),
+$h$ (held, copy lost) and $A$ (lost by the lineage, copy present), and let $V_H$, $V_h$, $V_A$ be the expected numbers of
+generations of expression from each. From $h$ the production is expressed each generation until a loss of probability
+$\ell$, so $V_h = 1/\ell$. From $H$ it is expressed once, and then the lineage keeps it with probability $1 - \ell$ and
+the copy survives with probability $a$, independently:
+\[
+  V_H = 1 + (1 - \ell)a V_H + (1 - \ell)(1 - a) V_h + \ell a V_A .
+\]
+From $A$ it is taken up with probability $u$ and then behaves as from $H$, or else waits while the copy survives:
+$V_A = u V_H + (1 - u) a V_A$, so $V_A = u V_H / (1 - a(1 - u))$. Substituting, and writing $x = 1 - \ell$ and $y =
+1 - u$,
+\[
+  V_H \Bigl[ 1 - ax - \frac{\ell a u}{1 - ay} \Bigr] = \frac{1 - ax}{\ell},
+\]
+and since $(1 - ax)(1 - ay) - \ell a u = (1 - a)(1 - axy)$, as expanding both sides shows, $V_H = (1 - ax)(1 - ay) /
+(\ell (1 - a)(1 - axy))$, which is $V$. At $u = 0$ or $a = 0$ the factors $1 - ay$ and $1 - axy$, or $1 - a$ and $1 -
+ax$, reduce $V$ to $1/\ell$. As a function of $u$, $V$ is a positive multiple of $(1 - a + au) / (1 - ax + axu)$, whose
+derivative has the sign of $a(1 - ax) - (1 - a)ax = a\ell$, positive for $a > 0$; hence $V$ increases in $u$, $V \ge
+V|_{u = 0} = 1/\ell$ with equality exactly when $a = 0$ or $u = 0$, and $V \le V|_{u = 1} = (1 - ax)/(\ell(1 - a)) = 1/\ell
++ a/(1 - a)$. For the monotonicity in $a$, with $\phi(t) = 1/(1 - at)$,
+\[
+  \frac{\partial}{\partial a} \log V = \frac{1}{a} \bigl[ \phi(1) + \phi(xy) - \phi(x) - \phi(y) \bigr]
+\]
+for $a > 0$, since $\partial_a \log(1 - at) = -t/(1 - at) = (1 - \phi(t))/a$. The function $s \mapsto \phi(e^s)$ is
+strictly convex on $s \le 0$, and for $x, y \in (0, 1)$ the pair $(0, \log x + \log y)$ majorises $(\log x, \log y)$,
+so that Karamata's inequality gives $\phi(1) + \phi(xy) > \phi(x) + \phi(y)$; when $x = 0$ or $y = 0$ the bracket is
+$\phi(1) - \phi(y)$ or $\phi(1) - \phi(x)$, positive as $\phi$ increases. Hence $V$ increases in $a$ for $u > 0$, and
+by continuity from $a = 0$. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:transfer}.} The language of a set of transitions is monotone in the set: if $B
+\subseteq B'$, every record whose transitions lie in $B$ has them in $B'$, so $L(B) \subseteq L(B')$. (a) $H \subseteq H
+\cup X$ gives $L(H) \subseteq L(H \cup X)$, and intersecting with $L(\pi_k)$ gives the first claim. If $X$ adds a
+transition $b \notin H \cup \pi_k$ that lies on a path of $H \cup X$ from $\vdash$ to $\dashv$, the record read along
+that path lies in $L(H \cup X)$, outside $L(H)$ since $b \notin H$ and outside $L(\pi_k)$ since $b \notin \pi_k$, so
+the invalid language grows. (b) $H \setminus Y \subseteq H$ gives $L(H \setminus Y) \subseteq L(H)$, so both
+languages can only shrink. Since $Y \subseteq H$, the set $H \cap \pi_k$ survives the pruning exactly when $Y \cap \pi_k
+= \emptyset$; every $Y \subseteq H \setminus \pi_l$ meets this exactly when $(H \setminus \pi_l) \cap \pi_k =
+\emptyset$, that is, when $H \cap \pi_k \subseteq \pi_l$. \hfill$\square$
+
+\paragraph{Corollary~\ref{cor:frame}.} A refusal made under a practice $\pi$ is of a transition outside $\pi$. Within
+a population every lineage has the practice $\pi_k$, so the pooled refusals miss $\pi_k$ and part (b) leaves every
+allowed transition. A record of $l$'s lineages that fails is refused at its first transition outside $\pi_l$, and that
+transition is what the refusal prunes from $k$; it is an allowed transition of $k$ exactly when it lies in $\pi_k
+\setminus \pi_l$ and is held by $k$, and a refused transition outside $\pi_k$ is pruned as well. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:commons}.} An admitted record holds under the practice $\pi_e^{(t)}$ of the evaluator
+$e$ that admitted it at its time $t$ of admission, so its transitions lie in that practice; a reader that takes up the
+record adds only those transitions, whatever has happened to $e$'s practice or power since. When every record was
+admitted by $j$ under the one practice $\pi_j$, every transition added lies in $\pi_j$, and a need that uses a
+transition outside $\pi_j$ has a transition outside every record of the commons. Entries admitted earlier by other
+evaluators stay readable while they persist. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:lockin}.} (a) The vertex $e_k$ is fixed: $q = Se_k$ has $\langle e_k, q\rangle =
+s_{kk}$, and $E'_k = (1 - \eta) + \eta = 1$. Near it, take the shares $E_l$, $l \ne k$, as coordinates, with $E_k = 1 -
+\sum_{l \ne k} E_l$. Then $(SE)_l = s_{lk} + O(|E_{-k}|)$ and $\langle E, SE \rangle = s_{kk} + O(|E_{-k}|)$, which is
+positive near the vertex, so that $E'_l = E_l [(1 - \eta) + \eta s_{lk}/s_{kk}] + O(|E_{-k}|^2)$. The map is smooth
+there, its Jacobian at the vertex is diagonal with entries $(1 - \eta) + \eta s_{lk}/s_{kk} \in [0, 1)$, and a fixed
+point of a smooth map whose Jacobian has spectral radius below one is asymptotically stable. (b) Write $s_k = s_{kk}$,
+so that $q_k = E_k s_k$ and $Q = \langle E, q \rangle = \sum_m E_m^2 s_m \le \max_m (E_m s_m)$. Let $k^*$ maximise $E_k
+s_k$ and $\rho_l = E_{k^*} s_{k^*} / (E_l s_l)$ for $l \ne k^*$ with $s_l > 0$ (if $s_l = 0$, $E'_l = (1 - \eta)E_l$, and
+$E_l \to 0$). With $\tau = E_{k^*}s_{k^*}/Q \ge 1$,
+\[
+  \rho'_l = \rho_l\, \frac{(1 - \eta) + \eta\tau}{(1 - \eta) + \eta\tau/\rho_l} \ge \frac{\rho_l}{1 - \eta(1 - 1/\rho_l)},
+\]
+since the middle factor increases in $\tau$ when $\rho_l > 1$. So $\rho_l$ is nondecreasing, $k^*$ stays the maximiser,
+and each step multiplies $\rho_l$ by at least $1/(1 - \eta(1 - 1/\rho_l(0))) > 1$; hence $\rho_l \to \infty$, $E_l \to 0$
+for every $l \ne k^*$, and $E \to e_{k^*}$. (c) Seating $e$ with probability $E_e$ and appealing a refusal with
+probability $\alpha$ to $m$ drawn uniformly among the other $K - 1$ evaluators admits a submission of population $l$
+with probability $\sum_e E_e s'_{le}$, where $s'_{le} = s_{le} + (1 - s_{le})\alpha \bar{s}_{l,-e}$. Recognition is
+again linear in $E$, with $s'_{kk} = 1$ when $s_{kk} = 1$, and $1 - s'_{lk} = (1 - s_{lk})(1 - \alpha\bar{s}_{l,-k}) > 0$
+under the stated conditions; part (a) applies to $S'$. (d) With $c \ge 1/K$ the shares at most $c$ that sum to one
+form a nonempty set, the projection onto it keeps every share at most $c$, and shares that sum to one, each at most
+$c$, are positive for at least $\lceil 1/c \rceil$ populations.
+\hfill$\square$
+
+\paragraph{Proposition~\ref{prop:undermining}.} If $E \to e_j$ with $j \ne p$, then $E_p \to 0$, and from some
+generation on $N E_p < m$, so the partner withdraws; it stays withdrawn while $E_p < m/N$, which holds while $E_j > 1 -
+m/N$. A record of $j$ with a survey then stops at its survey, so every record that would meet a need requiring the
+service stays unfinished, and $j$'s recall on those needs is zero. With the floor, $N B_p \ge N\varphi/K \ge m$ for every
+$E$, so the partner maintains the service throughout. Under responsible closure, once the service is handed on, the records of $j$ with a
+survey can be developed, and its needs that require the service can be met again. \hfill$\square$
+
+\paragraph{The Remark on integrity.} A verifying reader recomputes $\mathrm{SHA\text{-}256}(s_{i-1} \,\|\, c)$ for
+the content $c$ it reads and compares it with the stored seal $s_i$; an altered content passes only if it collides with
+the original under SHA-256. An entry is then readable after a generation with probability $a(1 - c')$, the product of
+surviving and of staying unaltered, and a verifying reader takes up only unaltered content. A reader that skips
+verification reads an altered entry as it stands. \hfill$\square$
+
+\section{The Prototypes and Their Reproduction}\label{app:reproduction}
+
+The programs are in \file{development/ideas/2026-11-23-generativity-outside-the-individual/prototypes/} of the
+repository and write their results to \file{results/}. The survey is in \file{survey/} beside them, in three parts on
+cultural, symbolic and ecological inheritance, on teaching, partners and dormancy, and on archives; every entry with a
+registered identifier was checked against its registry, and the entries of the bibliography written by hand were
+checked against Crossref. The paper's numbers are written from the results by \file{numbers.py} in the paper's folder,
+which also holds the main statements made in words about the results, each difference between arms to a signed-rank
+test across seeds, so that a change of a result stops the build.
+
+\begin{itemize}
+\item \file{pb_checks.py}: the lifetime of Proposition~\ref{prop:lifetime} by simulation (seed 41) and on a grid; the
+transfers of Proposition~\ref{prop:transfer} on random practices (seed 43); recognition-following power on random
+matrices and on the prototype's matrix (seed 47).
+\item \file{pb_ecosystem.py}: the ecosystem, \val{seeds} seeds for each arm, the seed of a run derived from its arm and
+its number and the initial materials from its number alone, so that arms with the same number start alike; sets are
+iterated in sorted order, so that a rerun gives the same results whatever Python's hash secret. The arms of relations
+are cumulative, each switch named staying on in the arms after it: trust adapting; power over admission with trust
+adapting; access following recognition; the budget following power; and accountability. The parameters are in
+Table~\ref{tab:params}.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\caption{The parameters of the ecosystem.}
+\label{tab:params}
+\begin{tabularx}{\textwidth}{@{}YlYl@{}}
+\toprule
+Parameter & Value & Parameter & Value \\
+\midrule
+Populations; lineages each & \val{K}; \val{M} & Generations; epoch & \val{G}; \val{G-epoch} \\
+Records per lineage, equal budgets; in all & \val{N0}; \val{N} & Cap on a record's length & \val{p-cap} \\
+Threshold $\theta$; decay $\delta$ & \val{p-theta}; \val{p-decay} & Reinforcement $\rho$; prefix $\rho'$; uptake $u$ & \val{p-reinforce}; \val{p-prefix}; \val{p-uptake} \\
+Initial weight, with a jitter $U(0, 0.5)$; mutated weight & \val{p-init-w}; \val{p-mut-w} & Recovery: level; window & \val{p-recovery-level}; \val{p-recovery-window} \\
+Mutation $\mu$; replacement $\chi$ & \val{p-mu}; \val{p-replace} & Trials of a founder; banked candidates; deposit every & \val{p-test-records}; \val{p-bank-candidates}; \val{p-bank-every} \\
+Journal: deposits; reads; persistence $a$ & \val{p-arch-deposit}; \val{p-arch-reads}; \val{p-arch-persist} & Seed bank persistence & \val{p-bank-persist} \\
+Commons: submissions; reads; persistence $a_Q$ & \val{p-commons-submit}; \val{p-commons-reads}; \val{p-commons-persist} & Corruption $c'$ & \val{p-corruption} \\
+Power: rate $\eta$; smoothing, the weight of the new value & \val{p-eta}; \val{p-smooth} & Appeal $\alpha$; cap $c$ & \val{p-appeal}; \val{p-cap-power} \\
+Floors: budget $\varphi$; access $\varphi_A$ & \val{p-budget-floor}; \val{p-access-floor} & Trust: $\lambda^{+}$; $\lambda^{-}$; $T_{\min}$ & \val{p-trust-up}; \val{p-trust-down}; \val{p-trust-min} \\
+Partner; maintenance cost $m_c$; maintenance threshold $m$ & \val{partner}; \val{p-maint-cost}; \val{p-maint-min} & Closure delay; cost to each dependent & \val{p-closure-delay}; \val{p-self-cost} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each program needs Python 3.12 and its standard library; the ecosystem's \val{seeds} seeds of every arm run in about
+seven minutes on eight cores, and the checks in about a quarter of an hour, most of it the iteration of the map with
+appeals.
+
+\section{Preparation of the Paper}\label{app:preparation}
+
+The idea and its direction are the author's, given in conversation on 23 November 2026. In proposing that life's
+mechanism of continuation be simulated in evolutionary algorithms through compact generative materials, the subject of
+the companion paper, the author also asked that the ways in which biology uses external materials to prolong
+generativity be discussed: symbols, which people devise so that others can later read them again and continue to
+generate; an archive infrastructure implemented for this; coexistence; and the propagation of generativity to others
+through shared experience, as in the relation of teacher and student. The author judged two papers better than one,
+and asked for serious surveys. Before the second paper was written, the author made its subject precise: an integrative
+consideration, in the framework of evolutionary algorithms, of symbols and archives, coexistence, shared experience and
+the other biological mechanisms that use external stable materials to prolong generativity; teaching between a teacher
+and a student is one example among them and of lesser weight; evolution here becomes the question of how generativity
+is prolonged; and the method moves to the simulation of a relational ecosystem, in which the relations among
+populations, their structure of power among them, adapt and shape how evolution goes on. The author also asked that
+the insights of five working papers the author had just published be integrated where useful
+\citep{huang2026evaluative,huang2026norms,huang2026archival,huang2026partial,huang2026jurisprudential}.
+
+The assistant proposed the typology of carriers, the formal model with its definitions, propositions and proofs, the
+archive's requirements, the prototypes, and the text and figures. Sessions of the same model wrote the three parts of
+the survey and verified the identifiers, and another examined the draft for error. The examination found the
+simulation's results dependent on Python's hash secret, statements in words that a rerun did not keep, a fall in recall
+attributed to the commons that came from access, overstated commentaries on two propositions and citations beyond their
+sources; the simulation was made reproducible, run over forty seeds with every difference tested across them, given
+the arms the claims needed, and the text corrected. The author's reading of the paper, and the author's decision on
+what to keep, are to follow.

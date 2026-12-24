@@ -1,0 +1,248 @@
+{
+  "source_commit": "259bf8af9c58e35f9a30e3d6a7cce982dc43062d",
+  "files": [
+    {
+      "file": "figures/fig-1-loop.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-1-loop.pdf",
+      "bytes": 87385,
+      "sha256": "18e1696f467262216e591aa6dd2f7a093dcb6c22329b08f269723f37eede6e47",
+      "git_blob": "65c663f83c04a0f68c2627e9e0ec1fdbd4fe3d23",
+      "source_git_blob": "b1aea7ef7647f8ce7355c9db77f2ea7621b66658",
+      "original_file": "figures/original/fig-1-loop.pdf",
+      "adaptation": "Positive labels and descriptive panel captions; diagram geometry and references retained."
+    },
+    {
+      "file": "figures/fig-1-loop.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-1-loop.png",
+      "bytes": 238325,
+      "sha256": "aeedcaaf8735619427cf6551078cc18c8539c3b3e98ec6c5cadd67c87dfa17d7",
+      "git_blob": "8a44ee79b989480d5a37f387918de26edf641ecf",
+      "source_git_blob": "9a769f7cadfa7f0e13f416e0e3fbb2f1f0f8ccc2",
+      "original_file": "figures/original/fig-1-loop.png",
+      "adaptation": "Positive labels and descriptive panel captions; diagram geometry and references retained."
+    },
+    {
+      "file": "figures/fig-1-loop.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-1-loop.svg",
+      "bytes": 11473,
+      "sha256": "633d1d9621016ed85efe73fe4208056b478f34d1355583ff7df7772aa9dba233",
+      "git_blob": "9e95a57b63beef2761d35114594f9f9854870f10",
+      "source_git_blob": "c5420c764ee2ba1a4ae7aed4044a03bb7c74985e",
+      "original_file": "figures/original/fig-1-loop.svg",
+      "adaptation": "Positive labels and descriptive panel captions; diagram geometry and references retained."
+    },
+    {
+      "file": "figures/fig-2-three-loops.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-2-three-loops.pdf",
+      "bytes": 168607,
+      "sha256": "363d0fc90b4864db4a6666d096c2698cd52e19bed7f8efc3ba8fd6403d1690be",
+      "git_blob": "659370c510f0785d3a801b4753ff42fa5f4a7800"
+    },
+    {
+      "file": "figures/fig-2-three-loops.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-2-three-loops.png",
+      "bytes": 295788,
+      "sha256": "be6182c3f3bde82b9b2b7419893234827655954a28ea171978a955dcbb127b71",
+      "git_blob": "0923108fd1cf4741c8783791eca27e6b8111f95f"
+    },
+    {
+      "file": "figures/fig-2-three-loops.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-2-three-loops.svg",
+      "bytes": 5495,
+      "sha256": "da528eea509f2054f474c085dbe8b05999c5f4f463af80965f5bd3582c2bf312",
+      "git_blob": "7c7f2b65f5d9a87be08dfc86e90cc4439a832640"
+    },
+    {
+      "file": "figures/fig-3-evaluation.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-3-evaluation.pdf",
+      "bytes": 197867,
+      "sha256": "e5313f91b7a082ed2f0bb3f355294c03c191d2fc96621b1b0ee0513f3af23728",
+      "git_blob": "62b470ff6cbb1813ff0f88ab660f3f18669b3635"
+    },
+    {
+      "file": "figures/fig-3-evaluation.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-3-evaluation.png",
+      "bytes": 163234,
+      "sha256": "0f61119d288ff0db77fb0427704b3732d047f557a647fbe9cde5ea5ebf9794b1",
+      "git_blob": "bd9e424a31bf5616361cb2f8f9f2d8195bd21211"
+    },
+    {
+      "file": "figures/fig-3-evaluation.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-3-evaluation.svg",
+      "bytes": 6721,
+      "sha256": "0333b58db1536d7ca5de102932fa091e40f78a3caa48cf6c321a92eb8b2d622f",
+      "git_blob": "63309d146291fcedb6e12f90f42fc005992dff53"
+    },
+    {
+      "file": "figures/fig-4-kinds.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-4-kinds.pdf",
+      "bytes": 90813,
+      "sha256": "f92cab8425f22bccaf62f463c9b8cd334625d1d08f15fe2ce0d7d7bb97d4b8c9",
+      "git_blob": "e27ec659437fe125022f3b9421787e9bfed2a89f"
+    },
+    {
+      "file": "figures/fig-4-kinds.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-4-kinds.png",
+      "bytes": 172243,
+      "sha256": "7f00726f2f382eeeee844e9f24419d00c22c942e956c5e37243c5638d916be0e",
+      "git_blob": "d13eab90221cb2ff7711518634e5660b51717567"
+    },
+    {
+      "file": "figures/fig-4-kinds.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-4-kinds.svg",
+      "bytes": 8291,
+      "sha256": "32763d035a74b46fab53d84ead128510981bb91ab38ed02e115ff15bf98f4d73",
+      "git_blob": "3e103df31c03bf5ef98b5589429ae7290c695562"
+    },
+    {
+      "file": "figures/fig-5-one-step.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-5-one-step.pdf",
+      "bytes": 45885,
+      "sha256": "4febfc95fe8d41283ec6e2e9f557dbf29fb487a3298def32b2649a83b745934a",
+      "git_blob": "b28975b49d9766b960930d9e0f254a1aaa4fef27"
+    },
+    {
+      "file": "figures/fig-5-one-step.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-5-one-step.png",
+      "bytes": 50622,
+      "sha256": "743ad8687c0d4e89c0e1a6b760909619e52c2f7ccf7fca5fefc8b023826ca046",
+      "git_blob": "f1eff2df21168a8700156fc608512fdc2bbccbfb"
+    },
+    {
+      "file": "figures/fig-5-one-step.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-5-one-step.svg",
+      "bytes": 3491,
+      "sha256": "626edde70c7737d12c7af180aaa67e4c8af651f38eb715eb93a30a37b26d04dc",
+      "git_blob": "bbee8254e2bce53e512c14440ba2e4ebd7d5b4c7"
+    },
+    {
+      "file": "figures/fig-6-transfer.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-6-transfer.pdf",
+      "bytes": 57872,
+      "sha256": "005fd5c860821db723f84b9d9e92d6d657c9cdaf84543f3615403fb4626f81a0",
+      "git_blob": "9ea14c365081eec85c8c0025c440e68a1a0e30a7"
+    },
+    {
+      "file": "figures/fig-6-transfer.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-6-transfer.png",
+      "bytes": 40372,
+      "sha256": "1067b7df6f6bc25968d6f375aa282900255888e7ab460bd224ec567e7b6c9f95",
+      "git_blob": "07d145c070c92dc9ea12df64edbee3314a6e639a"
+    },
+    {
+      "file": "figures/fig-6-transfer.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-6-transfer.svg",
+      "bytes": 2954,
+      "sha256": "1ad70a252dadc542c17bc98d04adc08a5366cccea7692dd6e0c5f13558a4430b",
+      "git_blob": "702e43918ec4a6e993c7bbf09db56fb76325e727"
+    },
+    {
+      "file": "figures/fig-7-rules.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-7-rules.pdf",
+      "bytes": 40526,
+      "sha256": "f38504f33540fd6a0d7d2690a441985856831773327f2682b00572e067d1883d",
+      "git_blob": "c83c1da3a79ba26529a8cf69370fa576582d7bae",
+      "source_git_blob": "4d61f403b6e30dd04136a01ca9cd6bca75e25d58",
+      "original_file": "figures/original/fig-7-rules.pdf",
+      "adaptation": "Positive labels and descriptive panel captions; diagram geometry and references retained."
+    },
+    {
+      "file": "figures/fig-7-rules.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-7-rules.png",
+      "bytes": 169995,
+      "sha256": "048e5912163af9ae724c9b76228f141f8815155bf625c9f76a77b8306f9f6281",
+      "git_blob": "54f3eb0408d603003d474cbab9a250b06886aefe",
+      "source_git_blob": "507e3a6569330728c9bccb893569fd7ebe984cfc",
+      "original_file": "figures/original/fig-7-rules.png",
+      "adaptation": "Positive labels and descriptive panel captions; diagram geometry and references retained."
+    },
+    {
+      "file": "figures/fig-7-rules.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-7-rules.svg",
+      "bytes": 8489,
+      "sha256": "e519bea6485597403e0843103c326af8708e675ead39fcd10bdd0147faa5a3f3",
+      "git_blob": "5d7e88491f61faa841d016bee919d53fee266adc",
+      "source_git_blob": "0fbd905c045807657c4527ed7d938d5a2964e67d",
+      "original_file": "figures/original/fig-7-rules.svg",
+      "adaptation": "Positive labels and descriptive panel captions; diagram geometry and references retained."
+    }
+  ],
+  "original_files": [
+    {
+      "file": "figures/original/fig-1-loop.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-1-loop.svg",
+      "bytes": 11502,
+      "sha256": "7b42a1e9d384061764785ab513d3aaec22c6ecbd5b3adf2fae3dde58c8051d17",
+      "git_blob": "c5420c764ee2ba1a4ae7aed4044a03bb7c74985e"
+    },
+    {
+      "file": "figures/original/fig-1-loop.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-1-loop.pdf",
+      "bytes": 190691,
+      "sha256": "b9a8219d4d71b47cc99b7e759cf13187609ff5e57ec6ef501daf8933ef19bdb5",
+      "git_blob": "b1aea7ef7647f8ce7355c9db77f2ea7621b66658"
+    },
+    {
+      "file": "figures/original/fig-1-loop.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-1-loop.png",
+      "bytes": 251755,
+      "sha256": "e9e7c6b2e8f97f97c0e24459a157e5d400841a6f9a9f432aa082563928a3f58f",
+      "git_blob": "9a769f7cadfa7f0e13f416e0e3fbb2f1f0f8ccc2"
+    },
+    {
+      "file": "figures/original/fig-7-rules.svg",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-7-rules.svg",
+      "bytes": 8492,
+      "sha256": "feba5cb49120a390e3cc2cb51c2c49e804c4d3bc60046c4953e8f328bb495cbf",
+      "git_blob": "0fbd905c045807657c4527ed7d938d5a2964e67d"
+    },
+    {
+      "file": "figures/original/fig-7-rules.pdf",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-7-rules.pdf",
+      "bytes": 82311,
+      "sha256": "a0f143575447651793dd253403f941eba6ebfc5cd69d3601f9e33b5be73fa1df",
+      "git_blob": "4d61f403b6e30dd04136a01ca9cd6bca75e25d58"
+    },
+    {
+      "file": "figures/original/fig-7-rules.png",
+      "source_path": "development/ideas/2026-11-18-from-evidence-to-action/publication/fig-7-rules.png",
+      "bytes": 185706,
+      "sha256": "40f274ce5174ddddb5040cd35996532ca2d5d7cca4eb6463a2ddd067f56284ff",
+      "git_blob": "507e3a6569330728c9bccb893569fd7ebe984cfc"
+    }
+  ],
+  "wording_revisions": {
+    "fig-1-loop": [
+      [
+        "across the three registers",
+        "across the registers"
+      ],
+      [
+        "referred to, not recorded",
+        "referred condition"
+      ],
+      [
+        "examples (not elements of the loop)",
+        "operator-declared examples"
+      ],
+      [
+        "referred to, not established",
+        "ontological reference"
+      ]
+    ],
+    "fig-7-rules": [
+      [
+        "7  Changes preserve the system",
+        "7  System of the revised policy"
+      ],
+      [
+        "8  Changes by empowered holders",
+        "8  Authority for policy revision"
+      ],
+      [
+        "9  Changes answer the holder’s own uptake",
+        "9  Uptake addressed by policy revision"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-19",
+  "viewports": [
+    {
+      "width": 1440,
+      "figures": 7,
+      "imagesLoaded": true,
+      "math": 49,
+      "references": 13,
+      "numberedEquations": 11,
+      "brokenReferences": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "width": 390,
+      "figures": 7,
+      "imagesLoaded": true,
+      "math": 49,
+      "references": 13,
+      "numberedEquations": 11,
+      "brokenReferences": 0,
+      "scrollWidth": 390
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

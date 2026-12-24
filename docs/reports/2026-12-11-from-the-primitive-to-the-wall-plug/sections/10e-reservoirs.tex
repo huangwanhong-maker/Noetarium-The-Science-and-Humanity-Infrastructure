@@ -1,0 +1,123 @@
+\section{Robustness of Reservoir Gains to Scale and Observation Noise}
+\label{sec:reservoir-growth}
+
+The seed study in Section~\ref{sec:size} establishes performance variability at the declared reservoir size under noiseless
+observation. Hardware relevance additionally depends on scaling and the observation channel. The present study evaluates
+\val{rz-n} reservoirs at five sizes and \val{rn-n} of them at five or six noise levels, using \val{rz-seeds} seeds per
+configuration. Predictive gain $g$ retains the definition in Definition~\ref{def:readout}: the better baseline's held-out
+error divided by the reservoir's. Medians and ranges characterise its variation across seeds.
+
+The baselines are the experiments' own. The linear twin is the reservoir with its nonlinearity removed, run on the same input.
+The delay line's length is tied to the reservoir's size where the experiment ties it: $N$ taps for the photonic delay loop,
+the elastic network and the spin-torque oscillator, each of which holds $N$ virtual or physical nodes. Elsewhere it is fixed:
+10 taps for the chemical, analogue and quantum reservoirs, 16 for the microcosm and 12 for the fluid channel. A comparison at a
+larger size is therefore against a longer line in the first three cases and against the same line in the others.
+
+\subsection{Dependence of Predictive Gain on Reservoir Size}
+
+Figure~\ref{fig:reservoir-sizes} gives the gains. Of the \val{rz-n-tasks} reservoirs and tasks, \val{rz-above-last} have a
+median gain above 1 at the largest size studied. The outcomes distinguish improving representations, persistent near-parity
+performance and limitations imposed by the baseline.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{reservoir-sizes.pdf}
+\caption{Each reservoir's gain over its better baseline as the reservoir grows, at its declared sizes (evenly spaced): the median
+of \val{rz-seeds} seeds, with their range shaded. Above the line at 1 the reservoir's held-out error is below both its linear
+twin's and its delay line's.}
+\label{fig:reservoir-sizes}
+\end{figure}
+
+\paragraph{Improvement with additional reservoir states.} The photonic delay loop's gain on NARMA10 dips to \val{rz-ph-25} at 25 nodes and
+rises to \val{rz-ph-200} at 200, where every seed lies above 1 (the least \val{rz-ph-200-lo}). The loop's own error falls from
+\val{rz-ph-sub-10} at 10 nodes to \val{rz-ph-sub-200} at 200, while its line of 200 taps stays at \val{rz-ph-line-200}: the gain
+is the loop's improvement, not the line's deterioration. The quantum Ising reservoir's gain on NARMA2 rises from \val{rz-qu-2} at
+2 qubits to \val{rz-qu-6} at 6, its error falling from \val{rz-qu-sub-2} to \val{rz-qu-sub-6} against a fixed line; these runs
+read exact expectations (below). The microcosm's gain on NARMA2 rises from \val{rz-mc-2-2} at 2 vessels to \val{rz-mc-2-16} at
+16, crossing 1 at 8, where every seed lies above it; on the input's square it reaches \val{rz-mc-sq-16}.
+
+\paragraph{Persistent gains close to baseline parity.} The analogue reservoir's gain lies between \val{rz-an-lo} and \val{rz-an-hi} from
+25 nodes on, every seed above 1, and the fluid channel's between \val{rz-ch-lo} and \val{rz-ch-hi} at every size. These margins
+hold on every seed, but they leave the reservoir's held-out error within a few per cent of a linear baseline's, and growth does
+not widen them. Of the runs at 10 nodes, \val{rz-an-fail} failed: the coupling matrix its seed drew had no nonzero eigenvalue, which the simulator refuses.
+
+\paragraph{Limits imposed by baseline performance.} The chemical reservoir's gain on NARMA10 stays at or below \val{rz-bz-hi}, the microcosm's on
+NARMA10 at or below \val{rz-mc-10-hi}, and the spin-torque oscillator's on NARMA2 between \val{rz-osc-lo} and \val{rz-osc-hi},
+its delay line far better at every size. The elastic network's gain falls as it grows, from \val{rz-el-10} at 10 nodes to
+\val{rz-el-40} at 40. The network itself improves little (its error is \val{rz-el-sub-40} at 40 nodes), while its line of $N$
+taps improves from \val{rz-el-line-10} to \val{rz-el-line-40} once it is long enough to hold NARMA10's ten steps of memory. The
+fall in the gain is the line's improvement, not the network's deterioration. Tying the line's length to the reservoir's size is
+the experiment's choice, and here it determines the direction of the gain: a comparison of a reservoir with a delay line must
+state the line's length.
+
+\subsection{Effect of Observation Noise on Predictive Accuracy}
+
+A reservoir's states are read through a channel: a detector, an amplifier, a count of cells, the shots that estimate a quantum
+expectation. Four reservoirs were run with their declared noise of observation switched on. In the photonic loop and the
+microcosm the simulator adds the noise to the twin's states as well; the spin-torque oscillator's and the quantum reservoir's
+twins are computed exactly. The delay line reads the digital input and carries no noise in any case. The population-optimal linear readout provides a reference bound for the effect of this noise. Its feature distribution is
+held fixed while the observation channel varies; finite training samples and regularisation introduce additional estimation
+effects.
+
+\begin{proposition}[Observation noise and the best linear readout]
+\label{prop:noise}
+Let $x \in \R^N$ be a state and $y \in \R$ a target with a fixed joint distribution, finite second moments and
+$\operatorname{Var}(y)>0$. Write $\Sigma=\operatorname{Cov}(x)$ and $c=\operatorname{Cov}(x,y)$. Let the state be observed as $\tilde x = x + z$, where $\mathbb
+E[z \mid x, y] = 0$ and $\operatorname{Cov}(z) = \sigma^2 D$ for a fixed positive semidefinite $D$, with $\Sigma + \sigma^2 D$
+nonsingular. Then the least mean squared error of an affine readout of $\tilde x$,
+\[
+m(\sigma^2) = \operatorname{Var}(y) - c^{\top} (\Sigma + \sigma^2 D)^{-1} c,
+\]
+is nondecreasing in $\sigma^2$. Wherever $m(\sigma^2)>0$, the population gain over a baseline with fixed positive error is
+nonincreasing in $\sigma^2$. The same conclusion holds asymptotically for consistent estimates of these population errors.
+\end{proposition}
+
+\begin{proof}
+Since $\mathbb E[z \mid x, y] = 0$, $z$ is uncorrelated with $x$ and with $y$, so $\operatorname{Cov}(\tilde x) = \Sigma +
+\sigma^2 D$ and $\operatorname{Cov}(\tilde x, y) = c$. The best affine predictor of $y$ from $\tilde x$ has mean squared error
+$\operatorname{Var}(y) - c^{\top} \operatorname{Cov}(\tilde x)^{-1} c$, the standard result for linear least squares in the
+population. For $\sigma_1^2 \le \sigma_2^2$, $\Sigma + \sigma_1^2
+D \preceq \Sigma + \sigma_2^2 D$, and inversion reverses the Loewner order on positive definite matrices, so $c^{\top}(\Sigma
++ \sigma^2 D)^{-1} c$ does not increase. Under consistent estimation of the fixed-dimensional covariance and cross-covariance,
+with the training penalty vanishing, the fitted readout converges to the population optimum. A consistent held-out mean
+squared error then converges to $m(\sigma^2)$, and the gain is a fixed normalised error divided by
+$\sqrt{m(\sigma^2)/\operatorname{Var}(y)}$. The positive target variance and positive denominator make this ratio
+well-defined. Stationary ergodic training and test records with the stated second moments provide the required moment
+limits; the theorem makes no finite-sample monotonicity assertion for the fitted estimator.
+\end{proof}
+
+The covariance conditions apply to the channel models studied: additive detection noise ($D = I$), noise in proportion to the state, as in counts of
+cells ($z = \sigma\, x \odot \varepsilon$, $D = \operatorname{diag} \mathbb E[x^2]$), and the shot noise of a quantum
+expectation estimated from $S$ shots, which has mean zero given the state and a variance proportional to $1/S$. The proposition
+concerns the population; a finite record can depart from it through sampling and estimation error. The fixed-baseline
+conclusion applies directly to the noiseless digital delay line. A comparison with a noisy linear twin requires evaluating
+the noise dependence of both errors.
+
+Figure~\ref{fig:reservoir-noise} gives the gains. Across the studied reservoir--task configurations, the first evaluated noise level lowers the gain, and the subsequent
+levels remain below the corresponding noiseless value. The photonic loop's gain on NARMA10 falls from \val{rn-ph-0} to \val{rn-ph-1}
+at a noise of 0.001 and to \val{rn-ph-last} at 0.05, and the oscillator's on NARMA2 from \val{rn-osc-0} to \val{rn-osc-last}. Three
+gains exceed 1 without noise, and each falls below 1 at the smallest noise studied. The microcosm's gain on NARMA2 falls from
+\val{rn-mc2-0} to \val{rn-mc2-1} at a relative noise of 1\%, and on the input's square from \val{rn-mcsq-0} to \val{rn-mcsq-1}.
+The quantum reservoir's gain at 5 qubits falls from \val{rn-qu-exact} with exact expectations to \val{rn-qu-1e4} with $10^4$
+shots for each reading and to \val{rn-qu-100} with 100. A device estimates each expectation from shots. The quantum gain above 1, here and in the size study, therefore depends on ideal access to exact expectations. Finite-shot
+observation removes that advantage even at $10^4$ shots per reading of every virtual node at every time step.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{reservoir-noise.pdf}
+\caption{Each reservoir's gain over its better baseline under its declared noise of observation: additive detection noise for
+the photonic loop and the spin-torque oscillator, noise in proportion to the counts for the microcosm, and the shots that
+estimate each quantum expectation (exact expectations at the left). The median of \val{rz-seeds} seeds, with their range
+shaded.}
+\label{fig:reservoir-noise}
+\end{figure}
+
+\subsection{Evidence Required for a Reservoir Advantage}
+
+A reservoir's gain over its baselines is a function of its size, its noise of observation, its task, the baselines' lengths
+and the seed. A hardware claim requires a stated operating domain in this space. Evidence should cover a range of reservoir sizes, the
+noise of the intended observation channel or the largest noise under which the gain survives, the length and scaling of the
+delay-line reference, and variability across seeds, as in Section~\ref{sec:size}. Of the gains above 1 found
+here, the photonic loop's at 200 nodes and the microcosm's on NARMA2 from 8 vessels meet the first and the last requirements.
+The microcosm's does not survive a relative noise of 1\% at 8 vessels, and the photonic loop's was not run with noise at 200
+nodes; the noise study ran each reservoir at its declared size.

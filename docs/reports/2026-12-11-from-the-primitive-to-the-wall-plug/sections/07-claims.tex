@@ -1,0 +1,177 @@
+\section{Simulation-Based Evaluation of Source Claims}
+\label{sec:claims}
+
+\subsection{Claim Outcomes by Computing Family}
+
+The simulation suite evaluates claims from the monograph, the manuscripts and their cited literature under the hypotheses
+specified by the source. General claims are also examined beyond the conditions of their original examples. Across
+\val{n-experiments} experiments, \val{claims-total} claims are evaluated: \val{claims-holds} hold, \val{claims-fails} fail
+and \val{claims-undecided} remain undecided (Table~\ref{tab:claims}). Figure~\ref{fig:claims} separates these outcomes by
+computing family. Fluids account for the largest set of tests, with \val{claims-fluids-holds} holding and
+\val{claims-fluids-fails} failing. Chemical claims hold in \val{claims-chemical-holds} of \val{claims-chemical-total}
+cases. The provisional language family has more failures (\val{claims-language-fails}) than successes
+(\val{claims-language-holds}), while the molecular and learning families have no failures. The outcomes reveal recurring
+distinctions between analytical laws, numerical implementations, theorem hypotheses and accounting boundaries.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{claims.pdf}
+\caption{The \val{claims-total} claims tested, by family: those that hold, those that fail and those left undecided by the run,
+the families ordered by the number of claims.}
+\label{fig:claims}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Closed forms hold where they are derived.} The folds of the two-box overturning, the averaging that droop
+  control makes a grid compute, the Hopf boundary of a genetic clock, the onset of a shaken layer's waves and the most unstable
+  wave of a rotating annulus are reproduced to the precision of the model.
+  \item \textbf{Numerical schemes determine some reported values.} Several numbers in the texts arise from a forward-Euler
+  loop, a fitted closure or a regularising cap. The simulators reproduce these scheme-dependent values and evaluate the
+  corresponding analytical laws separately.
+  \item \textbf{Counterexamples occur within stated theorem hypotheses.} A dichotomy of social tipping meets a global trap its hypotheses
+  admit; a delay lemma's linear growth is quadratic; a proposition's third part lies below its own first part's floor.
+  \item \textbf{Accounting boundaries determine energy comparisons.} Including the stages surrounding the primitive changes
+  the evaluated claims of energy advantage, most of which then fail (Sections~\ref{sec:primitive} and~\ref{sec:verdicts}).
+\end{enumerate}
+
+The claims of the provisional language family fail most often (\val{claims-language-fails} of them fail and
+\val{claims-language-holds} hold): its chapters state theorems about discourse and social systems whose models, once written
+down, do not bear them out. The claims of the chemical family hold most often (\val{claims-chemical-holds} of \val{claims-chemical-total}), since
+they mostly concern kinetics already derived in closed form.
+
+\begin{table}[!t]
+\centering\small
+\caption{The texts' claims by family: experiments, claims tested, and how many hold, fail or are undecided.}
+\label{tab:claims}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & Experiments & Claims & Holding & Failing & Undecided \\
+\midrule
+\tablebody{tables/claims.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reservoir Performance against Linear Baselines}
+
+Comparison with a linear twin and a tapped delay line isolates the reservoir's contribution to predictive performance. The
+procedure of Section~\ref{sec:baselines} is applied to \val{res-n} tasks in twelve experiments
+(Table~\ref{tab:reservoirs}, Figure~\ref{fig:reservoirs}). The \emph{gain} is the better baseline's error divided by the
+reservoir's error. A gain above one therefore indicates improvement over both baselines, obtained in \val{res-wins} of
+\val{res-n} tasks.
+
+NARMA10, the standard benchmark of the literature, was posed to \val{narma10-tried} reservoirs, and \val{narma10-wins} outperformed both
+its baselines: the analogue network of integrators, by a factor of \val{gain-analogue}, and only with a bias at a spectral
+radius of one half. NARMA10 requires the even product $u_t u_{t-9}$, which the odd nonlinearity $\tanh$ cannot produce at a
+symmetric operating point; a bias breaks the symmetry and yields the narrow advantage, which the domain's notes record is lost at the
+symmetric point and at a spectral radius of 0.9. Its memory capacity is \val{analogue-mc} against its linear twin's
+\val{analogue-mc-twin}. The photonic delay loop, the BZ cells, the warm plates, the springs and the district's heating loops are
+outperformed by a baseline, the last by a delay line by a factor of \val{gain-district}: a district's loops are themselves delay
+lines, and add to a delay line on the input only their losses. The record that ADR~0218 of the repository gives, that NARMA10
+``was lost in every family that tried it'', is therefore not strictly accurate for this run, and this note corrects it: one family outperforms both baselines, narrowly, at one bias, and does so on all twenty seeds on which it was run
+(Section~\ref{sec:size}).
+
+The larger gains belong to tasks that a linear filter cannot perform at all. A bucket of water computes the exclusive or of two bits
+with an accuracy of \val{tank-accuracy} where its linear twin reaches \val{tank-accuracy-twin}, the level of chance
+\citep{fernando2003pattern}. However, the waves of a shallow surface at these amplitudes are linear, and the exclusive or is not a
+linear function of the bits; in the simulator, as in the experiment, a camera thresholds each pixel into a binary image before
+the linear readout, and only that threshold is nonlinear. The twin is the same readout on the camera's heights. Hence the claim
+that a bucket of water computes XOR is a claim about the class of its readout (Definition~\ref{def:computer}): with the
+threshold counted as part of the readout, it is the camera that computes. The seismic coda of a layered crust carries the softening of a deep stratum
+(error \val{seis-coda}) that the direct arrival cannot carry at all (\val{seis-direct}; a delay line likewise cannot), by causality:
+the direct window ends before the change can reach the receiver. A few Ising spins learn NARMA2 with a gain of
+\val{gain-quantum}. The flume outperforms its twin and a delay line on its own target by a factor of \val{gain-channel}, a margin too small to be of
+practical consequence.
+
+\begin{table}[!t]
+\centering\small
+\caption{Every reservoir against its linear twin and a tapped delay line on the raw input, on the same task, split and penalty.
+Errors are normalised root-mean-square errors on held-out inputs; for the wave tank, of the readout's output before it is
+rounded to a bit. The gain is the better baseline's error over the reservoir's.}
+\label{tab:reservoirs}
+\footnotesize
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Reservoir & Task & Error & Baseline & Gain & Outcome \\
+\midrule
+\tablebody{tables/reservoirs.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{reservoirs.pdf}
+\caption{The gain of every reservoir over the better of its linear twin and a delay line; to the right of one, the reservoir
+outperforms both. The NARMA10 tasks are marked.}
+\label{fig:reservoirs}
+\end{figure}
+
+\subsection{Climate-Relevant Model Tests}
+
+The climate-relevant tests examine physical mechanisms, reconstruction accuracy and the system costs of proposed applications.
+
+\paragraph{Overturning as a one-bit memory.} Stommel's two boxes \citep{stommel1961thermohaline}, in Cessi's nondimensional form
+\citep{cessi1994simple}, have folds at $p_+ = \val{th-pplus}$ and $p_- = \val{th-pminus}$, a loop \val{th-width} wide, and
+between them retain the state written by a pulse of freshwater: the overturning is a latch, as the monograph's chapter~20 states. Its
+claim of critical slowing down fails, albeit narrowly: the thermal state's relaxation rate at $0.99\,p_+$ is \val{th-rate}
+exactly, against the chapter's tabulated 0.515625, outside the tolerance of $10^{-4}$ the claim itself states. The point is
+general: a rate read from a numerical table is a property of the table, not of the law, however close the two are.
+
+\paragraph{Reconstruction accuracy under nudging.} A barotropic model nudged towards a few stations reconstructs the
+flow far more accurately than interpolation of the stations, by factors of \val{rossby-r4}, \val{rossby-r8}, \val{rossby-r16} and
+\val{rossby-r32} at 4, 8, 16 and 32 stations. This claim holds. The claim that its advantage grows with the number of stations fails, as do the
+chapter's printed ratios: the run's ratio falls between 16 and 32 stations, and is far from the chapter's 67\,874 at
+32.
+
+\paragraph{Wave selection in a rotating annulus.} From small noise the annulus selects the most unstable azimuthal wavenumber of
+linear theory, $m = \val{annulus-m}$, and without friction its longest wave grows slightly below Hide and Mason's upper bound
+and every mode is neutral slightly above it \citep{hide1975sloping}. This exemplifies a substrate's depth (Section~\ref{sec:dynamical}): it is an instance of baroclinic
+instability, not a model of it.
+
+\paragraph{Carbon drawdown by rock dust and the cost of grinding.} Under the shrinking-core law of dissolution and
+Bond's law of grinding, basalt dust of 20~\textmu m on a field draws down \val{weath-gross}~t of CO$_2$ per hectare in ten
+years, of which grinding emits \val{weath-grinding}~t, leaving \val{weath-net}~t net; the net optimum lies at a saturation diameter of
+\val{weath-optimum}~\textmu m, not at the monograph's 10.68~\textmu m, which comes from its closures, and the closure's rate
+of dissolution is faster than that implied by forsterite's laboratory rate (a closing diameter of \val{weath-dc}~\textmu m in ten years
+against the text's 32~\textmu m). Enhanced weathering is a computation only in the monograph's loose sense; it is included here because
+its energy is booked by the same account.
+
+\paragraph{Averaging of deficits in a grid.} After the loss of a generator, a network of swing equations under droop control
+settles at the average of its deficit, $\Omega = -\Delta P / \sum D$, which holds exactly (the frequency ends at
+\val{grid-final}~mHz, the average's value). The claim that droop alone returns the frequency to nominal fails: restoring the nominal frequency is the function of secondary
+control.
+
+\paragraph{Optical compression before conversion.} A passive optical correlator in front of a sensor's converters spends
+\val{preadc-passive} a frame, \val{preadc-cnn} times less than a convolutional network's digital frame but only
+\val{preadc-mf} times less than a matched filter's; the chapter's criterion for when compression is worthwhile fails against the
+matched filter. Its account at the wall plug is superior to a digital frame by \val{preadc-plug}, and its core is a share of
+\val{preadc-core-share} of it. Sensing before conversion is where the substrates' best case lies (Section~\ref{sec:climate}).
+
+\paragraph{Memory costs in probabilistic-bit computation.} A network of p-bits anneals a spin glass to its ground state
+in every run, and samples Boltzmann's law within the claimed distance. Its claimed advantage, an update 1\,200 times lower in energy
+than a spin flip on a graphics processor, holds only at the core: with the unit's weights read from SRAM at 8 bits, an update
+is \val{pbits-advantage} times lower in energy.
+
+\paragraph{Accounting boundaries for biological computation.} \emph{Physarum} finds a network of tubes joining its food sources, of length
+\val{physarum-length} against the Steiner tree's \val{physarum-steiner} \citep{tero2007mathematical}. The claim that it does so for less
+energy than a processor fails: the plate, its incubator and its imaging cost \val{physarum-wall} against a declared digital
+solve's microjoule, a ratio of \val{physarum-ratio}, and the organism's own work is \val{physarum-share} of the plate's. In the
+same way, the monograph's claim that human deliberation is 360 times as efficient per semantic bit as a language model's
+pipeline compares the brain alone, one boundary, with the pipeline's three; with the whole body the ratio is
+\val{sem-ratio}, and in-memory weights save a factor of \val{sem-memory}, not 28.
+
+\paragraph{Thresholds and counterexamples in social tipping.} In the chapter's model of social tipping coupled to carbon, the naming game tips at a minority of
+$p_c = \val{tip-pc}$, the value of \citet{xie2011social}, not at Centola's experimental 25\%; the chapter's dichotomy (bistable
+or cascading) fails at a global trap its hypotheses admit; and a ramp of the threshold over three years does not abort the
+cascade, which only ramps shorter than \val{tip-ramp} years abort.
+
+\paragraph{Fault-tolerant quantum resource requirements.} For the nitrogenase cofactor's chemistry at a physical error of $10^{-3}$ and distance 27,
+the expected number of logical failures in the run with \val{ft-qubits} million physical qubits is \val{ft-failures}, more than the
+monograph's bound of one half; the least distance that meets the bound is \val{ft-distance}. A physical qubit draws about
+\val{ft-per-qubit}~W at the wall with its plant; this claim holds.
+
+\paragraph{Early warning by a chemical sensor.} A chemical detector driven by a medium nearing a fold raises its alarm at
+$t = \val{ew-alarm}$, before the collapse at $t = \val{ew-collapse}$, and its output stays below the cap that detrending
+imposes. Early warning is reliable only insofar as the fold is generic \citep{scheffer2009early,boers2021observation}, which is the
+case here.

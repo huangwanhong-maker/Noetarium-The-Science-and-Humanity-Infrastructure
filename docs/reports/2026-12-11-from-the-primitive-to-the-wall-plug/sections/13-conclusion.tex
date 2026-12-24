@@ -1,0 +1,45 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+A physical computation relates substrate dynamics to an abstract task through encoding and readout classes fixed in advance,
+with an explicit tolerance and verification domain. Its energy account must include the operations and supporting conditions
+required to obtain a verified result. This study applies that formulation across eighteen substrate families, extending the
+account from primitive energy to hardware support. Declared parameter intervals remain explicit throughout. The formal analysis
+establishes exact bounds under consistent parameter directions and an enclosure with an attained interval for more general
+device-level systems.
+
+The results identify the accounting boundary as a determinant of comparative energy claims. Using the arithmetic midpoint of each core-share enclosure, the
+primitive's summarised share is below one percent in \val{core-below-1pc} of \val{n-core-booked} accounts that include
+it. Standby demand, control, drive, consumables and fabrication can determine the outcome. Among \val{vc-superior} superior core verdicts,
+\val{t-superior-superior} remain superior at the wall plug. The interferometer mesh has a complete superior profile verdict,
+yet its assembled bench remains undecided. Testing the source texts against explicit models also distinguishes reproduced
+closed forms from integrator-dependent numbers, identifies counterexamples within stated hypotheses, and exposes the
+sensitivity of primitive-energy claims to omitted system demand.
+
+The digital comparator requires the same scrutiny. Arithmetic contributes at most \val{bl-core-hi-max} of its account, making
+its overheads decisive in the studied comparisons. No superior verdict survives the declared specialised-circuit scenario;
+\val{imp-all-10-sup} survive a tenfold reduction in the complete processor account. Point estimates would claim
+\val{mid-sup} advantages, compared with \val{vp-superior} supported by the parameter intervals. These differences establish the
+importance of baseline selection and uncertainty representation within the declared models.
+
+Problem size and observation quality introduce distinct constraints. Sharing converters can improve energy ratios while
+accuracy deteriorates, optical attenuation can close an advantage window, and increased memory traffic can erode a sampling
+advantage. Exponential reference workloads generate a different scaling regime from these physical overheads. Reservoir gains
+also depend on feature dimension and baseline memory: enlarging a reservoir can reveal a gain, while extending its delay-line
+comparator can remove it. Every gain above 1 at a declared size falls below 1 at the smallest observation-noise level studied.
+This result concerns the evaluated reservoirs and noise settings.
+
+A common-task comparison further separates superiority to a processor from pairwise substrate ordering. The matrix product is
+superior to the reference processor on the interferometer mesh, memristive crossbar and lossy optical implementation from width
+8, while their pairwise comparisons remain undecided at every studied width. Preserving common parameters as shared variables
+makes the account comparison exact under the proposition's assumptions. Accuracy measurements identify different requirements:
+the first-order root-mean-square mesh error scales as $\sigma\sqrt N$ under the stated fabrication model, while the crossbar reaches $2^{-6}$ only as converter
+width increases with tile size. Against the declared digital energy baseline, the crossbar remains superior at that simulated analogue-error target throughout the studied sizes, but fails to
+reach $2^{-8}$ at widths 32 and 64 within the converter range evaluated. Accuracy-dependent mesh correction and verified crossbar programming require additional cost models beyond the profiles'
+already declared generic calibration charges.
+
+For climate-related computing, the relevant comparison is therefore the verified result at an explicit system boundary.
+Promising roles reduce a dominant stage: processing before sensor conversion, sampling with limited memory traffic, matrix
+operations with sufficiently efficient control, or readout from a physical process already in operation. Establishing these
+roles empirically requires measurements of the influential overheads on both sides of the comparison. In the present
+sensitivity study, utilisation of the displaced processor is the leading measurement priority.

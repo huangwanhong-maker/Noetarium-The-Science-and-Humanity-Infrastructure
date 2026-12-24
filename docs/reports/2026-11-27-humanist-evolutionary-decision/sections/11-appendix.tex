@@ -1,0 +1,43 @@
+\section{The Proposed Revision Of The Steering Loop}
+\label{app:architecture}
+
+The script below is \file{checks/humanist.arch}, the revision of kybernesis's standard architecture proposed in Section~\ref{sec:realisation},
+in the foundation's own language of architectures. \file{checks/run.sh} compiles \file{checks/check\_humanist.cpp} against the foundations'
+headers with g++ and runs it on the standard architecture and this script; its answer is \file{checks/humanist-check.txt}, from which
+\file{values.py} reads the counts reported in the text. The answer lists each of the \val{arch-checks} checks with its verdict and the
+categorical claims with kategoria's evidence, and ends with the foundation's admission of the revision.
+
+{\footnotesize
+\VerbatimInput[frame=lines, framesep=2mm, rulecolor=\color{muted}, firstline=19]{checks/humanist.arch}
+}
+
+\section{Notation}
+\label{app:notation}
+
+Table~\ref{tab:notation} lists the symbols of the formal frame with their meaning and the place in Noetarium where the corresponding object
+is computed or, for the reading, where it is to be computed.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Symbols of the formal frame, their meaning, and the modules that compute the corresponding objects.}
+\label{tab:notation}
+\begin{tabularx}{\textwidth}{@{}L{33mm}YL{46mm}@{}}
+\toprule
+Symbol & Meaning & Computed in \\
+\midrule
+$S$ & A subject: a party of a declared kind & \texttt{foundations\slash thesmos\slash kernel} \\
+$r = (x, t, s, g, b)$ & A record: act, instant, source, grade, body & \texttt{domains\slash history\slash objects} \\
+$H_S$, $H_{\le t}$ & A history and its prefix up to $t$ & \texttt{foundations\slash archeion\slash fixity} \\
+$\kappa$ & A reading: a declared map from records to value evidence & the Valuation block, still to be written \\
+$M = (V_0, \sigma)$ & A mechanism of value formation, a fold over histories & \texttt{foundations\slash thesmos\slash chronicle}, \texttt{foundations\slash thesmos\slash norms} \\
+$V = (P, \rho, \Pi, R)$ & A value structure: principles, readings, procedural commitments, repertoire & \texttt{domains\slash allocation\slash verdicts}, \texttt{foundations\slash tekmerion\slash construal}, \texttt{foundations\slash thesmos\slash constitutions}, \texttt{foundations\slash syntaxis\slash foams} \\
+$\mathcal{P} = (O, E, T, I, \mathrm{rule})$ & A decision problem & \texttt{domains\slash policy} \\
+$D(\varphi)$ & The interpretations under which a finding holds & \texttt{foundations\slash apodeixis\slash interpretation} \\
+$\mathrm{cls}_A(\varphi)$ & The class of a finding over admissible interpretations & \texttt{foundations\slash apodeixis\slash interpretation} \\
+$k$, $q$ & The kind and the quality of an option in an archive kept by kind & \texttt{foundations\slash heuresis\slash evolution} \\
+$\nu_S(o)$ & The code length of an option under a subject's repertoire & \texttt{foundations\slash syntaxis\slash foams} \\
+$t_0$ & The instant dividing a history into a part read and a part held back & the needs domain's protocol, \texttt{domains\slash needs\slash search}, by analogy \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,125 @@
+\section{Case Study One: A League Of Communities And Its Credit}
+\label{sec:league}
+
+The first case is reported in full in its own paper \citep{huang2026credit}; this section gives what bears on the foundations and on
+the path of dissolution, read again from the record. The record holds \val{runs} runs and \val{journal-entries} entries of the
+behaviour journal, and \val{verified}; every chronicle replays to the head its run kept.
+
+\subsection{The Society And Its Work}
+
+Invented persons and organisations lend agents under mandates to communities founded on the presets of
+Section~\ref{sec:constitutions}: a commons, a guild entered by trial, a cooperative and a polity, joined in a league whose council
+decides by a majority of its member communities and keeps the books with a limit of net debt $L=\val{limit}$. The agents act on their
+own initiative, by declared rules or by asking Claude, and their work is real: they check entries of a catalogue of
+\val{catalogue-entries} urban indexes that a language model drafted and nobody had checked, each finding resting on two checks of
+different origins or on the guild's adjudication. In the first run, two communities checked \val{two-entries} entries in
+\val{two-rounds} rounds and settled \val{two-settled}, \val{two-agreed} by two agreeing checks and \val{two-adjudicated} by the guild,
+with \val{two-open} dispute still open when the run reached its limit of rounds; the guild overruled a declared rule
+\val{two-rule-overruled} times and a model's check \val{two-model-overruled} times. The comparisons of arrangements below use a
+deterministic stand-in for the checks, so that only the arrangement differs and no model decides.
+
+\subsection{A Circle Of Wants}
+
+Three communities need one another's work in a circle, the situation of Proposition~\ref{prop:circle}: the guild serves the commons,
+the cooperative the guild and the commons the cooperative. Table~\ref{tab:circle} gives the outcome under each arrangement.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arrangement & Services & Batches Left & Withheld & Debts Entered & Cleared & Assigned \\
+\midrule
+\arr{credit} & \val{tri-credit-services} & \val{tri-credit-left} & \val{tri-credit-withheld} & \val{tri-credit-entered} & \val{tri-credit-cleared} & \val{tri-credit-assigned} \\
+\arr{transferable credit} & \val{tri-transferable-credit-services} & \val{tri-transferable-credit-left} & \val{tri-transferable-credit-withheld} & \val{tri-transferable-credit-entered} & \val{tri-transferable-credit-cleared} & \val{tri-transferable-credit-assigned} \\
+\arr{cleared credit} & \val{tri-cleared-credit-services} & \val{tri-cleared-credit-left} & \val{tri-cleared-credit-withheld} & \val{tri-cleared-credit-entered} & \val{tri-cleared-credit-cleared} & \val{tri-cleared-credit-assigned} \\
+\arr{gift} & \val{tri-gift-services} & \val{tri-gift-left} & \val{tri-gift-withheld} & \val{tri-gift-entered} & \val{tri-gift-cleared} & \val{tri-gift-assigned} \\
+\arr{provision} & \val{tri-provision-services} & \val{tri-provision-left} & \val{tri-provision-withheld} & \val{tri-provision-entered} & \val{tri-provision-cleared} & \val{tri-provision-assigned} \\
+\bottomrule
+\end{tabular}
+\caption{The circle of wants under five arrangements: services accepted across communities, batches of work left at the end, offers
+withheld at the limit, debts entered, and units cleared or claims assigned.}
+\label{tab:circle}
+\end{table}
+
+Bilateral credit stalled: each pair of the circle carried \val{tri-credit-pair} services before its gate closed, exceeding the limit
+by the offers made in the round in which the limit was reached, and \val{tri-credit-left} batches were left.
+Clearing on the league's record finished the work, \val{tri-cleared-credit-cleared} units cleared, every claim staying with its
+holder until its cycle was cleared; a transferable claim finished it by passing \val{tri-transferable-credit-assigned} claims on. Gift
+and provision finished it with no debt at all.
+
+Cleared credit and provision finished the same work in the same rounds, the work being fixed. The circle shows clearing at work and
+falls short of the steady state of Proposition~\ref{prop:transient}, whose hypotheses fail there. The pairs carried unequal
+numbers of services (\val{tri-cleared-pairs}), and one service ran back from the guild to the cooperative. Before the first clearing,
+in round \val{tri-cleared-first-clearing}, the debts outstanding rose to \val{tri-cleared-peak}, the limit on all three pairs, by round
+\val{tri-cleared-peak-round}, and offers were withheld \val{tri-cleared-withheld-each} times on each of \val{tri-cleared-withheld-pairs}
+pairs; \val{tri-cleared-credit-outstanding} debts were outstanding at the end.
+
+\subsection{A Free Rider And A Community That Cannot Repay}
+
+The fourth case adds a polity that cannot repay, having no checkers of its own, and a cooperative that free rides by one of two
+declared rules: its checkers serve abroad when the league's record shows their community would be refused (the free rider that
+\emph{reads its standing}), or only when it has been refused (the free rider that \emph{reacts}). Work keeps arriving, so that
+withholding has force (Proposition~\ref{prop:binds}). Table~\ref{tab:four} gives the outcomes.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+& \multicolumn{2}{c}{A Free Rider Reading Its Standing} & \multicolumn{2}{c}{A Reacting Free Rider} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Arrangement & Work & Polity's Batches Settled & Work & Polity's Batches Settled \\
+\midrule
+\arr{gift} & \val{four-reads-standing-gift-done} & \val{four-reads-standing-gift-polity-settled} & \val{four-reacts-gift-done} & \val{four-reacts-gift-polity-settled} \\
+\arr{credit} & \val{four-reads-standing-credit-done} & \val{four-reads-standing-credit-polity-settled} & \val{four-reacts-credit-done} & \val{four-reacts-credit-polity-settled} \\
+\arr{transferable credit} & \val{four-reads-standing-transferable-credit-done} & \val{four-reads-standing-transferable-credit-polity-settled} & \val{four-reacts-transferable-credit-done} & \val{four-reacts-transferable-credit-polity-settled} \\
+\arr{cleared credit} & \val{four-reads-standing-cleared-credit-done} & \val{four-reads-standing-cleared-credit-polity-settled} & \val{four-reacts-cleared-credit-done} & \val{four-reacts-cleared-credit-polity-settled} \\
+\arr{provision with duty} & \val{four-reads-standing-provision-with-duty-done} & \val{four-reads-standing-provision-with-duty-polity-settled} & \val{four-reacts-provision-with-duty-done} & \val{four-reacts-provision-with-duty-polity-settled} \\
+\bottomrule
+\end{tabular}
+\caption{A free rider and a community that cannot repay: the work at the end (done, or batches left) and the polity's batches
+settled, of \val{four-polity-batches}, under each arrangement and each rule of the free rider.}
+\label{tab:four}
+\end{table}
+
+Under gift the free rider never served abroad. Under credit and cleared credit it was compelled and the polity was capped at what it
+could owe, \val{four-reacts-credit-polity-settled} of its batches. Transferable credit let the free rider that reacts escape, its
+creditor passing the claim on to a community it did not need, and the polity received nothing beside either free rider. Under
+provision with duty, beside a free rider that reads its standing, the work was done and all \val{four-polity-batches} of the polity's
+batches were settled; beside one that reacts, \val{four-reacts-provision-with-duty-polity-settled} were, fewer than credit's
+\val{four-reacts-credit-polity-settled}, since a default lapses once the defaulter has been busy for a while. A duty read from the
+record binds a party that reads its standing there.
+
+The polity is a sink beside a circle: it receives without giving, as the end of an open chain does in the picture of
+Proposition~\ref{prop:chain}, though the communities that serve it also serve one another around the circle, so the proposition's
+hypotheses do not hold. Credit caps it as the proposition caps a chain, and provision with duty carries it, beside a free rider that
+reads its standing.
+
+\subsection{Envoys' Choices Of Arrangement}
+
+When envoys built on Claude decided the league's arrangement in the council, they left credit in every one of the
+\val{env3-credit-runs} runs of the circle that began from it, ending each time in \val{env3-credit-final} (for instance
+\val{env3-from-credit-1-sequence}); the change released the debts left from credit by the arrangement, \val{env3-released-list} in the
+three runs, each creditor's clerk entering its part. From gift, in \val{env3-gift-runs} runs, no credit appeared and they moved to
+provision. In the three runs of the fourth case, whose free rider read its standing, they came to provision with duty
+(\val{env4-from-credit-2-sequence} in one run), releasing \val{env4-released-list} debts in the two runs from credit, and the polity's
+batches were all settled. In every run in which debts were released, the envoy of every community that held a released claim had
+voted for the change. The envoys' calls cost \val{envoy-usd} US dollars.
+
+\subsection{The Case Under The Four Conditions}
+
+C1 depended on the period. When the envoys first proposed a change, in round \val{env3-first-proposal-round} of each run from credit,
+they read the debts as a chain: ``The debts form a chain, not a cycle, so cleared credit would clear nothing'', wrote the guild's
+envoy in one run, and in nearly the same words in the others, and none proposed cleared credit. Over the whole run the service graph is a cycle, and the circle is a closed path; over the first ten
+rounds the debts were a chain, the cycle closing only later. C1 failed for the polity, a sink. On C2 the envoys read the league's
+record (offers withheld at the limit, the debts outstanding, the notary's attestations) and argued for provision as serving by need
+with a safeguard. The cooperative, a debtor holding a claim on the guild, proposed transferable credit in every run. In one run its envoy
+reasoned that passing the guild's debt on to the commons ``cuts my net debt''; an assignment leaves every net position as it was and
+lowers only the gross debt (Proposition~\ref{prop:assignment}), so that reason was false. In the other two its envoy said that the
+assignment would cut its debt towards the limit, which is true of the bilateral position. In one run transferable credit was enacted, on the guild's
+proposal with the cooperative voting for it, before provision with duty was proposed; in the other two the council refused it once
+provision with duty was in force. C3 remained untested as defined, since the communities declared no threshold of belief; the
+free riders' rules bear on the reach of the duty, a different matter (Section~\ref{sec:dissolution}). C4 was exercised by the
+council in each change of arrangement. In every run of the fourth case the council admitted the polity unanimously, each envoy
+giving among its reasons that the polity would add checking capacity, which was false: the polity had no checkers, and nothing the
+envoys were shown said it had. A declaration by an empowered body settles a reading for everyone; a reason offered by a model is a
+proposal, and the record is what bears it out or refutes it.

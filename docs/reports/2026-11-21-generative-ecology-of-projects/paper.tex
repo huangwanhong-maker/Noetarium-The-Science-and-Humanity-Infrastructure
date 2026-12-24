@@ -1,0 +1,138 @@
+% Towards a Generative Ecology of Projects
+% A proposal paper, written directly in LaTeX. Build with build.ps1 (XeLaTeX and BibTeX).
+% Every number that reports a result is set by the macro \val from numbers.tex, which numbers.py writes from the
+% results kept in the design folder of the repository; an undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={Towards a Generative Ecology of Projects: A Universal Evolutionary Framework for the Continuing Improvement of a Body of Work by Language-Model Agents},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Proposal paper},
+  pdfkeywords={evolutionary computation, language-model agents, evolvability, generative representation, software evolution, human participation, scientific inquiry, verification}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Values computed from the results. \setval is written by numbers.py; \val stops the build when a key is missing.
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for the key #1}\fi}
+\input{numbers.tex}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{caveat}{Caveat}
+\newtheorem*{interpretation}{Interpretation}
+
+\newcommand{\claim}[1]{\emph{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}[2]{D(#1\,\|\,#2)}
+
+\title{Towards a Generative Ecology of Projects:\\ A Universal Evolutionary Framework for the Continuing Improvement of a Body of Work by Language-Model Agents}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A population of language-model agents can vary any text, so the means of variation are available to a project of
+any kind. Selection is the scarce part: it requires something beyond the reach of the agents selected, and projects
+differ in how much of what matters they can expose to refutation. This proposal paper generalises an earlier design
+for one science infrastructure into a framework for the continuing improvement of any body of work whose worth is
+decided outside it, by parties who disagree, in a world that changes. The framework has three layers. An invariant
+\emph{ground} conserves a resource, keeps a sealed record, runs reproducible procedures, enforces promises held in
+escrow and confines every act. A \emph{site}, declared by people for one project, states its kinds of material and
+the procedures that decide statements about them, its kinds of claim, its focus and the acts reserved to persons.
+The \emph{evolving layer}, which is everything that the agents write, lies above both. Four ideas are added to the earlier design. Every unit of a project carries a
+\emph{genome}, a bounded text from which its body can be developed again and checked, so that a project passes
+through a compact generative form as living things do. A \emph{focus}, the partition of the states of the world by
+the response they call for, enters demand, collection and the founders, and stays out of evaluation. Mechanism
+comes in \emph{rungs}, so that a project adopts only as much as its failure requires. And persons hold \emph{reserved
+acts}, which in inquiry are the question, the reading, the acceptance and the signature. We prove that selection
+acts only through what its payers can distinguish, in a form that covers facts decided by sampling; that a bound on
+growth under variation part by part prices a change by the alternatives of the part concerned, and is the weaker
+bound where changes are coordinated; and that a focus is a prior whose error costs its relative entropy to the
+world. Four prototypes and three case studies on real material exercised the mechanisms at small scale, and ten
+consequences for the design follow from them. The records of this work were then read for error four times: by a
+procedure, by hand, by a second session of the same model, and by further sessions set to read the papers drafted
+from them. Each reading found errors that the one before had passed, among them a faulty measure and a part of a proposition that was false as stated, and we report what each found. The framework is at the
+design stage, and the paper is circulated for discussion.
+\end{abstract}
+
+\textbf{Keywords:} evolutionary computation; language-model agents; evolvability; generative representation;
+software evolution; human participation; scientific inquiry; verification.
+
+\clearpage
+% The front note stands on one page: its unnumbered headings are set closer than those of the body.
+{\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.1ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.36\baselineskip}
+\input{sections/00-front.tex}
+\clearpage}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\bigskip
+
+\input{sections/01-introduction.tex}
+\input{sections/02-background.tex}
+\input{sections/03-principles.tex}
+\input{sections/04-framework.tex}
+\input{sections/05-results.tex}
+\input{sections/06-sites.tex}
+\input{sections/07-evidence.tex}
+\input{sections/08-discussion.tex}
+
+\appendix
+\input{sections/09-appendices.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

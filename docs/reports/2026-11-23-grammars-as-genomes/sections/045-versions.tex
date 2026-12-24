@@ -1,0 +1,373 @@
+\section{Representations of a Record and Versions of Its Grammar}\label{sec:versions}
+
+A record can be represented in several ways, and each representation fixes what a grammar of it sees and what the
+grammar forgets. This section sets five representations side by side and develops two versions of the grammar
+beyond the grammar of records of Section~\ref{sec:grammars}. The \emph{geometric version}, a variant of the geometric
+graph grammars of \citet{fiser2016}, reads a record drawn in the plane of time and lanes. The \emph{spin-foam
+version} keeps the grammar of records and weighs each derivation by a state sum over the record's 2-complex, whose
+expansion labels the faces of the record as a spin foam labels its faces. For each version the section states the
+words, the group, the form of a rule and the form of a derivation. The fifth and sixth prototypes check both
+(Sections~\ref{sec:p5} and~\ref{sec:p6}); proofs are in Appendix~\ref{app:proofs}.
+
+\subsection{Five Representations of One Record}
+
+Table~\ref{tab:representations} lists the representations with what each keeps, what it forgets, and the grammar that
+reads it. The \emph{sequence of kinds} along the causal order of one chain is the coarsest but one: it is the word
+read by the induction of Figure~\ref{fig:induction} and by the fourth and fifth prototypes, and a right-linear grammar
+reads it; the third prototype reads the set of kinds of each commit, coarser still. The \emph{typed complex} of Definition~\ref{def:record} keeps every event, coupling and face with its kind, and the
+grammar of records reads it. The \emph{instance of the schema} $\mathbf{Rec}$ holds the same content as tables, on
+which double-pushout rewriting acts (Section~\ref{sec:verified}). The \emph{lane drawing} places each event at its
+time on the lane of its actor; the geometric version reads it. The \emph{complex with a state sum} adds variables on
+the couplings and a weight on the faces, and the spin-foam version reads it. The representations differ in their
+groups: a group fixes when two patterns are one rule (Definition~\ref{def:invariance}), and a larger group
+identifies more patterns, so that a grammar under it tends to have fewer and more general rules.
+
+\begin{table}[t]
+\centering\small
+\caption{Five representations of a record, and the coarser set of kinds of a commit, with what each keeps, what it
+forgets and the grammar that reads it.}
+\label{tab:representations}
+\begin{tabularx}{\textwidth}{@{}L{2.55cm}YYL{2.85cm}L{1.6cm}@{}}
+\toprule
+Representation & Keeps & Forgets & Grammar & Prototype \\
+\midrule
+Set of kinds & The kinds of acts in one commit & Order, actors, couplings, faces, times & Grammar of sets & P3 \\
+Sequence of kinds & Kinds of one chain in causal order & Branching, actors, faces, times & Right-linear grammar & P4, P5 \\
+Typed complex & Kinds, couplings, faces, actors up to renaming, causal order & Clock times & Grammar of records & P6 \\
+Schema instance & The typed complex, as tables and references & Clock times & Double-pushout rewriting & Schema \\
+Lane drawing & Kinds, couplings, faces, lanes up to permutation within a role, ratios of durations & Origin and unit of time & Geometric version & P5 \\
+Complex with a state sum & The typed complex, with its closed shells weighed & Clock times & Spin-foam version & P6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The Geometric Version}
+
+\begin{definition}[Lane drawing]\label{def:lanes}
+Let the actors of a record be partitioned by role into persons and agents, and let each actor have a \emph{lane}
+$\lambda \in \Lambda$, distinct actors distinct lanes. The \emph{lane drawing} of the record places each event $v$ at
+$\delta(v) = (t(v), \lambda(v)) \in \mathbb{R} \times \Lambda$, its time on its actor's lane, each coupling as a segment
+between its ends, and each face as the region its couplings bound. The group $\mathsf{H}_{\mathrm{lane}} = \mathrm{Aff}^{+}(\mathbb{R}) \times \mathrm{Sym}_{\rho}(\Lambda)$ acts on
+drawings by $(t, \lambda) \mapsto (at + b, \pi(\lambda))$, with $a > 0$ and $\pi$ a permutation of the lanes that
+keeps each lane's role.
+\end{definition}
+
+The drawing adds nothing to the record, since times and actors are attributes of its events
+(Definition~\ref{def:record}); what changes is the group. $\mathsf{H}_{\mathrm{lane}}$ keeps the order of events and
+the ratios of their durations, and forgets the origin and the unit of time and the names of the lanes. Dotted charts
+in process mining draw event logs in the same plane, one row for each case or resource \citep{song2007}, and a chart
+that stretches each case to end at the same time applies one positive affine map to each case. In BPMN the lanes are
+the modeller's to choose and lie outside the execution semantics \citep{omg2011}; in a lane drawing they are the actors
+that the record names.
+
+\begin{definition}[Geometric key, rule and placement]\label{def:geokey}
+Let $Q$ be a pattern of a lane drawing whose positions $v_1, \dots, v_k$, events or nonterminal cells, are listed
+by time, ties broken by kind, a nonterminal cell taking the time and the lane of the first event of its placement, and
+let $\sigma > 0$ be a \emph{tolerance} with $1/\sigma$ an integer. With $q_i = (t(v_i) - t(v_1)) / (t(v_k) - t(v_1))$,
+or $q_i = 0$ when $t(v_k) = t(v_1)$, the \emph{geometric key} of $Q$ is
+\[
+  \kappa_\sigma(Q) = \bigl( \tau(v_1) \cdots \tau(v_k);\ \ell_1 \cdots \ell_k;\ C_Q;\ F_Q;\ [q_1 / \sigma] \cdots [q_k / \sigma] \bigr),
+\]
+where $\tau(v_i)$ is the kind or label of $v_i$, $\ell_i$ its lane relabelled $1, 2, \dots$ in order of first
+appearance, $C_Q$ and $F_Q$ the couplings and the faces of $Q$ between these positions with their kinds, and $[\cdot]$
+rounding to the nearest integer. A \emph{geometric production} $X \to \hat{Q}$ has as right-hand side a canonical
+pattern $\hat{Q}$: kinds, canonical lanes, canonical times $\hat{q}_i \in \sigma \mathbb{Z} \cap [0, 1]$, couplings,
+faces and a sequence of boundary events. Each application carries a \emph{placement} $g = (a, b, \pi)$, its span $a >
+0$, its start $b$ and an injection $\pi$ of the canonical lanes into lanes of the same roles, which extends to an
+element of $\mathsf{H}_{\mathrm{lane}}$; the replacement places each internal event $i$ of $\hat{Q}$ at $(b +
+a\hat{q}_i, \pi(\hat{\ell}_i))$, the boundary events keeping their places.
+\end{definition}
+
+A rule of the geometric version is a small drawing in a canonical frame: time runs from 0 to 1 on a grid of step
+$\sigma$, and the lanes are numbered by first appearance. A derivation applies rules as in Definition~\ref{def:derivation}
+and carries each right-hand side from its canonical frame onto its place by the placement of its application
+(Figure~\ref{fig:lanes}). The rule of the figure, for instance, is the end of a gate, its review, acceptance and
+commit, on three lanes at canonical times $0$, $0.8$ and $1$; placed with span $2.5$ from time $5.5$ it puts the review
+at $5.5$, the acceptance at $7.5$ and the commit at $8$.
+
+\begin{proposition}[The geometric version]\label{prop:geometric}
+Let $\sigma > 0$ with $1/\sigma$ an integer, let the positions of each kind in a pattern fall at distinct instants,
+let times increase strictly along causal couplings, and let arithmetic be exact.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Invariance.} $\kappa_\sigma(g \cdot Q) = \kappa_\sigma(Q)$ for every $g \in \mathsf{H}_{\mathrm{lane}}$, so
+that Proposition~\ref{prop:invariance} holds for reductions keyed by $\kappa_\sigma$.
+\item \emph{Refinement.} $\kappa_\sigma(Q)$ determines the key of $Q$ under renaming and monotone maps of time, the key
+of the grammar of records. Two patterns related by a uniform change of tempo, $Q' = (a, b, \mathrm{id}) \cdot Q$, have
+one geometric key; two patterns whose normalised times differ by more than $\sigma$ at some position have different
+geometric keys; and a pattern of two positions at distinct instants has the normalised times $0$ and $1$, so that its
+geometric key carries nothing beyond its key under monotone maps: a pair is shapeless.
+\item \emph{Replay.} Compression keyed by $\kappa_\sigma$, each application keeping its placement, replays the kinds,
+the lanes and the order of its input exactly, and every time within $a\sigma/2$ of its value, where $a$ is the span
+of the application in which the event is internal.
+\end{enumerate}
+\end{proposition}
+
+The geometric version is thus a refinement of the grammar of records, which is its topological counterpart: the maps
+of time in $\mathsf{H}_{\mathrm{lane}}$ form a subgroup of the monotone reparametrisations under which the grammar
+of records identifies patterns, and the translations of time, which keep durations, and the identity, which keeps
+dates, give finer versions still. The geometric key of a whole cycle tells the rhythm of the cycle from its tempo:
+a cycle whose review takes three times as long has another key, and a cycle performed at twice the speed has the same
+key, placed with half the span. Rules induced from records carry rhythm only through patterns of three positions or
+more, since a pair is shapeless, and only where the rhythm moves a normalised time by more than $\sigma$; the fifth
+prototype finds both limits at work. Three features distinguish the version from the grammars of \citet{fiser2016},
+which match patterns under rotations, scalings and translations of the plane, replace nodes with a relaxed embedding
+and quantise on a polar grid: its group acts on time and on lanes separately, since time is ordered and lanes are
+names; its replacement is at boundary events, so that one event serves several patterns; and its grid is uniform in
+normalised time. Rounding to a grid keeps matching transitive at the price of splitting patterns whose times lie near
+the edge of a cell, where matching within a tolerance would keep them together and lose transitivity; quantisation
+error is the limitation \citet{fiser2016} name in their own grammars, and the fifth prototype measures it.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.56cm, y=0.62cm,
+  pev/.style={draw=rose, fill=rosepale, minimum size=4.6mm, inner sep=0pt, font=\tiny, double=rosepale, double distance=0.5pt},
+  aev/.style={draw=sage, fill=sagepale, circle, minimum size=4.8mm, inner sep=0pt, font=\tiny},
+  lane/.style={ink!25, line width=0.4pt},
+  cpl/.style={-{Stealth[length=1.2mm]}, ink!80},
+  lanelab/.style={font=\scriptsize, text=ink, anchor=east},
+  box/.style={draw=orchid, dashed, thick, rounded corners=2pt},
+  boxr/.style={draw=rose, dashed, thick, rounded corners=2pt}]
+% (a) the record in lanes
+\foreach \y/\n in {0/person, -1.2/agent $a$, -2.4/agent $s$, -3.6/agent $b$}
+  {\draw[lane] (0, \y) -- (23.2, \y); \node[lanelab] at (-0.75, \y) {\n};}
+\draw[-{Stealth[length=1.6mm]}, ink!70] (0, -4.55) -- (23.4, -4.55) node[font=\scriptsize, right] {$t$};
+\foreach \x in {0, 5, 10, 15, 20} {\draw[ink!70] (\x, -4.47) -- (\x, -4.63); \node[font=\tiny, below] at (\x, -4.6) {\x};}
+% cycle 1: ask 0, draft 1, check 4, review 5.5, accept 7.5, commit 8
+\node[pev] (a1) at (0, 0) {A};
+\node[aev] (d1) at (1, -1.2) {D};
+\node[aev] (k1) at (4, -1.2) {K};
+\node[aev] (r1) at (5.5, -3.6) {R};
+\node[pev] (c1) at (7.5, 0) {C};
+\node[aev] (t1) at (8, -1.2) {T};
+\draw[cpl] (a1) -- (d1); \draw[cpl] (d1) -- (k1); \draw[cpl] (k1) -- (r1); \draw[cpl] (r1) -- (c1); \draw[cpl] (c1) -- (t1);
+% cycle 2: ask 10.5, draft 11.5 and survey 11.5, merge 14.5, review 15.5, accept 21.5, commit 22
+\node[pev] (a2) at (10.5, 0) {A};
+\node[aev] (d2) at (11.5, -1.2) {D};
+\node[aev] (s2) at (11.5, -2.4) {S};
+\node[aev] (m2) at (14.5, -1.2) {M};
+\node[aev] (r2) at (15.5, -3.6) {R};
+\node[pev] (c2) at (21.5, 0) {C};
+\node[aev] (t2) at (22, -1.2) {T};
+\draw[cpl] (a2) -- (d2); \draw[cpl] (a2) to[bend right=12] (s2); \draw[cpl] (d2) -- (m2); \draw[cpl] (s2) -- (m2);
+\draw[cpl] (m2) -- (r2); \draw[cpl] (r2) -- (c2); \draw[cpl] (c2) -- (t2);
+\draw[box] (5.0, 0.42) rectangle (8.5, -4.05);
+\draw[boxr] (15.0, 0.42) rectangle (22.5, -4.05);
+\node[font=\scriptsize, text=orchid] at (6.75, 0.85) {$X$, $g = (2.5,\, 5.5,\, \pi)$};
+\node[font=\scriptsize, text=rose] at (18.75, 0.85) {$X'$, $g' = (6.5,\, 15.5,\, \pi')$};
+\node[font=\scriptsize, anchor=west] at (-4.3, 1.75) {(a) a record of two cycles in lanes, two applications marked};
+% (b) the rules in their canonical frames
+\begin{scope}[yshift=-5.0cm]
+\node[font=\scriptsize, anchor=west] at (-4.3, 1.9) {(b) the two rules in their canonical frames};
+\foreach \xo/\qa/\nm/\col in {0/0.8/X/orchid, 13/0.9/X'/rose} {
+  \begin{scope}[xshift=\xo*0.56cm]
+  \foreach \y/\n in {0/1, -1.2/2, -2.4/3} {\draw[lane] (0, \y) -- (8, \y); \node[font=\tiny, anchor=east] at (-0.6, \y) {\n};}
+  \foreach \i in {0,...,20} {\draw[ink!35] (\i*0.4, -2.95) -- (\i*0.4, -3.1);}
+  \draw[ink!70] (0, -3.02) -- (8, -3.02);
+  \node[font=\tiny, below] at (0, -3.1) {0}; \node[font=\tiny, below] at (8, -3.1) {1};
+  \node[aev] (x1) at (0, 0) {R};
+  \node[pev] (x2) at (\qa*8, -1.2) {C};
+  \node[aev] (x3) at (8, -2.4) {T};
+  \draw[cpl] (x1) -- (x2); \draw[cpl] (x2) -- (x3);
+  \node[font=\scriptsize, text=\col, anchor=west] at (8.6, -1.2) {$\nm$};
+  \end{scope}}
+\node[font=\tiny, text=ink] at (6.4, -4.05) {$\hat{q} = 0,\ 0.80,\ 1$};
+\node[font=\tiny, text=ink] at (19.6, -4.05) {$\hat{q} = 0,\ 0.90,\ 1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The geometric version. (a) A record of two cycles drawn in lanes: the person's lane (squares) and three
+agents' lanes (circles), with A ask, D draft, K check, S survey, M merge, R review, C accept, T commit. The end of the
+first cycle's gate, its review, acceptance and commit, is an application of a rule $X$, placed with span $2.5$ from
+time $5.5$; the second cycle's review takes three times as long, and the end of its gate is an application of another
+rule, $X'$. (b) The two rules in their canonical frames, time from 0 to 1 on a grid of step $\sigma = 0.05$ and lanes
+numbered by first appearance: the acceptance falls at $0.80$ in one and at $0.90$, the rounding of $0.923$, in the
+other. The end of a gate performed at twice the speed would be $X$ again, placed with half the span.}
+\label{fig:lanes}
+\end{figure}
+
+\subsection{The Spin-Foam Version}\label{sec:spinfoam}
+
+The spin-foam version keeps the words, the group and the rules of the grammar of records, and adds a weight to every
+derivation computed from the record's 2-complex. Each coupling carries a variable in a finite abelian group, each face
+is weighed by the holonomy of its variables around its boundary, and the average over the variables is a state sum, a
+lattice gauge theory on the record \citep{wilson1974,kogut1979}. Its expansion in characters is a sum over labellings
+of the faces that are conserved at every coupling, an abelian spin foam \citep{drouffe1983,baez2000}.
+
+\begin{definition}[State sum of a record]\label{def:statesum}
+Let $K$ be a record with couplings $E$ and faces $F$, and let $[f : e] \in \mathbb{Z}$ be the number of times the
+boundary of the face $f$ runs along the coupling $e$ with its direction, less the number of times against it. Let $N
+\ge 2$ and let $w : \mathbb{Z}_N \to (0, \infty)$ have Fourier coefficients $\hat{c}(j) = N^{-1} \sum_k w(k)
+e^{-2\pi i jk/N}$, all positive; the example takes $w(k) = e^{\beta \cos(2\pi k/N)}$ with $\beta > 0$. The \emph{state
+sum} of $K$ is
+\[
+  \bar{Z}(K) = N^{-|E|} \sum_{U \in \mathbb{Z}_N^{E}} \prod_{f \in F} w\Bigl( \sum_{e} [f : e]\, U_e \Bigr),
+\]
+and its \emph{relative weight} is $\hat{Z}(K) = \bar{Z}(K) / \hat{c}(0)^{|F|}$.
+\end{definition}
+
+\begin{proposition}[Spin-foam form]\label{prop:spinfoam}
+$\bar{Z}(K) = \sum_{j} \prod_{f \in F} \hat{c}(j_f)$, the sum over the labellings $j : F \to \mathbb{Z}_N$ that keep
+the Gauss law $\sum_f [f : e]\, j_f \equiv 0 \pmod N$ at every coupling $e$. These labellings are the 2-cycles of $K$
+with coefficients in $\mathbb{Z}_N$, and since a record has cells of dimension at most two they form its second
+homology group $H_2(K; \mathbb{Z}_N)$. Hence $\hat{Z}(K) \ge 1$, with equality exactly when $H_2(K; \mathbb{Z}_N) = 0$; for $N
+= 2$ and $w(k) = e^{\beta \cos \pi k}$, $\hat{Z}(K) = \sum_{S} \tanh^{|S|}\beta$ over the closed surfaces $S$ of the
+record, the 2-cycles over $\mathbb{Z}_2$.
+\end{proposition}
+
+The expansion is \citeauthor{drouffe1983}'s form of an abelian gauge model on an oriented cell complex
+\citep{drouffe1983}: the state sum is a sum over closed chains of faces with coefficients in the dual group. On a
+record, whose cells have dimension at most two, the closed chains are its second homology, and the weight measures the
+record's closed shells, each weighed by its size. A panel of three reviewers who each review a draft and consult one
+another forms such a shell: the draft and the three reviews span the boundary of a tetrahedron, four faces which,
+oriented coherently as that boundary, admit one non-zero label on all four (Figure~\ref{fig:spinfoam}). A record whose
+second homology vanishes has relative weight one. For a non-abelian group the labels are irreducible representations,
+the Gauss law becomes an intertwiner at each coupling, and the expansion is the spin-foam dual of lattice gauge theory,
+proved on lattices by a derivation local to links and plaquettes that carries over to records \citep{oeckl2001}; the Ponzano--Regge and
+Turaev--Viro state sums are of this kind \citep{ponzano1968,turaev1992}. The abelian case keeps every sum exact and
+small, and it is the case developed here.
+
+\begin{proposition}[Locality and factorisation]\label{prop:local}
+Let every face of every right-hand side run along couplings of that right-hand side, as
+Definition~\ref{def:grammar} requires. For every derivation tree $t$ with yield $K$, whose applications are $\nu$ with
+right-hand sides $R_\nu$:
+\begin{enumerate}[label=(\alph*)]
+\item $H_2(K; \mathbb{Z}_N) = \bigoplus_\nu H_2(R_\nu; \mathbb{Z}_N)$: a labelling keeps the Gauss law exactly when its
+restriction to each application keeps it;
+\item $\bar{Z}(K) = \prod_\nu \bar{Z}(R_\nu)$ and $\hat{Z}(K) = \prod_\nu \hat{Z}_{p_\nu}$, where $\hat{Z}_p =
+\hat{Z}(R_p)$ depends on the production alone.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[The tilted grammar]\label{cor:tilt}
+Let $\Gamma$ satisfy the hypothesis of Proposition~\ref{prop:local}, let every label derive at least one record, let $w'(p) =
+w(p)\hat{Z}_p$, and let the inside values $Z'(X)$, the sums of $\prod_\nu w'(p_\nu)$ over the derivation trees rooted
+at a cell labelled $X$, be finite, so that $0 < Z'(X) < \infty$;
+they satisfy $Z'(X) = \sum_{p = (X, R)} w'(p) \prod_{Y \in R} Z'(Y)$, the product over the nonterminal cells of $R$.
+The distribution over derivation trees proportional to $P(t)\,\hat{Z}(\mathrm{yield}(t))$ is that of the grammar with
+weights
+\[
+  w''(p) = w'(p) \prod_{Y \in R} Z'(Y) \Big/ Z'(X), \qquad p = (X, R),
+\]
+which sum to one over the productions of each left-hand side.
+\end{corollary}
+
+The corollary is \citeauthor{smith2007}'s renormalisation of a weighted grammar to a probabilistic one with the same
+distribution \citep{smith2007}, carried to grammars of records by the factorisation; the inside values are the least
+solution of their equations, to which the decomposed Newton's method converges from zero
+\citep{nederhof2008partition,etessami2009}. The relative weight matters. Tilting by $\bar{Z}$ itself multiplies every
+face by $\hat{c}(0)$, which exceeds one for the example's weight, so that records with more faces gain weight whatever
+their shells, and the inside values can become infinite; in the running example
+they do (Section~\ref{sec:p6}). Tilting by $\hat{Z}$ rewards closed shells alone: with $\beta = 0.8$ over
+$\mathbb{Z}_2$, a panel's production gains the factor $1 + \tanh^4 \beta = 1.194$ and every other production keeps its
+weight. A derivation of the spin-foam version is therefore a derivation of the grammar of records whose weight is the
+product of $w(p)\hat{Z}_p$ over its applications.
+
+\begin{proposition}[Closure across applications]\label{prop:closure}
+Let a derived record be extended by couplings and faces that join different applications, as when the gates of
+successive cycles are joined by faces that continue the draft, the acceptance and the commit, each added coupling
+assigned to a node of the derivation tree, such as the lowest common ancestor of the applications it joins or the
+root. Then (a) and (b) of Proposition~\ref{prop:local} can fail. Assign each face to the deepest node whose subtree
+created or was assigned all its couplings, and eliminate the variables of the couplings node by node, children before
+parents, each node summing the variables of its scope that only faces assigned within its subtree use. The result is $\bar{Z}(K)$
+exactly, at a cost of $\sum_\nu N^{s_\nu}$ evaluations, where $s_\nu$ is the number of variables in the scope of node
+$\nu$.
+\end{proposition}
+
+The derivation tree is a tree decomposition of the record along which the state sum is computed by variable
+elimination, whose cost is exponential in the width of the decomposition \citep{dechter1999}; elimination of this
+kind is exact over any commutative semiring \citep{aji2000}. Languages of hyperedge replacement have bounded tree-width
+\citep{courcelle2012}, so that a grammar whose faces stay within applications keeps the cost of its weights linear in
+the size of the record, and closure faces raise the exponent of the cost by the width of the interfaces they span.
+Faces across applications lie outside the grammars of Definition~\ref{def:grammar}, whose right-hand sides couple only
+their own events; closure faces generated by productions are left to further work. The same structure
+appears in a group field theory, whose Feynman graphs are 2-complexes glued from vertices along propagators and
+weighed by spin-foam amplitudes \citep{boulatov1992,reisenberger2001,freidel2005}: a production with faces plays the
+part of a vertex, its boundary events the part of the propagators' ends, and closure faces glue applications into
+larger shells. For the melonic graphs of tensor models the correspondence with a grammar is exact, since they are in
+bijection with rooted trees of a fixed arity and their generating function solves $G = 1 + \lambda\bar{\lambda}
+G^{D+1}$, the inside equation of the one-nonterminal grammar $S \to \varepsilon \mid \lambda\bar{\lambda} S^{D+1}$
+\citep{bonzom2011}; melonic graphs are branched polymers, so that a grammar modelled on them generates tree-like
+complexes, and for other families the correspondence needs a proof of its own.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+  pev/.style={draw=rose, fill=rosepale, minimum size=6.4mm, inner sep=0pt, font=\tiny, double=rosepale, double distance=0.6pt},
+  aev/.style={draw=sage, fill=sagepale, circle, minimum size=7mm, inner sep=0pt, font=\tiny},
+  bev/.style={draw=ink, fill=white, circle, minimum size=7mm, inner sep=0pt, font=\tiny, line width=0.9pt},
+  cpl/.style={-{Stealth[length=1.4mm]}, ink},
+  clo/.style={-{Stealth[length=1.4mm]}, rose, thick},
+  jlab/.style={font=\scriptsize, text=orchid},
+  glab/.style={font=\scriptsize, text=sage}]
+% (a) the panel: a tetrahedral shell on the draft d and three reviews, and the gate
+\coordinate (D) at (0, 0); \coordinate (V1) at (2.9, -1.65); \coordinate (V3) at (2.9, 1.65); \coordinate (V2) at (1.95, 0);
+\coordinate (Y) at (-1.85, 1.15); \coordinate (T) at (-1.85, -1.15);
+\fill[orchidpale] (D) -- (V1) -- (V2) -- cycle;
+\fill[orchidpale!70] (D) -- (V2) -- (V3) -- cycle;
+\fill[orchidpale!45] (V1) -- (V3) -- (V2) -- cycle;
+\fill[sagepale] (D) -- (Y) -- (T) -- cycle;
+\node[bev] (d) at (D) {draft};
+\node[aev] (v1) at (V1) {review};
+\node[aev] (v2) at (V2) {review};
+\node[aev] (v3) at (V3) {review};
+\node[pev] (y) at (Y) {accept};
+\node[aev] (t) at (T) {commit};
+\draw[cpl] (d) -- (v1); \draw[cpl] (d) -- (v2); \draw[cpl] (d) -- (v3);
+\draw[cpl] (v1) -- (v2); \draw[cpl] (v2) -- (v3); \draw[cpl] (v1) -- (v3);
+\draw[cpl] (d) -- (y); \draw[cpl] (d) -- (t); \draw[cpl, rose, thick] (y) -- (t);
+\draw[cpl] (v3) to[out=150, in=40, looseness=0.9] (y);
+\node[jlab] at ($0.3333*(D)+0.3333*(V1)+0.3333*(V2)$) {$1$};
+\node[jlab] at ($0.3333*(D)+0.3333*(V2)+0.3333*(V3)$) {$1$};
+\node[jlab] at ($0.3333*(V1)+0.3333*(V2)+0.3333*(V3)+(0.12,0)$) {$1$};
+\node[jlab] at (3.55, 0) {$1$};
+\node[glab] at ($0.3333*(D)+0.3333*(Y)+0.3333*(T)$) {$0$};
+\node[font=\scriptsize, anchor=west] at (-2.4, 2.75) {(a) production $p_7$, a panel and its gate};
+\node[font=\scriptsize] at (0.6, -2.55) {$\hat{Z}_{p_7} = 1 + \tanh^{4}\beta$};
+% (b) the prism of closure faces joining two gates
+\begin{scope}[xshift=8.3cm]
+\coordinate (DA) at (-1.6, -1.55); \coordinate (YA) at (1.6, -1.55); \coordinate (TA) at (0, 1.7);
+\coordinate (DB) at (-0.55, -0.55); \coordinate (YB) at (0.55, -0.55); \coordinate (TB) at (0, 0.5);
+\fill[rosepale] (DA) -- (YA) -- (YB) -- (DB) -- cycle;
+\fill[rosepale!70] (YA) -- (TA) -- (TB) -- (YB) -- cycle;
+\fill[rosepale!45] (TA) -- (DA) -- (DB) -- (TB) -- cycle;
+\fill[sagepale] (DB) -- (YB) -- (TB) -- cycle;
+\node[aev] (da) at (DA) {draft};
+\node[pev] (ya) at (YA) {accept};
+\node[aev] (ta) at (TA) {commit};
+\node[aev, minimum size=6mm] (db) at (DB) {D};
+\node[pev, minimum size=5.4mm] (yb) at (YB) {C};
+\node[aev, minimum size=6mm] (tb) at (TB) {T};
+\draw[cpl] (da) -- (ya); \draw[cpl] (da) -- (ta); \draw[cpl, rose, thick] (ya) -- (ta);
+\draw[cpl] (db) -- (yb); \draw[cpl] (db) -- (tb); \draw[cpl, rose, thick] (yb) -- (tb);
+\draw[clo] (da) -- (db); \draw[clo] (ya) -- (yb); \draw[clo] (ta) -- (tb);
+\node[jlab] at ($0.25*(DA)+0.25*(YA)+0.25*(YB)+0.25*(DB)$) {$1$};
+\node[jlab] at ($0.25*(YA)+0.25*(TA)+0.25*(TB)+0.25*(YB)+(0.12,0)$) {$1$};
+\node[jlab] at ($0.25*(TA)+0.25*(DA)+0.25*(DB)+0.25*(TB)+(-0.12,0)$) {$1$};
+\node[glab] at ($0.3333*(DB)+0.3333*(YB)+0.3333*(TB)$) {$1$};
+\node[glab] at (1.85, 1.0) {$1$};
+\node[font=\scriptsize, anchor=west] at (-2.4, 2.75) {(b) closure faces joining two gates};
+\node[font=\scriptsize] at (0, -2.55) {$\hat{Z} = 1 + \tanh^{5}\beta$};
+\end{scope}
+\end{tikzpicture}
+\caption{The spin-foam version over $\mathbb{Z}_2$, each face labelled by an admissible labelling. (a) Production
+$p_7$ expands a gate into a panel: three reviews of the draft (white, the boundary event), each pair of reviewers
+consulting, and then the acceptance and the commit of the gate. The draft and the three reviews bound a tetrahedral
+shell, drawn flat with its fourth face outside the triangle of the reviews; labelling its four faces $1$ keeps the
+Gauss law at every coupling, the gate's face (green) stays $0$, and the coupling from the last review to the
+acceptance lies outside every face. (b) Closure faces (rose) join the gate of one cycle, the outer triangle, to the gate of the
+next, the inner triangle, by continuations of the draft, the acceptance and the commit: the five faces form a prism,
+a closed shell across two applications, which a product over applications misses.}
+\label{fig:spinfoam}
+\end{figure}
+
+\subsection{Choosing and Combining Versions}
+
+The versions act on different attributes of one record: the geometric version on times and lanes, the spin-foam
+version on faces, both over the typed complex that the grammar of records derives. One grammar can carry them
+together, each production with a canonical frame for its placements and a factor $\hat{Z}_p$ for its shells, and the
+factor stays invariant under $\mathsf{H}_{\mathrm{lane}}$ because it depends on the complex alone; a weight that read
+times or lanes would keep that invariance only by reading them through invariant data, such as ratios of durations
+and quantities symmetric in the lanes. Which version serves a project depends on what its selection should see. The
+topological version suffices where only the order of acts matters, as in the guards of reserved acts; the geometric
+version where the pace of work carries information, such as a review that takes long or a commit that waits on an
+acceptance; the spin-foam version where closed deliberation, reviewers consulting one another or work returning to
+its premises, is what the project should keep or reward.

@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Wanhong HUANG huangwanhong@serendip.ngo" />
+  <meta name="keywords" content="evidence-based policy
+making, evolutionary governance, categorical
+verification, provenance, policy transfer" />
+  <title>kybernesis: A Revisable Meta-Foundation for Evolutionary Evidence-Based Policy Making</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+} </style>
+  <style type="text/css">body { max-width: 900px; margin: 3rem auto; padding: 0 1.4rem; color: #202529; background: #fff; font: 18px/1.65 Georgia, 'Times New Roman', serif; }
+header { border-bottom: 2px solid #557661; margin-bottom: 2rem; padding-bottom: 1rem; }
+h1, h2, h3, nav { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+header h1 { font-size: 2.6rem; margin-bottom: .3rem; }
+h1 { margin-top: 2.6rem; font-size: 1.8rem; } h2 { margin-top: 2rem; font-size: 1.35rem; }
+a { color: #215a83; overflow-wrap: anywhere; }
+p { margin: .8rem 0; }
+figure { margin: 1.8rem 0; } figure img { display: block; max-width: 100%; height: auto; margin: auto; } figcaption { font-size: .86rem; line-height: 1.5; margin-top: .6rem; color: #3e454a; }
+table { width: 100%; border-collapse: collapse; font-size: .86rem; margin: 1.5rem 0; } th, td { border-bottom: 1px solid #cdd3cf; padding: .6rem .5rem; text-align: left; vertical-align: top; }
+th { background: #f0f4f1; }
+pre { padding: 1rem; background: #f3f5f4; overflow-x: auto; font-size: .83rem; }
+code { overflow-wrap: anywhere; font-size: .88em; }
+math[display='block'] { overflow-x: auto; padding: .5rem 0; }
+.equation p { display: flex; align-items: center; gap: 1rem; }
+.equation math { flex: 1; min-width: 0; }
+.equation-number { white-space: nowrap; }
+.abstract { padding: 1rem 1.5rem; background: #f3f6f3; border-left: 3px solid #557661; }
+.csl-entry { margin: .8rem 0; padding-left: 1.4rem; text-indent: -1.4rem; }
+.page-break { border-top: 1px solid #cdd3cf; margin: 3rem 0; }
+@media (max-width: 650px) { body { margin: 1.5rem auto; font-size: 16px; } header h1 { font-size: 2rem; } table { display: block; overflow-x: auto; } }
+@media print { body { margin: 0; max-width: none; font-size: 10pt; } nav { display: none; } figure, tr { break-inside: avoid; } .page-break { break-before: page; border: 0; margin: 0; } }
+</style>
+  
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">kybernesis: A Revisable Meta-Foundation for
+Evolutionary Evidence-Based Policy Making</h1>
+<p class="author">Wanhong HUANG<br />
+<a href="mailto:huangwanhong@serendip.ngo">huangwanhong@serendip.ngo</a></p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>Evidence-based policy making composes observation, interpretation,
+estimation, evaluation and authorised action. The composition requires
+explicit interfaces through which evidence, methods, evaluative
+standards and authority can be examined and revised. This technical
+report develops kybernesis, a software meta-foundation for steering
+systems known through evidence. An architecture declaration specifies
+typed blocks, ports, laws, boundaries and delayed connections.
+Structural constraints and categorical checks govern admission of
+architectures, while finite relational models support admission of
+methods to their blocks. Evaluation operators act on estimated states
+under declared readings and standards. Operational learning, collective
+choice and constitutional revision organise the evolution of policies
+and their evaluative terms. The implementation provides execution,
+recorded human interventions, branching, replay, ontology migration and
+conditional transfer between relational systems. Formal arguments and
+executable examples establish properties of the finite representations
+used for admission and recording. A riverside example develops Bayesian
+updating and sensitivity to semantic readings; an urban engagement
+illustrates composition of geographic evidence, standards and transfer
+assumptions. General policy evolution and constitutional governance
+define extensions of the implemented foundation. The resulting framework
+supports an inspectable account of knowledge production and policy
+practice, with the assumptions, evidential standing and authority of its
+constituent acts recorded explicitly.</p>
+</div>
+</header>
+<p><strong>Keywords:</strong> evidence-based policy making; evolutionary
+governance; categorical verification; provenance; policy transfer.</p>
+<div class="page-break" aria-hidden="true"></div>
+<div id="front:report-note" class="front-matter">
+<h1 class="unnumbered" id="technical-report-note">Technical Report
+Note</h1>
+<p>This technical report presents the architecture, mathematical
+interfaces, implementation and finite verification of kybernesis within
+the Noetarium research infrastructure. It is issued for research
+discussion, technical examination and critical evaluation. The account
+connects a conceptual framework of evidence-based policy making with
+executable declarations, method admission and recorded human
+participation.</p>
+<p>The formal arguments apply under their stated mathematical
+assumptions. Executable checks assess the finite representations and
+cases recorded in the verification transcript. General policy evolution,
+constitutional governance and empirical evaluation of policy practice
+form the research extensions identified in the report. The source and
+verification record specifies the implementation snapshots, figure
+provenance and scope of the checks.</p>
+<h1 class="unnumbered" id="usage-and-scope">Usage and Scope</h1>
+<p><strong>Research use.</strong> The report supports analysis,
+reproduction and development of evidence-to-action processes.
+Applications declare their observation designs, interpretations,
+evaluative standards and authority arrangements. Assessment of a target
+system supplies the evidence for its mechanisms, implementation and
+outcomes. Corrections and competing interpretations are welcome through
+the author contact on the title page.</p>
+<p><strong>Licence.</strong> Copyright © 2026 Wanhong HUANG. The
+author’s original report text and diagrams are offered under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons
+Attribution 4.0 International licence (CC BY 4.0)</a>. Reuse and
+adaptation follow that licence’s attribution conditions. Retain the
+author credit, source and licence links, supplied notices, and an
+indication of modifications. Attribution describes the source and
+contribution accurately.</p>
+<p><strong>Associated materials.</strong> The software and repository
+figure assets retain their existing MIT permissions and notices.
+Third-party texts, data, software and figures retain their respective
+rights and licence terms. The figure manifest and source record identify
+the provenance of the materials used here. The full CC BY 4.0 terms are
+available in the <a href="https://creativecommons.org/licenses/by/4.0/legalcode.en">legal
+code</a>.</p>
+<h1 class="unnumbered" id="notice">Notice</h1>
+<p><strong>Definitions and scope.</strong> Terms such as register, fact,
+evidence, interpretation, evaluation and policy have the roles specified
+in this framework. Use in another domain calls for an explicit
+interpretation of these roles, a mapping of relevant relations and
+justification of the resulting application. Architecture, ontology and
+record declarations supply distinct analytical interfaces.</p>
+<p><strong>Scholarly context.</strong> References locate the framework
+within evidence-based policy, institutional analysis, stochastic
+decision processes and compositional methods. Comparisons between
+theories or methods should specify the objects, mappings and properties
+under examination. The stated assumptions and the cited sources
+determine the scope of the corresponding claims.</p>
+<p><strong>Evidential status.</strong> Formal representation, executable
+verification and empirical assessment address their respective
+evidential objects. Mathematical claims depend on their definitions and
+assumptions; implementation checks concern the recorded finite cases;
+policy conclusions require evidence appropriate to the target setting.
+The report’s account of provenance supports examination of these
+relationships.</p>
+</div>
+<div class="page-break" aria-hidden="true"></div>
+<div id="front:ai-assistance" class="front-matter">
+<h1 class="unnumbered" id="disclosure-of-ai-assistance">Disclosure of AI
+Assistance</h1>
+<p>OpenAI Codex assisted with source inspection, manuscript drafting and
+editorial revision, bibliography management, LaTeX preparation,
+publication-figure label revisions and document verification. Assistance
+also included execution of the existing foundation test harness and
+preparation of the source and verification records. The project’s
+development history separately records Claude assistance in the software
+and conceptual materials.</p>
+<p><strong>Scope of assistance.</strong> AI-assisted preparation
+produced wording, document structures and computational artefacts for
+examination. The verification transcript records the executed checks and
+their outputs. Mathematical arguments are assessed through the report’s
+definitions, assumptions and proofs, while executable checks assess
+finite instances and implementation behaviour. The disclosure identifies
+the tools used in preparing this report and the work to which they
+contributed.</p>
+<p><strong>Authorial responsibility.</strong> Wanhong HUANG directs the
+research scope, interpretation and dissemination of the report. The
+author retains responsibility for the substantive arguments, empirical
+and theoretical claims, references, attribution, permissions and
+approval of the released wording. The framework and software are
+attributed through their development records, and the cited literature
+supplies the intellectual context of the methods discussed.</p>
+</div>
+<div class="page-break" aria-hidden="true"></div>
+<h1 data-number="1" id="introduction"><span class="header-section-number">1</span> Introduction</h1>
+<p>Evidence-based policy making composes observation, interpretation,
+estimation, evaluation and authorised action. Observations arise under a
+collection design; interpretations specify the meanings of their terms;
+estimators infer conditions; evaluative operators apply standards; and
+authorised holders commit to actions. The relations among these
+activities determine the evidential grounds of a decision and the
+responsibilities attached to it.</p>
+<p>An architecture for policy practice specifies these relations
+together with the procedures through which they can be revised.
+Evidence, methods, public priorities and institutional arrangements
+supply inputs to that revision. A recorded architecture allows an
+engagement to retain the grounds of its estimates and decisions while
+accommodating alternative methods, readings and standards.</p>
+<p>This technical report develops <strong>kybernesis</strong>, a
+meta-foundation within Noetarium, the Science and Humanity
+Infrastructure. The meta-foundation supplies domain-independent
+interfaces for evidence-to-action processes. Domains provide substantive
+knowledge, and applications compose that knowledge for particular
+engagements. Cities, river basins and courts illustrate systems that can
+instantiate the framework.</p>
+<p>The architecture is declared as data: types, kinds of fact, stages,
+blocks, ports, laws and wires. Methods enter through adapters whose
+admission is assessed against the obligations of their blocks. A
+trajectory records computational results, observations, human entries,
+amendments, reviews and method choices. An ontology declaration
+specifies the kinds, axes and relations used to describe facts.</p>
+<p>The report develops the conceptual organisation of the loop, formal
+admission of architectures and methods, conditional transfer, and the
+recording of human and computational acts. Formal arguments and finite
+examples provide the mode of evaluation. A research programme connects
+the implemented foundation to evolutionary selection of policies,
+constitutional governance and empirical studies of policy practice.</p>
+<h2 data-number="1.1" id="policy-learning-and-compositional-methods"><span class="header-section-number">1.1</span> Policy learning and
+compositional methods</h2>
+<p>Evidence-based policy requires an argument connecting a mechanism to
+the supporting conditions of its target system <span class="citation" data-cites="cartwright2012">(<a href="#ref-cartwright2012" role="doc-biblioref">Cartwright and Hardie 2012</a>)</span>.
+Problem-driven iterative adaptation emphasises locally nominated
+problems, experimentation and feedback <span class="citation" data-cites="andrews2013">(<a href="#ref-andrews2013" role="doc-biblioref">Andrews, Pritchett, and Woolcock 2013</a>)</span>.
+Dynamic adaptive policy pathways organise contingent actions under deep
+uncertainty <span class="citation" data-cites="haasnoot2013">(<a href="#ref-haasnoot2013" role="doc-biblioref">Haasnoot et al.
+2013</a>)</span>. These approaches motivate an architecture that carries
+learning through appraisal, implementation and policy revision.</p>
+<p>Institutional analysis relates operational, collective-choice and
+constitutional decisions <span class="citation" data-cites="kiser1987">(<a href="#ref-kiser1987" role="doc-biblioref">Kiser and Ostrom 1987</a>)</span>. kybernesis uses
+these levels to organise the objects subject to revision: actions under
+a policy, policies under evaluative terms, and the terms and rules of
+the framework. Authority and legitimacy enter through the institutional
+arrangements declared for an engagement.</p>
+<p>Partially observable decision processes formalise action on beliefs
+and information gathering <span class="citation" data-cites="kaelbling1998">(<a href="#ref-kaelbling1998" role="doc-biblioref">Kaelbling, Littman, and Cassandra 1998</a>)</span>.
+Markov categories provide a compositional language for stochastic
+processes <span class="citation" data-cites="fritz2020">(<a href="#ref-fritz2020" role="doc-biblioref">Fritz 2020</a>)</span>, and
+categorical cybernetics studies processes interacting with environments
+and controllers <span class="citation" data-cites="capucci2022">(<a href="#ref-capucci2022" role="doc-biblioref">Capucci et al.
+2022</a>)</span>. Functorial data migration provides a
+schema-and-instance account of records and their transformations <span class="citation" data-cites="spivak2012">(<a href="#ref-spivak2012" role="doc-biblioref">Spivak 2012</a>)</span>. kybernesis draws on these
+structures to specify method admission, recorded human participation and
+a revisable ontology.</p>
+<h1 data-number="2" id="architecture-of-the-evidence-to-action-loop"><span class="header-section-number">2</span> Architecture of the
+evidence-to-action loop</h1>
+<h2 data-number="2.1" id="registers-and-declared-boundaries"><span class="header-section-number">2.1</span> Registers and declared
+boundaries</h2>
+<p>The framework organises its objects into registers that specify their
+roles in the relation between a system and its record. The
+<strong>ontological</strong> register refers to the system’s condition
+and realised action. The <strong>manifestational</strong> register holds
+evidence as traces of observation. The <strong>relational</strong>
+register holds interpretations, estimates, evaluations, rules and
+decisions. An estimated condition thus enters the record with its
+procedure of estimation and its evidential basis.</p>
+<p>Figure <a href="#fig:loop">1</a> presents the architecture.
+Collection produces traces under an observation mechanism.
+Interpretation reads their terms; estimation forms a belief under those
+readings; evaluation applies declared operators to the belief. Policy
+making takes up evaluations, considers proposals and transferred
+practices, and establishes a policy. A decision enters implementation,
+with subsequent observations supplying the next turn. Constitutional
+declarations provide terms, operators, standards and rules at the
+boundary of the operational loop.</p>
+<figure id="fig:loop">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDcwNiIgd2lkdGg9IjEyMDAiIGhlaWdodD0iNzA2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRoZSBsb29wIGZyb20gZXZpZGVuY2UgdG8gYWN0aW9uIGFjcm9zcyB0aGUgcmVnaXN0ZXJzIj4NCiAgPGRlZnM+DQogICAgPG1hcmtlciBpZD0iaW5rIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwxIEwxMCw1IEwwLDkgeiIgZmlsbD0iIzRBM0E1MiIvPjwvbWFya2VyPg0KICAgIDxtYXJrZXIgaWQ9Im1vc3MiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDEgTDEwLDUgTDAsOSB6IiBmaWxsPSIjNTU3QTVDIi8+PC9tYXJrZXI+DQogICAgPG1hcmtlciBpZD0ibGlsYWMiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDEgTDEwLDUgTDAsOSB6IiBmaWxsPSIjNzg2NEIwIi8+PC9tYXJrZXI+DQogICAgPG1hcmtlciBpZD0ib3JjaGlkIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwxIEwxMCw1IEwwLDkgeiIgZmlsbD0iIzlDNTU5MCIvPjwvbWFya2VyPg0KICAgIDxtYXJrZXIgaWQ9InJvc2UiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDEgTDEwLDUgTDAsOSB6IiBmaWxsPSIjQjg1NzdGIi8+PC9tYXJrZXI+DQogICAgPG1hcmtlciBpZD0ib3BlbiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMSBMMTAsNSBMMCw5IiBmaWxsPSJub25lIiBzdHJva2U9IiM3RDZBODYiIHN0cm9rZS13aWR0aD0iMS40Ii8+PC9tYXJrZXI+DQogICAgPHN0eWxlPg0KICAgICAgdGV4dCB7IGZvbnQtZmFtaWx5OiAnU291cmNlIFNlcmlmIDQnLCBHZW9yZ2lhLCAnQ2FtYnJpYSBNYXRoJywgJ1NUSVggVHdvIFRleHQnLCBzZXJpZjsgZmlsbDogIzJFMjIzMzsgfQ0KICAgICAgLmJhbmQgeyBmb250LXNpemU6IDEwLjVweDsgbGV0dGVyLXNwYWNpbmc6IDJweDsgZmlsbDogIzZCNUE4MjsgZm9udC13ZWlnaHQ6IDYwMDsgfQ0KICAgICAgLmggeyBmb250LXNpemU6IDE1cHg7IGZvbnQtd2VpZ2h0OiA2MDA7IHRleHQtYW5jaG9yOiBtaWRkbGU7IH0NCiAgICAgIC5tIHsgZm9udC1zaXplOiAxM3B4OyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9DQogICAgICAucyB7IGZvbnQtc2l6ZTogMTEuNXB4OyBmaWxsOiAjNUU0QzY4OyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9DQogICAgICAuaSB7IGZvbnQtc2l6ZTogMTEuNXB4OyBmb250LXN0eWxlOiBpdGFsaWM7IGZpbGw6ICM2RTVDNzg7IHRleHQtYW5jaG9yOiBtaWRkbGU7IH0NCiAgICAgIC5sYWIgeyBmb250LXNpemU6IDExcHg7IGZvbnQtc3R5bGU6IGl0YWxpYzsgZmlsbDogIzVFNEM2ODsgfQ0KICAgICAgLmtleSB7IGZvbnQtc2l6ZTogMTEuNXB4OyBmaWxsOiAjM0YyRDQ0OyB9DQogICAgICAuZXggeyBmb250LXNpemU6IDEyLjVweDsgZm9udC13ZWlnaHQ6IDYwMDsgfQ0KICAgICAgLmV4ZyB7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1zdHlsZTogaXRhbGljOyBmaWxsOiAjNkU1Qzc4OyB9DQogICAgICAuYm94IHsgZmlsbDogI0ZGRkZGRjsgc3Ryb2tlOiAjMkUyMjMzOyBzdHJva2Utd2lkdGg6IDE7IH0NCiAgICAgIC5ub3JtIHsgZmlsbDogI0ZDRjVGQTsgc3Ryb2tlOiAjOUM1NTkwOyBzdHJva2Utd2lkdGg6IDEuMjsgfQ0KICAgICAgLndvcmxkIHsgZmlsbDogI0ZGRkZGRjsgc3Ryb2tlOiAjNTU3QTVDOyBzdHJva2Utd2lkdGg6IDEuMTsgc3Ryb2tlLWRhc2hhcnJheTogNSAzOyB9DQogICAgICAuZmxvdyB7IGZpbGw6IG5vbmU7IHN0cm9rZTogIzRBM0E1Mjsgc3Ryb2tlLXdpZHRoOiAxLjI7IH0NCiAgICAgIC53ZmxvdyB7IGZpbGw6IG5vbmU7IHN0cm9rZTogIzU1N0E1Qzsgc3Ryb2tlLXdpZHRoOiAxLjM7IH0NCiAgICAgIC5uZmxvdyB7IGZpbGw6IG5vbmU7IHN0cm9rZTogIzlDNTU5MDsgc3Ryb2tlLXdpZHRoOiAxLjI7IH0NCiAgICAgIC5yZWFkIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjNzg2NEIwOyBzdHJva2Utd2lkdGg6IDEuNDsgc3Ryb2tlLWRhc2hhcnJheTogMS41IDMuNTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kOyB9DQogICAgICAuaW5xIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjQjg1NzdGOyBzdHJva2Utd2lkdGg6IDEuMzsgc3Ryb2tlLWRhc2hhcnJheTogNiA0OyB9DQogICAgICAuYm5kIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjN0Q2QTg2OyBzdHJva2Utd2lkdGg6IDEuMjsgc3Ryb2tlLWRhc2hhcnJheTogMyAyOyB9DQogICAgPC9zdHlsZT4NCiAgPC9kZWZzPg0KDQogIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjcwNiIgZmlsbD0iI0ZGRkZGRiIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC04MCkiPg0KDQogIDwhLS0gcmVnaXN0ZXJzIC0tPg0KICA8cmVjdCB4PSIwIiB5PSI4MCIgd2lkdGg9IjEyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjRjFFREY2Ii8+DQogIDxyZWN0IHg9IjAiIHk9IjIzOCIgd2lkdGg9IjEyMDAiIGhlaWdodD0iMzkwIiBmaWxsPSIjRkFGMkY3Ii8+DQogIDxyZWN0IHg9IjAiIHk9IjYzNiIgd2lkdGg9IjEyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjRjdGMkVBIi8+DQogIDx0ZXh0IGNsYXNzPSJiYW5kIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMSAxNTUpIHJvdGF0ZSgtOTApIj5PTlRPTE9HSUNBTDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImJhbmQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxIDQzMykgcm90YXRlKC05MCkiPlJFTEFUSU9OQUw8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJiYW5kIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMSA3MTEpIHJvdGF0ZSgtOTApIj5NQU5JRkVTVEFUSU9OQUw8L3RleHQ+DQoNCiAgPCEtLSBvbnRvbG9naWNhbCAtLT4NCiAgPHJlY3QgY2xhc3M9IndvcmxkIiB4PSI0MDAiIHk9IjExMiIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI4NCIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9ImgiIHg9IjUzMCIgeT0iMTM4Ij5TeXN0ZW08L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJtIiB4PSI1MzAiIHk9IjE2MiI+UywgIM+EIDogUyDiipcgQSDihpIgVCBTPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iaSIgeD0iNTMwIiB5PSIxODIiPnJlZmVycmVkIGNvbmRpdGlvbjwvdGV4dD4NCg0KICA8cmVjdCBjbGFzcz0id29ybGQiIHg9Ijg4MCIgeT0iMTEyIiB3aWR0aD0iMjQwIiBoZWlnaHQ9Ijg0IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iMTAwMCIgeT0iMTM4Ij5SZWFsaXNlZCBhY3Rpb248L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJtIiB4PSIxMDAwIiB5PSIxNjQiPmEg4oiIIEEsIGFzIGltcGxlbWVudGVkPC90ZXh0Pg0KDQogIDxwYXRoIGNsYXNzPSJ3ZmxvdyIgZD0iTTg4MCwxNTUgSDY2MiIgbWFya2VyLWVuZD0idXJsKCNtb3NzKSIvPg0KICA8dGV4dCBjbGFzcz0ibGFiIiB4PSI3NzEiIHk9IjE0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dHJhbnNpdGlvbiDPhDwvdGV4dD4NCiAgPHBhdGggY2xhc3M9IndmbG93IiBkPSJNNDAwLDE1NSBINDQgVjcwMCBINTgiIG1hcmtlci1lbmQ9InVybCgjbW9zcykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iNjQiIHk9IjE0NyI+b2JzZXJ2YXRpb24gz4k8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSI4Ij5kPC90c3Bhbj48L3RleHQ+DQoNCiAgPCEtLSByZWxhdGlvbmFsLCByb3cgQSAtLT4NCiAgPHJlY3QgY2xhc3M9Im5vcm0iIHg9IjYwIiB5PSIzMzAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNzYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJoIiB4PSIxMzUiIHk9IjM1MiI+Q29uc3RpdHV0aW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0icyIgeD0iMTM1IiB5PSIzNzEiPnRlcm1zLCByZWFkaW5ncyw8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJzIiB4PSIxMzUiIHk9IjM4NiI+b3BlcmF0b3JzLCBzdGFuZGFyZHMsPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0icyIgeD0iMTM1IiB5PSI0MDEiPnJ1bGVzPC90ZXh0Pg0KDQogIDxyZWN0IGNsYXNzPSJib3giIHg9IjI0NCIgeT0iMzMwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9Ijc2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iMzE5IiB5PSIzNTYiPkVzdGltYXRlZCBzdGF0ZTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im0iIHg9IjMxOSIgeT0iMzc5Ij5iIOKIiCBUIFM8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJpIiB4PSIzMTkiIHk9IjM5NyI+YSBmaW5kaW5nPC90ZXh0Pg0KDQogIDxyZWN0IGNsYXNzPSJib3giIHg9IjQyOCIgeT0iMzMwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9Ijc2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iNTAzIiB5PSIzNTYiPkV2YWx1YXRpb248L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJtIiB4PSI1MDMiIHk9IjM3OSI+Sjx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjkiPms8L3RzcGFuPihiOyDOuSwgz4MpIOKIiCBWPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iOSI+azwvdHNwYW4+PC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iaSIgeD0iNTAzIiB5PSIzOTciPmluIHBhcmFsbGVsPC90ZXh0Pg0KDQogIDxwYXRoIGQ9Ik01NzgsMzY4IEg2MTIiIHN0cm9rZT0iI0I5QTlDMiIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiIgZmlsbD0ibm9uZSIvPg0KICA8cmVjdCB4PSI2MTIiIHk9IjMwNiIgd2lkdGg9IjMzNCIgaGVpZ2h0PSIxMDQiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCOUE5QzIiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtZGFzaGFycmF5PSI0IDMiLz4NCiAgPHRleHQgY2xhc3M9ImV4ZyIgeD0iNjI0IiB5PSIzMjMiPmV4YW1wbGVzLCBkZWNsYXJlZCB3aXRoIHRoZWlyIG9wZXJhdG9yczwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImV4IiB4PSI2MjQiIHk9IjM0NSI+ZmVhdHVyZXM8L3RleHQ+PHRleHQgY2xhc3M9ImV4ZyIgeD0iNjk0IiB5PSIzNDUiPnJlc2lsaWVudCwgZ3JlZW4g4oCmPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iZXgiIHg9IjYyNCIgeT0iMzY4Ij5uZWVkczwvdGV4dD48dGV4dCBjbGFzcz0iZXhnIiB4PSI2OTQiIHk9IjM2OCI+YSBnYXAgdW5kZXIgYSBzdGFuZGFyZDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImV4IiB4PSI2MjQiIHk9IjM5MSI+cHJvYmxlbXM8L3RleHQ+PHRleHQgY2xhc3M9ImV4ZyIgeD0iNjk0IiB5PSIzOTEiPnN0YXRlcyB3YXJyYW50aW5nIGFjdGlvbjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImV4IiB4PSI4MjQiIHk9IjM0NSI+cmlza3M8L3RleHQ+PHRleHQgY2xhc3M9ImV4ZyIgeD0iODcwIiB5PSIzNDUiPmV4Y2VlZGFuY2U8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJleCIgeD0iODI0IiB5PSIzNjgiPmFzc2V0czwvdGV4dD48dGV4dCBjbGFzcz0iZXhnIiB4PSI4NzAiIHk9IjM2OCI+c3RyZW5ndGhzPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iZXhnIiB4PSI4NzAiIHk9IjM5MSI+4oCmPC90ZXh0Pg0KDQogIDwhLS0gcmVsYXRpb25hbCwgcm93IEIgLS0+DQogIDxyZWN0IGNsYXNzPSJib3giIHg9IjYwIiB5PSI0OTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNzYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJoIiB4PSIxMzUiIHk9IjUxNiI+SW50ZXJwcmV0YXRpb248L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJzIiB4PSIxMzUiIHk9IjUzNyI+cmVhZGluZ3MgzrksPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0icyIgeD0iMTM1IiB5PSI1NTMiPmVhY2ggd2l0aCBpdHMgc291cmNlPC90ZXh0Pg0KDQogIDxyZWN0IGNsYXNzPSJib3giIHg9IjI0NCIgeT0iNDkwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9Ijc2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iMzE5IiB5PSI1MTYiPkVzdGltYXRpb248L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJtIiB4PSIzMTkiIHk9IjU0MSI+zrUgOiBCIOKKlyBBIOKKlyDOqSDihpIgQjwvdGV4dD4NCg0KICA8cmVjdCBjbGFzcz0iYm94IiB4PSI2MTIiIHk9IjQ5MCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI3NiIgcng9IjMiIHN0cm9rZT0iI0I4NTc3RiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4NCiAgPHRleHQgY2xhc3M9ImgiIHg9IjY4NyIgeT0iNTE2Ij5Qb2xpY3kgbWFraW5nPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0icyIgeD0iNjg3IiB5PSI1MzciPnBvbGljeSBldm9sdXRpb248L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJpIiB4PSI2ODciIHk9IjU1MyI+bG9vcCAyPC90ZXh0Pg0KDQogIDxyZWN0IGNsYXNzPSJib3giIHg9Ijc5NiIgeT0iNDkwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9Ijc2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iODcxIiB5PSI1MTYiPlBvbGljeTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im0iIHg9Ijg3MSIgeT0iNTQxIj7PgCA6IFQgUyDihpIgVCBBPC90ZXh0Pg0KDQogIDxyZWN0IGNsYXNzPSJib3giIHg9Ijk4MCIgeT0iNDkwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9Ijc2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iMTA3MCIgeT0iNTE2Ij5EZWNpc2lvbjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InMiIHg9IjEwNzAiIHk9IjU0MSI+aW50ZXJ2ZW50aW9uIG9yIGlucXVpcnk8L3RleHQ+DQoNCiAgPCEtLSB0aGUgY29uc3RpdHV0aW9uJ3MgaW5wdXRzIC0tPg0KICA8cGF0aCBjbGFzcz0ibmZsb3ciIGQ9Ik0xMzUsNDA2IFY0ODgiIG1hcmtlci1lbmQ9InVybCgjb3JjaGlkKSIvPg0KICA8dGV4dCBjbGFzcz0ibGFiIiB4PSIxNDEiIHk9IjQ1MiI+dGVybXMsIHJlYWRpbmdzPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0ibmZsb3ciIGQ9Ik0xMzUsMzMwIFYyODggSDk2MyBWNDcwIEg3NTQgVjQ4OCIgbWFya2VyLWVuZD0idXJsKCNvcmNoaWQpIi8+DQogIDxwYXRoIGNsYXNzPSJuZmxvdyIgZD0iTTU0MCwyODggVjMyOCIgbWFya2VyLWVuZD0idXJsKCNvcmNoaWQpIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjMwMCIgeT0iMjgyIiBmaWxsPSIjOUM1NTkwIj5vcGVyYXRvcnMsIHN0YW5kYXJkczwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iOTY5IiB5PSI0MDIiIGZpbGw9IiM5QzU1OTAiPnJ1bGVzPC90ZXh0Pg0KDQogIDwhLS0gcmVhZGluZ3MgLS0+DQogIDxwYXRoIGNsYXNzPSJyZWFkIiBkPSJNMjEwLDU0MCBIMjQyIiBtYXJrZXItZW5kPSJ1cmwoI2xpbGFjKSIvPg0KICA8cGF0aCBjbGFzcz0icmVhZCIgZD0iTTIxMCw1MTIgSDIyNyBWMzEyIEg0NzAgVjMyOCIgbWFya2VyLWVuZD0idXJsKCNsaWxhYykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iMjQwIiB5PSIzMDYiIGZpbGw9IiM3ODY0QjAiPnJlYWRpbmdzPC90ZXh0Pg0KDQogIDwhLS0gcmVsYXRpb25hbCBmbG93cyAtLT4NCiAgPHBhdGggY2xhc3M9ImZsb3ciIGQ9Ik0zMTksNDkwIFY0MDgiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZmxvdyIgZD0iTTM5NCwzNjggSDQyNiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJmbG93IiBkPSJNNTYwLDQwNiBMNjMyLDQ4OCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjYwNCIgeT0iNDQ4Ij5ldmFsdWF0aW9uczwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImZsb3ciIGQ9Ik03NjIsNTE0IEg3OTQiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZmxvdyIgZD0iTTc5Niw1NDYgSDc2NCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJmbG93IiBkPSJNOTQ2LDUyOCBIOTc4IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCg0KICA8IS0tIGJvdW5kYXJ5IGlucHV0cyB0byBwb2xpY3kgbWFraW5nIC0tPg0KICA8cGF0aCBjbGFzcz0iYm5kIiBkPSJNNTkyLDUxMiBINjEwIiBtYXJrZXItZW5kPSJ1cmwoI29wZW4pIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjU4OCIgeT0iNTE2IiB0ZXh0LWFuY2hvcj0iZW5kIj5wcm9wb3NhbHM8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJibmQiIGQ9Ik01OTIsNTQ4IEg2MTAiIG1hcmtlci1lbmQ9InVybCgjb3BlbikiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iNTg4IiB5PSI1NTIiIHRleHQtYW5jaG9yPSJlbmQiPnRyYW5zZmVycmVkIHByYWN0aWNlPC90ZXh0Pg0KDQogIDwhLS0gdGhlIGJlbGllZjogdG8gYWN0IG9uLCBhbmQgaXRzIGVmZmVjdHMgdG8ganVkZ2UgdGhlIHBvbGljeSAtLT4NCiAgPHBhdGggY2xhc3M9ImZsb3ciIGQ9Ik0zOTQsNDAwIEg0MTEgVjU5NiBIODcxIFY1NjgiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZmxvdyIgZD0iTTY5MCw1OTYgVjU2OCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjUyMCIgeT0iNTkwIj5iZWxpZWY8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjY5NyIgeT0iNTkwIj5lZmZlY3RzPC90ZXh0Pg0KDQogIDwhLS0gaW5xdWlyeSAtLT4NCiAgPHBhdGggY2xhc3M9ImlucSIgZD0iTTEwNzAsNTY2IFY2MTIgSDE1MCBWNjQ4IiBtYXJrZXItZW5kPSJ1cmwoI3Jvc2UpIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjEwMDAiIHk9IjYyNSIgZmlsbD0iI0I4NTc3RiI+aW5xdWlyeTwvdGV4dD4NCg0KICA8IS0tIGV2aWRlbmNlIHJlYWQsIGFuZCBpdHMgd29yZHMgaW50ZXJwcmV0ZWQgLS0+DQogIDxwYXRoIGQ9Ik0zNDAsNjA2IFY2MTgiIHN0cm9rZT0iI0ZBRjJGNyIgc3Ryb2tlLXdpZHRoPSI3Ii8+DQogIDxwYXRoIGQ9Ik0zMDAsNjA2IFY2MTgiIHN0cm9rZT0iI0ZBRjJGNyIgc3Ryb2tlLXdpZHRoPSI3Ii8+DQogIDxwYXRoIGNsYXNzPSJmbG93IiBkPSJNMzQwLDY1MCBWNTY4IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iMzQ2IiB5PSI2NDQiPnRyYWNlczwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImZsb3ciIGQ9Ik0zMDAsNjUwIFY1ODggSDE2MCBWNTY4IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iMTcyIiB5PSI1ODIiPnRlcm1zPC90ZXh0Pg0KDQogIDwhLS0gY2FycmllZCBvdXQgLS0+DQogIDxwYXRoIGNsYXNzPSJ3ZmxvdyIgZD0iTTExNjAsNTI4IEgxMTgwIFYxNTUgSDExMjIiIG1hcmtlci1lbmQ9InVybCgjbW9zcykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE5MyAzNDApIHJvdGF0ZSgtOTApIiBmaWxsPSIjNTU3QTVDIj5pbXBsZW1lbnRhdGlvbjwvdGV4dD4NCg0KICA8IS0tIG1hbmlmZXN0YXRpb25hbCAtLT4NCiAgPHJlY3QgY2xhc3M9ImJveCIgeD0iNjAiIHk9IjY1MCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI5NiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9ImgiIHg9IjE1MCIgeT0iNjc2Ij5FdmlkZW5jZSBjb2xsZWN0aW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0icyIgeD0iMTUwIiB5PSI2OTgiPmRlc2lnbiBkPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibSIgeD0iMTUwIiB5PSI3MjAiPs+JPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iOSI+ZDwvdHNwYW4+IDogUyDihpIgVCDOqTwvdGV4dD4NCg0KICA8cmVjdCBjbGFzcz0iYm94IiB4PSIyOTAiIHk9IjY1MCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSI5NiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9ImgiIHg9IjQwMCIgeT0iNjc2Ij5FdmlkZW5jZTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InMiIHg9IjQwMCIgeT0iNjk4Ij50cmFjZXMgd2l0aCB0aGVpciBtZWNoYW5pc20sPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0icyIgeD0iNDAwIiB5PSI3MTQiPnByb3ZlbmFuY2UgYW5kIGN1c3RvZHk8L3RleHQ+DQoNCiAgPHBhdGggY2xhc3M9ImZsb3ciIGQ9Ik0yNDAsNzAwIEgyODgiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0ibGFiIiB4PSIyNjQiIHk9IjY5MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+eWllbGRzPC90ZXh0Pg0KDQogIDwhLS0ga2V5IC0tPg0KICA8cGF0aCBjbGFzcz0id2Zsb3ciIGQ9Ik01ODAsNjc2IEg2MTIiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI2MjAiIHk9IjY4MCI+Y2F1c2FsIChvbnRvbG9naWNhbCk8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJmbG93IiBkPSJNNzgwLDY3NiBIODEyIi8+PHRleHQgY2xhc3M9ImtleSIgeD0iODIwIiB5PSI2ODAiPnJlY29yZCAocmVsYXRpb25hbCk8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJuZmxvdyIgZD0iTTk0MCw2NzYgSDk3MiIvPjx0ZXh0IGNsYXNzPSJrZXkiIHg9Ijk4MCIgeT0iNjgwIj5jb25zdGl0dXRpb25hbCBkZWNsYXJhdGlvbjwvdGV4dD4NCiAgPHBhdGggY2xhc3M9InJlYWQiIGQ9Ik01ODAsNzAyIEg2MTIiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI2MjAiIHk9IjcwNiI+cmVhZGluZ3M8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJpbnEiIGQ9Ik03ODAsNzAyIEg4MTIiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI4MjAiIHk9IjcwNiI+aW5xdWlyeTwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImJuZCIgZD0iTTk0MCw3MDIgSDk3MiIgbWFya2VyLWVuZD0idXJsKCNvcGVuKSIvPjx0ZXh0IGNsYXNzPSJrZXkiIHg9Ijk4MCIgeT0iNzA2Ij5ib3VuZGFyeSBpbnB1dDwvdGV4dD4NCiAgPHJlY3QgeD0iNTgwIiB5PSI3MjAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxNCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I5QTlDMiIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+PHRleHQgY2xhc3M9ImtleSIgeD0iNjIwIiB5PSI3MzIiPm9wZXJhdG9yLWRlY2xhcmVkIGV4YW1wbGVzPC90ZXh0Pg0KICA8cmVjdCB4PSI4ODAiIHk9IjcyMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTU3QTVDIiBzdHJva2UtZGFzaGFycmF5PSI1IDMiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI5MjAiIHk9IjczMiI+b250b2xvZ2ljYWwgcmVmZXJlbmNlPC90ZXh0Pg0KICA8L2c+DQo8L3N2Zz4NCg==" style="width:100.0%" alt="Evidence-to-action architecture across ontological, manifestational and relational registers. Evaluation operators act on estimated states, while constitutional declarations, proposals and transferred practice enter through declared boundaries." />
+<figcaption>Figure 1. Evidence-to-action architecture across
+ontological, manifestational and relational registers. Evaluation
+operators act on estimated states, while constitutional declarations,
+proposals and transferred practice enter through declared
+boundaries.</figcaption>
+</figure>
+<p>Collection belongs within the loop because inquiry is an action. An
+action space can include interventions and inquiries, with
+implementation represented by a channel between a decision and its
+realisation. Observations of implementation then support assessment of
+what was realised. The collection design, provenance and selection
+mechanism accompany the resulting traces.</p>
+<h2 data-number="2.2" id="geometry-and-computational-representation"><span class="header-section-number">2.2</span> Geometry and computational
+representation</h2>
+<p>The framework treats geometry, duration, networks and language as
+structures declared by an instance. A turn specifies an order of
+operations. Policy versions and framework versions index their
+respective objects of revision. These declarations allow an engagement
+to use the spatial, temporal and disciplinary structures appropriate to
+its system.</p>
+<p>The implemented admission machinery uses finite labels and beliefs
+over finite states. An extension to another mathematical space requires
+a computational representation, the structure needed by its methods, and
+an account of approximation. These requirements connect a conceptual
+signature to the executable methods available for an engagement.</p>
+<h1 data-number="3" id="evolutionary-knowledge-production-and-governance"><span class="header-section-number">3</span> Evolutionary knowledge production
+and governance</h1>
+<h2 data-number="3.1" id="operational-learning-collective-choice-and-constitutional-revision"><span class="header-section-number">3.1</span> Operational learning,
+collective choice and constitutional revision</h2>
+<p>The nested loops in Figure <a href="#fig:governance-loops">2</a>
+organise the objects of learning and revision. The <strong>operational
+loop</strong> applies a policy to the current belief and incorporates
+observations. The <strong>collective-choice loop</strong> varies, judges
+and retains policies. The <strong>constitutional loop</strong>
+establishes the spaces, readings, operators, standards, kinds of fact
+and rules through which policies are generated and judged.</p>
+<figure id="fig:governance-loops">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDMwIDYyNCIgd2lkdGg9IjEwMzAiIGhlaWdodD0iNjI0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRocmVlIGxvb3BzIGF0IHRocmVlIHNwZWVkcyI+DQogIDxkZWZzPg0KICAgIDxtYXJrZXIgaWQ9ImluayIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMSBMMTAsNSBMMCw5IHoiIGZpbGw9IiM0QTNBNTIiLz48L21hcmtlcj4NCiAgICA8c3R5bGU+DQogICAgICB0ZXh0IHsgZm9udC1mYW1pbHk6ICdTb3VyY2UgU2VyaWYgNCcsIEdlb3JnaWEsICdDYW1icmlhIE1hdGgnLCAnU1RJWCBUd28gVGV4dCcsIHNlcmlmOyBmaWxsOiAjMkUyMjMzOyB9DQogICAgICAuaCB7IGZvbnQtc2l6ZTogMTVweDsgZm9udC13ZWlnaHQ6IDYwMDsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfQ0KICAgICAgLmMgeyBmb250LXNpemU6IDEycHg7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICMzRjJENDQ7IH0NCiAgICAgIC5rIHsgZm9udC1zaXplOiAxMS41cHg7IGZvbnQtc3R5bGU6IGl0YWxpYzsgZmlsbDogIzZFNUM3ODsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfQ0KICAgICAgLnRhZyB7IGZvbnQtc2l6ZTogMTFweDsgbGV0dGVyLXNwYWNpbmc6IDEuMnB4OyBmaWxsOiAjQjg1NzdGOyBmb250LXdlaWdodDogNjAwOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9DQogICAgICAubCB7IGZvbnQtc2l6ZTogMTEuNXB4OyBmaWxsOiAjM0YyRDQ0OyB9DQogICAgICAubGIgeyBmb250LXNpemU6IDExLjVweDsgZmlsbDogIzJFMjIzMzsgZm9udC13ZWlnaHQ6IDYwMDsgfQ0KICAgICAgLmxhYiB7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1zdHlsZTogaXRhbGljOyBmaWxsOiAjNUU0QzY4OyB9DQogICAgICAuYXJjIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjNEEzQTUyOyBzdHJva2Utd2lkdGg6IDEuMjsgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgPHJlY3Qgd2lkdGg9IjEwMzAiIGhlaWdodD0iNjI0IiBmaWxsPSIjRkZGRkZGIi8+DQoNCiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjMyMCIgcng9IjM3MCIgcnk9IjI5MCIgZmlsbD0iI0YxRURGNiIgc3Ryb2tlPSIjNzg2NEIwIiBzdHJva2Utd2lkdGg9IjEuNCIvPg0KICA8ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzIwIiByeD0iMjU1IiByeT0iMTk4IiBmaWxsPSIjRkFGMkY3IiBzdHJva2U9IiM5QzU1OTAiIHN0cm9rZS13aWR0aD0iMS40Ii8+DQogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSIzMjAiIHJ4PSIxMzIiIHJ5PSIxMDAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzRBM0E1MiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4NCg0KICA8IS0tIGNpcmN1bGF0aW9uOiBjbG9ja3dpc2UgLS0+DQogIDxwYXRoIGQ9Ik0zOTQsMzAgTDQwOCwzMCIgc3Ryb2tlPSIjNzg2NEIwIiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGQ9Ik00MDYsNjEwIEwzOTIsNjEwIiBzdHJva2U9IiM3ODY0QjAiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHBhdGggZD0iTTM5NCwxMjIgTDQwOCwxMjIiIHN0cm9rZT0iIzlDNTU5MCIgc3Ryb2tlLXdpZHRoPSIxLjYiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBkPSJNNDA2LDUxOCBMMzkyLDUxOCIgc3Ryb2tlPSIjOUM1NTkwIiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGQ9Ik0zOTQsMjIwIEw0MDgsMjIwIiBzdHJva2U9IiM0QTNBNTIiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHBhdGggZD0iTTQwNiw0MjAgTDM5Miw0MjAiIHN0cm9rZT0iIzRBM0E1MiIgc3Ryb2tlLXdpZHRoPSIxLjYiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KDQogIDwhLS0gbG9vcCAxIC0tPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iNDAwIiB5PSIyOTgiPjEgwrcgT3BlcmF0aW9uYWw8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJjIiB4PSI0MDAiIHk9IjMxOCI+cG9saWN5IGFwcGxpY2F0aW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iayIgeD0iNDAwIiB5PSIzNDAiPnJldmlzZXMgZGVjaXNpb25zPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iayIgeD0iNDAwIiB5PSIzNTciPm9uZSB0dXJuIHBlciBkZWNpc2lvbjwvdGV4dD4NCg0KICA8IS0tIGxvb3AgMiAtLT4NCiAgPHRleHQgY2xhc3M9ImgiIHg9IjQwMCIgeT0iMTUwIj4yIMK3IENvbGxlY3RpdmUgY2hvaWNlPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iayIgeD0iNDAwIiB5PSIxNzAiPnJldmlzZXMgcG9saWNpZXMgwrcgb25lIHR1cm4gcGVyIHBvbGljeSB2ZXJzaW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idGFnIiB4PSI0MDAiIHk9IjE5MSI+S05PV0xFREdFIFBST0RVQ1RJT048L3RleHQ+DQoNCiAgPHRleHQgY2xhc3M9ImxiIiB4PSIxNjAiIHk9IjI4NCI+dmFyaWF0aW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibCIgeD0iMTYwIiB5PSIzMDAiPnBlcnNvbnMsPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibCIgeD0iMTYwIiB5PSIzMTUiPmNvbW11bml0aWVzLDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjE2MCIgeT0iMzMwIj5tb2RlbHMsPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibCIgeD0iMTYwIiB5PSIzNDUiPnRyYW5zZmVycmVkPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibCIgeD0iMTYwIiB5PSIzNjAiPnByYWN0aWNlPC90ZXh0Pg0KDQogIDx0ZXh0IGNsYXNzPSJsYiIgeD0iNTQwIiB5PSIyOTIiPnNlbGVjdGlvbjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjU0MCIgeT0iMzA4Ij5lZmZlY3RzIGFnYWluc3Q8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJsIiB4PSI1NDAiIHk9IjMyMyI+Y291bnRlcmZhY3R1YWxzOzwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjU0MCIgeT0iMzM4Ij5oZWxkLW91dDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjU0MCIgeT0iMzUzIj5jb25maXJtYXRpb248L3RleHQ+DQoNCiAgPHRleHQgY2xhc3M9ImMiIHg9IjQwMCIgeT0iNDUyIj48dHNwYW4gZm9udC13ZWlnaHQ9IjYwMCI+cmV0ZW50aW9uPC90c3Bhbj4gd2l0aCBsaW5lYWdlIGFuZCBzdGFuZGluZzs8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJjIiB4PSI0MDAiIHk9IjQ2OCI+cmV0aXJlbWVudCBhZnRlciByZXBlYXRlZCBpbmVmZmljYWN5PC90ZXh0Pg0KDQogIDwhLS0gbG9vcCAzIC0tPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iNDAwIiB5PSI2MiI+MyDCtyBDb25zdGl0dXRpb25hbDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImsiIHg9IjQwMCIgeT0iODIiPnJldmlzZXMgdGhlIGZyYW1ld29yayDCtyBvbmUgdHVybiBwZXIgZnJhbWV3b3JrIHZlcnNpb248L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJ0YWciIHg9IjQwMCIgeT0iMTAzIj5HT1ZFUk5BTkNFPC90ZXh0Pg0KDQogIDx0ZXh0IGNsYXNzPSJsYiIgeD0iNDYiIHk9IjI2OCI+cmV2aXNhYmxlPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibCIgeD0iNDYiIHk9IjI4NCI+c3BhY2VzIFMsIEE8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJsIiB4PSI0NiIgeT0iMjk5Ij5yZWFkaW5nczwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjQ2IiB5PSIzMTQiPm9wZXJhdG9yczwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjQ2IiB5PSIzMjkiPnN0YW5kYXJkczwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjQ2IiB5PSIzNDQiPmtpbmRzIG9mIGZhY3Q8L3RleHQ+DQoNCiAgPHRleHQgY2xhc3M9ImxiIiB4PSI2NjQiIHk9IjI2OCI+cnVsZXMgb2YgY2hhbmdlPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibCIgeD0iNjY0IiB5PSIyODQiPnByb3Bvc2FsIHJpZ2h0czwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjY2NCIgeT0iMjk5Ij5qdWRnZW1lbnQgcmlnaHRzPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibCIgeD0iNjY0IiB5PSIzMTQiPmFkbWlzc2lvbiBydWxlczwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImwiIHg9IjY2NCIgeT0iMzI5Ij5zZWFsaW5nPC90ZXh0Pg0KDQogIDx0ZXh0IGNsYXNzPSJjIiB4PSI0MDAiIHk9IjU0OCI+dmVyc2lvbnM6IHJlY29yZHMgY2FycmllZCBieSDOoyDiiqMgzpQ8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJ0YWciIHg9IjQwMCIgeT0iNTY4Ij5UUkFOU0lUSU9OIEJFVFdFRU4gVkVSU0lPTlM8L3RleHQ+DQoNCiAgPCEtLSBleGNoYW5nZXMgYmV0d2VlbiBsb29wcyAtLT4NCiAgPHBhdGggY2xhc3M9ImFyYyIgZD0iTTQ4OCwyNDAgTDU2MCwxNzIiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0ibGFiIiB4PSI1MjQiIHk9IjIxNiI+b3V0Y29tZXM8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcmMiIGQ9Ik0yNDAsMTcyIEwzMTIsMjQwIiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iMjAzIiB5PSIyMjAiPm5ldyB2ZXJzaW9uPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJjIiBkPSJNODYsNDYyIEwxNzMsNDIyIiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iMTEwIiB5PSI0OTIiPnJ1bGVzPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJjIiBkPSJNNjI0LDQyMiBMNzE0LDQ2MiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjU5MiIgeT0iNDk0Ij5leHByZXNzaXZlIGxpbWl0czwvdGV4dD4NCg0KICA8IS0tIGFub3RoZXIgcGxhY2UgLS0+DQogIDxlbGxpcHNlIGN4PSI5MzUiIGN5PSIzMjAiIHJ4PSI4MCIgcnk9IjYzIiBmaWxsPSIjRjFFREY2IiBzdHJva2U9IiM3ODY0QjAiIHN0cm9rZS13aWR0aD0iMS4yIi8+DQogIDxlbGxpcHNlIGN4PSI5MzUiIGN5PSIzMjAiIHJ4PSI1NSIgcnk9IjQzIiBmaWxsPSIjRkFGMkY3IiBzdHJva2U9IiM5QzU1OTAiIHN0cm9rZS13aWR0aD0iMS4yIi8+DQogIDxlbGxpcHNlIGN4PSI5MzUiIGN5PSIzMjAiIHJ4PSIyOSIgcnk9IjIyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM0QTNBNTIiIHN0cm9rZS13aWR0aD0iMS4yIi8+DQogIDxwYXRoIGNsYXNzPSJhcmMiIGQ9Ik03NzYsMzIwIEg4NTEiIG1hcmtlci1zdGFydD0idXJsKCNpbmspIiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iODEzIiB5PSIzMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnRyYW5zZmVyPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iayIgeD0iOTM1IiB5PSI0MDYiPmFub3RoZXIgcmVsYXRpb25hbCBzeXN0ZW08L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJ0YWciIHg9IjkzNSIgeT0iNDI4Ij5UUkFOU0lUSU9OPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idGFnIiB4PSI5MzUiIHk9IjQ0NCI+QkVUV0VFTiBTWVNURU1TPC90ZXh0Pg0KPC9zdmc+DQo=" style="width:100.0%" alt="Operational learning, collective choice and constitutional revision. The enclosing loops supply the evaluative terms and rules of the enclosed processes; schema migration and transfer connect framework versions and relational systems." />
+<figcaption>Figure 2. Operational learning, collective choice and
+constitutional revision. The enclosing loops supply the evaluative terms
+and rules of the enclosed processes; schema migration and transfer
+connect framework versions and relational systems.</figcaption>
+</figure>
+<p>An engagement can contain operational decisions under a standing
+policy and policy versions under standing evaluative terms. The record
+identifies the policy, readings, operators and standards used for an
+act. This indexing supports reconsideration of earlier evidence under an
+explicitly declared configuration.</p>
+<p>Evolutionary knowledge production comprises variation, selection and
+retention under declared rules. Algorithms, practitioners, communities
+and language models can propose alternatives. Selection requires an
+evaluative procedure and authority to retain an alternative. Retention
+associates the adopted policy with the grounds of its admission. An
+evolutionary optimiser can participate through these interfaces.</p>
+<h2 data-number="3.2" id="policy-representation-and-selection"><span class="header-section-number">3.2</span> Policy representation and
+selection</h2>
+<p>A policy family relates a space of parameters
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+a belief object
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+and an action object
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+Its deterministic signature is given in Equation <a href="#eq:policy-family">1</a>.</p>
+<div id="eq:policy-family" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>:</mo><mi>P</mi><mo>×</mo><mi>B</mi><mo>→</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\pi:P\times B\longrightarrow A.
+</annotation></semantics></math> <span class="equation-number">(1)</span></p>
+</div>
+<p>A randomised policy uses a space of action laws as its codomain. The
+proposed evolutionary module operates on populations of policy
+parameters and an available record
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℛ</mi><annotation encoding="application/x-tex">\mathcal R</annotation></semantics></math>.
+Equation <a href="#eq:policy-selection">2</a> specifies its interface,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝖳</mi><annotation encoding="application/x-tex">\mathsf T</annotation></semantics></math>
+represents uncertainty in variation or selection.</p>
+<div id="eq:policy-selection" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Π</mi><mo>:</mo><mo>Pop</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>ℛ</mi><mo>→</mo><mi>𝖳</mi><mo>Pop</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\Pi:\operatorname{Pop}(P)\times\mathcal R
+\longrightarrow\mathsf T\operatorname{Pop}(P).
+</annotation></semantics></math> <span class="equation-number">(2)</span></p>
+</div>
+<p>The implemented foundation provides block methods and recorded
+choices among them. The policy-selection interface defines an extension
+whose admission obligations include policy representation, evaluative
+procedures and the evidential basis of retention. The needs domain
+supplies an implemented precedent in evolutionary discovery of
+statements of need, with a protocol appropriate to that inferential
+task.</p>
+<h2 data-number="3.3" id="selection-and-confirmation-evidence"><span class="header-section-number">3.3</span> Selection and confirmation
+evidence</h2>
+<p>Adaptive search requires an account of how candidate generation uses
+evaluation data. The reusable-holdout literature provides procedures for
+repeated adaptive consultation of validation data under specified
+conditions <span class="citation" data-cites="dwork2015">(<a href="#ref-dwork2015" role="doc-biblioref">Dwork et al.
+2015</a>)</span>. Online testing with e-values provides error control
+for streams of hypotheses under dependence, conditional on valid test
+quantities <span class="citation" data-cites="xu2024">(<a href="#ref-xu2024" role="doc-biblioref">Xu and Ramdas 2024</a>)</span>.
+These conditions form part of the admission requirements of a selection
+procedure.</p>
+<p>The needs protocol assigns whole clusters to discovery, validation
+and confirmation. Search uses discovery data and consults validation
+through a budgeted Thresholdout mechanism. Confirmation tests admitted
+statements in order, using an online procedure and a sealed journal. The
+search reads discovery and validation results; confirmation results
+remain in a separate assessment channel. A permutation check compares
+populations and archives under alternative confirmation outcomes. The
+theory note states the bounded-query approximation and the role of
+stability screens.</p>
+<p>For policy evolution, a selection protocol must declare the
+hypothesis, estimand, exploratory credit, confirmation evidence and test
+order. Assessment of deployed policies additionally requires a
+counterfactual design, implementation measures, delayed outcomes and
+distributional effects. The record provides the history through which
+those inferential choices can be examined.</p>
+<h1 data-number="4" id="evaluation-of-state-meaning-and-value"><span class="header-section-number">4</span> Evaluation of state, meaning and
+value</h1>
+<h2 data-number="4.1" id="operators-and-uptake"><span class="header-section-number">4.1</span> Operators and uptake</h2>
+<p>An evaluation applies a declared operator to a belief under readings
+and, where applicable, a standard. Equation <a href="#eq:evaluation">3</a> defines the operator’s output in its value
+space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>k</mi></msub><annotation encoding="application/x-tex">V_k</annotation></semantics></math>.</p>
+<div id="eq:evaluation" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><msub><mi>J</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>;</mo><mi>ι</mi><mo>,</mo><msub><mi>σ</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><msub><mi>V</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">v_k=J_k(b;\iota,\sigma_k)\in V_k.
+</annotation></semantics></math> <span class="equation-number">(3)</span></p>
+</div>
+<p>The belief
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+carries state uncertainty;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ι</mi><annotation encoding="application/x-tex">\iota</annotation></semantics></math>
+specifies readings of open terms; and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\sigma_k</annotation></semantics></math>
+supplies the standard with its holder. These arguments locate epistemic,
+semantic and normative commitments within the evaluation. Figure <a href="#fig:evaluation">3</a> presents the operators in parallel.
+Features, needs, problems, risks and assets are examples declared with
+their operators. A composite operator can express a need calculated from
+a feature.</p>
+<figure id="fig:evaluation">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjYwIDU1NiIgd2lkdGg9IjEyNjAiIGhlaWdodD0iNTU2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkV2YWx1YXRpb246IG9wZXJhdG9ycyBvbiB0aGUgZXN0aW1hdGVkIHN0YXRlLCBpbiBwYXJhbGxlbCI+DQogIDxkZWZzPg0KICAgIDxtYXJrZXIgaWQ9ImluayIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMSBMMTAsNSBMMCw5IHoiIGZpbGw9IiM0QTNBNTIiLz48L21hcmtlcj4NCiAgICA8bWFya2VyIGlkPSJsaWxhYyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMSBMMTAsNSBMMCw5IHoiIGZpbGw9IiM3ODY0QjAiLz48L21hcmtlcj4NCiAgICA8bWFya2VyIGlkPSJvcmNoaWQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDEgTDEwLDUgTDAsOSB6IiBmaWxsPSIjOUM1NTkwIi8+PC9tYXJrZXI+DQogICAgPHN0eWxlPg0KICAgICAgdGV4dCB7IGZvbnQtZmFtaWx5OiAnU291cmNlIFNlcmlmIDQnLCBHZW9yZ2lhLCAnQ2FtYnJpYSBNYXRoJywgJ1NUSVggVHdvIFRleHQnLCBzZXJpZjsgZmlsbDogIzJFMjIzMzsgfQ0KICAgICAgLmggeyBmb250LXNpemU6IDE1cHg7IGZvbnQtd2VpZ2h0OiA2MDA7IHRleHQtYW5jaG9yOiBtaWRkbGU7IH0NCiAgICAgIC5tIHsgZm9udC1zaXplOiAxM3B4OyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9DQogICAgICAucyB7IGZvbnQtc2l6ZTogMTEuNXB4OyBmaWxsOiAjNUU0QzY4OyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9DQogICAgICAuaSB7IGZvbnQtc2l6ZTogMTEuNXB4OyBmb250LXN0eWxlOiBpdGFsaWM7IGZpbGw6ICM2RTVDNzg7IHRleHQtYW5jaG9yOiBtaWRkbGU7IH0NCiAgICAgIC5sYWIgeyBmb250LXNpemU6IDExLjVweDsgZm9udC1zdHlsZTogaXRhbGljOyB9DQogICAgICAudGggeyBmb250LXNpemU6IDExcHg7IGZvbnQtc3R5bGU6IGl0YWxpYzsgZmlsbDogIzZFNUM3ODsgfQ0KICAgICAgLmV4IHsgZm9udC1zaXplOiAxM3B4OyBmb250LXdlaWdodDogNjAwOyB9DQogICAgICAuZyB7IGZvbnQtc2l6ZTogMTJweDsgZmlsbDogIzNGMkQ0NDsgfQ0KICAgICAgLnYgeyBmb250LXNpemU6IDEyLjVweDsgfQ0KICAgICAgLnNjIHsgZm9udC1zaXplOiAxMnB4OyBmb250LXN0eWxlOiBpdGFsaWM7IGZpbGw6ICM1RTRDNjg7IH0NCiAgICAgIC5ib3ggeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICMyRTIyMzM7IHN0cm9rZS13aWR0aDogMTsgfQ0KICAgICAgLmZsb3cgeyBmaWxsOiBub25lOyBzdHJva2U6ICM0QTNBNTI7IHN0cm9rZS13aWR0aDogMS4yOyB9DQogICAgICAuZmFuIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjNEEzQTUyOyBzdHJva2Utd2lkdGg6IDE7IH0NCiAgICA8L3N0eWxlPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjU1NiIgZmlsbD0iI0ZGRkZGRiIvPg0KDQogIDwhLS0gdGhlIHRocmVlIGFyZ3VtZW50cyAtLT4NCiAgPHRleHQgY2xhc3M9ImkiIHg9IjEzMCIgeT0iMjIyIj5lc3RpbWF0ZWQgc3RhdGU8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJib3giIHg9IjYwIiB5PSIyMzIiIHdpZHRoPSIxNDAiIGhlaWdodD0iNTYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJtIiB4PSIxMzAiIHk9IjI2NSIgZm9udC1zaXplPSIxNSI+YiDiiIggVCBTPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iZmxvdyIgZD0iTTIwMCwyNjAgSDI5OCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjI0OSIgeT0iMjUxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNEEzQTUyIj5zdGF0ZTwvdGV4dD4NCg0KICA8cmVjdCB4PSIzMzAiIHk9IjQ2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjU0IiByeD0iMyIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjNzg2NEIwIiBzdHJva2Utd2lkdGg9IjEuMiIvPg0KICA8dGV4dCBjbGFzcz0iaCIgeD0iNDEwIiB5PSI3MCI+cmVhZGluZ3Mgzrk8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJzIiB4PSI0MTAiIHk9Ijg5Ij5lYWNoIHdpdGggaXRzIHNvdXJjZTwvdGV4dD4NCiAgPHBhdGggZD0iTTQxMCwxMDAgVjE5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzg2NEIwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iMS41IDMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2xpbGFjKSIvPg0KICA8dGV4dCBjbGFzcz0ibGFiIiB4PSI0MTgiIHk9IjE1NCIgZmlsbD0iIzc4NjRCMCI+bWVhbmluZzwvdGV4dD4NCg0KICA8cmVjdCB4PSIzMzAiIHk9IjQyMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI1NCIgcng9IjMiIGZpbGw9IiNGQ0Y1RkEiIHN0cm9rZT0iIzlDNTU5MCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4NCiAgPHRleHQgY2xhc3M9ImgiIHg9IjQxMCIgeT0iNDQ0Ij5zdGFuZGFyZHMgz4M8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJzIiB4PSI0MTAiIHk9IjQ2MyI+ZWFjaCB3aXRoIGl0cyBob2xkZXI8L3RleHQ+DQogIDxwYXRoIGQ9Ik00MTAsNDIwIFYzMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlDNTU5MCIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjb3JjaGlkKSIvPg0KICA8dGV4dCBjbGFzcz0ibGFiIiB4PSI0MTgiIHk9IjM3NSIgZmlsbD0iIzlDNTU5MCI+dmFsdWU8L3RleHQ+DQoNCiAgPCEtLSB0aGUgb3BlcmF0b3JzIC0tPg0KICA8cmVjdCBjbGFzcz0iYm94IiB4PSIzMDAiIHk9IjIwMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIzIiBzdHJva2Utd2lkdGg9IjEuMyIvPg0KICA8dGV4dCB4PSI0MTAiIHk9IjI1NCIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Sjx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjEyIj5rPC90c3Bhbj4oYjsgzrksIM+DKTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InMiIHg9IjQxMCIgeT0iMjc5Ij5vbmUgb3BlcmF0b3IgcGVyIGV2YWx1YXRpb248L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJpIiB4PSI0MTAiIHk9IjI5OCI+ZGV0ZXJtaW5pc3RpYzwvdGV4dD4NCg0KICA8IS0tIHRoZSBmYW46IHdoYXQgZWFjaCBvcGVyYXRvciB5aWVsZHMgLS0+DQogIDxwYXRoIGNsYXNzPSJmYW4iIGQ9Ik01MjAsMjM2IEM1NzAsMjM2IDU4MCwxNDYgNjMwLDE0NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJmYW4iIGQ9Ik01MjAsMjQ4IEM1NzAsMjQ4IDU4MCwxOTIgNjMwLDE5MiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJmYW4iIGQ9Ik01MjAsMjYwIEM1NzAsMjYwIDU4MCwyMzggNjMwLDIzOCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJmYW4iIGQ9Ik01MjAsMjcyIEM1NzAsMjcyIDU4MCwyODQgNjMwLDI4NCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJmYW4iIGQ9Ik01MjAsMjg0IEM1NzAsMjg0IDU4MCwzMzAgNjMwLDMzMCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQoNCiAgPHJlY3QgeD0iNjIwIiB5PSI5NiIgd2lkdGg9IjQ2MCIgaGVpZ2h0PSIyNjIiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCOUE5QzIiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtZGFzaGFycmF5PSI0IDMiLz4NCiAgPHRleHQgY2xhc3M9InRoIiB4PSI2MzYiIHk9IjExOCI+ZXhhbXBsZXMsIGRlY2xhcmVkIHdpdGggdGhlaXIgb3BlcmF0b3JzPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idGgiIHg9Ijg5MCIgeT0iMTE4Ij5WPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iOCI+azwvdHNwYW4+PC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idGgiIHg9IjEwMDAiIHk9IjExOCI+c2NhbGU8L3RleHQ+DQoNCiAgPHRleHQgY2xhc3M9ImV4IiB4PSI2NDAiIHk9IjE1MCI+ZmVhdHVyZXM8L3RleHQ+PHRleHQgY2xhc3M9ImciIHg9IjcyNCIgeT0iMTUwIj5hIHJlYWRpbmcgb2Yg4oCccmVzaWxpZW504oCdPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idiIgeD0iODkwIiB5PSIxNTAiPuKEnTx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjkiPuKJpTA8L3RzcGFuPjwvdGV4dD48dGV4dCBjbGFzcz0ic2MiIHg9IjEwMDAiIHk9IjE1MCI+cmF0aW88L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJleCIgeD0iNjQwIiB5PSIxOTYiPm5lZWRzPC90ZXh0Pjx0ZXh0IGNsYXNzPSJnIiB4PSI3MjQiIHk9IjE5NiI+YSBnYXAgdW5kZXIgYSBzdGFuZGFyZDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InYiIHg9Ijg5MCIgeT0iMTk2Ij57bWV0LCB1bm1ldH08L3RleHQ+PHRleHQgY2xhc3M9InNjIiB4PSIxMDAwIiB5PSIxOTYiPm5vbWluYWw8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJleCIgeD0iNjQwIiB5PSIyNDIiPnByb2JsZW1zPC90ZXh0Pjx0ZXh0IGNsYXNzPSJnIiB4PSI3MjQiIHk9IjI0MiI+c3RhdGVzIHdhcnJhbnRpbmcgYWN0aW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idiIgeD0iODkwIiB5PSIyNDIiPkwoRyk8L3RleHQ+PHRleHQgY2xhc3M9InNjIiB4PSIxMDAwIiB5PSIyNDIiPm5vbWluYWw8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJleCIgeD0iNjQwIiB5PSIyODgiPnJpc2tzPC90ZXh0Pjx0ZXh0IGNsYXNzPSJnIiB4PSI3MjQiIHk9IjI4OCI+ZXhjZWVkYW5jZSBwcm9iYWJpbGl0eTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InYiIHg9Ijg5MCIgeT0iMjg4Ij5bMCwgMV08L3RleHQ+PHRleHQgY2xhc3M9InNjIiB4PSIxMDAwIiB5PSIyODgiPmFic29sdXRlPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iZXgiIHg9IjY0MCIgeT0iMzM0Ij5hc3NldHM8L3RleHQ+PHRleHQgY2xhc3M9ImciIHg9IjcyNCIgeT0iMzM0Ij5zdHJlbmd0aHMsIHJhbmtlZDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InYiIHg9Ijg5MCIgeT0iMzM0Ij57MSwg4oCmLCA1fTwvdGV4dD48dGV4dCBjbGFzcz0ic2MiIHg9IjEwMDAiIHk9IjMzNCI+b3JkaW5hbDwvdGV4dD4NCg0KICA8IS0tIHVwdGFrZSAtLT4NCiAgPHBhdGggY2xhc3M9ImZsb3ciIGQ9Ik0xMDgwLDI2MCBIMTEwOCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxyZWN0IGNsYXNzPSJib3giIHg9IjExMTAiIHk9IjIxNiIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI4OCIgcng9IjMiIHN0cm9rZT0iI0I4NTc3RiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4NCiAgPHRleHQgY2xhc3M9ImgiIHg9IjExNzUiIHk9IjI0MiI+UG9saWN5IG1ha2luZzwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InMiIHg9IjExNzUiIHk9IjI2MyI+dXB0YWtlOiBhIGhvbGRlcuKAmXM8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJzIiB4PSIxMTc1IiB5PSIyNzkiPmNvbW1pdG1lbnQgdG8gYWN0PC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0icyIgeD0iMTE3NSIgeT0iMjk1Ij5vbiBhbiBldmFsdWF0aW9uPC90ZXh0Pg0KDQogIDwhLS0gY29tcG9zaXRlIG9wZXJhdG9yIC0tPg0KICA8dGV4dCBjbGFzcz0idGgiIHg9IjYzNiIgeT0iNDE0Ij5jb21wb3NpdGUgb3BlcmF0b3I8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJtIiB4PSI2ODAiIHk9IjQ3MCI+VCBTPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibSIgeD0iODYwIiB5PSI0NzAiPlQgRjx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjkiPs65PC90c3Bhbj48L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJtIiB4PSIxMDQwIiB5PSI0NzAiPlY8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSI5Ij5uZWVkPC90c3Bhbj48L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJmbG93IiBkPSJNNzAyLDQ2NSBIODM0IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iNzY4IiB5PSI0NTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlTPhjx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjgiPs65PC90c3Bhbj48L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJmbG93IiBkPSJNODg2LDQ2NSBIMTAxMiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9Ijk0OSIgeT0iNDU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5nYXA8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSI4Ij7PgzwvdHNwYW4+PC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iZmxvdyIgZD0iTTY4Niw0NzggQzcyMCw1MzAgMTAwMCw1MzAgMTAzNiw0ODAiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0ibGFiIiB4PSI4NjAiIHk9IjUzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Sjx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjgiPm5lZWQ8L3RzcGFuPiA9IGdhcDx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjgiPs+DPC90c3Bhbj4g4oiYIFTPhjx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjgiPs65PC90c3Bhbj48L3RleHQ+DQo8L3N2Zz4NCg==" style="width:100.0%" alt="Evaluation operators with declared beliefs, readings, standards, value spaces and scales. Uptake records a holder’s commitment to respond to an evaluation within policy making." />
+<figcaption>Figure 3. Evaluation operators with declared beliefs,
+readings, standards, value spaces and scales. Uptake records a holder’s
+commitment to respond to an evaluation within policy
+making.</figcaption>
+</figure>
+<p>An <strong>uptake</strong> associates an evaluation with a holder’s
+commitment to act. The relation between evaluation and uptake makes
+priorities, authority and affected parties available for examination. A
+recorded evaluation can persist as a finding while holders deliberate
+over its uptake.</p>
+<h2 data-number="4.2" id="standing-and-measure"><span class="header-section-number">4.2</span> Standing and measure</h2>
+<p>A conclusion carries a standing and an applicable measure. Standing
+records how a claim fares under admissible readings: clear, arguable,
+untenable or undecided. Measures include probabilities, intervals and
+estimates with error. A declared standard combines the components
+through a minimum standing, a probability threshold, or their
+conjunction.</p>
+<p>Semantic sensitivity can be represented by an interval across
+readings. For a belief assigning 0.6 to shallow flooding and 0.4 to deep
+flooding, a strict reading that counts deep flooding gives concern
+probability 0.4; a reading that includes shallow and deep flooding gives
+1.0. The range
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.4</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.4,1]</annotation></semantics></math>
+therefore records dependence on the meaning of concern. A sampling
+interval would require its own statistical construction. The method
+checks evaluate the semantic example directly.</p>
+<p>Proposals enter a declared review or method-admission process. This
+procedure supplies the authority of a recorded conclusion and allows
+model-generated interpretations and policies to participate in variation
+under the engagement’s rules.</p>
+<h2 data-number="4.3" id="measurement-scales-and-comparison"><span class="header-section-number">4.3</span> Measurement scales and
+comparison</h2>
+<p>Measurement theory characterises admissible transformations of
+nominal, ordinal, interval and ratio scales <span class="citation" data-cites="stevens1946">(<a href="#ref-stevens1946" role="doc-biblioref">Stevens 1946</a>)</span>. A meaningful predicate
+preserves its truth when its values and numerical standard are
+represented consistently. Equation <a href="#eq:scale-invariance">4</a>
+states this requirement for a predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+and an admissible transformation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>.</p>
+<div id="eq:scale-invariance" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>⋅</mo><mi>v</mi><mo>,</mo><mi>g</mi><mo>⋅</mo><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Q(g\cdot v,g\cdot\sigma)=Q(v,\sigma).
+</annotation></semantics></math> <span class="equation-number">(4)</span></p>
+</div>
+<p>A representation-independent standard has a trivial transformation. A
+numerical threshold follows the units of its value space. Declaring the
+scale and aggregation rule makes these requirements available when
+evaluations are compared or combined.</p>
+<p>The kernel searches declared families of transformations for
+counterexamples. The checks include an ordinal transformation that
+reverses a comparison of means. A counterexample refutes the predicate’s
+invariance; a proof of invariance requires an argument covering the
+specified transformation group. Finite searches provide evidence over
+the transformations examined.</p>
+<h1 data-number="5" id="architecture-ontology-and-record-schemas"><span class="header-section-number">5</span> Architecture, ontology and record
+schemas</h1>
+<h2 data-number="5.1" id="declarations-and-analytical-roles"><span class="header-section-number">5.1</span> Declarations and analytical
+roles</h2>
+<p>An architecture specifies computation within a turn. An ontology
+classifies facts and their relations. A record schema specifies
+references and path equations. Figure <a href="#fig:kinds">4</a>
+presents the kinds and registers of the conceptual schema. The
+declarations share vocabulary while serving these respective analytical
+roles.</p>
+<figure id="fig:kinds">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjQwIDU4NCIgd2lkdGg9IjEyNDAiIGhlaWdodD0iNTg0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRoZSBraW5kcyBvZiBmYWN0IGluIHRoZSB0aHJlZSByZWdpc3RlcnMiPg0KICA8ZGVmcz4NCiAgICA8bWFya2VyIGlkPSJpbmsiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDEgTDEwLDUgTDAsOSB6IiBmaWxsPSIjNEEzQTUyIi8+PC9tYXJrZXI+DQogICAgPG1hcmtlciBpZD0iZ3JleSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMSBMMTAsNSBMMCw5IHoiIGZpbGw9IiM5QzhCQTYiLz48L21hcmtlcj4NCiAgICA8c3R5bGU+DQogICAgICB0ZXh0IHsgZm9udC1mYW1pbHk6ICdTb3VyY2UgU2VyaWYgNCcsIEdlb3JnaWEsICdDYW1icmlhIE1hdGgnLCAnU1RJWCBUd28gVGV4dCcsIHNlcmlmOyBmaWxsOiAjMkUyMjMzOyB9DQogICAgICAubiB7IGZvbnQtc2l6ZTogMTNweDsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfQ0KICAgICAgLmJhbmQgeyBmb250LXNpemU6IDEwLjVweDsgbGV0dGVyLXNwYWNpbmc6IDJweDsgZmlsbDogIzZCNUE4MjsgZm9udC13ZWlnaHQ6IDYwMDsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfQ0KICAgICAgLmtleSB7IGZvbnQtc2l6ZTogMTJweDsgZmlsbDogIzNGMkQ0NDsgfQ0KICAgICAgLnRoIHsgZm9udC1zaXplOiAxMXB4OyBmb250LXN0eWxlOiBpdGFsaWM7IGZpbGw6ICM2RTVDNzg7IH0NCiAgICAgIC5lIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjNEEzQTUyOyBzdHJva2Utd2lkdGg6IDE7IH0NCiAgICAgIC5lZSB7IGZpbGw6IG5vbmU7IHN0cm9rZTogIzlDOEJBNjsgc3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAzIDI7IH0NCiAgICAgIC5sYXcgeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICMyRTIyMzM7IHN0cm9rZS13aWR0aDogMTsgfQ0KICAgICAgLmZyYW1ld29yayB7IGZpbGw6ICNGQ0Y1RkE7IHN0cm9rZTogIzlDNTU5MDsgc3Ryb2tlLXdpZHRoOiAxLjQ7IH0NCiAgICAgIC5leGFtcGxlIHsgZmlsbDogI0ZGRkZGRjsgc3Ryb2tlOiAjOUM4QkE2OyBzdHJva2Utd2lkdGg6IDEuMTsgc3Ryb2tlLWRhc2hhcnJheTogNCAzOyB9DQogICAgPC9zdHlsZT4NCiAgPC9kZWZzPg0KICA8cmVjdCB3aWR0aD0iMTI0MCIgaGVpZ2h0PSI1ODQiIGZpbGw9IiNGRkZGRkYiLz4NCiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyNDAiIGhlaWdodD0iMTEyIiBmaWxsPSIjRjFFREY2Ii8+DQogIDxyZWN0IHg9IjAiIHk9IjEyMCIgd2lkdGg9IjEyNDAiIGhlaWdodD0iMzMwIiBmaWxsPSIjRkFGMkY3Ii8+DQogIDxyZWN0IHg9IjAiIHk9IjQ1OCIgd2lkdGg9IjEyNDAiIGhlaWdodD0iMTI2IiBmaWxsPSIjRjdGMkVBIi8+DQogIDx0ZXh0IGNsYXNzPSJiYW5kIiB4PSI5MSIgeT0iMjAiPk9OVE9MT0dJQ0FMPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iYmFuZCIgeD0iODciIHk9IjE0MCI+UkVMQVRJT05BTDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImJhbmQiIHg9IjEwOCIgeT0iNDc0Ij5NQU5JRkVTVEFUSU9OQUw8L3RleHQ+DQogIDxyZWN0IHg9IjEwODgiIHk9IjI4NCIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxNjAiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiM5QzhCQTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIi8+DQogIDx0ZXh0IGNsYXNzPSJ0aCIgeD0iMTE1MCIgeT0iMjc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5kZWNsYXJlZCB3aXRoIHRoZWlyIG9wZXJhdG9yczwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImUiIGQ9Ik00NDAsNzEgTDYwMiw1MCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNODAwLDcxIEw2MzgsNTAiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZSIgZD0iTTYyMCwxMzkgTDYyMCw1MCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNMTQwLDE5OSBMNjIwLDE2NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNNDMwLDE5OSBMNjIwLDE2NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNOTAwLDE5OSBMNjIwLDE2NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNMjkwLDI1OSBMNDMwLDIyNiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNNTYwLDI1OSBMNDMwLDIyNiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNNDIwLDMxOSBMNTYwLDI4NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNNTYwLDMxOSBMNTYwLDI4NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNNzAwLDMxOSBMNTYwLDI4NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNNDQwLDM4NyBMNzAwLDM0NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNNTYwLDM4NyBMNzAwLDM0NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNNjgwLDM4NyBMNzAwLDM0NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNODAwLDM4NyBMNzAwLDM0NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNOTIwLDM4NyBMNzAwLDM0NiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNODEwLDI1OSBMOTAwLDIyNiIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDxwYXRoIGNsYXNzPSJlIiBkPSJNMTAxMCwyNTkgTDkwMCwyMjYiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZSIgZD0iTTgxMCwzMTkgTDgxMCwyODYiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZSIgZD0iTTEwMCw1MzEgTDMzMCw1MDAiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZSIgZD0iTTIxNSw1MzEgTDMzMCw1MDAiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZSIgZD0iTTMzMCw1MzEgTDMzMCw1MDAiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZSIgZD0iTTQ1MCw1MzEgTDMzMCw1MDAiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZSIgZD0iTTU2NSw1MzEgTDMzMCw1MDAiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8cGF0aCBjbGFzcz0iZSIgZD0iTTMwMCw0ODYgSDMwIFYzNiBINTk0IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHBhdGggY2xhc3M9ImVlIiBkPSJNMTExNCwzMDAgSDEwNzIiLz4NCiAgPHBhdGggY2xhc3M9ImVlIiBkPSJNMTEyNCwzMzIgSDEwNzIiLz4NCiAgPHBhdGggY2xhc3M9ImVlIiBkPSJNMTExNCwzNjQgSDEwNzIiLz4NCiAgPHBhdGggY2xhc3M9ImVlIiBkPSJNMTEyNCwzOTYgSDEwNzIiLz4NCiAgPHBhdGggY2xhc3M9ImVlIiBkPSJNMTEyMCw0MjggSDEwNzIiLz4NCiAgPHBhdGggY2xhc3M9ImVlIiBkPSJNMTA3Miw0MjggVjI3MiBIMTA1OSIgbWFya2VyLWVuZD0idXJsKCNncmV5KSIvPg0KICA8cmVjdCBjbGFzcz0ibGF3IiB4PSI1OTQiIHk9IjIzIiB3aWR0aD0iNTEiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI2MjAiIHk9IjQwLjUiPkZhY3Q8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJsYXciIHg9IjM5MiIgeT0iNzEiIHdpZHRoPSI5NiIgaGVpZ2h0PSIyNiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjQ0MCIgeT0iODguNSI+T2NjdXJyZW5jZTwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImZyYW1ld29yayIgeD0iNzU2IiB5PSI3MSIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iODAwIiB5PSI4OC41Ij5Db25kaXRpb248L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJsYXciIHg9IjU3MiIgeT0iMTM5IiB3aWR0aD0iOTYiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI2MjAiIHk9IjE1Ni41Ij5SZWxhdGlvbmFsPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0ibGF3IiB4PSIxMDciIHk9IjE5OSIgd2lkdGg9IjY2IiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMTQwIiB5PSIyMTYuNSI+TWVudGFsPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0ibGF3IiB4PSIzOTciIHk9IjE5OSIgd2lkdGg9IjY2IiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNDMwIiB5PSIyMTYuNSI+U29jaWFsPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iZnJhbWV3b3JrIiB4PSI4NjQiIHk9IjE5OSIgd2lkdGg9IjczIiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iOTAwIiB5PSIyMTYuNSI+RmluZGluZzwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImZyYW1ld29yayIgeD0iMjUwIiB5PSIyNTkiIHdpZHRoPSI4MSIgaGVpZ2h0PSIyNiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjI5MCIgeT0iMjc2LjUiPlByb3Bvc2FsPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0ibGF3IiB4PSI1MDEiIHk9IjI1OSIgd2lkdGg9IjExOCIgaGVpZ2h0PSIyNiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjU2MCIgeT0iMjc2LjUiPkluc3RpdHV0aW9uYWw8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJmcmFtZXdvcmsiIHg9Ijc3MCIgeT0iMjU5IiB3aWR0aD0iODEiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI4MTAiIHk9IjI3Ni41Ij5Fc3RpbWF0ZTwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImZyYW1ld29yayIgeD0iOTYyIiB5PSIyNTkiIHdpZHRoPSI5NiIgaGVpZ2h0PSIyNiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjEwMTAiIHk9IjI3Ni41Ij5FdmFsdWF0aW9uPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iZnJhbWV3b3JrIiB4PSIzODciIHk9IjMxOSIgd2lkdGg9IjY2IiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNDIwIiB5PSIzMzYuNSI+VXB0YWtlPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iZnJhbWV3b3JrIiB4PSI1MjAiIHk9IjMxOSIgd2lkdGg9IjgxIiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNTYwIiB5PSIzMzYuNSI+RGVjaXNpb248L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJsYXciIHg9IjY1NiIgeT0iMzE5IiB3aWR0aD0iODgiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI3MDAiIHk9IjMzNi41Ij5Ob3JtYXRpdmU8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJmcmFtZXdvcmsiIHg9Ijc3NyIgeT0iMzE5IiB3aWR0aD0iNjYiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI4MTAiIHk9IjMzNi41Ij5FZmZlY3Q8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJsYXciIHg9IjQwNyIgeT0iMzg3IiB3aWR0aD0iNjYiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI0NDAiIHk9IjQwNC41Ij5DdXN0b208L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJsYXciIHg9IjUxMiIgeT0iMzg3IiB3aWR0aD0iOTYiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI1NjAiIHk9IjQwNC41Ij5Db252ZW50aW9uPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iZnJhbWV3b3JrIiB4PSI2NDAiIHk9IjM4NyIgd2lkdGg9IjgxIiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNjgwIiB5PSI0MDQuNSI+U3RhbmRhcmQ8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJmcmFtZXdvcmsiIHg9Ijc2NyIgeT0iMzg3IiB3aWR0aD0iNjYiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI4MDAiIHk9IjQwNC41Ij5Qb2xpY3k8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJmcmFtZXdvcmsiIHg9Ijg5NCIgeT0iMzg3IiB3aWR0aD0iNTEiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI5MjAiIHk9IjQwNC41Ij5SdWxlPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iZXhhbXBsZSIgeD0iMTExNCIgeT0iMjg3IiB3aWR0aD0iNzMiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSIxMTUwIiB5PSIzMDQuNSI+RmVhdHVyZTwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImV4YW1wbGUiIHg9IjExMjQiIHk9IjMxOSIgd2lkdGg9IjUxIiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMTE1MCIgeT0iMzM2LjUiPk5lZWQ8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJleGFtcGxlIiB4PSIxMTE0IiB5PSIzNTEiIHdpZHRoPSI3MyIgaGVpZ2h0PSIyNiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjExNTAiIHk9IjM2OC41Ij5Qcm9ibGVtPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iZXhhbXBsZSIgeD0iMTEyNCIgeT0iMzgzIiB3aWR0aD0iNTEiIGhlaWdodD0iMjYiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSIxMTUwIiB5PSI0MDAuNSI+UmlzazwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImV4YW1wbGUiIHg9IjExMjAiIHk9IjQxNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMTE1MCIgeT0iNDMyLjUiPkFzc2V0PC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0ibGF3IiB4PSIzMDAiIHk9IjQ3MyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMzMwIiB5PSI0OTAuNSI+VHJhY2U8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJsYXciIHg9IjY3IiB5PSI1MzEiIHdpZHRoPSI2NiIgaGVpZ2h0PSIyNiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjEwMCIgeT0iNTQ4LjUiPk9iamVjdDwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImxhdyIgeD0iMTcxIiB5PSI1MzEiIHdpZHRoPSI4OCIgaGVpZ2h0PSIyNiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjIxNSIgeT0iNTQ4LjUiPlJlY29yZGluZzwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImxhdyIgeD0iMjkwIiB5PSI1MzEiIHdpZHRoPSI4MSIgaGVpZ2h0PSIyNiIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjMzMCIgeT0iNTQ4LjUiPkRvY3VtZW50PC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0ibGF3IiB4PSI0MDYiIHk9IjUzMSIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNDUwIiB5PSI1NDguNSI+VGVzdGltb255PC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0ibGF3IiB4PSI1NDAiIHk9IjUzMSIgd2lkdGg9IjUxIiBoZWlnaHQ9IjI2IiByeD0iMyIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNTY1IiB5PSI1NDguNSI+RGF0YTwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImxhdyIgeD0iNzAwIiB5PSI0OTgiIHdpZHRoPSIzNCIgaGVpZ2h0PSIxOCIgcng9IjMiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI3NDQiIHk9IjUxMSI+a2luZCBvZiB0aGUgbGF3IGRvbWFpbjwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImZyYW1ld29yayIgeD0iNzAwIiB5PSI1MjgiIHdpZHRoPSIzNCIgaGVpZ2h0PSIxOCIgcng9IjMiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI3NDQiIHk9IjU0MSI+a2luZCBhZGRlZCBieSB0aGUgZnJhbWV3b3JrPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iZXhhbXBsZSIgeD0iOTMwIiB5PSI0OTgiIHdpZHRoPSIzNCIgaGVpZ2h0PSIxOCIgcng9IjMiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI5NzQiIHk9IjUxMSI+ZXhhbXBsZSBraW5kLCBkZWNsYXJlZCB3aXRoIGl0cyBvcGVyYXRvcjwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImUiIGQ9Ik05MzAsNTM3IEg5NjIiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPjx0ZXh0IGNsYXNzPSJrZXkiIHg9Ijk3NCIgeT0iNTQxIj5zdWJraW5kIG9mPC90ZXh0Pg0KPC9zdmc+DQo=" style="width:100.0%" alt="Kinds of fact and their registers. Subkind arrows relate framework kinds and operator-declared evaluation kinds; colour and outline indicate their register and role." />
+<figcaption>Figure 4. Kinds of fact and their registers. Subkind arrows
+relate framework kinds and operator-declared evaluation kinds; colour
+and outline indicate their register and role.</figcaption>
+</figure>
+<p>Architecture scripts declare stages, types, blocks, ports, boundaries
+and wires. Admission requires unique names, matching port types, a
+source for each input, use of outputs, and acyclicity within a turn.
+Boundaries explicitly supply external inputs. Computational blocks
+declare their inputs, outputs and yielded kind. Evaluation examples are
+declared through operators within the Evaluation block.</p>
+<p>The categorical model treats register, kind and stage orders as thin
+categories, with Fact terminal in the kind order. The kind-to-register
+assignment is functorial. The block-to-stage assignment extends to a
+functor from the category generated by within-turn wires. These claims
+and the graph constraints constitute complementary admission
+obligations.</p>
+<h2 data-number="5.2" id="categorical-admission-and-graph-constraints"><span class="header-section-number">5.2</span> Categorical admission and graph
+constraints</h2>
+<p>The stage-order proposition characterises the categorical admission
+condition for the declared stage chain.</p>
+<div id="prop:stage-order">
+<p><strong>Proposition (stage order).</strong> Suppose the category of
+stages is a finite chain and the category of steps is freely generated
+by the within-turn wires. An assignment of blocks to stages extends to a
+functor exactly when each generator goes to the same or a later
+stage.</p>
+<p><em>Proof.</em> A functor from a free category is determined by its
+assignments to objects and generating arrows. A wire can be assigned an
+arrow of the stage chain exactly when its source stage precedes or
+equals its target stage. The chain supplies the required composites.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+</div>
+<p>The <a href="#prop:stage-order">stage-order proposition</a> permits a
+direct wire to map to a composite stage arrow. Mediation through
+observation therefore requires a condition on the wire graph. The
+implementation checks that a forward wire reaches the next stage or
+skips ahead within its register. A test wire from the system to
+evaluation satisfies the stage-functor condition and is refused by this
+graph constraint. The example locates the mediation requirement in the
+part of the specification that expresses it.</p>
+<h2 data-number="5.3" id="architecture-admission-and-ontology-migration"><span class="header-section-number">5.3</span> Architecture admission and
+ontology migration</h2>
+<p>An architecture revision supplies a versioned declaration subject to
+admission. Methods are re-admitted to their blocks. Behavioural
+preservation can be added as an obligation for a particular revision,
+according to the outcomes or interfaces the engagement requires.</p>
+<p>The ontology module declares registers, kinds, nominal or ordered
+axes, and relations typed by their endpoints. A revision maps kinds,
+axis values and relations into a target declaration. Admission requires
+register preservation, applicable order preservation, compatible
+relation endpoints and a functorial map of kind orders. Forward
+migration relabels records and reports information losses and newly
+required fields. This operation supplies the implemented migration
+interface; adjoint migrations and constitutional governance belong to
+the broader programme in Figure <a href="#fig:governance-loops">2</a>.</p>
+<h1 data-number="6" id="method-admission-and-execution"><span class="header-section-number">6</span> Method admission and
+execution</h1>
+<h2 data-number="6.1" id="process-composition-and-bayesian-estimation"><span class="header-section-number">6.1</span> Process composition and
+Bayesian estimation</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+denote system states,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+actions,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>
+observations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+beliefs. In a Markov-category representation, the transition,
+observation, estimator and policy compose into the steering step of
+Equation <a href="#eq:steering-step">5</a>.</p>
+<div id="eq:steering-step" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>step</mo><mo>:</mo><mi>S</mi><mo>⊗</mo><mi>B</mi><mo>→</mo><mi>S</mi><mo>⊗</mo><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{step}:S\otimes B\longrightarrow S\otimes B.
+</annotation></semantics></math> <span class="equation-number">(5)</span></p>
+</div>
+<p>Figure <a href="#fig:steering-step">5</a> presents the composition.
+The policy reads a belief, the transition acts on the system, and an
+observation informs the next belief. In a finite probabilistic instance,
+stochastic kernels represent transition and observation, with
+uncertainty carried by their morphisms.</p>
+<figure id="fig:steering-step">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MjAgMzE4IiB3aWR0aD0iOTIwIiBoZWlnaHQ9IjMxOCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJPbmUgc3RlcCBvZiB0aGUgbG9vcCBhcyBhIHN0cmluZyBkaWFncmFtIj4NCiAgPGRlZnM+DQogICAgPHN0eWxlPg0KICAgICAgdGV4dCB7IGZvbnQtZmFtaWx5OiAnU291cmNlIFNlcmlmIDQnLCBHZW9yZ2lhLCAnQ2FtYnJpYSBNYXRoJywgJ1NUSVggVHdvIFRleHQnLCBzZXJpZjsgZmlsbDogIzJFMjIzMzsgfQ0KICAgICAgLnN5bSB7IGZvbnQtc2l6ZTogMjBweDsgZm9udC1zdHlsZTogaXRhbGljOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9DQogICAgICAuYmwgeyBmb250LXNpemU6IDExcHg7IGZpbGw6ICM1RTRDNjg7IHRleHQtYW5jaG9yOiBtaWRkbGU7IH0NCiAgICAgIC53IHsgZm9udC1zaXplOiAxNHB4OyBmb250LXN0eWxlOiBpdGFsaWM7IH0NCiAgICAgIC5rZXkgeyBmb250LXNpemU6IDEycHg7IGZpbGw6ICMzRjJENDQ7IH0NCiAgICAgIC5ib3ggeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICMyRTIyMzM7IHN0cm9rZS13aWR0aDogMS4xOyB9DQogICAgICAuUyB7IGZpbGw6IG5vbmU7IHN0cm9rZTogIzU1N0E1Qzsgc3Ryb2tlLXdpZHRoOiAyLjI7IH0NCiAgICAgIC5CIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjOUM1NTkwOyBzdHJva2Utd2lkdGg6IDIuMjsgfQ0KICAgICAgLkEgeyBmaWxsOiBub25lOyBzdHJva2U6ICM3ODY0QjA7IHN0cm9rZS13aWR0aDogMi4yOyB9DQogICAgICAuTyB7IGZpbGw6IG5vbmU7IHN0cm9rZTogI0EwNzg0QTsgc3Ryb2tlLXdpZHRoOiAyLjI7IH0NCiAgICA8L3N0eWxlPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI5MjAiIGhlaWdodD0iMzE4IiBmaWxsPSIjRkZGRkZGIi8+DQogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTExMCkiPg0KICA8cGF0aCBjbGFzcz0iUyIgZD0iTTcwLDE3MCBINDAwIi8+DQogIDxwYXRoIGNsYXNzPSJCIiBkPSJNNzAsMzEwIEgxNjAiLz4NCiAgPHBhdGggY2xhc3M9IkIiIGQ9Ik0xNjAsMzEwIEMxNzgsMzEwIDE4MiwyNjUgMjAwLDI2NSIvPg0KICA8cGF0aCBjbGFzcz0iQiIgZD0iTTE2MCwzMTAgQzE3OCwzMTAgMTgyLDM2NSAyMDAsMzY1IEg3MjAiLz4NCiAgPHBhdGggY2xhc3M9IkEiIGQ9Ik0yOTAsMjY1IEgzMzAiLz4NCiAgPHBhdGggY2xhc3M9IkEiIGQ9Ik0zMzAsMjY1IEMzNDgsMjY1IDM1MiwyMzAgMzcwLDIzMCBINDAwIi8+DQogIDxwYXRoIGNsYXNzPSJBIiBkPSJNMzMwLDI2NSBDMzQ4LDI2NSAzNTIsMzM1IDM3MCwzMzUgSDcyMCIvPg0KICA8cGF0aCBjbGFzcz0iUyIgZD0iTTQ5MCwyMDAgSDUzMCIvPg0KICA8cGF0aCBjbGFzcz0iUyIgZD0iTTUzMCwyMDAgQzU0OCwyMDAgNTUyLDE3MCA1NzAsMTcwIEg4NjAiLz4NCiAgPHBhdGggY2xhc3M9IlMiIGQ9Ik01MzAsMjAwIEM1NDgsMjAwIDU1MiwyNTAgNTcwLDI1MCIvPg0KICA8cGF0aCBjbGFzcz0iTyIgZD0iTTY1MCwyNTAgSDY4MCBDNzAwLDI1MCA3MDAsMzA1IDcyMCwzMDUiLz4NCiAgPHBhdGggY2xhc3M9IkIiIGQ9Ik04MjAsMzM1IEg4NjAiLz4NCg0KICA8Y2lyY2xlIGN4PSIxNjAiIGN5PSIzMTAiIHI9IjQuNSIgZmlsbD0iIzlDNTU5MCIvPg0KICA8Y2lyY2xlIGN4PSIzMzAiIGN5PSIyNjUiIHI9IjQuNSIgZmlsbD0iIzc4NjRCMCIvPg0KICA8Y2lyY2xlIGN4PSI1MzAiIGN5PSIyMDAiIHI9IjQuNSIgZmlsbD0iIzU1N0E1QyIvPg0KDQogIDxyZWN0IGNsYXNzPSJib3giIHg9IjIwMCIgeT0iMjQzIiB3aWR0aD0iOTAiIGhlaWdodD0iNDQiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJzeW0iIHg9IjI0NSIgeT0iMjY4Ij7PgDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImJsIiB4PSIyNDUiIHk9IjI4MSI+cG9saWN5PC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iYm94IiB4PSI0MDAiIHk9IjE1MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjEwMCIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9InN5bSIgeD0iNDQ1IiB5PSIyMDMiPs+EPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iYmwiIHg9IjQ0NSIgeT0iMjE4Ij5keW5hbWljczwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImJveCIgeD0iNTcwIiB5PSIyMzAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI0MCIgcng9IjMiLz4NCiAgPHRleHQgY2xhc3M9InN5bSIgeD0iNjEwIiB5PSIyNTMiPs+JPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0iYmwiIHg9IjYxMCIgeT0iMjY1Ij5vYnNlcnZhdGlvbjwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImJveCIgeD0iNzIwIiB5PSIyOTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iOTAiIHJ4PSIzIi8+DQogIDx0ZXh0IGNsYXNzPSJzeW0iIHg9Ijc3MCIgeT0iMzM1Ij7OtTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImJsIiB4PSI3NzAiIHk9IjM1MCI+ZXN0aW1hdGlvbjwvdGV4dD4NCg0KICA8dGV4dCBjbGFzcz0idyIgeD0iNTIiIHk9IjE3NSIgZmlsbD0iIzU1N0E1QyI+UzwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InciIHg9IjUyIiB5PSIzMTUiIGZpbGw9IiM5QzU1OTAiPkI8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJ3IiB4PSIzMDAiIHk9IjI1NiIgZmlsbD0iIzc4NjRCMCI+QTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InciIHg9IjQ5NyIgeT0iMTkxIiBmaWxsPSIjNTU3QTVDIj5T4oCyPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idyIgeD0iNjU4IiB5PSIyNDIiIGZpbGw9IiNBMDc4NEEiPs6pPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idyIgeD0iODcwIiB5PSIxNzUiIGZpbGw9IiM1NTdBNUMiPlPigLI8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJ3IiB4PSI4NzAiIHk9IjM0MCIgZmlsbD0iIzlDNTU5MCI+QuKAsjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9InciIHg9IjM4MCIgeT0iMzU3IiBmaWxsPSIjOUM1NTkwIj5CPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0idyIgeD0iMzgwIiB5PSIzMjciIGZpbGw9IiM3ODY0QjAiPkE8L3RleHQ+DQoNCiAgPHBhdGggY2xhc3M9IlMiIGQ9Ik03MCw0MTIgSDEwMCIvPjx0ZXh0IGNsYXNzPSJrZXkiIHg9IjEwOCIgeT0iNDE2Ij5zdGF0ZSAob250b2xvZ2ljYWwpPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iTyIgZD0iTTI3MCw0MTIgSDMwMCIvPjx0ZXh0IGNsYXNzPSJrZXkiIHg9IjMwOCIgeT0iNDE2Ij5ldmlkZW5jZSAobWFuaWZlc3RhdGlvbmFsKTwvdGV4dD4NCiAgPHBhdGggY2xhc3M9IkEiIGQ9Ik01MDAsNDEyIEg1MzAiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI1MzgiIHk9IjQxNiI+YWN0aW9uIChyZWxhdGlvbmFsKTwvdGV4dD4NCiAgPHBhdGggY2xhc3M9IkIiIGQ9Ik02NjAsNDEyIEg2OTAiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI2OTgiIHk9IjQxNiI+YmVsaWVmIChyZWxhdGlvbmFsKTwvdGV4dD4NCiAgPGNpcmNsZSBjeD0iODQwIiBjeT0iNDEyIiByPSI0LjUiIGZpbGw9IiM0QTNBNTIiLz48dGV4dCBjbGFzcz0ia2V5IiB4PSI4NTIiIHk9IjQxNiI+Y29weTwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" style="width:90.0%" alt="Steering-step composition in a Markov category. Belief informs the policy, action enters the system transition, and observation supplies the estimator’s update." />
+<figcaption>Figure 5. Steering-step composition in a Markov category.
+Belief informs the policy, action enters the system transition, and
+observation supplies the estimator’s update.</figcaption>
+</figure>
+<p>For a finite transition kernel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K_a(s,s&#39;)</annotation></semantics></math>
+and observation likelihood
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo>,</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L_a(s&#39;,o)</annotation></semantics></math>,
+Equation <a href="#eq:bayes-update">6</a> gives the prediction and
+posterior. The update applies when its denominator is positive.</p>
+<div id="eq:bayes-update" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mover><mi>b</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>K</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>b</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo>,</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mover><mi>b</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><munder><mo>∑</mo><mi>u</mi></munder><msub><mi>L</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mover><mi>b</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\bar b(s&#39;)&amp;=\sum_s b(s)K_a(s,s&#39;),\\
+b&#39;(s&#39;)&amp;=\frac{L_a(s&#39;,o)\bar b(s&#39;)}{\sum_u L_a(u,o)\bar b(u)}.
+\end{aligned}
+</annotation></semantics></math> <span class="equation-number">(6)</span></p>
+</div>
+<p>An observation assigned zero probability by the model produces a
+contradiction report. The checked implementation retains the predicted
+belief with an untenable standing, preserving the information needed to
+reconsider the prior or mechanism.</p>
+<h2 data-number="6.2" id="admission-of-finite-method-tabulations"><span class="header-section-number">6.2</span> Admission of finite method
+tabulations</h2>
+<p>A method adapter reads a block’s inputs and returns values of its
+declared output types. The implementation tabulates output shadows over
+representative inputs. Finite values use labels and belief shadows use
+supports. Belief representatives include uniform laws and skewed laws on
+supports containing multiple states. kategoria evaluates the block’s
+laws in the resulting relational model.</p>
+<p>For a tabulated relation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">f:X\to Y</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+denote deletion and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+copying. Equation <a href="#eq:method-laws">7</a> states totality and
+determinism, with the semicolon denoting composition in execution
+order.</p>
+<div id="eq:method-laws" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>;</mo><msub><mi>d</mi><mi>Y</mi></msub><mo>=</mo><msub><mi>d</mi><mi>X</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo>;</mo><msub><mi>c</mi><mi>Y</mi></msub><mo>=</mo><msub><mi>c</mi><mi>X</mi></msub><mo>;</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>⊗</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">f;d_Y=d_X,\qquad f;c_Y=c_X;(f\otimes f).
+</annotation></semantics></math> <span class="equation-number">(7)</span></p>
+</div>
+<p>Estimator soundness is expressed using partial identities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">m&#39;</annotation></semantics></math>
+on consistent state-belief pairs before and after the step. Equation <a href="#eq:support-soundness">8</a> requires support preservation
+relative to the declared transition and observation relations.</p>
+<div id="eq:support-soundness" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>;</mo><mo>step</mo><mo>=</mo><mi>m</mi><mo>;</mo><mo>step</mo><mo>;</mo><mi>m</mi><mi>′</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">m;\operatorname{step}=m;\operatorname{step};m&#39;.
+</annotation></semantics></math> <span class="equation-number">(8)</span></p>
+</div>
+<p>The finite Bayesian support proposition establishes this preservation
+for transitions and observations of positive probability.</p>
+<div id="prop:bayesian-support">
+<p><strong>Proposition (Bayesian support).</strong> In a finite Bayesian
+model, suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b(s)&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K_a(s,s&#39;)&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo>,</mo><mi>o</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_a(s&#39;,o)&gt;0</annotation></semantics></math>.
+The posterior after action
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and observation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>
+assigns positive weight to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">s&#39;</annotation></semantics></math>.</p>
+<p><em>Proof.</em> The prediction satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>b</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>K</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>s</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar b(s&#39;)\ge b(s)K_a(s,s&#39;)&gt;0</annotation></semantics></math>.
+The positive likelihood gives a positive numerator. The denominator is a
+finite sum of non-negative terms including that numerator, so the
+posterior weight is positive.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+</div>
+<p>The <a href="#prop:bayesian-support">Bayesian support proposition</a>
+concerns the finite model and its support assumptions. Executable
+admission applies the corresponding laws to representative tabulations.
+Probability calibration concerns the empirical adequacy of the laws, and
+verification over a broader belief space requires representatives or
+proofs covering that space.</p>
+<h2 data-number="6.3" id="execution-and-observation"><span class="header-section-number">6.3</span> Execution and observation</h2>
+<p>An admitted architecture with methods assigned to its blocks executes
+in a topological order of the within-turn wires. Delayed wires read
+values from the previous turn. A seeded stream supports sampling of
+finite probabilistic outputs. The engagement records observations where
+the world supplies the loop; the referred condition belongs to the
+process model.</p>
+<p>Predefined adapters support declared, construal-based and
+precedent-based interpretation; possibilistic and Bayesian estimation;
+exceedance evaluation; and threshold or heuristic-search policy methods.
+The face-value estimator provides a counterexample to support soundness:
+a dry condition can produce an alarm, while literal acceptance of the
+alarm excludes that condition. Its refusal exercises the
+method-admission obligation.</p>
+<h1 data-number="7" id="transfer-between-relational-systems"><span class="header-section-number">7</span> Transfer between relational
+systems</h1>
+<h2 data-number="7.1" id="lenses-and-mechanism-compatibility"><span class="header-section-number">7.1</span> Lenses and mechanism
+compatibility</h2>
+<p>Transfer declares an interpretation of the target in the source
+system’s terms and a realisation of source actions in the target.
+Figure <a href="#fig:transfer">6</a> presents these maps as a lens. In a
+deterministic representation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><msub><mi>S</mi><mi>X</mi></msub><mo>→</mo><msub><mi>S</mi><mi>J</mi></msub></mrow><annotation encoding="application/x-tex">f:S_X\to S_J</annotation></semantics></math>
+interprets target states and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><msub><mi>A</mi><mi>J</mi></msub><mo>→</mo><msub><mi>A</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">g:A_J\to A_X</annotation></semantics></math>
+realises source actions. Their composition with a source policy induces
+a target policy, using the corresponding map on beliefs where
+required.</p>
+<figure id="fig:transfer">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgMzMwIiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjMzMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUcmFuc2ZlciBiZXR3ZWVuIHR3byByZWxhdGlvbmFsIHN5c3RlbXMgYXMgYSBsZW5zIj4NCiAgPGRlZnM+DQogICAgPG1hcmtlciBpZD0iaW5rIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwxIEwxMCw1IEwwLDkgeiIgZmlsbD0iIzRBM0E1MiIvPjwvbWFya2VyPg0KICAgIDxzdHlsZT4NCiAgICAgIHRleHQgeyBmb250LWZhbWlseTogJ1NvdXJjZSBTZXJpZiA0JywgR2VvcmdpYSwgJ0NhbWJyaWEgTWF0aCcsICdTVElYIFR3byBUZXh0Jywgc2VyaWY7IGZpbGw6ICMyRTIyMzM7IH0NCiAgICAgIC5ub2RlIHsgZm9udC1zaXplOiAxNXB4OyBmb250LXN0eWxlOiBpdGFsaWM7IHRleHQtYW5jaG9yOiBtaWRkbGU7IH0NCiAgICAgIC5sYWIgeyBmb250LXNpemU6IDEzcHg7IGZvbnQtc3R5bGU6IGl0YWxpYzsgZmlsbDogIzRBM0E1MjsgfQ0KICAgICAgLm5vdGUgeyBmb250LXNpemU6IDEycHg7IGZvbnQtc3R5bGU6IGl0YWxpYzsgZmlsbDogIzZFNUM3ODsgfQ0KICAgICAgLmFyciB7IGZpbGw6IG5vbmU7IHN0cm9rZTogIzRBM0E1Mjsgc3Ryb2tlLXdpZHRoOiAxLjI7IH0NCiAgICA8L3N0eWxlPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI2MjAiIGhlaWdodD0iMzMwIiBmaWxsPSIjRkZGRkZGIi8+DQoNCiAgPHRleHQgY2xhc3M9Im5vZGUiIHg9IjExMCIgeT0iNTIiPlM8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSIxMCI+WDwvdHNwYW4+IOKKlyBBPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iMTAiPko8L3RzcGFuPjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im5vZGUiIHg9IjQ0MCIgeT0iNTIiPlM8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSIxMCI+WDwvdHNwYW4+IOKKlyBBPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iMTAiPlg8L3RzcGFuPjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im5vZGUiIHg9IjQ0MCIgeT0iMTMyIj5TPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iMTAiPlg8L3RzcGFuPjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im5vZGUiIHg9IjQ0MCIgeT0iMjEyIj5TPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iMTAiPko8L3RzcGFuPjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im5vZGUiIHg9IjExMCIgeT0iMjEyIj5TPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iMTAiPko8L3RzcGFuPiDiipcgQTx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjEwIj5KPC90c3Bhbj48L3RleHQ+DQoNCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTE2MCw0NyBIMzg4IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iMjc0IiB5PSIzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MSDiipcgZzwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTQ0MCw2MiBWMTE0IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iNDUwIiB5PSI5MyI+z4Q8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSI5Ij5YPC90c3Bhbj48L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik00NDAsMTQyIFYxOTQiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0ibGFiIiB4PSI0NTAiIHk9IjE3MyI+ZjwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTExMCw2MiBWMTk0IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImxhYiIgeD0iNjYiIHk9IjEzMyI+ZiDiipcgMTwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTE2MCwyMDcgSDQxOCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjI4OSIgeT0iMjI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7PhDx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjkiPko8L3RzcGFuPjwvdGV4dD4NCg0KICA8dGV4dCB4PSIyNzUiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNiIgZmlsbD0iI0I4NTc3RiI+4omIPC90ZXh0Pg0KDQogIDx0ZXh0IGNsYXNzPSJsYWIiIHg9IjExMCIgeT0iMjc2IiBmb250LXNpemU9IjE1Ij7PgDx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjEwIj5YPC90c3Bhbj4gPSBnIOKImCDPgDx0c3BhbiBiYXNlbGluZS1zaGlmdD0ic3ViIiBmb250LXNpemU9IjEwIj5KPC90c3Bhbj4g4oiYIGY8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJub3RlIiB4PSIzMDAiIHk9IjI2OCI+ZiA6IFM8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSI4Ij5YPC90c3Bhbj4g4oaSIFM8dHNwYW4gYmFzZWxpbmUtc2hpZnQ9InN1YiIgZm9udC1zaXplPSI4Ij5KPC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9Im5vdGUiIHg9IjM5MCIgeT0iMjY4Ij5pbnRlcnByZXRhdGlvbiBvZiBYIGluIHRoZSB0ZXJtcyBvZiBKPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibm90ZSIgeD0iMzAwIiB5PSIyODgiPmcgOiBBPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iOCI+SjwvdHNwYW4+IOKGkiBBPHRzcGFuIGJhc2VsaW5lLXNoaWZ0PSJzdWIiIGZvbnQtc2l6ZT0iOCI+WDwvdHNwYW4+PC90ZXh0Pjx0ZXh0IGNsYXNzPSJub3RlIiB4PSIzOTAiIHk9IjI4OCI+cmVhbGlzYXRpb24gb2YgdGhlIGFjdGlvbnMgb2YgSiBpbiBYPC90ZXh0Pg0KPC9zdmc+DQo=" style="width:90.0%" alt="Transfer lens between relational systems. Interpretation and action realisation connect the transition routes whose compatibility is assessed under a declared metric, tolerance and supporting conditions." />
+<figcaption>Figure 6. Transfer lens between relational systems.
+Interpretation and action realisation connect the transition routes
+whose compatibility is assessed under a declared metric, tolerance and
+supporting conditions.</figcaption>
+</figure>
+<p>Equation <a href="#eq:transfer-compatibility">9</a> states the
+compatibility obligation for the declared dynamics.</p>
+<div id="eq:transfer-compatibility" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∘</mo><msub><mi>τ</mi><mi>X</mi></msub><mo>∘</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>×</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mo>≈</mo><mspace width="0.278em"></mspace><msub><mi>τ</mi><mi>J</mi></msub><mo>∘</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>×</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">f\circ\tau_X\circ(1\times g)
+\;\approx\;\tau_J\circ(f\times 1).
+</annotation></semantics></math> <span class="equation-number">(9)</span></p>
+</div>
+<p>The implementation supports probabilistic interpretations and
+compares pushed-forward laws. Relational checking compares reachability
+supports exactly. Law-level checking measures total variation at target
+states and source actions and applies a declared tolerance. The report
+of a transfer identifies the level, metric and assumptions used in its
+assessment.</p>
+<h2 data-number="7.2" id="supporting-conditions-and-outcome-evaluation"><span class="header-section-number">7.2</span> Supporting conditions and
+outcome evaluation</h2>
+<p>A support factor is sufficient when its presence restricts the target
+to states where the transfer condition holds. It is necessary when
+compatibility implies the factor. These properties are evaluated within
+the declared models; observations supply evidence about the factor in
+the target.</p>
+<p>Readings of the target’s terms can yield different beliefs or lenses.
+Under a reading, the belief may lie within, outside or across the
+compatible states. Across readings, the implementation reports standing
+and a range of probabilities assigned to those states. This measure
+concerns compatibility under the declared belief.</p>
+<p>Supporting conditions connect the transfer model to evidence-based
+policy practice <span class="citation" data-cites="cartwright2012">(<a href="#ref-cartwright2012" role="doc-biblioref">Cartwright and Hardie
+2012</a>)</span>. Causal transportability addresses identification of a
+target effect from source experiments and target observations under a
+selection diagram <span class="citation" data-cites="pearl2014">(<a href="#ref-pearl2014" role="doc-biblioref">Pearl and Bareinboim
+2014</a>)</span>. Applying a transfer model therefore involves both a
+compatibility assessment and an account of how its laws are supported by
+available evidence.</p>
+<p>Outcome evaluation supplies a further obligation: an operator, a
+standard and an appropriate comparison under the target’s dynamics.
+Mechanism compatibility and policy benefit answer these respective
+questions. Their separate entries allow an engagement to trace the
+evidential basis of a transfer and the value of its outcome.</p>
+<h1 data-number="8" id="records-and-authorised-participation"><span class="header-section-number">8</span> Records and authorised
+participation</h1>
+<h2 data-number="8.1" id="trajectories-of-computational-and-human-acts"><span class="header-section-number">8.1</span> Trajectories of computational
+and human acts</h2>
+<p>A trajectory records values by branch, turn and block with the acts
+that produced them. A method applies an admitted adapter; an observation
+supplies an external value; a person fills or amends an entry; and a
+review accepts or refuses it. Amendments retain the computed value
+alongside the person’s entry. Role-based rules determine authority,
+while proposals enter the applicable review procedure.</p>
+<p>Checks of a human entry concern its type, the person’s authority and
+applicable block bounds. An estimate excluding the states allowed by the
+evidence is refused, while an estimate retaining a subset can be entered
+with a remark. The entry and the remark provide the grounds for later
+review. General soundness of an estimator is assessed through method
+admission.</p>
+<p>Recomputation applies to downstream values produced by methods. Human
+entries are preserved with a stale status when their dependencies
+require reconsideration. A method choice is sealed with its branch and
+starting turn. Branches inherit the parent’s record at the point of
+branching, providing a defined basis for alternative readings, standards
+or methods.</p>
+<p>Files are identified by SHA-256 digests and acts enter a hash-chained
+journal. Verification checks digests, the chain and correspondence
+between acts and entries. Replay recomputes method results. A trusted
+seal retained independently provides a reference for challenging an
+altered history. Use within an institution also requires an identity
+arrangement and authority rules appropriate to its participants.</p>
+<h2 data-number="8.2" id="schema-equations-and-provenance"><span class="header-section-number">8.2</span> Schema equations and
+provenance</h2>
+<p>A structured record can be represented as a set-valued functor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>:</mo><mi>𝒮</mi><mo>→</mo><mrow><mi>𝐒</mi><mi>𝐞</mi><mi>𝐭</mi></mrow></mrow><annotation encoding="application/x-tex">D:\mathcal S\to\mathbf{Set}</annotation></semantics></math>:
+objects are tables, arrows are references and equations require paths to
+agree <span class="citation" data-cites="spivak2012">(<a href="#ref-spivak2012" role="doc-biblioref">Spivak 2012</a>)</span>.
+Figure <a href="#fig:record-rules">7</a> presents the path constraints.
+Conforming references and commuting composites define an admissible
+instance of this schema.</p>
+<figure id="fig:record-rules">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NDAgNjc0IiB3aWR0aD0iOTQwIiBoZWlnaHQ9IjY3NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUaGUgcnVsZXMgb2YgdGhlIHJlY29yZCBhcyBjb21tdXRpbmcgZGlhZ3JhbXMiPg0KICA8ZGVmcz4NCiAgICA8bWFya2VyIGlkPSJpbmsiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMCwxIEwxMCw1IEwwLDkgeiIgZmlsbD0iIzRBM0E1MiIvPjwvbWFya2VyPg0KICAgIDxzdHlsZT4NCiAgICAgIHRleHQgeyBmb250LWZhbWlseTogJ1NvdXJjZSBTZXJpZiA0JywgR2VvcmdpYSwgJ0NhbWJyaWEgTWF0aCcsICdTVElYIFR3byBUZXh0Jywgc2VyaWY7IGZpbGw6ICMyRTIyMzM7IH0NCiAgICAgIC5uIHsgZm9udC1zaXplOiAxNHB4OyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9DQogICAgICAuYSB7IGZvbnQtc2l6ZTogMTFweDsgZm9udC1zdHlsZTogaXRhbGljOyBmaWxsOiAjNUU0QzY4OyB9DQogICAgICAuY2FwIHsgZm9udC1zaXplOiAxMnB4OyBmaWxsOiAjM0YyRDQ0OyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9DQogICAgICAuYXJyIHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjNEEzQTUyOyBzdHJva2Utd2lkdGg6IDEuMTsgfQ0KICAgICAgLmNlbGwgeyBmaWxsOiAjRkZGRkZGOyBzdHJva2U6ICNFNERBRTg7IHN0cm9rZS13aWR0aDogMTsgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgPHJlY3Qgd2lkdGg9Ijk0MCIgaGVpZ2h0PSI2NzQiIGZpbGw9IiNGRkZGRkYiLz4NCiAgPHJlY3QgY2xhc3M9ImNlbGwiIHg9IjI2IiB5PSIyMCIgd2lkdGg9IjI4OCIgaGVpZ2h0PSIyMDQiIHJ4PSI0Ii8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI3MCIgeT0iNTMiPkJhc2lzPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMjcwIiB5PSI1MyI+VHJhY2U8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI3MCIgeT0iMTYxIj5Fc3RpbWF0ZTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjI3MCIgeT0iMTYxIj5TeXN0ZW08L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik0xMDAsNDggSDI0MCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSIxNzAiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5jaXRlczwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTI3MCw1OCBWMTQzIiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9IjI2MyIgeT0iMTA2IiB0ZXh0LWFuY2hvcj0iZW5kIj5zZWVuPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNzAsNTggVjE0MyIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSI3NyIgeT0iMTA2Ij5yZXN0czwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTExMSwxNTYgSDIzNyIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSIxNzQiIHk9IjE3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+b2Y8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJjYXAiIHg9IjE3MCIgeT0iMjA2Ij4xICBFdmlkZW5jZSBvZiB0aGUgc2FtZSBzeXN0ZW08L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJjZWxsIiB4PSIzMjYiIHk9IjIwIiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjIwNCIgcng9IjQiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjM3MCIgeT0iNTMiPlNldHRpbmc8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI1NzAiIHk9IjUzIj5SZWFkaW5nPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMzcwIiB5PSIxNjEiPlBvaW50PC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNTcwIiB5PSIxNjEiPlRlcm08L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik00MDcsNDggSDUzMyIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSI0NzAiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5yZWFkaW5nPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNTcwLDU4IFYxNDMiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNTYzIiB5PSIxMDYiIHRleHQtYW5jaG9yPSJlbmQiPnJlYWRpbmdfb2Y8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik0zNzAsNTggVjE0MyIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSIzNzciIHk9IjEwNiI+c2V0dGxlczwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTQwMCwxNTYgSDU0NCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSI0NzIiIHk9IjE3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cG9pbnRfdGVybTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImNhcCIgeD0iNDcwIiB5PSIyMDYiPjIgIFJlYWRpbmdzIG9mIHRoZSBwb2ludOKAmXMgb3duIHRlcm08L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJjZWxsIiB4PSI2MjYiIHk9IjIwIiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjIwNCIgcng9IjQiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjY3MCIgeT0iNTMiPlNldHRpbmc8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI4NzAiIHk9IjUzIj5Qb2ludDwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjY3MCIgeT0iMTYxIj5FdmFsdWF0aW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iODcwIiB5PSIxNjEiPk9wZXJhdG9yPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNzA3LDQ4IEg4NDAiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNzc0IiB5PSI0MSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+c2V0dGxlczwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTg3MCw1OCBWMTQzIiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9Ijg2MyIgeT0iMTA2IiB0ZXh0LWFuY2hvcj0iZW5kIj5wb2ludF9vZjwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTY3MCw1OCBWMTQzIiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9IjY3NyIgeT0iMTA2Ij5pbl9ldmFsdWF0aW9uPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNzE5LDE1NiBIODI5IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9Ijc3NCIgeT0iMTcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ieV9vcGVyYXRvcjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImNhcCIgeD0iNzcwIiB5PSIyMDYiPjMgIFBvaW50cyBvZiB0aGUgZXZhbHVhdGlvbuKAmXMgb3duIG9wZXJhdG9yPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iY2VsbCIgeD0iMjYiIHk9IjIzNCIgd2lkdGg9IjI4OCIgaGVpZ2h0PSIyMDQiIHJ4PSI0Ii8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI3MCIgeT0iMjY3Ij5BZ2FpbnN0PC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMjcwIiB5PSIyNjciPlN0YW5kYXJkPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNzAiIHk9IjMyMS4wIj5FdmFsdWF0aW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNzAiIHk9IjM3NSI+T3BlcmF0b3I8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSIyNzAiIHk9IjM3NSI+VGVybTwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTEwNywyNjIgSDIyOSIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSIxNjgiIHk9IjI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+c3RhbmRhcmQ8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik0yNzAsMjcyIFYzNTciIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iMjYzIiB5PSIzMjAiIHRleHQtYW5jaG9yPSJlbmQiPnN0YW5kYXJkX29mPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNzAsMjcyIFYzMDMiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNzciIHk9IjI5MyI+anVkZ2VkPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNzAsMzI2IFYzNTciIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNzciIHk9IjM0NyI+Ynlfb3BlcmF0b3I8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik0xMTEsMzcwIEgyNDQiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iMTc4IiB5PSIzODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmV2YWx1YXRlczwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImNhcCIgeD0iMTcwIiB5PSI0MjAiPjQgIFN0YW5kYXJkcyBvZiB0aGUgb3BlcmF0b3LigJlzIG93biB0ZXJtPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iY2VsbCIgeD0iMzI2IiB5PSIyMzQiIHdpZHRoPSIyODgiIGhlaWdodD0iMjA0IiByeD0iNCIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMzcwIiB5PSIyNjciPkRlY2lzaW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNTcwIiB5PSIyNjciPlBvbGljeTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjM3MCIgeT0iMzc1Ij5Fc3RpbWF0ZTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjU3MCIgeT0iMzc1Ij5TeXN0ZW08L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik00MTEsMjYyIEg1MzciIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNDc0IiB5PSIyNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnVuZGVyX3BvbGljeTwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTU3MCwyNzIgVjM1NyIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSI1NjMiIHk9IjMyMCIgdGV4dC1hbmNob3I9ImVuZCI+Zm9yPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNMzcwLDI3MiBWMzU3IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9IjM3NyIgeT0iMzIwIj5kZWNpZGVkX29uPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNDExLDM3MCBINTM3IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9IjQ3NCIgeT0iMzg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5vZjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImNhcCIgeD0iNDcwIiB5PSI0MjAiPjUgIERlY2lzaW9ucyBvbiB0aGUgcG9saWN54oCZcyBvd24gc3lzdGVtPC90ZXh0Pg0KICA8cmVjdCBjbGFzcz0iY2VsbCIgeD0iNjI2IiB5PSIyMzQiIHdpZHRoPSIyODgiIGhlaWdodD0iMjA0IiByeD0iNCIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNjcwIiB5PSIyNjciPkRlY2lzaW9uPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iODcwIiB5PSIyNjciPkVzdGltYXRlPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iODcwIiB5PSIzNzUiPlN0ZXA8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik03MTEsMjYyIEg4MjkiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNzcwIiB5PSIyNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRlY2lkZWRfb248L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik04NzAsMjcyIFYzNTciIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iODYzIiB5PSIzMjAiIHRleHQtYW5jaG9yPSJlbmQiPmF0PC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNjkyLDI3MiBMODQ0LDM2NCIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSI3NjAiIHk9IjMzMiIgdGV4dC1hbmNob3I9ImVuZCI+d2hlbjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImNhcCIgeD0iNzcwIiB5PSI0MjAiPjYgIERlY2lzaW9ucyBvbiB0aGUgZXN0aW1hdGUgb2YgdGhlaXIgc3RlcDwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImNlbGwiIHg9IjI2IiB5PSI0NDgiIHdpZHRoPSIyODgiIGhlaWdodD0iMjA0IiByeD0iNCIvPg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNzAiIHk9IjQ4MSI+Q2hhbmdlPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iMjcwIiB5PSI0ODEiPlBvbGljeTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjcwIiB5PSI1ODkiPlBvbGljeTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjI3MCIgeT0iNTg5Ij5TeXN0ZW08L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik0xMDMsNDc2IEgyMzciIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iMTcwIiB5PSI0NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFmdGVyPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNMjcwLDQ4NiBWNTcxIiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9IjI2MyIgeT0iNTM0IiB0ZXh0LWFuY2hvcj0iZW5kIj5mb3I8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik03MCw0ODYgVjU3MSIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSI3NyIgeT0iNTM0Ij5iZWZvcmU8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik0xMDMsNTg0IEgyMzciIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iMTcwIiB5PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmZvcjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImNhcCIgeD0iMTcwIiB5PSI2MzQiPjcgIFN5c3RlbSBvZiB0aGUgcmV2aXNlZCBwb2xpY3k8L3RleHQ+DQogIDxyZWN0IGNsYXNzPSJjZWxsIiB4PSIzMjYiIHk9IjQ0OCIgd2lkdGg9IjI4OCIgaGVpZ2h0PSIyMDQiIHJ4PSI0Ii8+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSIzNzAiIHk9IjQ4MSI+Q2hhbmdlPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNTcwIiB5PSI0ODEiPlJ1bGU8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI1NzAiIHk9IjU4OSI+SG9sZGVyPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNDAzLDQ3NiBINTQ0IiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9IjQ3NCIgeT0iNDY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hdXRob3Jpc2VkPC90ZXh0Pg0KICA8cGF0aCBjbGFzcz0iYXJyIiBkPSJNNTcwLDQ4NiBWNTcxIiBtYXJrZXItZW5kPSJ1cmwoI2luaykiLz4NCiAgPHRleHQgY2xhc3M9ImEiIHg9IjU2MyIgeT0iNTM0IiB0ZXh0LWFuY2hvcj0iZW5kIj5lbXBvd2VyczwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTM4OCw0ODYgTDUzNyw1NzgiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNDU0IiB5PSI1NDYiIHRleHQtYW5jaG9yPSJlbmQiPm1hZGVfYnk8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJjYXAiIHg9IjQ3MCIgeT0iNjM0Ij44ICBBdXRob3JpdHkgZm9yIHBvbGljeSByZXZpc2lvbjwvdGV4dD4NCiAgPHJlY3QgY2xhc3M9ImNlbGwiIHg9IjYyNiIgeT0iNDQ4IiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjIwNCIgcng9IjQiLz4NCiAgPHRleHQgY2xhc3M9Im4iIHg9IjY3MCIgeT0iNDgxIj5DaGFuZ2U8L3RleHQ+DQogIDx0ZXh0IGNsYXNzPSJuIiB4PSI4NzAiIHk9IjQ4MSI+VXB0YWtlPC90ZXh0Pg0KICA8dGV4dCBjbGFzcz0ibiIgeD0iNjcwIiB5PSI1ODkiPlBvbGljeTwvdGV4dD4NCiAgPHRleHQgY2xhc3M9Im4iIHg9Ijg3MCIgeT0iNTg5Ij5Ib2xkZXI8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik03MDMsNDc2IEg4MzciIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNzcwIiB5PSI0NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFuc3dlcnM8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik04NzAsNDg2IFY1NzEiIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iODYzIiB5PSI1MzQiIHRleHQtYW5jaG9yPSJlbmQiPmJ5X2hvbGRlcjwvdGV4dD4NCiAgPHBhdGggY2xhc3M9ImFyciIgZD0iTTY3MCw0ODYgVjU3MSIgbWFya2VyLWVuZD0idXJsKCNpbmspIi8+DQogIDx0ZXh0IGNsYXNzPSJhIiB4PSI2NzciIHk9IjUzNCI+YWZ0ZXI8L3RleHQ+DQogIDxwYXRoIGNsYXNzPSJhcnIiIGQ9Ik03MDMsNTg0IEg4MzciIG1hcmtlci1lbmQ9InVybCgjaW5rKSIvPg0KICA8dGV4dCBjbGFzcz0iYSIgeD0iNzcwIiB5PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmhvbGRlcjwvdGV4dD4NCiAgPHRleHQgY2xhc3M9ImNhcCIgeD0iNzcwIiB5PSI2MzQiPjkgIFVwdGFrZSBhZGRyZXNzZWQgYnkgcG9saWN5IHJldmlzaW9uPC90ZXh0Pg0KPC9zdmc+DQo=" style="width:100.0%" alt="Commutativity constraints of the record schema. Paths relate evidence, readings, evaluations, standards, decisions and uptake." />
+<figcaption>Figure 7. Commutativity constraints of the record schema.
+Paths relate evidence, readings, evaluations, standards, decisions and
+uptake.</figcaption>
+</figure>
+<p>The trajectory records operational acts, choices and replay alongside
+this schema-level account of consistency. Its W3C PROV export represents
+entities, activities and agents <span class="citation" data-cites="prov2013">(<a href="#ref-prov2013" role="doc-biblioref">Moreau and Missier 2013</a>)</span>. Derivation
+links identify the inputs to a conclusion, the act that generated it and
+the entries that depend on an amended estimate or file. Source
+assessment and authorisation accompany this provenance account in the
+engagement.</p>
+<h1 data-number="9" id="finite-examples-and-application-composition"><span class="header-section-number">9</span> Finite examples and application
+composition</h1>
+<h2 data-number="9.1" id="bayesian-estimation-in-the-riverside-model"><span class="header-section-number">9.1</span> Bayesian estimation in the
+riverside model</h2>
+<p>The riverside example is an invented finite system for method
+evaluation. Its states are dry, shallow and deep; its actions are wait
+and protect; and its observations are calm and alarm. Transition
+probabilities, rewards and likelihoods are declared model parameters.
+Equation <a href="#eq:riverside-transition">10</a> gives the transition
+matrix for waiting.</p>
+<div id="eq:riverside-transition" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.8</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">K_{\mathrm{wait}}=
+\begin{pmatrix}
+0.8&amp;0.2&amp;0\\
+0.2&amp;0.5&amp;0.3\\
+0&amp;0.3&amp;0.7
+\end{pmatrix}.
+</annotation></semantics></math> <span class="equation-number">(10)</span></p>
+</div>
+<p>The alarm likelihoods are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo>,</mo><mn>0.6</mn><mo>,</mo><mn>1.0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.1,0.6,1.0)</annotation></semantics></math>.
+A uniform prior remains uniform after prediction with this transition
+matrix. Equation <a href="#eq:riverside-posterior">11</a> gives the
+posterior following an alarm.</p>
+<div id="eq:riverside-posterior" class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>′</mi><mo>=</mo><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo>,</mo><mn>0.6</mn><mo>,</mo><mn>1.0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>1.7</mn></mfrac><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>17</mn></mfrac><mo>,</mo><mfrac><mn>6</mn><mn>17</mn></mfrac><mo>,</mo><mfrac><mn>10</mn><mn>17</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.0588</mn><mo>,</mo><mn>0.3529</mn><mo>,</mo><mn>0.5882</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">b&#39;=\frac{(0.1,0.6,1.0)}{1.7}
+=\left(\frac1{17},\frac6{17},\frac{10}{17}\right)
+\approx(0.0588,0.3529,0.5882).
+</annotation></semantics></math> <span class="equation-number">(11)</span></p>
+</div>
+<p>The marginal alarm probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.7</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1.7/3</annotation></semantics></math>.
+The method suite checks this calculation against the adapter’s output.
+The posterior retains positive weight on a dry condition because that
+condition can produce an alarm. The example therefore links the Bayesian
+calculation to the support obligation of Equation <a href="#eq:support-soundness">8</a>.</p>
+<p>The belief
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.6</mn><mo>,</mo><mn>0.4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0.6,0.4)</annotation></semantics></math>
+used in the evaluation example serves a complementary purpose: it
+isolates semantic sensitivity under the strict and inclusive readings of
+concern. The examples distinguish uncertainty within an estimated state
+from dependence on the terms used to evaluate it.</p>
+<h2 data-number="9.2" id="urban-engagement-and-declared-transfer"><span class="header-section-number">9.2</span> Urban engagement and declared
+transfer</h2>
+<p>The Urban Studio integration composes an engagement entitled
+<em>Freetown learning from Miyako</em>. Evidence computed from public
+geographic and hazard data enters a trajectory with declared readings,
+standards and transition laws. Human amendments, reviews, branches,
+method choices and transfer assessments support its examination as an
+evidence-to-action process.</p>
+<p>The engagement declares its 0.95 evacuation target and transition
+probabilities as assumptions of the demonstration. These declarations
+provide a basis for examining the relation among geographic evidence, an
+evaluative target and a transfer mechanism. The case illustrates
+composition and recording; an assessment of policy effectiveness would
+require a study of the target population, implementation and
+outcomes.</p>
+<p>The foundation’s transfer checks use an invented source and target
+whose states combine reachability, response to warnings and an outcome.
+The compatibility region is evaluated under a declared tolerance and
+compared with the support factors. This example exercises the relational
+and law-level transfer procedures within a finite model.</p>
+<h2 data-number="9.3" id="implementation-scope"><span class="header-section-number">9.3</span> Implementation scope</h2>
+<p>Table <a href="#tab:implementation-scope">1</a> locates the
+architecture, method, recording and transfer facilities within the
+foundation and identifies the application and evolutionary interfaces.
+The table relates implemented facilities to the assessment each
+supplies.</p>
+<div id="tab:implementation-scope">
+<table>
+<caption>Table 1. Implementation scope of the foundation and its
+application interfaces.</caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Implementation</th>
+<th style="text-align: left;">Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Architecture scripts and revisions</td>
+<td style="text-align: left;">Foundation</td>
+<td style="text-align: left;">Structural constraints and categorical
+claims</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Method admission and execution</td>
+<td style="text-align: left;">Foundation</td>
+<td style="text-align: left;">Finite tabulations and execution
+cases</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Standing, measure and scales</td>
+<td style="text-align: left;">Foundation</td>
+<td style="text-align: left;">Verdict rules and transformation
+counterexamples</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trajectories, choices and replay</td>
+<td style="text-align: left;">Foundation</td>
+<td style="text-align: left;">Recording, authority and integrity
+properties</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ontology and forward migration</td>
+<td style="text-align: left;">Foundation</td>
+<td style="text-align: left;">Kind mappings, information loss and
+required fields</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transfer lenses</td>
+<td style="text-align: left;">Foundation</td>
+<td style="text-align: left;">Relational and law-level
+compatibility</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Urban engagement</td>
+<td style="text-align: left;">Application integration</td>
+<td style="text-align: left;">Composition of evidence, assumptions and
+human acts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Evolutionary discovery of needs</td>
+<td style="text-align: left;">Domain implementation</td>
+<td style="text-align: left;">Adaptive discovery and confirmation
+protocol</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">General policy evolution</td>
+<td style="text-align: left;">Proposed module</td>
+<td style="text-align: left;">Policy representation and controlled
+selection</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Constitutional governance</td>
+<td style="text-align: left;">Proposed module</td>
+<td style="text-align: left;">Authority, change rules and migration
+obligations</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 data-number="10" id="verification-and-evidential-scope"><span class="header-section-number">10</span> Verification and evidential
+scope</h1>
+<h2 data-number="10.1" id="finite-declarations-and-executable-checks"><span class="header-section-number">10.1</span> Finite declarations and
+executable checks</h2>
+<p>Verification examines the declared architecture, finite method models
+and recorded acts at the reviewed source snapshot. The existing
+CMake/CTest harness passed <strong>162 of 162 checks</strong> across its
+check programs. The schema session’s assertions are included within this
+result. The accompanying source record identifies the revisions,
+dependencies and execution transcript.</p>
+<p>The suite exercises admitted examples and deliberately invalid
+instances: a shortcut around observation, a backwards wire, an
+evaluation example substituted for a structural block, the face-value
+estimator, altered entries and journals, unauthorised choices, invalid
+ontology revisions and incompatible transfers. These cases test the
+checkers’ decisions against the encoded obligations.</p>
+<p>Structural checks assess the graph and types. Categorical checks
+decide specified claims in the generated finite presentations and
+models. Software checks compare implementation outputs with arithmetic
+and expected decisions. Together these procedures provide evidence about
+the finite representations and cases examined. Empirical evaluation
+addresses the adequacy of observations, inferred mechanisms and
+interventions for a target system.</p>
+<h2 data-number="10.2" id="representation-and-assessment-scope"><span class="header-section-number">10.2</span> Representation and assessment
+scope</h2>
+<p>Method admission concerns representative tabulations; support
+soundness concerns the declared transition and observation relations;
+and transfer checking concerns the supplied lenses and dynamics.
+Probability calibration, causal identification and outcome benefit each
+require an assessment suited to their evidential object. Integrity
+checks similarly depend on the supplied record, seals and identity
+arrangement.</p>
+<p>Tabulation grows with products of representative inputs and
+combinations of supports. Application to larger systems requires a
+representation whose computational cost and approximation error are
+assessed for the intended task. A scalability study can examine
+state-space size, trajectory length and the number of participating
+institutions under a declared workload.</p>
+<h1 data-number="11" id="policy-practice-and-research-programme"><span class="header-section-number">11</span> Policy practice and research
+programme</h1>
+<h2 data-number="11.1" id="inspectable-composition-and-substantive-judgement"><span class="header-section-number">11.1</span> Inspectable composition and
+substantive judgement</h2>
+<p>The meta-foundation supports inspection of the relations that give an
+analysis its grounds. An estimate refers to observations and readings.
+An evaluation identifies its operator, scale, standard and holder. A
+policy records the commitments through which it was adopted.
+Architecture and ontology admission provide obligations for constructing
+a revised configuration.</p>
+<p>Formal methods can identify missing references, invalid compositions,
+unsound estimator behaviour within a model and incompatible transfer
+assumptions. Specific refusal reports provide a basis for repair.
+Substantive judgement supplies objectives, mechanisms and authority
+through the participants and institutions of an engagement. Recording
+those inputs makes their role in the analysis available for deliberation
+and challenge.</p>
+<p>Architecture, ontology and record declarations support distinct forms
+of revision: recomputation under a method, interpretation under a
+reading, adoption of a standard and migration of a recorded fact. Their
+explicit interfaces preserve the grounds on which an engagement revisits
+evidence and establishes a decision.</p>
+<h2 data-number="11.2" id="evaluation-of-engagement-practice"><span class="header-section-number">11.2</span> Evaluation of engagement
+practice</h2>
+<p>A prospective study can compare engagements using a common set of
+evidence and substantive methods under different recording arrangements.
+The comparison would examine the contribution of declared architectures
+and trajectories to dependency recovery, detection of unsupported
+assumptions, reproducibility across analysts and construction of
+admissible revisions.</p>
+<p>Practitioners and affected participants should take part in assessing
+the intelligibility of the record and the opportunities for review. A
+policy-effect study additionally requires a defined intervention, an
+outcome measure, an appropriate counterfactual and a prospectively
+declared analysis. Transfer studies can assess supporting conditions,
+the predictive adequacy of declared mechanisms and outcomes under the
+target’s dynamics.</p>
+<h2 data-number="11.3" id="evolutionary-and-constitutional-extensions"><span class="header-section-number">11.3</span> Evolutionary and
+constitutional extensions</h2>
+<p>The proposed evolutionary module requires policy representations,
+admissible variation, selection procedures and isolation of confirmation
+evidence. The constitutional module requires recorded authority and
+rules of change, assessed under the rules in force, together with
+migration and information-loss obligations. Forward ontology migration
+supplies an implemented interface for part of this programme.</p>
+<p>Further mathematical work concerns uncertainty doctrines beyond the
+finite implementation, conditional support arguments in broader spaces,
+composition of approximate transfers with explicit error bounds, and
+policy-dependent observation channels. These are research questions
+whose assumptions and evidential requirements can be specified through
+the foundation’s interfaces.</p>
+<h1 data-number="12" id="conclusion"><span class="header-section-number">12</span> Conclusion</h1>
+<p>kybernesis supplies a revisable architecture connecting evidence,
+interpretation, estimation, evaluation, policy and action. Architecture,
+method, ontology and record declarations make their respective
+obligations explicit. Operational learning, collective choice and
+constitutional revision organise the settings in which knowledge
+production and governance can evolve.</p>
+<p>The implemented foundation supports admission, execution, recording
+and transfer in finite representations. Formal arguments and executable
+examples establish properties within that scope. Policy evolution,
+constitutional governance and empirical evaluation extend the programme
+towards the selection of policies and the assessment of their use in
+practice.</p>
+<h1 class="unnumbered" id="software-availability">Software
+availability</h1>
+<p>The <a href="https://github.com/huangwanhong-maker/kybernesis/tree/f0393add1d848b2383e30c7efb7717f20c2cef42">kybernesis
+source snapshot</a> and the <a href="https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/tree/259bf8af9c58e35f9a30e3d6a7cce982dc43062d">Noetarium
+integration snapshot</a> accompany the source and verification record.
+The report package includes editable sources, a verified bibliography
+and publication figures. The front matter describes report licensing,
+associated-material notices and AI assistance.</p>
+<h1 class="unnumbered" id="references">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-andrews2013" class="csl-entry" role="listitem">
+Andrews, Matt, Lant Pritchett, and Michael Woolcock. 2013.
+<span>‘Escaping Capability Traps Through Problem Driven Iterative
+Adaptation (<span>PDIA</span>)’</span>. <em>World Development</em> 51:
+234–44. <a href="https://doi.org/10.1016/j.worlddev.2013.05.011">https://doi.org/10.1016/j.worlddev.2013.05.011</a>.
+</div>
+<div id="ref-capucci2022" class="csl-entry" role="listitem">
+Capucci, Matteo, Bruno Gavranović, Jules Hedges, and Eigil Fjeldgren
+Rischel. 2022. <span>‘Towards Foundations of Categorical
+Cybernetics’</span>. In <em>Proceedings of Applied Category Theory
+2021</em>, 372:235–48. Electronic Proceedings in Theoretical Computer
+Science. <a href="https://doi.org/10.4204/EPTCS.372.17">https://doi.org/10.4204/EPTCS.372.17</a>.
+</div>
+<div id="ref-cartwright2012" class="csl-entry" role="listitem">
+Cartwright, Nancy, and Jeremy Hardie. 2012. <em>Evidence-Based Policy: A
+Practical Guide to Doing It Better</em>. Oxford University Press. <a href="https://doi.org/10.1093/acprof:osobl/9780199841608.001.0001">https://doi.org/10.1093/acprof:osobl/9780199841608.001.0001</a>.
+</div>
+<div id="ref-dwork2015" class="csl-entry" role="listitem">
+Dwork, Cynthia, Vitaly Feldman, Moritz Hardt, Toniann Pitassi, Omer
+Reingold, and Aaron Roth. 2015. <span>‘The Reusable Holdout: Preserving
+Validity in Adaptive Data Analysis’</span>. <em>Science</em> 349 (6248):
+636–38. <a href="https://doi.org/10.1126/science.aaa9375">https://doi.org/10.1126/science.aaa9375</a>.
+</div>
+<div id="ref-fritz2020" class="csl-entry" role="listitem">
+Fritz, Tobias. 2020. <span>‘A Synthetic Approach to <span>Markov</span>
+Kernels, Conditional Independence and Theorems on Sufficient
+Statistics’</span>. <em>Advances in Mathematics</em> 370: 107239. <a href="https://doi.org/10.1016/j.aim.2020.107239">https://doi.org/10.1016/j.aim.2020.107239</a>.
+</div>
+<div id="ref-haasnoot2013" class="csl-entry" role="listitem">
+Haasnoot, Marjolijn, Jan H. Kwakkel, Warren E. Walker, and Judith ter
+Maat. 2013. <span>‘Dynamic Adaptive Policy Pathways: A Method for
+Crafting Robust Decisions for a Deeply Uncertain World’</span>.
+<em>Global Environmental Change</em> 23 (2): 485–98. <a href="https://doi.org/10.1016/j.gloenvcha.2012.12.006">https://doi.org/10.1016/j.gloenvcha.2012.12.006</a>.
+</div>
+<div id="ref-kaelbling1998" class="csl-entry" role="listitem">
+Kaelbling, Leslie Pack, Michael L. Littman, and Anthony R. Cassandra.
+1998. <span>‘Planning and Acting in Partially Observable Stochastic
+Domains’</span>. <em>Artificial Intelligence</em> 101 (1–2): 99–134. <a href="https://doi.org/10.1016/S0004-3702(98)00023-X">https://doi.org/10.1016/S0004-3702(98)00023-X</a>.
+</div>
+<div id="ref-kiser1987" class="csl-entry" role="listitem">
+Kiser, Larry L., and Elinor Ostrom. 1987. <span>‘Reflections on the
+Elements of Institutional Analysis’</span>. Workshop in Political
+Theory; Policy Analysis, Indiana University. <a href="https://hdl.handle.net/10535/8191">https://hdl.handle.net/10535/8191</a>.
+</div>
+<div id="ref-prov2013" class="csl-entry" role="listitem">
+Moreau, Luc, and Paolo Missier, eds. 2013. <span>‘<span>PROV-DM</span>:
+The <span>PROV</span> Data Model’</span>. W3C Recommendation. World Wide
+Web Consortium. <a href="https://www.w3.org/TR/2013/REC-prov-dm-20130430/">https://www.w3.org/TR/2013/REC-prov-dm-20130430/</a>.
+</div>
+<div id="ref-pearl2014" class="csl-entry" role="listitem">
+Pearl, Judea, and Elias Bareinboim. 2014. <span>‘External Validity: From
+Do-Calculus to Transportability Across Populations’</span>.
+<em>Statistical Science</em> 29 (4): 579–95. <a href="https://doi.org/10.1214/14-STS486">https://doi.org/10.1214/14-STS486</a>.
+</div>
+<div id="ref-spivak2012" class="csl-entry" role="listitem">
+Spivak, David I. 2012. <span>‘Functorial Data Migration’</span>.
+<em>Information and Computation</em> 217: 31–51. <a href="https://doi.org/10.1016/j.ic.2012.05.001">https://doi.org/10.1016/j.ic.2012.05.001</a>.
+</div>
+<div id="ref-stevens1946" class="csl-entry" role="listitem">
+Stevens, Stanley Smith. 1946. <span>‘On the Theory of Scales of
+Measurement’</span>. <em>Science</em> 103 (2684): 677–80. <a href="https://doi.org/10.1126/science.103.2684.677">https://doi.org/10.1126/science.103.2684.677</a>.
+</div>
+<div id="ref-xu2024" class="csl-entry" role="listitem">
+Xu, Ziyu, and Aaditya Ramdas. 2024. <span>‘Online Multiple Testing with
+e-Values’</span>. In <em>Proceedings of the 27th International
+Conference on Artificial Intelligence and Statistics</em>,
+238:3997–4005. Proceedings of Machine Learning Research. PMLR. <a href="https://proceedings.mlr.press/v238/xu24a.html">https://proceedings.mlr.press/v238/xu24a.html</a>.
+</div>
+</div>
+</body>
+</html>

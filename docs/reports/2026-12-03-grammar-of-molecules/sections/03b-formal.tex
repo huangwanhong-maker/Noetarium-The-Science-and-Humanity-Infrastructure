@@ -1,0 +1,474 @@
+\section{Formal Grammar of Stacked Words}\label{sec:formal}
+
+Section~\ref{sec:words} defined stacked words as objects. This section defines the grammar that derives them. It is a
+grammar of hyperedge replacement \citep{habel1992hyperedge,drewes1997hyperedge}: a nonterminal is a hyperedge attached
+to the vertices of a face, and a production replaces it by a simplex glued on that face together with the faces the
+simplex opens. The section gives the signature of labels, the terminal alphabet, the nonterminals, the three schemata of
+productions, sentential forms, derivations and the language derived; it proves that derivations and words in their
+order of growth correspond one to one, so that the canonical reading of a molecule is one derivation; it states the
+levels of context as functions on sentential forms, and shows that valence can be carried in the nonterminals instead of
+being read from the molecule. It ends with a complete derivation and with the grammars learned from the three
+collections. Every object defined here is one the implementation holds; the code's names are given where they differ.
+
+\subsection{Signature of Labels}
+
+\begin{definition}[signature]\label{def:signature}
+A \emph{signature} is a tuple $\Lambda = (\Lambda_V, \Lambda_E, \mathrm{cap}, \mathrm{wt})$ of a finite set $\Lambda_V$
+of vertex labels, a finite set $\Lambda_E$ of edge labels, a \emph{capacity} $\mathrm{cap} : \Lambda_V \to \mathbb{N}$
+and a \emph{weight} $\mathrm{wt} : \Lambda_E \to \mathbb{N}_{>0}$. The \emph{virtual mark} $\sim$ is not in
+$\Lambda_E$; it has weight $0$, and $\Lambda_E^{\sim} = \Lambda_E \cup \{\sim\}$.
+\end{definition}
+
+The \emph{molecular signature} has for $\Lambda_V$ the atom labels of Convention~\ref{conv:molecule} that a collection
+uses (element, charge, isotope and valence, such as \code{C:4} or \code{N+:4}), $\Lambda_E = \{1, 2, 3\}$,
+$\mathrm{cap}(\code{X:}v) = v$ and $\mathrm{wt}(j) = j$. The training words of QM9 and MOSES use \val{gl-qm9-labels} and
+\val{gl-moses-labels} atom labels and those of ZINC250k \val{gl-zinc-labels} (Table~\ref{tab:learned}). Nothing below depends on the signature being chemical; the grammar is the foundation library's
+and the signature the domain's.
+
+\subsection{Terminal Alphabet}
+
+Fix a \emph{width} $k \in \{1, 2, 3\}$; the grammars of this paper have $k = 3$.
+
+\begin{definition}[letters]\label{def:letters}
+For $1 \le m \le k$ a \emph{letter of arity $m$} is an expression $a = \lambda(\varepsilon_1, \dots, \varepsilon_m)$
+with $\lambda \in \Lambda_V$ and $\varepsilon_i \in \Lambda_E^{\sim}$, such that at least one $\varepsilon_i$ is not
+$\sim$ and $\sum_i \mathrm{wt}(\varepsilon_i) \le \mathrm{cap}(\lambda)$. The letters of arity $m$ form $\Sigma_m$, and
+$\Sigma = \Sigma_1 \cup \dots \cup \Sigma_k$ is the \emph{terminal alphabet}. A vertex label used to begin a word is a
+\emph{root letter}. The symbol $\dashv$ (written \code{.} in the implementation) \emph{closes} a face.
+\end{definition}
+
+A letter of arity $m$ is an $m$-simplex with one marked vertex, the \emph{apex}: the apex carries $\lambda$, the $m$
+edges at the apex carry $\varepsilon_1, \dots, \varepsilon_m$ in order, and the face opposite the apex carries nothing of
+its own, since it is identified with the face the letter is glued on. A letter of arity one is an edge, of arity two a
+triangle, of arity three a tetrahedron. The condition that one edge be labelled makes every letter \emph{attached}; the
+condition on weights makes the apex fit its own capacity. Without the latter there are at most
+$|\Lambda_V| \cdot \big((|\Lambda_E|+1)^m - 1\big)$ letters of arity $m$, which for nine atom labels is $27 + 135 + 567 =
+729$; the conditions leave \val{lp-moses} for MOSES's labels, of which its training words use \val{gl-moses-letters}
+(Table~\ref{tab:learned}).
+
+\subsection{Nonterminals}
+
+\begin{definition}[face types and nonterminals]\label{def:nonterminals}
+A \emph{face type of arity $m \ge 1$} is a tuple
+\[
+\varphi \;=\; \big(\lambda_1, \dots, \lambda_m \,\big\|\, (\varepsilon_{ij})_{1 \le i < j \le m}\big) \;\in\;
+\Lambda_V^{\,m} \times \big(\Lambda_E^{\sim}\big)^{m(m-1)/2},
+\]
+the labels of the vertices of a face, in order, and of the edges between them. Fix a \emph{count bound}
+$\kappa \in \mathbb{N}$ ($\kappa = 2$ here). A \emph{nonterminal} is a pair $F^{c}_{\varphi}$ of a face type $\varphi$ and
+a \emph{count} $c \in \{0, \dots, \kappa\}$; its arity is that of $\varphi$. The \emph{start symbol} $S$ has arity $0$.
+$N$ is the set of nonterminals together with $S$.
+\end{definition}
+
+The implementation writes a face type as its vertex labels, a bar, and its edge labels in the order
+$\varepsilon_{12}, \varepsilon_{13}, \varepsilon_{23}$: \code{C:4,C:4|\textasciitilde} is an edge of two carbons that is
+not a bond, \code{C:4,O:2|2} a carbonyl. The count records how many letters the face already carries, up to $\kappa$:
+a face may carry any number of letters, and the count turns that unbounded sequence into a chain of productions over a
+finite set of nonterminals, as a Kleene star is written with finitely many rules. With nine atom labels there are at
+most $9$, $9^2 \cdot 4 = 324$ and $9^3 \cdot 4^3 = 46{,}656$ face types of arities one, two and three; MOSES's training
+words open \val{gl-moses-faces-1}, \val{gl-moses-faces-2} and \val{gl-moses-faces-3}.
+
+\subsection{Sentential Forms and Productions}
+
+\begin{definition}[sentential form]\label{def:form}
+A \emph{sentential form} is a tuple $H = (V, \ell, E, e, X, \mathrm{att}, \mathrm{lab})$ in which $V$ is a finite set of
+vertices with labels $\ell : V \to \Lambda_V$; $E$ is a set of two-element subsets of $V$ with labels
+$e : E \to \Lambda_E^{\sim}$; $X$ is a finite set of \emph{hyperedges}, each attached to a sequence
+$\mathrm{att}(x) \in V^{+}$ of distinct vertices and labelled by $\mathrm{lab}(x) \in N$ of arity $|\mathrm{att}(x)|$;
+and every hyperedge satisfies the \emph{type condition}: if $\mathrm{att}(x) = (v_1, \dots, v_m)$ and
+$\mathrm{lab}(x) = F^{c}_{\varphi}$, then every pair $v_i v_j$ is in $E$ and
+$\varphi = \big(\ell(v_1), \dots, \ell(v_m) \,\|\, (e(v_i v_j))_{i<j}\big)$. The form \emph{spells} the labelled graph
+$(V, \ell, \{uv \in E : e(uv) \ne \sim\})$. It is \emph{terminal} when $X$ is empty. The \emph{initial form} $H_S$ has
+no vertex and one hyperedge, labelled $S$, with the empty attachment.
+\end{definition}
+
+A hyperedge attached to $(v_1, \dots, v_m)$ is an \emph{open face}; the type condition says that its label is read off
+the vertices and edges it is attached to, so that the label adds only the count.
+
+\begin{definition}[productions]\label{def:productions}
+The \emph{productions of width $k$} are of three schemata. Each has a left side in $N$ and a right side, a sentential
+form some of whose vertices are \emph{external} and numbered $x_1, \dots, x_m$, $m$ the arity of the left side.
+\begin{description}[leftmargin=5mm,style=nextline]
+\item[Root, $S \to \lambda$, for $\lambda \in \Lambda_V$.] The right side has no external vertex, one vertex $u$ with
+$\ell(u) = \lambda$, and one hyperedge attached to $(u)$ and labelled $F^{0}_{(\lambda)}$.
+\item[Glue, $F^{c}_{\varphi} \to a$, for a nonterminal of arity $m \le k$ and a letter $a = \lambda(\varepsilon_1,
+\dots, \varepsilon_m) \in \Sigma_m$.] The right side has the external vertices $x_1, \dots, x_m$, with the labels and
+the edges between them that $\varphi$ gives, and in addition:
+\begin{enumerate}[label=(\roman*)]
+\item a new vertex $u$, the apex, with $\ell(u) = \lambda$, and the edges $x_i u$ with $e(x_i u) = \varepsilon_i$;
+\item the \emph{continuing} hyperedge, attached to $(x_1, \dots, x_m)$ and labelled $F^{c \oplus 1}_{\varphi}$, where
+$c \oplus 1 = \min(c + 1, \kappa)$;
+\item for every $T = \{t_1 < \dots < t_r\} \subseteq \{1, \dots, m\}$ with $r \le k - 1$, an \emph{opened} hyperedge
+attached to $(x_{t_1}, \dots, x_{t_r}, u)$ and labelled $F^{0}_{\varphi|_T \cdot a}$, where $\varphi|_T \cdot a$ is the
+face type of that sequence: the labels $\ell(x_{t_1}), \dots, \ell(x_{t_r}), \lambda$, the edges among the $x_t$ as
+$\varphi$ gives them, and the edges $\varepsilon_{t_1}, \dots, \varepsilon_{t_r}$ to the apex.
+\end{enumerate}
+\item[Close, $F^{c}_{\varphi} \to \dashv$, for every nonterminal.] The right side is the external vertices
+$x_1, \dots, x_m$ with their labels and edges, and nothing else.
+\end{description}
+A production $p$ \emph{applies} to a hyperedge $x$ of a form $H$ with $\mathrm{lab}(x)$ its left side: $x$ is removed,
+a disjoint copy of the right side's vertices other than the external ones, of its new edges and of its hyperedges is
+added, and the external vertex $x_i$ is identified with the $i$-th vertex of $\mathrm{att}(x)$. The result is written
+$H \Rightarrow_p H'$.
+\end{definition}
+
+The opened hyperedges are listed by the size of $T$ and then by $T$ read as a binary number, and are served in that
+order (Section~\ref{sec:order}). A glue on a face of $m$ vertices opens $\sum_{r \le \min(m, k-1)} \binom{m}{r}$ faces:
+two on a vertex (the apex, and the edge to it), four on an edge (the apex, two edges, the triangle), seven on a triangle
+(the apex, three edges, three triangles; the four vertices of the tetrahedron together would exceed the width). The
+type condition holds after a glue, because the new edges carry the letter's labels and the opened face types are
+computed from them; and no edge is added twice, because every new edge has the new apex for an end. A form reached from
+$H_S$ therefore spells a simple graph, and a production is a rule of hyperedge replacement in the sense of
+\citet{habel1992hyperedge}: its left side is one hyperedge, its right side a hypergraph with as many external vertices.
+Figure~\ref{fig:productions} draws the three schemata.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=10mm,y=10mm,
+  hyper/.style={rectangle, rounded corners=2pt, draw=rose, fill=rosepale, font=\scriptsize, inner sep=2pt},
+  tent/.style={rose, thin}]
+% Root
+\begin{scope}
+\node[hyper] (s) at (0,1.2) {$S$};
+\node[font=\small] at (0.9,1.2) {$\to$};
+\node[atom] (u) at (1.9,1.2) {$\lambda$};
+\node[hyper] (f) at (1.9,0.1) {$F^0_{(\lambda)}$};
+\draw[tent] (f)--(u);
+\node[note] at (1.0,-0.8) {(a) root};
+\end{scope}
+% Glue on an edge face
+\begin{scope}[xshift=40mm]
+\node[atom] (x1) at (0,0.4) {$x_1$};
+\node[atom] (x2) at (0,2.0) {$x_2$};
+\draw[virtual] (x1)--(x2);
+\node[hyper] (F) at (-1.0,1.2) {$F^{c}_{\varphi}$};
+\draw[tent] (F)--(x1) (F)--(x2);
+\node[font=\small] at (0.9,1.2) {$\to$};
+\node[atom] (y1) at (2.0,0.4) {$x_1$};
+\node[atom] (y2) at (2.0,2.0) {$x_2$};
+\node[root] (ap) at (3.5,1.2) {$\lambda$};
+\fill[tri] (y1.center)--(y2.center)--(ap.center)--cycle;
+\draw[virtual] (y1)--(y2);
+\draw[dbond] (y1)--(ap);
+\draw[bond] (y2)--(ap);
+\node[atom] at (y1) {$x_1$};
+\node[atom] at (y2) {$x_2$};
+\node[root] at (ap) {$\lambda$};
+\node[font=\scriptsize, text=ink] at (2.95,0.55) {$\varepsilon_1$};
+\node[font=\scriptsize, text=ink] at (2.95,1.85) {$\varepsilon_2$};
+\node[hyper] (C) at (1.1,1.2) {$F^{c\oplus1}_{\varphi}$};
+\draw[tent] (C)--(y1) (C)--(y2);
+\node[hyper] (o0) at (4.7,1.2) {$F^0$};
+\draw[tent] (o0)--(ap);
+\node[hyper] (o1) at (3.4,-0.15) {$F^0$};
+\draw[tent] (o1)--(y1) (o1)--(ap);
+\node[hyper] (o2) at (3.4,2.55) {$F^0$};
+\draw[tent] (o2)--(y2) (o2)--(ap);
+\node[hyper] (o3) at (4.7,0.15) {$F^0$};
+\draw[tent] (o3)--(y1) (o3)--(y2) (o3)--(ap);
+\node[note] at (1.9,-0.95) {(b) glue $F^c_\varphi \to \lambda(\varepsilon_1, \varepsilon_2)$ on an edge:\\ one continuing and four opened faces};
+\end{scope}
+% Close
+\begin{scope}[xshift=106mm]
+\node[atom] (z1) at (0,0.4) {$x_1$};
+\node[atom] (z2) at (0,2.0) {$x_2$};
+\draw[virtual] (z1)--(z2);
+\node[hyper] (G) at (-1.0,1.2) {$F^{c}_{\varphi}$};
+\draw[tent] (G)--(z1) (G)--(z2);
+\node[font=\small] at (0.75,1.2) {$\to$};
+\node[atom] (w1) at (1.6,0.4) {$x_1$};
+\node[atom] (w2) at (1.6,2.0) {$x_2$};
+\draw[virtual] (w1)--(w2);
+\node[note] at (0.3,-0.8) {(c) close};
+\end{scope}
+\end{tikzpicture}
+\caption{The three schemata of productions, drawn as rules of hyperedge replacement. A hyperedge (a rounded box) is an
+open face, joined by thin lines (its tentacles) to the vertices it is attached to, in order. Gluing a triangle on an edge
+adds the apex, keeps the face open with its count raised, and opens the four faces made of the apex and a subset of the
+base of at most $k - 1 = 2$ vertices: the apex alone, the apex with $x_1$, with $x_2$, and with both. The edge between $x_1$ and $x_2$
+is drawn virtual, as on a ring being grown.}
+\label{fig:productions}
+\end{figure}
+
+\begin{definition}[stacked grammar and its language]\label{def:grammar}
+A \emph{stacked grammar} of width $k$ over $\Lambda$ is $G = (\Lambda, k, \kappa, P)$ with $P$ a set of productions of
+the three schemata. The \emph{full grammar} $G_{\mathrm{full}}$ has every production. A \emph{derivation} is a sequence
+$H_S = H_0 \Rightarrow_{p_1} H_1 \Rightarrow_{p_2} \cdots \Rightarrow_{p_t} H_t$ with each $p_i \in P$, and it is
+\emph{complete} when $H_t$ is terminal. The \emph{language} $L(G)$ is the set of labelled graphs, up to isomorphism,
+spelt by the terminal forms of complete derivations.
+\end{definition}
+
+The grammar of a collection, used to price molecules and to draw them, is $G_C = (\Lambda, 3, 2, P_C)$ with $P_C$ the
+productions used by the canonical derivations of its training molecules; the stochastic grammars of
+Section~\ref{sec:grammar} put a law on the productions of $G_{\mathrm{full}}$ whose support, apart from the escape to
+unseen letters, is $P_C$.
+
+\subsection{Derivation Trees and the Order of Growth}\label{sec:order}
+
+Because every left side is a single hyperedge, a derivation is determined, up to the order of its steps, by its
+\emph{derivation tree}: a node for each hyperedge that ever appears, labelled by the production applied to it, with the
+hyperedges its right side creates (the continuing one first, then the opened ones in their order) as its children. The
+terminal form depends on the tree alone, up to isomorphism; this is the context-freeness of hyperedge replacement
+\citep[ch.~I]{habel1992hyperedge}. The contexts of Section~\ref{sec:levels}, however, read the form as it stands, and
+for them the order of the steps matters. The grammar fixes it.
+
+\begin{definition}[order of growth]
+A derivation is \emph{in the order of growth} if its open faces are kept in a queue: the root's face is the first; the
+production applied at each step is applied to the face at the front; after a glue, the continuing hyperedge keeps the
+front and the opened ones join the back in their order; after a close, the face leaves the queue. The word
+\emph{written} by such a derivation numbers its vertices in the order of their creation and gives vertex $i \ge 1$ the
+cone whose base is the attachment of the face it was glued on and whose edge labels are the letter's.
+\end{definition}
+
+\begin{lemma}[opening vertex of a face]\label{lem:youngest}
+In a stacked word of width $k$, every base $B$ of a cone is $\{v_0\}$, the root alone, or is $T \cup \{u\}$ where $u$ is
+the youngest vertex of $B$ and $T$ is a subset of the base of $u$ with at most $k - 1$ vertices.
+\end{lemma}
+
+\begin{proof}
+Every edge of a word, labelled or virtual, is created by the cone of its younger end, whose base contains the older end.
+Let $u$ be the youngest vertex of $B$. Every other vertex $w$ of $B$ is older than $u$ and joined to it, since a base is
+a face; so the edge $wu$ was created by the cone of $u$, and $w$ is in the base of $u$. Hence $B \setminus \{u\}$ is a
+subset of the base of $u$, of at most $k - 1$ vertices since $|B| \le k$. If $u$ is the root, $B = \{v_0\}$.
+\end{proof}
+
+\begin{proposition}[derivations and words]\label{prop:derivations}
+\begin{enumerate}[label=(\alph*)]
+\item A complete derivation of $G_{\mathrm{full}}$ in the order of growth writes an attached stacked word of width at
+most $k$, numbered in its order of growth (Section~\ref{sec:words}), that spells the graph its terminal form spells.
+\item Every attached stacked word of width at most $k$ numbered in its order of growth is written by exactly one
+complete derivation of $G_{\mathrm{full}}$ in the order of growth.
+\item $L(G_{\mathrm{full}})$ is the set of connected $\Lambda$-labelled graphs that have a reading of width $k$
+(Proposition~\ref{prop:reading}(d)), and its graphs whose every atom fits its capacity are, over the molecular
+signature, the molecules that have such a reading.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A glue adds one vertex whose base is the attachment of an open face, which is pairwise joined by the type
+condition and has at most $k$ vertices; at least one of its edges is labelled. The queue serves faces first come, first
+served, a face's cones consecutively, and opened faces in the order of Section~\ref{sec:words}, which is the order of
+growth. The labelled edges of the form are those of the word.
+
+(b) Replay the word. By Lemma~\ref{lem:youngest} the base of each cone is, when the cone is written, the attachment of a
+face that the cone of its youngest vertex opened and that has not yet been closed; that the word is numbered in its order
+of growth says that this face is at the front of the queue exactly when the cone is due. So at each step the production
+is determined: a glue of the next cone's letter if the next vertex's base is the face at the front, a close otherwise,
+with the count given by the cones already glued there. No face is opened twice, since a face whose youngest vertex is
+$u$ is opened only by the cone of $u$, once. The derivation is therefore unique.
+
+(c) By (a) and (b) the graphs of $L(G_{\mathrm{full}})$ are those spelt by attached words of width at most $k$, which by
+Propositions~\ref{prop:treewidth} and~\ref{prop:reading} are the connected graphs with a connected elimination order of
+width at most $k$. The second part is Proposition~\ref{prop:validity}.
+\end{proof}
+
+\begin{definition}[canonical derivation]\label{def:canonical-derivation}
+The \emph{canonical derivation} of a graph $\Gamma$ in $L(G_{\mathrm{full}})$ is the derivation, in the order of growth,
+of its canonical reading $\rho(\Gamma)$ (Section~\ref{sec:words}). The \emph{canonical language} $L_{\mathrm{can}}$ is the
+set of canonical derivations.
+\end{definition}
+
+The canonical reading orders the cones on one face by their letters and then by the rank of their apex, so a canonical
+derivation is a derivation whose glues on each face come in a fixed order. Many derivations spell one graph: they differ
+in the root, in how the graph was eliminated, and in the order of cones with equal letters. One of them is canonical, and
+by Proposition~\ref{prop:reading}(b) two graphs have the same canonical derivation exactly when they are isomorphic.
+This is the sense in which the grammar's derivations and molecules correspond, and the sense in which
+Section~\ref{sec:semantics} asks whether a derivation decides what a molecule does.
+
+\subsection{Levels of Context as Context Functions}\label{sec:levels}
+
+A stochastic grammar chooses the production at the face in front from a law that depends on what it reads there. What it
+reads is a \emph{context function}: a map $\gamma$ from a form $H$ reached in the order of growth, with $x$ the face at
+the front of its queue, to a finite set. The levels of the ladder are five context functions, each reading what the one
+before reads and more; in the implementation they are the fields of \code{Growth::Context}.
+
+\begin{description}[leftmargin=5mm,style=nextline]
+\item[\code{face}] $\gamma_0(H, x) = \mathrm{lab}(x) = F^{c}_{\varphi}$: the face type and the count. A grammar that reads
+no more is \emph{context-free}.
+\item[\code{parent}] $\gamma_1(H, x) = \big(\gamma_0(H, x), \pi(x)\big)$, where $\pi(x) = (\mathrm{lab}(y), a, T)$ names
+the hyperedge $y$ whose glue created $x$, the letter $a$ of that glue and the subset $T$ of $y$'s vertices that $x$ kept
+(\code{face>letter@T}); for the root's face $\pi = {\wedge}$. This is the parent annotation of
+\citet{johnson1998pcfg}: the grammar whose nonterminals are the pairs $(F^c_\varphi, \pi)$ is again a stacked grammar,
+with more nonterminals, and so still context-free.
+\item[\code{span}] $\gamma_2(H, x) = \big(\gamma_1(H, x), \sigma\big)$ with $\sigma_{ij} = \min(d_H(v_i, v_j), 8)$ for
+each pair of $\mathrm{att}(x) = (v_1, \dots, v_m)$, where $d_H$ is the distance in the graph $H$ spells. On a virtual
+edge, $\sigma_{12} + 1$ is the length of the ring that a cone with two labelled edges would close there.
+\item[\code{room}] $\gamma_3(H, x) = \big(\gamma_2(H, x), \varrho\big)$ with
+$\varrho_i = \min\big(\mathrm{cap}(\ell(v_i)) - \mathrm{load}_H(v_i), 4\big)$ and
+$\mathrm{load}_H(v) = \sum_{vw \in E} \mathrm{wt}(e(vw))$: the valence each vertex of the face has left.
+\item[\code{size}] $\gamma_4(H, x) = \big(\gamma_3(H, x), \min(|V|, 40)\big)$: the number of atoms so far.
+\end{description}
+
+The first two depend on the derivation tree alone. The last three do not: two faces that share a vertex compete for its
+valence, the distance across a face depends on what has been built elsewhere, and the size on everything. They are
+\emph{application conditions} in the sense of \citet{habel1996graph}, conditions on the form beyond the hyperedge
+replaced, and we reserve the word \emph{context-sensitive} for the levels that read them. Because they depend on which
+faces have already been expanded, they are defined only relative to an order of the derivation's steps, and this is why
+the order of growth is fixed and why a grammar sees one derivation of each molecule, its canonical one. A glue
+$F^c_\varphi \to \lambda(\varepsilon)$ \emph{fits} at $(H, x)$ when $\mathrm{wt}(\varepsilon_i) \le \mathrm{cap}(\ell(v_i))
+- \mathrm{load}_H(v_i)$ for every $i$; a grammar \emph{conditioned on what fits} applies only glues that fit.
+
+\subsection{Valence Carried in the Nonterminals}\label{sec:budgets}
+
+The room is read from the form, and it is shared: an atom lies on several open faces, and what one of them takes the
+others cannot. That makes the valence context-sensitive in this grammar. It need not be: the share of each face can be
+decided when the face is opened and carried in its nonterminal.
+
+\begin{proposition}[budgeted grammar]\label{prop:budgets}
+Let $G$ be a stacked grammar over a signature with bounded capacities. There is a stacked grammar $G^{\beta}$ whose
+nonterminals are triples $F^{c}_{\varphi, \beta}$ with \emph{budgets} $\beta \in \prod_i \{0, \dots,
+\mathrm{cap}(\lambda_i)\}$, one for each vertex of the face, such that $L(G^{\beta})$ is the set of graphs of $L(G)$ in
+which no vertex is overloaded, and the complete derivations of $G^{\beta}$ correspond one to one to those complete
+derivations of $G$ whose graph has no overloaded vertex.
+\end{proposition}
+
+\begin{proof}
+The budget of a hyperedge at one of its vertices is the weight that the glues in the subtree below it will add to that
+vertex. The productions of $G^{\beta}$ are those of $G$ with budgets attached as follows. The root's face receives a
+budget $\beta_1 \le \mathrm{cap}(\lambda)$. A glue $F^{c}_{\varphi,\beta} \to \lambda(\varepsilon)$ applies only if
+$\mathrm{wt}(\varepsilon_i) \le \beta_i$ for every $i$; what is left at each vertex of the face,
+$\beta_i - \mathrm{wt}(\varepsilon_i)$, is divided exactly among the continuing hyperedge and the opened hyperedges that
+contain that vertex; and the apex's room, $\mathrm{cap}(\lambda) - \sum_i \mathrm{wt}(\varepsilon_i)$, is divided among the
+opened hyperedges that contain it, the remainder being its hydrogens. A close applies only if every budget is $0$. Every
+labelled edge at a vertex $v$ is added either by the cone of $v$ itself, at the cost of $v$'s capacity when it is
+created, or by a glue on a hyperedge that contains $v$; and the hyperedges that contain $v$ are the faces the cone of $v$
+opened and their descendants that keep $v$. By induction on the tree, in a complete derivation the budgets are exactly
+the weights the subtrees add, so they are determined by the derivation of $G$, and they exist exactly when no vertex
+receives more than its capacity.
+\end{proof}
+
+The proposition makes Courcelle's theorem explicit for the one property where it matters most here
+(Section~\ref{sec:courcelle}): the language of valid molecules is a language of hyperedge replacement, with nonterminals
+that carry budgets. The price is in the nonterminals, whose number is multiplied by up to $5^3$ on a face of three
+carbons, and in what a stochastic grammar must then decide: the budgeted grammar decides how an atom's valence is shared
+among its faces when the faces are opened, the conditioned grammar of Section~\ref{sec:grammar} decides it as the faces
+are served, from the room the queue has left. The two have the same language and different laws; the second is what
+this paper measures.
+
+\subsection{Generative Capacity of the Context Levels}\label{sec:courcelle}
+
+\begin{remark}
+The conditions of valence and of ring size do not enlarge what a grammar of stacked words can generate. A set of graphs
+generated by a hyperedge replacement grammar, cut down to the graphs that satisfy a property definable in monadic
+second-order logic, is again generated by a hyperedge replacement grammar \citep{courcelle1990monadic,courcelle2012graph}.
+``No atom carries more bonds than its valence'', for bounded valences, and ``no ring is shorter than $a$ or longer than
+$b$'' are such properties. Hence the set of molecules that any level of the ladder can derive is one that a context-free
+grammar of stacked words derives too: the room and the span could be carried inside the nonterminals, at the price of
+many more of them, as Proposition~\ref{prop:budgets} does for the room.
+\end{remark}
+
+The remark is an immediate corollary of a known theorem; we did not find it stated for molecules, and it fixes how the
+ladder should be read. What a level changes is the law, the number of counts the law needs, and whether what is drawn is
+well formed without rejection. The levels are therefore compared in bits and by what they draw, never by what they can
+derive.
+
+\begin{caveat}
+We make no claim that the language of valid SMILES strings fails to be context-free. With unboundedly many rings open
+at once the matching of ring-closure digits is not context-free, and the grammar of \citet{kusner2017grammar} does not
+enforce it; with a bounded number of ring labels it plausibly is. No proof either way was found.
+\end{caveat}
+
+\subsection{Complete Derivation of Benzene}
+
+Table~\ref{tab:derivation} gives the canonical derivation of benzene as the implementation performs it, one step a row:
+the face served, what the context functions read there, the production applied and the faces it opens.
+Figure~\ref{fig:ethanol-tree} draws the derivation tree of ethanol, which is short enough to show whole. In benzene, the
+first glue puts a carbon on the root by a single bond; the next three glue carbons on edges, each by a virtual edge to
+the root and a bond to the atom before, so that the ring grows as a fan of triangles about the root; the span read on
+the virtual edge in front rises from $2$ to $4$; the glue at step \val{benzene-closing-step}, on a virtual edge of span
+$4$, has two labelled edges and closes the ring of six. Every other step closes a face, and the derivation ends when the
+queue is empty: \val{benzene-events} steps for six atoms, of which six are root and glues and the rest closes.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{The canonical derivation of benzene, step by step, as the implementation performs it (\code{study derive}). C
+stands for \code{C:4}. Face served: the nonterminal at the front of the queue, its count and its face type. Span and
+room: what the context functions \code{span} and \code{room} read there, pair by pair and vertex by vertex. Size: the
+atoms so far. Production: the letter glued, or $\dashv$ for a close. Faces opened: the face types of the hyperedges the
+glue adds at the back of the queue, in order, separated by semicolons.}
+\label{tab:derivation}
+\begin{tabularx}{\linewidth}{@{}r l l l r l Y@{}}
+\toprule
+step & face served & span & room & size & production & faces opened \\
+\midrule
+\inputrows{generated/derivation-benzene}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{forest}
+for tree={font=\scriptsize, align=center, parent anchor=south, child anchor=north, l sep=5mm, s sep=2.5mm,
+  edge={ink!70}, rounded corners=2pt, draw=rose, fill=rosepale, inner sep=2pt}
+[$S$
+  [{$F^0$ \code{O:2} on $(v_0)$\\[1pt] glue \code{C:4(1)}}, edge label={node[midway, left, font=\tiny, draw=none, fill=none]{root \code{O:2}}}
+    [{$F^1$ \code{O:2}\\[1pt] $\dashv$}]
+    [{$F^0$ \code{C:4} on $(v_1)$\\[1pt] glue \code{C:4(1)}}
+      [{$F^1$ \code{C:4}\\[1pt] $\dashv$}]
+      [{$F^0$ \code{C:4} on $(v_2)$\\[1pt] $\dashv$}]
+      [{$F^0$ \code{C:4,C:4|1}\\ on $(v_1, v_2)$\\[1pt] $\dashv$}]
+    ]
+    [{$F^0$ \code{O:2,C:4|1}\\ on $(v_0, v_1)$\\[1pt] $\dashv$}]
+  ]
+]
+\end{forest}
+\caption{The derivation tree of ethanol. Each node is a hyperedge, with the production applied to it; its children are
+the hyperedges that production creates, the continuing one first. Served in the order of growth (the queue), the tree
+writes the canonical word \code{O:2 C:4 C:4|0/1 1/1}: eight steps, one root, two glues and five closes.}
+\label{fig:ethanol-tree}
+\end{figure}
+
+\subsection{Grammars Learned from the Collections}\label{sec:learned}
+
+Table~\ref{tab:learned} counts the grammar each collection's training words use: its alphabet by arity, its face types,
+its nonterminals and its productions. The alphabet is small and mostly unused: of the letters the signature admits, a
+collection uses between a sixth and a quarter. The productions are a small fraction of the pairs of a nonterminal and a letter, because
+most letters are seen on few faces: a carbonyl's face \code{C:4,O:2|2}, for instance, is closed every time it is served
+in MOSES and carries no letter at all. Table~\ref{tab:excerpt} shows four of MOSES's nonterminals with the productions
+seen there and their relative frequencies, and Appendix~\ref{app:listing} lists the grammar further; the complete
+grammars, every production with its count, are among the experiment's results.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The context-free grammars learned from the training parts. Letters admitted: those Definition~\ref{def:letters}
+allows over the collection's atom labels. A production is a pair of a face type and a letter glued on it; a rule is a
+pair of a nonterminal (a face type and a count) and an outcome (a letter or $\dashv$), together with the root letters.
+Contexts at the parent level: the distinct values of $\gamma_1$ met in training.}
+\label{tab:learned}
+\begin{tabularx}{\linewidth}{@{}Y rrr@{}}
+\toprule
+ & QM9 & ZINC250k & MOSES \\
+\midrule
+training words & \val{gl-qm9-words} & \val{gl-zinc-words} & \val{gl-moses-words} \\
+atom labels & \val{gl-qm9-labels} & \val{gl-zinc-labels} & \val{gl-moses-labels} \\
+\quad of them root letters & \val{gl-qm9-roots} & \val{gl-zinc-roots} & \val{gl-moses-roots} \\
+letters admitted & \val{lp-qm9} & \val{lp-zinc} & \val{lp-moses} \\
+letters used & \val{gl-qm9-letters} & \val{gl-zinc-letters} & \val{gl-moses-letters} \\
+\quad on a vertex (edges) & \val{gl-qm9-l1} & \val{gl-zinc-l1} & \val{gl-moses-l1} \\
+\quad on an edge (triangles) & \val{gl-qm9-l2} & \val{gl-zinc-l2} & \val{gl-moses-l2} \\
+\quad on a triangle (tetrahedra) & \val{gl-qm9-l3} & \val{gl-zinc-l3} & \val{gl-moses-l3} \\
+face types of arity 1, 2, 3 & \val{gl-qm9-faces} & \val{gl-zinc-faces} & \val{gl-moses-faces} \\
+nonterminals (face type, count) & \val{gl-qm9-nonterminals} & \val{gl-zinc-nonterminals} & \val{gl-moses-nonterminals} \\
+productions & \val{gl-qm9-productions} & \val{gl-zinc-productions} & \val{gl-moses-productions} \\
+rules, with closes and roots & \val{gl-qm9-rules} & \val{gl-zinc-rules} & \val{gl-moses-rules} \\
+contexts at the parent level & \val{gl-qm9-parent} & \val{gl-zinc-parent} & \val{gl-moses-parent} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Four nonterminals of the context-free grammar learned from MOSES, with the outcomes seen there (at most six
+shown), their relative frequencies and the faces each glue opens, separated by semicolons. On a carbon's own face the grammar closes slightly more
+often than it glues; on a virtual edge of two carbons it nearly always glues, since a virtual edge is there to be closed
+by a ring; on a double bond of two carbons it mostly closes, and when it glues it begins the next triangle of a fan.}
+\label{tab:excerpt}
+\begin{tabularx}{\linewidth}{@{}l r Y@{}}
+\toprule
+nonterminal and outcome & relative frequency & faces opened \\
+\midrule
+\inputrows{generated/excerpt-moses}
+\bottomrule
+\end{tabularx}
+\end{table}

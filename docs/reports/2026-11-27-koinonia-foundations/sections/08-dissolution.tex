@@ -1,0 +1,306 @@
+\section{Dissolution Along Paths Of Circulation}
+\label{sec:dissolution}
+
+The design record reads the dissolution of money as a hypothesis, stated by the author: under scarcity a currency-like object may
+need to appear for circulation to be fair, and it can disappear where the circulation of knowledge is good enough and justice is
+ensured \citep{design2026}. The author's papers on distributed monetary dissolution set the hypothesis in production networks
+operated by artificial intelligence and in the infrastructural conditions of its realisation
+\citep{huang2026spatiotemporal,huang2026renormalization,huang2026rethinking}. This section turns the hypothesis into a strategy with
+conditions. The strategy works on paths in the record; its propositions say what credit does along a closed path and along an open
+chain; its conditions say what a path must show, what its communities must hold, and who may declare the change.
+
+\subsection{Paths Of Circulation}
+
+\begin{definition}[Service Graph, Path Of Circulation, Open Chain]
+Over a period $P$, the \emph{service graph} of a league has the member communities as vertices and an edge $p\to t$ of weight
+$w_P(p,t)$ for the services $p$ gave $t$ in $P$. A \emph{path of circulation} is a simple directed cycle
+$\pi=(c_1\to c_2\to\dots\to c_k\to c_1)$, $k\ge2$, of the service graph, with indices modulo $k$; its \emph{throughput} in $P$ is
+$\min_i w_P(c_i,c_{i+1})$. An \emph{open chain} is a simple directed path $\gamma=(c_1\to\dots\to c_k)$, $k\ge2$, that no edge
+closes, from a community that gives without receiving along it to one that receives without giving.
+\end{definition}
+
+Whether a path closes depends on the period. Over the whole run of the first case's circle the service graph is a cycle; over its
+first ten rounds the debts the envoys were shown formed a chain (Section~\ref{sec:league}). The strategy therefore names its period
+whenever it names a path.
+
+\begin{proposition}[Transience Of Debt On A Closed Path]
+\label{prop:transient}
+Let a league keep cleared credit with limit $L$ by rounds (Definition~\ref{def:books}), and let $\pi=(c_1\to\dots\to c_k\to c_1)$,
+$k\ge3$, be a simple directed cycle of its communities. Suppose that (H1) at the start of the first round no debt has a community of
+$\pi$ as debtor or creditor; (H2) in every round each $c_i$ offers $c_{i+1}$ exactly $u\ge1$ services, and no other service has a
+community of $\pi$ as provider or target; and (H3) $u<L$. Then in every round: (a) no service on $\pi$ is withheld; (b) from the
+second round on, the debts with a community of $\pi$ as a party at the start of round $r$ are exactly $u$ units of each debt
+$(c_{i+1},c_i)$, all entered at the books of round $r-1$ and all cleared at the books of round $r$, so that every bilateral position
+on $\pi$ stands at $u$ between rounds; and (c) every net position on $\pi$ is zero at the start of every round.
+\end{proposition}
+
+\begin{proof}
+By (H1) and (H2) no debt ever joins a community of $\pi$ to one outside it, and since $k\ge3$ and no service runs from $c_{i+1}$ to
+$c_i$, no debt $(c_i,c_{i+1})$ ever arises; the debts with a community of $\pi$ as a party are therefore units of the $k$ debts
+$(c_{i+1},c_i)$. In the first round $D_1$ holds none of them, every gate reads $0<L$, and each of the $ku$ services enters a new debt
+$(c_{i+1},c_i)$, since no debt $(c_i,c_{i+1})$ exists to repay; set-off and clearing find no unit of $\pi$ in $D_1$. So $D_2$ holds
+exactly $u$ units of each $(c_{i+1},c_i)$, all entered in round one. Suppose $D_r$, $r\ge2$, holds exactly $u$ units of each
+$(c_{i+1},c_i)$ and nothing else on $\pi$. Each gate reads $b(c_{i+1},c_i)=u<L$ by (H3), so every offer is given, and each service
+enters a new debt, for the same reason as before. Set-off needs units in both directions between two communities, which $D_r$ lacks
+on $\pi$. In the graph of the unused units of $D_r$ (debtor to creditor), the component of $\pi$'s communities has exactly the edges
+$c_{i+1}\to c_i$, each of multiplicity $u$, and its only directed cycle of three or more communities is
+$(c_k\to c_{k-1}\to\dots\to c_1\to c_k)$, which uses one unit of every edge. The greedy search ends when no cycle remains among the
+unused units, that is when some edge of the component is exhausted, and the edges are exhausted together, after exactly $u$ cycles;
+so every unit of $D_r$ on $\pi$ is cleared, and cycles found elsewhere use none of them. $D_{r+1}$ thus holds on $\pi$ exactly the
+$ku$ units entered in round $r$, which proves (a) and (b) by induction. For (c), between rounds each $c_i$ owes $u$ to $c_{i-1}$ and
+is owed $u$ by $c_{i+1}$.
+\end{proof}
+
+\begin{remark}[What Clearing Changes]
+On a closed path on which every community gives and receives $u$ services a round, every net position returns to its start under
+every arrangement, plain credit included, since each service raises the giver's $N$ by one and lowers the receiver's by one whether
+it repays a debt or enters one. Clearing contributes nothing to the net positions; what it changes is the bilateral positions, and
+so the gates. Under plain credit the same path stalls (Proposition~\ref{prop:circle}): the positions climb by $u$ a round and the
+gates close after $\lceil L/u\rceil$ rounds. Under cleared credit they stand at $u$, and no offer on the path is withheld.
+\end{remark}
+
+\begin{remark}[The Lag Of One Round]
+In Koinonia the books read only debts active before the round's own entries, so a debt entered in round $r$ is cleared at the books
+of round $r+1$ and lives through one round. The positions therefore stand at $u$ between rounds, never at zero; and since a round's
+own services enter the books only at its end, $u<L$ suffices for no refusal.
+\end{remark}
+
+\begin{remark}[The Necessity Of The Hypotheses]
+Each hypothesis is needed, and Appendix~\ref{app:checks} shows each failing with the conclusion. Without (H1), a debt $(c_1,c_2)$
+against the path's direction at the start is repaid by the first service from $c_1$ to $c_2$, and the debts the first rounds enter
+no longer form whole copies of the cycle: with $k=3$ and $u=1$ the positions settle at $1$, $2$ and $2$ on the three pairs, an offset
+that clearing never removes, and with $L=2$ the path is refused service. Without (H2), a debt between a community of $\pi$ and an
+outsider can close a cycle through the outsider that the greedy search clears first, taking a unit of $\pi$ and leaving $\pi$'s own
+cycle incomplete; among \val{check-counter-outsider-tried} constructed instances with such an outsider, a position on $\pi$ rose
+above $u$ in \val{check-counter-outsider}. Without (H3), with $u=L$, the second round's offers are all withheld.
+\end{remark}
+
+\begin{corollary}[Cleared Credit And Provision On A Closed Path]
+\label{cor:provision}
+Under the hypotheses of Proposition~\ref{prop:transient}, if the work on $\pi$ is fixed (each $c_{i+1}$ needs exactly the $u$
+services a round that $c_i$ offers) and agents of $\pi$ serve only along $\pi$, then cleared credit and provision give the same
+services on $\pi$ and the same net positions, and the instrument holds, between rounds, only the $u$ units on each pair that the
+next books clear.
+\end{corollary}
+
+\begin{proof}
+Under provision every offer that meets a need is given, and by hypothesis the offers are exactly the needs along $\pi$; under
+cleared credit every offer is given by Proposition~\ref{prop:transient}(a). Net positions are zero between rounds under cleared
+credit by part (c), and under provision no debt is held at all.
+\end{proof}
+
+On a closed path the instrument is memory whose use ends a round after it begins. An open chain behaves differently.
+
+\begin{proposition}[Accumulation Of Debt On An Open Chain]
+\label{prop:chain}
+Let a league keep its books by rounds with limit $L$, let $\gamma=(c_1\to\dots\to c_k)$, $k\ge2$, be distinct communities, and
+suppose that (H1') at the start no debt has a community of $\gamma$ as a party and (H2') in each round each $c_i$, $i<k$, offers
+$c_{i+1}$ exactly $u\ge1$ services, and no other service has a community of $\gamma$ as provider or target. Let $s=\lceil L/u\rceil$.
+(a) Under credit and under cleared credit, no debt with a community of $\gamma$ as a party is ever repaid, set off or cleared; at the
+start of round $r$, $b(c_{i+1},c_i)=u\min(r-1,s)$; each link gives its $u$ services in rounds $1$ to $s$ and none after; and the total
+debt grows by $(k-1)u$ a round for $s$ rounds and then stands at $(k-1)us$. (b) Under transferable credit, every net position equals
+the services given less those received; every debt runs from a community to one upstream of it; each assignment pays one debt and
+moves one claim on a community downstream to the assigner's creditor, so that $D$ loses one unit; and a debt $(c_j,c_i)$ with
+$j\ge i+2$ is read by no gate on $\gamma$. (c) Under transferable credit with $k=3$, $u=1$ and $L\ge2$, both links give their service
+in every round, the positions $b(c_2,c_1)$ and $b(c_3,c_2)$ stand at $\min(r-1,L-1)$ at the start of round $r$, and the sink's debt
+to the source stands at $\max(0,r-L)$: it grows by one a round from round $L$ on, without a bound that any gate reads.
+\end{proposition}
+
+\begin{proof}
+(a) By (H1') and (H2') every debt with a community of $\gamma$ as a party is a debt $(c_{i+1},c_i)$: a service from $c_i$ to $c_{i+1}$
+finds no debt $(c_i,c_{i+1})$ to repay and enters one; set-off finds no pair of opposite debts; and the graph of debts, whose edges
+on $\gamma$ run $c_{i+1}\to c_i$ and join no outsider, holds no cycle. Each link's position therefore rises by $u$ in every round in
+which the link runs. At the start of round $r\le s$ it is $u(r-1)\le u(s-1)<L$, so the link runs; at the start of round $s+1$ it is
+$us\ge L$, and the gate stays closed since the position never falls. (b) Services enter debts $(c_{i+1},c_i)$. An assignment by $c$
+to its creditor $x$, upstream of $c$, of a claim $(y,c)$ with $y\notin\{c,x\}$, which by induction is downstream of $c$, makes a debt
+$(y,x)$ with $y$ downstream of $c$ and $x$ upstream, two links apart or more; so every debt runs upstream and the graph of debts is
+acyclic, set-off and clearing never apply, and by Proposition~\ref{prop:assignment} assignments keep every net position, which
+therefore equals the services given less those received. The gates on $\gamma$ read $b(c_{i+1},c_i)$ only, since services run only
+along the links. (c) We show by induction that at the start of round $r$ the debts are $\min(r-1,L-1)$ units of $(c_2,c_1)$, as many
+of $(c_3,c_2)$, and $\max(0,r-L)$ of $(c_3,c_1)$. In round one all are zero. In round $r$ both gates read $\min(r-1,L-1)<L$, so both
+services are given and each enters a debt. The only debtor that holds a claim is $c_2$: its creditor $c_1$ has
+$b(c_2,c_1)=\min(r-1,L-1)\ge L-1$ exactly when $r\ge L$, and then $c_2$ holds $L-1\ge1$ unused claims on $c_3$, so it assigns one to
+$c_1$ and pays one debt to $c_1$; the sink $c_3$ holds no claims and the source owes nothing. Hence at the start of round $r+1$ the
+two positions are $\min(r-1,L-1)+1-[r\ge L]=\min(r,L-1)$ and the sink's debt to the source is $\max(0,r-L)+[r\ge L]=\max(0,r+1-L)$.
+\end{proof}
+
+\begin{remark}[Longer Chains]
+Part (c) is stated for three communities. On longer chains a community may exhaust its claims and its link stop for a round: among
+the \val{check-chain-u1-longer-tried} constructed chains of four to six communities with one service a round, every link ran in every
+round of forty in \val{check-chain-u1-longer-ran-all}.
+\end{remark}
+
+An open chain is a structural gap: someone receives without giving. Under credit and cleared credit it is capped, the debt
+accumulating to the limit and every link then stopping. Under transferable credit it runs further, and the debt it builds escapes
+every gate on the chain: the sink comes to owe the source, and the source never serves the sink. Such a chain is carried by a gift at
+its source, as an altruistic donor starts a chain of kidney exchanges \citep{rees2009}, or by provision, which is a decision about who
+gives for whom. The jar's construction in the design record shows the cost of declining that decision: a currency holds every party to
+reciprocity, and its weakest tier receives about a third of its needs \citep{design2026}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\tikzset{comm/.style={circle, draw=ink, fill=violetpale, minimum size=9mm, inner sep=0pt, font=\footnotesize}}
+\node[comm] (a) at (90:1.45) {$c_1$};
+\node[comm] (b) at (0:1.7) {$c_2$};
+\node[comm] (c) at (270:1.45) {$c_3$};
+\node[comm] (d) at (180:1.7) {$c_4$};
+\draw[->, thick, lichen] (a) to[bend left=18] (b);
+\draw[->, thick, lichen] (b) to[bend left=18] (c);
+\draw[->, thick, lichen] (c) to[bend left=18] (d);
+\draw[->, thick, lichen] (d) to[bend left=18] (a);
+\node[lab] at (0,-2.35) {closed path};
+\begin{scope}[xshift=5.0cm]
+\node[comm, fill=amberpale] (e) at (0,1.5) {$c_1$};
+\node[comm, fill=paperfill] (f) at (0,0) {$c_2$};
+\node[comm, fill=rosepale] (g) at (0,-1.5) {$c_3$};
+\draw[->, thick, amber] (e) -- (f);
+\draw[->, thick, amber] (f) -- (g);
+\draw[->, ink, dashed] (g.east) to[bend right=55] node[lab, right, xshift=2pt]{debt read\\ by no gate} (e.east);
+\node[lab] at (0,-2.35) {open chain};
+\end{scope}
+\begin{scope}[xshift=9.6cm]
+\draw[ink, thin] (0,-1.3) -- (4.0,-1.3);
+\foreach \r in {1,...,5} {
+  \draw[ink, thin] ({(\r-1)*1.0},-1.22) -- ({(\r-1)*1.0},-1.38);
+  \node[lab, below] at ({(\r-1)*1.0},-1.4) {\r};
+}
+\foreach \r in {1,...,4} {
+  \draw[lichen, line width=2.2pt] ({(\r-1)*1.0+0.06},{1.3-(\r-1)*0.55}) -- ({\r*1.0-0.06},{1.3-(\r-1)*0.55});
+}
+\node[lab, anchor=east] at (-0.05,1.3) {entered};
+\node[lab, anchor=west] at (1.05,1.3) {cleared};
+\node[lab] at (2.0,-2.35) {books by round};
+\end{scope}
+\end{tikzpicture}
+\caption{The two shapes of circulation and the lag of the books. On a closed path under cleared credit the debts of each round are
+held through one round and cleared at the next books (Proposition~\ref{prop:transient}): on the right, each bar is the debts one
+round enters, from the round that enters them to the round whose books clear them. On an open chain debts accumulate to the limit,
+or under transferable credit pass to the sink's debt to the source, which no gate on the chain reads (Proposition~\ref{prop:chain}).}
+\label{fig:paths}
+\end{figure}
+
+\subsection{The Strategy}
+
+The strategy of dissolution along paths of circulation proceeds by acts in the record. A clearing round first reads the service graph
+and the debts over a declared period, finds the paths of circulation and their throughputs, and publishes them with the method and
+the bound on length it used, since the best set of cycles under a bound of three or more is hard to compute. The debts on each path
+are then cleared: every net position is kept (Proposition~\ref{prop:clearing}), and the claims inherited from credit are performed,
+released by their holders or novated with consent, as test 3 asks. For the services on the path the arrangement then moves from
+credit to provision, with a duty read from the record where capacity can be verified; under the hypotheses of
+Corollary~\ref{cor:provision} the move changes no service and no net position, and with a duty of window longer than a round it
+dissolves the instrument in the weak sense. The residual is decided next: open chains and gaps of capacity are carried by provision
+decided by the communities concerned, or kept under credit within declared limits, and the choice, which is political, is recorded
+with its reasons. Finally each claim of dissolution is put to the seven tests for a service and a period, and the change is reversed
+where a test fails.
+
+A change of arrangement in Koinonia releases every debt left from credit at once, each creditor's clerk releasing its part on the
+council's decision. Test 3 then holds in form, the release being made by the holder's side, and in substance only where the
+creditor consented to the change; in every run of the cases in which credit was left, the change was voted by the envoy of every
+member community, each creditor among them (Section~\ref{sec:league}). A league that wants test 3 to hold in substance as a rule can
+require that a change of arrangement under which inherited claims are released pass by the consent of every creditor, or that the
+claims first be cleared or novated.
+
+\subsection{Four Conditions}
+
+Proposition~\ref{prop:transient} shows that money is idle on a balanced closed path. It leaves open whether the communities on the
+path will accept its removal, since the arithmetic of positions is silent on whether a community holds the change fair or trusts the
+others to keep serving. The strategy therefore needs four conditions, which use the following notions.
+
+\begin{definition}[Open Terms, Readings, Construal, Pivot]
+The \emph{open terms} of a path are the terms on whose reading the change depends: what counts as a service, when two services are
+equal, the period of account, the standard of a duty, who is in need. Each open term $\tau$ has a set $R_\tau$ of readings, each with
+its source (an authority, a convention, a community's own declaration, a model's proposal), and an \emph{interpretation} $\iota$
+assigns a reading to each open term. Each community $v$ on $\pi$ admits a non-empty set $I_v$ of interpretations, here the product of
+the readings it admits for each term. For a statement $\varphi$, the \emph{construal} of $\varphi$ for $v$ is
+$D_v(\varphi)=\{\iota\in I_v:\varphi\text{ holds under }\iota\}$, and $\varphi$ is \emph{clear} for $v$ when $D_v(\varphi)=I_v$,
+\emph{untenable} when $D_v(\varphi)=\emptyset$, and \emph{arguable} otherwise. An open term $\tau$ is a \emph{pivot} of $\varphi$ for
+$v$ when two interpretations in $I_v$ that differ only at $\tau$ disagree on $\varphi$.
+\end{definition}
+
+\begin{proposition}[Arguable Statements Have Pivots]
+\label{prop:pivot}
+If $\varphi$ is arguable for $v$, it has a pivot for $v$; if it is clear or untenable, it has none.
+\end{proposition}
+
+\begin{proof}
+Take $\iota\in D_v(\varphi)$ and $\iota'\in I_v\setminus D_v(\varphi)$, and change $\iota$ into $\iota'$ one term at a time. Since
+$I_v$ is a product, every intermediate interpretation lies in $I_v$; $\varphi$ holds at the first and fails at the last, so it changes
+at some step, whose term is a pivot. If $\varphi$ is clear or untenable, every two interpretations in $I_v$ agree on it.
+\end{proof}
+
+The construal is the one Noetarium's foundation of evidence computes for findings read under their open terms, and the derivability
+relation $\Gamma\vdash_\iota\varphi$ of its logical foundation is its proof-theoretic form. For each community $v$ on $\pi$ let
+$\varphi_v(\pi)$ be the statement ``under the change, what $v$ gives along $\pi$ is answered by what $v$ receives along $\pi$, or by a
+rule of provision $v$ accepts''.
+
+\begin{definition}[The Four Conditions Of Dissolution]
+A change of arrangement on a path $\pi$ over a period meets the four conditions when: (C1, closure) $\pi$ is a path of circulation in
+the record over the period, with throughput at least the services to be carried; (C2, fairness under readings) for every $v$ on $\pi$,
+$\varphi_v(\pi)$ is clear for $v$, or arguable with its pivots settled by a body $v$ recognises; (C3, belief on the record) for every
+$v$ on $\pi$, $v$'s warranted belief $\beta_v(\pi)$ that each other community on $\pi$ will go on performing reaches $v$'s declared
+threshold $\theta_v$, the warrant read from the record (past performance on $\pi$, standing in the notary's attestations, capacity
+verified); and (C4, declaration by an empowered body) the change is an act of a body whose power over the arrangement every community
+on $\pi$ has conferred: a league's council under its constitution, or a compact ratified by each community under its own rule.
+\end{definition}
+
+\begin{remark}[The Place Of Interpretation]
+If $\varphi_v(\pi)$ is clear for every $v$, every community keeps every reading it admits. If it is arguable for some $v$, the change
+holds under some of $v$'s readings and fails under others, and declaring it settles the pivots: an act of interpretive authority. If
+it is untenable for some $v$, the change imposes on $v$ and stands only by $v$'s consent or a constitutional power over $v$, with
+$v$'s exit (G7) kept. Fairness under readings is a fact about each community's construal of a statement, which the record makes
+computable; felt fairness, an attitude of persons, is evidence for which readings a community admits.
+\end{remark}
+
+\begin{remark}[The Place Of Belief]
+$\beta_v$ rises with the reach of the record and falls with the price of verification. In the jar's construction provision with duty
+overtakes a currency once a tenth of capacities and claims are verified each round, and keeps its lead while an audit costs less than
+about one unit of service \citep{design2026}: the epistemic condition of the author's hypothesis is the price of a verification
+relative to a unit of service. A distinct question is the reach of a duty to the party it binds. A duty read from the record binds a
+party that reads its own standing there: in the first case the free rider that read its standing served when the record showed it
+would be refused, while the one that reacted only to refusal served in bursts \citep{huang2026credit}. That is a property of the duty's
+enforcement, distinct from C3, which concerns what each community believes of the others.
+\end{remark}
+
+\begin{remark}[The Place Of Power]
+Power enters dissolution at three places: in C4, who declares; in C2, whose readings count and who settles a pivot; and in C3, who
+keeps and reads the record from which belief is warranted. Lukes's three dimensions of power apply to each \citep{lukes2005}: the
+decision taken, the agenda (which arrangements reach the council at all), and the preferences of those who decide, which for agents
+built on models include what their training and instructions make salient. Replacing a token by an identified record moves power to
+whoever keeps and reads it; the strategy answers with plural offices, records each party holds, and a declared route for claims, and
+it names the remainder as an open question (Section~\ref{sec:open}).
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[box, fill=lichenpale, minimum width=27mm, minimum height=12mm] (c1) at (0,0) {C1 closure\\ \scriptsize path in the record};
+\node[box, fill=violetpale, minimum width=27mm, minimum height=12mm] (c2) at (3.7,0) {C2 fairness\\ \scriptsize under readings};
+\node[box, fill=slatepale, minimum width=27mm, minimum height=12mm] (c3) at (7.4,0) {C3 belief\\ \scriptsize on the record};
+\node[box, fill=amberpale, minimum width=27mm, minimum height=12mm] (c4) at (11.1,0) {C4 declaration\\ \scriptsize empowered body};
+\draw[->, ink] (c1) -- (c2);
+\draw[->, ink] (c2) -- (c3);
+\draw[->, ink] (c3) -- (c4);
+\node[lab, text=violet] at (3.7,1.25) {interpretation};
+\node[lab, text=slate] at (7.4,1.25) {interpretation};
+\node[box, fill=rosepale, minimum width=86mm, minimum height=8mm] (pw) at (7.4,-1.9) {power: whose readings count, who keeps the record, who declares};
+\draw[->, rose, thick] (pw.north -| c2) -- (c2.south);
+\draw[->, rose, thick] (pw.north -| c3) -- (c3.south);
+\draw[->, rose, thick] (pw.north -| c4) -- (c4.south);
+\end{tikzpicture}
+\caption{The four conditions of dissolution. Closure is read from the record; fairness and belief are interpretive; the declaration is
+an act of an empowered body; power enters at the readings, the record and the declaration.}
+\label{fig:conditions}
+\end{figure}
+
+\subsection{Conditions And Tests}
+
+The conditions bear on the tests of dissolution. C1 prepares the withdrawal test, since a closed path is where a drill can withdraw
+the instrument and the services continue. C2 bears on exclusion and on inherited claims, since a community that finds the change
+untenable is the first to leave the population served or to hold its claims open. C3 bears on complements, since the record that
+warrants belief must be kept and funded. C4 bears on capture, since a body that declares changes of arrangement is an office that can
+be captured, which plural offices and exit restrain. The conditions are proposed as necessary for a dissolution that the communities
+on a path accept. C1 and C4 belong to the definition of the strategy, which works on closed paths and changes an arrangement only by
+an act of a body the communities empower; C2 and C3 are hypotheses about acceptance. The cases did not test C2 and C3 as defined,
+since no community in them declared a set of readings or a threshold of belief; the case sections read them from the envoys' recorded
+reasons, as evidence of a weaker kind.

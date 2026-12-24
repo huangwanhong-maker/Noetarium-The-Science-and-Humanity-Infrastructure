@@ -1,0 +1,62 @@
+\section{Costs And Performance}
+\label{sec:costs}
+
+\subsection{Spending On Models}
+
+Every call was reserved against the ledger before it was made and counted from the tokens reported, so the cost of each run is
+read from its behaviour journal and summary. In the cases' record the \val{cases-claude-runs} runs with Claude cost
+\usd{\val{cases-usd}}: the two-community run \usd{\val{two-usd}} in \val{two-calls} calls, and the envoy runs
+\usd{\val{cases-envoy-usd}}; every run with the stand-in cost nothing. The book's pilot cost \usd{\val{pilot-usd}} and its first
+attempt \usd{\val{first-usd}}. The run that made the book cost \usd{\val{book-usd}} in \val{cost-calls} calls, \val{cost-in}
+million tokens in and \val{cost-out} million out; Table~\ref{tab:cost-role} gives it by role and by model. The ledger stood at
+\usd{\val{ledger-end}} when the provider stopped, with the pilot, the first attempt, Koinonia's earlier cases and runs discarded
+before the readings for error.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}YL{16mm}L{22mm}L{22mm}L{18mm}@{}}
+\toprule
+Role & Calls & Tokens in (millions) & Tokens out (millions) & Dollars\\
+\midrule
+writer & \val{cost-writer-calls} & \val{cost-writer-in} & \val{cost-writer-out} & \val{cost-writer-usd}\\
+reviewer & \val{cost-reviewer-calls} & \val{cost-reviewer-in} & \val{cost-reviewer-out} & \val{cost-reviewer-usd}\\
+analyst & \val{cost-analyst-calls} & \val{cost-analyst-in} & \val{cost-analyst-out} & \val{cost-analyst-usd}\\
+envoy & \val{cost-envoy-calls} & \val{cost-envoy-in} & \val{cost-envoy-out} & \val{cost-envoy-usd}\\
+editor & \val{cost-editor-calls} & \val{cost-editor-in} & \val{cost-editor-out} & \val{cost-editor-usd}\\
+gatherer & \val{cost-gatherer-calls} & \val{cost-gatherer-in} & \val{cost-gatherer-out} & \val{cost-gatherer-usd}\\
+voice & \val{cost-voice-calls} & \val{cost-voice-in} & \val{cost-voice-out} & \val{cost-voice-usd}\\
+\midrule
+Claude Sonnet 5.5 & \val{model-sonnet-calls} & & & \val{model-sonnet-usd}\\
+Claude Opus 5.5 & \val{model-opus-calls} & & & \val{model-opus-usd}\\
+Claude Haiku 5.5 & \val{model-haiku-calls} & & & \val{model-haiku-usd}\\
+\bottomrule
+\end{tabularx}
+\caption{The book's run: calls, tokens and cost by role, and calls and cost by model.}
+\label{tab:cost-role}
+\end{table}
+
+By the kind of call, writing cost \usd{\val{costcall-write}}, reviewing \usd{\val{costcall-review}}, the overview
+\usd{\val{costcall-overview}}, the council's deliberation \usd{\val{costcall-council}}, building tools \usd{\val{costcall-build}},
+planning analyses \usd{\val{costcall-plan}}, choosing series \usd{\val{costcall-choose}}, checking series
+\usd{\val{costcall-check}}, replicating analyses \usd{\val{costcall-replicate}}, the proposals \usd{\val{costcall-proposals}},
+votes \usd{\val{costcall-vote}}, the zero outline \usd{\val{costcall-zero}}, the conference \usd{\val{costcall-conference}},
+amendments \usd{\val{costcall-amend}} and ratifications \usd{\val{costcall-ratify}}. The society's politics (conference,
+ratification, council, amendments, votes) cost \usd{\val{politics-usd}}, \val{politics-share} per cent of the run, and writing and
+reviewing \val{write-review-share} per cent. Of the
+\val{cost-calls} calls, \val{calls-answered} were answered, \val{calls-cut} were cut off at their limit of tokens (costing
+\usd{\val{calls-cut-usd}}) and \val{calls-credit} were refused by the provider.
+
+\subsection{Time}
+
+The book's \val{book-rounds} rounds took \val{wall-hours} hours of play, read from the seconds each round logged: a median of
+\val{wall-median} seconds a round and at most \val{wall-max}, with up to \val{book-parallel} agents deciding at once and the
+progress engine answering in six processes. A round is as long as its slowest model call, since the acts of a round are gathered
+only when every agent that woke has decided. The cases' rounds took seconds with the stand-in; their logs record no time.
+
+\subsection{The Cost Of The Fold}
+
+\texttt{Society.submit} asks the engine to fold a community's whole record again with the new acts, and a second time when some act
+was refused. The cost of a submission is therefore linear in the length of the record, and the cost of a run quadratic in it.
+Folding each of the book's chronicles once from its founding, as \file{values.py} does, took \val{replay-longest-seconds} seconds
+for the longest, \val{replay-longest-acts} acts, when this report was built; a society whose records grow by orders of magnitude needs the fold kept warm in
+the engine, with only new acts sent (Section~\ref{sec:limits}).

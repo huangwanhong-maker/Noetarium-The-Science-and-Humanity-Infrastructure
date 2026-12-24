@@ -1,0 +1,107 @@
+\section{A Society of Communities}
+\label{sec:society}
+
+Figure~\ref{fig:architecture} shows the parts of a society in Koinonia and the path every act takes.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=6mm and 8mm]
+\node[box, minimum width=30mm] (person) {person or organisation\\(answerable)};
+\node[box, right=of person, minimum width=30mm] (agent) {agent (operative)\\by rule or by model};
+\node[box, right=of agent, minimum width=30mm] (model) {language model\\(within the guard)};
+\node[box, below=10mm of agent, minimum width=46mm, fill=rosepale] (fold) {the community's rules\\(the fold of its constitution)};
+\node[box, below left=10mm and -8mm of fold, minimum width=34mm, fill=lichenpale] (chron) {chronicle\\acts admitted, sealed};
+\node[box, below right=10mm and -8mm of fold, minimum width=34mm, fill=amberpale] (journal) {behaviour journal\\every behaviour, sealed};
+\node[box, below=24mm of fold, minimum width=60mm, fill=violetpale] (archive) {case record: BagIt package with journals, lineage (PROV) and figures};
+\draw[-{Latex}] (person) -- node[lab, above] {mandate} (agent);
+\draw[-{Latex}] (agent) -- node[lab, above] {asks} (model);
+\draw[-{Latex}] (model.south) to[bend left=10] node[lab, right] {proposal} (agent.south east);
+\draw[-{Latex}] (agent) -- node[lab, right] {act} (fold);
+\draw[-{Latex}] (person.south) |- node[lab, pos=0.25, left] {act from the page} (fold.west);
+\draw[-{Latex}] (fold) -- node[lab, left] {admitted} (chron);
+\draw[-{Latex}] (fold) -- node[lab, right] {admitted or refused} (journal);
+\draw[-{Latex}] (chron) -- (archive);
+\draw[-{Latex}] (journal) -- (archive);
+\end{tikzpicture}
+\caption{The parts of a society and the path of an act. Persons, organisations and communities answer for what they do
+and for the agents they lend; an agent acts under a mandate and may ask a model, whose answer is a proposal; every act,
+an agent's or a person's, is put to the community's rules; the chronicle keeps the acts admitted, the behaviour journal
+keeps everything every participant did and why; a case study is kept as a package of both.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{The Ground}
+
+A society holds parties of four kinds: persons, organisations, operatives and communities. Every operative has a
+controller, and every chain of control ends at a party that answers for it. A community is a constitution, a mission
+and a record. The constitution declares positions and who may hold them, how each is entered and left, what the holder
+of each may and must do, the bodies that decide, the rule, unit of count and tempo of each decision, the route of
+claims, and how the constitution is amended. The record is the sequence of acts the community's rules admitted. Each
+act names its author, its kind, its fields and, for an operative, the mandate it acts under; the fold checks the
+author's authority, the permission its positions or its bearer's positions give, and the act's effect on the state,
+and either admits the act, sealing it in the community's journal, or refuses it and changes nothing
+\citep{adr0167}. A vote counts for the party that answers for it, so that an envoy voting under its community's
+mandate votes for the community.
+
+\subsection{Communities of Different Orders}
+
+The cases use five constitutions of the communities domain, each admitted by the library's conditions of form
+(Table~\ref{tab:orders}). They differ in who may enter, who decides and how votes are counted.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{22mm}YY@{}}
+\toprule
+Order & Entry and positions & Decisions\\
+\midrule
+commons & open to any answerable party and its agents as contributors; stewards and reviewers are persons & stewards accept work by any one; amendments by reviewers, counted by origin\\
+guild & applicants enter by trial work assessed by reviewers; members sponsor aides & admission by reviewers; appointments by members, counted by origin\\
+cooperative & members by admission; members sponsor hands; a board & one vote an origin in the assembly; a pool and mutual credit inside\\
+polity & residents open; citizens after residence; magistrates elected; jurors drawn by lot & laws by the assembly, counted by person; claims by juries\\
+league & communities as members by accession; envoys sponsored by members; a notary and a clearer & accession by two thirds and operations by majority, counted by community\\
+\bottomrule
+\end{tabularx}
+\caption{The orders of the communities in the cases, as their constitutions declare them.}
+\label{tab:orders}
+\end{table}
+
+\subsection{Agents That Wake}
+
+An agent is lent: its sponsor issues a mandate in a community, and the agent joins the position its role needs. It is
+never asked to act. Each round every agent whose tempo has run, or in whose communities something new has been
+recorded, wakes and decides from the state at the round's start; the acts of the round are then put to each community
+together. An agent's behaviour has one of two origins. By rule, it follows a declared procedure. By model, it asks a
+language model, at low effort, for the work itself (a check of a batch of entries, an adjudication of a
+disagreement) and, after something unusual or every few rounds when something has changed in its communities, for its
+own initiative: which of the acts open to it to take, and what, if anything, to say to its community. An agent with
+nothing new in its communities asks nothing of its model. Roles are those of a checker, a keeper (a steward's operative
+that accepts work by the steward's declared standard), an assessor, an adjudicator, a clerk (a community's book-keeper
+in a league), an envoy (a community's voice in a league's council) and a notary.
+
+\subsection{Persons in the Society}
+
+A person or an organisation takes part from the page: it may say something to a community, vote on an open proposal
+before a body it sits on, accept or release work delivered to it, bring a claim, revoke a mandate it issued, or, as a
+reviewer of a guild, settle a disagreement between checks. Its act is put to the community's rules like any agent's.
+A person's adjudication is recorded with its grade and takes precedence over an adjudication by a model, and is
+carried back into the record of the community whose work it settles. A sponsor that revokes its agent's mandate does
+so through the community's rules, and the agent stops acting there.
+
+\subsection{A Guard on Spending}
+
+A model's key is read from the person's settings folder, never from the repository. Every call is reserved against a
+ledger in the same folder at the largest cost it could reach (its prompt at the input price, its whole limit of tokens
+at the output price) and refused before it is made if it could pass the stop; its cost is then counted from the tokens
+the provider reports. Agents by model ask a deterministic stand-in until the person switches the model on.
+
+\subsection{The Mission: Checking What a Model Drafted}
+
+The work the agents do is real. The infrastructure keeps a catalogue of \val{catalogue-entries} indexes of cities, each
+with how it is carried up a hierarchy of units (summed, a weighted mean, a ratio of sums, recomputed, a median, or kept
+at one level), drafted by a language model and never checked. A community's mission is to check its share: each batch
+of four entries is checked twice, by agents of different origins and, where the community declares it, of different
+kinds, and a disagreement is sent to a guild. Agents by rule apply five declared rules of aggregation (an intensive
+quantity is not summed; an ordinal level is not averaged; a median is recomputed; an entry names its source and states
+its definition), after what each scale of measurement permits \citep{stevens1946}; agents by model read each entry's
+definition. What the society finds is a proposal of grade C for the catalogue's keeper, and the catalogue is left as it
+was.

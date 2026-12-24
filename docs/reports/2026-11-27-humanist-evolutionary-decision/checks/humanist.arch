@@ -1,0 +1,194 @@
+# A proposed revision of kybernesis's standard architecture (foundations/kybernesis/architectures/standard.arch, version 1)
+# for humanist evolutionary evidence-based decision making: the values that read open terms, set standards and generate
+# options are read from the subject's archived history by a block of their own, instead of entering only at the
+# Constitution's boundary. Written for the paper in this folder; it is a proposal, kept here, and checked by check_humanist.cpp
+# with the foundation's own checks (architecture/checks.hpp and revision.hpp).
+#
+# What changes against version 1:
+#   - a type History (the archived record of a subject's acts, decisions, statements and practices, with provenance), in the
+#     manifestational register, since an archive holds manifestations;
+#   - a type Values (orders, readings of open terms with their sources, procedural commitments, a repertoire), relational;
+#   - a kind Valuation, a finding about a subject's values;
+#   - a boundary Archive, through which the history enters the loop;
+#   - a block Valuation, which reads the values from the history under the constitution's terms, and is told next turn which
+#     acts the loop itself decided, so that a reading can keep its own decisions apart from its evidence;
+#   - the values wired into Interpretation (readings of open terms), Evaluation (standards and operators) and PolicyMaking
+#     (options generated from the subject's repertoire).
+
+architecture humanist version 2
+
+# The registers, in the order of aboutness: what is manifested is relational, and what is relational concerns what obtains.
+registers Manifestational < Relational < Ontological
+
+# The stages of one turn, earliest first, and the register of each.
+stages before < observed < recorded < after
+stage before in Ontological
+stage observed in Manifestational
+stage recorded in Relational
+stage after in Ontological
+
+# The kinds of fact, each under the kind it is a kind of; a register is inherited unless stated.
+kind Fact in Ontological
+kind Condition under Fact
+kind Occurrence under Fact
+kind Trace under Fact in Manifestational
+kind Relational under Fact in Relational
+kind Social under Relational
+kind Proposal under Social
+kind Institutional under Social
+kind Uptake under Institutional
+kind Decision under Institutional
+kind Normative under Institutional
+kind Policy under Normative
+kind Standard under Normative
+kind Rule under Normative
+kind Finding under Relational
+kind Construal under Finding
+kind Estimate under Finding
+kind Evaluation under Finding
+kind Valuation under Finding
+
+# Examples, declared with their operators: kinds of evaluation that no block yields.
+example Feature under Evaluation
+example Need under Evaluation
+example Problem under Evaluation
+example Risk under Evaluation
+example Asset under Evaluation
+
+# The types that travel on wires, each in a register.
+type State in Ontological
+type Traces in Manifestational
+type Words in Manifestational
+type History in Manifestational
+type Terms in Relational
+type Operators in Relational
+type Standards in Relational
+type Rules in Relational
+type Proposals in Relational
+type Practice in Relational
+type Readings in Relational
+type Values in Relational
+type Belief in Relational
+type Evaluations in Relational
+type PolicyVersion in Relational
+type Action in Relational
+type Inquiry in Relational
+
+# What enters from outside the loop.
+boundary Constitution yields Rule at recorded {
+  out terms : Terms
+  out operators : Operators
+  out standards : Standards
+  out rules : Rules
+}
+boundary Proposals yields Proposal at recorded {
+  out proposals : Proposals
+}
+boundary Practice yields Policy at recorded {
+  out practice : Practice
+}
+boundary Archive yields Trace at observed {
+  out history : History
+}
+
+# The blocks.
+block System yields Condition at before laws referred {
+  in state : State
+  out state : State
+}
+block Collection yields Trace at observed laws total {
+  in state : State
+  in inquiry : Inquiry
+  out traces : Traces
+}
+block Evidence yields Trace at observed laws total {
+  in traces : Traces
+  out traces : Traces
+  out words : Words
+}
+block Valuation yields Valuation at recorded laws total {
+  in history : History
+  in terms : Terms
+  in decided : Action
+  out values : Values
+}
+block Interpretation yields Construal at recorded laws total {
+  in words : Words
+  in terms : Terms
+  in values : Values
+  out readings : Readings
+}
+block Estimation yields Estimate at recorded laws total, sound {
+  in traces : Traces
+  in readings : Readings
+  in prior : Belief
+  in action : Action
+  out belief : Belief
+}
+block Evaluation yields Evaluation at recorded laws total, deterministic {
+  in belief : Belief
+  in readings : Readings
+  in operators : Operators
+  in standards : Standards
+  in values : Values
+  out evaluations : Evaluations
+}
+block PolicyMaking yields Policy at recorded laws total {
+  in evaluations : Evaluations
+  in belief : Belief
+  in proposals : Proposals
+  in practice : Practice
+  in rules : Rules
+  in values : Values
+  in current : PolicyVersion
+  out policy : PolicyVersion
+}
+block Policy yields Policy at recorded laws total {
+  in policy : PolicyVersion
+  in belief : Belief
+  out action : Action
+  out current : PolicyVersion
+}
+block Decision yields Decision at recorded laws total {
+  in action : Action
+  out intervention : Action
+  out inquiry : Inquiry
+}
+block Realisation yields Occurrence at after laws referred {
+  in state : State
+  in action : Action
+  out state : State
+}
+
+# The wires; "next" carries a value to the next turn.
+wire System.state -> Collection.state
+wire System.state -> Realisation.state
+wire Collection.traces -> Evidence.traces
+wire Evidence.traces -> Estimation.traces
+wire Evidence.words -> Interpretation.words
+wire Constitution.terms -> Interpretation.terms
+wire Constitution.terms -> Valuation.terms
+wire Archive.history -> Valuation.history
+wire Valuation.values -> Interpretation.values
+wire Valuation.values -> Evaluation.values
+wire Valuation.values -> PolicyMaking.values
+wire Interpretation.readings -> Estimation.readings
+wire Interpretation.readings -> Evaluation.readings
+wire Estimation.belief -> Evaluation.belief
+wire Estimation.belief -> Policy.belief
+wire Estimation.belief -> PolicyMaking.belief
+wire Estimation.belief -> Estimation.prior next
+wire Constitution.operators -> Evaluation.operators
+wire Constitution.standards -> Evaluation.standards
+wire Constitution.rules -> PolicyMaking.rules
+wire Evaluation.evaluations -> PolicyMaking.evaluations
+wire Proposals.proposals -> PolicyMaking.proposals
+wire Practice.practice -> PolicyMaking.practice
+wire PolicyMaking.policy -> Policy.policy
+wire Policy.current -> PolicyMaking.current next
+wire Policy.action -> Decision.action
+wire Decision.intervention -> Realisation.action
+wire Decision.intervention -> Estimation.action next
+wire Decision.intervention -> Valuation.decided next
+wire Decision.inquiry -> Collection.inquiry next
+wire Realisation.state -> System.state next

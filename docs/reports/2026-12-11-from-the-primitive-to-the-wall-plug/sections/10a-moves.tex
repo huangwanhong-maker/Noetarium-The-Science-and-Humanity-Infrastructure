@@ -1,0 +1,373 @@
+\section{Robustness of Verdicts to Modelling Assumptions}
+\label{sec:moves}
+
+An energy verdict depends on the digital reference, numerical precision, hardware utilisation, treatment of uncertainty and
+reference algorithm. Controlled changes to these assumptions establish which conclusions survive alternative modelling
+choices. The analysis reevaluates saved workloads through the ledger, varying a single assumption in a scenario. As an
+initial consistency check, the unmodified workloads reproduce all \val{fr-compared} original comparisons to the last digit,
+with the experiment-specific repetition rule retained. This rule is consequential for the magnetic memory cell: omitting
+its repeated-write condition changes the verdict. Figure~\ref{fig:scenarios} and Table~\ref{tab:scenarios} summarise the scenarios.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{scenarios.pdf}
+\caption{The \val{fr-compared} verdicts at the wall plug under each scenario of this section, as booked first. Each bar is
+divided into the superior, the undecided and the inferior, in that order, with their counts.}
+\label{fig:scenarios}
+\end{figure}
+
+\begin{table}[!t]
+\centering\small
+\caption{The verdicts at the wall plug under each scenario: the number superior, undecided and inferior of the
+\val{fr-compared} comparisons. Each scenario changes a single assumption; the rest are as booked.}
+\label{tab:scenarios}
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+Scenario & Superior & Undecided & Inferior \\
+\midrule
+\tablebody{tables/scenarios.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Mathematical Bounds on Changes in Verdicts}
+\label{sec:grounds}
+
+The structure of the account constrains how a verdict responds to changed assumptions
+(Section~\ref{sec:account}). The following results bound the effects of interval refinement, baseline improvement,
+utilisation and changes confined to a stage. The comparisons below assume finite, strictly positive totals throughout their
+declared parameter boxes. A comparison pairs an account of the substrate, $E_{\mathrm{sub}}$ on its box $B_{\mathrm{sub}}$, with an account of
+the baseline, $E_{\mathrm{base}}$ on $B_{\mathrm{base}}$. Its ratio is $R(x, y) = E_{\mathrm{base}}(y)/E_{\mathrm{sub}}(x)$ on
+$B_{\mathrm{sub}} \times B_{\mathrm{base}}$, with ends $\underline R = \min R$ and $\overline R = \max R$, and its verdict is
+\[
+v(\underline R, \overline R) =
+\begin{cases}
+\text{superior} & \text{if } \underline R > 1,\\
+\text{inferior} & \text{if } \overline R < 1,\\
+\text{undecided} & \text{otherwise,}
+\end{cases}
+\]
+read in the order inferior $<$ undecided $<$ superior, in which $v$ is nondecreasing in each end. By
+Proposition~\ref{prop:exact} each total attains its ends at opposite corners of its box, so that
+\begin{equation}
+\label{eq:ratio-ends}
+\underline R = \frac{E_{\mathrm{base}}(y^-)}{E_{\mathrm{sub}}(x^+)}, \qquad
+\overline R = \frac{E_{\mathrm{base}}(y^+)}{E_{\mathrm{sub}}(x^-)} .
+\end{equation}
+
+\begin{proposition}[Refinement]
+\label{prop:refine}
+Let $B'_{\mathrm{sub}} \subseteq B_{\mathrm{sub}}$ and $B'_{\mathrm{base}} \subseteq B_{\mathrm{base}}$ be products of
+subintervals of the declared intervals. Then $[\underline R', \overline R'] \subseteq [\underline R, \overline R]$. Every
+refinement therefore keeps a decided verdict, and may leave an undecided one undecided or decide it either way. At a single
+point of both boxes every verdict is decided, unless the ratio there is exactly 1.
+\end{proposition}
+
+\begin{proof}
+A minimum over a subset is no smaller, and a maximum no larger. If $\underline R > 1$ then $\underline R' \ge \underline R >
+1$, and if $\overline R < 1$ then $\overline R' \le \overline R < 1$. At a point, $\underline R' = \overline R'$.
+\end{proof}
+
+A measurement within the declared interval is a refinement when it narrows that interval or fixes a value. Replacing the
+intervals by their midpoints is also a refinement. Such within-box refinements can resolve an undecided verdict while
+preserving a decided verdict. Measurements outside the original intervals require a revised parameter box and fall outside
+this proposition.
+
+\begin{lemma}[Pinning of one figure]
+\label{lem:pin}
+Pin one key $k$ of either side at a value $w \in I_k$, the rest of both boxes as declared, and write $\underline R(w)$ and
+$\overline R(w)$ for the ends of the ratio. Both are monotone in $w$, and in the same direction: nonincreasing when $k$ is the
+substrate's with $d_k = +1$ or the baseline's with $d_k = -1$, nondecreasing otherwise. The verdict with $k$ pinned at $w$
+lies, in the order, between the verdicts with $k$ pinned at $\ell_k$ and at $u_k$.
+\end{lemma}
+
+\begin{proof}
+Let $k$ be the substrate's; the baseline's case is the same with the numerator in place of the denominator. Proposition~\ref{prop:exact},
+applied to the box with $I_k$ replaced by $\{w\}$, gives $\underline R(w) = E_{\mathrm{base}}(y^-)/E_{\mathrm{sub}}(x^+_w)$ and
+$\overline R(w) = E_{\mathrm{base}}(y^+)/E_{\mathrm{sub}}(x^-_w)$, where $x^\pm_w$ is the corner $x^\pm$ with its $k$-th
+coordinate set to $w$. Both $E_{\mathrm{sub}}(x^+_w)$ and $E_{\mathrm{sub}}(x^-_w)$ are nondecreasing in $w$ when $d_k = +1$
+and nonincreasing when $d_k = -1$, and both ends of the ratio move the other way. Since $v$ is nondecreasing in each end and
+both ends move together, $v$ is monotone in $w$, and its value at $w$ lies between its values at the ends of $I_k$.
+\end{proof}
+
+\begin{proposition}[Headroom]
+\label{prop:headroom}
+Let a scenario divide a set $F$ of the baseline's figures by $f \ge 1$ at both ends of their intervals, and let every stage of
+the baseline's account be homogeneous of degree one in the figures of $F$ taken together:
+$E_s(\lambda y_F, y_{\bar F}) = \lambda E_s(y)$ for every $\lambda > 0$. Then the ends of the ratio become $\underline R/f$ and
+$\overline R/f$. A superior verdict stands for every $f < \underline R$ and falls at $f = \underline R$. An undecided one
+becomes inferior once $f > \overline R$. An inferior one stands for every $f \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Dividing the figures of $F$ by $f$ divides every stage of the baseline's account, and so its total, by $f$ at every point of
+its box; the substrate's account is unchanged. Hence $R$ is divided by $f$ at every point, and so are its ends.
+\end{proof}
+
+The baseline's account meets the hypothesis when $F$ holds its energy per operation, its controller's power, its energy per
+bit of memory, its standby power and the energy of making its die. By the formulas of Appendix~\ref{app:formulas}, its core
+and the supply's losses that the drive books are proportional to the energy per operation, its control to the controller's
+power, its memory to the energy per bit, its idle to the standby power and its embodied to the energy of making; its other
+stages are declared zero. The low end of a superior ratio is then the factor by which the whole baseline may improve before
+the verdict falls: the verdict's \emph{headroom}.
+
+\begin{proposition}[Monotonicity in utilisation]
+\label{prop:utilisation}
+Fix the baseline's utilisation at a value $u_b$ and the substrate's at a value $u_s$, both in $(0, 1]$. Both ends of the
+ratio are nonincreasing in $u_b$ and nondecreasing in $u_s$, and so is the verdict. For each comparison, therefore, the values
+of $u_b$ at which the verdict is superior form an initial segment of $(0, 1]$, those at which it is inferior a final segment,
+and those at which it is undecided the segment between; and likewise in $u_s$, the other way. If the baseline's standby power
+and its active duration have positive lower bounds, $\underline R \to \infty$ as $u_b \to 0$: every comparison is superior against a sufficiently
+idle baseline.
+\end{proposition}
+
+\begin{proof}
+The utilisation-dependent terms are idle energy and embodied allocation. Their factors are $(1-u)/u$ and
+$1/\max(1,Lu/(nt))$, respectively (Appendix~\ref{app:formulas}). Both are nonincreasing in $u$, so each side's total is nonincreasing in its own utilisation at
+every point of its box, and so are its two ends. By Equation~\eqref{eq:ratio-ends} the ends of the ratio are nonincreasing in
+$u_b$ and nondecreasing in $u_s$, and the verdict, nondecreasing in each end, follows them. As $u_b \to 0$, the baseline's
+idle stage at its low corner, $\PUE \, P_{\mathrm{idle}} \, n t \, (1 - u_b)/u_b$ with every factor positive, grows without
+bound, while the substrate's account does not change.
+\end{proof}
+
+\begin{lemma}[Share bound]
+\label{lem:share}
+Let a change of figures alter keys that enter only one stage $\sigma$ of one side's account, leaving it monotone in the same
+directions, and let $\phi_\sigma(z) = E_\sigma(z)/E(z)$ be the stage's share of that side's positive total at a point $z$.
+Write $E_{\mathrm{rest}}=E-E_\sigma$ and define
+\[
+\bar\phi_\sigma =
+\frac{\overline E_\sigma}{\overline E_\sigma+\underline E_{\mathrm{rest}}}<1,
+\]
+where the bars denote the stage's upper bound and the remaining stages' lower bound on the parameter box. If the
+change multiplies the stage at the side's corner $z^\pm$ by $\kappa \in [0, 1]$, the side's total there is multiplied by $1 -
+(1 - \kappa)\,\phi_\sigma(z^\pm) \ge 1 - \phi_\sigma(z^\pm)$. Each end of the ratio therefore moves by a factor between $1$
+and $1/(1 - \bar\phi_\sigma)$ if the side is the substrate's, and between $1 - \bar\phi_\sigma$ and $1$ if it is the
+baseline's. If $\bar\phi_\sigma=1$, the identity for the changed total remains valid, but it provides no finite
+multiplicative guarantee for a decrease of the substrate's energy.
+\end{lemma}
+
+\begin{proof}
+The other stages do not read the changed keys, so the corners are unchanged and at each one only $E_\sigma$ moves:
+$E'(z^\pm) = E(z^\pm) - (1 - \kappa) E_\sigma(z^\pm) = E(z^\pm)\big(1 - (1 - \kappa)\phi_\sigma(z^\pm)\big)$. The share
+$E_\sigma/(E_\sigma+E_{\mathrm{rest}})$ is nondecreasing in $E_\sigma$ and nonincreasing in $E_{\mathrm{rest}}$, so it is
+bounded by $\bar\phi_\sigma$ throughout the box. The strict bound $\bar\phi_\sigma<1$ keeps the multiplicative denominator
+positive. The ends of the ratio follow by Equation~\eqref{eq:ratio-ends}.
+\end{proof}
+
+\begin{corollary}[Bound on a better primitive]
+\label{cor:primitive-bound}
+For $\bar\phi_{\mathrm{core}}<1$, lowering only the core stage while holding all overhead stages fixed, even to zero,
+raises either end of its ratio by at most the factor $1/(1 -
+\bar\phi_{\mathrm{core}})$. In \val{core-hi-below-1pc} of the \val{n-core-booked} accounts that book a core, the high end of
+the primitive's share is below a hundredth (Figure~\ref{fig:shares}). No improvement of their primitive alone, however large,
+can raise their ratio by more than about one per cent, and in \val{core-hi-below-01pc} of them by more than about a thousandth.
+\end{corollary}
+
+The corollary converts the finding of Section~\ref{sec:primitive} into a bound. Where the primitive has a uniformly small
+share, improving that stage alone produces a correspondingly small change in the energy ratio, although such a change can
+decide a comparison sufficiently close to parity. Improvements that also reduce source losses or cooling affect additional
+stages and require their joint contribution to be evaluated.
+
+The sensitivity studies instantiate these operations. A more efficient processor changes figures of the baseline (Lemma~\ref{lem:share} for
+the arithmetic alone, Proposition~\ref{prop:headroom} for all of it). Utilisation fixes a figure of each side
+(Proposition~\ref{prop:utilisation}). A point estimate and a single measurement are refinements (Proposition~\ref{prop:refine}
+and Lemma~\ref{lem:pin}). A hard-wired circuit and a better algorithm replace the baseline, and a baseline lower in energy at both of
+its corners can only lower a verdict, since $v$ is nondecreasing in each end. The study's program checks each statement on its
+own results: every factor of every superior verdict; every ratio of the utilisation grid, both ends monotone on both sides;
+every midpoint inside its interval; and every figure pinned at its ends and midpoint, \val{pin-checked} in all, both ends of
+the ratio moving together and the verdict at the midpoint between the verdicts at the ends.
+
+\subsection{Energy Decomposition of the Digital Reference}
+
+The substrates' primitives are small parts of their accounts (Section~\ref{sec:primitive}). The same holds for the baseline's arithmetic.
+At the midpoint of every figure, the largest stage of the baseline's account is its standby in all \val{bl-dominant-idle}
+comparisons. Even at the corner of the box most favourable to the arithmetic, the arithmetic is at most \val{bl-core-hi-max}
+of the baseline's account in fp32 and \val{bl-core-hi-max-int8} in int8; the median over all comparisons is
+\val{bl-core-hi-median}. The reason lies in the declared figures, per operation at the declared rate of one operation per
+nanosecond. The arithmetic costs \val{bl-op-fp32} in fp32 and \val{bl-op-int8} in int8. The controller costs \val{bl-op-control},
+Horowitz's instruction overhead \citep{horowitz2014computing}. The standby charged for the time between results costs
+\val{bl-op-idle} at the declared utilisation of 0.1 to 0.9. Memory and the making of the chip are added to these. The comparisons of
+Section~\ref{sec:verdicts} therefore set overheads against overheads, and what a superior substrate saves is mostly the
+overhead that accompanies each of a processor's operations.
+
+It follows, by Lemma~\ref{lem:share}, that the baseline's precision has little effect on the verdicts: replacing fp32 arithmetic by int8 can lower
+the low end of a ratio by at most the arithmetic's share, at most \val{bl-core-hi-max}. When the \val{prec-n} comparisons made against the fp32 baseline are
+repeated against the int8 one, none changes its verdict, and the low end of no ratio moves by more than
+\val{prec-lo-change}. The choice between the two baselines of Section~\ref{sec:baselines} is a matter of representing the
+result's bits faithfully, not of the verdicts.
+
+\subsection{Sensitivity to Digital Hardware Improvements}
+
+The declared 45~nm scalar core provides a reference whose component costs can be varied systematically.
+Table~\ref{tab:improved} lowers the baseline's energy by factors of 3 to
+1{,}000, in its arithmetic alone, in its controller, memory and standby, in its making, or in all of them together. Lowering
+its arithmetic's energy a thousandfold moves no verdict. Lowering its controller, memory and standby a thousandfold moves
+\val{imp-ovh-und-inf} undecided verdicts to inferior (\val{imp-ovh-und-inf-list}) and leaves every superior one standing, since
+the making of the processor then bears the share they bore; lowering its making alone likewise leaves every superior verdict
+standing. Only when all are lowered together do the superior verdicts fall: \val{imp-all-3-sup} remain at a factor of 3,
+\val{imp-all-10-sup} at 10, \val{imp-all-30-sup} at 30, \val{imp-all-100-sup} at 100 (the oscillator Ising machine, whose
+baseline is exhaustive search; see below) and none at 1{,}000. Every stage of the baseline is proportional to
+one of the figures so divided; hence, by Proposition~\ref{prop:headroom}, the low end of a superior verdict's ratio is exactly the
+factor by which the whole baseline may improve before the verdict falls, its headroom. The checks confirm this for every superior
+verdict at every factor. The mesh's ratio of \val{mesh-ratio} implies that a processor five times more efficient in every stage would
+overturn its verdict.
+
+\begin{table}[!t]
+\centering\small
+\caption{The verdicts with the baseline's energy lowered by a factor, in one part of its account or in all: superior, undecided and
+inferior out of \val{fr-compared}.}
+\label{tab:improved}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Ycccccc@{}}
+\toprule
+Improvement factor & $\times 1$ & $\times 3$ & $\times 10$ & $\times 30$ & $\times 100$ & $\times 1{,}000$ \\
+\midrule
+\tablebody{tables/improved.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A fixed task also permits a fixed-function digital reference. This study declares a
+hard-wired circuit at 45~nm, every figure of grade C and marked as declared in the study's program. It has the int8 baseline's
+arithmetic and no instruction stream. Its bits are kept in registers or a small SRAM at 10 to 160~fJ per bit. At idle it draws the
+leakage of a block of $10^3$ to $10^5$ gates, 1 to 100~\textmu W, and its making is its share of a die, 0.01 to 0.1~kWh.
+Against it no substrate is superior: the \val{hw-sup-und} superior verdicts become undecided, and \val{hw-und-inf} undecided
+ones become inferior. The mesh's product, which costs \val{mesh-baseline-total} on the processor, costs
+\val{hw-mesh-total} on the circuit, and the mesh's ratio becomes \val{hw-mesh-ratio}; the oscillator Ising machine's becomes
+\val{hw-osc-ratio}. The superior verdicts of Section~\ref{sec:verdicts} are verdicts against a programmable processor executing the
+substrate's task as instructions. Against fixed-function logic designed for the same task, every one of them remains open on these
+figures. For hardware intended for climate computing, the appropriate comparison depends on whether the task is fixed enough to
+be hard-wired at all.
+
+\subsection{Effect of Relative Hardware Utilisation}
+
+Utilisation enters the account twice, through the standby charged between results and through the making spread over the
+results of a lifetime. Section~\ref{sec:primitive} varied it on the substrate's side. Table~\ref{tab:ugrid} fixes it on both
+sides at once, at 0.01, 0.1, 0.5, 0.9 and 1. The number of superior verdicts ranges from \val{ut-sup-min}, with the substrate
+utilised 1\% of the time against a fully utilised baseline, to \val{ut-sup-max}, with the baseline utilised 1\% of the time. Across a row,
+as the baseline's utilisation changes, the count varies by up to \val{ut-col-spread}. Down a column, as the substrate's changes,
+it varies by at most \val{ut-row-spread}. The verdicts depend far more on the processor's utilisation than on the
+substrate's: the processor's standby leads every one of its accounts, while the accounts of the superior substrates are led by other
+stages. With both at 0.9, \val{ut-0.9-0.9-sup} are superior. Every row of the table is nonincreasing in superior verdicts and every
+column nondecreasing, as Proposition~\ref{prop:utilisation} requires; at 0.01 the baseline is not yet sufficiently idle for most
+comparisons, whose thresholds lie lower. A claim of advantage should therefore state the utilisation of the
+machine it displaces as well as its own. A specialised substrate that is idle most of the time competes with a server that is rarely
+idle, which is the corner of the table in which it fares worst.
+
+\begin{table}[!t]
+\centering\small
+\caption{The number superior and the number inferior of the \val{fr-compared} verdicts, with the substrate's utilisation fixed
+(rows) and the baseline's fixed (columns).}
+\label{tab:ugrid}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Substrate $\backslash$ baseline & 0.01 & 0.1 & 0.5 & 0.9 & 1 \\
+\midrule
+\tablebody{tables/utilisation-grid.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Effect of Replacing Intervals with Point Estimates}
+
+Point estimates select a particular configuration from the declared uncertainty box. Pinning every interval of both profiles at its
+geometric midpoint, the ledger's own midpoints, makes every ratio a single number and every verdict decided: \val{mid-sup}
+superior and \val{mid-inf} inferior. Every decided verdict keeps its side, as Proposition~\ref{prop:refine} requires. However, of the \val{vp-undecided} undecided, \val{mid-und-sup} become superior and \val{mid-und-inf} inferior. A
+study of point estimates would claim \val{mid-sup} advantages where the declared figures support \val{vp-superior}. The additional cases are indexed in Appendix~\ref{app:traceability}. This discrepancy quantifies the effect of replacing interval evidence by a midpoint.
+An undecided verdict records disagreement among admissible parameter configurations; selecting their midpoint removes that
+disagreement from the reported result.
+
+\subsection{Measurement Priorities for Undecided Comparisons}
+
+A sufficiently precise measurement can fix a parameter within its declared interval. To determine what such a measurement
+could achieve, every declared interval of either
+side is pinned at each end of its interval in turn and the comparison booked again. By Lemma~\ref{lem:pin}, the verdict with the figure pinned anywhere in its interval lies between the verdicts at its two
+ends. These two bookings determine what any measurement of that figure could find.
+
+No decided verdict is overturned by any single figure at either end, as Proposition~\ref{prop:refine} implies. Of the
+\val{vp-undecided} undecided verdicts, none would be decided by a single measurement whatever it found.
+\val{meas-could} could be decided by one measurement, depending on the value it found, and \val{meas-none}
+(\val{meas-none-list}) by no single figure at all. Table~\ref{tab:measure} lists, for each undecided verdict, the figures
+whose measurement could decide it and which way, and the figure that, pinned at its midpoint, narrows the ratio most. Across
+all \val{fr-compared} comparisons, the figure that narrows the ratio most is the baseline's utilisation in \val{meas-best-bu},
+the substrate's controller's power in \val{meas-best-sc} and the energy of its consumables in \val{meas-best-scons}. The first
+measurement worth making therefore often concerns the utilisation of the processor that the substrate would replace.
+Figures~\ref{fig:pins}--\ref{fig:pins-2} show each undecided verdict's ratio as declared and as it would stand with its most narrowing figure
+measured at its midpoint. That measurement leaves \val{pins-span} of the \val{pins-n} still spanning parity. The remaining
+interval width reflects uncertainty distributed across multiple parameters.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{pins-1.pdf}
+\caption{Sensitivity of unresolved comparisons to a selected parameter. The broad band is the declared ratio enclosure; the narrow band fixes the most influential candidate figure at its geometric midpoint. Rings identify cases resolvable by a single measurement at some admissible value.}
+\label{fig:pins}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{pins-2.pdf}
+\caption{Sensitivity of unresolved comparisons to a selected parameter. The broad band is the declared ratio enclosure; the narrow band fixes the most influential candidate figure at its geometric midpoint. Rings identify cases resolvable by a single measurement at some admissible value.}
+
+\label{fig:pins-2}
+\end{figure}
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{The undecided verdicts: the width of the ratio in decades; the figures whose measurement could decide the verdict
+(\textsuperscript{s} the substrate's, \textsuperscript{b} the baseline's), each pinned at either end of its interval, and the
+verdicts they could give; and the figure that, pinned at its geometric midpoint, leaves the narrowest ratio, with the decades
+left.}
+\label{tab:measure}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}L{47mm}r>{\raggedright\arraybackslash}Y>{\raggedright\arraybackslash}L{15mm}>{\raggedright\arraybackslash}L{31mm}@{}}
+\toprule
+Substrate & Decades & Deciding figures & Verdict at the ends & Most narrowing figure \\
+\midrule
+\tablebody{tables/measurement.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Sensitivity to the Reference Algorithm}
+
+The matched baseline counts the operations that, according to the run, a digital machine needs for the same result.
+Alternative digital algorithms change that operation count and the resulting comparison in the following experiments.
+
+The first is the oscillator Ising machine, whose baseline is exhaustive search: $2^N$ assignments, each scored over the graph's
+edges, giving the maximum cut with certainty. The oscillators find it with probability $p$ per anneal and are repeated to the
+account's confidence. A fairer baseline is a digital annealer at the oscillators' own odds, run as many times. Each of its
+sweeps updates every spin by its local field (two operations per edge end) and 29 further operations, counted as for the p-bits'
+digital annealer. Against annealers of 10, 100 and 1{,}000 sweeps (Table~\ref{tab:annealer}) the verdict is superior at
+every size from 6 to 14 vertices, including 6, where it was undecided against exhaustive search. The low end of its ratio is
+never below \val{ann-min-lo}. It grows in proportion to the sweeps, since every stage of the baseline's account scales with its
+operations, and it grows with the graph only as the graph's edges and vertices grow. At 12 vertices it is \val{ann-12-lo10}
+against 10 sweeps, where exhaustive search gave \val{ann-12-exh}. A short anneal costs more than exhaustive search on six
+vertices and less from about ten, and the advantage claimed against exhaustive search grows as $2^N$
+(Section~\ref{sec:size}), whereas against an annealer it grows only with the graph. The annealer's odds are an assumption: a
+digital annealer may succeed more or less often per anneal than the oscillators.
+
+\begin{table}[!t]
+\centering\small
+\caption{The oscillator Ising machine against exhaustive search and against digital annealers at its own odds, run as many times:
+the vertices, the probability of the maximum cut per anneal, the repetitions to the account's confidence, and the low end of the
+ratio against each baseline. Every verdict against an annealer is superior.}
+\label{tab:annealer}
+\begin{tabular}{@{}rrrlrrr@{}}
+\toprule
+Vertices & $p$ & Runs & Exhaustive & 10 sweeps & 100 sweeps & 1{,}000 sweeps \\
+\midrule
+\tablebody{tables/annealer.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second kind comprises the reservoirs. Their baseline emulates the reservoir digitally, updating every node and applying the
+readout. Where a delay line outperformed the reservoir on its task (Section~\ref{sec:claims}), the line is both the lower-energy and the
+more accurate digital route to the task: a readout of its taps, at two operations per tap, its weights and taps kept at 32 bits. Booked against the line instead, the spin-torque oscillator,
+superior against its emulation, becomes \val{line-spin-verdict}, \val{line-spin-ratio}. Its error is \val{line-spin-res}
+against the line's \val{line-spin-best}, and the line of \val{line-spin-taps} taps needs \val{line-spin-ops} operations per sample against the emulation's
+\val{line-spin-emu-ops}. The photonic delay reservoir and the elastic network, undecided, become \val{line-delay-verdict}
+(\val{line-delay-ratio} and \val{line-elastic-ratio}). A baseline lower in energy can only lower a verdict, so those already inferior
+are left unchanged. A claim of advantage therefore requires comparison with the best available digital algorithm for the
+task at the required accuracy. Digital emulation remains a distinct reference for the cost of reproducing the substrate's
+internal dynamics.

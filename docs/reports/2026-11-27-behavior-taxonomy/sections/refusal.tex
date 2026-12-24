@@ -1,0 +1,21 @@
+\section{A Refused Release Request In Koinonia}\label{sec:refusal}
+The Koinonia simulation records a participant's submission and a community's decision in different places. Its submission routine removes application-specific fields before passing the request to the institutional rule engine. The behavior journal records submissions and outcomes. The community chronicle retains admitted acts. A comparison of the two records with the submission routine identifies which explanation came from the participant and which came from the engine. Section~\ref{sec:materials} identifies the archived run and source revision.
+
+In the three-community bilateral-credit case using deterministic stand-ins, journal entry 672 records the rule-driven agent \texttt{fern/keeper} selecting \texttt{accept} and \texttt{release} together. At turn 16 the guild processed the two requests for the same commitment in that order. Entries 702 and 703 record the acceptance as admitted and the release as refused. The engine gave the reason “the commitment is closed”. The actor-side field gave “the findings are not a list”. The first string explains the decision on admissibility. The second states the reason supplied with the request. Table~\ref{tab:refusal} identifies the descriptions each field supports.
+
+\begin{table}[!t]\caption{Evidential Scope Of A Refused Release Request. Turn 16, entry 703, in the Koinonia bilateral-credit run.}\label{tab:refusal}
+\begin{grid}
+\begin{tabularx}{\linewidth}{@{}L{.125\linewidth}YY@{}}
+\toprule
+\term{Level} & \term{Supported Description} & \term{Additional Evidence Required}\\ \midrule
+E & The submission supplied a reason about the form of the findings. & A distinct deliberative episode, private belief or successful verification of the findings.\\
+O & A release was submitted in the modeled run. The shared commitment identifier links it to the preceding acceptance. & Any corresponding release of a resource outside the simulation.\\
+M & The archived behavior entry has its own seal, refusal reason and actor-side explanation. Its institutional seal field is empty. & Independent corroboration of the substantive claim about the findings.\\
+S & Social uptake of this refusal is unreported in these entries. & Which members treated the submission as an objection, error, or breach of trust.\\
+N & The engine refused the proposed release against the guild's state. The earlier acceptance has an institutional seal. & A subsequent review, revised decision, or effect in another community.\\
+\bottomrule
+\end{tabularx}
+\end{grid}
+\end{table}
+
+Entry 703 contributes one to a count of attempted releases and zero to a count of admitted releases. If an analyst attributed the keeper's stated reason to the guild, an accurate quotation would yield an erroneous explanation of the institutional decision. The error lies in assigning the evidence to the wrong actor and proposition. The case establishes the possibility of this error. Its frequency in human groups or deployed agent communities remains unknown.

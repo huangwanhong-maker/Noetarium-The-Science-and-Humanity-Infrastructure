@@ -1,0 +1,19 @@
+{
+  "pages": 18,
+  "front_matter_pages": {
+    "title_abstract_keywords": 1,
+    "report_note_usage_licence_notice": 2,
+    "ai_assistance": 3,
+    "introduction": 4
+  },
+  "caption_pages": {
+    "Figure 1:": 6,
+    "Figure 2:": 6,
+    "Figure 3:": 9,
+    "Figure 4:": 9,
+    "Figure 5:": 11,
+    "Figure 6:": 13,
+    "Figure 7:": 14,
+    "Table 1:": 16
+  }
+}

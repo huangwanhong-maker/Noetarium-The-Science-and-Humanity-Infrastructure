@@ -1,0 +1,371 @@
+\section{Evidence at Small Scale}\label{sec:evidence}
+
+The evidence is of three kinds: four prototypes on invented material, three case studies on real material, and
+readings of the resulting records for error. All of it is small. The models were two of one family, Claude Haiku
+5.5 and Claude Sonnet 5.5, called here the cheap and the careful model and used through structured output at low
+effort. The prompts of the prototypes held invented material only. Those of the case studies held code, comments
+and theory notes of the repository and the definitions of a fragment of the author's theory, with the names of
+persons and of the project removed.
+
+\subsection{Prototypes}\label{sec:prototypes}
+
+Four prototypes tested five suppositions first, because the design fails without them and each could be tested
+cheaply (Table~\ref{tab:prototypes}, Figure~\ref{fig:prototypes}). The runs whose results are kept made
+\val{proto-calls} calls to a model, \val{proto-calls-careful} of them to the careful one.
+
+\begin{table}[t]
+\centering\small
+\caption{Observations of the prototypes. All results are at toy scale.}\label{tab:prototypes}
+\begin{tabularx}{\linewidth}{L{0.27\linewidth}Y}
+\toprule
+Supposition & Observation \\
+\midrule
+A genome written in words is inherited & A genome of \val{p1-organs} organs in \val{p1-words} words was copied by its own organ of reproduction, with selection absent. Under an organ that copies and changes one number, conduct on
+\val{p1-decisions} decisions agreed with the founder's in \val{p1-agree-conservative-lo} to
+\val{p1-agree-conservative-hi} after six generations; every organ was kept, and the organ of reproduction was itself inherited. Under an organ that tells the copier to rewrite every organ and to change two or three policies, the
+cheap model kept \val{p1-kept-last-lo} to \val{p1-kept-last-hi} percent of the founder's words over six
+generations and changed \val{p1-numerals-last-lo} to \val{p1-numerals-last-hi} of its ten numerals; conduct agreed
+in \val{p1-agree-bold-lo} to \val{p1-agree-bold-hi}, on a battery in which only \val{p1-ever-changed} decisions
+ever changed. \\
+A unit has a compact genome that regenerates it & A unit of \val{p2-lines} lines was developed again from genomes of
+\val{p2-words-identity} to \val{p2-words-all} words. Its identity alone gave \val{p2-identity-lo} to
+\val{p2-identity-hi} of \val{p2-checks} hidden checks; identity with laws (\val{p2-words-laws} words) or with ten
+exemplars (\val{p2-words-exemplars} words) gave all \val{p2-checks}. \\
+Checks hold reseeding against drift & In \val{chain-unanchored} chains of \val{chain-generations} generations
+without an anchor, one lost a rule, which stayed lost. The one chain anchored by the checks kept all
+\val{p2-checks}. \\
+One ground serves sites of different kinds & A ground that is silent about software and theory carried the life of a need on a site of each kind in \val{p3-trials} trials, with energy conserved and the journal sealed. \\
+Variation part by part is cheaper & Reported under Proposition~\ref{prop:parts}: a saving of \val{p4-saving}
+percent of the cost of tracking where the parts change one at a time, and a loss where they change together. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig-7-prototypes.pdf}
+\caption{Results of the prototypes. (a) Regeneration: checks passed, of \val{p2-checks} hidden from the developer,
+by bodies developed from four genomes cut from one sequencing of a unit of \val{p2-lines} lines. Each mark is one
+development, by the cheap or the careful model; one development from the full genome produced a body that failed to load (cross). (b) Reseeding in chains of ten generations: the checks that the body of each generation keeps, in
+three chains without an anchor and in one chain anchored by the checks, in which three bodies are developed in each
+generation and the one that passes most is kept. The four series are displaced vertically by less than half a check
+so that coincident values can be told apart. (c) Heredity: the share of \val{p1-decisions} decisions on which a
+descendant's conduct agrees with its founder's, in three lines from a founder whose organ of reproduction copies
+the genome and changes one number, and in three lines from a founder whose organ tells the copier to rewrite every
+organ and to change two or three policies; the cheap model, with selection absent. In the second group only
+\val{p1-ever-changed} of the decisions were ever decided otherwise than by the founder, so that its curves lie
+near the least that the battery could show. (d) Variation part by part: the rate of growth lost against the type matched to the
+environment at every turn, under three schemes of variation.}
+\label{fig:prototypes}
+\end{figure}
+
+Eight results were unexpected. Six were seen at the time and changed the design, one was found by the second case
+study, and one by a reading of this paper. A model told to change ``one number'' changed the same one in
+\val{p1-same-number} of the \val{p1-offspring} reproductions under the copying organ, so that the organ of
+reproduction must state where variation falls. The other \val{p1-copies} offspring were exact copies of their
+parents, although the lineage's own note described a change in each, which the second case study found: a lineage's account of its own variation has the standing of a claim, and what changed is read from the genomes. Told to rewrite every
+organ and to change two or three policies, the cheap model kept \val{p1-kept-first-lo} to \val{p1-kept-first-hi}
+percent of the founder's words in the first generation and changed \val{p1-numerals-first-lo} or
+\val{p1-numerals-first-hi} of its ten numerals, and \val{p1-notes-reworded} of the \val{p1-notes} notes of its
+lines said that the organs had been reworded where \val{p1-organs-left-lo} to \val{p1-organs-left-hi} of the nine
+other organs were word for word the parent's; the careful model, in its one line of \val{p1-careful-generations} generations, changed \val{p1-careful-numerals-lo} or \val{p1-careful-numerals-hi} numerals in each and reworded all nine other organs in \val{p1-careful-reworded-all} of them and eight in the other. A
+reading of this paper found this, a faulty measure having hidden it (Section~\ref{sec:readings}): what an organ of
+reproduction yields is decided by the copier as much as by the organ. Ten exemplars carried as much of a unit as a
+paragraph of laws. Bodies grew from \val{p2-lines} lines to between \val{chain-lines-lo} and \val{chain-lines-hi}
+within four generations of reseeding and stayed there, since length lies outside every check. A producer that worked without sight of its balance staked beyond its means. Requested bounds on genomes were exceeded, so that bounds are enforced by the
+ground. And \val{p3-supported} implications pass a search of all structures of up to three elements, of which
+\val{p3-false} are false in a structure of seven elements, so that the bound of a search is part of the standing
+of what it supports.
+
+The chains of reseeding bear on the model of Section~\ref{sec:reseeding} and correct it in one respect. From the
+identity of the unit alone, \val{p2-lost-all} conventions of the unit were absent from all \val{p2-identity-devs}
+developments and a fifth from \val{p2-fifth}, so that for them the habits of the model supply little.
+The refusal
+of a leading zero was supplied unasked in \val{p2-zero-supplied} developments of \val{p2-identity-devs}. In the
+chains, which carried full genomes, that refusal was the one rule lost, once in a first run of
+\val{chain-first-generations} generations and once in one of the chains of \val{chain-generations}, and it stayed absent in the \val{chain-after-loss} generations that followed its two losses, although the model supplies it from the bare identity in most developments. The reading offered is that a genome sequenced from a body that lacks a rule
+describes the body as it is, and that development follows the genome, so that absence is inherited through
+sequencing: a chain regresses towards what its genomes say, and the prior of the copier is its limit only where the
+genomes are silent. An accident of one development, a body that passed \val{chain-accident} checks of \val{p2-checks}, stopped with that body, as one would see if the genome sequenced from it still described the intended
+behaviour. Both readings are inferences from the checks that failed: the chains kept only their counts of words, lines and checks, and their genomes and bodies are lost, unread. In the anchored chain the failures came together,
+\val{chain-anchored-failed} of \val{chain-anchored-failed-of} developments in two consecutive generations and 0 of \val{chain-anchored-other} in the other eight, which is the dependence among developments from one genome that
+Section~\ref{sec:reseeding} allows for. The evidence for the anchor is one chain.
+
+Three runs failed before giving a result, and the record describes them; the lines of the first were lost, and about fifty calls of the failed runs fell outside every ledger. Challengers mostly abstained, because the
+producers were seldom wrong on tasks this easy, and the prototypes therefore say little about whether a stake buys
+refutation.
+
+\subsection{Case Studies on Real Material}\label{sec:studies}
+
+Three studies were then made on material of the repository of the science infrastructure, from a plan that fixed
+the measures and named the results that would count against the design. The plan was written before the runs and left unsealed, so that its priority rests on the record of the session; the record of the studies
+gives the digest of its first text and states this limit. Two departures from the plan bear on every figure of the
+first study. Its third unit was added by an addendum after the first two had been evaluated and had regenerated
+largely from their identity alone: it was chosen as a unit that follows one variant among several, with a
+prediction written before it was run. And the figures follow the contract as corrected in one tolerance, which the
+developments had shown to be inconsistent; what they are under the plan's own contract is given below. The studies
+made \val{study-calls} calls to models by the record's count, which is presumed for the developments of the third unit, since their ledger was left unrecorded (Figure~\ref{fig:studies}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig-9-case-studies.pdf}
+\caption{Results of the case studies. (a) The strength of the repository's own checks for three units: the share
+of distinct mutants that at least one check kills. (b) Regeneration: the share of the functions of each unit that
+agree with the accepted implementation on every hidden input, in seven developments from each of three genomes.
+(c) The faulty functions, of \val{faulty}, that would be shown to a person under each filter: the repository's
+checks, which pass or reject a development whole, a reviewer of the producer's model without a harness, and
+challengers whose attempts the harness decides. (d) The energy that the challengers gained or lost on each unit, an
+attempt costing 1 and a refuted claim paying its stake.}
+\label{fig:studies}
+\end{figure}
+
+\subsubsection{Three Units of Code}
+
+The units were a module for the Sun as seen from the Earth, a module for the Earth as a sphere, and the module
+added afterwards, which classifies climates. A harness decided three kinds of fact about a body: whether the
+repository's own checks of the unit pass on it; whether it agrees with the accepted implementation on hidden
+inputs under a declared contract; and the same for mutants. A function is called \emph{sound} when it agrees with the accepted
+implementation on every hidden input. Soundness is agreement with the accepted body, which is what regeneration
+asks, and it is distinct from accuracy: a body can differ from the accepted one within the unit's stated accuracy.
+
+\emph{The strength of the checks.} The repository's checks kill \val{kills-sun}, \val{kills-sphere} and
+\val{kills-climate} percent of the distinct mutants of the three units, \val{kills-killed} of \val{kills-distinct}
+together, and every mutant of \val{kills-blind} exported names survives all of them. The share depends on
+the tolerances of the contract.
+
+\emph{Regeneration.} Three genomes were given to developers from whom the body and the checks were withheld: the identity
+of the unit (its purpose in a sentence, its exported names with their parameters and the shape of what they return,
+and the names that it may import, with their conventions); the repository's own texts (the comments and signatures
+of the unit with every body and value removed, and its theory note where it has one); and a genome sequenced by a
+model within enforced bounds. The exemplars of a sequenced genome are calls that the sequencer chose, with results
+that the harness computed from the accepted body, so that part of what this genome carries is output of that body.
+Each genome was developed five times by the cheap model and twice by the careful one
+(Table~\ref{tab:regeneration}).
+
+\begin{table}[t]
+\centering\small
+\caption{Regeneration of three units from three genomes, \val{developments} developments in all. For each genome:
+its length, the developments (of \val{r-devs}) that pass every check of the repository, the developments in which
+every function is sound, and the functions that are sound over all its developments.}\label{tab:regeneration}
+\begin{tabularx}{\linewidth}{L{0.22\linewidth}L{0.2\linewidth}rYYY}
+\toprule
+Unit & Genome & Words & Passing every check & Every function sound & Functions sound \\
+\midrule
+The Earth as a sphere & identity alone & \val{r-sphere-identity-words} & \val{r-sphere-identity-pass} of \val{r-devs} & \val{r-sphere-identity-whole} of \val{r-devs} & \val{r-sphere-identity-sound} of \val{r-sphere-functions} \\
+ & the repository's texts & \val{r-sphere-repository-words} & \val{r-sphere-repository-pass} of \val{r-devs} & \val{r-sphere-repository-whole} of \val{r-devs} & \val{r-sphere-repository-sound} of \val{r-sphere-functions} \\
+ & sequenced genome & \val{r-sphere-sequenced-words} & \val{r-sphere-sequenced-pass} of \val{r-devs} & \val{r-sphere-sequenced-whole} of \val{r-devs} & \val{r-sphere-sequenced-sound} of \val{r-sphere-functions} \\
+The Sun seen from the Earth & identity alone & \val{r-sun-identity-words} & \val{r-sun-identity-pass} of \val{r-devs} & \val{r-sun-identity-whole} of \val{r-devs} & \val{r-sun-identity-sound} of \val{r-sun-functions} \\
+ & the repository's texts & \val{r-sun-repository-words} & \val{r-sun-repository-pass} of \val{r-devs} & \val{r-sun-repository-whole} of \val{r-devs} & \val{r-sun-repository-sound} of \val{r-sun-functions} \\
+ & sequenced genome & \val{r-sun-sequenced-words} & \val{r-sun-sequenced-pass} of \val{r-devs} & \val{r-sun-sequenced-whole} of \val{r-devs} & \val{r-sun-sequenced-sound} of \val{r-sun-functions} \\
+The classification of climates & identity alone & \val{r-climate-identity-words} & \val{r-climate-identity-pass} of \val{r-devs} & \val{r-climate-identity-whole} of \val{r-devs} & \val{r-climate-identity-sound} of \val{r-climate-functions} \\
+ & the repository's texts & \val{r-climate-repository-words} & \val{r-climate-repository-pass} of \val{r-devs} & \val{r-climate-repository-whole} of \val{r-devs} & \val{r-climate-repository-sound} of \val{r-climate-functions} \\
+ & sequenced genome & \val{r-climate-sequenced-words} & \val{r-climate-sequenced-pass} of \val{r-devs} & \val{r-climate-sequenced-whole} of \val{r-devs} & \val{r-climate-sequenced-sound} of \val{r-climate-functions} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The result corrects the design. One unit of published formulas was developed again whole from its identity alone,
+because the models supply such formulas, with their coefficients, from their own stock. The second was developed
+again in most of its functions, and where its developments differed from the accepted body they differed in
+conventions: the azimuth mirrored east for west in \val{sun-mirrored} developments, the classes of daylight under
+other names in \val{sun-names}, a class decided otherwise at its exact boundary in \val{sun-boundary}, and another
+series for sidereal time in \val{sun-series}. From the sequenced genome all \val{r-sun-sequenced-whole}
+developments of this unit were sound. The third unit follows one variant of a classification among several, and from its identity alone every development held a fault. What a genome added, on the three units, was what is particular
+to a unit: its conventions and its choice among variants.
+
+Two further observations qualify the genome on both sides. The repository's own texts lost one convention in every
+development of the third unit, a label that is written only in the body and in a check, and the names
+of the classes of daylight in \val{names-lost} developments of \val{r-devs}, although the unit's note gives those
+names in a table. And from the sequenced genome of the third unit, of \val{r-climate-sequenced-words} words against
+\val{r-climate-repository-words}, the classifying function was faulty in \val{koppen-dropped} developments of
+\val{r-devs}, where the longer texts gave it sound in all \val{koppen-repository}. The two faults differ in kind.
+In one the rule was changed: the threshold of aridity was taken from the precipitation of fixed months, whichever
+half-year is the warmer. In the other the rule is intact and the arid classes were returned without their first
+letter, which is a name of a returned value. The compact wording of the genome had left both open. A short genome
+regenerated more developments whole, since it carried the conventions, and it can lose what longer texts keep.
+
+\emph{The warranted change.} Every development was then treated as an artefact answering a need on the ground. Its
+producer staked from 0 to 20 on each function, a reviewer of the producer's model read it without a harness, and a
+challenger of each model put inputs to it, which the harness decided against the accepted implementation. The
+\val{ground-runs} runs of the ground were all sealed, in \val{journal-entries} journal entries, with energy
+conserved after every act. Of \val{functions-all} functions in \val{developments} developments,
+\val{functions-sound} were sound and \val{faulty} were faulty, \val{faulty-sun}, \val{faulty-sphere} and
+\val{faulty-climate} of them in the three units (Table~\ref{tab:filters}). These figures, and all those that
+follow, are under the corrected contract. Under the plan's own, \val{planned-faulty} functions are faulty: the
+further \val{planned-sphere-faulty} are one function of the unit of the sphere, in the five developments that took
+the mean radius from a comment of the repository whose formula differs slightly from the constant in the body.
+From the repository's texts that unit then has every function sound in \val{planned-sphere-repository-whole}
+developments of \val{r-devs}, \val{planned-pass-faulty} faulty functions lie in developments that pass every
+check, and \val{planned-standing} of them stand after both challengers, who left that function unattacked.
+
+\begin{table}[t]
+\centering\small
+\caption{Functions that reach a person under each filter. A development passes the checks when every one of the
+repository's checks passes on it; a function stands when its claim was warranted and survived the challenges. The last four rows set the repository's checks aside.}\label{tab:filters}
+\begin{tabularx}{\linewidth}{Yrr}
+\toprule
+Material shown to a person & Functions & Faulty among them \\
+\midrule
+Everything developed & \val{f-all-n} & \val{f-all-faulty} \\
+Developments passed by the repository's checks & \val{f-checks-n} & \val{f-checks-faulty} \\
+The same, and accepted by the reviewer & \val{f-checks-reviewer-n} & \val{f-checks-reviewer-faulty} \\
+The same, and standing after the challenger of the producer's model & \val{f-checks-same-n} & \val{f-checks-same-faulty} \\
+The same, and standing after the challenger of the other model & \val{f-checks-other-n} & \val{f-checks-other-faulty} \\
+Accepted by the reviewer alone & \val{f-reviewer-n} & \val{f-reviewer-faulty} \\
+Standing after the challenger of the producer's model alone & \val{f-same-n} & \val{f-same-faulty} \\
+Standing after the challenger of the other model alone & \val{f-other-n} & \val{f-other-faulty} \\
+Standing after both challengers alone & \val{f-both-n} & \val{f-both-faulty} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The checks rejected nearly every development that held a fault. Of the \val{developments} developments,
+\val{dev-pass} passed every check. A faulty function lay in \val{dev-fault}, and \val{dev-fault-fail} of these
+failed a check, so that \val{faulty-in-failing} of the \val{faulty} faulty functions lay in developments that
+failed. The one that lay in a development that passed, a class of daylight decided wrongly at its exact boundary,
+was refuted by both challengers.
+
+At the grain of the function the checks saw about half of the faults. A failing check calls the faulty function
+itself for \val{called} of those \val{faulty-in-failing}, by a table of the functions that each check calls,
+written by hand from the repository's test file. The other \val{alone} went down only with their development, uncalled by any failing check; \val{alone-uncalled} of them are two functions that lie outside every check of the repository. Among the \val{alone} is the mirrored azimuth: \val{sun-mirrored} developments returned it, wrong on
+every one of \val{mirrored-inputs} inputs, and passed the repository's check of the azimuth, which looks from a
+place due south of the subsolar point, where a mirror leaves the azimuth unchanged. Both failed for another reason, and both
+challengers refuted the azimuth in each. Of the \val{alone}, \val{alone-unrefuted} escaped both challengers as well and went down with their developments alone. Table~\ref{tab:filters} filters at the grain of the
+development, as a pipeline does, and hides this. For a design that stakes and accepts by function, the failure of a development leaves each of its functions to be judged.
+
+Without checks the challenge is a partial substitute. Taken alone, the challenger of the producer's model refuted
+\val{refuted-same} of the \val{faulty} faulty functions and the challenger of the other model \val{refuted-other};
+\val{refuted-either} were refuted by one or the other. Every sound function survived all \val{attempts} attempts, since the harness decides. The reviewer without a harness rejected \val{reviewer-faulty} of the
+\val{faulty} faulty functions and \val{reviewer-sound} of the \val{functions-sound} sound ones. The careful model
+was the better challenger in either seat: it refuted \val{careful-refuted} of the \val{faulty} and the cheap model
+\val{cheap-refuted}, abstaining in \val{careful-abstained} of \val{runs-per-model} runs where the cheap model
+abstained in \val{cheap-abstained}. With two models of one family, an effect of origin is confounded with an effect of capability.
+
+Challenging paid where faults were common. An attempt cost 1 and a refuted claim paid its stake. On the two units
+where faults were rare the challengers ended \val{energy-rare} units down, and on the third, where
+\val{faulty-climate} of \val{functions-climate} functions were faulty, \val{energy-common} units up. On sound work the profitable conduct is to abstain, and a challenger that abstains leaves faults in place.
+
+Stakes carried information. The mean stake was \val{stake-faulty} on functions that proved faulty and
+\val{stake-sound} on sound ones, and it was the lower of the two in each of the \val{stake-devs} developments that
+held both kinds.
+
+\emph{The results against the plan.} The plan named seven results that would count against the design, and
+Table~\ref{tab:against} sets what happened beside each. The first counts against a claim of the design. The
+design's reading of the science infrastructure had said that the repository already holds genomes in fragments. On
+two units of three its texts added at most a little to the bare identity, and on the third they restored most functions while every development still held a fault.
+
+\begin{table}[t]
+\centering\small
+\caption{The results of the first case study set against the results that the plan had named as counting against
+the design. Counts of sound developments and functions are those of
+Table~\ref{tab:regeneration}.}\label{tab:against}
+\begin{tabularx}{\linewidth}{L{0.4\linewidth}Y}
+\toprule
+Result named as counting against the design & Outcome \\
+\midrule
+The repository's texts regenerate as the identity does, or worse & Held on the two units of published formulas:
+\val{r-sphere-repository-whole} against \val{r-sphere-identity-whole} sound developments of the sphere, and
+\val{r-sun-repository-whole} against \val{r-sun-identity-whole} of the Sun (\val{r-sun-repository-sound} against
+\val{r-sun-identity-sound} sound functions of \val{r-sun-functions}). Refuted on the climates:
+\val{r-climate-repository-sound} against \val{r-climate-identity-sound} sound functions of
+\val{r-climate-functions} \\
+The sequenced genome regenerates as the repository's texts do, or worse & Refuted: \val{whole-sequenced}
+against \val{whole-repository} sound developments of \val{whole-of}, and \val{whole-identity} from the identity \\
+Every fault that the checks let pass survives the challengers as well & Refuted, on one case: the one fault that passed was
+refuted by both \\
+Stakes on faulty functions are as high as on sound ones & Refuted \\
+The challenger of the other model refutes as few as that of the same model & Undecided: the careful model refuted more in either seat \\
+The reviewer without a harness does as well as the challengers & Refuted: \val{reviewer-faulty} against
+\val{refuted-same} and \val{refuted-other} of \val{faulty} \\
+The identity alone regenerates the third unit as well as the genomes & Refuted \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{The Documents of the Design}
+
+The second study treated the documents of the design as a site of the lowest rung. Each sentence that states a
+number about the prototypes was written as the data give it and looked for in its document. Of
+\val{b-first-bound} sentences bound at first, \val{b-first-faults} were wrong in the record that the assistant had
+written by hand and that had been committed: a count, a least value, a percentage computed from rounded figures,
+and ranges of means under a heading that left the mean unnamed. Seven producers, each a single call of a model with a
+fixed task, were then asked for a paragraph of results with a binding for every number. They wrote
+\val{b3-numbers} numbers and \val{b3-bindings} bindings; \val{b3-agree} of the bindings were evaluated and agreed with the number written, 0 disagreed, and \val{b3-unevaluated} resisted evaluation. The two figures concern different material, since the paragraphs reported \val{b3-facts} facts of one table read directly. What the study shows is
+narrower: a statement bound to its data is decided by a procedure, and a record so bound is held to its data at
+every change. In all, \val{b-bound-now} sentences are now bound.
+
+\subsubsection{A Fragment of Theory}
+
+The third study declared one fragment of a theoretical corpus as a site: the opening section of a theory note on
+transfer networks, with their holonomies, loop deficits and prices. Procedures computing with exact rationals
+decide twelve properties of a network, and three kinds of claim follow: an implication, refuted by a network; a
+separation, decided by the witness that it carries; and a claim of determination, refuted by one network with two
+flows. An implication that stands is given two facts, the absence of a countermodel among \val{c-small} small networks and among \val{c-larger} larger ones drawn at random, and the extent of both is part of its standing.
+
+Seven producers, each a single call of a model, were given the definitions and a question that the assistant posed to exercise the site, with the note's results withheld. They offered \val{c-claims} claims.
+Of these, \val{c-refused} were refused for lack of energy, and \val{c-implications} implications and \val{c-separations}
+separations were admitted, which are \val{c-implications-distinct} and \val{c-separations-distinct} distinct
+statements. All stood, and the challengers abstained in all \val{c-runs} runs. Most of the implications
+lie near the note's own proposition; \val{c-other-kind} of them, with the separations, go beyond it. A claim that
+an audit of the papers behind the note had found imprecise was refuted by all \val{c-draft} challengers, from a
+task that gave the formula on which the refutation turns. The question was the assistant's; asking, reading and accepting remain with the author of the theory, for whom a dossier sets out the statements with their standing. The study shows that a
+fragment of a corpus can be declared as a site whose procedures decide claims. What an inquiry gains lies beyond it.
+
+\subsection{Readings for Error}\label{sec:readings}
+
+The records of this work were read for error four times, and each reading found what those before it had passed.
+
+The first is the second case study itself, which bound \val{b-first-bound} sentences about the prototypes to their
+data and found \val{b-first-faults} of them wrong, in documents that had already been committed to the repository.
+A binding fixes a number. The meaning given to the number lies outside it, and it covers only the sentence that was bound.
+
+The author then asked that everything be examined for error, and two readings followed. One was a reading by hand,
+by the assistant, of every sentence with a number that lay outside the bindings, about \val{hand-sentences} of them, of
+which \val{hand-corrections} were corrected. Among them were a count of calls to models that the kept ledgers support only in part, a statement of what had been sent to the models that left out the bodies given to the sequencer, and
+two hypotheses missing from formal statements.
+
+The other was a review by a second session of the same model, given the documents, the programs and the results,
+with a brief to look for errors and with the first session's conclusions withheld. It recomputed the counts of the record and confirmed every one. It reported \val{review-errors} errors and \val{review-doubts} doubts, each of which was then
+checked against the data or the source, and all \val{review-errors} errors were confirmed. Four concerned what the
+record had said its counts mean: that the checks had ``caught'' \val{faulty-in-failing} of \val{faulty} faulty
+functions, where \val{alone} were rejected only with their development; that a bound in words had been evaded by compact notation, where every part had stayed within two thirds of its bound; that the errors of the hand-written record and the absence of errors
+in the bound paragraphs compared two ways of writing; and that a genome had mattered only for the unit that is a
+choice among variants. Three lay in the formal section: Proposition~\ref{prop:selection} had been stated for
+observations that are functions, where the framework's own facts are sampled; the caveat of
+Proposition~\ref{prop:parts} had called a loss a tie; and the bound of Section~\ref{sec:reseeding} had assumed an
+independence that the framework's own survey denies. The others were statements about the repository that go beyond its guide, a provision that the studies had overtaken and the design had yet to take in, counts that
+disagreed between documents, and a count of claims that included repeats.
+
+The fourth reading was of the papers. When this paper and its companion on the debt of generativity
+\citep{huang2026debt} had been drafted from the records, each was given to a further session of the same model,
+briefed as the reviewer had been. The two readers reported \val{paper-errors-framework} and
+\val{paper-errors-discussion} errors, \val{paper-errors-both} of them in common, and
+\val{paper-doubts-framework} and \val{paper-doubts-discussion} doubts. Each error was checked at its source, and
+all were confirmed. The numbers that the two readers recomputed from the kept results agreed with those of the text. Of the \val{paper-errors-distinct} errors,
+\val{paper-errors-in-record} lay in the records and in the design, where they had passed the three earlier
+readings.
+
+The gravest of these was a measure. The first prototype had measured the change of a text by a library's ratio of
+similarity on characters, whose default heuristic makes the ratio erratic on texts of this length. On that measure
+the record said that genomes rewritten for six generations stood at a distance of \val{p1-first-measure-lo} to
+\val{p1-first-measure-hi} from their founder, and that their text had changed far more than their conduct. The
+reader computed the longest common subsequence of the kept genomes: they keep \val{p1-kept-last-lo} to
+\val{p1-kept-last-hi} percent of the founder's words, and it was their numbers that had changed. Every sentence
+concerned had been bound to its data and recomputed without a mismatch. The other errors of the records were of
+four kinds. The fourth part of Proposition~\ref{prop:selection} was false as it stood, since an observation whose
+own law is the same for two variants can separate them through its dependence on another. The record said what the genomes of the chains of reseeding stated, although the runs had kept only counts for them. The bounds of
+Propositions~\ref{prop:parts} and~\ref{prop:focus} and the limit of Section~\ref{sec:reseeding} had been read as
+saying more than they prove. And two faults of one function had been called by one name.
+
+The remaining errors were made in the drafting of the papers. The results of the first study were given under a
+contract described as fixed beforehand, where one tolerance had been corrected. The addition of the third unit after the first two had been evaluated went unstated. The three readings were said to be of the record of the studies,
+where the first is a study of its own on the record of the prototypes. A work was cited for the position that it
+argues against. The survey was said to have checked the primary literature, where its guide says that it read
+abstracts and secondary accounts. And a rule of the ground was said to have been exercised, where it is written and still awaits a run.
+All are corrected in the present text, and the record of the studies lists them.
+
+Each reading found what lay beyond the one before. Two were made by the assistant that wrote the record, the first
+of them by a procedure, and the others by readers of the same model; a reading by the author or by an expert of another origin is of another kind. The result is
+evidence for two statements of the design at once. An account written by the party that did the work has the standing of a claim, whether the party is a lineage describing its own variation or an assistant describing its own experiments. And
+the partition of Proposition~\ref{prop:selection} applies to records as it applies to artefacts. Recomputation
+distinguishes a wrong number from a right one. A right number wrongly read, and a number from a measure that misses what its sentence says, fall in one block with the sound ones. Those took readers other than the writer of the record, who went to the genomes, the bodies and the programs. Readers of another origin remain to be tried, and a paper that reports four readings of itself still stands in need of further reading.

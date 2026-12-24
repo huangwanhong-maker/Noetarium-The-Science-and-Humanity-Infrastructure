@@ -1,0 +1,240 @@
+\section{Verification Conditions for Energy Comparisons}
+\label{sec:verification}
+
+\subsection{Separation of Computational and Accounting Claims}
+
+A physical-computing comparison combines distinct claims about a task, its realisation and its cost. The computational
+specification identifies the target map, admissible inputs and acceptance criterion. The realisation model describes the
+evolution of the substrate and the operations used to encode and read its state. The energy model assigns costs to that
+realisation under stated operating conditions. Agreement at one level supplies evidence about the corresponding claim;
+the relationship between levels requires its own justification. This separation follows the distinction between abstract
+evolution and physical representation developed by \citet{horsman2014when} and the hierarchy of dynamical descriptions
+discussed by \citet{jaeger2023toward}.
+
+For this study, numerical verification concerns the implementation of a specified model. Examples include agreement with
+an analytical solution, a conservation residual and consistency between representations of the same energy account.
+Empirical validation concerns agreement between that model and measurements of its intended physical system. The recorded
+studies establish properties of implementations and conditional model comparisons. Calibration and physical validation
+remain separate stages of the research programme.
+
+The expression \emph{verified result} is used in the account as a workload convention. A run provides an error estimate or
+success probability, a rule specifies the accepted result, and the ledger charges the corresponding repetitions and
+declared checking cost. The ledger's verification term is an input to the energy model. A claim about output correctness
+therefore requires the acceptance test and its evidence alongside the resulting account. A successful ledger calculation
+can accompany a simulator result whose scientific claim fails its stated test.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  auditnode/.style={draw=ink,fill=white,rounded corners=1pt,text width=38mm,minimum height=17mm,
+    inner sep=3pt,align=center,font=\small},
+  auditedge/.style={-{Stealth[length=2mm]},draw=ink,thin}]
+  \node[auditnode] (task) at (0,0) {Task specification\\$K,C,d,\varepsilon,\mu,\delta,\Lambda$};
+  \node[auditnode] (realisation) at (54,0) {Realisation model\\$E,\Phi_{u,\omega},R$};
+  \node[auditnode] (assessment) at (108,0) {Output assessment\\error and success};
+  \node[auditnode] (parameters) at (0,-36) {Cost evidence\\parameters and sources};
+  \node[auditnode] (account) at (54,-36) {Energy account\\workload and hardware};
+  \node[auditnode] (verdict) at (108,-36) {Conditional comparison\\matched reference};
+  \draw[auditedge] (task) -- (realisation);
+  \draw[auditedge] (realisation) -- (assessment);
+  \draw[auditedge] (realisation) -- node[lab,left]{workload} (account);
+  \draw[auditedge] (parameters) -- (account);
+  \draw[auditedge] (account) -- (verdict);
+  \draw[auditedge] (assessment) -- node[lab,right]{acceptance} (verdict);
+\end{tikzpicture}
+\caption{Separation of computational assessment and energy accounting. The realisation model supplies a workload;
+parameter evidence supplies its costs. Output acceptance and the matched reference condition the comparative claim.
+Numerical checks and empirical calibration provide evidence at their respective levels.}
+\label{fig:verification-layers}
+\end{figure}
+
+\subsection{Admissible Tasks and Representation Costs}
+
+Write a task specification as
+\begin{equation}
+\label{eq:task-contract}
+\mathcal T=(K,C,d,\varepsilon,\mu,\delta,\Lambda),
+\end{equation}
+where $K$ is the input domain, $C$ the target computation, $d$ a metric on the abstract output space, $\varepsilon\geq0$ the tolerance,
+$\mu$ an input distribution when a distributional claim is intended, $\delta\in(0,1)$ an allowed failure probability,
+and $\Lambda>0$ a latency limit. A deterministic specification can use the uniform condition in
+Equation~\eqref{eq:square}. A probabilistic specification instead requires
+\begin{equation}
+\label{eq:risk-contract}
+\Pr_{m\sim\mu,\,\omega}\!\left[
+ d\{R(\Phi_{u,\omega}(E(m))),C(m)\}>\varepsilon\right]\leq\delta,
+\end{equation}
+where $\omega$ represents the stated physical or numerical randomness. The distribution $\mu$ belongs to the claim.
+Results obtained on a particular input ensemble retain that ensemble as their domain of interpretation.
+
+The encoding and readout classes are fixed before the assessment. Their evaluation costs, training costs and information
+requirements are part of the resource contract. A linear readout, for example, can still have a substantial acquisition
+and evaluation cost when its feature vector is large. Restricting the function class prevents an unconstrained readout from
+absorbing the target computation; accounting for its resources determines whether the resulting implementation offers an
+advantage. The resource restriction and the accuracy requirement perform different roles and should be stated separately.
+
+Training and calibration also require an allocation rule. If a trained readout or calibrated device serves a finite positive integer $N_{\rm use}$
+accepted results, a cost $E_{\rm setup}$ contributes $E_{\rm setup}/N_{\rm use}$ per result under uniform allocation.
+The assumed reuse count is then an operating parameter. A comparison that assigns setup costs on one side must specify
+the corresponding treatment on the other. The current account explicitly prices selected control and calibration terms;
+the broader allocation rule describes the information required for extending those terms to a measured deployment.
+
+\subsection{Stochastic Assumptions behind Repetition Costs}
+
+The averaging rule in the account is appropriate to an error component whose variance decreases with repeated trials.
+Let an estimate from trial $j$ have scalar error
+\[
+e_j=b+\xi_j,\qquad \mathbb E[\xi_j]=0,\qquad
+\operatorname{Var}(\xi_j)=v,
+\]
+where $b$ is a persistent bias. For the average error $\bar e_n=n^{-1}\sum_{j=1}^n e_j$,
+\begin{equation}
+\label{eq:averaging-general}
+\mathbb E[\bar e_n^2]
+=b^2+\frac{v}{n}
++\frac{2}{n^2}\sum_{1\leq i<j\leq n}\operatorname{Cov}(\xi_i,\xi_j).
+\end{equation}
+The familiar $n^{-1/2}$ reduction of root-mean-square random error follows when the errors are uncorrelated, or when an
+independence model justifies that simplification. Equation~\eqref{eq:averaging-general} identifies the extra information
+required for correlated observations.
+
+\begin{proposition}[Repetition under persistent bias]
+\label{prop:bias-repetition}
+Suppose the errors above are uncorrelated, with $v>0$. For a root-mean-square target $\tau>|b|$, the smallest admissible
+integer repetition count is
+\begin{equation}
+\label{eq:bias-repetition}
+n_\tau=\max\!\left\{1,\left\lceil\frac{v}{\tau^2-b^2}\right\rceil\right\}.
+\end{equation}
+For $\tau\leq|b|$, no finite repetition count attains that target. If $v=0$, one trial suffices precisely when
+$|b|\leq\tau$.
+\end{proposition}
+
+\begin{proof}
+The covariance term in Equation~\eqref{eq:averaging-general} vanishes. The requirement is therefore
+$b^2+v/n\leq\tau^2$. Solving the inequality gives Equation~\eqref{eq:bias-repetition} when its denominator is positive.
+For a nonpositive denominator and $v>0$, the inequality has no finite solution. The case $v=0$ follows directly.
+\end{proof}
+
+This proposition makes the averaging assumption operational. A simulator reporting a total error that includes bias
+requires a decomposition or a justified bound before the random-error averaging rule can be applied. Quantisation,
+systematic phase offsets and calibration drift can contribute persistent components. The energy required to reduce them
+belongs to a changed operating configuration or calibration procedure.
+
+For repeated attempts, let $A_j$ denote success on trial $j$. A sufficient condition for the usual success rule is
+\begin{equation}
+\label{eq:conditional-success}
+\Pr(A_j\mid A_1^c,\ldots,A_{j-1}^c)\geq p_0>0.
+\end{equation}
+Multiplication of conditional failure probabilities then gives
+\[
+\Pr(A_1^c\cap\cdots\cap A_n^c)\leq(1-p_0)^n.
+\]
+Thus $\max\{1,\lceil\log\delta/\log(1-p_0)\rceil\}$ attempts suffice for failure probability at most $\delta$ when
+$0<p_0<1$; certain success requires one attempt. Independent trials with a common success probability satisfy
+Equation~\eqref{eq:conditional-success}. History-dependent failures require their own conditional bound. In either case,
+the parameter is a probabilistic premise of the account, with evidence needed for its intended deployment.
+
+\subsection{Feasible Parameter Domains and Range Certificates}
+
+The interval box $B$ describes declared uncertainty. Physical and operational constraints define a feasible subset
+\begin{equation}
+\label{eq:feasible-set}
+\mathcal F=\{x\in B:g_j(x)\leq0\text{ for the stated constraints }j\}.
+\end{equation}
+Examples include positive temperatures, efficiencies in $(0,1]$, adequate cooling capacity and device operating limits.
+An exact corner argument over $B$ assumes that the model is defined and admissible throughout that box. If a constraint
+excludes an extremising corner, optimisation over $\mathcal F$ becomes a constrained problem. The unconstrained interval
+can remain an outer enclosure of the feasible range, while its endpoints require a separate feasibility assessment.
+
+A range certificate can be expressed as
+\begin{equation}
+\label{eq:range-certificate}
+L\leq\inf_{x\in\mathcal F}E(x)
+\leq E(x^-_{\rm w}),\qquad
+E(x^+_{\rm w})\leq\sup_{x\in\mathcal F}E(x)\leq U,
+\end{equation}
+where $x^-_{\rm w},x^+_{\rm w}\in\mathcal F$ are evaluated witness points. The outer bounds $L,U$ supply a conservative
+range; the witnesses show attained values. An infeasible point supplies neither an attained energy nor evidence for an
+inner bound. Proposition~\ref{prop:enclosure} gives a construction when its monotonicity, dependency and continuity
+assumptions hold. The distinction between outer bounds and attained values is standard in validated interval analysis
+\citep{moore2009introduction,jaulin2001applied}.
+
+These certificates are mathematical statements over real arithmetic. The present implementation evaluates endpoints
+with ordinary floating-point operations. A machine-certified enclosure additionally requires directed rounding or an
+explicit roundoff bound, including the treatment of integer repetition thresholds. The analytical results specify the
+target guarantee; numerical endpoint checks supply evidence about the current implementation at the tested cases.
+
+The declarations also specify whether variables are independent. A box is a convenient uncertainty model, but a shared
+ambient temperature or common conversion parameter is the same variable wherever it appears. Splitting a variable into
+independent copies enlarges the admissible set and can widen the result. Conversely, an equality constraint inferred only
+from identical numerical intervals introduces an unsupported dependency. The identity of a parameter is part of the
+model, alongside its range and source.
+
+\subsection{Comparative Verdicts under Shared Uncertainty}
+
+Let $E_{\rm s}$ and $E_{\rm d}$ be positive substrate and digital-reference energies for the same task contract. The
+comparative quantity is
+\begin{equation}
+\label{eq:joint-comparison}
+\rho(x,z_{\rm s},z_{\rm d})
+=\frac{E_{\rm d}(x,z_{\rm d})}{E_{\rm s}(x,z_{\rm s})},
+\end{equation}
+where $x$ collects genuinely shared variables and $z_{\rm s},z_{\rm d}$ collect side-specific quantities. For a joint
+feasible domain $\mathcal F_{\rm joint}$, a robust superiority claim requires
+\[
+\inf_{\mathcal F_{\rm joint}}\rho>1,
+\]
+together with the task's accuracy and latency conditions. Robust inferiority requires the supremum to lie below one.
+An interval crossing one supports an unresolved comparison at the stated uncertainty.
+
+Separately bounding the numerator and denominator gives the conservative enclosure
+\begin{equation}
+\label{eq:independent-comparison-bound}
+\frac{L_{\rm d}}{U_{\rm s}}
+\leq\rho\leq
+\frac{U_{\rm d}}{L_{\rm s}},\qquad L_{\rm s}>0.
+\end{equation}
+With shared variables, this enclosure can include combinations that no joint state realises. The dependency-aware
+comparison in Section~\ref{sec:onetask} preserves those variables explicitly. Identical interval endpoints alone establish
+equal numerical ranges; a shared physical source, operating condition or explicit scenario assumption establishes the
+dependency used in Equation~\eqref{eq:joint-comparison}.
+
+Missing stages require a further distinction. Write an incomplete account as
+$E=E_{\rm known}+E_{\rm missing}$, with $E_{\rm missing}\geq0$. A known-stage total is then a lower bound. Missing
+substrate energy can only reduce $E_{\rm d}/E_{\rm s}$ when the digital account is complete; missing digital energy can only
+increase it when the substrate account is complete. With missing terms on both sides, a comparative certificate requires
+bounds on those terms or an explicit conditional interpretation. Completeness of declared stages establishes the scope of
+the modelled account. Measurement evidence determines how well that account describes an operating system.
+
+\subsection{Evidence Required for Generalisation}
+
+A result at a default operating point is a case analysis. A parameter sweep examines variation over the selected range.
+Repeated seeds assess variation under the generator and parameters held fixed by that study. These forms of evidence
+answer different questions. They should retain their domains when the paper moves from a numerical observation to a
+claim about an implementation or substrate family.
+
+For reservoir experiments, model selection, readout fitting and final assessment have separate roles. Hyperparameters
+selected using an assessment error make that error part of the selection process. A later confirmation record is needed
+to assess performance under that selection procedure. The linear twin and delay-line comparisons control important
+alternative explanations of a gain, while repeated seeds and observation-noise studies examine further conditions on
+its stability. These controls support the interpretation of the particular task; transfer to a different task remains
+a separate question.
+
+Finite test sets can quantify distributional evidence under explicit sampling assumptions. Suppose a fixed implementation
+is assessed on $N$ independent inputs from a declared distribution and shows zero tolerance violations. If its true
+violation probability is $p$, the probability of this observation is $(1-p)^N$. Inverting this expression gives the
+one-sided confidence bound
+\begin{equation}
+\label{eq:zero-failure-bound}
+p\leq1-\alpha^{1/N}
+\end{equation}
+at confidence $1-\alpha$. This is a statement about the sampling distribution. A uniform guarantee over $K$ requires
+analytical control or a validated covering argument. Dependence between inputs, post-selection and distribution shift
+change the evidential interpretation and require corresponding adjustments.
+
+The same distinction applies to the energy account. A mathematically enclosing interval describes the model over its
+declared domain. A calibrated empirical interval additionally requires a defensible account of parameter measurement,
+correlation, drift and structural discrepancy. The present formalism supplies a place to record those commitments and
+to identify which comparison they affect. Worked examples and a validation protocol appear in
+Appendix~\ref{app:validation}.

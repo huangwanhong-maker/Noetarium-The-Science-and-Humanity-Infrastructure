@@ -1,0 +1,122 @@
+\section{Evolution With Values In Every Stage}
+\label{sec:evolution}
+
+Evolutionary decision making answers the limits of foresight with variety and revision. Campbell's principle of blind variation and
+selective retention describes how knowledge grows where the success of a variant lies beyond foresight \citep{campbell1960}; Lindblom's
+successive limited comparison and Popper's piecemeal engineering describe policy that learns by small reversible steps
+\citep{lindblom1959,popper1957}; adaptive policy pathways plan for revision at signposts \citep{haasnoot2013}; double-loop learning
+revises the governing variables as well as the actions \citep{argyris1978}; and cultural evolution studies how values themselves are
+transmitted and selected \citep{boyd1985}. The author's monograph defined evolutionary policy development as a process in which
+interactions among heterogeneous participants transform recognised problems, capabilities, evaluative categories and goals
+\citep{huang2026humanist}. The humanist form proposed here places the subjects' values in every stage of the loop, and keeps the loop
+from turning those values into a single fitness.
+
+\subsection{The Loop And Its Stages}
+
+The loop runs over proposals, each a statement of an option in a language the subjects can read: a statement of need in the needs
+domain's grammar, a provision of legislation in thesmos's grammar of institutional statements, an allocation as a round of declared
+stages, a doctrine as readings and ratios. Each generation passes through five stages, shown in Figure~\ref{fig:loop}.
+
+\emph{Generation} draws proposals from the subjects' repertoires, mutates and crosses them, and admits proposals from outside: a
+person's, a community's, a language model's. The repertoire supplies what each subject's history makes sayable; recombination across
+repertoires supplies what each could say only with the others, which Conjecture~\ref{conj:recombination} asks about; and a reserved share of proposals
+with long code length under every repertoire keeps novelty in the population. A proposal from a language model enters as grade C, keeps
+the members it was made from as its parents, and is credited to its role, so that the share of a budget given to a model's proposals
+follows how they fared \citep{adr0126}. The procedural commitments $\Pi_i$ bound what may be proposed: a floor of protection that a
+subject's constitution entrenches is outside the space of variation.
+
+\emph{Assessment} gives each proposal two answers kept apart. Its fit is its standing on the evidence of effects: whether its theory of
+change is shown link by link, what effect to expect here once the support factors are checked, what it is worth with the uncertainty of
+the effect and of the worth of a unit, and whether a study is worth doing before deciding. Its justification is its standing profile
+under the subjects' value structures: clear, arguable or untenable for each subject under that subject's admissible readings. The two are
+the measure and the standing of kybernesis's dual verdicts \citep{adr0130}, and a declared standard says how they combine; the method
+requires that the standard be declared and that both answers be shown.
+
+\emph{Selection} keeps proposals by kind. The kind of a proposal is its standing profile, refined where useful by the principle under
+which it is best, so that the archive keeps the best proposal found for every profile reached (Proposition~\ref{prop:kinds}). Within a
+kind, proposals are compared by fit; across kinds, they are reported as Sen's maximal set under the declared principles, with the
+pivots that separate them. Selection keeps principles apart and leaves the choice among kinds to the procedure.
+
+\emph{Retention} archives what is kept with its lineage (its parents, its operator, its source, its assessments) and retires what has
+lain fruitless for a declared number of generations, what is too old, and what a recheck has ceased to uphold. Every value reading used in
+assessment carries a term after which it lapses unless renewed, so that a reading of a history is revisited as the history grows.
+
+\emph{Confirmation} tests each kept proposal once, on evidence held apart from the search, with the test registered in a sealed journal before
+the evidence is read and its outcome written after. The test is decided by an online rule that controls the rate of false discoveries
+across the stream of confirmations \citep{javanmard2018}, and the validation that guides the search is consulted only through a reusable
+holdout \citep{dwork2015}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=8mm and 10mm]
+\node[box, fill=lichenpale, minimum width=33mm, minimum height=13mm] (gen) {Generation\\[1pt]{\scriptsize repertoires $R_i$, recombination}\\{\scriptsize proposals graded and credited}};
+\node[box, fill=slatepale, minimum width=33mm, minimum height=13mm, right=15mm of gen] (ass) {Assessment\\[1pt]{\scriptsize fit to evidence of effects}\\{\scriptsize justification under each $V_i$}};
+\node[box, fill=violetpale, minimum width=33mm, minimum height=13mm, below=18mm of ass] (sel) {Selection\\[1pt]{\scriptsize archive kept by kind}\\{\scriptsize standing profiles}};
+\node[box, fill=amberpale, minimum width=33mm, minimum height=13mm, below=18mm of gen] (ret) {Retention\\[1pt]{\scriptsize lineage, retirement}\\{\scriptsize terms of readings}};
+\node[box, fill=rosepale, minimum width=33mm, minimum height=13mm, right=15mm of sel] (con) {Confirmation\\[1pt]{\scriptsize once, sealed, online rule}};
+\node[box, fill=paperfill, minimum width=33mm, minimum height=13mm, right=15mm of ass] (val) {Values $V_i = M_i(H_i)$\\[1pt]{\scriptsize read from each history}};
+\draw[arr] (gen) -- node[lab, above] {proposals} (ass);
+\draw[arr] (ass) -- node[lab, right] {two answers} (sel);
+\draw[arr] (sel) -- node[lab, above] {kept} (ret);
+\draw[arr] (ret) -- node[lab, left] {parents} (gen);
+\draw[arr] (sel) -- node[lab, above] {once} (con);
+\draw[arr] (val) -- node[lab, above] {readings} (ass);
+\draw[arr] (val.north) -- ++(0,7mm) -| node[lab, above, pos=0.25] {repertoires, commitments $\Pi_i$} (gen.north);
+\draw[back] (con.east) -- ++(6mm,0) |- node[lab, right, pos=0.25, align=left] {decided,\\ marked} (val.east);
+\end{tikzpicture}
+\caption{The evolutionary loop with values in each stage. Each subject's value structure, read from its history, supplies repertoires and
+procedural commitments to generation and readings to assessment; selection keeps the best proposal of each standing profile; retention
+keeps lineage and lets readings lapse; confirmation tests each kept proposal once, and what is decided returns to the histories marked as
+decided under the reading.}
+\label{fig:loop}
+\end{figure}
+
+\subsection{Discovery, Validation And Confirmation}
+
+The needs domain gives the protocol its exact form \citep{adr0125,adr0126}. Data are divided into three parts of whole clusters by a
+keyed hash of each cluster's name, so that the division is independent of the outcomes and the same on every run with the same key:
+discovery, which the search sees; validation, which it may consult only through a reusable holdout; and confirmation, used once for each
+statement admitted, in order, by an online procedure (e-LOND by default), each test sealed in archeion's journal. The confirmation is
+kept from the search, held so by a check. The author's report on the adaptive discovery of social needs under interpretive
+uncertainty states the inferential foundation of this protocol and locates a precise failure of validity when another reading exposes
+future information \citep{huang2026needs}.
+
+The humanist form adds a second division, of the histories from which values are read. A subject's history up to an instant $t_0$ is the
+discovery part for its value reading; its acts after $t_0$ are held back, and the reading is tested once on how well it predicts them.
+The test is registered before the held-back acts are read. A reading that predicts what the subject went on to do is evidence of what
+the subject does; a reading that the subject's procedure endorses is evidence of what it values on reflection; and
+Conjecture~\ref{conj:endorsement} asks whether the two coincide. The law domain's theories of the law apply the same discipline to
+doctrines, each tested once on decisions given after the matter's date \citep{adr0133}.
+
+\subsection{Learning Over Time}
+
+A loop that runs once is a search; a loop that runs turn after turn is a steering. kybernesis records every value of every block at every
+turn with how it came to be (made by a method, observed, entered by a person, amended, reviewed), keeps branches as overlays on their
+parent, reports a person's entry stale when an input it rested on has been replaced, and seals every act \citep{adr0131}. The humanist
+loop runs inside such a record: each turn's value readings are entries of a block, each person's endorsement or contestation is an entry
+by a person with the authority the constitution gives, and a reading that a later turn replaces leaves the decisions made under it marked
+with the reading they used.
+
+Learning from elsewhere is transfer. kybernesis carries a practice from the system it works in to another by a lens, an interpretation of
+the target in the source's terms and a realisation of the source's actions in the target, and decides whether the mechanism commutes;
+support factors are conditions on the target's state, sufficient where the square commutes wherever they hold and necessary where it
+commutes nowhere they fail, and whether the target meets them is a dual verdict over the readings of its open terms \citep{adr0131}. The
+humanist form names one class of support factors explicitly: the values and practices of the target's subjects. A practice of deliberative
+budgeting carried to a community whose history records private settlement of public questions is carried short of one of its support factors, and the
+history is the evidence that says so.
+
+\subsection{The Evolution Of Values}
+
+Values evolve in the frame at a first and a second order. With the mechanism fixed, the value structure $V_S(t) = M(H_{\le t})$ changes as the history grows:
+new acts, new decisions, new encounters with other subjects. This is first-order evolution, and the term on every reading keeps the method
+reading the present history. With the mechanism revised, the way values are read from history changes: a community decides that its
+assembly's resolutions count for more than its stewards' practice, or that the decisions of its first decade have ceased to speak for it. This is
+second-order evolution, and it is a constitutional act, taken by the subject's rule of amendment and recorded as such. The author's account
+of normative formation among heterogeneous subjects distinguishes recurrent behaviour, provisional commitments, shared rules, endorsement
+and legitimacy, and allows interaction rules and interpretive capacities to change with each participant's own measure of fitness
+\citep{huang2026normformation}. The two orders of evolution correspond to its distinction between the change of practices and the change of
+the terms on which practices are judged.
+
+The distinction between the two orders answers an objection that the method freezes values in the past. The history directs the decision
+through a mechanism the subject can revise, under procedures the subject controls; the past speaks through the present's reading of it, and
+the present may revise both the reading and the way it reads.

@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-19",
+  "source_commit": "259bf8af9c58e35f9a30e3d6a7cce982dc43062d",
+  "manuscript_words_including_metadata": 5969,
+  "bibliography_entries": 13,
+  "figures_in_manuscript": 7,
+  "publication_figure_assets": 21,
+  "adapted_figure_assets": 6,
+  "preserved_original_assets": 6,
+  "numbered_equations": 11,
+  "document_type": "Technical report",
+  "keywords": [
+    "evidence-based policy making",
+    "evolutionary governance",
+    "categorical verification",
+    "provenance",
+    "policy transfer"
+  ],
+  "front_matter": "Technical report note, usage and scope, licence, notice, AI-assistance disclosure",
+  "writing_review": "PASS: positive prose, descriptive captions, plain page style, semantic references",
+  "pdf_pages": 18,
+  "pdf_bytes": 711038,
+  "pdf_sha256": "2977aff2f938a96113db9bd6bf3bc036c5597c55086b36a71e3eaf710b718560",
+  "foundation_checks": "162 of 162 passed",
+  "checks": "PASS: citations, provenance, vector figures, PDF text/captions, Word figures/equations, self-contained HTML, MathML, fonts and layout log"
+}

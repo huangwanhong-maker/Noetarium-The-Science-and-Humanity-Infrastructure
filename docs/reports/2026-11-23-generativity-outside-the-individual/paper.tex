@@ -1,0 +1,149 @@
+% The Prolongation of Generativity
+% A proposal paper with a formal model and prototypes, written directly in LaTeX, companion to Generative Grammar Representations.
+% Build with build.ps1 (XeLaTeX and BibTeX). Every number that reports a result is set by the macro \val from
+% numbers.tex, which numbers.py writes from the results the prototypes keep in the design folder of the repository;
+% an undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,patterns,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% A warm, gentle palette; the figures' inks keep a contrast of at least 4.5 against the paper.
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{orchid}{HTML}{9B5A8F}
+\definecolor{orchidpale}{HTML}{F1E3EE}
+\definecolor{rose}{HTML}{B5476F}
+\definecolor{rosepale}{HTML}{F7DDE6}
+\definecolor{sage}{HTML}{4F7A5A}
+\definecolor{sagepale}{HTML}{E2EEE4}
+\definecolor{sand}{HTML}{8A6A2F}
+\definecolor{sandpale}{HTML}{F3EAD7}
+\definecolor{slate}{HTML}{4A5D7A}
+\definecolor{slatepale}{HTML}{E3E8F0}
+\definecolor{paperfill}{HTML}{FBF7FA}
+\tikzset{
+  note/.style={font=\scriptsize, text=ink, align=center}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={The Prolongation of Generativity through External Carriers and Adaptive Power in Projects: Insights for Evolutionary Frameworks},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Proposal paper},
+  pdfkeywords={generativity, evolutionary computation, cultural inheritance, niche construction, archives, shared experience, symbiosis, power, evaluation, ecosystem, language-model agents}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for the key #1}\fi}
+\input{numbers.tex}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{The Prolongation of Generativity through External Carriers and Adaptive Power in Projects: Insights for
+Evolutionary Frameworks}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Living things prolong their generativity through heritable material, and also through materials that outlast and
+lie outside any one of them: traces and archives that others read again, environments that a lineage builds and
+bequeaths, partners maintained across generations, dormant stages revived later, and experience shared while work is
+done. This proposal paper, a companion to a formal model of generative grammar representations, reads
+evolution as the prolongation
+of generativity and carries these mechanisms into the evolution of projects made by people and language-model agents.
+Populations of lineages each keep a practice; a lineage holds a generative material, a weighted grammar, and
+continues through carriers outside itself: static records in sealed journals, generators kept dormant in a seed bank,
+evaluations shared within a population, and a commons shared across populations. The populations stand in relations
+that adapt: power over evaluation follows recognition, the access to the commons follows recognition, the budget of
+development follows power, trust follows the usefulness of what was read, and a population may depend on a partner that maintains a
+service. Five propositions are proved: the generative lifetime that an exterior carrier gives a production, in closed
+form; the asymmetry of transfer by records and by evaluations, and the common frame that shared refusals need; what a
+commons can carry under concentrated evaluation; the lock-in of recognition-following power, which an appeal leaves in
+place and a bound on authority removes; and the dominance that undermines itself by starving the partner it depends on.
+A simulation of five populations through a change of their practices and its reversal compares the carriers and the
+regimes of relations over forty seeds, each difference reported tested across them. Static records restore a
+practice that returns, a shared commons carries a population through a change it meets for the first time, and all four
+carriers together keep the whole ecosystem generative. Power that follows recognition concentrates on one population;
+when access to the commons follows recognition too, the populations it refuses lose what the commons carries through the
+change, and when the budget follows power, they lose the conditions of their continuation, while bounded, answerable
+authority keeps the ecosystem plural at a small cost. A dominant population that depends on a partner it has starved
+loses its own capacity when its practice returns to needing that partner, and keeps it when the partner's service is
+handed on as the partner withdraws.
+\end{abstract}
+
+\textbf{Keywords:} generativity; evolutionary computation; cultural inheritance; niche construction; archives;
+shared experience; symbiosis; evaluative power; relational ecosystem; language-model agents.
+
+\clearpage
+% The front note stands on one page: its unnumbered headings are set closer than those of the body.
+{\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.1ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.3\baselineskip}
+\input{sections/00-front.tex}
+\clearpage}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\bigskip
+
+\input{sections/01-introduction.tex}
+\input{sections/02-background.tex}
+\input{sections/03-carriers.tex}
+\input{sections/04-model.tex}
+\input{sections/05-archive.tex}
+\input{sections/06-prototypes.tex}
+\input{sections/07-discussion.tex}
+
+\appendix
+\input{sections/08-appendices.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

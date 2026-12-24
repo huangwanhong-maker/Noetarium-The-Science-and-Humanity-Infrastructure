@@ -1,0 +1,27 @@
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\small\sffamily,
+  source/.style={anchor=east,align=right,inner sep=3pt},
+  claim/.style={anchor=west,align=left,inner sep=3pt},
+  link/.style={draw=accent!74!black,line width=.65pt},
+  marker/.style={fill=accent,draw=white,line width=.4pt}]
+  \node[source,font=\small\sffamily\bfseries\color{ink}] at (0,3.75) {Evidence};
+  \node[claim,font=\small\sffamily\bfseries\color{ink}] at (2.7,3.75) {Description Of The Request};
+  \node[source] at (0,3) {Delegate's account of the purpose};
+  \node[source] at (0,2.05) {Recording of the spoken words};
+  \node[source] at (0,1.10) {Two listeners' accounts};
+  \node[source] at (0,.15) {Chair's minutes and standing orders};
+  \node[claim] at (2.7,3.2) {\textbf{E}\quad Inquiry into the agenda wording};
+  \node[claim] at (2.7,2.45) {\textbf{O}\quad Utterance by the delegate};
+  \node[claim] at (2.7,1.7) {\textbf{M}\quad Words audible in the room};
+  \node[claim] at (2.7,.95) {\textbf{S}\quad Rebuke in the listeners' reading};
+  \node[claim] at (2.7,.20) {\textbf{N}\quad Motion admitted under the rules};
+  \foreach \start/\finish in {3/3.2,2.05/2.45,1.10/2.45,1.10/1.7,1.10/.95,.15/.20}{
+    \draw[link] (.08,\start) -- (2.62,\finish);
+  }
+  \foreach \y in {3,2.05,1.10,.15}{\draw[marker] (.08,\y) circle (2.1pt);}
+  \foreach \y in {3.2,2.45,1.7,.95,.20}{\draw[marker] (2.62,\y) circle (2.1pt);}
+\end{tikzpicture}
+\caption{Evidentiary Grounds For Five Descriptions Of One Hypothetical Parliamentary Request}\label{fig:episode-warrants}
+\end{figure}

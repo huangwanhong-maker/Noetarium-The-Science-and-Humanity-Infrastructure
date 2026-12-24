@@ -1,0 +1,33 @@
+{
+ "counts": {
+  "assignment-instances": 300,
+  "capture-instances": 300,
+  "chain-credit-instances": 180,
+  "chain-transferable-assignments": 4136,
+  "chain-transferable-instances": 60,
+  "chain-transferable-rounds": 1800,
+  "chain-u1-longer-ran-all": 1,
+  "chain-u1-longer-tried": 15,
+  "chain-u1-ran-all": 6,
+  "chain-u1-tried": 20,
+  "circle-instances": 112,
+  "clearing-instances": 300,
+  "concentration-instances": 400,
+  "counter-offset": 2,
+  "counter-offset-withheld": 2,
+  "counter-outsider": 189,
+  "counter-outsider-tried": 400,
+  "declared-instances": 300,
+  "holdings-instances": 500,
+  "hosts-instances": 400,
+  "limit": 3,
+  "novation-instances": 500,
+  "novation-nov-share-x100": 38,
+  "novation-setoff-share-x100": 54,
+  "origin-instances": 500,
+  "revocation-instances": 400,
+  "taking-instances": 300,
+  "transient-instances": 60
+ },
+ "failures": []
+}

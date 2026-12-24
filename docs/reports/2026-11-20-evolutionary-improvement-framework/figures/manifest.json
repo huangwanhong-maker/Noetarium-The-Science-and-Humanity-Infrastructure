@@ -1,0 +1,95 @@
+{
+ "note": "The SVG is the source of each figure; the PDF and PNG are made from it by figures/render.mjs. All figures are made by figures/make.mjs.",
+ "figures": [
+  {
+   "figure": 1,
+   "file": "fig-1-closed-and-open.svg",
+   "kind": "drawn",
+   "sha256": "90165ef55522f6c8a3dc4484b651a5f94dd8d8ae114078f0d361e08baf5130d4"
+  },
+  {
+   "figure": 2,
+   "file": "fig-2-office-and-interaction.svg",
+   "kind": "drawn",
+   "sha256": "988e194b443d19b3c2cb182e8c89ff5c335bddfe6d085c0be12d2deea5cbe7c2"
+  },
+  {
+   "figure": 3,
+   "file": "fig-3-ground-and-lineage.svg",
+   "kind": "drawn",
+   "sha256": "a2abc97ce4d3a156dab61636da38f885bdf0a9a7387bef7517f02455e0c353c5"
+  },
+  {
+   "figure": 4,
+   "file": "fig-4-reproduction.svg",
+   "kind": "drawn",
+   "sha256": "44e95e3b4da4ba6ba4d57ca01dc0175d72ae4b6c3db014a55c138f1d02c22c34"
+  },
+  {
+   "figure": 5,
+   "file": "fig-5-energy-and-knowledge.svg",
+   "kind": "drawn",
+   "sha256": "978517c7c4f17e7748fe9d1e5d1f0c1df73adc8bcecf7aa5bd70a626711b9262"
+  },
+  {
+   "figure": 6,
+   "file": "fig-6-life-of-a-need.svg",
+   "kind": "drawn",
+   "sha256": "02bca13172987f4c8762b96c2477ed563b269262bef12af4eaf8a7228f2e9358"
+  },
+  {
+   "figure": 7,
+   "file": "fig-7-environment.svg",
+   "kind": "drawn",
+   "sha256": "62445de07f04d3059848322d6c6e17293a8e15888c751efee10532e0c58643c1"
+  },
+  {
+   "figure": 8,
+   "file": "fig-8-decomposition.svg",
+   "kind": "drawn, with the numbers of its caption",
+   "sha256": "67e4521251d7b93a7dc3e340279bfe6747f7164b67846f3703b652b2eeec78fd"
+  },
+  {
+   "figure": 9,
+   "file": "fig-9-signal.svg",
+   "kind": "computed from the law stated in its caption",
+   "sha256": "8e7c13696ea9bcf67be3cc132133b69f7b35d34c360b633288ffc32b9b83c7da"
+  },
+  {
+   "figure": 10,
+   "file": "fig-10-reliance-and-scrutiny.svg",
+   "kind": "panel a computed from the law stated in its caption",
+   "sha256": "026c2cfd2f16183e45b550d9033b50dabeb7ef289c9f67c268f7c0d8acfe132e"
+  },
+  {
+   "figure": 11,
+   "file": "fig-11-cycles-and-cascades.svg",
+   "kind": "panel b computed from the law stated in its caption",
+   "sha256": "9544574d4304c2eaeee27a544077864e00672098e0caddaa6cb772a91510af4e"
+  },
+  {
+   "figure": 12,
+   "file": "fig-12-regimes.svg",
+   "kind": "schematic",
+   "sha256": "f2a1a7d07fc671ebf9fe5c9b1c628ee8c7eb343a3fc618330fc51203e1d78107"
+  },
+  {
+   "figure": 13,
+   "file": "fig-13-variation-and-change.svg",
+   "kind": "computed from experiments/results.json",
+   "sha256": "c809264ae52d06dbecd7b4861d42c57ae5fc60112c8e94fd55586047cf508aed"
+  },
+  {
+   "figure": 14,
+   "file": "fig-14-rotation.svg",
+   "kind": "computed from experiments/results.json and experiments/models.mjs",
+   "sha256": "5e6ce009b639013b8b20a0870e5df4baf27b7913c389131c7916f70d03f53925"
+  },
+  {
+   "figure": 15,
+   "file": "fig-15-membrane-and-stages.svg",
+   "kind": "drawn",
+   "sha256": "30ae7bc521fef64791578192aa207c7747d59a269c2d91c9247500b36b1ed46f"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+\section{Corpora and Coverage}\label{sec:corpora}
+
+\subsection{Corpus Sources and Splits}
+
+\textbf{QM9} \citep{ramakrishnan2014quantum} holds \val{n-qm9} molecules of at most nine atoms of C, N, O and F
+besides hydrogen, taken from the enumeration GDB-17 \citep{ruddigkeit2012enumeration}, each with a geometry relaxed by
+density functional theory and computed properties; it is under CC0 1.0. It is close to an enumeration of what such
+atoms can make under GDB's rules, so the novelty of a drawn molecule against it is no merit, and its regularities are
+the chemistry of small molecules rather than a chemist's choices. Words are split at random into a part learned from
+(\val{part-qm9-train}) and a part held out (\val{part-qm9-test}), by a fixed hash of the molecule's index.
+
+\textbf{ZINC250k} \citep{gomez2018automatic} holds \val{n-zinc} drug-like molecules drawn from ZINC
+\citep{irwin2012zinc}, with up to 38 atoms besides hydrogen; it is distributed in a repository under Apache-2.0. It is
+split as QM9 is (\val{part-zinc-train} and \val{part-zinc-test}).
+
+\textbf{MOSES} \citep{polykovskiy2020moses} holds \val{n-moses} lead-like molecules in the benchmark's own parts:
+\val{part-moses-train} to learn from, \val{part-moses-test} held out, and \val{part-moses-test-scaffolds} held out whose
+Bemis--Murcko scaffolds occur in no other part (MIT licence).
+
+All three are fetched by the data library of the infrastructure into a cache and never committed; each molecule is
+read from its SMILES by the reader of Section~\ref{sec:words}, stereochemistry ignored.
+
+\subsection{Treewidth Distribution and Residue}
+
+Table~\ref{tab:corpora} gives, for each collection, the exact treewidth of every molecule (computed by the exact search
+of the reading, not by a heuristic), the number that have no reading of width three, and what the readings are made
+of.
+
+\begin{table}[t]
+\centering\small
+\caption{The three collections as words. Treewidth is exact. ``No reading'' counts molecules with no connected
+elimination order within bases of three atoms (Proposition~\ref{prop:reading}(d)); ``same word'' counts molecules whose
+word equals that of an earlier molecule of the collection.}
+\label{tab:corpora}
+\begin{tabularx}{\linewidth}{@{}Y rrr@{}}
+\toprule
+ & QM9 & ZINC250k & MOSES \\
+\midrule
+molecules & \val{n-qm9} & \val{n-zinc} & \val{n-moses} \\
+\quad read as words & \val{read-qm9} & \val{read-zinc} & \val{read-moses} \\
+\quad the same word as an earlier one & \val{duplicates-qm9} & \val{duplicates-zinc} & \val{duplicates-moses} \\
+\quad no reading of width three & \val{residue-qm9} & \val{residue-zinc} & \val{residue-moses} \\
+\addlinespace
+treewidth 1 (trees) & \val{tw1-qm9} & \val{tw1-zinc} & \val{tw1-moses} \\
+treewidth 2 & \val{tw2-qm9} & \val{tw2-zinc} & \val{tw2-moses} \\
+treewidth 3 & \val{tw3-qm9} & \val{tw3-zinc} & \val{tw3-moses} \\
+treewidth 4 & \val{tw4-qm9} & \val{tw4-zinc} & \val{tw4-moses} \\
+\addlinespace
+atoms per molecule (mean) & \val{mean-atoms-qm9} & \val{mean-atoms-zinc} & \val{mean-atoms-moses} \\
+atom labels & \val{labels-qm9} & \val{labels-zinc} & \val{labels-moses} \\
+letters & \val{letters-qm9} & \val{letters-zinc} & \val{letters-moses} \\
+cones over one atom (edges) & \val{edges-qm9} & \val{edges-zinc} & \val{edges-moses} \\
+cones over two (triangles) & \val{triangles-qm9} & \val{triangles-zinc} & \val{triangles-moses} \\
+cones over three (tetrahedra) & \val{tetrahedra-qm9} & \val{tetrahedra-zinc} & \val{tetrahedra-moses} \\
+virtual edges & \val{virtual-qm9} & \val{virtual-zinc} & \val{virtual-moses} \\
+molecules with a tetrahedron & \val{with-tetrahedron-qm9} & \val{with-tetrahedron-zinc} & \val{with-tetrahedron-moses} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three things stand out. First, molecules are thin: in every collection all but a fraction of a per cent have
+treewidth at most two, and so are written with edges and triangles alone; tetrahedra are needed only for fused cages
+and bridged systems. Second, the alphabet is small and closed: \val{letters-qm9}, \val{letters-zinc} and
+\val{letters-moses} letters, against the 2,031 rules that \citet{kajino2019molecular} learn from ZINC with whole rings
+as letters. Third, the residue is tiny and has one cause.
+
+\textbf{Residue.} All \val{residue-qm9} molecules of QM9 without a reading are cages of treewidth three whose
+greedy connected order needs four: cubane (\code{C12C3C4C1C1C2C3C41}) and its aza and oxa analogues, cuneane-like and
+homocubane-like skeletons, and their methyl and hydroxy derivatives. ZINC250k has \val{residue-zinc}, a cubane
+diol and a polycyclic cage; MOSES has \val{residue-moses}, two cages of treewidth three and the only two molecules of
+the three collections whose treewidth is four. In every case the exact search proves that no connected order within
+bases of three exists, and the cause is the one of the caveat in Section~\ref{sec:words}: the rule of connection, not
+the width, excludes the cages of treewidth three. A reading of width four would take all of them.
+
+\textbf{Duplicate words.} \val{duplicates-qm9} molecules of QM9 have the word of an earlier molecule. Each is the
+same molecule given twice in the collection under two Kekulé forms (2-methylpyrazine as \code{CC1=CN=CC=N1} and as
+\code{CC1=NC=CN=C1}, and the like), computed twice; Section~\ref{sec:semantics} uses them. The \val{duplicates-zinc}
+molecules of ZINC250k with an earlier molecule's word are stereoisomers, which the alphabet does not read
+(Section~\ref{sec:identical}).

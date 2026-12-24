@@ -1,0 +1,147 @@
+\section{Effect of Device-Level Modelling on System Energy}
+\label{sec:systems}
+
+\subsection{Case-Study Configurations and Profile Equivalence}
+
+Device-level accounts test whether a profile's aggregate parameters adequately represent the equipment required by a
+substrate. The case studies use catalogue components to assemble a photonic bench, a refrigerated quantum processor and an
+incubated chemical reservoir (Figures~\ref{fig:systems}--\ref{fig:systems-3}):
+
+\begin{itemize}
+  \item \textbf{an interferometer mesh on a bench}, running \val{bench-experiment}: \val{bench-n-devices} devices in
+  \val{bench-n-zones} zones (\val{bench-zones});
+  \item \textbf{a superconducting processor in a dilution refrigerator}, running \val{dilution-experiment}:
+  \val{dilution-n-devices} devices in \val{dilution-n-zones} zones (\val{dilution-zones});
+  \item \textbf{a BZ reservoir in an incubator}, running \val{incubator-experiment}: \val{incubator-n-devices} devices in
+  \val{incubator-n-zones} zones (\val{incubator-zones}).
+\end{itemize}
+
+The comparison evaluates the explicit device configuration, the experiment's original profile and the equivalent system
+obtained by translating that profile (Proposition~\ref{prop:profile}). The translated account equals the profile's on all three, stage by
+stage, as the proposition states. The hardware accounts differ from the profiles' by factors from \val{sys-lo-min} to
+\val{sys-lo-max} at their low ends and from \val{sys-hi-min} to \val{sys-hi-max} at their high ends: the low ends change most,
+since a profile's lowest figures lie below the floor of overheads of a real device. Supporting equipment contributes more than the primitive in all three case studies.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{systems-1.pdf}
+\caption{Device contributions in the photonic bench example. Bars show declared intervals and markers their midpoint evaluations; the shaded band is the system total.}
+\label{fig:systems}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{systems-2.pdf}
+\caption{Device contributions in the superconducting example under the stated refrigeration and control assumptions. Intervals are model estimates, with their sources retained in the system record.}
+
+\label{fig:systems-2}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{systems-3.pdf}
+\caption{Device contributions in the chemical-incubator example. Heating, sensing and control accompany the chemical computation within the specified boundary.}
+
+\label{fig:systems-3}
+\end{figure}
+
+\subsection{Controller Costs in the Photonic Bench}
+
+On its profile, the mesh is the one substrate whose superior verdict is complete (Section~\ref{sec:verdicts}): \val{bench-profile}
+per result, superior by \val{bench-profile-ratio}. Booked on its bench, a result costs \val{bench-total}, and the largest devices
+are \val{bench-largest} (\val{bench-largest-mid} at the midpoints), \val{bench-second} and \val{bench-third}
+(Table~\ref{tab:bench}). The mesh itself ranks \val{bench-core-rank}th of \val{bench-n-devices}; its share of the result is
+\val{bench-core-share}. Against the same baseline the verdict is \val{bench-verdict} (\val{bench-ratio}), although it remains
+\val{bench-core-verdict} at the core. The change in verdict arises from resolving the devices previously summarised by aggregate parameters. Both accounts declare
+all stages, so the difference concerns their parameterisation.
+
+The bench's account is an enclosure. The chip on its Peltier mount is held at 298.15~K in a room declared between 291~K and
+301~K: a heater maintains the mount when the room is colder, and the mount's thermoelectric cooler, rejecting heat into
+the room, draws more power when the room is warmer. The room's temperature is therefore read both ways, and the account splits its
+interval into \val{bench-cells} cells (Proposition~\ref{prop:enclosure}). The inner interval attained is
+\val{bench-inner}, which agrees with the outer to the precision shown: the enclosure is tight.
+
+\begin{table}[!t]
+\centering\small
+\caption{The mesh's bench, device by device: kind, the stage it books to, its zone and its energy per verified result.}
+\label{tab:bench}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Device & Kind & Stage & Zone & Energy \\
+\midrule
+\tablebody{tables/devices-bench.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Refrigeration and Idle Costs of the Quantum Processor}
+
+A run of the variational eigensolver costs \val{dilution-total} per verified result, exactly, against \val{dilution-profile} on its
+profile; the verdict is \val{dilution-verdict} (\val{dilution-ratio}), as it is on the profile. The largest device is
+\val{dilution-largest} (\val{dilution-largest-mid}), then \val{dilution-second} and \val{dilution-third}
+(Table~\ref{tab:dilution}); the processor's chip ranks \val{dilution-core-rank}th of \val{dilution-n-devices}, and its share is
+\val{dilution-core-share}. Waiting is decisive: the refrigerator runs whether or not the processor computes, so the idle stage is
+\val{dilution-idle} against cooling's \val{dilution-cooling} during the runs. The stage missing is \val{dilution-missing}: the
+refrigerator is cryogen-free and plausibly consumes nothing in a run, but the system declares neither a consumable nor a reason,
+so the account retains its missing status under the stated rule. The cascade from the mixing
+chamber to the 4~K plate to the room is booked by Proposition~\ref{prop:cascade}.
+
+\begin{table}[!t]
+\centering\small
+\caption{The processor in its dilution refrigerator, device by device.}
+\label{tab:dilution}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Device & Kind & Stage & Zone & Energy \\
+\midrule
+\tablebody{tables/devices-dilution.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Heating and Observation Costs of the Chemical Reservoir}
+
+A BZ reservoir's verified result costs \val{incubator-total}, exactly, against \val{incubator-profile} on its profile: the
+profile's low end is \val{sys-lo-max} times too low. The largest device is \val{incubator-largest} (\val{incubator-largest-mid}),
+then \val{incubator-second} and \val{incubator-third} (Table~\ref{tab:incubator}); the reaction itself ranks
+\val{incubator-core-rank}th of \val{incubator-n-devices}, with a share of \val{incubator-core-share}. As in the refrigerator,
+waiting is decisive (\val{incubator-idle}): the incubator holds 37~\textdegree C between runs as during them. The verdict is
+\val{incubator-verdict} (\val{incubator-ratio}).
+
+\begin{table}[!t]
+\centering\small
+\caption{The BZ reservoir in its incubator, device by device.}
+\label{tab:incubator}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Device & Kind & Stage & Zone & Energy \\
+\midrule
+\tablebody{tables/devices-incubator.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Environmental Sensitivity and Cooling Feasibility}
+
+Figure~\ref{fig:ambient} sweeps the room from \val{sw-bench-tfirst} to \val{sw-bench-tlast}~\textdegree C for the two systems
+at room temperature. The bench costs \val{sw-bench-first} at \val{sw-bench-tfirst}~\textdegree C and \val{sw-bench-last} at
+\val{sw-bench-tlast}~\textdegree C, and least, \val{sw-bench-min} at the midpoints, at \val{sw-bench-tmin}~\textdegree C, the
+mount's own temperature, where neither its heater nor its cooler operates: an interior minimum, which is why the room's
+temperature is read both ways. The incubator costs \val{sw-incubator-first} at \val{sw-incubator-tfirst}~\textdegree C and \val{sw-incubator-last} at
+\val{sw-incubator-tlast}~\textdegree C, its drive falling from \val{sw-incubator-drive-first} to \val{sw-incubator-drive-last} as
+the room approaches its setpoint.
+
+From \val{sw-incubator-fault-from}~\textdegree C the room is warmer than the incubator's 37~\textdegree C. Heat then flows into a
+zone held below the ambient, and nothing in the system cools it. Individual evaluations at the \val{sw-incubator-fault-n}
+temperatures in this range report missing cooling as a fault. The API's sweep omits these pointwise faults; consequently, its
+minimum of \val{sw-incubator-min} at \val{sw-incubator-tmin}~\textdegree C lies in a region with an incomplete account.
+The study recovers the faults by evaluating the swept temperatures individually, and the figure marks the affected range.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{ambient.pdf}
+\caption{The bench and the incubator as the room's temperature is swept: the band is the whole's interval, the lines the three
+largest stages at the midpoints, the shaded range the room the systems declare, and the hatched range where the incubator is
+held below the room with nothing to cool it, a fault the sweep's points do not carry.}
+\label{fig:ambient}
+\end{figure}

@@ -1,0 +1,72 @@
+\appendix
+\section{Checks Of The Propositions}
+\label{app:checks}
+
+The propositions on the league's books are held to Koinonia's own code by \file{checks.py}, kept beside the paper. The script gives
+the work's module of circulation (\file{applications/koinonia/koinonia/circulation.py}) a minimal society, a league with its
+commitments, the arrangement in force and each round's services, and drives it round by round: every offer is put to the work's gate
+(\texttt{may\_serve}) as the debts stood at the round's start, and the books are kept by the work's plan (\texttt{plan}), whose acts are
+applied as thesmos's fold applies them (a commit enters an active debt; a delivery presents it, removing it from every gate; an
+acceptance discharges it; a release releases it; an assignment changes its creditor). Each instance declares its own limit $L$, and the
+communities' names are drawn at random so that the work's order of cycles, fixed by names, varies across instances. Every count below is
+read from the script's output when the paper is built; every check holds.
+
+Table~\ref{tab:checks} lists the checks. For Proposition~\ref{prop:circle} the script runs circles of three to six communities with one
+to four services a round on each pair and limits from one to seven, and finds on every pair exactly $u\lceil L/u\rceil$ services, within
+the bound $L-1+u$. For Proposition~\ref{prop:transient} it runs closed paths of three to seven communities with $u$ from one to four and
+$u<L\le u+3$, beside a chain of three other communities with books of their own, for eight rounds, and checks in every round that no
+offer on the path is withheld, that between rounds the path holds exactly $u$ units on each pair, all entered in the previous round,
+that every unit is cleared at the next books, and that every net position on the path is zero. Its counterexamples are those of the
+remark on the necessity of the hypotheses: a debt against the path's direction at the start leaves positions of $1$, $2$ and $2$ that
+clearing never removes, and with $L=2$ the path is refused \val{check-counter-offset-withheld} offers in six rounds; with an outsider
+whose services touch the path, a position on the path rose above $u$ in \val{check-counter-outsider} of
+\val{check-counter-outsider-tried} instances; and with $u=L$ the second round's offers are all withheld. For
+Proposition~\ref{prop:chain} it runs chains of two to six communities under credit and cleared credit and checks each position, each
+round's services and the total debt against the closed forms of part (a), and finds no debt repaid, set off or cleared; under
+transferable credit it runs chains of three to six communities for thirty rounds and checks that every net position equals the services
+given less those received and that every debt runs upstream, and for three communities with one service a round the closed forms of
+part (c).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYr@{}}
+\toprule
+Proposition & Property Checked & Instances \\
+\midrule
+\ref{prop:circle} & the services on each pair of a circle under credit, and the bound $L-1+m$ & \val{check-circle-instances} \\
+\ref{prop:clearing} & net positions kept by the work's search for cycles, and no cycle left & \val{check-clearing-instances} \\
+\ref{prop:assignment} & net positions, the three bilateral positions and the gross debt after an assignment & \val{check-assignment-instances} \\
+\ref{prop:transient} & no withholding, $u$ units a pair between rounds, each held one round, zero net positions & \val{check-transient-instances} \\
+\ref{prop:chain}(a) & positions, services and total debt on a chain under credit and cleared credit & \val{check-chain-credit-instances} \\
+\ref{prop:chain}(b, c) & net positions, debts upstream, and the closed forms for three communities, over \val{check-chain-transferable-rounds} rounds & \val{check-chain-transferable-instances} \\
+\ref{prop:novation} & set-off to an acyclic residual of volume at least $\sum\max(0,N_i)$, novation to exactly that & \val{check-novation-instances} \\
+\ref{prop:revocation} & what a verifier admits after a revocation, with up to three windows of delay & \val{check-revocation-instances} \\
+\ref{prop:origin} & the move of the share when voters are added to an origin & \val{check-origin-instances} \\
+\ref{prop:access}(a) & the verdict of the resolution of access under permutations of the norms & \val{check-holdings-instances} \\
+\midrule
+\ref{prop:hosts} & what all hosts admit under reserving children, within the root's ceiling & \val{check-hosts-instances} \\
+\ref{prop:declared} & a chronicle with declared kinds and the chronicle of its reducts, state by state & \val{check-declared-instances} \\
+\ref{prop:taking} & the active takings of a work item & \val{check-taking-instances} \\
+\ref{prop:concentration} & concentration under declared and undeclared control & \val{check-concentration-instances} \\
+\ref{prop:capture} & every replacement of one subject's readings, parts (a) to (d) & \val{check-capture-instances} \\
+\bottomrule
+\end{tabularx}
+\caption{The checks of the propositions, with the number of constructed or seeded instances on which each holds. The rows below the rule
+are the abstract statements of the redesign's propositions.}
+\label{tab:checks}
+\end{table}
+
+The check of Proposition~\ref{prop:access} is of the abstract resolution (the greatest specificity, then prohibitions, then
+permissions) on random sets of norms and their permutations; the C++ module of thesmos is held to its own propositions by the
+foundation's checks. The five checks below the rule hold the propositions of Sections~\ref{sec:international} to~\ref{sec:joining} as
+their definitions state them, on constructed models: reserving children issued only when the root has room, each host charging its own
+child; a fold whose primitive kinds have random conditions and effects, with declared kinds chained acyclically onto them by field maps
+and conditions of their own, the chronicle of reducts folded with no declarations; random sequences of takings, lapses and discharges; the
+shares of acts of force by origin, in exact rationals, under declared and undeclared control; and every non-empty replacement of one
+subject's readings among two to four subjects over interpretation spaces of two to five elements. The built parts of the design are held
+to their statements by the foundations' own checks, which the technical report describes \citep{huang2026technical}; the counterexample
+of Proposition~\ref{prop:hosts}, two hosts admitting 160 under a root of 100
+without reserving children, is among the checks. The case readings of Sections~\ref{sec:league} and~\ref{sec:book} are held to the records by \file{values.py},
+which runs the earlier paper's script (verifying every behaviour journal against its head and count and replaying every community's
+chronicle), reads the values this paper adds from the same records, verifies the completion's journal, and asserts what the text says
+in words of them, so that a change of a record stops the build.

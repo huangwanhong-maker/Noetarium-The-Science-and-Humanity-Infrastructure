@@ -1,0 +1,264 @@
+\section{Generativity, Development and Evolution}\label{sec:model}
+
+With records and their grammars fixed, this section states what a grammar is worth and what it costs: development
+with its machinery, generativity at a time, evolution over materials with the acts reserved to persons, the cost of
+re-derivation, and the debt of generativity. Figure~\ref{fig:cycle} shows how the parts meet. Proofs are in
+Appendix~\ref{app:proofs}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink, rounded corners=2pt, align=center, font=\small, minimum width=3.4cm, minimum height=1.1cm, fill=paperfill},
+  arr/.style={-{Stealth[length=2.2mm]}, ink, thick},
+  lab/.style={font=\footnotesize, align=center, text=ink}]
+\node[box] (rec) at (0, 0) {Record $R_t$\\ typed events};
+\node[box] (pop) at (8.4, 0) {Population of\\ materials $G_1, \dots, G_n$};
+\node[box] (dev) at (8.4, -3.4) {Development\\ $\Dev_{M,E}(G)$};
+\node[box] (proj) at (0, -3.4) {Projects and\\ their records};
+\draw[arr] (rec.east) -- (pop.west);
+\node[lab, above] at (4.2, 0.08) {induction};
+\node[lab, below] at (4.2, -0.08) {$\min_G L(G) + L(R_t \mid G)$};
+\draw[arr] (pop.south) -- (dev.north);
+\node[lab, anchor=west] at (8.6, -1.7) {variation by\\ restricted operators};
+\draw[arr] (dev.west) -- (proj.east);
+\node[lab, above] at (4.2, -3.32) {machinery $M$};
+\node[lab, below] at (4.2, -3.48) {environment $E$};
+\draw[arr] (proj.north) -- (rec.south);
+\node[lab, anchor=east] at (-0.2, -1.7) {evaluation, selection;\\ acts of persons recorded};
+\draw[arr, dashed, orchid] (proj.north east) -- node[lab, sloped, above=2pt, text=orchid] {$\Gen_t$ per unit of cost} (pop.south west);
+\end{tikzpicture}
+\caption{The cycle of the model. A record is read by induction into generative materials; materials vary under
+restricted operators and are developed by a machinery under an environment into projects, whose records extend the
+record and whose generativity per unit of cost selects among the materials.}
+\label{fig:cycle}
+\end{figure}
+
+\subsection{Manifestations and Development}
+
+\begin{definition}[Reading]\label{def:manifestation}
+A \emph{reading} is a fixed map $\mu$ from records to \emph{manifestations}, what a record leaves to a reader: the
+artefacts of the workspace at its end, or any summary of them. A reading is in general many-to-one.
+\end{definition}
+
+\begin{definition}[Development]\label{def:development}
+\emph{Development} is a stochastic map $\Dev_{M, E}$ from materials to distributions over records, composed of two
+stages. \emph{Derivation} draws a derivation tree of $G$, whose events are typed acts, some of them templates.
+\emph{Realisation} fills each event with its content by a machinery $M$ (agents, tools and models of named versions)
+under an environment $E$ (the workspace, the corpus, the state of the world). Its cost is the cost of the derivation
+and of the realisation; \emph{re-derivation} is the derivation stage alone.
+\end{definition}
+
+Derivation is the code in the narrow sense; realisation is development proper, stochastic and dependent on context
+\citep{godfreysmith2000}. A record of a development states the version of its machinery, since one material expressed
+by another machinery yields another project, as one genome in another cell yields another phenotype.
+
+\begin{definition}[Keyed draws]\label{def:keyed}
+The \emph{address} of a node of a derivation tree is the sequence of nonterminal labels and child positions on its
+path from the root. Each production has an \emph{identity} that a mutation of its right-hand side keeps. Development
+has \emph{keyed draws} when the production chosen at a node labelled $X$ is $\arg\min_p \xi_{a, p} / w(p)$ over the
+productions of $X$, where $a$ is the node's address and $\xi_{a, p}$ an exponential variable keyed by $a$, by the
+identity of $p$ and by a seed: an \emph{exponential race}.
+\end{definition}
+
+\begin{remark}
+Keying by address alone is insufficient. Let the weights at a node change from $(\tfrac12 - \epsilon, \tfrac12, \epsilon)$ to
+$(\epsilon, \tfrac12, \tfrac12 - \epsilon)$ with $\epsilon \to 0$: by inversion over a fixed order of productions every draw
+changes, whereas the total variation between the two is $\tfrac12$. The exponential race is the sampler of
+\citet{moulton2018}; under it two draws agree with probability $J = \sum_i \bigl(\sum_j \max(p_j / p_i, q_j / q_i)
+\bigr)^{-1}$, which is at least $(1 - \mathrm{TV}) / (1 + \mathrm{TV})$, so that a draw changes with probability at
+most $2\,\mathrm{TV} / (1 + \mathrm{TV})$; in the example, $\tfrac23$. When a single production is reweighted and the
+others are renormalised in proportion, a draw changes with probability exactly $\mathrm{TV}$, the least that any
+coupling attains (Appendix~\ref{app:proofs}). Counter-based generators make draws functions of their keys
+\citep{salmon2011,claessen2013}; memoisation keyed by arguments \citep{pugh1989} and change propagation
+\citep{acar2006} confine recomputation to what changed, as build systems with early cutoff do \citep{mokhov2018}.
+\end{remark}
+
+\subsection{Compactness and Generativity}
+
+\begin{definition}[Compactness]\label{def:compactness}
+The \emph{compactness} of a material is its code length $L(G)$ in a fixed encoding, and the two-part code of a set of
+records $R$ under it is $L(G) + L(R \mid G)$, with $L(R \mid G) = -\log_2 P_G(R)$ \citep{rissanen1978,grunwald2007}.
+\end{definition}
+
+The code length is computed for the grammar found, in the stated encoding; the length of the shortest description,
+Kolmogorov's complexity, is uncomputable \citep{li2019}, and the smallest grammar of a sample is hard to find and to
+approximate \citep{charikar2005}.
+
+\begin{definition}[Generativity at a time]\label{def:generativity}
+Let $R_t$ be the set of manifestations recorded by time $t$, $h(x) \in [0, 1]$ the degree to which a record $x$
+holds under the project's own checks, and $U$ the law of a background material on records (for instance, the grammar
+that chooses each kind uniformly). The \emph{generativity} of $G$ at $t$ is
+\[
+  \Gen_t(G) \;=\; \E_{x \sim P_G}\bigl[\, n_t(x)\, h(x)\, o(x) \,\bigr], \qquad
+  n_t(x) = \mathbf{1}[\mu(x) \notin R_t], \qquad
+  o(x) = \frac{P_G(x)}{P_G(x) + U(x)} ,
+\]
+and its \emph{accumulated generativity} over $n$ draws is
+$\Gen_t^{(n)}(G) = \tfrac1n\, \E\bigl[\sum_{x \in D_n} n_t(x)\, h(x)\, o(x)\bigr]$, where $D_n$ is the set of
+distinct records among $n$ independent draws from $P_G$.
+\end{definition}
+
+The three factors are the three parts of the definition of generativity: new, holding and the project's own. The
+first is relative to the record at a time, since an output stops being new once it is recorded; the third is the
+probability that $x$ came from $G$ in place of the background, with even prior odds, so that a grammar that spreads
+its mass as the background does gives every output an ownness of one half. Other readings of each factor fit the same
+form: distance to the nearest recorded output for novelty \citep{lehman2011}, typicality and value for holding, and the
+exclusion of an inspiring set for ownness \citep{ritchie2007}, with the distinction between what is new to a person
+and new to history \citep{boden2004}.
+
+\begin{proposition}[Bounds of generativity]\label{prop:bounds}
+For every material $G$ and time $t$:
+\begin{enumerate}[label=(\alph*)]
+\item $0 \le \Gen_t(G) \le \min\bigl(P_G(\mu(x) \notin R_t),\; \E_{P_G} h,\; \E_{P_G} o\bigr)$;
+\item if every record that $G$ derives has its manifestation in $R_t$, as for a grammar that replays the record, then
+$\Gen_t(G) = 0$;
+\item if $P_G = U$, then $\Gen_t(G) \le \tfrac12\, \E_U h$;
+\item $\Gen_t^{(n)}(G) \le \Gen_t(G)$, and if $P_G$ is concentrated on one record, $\Gen_t^{(n)}(G) \le 1/n$.
+\end{enumerate}
+\end{proposition}
+
+Compactness is therefore insufficient for generativity. A background law that is uniform over records of a bounded
+size has a short description, yet by (c) its generativity is at most half the share of records that hold under it, a
+share that is small wherever holding records are rare. A grammar that replays its record has generativity zero by
+(b), whatever its length. Generativity lives between the two, in grammars that place their mass outside the record and
+on what holds, and whether compactness alone carries a grammar there is left open.
+
+Two features complicate the measure. At a fixed time, $\Gen_t$ is maximised by a material that puts all its mass on
+one unrecorded record that holds, a generator that produces one thing; (d) shows that the accumulated measure gives
+such a material at most $1/n$, and the programme of work tests which of the two ranks materials as a project would
+(Section~\ref{sec:agenda}). And a compact generator places most of its mass on simple outputs
+\citep{dingle2018,johnston2022}, frequent outputs arriving first \citep{schaper2014}, so that an expectation under the
+grammar's own law is nearly blind to rare and complex innovations, and the generativity of a fixed grammar decays as
+its outputs enter the record; a variant sensitive to the tail of the distribution is left open.
+
+\subsection{Evolution over Materials}
+
+A population of materials is varied, developed in stages, evaluated and selected. The operators act on the
+material: reweighting (the regulatory part), mutation of a right-hand side, duplication of a nonterminal with
+divergence of the copy, deletion of a production, crossover of productions with the same left-hand side, and transfer
+of productions from an archive of other lineages. Selection acts on generativity weighed against the cost of
+development, as a ratio $\Gen_t / \text{cost}$ or with cost as a second objective. Where the measures of two materials
+disagree, among them generativity, cost, debt and the keeping of guards, their comparison is partial, and a selection
+that ranks one material above another only where the evidence warrants the dominance, for instance where the
+intervals of the estimates separate, keeps the comparisons the evidence warrants and leaves the rest open, as the
+author's inquiry into evidence-based partial orders in the governance of human--AI evolutionary production asks
+\citep{huang2026partial}.
+
+\begin{definition}[Restricted operators]\label{def:restricted}
+Let $(\rho, \theta, \gamma)$ be the guards of a grammar. An operator is \emph{restricted} when it leaves every locked
+production unchanged; may add an exact copy of a locked production, taken from the material itself or from a material
+that is guard-sound for the same guards (Proposition~\ref{prop:reserved}), under a left-hand side of the same boundary
+type, as crossover and transfer between lineages do; and writes events of the kinds $\rho$ and $\theta$ into a
+production only as part of such a copy.
+\end{definition}
+
+\begin{proposition}[Reserved acts kept]\label{prop:reserved}
+Call a material \emph{guard-sound} when, for each guard $(\rho, \theta, \gamma)$, every event of kind $\theta$ in every
+right-hand side is an internal event of a locked production in which an internal event of kind $\rho$ is coupled to it
+by a coupling of kind $\gamma$. If $G_0$ is guard-sound and the boundary events of its start are of kinds other than $\theta$,
+then every material reachable from $G_0$ by restricted operators is guard-sound, and in every record that such a material derives, each event of kind $\theta$ is coupled by
+$\gamma$ from an event of kind $\rho$, which development leaves as a hole that only a person fills.
+\end{proposition}
+
+The proposition says that the acts of persons survive every variation by operators of this kind: a derived process
+may request an acceptance more often, and every commit it derives still waits on a person's acceptance. A
+consolidation that edits a locked production, such as a repair an agent proposes and a person accepts, lies outside
+the restricted operators, and the guarantee then rests on that edit's own soundness. With unrestricted operators the
+property fails within a few variations, as the first prototype shows (Section~\ref{sec:p1}). A guard is a norm carried
+in the material, which says whose evaluation a commit waits on, and an edit of a locked production is a change of that
+norm: who may propose it, who may accept it and on which grounds are questions of the formation of evaluative norms
+and of the competence to amend them, which the author's working papers take up
+\citep{huang2026norms,huang2026jurisprudential}. The restricted operators exclude every such change, which the
+arrangement of Section~\ref{sec:germline} leaves to an act that a person performs and the record keeps.
+
+\subsection{The Cost of Re-derivation}\label{sec:cost}
+
+\begin{definition}[Region of a production]\label{def:region}
+For a derivation tree $D$ with leaves $\Lambda$ and a production $p$, the \emph{region} $U_p(D) \subseteq \Lambda$ is
+the set of leaves below some node of $D$ expanded by $p$. For a leaf $\ell$, $d(\ell)$ is the number of distinct
+productions on the path from the root to $\ell$.
+\end{definition}
+
+\begin{proposition}[Expected cost of re-derivation]\label{prop:cost}
+Let development have keyed draws (Definition~\ref{def:keyed}), and let re-derivation after a mutation of the
+right-hand side of $p$ re-derive exactly the subtrees rooted at nodes expanded by $p$, at a cost of one unit per leaf
+of the parent's derivation tree in them. If the mutated production is chosen uniformly from $P$, the expected cost of
+re-deriving a derivation tree $D$ with $N$ leaves is
+\[
+  \E[\kappa] \;=\; \frac{1}{|P|} \sum_{\ell \in \Lambda} d(\ell) \;=\; \frac{N \bar d}{|P|} \;\ge\; \frac{N}{|P|},
+\]
+where $\bar d$ is the mean of $d$ over the leaves.
+\end{proposition}
+
+\begin{corollary}[Compactness against locality]\label{cor:locality}
+For a fixed phenotype size $N$, the expected cost of re-derivation falls as the productions grow in number and as fewer
+of them lie on each path. For $k \ge 1$, the grammar $S \to X_0 X_0$, $X_i \to X_{i+1} X_{i+1}$ for $i < k-1$,
+$X_{k-1} \to a\, b$ has $k+1$ productions and derives a string of $2^{k+1}$ symbols; each production lies on every
+path, and every mutation re-derives the whole string.
+\end{corollary}
+
+Compactness and locality pull apart: the grammar that shares most is the shortest and the most costly to evolve,
+since every production it has is used everywhere. Grammatical evolution shows the same low locality, a single change
+being either neutral or disruptive \citep{rothlauf2006}. Three practices follow. Variation is conservative on
+productions whose regions are large, the expected number of leaves below the nodes of each label being computable
+from the first-moment matrix $\mathsf{M}$ as $(I - \mathsf{M})^{-1}$ applied to the terminals each expansion makes;
+the spectral radius of $\mathsf{M}$ is kept away from one, where derivation sizes grow heavy-tailed; and development is
+staged, a candidate being derived from the top down and stopped at a coarse stage when its partial development
+predicts a poor whole. Racing, successive halving and surrogates with stated error supply the schedules
+\citep{maron1997,li2016,jin2011}, and whether a partial development predicts the whole is an empirical property of
+each project, as selective abortion pays only where quality can be judged early \citep{kozlowski1989}; staged
+screening is named here as the next part of the account of cost, without a result of its own. Two limits apply. A
+reweighting changes the race at every node of its left-hand side's label, so that its region is every subtree of that
+label. And when draws are stochastic and several productions change, the expected cost is at most the sum, over the
+addresses, of the probability that the draw at the address changes times the number of leaves below it, with equality
+when only the highest changed address on each path is counted.
+
+\subsection{The Debt of Generativity as a Divergence}
+
+The companion discussion paper defines the debt of generativity as the gap, in history and in relational structure,
+between a project as an evolutionary process carries it forward and its person's original project, and proposes that
+the original project be taken together with what its person has since taken up \citep{huang2026debt}. Grammars give
+the gap a measure.
+
+\begin{definition}[Debt as a divergence]\label{def:debt}
+Let $G_\pi$ be the person's material, induced from the original project together with the productions the person has
+since taken up, and $G_\epsilon$ the evolved material, both developed by one kernel. For an $f$-divergence $D_f$, the
+\emph{debt} is $D_f\bigl(P_{G_\pi} \,\|\, P_{G_\epsilon}\bigr)$ over records, and its \emph{manifest part} is
+$D_f\bigl(P_{G_\pi} \circ \mu^{-1} \,\|\, P_{G_\epsilon} \circ \mu^{-1}\bigr)$ over manifestations.
+\end{definition}
+
+\begin{proposition}[The manifest part bounds the debt from below]\label{prop:debt}
+For every $f$-divergence and every reading $\mu$,
+\[
+  D_f\bigl(P \circ \mu^{-1} \,\|\, Q \circ \mu^{-1}\bigr) \;\le\; D_f(P \,\|\, Q),
+\]
+and the inequality can be strict, with equal manifestations and unequal records. If the records pass through
+different kernels $K_P$ and $K_Q$ to their outputs, relative entropy obeys
+$D(P_{HO} \,\|\, Q_{HO}) = D(P_H \,\|\, Q_H) + \E_{P}\bigl[D(K_P(\cdot \mid H) \,\|\, K_Q(\cdot \mid H))\bigr]$.
+\end{proposition}
+
+The proposition is the data processing inequality \citep{cover2006} in the setting of the debt: the gap a reader can
+see in outputs is a lower bound of the gap in records, which states as a theorem the Generative Relational caution that
+equal manifestations admit different histories. The same inequality runs one level down: the divergence between the
+distributions over derivation trees is at least that over records, since a record is the yield of its tree. With
+Pinsker's inequality it bounds the difference in any bounded score of outputs, $|\E_P s - \E_Q s| \le (\sup s - \inf
+s)\sqrt{D(P \,\|\, Q)/2}$ in nats. Relative entropy is infinite wherever one record contains what is impossible under
+the other, so that total variation or Hellinger distance, which obey the same inequality, keep the measure finite. The
+divergence between two stochastic context-free grammars is undecidable in general \citep{delahiguera2014}; it is
+computable for unambiguous finite-state histories \citep{cortes2008}, and it can be estimated by sampling, with a
+variance that must be stated and that can be infinite for the plug-in estimate of relative entropy. A compact
+material also makes the debt serviceable: a person can read and take up a grammar of a hundred productions, while a
+project of a million lines exceeds any reading. Taking up a production changes the weights of its left-hand side in
+$G_\pi$, and so can lower the debt or raise it; the conditions under which it lowers the debt are left to the programme
+of work.
+
+\subsection{Grammars and Actions}
+
+A weighted grammar assigns each derivation the product of its weights, and its partition function sums over
+derivations. The author's working paper organises admissible histories of a living system on an event-based 2-complex
+by an effective action $S_K$ \citep{huang2026prolonging}, which weighs each history by $e^{-S_K}$. Both are compact
+generators of weighted sums over histories; the grammar is the combinatorial case. Section~\ref{sec:versions} makes
+one part of the correspondence exact: a state sum over a record's 2-complex weighs every derivation, factorises over
+the derivation when faces stay within productions, and turns a grammar into a tilted grammar of the same form. An action
+that serves as a generative material in general, beyond such local weights, is left to the programme of work
+(Section~\ref{sec:agenda}).

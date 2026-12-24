@@ -1,0 +1,363 @@
+\FloatBarrier
+\section{Compositional Semantics of Derivations}\label{sec:semantics}
+
+\subsection{Problem Statement}
+
+The hypothesis that motivates this section is that the structure of the generation process, the derivation and not
+only what it produces, decides what a molecule means. Before it can be tested it has to be said what ``the same
+derivation'' and ``the same molecule'' are, since the hypothesis is a claim that one equivalence is finer than the
+other. Section~\ref{sec:identical} makes the equivalences explicit. Its conclusion, which shapes everything before it,
+is this: a canonical derivation is a function of the molecule's constitution, so within one grammar two isomorphic
+molecules cannot have different derivations, and the hypothesis cannot be tested in its strongest form. What can be
+tested, and is, is the hypothesis in degrees. A derivation has parts, and coarser descriptions forget how the parts
+are put together. The question then becomes how much of a property is fixed by what a molecule is made of, how much
+by the productions that made it, and how much by the arrangement of those productions in the derivation.
+
+\subsection{Rungs of Derivation Parts}
+
+Let a word have events $e_1, \dots, e_T$, the steps of its canonical derivation (Sections~\ref{sec:formal}
+and~\ref{sec:grammar}); each event is a pair of a context $c_t$, read at the face it is served at, and an outcome $o_t$,
+the letter glued there or the closing of the face. For each level $r$ of Section~\ref{sec:levels}, let $\varpi_r$
+project a context to what level $r$ reads, $\varpi_r(\gamma_4(H, x)) = \gamma_r(H, x)$.
+
+\begin{definition}[parts at a rung]\label{def:parts}
+The parts of a word at rung $r$ are the multiset of pairs $(\varpi_r(c_t), o_t)$, $t = 1, \dots, T$, written as a vector
+of counts $\varphi_r(w) \in \mathbb{N}^{P_r}$. The rungs used here are
+\begin{description}[leftmargin=5mm,style=nextline]
+\item[\code{formula}] the counts of the elements, hydrogens among them (the ``dressed atoms'' of the literature);
+\item[\code{bonds}] the counts of the atom labels and of the bonds by the labels of their ends and their order: what
+the molecule is made of, however it is read;
+\item[\code{productions}] the events at rung \code{face}: at each face, the letter glued there or the closing;
+\item[\code{parent}] the events told also the letter that opened the face;
+\item[\code{span}] the events told also the distances between the ends of the face's edges.
+\end{description}
+\end{definition}
+
+\begin{proposition}[nesting of rungs]\label{prop:nested}
+For each pair of rungs $r$ below $r'$ in the order above there is a linear map $L_{r r'}$ with
+$\varphi_r = L_{r r'} \circ \varphi_{r'}$, and the canonical word determines every $\varphi_r$. Hence the linear
+functionals of $\varphi_r$ are among those of $\varphi_{r'}$, and a partition of molecules by equal $\varphi_{r'}$
+refines the partition by equal $\varphi_r$.
+\end{proposition}
+
+\begin{proof}
+From \code{span} to \code{parent} to \code{productions}: forget part of the context and add the counts that become
+equal. From \code{productions} to \code{bonds}: a production names its face's labels and its letter, which gives the
+apex's label and the label and order of each bond it makes; summing over productions counts each atom once (as an
+apex, or as the root drawn by the first event) and each bond once. From \code{bonds} to \code{formula}: the elements
+are read off the labels, and the hydrogens total the valences less twice the sum of the bond orders.
+\end{proof}
+
+So the rungs are an ascending chain of descriptions, each a coarsening of the next and all of them coarsenings of the
+derivation. The step from \code{bonds} to \code{productions} is the first that sees the derivation at all; the step from
+\code{productions} to \code{parent} is the first that sees how the productions are arranged, since a production's
+parent is the production that made the face it acts on.
+
+\subsection{Data and Regression Protocol}
+
+QM9's \val{sem-molecules} molecules that are characterised and read as words are used, with eight of its computed
+properties: the atomisation energy at 0~K (from $U_0$ less the atoms' energies), the zero-point vibrational energy,
+the heat capacity at 298~K, the isotropic polarisability, the magnitude of the dipole moment, and the energies of the
+HOMO, the LUMO and the gap between them. Every formula read from a word agrees with the archive's
+(\val{sem-formulae-unlike} disagreements). The molecules held out are those of the split of
+Section~\ref{sec:corpora} (\val{sem-held}); \val{sem-learned} are learned from.
+
+A reading at rung $r$ is a ridge regression of the property on $\varphi_r$: each part's weight is its contribution,
+and the property is read as their sum, as group additivity reads it \citep{benson1958additivity}. The penalty is chosen
+from $\{10^{-2}, 1, 10^2\}$ on a tenth of the training part held back by a fixed hash, and the weights are then refitted
+on the whole training part. The regressions are solved by conjugate gradients on the normal equations with a diagonal
+preconditioner.
+
+\begin{caveat}
+The three richest rungs have \val{parts-productions}, \val{parts-parent} and \val{parts-span} parts, and their
+solutions were stopped at 2,000 steps of conjugate gradients before reaching a relative residual of $10^{-6}$. Their
+errors are therefore upper bounds on what an exact ridge solution would give; the order of the rungs, which is all that
+is argued from, is not at risk, since a solution stopped early is a further-regularised one.
+\end{caveat}
+
+\subsection{Held-Out Accuracy by Rung}
+
+Table~\ref{tab:readings} gives the mean absolute error on held-out molecules at each rung.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Mean absolute error on QM9's held-out molecules of additive readings at each rung, with the standard
+deviation of each property. Energies in kJ/mol, heat capacity in J/(mol\,K), polarisability in bohr$^3$, dipole in D,
+orbital energies in eV.}
+\label{tab:readings}
+\begin{tabularx}{\linewidth}{@{}Y r rrrrr@{}}
+\toprule
+property & s.d. & formula & bonds & productions & parent & span \\
+\midrule
+atomisation energy & \val{sd-energy} & \val{mae-energy-formula} & \val{mae-energy-bonds} & \val{mae-energy-productions} & \val{mae-energy-parent} & \val{mae-energy-span} \\
+zero-point energy & \val{sd-zpve} & \val{mae-zpve-formula} & \val{mae-zpve-bonds} & \val{mae-zpve-productions} & \val{mae-zpve-parent} & \val{mae-zpve-span} \\
+heat capacity & \val{sd-cv} & \val{mae-cv-formula} & \val{mae-cv-bonds} & \val{mae-cv-productions} & \val{mae-cv-parent} & \val{mae-cv-span} \\
+polarisability & \val{sd-alpha} & \val{mae-alpha-formula} & \val{mae-alpha-bonds} & \val{mae-alpha-productions} & \val{mae-alpha-parent} & \val{mae-alpha-span} \\
+dipole moment & \val{sd-mu} & \val{mae-mu-formula} & \val{mae-mu-bonds} & \val{mae-mu-productions} & \val{mae-mu-parent} & \val{mae-mu-span} \\
+HOMO & \val{sd-homo} & \val{mae-homo-formula} & \val{mae-homo-bonds} & \val{mae-homo-productions} & \val{mae-homo-parent} & \val{mae-homo-span} \\
+LUMO & \val{sd-lumo} & \val{mae-lumo-formula} & \val{mae-lumo-bonds} & \val{mae-lumo-productions} & \val{mae-lumo-parent} & \val{mae-lumo-span} \\
+HOMO--LUMO gap & \val{sd-gap} & \val{mae-gap-formula} & \val{mae-gap-bonds} & \val{mae-gap-productions} & \val{mae-gap-parent} & \val{mae-gap-span} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every property is read better at every rung than at the one below, and the span adds almost nothing to the parent. The
+atomisation energy falls from \val{mae-energy-bonds} kJ/mol with bonds, the level of a bond-additivity scheme, to
+\val{mae-energy-parent} with the productions and their parents. These numbers are not a contest with learned models,
+which reach about 1~kJ/mol on the same data; they measure how much of each property is a sum over parts of a given
+kind.
+
+\subsection{Within-Group Analysis at Fixed Atoms and Bonds}
+
+The readings above confound two things: a richer rung may read a property better because it sees more of what the
+molecule is made of, or because it sees how the parts are put together. The second can be isolated. Group the
+molecules by their counts at rung \code{bonds}. By Proposition~\ref{prop:nested} no function of atoms and bonds, linear
+or not, tells two molecules of one group apart; whatever separates them is a matter of arrangement.
+
+\begin{definition}[within-group explained share]
+Let $H$ be the held-out molecules that share their group with at least one other held-out molecule, $\bar y_g$ the mean
+of a property over the held-out members of group $g$, and $\hat y^{(r)}$ the reading at rung $r$ learned from the
+training part. The share of the within-group differences \emph{told} by rung $r$ is
+\[
+1 \;-\; \frac{\sum_{g} \sum_{i \in g \cap H} \bigl((y_i - \bar y_g) - (\hat y^{(r)}_i - \bar{\hat y}{}^{(r)}_g)\bigr)^2}
+{\sum_{g} \sum_{i \in g \cap H} (y_i - \bar y_g)^2}.
+\]
+It is zero for every reading at rung \code{bonds} or below, one when a reading gets every difference within every group
+right, and may be negative.
+\end{definition}
+
+The held-out molecules fall into \val{within-groups} groups that hold at least two of them, \val{within-compared}
+molecules in all. Figure~\ref{fig:told} and Table~\ref{tab:told} give the shares.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\linewidth]{told}
+\caption{The share of the differences among held-out molecules made of the same atoms and bonds that the derivation's
+parts tell, at the rungs \code{productions} (circles) and \code{parent} (squares). Properties are ordered by the
+second.}
+\label{fig:told}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Within groups of held-out molecules made of the same atoms and bonds: the standard deviation of each property
+within groups, and the share of it told at each rung. The last two columns compare, over the \val{within-judged}
+held-out molecules whose group has members in the training part, the error of the best function of atoms and bonds
+(the group's training mean) with that of the reading at rung \code{parent}.}
+\label{tab:told}
+\begin{tabularx}{\linewidth}{@{}Y r rrr rr@{}}
+\toprule
+ & s.d.\ within & \multicolumn{3}{c}{explained share, by rung} & \multicolumn{2}{c}{mean absolute error} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+property & groups & productions & parent & span & group mean & parent \\
+\midrule
+atomisation energy & \val{sdwithin-energy} & \val{told-energy-productions} & \val{told-energy-parent} & \val{told-energy-span} & \val{groupmean-energy} & \val{wmae-energy-parent} \\
+zero-point energy & \val{sdwithin-zpve} & \val{told-zpve-productions} & \val{told-zpve-parent} & \val{told-zpve-span} & \val{groupmean-zpve} & \val{wmae-zpve-parent} \\
+heat capacity & \val{sdwithin-cv} & \val{told-cv-productions} & \val{told-cv-parent} & \val{told-cv-span} & \val{groupmean-cv} & \val{wmae-cv-parent} \\
+polarisability & \val{sdwithin-alpha} & \val{told-alpha-productions} & \val{told-alpha-parent} & \val{told-alpha-span} & \val{groupmean-alpha} & \val{wmae-alpha-parent} \\
+dipole moment & \val{sdwithin-mu} & \val{told-mu-productions} & \val{told-mu-parent} & \val{told-mu-span} & \val{groupmean-mu} & \val{wmae-mu-parent} \\
+HOMO & \val{sdwithin-homo} & \val{told-homo-productions} & \val{told-homo-parent} & \val{told-homo-span} & \val{groupmean-homo} & \val{wmae-homo-parent} \\
+LUMO & \val{sdwithin-lumo} & \val{told-lumo-productions} & \val{told-lumo-parent} & \val{told-lumo-span} & \val{groupmean-lumo} & \val{wmae-lumo-parent} \\
+HOMO--LUMO gap & \val{sdwithin-gap} & \val{told-gap-productions} & \val{told-gap-parent} & \val{told-gap-span} & \val{groupmean-gap} & \val{wmae-gap-parent} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three things are read off the table.
+
+\begin{enumerate}
+\item \textbf{Magnitude.} Among molecules made of exactly
+the same atoms and bonds, the atomisation energy still varies with a standard deviation of \val{sdwithin-energy}
+kJ/mol. The productions of the derivation tell \val{told-energy-productions} of those differences, and the productions
+with their parents \val{told-energy-parent}. For the zero-point energy and the heat capacity the parents tell
+\val{told-zpve-parent} and \val{told-cv-parent}.
+\item \textbf{Comparison with the best function of atoms and bonds.} The mean of a group's
+training members is the best that any function of atoms and bonds can do there. For the atomisation energy it errs by
+\val{groupmean-energy} kJ/mol; a \emph{linear} reading of the productions errs by \val{wmae-energy-productions}, and of
+the productions with their parents by \val{wmae-energy-parent}. The same holds for the zero-point energy, the heat
+capacity and the polarisability. For the HOMO and the gap the productions alone do worse than the group mean and the
+productions with their parents better; for the LUMO and the dipole neither beats it.
+\item \textbf{Order of properties.} The energies and the heat capacity are told best; the polarisability, the
+frontier orbitals and the gap about half; the dipole moment least (\val{told-mu-parent}). The order is that of how
+local each property is (Section~\ref{sec:operators}): a total energy is nearly a sum of local contributions; a
+frontier orbital energy is an edge of a spectrum and depends on how far a conjugated system reaches; a dipole moment
+is the magnitude of a vector sum whose directions a graph does not record.
+\end{enumerate}
+
+The same comparison within one formula sharpens the first point. QM9 holds \val{iso-molecules} isomers of
+\val{iso-formula}; of their held-out members (\val{iso-held-energy}) the atomisation energy deviates from its mean by
+\val{iso-mad-energy} kJ/mol on average. The reading at rung \code{bonds} errs by \val{iso-energy-bonds}, at
+\code{productions} by \val{iso-energy-productions}, at \code{parent} by \val{iso-energy-parent}: the
+derivation's parts recover four fifths of what the formula leaves open.
+
+\subsection{Model-Free Class Analysis}
+
+The readings are linear. A test with no model at all asks how far molecules that share \emph{all} the parts of a rung
+still differ. Partition QM9's molecules by equal $\varphi_r$; by Proposition~\ref{prop:nested} the partitions refine
+one another up the rungs, so the total of the squared deviations of a property from its class means can only fall.
+The table gives the standard deviation pooled over the classes of several molecules, which need not fall (the
+molecules left alone in their classes leave the pool) and does. Table~\ref{tab:classes} and
+Figure~\ref{fig:classes} give it.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Classes of QM9's molecules with equal parts at each rung, and the standard deviation of each property within
+classes of several molecules (pooled). The last row of the upper part counts molecules that are alone in their class.}
+\label{tab:classes}
+\begin{tabularx}{\linewidth}{@{}Y rrrr@{}}
+\toprule
+ & formula & bonds & productions & parent \\
+\midrule
+classes & \val{classes-formula} & \val{classes-bonds} & \val{classes-productions} & \val{classes-parent} \\
+classes of several molecules & \val{classes-several-formula} & \val{classes-several-bonds} & \val{classes-several-productions} & \val{classes-several-parent} \\
+largest class & \val{classes-largest-formula} & \val{classes-largest-bonds} & \val{classes-largest-productions} & \val{classes-largest-parent} \\
+molecules alone in their class & \val{classes-alone-formula} & \val{classes-alone-bonds} & \val{classes-alone-productions} & \val{classes-alone-parent} \\
+\midrule
+atomisation energy & \val{csd-formula-energy} & \val{csd-bonds-energy} & \val{csd-productions-energy} & \val{csd-parent-energy} \\
+zero-point energy & \val{csd-formula-zpve} & \val{csd-bonds-zpve} & \val{csd-productions-zpve} & \val{csd-parent-zpve} \\
+heat capacity & \val{csd-formula-cv} & \val{csd-bonds-cv} & \val{csd-productions-cv} & \val{csd-parent-cv} \\
+polarisability & \val{csd-formula-alpha} & \val{csd-bonds-alpha} & \val{csd-productions-alpha} & \val{csd-parent-alpha} \\
+dipole moment & \val{csd-formula-mu} & \val{csd-bonds-mu} & \val{csd-productions-mu} & \val{csd-parent-mu} \\
+HOMO & \val{csd-formula-homo} & \val{csd-bonds-homo} & \val{csd-productions-homo} & \val{csd-parent-homo} \\
+LUMO & \val{csd-formula-lumo} & \val{csd-bonds-lumo} & \val{csd-productions-lumo} & \val{csd-parent-lumo} \\
+HOMO--LUMO gap & \val{csd-formula-gap} & \val{csd-bonds-gap} & \val{csd-productions-gap} & \val{csd-parent-gap} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{classes}
+\caption{The spread of four properties among molecules that share all the parts of a rung, as a share of the
+property's standard deviation over QM9 (logarithmic scale). Each step to the right refines the classes.}
+\label{fig:classes}
+\end{figure}
+
+Two observations follow. First, the multiset of productions with their parents almost names the molecule: within
+QM9, \val{classes-alone-share-parent} of molecules are alone in their class at rung \code{parent}, against
+\val{classes-alone-share-bonds} at rung \code{bonds}. Second, where it does not, what is left is arrangement in the
+strict sense: the molecules of a class at rung \code{parent} have the same productions, each with the same parent, and
+differ only in how those pieces of tree are assembled. The spread left is small on the whole (the median range within a
+class is \val{cmedian-parent-energy} kJ/mol for the atomisation energy and \val{cmedian-parent-gap} eV for the gap) and
+large in places. The widest class in the gap holds
+\val{pair-parent-gap-lo-smiles} (QM9 \val{pair-parent-gap-lo-id}, gap \val{pair-parent-gap-lo-value} eV) and
+\val{pair-parent-gap-hi-smiles} (QM9 \val{pair-parent-gap-hi-id}, \val{pair-parent-gap-hi-value} eV): the same
+productions with the same parents, but in the first the two carbonyl groups are joined into a 1,2-dicarbonyl, a
+conjugated system, and in the second they are separated by a methylene. Conjugation is a relation between parts, made
+by where one production is attached relative to another, and the gap follows it. The widest class in the atomisation
+energy holds two tricyclic ethers, \val{pair-parent-energy-lo-smiles} and \val{pair-parent-energy-hi-smiles}, which
+differ by \val{crange-parent-energy} kJ/mol: the same pieces, closed into rings of different strain.
+
+These pairs are not counterexamples to the hypothesis that the derivation decides the property. They are
+examples for it, in the sense of degrees: two molecules with the same multiset of steps, even counting each step with
+the step it came from, but with different derivation trees, and different properties because of the difference.
+
+\subsection{Equivalence of Derivations and Duplicate Words}\label{sec:identical}
+
+\textbf{Equivalences.} Let $X_n$ be the set of molecules of Convention~\ref{conv:molecule} whose $n$ atoms are
+numbered $1, \dots, n$: labelled graphs on $\{1,\dots,n\}$. The symmetric group $S_n$ acts on $X_n$ by renumbering,
+and a molecule in the sense of this paper (a constitution) is an orbit $S_n \cdot x$. Three equivalences of molecules
+are in play in chemistry and need to be kept apart:
+\begin{description}[leftmargin=5mm,style=nextline]
+\item[constitution] numbered graphs up to renumbering: the orbits of $S_n$ on $X_n$;
+\item[configuration] constitutions with the handedness of each stereocentre and the sense of each stereogenic double
+bond: the orbits of $S_n$ on graphs with oriented stereodescriptors, where a renumbering acts on a descriptor by the sign
+of the permutation it induces on the neighbours (Section~\ref{sec:orientation}); enantiomers are then distinct, and are
+exchanged by the reflection, which reverses every descriptor;
+\item[conformation] configurations with a geometry, up to the rigid motions of space.
+\end{description}
+Derivations have their own equivalences: equality of words; equality up to renumbering; and equality up to the order of
+events that do not depend on one another (Section~\ref{sec:operators}).
+
+\begin{proposition}[completeness of the canonical invariant]\label{prop:invariant}
+Let $\rho : X_n \to W$ assign to a numbered molecule its canonical word. Then $\rho(\sigma \cdot x) = \rho(x)$ for every
+$\sigma \in S_n$, and $\rho(x) = \rho(y)$ implies $y \in S_n \cdot x$. Consequently a property $s : X_n \to Y$ factors
+as $s = \bar s \circ \rho$ if and only if $s$ is invariant under renumbering, that is, a property of the constitution.
+\end{proposition}
+
+\begin{proof}
+The first two claims are Proposition~\ref{prop:reading}(b) and (a): the word is computed from canonical ranks and
+labels only, and it spells the graph, so equal words spell isomorphic graphs. If $s$ is invariant, set
+$\bar s(w) = s(x)$ for any $x$ with $\rho(x) = w$; this is well defined by the second claim. The converse is immediate.
+\end{proof}
+
+So in this paper ``identical derivation'' means equal canonical words, and that is the same as isomorphism of
+constitutions. The grammar has quotiented by $S_n$ before it begins. Two consequences follow.
+
+\begin{corollary}\label{cor:no-isomorphic}
+Within a grammar of canonical words, no two isomorphic molecules have different derivations. A difference of property
+between two molecules with the same constitution cannot be explained by their derivations; it is a difference in
+something the constitution forgets.
+\end{corollary}
+
+The corollary separates two readings of the hypothesis. As a statement about canonical derivations of constitutions it
+says that a property is a function of the constitution, which can only fail through what the alphabet does not read.
+As a statement about derivations that carry more than the constitution (orientation, symmetry, transformations in
+space, or the history by which a molecule was in fact made) it has content: two molecules isomorphic as graphs may then
+have different derivations, and the derivation may then tell their properties apart. Section~\ref{sec:variants}
+states grammars of that kind formally and builds the first of them. Here both ends of the present grammar are measured.
+
+\textbf{Duplicate words in QM9.} \val{ident-groups} pairs of QM9's molecules share a word
+(Section~\ref{sec:corpora}). RDKit, reading the SMILES of each relaxed geometry with its stereochemistry, finds every
+pair to be one and the same molecule, given twice under two Kekulé forms and computed twice. The two computations
+agree to the precision of the archive: at most \val{ident-energy} kJ/mol in the atomisation energy, \val{ident-zpve}
+kJ/mol in the zero-point energy, \val{ident-mu} D in the dipole and \val{ident-gap} eV in the gap, one unit of the
+last digit kept. At the top of the ladder, then, the property is a function of the derivation, as
+Proposition~\ref{prop:invariant} says it must be for a property of the constitution, and the canonical reading found a
+duplication that the collection's own SMILES hid.
+
+\textbf{Duplicate words in ZINC250k.} ZINC250k keeps stereochemistry in its SMILES, and
+\val{zinc-ident-groups} groups of its molecules (\val{zinc-ident-molecules} molecules) share a word. Every pair in them
+is a pair of stereoisomers: \val{zinc-ident-enantiomers} pairs of enantiomers, and \val{zinc-ident-diastereomers} of
+diastereomers (\val{zinc-dia-centres} differing at stereocentres, \val{zinc-dia-double} at double bonds,
+\val{zinc-dia-both} at both, and \val{zinc-dia-marks} in which the two SMILES specify different numbers of marks). The collection's computed
+descriptors do not tell them apart either: logP \citep{wildman1999prediction} and QED \citep{bickerton2012quantifying}
+agree within every pair, and the synthetic accessibility score differs in \val{zinc-dia-sas-pairs} pairs of
+diastereomers by at most \val{zinc-diastereomers-sas}. These pairs are where the present derivation is too coarse. Two
+molecules that are mirror images, and that may bind a protein quite differently, receive one derivation; if the
+derivation is to decide what a molecule does, as the hypothesis asks, then a grammar that gives mirror images one
+derivation breaks the hypothesis by its definition, not by the data. The remedy is in the letters: a cone over a face
+is a simplex, and an oriented simplex carries a sign. Section~\ref{sec:orientation} builds the oriented reading and
+gives every one of these pairs two words.
+
+\subsection{Grammatical Surprise and Strain}
+
+A last reading asks whether the grammar's probabilities themselves mean anything chemical. A grammar learned from
+ZINC250k prices each held-out molecule of QM9 in bits per atom; beside it is set the molecule's strain, the part of its
+atomisation energy per atom that a reading at rung \code{bonds} does not account for. Of the \val{strain-held}
+held-out molecules, \val{strain-unseen} need a production never seen in ZINC250k. The correlation of price and strain
+is \val{strain-pearson} (Pearson) and \val{strain-spearman} (Spearman). Molecules in the cheapest tenth cost
+\val{strain-first-bits} bits per atom and lie \val{strain-first} kJ/mol per atom below the bond sum; those in the
+dearest tenth cost \val{strain-last-bits} and lie \val{strain-last} above it (Figure~\ref{fig:strain}). Under QM9's own
+grammar the correlation falls to \val{strain-own-pearson} and \val{strain-own-spearman}: QM9 is an enumeration and
+prices its strained cages as ordinary, while a grammar of drug-like molecules, which rarely contain them, finds them
+surprising. The surprise of a molecule under a grammar of what chemists make is weakly but consistently a measure of
+its strain.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{strain}
+\caption{QM9's held-out molecules in tenths of their price under the grammar of ZINC250k, against their mean strain:
+the atomisation energy per atom that a sum over bonds does not account for (negative: more stable than the sum).}
+\label{fig:strain}
+\end{figure}
+
+\subsection{Assessment of the Hypothesis}
+
+Stated with its equivalences, the hypothesis that the derivation decides the semantics comes to three findings and a
+limit.
+\begin{enumerate}
+\item At the finest level of the present grammar it holds exactly for QM9: equal canonical words, equal properties.
+This is guaranteed for any property of the constitution and is no evidence for the hypothesis beyond that.
+\item In degrees it holds strongly. A sum over the parts of the derivation tells \val{told-energy-parent} of the
+differences in atomisation energy among molecules made of the same atoms and bonds, more than any function of those
+atoms and bonds can, and the pieces of tree (a production with the production it came from) tell more than the
+productions alone for every property.
+\item The degree depends on the property in an order that a theory of locality predicts: energies most, frontier
+orbitals about half, the dipole least.
+\item The limit: two molecules that a chemist regards as different and a graph regards as the same, mirror images
+above all, receive one derivation. The hypothesis in the strong form in which it was put (isomorphic structures with
+different functions, told apart by their generation) needs derivations finer than constitutions. That is a
+requirement on the grammar, and Section~\ref{sec:variants} meets it for configurations and states how it would be
+met for symmetries and for conformations.
+\end{enumerate}

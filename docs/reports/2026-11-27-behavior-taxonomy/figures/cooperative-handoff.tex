@@ -1,0 +1,38 @@
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\small\sffamily,
+  shiftlabel/.style={font=\small\sffamily\bfseries\color{ink},align=center},
+  event/.style={draw=accent,fill=soft,rounded corners=2pt,align=center,
+    text width=29mm,minimum height=11mm,inner sep=2pt},
+  possible/.style={event,draw=ink,dashed,fill=white},
+  next/.style={-{Stealth[length=1.6mm]},draw=accent,line width=.7pt},
+  reading/.style={draw=ink,dashed,line width=.55pt},
+  interval/.style={draw=ink,line width=.65pt}]
+  \foreach \x/\name in {1.65/Friday Intake,5.35/Friday Close,9.05/Saturday Morning,12.75/Saturday Evening}{
+    \node[shiftlabel] at (\x,3.55) {\name};
+  }
+  \node[event] (request) at (1.65,2.63) {Intake records the\\requested times};
+  \node[event] (assignment) at (5.35,2.63) {Callback assigned,\\call field empty};
+  \node[event] (contact) at (9.05,2.63) {Coordinator confirms\\a collection time};
+  \node[event] (collection) at (12.75,2.63) {Member collects\\the parcel};
+  \draw[next] (request) -- (assignment);
+  \draw[next] (assignment) -- (contact);
+  \draw[next] (contact) -- (collection);
+  \node[possible] (overlooked) at (3.42,.88) {Volunteer misses\\the callback};
+  \node[possible] (unanswered) at (7.28,.88) {Volunteer calls,\\no answer};
+  \coordinate (fork) at (5.35,1.75);
+  \draw[reading] (assignment.south) -- (fork);
+  \draw[reading] (fork) -| (overlooked.north);
+  \draw[reading] (fork) -| (unanswered.north);
+  \node[anchor=west,font=\small\sffamily\bfseries\color{ink}] at (.10,-.28) {Member's Planning Time};
+  \draw[interval] (5.35,-.22) -- (12.75,-.22);
+  \foreach \x in {5.35,9.05,12.75}{\draw[interval] (\x,-.12) -- (\x,-.32);}
+  \node[anchor=north,align=center,font=\footnotesize\sffamily] at (7.20,-.33)
+    {Wait overnight for\\a confirmed time};
+  \node[anchor=north,align=center,font=\footnotesize\sffamily] at (10.90,-.33)
+    {Time available to arrange\\travel after confirmation};
+\end{tikzpicture}
+\caption{Allocation, Contact And Collection Across Three Cooperative Shifts. Solid boxes give the sequence stipulated in the hypothetical case. The dashed alternatives are both consistent with the empty callback field.}
+\label{fig:cooperative-handoff}
+\end{figure}

@@ -1,0 +1,69 @@
+\section{An Archive for Generativity}\label{sec:archive}
+
+The carriers of Section~\ref{sec:carriers} need an archive that keeps what they carry with its fixity, its provenance
+and its readings, and records what was taken up, by whom and to what effect. Archival science and digital preservation
+supply most of its mechanisms; Table~\ref{tab:requirements} states twelve requirements that the survey of that
+literature draws from them, each with the works that ground it and the part of the infrastructure that meets it or
+will. The infrastructure's foundation of archives, archeion, keeps holdings by their digests in a hash-chained journal
+that names the first entry that fails to seal, with Merkle proofs of inclusion and of consistency, arrangement by
+provenance and original order, the provenance of what was made from what after W3C PROV, chains of custody, retention
+and access by declared rules, and BagIt packages for transfer; its foundation of evidence, tekmerion, reads a finding
+under every reading of its open terms, each with its source; and the host of its project-based works keeps every run of
+a tool under the digest of its canonical form and seals each holding in the project's journal.
+
+\begin{table}[t]
+\centering\small
+\caption{Requirements of an archive of generative inheritance, after the survey of archival science and digital
+preservation, with their grounds and the parts of the infrastructure that meet them.}
+\label{tab:requirements}
+\begin{tabularx}{\textwidth}{@{}L{0.4cm}YL{4.1cm}L{3.2cm}@{}}
+\toprule
+ & Requirement & Grounds & Infrastructure \\
+\midrule
+1 & Holdings named by their content, the hash function recorded and the evidence renewed & \citet{merkle1988}; \citet{dicosmo2017}; \citet{gondrom2007}; \citet{stevens2017} & archeion's holdings and digests \\
+2 & An append-only journal with proofs of inclusion and consistency, witnessed outside its keeper & \citet{haber1991}; \citet{crosby2009}; \citet{laurie2013} & archeion's journal and Merkle proofs; witnesses planned \\
+3 & Context and order kept as relations: lineage, act, agent & \citet{muller1940}; \citet{horsman2003}; \citet{upward1996} & archeion's arrangement and provenance \\
+4 & Records stated against a versioned schema, itself kept & \citet{yeo2007}; \citet{premis2015} & archeion's datasets; kategoria's schemas \\
+5 & Readings kept apart from records, each with its sources and its reader & \citet{ketelaar2001}; \citet{buneman2001}; \citet{moreau2013} & tekmerion's construal \\
+6 & Generators kept with their origins, their products and a minimal reader & \citet{freire2008}; \citet{lorie2001}; \citet{wang2023} & This paper; the companion's grammars \\
+7 & Uptake by a declared reader, with what that reader needs & \citet{ccsds2024}; \citet{zimmerman2008}; \citet{leonelli2015} & This paper \\
+8 & Retention by declared rules, originals kept beside what is generated from them & \citet{schellenberg1956}; \citet{cook2005}; \citet{gerstgrasser2024} & archeion's retention \\
+9 & Replication among independent holders against a stated threat model & \citet{rosenthal2005}; \citet{maniatis2005} & Planned \\
+10 & Admission, description and refusal journaled, access stated as rules & \citet{schwartz2002}; \citet{lewis2020}; \citet{zou2025} & archeion's access; the studio host's journal \\
+11 & Packages for transfer, verified on receipt & \citet{kunze2018}; \citet{wilkinson2016} & archeion's BagIt packages \\
+12 & Uptake measured: which holding, by which reader, for which task, with what result & \citet{peng2011}; \citet{stodden2018}; \citet{leonelli2020} & This paper; the prototypes count reads, refusals and altered records taken up \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three requirements are new to this setting, and the model gives them a precise form.
+
+\paragraph{Generators as holdings.} A generator is kept as a holding of its own, joined to the records from which it
+was induced and to the records it later generated, so that it can be induced again when its readers change and judged
+by what it yields. Workflow provenance distinguishes the prospective record of a process from the retrospective record
+of its runs \citep{freire2008}, and a preserved decoder keeps a way of reading fixed data \citep{lorie2001}; a generator
+of a project is both at once. In the model the seed bank keeps materials, sealed, and a founder re-recognises them by
+trial development (Definition~\ref{def:carriers}(b)).
+
+\paragraph{A declared reader for each uptake.} OAIS asks an archive to define and monitor a designated community for
+whom its information stays understandable \citep{ccsds2024}. For lineages whose readers are language models that change
+with each release, the reader is declared for each uptake and kept in the record, and the criterion of uptake becomes a
+relation among a holding, a task and a reader that can be tested again when the reader changes. In the model, the
+reader is the lineage's rule of uptake, a record's transitions gaining $u$ in its material, and whether the
+transitions taken up from the commons later hold feeds the rule of trust.
+
+\paragraph{The archival function made measurable.} The four properties of the author's archival function become
+quantities \citep{huang2026archival}: \emph{exteriority}, whether a holding survives the loss of the lineage that made
+it; \emph{persistence}, the probability $a$ that it survives a generation, against the horizon a task needs;
+\emph{availability}, the probability that a reader finds and can read it, which access, integrity and the reader set;
+and the \emph{criterion of uptake}, what counts as using it. Proposition~\ref{prop:lifetime} composes them into the
+generative lifetime of what a holding carries, and the prototypes vary or count each in the ecosystem: the
+journal's persistence is swept, availability is set by access and verification, and reads, refusals and altered
+records taken up are counted, with recall measuring what the uptake yields.
+
+The archive also holds power: whoever admits, describes and destroys records shapes what later generations can
+inherit \citep{schwartz2002,derrida1995}, and an agent that reads by retrieval inherits whatever its store admits,
+records planted to mislead it included \citep{lewis2020,zou2025}. Admission to the commons of the model is exactly such
+a power, and its concentration is the subject of Propositions~\ref{prop:commons} and~\ref{prop:lockin}. An archive for
+generativity therefore journals every act of admission and refusal with its agent, states its rules of access, and
+gives those whose records are refused a hearing, as the accountable regime of the model does.

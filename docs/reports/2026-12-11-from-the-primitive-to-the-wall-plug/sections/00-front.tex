@@ -1,0 +1,28 @@
+\section*{Scope and Evidential Status}
+\addcontentsline{toc}{section}{Scope and Evidential Status}
+
+This technical note develops an integrative simulation workbench and an interval account of the energy required for a
+verified computational result. It establishes conditions under which the account attains its bounds, extends the account
+to systems of interacting devices, and applies both formulations to a reproducible computational study. The implementation,
+device models and result records are maintained in an open scientific-software repository. Reported numerical results are
+inserted into the text from the study record by a script. The manuscript is circulated as a draft for scholarly discussion
+and criticism.
+
+\textbf{Evidential status of the energy estimates.} The study uses simulations and declared engineering parameters throughout.
+Substrate dynamics follow models from the literature checked against closed forms or published results. Their computed
+energies consequently describe those models. Parameters for conversion, control, refrigeration, standby power, utilisation
+and fabrication carry explicit evidential grades: grade B denotes a value taken from a datasheet or published measurement
+with a page or section reference; grade C denotes an assumption accompanied by its justification. The resulting verdicts
+characterise the implications of these declarations. The analysis identifies which stages enter the account, which can
+determine a comparison, which remain unspecified, and how the comparison changes between the primitive and the wall plug.
+
+\textbf{Scope of the source-claim assessment.} The simulators reproduce, and then test, the numbers and claims of the author's monograph
+\emph{Emerging Computing for Climate Changes} \citep{huang2026eccc} and of the author's manuscripts on chemistry computing
+and fluid computing. Where a claim fails, the failure is attributed to the author's own text and is reported as such, at the
+author's request.
+
+\textbf{Relationship to established scholarship.} The definition of a physical computer, reservoir computing, the thermodynamics of
+computation, the energy of conversion and data movement, interval analysis and the accounting of data centres are established
+fields, and Sections~\ref{sec:dynamical}, \ref{sec:account} and~\ref{sec:hardware} state what is taken from each. Priority
+remains with their authors. This note contributes a compositional formulation: a common energy account with conditional
+exactness guarantees, its application across the simulator catalogue, and its extension to the devices supporting each substrate.

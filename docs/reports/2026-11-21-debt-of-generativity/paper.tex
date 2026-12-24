@@ -1,0 +1,119 @@
+% The Strategic Relocation of Generativity in the AI Era
+% A discussion and report paper, written directly in LaTeX. Build with build.ps1 (XeLaTeX and BibTeX).
+% Every number that reports a result is set by the macro \val from numbers.tex, which numbers.py writes from the
+% results kept in the design folder of the repository; an undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={The Strategic Relocation of Generativity in the AI Era with an Evolutionary Algorithm, and the Debt of Generativity},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Discussion paper},
+  pdfkeywords={generativity, language-model agents, evolutionary computation, authorship, human participation, technical debt, intellectual debt, epistemic dependence, relational ontology}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for the key #1}\fi}
+\input{numbers.tex}
+
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{refinement}{Refinement (proposed)}
+\newcommand{\claim}[1]{\emph{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{The Strategic Relocation of Generativity in the AI Era with an Evolutionary Algorithm, and the Debt of
+Generativity}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A person or a project is generative when it goes on yielding work that is new, that holds, and that is its own. In
+the era of language-model agents this capacity may be relocated. Once the generative materials of a person or a
+project are initialised, that is, the compact texts from which its parts can be developed again, with its record
+and its corpus, an evolutionary process that attends to knowledge of the environment may prolong that generativity
+with little further act of the person. The relocation is strategic, since its extent, its depth, the acts kept by
+the person and its rate are chosen. This discussion paper examines what such a relocation gives and what it may
+cost. Its central notion is the \textbf{debt of generativity}: the gap, in history and in relational structure,
+between a project as an evolutionary process carries it forward and its person's original project. We propose a
+refinement under which the gap is measured from the original project together with what its person has since taken
+up, so that the debt can be serviced. We read the notion in the registers of the Generative Relational framework;
+distinguish it from technical, intellectual and cognitive debt, from cognitive offloading, from collapse under
+self-reference and from epistemic dependence; separate the presence of a person in the history of a process from participation and attribution; describe five mechanisms by which it grows; and propose readings of
+it from the record of a process, provisions for servicing it, and three regimes. A report at small scale follows,
+drawn from two prototypes, one case study and four readings for error of a companion framework: an instruction to
+rewrite that a model followed only in part while its own notes reported otherwise; a project's variant of a
+classification replaced by other variants; a rule whose absence persisted through renewal; and records, the first
+draft of this paper among them, whose errors later readers found. The paper argues that the debt is the price of a
+real capacity, that design can keep it legible and bounded, and that part of it is better understood as an
+inheritance. It is circulated for discussion.
+\end{abstract}
+
+\textbf{Keywords:} generativity; language-model agents; evolutionary computation; authorship; human participation;
+technical debt; intellectual debt; epistemic dependence; relational ontology.
+
+\clearpage
+% The front note stands on one page: its unnumbered headings are set closer than those of the body.
+{\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.1ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.36\baselineskip}
+\input{sections/00-front.tex}
+\clearpage}
+\input{sections/00-foreword.tex}
+\clearpage
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\bigskip
+
+\input{sections/01-concepts.tex}
+\input{sections/02-debt.tex}
+\input{sections/03-report.tex}
+
+\appendix
+\input{sections/04-appendices.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

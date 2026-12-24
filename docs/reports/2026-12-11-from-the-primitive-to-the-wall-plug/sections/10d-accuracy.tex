@@ -1,0 +1,163 @@
+\section{Effect of Hardware Errors on Accuracy and Energy}
+\label{sec:accuracy}
+
+The comparison in Section~\ref{sec:onetask} used substrate-specific accuracy measures and an idealised photonic mesh.
+The present analysis activates hardware-error models and measures the relative error of the realised product: for the mesh, $\lVert R - A \rVert_F / \lVert A \rVert_F$ between the realised matrix $R$ and the specified matrix
+$A$, with the insertion loss removed so that the error is the matrix's departure alone; for the crossbar, the largest departure
+of a column's converted current from the ideal product $G^{\top} V$, relative to the largest ideal column. The two norms differ,
+but both are relative errors of the same product, and both can be held to one tolerance $\tau$. A result accurate to $b$ bits
+has a relative error of at most $2^{-b}$; two tolerances are used, $\tau = 2^{-6}$ and the stricter $\tau = 2^{-8}$, the latter motivated by the width
+of the baseline's int8 operands. Operand width alone does not fix the relative error of a matrix--vector product, which
+also depends on scaling and cancellation. The processor's error against the real product is not simulated here; $2^{-8}$
+is therefore a nominal comparison tolerance, not a demonstrated match of end-to-end digital and analogue errors. Every configuration is run on \val{err-seeds}
+seeds, the seed fixing the matrix, the input and the errors drawn at fabrication, and the median and range over the seeds are
+reported.
+
+\subsection{Accumulation of Fabrication Errors in the Photonic Mesh}
+
+The mesh's simulator draws, at fabrication, an independent normal error of standard deviation $\sigma$ for each phase of each
+interferometer ($\theta$ inside, $\varphi$ outside), for each of its two splitters' coupling angles, and for each output's phase.
+It was run at $N = \val{err-mesh-sizes}$ modes with $\sigma = 0$, \val{err-mesh-sigmas}~rad, the same $\sigma$ for phases and
+splitters. With $\sigma = 0$ the realised matrix equals the specified one to rounding (an error of at most \val{err-mesh-zero}),
+which checks the decomposition. With $\sigma > 0$ the median error grows with $\sigma$ at every size and with the size at every
+$\sigma$ (panel~(a) of Figure~\ref{fig:errors}). It is close to $c\, \sigma \sqrt N$ throughout: the median divided by $\sigma
+\sqrt N$ lies between \val{err-mesh-c-lo} and \val{err-mesh-c-hi} over every size and $\sigma$, rising slowly from
+\val{err-mesh-c-first} at 4 modes to \val{err-mesh-c-last} at 32. The law follows from the mesh's structure.
+
+\begin{remark}[First-order law of the mesh's error]
+Let a unitary $U$ be realised by a rectangular mesh of $N(N-1)/2$ interferometers and $N$ output phases, and perturb each of its
+parameters independently by an error of mean zero and variance $\sigma^2$. A parameter enters $U$ through a $2 \times 2$ block
+between unitary factors, which preserve the Frobenius norm, so $\lVert \partial U / \partial x \rVert_F$ equals the block's: 1 for
+a phase on one arm, since $\partial_\theta \operatorname{diag}(e^{i\theta}, 1) = \operatorname{diag}(i e^{i\theta}, 0)$, and
+$\sqrt 2$ for a coupler's angle, whose block $\big(\begin{smallmatrix} \cos\alpha & i \sin\alpha \\ i \sin\alpha &
+\cos\alpha\end{smallmatrix}\big)$ has a derivative of norm $\sqrt 2$ at every $\alpha$. Each interferometer therefore contributes
+$1 + 1 + 2 + 2 = 6$ and each output phase 1, and to first order
+\[
+\mathbb E\, \lVert \delta U \rVert_F^2 = \sigma^2 \Big( 6\, \frac{N(N-1)}{2} + N \Big) = \sigma^2 N (3N - 2).
+\]
+A general matrix $A = W D V^{\dagger}$ is realised by two such meshes and an exact diagonal $D$, and $\delta A = \delta W\, D
+V^{\dagger} + W D\, \delta V^{\dagger}$ to first order, the two terms uncorrelated. If the perturbation is spread evenly over the
+directions of the unitary group, $\mathbb E \lVert \delta W D \rVert_F^2 = \mathbb E \lVert \delta W \rVert_F^2\, \lVert D
+\rVert_F^2 / N$, and since $\lVert A \rVert_F = \lVert D \rVert_F$,
+\[
+\Big( \mathbb E\, \frac{\lVert \delta A \rVert_F^2}{\lVert A \rVert_F^2} \Big)^{1/2} = \sigma \sqrt{2(3N - 2)}
+= c(N)\, \sigma \sqrt N, \qquad c(N) = \sqrt{2(3N-2)/N} \to \sqrt 6,
+\]
+with $c(4) = \val{err-mesh-law-4}$ and $c(32) = \val{err-mesh-law-32}$. The assumption of even spread is an approximation, not a
+theorem. Against the simulations it holds to within \val{err-mesh-law-dev}: the root mean square of the error over the seeds,
+divided by $\sigma \sqrt N$, departs from $c(N)$ by at most that much at every size for $\sigma \le 0.02$. At $\sigma = 0.05$ the
+first order begins to fail, and the error grows more slowly than the law.
+\end{remark}
+
+The first-order law gives an approximate design criterion for the root-mean-square relative error. For an RMS target
+$\tau$, it suggests $\sigma \le \tau / (c \sqrt N)$ for the standard deviation of the fabrication errors: for $\tau = 2^{-6}$, about \val{err-mesh-need-4}~rad at 4 modes and \val{err-mesh-need-32}~rad
+at 32, with the largest $c$ observed. At $\sigma = 0.002$~rad the median error is \val{err-mesh-002-8} at 8 modes, within
+$2^{-6}$, and \val{err-mesh-002-16} at 16, beyond it; at $\sigma = 0.05$~rad it is \val{err-mesh-05-4} at 4 modes and
+\val{err-mesh-05-32} at 32. Because the bound falls as $1/\sqrt N$, a mesh that is accurate enough at one width is not accurate
+enough at four times that width unless its errors halve. The energy account of Section~\ref{sec:onetask} does not depend on
+$\sigma$, since the heaters hold the same commanded phases whatever errors fabrication left; it books the energy of a product
+whose accuracy is set by the fabrication. Correcting these errors by calibration, by measuring each interferometer and adjusting
+its commands, belongs to the \stage{control} stage. The recorded profile already includes a generic periodic
+\code{calibration\_energy} and a \code{results\_per\_calibration} term. It supplies no relation between those charges and
+the residual fabrication-error standard deviation, so the energy required to meet a specified accuracy remains unresolved.
+The criterion concerns an ensemble RMS error; it provides no deterministic bound on every fabricated parameter or on an
+individual product.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{errors.pdf}
+\caption{The accuracy of the realised product with each substrate's errors switched on, the median of \val{err-seeds} seeds and
+their range; the dashed line is $2^{-6}$. (a) The mesh's relative error against its size for each standard deviation $\sigma$ of
+its phase and splitter errors, with the law $2.4\, \sigma \sqrt N$ dotted. (b) The crossbar's worst column error against its
+tile's side for each spread $\sigma$ of $\ln G$, with an 8-bit converter. (c) The crossbar's error against its side for each
+width of its converter, with no spread. (d) The crossbar's ratio to the int8 processor at the wall plug with its converter's
+width pinned, the range for each width at each side, rings marking the least width that holds the error within $2^{-6}$.}
+\label{fig:errors}
+\end{figure}
+
+\subsection{Crossbar Error from Conductance Spread and Quantisation}
+
+The crossbar's simulator programs a tile of conductances drawn uniformly between its bounds, reads it with signed voltages
+through its wires, and converts each column's current with a converter whose full scale is set for the worst case, $n g_{\max}$
+times the largest voltage. Two errors were switched on in turn: a spread of the conductances from one programming to the next,
+$\ln G \mapsto \ln G + \sigma Z$ with $\sigma = 0$, \val{err-xb-spreads}, at an 8-bit converter; and the converter's width, at
+\val{err-xb-bits} bits with no spread. Sides of \val{err-xb-sizes} were run. The wires' drop adds at most \val{err-xb-wire} at any
+size, well within either tolerance, and is not considered further.
+
+With no spread the error is the converter's rounding, and it grows with the side, from a median of \val{err-xb-0-first} at 4 to
+\val{err-xb-0-last} at 64 (panel~(b)), for the reason given in Section~\ref{sec:size}: the full scale grows as $n$ while a
+column's current from signed inputs grows as $\sqrt n$. The spread adds an error that hardly depends on the side. A column's
+current is a sum of $n$ terms whose signs vary; each cell's spread perturbs its term in proportion, so the column's error grows
+as $\sqrt n$ like the column itself, and their ratio does not grow. At $\sigma = 0.1$ the median error lies between
+\val{err-xb-01-lo} and \val{err-xb-01-hi} at every side, and at $\sigma = 0.2$ between \val{err-xb-02-lo} and
+\val{err-xb-02-hi}. Already at $\sigma = 0.02$ the median exceeds $2^{-6}$ at every side. A spread of the conductances therefore
+sets a floor that no width of converter lowers; the converter's width governs only the error of a tile programmed exactly.
+
+Panel~(c) gives that error against the converter's width. Each two bits more lower the error, by about a factor of four, at
+every side, and the least width that holds the error within $2^{-6}$ grows with the side: \val{ma-least-4} bits at 4,
+\val{ma-least-8} bits from 8 to 32 and \val{ma-least-64} bits at 64. Within $2^{-8}$ it is 10 bits at 4 and 12 bits at 8 and
+16; at sides of 32 and 64 even 12 bits leave \val{ma-12-32} and \val{ma-12-64}, so that the stricter tolerance is out of reach
+of the widths studied.
+
+\subsection{Energy Comparisons at Matched Accuracy}
+
+A wider converter costs more energy. In the account a converter's energy per sample is Walden's figure of merit times
+$2^{b}$ (Appendix~\ref{app:formulas}), so every two bits multiply the output converters' part of the \stage{readout} stage by
+four. To compare the crossbar with the processor at matched accuracy, its account was booked again with its output converter's
+width pinned at each $b$, in the run and in the profile together, against the same int8 product as in Section~\ref{sec:onetask}.
+Table~\ref{tab:matched} and panel~(d) give the results.
+
+\begin{table}[!t]
+\centering\small
+\caption{The crossbar at matched accuracy: for each side $N$ and width $b$ of its converter, the worst column error in per cent
+(no spread; in bold, the least width that holds it within $2^{-6}$, 1.56\%) and the verdict at the wall plug against the int8
+processor with the low end of its ratio.}
+\label{tab:matched}
+\begin{tabular}{@{}rllllllll@{}}
+\toprule
+& \multicolumn{2}{l}{6 bits} & \multicolumn{2}{l}{8 bits} & \multicolumn{2}{l}{10 bits} & \multicolumn{2}{l}{12 bits} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+$N$ & Error & Verdict & Error & Verdict & Error & Verdict & Error & Verdict \\
+\midrule
+\tablebody{tables/matched.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Matching the converter width to the tolerance changes the interpretation of the energy advantage. At the least width that
+holds $2^{-6}$, the crossbar is superior at every side, with the low end of
+its ratio \val{ma-least-4-lo} at 4, \val{ma-least-32-lo} at 32 and \val{ma-least-64-lo} at 64; these verdicts stand on what is
+declared, since the crossbar's profile omits its energy of making. The cost of accuracy is largest where the tile is
+smallest. At a side of 4 the converters are a large share of the account, and the low end of the ratio falls from
+\val{ma-4-6-lo} at 6 bits to \val{ma-4-12-lo} at 12; the verdicts at 10 and 12 bits are undecided, and booking the crossbar's
+missing \stage{embodied} stage could only lower its ratio further. In all, \val{ma-undecided} are undecided. At
+$\tau = 2^{-8}$, the nominal tolerance motivated by the processor's operand width, the crossbar is undecided at sides of 4 and 8, superior
+at 16 with a low end of \val{ma-16-12-lo}, and cannot reach the tolerance at 32 and 64 within 12 bits. Its advantage at those
+sides, as Section~\ref{sec:onetask} reports it, is established at a looser tolerance than the nominal eight-bit reference criterion.
+
+These verdicts concern a tile programmed exactly. With a spread of $\sigma = 0.02$ no width reaches $2^{-6}$ at any side, and
+the matched comparison then requires the energy of correcting the spread: programming with verification, repeated until each
+cell lies within its tolerance. The recorded account includes generic programming/calibration charges in
+\stage{control}, but those charges are not coupled to the conductance spread or to the number of verification attempts
+needed to meet the tolerance.
+
+\subsection{Limits of Accuracy Assessment in the Lossy Optical Model}
+
+The lossy product of ch.~33 provides an analytical energy and photon-budget model. Its precision is defined by the
+number of bits supported by the detected light,
+\val{one-wall-bits} at every width (Section~\ref{sec:onetask}). The model contains neither an explicit matrix nor a realised product, so it supplies no simulated error to compare at
+matched accuracy. An error model would require, at the least, the mesh's errors of fabrication (for
+which the law above is one candidate), the laser's relative intensity noise and the detectors' noise, each with its own effect on
+the bits supported.
+
+\subsection{Calibration Requirements for Substrate Selection}
+
+Accuracy constraints distinguish the hardware requirements left unresolved by the energy intervals of
+Section~\ref{sec:onetask}. The mesh's accuracy is set by
+its fabrication: the first-order RMS relative error grows as $\sqrt N$. At 32 modes, an RMS target of $2^{-6}$
+suggests a fabrication-error standard deviation of approximately \val{err-mesh-need-32}~rad under the stated approximation.
+The recorded generic calibration cost does not determine the energy needed to attain that residual error. The crossbar's accuracy is set by
+its converter when its cells are exact, and by its cells' spread otherwise; at a tolerance of $2^{-6}$ it is superior at every
+side, and at $2^{-8}$ it is undecided at sides of 4 and 8, superior at 16 and out of reach at 32 and 64. Choosing between these substrates requires accuracy-dependent cost models for phase calibration and verified
+conductance programming. The existing generic control charges do not resolve those dependencies. Measurements of these
+mechanisms can therefore refine the comparisons of Section~\ref{sec:moves}.

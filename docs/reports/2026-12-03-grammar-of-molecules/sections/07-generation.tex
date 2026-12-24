@@ -1,0 +1,127 @@
+\section{Sampling Evaluation}\label{sec:generation}
+
+\subsection{Protocol}
+
+From each collection's training part, six grammars are learned: the levels \code{face}, \code{parent}, \code{span} and
+\code{span}$+$\code{room} unconditioned, and \code{span}$+$\code{room} and \code{span}$+$\code{room}$+$\code{size}
+conditioned on what fits. From each, 30,000 words are drawn with a fixed seed. A word that reaches 200 atoms without
+closing its last face is stopped and counted as unfinished. A complete word either spells a molecule or overloads an
+atom; the study writes the molecules it spells as SMILES.
+
+What the study wrote is then judged by an independent toolkit, RDKit \citep{rdkit}, which parses and sanitises every
+molecule again and computes the measures. Uniqueness and novelty are counted by RDKit's canonical SMILES; novelty
+is against the whole training part. The drawn molecules are compared with \val{j-moses-reference} held-out molecules of
+the same collection by Wasserstein distances between the laws of their sizes, ring counts, log P and QED; by the total
+variation between the laws of ring sizes and of elements; by the cosine similarity of the counts of BRICS fragments
+\citep{degen2008art} and of Bemis--Murcko scaffolds \citep{bemis1996properties}, the measures Frag and Scaf of MOSES
+\citep{polykovskiy2020moses}, computed here rather than by the MOSES package; and by the Fréchet ChemNet distance
+\citep{preuer2018frechet} between at most 10,000 drawn molecules and the reference. As a scale for each measure, a second
+set of 10,000 held-out molecules is compared with the first in the same way.
+
+\subsection{Agreement with the Independent Toolkit}
+
+RDKit accepts every one of the \val{j-written-total} molecules the study wrote, and its count of distinct molecules in
+each of the eighteen sets of samples equals the study's own count by its key. For the conditioned grammars no complete
+word overloads an atom, as Proposition~\ref{prop:validity} requires; their only failures are words that are stopped
+unfinished.
+
+\subsection{Results}
+
+Table~\ref{tab:samples} gives the measures for each collection and grammar.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Molecules drawn from each grammar (30,000 words), judged by RDKit against molecules held out. Valid: complete
+words that spell a molecule, as a share of all words drawn. Unique and novel: shares of valid and of unique molecules.
+$W_1$: Wasserstein distance of the number of atoms. The last row of each block compares two sets of held-out molecules
+with each other.}
+\label{tab:samples}
+\begin{tabularx}{\linewidth}{@{}Y rrrrrrrr@{}}
+\toprule
+grammar & unfinished & valid & unique & novel & atoms & $W_1$ atoms & FCD & Scaf \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{QM9} (held-out mean \val{heldout-atoms-qm9} atoms)} \\
+face & \val{j-qm9-face-unfinished} & \val{j-qm9-face-validity} & \val{j-qm9-face-uniqueness} & \val{j-qm9-face-novelamongunique} & \val{j-qm9-face-meanatoms} & \val{j-qm9-face-w1atoms} & \val{j-qm9-face-fcd} & \val{j-qm9-face-scaf} \\
+parent & \val{j-qm9-parent-unfinished} & \val{j-qm9-parent-validity} & \val{j-qm9-parent-uniqueness} & \val{j-qm9-parent-novelamongunique} & \val{j-qm9-parent-meanatoms} & \val{j-qm9-parent-w1atoms} & \val{j-qm9-parent-fcd} & \val{j-qm9-parent-scaf} \\
+span & \val{j-qm9-span-unfinished} & \val{j-qm9-span-validity} & \val{j-qm9-span-uniqueness} & \val{j-qm9-span-novelamongunique} & \val{j-qm9-span-meanatoms} & \val{j-qm9-span-w1atoms} & \val{j-qm9-span-fcd} & \val{j-qm9-span-scaf} \\
+span, room & \val{j-qm9-spanroom-unfinished} & \val{j-qm9-spanroom-validity} & \val{j-qm9-spanroom-uniqueness} & \val{j-qm9-spanroom-novelamongunique} & \val{j-qm9-spanroom-meanatoms} & \val{j-qm9-spanroom-w1atoms} & \val{j-qm9-spanroom-fcd} & \val{j-qm9-spanroom-scaf} \\
+\quad conditioned & \val{j-qm9-fits-unfinished} & \val{j-qm9-fits-validity} & \val{j-qm9-fits-uniqueness} & \val{j-qm9-fits-novelamongunique} & \val{j-qm9-fits-meanatoms} & \val{j-qm9-fits-w1atoms} & \val{j-qm9-fits-fcd} & \val{j-qm9-fits-scaf} \\
+\quad $+$ size & \val{j-qm9-sizefits-unfinished} & \val{j-qm9-sizefits-validity} & \val{j-qm9-sizefits-uniqueness} & \val{j-qm9-sizefits-novelamongunique} & \val{j-qm9-sizefits-meanatoms} & \val{j-qm9-sizefits-w1atoms} & \val{j-qm9-sizefits-fcd} & \val{j-qm9-sizefits-scaf} \\
+held out & & & & & \val{j-qm9-heldout-meanatoms} & \val{j-qm9-heldout-w1atoms} & \val{j-qm9-heldout-fcd} & \val{j-qm9-heldout-scaf} \\
+\addlinespace
+\multicolumn{9}{@{}l}{\textit{ZINC250k} (held-out mean \val{heldout-atoms-zinc} atoms)} \\
+face & \val{j-zinc-face-unfinished} & \val{j-zinc-face-validity} & \val{j-zinc-face-uniqueness} & \val{j-zinc-face-novelamongunique} & \val{j-zinc-face-meanatoms} & \val{j-zinc-face-w1atoms} & \val{j-zinc-face-fcd} & \val{j-zinc-face-scaf} \\
+parent & \val{j-zinc-parent-unfinished} & \val{j-zinc-parent-validity} & \val{j-zinc-parent-uniqueness} & \val{j-zinc-parent-novelamongunique} & \val{j-zinc-parent-meanatoms} & \val{j-zinc-parent-w1atoms} & \val{j-zinc-parent-fcd} & \val{j-zinc-parent-scaf} \\
+span & \val{j-zinc-span-unfinished} & \val{j-zinc-span-validity} & \val{j-zinc-span-uniqueness} & \val{j-zinc-span-novelamongunique} & \val{j-zinc-span-meanatoms} & \val{j-zinc-span-w1atoms} & \val{j-zinc-span-fcd} & \val{j-zinc-span-scaf} \\
+span, room & \val{j-zinc-spanroom-unfinished} & \val{j-zinc-spanroom-validity} & \val{j-zinc-spanroom-uniqueness} & \val{j-zinc-spanroom-novelamongunique} & \val{j-zinc-spanroom-meanatoms} & \val{j-zinc-spanroom-w1atoms} & \val{j-zinc-spanroom-fcd} & \val{j-zinc-spanroom-scaf} \\
+\quad conditioned & \val{j-zinc-fits-unfinished} & \val{j-zinc-fits-validity} & \val{j-zinc-fits-uniqueness} & \val{j-zinc-fits-novelamongunique} & \val{j-zinc-fits-meanatoms} & \val{j-zinc-fits-w1atoms} & \val{j-zinc-fits-fcd} & \val{j-zinc-fits-scaf} \\
+\quad $+$ size & \val{j-zinc-sizefits-unfinished} & \val{j-zinc-sizefits-validity} & \val{j-zinc-sizefits-uniqueness} & \val{j-zinc-sizefits-novelamongunique} & \val{j-zinc-sizefits-meanatoms} & \val{j-zinc-sizefits-w1atoms} & \val{j-zinc-sizefits-fcd} & \val{j-zinc-sizefits-scaf} \\
+held out & & & & & \val{j-zinc-heldout-meanatoms} & \val{j-zinc-heldout-w1atoms} & \val{j-zinc-heldout-fcd} & \val{j-zinc-heldout-scaf} \\
+\addlinespace
+\multicolumn{9}{@{}l}{\textit{MOSES} (held-out mean \val{heldout-atoms-moses} atoms)} \\
+face & \val{j-moses-face-unfinished} & \val{j-moses-face-validity} & \val{j-moses-face-uniqueness} & \val{j-moses-face-novelamongunique} & \val{j-moses-face-meanatoms} & \val{j-moses-face-w1atoms} & \val{j-moses-face-fcd} & \val{j-moses-face-scaf} \\
+parent & \val{j-moses-parent-unfinished} & \val{j-moses-parent-validity} & \val{j-moses-parent-uniqueness} & \val{j-moses-parent-novelamongunique} & \val{j-moses-parent-meanatoms} & \val{j-moses-parent-w1atoms} & \val{j-moses-parent-fcd} & \val{j-moses-parent-scaf} \\
+span & \val{j-moses-span-unfinished} & \val{j-moses-span-validity} & \val{j-moses-span-uniqueness} & \val{j-moses-span-novelamongunique} & \val{j-moses-span-meanatoms} & \val{j-moses-span-w1atoms} & \val{j-moses-span-fcd} & \val{j-moses-span-scaf} \\
+span, room & \val{j-moses-spanroom-unfinished} & \val{j-moses-spanroom-validity} & \val{j-moses-spanroom-uniqueness} & \val{j-moses-spanroom-novelamongunique} & \val{j-moses-spanroom-meanatoms} & \val{j-moses-spanroom-w1atoms} & \val{j-moses-spanroom-fcd} & \val{j-moses-spanroom-scaf} \\
+\quad conditioned & \val{j-moses-fits-unfinished} & \val{j-moses-fits-validity} & \val{j-moses-fits-uniqueness} & \val{j-moses-fits-novelamongunique} & \val{j-moses-fits-meanatoms} & \val{j-moses-fits-w1atoms} & \val{j-moses-fits-fcd} & \val{j-moses-fits-scaf} \\
+\quad $+$ size & \val{j-moses-sizefits-unfinished} & \val{j-moses-sizefits-validity} & \val{j-moses-sizefits-uniqueness} & \val{j-moses-sizefits-novelamongunique} & \val{j-moses-sizefits-meanatoms} & \val{j-moses-sizefits-w1atoms} & \val{j-moses-sizefits-fcd} & \val{j-moses-sizefits-scaf} \\
+held out & & & & & \val{j-moses-heldout-meanatoms} & \val{j-moses-heldout-w1atoms} & \val{j-moses-heldout-fcd} & \val{j-moses-heldout-scaf} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{sizes}
+\caption{The law of the number of atoms of molecules held out (grey), and of molecules drawn from the conditioned
+grammar of span and room (solid) and of span, room and size (dashed), up to 30 atoms for QM9 and 60 for the others; in
+those two panels the last point gathers the molecules of 60 atoms or more.}
+\label{fig:sizes}
+\end{figure}
+
+\textbf{Sizes.} The grammars of the lower levels draw molecules far too small: the context-free grammar's molecules
+have \val{j-moses-face-meanatoms} atoms on average where MOSES's have \val{j-moses-heldout-meanatoms}. This is the
+breadth of Proposition~\ref{prop:branching} at work: the mean size is right only in expectation over a law dominated
+by words that close at once and a few that run on. Valence and ring length, read from the molecule so far, move the
+mean much closer (\val{j-moses-fits-meanatoms}) but leave the law broad (Figure~\ref{fig:sizes}). The size level
+moves the body of the law onto the collection's: the Wasserstein distance of sizes falls from
+\val{j-moses-fits-w1atoms} to \val{j-moses-sizefits-w1atoms} atoms on MOSES, from \val{j-zinc-fits-w1atoms} to
+\val{j-zinc-sizefits-w1atoms} on ZINC250k and from \val{j-qm9-fits-w1atoms} to \val{j-qm9-sizefits-w1atoms} on QM9. It
+does not mend the tail. A word that has grown past every size seen in learning reads a size it has never been told
+about, the law backs off to the local levels, and nothing tells it to stop; \val{j-moses-sizefits-unfinished} of MOSES's
+words, \val{j-zinc-sizefits-unfinished} of ZINC250k's and \val{j-qm9-sizefits-unfinished} of QM9's are stopped at 200
+atoms. A size that counts beyond forty, or a backoff that treats a size never seen as ``past the largest'', would be
+the next repair.
+
+\textbf{Validity and repetition.} Unconditioned grammars of the parent and the span levels overload an atom in between
+\val{j-qm9-parent-nomolecule} (QM9) and \val{j-moses-parent-nomolecule} (MOSES) of their words, because the parent says where a fan stands but not how full its atoms are. Reading the valence
+left brings validity above nine tenths, and conditioning makes every complete word valid. The context-free grammar
+repeats itself (few distinct molecules, mostly of one or two atoms); uniqueness rises with the parent, with the valence left and most with the size, while the
+span alone leaves it as it was: \val{j-moses-sizefits-uniqueness} of MOSES's valid molecules are distinct, and
+\val{j-moses-sizefits-novelamongunique} of the distinct ones are not in the training part. On QM9 only
+\val{j-qm9-sizefits-novelamongunique} are novel, as expected of an enumeration whose molecules a good grammar of nine
+atoms must keep finding.
+
+\textbf{Distribution.} The Fréchet ChemNet distance falls with each level of context (conditioning changes it
+little), to \val{j-moses-sizefits-fcd} on MOSES with
+the size level, against \val{j-moses-heldout-fcd} between two sets of held-out molecules; Frag and Scaf rise towards the
+held-out values. In the drug-like collections the law of ring sizes is nearly right from the level of the
+span on (its total variation from the held-out law falls from \val{j-moses-parent-tvringsizes} to
+\val{j-moses-span-tvringsizes} on MOSES), and the law of elements from the parent on, which is what a grammar that
+knows ring lengths should achieve. What remains is mostly the size law's tail and the
+long-range composition of drug-like molecules (how many rings a molecule carries, and where its heteroatoms are),
+which no local context sees.
+
+\subsection{Comparison with Published Models}
+
+\citet{vignac2023digress} report, under the MOSES protocol, validity, uniqueness, novelty and FCD of
+97.7\%, 99.8\%, 69.5\% and 0.57 for a SMILES variational autoencoder, 100\%, 100\%,
+99.9\% and 1.00 for the junction-tree autoencoder \citep{jin2018junction}, and 85.7\%, 100\%, 95.0\% and 1.19 for
+DiGress itself. The richest grammar here gives \val{j-moses-sizefits-validity} valid (all of its complete words),
+\val{j-moses-sizefits-uniqueness} unique, \val{j-moses-sizefits-novelamongunique} novel and an FCD of
+\val{j-moses-sizefits-fcd}. The protocols differ (MOSES computes FCD on 30,000 molecules against its test set, here on
+at most 10,000 against 10,000 held-out ones, which scales FCD up), but not by enough to change the reading: in validity
+and novelty the grammar is comparable to the neural models; in uniqueness it is somewhat behind them, and in
+distribution far behind. That is consistent
+with the ladder of Section~\ref{sec:ladder}: a local grammar captures the syntax of molecules and not the long-range
+statistics of what chemists choose to make.

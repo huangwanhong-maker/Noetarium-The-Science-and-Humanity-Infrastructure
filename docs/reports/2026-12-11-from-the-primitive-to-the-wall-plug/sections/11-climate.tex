@@ -1,0 +1,120 @@
+\section{Implications for Climate-Related Computing}
+\label{sec:climate}
+
+\subsection{Computational Roles with Potential System-Level Benefits}
+
+The study identifies the accounting conditions under which emerging substrates could reduce the energy required for
+climate-related computation. Its verdicts remain conditional on the specified models, tasks and engineering parameters.
+The following application roles connect those conditions to identifiable sources of system energy.
+
+\paragraph{Sensor-side processing.} Climate observation requires instruments, converters and communication
+links. At this boundary, the relevant digital comparator is the sensor's conversion and processing chain. Optical compression,
+chemical warning signals and threshold biosensors can process physical inputs before conversion, reducing the conversions and
+transferred bits included in that chain. In the declared pre-converter optical account of Section~\ref{sec:claims}, the
+wall-plug advantage follows from reduced readout demand. Under the scaling assumptions of Section~\ref{sec:size}, optical cost
+remains fixed while digital work grows with frame area: the lower ratio bound changes from \val{pre-lo-16}, an undecided
+comparison at 16 pixels per side, to \val{pre-lo-256} at 256. The prospective benefit therefore depends on instrument resolution
+and on maintaining the modelled optical accuracy as resolution increases.
+
+\paragraph{Sampling with explicit precision and memory requirements.} Ensemble methods and uncertainty quantification require
+random samples and can tolerate controlled numerical imprecision. The reduced-precision arguments of
+\citet{palmer2014more,palmer2015build} and \citet{duben2014benchmark} motivate investigation of probabilistic and analogue
+substrates for these tasks. The p-bit model has a superior wall-plug verdict under its declarations, but accounting for weight
+access reduces the claimed core advantage of 1\,200 to \val{pbits-advantage}. Memory access becomes increasingly important as
+problem size grows: reading longer coupling rows reduces the lower ratio bound from \val{pbits-lo-6} at 6 spins to
+\val{pbits-lo-20} at 20, with the verdict remaining superior over this range.
+
+\paragraph{Physical analogues as experimental systems.} A rotating annulus physically realises baroclinic instability, while
+a two-box overturning system exhibits latching dynamics. Such systems provide experimental access to phenomena whose
+representation in numerical models depends on closure and discretisation assumptions (Section~\ref{sec:dynamical}). Their
+scientific role continues the use of laboratory analogues of the atmosphere and ocean
+\citep{fultz1959studies,hide1975sloping}. An energy comparison with a numerical solver addresses computational efficiency;
+assessment of an analogue experiment additionally concerns the physical behaviour it makes observable.
+
+\paragraph{Readout from systems already in operation.} Droop-controlled grids encode aggregate power deficits, district-heating
+loops retain delayed inputs, and seismic coda carries information about subsurface conditions. When the physical process runs
+for another purpose, an explicitly marginal account can allocate the added sensors, converters, links and controllers to the
+computational task. Declaring zero additional drive or idle energy then requires the corresponding operating demand to remain
+unchanged by that task. The accounting boundary and this marginal attribution must accompany the result.
+
+\paragraph{Matrix operations with matched accuracy.} Matrix products arise in learned emulators and numerical weather models.
+Interferometer meshes and memristive crossbars implement these operations through their physical transfer relations. The
+mesh has a complete superior profile verdict in this study, while its assembled bench has an undecided verdict
+(Section~\ref{sec:systems}). The engineering requirement is therefore to keep control, conversion and thermal stabilisation
+below the energy saved by the matrix operation.
+
+Increasing width spreads converter demand over more operations, improving the declared mesh and crossbar energy ratios.
+Accuracy constrains this scaling: the crossbar's error increases from \val{xb-err-4} to \val{xb-err-64} over the studied range,
+and independent small fabrication errors yield a first-order root-mean-square mesh estimate proportional to $\sigma\sqrt N$ (Section~\ref{sec:accuracy}). At a simulated analogue-error target
+of $2^{-6}$, the crossbar remains superior against its declared digital energy baseline at every studied size, requiring \val{ma-least-64} conversion bits at width 64. At
+$2^{-8}$, the verdict is undecided at widths 4 and 8, and the tolerance is unattainable at widths 32 and 64 within the converter
+widths studied. Optical attenuation introduces a separate limit: the product of chapter~33 is superior up to width
+\val{wall-last-sup} and inferior from \val{wall-first-inf}. A fixed emulator also permits a specialised digital circuit, against
+which all superior verdicts in the present scenarios disappear (Section~\ref{sec:moves}).
+
+The common matrix task establishes superior processor comparisons for the three optical and memristive implementations, yet
+leaves their pairwise ordering undecided on the declared intervals. At explicitly matched error targets (Section~\ref{sec:accuracy}),
+comparison of the mesh and crossbar depends on accuracy-dependent calibration and programming requirements beyond the
+generic control charges already present in their profiles (Section~\ref{sec:accuracy}).
+
+\subsection{Digital Algorithm and Hardware Selection Define the Baseline}
+
+The reference processor is a scalar 45~nm core. Modern accelerators reduce arithmetic and data-movement energy, while algorithmic
+changes alter the computation required for a forecast. Learned models support medium-range weather forecasting with lower computational requirements than the physical-model
+integration used for comparison \citep{bi2023accurate,lam2023learning}; hybrid
+models combine differentiable dynamics with learned physical parameterisations \citep{kochkov2024neural}. A meaningful substrate
+comparison therefore requires a current digital method matched to the same verified result.
+
+The 45~nm reference provides a favourable comparison for the emerging substrates studied here. Its wall-plug account is
+lower in \val{vp-inferior} of the \val{fr-compared} comparisons. Section~\ref{sec:moves} quantifies the robustness of the superior verdicts to
+improvement of the baseline. A superior verdict's lower ratio bound gives the factor by which the complete baseline account
+can improve before that verdict is overturned: \val{imp-all-10-sup} of \val{vp-superior} superior verdicts survive a tenfold
+reduction, \val{imp-all-100-sup} survives a hundredfold reduction, and none survives the declared specialised-circuit scenario.
+Improving baseline arithmetic alone by a factor of one thousand leaves the verdicts unchanged because arithmetic contributes
+at most \val{bl-core-hi-max} of its account. The comparisons are therefore particularly sensitive to baseline overheads.
+
+\subsection{Emissions Assessment Requires an Extended Environmental Boundary}
+
+Converting energy per result into emissions requires the electricity supply's carbon intensity, its variation across place
+and time, and the device's life cycle. Embodied carbon is a growing component of computing's footprint
+\citep{gupta2021chasing}; changes in the frequency of computation also affect total demand. The present account includes an
+energy stage for device fabrication. An emissions assessment additionally requires carbon-intensity and life-cycle data beyond
+the current profiles.
+
+\subsection{Measurement Priorities Follow the Sensitivity of Verdicts}
+
+The sensitivity analyses identify controller power, standby power, utilisation, consumables and fabrication energy as
+measurement targets (Section~\ref{sec:primitive}). These quantities can be investigated through setup-level power readings,
+usage logs and material inventories. Device-level priorities are the photonic bench's FPGA and converters, the refrigerator's
+pulse tube and gas-handling equipment, and the incubator's heater and camera. Replacing the influential grade-C declarations
+with measured values would constrain the verdicts directly.
+
+The displaced processor's utilisation is the parameter whose measurement narrows the energy ratio most in
+\val{meas-best-bu} of \val{fr-compared} comparisons. Its influence exceeds that of substrate utilisation under the study's
+scenarios (Section~\ref{sec:moves}). Among \val{vp-undecided} undecided verdicts, \val{meas-could} could be resolved by measuring
+a single parameter, conditional on the measured value. Every such case also admits outcomes that leave the verdict undecided.
+
+\subsection{Reporting Requirements for Comparative Energy Claims}
+
+A reproducible claim of lower computational energy should specify the following elements.
+
+\begin{enumerate}
+  \item Define the computation through its task, encoding and readout classes, tolerance and verification procedure
+  (Definition~\ref{def:computer}).
+  \item Account for one verified result, including the repetitions required to obtain it.
+  \item Identify every included and omitted stage, and attach a grade and source to each parameter. Preserve the distinction
+  between an unspecified stage and an explicitly justified zero cost.
+  \item Report both core and wall-plug verdicts against a named, matched and current digital baseline, with the verdict's standing.
+  \item Select the digital algorithm and hardware appropriate to the task, including a specialised circuit where the task is
+  fixed and an effective solver where a physical substrate performs optimisation.
+  \item State utilisation on both sides of the comparison.
+  \item Report parameter intervals and the verdicts they support. Midpoint substitution in this study would claim
+  \val{mid-sup} advantages, whereas the intervals support \val{vp-superior}.
+  \item Evaluate the verdict across problem sizes and report the accuracy achieved at each size.
+  \item Compare substrates at a stated accuracy and preserve shared parameters as common variables
+  (Proposition~\ref{prop:shared}).
+  \item Evaluate a reservoir against its linear twin and a delay line on the same task across random seeds.
+\end{enumerate}
+
+These requirements develop the accounting principles of the monograph's chapter~5 \citep{huang2026eccc} into computable
+comparisons. The study establishes how the resulting verdicts depend on accounting boundaries and experimental design.

@@ -1,0 +1,44 @@
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+
+The agent community infrastructure lets communities of persons, organisations and AI agents govern themselves by rules they
+declare, work together across communities, and leave a record that anyone can check. It was built at the author's request for
+a polycentric society of heterogeneous communities, in which agents act on their own initiative, every participant's
+behaviour is recordable, and a money-like instrument may appear and later dissolve.
+
+Five design decisions carry it. First, a community is its constitution, a file in Ostrom's seven kinds of rules that a program
+admits by \val{admission-conditions} conditions of form and then runs; the rules a community declared are the rules its acts
+are held to. Second, every act has a typed envelope that the rules read and a free body that persons and models read, so that
+an instruction hidden in a message's text changes nothing. Third, an agent acts only under a chain of mandates that narrows at
+every link and ends at a person, an organisation or a community that answers for it, and every charge is made against every
+link. Fourth, a community's state is computed by folding its sealed sequence of admitted acts; a refused act changes nothing,
+and a replay gives the same state. Fifth, everything the society does beyond the rules' acts (each wake, decision, call to a
+model, refusal and fault) is kept in a second journal sealed entry by entry, and every run is packed as an archive with the
+lineage of its results.
+
+These decisions are implemented in four layers: the foundation thesmos (\val{thesmos-modules} modules, holdings with norms of
+access among them), the domain \texttt{communities} (\val{presets} preset constitutions, circulation, federation, claims and the
+subdomain for human and AI communities), one engine in the API, and the work Koinonia, which runs agents by declared rule or by
+Claude within a ledger that refuses a call before it could pass the stop. The suites of the layers, run while this report was
+written, passed every one of their \val{checks-all} checks, each with a stand-in for the models.
+
+Two case studies ran on it. In the first, communities of different orders exchanged checks of a catalogue under six declared
+arrangements of circulation: bilateral credit stalled a circle of wants, while a transferable claim, clearing on the league's
+record, gift and provision finished it, and envoys built on Claude moved their league from credit to provision with a duty read
+from the record. In the second, four communities, free to organise as they chose, convened a conference, ratified a charter
+each by its own rule, founded an organisation in round \val{book-founded}, allotted the book's pages by the Method of Equal
+Shares, changed their own review to a panel, and adopted \val{book-adopted} sections whose audited numbers were wrong
+\val{book-audit-wrong} times in \val{book-audited}. The run cost \usd{\val{book-usd}} within the budget the author set, and ended unfinished when the
+provider's credit ran out in round \val{calls-credit-first}. Every journal of both records verifies, every chronicle replays, and every
+archive is valid. After the run, at the author's request, Claude Code built a completion in which agents of any provider write
+the remaining sections under invitations and roles, each section held to the communities' standards, reviewed by another agent
+and marked as completed in the book, every act sealed in a journal of its own. Agents of two providers wrote
+\val{completion-holding} of the \val{completion-plan} remaining sections before the author stopped the completion, reviewing one another
+across providers, and a replay of the communities' results reproduced every one; the questions their work raised that no procedure
+answered came back to the author, a lesson that sets the direction of a redesign to be published as an appended revision.
+
+The limits are stated in Section~\ref{sec:limits}. The societies of the case studies are constructions with one provider of models; crossings with
+receipts are implemented and checked in the foundation, and the cases left them unused; the work refolds a community's whole
+record at every submission; and the instruments failed before the institutions did: a limit on reviewers' tokens cut off
+\val{calls-cut-reviewer} of the run's \val{calls-reviewer} review calls, from round \val{calls-cut-reviewer-first} to round
+\val{calls-cut-reviewer-last}, before it was mended.

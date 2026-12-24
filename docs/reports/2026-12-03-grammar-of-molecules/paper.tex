@@ -1,0 +1,168 @@
+% A Grammar of Molecules Whose Letters Are Simplices
+% Written directly in LaTeX. Build with build.sh (XeLaTeX and BibTeX). Every number that reports a result is set by the
+% macro \val from numbers.tex, which values.py writes from the results kept in the experiment's record
+% (research/experiments/2026-12-03-grammar-of-molecules/results); an undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{forest}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,patterns,decorations.pathreplacing}
+% A warm, gentle palette for the drawings; the charts take the validated palette their script names.
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{orchid}{HTML}{9B5A8F}
+\definecolor{orchidpale}{HTML}{F1E3EE}
+\definecolor{rose}{HTML}{B5476F}
+\definecolor{rosepale}{HTML}{F7DDE6}
+\definecolor{sage}{HTML}{4F7A5A}
+\definecolor{sagepale}{HTML}{E2EEE4}
+\definecolor{sand}{HTML}{8A6A2F}
+\definecolor{paperfill}{HTML}{FBF7FA}
+\tikzset{
+  atom/.style={circle, draw=ink, fill=paperfill, inner sep=1.2pt, minimum size=5.5mm, font=\footnotesize},
+  root/.style={atom, fill=rosepale, draw=rose, thick},
+  bond/.style={ink, thick},
+  dbond/.style={ink, thick, double, double distance=1.4pt},
+  virtual/.style={orchid, densely dashed, thick},
+  tri/.style={fill=orchidpale, draw=none},
+  tet/.style={fill=sagepale, draw=none},
+  note/.style={font=\scriptsize, text=ink, align=center}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\newcommand{\paperkeywords}{hyperedge replacement grammar, stochastic grammar, simplicial complex, stereochemistry, compositional semantics}
+
+\hypersetup{
+  pdftitle={Simplicial Stochastic Grammars of Molecules and the Compositional Semantics of Their Derivations},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Research paper},
+  pdfkeywords={\paperkeywords}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value named #1}\fi}
+\input{numbers}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{convention}[definition]{Convention}
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{caveat}{Caveat}
+
+\newcommand{\code}[1]{\texttt{#1}}
+% Rows of a table written by listings.py, read by the primitive \input, which expands inside an alignment.
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1.tex }\makeatother
+\newcommand{\bits}{\,\text{bits}}
+
+\title{\textbf{Simplicial Stochastic Grammars of Molecules\\ and the Compositional Semantics of Their Derivations}}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Chemistry has a syntax, the ways atoms may be joined, and a semantics, what a molecule so joined does. This paper
+measures how much of each a generative grammar holds when its letters are as small as they can be. A molecule is written
+one atom at a time, each atom the apex of a simplex of dimension one, two or three glued along a face of what is already
+there; a ring is a fan of triangles on edges that are no bonds. This is a normal form of hyperedge replacement at
+bounded rank, and of a tree decomposition of width three. The grammar is stated in full as a grammar of hyperedge
+replacement whose nonterminals are faces with a count of the cones they carry, and whose richer levels of context are
+application conditions; its derivations in the order of growth correspond one to one to words, and valence can be
+carried exactly in its nonterminals. A canonical derivation makes each molecule one word, two
+words being equal exactly when their constitutions are isomorphic; the alphabet is small (\val{letters-moses} letters on
+MOSES, where a grammar whose letters are whole rings needs thousands of rules); and the molecules left out are counted
+exactly: \val{residue-qm9} of \val{n-qm9} in QM9, \val{residue-zinc} of \val{n-zinc} in ZINC250k and
+\val{residue-moses} of \val{n-moses} in MOSES. On words a stochastic grammar is read at nested levels of context and
+judged in bits on molecules held out. A context-free grammar needs \val{moses-face} bits for a molecule of MOSES;
+knowing the letter that opened a face, \val{moses-parent}; knowing also the length of the ring a closure would make and
+the valence left, \val{moses-top}; knowing also how many atoms the molecule has so far, \val{moses-size}, which is
+\val{moses-ratio-lm} times the 25.6 bits reported for a chemical language model of 32 million parameters
+\citep{balaji2025large}. Every molecule drawn from the grammar conditioned on valence is valid; the grammars of local
+context draw molecules of the wrong sizes, and the number of atoms so far brings the body of the law of sizes to the
+collection's, though not its tail. For semantics, eight properties of QM9 are read as sums over the parts of a
+derivation, rung by rung. Among molecules made of the very same atoms and bonds, the productions of the derivation
+together with the productions they came from tell \val{told-energy-parent} of the differences in atomisation energy and
+\val{told-gap-parent} of those in the HOMO--LUMO gap: how a molecule is put together carries meaning that its parts do
+not, more for energies than for frontier orbitals. How far a derivation can decide meaning is bounded by the
+equivalence the grammar quotients by. In QM9 the \val{ident-groups} pairs of molecules that share a whole canonical word
+agree to the archive's last digit; in ZINC250k every one of the \val{zinc-ident-groups} groups that share a word is a
+group of stereoisomers, mirror images among them, which a grammar of constitutions cannot tell apart. Three variants
+are stated formally: letters that carry the orientation of the simplex they complete; nonterminals that are orbits of
+faces under the symmetries of the molecule so far, so that the choice between two enantiotopic faces is a recorded
+step; and letters that carry the rigid motion placing their apex. The first is built: its oriented words separate the
+\val{ow-configurations} configurations of ZINC250k exactly, every pair of stereoisomers among them, and a sign held out
+costs \val{ow-bits-per-sign} bits. An operator-algebraic formulation of the growth and other alphabets are discussed.
+
+\medskip
+{\noindent\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\textbf{Keywords:} \paperkeywords\par}
+\end{abstract}
+
+\input{sections/00-front}
+\tableofcontents
+\clearpage
+
+\input{sections/01-introduction}
+\input{sections/02-related}
+\input{sections/03-words}
+\input{sections/03b-formal}
+\input{sections/04-grammar}
+\input{sections/05-corpora}
+\input{sections/06-ladder}
+\input{sections/07-generation}
+\input{sections/08-semantics}
+\input{sections/08b-variants}
+\input{sections/09-discussion}
+\input{sections/10-conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/11-appendices}
+
+\end{document}

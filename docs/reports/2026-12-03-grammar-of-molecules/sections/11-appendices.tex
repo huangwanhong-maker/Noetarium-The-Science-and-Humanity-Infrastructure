@@ -1,0 +1,205 @@
+\section{Proofs}\label{app:proofs}
+
+\subsection{Proof of Proposition~\ref{prop:treewidth}}
+
+Recall that a graph has treewidth at most $k$ if and only if it has an \emph{elimination order} of width at most $k$:
+an order $u_1, \dots, u_n$ of its vertices such that, when each $u_i$ is removed in turn after its remaining neighbours
+have been joined pairwise (the \emph{fill}), no vertex has more than $k$ remaining neighbours at its removal
+\citep{rose1970triangulated,bodlaender1998partial}. Equivalently, the graph with its fill is chordal with cliques of at
+most $k+1$ vertices.
+
+($\Leftarrow$) Let $G$ be connected of treewidth at most $k$ and $u_1, \dots, u_n$ an elimination order of width at most
+$k$. Write the vertices in the reverse order, $v_i = u_{n-i}$ for $i = 0, \dots, n-1$, and give $v_i$, $i \geq 1$, the
+base $B_i$ of its neighbours in the filled graph that were removed after it, that is, that come before it in the word.
+$B_i$ has at most $k$ vertices; it is pairwise joined, since the fill joined them when $v_i$ was removed; and it is not
+empty, because removing a vertex after joining its neighbours keeps what remains connected, so every vertex but the last
+removed has a remaining neighbour. Label the edge from $v_i$ to $b \in B_i$ as in $G$ if $v_i b$ is an edge of $G$, and
+virtual otherwise. Every edge of $G$ joins a vertex to one removed after it and so appears in exactly one cone, and the
+word spells $G$.
+
+($\Rightarrow$) Given a stacked word of width $k$ spelling $G$, the graph $H$ of its labelled and virtual edges contains
+$G$, and the word read backwards is an elimination order of $H$ in which each vertex's remaining neighbours are its base,
+already pairwise joined: an elimination order of width at most $k$ with no fill. So $H$ is chordal with cliques of at most
+$k+1$ vertices, its treewidth is at most $k$, and so is that of its subgraph $G$. \qed
+
+\subsection{Proof of Proposition~\ref{prop:branching}}
+
+At the context-free level the type of a face is its labels together with the number of cones it carries, counted to
+two; an event at a face of type $f$ either closes it or glues a letter, which opens faces of types determined by $f$ and
+the letter and moves the face itself to its next count. A word is thus a finite tree of events, each event's children
+the faces it opens, and the grammar is a probabilistic context-free grammar whose nonterminals are the face types and
+whose rules are the events. \citet{chi1999statistical} proves that a probabilistic context-free grammar whose rule
+probabilities are relative frequencies from a finite set of trees is consistent (its trees are finite with probability
+one) and that its mean matrix has spectral radius below one; the same paper shows that the expected number of uses of
+each rule under such a grammar equals its mean number of uses per tree in the set. The number of atoms of a word is one
+plus the number of events that glue a letter, a sum of rule counts, so its expectation equals the collection's mean;
+the bits of a word are a sum over its events of $-\log_2$ of their probabilities, again linear in the rule counts. \qed
+
+\begin{remark}
+The grammars of Sections~\ref{sec:ladder} and~\ref{sec:generation} are smoothed by the escape and the backoff of
+Section~\ref{sec:grammar}, so the proposition holds of them only approximately: the smoothing moves a little
+probability to letters never seen on a face, and the expectations move with it.
+\end{remark}
+
+\subsection{Proof of Proposition~\ref{prop:validity}}
+
+By Convention~\ref{conv:molecule} a molecule is a connected labelled graph whose atom labels carry a valence and whose
+edges carry orders $1$ to $3$, such that every atom's bond orders sum to at most its valence, the difference being its
+hydrogens. An attached word spells a connected graph (every vertex after the first is joined by a labelled edge to an
+earlier one), its labelled edges carry orders, and virtual edges are not edges of the spelled graph. Hence it spells a
+molecule exactly when every atom's load, the sum of the orders of its labelled edges, is at most its capacity. Since a
+load only grows as the word grows, the condition holds of the complete word if and only if it holds after every cone,
+which is what conditioning on what fits enforces. \qed
+
+\section{Conventions of the Reading}\label{app:conventions}
+
+\textbf{Valence.} The valence of an atom is the sum of its bond orders and its hydrogens. Atoms written without
+brackets take OpenSMILES's normal valences (B 3; C 4; N 3, 5; O 2; P 3, 5; S 2, 4, 6; F, Cl, Br, I 1), with Si 4, As 3, 5
+and Se 2, 4, 6 beside them; a charged atom takes those of the neutral element with the same number of electrons
+($\mathrm{N}^+$ as C, $\mathrm{O}^-$ as F). The label of an atom records the valence it was read with.
+
+\textbf{Kekulé forms.} An aromatic atom needs one double bond in its ring system when the least normal valence that
+holds what it already carries leaves a place free. The double bonds are a perfect matching of the atoms that need one,
+over the aromatic bonds between them; when none exists the input is refused.
+
+\textbf{Resonance.} Two Kekulé forms of one ring system must not be two molecules. The atoms that hold exactly one
+double bond in a ring, to an atom that also does, are matched again over the ring bonds between them, taking the first
+perfect matching in the canonical order of the molecule with those bonds left unsaid. The result is a function of the
+molecule up to isomorphism and up to the placing of such double bonds.
+
+\begin{caveat}
+This identifies bond-shift isomers such as the two forms of cyclooctatetraene, as writing bonds aromatic does, and does
+not move charges: the two resonance forms of an amide are two molecules.
+\end{caveat}
+
+\textbf{Agreement with RDKit.} On \val{fixture-molecules} molecules (a list made by hand and samples of QM9 and
+ZINC250k, some written in random atom order and some in Kekulé form), the reader agrees with RDKit \citep{rdkit} on the
+formula, the hydrogens of every atom, and which molecules are equal.
+
+\section{Reproduction}\label{app:reproduction}
+
+\textbf{Software.} The grammar is the module \code{stacked} of the foundation library syntaxis; molecules are read by
+the molecular-science domain's \code{graphs} and turned into words by its \code{syntax}; the study is a C++20 program
+(\code{study}, with subcommands \code{read}, \code{census}, \code{ladder}, \code{sample}, \code{semantics},
+\code{grammar}, \code{derive} and \code{map}) in the
+experiment's folder, \code{research/experiments/2026-12-03-grammar-of-molecules}, built with CMake and Ninja (g++
+14.2 here). The checks: 19 of the module \code{stacked}, 10 of \code{graphs} and 13 of \code{syntax}, all passing, run
+by the libraries' own harness on calx's \code{verification}. Python scripts judge samples with RDKit 2026.09.3 and
+fcd\_torch 1.0.7 (on PyTorch 2.15.0 for the CPU, NumPy 2.5.5 and SciPy 1.18.1); the Fréchet distance is computed in the
+script from fcd\_torch's ChemNet statistics, because fcd\_torch's own call of SciPy's matrix square root no longer runs
+on SciPy 1.18.
+
+\textbf{Order of the run.} \code{run.py} in the experiment's folder performs every step:
+\begin{enumerate}
+\item the three collections are fetched into the data library's cache by its script
+\code{data/products/\allowbreak molecular\_corpora.py};
+\item \code{study read} writes each molecule's canonical word, with its exact treewidth and its part, into the cache;
+QM9 and ZINC250k are split by a hash of each molecule's key, MOSES keeps its own parts;
+\item \code{study census} writes Table~\ref{tab:corpora}'s counts;
+\item \code{study ladder} learns every level from each collection's training part and prices every collection's
+held-out part, and the learning curve from \val{curve-n0}, \val{curve-n1} and \val{curve-n2} molecules of MOSES;
+\item \code{study sample} draws 30,000 words from each of six grammars with the seed 20261203, and
+\code{judge\_samples.py} judges what they spell;
+\item \code{study semantics} fits the additive readings and the within-group comparisons; with \code{--only classes},
+the classes of Table~\ref{tab:classes}; \code{identical\_words.py} the duplicate words of QM9 and ZINC250k;
+\item \code{study grammar} writes each collection's grammar at the context-free level, every production with its count
+and the faces it opens (Table~\ref{tab:learned} and Appendix~\ref{app:listing}); \code{study derive} writes the
+canonical derivations of the molecules shown in Section~\ref{sec:formal}, event by event;
+\item \code{study map} writes, for each molecule of ZINC250k, its word and the atom of the input that each vertex is,
+and \code{oriented\_words.py} (on \code{oriented.py}) gives every molecule its oriented word and holds the words to
+RDKit (Table~\ref{tab:oriented});
+\item \code{figures.py} draws the figures.
+\end{enumerate}
+The run is deterministic. In this paper, \code{values.py} reads the results and writes every number the text sets,
+asserting the statements the text makes in words about them (that a level saves bits, that one rung tells more than
+another, that a pair is what it is said to be), so that a rerun that changed a finding stops the build;
+\code{listings.py} writes the tables that list a grammar or a derivation (Tables~\ref{tab:derivation}
+and~\ref{tab:excerpt}, Appendix~\ref{app:listing}) row by row from the results.
+
+\textbf{Data.} The collections are not redistributed with the paper; QM9 is CC0 1.0 \citep{ramakrishnan2014quantum},
+ZINC250k is distributed under Apache 2.0 in the repository of \citet{gomez2018automatic}, and MOSES under the MIT licence
+\citep{polykovskiy2020moses}.
+
+\section{Preparation of This Study}\label{app:preparation}
+
+The study was made in one working session of the author with Claude (Anthropic) acting as a coding agent in the
+author's repository. Its course is recorded here because it explains choices in the paper.
+
+\begin{enumerate}
+\item The author proposed that chemistry has a space of syntax and one of semantics; that molecular structures arise by
+a generative procedure from which their semantics emerge; that probabilistic context-free and context-sensitive
+grammars, with an embedding on a space such as a smooth manifold, might model both; and asked whether the
+infrastructure already did so. It did not for molecules. Grammars whose words are geometric existed for other
+domains.
+\item The author asked for both kinds of grammar and suggested an alphabet of simplices. The assistant proposed stacked
+words with a canonical reading and the levels of context, and implemented them in the foundation library syntaxis and
+in the molecular-science domain, which had been planned with no code and was founded with these modules.
+\item The author asked for a survey of related work and a paper with serious case studies if the idea had not been
+published. The survey found close predecessors (molecular hypergraph grammars, grammars read from clique trees, recent
+higher-order molecular grammars) and no publication of the combination; Section~\ref{sec:related} states the
+differences.
+\item The author proposed that the structure of the generation process may also decide the semantics, explaining why
+isomorphic structures can have different functions, and that other alphabets belong in the discussion. The
+semantic study of Section~\ref{sec:semantics} was designed to test the first in the form the grammar permits.
+\item When the assistant described a pair of molecules with the same productions and different gaps, the author
+corrected the terms: the hypothesis concerns derivations that are \emph{equivalent}, including the structure built on
+the steps, and identical derivations cannot end in isomorphic yet different structures such as mirror images without
+breaking the definition; then, that no equivalence had been defined, nor the conditions under which it is taken
+(isomorphism or strict equality), and that a grammar carrying symmetry, isomorphism or transformation information
+would change the question; and that the matter bears on non-commutative operator algebras. These corrections produced
+Section~\ref{sec:identical}, the duplicate-word analyses, and Sections~\ref{sec:equivalence} and~\ref{sec:operators}.
+\item The author asked for an AI disclosure and a CC BY-NC 4.0 licence, and that headings and table headers name the
+role of what they head rather than ask or assert.
+\item On reading a draft, the author found that the formal grammar itself was not presented, though it is a main part
+of the paper, and asked that the grammar variants which carry symmetry or transformation information, mentioned in the
+discussion, be presented as well. Section~\ref{sec:formal} (the signature, the alphabet, the nonterminals, the
+productions, derivation trees, the order of growth, the levels of context as application conditions, valence carried in
+the nonterminals, and the grammars learned, listed in Appendix~\ref{app:listing}) and Section~\ref{sec:variants} (the
+oriented, orbit and transformation-labelled grammars, each formally) were written in answer; the oriented reading was
+built and measured on ZINC250k for it.
+\end{enumerate}
+
+\textbf{Errors found and corrected in the course of the study.} The grammars of local context drew molecules of the
+wrong sizes, which led to the size level. The first semantic run used one thread of eight because of how work was
+divided, and its regressions were then capped. The judge of samples failed twice on library changes (NumPy 2 and SciPy
+1.18) and was mended in its own code. In drafting, statements were held to the numbers by \code{values.py}, and several
+were corrected: the gap between MOSES's two tests at the context-free level is 1.4 bits, not a third of a bit; ZINC250k's
+grammar keeps the ladder's shape on MOSES but MOSES's does not on ZINC250k; the largest step of the readings is not the
+same for every property; the size level repairs the body of the law of sizes but not its tail; and a collection uses
+between a sixth and a quarter of the letters its labels admit, not one in ten, the count of admitted letters having first
+left out the bound on valence. The first oriented reading gave no sign to a sulfoxide's sulfur, whose fourth position is a
+lone pair, and left nine groups of stereoisomers with one word; the check against embedded geometry fixed which of the
+two placements of an implicit hydrogen or lone pair makes $+1$ mean a positive determinant (the check by rewritten
+SMILES cannot, since the two placements differ by one global sign).
+
+\section{Productions of the Grammar Learned from MOSES}\label{app:listing}
+
+The grammar learned from MOSES's training part at the context-free level (Section~\ref{sec:learned}) has
+\val{gl-moses-rules} rules, pairs of a nonterminal and an outcome with the root letters among them, at
+\val{gl-moses-nonterminals} nonterminals and the root; its \val{gl-moses-productions} productions in the sense of
+Table~\ref{tab:learned} are the glues among them, counted by face type. This appendix lists every rule at the root and
+at the nonterminals of arity one, and, at the nonterminals of arity two and three served at least 1,000 times, those of
+relative frequency at least 0.01: \val{listing-shown} rules; the other \val{listing-left} are in
+\code{results/grammar-moses.tsv}, which holds every rule with its count and the faces it opens. A row gives the nonterminal served (the start symbol $S$, or $F^{c}$ with the labels of the face and the
+count $c$ of cones it carries, and in parentheses the number of times it was served in training), the production's
+right side (a letter, or $\dashv$ for the close) and its relative frequency, the probability the context-free level gives
+it before smoothing. Faces are written as in Section~\ref{sec:formal}: atom labels \code{E:v}, then after a bar the
+labels of the face's edges, \code{\textasciitilde{}} for a virtual edge.
+
+{\small
+\begin{longtable}{@{}l l r@{}}
+\caption{Productions of the context-free grammar learned from MOSES, as described in the text of
+Appendix~\ref{app:listing}.}\label{tab:listing}\\
+\toprule
+nonterminal (times served) & right side & relative frequency \\
+\midrule
+\endfirsthead
+\toprule
+nonterminal (times served) & right side & relative frequency \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inputrows{generated/listing-moses}
+\end{longtable}}
+

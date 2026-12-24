@@ -1,0 +1,408 @@
+\section{The Archive Of Conduct And Of Acts}
+\label{sec:archive}
+
+The taxonomy implies two records: the chronicle, constitutive of normative acts, and the behaviour journal, evidential of conduct. The
+author asked that they connect to the infrastructure's foundation of archives: ``This is very important for record agent's
+contribution, recognize and analysis trajectory, build future legal foundation in the AI-Human society, reproduce trajectory's values.
+And as we said, history also form power. It is also useful in adjust the power structures'' \citep{design2026join}. The two records
+are therefore kept as one archive under archeion's rules, and what the society does with its history (recognising contributions,
+answering legal questions, reading values, seeing and adjusting power) is done from that archive, reproducibly. This section states the
+archive and those four uses: contribution read over a graph of provenance with exact shares; facts about conduct recognised with their
+three criteria, the reports of one origin counted once; the record of power read by declared mechanisms, each with its digest, and
+adjusted by declared routes, so that the history a society keeps forms its power in the open; and the evidential ground on which a future
+law of a society of human and AI agents can stand. The join of the two records, the recognition of facts, contribution and the
+measures of power are built; the views of the archive and the node's keeping of the journal are planned and provisional.
+
+\subsection{Two Records Kept As One Archive}
+
+A community's chronicle holds its admitted normative acts, sealed one to the next in archeion's journal, with a tree of digests that
+gives proofs of inclusion and of consistency and heads witnessed by notaries. The node's behaviour journal holds the episodes of conduct
+the node sees, the events it observes, its machine observations and every request, sealed the same way. Holdings, the artefacts,
+results, sections, rulings and readings that both records name, are kept by their digests with their provenance. The two series are
+joined act to episode by the field that Proposition~\ref{prop:constitution} describes: an act names the digest of the episode that
+constituted it, and the journal's next entry names the act's seal or the reason it was refused. In archival terms the join is an
+archival bond, the relation each record has with the others of its aggregation \citep{duranti1997}, made explicit and verifiable in both
+directions; the arrangement by provenance and the unbroken custody that Jenkinson made the marks of an archive's authenticity
+\citep{jenkinson1922} are kept by archeion's modules (Table~\ref{tab:archive}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{22mm}YL{52mm}@{}}
+\toprule
+Module & What It Does In The Archive & The Rule The Community Declares \\
+\midrule
+arrangement & a fonds for each community and one for the node; series for the chronicle, the episodes concerning the community, its holdings,
+its register of rulings and the exit packages issued; the original order kept as the sequence of entries & its scheme of arrangement,
+revised by petition \\
+custody & each record's chain of custody, a handover when a community moves to another node; authenticity as identity, integrity and
+custody & who may hold the chronicle and the journal, and the threshold of keys \\
+retention & schedules by class of record, with triggers, periods and holds & acts of force kept permanently; episodes that constituted
+acts or touched holdings beyond the public kept while returns and claims may need them; holds for open claims \\
+access & who may read which unit or class, the most specific rule deciding & the principle of binding records (below) \\
+packages & bags for a community moving to another node, for exit packages, for deposit with an outside archive & what a package must
+contain \\
+datasets & codebooks for the journal's fields and the chronicle's envelope fields, versioned with the taxonomy & the codebook in force \\
+\bottomrule
+\end{tabularx}
+\caption{The modules of archeion that keep the archive of conduct and of acts, and the rule each community declares for each.}
+\label{tab:archive}
+\end{table}
+
+The completion of the book shows why two series are needed. Its journal kept requests and acts in one series of
+\val{completion-journal} entries: \val{completion-requests} requests over the network, \val{completion-runs} runs of the bench and
+\val{completion-reads} reads of the record, all conduct, beside \val{completion-takes} takings of sections and \val{completion-review-acts}
+reviews, which a community would have constituted as acts. A reader of that journal can tell what was done, and needs more than the
+journal to tell which of its entries made something happen institutionally. Koinonia has kept a sealed behaviour journal for every society
+since its second stage \citep{adr0170}: the first case's records hold \val{journal-entries} entries and the book's \val{book-journal}, each
+verified against its head and count when this paper is built. The join of the two records is built in the ground; the node's keeping of
+the journal under a tree of digests for proofs of inclusion, with the arrangement, retention and access of Table~\ref{tab:archive}, is
+planned (Phase 10) and provisional. Figure~\ref{fig:archive} draws the archive.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\tikzset{entry/.style={draw=ink, fill=#1, minimum size=5mm, inner sep=0pt, font=\tiny}}
+\node[lab, anchor=east, align=right] at (0.35,1.5) {chronicle\\ constitutive};
+\node[lab, anchor=east, align=right] at (0.35,0.0) {behaviour journal\\ evidential};
+\node[lab, anchor=east, align=right, text=muted] at (0.35,0.75) {joined, act\\ to episode};
+\foreach \j in {0,...,7} { \node[entry=violetpale] (e\j) at ({0.8+0.85*\j},0) {}; }
+\foreach \j in {0,...,6} { \pgfmathtruncatemacro{\k}{\j+1} \draw[->, ink, thin] (e\j) -- (e\k); }
+\foreach \i/\j in {0/1,1/3,2/5,3/7} { \node[entry=rosepale] (a\i) at ({0.8+0.85*\j},1.5) {}; \draw[ink, dashed] (a\i) -- (e\j); }
+\foreach \i in {0,...,2} { \pgfmathtruncatemacro{\k}{\i+1} \draw[->, ink, thin] (a\i) -- (a\k); }
+\node[box, fill=lichenpale, minimum width=44mm, minimum height=21mm] (arch) at (10.2,0.75) {archeion\\ \scriptsize arrangement, custody, retention,\\ \scriptsize access, packages, datasets};
+\draw[->, ink] (a3.east) -- ++(0.35,0) |- ([yshift=4mm]arch.west);
+\draw[->, ink] (e7.east) -- ++(0.35,0) |- ([yshift=-4mm]arch.west);
+\begin{scope}[on background layer]
+\node[draw=muted, dashed, rounded corners=2pt, fit=(e0)(a3)(e7)(arch), inner sep=7pt] (whole) {};
+\end{scope}
+\node[box, fill=paperfill, minimum width=30mm, minimum height=10mm] (o1) at (0.9,-2.3) {contribution\\ \scriptsize graph of provenance};
+\node[box, fill=paperfill, minimum width=30mm, minimum height=10mm] (o2) at (4.4,-2.3) {legal questions\\ \scriptsize evidence base};
+\node[box, fill=paperfill, minimum width=30mm, minimum height=10mm] (o3) at (7.9,-2.3) {value readings\\ \scriptsize reproduced};
+\node[box, fill=rosepale, minimum width=30mm, minimum height=10mm] (o4) at (11.4,-2.3) {measures of power\\ \scriptsize declared, plural};
+\foreach \o in {o1,o2,o3,o4} { \draw[->, ink] (whole.south -| \o.north) -- (\o.north); }
+\end{tikzpicture}
+\caption{The archive of conduct and of acts. The chronicle's acts and the journal's episodes are two sealed series joined act to episode;
+episodes that constitute no act (runs, reads, waiting) stay in the journal as evidence. archeion keeps both, and contributions, legal
+questions, value readings and measures of power are read from the archive by declared mechanisms.}
+\label{fig:archive}
+\end{figure}
+
+\subsection{Provenance And Contribution}
+
+The two records map onto W3C's model of provenance, which archeion verifies \citep{prov2013}: persons, organisations and communities are
+agents, operatives software agents; the chain of mandates up to the answerable root is the relation of acting on behalf of; an episode is
+an activity with its instants, what it used and what it generated, and the admission of an act an activity of the community; artefacts by
+digest, versions of holdings, results, sections, rulings and value readings are entities, derived from one another and attributed to their
+authors and to the parties that answer for them.
+
+\begin{definition}[Contribution, Share]
+The activities \emph{beneath} an artefact $x$ are those that generated $x$ or an entity of its lineage. A party's \emph{contribution} to
+$x$ is the set of activities beneath $x$ whose agent's origin under control is that party, grouped by role (writing, reviewing, checking,
+integrating, maintaining), with the entities they generated, so that receiving work is counted as well as producing it. Under declared
+weights $\lambda$ of the roles, one where none is declared, the party's \emph{share} is $\sum_\alpha\lambda(\alpha)/\sum_\beta\lambda(\beta)$,
+$\alpha$ over its activities beneath $x$ and $\beta$ over all activities beneath $x$.
+\end{definition}
+
+\begin{proposition}[Shares Of Contribution]
+\label{prop:shares}
+The shares of the parties in an artefact sum to one whenever some activity of positive weight lies beneath it; an activity that is not
+beneath it changes no share; and a party's activities through its operatives count as its own.
+\end{proposition}
+
+\begin{proof}
+The shares are the parts of one finite sum over the activities beneath the artefact, partitioned by the origins of their agents, and an
+activity off the lineage is in no part; an operative's origin under declared control is its principal.
+\end{proof}
+
+Returns follow the graph of use as the communities domain's \texttt{returns} computes them, and archeion's provenance reports what each
+activity kept and the taint that spreads from an input later found faulty. Contribution evidence stays apart from entitlement (G5): a
+graph of provenance becomes a return, a standing or a claim only through an act that cites a declared rule.
+
+\subsection{Recognition And Analysis Of Trajectories}
+
+A fact about conduct moves from trace to standing by the steps of recognition (Section~\ref{sec:behaviour}): a machine record of grade A,
+an attestation of grade B citing traces, an account of grade C; a standing given by the community's declared rule, and, where it is
+contested in a claim, the law domain's standings of alleged, proved and found.
+
+\begin{definition}[Recognised Fact]
+Under a community's standard for a fact (the least grade it accepts, and whether the author of an observation must be of another origin
+than its subject's), the \emph{standing} of the fact about a subject is the community's rule of recognition applied to the observations
+entered as acts of evidence, each observation's grade lowered to C unless every trace it cites is a seal of the chronicle, a holding's
+digest or a seal of the journal. A \emph{recognised fact} states the three criteria of the Generative Relational framework: what it
+\emph{emerged from} (the observations and the standard), \emph{since} when it persists (the turn from which the standing has been
+established at every prefix of the observations), and what it \emph{constrains} (the acts that cite it).
+\end{definition}
+
+Reports that share an origin count once, by tekmerion's rule of dependence: a hundred agents of one controller saying the same thing are one
+report. In probability the rule is exact. Let an origin register a fact through a channel of hit rate $h$ and false-alarm rate $f$,
+$0<f<h$, and let its $n$ observations relay what it registered. The group's likelihood ratio for the fact is then at most $h/f$, attained
+when the relays are perfect, where $n$ independent reports through the composed channels would give $(h/f)^n$: three perfect relays of one
+origin through $h=0.9$, $f=0.1$ are worth \val{origin-once}, and counted apart \val{origin-apart}. Every analysis of trajectories declares its
+mechanism (the digest of its code in a restricted language, or a declared method of a foundation) and the heads it read, and its result is
+a holding with its provenance, so that anyone who holds the archive can run it again (Table~\ref{tab:analyses}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{50mm}YL{36mm}@{}}
+\toprule
+Question Of Analysis & Method & Where It Lives \\
+\midrule
+patterns of conduct that recur across parties & the process net of the trajectories compressed by digrams, and each party's path by Re-Pair &
+syntaxis \\
+conformance of conduct to the community's duties & the facets of norms (regularity, operation) and the marks of norms operative and
+unadopted, adopted and inoperative & thesmos \\
+the contribution of each party & the graph of provenance; returns upstream; the Shapley value of a declared game counted by origin &
+archeion, communities, nomos \\
+change in a population of agents or communities & the Price decomposition of a character's change into selection and transmission &
+tyche \\
+conduct within its mandate & charges against allowances along chains; conduct outside its kinds and matters & thesmos \\
+the holding of power and its concentration & the declared mechanisms of Table~\ref{tab:mechanisms} & communities, nomos \\
+\bottomrule
+\end{tabularx}
+\caption{Questions asked of trajectories, the declared methods that answer them, and the foundations or domains that hold the methods.}
+\label{tab:analyses}
+\end{table}
+
+\subsection{The Evidence Base Of A Future Legal Foundation}
+
+A forum asked about an agent's conduct must be able to answer from the archive. The design fixes what the archive keeps by the questions
+it must answer (Table~\ref{tab:legal}). The archive is then the evidence base of the society's law: claims cite it (G8), rulings rest on
+it as precedent, returns are computed from it, and the complements of a claim's route (a party, a forum, evidence, authority, capacity)
+need it for their evidence. A community that admits operatives therefore keeps, at the least, the episodes that constituted its acts, the
+runs of host services and the transmissions of holdings beyond the public; talk and an agent's working memory stay with its controller.
+The author's discussion of responsibility, standing and remedy asks what such a forum needs \citep{huang2026responsibility}; the archive
+is where a society of persons and agents keeps it, before any forum is founded. Recognised facts with their warrant, contributions with
+their shares, rulings with their register and the record of power with its readings are the evidential ground on which a future law of a
+society of human and AI agents can be made, and against which a law once made can be tested.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{56mm}Y@{}}
+\toprule
+Question Of A Forum & Records That Answer It \\
+\midrule
+the party that acted & the episode (party, bearer, provider, model) joined to the act (author, mandate) \\
+the authority it acted under, and its limits & the chain of mandates at the instant with its last reported status; the allowance, the
+slice and the charges \\
+what the agent was shown & the digests of its inputs; the accesses admitted; the transmissions to providers \\
+what it produced, and what was made from it & the outputs and the graph of provenance \\
+the rules in force & the constitution and the taxonomy at the head; the rulings in force \\
+the decision, and how votes were counted & the proposals, the ballots, the units of count and their sensitivity to the partition of
+origins \\
+what was claimed, found and remedied & the claims, findings, reviews and remedies, with their docket \\
+the party that answers & the root principal (G3) \\
+the authenticity of the record & fixity, the chain of custody, the notaries' witnesses \\
+\bottomrule
+\end{tabularx}
+\caption{The questions a forum asks about an agent's conduct, and the records of the archive that answer each.}
+\label{tab:legal}
+\end{table}
+
+\subsection{The Reproduction Of A Trajectory's Values}
+
+The companion discussion paper \emph{Values Formed In History} reads a subject's values from its history by a declared mechanism and
+couples them to decisions as evidence \citep{huang2026values}. It proves that readers who hold one journal, verified against one head, and
+apply one deterministic mechanism obtain the same value structure, under the assumptions that the digest admits no collision among the
+entries considered and that the start of the chain is known; and it shows that a reading which favours what was most often decided,
+fed by its own decisions, confirms whatever it first favoured, which is why decisions taken under a reading must be marked and set
+apart from the evidence that warrants it (its condition H7). The archive gives those results their record.
+
+\begin{definition}[Value Reading]
+A \emph{value reading} is a holding of kind value reading that states its mechanism by digest, the records it read (the heads of the
+chronicle and of the journal, and the categories of conduct it read through the join), its result, its grade (B: it rests on named records)
+and its readers. An act decided under a reading cites it, and the mechanisms that read the archive set such acts apart.
+\end{definition}
+
+\begin{proposition}[Reproduction Of A Reading From Both Records]
+\label{prop:reproduce}
+Let a community's chronicle and behaviour journal each be a hash-chained journal whose start is known and whose head states its last seal
+and its number of entries, with a digest that admits no collision among the pairs of previous seal and entry considered; and let a
+mechanism be a deterministic function of the two sequences of entries and of their join. Then (a) two readers whose records verify against
+the same two heads obtain the same reading; (b) two readers who apply the mechanism and obtain different readings hold records that
+differ, and comparing their seals in order names the first entry at which they differ, in one of the two series; and (c) two readers who
+hold the same records and obtain different readings apply different mechanisms.
+\end{proposition}
+
+\begin{proof}
+(a) In each series the last seal is the digest of the previous seal and the last entry, so two records with the same head have the same
+last entry and the same previous seal; descending the stated number of entries to the known start, the two records hold the same
+sequence. The join is a function of the two sequences (Proposition~\ref{prop:constitution}), and the mechanism of the sequences and the
+join, so the readings agree. (b) If the readings differ, the sequences differ in at least one series, since the mechanism and the join are functions of them; the seals of that series,
+compared from the start, agree up to the first differing entry and disagree there. (c) Contraposition of (a) with the records fixed.
+\end{proof}
+
+A disagreement about what a community's values are is therefore located either in the record or in the declared mechanism, and both can be
+inspected. A community carries its values into later decisions by citing readings as declared evidence beside the evidence of effects,
+the decision staying with its procedure.
+
+The views through which a reader asks these things of the archive are planned (Phase 9) and provisional: the join of a chronicle and a
+journal verified in both directions, a broken join found at its place; a party's exit package, both records with their proofs, verified
+against both heads; a value reading run again by a second reader and changed by one altered entry, which verification names; and the
+record of power produced from the archive alone. Each is a function of the two records and a declared mechanism, so
+Proposition~\ref{prop:reproduce} applies to it.
+
+\subsection{History As A Source Of Power}
+
+``History also form power.'' Whoever keeps, arranges, grants access to and reads an archive holds a power over those it records. Derrida
+traced the word to the \emph{arkheion}, the house of the magistrates who kept and interpreted the official documents, and held that there
+is no political power without control of the archive \citep{derrida1995}; Schwartz and Cook showed archives as active sites where social
+power is negotiated, archivists' choices shaping what a society remembers \citep{schwartz2002}; Ketelaar showed each activation of an
+archive adding meaning to it \citep{ketelaar2001}; and Cook traced archival thinking from evidence through memory and identity to
+community \citep{cook2013}. Nearest to this society is Kocherlakota's result, in a class of environments with limited commitment, that memory implements what
+money implements
+\citep{kocherlakota1998}: if a record of history does what money does, its keeper holds what an issuer of money held. Power also accrues by
+holding offices, authoring norms, seeing one's readings prevail, setting agendas and holding the means. The design uses the archive both
+to see these powers and to adjust them (Table~\ref{tab:levers}, Figure~\ref{fig:levers}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{22mm}L{36mm}YY@{}}
+\toprule
+Lever Of Power & How The Record Shows It & Measure & Adjustment On The Record's Evidence \\
+\midrule
+custody & chains of custody; the nodes that hold each chronicle & independent custodians and notaries for each chronicle & replicas on
+several nodes, keys by threshold, notaries chosen by the parties \\
+arrangement & who arranged, under which scheme, in which version & the share of arrangement made by each origin & schemes of
+arrangement as data, revised by petition \\
+access & access rules and their refusals & the share of the records binding a party that the party can read, all of them the target & the
+principle of binding records; a claim for access \\
+reading & the mechanisms used in decisions and who wrote them; decisions marked as taken under readings & readings by the origin of their
+authors & mechanisms declared and public; plural readers; pooling by union \\
+offices & positions held, by whom and for how long & tenure by office; long offices; concentration of acts of force by origin & terms
+on positions; seats on bodies; rotation; recall by petition on the evidence of long offices \\
+authorship of norms & proposals and amendments, and their authors & the share of adopted amendments by origin & counts by origin; the
+deliberative and constitutional tempi; a review that includes a person \\
+prevailing readings & rulings by body and by the origin of its members; overrulings & the share of rulings by origin; the consistency of the
+register & review bodies of another origin; recusal \\
+agenda & whose petitions reached a vote, and how fast; items overdue & petitions' outcomes and times by origin & terms on every route;
+overdue marks on the profile \\
+voting power & the weights and rules of decisions & Banzhaf and Shapley--Shubik indices by member & weights amended by the body's own rule
+\\
+the means & the custody of means and its reserves & recognised against executable powers & reserves with scope and term; plural offices
+\\
+\bottomrule
+\end{tabularx}
+\caption{The levers of power the archive shows, a declared measure of each, and the adjustments the record's evidence can prompt.}
+\label{tab:levers}
+\end{table}
+
+A measure of power is itself a reading, and whoever defines it holds a power too. The measures are therefore declared mechanisms like any
+other: several may stand side by side, each community adopts those it acts on by its own rule, Proposition~\ref{prop:reproduce} lets
+anyone run them again, and every adjustment they prompt goes by a declared route, the decision staying with the body the route names.
+
+\begin{definition}[Mechanism, Reading Of Power]
+A \emph{mechanism} is a name with parameters, identified by the digest of its canonical text. A \emph{reading} of a record by a mechanism
+states the mechanism and its digest, the head of the record it read, and its result. Tenure is read by replaying the record act by act:
+a holding's interval begins at its turn of entry and ends at the act at which it was found ended (by leaving, by an office, by a term), or,
+still held, at the last act. The design declares \val{power-mechanisms} mechanisms (Table~\ref{tab:mechanisms}), none adopted by default.
+\end{definition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{42mm}L{36mm}Y@{}}
+\toprule
+Mechanism & Parameters & Result \\
+\midrule
+tenure by office & a position & the turns each origin held it, their shares, and $\sum s^2$ \\
+long offices & a position, a bound & each origin's longest continuous holding, noted beyond the bound \\
+acts of force by origin & a force, declarative unless named & the admitted acts of that force by the origin of the party that answers
+for them \\
+authorship of amendments & none & adopted amendments by the origin of their proposer \\
+rulings by origin & none & rulings in the register by the origin of their author \\
+petitions by origin & none & petitions opened by origin, with those met, adopted or carried \\
+voting power & a decision & each member's Banzhaf and Shapley--Shubik indices (Proposition~\ref{prop:monotone}) \\
+\bottomrule
+\end{tabularx}
+\caption{The declared mechanisms by which the record of power is read, each identified by its digest and adopted by a community only by
+its own rule.}
+\label{tab:mechanisms}
+\end{table}
+
+History forms power here in the open. A measure prompts no effect of its own: the design's proposal of a trigger rule that would open a
+review of an office held too long was set aside in building, since opening an item is no effect the ground produces by law. The measure of
+long offices reports such holdings, and a community acts on it by a declared route: a term written on the position, seats on a body
+(Proposition~\ref{prop:term}), rotation, or recall by petition. The record of power and its adjustment are then both acts and readings of
+the archive, and a later reading shows whether an adjustment changed what it meant to change.
+
+\begin{definition}[The Principle Of Binding Records]
+A community's policy of records keeps the \emph{principle of binding records} when every party may read every record that binds it (an
+act that names it as debtor, a rule in force over a position it holds, a ruling on an item it opened) and every record used against it (a
+record cited in a claim, a finding or a decision about it), the community's access rules deciding every other question by the most
+specific rule.
+\end{definition}
+
+The principle is the one rule of access the design asks of every community: whatever else a community keeps to its offices, a party sees
+what binds it and what is used against it. It answers the lever of access directly, and it is the condition under which exit with the
+record (G7) and the route for claims (G8) can be exercised on the evidence.
+
+\begin{proposition}[Concentration Read By Origin]
+\label{prop:concentration}
+Let the acts of force in a window be attributed to origins under a declared criterion, let $s_u$ be the share of origin $u$, and let
+$H=\sum_u s_u^2$. (a) When an origin's acts are made by any number of operatives whose control is declared, $H$ is the same whatever that
+number. (b) When the control of $n$ operatives that share an origin $u$ is left undeclared, so that each counts as an origin of its own with
+an equal part of $u$'s acts, $H$ falls by $s_u^2(1-1/n)$.
+\end{proposition}
+
+\begin{proof}
+(a) The shares depend only on the attribution of acts to origins, which declared control fixes. (b) The term $s_u^2$ is replaced by
+$n(s_u/n)^2=s_u^2/n$.
+\end{proof}
+
+A measure of concentration read by identity understates the power of a party that hides its control, as a count by identity overstates its
+voice (Proposition~\ref{prop:origin}). The measure is therefore read by origin and reported with its sensitivity to the partition of
+origins, as every decision is.
+
+The power to read is the subtlest lever, and the companion paper's pooling of readings gives it a precise form. Each subject $i$ of a
+decision admits a set $A_i$ of interpretations of its open terms, the readings are pooled by union, and a finding is clear, arguable or
+untenable over the union as in Section~\ref{sec:dissolution}. A reader who reads subject $i$'s history for the procedure decides $A_i$.
+
+\begin{proposition}[One Captured Reader Under Pooling By Union]
+\label{prop:capture}
+Let $A_1,\dots,A_k$, $k\ge2$, be non-empty subsets of a finite set $I$ of interpretations, pooled as $A=\bigcup_i A_i$, and let $D\subseteq I$
+be the interpretations under which a finding holds. Let the reader of one subject $i$ replace $A_i$ by a non-empty $A_i'$, giving the union
+$A'$. (a) If the finding is untenable over $A$, it is untenable or arguable over $A'$. (b) If it is clear over $A$, it is clear or arguable
+over $A'$. (c) If it is arguable over $A$, some replacement makes it clear exactly when $A_j\subseteq D$ for every $j\neq i$, and some
+replacement makes it untenable exactly when $A_j\cap D=\emptyset$ for every $j\neq i$. (d) A reader who only adds readings,
+$A_i'\supseteq A_i$, can make a clear or untenable finding arguable, and leaves an arguable finding arguable.
+\end{proposition}
+
+\begin{proof}
+(a) Untenability over $A$ means $A_j\cap D=\emptyset$ for every $j$. Some $j\neq i$ exists, $A_j$ is non-empty and lies in $A'$, so $A'$ leaves
+$D$ and the finding is not clear over $A'$. (b) The same argument with $A_j\subseteq D$: $A'$ meets $D$, so the finding is not untenable. (c)
+$A'\subseteq D$ exactly when $A_i'\subseteq D$ and $A_j\subseteq D$ for every $j\neq i$; when the latter holds, $D$ contains a non-empty $A_j$, and
+any non-empty $A_i'\subseteq D$ makes the finding clear. The case of untenability is the same with $I\setminus D$ in place of $D$. (d) With
+$A_i'\supseteq A_i$, $A'\supseteq A$: if $A$ leaves $D$ so does $A'$, and if $A$ meets $D$ so does $A'$; so an arguable finding stays
+arguable, and (a) and (b) give the rest.
+\end{proof}
+
+The companion paper's reading of union pooling as cautious holds for readers who add readings: such a reader can at most obstruct, and one
+captured reader among two or more subjects can turn neither an untenable finding clear nor a clear finding untenable. A reader who
+narrows a subject's readings holds more: when the other subjects' readings all lie within the finding, the reader of the remaining
+subject decides whether it is clear. The safeguard is each subject's endorsement of the reading made of its history, by its own
+procedure, and the plurality of readers that Table~\ref{tab:levers} asks for.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\tikzset{lever/.style={draw=ink, rounded corners=1.5pt, fill=#1, font=\scriptsize, minimum width=30mm, minimum height=5.4mm, inner sep=2pt}}
+\node[box, fill=lichenpale, minimum width=24mm, minimum height=26mm] (arch) at (-0.9,0.8) {archive\\ \scriptsize chronicle\\ \scriptsize and journal};
+\node[lab, text=muted] at (3.6,2.95) {keeping and reading};
+\node[lab, text=muted] at (7.0,2.95) {deciding and holding};
+\foreach \t/\y in {custody/2.4, arrangement/1.6, access/0.8, reading/0.0, prevailing readings/-0.8} { \node[lever=violetpale] at (3.6,\y) {\t}; }
+\foreach \t/\y in {offices/2.4, authorship of norms/1.6, agenda/0.8, voting power/0.0, the means/-0.8} { \node[lever=amberpale] at (7.0,\y) {\t}; }
+\begin{scope}[on background layer]
+\node[draw=muted, dashed, rounded corners=2pt, fit={(1.9,3.2) (8.7,-1.2)}, inner sep=0pt] (levers) {};
+\end{scope}
+\node[box, fill=rosepale, minimum width=30mm, minimum height=11mm] (meas) at (11.4,1.6) {measure\\ \scriptsize declared, plural, public};
+\node[box, fill=slatepale, minimum width=30mm, minimum height=11mm] (adj) at (11.4,-0.2) {adjustment\\ \scriptsize on a declared route};
+\draw[->, ink] (arch.east) -- node[lab, above]{shows} (arch.east -| levers.west);
+\draw[->, ink] (levers.east |- meas.west) -- node[lab, above]{read} (meas.west);
+\draw[->, ink] (meas) -- node[lab, right]{prompts} (adj);
+\draw[->, ink] (adj.south) -- ++(0,-1.25) -| node[lab, below, pos=0.25]{an act of the chronicle, recorded} (arch.south);
+\draw[->, ink, dashed] (meas.north) -- (meas.north |- 0,3.8) -| node[lab, above, pos=0.25]{a measure is itself a reading} (levers.north);
+\end{tikzpicture}
+\caption{History as a source of power. The archive shows the levers by which keeping, reading, deciding and holding confer power; each is
+read by declared measures, plural and public, which are readings in their turn; an adjustment they prompt goes by a declared route and
+is itself recorded in the archive.}
+\label{fig:levers}
+\end{figure}

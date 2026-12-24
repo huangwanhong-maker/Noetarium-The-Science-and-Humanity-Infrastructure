@@ -1,0 +1,297 @@
+\section{Notation and Context of the Formal Accounts}
+\label{app:notation}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\mathcal S, \Phi_u$ & a substrate's states and its evolution under a control $u$ \\
+$\mathcal M, C, d$ & the abstract model's space, the model and its metric \\
+$E, R, \varepsilon, K$ & the encoding, the readout, the tolerance and the inputs on which the square commutes \\
+$P, W$ & a profile (keys with intervals, grades and sources) and a workload (what one run reports) \\
+$k, I_k = [\ell_k, u_k], d_k$ & a key, its interval and its direction ($+1$ when every stage rises with it) \\
+$B, x, x^\pm$ & the box of declared figures, a point of it and its two extreme corners \\
+$\mathcal J$ & the set of energy-accounting stages \\
+$E(x), E_s(x)$ & the energy of one verified result and of its stage $s$ \\
+$n, \sigma, \tau, p, \delta$ & repetitions, a run's error, the target error, a run's probability of success, the risk accepted \\
+$t, u, L$ & a run's duration, the utilisation, the lifetime \\
+$\PUE$ & the facility's power usage effectiveness \\
+$T_c, T_h, f$ & a cold and a hot temperature and the fraction of Carnot's coefficient a refrigerator attains \\
+$R$ & the ratio of the baseline's energy to the substrate's \\
+$S = (\mathcal E, Z, D, \varphi, \zeta, \sigma, \rho)$ & a system: environment, zones, devices, supplies, zones of dissipation, stages, roles \\
+$e_d, w_d, m_d, h_d$ & a device's energy per result, its draw while waiting, its embodied energy, the heat it leaves \\
+$\eta_q, \varphi^*(d)$ & a supply's efficiency and the chain of supplies from $d$ to the wall \\
+$k_B, h\nu$ & Boltzmann's constant and a photon's energy \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Stage-Resolved Formulas of the Profile Account}
+\label{app:formulas}
+
+With the repetitions $n$ of Equation~\eqref{eq:repetitions}, a run's duration $t$, the facility's $\PUE$ and the workload's
+input and output sample counts $s_{\text{in}}, s_{\text{out}}$, the profile account evaluates the following expressions.
+Typewriter text identifies profile parameters. Only declared terms enter the evaluated account; a stage with no declared
+parameters retains missing status.
+
+{\small\allowdisplaybreaks
+\begin{align*}
+E_{\text{encoding}} &= \PUE\, n\, s_{\text{in}} \big( \code{dac\_fom} \cdot 2^{\code{dac\_bits}} + \code{input\_energy} /
+\code{input\_efficiency} \big), \\
+E_{\text{core}} &= \PUE\, n\, \big( e_{\text{run}} \ \text{or}\ N_{\text{op}} \cdot \code{core\_energy\_per\_operation} \
+\text{or}\ \code{core\_power} \cdot t \big), \\
+E_{\text{readout}} &= \PUE\, n\, s_{\text{out}} \big( \code{adc\_fom} \cdot 2^{\code{adc\_bits}} + \code{detector\_energy} /
+\code{detector\_efficiency} \big), \\
+E_{\text{memory}} &= \PUE\, n \cdot \code{memory\_bits} \cdot \code{memory\_energy\_per\_bit}, \\
+E_{\text{drive}} &= \PUE\, n\, \Big( P_{\text{deliv}}\, t / \code{drive\_efficiency} + \frac{E_{\text{core}}}{\PUE\, n} \big(
+1/\code{core\_efficiency} - 1 \big) \Big), \\
+E_{\text{control}} &= \PUE\, \big( n \cdot \code{control\_power} \cdot t + \code{calibration\_energy} /
+\code{results\_per\_calibration} \big), \\
+E_{\text{cooling}} &= \PUE\, \frac{Q\, (T_h - T_c)/T_c}{\code{carnot\_fraction}}, \\
+Q &= \code{heat\_at\_cold\_fraction} \Big( \frac{E_{\text{core}}}{\PUE} + n P_{\text{deliv}} t \Big) + \code{heat\_leak}
+\cdot n t, \\
+E_{\text{consumables}} &= n \cdot \code{consumable\_energy} / \code{reuse\_runs}, \\
+E_{\text{idle}} &= \PUE \cdot \code{idle\_power} \cdot n t\, (1 - u)/u, \\
+E_{\text{verification}} &= \PUE \cdot \code{verification\_energy}, \\
+E_{\text{embodied}} &= \frac{\code{fabrication\_energy} + \code{materials\_energy}}{\max\big(1,\ L u / (n t)\big)},
+\end{align*}}
+
+where $e_{\text{run}}$ is the energy the run dissipates where the model computes it, $N_{\text{op}}$ its operations,
+$P_{\text{deliv}}$ the power it delivers into the medium (else the declared \code{drive\_power}), $T_c$ and $T_h$ the
+\code{cold\_temperature} and \code{hot\_temperature}, $u$ the \code{utilisation} and $L$ the \code{lifetime}. Cooling is booked
+only when a cold temperature is declared and lies below the hot one. The capped fabrication allocation assumes $n \ge 1$,
+$t > 0$, $L > 0$ and $0 < u \le 1$; its denominator prevents allocation above the declared fabrication and material total.
+
+\section{Device Models and Their Accounting Roles}
+\label{app:kinds}
+
+\begin{footnotesize}
+\begin{longtable}{@{}L{24mm}L{20mm}L{56mm}L{48mm}@{}}
+\caption{Device models, their default accounting stages and parameter directions. The catalogue contains \val{n-kinds}
+device kinds; output-role converters and detectors are assigned to readout.}\\
+\toprule
+Kind & Stage & Model & Variables \\
+\midrule
+\endfirsthead
+\toprule
+Kind & Stage & Model & Variables \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\tablebody{tables/kinds.tex}
+\end{longtable}
+\end{footnotesize}
+
+\section{Profile Parameters and Their Monotonicity Directions}
+\label{app:keys}
+
+\begin{center}\footnotesize
+\begin{longtable}{@{}llll@{}}
+\caption{Profile parameter definitions, accounting stages, units and monotonicity directions for the \val{n-keys} available keys.}\\
+\toprule
+Key & Stage & Unit & Direction \\
+\midrule
+\endfirsthead
+\toprule
+Key & Stage & Unit & Direction \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\tablebody{tables/keys.tex}
+\end{longtable}
+\end{center}
+
+\section{Catalogue Outcomes and Comparative Verdicts}
+\label{app:experiments}
+
+Table~\ref{tab:experiments} records source-claim outcomes, the dominant energy stage, the primitive's share at midpoint
+parameters, and the core and wall-plug verdicts for each experiment. Symbols denote \vsup{} superior, \vinf{} inferior and
+\vund{} undecided; a dash denotes an unavailable account or comparison.
+
+\begin{footnotesize}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{45mm}L{46mm}cL{19mm}rcc@{}}
+\caption{Experimental outcomes with dominant accounting stages and energy-comparison verdicts.}\label{tab:experiments}\\
+\toprule
+Experiment & Description & Claims & Largest stage & Share & Core & Plug \\
+\midrule
+\endfirsthead
+\toprule
+Experiment & Description & Claims & Largest stage & Share & Core & Plug \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\tablebody{tables/experiments.tex}
+\end{longtable}
+\end{footnotesize}
+
+\Needspace{20\baselineskip}
+\section{Detailed Results of the Accuracy and Reservoir Studies}
+\label{app:studies}
+
+The tables report the conditions evaluated in Sections~\ref{sec:accuracy} and~\ref{sec:reservoir-growth}. Error summaries use
+medians over \val{err-seeds} seeds. Gain summaries use medians over \val{rz-seeds} seeds and report the observed range and
+number of completed runs.
+
+\Needspace{15\baselineskip}
+\begingroup\small
+\begin{longtable}{@{}rllllll@{}}
+\caption{The mesh's relative error $\lVert R - A\rVert_F/\lVert A\rVert_F$, the median over \val{err-seeds} seeds, at each size
+$N$ and standard deviation $\sigma$ (rad) of its phase and splitter errors, with no insertion loss.}
+\label{tab:mesh-errors}\\
+\toprule
+& \multicolumn{6}{l}{$\sigma$ (rad)} \\
+\cmidrule(l){2-7}
+$N$ & 0 & 0.002 & 0.005 & 0.01 & 0.02 & 0.05 \\
+\midrule
+\tablebody{tables/mesh-errors.tex}
+\bottomrule
+\end{longtable}
+\endgroup
+
+\Needspace{15\baselineskip}
+\begingroup\small
+\begin{longtable}{@{}rllllll@{}}
+\caption{Root-mean-square mesh error across seeds, normalised by $\sigma\sqrt N$, at each size and $\sigma$.
+The final column gives the first-order coefficient $c(N) = \sqrt{2(3N-2)/N}$ of Section~\ref{sec:accuracy}.}
+\label{tab:mesh-law}\\
+\toprule
+& \multicolumn{5}{l}{$\sigma$ (rad)} & \\
+\cmidrule(lr){2-6}
+$N$ & 0.002 & 0.005 & 0.01 & 0.02 & 0.05 & $c(N)$ \\
+\midrule
+\tablebody{tables/mesh-law.tex}
+\bottomrule
+\end{longtable}
+\endgroup
+
+\Needspace{15\baselineskip}
+\begingroup\small
+\begin{longtable}{@{}rlllll@{}}
+\caption{The crossbar's worst column error, the median over \val{err-seeds} seeds, at each side $N$ and spread $\sigma$ of
+$\ln G$, with an 8-bit converter.}
+\label{tab:xb-spread}\\
+\toprule
+& \multicolumn{5}{l}{Spread $\sigma$ of $\ln G$} \\
+\cmidrule(l){2-6}
+$N$ & 0 & 0.02 & 0.05 & 0.1 & 0.2 \\
+\midrule
+\tablebody{tables/xb-spread.tex}
+\bottomrule
+\end{longtable}
+\endgroup
+
+\Needspace{14\baselineskip}
+\begin{footnotesize}
+\begin{longtable}{@{}L{50mm}L{26mm}lrll@{}}
+\caption{Reservoir gain relative to the better baseline across system sizes, with the median, observed range and number of
+completed seeds.}\label{tab:res-sizes}\\
+\toprule
+Experiment & Task & Size & Median & Range & Seeds \\
+\midrule
+\endfirsthead
+\toprule
+Experiment & Task & Size & Median & Range & Seeds \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\tablebody{tables/res-sizes.tex}
+\end{longtable}
+\end{footnotesize}
+
+\Needspace{14\baselineskip}
+\begin{footnotesize}
+\begin{longtable}{@{}L{50mm}L{26mm}lrll@{}}
+\caption{Reservoir gain relative to the better baseline under observation noise, with the median, observed range and number
+of completed seeds. Quantum conditions specify the shots used to estimate each expectation.}
+\label{tab:res-noise}\\
+\toprule
+Experiment & Task & Noise & Median & Range & Seeds \\
+\midrule
+\endfirsthead
+\toprule
+Experiment & Task & Noise & Median & Range & Seeds \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\tablebody{tables/res-noise.tex}
+\end{longtable}
+\end{footnotesize}
+
+\input{sections/15-families}
+
+\section{Reproduction of the Computational Record}
+\label{app:reproduction}
+
+From the repository's root, with the physical-computing domain's C++ built (in WSL or on Linux, with GCC 11 or later and
+CMake):
+
+The experiment directory is
+\begin{quote}\small\raggedright
+\path{research/experiments/2026-12-11-from-the-primitive-to-the-wall-plug/}.
+\end{quote}
+
+\begin{enumerate}
+  \item run \code{run.py} in the experiment directory, which builds the
+  engines through the API's client if they are stale, runs every experiment, books the three systems and the sweeps, and writes
+  \code{results/accounts.json}, \code{systems.json} and \code{meta.json};
+    \item run \code{further.py} in the same directory, which reproduces
+  the \val{fr-compared} comparisons from the saved workloads, books them again under every scenario of
+  Section~\ref{sec:moves}, runs the ten experiments at their sizes and the reservoirs on twenty seeds, carries one product onto three
+  substrates (Section~\ref{sec:onetask}), switches the mesh's and the crossbar's own errors on and books the crossbar at matched
+  accuracy (Section~\ref{sec:accuracy}), runs the reservoirs over their sizes and their noise (Section~\ref{sec:reservoir-growth}),
+  keeps one run of each family for Figures~\ref{fig:gallery}--\ref{fig:gallery-3}, and writes \code{results/further.json} (in about six minutes on
+  the machine used; \code{--only} runs one study and merges it into the file);
+  \item run \code{sh build.sh} in this note's folder, which runs \code{values.py} (the numbers and tables, with the assertions
+  the text rests on), \code{figures.py} (the figures, with matplotlib) and XeLaTeX with BibTeX.
+\end{enumerate}
+
+The simulators take their random draws from declared seeds, among their parameters, so that a run at the same commit
+reproduces the numbers. The domain's checks run with \code{ctest} in its build directory, and the API's with its Python tests.
+
+\section{Development History and Research Responsibility}
+\label{app:preparation}
+
+The original implementation and study were developed in the author's repository by Claude (Anthropic), acting as a coding
+agent under the author's direction. The research brief specified comprehensive simulation of the monograph's and the
+chemistry- and fluid-computing manuscripts' substrates wherever a definite model was available. It subsequently required
+system-level energy accounting, explicit supporting hardware and environmental conditions, and an application for comparative
+inspection. The resulting application is the \emph{Emerging Computing Workbench}.
+
+The study developed through methodological extensions. Baseline sensitivity, problem-size scaling, random-seed variation and
+a common matrix task were added to investigate the comparative verdicts (Sections~\ref{sec:moves}, \ref{sec:size}
+and~\ref{sec:onetask}). Formal interpretation of those studies motivated the propositions in Sections~\ref{sec:grounds}
+and~\ref{sec:direction}. Reading the adapters alongside their simulator implementations produced the descriptions in
+Appendix~\ref{app:families} and clarified the scope of the reported errors. In particular, the default mesh fidelity reflects
+insertion loss with fabrication perturbations disabled, and the default crossbar error reflects converter rounding at a
+worst-case full scale. The implementation discrepancies identified during this reading remain documented in
+Section~\ref{sec:limits}.
+
+The accuracy study subsequently compared mesh fabrication error and crossbar conductance and conversion errors, including
+matched-tolerance re-accounting for the crossbar (Section~\ref{sec:accuracy}). The reservoir study extended the operating-point
+analysis over size and observation noise (Section~\ref{sec:reservoir-growth}). Derivation of the mesh's first-order error law and
+the proposition on observation noise accompanied these studies. These extensions preserve the distinction between reproduced
+numerical results and their interpretation under the stated models.
+
+Implementers instructed by the coding agent wrote the simulator families from common briefs; the components were then built
+and checked together. The account, proofs, hardware models, study scripts and original manuscript were prepared through that
+agent workflow. During development, checks identified duplicate drive-energy entries, a cold zone omitted from cooling cost,
+and a sweep that discarded fault records. A re-accounting implementation initially lost experiment-specific repetition rules;
+comparison with the saved records exposed the discrepancy, and the revised program reproduces the saved comparisons before
+applying a scenario. Source-claim assessments also refined the decision record's description of a reservoir's narrow NARMA10
+advantage.
+
+A subsequent editorial revision used Codex (OpenAI), with parallel agents assigned to disjoint source sections. This workflow
+revised the scholarly register, clarified methodological assumptions, checked formal statements against the theory and
+implementation, and supported diagram and document verification. It introduced no new physical measurements or experimental
+runs. Verification of the revised document concerns source consistency and the recorded computational evidence; empirical
+validation remains outside that revision's scope.
+
+The decision records underlying the work (0218, 0223 and 0224) retain proposed status pending the author's review. The author
+retains sole responsibility for the scientific claims, formal arguments, interpretation and release of this manuscript.

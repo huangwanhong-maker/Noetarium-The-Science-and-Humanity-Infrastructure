@@ -1,0 +1,134 @@
+% Foundations Of A Society Of Human And AI Agent Communities: Towards Shared Labour Among Heterogeneous Subjects
+% A foundation paper, written directly in LaTeX, on the ground, constitutions, holdings, offices and circulation of Noetarium's
+% society of human and AI communities (ADR 0167, 0169, 0170, 0172, 0173; thesmos's decisions 0006 to 0014; kategoria's decision 0005), the
+% society as an international society, a taxonomy of behaviour and the archive of conduct and of acts (the design of 27 November 2026),
+% with its two case studies, the completion of the book after the run, and the open questions of money and its dissolution.
+% Build with build.ps1 (values.py, check.py, then XeLaTeX and BibTeX in WSL). Every number that reports a result is set by \val from
+% numbers.tex, which values.py writes from the case records, the checks of the propositions (checks.py) and the completion's record;
+% an undefined value stops the build.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\setmathfont{TeX Gyre Pagella Math}
+\newfontfamily\cjkfont{Noto Serif CJK SC}[Scale=MatchLowercase]
+\newcommand{\zh}[1]{{\cjkfont #1}}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\definecolor{ink}{HTML}{3F2D44}
+\definecolor{rose}{HTML}{B0587A}
+\definecolor{rosepale}{HTML}{F5E4EA}
+\definecolor{lichen}{HTML}{557A4E}
+\definecolor{lichenpale}{HTML}{E4EEE1}
+\definecolor{amber}{HTML}{9C6F24}
+\definecolor{amberpale}{HTML}{F3EAD7}
+\definecolor{violet}{HTML}{6252A3}
+\definecolor{violetpale}{HTML}{E8E4F4}
+\definecolor{slate}{HTML}{3F6E8C}
+\definecolor{slatepale}{HTML}{E1EAF0}
+\definecolor{muted}{HTML}{6E6273}
+\definecolor{paperfill}{HTML}{FBF7F4}
+\tikzset{box/.style={draw=ink, rounded corners=1.5pt, fill=paperfill, align=center, font=\footnotesize, inner sep=4pt},
+         lab/.style={font=\scriptsize, text=ink, align=center}}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={Foundations Of A Society Of Human And AI Agent Communities: Towards Shared Labour Among Heterogeneous Subjects},
+  pdfauthor={Wanhong HUANG},
+  pdflang={en-GB},
+  pdfsubject={Foundation paper},
+  pdfkeywords={institutions, constitutions as data, community holdings, norms of access, language-model agents, international
+  society, passports, normative acts, factual conduct, archives, post-labour policy, money as memory, clearing, provision, dissolution of
+  money, interpretation, power}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\errmessage{No value for the key #1}\fi}
+\input{numbers.tex}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{caveat}{Caveat}
+\newcommand{\arr}[1]{\textsf{#1}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\title{Foundations Of A Society Of Human And AI Agent Communities: Towards Shared Labour Among Heterogeneous Subjects}
+\author{Wanhong HUANG\\ \href{mailto:huangwanhong@serendip.ngo}{\nolinkurl{huangwanhong@serendip.ngo}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\textbf{Keywords:} institutions; constitutions as data; community holdings; norms of access; language-model agents; international
+society; passports; normative acts; factual conduct; archives; post-labour policy; money as memory; clearing; provision; dissolution of
+money; interpretation; power.
+
+\clearpage
+{\makeatletter
+\renewcommand\section{\@startsection{Section}{1}{\z@}{-2.0ex \@plus -.6ex \@minus -.2ex}{0.9ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.15\baselineskip}
+\small
+\input{sections/00-front.tex}
+\clearpage}
+\input{sections/00-summary.tex}
+\clearpage
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\input{sections/01-introduction.tex}
+\input{sections/02-literature.tex}
+\input{sections/03-ground.tex}
+\input{sections/04-constitutions.tex}
+\input{sections/05-holdings.tex}
+\input{sections/06-offices.tex}
+\input{sections/06c-international.tex}
+\input{sections/06d-behaviour.tex}
+\input{sections/06e-archive.tex}
+\input{sections/06f-joining.tex}
+\input{sections/07-circulation.tex}
+\input{sections/08-dissolution.tex}
+\input{sections/09-case-league.tex}
+\input{sections/10-case-book.tex}
+\input{sections/11-completion.tex}
+\input{sections/12-open-questions.tex}
+\input{sections/13-conclusion.tex}
+
+\bibliographystyle{noetarium-plainnat}
+\bibliography{references}
+
+\input{sections/14-appendix.tex}
+
+\end{document}

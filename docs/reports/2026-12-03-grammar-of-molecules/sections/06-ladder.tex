@@ -1,0 +1,133 @@
+\section{Code-Length Evaluation of the Context Levels}\label{sec:ladder}
+
+\subsection{Within-Collection Evaluation}
+
+Each grammar is learned from the words of a collection's training part and prices the words of its held-out part.
+Table~\ref{tab:ladder} gives the bits per held-out molecule at each level, and Figure~\ref{fig:ladder} the same per
+atom. Within a collection a grammar conditioned on what fits prices held-out words as the unconditioned one does, to
+within a hundredth of a bit, since the unconditioned grammar already gives almost nothing to a letter that overloads
+an atom; the table shows the conditioned grammars.
+
+\begin{table}[t]
+\centering\small
+\caption{Bits per held-out molecule, by level of context. Each level knows what the one before it knows. Below each
+collection, the number of contexts of the last level.}
+\label{tab:ladder}
+\begin{tabularx}{\linewidth}{@{}Y rrrrrr@{}}
+\toprule
+training $\to$ test collection & face & parent & span & room & span, room & $+$ size \\
+\midrule
+QM9 $\to$ QM9 & \val{bits-qm9-qm9-face} & \val{bits-qm9-qm9-parent} & \val{bits-qm9-qm9-span} & \val{bits-qm9-qm9-room} & \val{bits-qm9-qm9-fits} & \val{bits-qm9-qm9-sizefits} \\
+\quad contexts & \val{contexts-qm9-face} & \val{contexts-qm9-parent} & \val{contexts-qm9-span} & \val{contexts-qm9-room} & \val{contexts-qm9-fits} & \val{contexts-qm9-sizefits} \\
+ZINC250k $\to$ ZINC250k & \val{bits-zinc-zinc-face} & \val{bits-zinc-zinc-parent} & \val{bits-zinc-zinc-span} & \val{bits-zinc-zinc-room} & \val{bits-zinc-zinc-fits} & \val{bits-zinc-zinc-sizefits} \\
+\quad contexts & \val{contexts-zinc-face} & \val{contexts-zinc-parent} & \val{contexts-zinc-span} & \val{contexts-zinc-room} & \val{contexts-zinc-fits} & \val{contexts-zinc-sizefits} \\
+MOSES $\to$ MOSES & \val{bits-moses-moses-face} & \val{bits-moses-moses-parent} & \val{bits-moses-moses-span} & \val{bits-moses-moses-room} & \val{bits-moses-moses-fits} & \val{bits-moses-moses-sizefits} \\
+MOSES $\to$ its scaffolds & \val{bits-moses-scaffolds-face} & \val{bits-moses-scaffolds-parent} & \val{bits-moses-scaffolds-span} & \val{bits-moses-scaffolds-room} & \val{bits-moses-scaffolds-fits} & \val{bits-moses-scaffolds-sizefits} \\
+\quad contexts & \val{contexts-moses-face} & \val{contexts-moses-parent} & \val{contexts-moses-span} & \val{contexts-moses-room} & \val{contexts-moses-fits} & \val{contexts-moses-sizefits} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{ladder}
+\caption{Bits per atom of held-out molecules at each level of context, within each collection. The step from the face
+to its parent is the largest in all three; the valence left (room) is worth more than the length of a ring (span); the
+number of atoms so far is worth \val{save-size-qm9}, \val{save-size-zinc} and \val{save-size-moses} bits per molecule.}
+\label{fig:ladder}
+\end{figure}
+
+Four findings are robust across the three collections.
+
+\begin{enumerate}
+\item \textbf{Parent context.} Knowing which letter opened a face saves \val{bits-moses-moses-face}
+$-$ \val{bits-moses-moses-parent} bits on MOSES, more than any later level. The refinement is context-free: it splits
+each face by where it came from, which is how a ring begun is told from a chain begun, and a fan in progress from a
+fan just closed.
+\item \textbf{Span and room.} Told the parent, the length of the ring a
+closure would make saves \val{save-span-qm9}, \val{save-span-zinc} and \val{save-span-moses} bits a molecule (QM9,
+ZINC250k, MOSES); the valence left on the face's atoms saves \val{save-room-qm9}, \val{save-room-zinc} and
+\val{save-room-moses}; both together \val{save-both-qm9}, \val{save-both-zinc} and \val{save-both-moses}. The parent
+already says much about where a fan stands; what it does not say is mostly how full the atoms are.
+\item \textbf{Size.} It is the one context that is not local. Its value is
+not in the price of a typical event but in when to stop: Section~\ref{sec:generation} shows that grammars of local
+context draw molecules whose sizes are wrong, and that this level moves the body of the law of sizes to the
+collection's, though not its tail.
+\item \textbf{Unseen scaffolds.} MOSES's scaffold test, whose ring systems occur in no molecule
+learned from, costs at most \val{scaffold-gap-most} bits a molecule more than the ordinary test at any level, and
+\val{scaffold-gap-top} at the richest; per atom the two differ by less than \val{scaffold-gap-atom} bits. With rings as
+fans of triangles, a ring system never seen is a new arrangement of letters already seen, not a new letter.
+\end{enumerate}
+
+\subsection{Cross-Collection Evaluation}
+
+A grammar learned from one collection and asked to price another tells how much of what it learned is chemistry and
+how much is the collection. Table~\ref{tab:across} gives the bits.
+
+\begin{table}[t]
+\centering\small
+\caption{Bits per molecule of one collection's held-out part under grammars learned from another.}
+\label{tab:across}
+\begin{tabularx}{\linewidth}{@{}Y rrrrr@{}}
+\toprule
+training $\to$ test collection & face & parent & span, room & conditioned & $+$ size \\
+\midrule
+QM9 $\to$ ZINC250k & \val{bits-qm9-zinc-face} & \val{bits-qm9-zinc-parent} & \val{bits-qm9-zinc-spanroom} & \val{bits-qm9-zinc-fits} & \val{bits-qm9-zinc-sizefits} \\
+QM9 $\to$ MOSES & \val{bits-qm9-moses-face} & \val{bits-qm9-moses-parent} & \val{bits-qm9-moses-spanroom} & \val{bits-qm9-moses-fits} & \val{bits-qm9-moses-sizefits} \\
+ZINC250k $\to$ QM9 & \val{bits-zinc-qm9-face} & \val{bits-zinc-qm9-parent} & \val{bits-zinc-qm9-spanroom} & \val{bits-zinc-qm9-fits} & \val{bits-zinc-qm9-sizefits} \\
+ZINC250k $\to$ MOSES & \val{bits-zinc-moses-face} & \val{bits-zinc-moses-parent} & \val{bits-zinc-moses-spanroom} & \val{bits-zinc-moses-fits} & \val{bits-zinc-moses-sizefits} \\
+MOSES $\to$ QM9 & \val{bits-moses-qm9-face} & \val{bits-moses-qm9-parent} & \val{bits-moses-qm9-spanroom} & \val{bits-moses-qm9-fits} & \val{bits-moses-qm9-sizefits} \\
+MOSES $\to$ ZINC250k & \val{bits-moses-zinc-face} & \val{bits-moses-zinc-parent} & \val{bits-moses-zinc-spanroom} & \val{bits-moses-zinc-fits} & \val{bits-moses-zinc-sizefits} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The ladder keeps its shape in one direction only. ZINC250k's grammar prices MOSES at \val{bits-zinc-moses-sizefits}
+bits at the richest level, every level saving bits, against MOSES's own \val{bits-moses-moses-sizefits}: MOSES's
+lead-like molecules are a narrow region of what ZINC250k covers. MOSES's grammar prices ZINC250k best at the parent and
+the room and worse at the span and the size. QM9's grammar prices the drug-like collections best at the parent level
+and worse at every level that reads the span, the room or the size, and the drug-like grammars price QM9 worse at every
+level above the face: QM9's molecules stop at nine atoms, ZINC250k's begin near ten, and QM9 has none of the charged
+atoms, sulphur and halogens of the other two (\val{labels-qm9} atom labels against \val{labels-zinc}). Conditioning on
+what fits saves up to \val{fits-gain-qm9-zinc} bits a molecule across collections (QM9 to ZINC250k), where within one
+it saved less than a hundredth: a grammar learned elsewhere does give probability to letters that overload. The lesson
+is the familiar one of smoothing. A richer context is a sharper law, and a sharper law of another collection is worse
+than a blunter one.
+The ladder is a measurement of a collection's regularities, not of chemistry's.
+
+\subsection{Learning Curve}
+
+Figure~\ref{fig:curve} gives the bits of MOSES's held-out molecules under grammars learned from \val{curve-n0},
+\val{curve-n1}, \val{curve-n2} and all \val{curve-n3} of its training words. The context-free grammar has learned
+almost all it can from a thousand molecules (it gains \val{curve-face-gain} bits more from the other million and a
+half); the richer levels keep improving, and the size level, with \val{contexts-moses-sizefits} contexts, is still
+improving at the full collection. From a thousand molecules the size level is worse than the level below it: it has
+more contexts than it has seen events to fill.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{curve}
+\caption{Bits per held-out molecule of MOSES against the number of molecules learned from, at four levels. The dashed
+line is the code length reported for a chemical language model of 32 million parameters on the same test
+\citep{balaji2025large}; its protocol (canonical SMILES, a byte-level code) differs from ours.}
+\label{fig:curve}
+\end{figure}
+
+\subsection{Comparison with Other Codes}
+
+The richest grammar prices a held-out molecule of MOSES at \val{moses-size} bits, \val{moses-bpa-size} bits per atom.
+\citet{balaji2025large} report 25.6 bits per molecule for a language model of SMILES with 32 million parameters on the
+same test, \val{moses-ratio-lm} times fewer. The two numbers are not of the same protocol, and the difference runs both
+ways: the language model codes one string of the molecule and is not charged for the other strings that spell it,
+which a canonical SMILES makes few; the grammar codes the canonical word and is charged for words that are not
+canonical (Section~\ref{sec:grammar}). The second correction can be measured. Of the words the richest grammar
+draws, \val{canonical-moses-sizefits} are complete, valid and canonical, so a code restricted to canonical words saves
+\val{leak-moses-sizefits} bits a molecule and the grammar's code on MOSES is \val{coded-moses} bits; on QM9
+\val{coded-qm9} and on ZINC250k \val{coded-zinc}. A neural model still needs markedly fewer bits, and the paper claims
+nothing to the contrary: what the grammar offers is a law of a few thousand counted contexts in which every bit can be
+traced to a face and a letter.
+
+QM9 gives one more reference. It is close to an enumeration of what its atoms can make, and a code that knew the
+collection and named one of its \val{read-qm9} molecules uniformly would need $\log_2$ \val{read-qm9} $=$
+\val{uniform-qm9} bits. The grammar's \val{bits-qm9-qm9-sizefits} bits, or \val{coded-qm9} with the correction, is
+within a few bits of that, from local rules and one count.

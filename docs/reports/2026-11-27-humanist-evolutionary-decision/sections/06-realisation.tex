@@ -1,0 +1,134 @@
+\section{Technical Realisation In Noetarium}
+\label{sec:realisation}
+
+The formal frame is useful only if its objects can be computed and inspected. This section shows where Noetarium already computes them,
+proposes one revision of its steering loop that makes the coupling of history and value explicit, and states the components still to be built.
+Table~\ref{tab:realisation} maps the conditions of Definition~\ref{def:humanist} to the modules that realise them.
+
+\subsection{Interpretation And Standing}
+
+The interpretive core rests on apodeixis and tekmerion. apodeixis computes derivability relative to an interpretation: each open point of a norm is
+declared with the readings it admits, an interpretation chooses one at each, and over the finite space of interpretations it computes the
+set $D(\varphi)$ under which a conclusion follows, its label (the minimal partial interpretations sufficient for it) and its class over the
+admissible interpretations, which interpretive arguments of declared kinds decide (\file{foundations/apodeixis/interpretation}). The space is
+enumerated in full and refused above a limit of $4096$ interpretations by default and of $65536$ in any case, a bound that matters for joint decisions, since the interpretation space of a decision
+concerning several subjects is the product of their open terms. tekmerion's construal reads a finding under every reading of its open terms,
+each with its source (authority, convention, analyst, data, proposal), weighs rivals that might explain it away within their strata, and gives
+it a standing; a proposal is shown as proposed and kept apart from the record's word (\file{foundations/tekmerion/construal}). The two give the class
+and standing of Definition~\ref{def:humanist}, one subject at a time. The standing profile across subjects is a tuple of such classes, and
+Proposition~\ref{prop:union} says how it pools.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{The humanist conditions and the modules of Noetarium that realise them, with their paths in the infrastructure.}
+\label{tab:realisation}
+\begin{tabularx}{\textwidth}{@{}L{29mm}YL{44mm}@{}}
+\toprule
+Condition & Realisation & Path \\
+\midrule
+H1 Values as evidence & Records with grades A, B and C and a stated rule of standing (established, attested, proposed, disputed); a reader takes a layer & \texttt{domains\slash history\slash objects} \\
+ & Findings read under every reading of their open terms, each reading with its source; a proposal widens only what is shown as proposed & \texttt{foundations\slash tekmerion\slash construal} \\
+ & Norms read from a chronicle in four facets; operative and adopted norms told apart & \texttt{foundations\slash thesmos\slash norms} \\
+H2 Generation from repertoires & Statements in a grammar read by morphe; generators, mutations, crossovers and proposals from outside credited & \texttt{domains\slash needs\slash language}, \texttt{domains\slash needs\slash search} \\
+ & Grammars learned from event records; histories grown from them & \texttt{foundations\slash syntaxis\slash foams} \\
+H3 Fit and justification apart & Dual verdicts: a standing and a measure, combined by a declared standard & \texttt{foundations\slash kybernesis\slash kernel} \\
+ & Theories of change, evidence, transfer with support factors, options and adoption & \texttt{domains\slash policy} \\
+ & Doctrines judged by fit to decided cases and by justification under declared purposes & \texttt{domains\slash law\slash doctrine} \\
+H4 Retention with lineage & Hash-chained journals, provenance after W3C PROV, BagIt packages & \texttt{foundations\slash archeion} \\
+ & One evolutionary loop with an archive that admits by a judge and retires with reasons; lineage of every child & \texttt{foundations\slash heuresis\slash evolution} \\
+ & The record of a steering: every value with how it came to be, branches, staleness, replay & \texttt{foundations\slash kybernesis\slash record} \\
+H5 Plural standing & Derivability under interpretation, $\Gamma \vdash_\iota \varphi$, with its label and class & \texttt{foundations\slash apodeixis\slash interpretation} \\
+ & Rounds judged under every declared principle at once; undominated options and pivots; principles kept apart & \texttt{domains\slash allocation\slash verdicts} \\
+H6 Exit and claims & Routes for claims with recusal, referral and review; exit with the record & \texttt{domains\slash communities\slash claims}, \texttt{foundations\slash thesmos\slash crossings} \\
+H7 Use apart from warrant & Confirmation sealed before it is read and kept from the search & \texttt{domains\slash needs\slash search} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Records, Grades And Historical Objects}
+
+The history domain holds records of historical objects of every kind, in which every statement carries who says it with a grade (A a
+structured source, B a named text with its passage, C a language model from memory), its standing follows from its assertions by a stated
+rule, and a reader takes a layer whose default is the established alone (\file{domains/history/objects}). Its reading of dependence asks the four
+questions of every object and says where the record is silent (\file{domains/history/dependence}). A value reading of a community's history is
+a statement of this kind, and the domain's machinery applies to it as it stands.
+
+One design choice of the domain needs revisiting for values. Its rule of standing makes a statement disputed when any assertion of grade A or B
+disputes it, and a disputed statement is left out of every layer. For historical facts this keeps contested claims out of the default reading. For
+values, a contested reading is itself information: that a community's members disagree about what its history shows is part of what its history
+shows. The method needs disputed readings kept visible as arguable, with the disputants named, which the construal's class provides and the
+domain's layers would have to adopt.
+
+\subsection{Search, Protocol And Archive}
+
+heuresis's evolutionary loop is assembled from a strategy at every stage (parents, survival, the schedule and credit of operators, novelty, an
+archive that admits by a judge and retires with reasons) and admits proposals from outside, which keep the members they were made from as
+parents (\file{foundations/heuresis/evolution}); its quality-diversity archives realise selection by kind. The needs domain composes it with the
+three-part protocol and an online rule of confirmation, each test registered in archeion's journal before the confirmation part is read
+(\file{domains/needs/search}). archeion keeps what is retained: hash-chained journals that name the first entry that fails to seal, provenance after
+W3C PROV with what each activity kept, packages after BagIt \citep{prov2013,rfc8493}. The allocation domain judges a round against every round it
+could have been under every declared principle at once and keeps its procedure in a sealed journal judged by Leventhal's rules and accountability
+for reasonableness (\file{domains/allocation/verdicts}, \file{domains/allocation/procedure}).
+
+\subsection{Values Read From An Archive In The Steering Loop}
+
+kybernesis declares the loop from evidence to action as data: registers ordered by aboutness after the Generative Relational framework, stages of
+one turn, kinds of fact, types, blocks with ports and laws, boundaries and wires (\file{foundations/kybernesis/architectures/standard.arch}). In its
+standard architecture the terms, operators, standards and rules by which evidence is read and evaluated enter through a boundary named
+Constitution, from outside the loop. The humanist thesis asks for more: that the values reading open terms, setting standards and generating
+options be read from the subject's history, inside the loop and with provenance.
+
+The paper therefore proposes a revision, kept with the paper as \file{checks/humanist.arch} and given in Appendix~\ref{app:architecture}. It adds a
+type History in the manifestational register, since an archive holds manifestations; a type Values in the relational register; a kind Valuation, a
+finding about a subject's values; a boundary Archive through which the history enters; and a block Valuation, which reads the values from the
+history under the constitution's terms and feeds them to Interpretation, Evaluation and PolicyMaking. The block also receives, at the next turn, the
+interventions the loop itself decided, so that a method filling it can keep its own decisions apart from its evidence, as the corollary of
+Proposition~\ref{prop:selfconfirm} requires. Figure~\ref{fig:architecture} shows the revised loop.
+
+The revision was put to the foundation's own checks, compiled from its headers (\file{checks/check\_humanist.cpp}, \file{checks/run.sh}). The
+declaration has \val{arch-kinds} kinds, \val{arch-types} types, \val{arch-blocks} blocks of which \val{arch-boundaries} are boundaries, and
+\val{arch-wires} wires of which \val{arch-next} carry a value to the next turn. All \val{arch-checks} checks hold: \val{arch-constraints}
+constraints on the declaration, among them that every input is fed by exactly one wire, that every output feeds a wire, and that the record
+reaches the system only through what is observed; and \val{arch-categorical} categorical claims answered by kategoria, among
+them that the kinds form a thin category with Fact terminal, that each kind's register is a functor into the registers, and that the stage of each
+block is a functor from the free category on the wires within a turn to the stages. As a revision of the standard architecture it adds
+\val{arch-blocks-added} blocks and \val{arch-wires-added} wires, keeps every wire of the standard, changes three blocks by giving each an input
+of values, and raises the version to \val{arch-version}; the foundation admits it.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+\node[box, fill=amberpale, minimum width=27mm] (arc) at (0,1.3) {Archive\\{\scriptsize boundary; History}};
+\node[box, fill=paperfill, minimum width=27mm] (con) at (0,-1.3) {Constitution\\{\scriptsize boundary; Terms}};
+\node[box, fill=rosepale, minimum width=27mm, minimum height=10mm] (val) at (4.6,0) {Valuation\\{\scriptsize yields Valuation}};
+\node[box, fill=lichenpale, minimum width=27mm] (int) at (9.6,1.7) {Interpretation};
+\node[box, fill=lichenpale, minimum width=27mm] (eva) at (9.6,0) {Evaluation};
+\node[box, fill=lichenpale, minimum width=27mm] (pol) at (9.6,-1.7) {PolicyMaking};
+\node[box, fill=slatepale, minimum width=27mm] (dec) at (4.6,-3.2) {Policy; Decision};
+\draw[arr] (arc.east) -- node[lab, anchor=south west, pos=0.45] {history} (val.north west);
+\draw[arr] (con.east) -- node[lab, anchor=north west, pos=0.45] {terms} (val.south west);
+\draw[arr] (val.north east) -- (int.west);
+\draw[arr] (val.east) -- node[lab, above] {values} (eva.west);
+\draw[arr] (val.south east) -- (pol.west);
+\draw[arr] (int) -- node[lab, right] {readings} (eva);
+\draw[arr] (eva) -- node[lab, right] {evaluations} (pol);
+\draw[arr] (pol.south) |- node[lab, below, pos=0.75] {policy} (dec.east);
+\draw[back] (dec.north) -- node[lab, right] {decided, next turn} (val.south);
+\end{tikzpicture}
+\caption{The revision of the steering loop proposed here, in part: the Archive brings the subject's history into the loop, Valuation reads values
+from it under the constitution's terms and feeds Interpretation, Evaluation and PolicyMaking, and the interventions the loop decided return to
+Valuation at the next turn, marked as its own. The rest of the standard loop (Collection, Evidence, Estimation, Realisation) is unchanged and
+omitted.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Components Still To Be Built}
+
+The revision is admitted as an architecture; a method to fill the Valuation block is still to be written. A first method would read thesmos's facets of the norms in a
+community's chronicle, the endorsements its procedures recorded, and its constitution's declarations, and return a value structure with each
+component's provenance and grade; a second would learn the repertoire as a grammar from the chronicle's acts. Both are within reach of the
+foundations as they stand. The remaining pieces are these. The standing profile across several subjects is computed one subject at a time and
+still lacks a type of its own; the history domain's layers drop disputed statements where values need them kept as arguable; and the default limit of $4096$
+interpretations constrains joint decisions with many subjects, each with several open terms, which calls for decomposition by independent terms or a
+declared sampling with its error stated. The planned experiment of Section~\ref{sec:energy} needs the first two.

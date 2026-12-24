@@ -1,0 +1,90 @@
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Computational Demand and the Energy Cost of Climate Research}
+
+Computing supports the observation and prediction of a changing climate: numerical weather prediction, coupled models of the
+ocean and atmosphere, assimilation of satellite observations, and probabilistic forecast ensembles all depend on it. Their
+skill has increased with the computational resources available to them \citep{bauer2015quiet}. Computing also contributes to
+energy demand. The International Energy Agency estimates that data centres used about 415~TWh of electricity in 2024, around
+1.5\% of global electricity consumption, and projects about 945~TWh by 2030 in its base case \citep{iea2025energyai}.
+Methodological and extrapolation uncertainties affect these estimates \citep{masanet2020recalibrating,freitag2021real}.
+The energy required to train and operate large models has accordingly become an explicit subject of computational research
+\citep{strubell2019energy,schwartz2020green,patterson2021carbon}.
+
+These demands motivate investigation of physical substrates whose dynamics perform computational tasks with potentially
+lower energy requirements. Interference in an optical mesh implements matrix multiplication
+\citep{reck1994experimental,clements2016optimal,shen2017deep}; a memristive crossbar does so through Ohm's and Kirchhoff's laws
+\citep{sebastian2020memory}; coupled oscillators and optical pulses relax towards Ising ground states
+\citep{inagaki2016coherent,mohseni2022ising}; and stochastic magnetic junctions sample Boltzmann distributions at room temperature
+\citep{camsari2017stochastic,borders2019integer}. Driven fading-memory systems, including water in a bucket, can provide
+reservoir states from which a trained linear readout estimates a target
+\citep{fernando2003pattern,tanaka2019recent,nakajima2020physical}. These approaches connect optical computing
+\citep{wetzstein2020inference,mcmahon2023physics}, neuromorphic and in-materio computing
+\citep{markovic2020physics,kaspar2021rise,mehonic2022brain}, and formal accounts of computation through physical dynamics
+\citep{jaeger2023toward}. Their relevance to climate science includes the possibility of reduced-precision computation:
+\citet{palmer2014more,palmer2015build} argues that the precision used by weather and climate models can exceed the precision
+required for their predictive skill.
+
+\subsection{System Boundaries Determine the Interpretation of Primitive Energy}
+
+Primitive energy estimates describe junction switching, optical multiplication or reaction dissipation. Interpreting these
+estimates as the cost of computation requires a wider system boundary. Inputs require encoding and outputs require readout,
+often through analogue--digital converters with their own energy requirements \citep{walden1999analog,murmann2008ad}.
+Operand movement can cost more energy than arithmetic in digital hardware \citep{horowitz2014computing,keckler2011gpus}.
+A substrate also requires drive, operating-point stabilisation, control, cooling, consumables, standby capacity, verification
+and fabrication. Low qubit dissipation, for example, can coexist with substantial refrigeration demand
+\citep{krinner2019engineering,auffeves2022quantum,fellousasiani2023optimizing}.
+
+The author's monograph \emph{Emerging Computing for Climate Changes} \citep{huang2026eccc} identifies \emph{core-only accounting}
+as a methodological problem and proposes a seven-term wall-plug energy account (chapter~5). Its scope extends from chemical
+substrates to urban infrastructure and language, with numerical claims stored in verification engines. Where an engine
+implements a fitted expression, reproducing its output establishes agreement with that expression. A simulator grounded in
+substrate dynamics provides an additional test of the underlying claim. Similarly, entering stage energies directly in joules
+identifies an accounting boundary, while deriving those energies from hardware parameters permits analysis of the devices
+and operating conditions that determine them.
+
+\subsection{Contributions and Organisation}
+
+The workbench integrates literature-based dynamical models for the substrates in the monograph and the author's chemistry-
+and fluid-computing manuscripts that admit a definite simulation. It evaluates each verified result through a common account
+extending from the primitive to its supporting hardware. The contributions are organised by their analytical role.
+
+\begin{enumerate}
+  \item \textbf{Integration of substrate dynamics and task verification} (Sections~\ref{sec:dynamical} and~\ref{sec:workbench}).
+  The catalogue contains \val{n-experiments} experiments across \val{n-families} families, with explicit model descriptions,
+  task definitions and reported outputs. Reservoir performance is compared with a linear twin and a delay line; the provisional
+  language category retains its separately stated scope.
+  \item \textbf{Interval accounting for a verified result} (Section~\ref{sec:account}). The account resolves energy into eleven
+  stages derived from physical parameters with intervals, grades and sources. It distinguishes unspecified stages from
+  declared zero costs, compares stages with applicable physical floors, and establishes conditional exactness of the bounds.
+  \item \textbf{Composition of hardware energy accounts} (Section~\ref{sec:hardware}). Devices are organised into thermal zones,
+  supply chains and cooling cascades. The analysis proves exactness when parameter directions are consistent, establishes an
+  enclosure and an attained interval otherwise, and shows that each profile admits a system representation.
+  \item \textbf{Assessment of model claims and accounting boundaries} (Sections~\ref{sec:claims} to~\ref{sec:systems}). The study
+  evaluates the source texts' claims, quantifies the primitive's share of result energy, compares core and wall-plug verdicts,
+  and assembles three device-level hardware accounts.
+  \item \textbf{Sensitivity to baselines and experimental design} (Sections~\ref{sec:moves} and~\ref{sec:size}). The scenarios
+  vary baseline precision, processor efficiency, circuit specialisation, algorithms and utilisation. They compare point and
+  interval verdicts and identify measurements that could resolve uncertainty. Ten workloads are repeated over problem size,
+  and each reservoir is evaluated on twenty seeds.
+  \item \textbf{Formal interpretation of comparative outcomes} (Sections~\ref{sec:grounds} and~\ref{sec:direction}, with
+  Section~\ref{sec:dynamical}). Parameter refinement preserves a decided verdict within the declared model; a stage's share
+  bounds the effect of reducing its cost, so making the primitive free raises a ratio by at most
+  $1/(1 - \bar\varphi)$; scaling the baseline's energy divides the ratio by that factor; the ratio is monotone in each side's
+  utilisation; asymptotic growth orders determine ratio limits; and a delay line attains a training residual at least as small as that of a reservoir whose
+  states are affine functions of recent inputs, in the least-squares limit.
+  \item \textbf{Comparison on a common matrix task} (Section~\ref{sec:onetask}). A matrix product is implemented on three
+  substrates. A proposition establishes exact comparison of accounts with shared parameters.
+  \item \textbf{Accuracy-dependent energy comparison} (Section~\ref{sec:accuracy}). Fabrication-error analysis of the optical
+  mesh yields a first-order root-mean-square estimate $c(N)\,\sigma\sqrt N$ under independent small perturbations. The crossbar analysis varies cell conductance spread and converter
+  width, then recomputes energy verdicts under declared analogue-error targets.
+  \item \textbf{Reservoir sensitivity to size and observation noise} (Section~\ref{sec:reservoir-growth}). Eight reservoirs are
+  evaluated at five sizes, and four are evaluated under declared observation noise. A proposition establishes that observation
+  noise cannot improve the optimal linear readout under its stated assumptions.
+\end{enumerate}
+
+Figures~\ref{fig:gallery}--\ref{fig:gallery-3} illustrate a trajectory from each family. Section~\ref{sec:climate} interprets the results for
+climate-related computing, and Section~\ref{sec:limits} defines their evidential and methodological limits. The appendices
+specify the notation, device models and profile parameters; record experimental outcomes and sensitivity data; describe
+representative dynamical models from the implementation; and document reproduction and preparation.

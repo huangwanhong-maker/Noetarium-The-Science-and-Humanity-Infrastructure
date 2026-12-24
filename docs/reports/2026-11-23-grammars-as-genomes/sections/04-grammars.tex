@@ -1,0 +1,625 @@
+\section{Grammars of Records}\label{sec:grammars}
+
+This section states the formal language of the model. A record is read as the event--coupling--primitive complex
+of the Generative Relational framework \citep{huang2026prolonging,huang2026cw}, in which the complex records generated
+structure and a separate generative grammar states which transformations of it are admissible \citep{huang2026cw},
+and in which historical records are read as cell complexes whose edges are worldlines and whose two-cells are ties
+\citep{huang2026history}: its vertices are events of many kinds (a person's
+request, an agent's prompt to another agent, the generation of code, a check, an acceptance, a commit), its edges are
+typed couplings between events, and its faces are primitives bounded by couplings. The kinds form an ontology, stated
+as a category and verified. A grammar of records replaces nonterminal cells by complexes glued at their boundary
+events; derivation reads a grammar forwards and generates a record, reduction reads it backwards and parses one. The
+replacement is hyperedge replacement over typed complexes \citep{habel1992,drewes1997}, and in categorical terms
+double-pushout rewriting in an adhesive category \citep{ehrig2006,lack2005}. The geometric graph grammars of
+\citet{fiser2016} are another instance of the scheme (Section~\ref{sec:instances}), and
+Section~\ref{sec:versions} develops a geometric and a spin-foam version of it. Proofs are in
+Appendix~\ref{app:proofs}.
+
+\subsection{The Ontology of Events}
+
+\begin{definition}[Ontology]\label{def:ontology}
+An \emph{ontology of events} is a finite 2-complex $T$, the \emph{type complex}, together with an order on its
+vertices. Its vertices are \emph{kinds of event}, ordered by \emph{specialisation} ($\kappa \le \kappa'$ when every
+event of kind $\kappa$ is an event of kind $\kappa'$); its edges are \emph{kinds of coupling}, each from one kind of
+event to another; its faces are \emph{kinds of primitive}, each bounded by a closed path of kinds of coupling. Each
+most specific kind of event has a \emph{performer}, a person or an agent, and the kinds performed by persons are
+\emph{reserved}.
+\end{definition}
+
+Figure~\ref{fig:kinds} draws the order of the running example. Its most specific kinds are \emph{ask} (a person's
+request), \emph{prompt} (an agent's request to another agent), \emph{report} (an agent's answer to a person),
+\emph{draft} (the generation of code or text), \emph{survey}, \emph{merge}, \emph{check}, \emph{review},
+\emph{accept} (a person's acceptance), \emph{commit} and \emph{note}; each specialises one of five general kinds,
+request, generation, verification, decision and recording, and every kind specialises \emph{act}. Ask and accept are
+reserved. The order is a category in which an arrow $\kappa \to \kappa'$ means that $\kappa$ specialises $\kappa'$;
+it is thin, every kind specialising another in at most one way, and \emph{act} is its terminal object
+(Section~\ref{sec:verified}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.4cm, y=1.25cm,
+  kind/.style={draw=ink, fill=paperfill, rounded corners=2pt, inner sep=2.5pt, font=\scriptsize, minimum height=5mm, minimum width=11mm},
+  rkind/.style={kind, fill=rosepale, double=paperfill, double distance=0.8pt},
+  gkind/.style={kind, fill=orchidpale},
+  isa/.style={-{Stealth[length=1.4mm]}, ink!75}]
+\node[gkind] (act) at (5, 2.1) {act};
+\node[gkind] (req) at (1, 1) {request};
+\node[gkind] (gen) at (3.5, 1) {generation};
+\node[gkind] (ver) at (6, 1) {verification};
+\node[gkind] (dec) at (7.75, 1) {decision};
+\node[gkind] (rec) at (9.25, 1) {recording};
+\node[rkind] (ask) at (0, 0) {ask};
+\node[kind] (prompt) at (1, 0) {prompt};
+\node[kind] (report) at (2, 0) {report};
+\node[kind] (draft) at (3, 0) {draft};
+\node[kind] (survey) at (4, 0) {survey};
+\node[kind] (merge) at (5, 0) {merge};
+\node[kind] (check) at (6, 0) {check};
+\node[kind] (review) at (7, 0) {review};
+\node[rkind] (accept) at (8, 0) {accept};
+\node[kind] (commit) at (9, 0) {commit};
+\node[kind] (note) at (10, 0) {note};
+\foreach \a/\b in {ask/req, prompt/req, report/req, draft/gen, survey/gen, merge/gen, check/ver, review/ver, accept/dec, commit/rec, note/rec, req/act, gen/act, ver/act, dec/act, rec/act}
+  \draw[isa] (\a.north) -- (\b.south);
+\end{tikzpicture}
+\caption{The kinds of event of the running example, ordered by specialisation: an arrow runs from a kind to the more
+general kind it specialises. Double boxes are reserved kinds, performed by persons. kategoria verifies that the order
+is a thin category with \emph{act} terminal.}
+\label{fig:kinds}
+\end{figure}
+
+\subsection{Records as Typed Complexes}
+
+\begin{definition}[Record]\label{def:record}
+A \emph{record} over an ontology $T$ is a finite 2-complex $K$ with a typing map $\tau : K \to T$, in which
+\begin{enumerate}[label=(\roman*)]
+\item the vertices of $K$ are \emph{events}, each with a kind $\tau(v)$, an \emph{actor} whose role is the performer
+of that kind, and a time;
+\item the edges of $K$ are directed \emph{couplings}, each typed by a kind of coupling whose ends are the kinds of
+the coupling's ends;
+\item the faces of $K$ are \emph{primitives}, each bounded by a closed path of couplings and typed by a kind of
+primitive whose boundary is the path of the couplings' kinds;
+\item the couplings of causal kinds form an acyclic graph, along which times increase.
+\end{enumerate}
+Records are taken up to isomorphisms of typed complexes.
+\end{definition}
+
+The events are heterogeneous: a vertex is a prompt, a generation, a check or a commit, and its kind fixes which
+couplings it may take part in and who may perform it. Figure~\ref{fig:record} draws a record of one cycle, as the grammar
+below derives it: after the person's opening request $o$, the person asks; an agent drafts and checks; another agent
+reviews; the person accepts; the agent commits. The draft is used by the acceptance
+and by the commit, and the three events of acceptance, draft and commit bound a primitive of the kind \emph{gate}.
+A record has the shape of an object-centric event log \citep{ghahfarokhi2021} or an event knowledge graph
+\citep{esser2021}, with the vocabulary of provenance for its agents, delegations and derivations \citep{moreau2013}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.18cm, y=1cm,
+  pev/.style={draw=rose, fill=rosepale, minimum size=7mm, inner sep=1pt, font=\scriptsize, double=rosepale, double distance=0.7pt},
+  aev/.style={draw=sage, fill=sagepale, circle, minimum size=8.5mm, inner sep=0.5pt, font=\scriptsize},
+  cpl/.style={-{Stealth[length=1.6mm]}, ink},
+  clab/.style={font=\tiny, text=ink, fill=white, inner sep=1pt}]
+\node[pev] (e0) at (0, 0) {ask};
+\node[note, below=1pt of e0] {$o$};
+\node[pev] (e1) at (1.6, 0) {ask};
+\node[aev] (e2) at (3.2, 0) {draft};
+\node[aev] (e3) at (4.8, 0) {check};
+\node[aev] (e4) at (6.4, 0) {review};
+\node[pev] (e5) at (8.0, 0) {accept};
+\node[aev] (e6) at (9.6, 0) {commit};
+\begin{scope}[on background layer]
+\fill[orchidpale] (e2.south) to[out=-50, in=-130, looseness=0.5] (e5.south) -- (e6.south) to[out=-115, in=-65, looseness=0.7] (e2.south) -- cycle;
+\end{scope}
+\draw[cpl] (e0) -- node[clab, above=2pt] {follows} (e1);
+\draw[cpl] (e1) -- node[clab, above=2pt] {answers} (e2);
+\draw[cpl] (e2) -- node[clab, above=2pt] {checks} (e3);
+\draw[cpl] (e3) -- node[clab, above=2pt] {reviews} (e4);
+\draw[cpl] (e4) -- node[clab, above=2pt] {weighs} (e5);
+\draw[cpl] (e5) -- node[clab, above=2pt] {accepts} (e6);
+\draw[cpl, orchid] (e2.south) to[out=-50, in=-130, looseness=0.5] node[clab, pos=0.5, above=1pt] {uses} (e5.south);
+\draw[cpl, orchid] (e2.south) to[out=-65, in=-115, looseness=0.7] node[clab, pos=0.5, below=1pt] {keeps} (e6.south);
+\node[note, text=orchid] at (8.65, -0.62) {gate};
+\node[note, anchor=west] at (-0.3, -2.75) {actors: both \emph{ask} events and \emph{accept} by the person $p$; \emph{draft}, \emph{check}, \emph{commit} by the agent $a$; \emph{review} by the agent $b$};
+\end{tikzpicture}
+\caption{One cycle of a record as a typed complex. Vertices are events, typed by their kind (squares, double-lined:
+events of reserved kinds, performed by a person; circles: events performed by agents); arrows are couplings, typed by
+their kind; the shaded face is a primitive of the kind \emph{gate}, bounded by the acceptance of the draft, the
+draft's use by the commit, and the acceptance's coupling to the commit. The opening request $o$ is the event every
+cycle follows.}
+\label{fig:record}
+\end{figure}
+
+\subsection{Productions, Terminals and Nonterminals}
+
+\begin{definition}[Grammar of records]\label{def:grammar}
+Let $T$ be an ontology and $N$ a finite set of \emph{nonterminal labels}, each with a \emph{boundary type}, a sequence
+of kinds of event. A \emph{grammar of records} is $\Gamma = (T, N, P, Z, w)$:
+\begin{enumerate}[label=(\roman*)]
+\item a \emph{nonterminal cell} labelled $X \in N$ is a hyperedge attached to a sequence of distinct events whose kinds are
+the boundary type of $X$; cells of $T$'s kinds are \emph{terminal};
+\item a \emph{production} $p = (X, R)$ has a left-hand side $X \in N$ and a right-hand side $R$, a typed complex with
+terminal and nonterminal cells and a sequence of distinct \emph{boundary events} of $X$'s boundary type;
+\item $Z$, the \emph{start}, is one nonterminal cell labelled $S$ on its boundary events;
+\item $w : P \to (0, 1]$ assigns weights that sum to one over the productions of each left-hand side.
+\end{enumerate}
+A production is \emph{locked} when its right-hand side contains an internal event of a reserved kind. A \emph{guard} $(\rho,
+\theta, \gamma)$ is a reserved kind $\rho$, a free kind $\theta$ and a kind of coupling $\gamma$ from $\rho$ to
+$\theta$, read as: every event of kind $\theta$ waits on an event of kind $\rho$ coupled to it by $\gamma$. A material
+that keeps its guards in its productions is \emph{guard-sound} (Proposition~\ref{prop:reserved}).
+\end{definition}
+
+The \emph{terminals} are the kinds of the ontology: events, couplings and primitives that remain in a record. The
+\emph{nonterminals} stand for parts still to be derived (a project, a cycle, a piece of work, a gate), attached to the
+events that bound them. Boundary events are where a right-hand side is glued into its context: through them a part
+receives what it answers and passes on what it produces. Faces lie only along terminal couplings, so that replacing a
+nonterminal cell leaves every face attached. Figure~\ref{fig:productions} gives the productions of the running example.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+  pev/.style={draw=rose, fill=rosepale, minimum size=6.4mm, inner sep=0.5pt, font=\tiny, double=rosepale, double distance=0.6pt},
+  aev/.style={draw=sage, fill=sagepale, circle, minimum size=7.2mm, inner sep=0.5pt, font=\tiny},
+  bev/.style={draw=ink, fill=white, circle, minimum size=7.2mm, inner sep=0.5pt, font=\tiny, line width=0.9pt},
+  cpl/.style={-{Stealth[length=1.4mm]}, ink},
+  nt/.style={-{Stealth[length=1.6mm]}, orchid, very thick, dashed},
+  flag/.style={draw=orchid, dashed, very thick, fill=orchidpale, rounded corners=2.5pt, font=\scriptsize, text=orchid, inner sep=2.5pt},
+  ntlab/.style={font=\scriptsize, text=orchid, fill=white, inner sep=1pt},
+  clab/.style={font=\tiny, text=ink, fill=white, inner sep=0.8pt},
+  plab/.style={font=\scriptsize, text=ink, anchor=east}]
+% row 1: Project -> Cycle | Cycle, Project
+\node[plab] at (-0.45, 0) {$p_1, p_2$};
+\node[bev] (o1) at (0, 0) {$o$}; \node[flag] (f1) at (1.65, 0) {Project}; \draw[orchid, very thick, dashed] (o1) -- (f1);
+\node at (2.95, 0) {$\longrightarrow$};
+\node[bev] (o1a) at (3.7, 0) {$o$}; \node[flag] (f1a) at (5.3, 0) {Cycle}; \draw[orchid, very thick, dashed] (o1a) -- (f1a);
+\node at (6.55, 0) {$\big|$};
+\node[bev] (o1b) at (7.4, 0) {$o$};
+\node[flag] (f1b) at (9.1, 0.42) {Cycle}; \node[flag] (f1c) at (9.1, -0.42) {Project};
+\draw[orchid, very thick, dashed] (o1b) -- (f1b.west); \draw[orchid, very thick, dashed] (o1b) -- (f1c.west);
+% row 2: Cycle -> ask, Work, Gate
+\node[plab] at (-0.45, -1.7) {$p_3$};
+\node[bev] (o2) at (0, -1.7) {$o$}; \node[flag] (f2) at (1.6, -1.7) {Cycle}; \draw[orchid, very thick, dashed] (o2) -- (f2);
+\node at (2.95, -1.7) {$\longrightarrow$};
+\node[bev] (o2a) at (3.7, -1.7) {$o$}; \node[pev] (a2) at (5.4, -1.7) {ask}; \node[aev] (d2) at (7.6, -1.7) {draft};
+\node[flag] (g2) at (9.3, -1.7) {Gate};
+\draw[cpl] (o2a) -- node[clab, above=1.5pt] {follows} (a2);
+\draw[nt] (a2) -- node[ntlab, above=1pt] {Work} (d2);
+\draw[orchid, very thick, dashed] (d2) -- (g2);
+\node[font=\scriptsize, text=rose, anchor=west] at (10.05, -1.7) {locked};
+% row 3: Work -> answers | survey, informs
+\node[plab] at (-0.45, -3.4) {$p_4, p_5$};
+\node[bev] (s3) at (0, -3.4) {$a$}; \node[bev] (t3) at (2.2, -3.4) {$d$};
+\draw[nt] (s3) -- node[ntlab, above=1pt] {Work} (t3);
+\node at (2.95, -3.4) {$\longrightarrow$};
+\node[bev] (s3a) at (3.7, -3.4) {$a$}; \node[bev] (t3a) at (5.9, -3.4) {$d$};
+\draw[cpl] (s3a) -- node[clab, above=1.5pt] {answers} (t3a);
+\node at (6.55, -3.4) {$\big|$};
+\node[bev] (s3b) at (7.2, -3.4) {$a$}; \node[aev] (v3) at (9.3, -3.4) {survey}; \node[bev] (t3b) at (11.4, -3.4) {$d$};
+\draw[cpl] (s3b) -- node[clab, above=1.5pt] {opens} (v3);
+\draw[cpl] (v3) -- node[clab, above=1.5pt] {informs} (t3b);
+% row 4: Gate -> check, review, accept, commit with the gate face (locked)
+\node[plab] at (-0.45, -5.6) {$p_6$};
+\node[bev] (s4) at (0, -5.6) {$d$}; \node[flag] (f4) at (1.55, -5.6) {Gate}; \draw[orchid, very thick, dashed] (s4) -- (f4);
+\node at (2.95, -5.6) {$\longrightarrow$};
+\node[bev] (s4a) at (3.7, -5.6) {$d$}; \node[aev] (k4) at (5.3, -5.6) {check}; \node[aev] (r4) at (6.9, -5.6) {review};
+\node[pev] (y4) at (8.5, -5.6) {accept}; \node[aev] (t4a) at (10.45, -5.6) {commit};
+\begin{scope}[on background layer]
+\fill[orchidpale] (s4a.south) to[out=-50, in=-130, looseness=0.5] (y4.south) -- (t4a.south) to[out=-115, in=-65, looseness=0.7] (s4a.south) -- cycle;
+\end{scope}
+\draw[cpl] (s4a) -- node[clab, above=1.5pt] {checks} (k4);
+\draw[cpl] (k4) -- node[clab, above=1.5pt] {reviews} (r4);
+\draw[cpl] (r4) -- node[clab, above=1.5pt] {weighs} (y4);
+\draw[cpl, rose, thick] (y4) -- node[clab, above=1.5pt, text=rose] {accepts} (t4a);
+\draw[cpl, orchid] (s4a.south) to[out=-50, in=-130, looseness=0.5] node[clab, above=1pt] {uses} (y4.south);
+\draw[cpl, orchid] (s4a.south) to[out=-65, in=-115, looseness=0.7] node[clab, below=1pt] {keeps} (t4a.south);
+\node[note, text=orchid] at (9.35, -6.0) {gate};
+\node[font=\scriptsize, text=rose, anchor=west] at (11.1, -5.6) {locked};
+\end{tikzpicture}
+\caption{The productions of the running example. Dashed orchid boxes and arrows are nonterminal cells, attached to
+one event (\emph{Project}, \emph{Cycle}, \emph{Gate}) or to two (\emph{Work}); thick white circles are boundary events,
+glued to the events the nonterminal cell is attached to; tinted vertices are internal events, new at each application
+(squares reserved, circles performed by agents); thin arrows are terminal couplings. Every cycle follows the opening
+request $o$. In $p_6$ the shaded face is the gate, and the coupling \emph{accepts} from an internal acceptance to an
+internal commit carries the guard (accept, commit, accepts). Productions $p_3$ and $p_6$ are locked, since each creates
+an event of a reserved kind.}
+\label{fig:productions}
+\end{figure}
+
+The start $Z$ is a cell labelled \emph{Project} attached to the opening request $o$, a person's ask. The example keeps
+each guard within one locked production: the commit and the acceptance it waits on are created together. A grammar in
+which a guarded event is created by one production and completed by another, for instance a cycle that follows the
+previous cycle's commit, needs guards carried by boundary events as obligations passed down the derivation, an
+extension left open here.
+
+\subsection{Derivation}
+
+\begin{definition}[Replacement and derivation]\label{def:derivation}
+Let $G$ be a typed complex, $e$ a nonterminal cell of $G$ labelled $X$, and $p = (X, R)$ a production. The
+\emph{replacement} $G[e / R]$ removes $e$, adds a disjoint copy of $R$, and identifies the $i$-th boundary event of
+the copy with the $i$-th event to which $e$ is attached, for each $i$. A \emph{derivation step} is $G \Rightarrow_{e,
+p} G[e / R]$, a \emph{derivation} is a finite sequence of steps from $Z$, and the \emph{language} $L(\Gamma)$ is the
+set of records derived from $Z$, up to isomorphism.
+\end{definition}
+
+Replacement is context-free: the result of replacing two cells is independent of the order, and every derivation
+corresponds to a \emph{derivation tree} whose nodes are labelled by productions and whose children are the nonterminal
+cells of each right-hand side \citep{habel1992,drewes1997}. The \emph{yield} of a tree is the record it derives.
+Under the weights, a tree $t$ has probability $P(t) = \prod_{\nu \in t} w(p_\nu)$, and a record $H$ has probability
+$P_\Gamma(H) = \sum_{t : \mathrm{yield}(t) \cong H} P(t)$. The trees then form a probability distribution when the
+grammar is consistent, as it is when the spectral radius of its first-moment matrix, whose entry $(X, Y)$ is the
+expected number of cells labelled $Y$ in one expansion of $X$, is below one, and is inconsistent when it exceeds one
+\citep{booth1973}; weights estimated by maximum likelihood are consistent \citep{chi1998}. To derive a record is to
+generate it: Figure~\ref{fig:derivation} shows a derivation tree of two cycles and its yield.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.88cm, y=1cm,
+  tnode/.style={draw=orchid, fill=orchidpale, rounded corners=2pt, inner sep=2pt, font=\scriptsize, minimum height=5mm},
+  leaf/.style={draw=sage, fill=sagepale, rounded corners=1.5pt, inner sep=2pt, font=\scriptsize, minimum height=5mm},
+  rleaf/.style={draw=rose, fill=rosepale, double=rosepale, double distance=0.7pt, inner sep=2pt, font=\scriptsize, minimum height=5mm},
+  edge/.style={draw=ink!70}]
+\node[tnode] (P) at (6.6, 0) {Project $p_2$};
+\node[tnode] (C1) at (3.0, -1.1) {Cycle $p_3$};
+\node[tnode] (P2) at (10.4, -1.1) {Project $p_1$};
+\node[rleaf] (a1) at (0.6, -2.2) {ask};
+\node[leaf] (d1) at (1.75, -2.2) {draft};
+\node[tnode] (W1) at (3.05, -2.2) {Work $p_4$};
+\node[tnode] (G1) at (4.95, -2.2) {Gate $p_6$};
+\node[tnode] (C2) at (10.4, -2.2) {Cycle $p_3$};
+\node[leaf] (k1) at (3.45, -3.3) {check};
+\node[leaf] (r1) at (4.6, -3.3) {review};
+\node[rleaf] (y1) at (5.8, -3.3) {accept};
+\node[leaf] (t1) at (7.0, -3.3) {commit};
+\node[rleaf] (a2) at (8.15, -3.3) {ask};
+\node[leaf] (d2) at (9.25, -3.3) {draft};
+\node[tnode] (W2) at (10.5, -3.3) {Work $p_5$};
+\node[tnode] (G2) at (12.6, -3.3) {Gate $p_6$};
+\node[leaf] (v2) at (9.9, -4.4) {survey};
+\node[leaf] (k2) at (11.15, -4.4) {check};
+\node[leaf] (r2) at (12.3, -4.4) {review};
+\node[rleaf] (y2) at (13.5, -4.4) {accept};
+\node[leaf] (t2) at (14.75, -4.4) {commit};
+\foreach \u/\v in {P/C1, P/P2, P2/C2, C1/a1, C1/d1, C1/W1, C1/G1, G1/k1, G1/r1, G1/y1, G1/t1, C2/a2, C2/d2, C2/W2, C2/G2, W2/v2, G2/k2, G2/r2, G2/y2, G2/t2}
+  \draw[edge] (\u.south) -- (\v.north);
+\draw[-{Stealth[length=2mm]}, sage, very thick] (-0.4, 0.1) -- node[note, rotate=90, above=1pt, text=sage] {derivation $\Rightarrow$} (-0.4, -4.3);
+\draw[-{Stealth[length=2mm]}, rose, very thick] (15.8, -4.3) -- node[note, rotate=90, below=1pt, text=rose] {reduction $\Leftarrow$} (15.8, 0.1);
+\end{tikzpicture}
+\caption{A derivation tree of a record of two cycles. Inner nodes are nonterminal cells with the production that
+expands them; leaves are the events that each production creates ($p_4$ creates a coupling alone); the opening
+request $o$, to which both cycles are attached, is the boundary event of the start.
+Derivation reads the tree downwards, generating the record; reduction reads it upwards, folding the record back into
+the start, and the tree it builds is a parse.}
+\label{fig:derivation}
+\end{figure}
+
+\subsection{Reduction}
+
+\begin{definition}[Occurrence and reduction]\label{def:reduction}
+An \emph{occurrence} of the right-hand side of $p = (X, R)$ in a typed complex $H$ is an injective map $m : R \to H$
+that preserves kinds and incidences, and under which every cell of $R$ other than its boundary events (its internal
+events, its couplings and its faces) is incident in $H$ only to cells in $m(R)$. The \emph{reduction} $H \Leftarrow_{m, p} H'$ removes the cells $m(R)$ other
+than the boundary events, and adds one nonterminal cell labelled $X$ attached to the images of the boundary events.
+\end{definition}
+
+\begin{proposition}[Reduction inverts replacement]\label{prop:reduction}
+\begin{enumerate}[label=(\alph*)]
+\item If $H \Leftarrow_{m, p} H'$ with new cell $e$, then $H'[e / R] \cong H$; and if $G \Rightarrow_{e, p} H$, the
+copy of $R$ is an occurrence in $H$ whose reduction gives back $G$, up to isomorphism.
+\item A record $H$ belongs to $L(\Gamma)$ if and only if a sequence of reductions takes $H$ to $Z$; read in reverse,
+the sequence is a derivation, and the reductions taken in the order children before parents form a derivation tree,
+a \emph{parse} of $H$.
+\end{enumerate}
+\end{proposition}
+
+Reduction is thus parsing: a record is recognised by folding occurrences of right-hand sides back into their
+nonterminal cells until the start remains, and all the ways of doing so form a parse forest, over which
+$P_\Gamma(H)$ is a sum. Membership in a hyperedge replacement language can be NP-complete \citep{lautemann1990}, so
+that a grammar meant to be parsed is kept in a class with a polynomial parser, or its parser is a heuristic whose
+coverage is reported, as the infrastructure's analyser of geometric graph grammars reports its own.
+
+\subsection{The Categorical Formulation and Its Verification}\label{sec:verified}
+
+The schema of records is a finitely presented category $\mathbf{Rec}$ (Figure~\ref{fig:schema}): its objects are the
+tables of a record (events, couplings, sides of faces, primitives, and the tables of the ontology: kinds of event, of
+coupling, of side and of primitive, actors and roles), its arrows are references between tables, and its equations
+are the typing conditions of Definition~\ref{def:record}:
+\[
+  \mathit{from} \circ \mathit{ckind} = \mathit{kind} \circ \mathit{src}, \quad
+  \mathit{to} \circ \mathit{ckind} = \mathit{kind} \circ \mathit{tgt}, \quad
+  \mathit{sk\_of} \circ \mathit{skind} = \mathit{pkind} \circ \mathit{side\_of},
+\]
+\[
+  \mathit{sk\_along} \circ \mathit{skind} = \mathit{ckind} \circ \mathit{along}, \quad
+  \mathit{performer} \circ \mathit{kind} = \mathit{role} \circ \mathit{actor}.
+\]
+Every record determines a functor $\mathbf{Rec} \to \mathbf{FinSet}$, a set of rows for each table and a function for
+each reference, which keeps every equation; the closed boundary of a face, the acyclicity of causal couplings, the
+times and the order of kinds are conditions beside the schema, checked on the instance. Such functors are the instances
+of a database schema in Spivak's sense \citep{spivak2012}, and their attributed form is implemented as a data
+structure \citep{patterson2022}. The sentential forms of a derivation also carry nonterminal cells, and are instances of
+a schema $\mathbf{Rec}^{N}$ that adds a table of nonterminal cells with their attachments to events. Functors from a
+small category into $\mathbf{Set}$ form a topos, and toposes are adhesive \citep{lack2005}, so that double-pushout
+rewriting is well defined on these instances: a production is a span $L \leftarrow I \rightarrow R$ of monomorphisms of
+$\mathbf{Rec}^{N}$-instances, with $L$ a nonterminal cell on its boundary events and $I$ those events, the rows of the
+ontology held fixed in all three so that rewriting acts on records typed by one ontology, and the replacement of
+Definition~\ref{def:derivation} is a double pushout along it \citep{ehrig2006}, as computational rewriting of such
+instances implements \citep{brown2022}. A change of the schema, such as one that records where each event happened, is
+a functor $F : \mathbf{Rec} \to \mathbf{Rec}'$, along which records move in two ways: pushed forward by the left Kan
+extension, and pulled back by composition with $F$ \citep{spivak2012}. A change of the ontology itself, its kinds and
+their order, is a change of the rows of the ontology's tables, carried by a map of those rows.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.15cm, y=1cm,
+  tab/.style={font=\small, inner sep=2pt, text=ink},
+  ref/.style={-{Stealth[length=1.6mm]}, ink},
+  rlab/.style={font=\scriptsize\itshape, text=orchid, inner sep=1.5pt}]
+\node[tab] (side) at (0, 0) {Side};
+\node[tab] (coup) at (2.9, 1.7) {Coupling};
+\node[tab] (sk) at (2.9, 0) {SideKind};
+\node[tab] (prim) at (2.9, -1.7) {Primitive};
+\node[tab] (ev) at (6.4, 3.0) {Event};
+\node[tab] (ck) at (6.4, 0.6) {CouplingKind};
+\node[tab] (pk) at (6.4, -1.7) {PrimitiveKind};
+\node[tab] (kind) at (9.9, 1.7) {Kind};
+\node[tab] (actor) at (9.9, 3.7) {Actor};
+\node[tab] (role) at (12.6, 2.7) {Role};
+\draw[ref] (side) -- node[rlab, auto] {along} (coup);
+\draw[ref] (side) -- node[rlab, auto] {skind} (sk);
+\draw[ref] (side) -- node[rlab, auto, swap] {side\_of} (prim);
+\draw[ref] (coup) to[bend left=16] node[rlab, auto] {src} (ev);
+\draw[ref] (coup) to[bend right=16] node[rlab, auto, swap] {tgt} (ev);
+\draw[ref] (coup) -- node[rlab, auto, swap, pos=0.35] {ckind} (ck);
+\draw[ref] (sk) -- node[rlab, auto, swap, pos=0.65] {sk\_along} (ck);
+\draw[ref] (sk) -- node[rlab, auto, swap, pos=0.55] {sk\_of} (pk);
+\draw[ref] (prim) -- node[rlab, auto, swap] {pkind} (pk);
+\draw[ref] (ev) -- node[rlab, auto, pos=0.45] {kind} (kind);
+\draw[ref] (ck) to[bend left=14] node[rlab, auto, pos=0.4] {from} (kind);
+\draw[ref] (ck) to[bend right=14] node[rlab, auto, swap, pos=0.55] {to} (kind);
+\draw[ref] (ev) -- node[rlab, auto] {actor} (actor);
+\draw[ref] (actor) -- node[rlab, auto] {role} (role);
+\draw[ref] (kind) -- node[rlab, auto, swap] {performer} (role);
+\end{tikzpicture}
+\caption{The schema $\mathbf{Rec}$ of a record of acts: objects are tables, arrows references. The left part is the
+complex (events, couplings, faces and their sides); the right part is the ontology (kinds of event, of coupling, of
+side and of primitive) and the actors with their roles. Five equations make a record typed by the ontology; a record
+is a functor from this category to finite sets.}
+\label{fig:schema}
+\end{figure}
+
+The schema is written as a script of kategoria, the infrastructure's foundation of category theory, which answers
+each statement with its verdict and its evidence (Table~\ref{tab:verified}; the script and the answers are in the
+design folder, Appendix~\ref{app:reproduction}). The ontology is a thin category with \emph{act} terminal; the map
+of kinds to the phases of a cycle is a functor; the schema is a category with its five equations, two of which are
+checked by derivations that a separate checker replays, and every instance is tested against all five. The cycle of
+Figure~\ref{fig:record} is a functor to finite sets. Two records are refused, with the equation each breaks: an acceptance performed by an agent breaks
+$\mathit{performer} \circ \mathit{kind} = \mathit{role} \circ \mathit{actor}$, and a commit typed as answering a
+request breaks $\mathit{from} \circ \mathit{ckind} = \mathit{kind} \circ \mathit{src}$. A later ontology that places
+each event in a workspace with the version of its machinery contains the earlier one by a full and faithful functor,
+and the cycle is pushed forward by the left Kan extension and pulled back again. Verification answers whether a record
+is well formed under the declared schema. Whether the kinds fit the acts they name, and whether the typing serves the
+people whose acts it records, are questions of the factual, interpretive and normative adequacy of the schema, which
+the validation of a declared categorical schema leaves to an assessment of another kind \citep{huang2026jurisprudential}.
+
+\begin{table}[t]
+\centering\small
+\caption{The statements of the schema of records, as kategoria answers them (\val{cat-statements} statements, all
+answered as expected).}
+\label{tab:verified}
+\begin{tabularx}{\textwidth}{@{}L{5.0cm}L{2.5cm}Y@{}}
+\toprule
+Statement & Verdict & Evidence \\
+\midrule
+The kinds form a category & holds & \val{cat-kinds-objects} objects, \val{cat-kinds-arrows} arrows from 16 generators \\
+The kinds are thin; \emph{act} is terminal & holds, holds & at most one arrow between two kinds; one arrow from every kind \\
+The phases of a cycle; the map of kinds to phases & holds, holds & a category; a functor keeping every composite \\
+The schema $\mathbf{Rec}$ & holds & \val{cat-rec-objects} objects, \val{cat-rec-arrows} arrows from 15 generators and 5 equations \\
+Two typing equations checked & holds, holds & each by a derivation of one step \\
+The cycle of Figure~\ref{fig:record} & holds & a functor to finite sets, every composite kept \\
+An acceptance performed by an agent & fails, as meant & breaks $\mathit{performer} \circ \mathit{kind} = \mathit{role} \circ \mathit{actor}$ \\
+A commit typed as answering a request & fails, as meant & breaks $\mathit{from} \circ \mathit{ckind} = \mathit{kind} \circ \mathit{src}$ \\
+The placed schema; the inclusion $\mathbf{Rec} \to \mathbf{Rec}'$ & holds $\times 4$ & a category; a functor; full; faithful \\
+The cycle pushed forward and pulled back & holds, holds & a left Kan extension, universal against the functors tried; a functor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Invariance and Placement}\label{sec:instances}
+
+A rule found at one place in a record should apply wherever the same structure recurs. What counts as the same is
+fixed by a group.
+
+\begin{definition}[Invariance and placement]\label{def:invariance}
+Let a group $\mathsf{H}$ act on the attributes of complexes (positions, times) and let isomorphisms act on their
+names. A \emph{key} is a map $\kappa$ from patterns to words with $\kappa(g \cdot Q) = \kappa(Q)$ for every $g \in
+\mathsf{H}$ and every isomorphic copy of $Q$. Two occurrences are occurrences of one rule when their keys agree. Each
+application of a production carries a \emph{placement} $g \in \mathsf{H}$, the transformation that carries the
+right-hand side, in its canonical frame, onto its place.
+\end{definition}
+
+\begin{proposition}[Invariant analysis]\label{prop:invariance}
+If a procedure of reduction compares patterns only by their keys and orders its choices by an $\mathsf{H}$-invariant
+rule, then for every $g \in \mathsf{H}$ its reductions of $g \cdot H$ are those of $H$ transported by $g$.
+\end{proposition}
+
+Three instances differ in their words, their replacement and their group (Table~\ref{tab:instances},
+Figure~\ref{fig:instances}). The geometric graph grammar of \citet{fiser2016} takes plane graphs as words, replaces nodes by
+patterns, and identifies patterns up to the orientation-preserving similarities of the plane; the infrastructure's
+foundation of geometric grammars implements it, records the connection of each instance, and keys patterns by a
+canonical word of coordinates rounded at a tolerance. Its node replacement takes node-disjoint
+occurrences, so that two copies of a pattern keep separate vertices; replacement at boundary events shares them, which
+a record needs, since one event is answered, used and kept by many. The \emph{grammar of records} proposed here takes
+typed event complexes as words and replacement at boundary events as its operation, and identifies patterns up to
+isomorphism, which renames persons, agents and events, and up to monotone reparametrisations of time, which keep the
+causal order and forget the clock: the structure of a record is topological in time, an order, where the structure of
+a drawing is metric in the plane. A grammar of triangulated 2-complexes, glued along edges or rewritten by Pachner's
+moves, takes the combinatorial isomorphisms of complexes as its group, as the infrastructure's grammars of
+2-simplices do; such a grammar could serve histories read as cell complexes, whose two-cells are sustained ties
+\citep{huang2026history}, and Section~\ref{sec:versions} weighs the derivations of a grammar of records by the state
+sums of their 2-complexes, a spin-foam version of the grammar.
+
+\begin{table}[t]
+\centering\small
+\caption{Three instances of a grammar up to a group.}
+\label{tab:instances}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}YYY@{}}
+\toprule
+ & Geometric graph grammar & Grammar of records & Grammar of 2-complexes \\
+\midrule
+Words & Plane graphs with labelled nodes & Typed event--coupling--primitive complexes & Triangulated 2-complexes \\
+Replacement & Node replacement, connection recorded per instance & Nonterminal cells replaced at their boundary events & Gluing along edges; Pachner's moves \\
+Group $\mathsf{H}$ & $\mathrm{Sim}^{+}(2)$, the similarities of the plane & Renaming; monotone maps of time & Combinatorial isomorphisms \\
+Key & Rounded canonical coordinates & Canonical form of the typed complex in causal order & Canonical form of the complex \\
+Context condition & Edges stay uncrossed & Causal couplings acyclic; guards kept & Triangles stay disjoint \\
+Source & \citet{fiser2016}, implemented in the infrastructure & This paper & The infrastructure's grammars of 2-simplices \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, pt/.style={circle, fill=ink, inner sep=1.2pt},
+  pev/.style={draw=rose, fill=rosepale, minimum size=5.4mm, inner sep=0.5pt, font=\tiny, double=rosepale, double distance=0.5pt},
+  aev/.style={draw=sage, fill=sagepale, circle, minimum size=6mm, inner sep=0.3pt, font=\tiny}]
+% (a) geometric
+\begin{scope}
+\coordinate (A1) at (0,0); \coordinate (A2) at (1,0); \coordinate (A3) at (0.5,0.8); \coordinate (A4) at (0.5,1.5);
+\draw[ink, thick] (A1) -- (A2) -- (A3) -- (A1); \draw[ink, thick] (A3) -- (A4);
+\foreach \p in {A1,A2,A3,A4} \node[pt] at (\p) {};
+\begin{scope}[shift={(2.6,0.15)}, rotate=28, scale=0.7]
+\coordinate (B1) at (0,0); \coordinate (B2) at (1,0); \coordinate (B3) at (0.5,0.8); \coordinate (B4) at (0.5,1.5);
+\draw[orchid, thick] (B1) -- (B2) -- (B3) -- (B1); \draw[orchid, thick] (B3) -- (B4);
+\foreach \p in {B1,B2,B3,B4} \node[pt, fill=orchid] at (\p) {};
+\end{scope}
+\draw[-{Stealth[length=1.6mm]}, rose] (1.15, 0.75) to[bend left=25] (2.1, 0.75);
+\node[note, text=rose] at (1.6, 1.62) {$g \in \mathrm{Sim}^{+}(2)$};
+\node[note] at (1.4, -0.75) {(a) geometric graph grammar};
+\end{scope}
+% (b) records
+\begin{scope}[xshift=5.2cm]
+\draw[ink!60, -{Stealth[length=1.5mm]}] (0, 0) -- (4.2, 0) node[note, right] {$t$};
+\draw[ink!60, -{Stealth[length=1.5mm]}] (0, 1.35) -- (4.2, 1.35) node[note, right] {$t'$};
+\node[pev] (x1) at (0.7, 0) {acc.}; \node[aev] (x2) at (1.8, 0) {com.};
+\draw[-{Stealth[length=1.3mm]}, ink] (x1) -- (x2);
+\node[pev] (y1) at (1.2, 1.35) {acc.}; \node[aev] (y2) at (3.5, 1.35) {com.};
+\draw[-{Stealth[length=1.3mm]}, ink] (y1) -- (y2);
+\draw[-{Stealth[length=1.5mm]}, rose, densely dashed] (x1.north) -- (y1.south);
+\draw[-{Stealth[length=1.5mm]}, rose, densely dashed] (x2.north) -- (y2.south);
+\node[note, text=rose, anchor=west] at (3.0, 0.45) {$\varphi$ monotone};
+\node[note] at (2.0, -0.75) {(b) grammar of records};
+\end{scope}
+% (c) 2-complexes
+\begin{scope}[xshift=11.0cm]
+\coordinate (C1) at (0,0); \coordinate (C2) at (1.3,0); \coordinate (C3) at (0.65,1.1); \coordinate (C4) at (1.95,1.1);
+\fill[orchidpale] (C1) -- (C2) -- (C3) -- cycle; \fill[sagepale] (C2) -- (C4) -- (C3) -- cycle;
+\draw[ink, thick] (C1) -- (C2) -- (C3) -- cycle; \draw[ink, thick] (C2) -- (C4) -- (C3);
+\coordinate (Gc) at ($ 0.3333*(C2) + 0.3333*(C4) + 0.3333*(C3) $);
+\draw[rose] (C2) -- (Gc); \draw[rose] (C4) -- (Gc); \draw[rose] (C3) -- (Gc);
+\foreach \p in {C1,C2,C3,C4,Gc} \node[pt] at (\p) {};
+\node[note] at (1.0, -0.75) {(c) grammar of 2-complexes};
+\end{scope}
+\end{tikzpicture}
+\caption{Three groups under which a pattern is the same pattern. (a) A plane pattern and its image under a
+similarity. (b) The acceptance and the commit it allows, at two places in two records, carried one onto the other by
+a monotone map of time and a renaming of the participants: the order is kept and the clock forgotten. (c) Two
+triangles glued along an edge, the second rewritten by Pachner's 1--3 move; patterns are compared by combinatorial
+isomorphism.}
+\label{fig:instances}
+\end{figure}
+
+\subsection{Induction by Compression and Merging}
+
+A grammar is induced from records in two moves that reduction makes possible. Compression folds repeated structure
+into new productions and replays the records exactly; merging identifies nonterminals and generalises beyond them.
+
+\begin{definition}[Compression]\label{def:compression}
+Let $\mathcal{R}$ be a set of records, each the right-hand side of its own production of $S$. A \emph{pattern} is a
+connected sub-complex $Q$ whose boundary events are its events incident to cells outside it. A \emph{compression
+step} chooses a pattern with $m \ge 2$ occurrences of one key that are disjoint except at boundary events, adds a
+fresh nonterminal $X$ with the production $X \to Q$, and reduces every chosen occurrence by it. With $|Q|$ the number
+of cells of $Q$ other than its boundary events, the step saves $m(|Q| - 1)$ and costs $|Q|$, a \emph{gain} of $m(|Q|
+- 1) - |Q|$; compression repeats steps of positive gain.
+\end{definition}
+
+\begin{proposition}[Exact replay]\label{prop:replay}
+Compression yields a grammar in which each nonterminal other than $S$ has one production and the nonterminals are
+ordered so that each production uses only earlier ones; its language is $\mathcal{R}$, up to isomorphism, and
+expanding each production of $S$ rebuilds its record.
+\end{proposition}
+
+Compression is grammar-based compression, the complex form of Sequitur and Re-Pair on strings
+\citep{nevillmanning1997,larsson2000}, and of the induction of geometric graph grammars \citep{fiser2016}, whose implementation in the
+infrastructure records each instance's connection so that the learned grammar replays its input exactly. Because occurrences glue at boundary events, an event used by acts in two
+occurrences stays one event, shared. Compression by itself generates only the records: its language is the record
+(Proposition~\ref{prop:replay}), and its generativity is zero (Proposition~\ref{prop:bounds}(b)).
+
+\begin{definition}[Merging]\label{def:merging}
+For two nonterminals $X, Y$ with the same boundary type, the \emph{merge} $\Gamma_{X \leftarrow Y}$ renames $Y$ to
+$X$ in every production, so that the productions of $Y$ become alternatives of $X$, with weights from their counts of
+use. A merge is \emph{admissible} when it merges locked productions only with locked productions holding the same
+guards.
+\end{definition}
+
+\begin{proposition}[Merging generalises]\label{prop:merging}
+$L(\Gamma) \subseteq L(\Gamma_{X \leftarrow Y})$, and the renaming carries every derivation tree of $\Gamma$ to a
+derivation tree of $\Gamma_{X \leftarrow Y}$ with the same yield. If a production of the merged nonterminal contains it
+on its right-hand side, the grammar is recursive, and its language can be infinite.
+\end{proposition}
+
+Merging is where generalisation enters, and where it can overreach. The infrastructure's geometric graph grammars group
+rules whose patterns share a coarse key into one category, after Bayesian model merging \citep{stolcke1994}.
+For the sequential part of a record, state merging by $k$-tails merges two states of a prefix-tree automaton when their
+futures of length at most $k$ agree \citep{biermann1972}; the automaton is a right-linear grammar, and each merge is a
+merge of nonterminals; merging the states reached by the same last $k$ symbols, a merge by histories, is the dual
+rule. The choice among merges is made by the two-part code of Definition~\ref{def:compactness}: a
+merge is kept when it shortens the description of the grammar more than it lengthens the description of the records.
+Figure~\ref{fig:induction} shows the two moves on the sequence of kinds along a record's causal order, the rank-two
+case, and the fourth prototype (Section~\ref{sec:p4}) measures them, together with the dial between them: compression
+that runs too long makes chunks that cross the units of a process and leaves little to merge.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+  st/.style={circle, draw=ink, fill=paperfill, minimum size=5.2mm, inner sep=0pt, font=\scriptsize},
+  fin/.style={st, double, double distance=0.9pt},
+  tr/.style={-{Stealth[length=1.5mm]}, ink},
+  sym/.style={font=\scriptsize, inner sep=1.2pt}]
+\node[note, anchor=west] at (0, 2.6) {\textbf{1} Records};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (0, 2.1) {A D K C T};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (0, 1.7) {A D K C T A P M C T};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (0, 1.3) {A P M C T A D K C T};
+\node[note, anchor=west] at (0, 0.55) {\textbf{2} Compression};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (0, 0.05) {G → C T};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (0, -0.35) {U → A D K};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (0, -0.75) {V → A P M};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (1.75, 0.05) {U G};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (1.75, -0.35) {U G V G};
+\node[note, anchor=west, font=\scriptsize\ttfamily] at (1.75, -0.75) {V G U G};
+\node[note, anchor=west] at (5.0, 2.6) {\textbf{3} Prefix tree (replay)};
+\node[st] (q0) at (5.3, 0.4) {};
+\node[st] (q1) at (6.45, 1.35) {}; \node[fin] (q2) at (7.6, 1.35) {}; \node[st] (q3) at (8.75, 1.35) {}; \node[fin] (q4) at (9.9, 1.35) {};
+\node[st] (q5) at (6.45, -0.55) {}; \node[st] (q6) at (7.6, -0.55) {}; \node[st] (q7) at (8.75, -0.55) {}; \node[fin] (q8) at (9.9, -0.55) {};
+\draw[tr] (q0) -- node[sym, above left] {U} (q1); \draw[tr] (q1) -- node[sym, above] {G} (q2);
+\draw[tr] (q2) -- node[sym, above] {V} (q3); \draw[tr] (q3) -- node[sym, above] {G} (q4);
+\draw[tr] (q0) -- node[sym, below left] {V} (q5); \draw[tr] (q5) -- node[sym, below] {G} (q6);
+\draw[tr] (q6) -- node[sym, below] {U} (q7); \draw[tr] (q7) -- node[sym, below] {G} (q8);
+\node[note, anchor=west] at (11.0, 2.6) {\textbf{4} Merged};
+\node[st] (ms) at (11.25, 0.4) {};
+\node[st] (mu) at (12.55, 1.45) {}; \node[st] (mv) at (12.55, -0.65) {};
+\node[fin] (mf) at (13.85, 0.4) {};
+\draw[tr] (ms) -- node[sym, above left] {U} (mu);
+\draw[tr] (ms) -- node[sym, below left] {V} (mv);
+\draw[tr] (mu) -- node[sym, below left=-1pt, pos=0.45] {G} (mf);
+\draw[tr] (mv) -- node[sym, above left=-1pt, pos=0.45] {G} (mf);
+\draw[tr] (mf) to[out=90, in=10] node[sym, above right] {U} (mu);
+\draw[tr] (mf) to[out=-90, in=-10] node[sym, below right] {V} (mv);
+\node[note] at (12.55, -1.55) {language $(\mathtt{U}\,\mathtt{G} \mid \mathtt{V}\,\mathtt{G})^{+}$};
+\draw[-{Stealth[length=2mm]}, sage, thick] (4.15, 0.4) -- (4.8, 0.4);
+\draw[-{Stealth[length=2mm]}, sage, thick] (10.4, 0.4) -- (10.9, 0.4);
+\end{tikzpicture}
+\caption{Induction in four stages, on the sequences of kinds of three short records (A ask, D draft, K check, P a
+parallel draft and survey, M merge, C accept, T commit). Compression folds repeated pairs into productions and replays
+the records exactly; the prefix-tree automaton of the compressed records is the replaying grammar (double circles
+accept); merging the states reached by the same last symbol, a merge by histories, gives a recursive grammar that generates projects of any number of cycles, the pair G of acceptance and commit kept
+whole.}
+\label{fig:induction}
+\end{figure}

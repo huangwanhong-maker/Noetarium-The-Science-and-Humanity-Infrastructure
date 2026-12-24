@@ -1,0 +1,174 @@
+\section{Simplicial Words for Molecular Graphs}\label{sec:words}
+
+\subsection{Molecular Graph Convention}
+
+\begin{convention}[molecular graph]\label{conv:molecule}
+A molecule is a connected graph whose vertices are its atoms other than hydrogen and whose edges are its bonds. A
+vertex is labelled by its element, its formal charge, its isotope where one is given, and its \emph{valence}, the
+number of bonds it takes part in, hydrogens included: \code{C:4}, \code{N+:4}, \code{O-:1}. An edge is labelled by its
+order, 1, 2 or 3. Aromatic rings are written in one Kekulé form, chosen canonically. Stereochemistry is not read: the
+molecule is its constitution.
+\end{convention}
+
+The number of hydrogens on an atom is its valence less the sum of the orders of its bonds, so hydrogens need no
+vertices. Two descriptions of one constitution that differ in where a ring's double bonds are placed must not become
+two molecules; the implementation finds a Kekulé form as a perfect matching over the aromatic bonds and then places the
+double bonds that resonance moves by the first perfect matching in a canonical order of the molecule with those bonds
+left unsaid (Appendix~\ref{app:conventions}). It is held to RDKit \citep{rdkit} on
+\val{fixture-molecules} molecules: the same formula, the same hydrogens, and the same classes of equal molecules.
+
+\subsection{Definition of Stacked Words}
+
+\begin{definition}[stacked word]\label{def:word}
+A \emph{stacked word} of width $k$ is a sequence of labelled vertices $v_0, \dots, v_{n-1}$ and, for each $i \ge 1$, a
+\emph{cone}: a set $B_i$ of at most $k$ earlier vertices, its \emph{base}, with a label or the mark \emph{virtual} on
+the edge from $v_i$ to each vertex of $B_i$. The base must be a \emph{face}: a single vertex, or a set of vertices
+every two of which are joined, by a labelled or a virtual edge, in the word so far. The word \emph{spells} the labelled
+graph of its labelled edges. It is \emph{attached} when every cone has at least one labelled edge.
+\end{definition}
+
+A cone over a face of $m$ vertices is an $m$-simplex with its apex marked. With $k = 3$ the letters are edges,
+triangles and tetrahedra. A \emph{letter} is a cone forgotten of where it stands: the label of its apex and the labels
+of its edges, in the order of the face's vertices, oldest first. Figure~\ref{fig:words} shows three molecules.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=11mm,y=11mm]
+% (a) ethanol
+\begin{scope}
+\node[root] (o) at (0,0) {O};
+\node[atom] (c1) at (1.1,0) {C};
+\node[atom] (c2) at (2.2,0) {C};
+\draw[bond] (o)--(c1)--(c2);
+\node[note] at (1.1,-0.75) {\code{O:2 C:4 C:4}\\\code{0/1\ \ 1/1}};
+\node[note, font=\small\bfseries] at (-0.5,1.1) {(a)};
+\end{scope}
+% (b) benzene
+\begin{scope}[xshift=44mm]
+\foreach \i/\a in {0/210,1/270,2/330,3/30,4/90,5/150} \coordinate (p\i) at (\a:1.05);
+\fill[tri] (p0)--(p1)--(p2)--cycle;
+\fill[tri, fill=orchidpale!60] (p0)--(p2)--(p3)--cycle;
+\fill[tri] (p0)--(p3)--(p4)--cycle;
+\fill[tri, fill=orchidpale!60] (p0)--(p4)--(p5)--cycle;
+\draw[virtual] (p0)--(p2) (p0)--(p3) (p0)--(p4);
+\draw[bond] (p0)--(p1) (p2)--(p3) (p4)--(p5);
+\draw[dbond] (p1)--(p2) (p3)--(p4) (p5)--(p0);
+\node[root] at (p0) {0};
+\foreach \i in {1,...,5} \node[atom] at (p\i) {\i};
+\node[note] at (0,-1.85) {\code{0/1\ \ 0,1/\textasciitilde,2\ \ 0,2/\textasciitilde,1}\\\code{0,3/\textasciitilde,2\ \ 0,4/2,1}};
+\node[note, font=\small\bfseries] at (-1.5,1.1) {(b)};
+\end{scope}
+% (c) naphthalene
+\begin{scope}[xshift=98mm]
+\foreach \i/\a in {0/210,1/270,2/330,3/30,4/90,5/150} \coordinate (q\i) at (\a:1.05);
+% ring one on atoms 0..5 with 4 and 5 shared: place second ring to the upper left
+\coordinate (s) at ($(q4)!0.5!(q5)$);
+\foreach \i/\a in {6/150,7/90,8/30} \coordinate (r\i) at ($(q5)+(\a:1.05)+(90:0.0)$);
+\coordinate (r6) at ($(q5)+(150:1.05)$);
+\coordinate (r7) at ($(r6)+(90:1.05)$);
+\coordinate (r8) at ($(r7)+(30:1.05)$);
+\coordinate (r9) at ($(q4)+(90:1.05)$);
+\fill[tri] (q0)--(q1)--(q2)--cycle;
+\fill[tri, fill=orchidpale!60] (q0)--(q2)--(q3)--cycle;
+\fill[tri] (q0)--(q3)--(q4)--cycle;
+\fill[tri, fill=orchidpale!60] (q0)--(q4)--(q5)--cycle;
+\fill[tri, fill=sagepale] (q4)--(q5)--(r6)--cycle;
+\fill[tri, fill=sagepale!60] (q4)--(r6)--(r7)--cycle;
+\fill[tri, fill=sagepale] (q4)--(r7)--(r8)--cycle;
+\fill[tri, fill=sagepale!60] (q4)--(r8)--(r9)--cycle;
+\draw[virtual] (q0)--(q2) (q0)--(q3) (q0)--(q4) (q4)--(r6) (q4)--(r7) (q4)--(r8);
+\draw[bond] (q0)--(q1) (q2)--(q3) (q4)--(q5) (q5)--(r6) (r7)--(r8) (r9)--(q4);
+\draw[dbond] (q1)--(q2) (q3)--(q4) (q5)--(q0) (r6)--(r7) (r8)--(r9);
+\node[root] at (q0) {0};
+\foreach \i in {1,...,5} \node[atom] at (q\i) {\i};
+\foreach \i in {6,...,9} \node[atom] at (r\i) {\i};
+\node[note] at (0.2,-1.85) {two fans, about atoms 0 and 4,\\glued along the bond 4--5};
+\node[note, font=\small\bfseries] at (-2.6,1.1) {(c)};
+\end{scope}
+\end{tikzpicture}
+\caption{Three canonical readings. (a) Ethanol: two cones over a vertex. Each cone is written as its base, a slash and
+the labels of its edges. (b) Benzene in a Kekulé form: one cone over the root, then four triangles, each over the
+root and the atom before; the three dashed chords are virtual edges, not bonds
+(\code{\textasciitilde}). The ring closes when atom 5 is joined to both ends of the virtual edge 0--4. One cycle
+$=$ four triangles $-$ three virtual edges. (c) Naphthalene: the second ring is a fan about atom 4, begun on the face
+of the bond 4--5. The words are those the implementation gives.}
+\label{fig:words}
+\end{figure}
+
+\begin{proposition}[treewidth characterisation]\label{prop:treewidth}
+A connected graph is spelt by a stacked word of width $k$ if and only if its treewidth is at most $k$.
+\end{proposition}
+
+The proof is the classical correspondence between elimination orders and tree decompositions, recalled in
+Appendix~\ref{app:proofs}: the word read backwards is an elimination order of the graph with its virtual edges, and
+the virtual edges are its fill.
+
+\begin{proposition}[cycles]\label{prop:cycles}
+An attached word with $t_m$ cones over faces of $m$ vertices and $u$ virtual edges spells a connected graph with
+$t_2 + 2t_3 - u$ independent cycles.
+\end{proposition}
+
+\begin{proof}
+An attached word spells a connected graph, since every vertex is joined by a labelled edge to an earlier one. The
+cones have $\sum_m m\,t_m$ edges, of which $u$ are virtual, and $t_1 + t_2 + t_3 = n - 1$. So the graph has
+$E = t_1 + 2t_2 + 3t_3 - u$ edges and $E - n + 1 = t_2 + 2t_3 - u$.
+\end{proof}
+
+So the rings of a molecule are counted by its triangles and tetrahedra less its virtual edges. Adamantane, with three
+independent cycles, reads as one edge, five triangles and three tetrahedra on eight virtual edges: $5 + 6 - 8 = 3$.
+
+\subsection{Canonical Reading}
+
+A graph has many words. The reading chooses one in three steps.
+
+\begin{enumerate}
+\item \textbf{Ranking.} The vertices are ranked by a canonical labelling of the labelled graph (a search of the kind
+of \citealt{mckay2014practical}), so that nothing below depends on how the atoms were numbered.
+\item \textbf{Elimination.} The vertices are eliminated one by one; the word is the elimination read backwards, the
+base of a vertex being its neighbours at the moment it was eliminated, in the graph with fill. A vertex may be
+eliminated only if what remains stays connected. Among such vertices the rule prefers the least filled degree, then
+a neighbour of the vertex eliminated last, then the least rank. The order taken is the first, in the order of these
+preferences, in which no base exceeds $k$ vertices. It is found by an exact search with memory of the sets of
+remaining vertices that failed, and is the greedy order whenever that is narrow enough.
+\item \textbf{Order of growth.} The word is renumbered as a grammar would grow it: faces are served first come,
+first served; the cones on one face in the order of their letters, then of their apex's rank; the faces a cone
+opens (its apex alone, and its apex with each subset of at most $k-1$ vertices of its base) in the order of their size
+and positions.
+\end{enumerate}
+
+\begin{proposition}[properties of the canonical reading]\label{prop:reading}
+(a) The reading spells the graph. (b) Isomorphic labelled graphs read as the same word. (c) The reading is attached.
+(d) A connected graph has a reading of width $k$ if and only if it has an elimination order of width at most $k$ in
+which the vertices that remain always induce a connected subgraph.
+\end{proposition}
+
+\begin{proof}
+(a) and (b) hold by construction: every choice is made by canonical ranks or by labels. (c) A vertex eliminated from a
+connected graph on at least two vertices without disconnecting it has a neighbour among those that remain; that
+neighbour is in its base, joined by a labelled edge. (d) is what the search decides.
+\end{proof}
+
+The rule of connection in step 2 is what makes (c) true, and (c) is wanted for a reason of grammar: a word every cone
+of which has a labelled edge spells a connected graph, so a grammar of attached words never draws a molecule in
+pieces. The rule has a price.
+
+\begin{caveat}[residue]
+The rule of connection can cost width. Cubane has treewidth three and no reading of width three: whichever atom is
+written last, its three neighbours must already be pairwise joined, and no connected order within bases of three
+brings that about. The search proves this by exhaustion. Such molecules are refused, and Section~\ref{sec:corpora}
+counts them.
+\end{caveat}
+
+\subsection{Validity Condition}
+
+Let every vertex label carry its valence as a \emph{capacity} and every bond its order as a \emph{weight}; virtual
+edges weigh nothing. The \emph{load} of an atom in a word is the weight of its bonds.
+
+\begin{proposition}[validity]\label{prop:validity}
+An attached stacked word over the labels of Convention~\ref{conv:molecule} spells a molecule if and only if no atom's
+load exceeds its capacity. The hydrogens of each atom are then its capacity less its load.
+\end{proposition}
+
+This is immediate from the convention: a labelled graph with bonds of orders 1 to 3 is a molecular graph exactly when
+each atom's bonds fit its valence, and the word is already in a Kekulé form. Its use is that validity becomes a local
+condition on growth: a cone \emph{fits} when it overloads neither its apex nor an atom of its base.

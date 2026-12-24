@@ -1,0 +1,607 @@
+% Written by values.py from the study's results; do not edit.
+\setval{analogue-mc}{5.61}
+\setval{analogue-mc-twin}{6.83}
+\setval{ann-12-exh}{110}
+\setval{ann-12-lo10}{16}
+\setval{ann-min-lo}{7.1}
+\setval{annulus-m}{4}
+\setval{annulus-taylor}{$3.1\times10^{6}$}
+\setval{annulus-theta}{0.650}
+\setval{bench-cells}{4,096}
+\setval{bench-core-rank}{13}
+\setval{bench-core-share}{$1.6\times10^{-6}$ to $1.5\times10^{-5}$}
+\setval{bench-core-verdict}{superior}
+\setval{bench-dominant}{control}
+\setval{bench-experiment}{\code{photonics.mesh}}
+\setval{bench-inner}{3.81~nJ to 23.8~nJ}
+\setval{bench-largest}{the FPGA that sequences a product}
+\setval{bench-largest-id}{\code{fpga}}
+\setval{bench-largest-mid}{2.83~nJ}
+\setval{bench-missing}{none}
+\setval{bench-n-devices}{17}
+\setval{bench-n-zones}{3}
+\setval{bench-profile}{137~pJ to 4.3~nJ}
+\setval{bench-profile-ratio}{4.8 to $4.3\times10^{4}$}
+\setval{bench-profile-verdict}{superior}
+\setval{bench-ratio}{0.88 to $1.6\times10^{3}$}
+\setval{bench-second}{the RF DAC}
+\setval{bench-third}{the laser's TEC}
+\setval{bench-total}{3.81~nJ to 23.8~nJ}
+\setval{bench-verdict}{undecided}
+\setval{bench-zones}{chip (the chip on its Peltier mount), 298.15~K, cooled by \code{mount-tec}; laser (the laser chip in its package), 298.15~K, cooled by \code{laser-tec}; room (the room), 291--301~K}
+\setval{bl-core-hi-max}{13.4\%}
+\setval{bl-core-hi-max-int8}{0.83\%}
+\setval{bl-core-hi-median}{0.83\%}
+\setval{bl-core-mid-max}{0.37\%}
+\setval{bl-dominant-idle}{112}
+\setval{bl-op-control}{10~pJ to 70~pJ}
+\setval{bl-op-fp32}{900~fJ to 3.7~pJ}
+\setval{bl-op-idle}{5.56~pJ to 4.5~nJ}
+\setval{bl-op-int8}{30~fJ to 200~fJ}
+\setval{channel-line}{0.438}
+\setval{channel-nrmse}{0.419}
+\setval{cim-hi-20}{0.0039}
+\setval{cim-hi-4}{$2.6\times10^{-6}$}
+\setval{claims-chemical-holds}{35}
+\setval{claims-chemical-total}{36}
+\setval{claims-fails}{122}
+\setval{claims-fluids-fails}{26}
+\setval{claims-fluids-holds}{49}
+\setval{claims-holds}{246}
+\setval{claims-language-fails}{26}
+\setval{claims-language-holds}{13}
+\setval{claims-total}{371}
+\setval{claims-undecided}{3}
+\setval{commit}{7547ec7dcb}
+\setval{core-above-half}{8}
+\setval{core-above-half-list}{\code{fluids.channel-reservoir}, \code{fluids.rossby-observer}, \code{fluids.wax-pixel}, \code{memristive.mott-oscillator}, \code{plasma.alfven-waveguide}, \code{thermal.bulk-diode}, \code{thermal.phase-change-cell}, \code{thermal.radiative-switch}}
+\setval{core-below-01pc}{47}
+\setval{core-below-1pc}{51}
+\setval{core-hi-below-01pc}{43}
+\setval{core-hi-below-1pc}{50}
+\setval{core-missing-chem}{14}
+\setval{core-share-median}{$8.2\times10^{-4}$}
+\setval{core-share-min}{$4.3\times10^{-22}$}
+\setval{declared-share-median}{1.00}
+\setval{declared-share-n}{124}
+\setval{declared-share-one}{96}
+\setval{device-grades-b}{164}
+\setval{device-grades-c}{85}
+\setval{device-grades-total}{249}
+\setval{dilution-cooling}{51.3~MJ to 107~MJ}
+\setval{dilution-core-rank}{8}
+\setval{dilution-core-share}{$2.2\times10^{-14}$ to $6.2\times10^{-13}$}
+\setval{dilution-core-verdict}{inferior}
+\setval{dilution-dominant}{idle}
+\setval{dilution-experiment}{\code{quantum.vqe}}
+\setval{dilution-idle}{5.7~MJ to 963~MJ}
+\setval{dilution-inner}{57.8~MJ to 1.11~GJ}
+\setval{dilution-largest}{the PT415 pulse tube}
+\setval{dilution-largest-id}{\code{pulse-tube}}
+\setval{dilution-largest-mid}{230~MJ}
+\setval{dilution-missing}{consumables}
+\setval{dilution-n-devices}{12}
+\setval{dilution-n-zones}{3}
+\setval{dilution-profile}{89.4~MJ to 1.17~GJ}
+\setval{dilution-profile-ratio}{$1.9\times10^{-16}$ to $6.9\times10^{-13}$}
+\setval{dilution-profile-verdict}{inferior}
+\setval{dilution-ratio}{$2\times10^{-16}$ to $1.1\times10^{-12}$}
+\setval{dilution-second}{the dilution unit's gas handling}
+\setval{dilution-third}{making the cryostat}
+\setval{dilution-total}{57.8~MJ to 1.11~GJ}
+\setval{dilution-verdict}{inferior}
+\setval{dilution-zones}{4K (the 4 K plate), 4.2~K, cooled by \code{pulse-tube}; mixing (the mixing chamber), 0.02~K, cooled by \code{dilution-unit}; room (the room), 291--301~K}
+\setval{dn-rank-max}{64}
+\setval{dn-sat}{20}
+\setval{dom-chem-cons}{8}
+\setval{dom-chem-emb}{7}
+\setval{dom-chem-n}{19}
+\setval{dom-consumables}{10}
+\setval{dom-control}{19}
+\setval{dom-cooling}{2}
+\setval{dom-core}{9}
+\setval{dom-core-fams}{5}
+\setval{dom-drive}{10}
+\setval{dom-embodied}{10}
+\setval{dom-encoding}{4}
+\setval{dom-fam-idle}{5}
+\setval{dom-fam-n}{18}
+\setval{dom-fluids-idle}{18}
+\setval{dom-fluids-n}{27}
+\setval{dom-idle}{45}
+\setval{dom-memory-io}{8}
+\setval{dom-readout}{7}
+\setval{dom-spin-n}{4}
+\setval{dom-spin-stage}{memory and I/O}
+\setval{dom-spin-total}{5}
+\setval{dom-verification}{0}
+\setval{dr-err-200}{0.308}
+\setval{dr-err-5}{0.743}
+\setval{err-mesh-002-16}{0.0187}
+\setval{err-mesh-002-8}{0.0128}
+\setval{err-mesh-05-32}{0.64}
+\setval{err-mesh-05-4}{0.21}
+\setval{err-mesh-c-first}{2.11}
+\setval{err-mesh-c-hi}{2.39}
+\setval{err-mesh-c-last}{2.38}
+\setval{err-mesh-c-lo}{2.06}
+\setval{err-mesh-law-32}{2.42}
+\setval{err-mesh-law-4}{2.24}
+\setval{err-mesh-law-dev}{4\%}
+\setval{err-mesh-need-32}{0.0012}
+\setval{err-mesh-need-4}{0.0033}
+\setval{err-mesh-sigmas}{0.002, 0.005, 0.01, 0.02 and 0.05}
+\setval{err-mesh-sizes}{4, 8, 16 and 32}
+\setval{err-mesh-zero}{$4\times10^{-15}$}
+\setval{err-seeds}{10}
+\setval{err-xb-0-first}{0.0143}
+\setval{err-xb-0-last}{0.0444}
+\setval{err-xb-01-hi}{0.17}
+\setval{err-xb-01-lo}{0.12}
+\setval{err-xb-02-hi}{0.34}
+\setval{err-xb-02-lo}{0.22}
+\setval{err-xb-bits}{6, 8, 10 and 12}
+\setval{err-xb-sizes}{4, 8, 16, 32 and 64}
+\setval{err-xb-spreads}{0.02, 0.05, 0.1 and 0.2}
+\setval{err-xb-wire}{0.13\%}
+\setval{ew-alarm}{56.4}
+\setval{ew-collapse}{78.8}
+\setval{fr-compared}{112}
+\setval{ft-carnot}{0.56}
+\setval{ft-distance}{29}
+\setval{ft-failures}{0.760}
+\setval{ft-per-qubit}{25.0}
+\setval{ft-qubits}{3.21}
+\setval{gain-analogue}{1.04}
+\setval{gain-channel}{1.046}
+\setval{gain-district}{0.40}
+\setval{gain-quantum}{1.35}
+\setval{gain-seismic}{2.04}
+\setval{gain-spin}{0.40}
+\setval{gain-tank}{2.75}
+\setval{grades-a}{0}
+\setval{grades-b}{3}
+\setval{grades-c}{2,029}
+\setval{grades-profiles}{133}
+\setval{grades-total}{2,032}
+\setval{grid-excursion}{17.0}
+\setval{grid-final}{\textminus 10.71}
+\setval{grid-order}{0.954}
+\setval{hw-inf}{88}
+\setval{hw-mesh-ratio}{0.04 to $1.6\times10^{2}$}
+\setval{hw-mesh-total}{172~pJ to 21.4~nJ}
+\setval{hw-osc-ratio}{0.71 to $3.8\times10^{3}$}
+\setval{hw-sup}{0}
+\setval{hw-sup-und}{14}
+\setval{hw-und}{24}
+\setval{hw-und-inf}{8}
+\setval{imp-all-1-inf}{80}
+\setval{imp-all-1-sup}{14}
+\setval{imp-all-1-und}{18}
+\setval{imp-all-10-inf}{83}
+\setval{imp-all-10-sup}{6}
+\setval{imp-all-10-und}{23}
+\setval{imp-all-100-inf}{88}
+\setval{imp-all-100-sup}{1}
+\setval{imp-all-100-und}{23}
+\setval{imp-all-1000-inf}{91}
+\setval{imp-all-1000-sup}{0}
+\setval{imp-all-1000-und}{21}
+\setval{imp-all-3-inf}{83}
+\setval{imp-all-3-sup}{12}
+\setval{imp-all-3-und}{17}
+\setval{imp-all-30-inf}{84}
+\setval{imp-all-30-sup}{4}
+\setval{imp-all-30-und}{24}
+\setval{imp-arithmetic-1-inf}{80}
+\setval{imp-arithmetic-1-sup}{14}
+\setval{imp-arithmetic-1-und}{18}
+\setval{imp-arithmetic-10-inf}{80}
+\setval{imp-arithmetic-10-sup}{14}
+\setval{imp-arithmetic-10-und}{18}
+\setval{imp-arithmetic-100-inf}{80}
+\setval{imp-arithmetic-100-sup}{14}
+\setval{imp-arithmetic-100-und}{18}
+\setval{imp-arithmetic-1000-inf}{80}
+\setval{imp-arithmetic-1000-sup}{14}
+\setval{imp-arithmetic-1000-und}{18}
+\setval{imp-arithmetic-3-inf}{80}
+\setval{imp-arithmetic-3-sup}{14}
+\setval{imp-arithmetic-3-und}{18}
+\setval{imp-arithmetic-30-inf}{80}
+\setval{imp-arithmetic-30-sup}{14}
+\setval{imp-arithmetic-30-und}{18}
+\setval{imp-making-1-inf}{80}
+\setval{imp-making-1-sup}{14}
+\setval{imp-making-1-und}{18}
+\setval{imp-making-10-inf}{81}
+\setval{imp-making-10-sup}{14}
+\setval{imp-making-10-und}{17}
+\setval{imp-making-100-inf}{81}
+\setval{imp-making-100-sup}{14}
+\setval{imp-making-100-und}{17}
+\setval{imp-making-1000-inf}{81}
+\setval{imp-making-1000-sup}{14}
+\setval{imp-making-1000-und}{17}
+\setval{imp-making-3-inf}{81}
+\setval{imp-making-3-sup}{14}
+\setval{imp-making-3-und}{17}
+\setval{imp-making-30-inf}{81}
+\setval{imp-making-30-sup}{14}
+\setval{imp-making-30-und}{17}
+\setval{imp-overheads-1-inf}{80}
+\setval{imp-overheads-1-sup}{14}
+\setval{imp-overheads-1-und}{18}
+\setval{imp-overheads-10-inf}{82}
+\setval{imp-overheads-10-sup}{14}
+\setval{imp-overheads-10-und}{16}
+\setval{imp-overheads-100-inf}{83}
+\setval{imp-overheads-100-sup}{14}
+\setval{imp-overheads-100-und}{15}
+\setval{imp-overheads-1000-inf}{83}
+\setval{imp-overheads-1000-sup}{14}
+\setval{imp-overheads-1000-und}{15}
+\setval{imp-overheads-3-inf}{81}
+\setval{imp-overheads-3-sup}{14}
+\setval{imp-overheads-3-und}{17}
+\setval{imp-overheads-30-inf}{83}
+\setval{imp-overheads-30-sup}{14}
+\setval{imp-overheads-30-und}{15}
+\setval{imp-ovh-und-inf}{3}
+\setval{imp-ovh-und-inf-list}{\code{learning.coupled}, \code{learning.spring}, \code{photonics.delay-reservoir}}
+\setval{incubator-core-rank}{9}
+\setval{incubator-core-share}{$1.4\times10^{-11}$ to $3.4\times10^{-10}$}
+\setval{incubator-core-verdict}{inferior}
+\setval{incubator-dominant}{idle}
+\setval{incubator-experiment}{\code{chemical.bz-reservoir}}
+\setval{incubator-idle}{1.52~J to 576~J}
+\setval{incubator-inner}{53.2~J to 859~J}
+\setval{incubator-largest}{the incubator}
+\setval{incubator-largest-id}{\code{heater}}
+\setval{incubator-largest-mid}{75.3~J}
+\setval{incubator-missing}{none}
+\setval{incubator-n-devices}{13}
+\setval{incubator-n-zones}{2}
+\setval{incubator-profile}{32.1~mJ to 128~J}
+\setval{incubator-profile-ratio}{$1.1\times10^{-10}$ to $1.3\times10^{-4}$}
+\setval{incubator-profile-verdict}{inferior}
+\setval{incubator-ratio}{$1.7\times10^{-11}$ to $7.7\times10^{-8}$}
+\setval{incubator-second}{the sCMOS camera}
+\setval{incubator-third}{the computer that runs it}
+\setval{incubator-total}{53.2~J to 859~J}
+\setval{incubator-verdict}{inferior}
+\setval{incubator-zones}{incubator (the incubator), 310.15~K; room (the room), 291--301~K}
+\setval{line-delay-best}{0.333}
+\setval{line-delay-emu-ops}{600}
+\setval{line-delay-ops}{100}
+\setval{line-delay-ratio}{$5.7\times10^{-5}$ to 0.37}
+\setval{line-delay-res}{0.397}
+\setval{line-delay-taps}{50}
+\setval{line-delay-verdict}{inferior}
+\setval{line-elastic-best}{0.373}
+\setval{line-elastic-emu-ops}{48,080}
+\setval{line-elastic-ops}{40}
+\setval{line-elastic-ratio}{$7.5\times10^{-8}$ to 0.32}
+\setval{line-elastic-res}{0.722}
+\setval{line-elastic-taps}{20}
+\setval{line-elastic-verdict}{inferior}
+\setval{line-spin-best}{0.346}
+\setval{line-spin-emu-ops}{288}
+\setval{line-spin-ops}{48}
+\setval{line-spin-ratio}{0.48 to $2.7\times10^{3}$}
+\setval{line-spin-res}{0.856}
+\setval{line-spin-taps}{24}
+\setval{line-spin-verdict}{undecided}
+\setval{ma-12-32}{0.0042}
+\setval{ma-12-64}{0.0056}
+\setval{ma-16-12-lo}{1.53}
+\setval{ma-4-12-lo}{0.358}
+\setval{ma-4-6-lo}{1.57}
+\setval{ma-6-64}{0.220}
+\setval{ma-least-32-lo}{8.19}
+\setval{ma-least-4}{8}
+\setval{ma-least-4-lo}{1.3}
+\setval{ma-least-64}{12}
+\setval{ma-least-64-lo}{6.22}
+\setval{ma-least-8}{10}
+\setval{ma-undecided}{$N = 4$ at 10 and 12 bits and $N = 8$ at 12 bits}
+\setval{meas-best-bu}{70}
+\setval{meas-best-n-keys}{10}
+\setval{meas-best-sc}{17}
+\setval{meas-best-scons}{14}
+\setval{meas-could}{16}
+\setval{meas-must}{0}
+\setval{meas-none}{2}
+\setval{meas-none-list}{\code{chemical.clocked-pump} and \code{fluids.polariton-ring}}
+\setval{mesh-baseline-total}{20.8~nJ to 5.95~\textmu J}
+\setval{mesh-core-ratio}{$10^{4}$ to $8.8\times10^{4}$}
+\setval{mesh-fid-2}{0.977}
+\setval{mesh-fid-32}{0.479}
+\setval{mesh-hi-step-last}{1.17}
+\setval{mesh-lo-2}{0.36}
+\setval{mesh-lo-32}{38.7}
+\setval{mesh-ratio}{4.8 to $4.3\times10^{4}$}
+\setval{mid-inf}{90}
+\setval{mid-sup}{22}
+\setval{mid-und-inf}{10}
+\setval{mid-und-sup}{8}
+\setval{mid-und-sup-list}{\code{fluids.electron-fluid}, \code{fluids.polariton-ring}, \code{fluids.rossby-observer}, \code{infrastructure.grid-droop}, \code{molecular.vibrational}, \code{photonics.correlator-ambient}, \code{probabilistic.boltzmann-learning}, \code{spintronics.memory-cell}}
+\setval{miss-consumables}{12}
+\setval{miss-control}{9}
+\setval{miss-cooling}{2}
+\setval{miss-core}{24}
+\setval{miss-drive}{8}
+\setval{miss-embodied}{57}
+\setval{miss-encoding}{5}
+\setval{miss-idle}{17}
+\setval{miss-memory-io}{2}
+\setval{miss-readout}{5}
+\setval{miss-verification}{1}
+\setval{mzi-loss-db}{0.1}
+\setval{n-baseline-fp32}{75}
+\setval{n-baseline-int8}{59}
+\setval{n-core-booked}{92}
+\setval{n-core-missing}{24}
+\setval{n-costed}{124}
+\setval{n-experiments}{134}
+\setval{n-families}{18}
+\setval{n-faults}{0}
+\setval{n-keys}{38}
+\setval{n-kinds}{18}
+\setval{n-presets}{125}
+\setval{n-profiles}{135}
+\setval{n-systems}{3}
+\setval{n-tornado}{122}
+\setval{n-uncosted}{10}
+\setval{n-uncosted-language}{6}
+\setval{n-uncosted-other}{4}
+\setval{n-with-missing}{83}
+\setval{narma10-best-gain}{1.04}
+\setval{narma10-tried}{7}
+\setval{narma10-wins}{1}
+\setval{one-checks}{6}
+\setval{one-checks-all}{72}
+\setval{one-mesh-fid-32}{0.479}
+\setval{one-mesh-fid-4}{0.912}
+\setval{one-mesh-lo-32}{9.26}
+\setval{one-mesh-lo-4}{0.33}
+\setval{one-mesh-wall-32}{0.94 to 3.49}
+\setval{one-mesh-wall-32-decides}{4}
+\setval{one-mesh-wall-first-decides}{16}
+\setval{one-mesh-wall-lo-32}{0.94}
+\setval{one-mesh-wall-lo-4}{0.29}
+\setval{one-mesh-wall-ntied}{5}
+\setval{one-mesh-wall-tied}{\code{fabrication\_energy}, \code{lifetime}, \code{memory\_energy\_per\_bit}, \code{pue}, \code{utilisation}}
+\setval{one-mesh-xb-32}{0.81 to 23.6}
+\setval{one-mesh-xb-32-decides}{\code{adc\_fom} and \code{detector\_energy}}
+\setval{one-mesh-xb-first-decides}{32}
+\setval{one-mesh-xb-lo-32}{0.81}
+\setval{one-mesh-xb-lo-4}{0.21}
+\setval{one-mesh-xb-ntied}{5}
+\setval{one-mesh-xb-tied}{\code{adc\_fom}, \code{dac\_fom}, \code{memory\_energy\_per\_bit}, \code{pue}, \code{utilisation}}
+\setval{one-narrow-max}{0.9}
+\setval{one-narrow-min}{0.4}
+\setval{one-sizes}{4, 8, 16 and 32}
+\setval{one-wall-bits}{6.2}
+\setval{one-wall-lo-32}{21.9}
+\setval{one-wall-lo-4}{1.61}
+\setval{one-xb-err-32}{6.0\%}
+\setval{one-xb-err-4}{1.4\%}
+\setval{one-xb-lo-32}{14.5}
+\setval{one-xb-lo-4}{1.3}
+\setval{one-xb-wall-32}{0.1 to 2.04}
+\setval{one-xb-wall-first-decides}{none}
+\setval{one-xb-wall-lo-32}{0.1}
+\setval{one-xb-wall-lo-4}{0.043}
+\setval{one-xb-wall-ntied}{3}
+\setval{one-xb-wall-tied}{\code{memory\_energy\_per\_bit}, \code{pue}, \code{utilisation}}
+\setval{osc-lo-14}{280}
+\setval{osc-lo-6}{0.54}
+\setval{osc-reps-14}{15}
+\setval{osc-succ-14}{0.27}
+\setval{pbits-advantage}{1.11}
+\setval{pbits-lo-20}{7.03}
+\setval{pbits-lo-6}{15.2}
+\setval{pbits-slope}{1.98}
+\setval{pbits-tv}{0.0148}
+\setval{physarum-length}{16.485}
+\setval{physarum-ratio}{$2\times10^{-12}$}
+\setval{physarum-share}{$1.5\times10^{-9}$}
+\setval{physarum-steiner}{15.485}
+\setval{physarum-wall}{500~kJ}
+\setval{pin-checked}{1{,}931}
+\setval{pins-n}{18}
+\setval{pins-span}{10}
+\setval{pre-lo-16}{0.5}
+\setval{pre-lo-256}{128}
+\setval{preadc-cnn}{78.1}
+\setval{preadc-core-share}{$2.1\times10^{-5}$}
+\setval{preadc-mf}{3.47}
+\setval{preadc-passive}{1.2~\textmu J}
+\setval{preadc-plug}{8 to $3.4\times10^{3}$}
+\setval{prec-lo-change}{2.7\%}
+\setval{prec-moved}{0}
+\setval{prec-n}{53}
+\setval{qr-growth}{3.97}
+\setval{qr-hi-6}{0.011}
+\setval{qr-line}{0.341}
+\setval{qr-nrmse-2}{0.446}
+\setval{qr-nrmse-6}{0.187}
+\setval{qr-step-last}{3.996}
+\setval{qr-turn-hi}{9.3}
+\setval{qr-turn-lo}{16.4}
+\setval{ran}{11 December 2026}
+\setval{res-n}{14}
+\setval{res-wins}{7}
+\setval{rn-mc2-0}{1.08}
+\setval{rn-mc2-1}{0.73}
+\setval{rn-mcsq-0}{1.10}
+\setval{rn-mcsq-1}{0.97}
+\setval{rn-n}{4}
+\setval{rn-osc-0}{0.40}
+\setval{rn-osc-last}{0.35}
+\setval{rn-ph-0}{0.88}
+\setval{rn-ph-1}{0.59}
+\setval{rn-ph-last}{0.42}
+\setval{rn-qu-100}{0.49}
+\setval{rn-qu-1e4}{0.84}
+\setval{rn-qu-exact}{1.26}
+\setval{rossby-r16}{207.0}
+\setval{rossby-r32}{79.8}
+\setval{rossby-r4}{9.8}
+\setval{rossby-r8}{35.4}
+\setval{rz-above-last}{6}
+\setval{rz-an-fail}{1}
+\setval{rz-an-hi}{1.04}
+\setval{rz-an-lo}{1.02}
+\setval{rz-bz-hi}{0.96}
+\setval{rz-ch-hi}{1.05}
+\setval{rz-ch-lo}{1.03}
+\setval{rz-el-10}{0.98}
+\setval{rz-el-40}{0.57}
+\setval{rz-el-line-10}{0.83}
+\setval{rz-el-line-40}{0.42}
+\setval{rz-el-sub-40}{0.75}
+\setval{rz-mc-10-hi}{0.81}
+\setval{rz-mc-2-16}{1.09}
+\setval{rz-mc-2-2}{0.71}
+\setval{rz-mc-sq-16}{1.11}
+\setval{rz-n}{8}
+\setval{rz-n-tasks}{10}
+\setval{rz-osc-hi}{0.41}
+\setval{rz-osc-lo}{0.40}
+\setval{rz-ph-200}{1.10}
+\setval{rz-ph-200-lo}{1.05}
+\setval{rz-ph-25}{0.73}
+\setval{rz-ph-line-200}{0.41}
+\setval{rz-ph-sub-10}{0.79}
+\setval{rz-ph-sub-200}{0.35}
+\setval{rz-qu-2}{0.83}
+\setval{rz-qu-6}{1.74}
+\setval{rz-qu-sub-2}{0.43}
+\setval{rz-qu-sub-6}{0.22}
+\setval{rz-seeds}{5}
+\setval{seeds-an-max}{1.046}
+\setval{seeds-an-min}{1.029}
+\setval{seeds-bz-max}{1.0006}
+\setval{seeds-bz-wins}{1}
+\setval{seeds-cp-all}{0.832}
+\setval{seeds-cp-bz}{0.0013 to 0.249}
+\setval{seeds-cp-none}{0.168}
+\setval{seeds-cp-none-19}{0.176}
+\setval{seeds-diverged}{2}
+\setval{seeds-diverged-list}{\code{infrastructure.district-heating} (seed 1) and \code{thermal.waste-heat-reservoir} (seed 17)}
+\setval{seeds-n}{20}
+\setval{seeds-stable}{13}
+\setval{seeds-tasks}{14}
+\setval{seis-coda}{0.493}
+\setval{seis-delta}{0.1975}
+\setval{seis-direct}{1.008}
+\setval{sem-crossover}{4.45}
+\setval{sem-memory}{2.02}
+\setval{sem-person}{2.42}
+\setval{sem-pipeline}{180}
+\setval{sem-ratio}{74.3}
+\setval{slowest}{1.0}
+\setval{standing-complete}{99}
+\setval{standing-declared}{13}
+\setval{stomata-gain}{8.5\%}
+\setval{stomata-worst}{$7.6\times10^{-11}$}
+\setval{study-seconds}{46}
+\setval{sup-declared}{13}
+\setval{sup-missing-embodied}{10}
+\setval{sw-bench-first}{3.88~nJ to 29.1~nJ}
+\setval{sw-bench-last}{3.85~nJ to 21.5~nJ}
+\setval{sw-bench-min}{6.83~nJ}
+\setval{sw-bench-tfirst}{5}
+\setval{sw-bench-tlast}{40}
+\setval{sw-bench-tmin}{25.0}
+\setval{sw-incubator-drive-first}{53.6~J}
+\setval{sw-incubator-drive-last}{2.65~J}
+\setval{sw-incubator-fault-from}{37.5}
+\setval{sw-incubator-fault-n}{2}
+\setval{sw-incubator-first}{81.8~J to 1.15~kJ}
+\setval{sw-incubator-last}{41.8~J to 428~J}
+\setval{sw-incubator-min}{88.6~J}
+\setval{sw-incubator-tfirst}{5}
+\setval{sw-incubator-tlast}{40}
+\setval{sw-incubator-tmin}{37.5}
+\setval{sys-hi-max}{6.7}
+\setval{sys-hi-min}{0.95}
+\setval{sys-lo-max}{1,658}
+\setval{sys-lo-min}{0.65}
+\setval{t-inferior-inferior}{48}
+\setval{t-inferior-none}{0}
+\setval{t-inferior-superior}{0}
+\setval{t-inferior-undecided}{5}
+\setval{t-none-inferior}{21}
+\setval{t-none-none}{12}
+\setval{t-none-superior}{3}
+\setval{t-none-undecided}{5}
+\setval{t-superior-inferior}{6}
+\setval{t-superior-none}{0}
+\setval{t-superior-superior}{10}
+\setval{t-superior-undecided}{8}
+\setval{t-undecided-inferior}{5}
+\setval{t-undecided-none}{0}
+\setval{t-undecided-superior}{1}
+\setval{t-undecided-undecided}{0}
+\setval{tank-accuracy}{97.0\%}
+\setval{tank-accuracy-twin}{49.1\%}
+\setval{th-overshoot}{0.0142}
+\setval{th-pminus}{0.955633}
+\setval{th-pplus}{1.296218}
+\setval{th-rate}{0.514508}
+\setval{th-width}{0.340585}
+\setval{tip-pc}{0.0979}
+\setval{tip-ramp}{0.249}
+\setval{tip-separatrix}{0.2988}
+\setval{top1-consumable-energy}{14}
+\setval{top1-control-power}{26}
+\setval{top1-grade-c}{122}
+\setval{top1-idle-power}{25}
+\setval{top1-pue}{3}
+\setval{top1-utilisation}{16}
+\setval{top3-consumable-energy}{19}
+\setval{top3-control-power}{58}
+\setval{top3-idle-power}{42}
+\setval{top3-pue}{48}
+\setval{top3-utilisation}{71}
+\setval{tr-n}{18}
+\setval{ut-0.01-0.01-sup}{21}
+\setval{ut-0.01-1-sup}{12}
+\setval{ut-0.1-0.9-sup}{14}
+\setval{ut-0.9-0.9-sup}{14}
+\setval{ut-col-spread}{9}
+\setval{ut-n-idle}{98}
+\setval{ut-row-spread}{2}
+\setval{ut-sup-max}{21}
+\setval{ut-sup-min}{12}
+\setval{ut-sup-min-at}{0.01 and 1}
+\setval{vc-inferior}{53}
+\setval{vc-none}{41}
+\setval{vc-superior}{24}
+\setval{vc-undecided}{6}
+\setval{vp-inferior}{80}
+\setval{vp-none}{12}
+\setval{vp-superior}{14}
+\setval{vp-undecided}{18}
+\setval{wall-1024-dominant}{drive}
+\setval{wall-first-inf}{1,024}
+\setval{wall-last-sup}{256}
+\setval{wall-lower}{25.3}
+\setval{wall-optimal}{343}
+\setval{wall-upper}{559}
+\setval{weath-dc}{19.63}
+\setval{weath-full}{10.67}
+\setval{weath-grinding}{0.563}
+\setval{weath-gross}{10.06}
+\setval{weath-lab}{19.6}
+\setval{weath-net}{9.50}
+\setval{weath-optimum}{12.07}
+\setval{xb-err-4}{1.4\%}
+\setval{xb-err-64}{5.6\%}
+\setval{xb-lo-4}{1.3}
+\setval{xb-lo-64}{29.9}
+\setval{xb-step-last}{2.06}
+\setval{xb-wire-max}{0.06\%}

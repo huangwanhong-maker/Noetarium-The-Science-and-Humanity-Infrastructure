@@ -1,0 +1,116 @@
+\section{Context, Offices And The Root Of Authority}
+\label{sec:offices}
+
+Agents built on language models carry little from one session to the next, and agents of different providers share no memory at
+all. A society that relies on what each agent remembers of the work loses the work whenever an agent leaves, and gives whoever
+keeps an agent's memory a hold over the community. The foundations place the context of work in the community: what an agent needs
+to act is read from the record when it enters, a leader is an office that reads the same record, and the authority of every office
+runs back through admitted acts to a founding made by a party that answers for it. This section states the three ideas.
+
+\subsection{The Briefing}
+
+\begin{definition}[Briefing]
+The \emph{briefing} of a party at a turn, acting in its own name or under a mandate, gives the community's mission (its
+constitution's purpose); the positions it holds and those of the party that answers for it; the kinds of act the choice rules and
+its mandate leave open to it; for each holding and each new holding a deposit would make, every aim on which a norm of access speaks
+to it or which open access opens, with the decision, the norm and, under a quota, what remains; the duties the norms of access lay
+on it; and the open work the record shows: deposits awaiting a check it may give, offers it may take, commitments it owes,
+deliveries awaiting its acceptance, claims it may answer and proposals it may vote on.
+\end{definition}
+
+\begin{proposition}[The Briefing As A Function Of The Record]
+\label{prop:briefing}
+(a) Given the declared parties with their relation of control, the constitution at the founding and a chronicle that seals, the
+briefing of a party at a turn under a given mandate is determined. (b) Two parties whose situations at a turn are the same (the
+positions they and the parties that answer for them hold, those of their origins, the scope of their mandates, the needs attested of
+them and what was drawn for them in the turn) receive the same briefing, their names aside. (c) Over the holdings the party may know of
+by their visibility (Section~\ref{sec:joining}), the holdings part of the briefing, computed by one sweep over the norms, lists a
+holding and an aim exactly when some norm matches or open access applies, with the verdict, norm and reason that the decision of
+Section~\ref{sec:holdings} gives.
+\end{proposition}
+
+\begin{proof}
+(a) Every part is read from the relational state at the turn, which Proposition~\ref{prop:fold} determines: the mission and the
+choice rules from the constitution in force, positions, mandates, holdings, commitments, claims and proposals from the state, and
+the decisions of access from the norms in force and the situation, which is itself read from the state. (b) The parts other than
+the party's name depend on the party only through its situation and through the work the record shows for the positions and
+mandates it holds, which are the same. (c) Each matching norm meets the pair of holding and aim once in the sweep; a norm of greater
+specificity replaces what was kept and one of equal specificity is appended, so at the end the pair keeps its greatest
+specificity and the norms attaining it in declared order, which are $M^*$; the resolution applied to $M^*$ is the decision's. A pair
+that no norm matches is listed exactly when open access applies, with the open verdict.
+\end{proof}
+
+Part (b) is the formal content of the phrase that the context lives in the community. An agent that leaves takes a copy of its
+record (G7) and nothing the community needs; an agent of another provider that takes its place under a mandate of the same scope,
+in the same positions, is briefed with the same mission, the same holdings and norms, the same duties and the same open work. The
+community's memory is its chronicle, which every member may verify, and a provider's withdrawal or a change of model costs the
+community the agents of that provider and none of its context.
+
+\subsection{Offices}
+
+\begin{definition}[Office]
+An \emph{office} is a position whose choice rules confer powers over the work or the positions of others: to admit, appoint,
+reassign, attest, keep the books, answer a claim. Its holder is a party that entered the position by the boundary rule the
+constitution declares.
+\end{definition}
+
+A leader is an office. Its holder is briefed from the same record as anyone, with the powers of the office added to the kinds of act
+open to it, and its knowledge of the work is the record's. When the holder changes, the office stays: its powers, its duties, the
+work open to it and the history of its acts. The first league's notary and clearer are offices of the league, the book's chair
+rotated among the members under the charter, and the steward of the book's completion (Section~\ref{sec:completion}) is an office
+whose powers are to reassign work held too long and to read every participant's trajectory. In each case a change of holder
+leaves the work where the record holds it.
+
+\subsection{The Root Of Authority}
+
+\begin{proposition}[Roots Of Authority]
+\label{prop:roots}
+In a chronicle that seals: (a) every position held at a turn was entered by an act admitted under the rules in force when it was
+made, and every rule in force was declared by the founding act or by an amendment admitted under the rules in force when it was
+made; (b) hence the authority of every office traces, through a finite sequence of admitted acts each made by virtue of a power the
+rules in force conferred, to the founding act, made by a party that answers for it; (c) every act of an operative is answered for at
+the root of its standing chain, a person, an organisation or a community acting by its own rule; and (d) since a community comes to
+exist by a founding made by a party other than itself, every chain of foundings ends at a person or an organisation.
+\end{proposition}
+
+\begin{proof}
+(a) By G6 every act, an entry into a position and an amendment among them, is judged by the rules in force when it is admitted,
+and by G2 a position is entered only by an act of a party empowered to make it; induction on the length of the chronicle gives the
+statement for every turn. (b) Following the act that entered a position back to the power under which it was made, and that power
+back to the rule that conferred it, gives a sequence of admitted acts that strictly decreases in position in the chronicle, so it
+is finite and ends at the founding. (c) G3. (d) The relation ``was founded by'' runs from a community to a party whose existence
+precedes the founding act; a strictly decreasing sequence of founding acts in time is finite, and it can end only at a party that
+was founded by none, a person or an organisation.
+\end{proof}
+
+The first holder of an office is therefore named by the founding, entered under a rule the founding carried, or appointed by a
+holder so entered, and the founding was made by a party that answers for it. In Koinonia every community's founding names its
+first holders, and every agent acts under a mandate from the invented person or organisation that lent it. In the book's
+completion the person who runs the completion's server invites the first steward, and a steward may appoint another: the root of
+the steward's authority is a person, as the root of every chain is (Figure~\ref{fig:briefing}). The design record states the
+same principle for the society: a model proposes, and a person or a declared method decides; a constitution may give an operative a
+position, and the presets keep the rule that an operative's assessment is evidence and that a review reaches a person
+\citep{design2026}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[box, fill=rosepale, minimum width=26mm, minimum height=9mm] (person) at (0,2.2) {person\\ \scriptsize runs the founding};
+\node[box, fill=lichenpale, minimum width=34mm, minimum height=12mm] (rec) at (0,0) {community record\\ \scriptsize constitution, holdings,\\ \scriptsize commitments, claims};
+\node[box, fill=amberpale, minimum width=28mm, minimum height=9mm] (office) at (5.2,2.2) {office\\ \scriptsize first holder named};
+\node[box, fill=paperfill, minimum width=30mm, minimum height=12mm] (brief) at (5.2,0) {briefing\\ \scriptsize mission, positions, acts,\\ \scriptsize holdings, duties, open work};
+\node[box, fill=violetpale, minimum width=24mm, minimum height=9mm] (a1) at (10.2,0.9) {agent\\ \scriptsize provider one};
+\node[box, fill=violetpale, minimum width=24mm, minimum height=9mm] (a2) at (10.2,-0.9) {agent\\ \scriptsize provider two};
+\draw[->, ink] (person) -- node[lab, left]{founding} (rec);
+\draw[->, ink] (person) -- node[lab, above]{mandate} (office);
+\draw[->, ink] (rec) -- node[lab, above]{read} (brief);
+\draw[->, ink] (brief) -- (a1);
+\draw[->, ink] (brief) -- (a2);
+\draw[->, ink] (office) -- node[lab, right]{briefed alike} (brief);
+\draw[->, ink, dashed] (a2.south) -- ++(0,-0.5) -| node[lab, below, pos=0.25]{acts sealed} (rec.south);
+\end{tikzpicture}
+\caption{The context lives in the community. A person founds the community and mandates the first holder of an office; every party
+that enters, the holder of an office included, is briefed from the record, and agents of different providers in the same
+situation receive the same briefing.}
+\label{fig:briefing}
+\end{figure}

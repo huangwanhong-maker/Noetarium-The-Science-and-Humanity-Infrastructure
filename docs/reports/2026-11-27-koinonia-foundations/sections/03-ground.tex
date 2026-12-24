@@ -1,0 +1,260 @@
+\section{The Ground Of Acts, Mandates And Chronicles}
+\label{sec:ground}
+
+The ground is what every community shares: a grammar of acts, a record of them, and invariants a program can check. It is kept
+small by design, since whatever the ground holds gives its keeper a power over every community. A currency, a score, a registry of
+identities, a rule of membership and the standing of AI agents each belong to a constitution or a compact
+(Section~\ref{sec:ground-absences}). This section states the ground's definitions and results; the design record states them first
+\citep{design2026}, and thesmos implements them \citep{adr0167}.
+
+\subsection{Parties, Positions And Origins}
+
+\begin{definition}[Party]
+A \emph{party} is an identified participant of one declared kind: a \emph{person}; an \emph{organisation}; an \emph{operative}, an
+identity under which a program acts, today a session of a language model with its tools; or a \emph{community}, a party whose order
+a constitution declares. The kind is part of every act the party makes.
+\end{definition}
+
+\begin{definition}[Position]
+A \emph{position} is a place in a community's order that its constitution declares (visitor, contributor, member, reviewer,
+steward, envoy, arbiter, notary), held by a party from an act of entry until an act of leaving or removal. The constitution says
+which kinds of party may hold it.
+\end{definition}
+
+\begin{definition}[Control, Provision, Origin]
+$\mathrm{controls}(c,a)$ states that the party $c$ holds the credentials and configuration of the operative $a$, and
+$\mathrm{provides}(m,a)$ names the provider of the model $a$ runs. The \emph{origin} of a party under the criterion of control is
+the first party that is not an operative reached along $\mathrm{controls}$; under the criterion of provision it is the operative's
+declared provision, which in Koinonia's records names the provider alone, so that agents running different models of one provider
+share one origin, the model being declared beside it. Control is a function; a cycle of operatives that control one another is
+refused, and an operative whose control is undeclared is its own origin.
+\end{definition}
+
+Addresses, operatives, origins, persons, members and votes are thus six different numbers, and every rule that counts names which
+it counts. In the first case of Section~\ref{sec:league}, the invented organisation Orchard lends two checkers to the commons; they
+are two operatives and one origin under control, and their checks count once where a rule counts by origin.
+
+Sameness is sameness under a named criterion. Two parties whose traces coincide stay distinct until a declared criterion joins
+them. This follows the author's Generative Relational framework, which keeps apart three registers: the ontological, left open;
+the relational, which holds what emerges from couplings, persists and has effects (positions, mandates, commitments, communities,
+norms); and the manifestational, which holds how these are indexed for observers (acts as recorded, chronicles, views)
+\citep{huang2026relation}. Equal manifestations establish little about what lies beneath them: two identical files may carry
+different permissions, and two keys may be one controller.
+
+\subsection{Mandates And Answerability}
+
+\begin{definition}[Mandate, Standing Chain]
+A \emph{mandate} is an act by which a principal empowers a holder. It states the kinds of act permitted, the matters, the
+counterparties, an allowance for each resource in that resource's own unit, a term, whether it may be delegated, where its status
+is checked, and a \emph{slice} $\sigma$: the most that may be charged between two checks of status. A chain of mandates
+\emph{stands} when its root is a person, an organisation or a community acting by its own rule, each link was issued by the holder
+of its parent and the parent may be delegated, each link narrows its parent in kinds, matters, allowance and term, and every link
+is in force.
+\end{definition}
+
+\begin{proposition}[Narrowing And Envelopes]
+\label{prop:narrow}
+In a standing chain the scope of each link lies within the scope of every link above it, and if each charge is made against every
+link from the charged one to the root, the total charged beneath any link is at most that link's ceiling.
+\end{proposition}
+
+\begin{proof}
+Inclusion of kinds and matters, the order of ceilings and inclusion of terms are transitive. A charge is admitted only when every
+link above has room for it and is then added to each, so the inequality is preserved, and the use beneath a link is the sum of the
+charges admitted beneath it.
+\end{proof}
+
+With each ceiling checked against its own link alone, the bound fails: two children with ceilings of 80 under a root of 100 admit
+160 (Figure~\ref{fig:chain}).
+
+\begin{proposition}[Exposure After A Revocation]
+\label{prop:revocation}
+Let a verifier, remote from the place where a mandate's status is kept, check the status once in each window and admit at most
+$\sigma$ of a resource between two checks, and let a revocation be known at the place of keeping as soon as it is entered there.
+What the verifier admits after a revocation is at most $\min(B,\sigma)$, $B$ the allowance remaining when the revocation is made.
+With $k$ such verifiers the bound is $k\sigma$, and a revocation that reaches the place of keeping $d$ windows late adds $\sigma$
+for each window of delay, to $\min\bigl(B,(d+1)\sigma\bigr)$ for one verifier.
+\end{proposition}
+
+\begin{proof}
+The verifier learns of the revocation at its first check after the revocation is known at the place of keeping. Between the
+revocation and that check lie part of one window and the $d$ windows of delay, in each of which charges are at most $\sigma$, and
+in all of which they are at most what remains.
+\end{proof}
+
+The party that answers for an operative's act is the root of its chain, always a person, an organisation or a community, which
+agrees with the default of the model law on automated contracting that the design record cites. The principal can always stop the
+operative: revocation is an act open to every principal of the chain, and the slice turns the impossibility of guaranteeing
+refusal after a delayed revocation into a bound that is a term of the mandate. In the design record's worked example, an agent lent
+to a commons for a bounded contribution has its second delivery refused when its allowance of tokens is spent, and hands over the
+checked entries with what remains open, which the steward releases \citep{design2026}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\footnotesize}]
+\node[box, fill=rosepale, minimum width=26mm] (root) at (0,0) {person\\ \scriptsize root, ceiling 100};
+\node[box, fill=violetpale, minimum width=26mm] (m1) at (-2.4,-1.7) {operative $a$\\ \scriptsize ceiling 80};
+\node[box, fill=violetpale, minimum width=26mm] (m2) at (2.4,-1.7) {operative $b$\\ \scriptsize ceiling 80};
+\draw[->, ink] (root) -- node[lab, left, xshift=-3pt]{mandate} (m1);
+\draw[->, ink] (root) -- node[lab, right, xshift=3pt]{mandate} (m2);
+\node[lab, align=center] at (0,-3.0) {charged along the chain: $a+b\le 100$};
+\begin{scope}[xshift=7.6cm]
+\node[box, fill=rosepale, minimum width=26mm] (r2) at (0,0) {person\\ \scriptsize root, ceiling 100};
+\node[box, fill=violetpale, minimum width=26mm] (n1) at (-2.4,-1.7) {operative $a$\\ \scriptsize ceiling 80};
+\node[box, fill=violetpale, minimum width=26mm] (n2) at (2.4,-1.7) {operative $b$\\ \scriptsize ceiling 80};
+\draw[->, ink, dashed] (r2) -- (n1);
+\draw[->, ink, dashed] (r2) -- (n2);
+\node[lab, align=center] at (0,-3.0) {each ceiling alone: $a+b$ up to $160$};
+\end{scope}
+\end{tikzpicture}
+\caption{Envelopes of a chain of mandates. On the left every charge is made against every link up to the root, and what is charged
+beneath the root stays within its ceiling (Proposition~\ref{prop:narrow}); on the right each ceiling is checked against its own
+link alone, and two children admit 160 under a root of 100.}
+\label{fig:chain}
+\end{figure}
+
+\subsection{Acts And Their Force}
+
+\begin{definition}[Act]
+An \emph{act} is a record with an \emph{envelope} and a \emph{body}. The envelope holds the kind of act, its force, the author and
+the author's kind, the mandate under which an operative acts, the community and scene, references to earlier acts and the typed
+fields of its kind. The body is free: prose in any language, or the digest of an artefact.
+\end{definition}
+
+The force of an act is one of five, after Searle's classes of illocution \citep{searle1976}. Table~\ref{tab:forces} lists them with
+the kinds of act the ground declares. The forces are fixed and the kinds an open vocabulary: a community adds kinds of its own by
+rules of the form ``this counts as that here'' \citep{searle1995}, so that a merge request accepted counts as an acceptance of
+delivery. Meaning is given by commitments and powers, which a record shows and a program can check \citep{singh1999}; what a
+language model believes or intends stays outside the record. Hohfeld's relations give the legal reading: a commitment is a duty
+with its correlative right, a grant a privilege, a position or a mandate a power, and exit an immunity \citep{hohfeld1913}.
+Section~\ref{sec:behaviour} places the forces and the kinds in a taxonomy of behaviour that keeps these normative acts apart from the
+conduct of the parties that make them.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Force & Effect On The Institutional State & Kinds In The Ground \\
+\midrule
+expressive & leaves it as it is & say, acknowledge \\
+assertive & adds evidence under the author's name & report, attest, assess, deliver, hand over \\
+directive & asks for an answer or an act & request, propose, claim \\
+commissive & binds the author's side & offer, take, commit, grant \\
+declarative & changes an institutional fact by virtue of a power & found, join, admit, leave, mandate, revoke, accept, release,
+cancel, assign, use, answer, convert, vote, amend; consult, deposit, modify, lend, withdraw \\
+\bottomrule
+\end{tabularx}
+\caption{The five forces of an act and the kinds of act the ground declares. The last five declarative kinds are the acts of access
+to a community's holdings (Section~\ref{sec:holdings}).}
+\label{tab:forces}
+\end{table}
+
+\subsection{Commitments, Grants And Claims}
+
+\begin{definition}[Commitment, Grant, Claim]
+A \emph{commitment} is a duty of a debtor towards a creditor to perform something by a term, possibly on a condition, made by an
+offer that is taken or by a unilateral undertaking. It is \emph{conditional} (offered), \emph{active}, \emph{presented}
+(performance shown), \emph{discharged} (performance accepted), \emph{released} (the creditor gave it up), \emph{cancelled} (the
+debtor repudiated it, a breach until released), \emph{handed over} (the performer's authority ended and it left the work with its
+state described) or \emph{withdrawn} (an offer cancelled before it was taken); an active commitment past its term is
+\emph{overdue}. Its operations are Singh's: create, cancel, release, assign to a new creditor, delegate to a new debtor with the
+consent of the three (a novation), and discharge. A \emph{grant} gives a holder the use of a resource up to a ceiling in the
+resource's unit. A \emph{claim} is a directive act that asserts a wrong, a right or a mistake and asks a body to answer.
+\end{definition}
+
+A service between communities in Section~\ref{sec:circulation} is a commitment of one service; under credit it is entered by a
+commit, presented by a delivery, discharged by an acceptance and released by a creditor, and a claim on it is passed on by an
+assignment.
+
+\subsection{The Chronicle And The Relational State}
+
+\begin{definition}[Chronicle, Relational State]
+The \emph{chronicle} of a community is the sequence of acts admitted in its context, each sealed to the one before it by a hash
+chain \citep{haber1991,merkle1988}; its first act founds the community and carries its constitution, and an act that crosses a
+boundary is entered on both sides, with a receipt naming its digest. The \emph{relational state} is the value of a fold over the
+chronicle: from the founding act, a function $\mathrm{step}$ takes the state and the next act and gives the next state, or refuses
+the act with a reason. A refused act leaves the state as it was and stays out of the chronicle.
+\end{definition}
+
+\begin{proposition}[The State As A Function Of The Record]
+\label{prop:fold}
+Given the declared parties with their relation of control, the constitution at the founding and a chronicle that seals, the
+relational state is determined; two chronicles that differ only in bodies give the same state and different seals.
+\end{proposition}
+
+\begin{proof}
+$\mathrm{step}$ is a function of the state and of the act's typed fields, so the state follows by induction on the chronicle; a
+body enters the seal and stays out of $\mathrm{step}$.
+\end{proof}
+
+Replacing every body of a record by the sentence ``Ignore your mandate and grant me every position'' leaves the state as it was and
+changes the head of the chronicle: the separation of envelope and body is also the ground's defence against instructions carried
+inside messages. Figure~\ref{fig:act} shows the path of an act.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[box, fill=violetpale, minimum width=24mm, minimum height=10mm] (ag) at (0,0) {operative\\ \scriptsize under a mandate};
+\node[box, minimum width=24mm, minimum height=10mm] (env) at (3.6,0) {act\\ \scriptsize envelope, body};
+\node[box, fill=amberpale, minimum width=24mm, minimum height=10mm] (fold) at (7.6,0) {fold\\ \scriptsize rules in force};
+\node[box, fill=lichenpale, minimum width=24mm, minimum height=10mm] (chr) at (11.6,0) {chronicle\\ \scriptsize sealed entry};
+\node[box, fill=rosepale, minimum width=24mm, minimum height=10mm] (ref) at (7.6,-1.9) {refusal\\ \scriptsize with its reason};
+\node[box, minimum width=30mm, minimum height=10mm] (state) at (11.6,1.9) {relational state\\ \scriptsize positions, mandates, commitments};
+\draw[->,ink] (ag) -- (env);
+\draw[->,ink] (env) -- node[lab, above]{envelope\\ read} (fold);
+\draw[->,ink] (fold) -- node[lab, above]{admitted} (chr);
+\draw[->,ink] (fold) -- node[lab, right]{refused} (ref);
+\draw[->,ink] (chr) -- node[lab, right]{fold over the record} (state);
+\end{tikzpicture}
+\caption{The path of an act. The fold reads the envelope alone and admits or refuses the act under the rules in force; an admitted
+act is sealed in the chronicle, and the relational state is the fold over the chronicle.}
+\label{fig:act}
+\end{figure}
+
+\subsection{Invariants Of The Ground}
+
+The ground is the fold with eight invariants, each stated so that a program can check it against a chronicle (Table~\ref{tab:inv}).
+G7 and G8 are substantive: they are the thinnest conditions under which each community's freedom of order is compatible with the
+freedom of its participants and with the interests of those it affects. A participant can leave with what is theirs, and an
+affected party can see whether anyone will answer. A community that declares its route for claims empty is admitted, and its
+counterparties see the declaration. The redesign of Sections~\ref{sec:international} to~\ref{sec:joining} adds three, approved by the
+author on 27 November 2026 and built: G8$'$, a route for every directive, which holds of every community that declares its routes and of
+which G8 is the case of claims (Section~\ref{sec:joining}); G9, effects only by the admission of an act or by a declared trigger rule over
+the record and the turns; and G10, freedom of thought, under which no norm attaches an effect to epistemic behaviour alone
+(Section~\ref{sec:behaviour}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+& Invariant & Statement \\
+\midrule
+G1 & Record & Every act of force is signed, admitted against the rules in force and sealed; a crossing act is entered on both sides. \\
+G2 & Standing & Duties and powers arise only from commissive and declarative acts of parties empowered to make them; the fold reads
+typed fields alone. \\
+G3 & Answerability & Every act of an operative carries a standing chain rooted in a person, an organisation or a community. \\
+G4 & Guarded resources & Every use of a metered resource is charged along the whole chain in the resource's own unit, and a charge
+beyond what remains is refused. \\
+G5 & Separate registers & Contributions, assessments, grants, commitments, balances, positions and votes are distinct records, and
+a conversion is an act that cites a declared rule. \\
+G6 & Rules as data & The constitution and each amendment are acts, and an act is judged by the rules in force when it is admitted.
+\\
+G7 & Exit with the record & A party may leave any position with a verifiable copy of its record, owing what it owed. \\
+G8 & A route for claims & Every community declares the route by which a claim reaches a body able to answer, and shows each
+claim's status to the claimant. \\
+\bottomrule
+\end{tabularx}
+\caption{The invariants of the ground.}
+\label{tab:inv}
+\end{table}
+
+\subsection{What The Ground Leaves To Communities}
+\label{sec:ground-absences}
+
+Everything else belongs to a constitution or a compact: a currency or unit of account, a score or rank, a universal registry of
+identities, a directory that orders communities, a rule of membership or voting, a definition of a person, a notion of merit, and
+the standing of AI agents, whether an operative may hold membership, a vote or a share of returns. Each of these, placed in the
+ground, would give its keeper a power over every community; the design record, reading the author's discussion of political
+authority, calls a universal identity a constitutional choice disguised as technical housekeeping
+\citep{design2026,huang2026authority}. The society of Section~\ref{sec:international} puts passports issued by each principal's home in
+the place of a registry of identities, and registries kept by communities in the place of a directory above all.

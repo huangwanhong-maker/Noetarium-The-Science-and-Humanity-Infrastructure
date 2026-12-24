@@ -1,0 +1,251 @@
+\section{Case Studies}
+\label{sec:cases}
+
+The three cases put the method to records of different kinds. The first reads the infrastructure's own history as that of a subject whose
+values formed in it. The second reads a run of Koinonia in which four communities of different orders wrote a book together. The third
+designs an experiment, on resilient urban energy infrastructure and international climate action, in which communities bring histories of
+their own; its run awaits the author's budget and the section reports its design alone. Every number and quotation below is read from a
+record by \file{values.py}, which stops the build when a record changes or a reading of it fails.
+
+\subsection{The Infrastructure As A Historical Subject}
+\label{sec:infrastructure}
+
+\paragraph{The Record.} Noetarium keeps a log of decisions that shape its structure, conventions and tooling, each record numbered and kept as
+written, a later record superseding or amending an earlier one \citep{adr0001}. The log holds \val{log-records} records, the last numbered
+\val{log-last}, dated from \val{log-first-date} to \val{log-last-date}. Every record names who decided it (\val{log-decided-by} of
+\val{log-records}); \val{log-decided-user} name the user, the author, in that line, \val{log-decided-quoted} quote the words in which a
+decision was asked for or made, and \val{log-decided-claude} name Claude, which designed or drafted at the author's request.
+\val{log-provisional} records are accepted provisionally, and \val{log-amended} have been amended or superseded. The guide to the repository,
+\file{CLAUDE.md}, cites \val{guide-adrs} distinct records and states its own rule of amendment: ``\val{guide-amendment}'' It declares its
+governing principle as modular, extensible and revisable, and a change discipline by which a change of structure or convention is proposed and
+waits for the author's agreement.
+
+Read through the frame, the log is a history in the sense of Section~\ref{sec:frame}: records of decisions with their sources, of grade B, since
+each is a named text and the \val{log-decided-quoted} with a quotation keep the words in which a decision was asked for or made. The guide is a constitution: it declares positions (the
+author decides, the assistant proposes and drafts), aggregation (agreement before a change of structure), information rules (every decision
+recorded, release notes at each commit), scope rules (what belongs to a foundation, a domain, a work) and a rule of amendment. The subject is
+heterogeneous in exactly the sense of Section~\ref{sec:communities}: a person and an AI assistant form its decisions together, and the log
+records which of them did what.
+
+\paragraph{Readings Of Recurring Principles.} Table~\ref{tab:principles} reads three principles that recur in the guide from the log, each
+under a criterion declared in the table: a pattern of words searched in the whole text of each record. The reading reports the first record
+that matches and the number that match, and confines itself to these.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Principles of the infrastructure read from its decision log under declared criteria. Each criterion is a pattern of words
+searched, in either case of letters, in the whole text of every record; the first record matched, the number matched and the words matched first
+are read by \file{values.py}. The fourth row reads the second principle under a narrower criterion.}
+\label{tab:principles}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{22mm}>{\raggedright\arraybackslash\ttfamily}p{40mm}ccY@{}}
+\toprule
+Principle & \normalfont Criterion & First & Records & Words matched first \\
+\midrule
+Reuse of the foundations & \val{log-reuse-pattern} & \val{log-reuse-first} & \val{log-reuse-count} & \ldots\val{log-reuse-first-words}\ldots \\
+Generality with declared schemes & \val{log-general-pattern} & \val{log-general-first} & \val{log-general-count} & \ldots\val{log-general-first-words}\ldots \\
+A model proposes, a person judges & \val{log-proposes-pattern} & \val{log-proposes-first} & \val{log-proposes-count} & \ldots\val{log-proposes-first-words}\ldots \\
+Generality, narrower criterion & \val{log-narrow-pattern} & \val{log-narrow-first} & \val{log-narrow-count} & \val{log-narrow-first-words} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The table is a manifestational reading, and it shows the properties the frame predicts. The counts are counts of words, distinct from measures of
+how much the infrastructure values reuse or generality; they record where a principle is stated and where it is enacted in the vocabulary of
+the records. The second and fourth rows read the same history under two criteria and disagree about where the principle of generality first
+appears: under the first, record \val{log-general-first}, in which three forecast models can be compared at any place on the globe, a phrase
+compatible with the principle and weaker than its statement; under the second, record \val{log-narrow-first}, which states that what holds of
+any street is proved as a theorem. Proposition~\ref{prop:reproduce} locates the disagreement exactly: the history is the same, so the
+mechanisms differ, and the difference is in the declared criterion. A reader who wishes to say when the infrastructure came to value generality
+must declare which criterion counts, and the author, whose history it is, decides which reading to endorse. The readings in the table are the
+assistant's and have grade C until the author accepts them.
+
+\paragraph{The Four Questions Of One Principle.} Asking the history domain's four questions of the principle that a model proposes and a person
+judges shows what a reading of values from history adds to a list of principles. The problem it answers is that statements made by a language
+model can enter a record and be read as the record's; the decision that founded the records of historical objects says of their first record
+that every one of its statements is a language model's, of grade C, and that all of it stands as proposed \citep{adr0110}. Why the problem arose then and there is answered by the record of
+the history domain, whose first canons were drafted by a language model and said to be unchecked \citep{adr0041}, and by the law work's survey,
+which named the invented quotation as the failure that matters with a model \citep{adr0121}. It became answerable through the apparatus of grades
+with a stated rule of standing, construal's sources of readings, and kybernesis's family of proposals, each of which keeps a model's word
+visible and apart. For whom it mattered, the records name readers of archives and institutions that keep them, parties to legal matters and the
+author; and what it made possible after was a model in every part of the needs search \citep{adr0126} and agents that act in communities under
+mandates \citep{adr0169}. The answers show the principle as an answer to a problem the infrastructure's own history posed, which is the reading
+the frame asks for, and they show to whom the answer is owed.
+
+\paragraph{Assessment.} The case meets conditions (H1) and (H4) by construction, since the log is kept in version control, whose commits chain by digest, and every record
+names its source, and it meets the spirit of (H6) through the change discipline. It shows the risk of Proposition~\ref{prop:selfconfirm} as
+well: the guide is written from the log, the log is written under the guide, and principles that recur in both are confirmed by both. The
+safeguards in the record are the provisional acceptance of most decisions, the rule that a record is amended by a new record and kept as
+written, and the author's agreement before a change of convention, which keeps a person's endorsement between the reading and its use.
+
+\subsection{A Book Written By Communities}
+\label{sec:book}
+
+\paragraph{The Run.} In Koinonia's case \emph{book}, four invented communities of different orders, peers who would found any common body themselves, were set to
+write together a global analysis of the Sustainable Development Goals with proposals \citep{adr0172,book2026}. The run's record is a BagIt bag
+whose manifest holds for the files read here, and whose behaviour journal of \val{book-journal} entries holds seal by seal. \val{book-agents}
+agents took part over \val{book-rounds} rounds: \val{agents-model} acting by a language model and \val{agents-rule} by rule. Each community was
+founded with a mission and an order, shown in Table~\ref{tab:orders}. The forum convened a conference; each envoy proposed a charter, and the
+commons' charter was adopted by every community's consent and ratified by each under its own rule, founding a partnership in round
+\val{book-founded}. Of \val{book-sections} planned sections, \val{book-adopted} were adopted, \val{book-withdrawn} withdrawn after five versions
+and \val{book-unwritten} left unwritten when the budget set for the case was spent; an auditor found \val{book-audit-wrong} of
+\val{book-audited} audited numbers wrong. From round \val{book-ended} the model provider refused every call for want of credit, and the proposals and the
+book as a whole were left unvoted.
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{The four communities of the book's case as founded: each one's order (the preset of its constitution), its mission as the record
+states it, and the charter its envoy proposed at the conference.}
+\label{tab:orders}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{17mm}L{17mm}YL{19mm}L{14mm}L{12mm}L{15mm}@{}}
+\toprule
+Community & Order & Mission & Coordination & Tools & First review & Book \\
+\midrule
+Commons & \val{preset-commons} & \val{mission-commons} & \val{charter-commons-coordination} & \val{charter-commons-infrastructure} & \val{charter-commons-evaluation} & \val{charter-commons-book} \\
+Guild & \val{preset-guild} & \val{mission-guild} & \val{charter-guild-coordination} & \val{charter-guild-infrastructure} & \val{charter-guild-evaluation} & \val{charter-guild-book} \\
+Cooperative & \val{preset-cooperative} & \val{mission-cooperative} & \val{charter-cooperative-coordination} & \val{charter-cooperative-infrastructure} & \val{charter-cooperative-evaluation} & \val{charter-cooperative-book} \\
+Forum & \val{preset-forum} & \val{mission-forum} & \val{charter-forum-coordination} & \val{charter-forum-infrastructure} & \val{charter-forum-evaluation} & \val{charter-forum-book} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Orders And Their Reasons.} Each envoy gave reasons for its charter, and each reason about review appeals to its community's order.
+The commons' envoy wrote: ``\val{reason-commons}'' The guild's: ``\val{reason-guild}'' The cooperative's: ``\val{reason-cooperative}'' The
+forum's: ``\val{reason-forum}'' The same orders shaped the proposals each envoy drafted for the book's last chapter, whose headings read: for the
+commons, ``\val{proposals-commons}''; for the guild, ``\val{proposals-guild}''; for the cooperative, ``\val{proposals-cooperative}''; and for
+the forum, ``\val{proposals-forum}''. The commons proposed for the record, the guild for replication, the cooperative for finance where gaps are
+widest, and the forum for those the goals concern.
+
+\paragraph{A Value Applied To The Record.} The clearest instance of the method in the run is a change of who reviews. In round
+\val{panel-proposed} the guild's envoy read the record of the partnership, stated that ``\val{guild-observed}'', and proposed a panel with one
+reviewer from each member: ``\val{guild-reason}'' The council enacted the panel in round \val{panel-enacted}. In round
+\val{forum-review-proposed} the forum's envoy proposed a further change, by which ``\val{forum-reason}'' That proposal lapsed unenacted. Of the
+petitions for tools before the council, the forum's envoy wrote: ``\val{forum-uncounted}'' Each act applies a community's value,
+replication across origins for the guild and attention to those the goals concern for the forum, to a reading of the society's own record, and
+each is recorded with its reason, so that a later reader can read the value from the act.
+
+\paragraph{Critical Reading.} The case supports a narrower claim than the correspondence above suggests, for reasons the record itself
+gives. First, the correspondence was in part instructed. The conference's instructions told each envoy that ``\val{instr-conference}'', the voices
+that ratified the charter were asked for a reason ``\val{instr-voice}'', and the instructions for the chapter of proposals told each envoy that
+``\val{instr-proposals}''; even the council's instructions, under which the guild proposed its panel, asked envoys to ``\val{instr-council}''
+(\file{applications/koinonia/koinonia/partnership.py}). The case shows agents carrying a declared value structure faithfully, the situation of
+Proposition~\ref{prop:declarations}, and leaves open whether values formed in their own history would have directed them.
+
+Second, the histories were short. Each community was founded at the start of the run with its mission and preset; what its envoy could read of
+its own history was the run itself. The guild's proposal of a panel is the first act in the case that reads the society's record and applies a
+value to it, and it is one act; the method needs communities whose histories are long enough to read.
+
+Third, the agents came from one provider. As the record stood at its end, the \val{agents-model} agents that acted by a model ran
+\val{agents-models} models of \val{agents-providers} provider, while the run's \val{book-agents} agents counted \val{agents-origins} origins
+under the criterion of control. Under the criterion of provision the model agents are \val{agents-models} origins, one for each model of the
+one provider, and Proposition~\ref{prop:origin} applies: whatever the
+four communities' proposals share (three of four charters chose a rotating chair, all four chose two thirds for tools) may be the provider's
+prior as much as the communities' convergence, and the run leaves the two indistinguishable.
+
+Fourth, an outside money set the bound. The run ended when the provider's credit ran out, before any community's procedure could vote the
+proposals or the book; the society's values governed what it did, and an economy outside it governed how long it could act.
+
+\paragraph{Assessment.} The case meets (H1) for declared values only, (H4) through its sealed record, and (H5) in part, through the panel that
+gave every community a reviewer once the council enacted it. It leaves (H2) untested, since writers drafted options free of any repertoire
+read from history, and (H7) as well, since the run kept decisions unmarked by the readings they were taken under. Its value for the method is that it shows the machinery of
+a society of communities carrying declared values into reasons, proposals and procedural change, with every act recorded so that values can be
+read from it later. The planned case is designed to test what this one left open.
+
+\subsection{A Planned Experiment On Resilient Urban Energy And International Climate Action}
+\label{sec:energy}
+
+\paragraph{Question And Setting.} The experiment asks whether decisions directed by values read from the histories of the subjects concerned
+differ, in their proposals, standing and fit to evidence, from decisions directed by values declared as fixed weights or by evidence alone; and
+whether those differences track the histories or the agents' provider. Its subject is resilient urban energy infrastructure and international
+climate action after the thirty-first Conference of the Parties to the United Nations Framework Convention on Climate Change, held in Antalya
+from 9 to 20 November 2026 \citep{cop31}. Its product is a set of proposals for the legislation of an international organisation that the
+communities found for the purpose, in the manner of the book's partnership: provisions written in thesmos's grammar of institutional statements,
+each with an attribute, a deontic, an aim, conditions and an or-else, so that each provision is a norm whose compliance can later be measured
+over a chronicle (\file{foundations/thesmos/statements}). The author's research reports on energy and climate action for cities and on global
+needs across the Goals frame the substantive questions \citep{huang2026energy,huang2026sdgneeds}.
+
+\paragraph{Communities And Their Histories.} Five communities of different orders take part, each invented and named so, each with a history
+constructed as an archive of graded records. A polity of a coastal delta city carries a history of floods and heat, of displacement and of a
+tradition of participatory budgeting. An energy cooperative of a former coal region carries a history of mine closures, community ownership of
+wind and claims for a just transition. A guild of grid engineers and analysts carries a history of reliability standards, blackout
+investigations and a norm of replication. A commons of island communities carries a history of statements on loss and damage, of reliance on
+imported fuel and of solidarity across islands. A forum of residents of informal settlements carries a history of exclusion from planning and of
+self-built access to energy. The physical, economic and climatic setting of each history is drawn from public data of grade A (energy, emissions
+and disaster statistics, the published decisions of the Conference of the Parties); the community's own acts, decisions and dissents are
+constructed records of grade B, written as the community's minutes and charters and declared as constructed; and histories hold records of grades A and
+B alone. Constructed histories are a deliberate first step: they let the experiment test the method while representing only the values of
+communities that are declared invented, as the CARE principles require \citep{carroll2020}. A later phase with consenting communities, who hold authority
+over their records, is left to the author's decision.
+
+\paragraph{Protocol.} The protocol runs in five phases, each sealed in archeion's journal, and is registered in advance with peira's protocol
+module, which compares a plan with its report and names every deviation. In the first, each community declares how its values are read from
+its history: the mechanism of Definition~\ref{def:humanist}'s first condition, written in its constitution (the polity reads its council's
+resolutions and its budgeting assemblies, the cooperative its general meetings, the guild its standards, the commons its statements, the forum
+its assemblies and its petitions), with the open terms of each reading. In the second, values are read from each history up to an instant $t_0$,
+a model may propose further readings of grade C shown as proposed, and each community's deciding body endorses or contests every reading. In
+the third, every reading is tested once on the community's acts after $t_0$, which are held back: the test is registered before they are read,
+and the tests across communities are decided by an online rule. In the fourth, the communities convene a conference, found an organisation by
+charter, and run the evolutionary loop of Section~\ref{sec:evolution} over provisions: generation from each community's repertoire learned from
+its history and by recombination across repertoires, assessment by fit to evidence of effects and by the standing profile, selection by kind,
+retention with lineage, and confirmation of each kept provision once on evidence held apart from the search. In the fifth, the organisation's council
+adopts a body of provisions by its charter's rule, on the standing profile of each, with routes for claims and exit open to every member.
+Figure~\ref{fig:design} shows the phases.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+\fill[amberpale] (0.4,0) rectangle (5.6,0.8);
+\fill[rosepale] (5.6,0) rectangle (8.2,0.8);
+\draw[ink, line width=0.4pt] (0.4,0) rectangle (8.2,0.8);
+\draw[ink, line width=0.4pt] (5.6,0) -- (5.6,0.8);
+\node[lab] at (3.0,0.4) {history up to $t_0$: reading of values};
+\node[lab] at (6.9,0.4) {held back};
+\node[lab, anchor=north] at (5.6,-0.05) {$t_0$};
+\node[lab, anchor=east] at (0.2,0.4) {each history};
+\node[box, fill=paperfill, minimum width=25mm, minimum height=9mm] (p1) at (1.0,-2.0) {1. Mechanisms\\declared};
+\node[box, fill=violetpale, minimum width=25mm, minimum height=9mm] (p2) at (4.6,-2.0) {2. Readings endorsed\\or contested};
+\node[box, fill=rosepale, minimum width=25mm, minimum height=9mm] (p3) at (8.2,-2.0) {3. Readings tested\\once, sealed};
+\node[box, fill=lichenpale, minimum width=25mm, minimum height=9mm] (p4) at (11.8,-2.0) {4. Conference;\\loop over provisions};
+\node[box, fill=slatepale, minimum width=25mm, minimum height=9mm] (p5) at (11.8,0.4) {5. Adoption;\\claims and exit};
+\draw[arr] (p1) -- (p2);
+\draw[arr] (p2) -- (p3);
+\draw[arr] (p3) -- (p4);
+\draw[arr] (p4) -- (p5);
+\draw[arr, draw=muted] (3.0,0) -- (p2.north);
+\draw[arr, draw=muted] (6.9,0) -- (p3.north);
+\end{tikzpicture}
+\caption{The phases of the planned experiment. Each community's history is divided at an instant $t_0$: values are read from the part before it,
+and the reading is tested once on the acts after it, held back until the test is registered. The conference, the evolutionary loop over provisions
+and the adoption follow, each sealed.}
+\label{fig:design}
+\end{figure}
+
+\paragraph{Arms And Replication.} The experiment compares four arms on the same communities, evidence and task. In the humanist arm, values are
+read from histories as above. In the first control, each community's values are declared once as fixed weights over principles, and its history
+is left unread. In the second control, communities decide on the evidence of effects alone, with their constitutions' procedures as their only value
+structure. In a placebo arm, the histories are permuted among the communities before they are read, so that each community acts under another's
+history; if the proposals follow the permuted histories, the histories direct them, and if they follow the communities' names and missions, the
+names and missions do. Every arm is replicated with independent seeds, and agents of several providers act in every arm, with every reading also
+counted by provision, so that what all agents share can be told from what the histories give.
+
+\paragraph{Outcomes And Hypotheses.} The outcomes are the kinds of provision kept and their number; the standing profile of every adopted provision,
+with the share clear for every community and the provisions adopted while untenable for one; the fit of the adopted provisions to the evidence of
+effects, with the auditor's count of wrong numbers; the predictive validity of each reading on the held-back acts; the stability of each reading
+when the records of its history are resampled; the share of each community's repertoire in what is adopted; the use of claims and exit; and the
+cost in calls to models. The hypotheses are stated before the run: that the humanist arm keeps more kinds than the first control
+(Proposition~\ref{prop:kinds} predicts it when selection is by kind); that in the placebo arm the proposals follow the permuted histories; that
+the humanist arm adopts fewer provisions untenable for the forum than either control; that endorsed and predicted readings diverge on some open term
+in at least one community (Conjecture~\ref{conj:endorsement}); and that recombination across repertoires reaches profiles clear for more communities
+(Conjecture~\ref{conj:recombination}).
+
+\paragraph{Prerequisites Of The Run.} The experiment needs a method for the Valuation block of Section~\ref{sec:realisation}, reading facets of
+norms, endorsements and declarations from a chronicle; the standing profile as a type, with the union and the profile reported to councils; the
+history domain's disputed readings kept visible; constructed archives with their grades; a reader of the published decisions of the Conference of
+the Parties into the communities' shelf; and the placebo's permutation of histories with its seal. Each is a module of an existing foundation or
+domain, and each is checkable before the run.
+
+\paragraph{Budget And Status.} The scale of the run (the number of rounds, of replications per arm, of providers) and its budget are the author's to
+decide, and the experiment is still to be run. The section reports its design alone.

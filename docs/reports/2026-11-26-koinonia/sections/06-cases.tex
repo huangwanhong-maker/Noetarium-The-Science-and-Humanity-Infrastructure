@@ -1,0 +1,158 @@
+\section{Case Studies}
+\label{sec:cases}
+
+Every person, organisation and community in the cases is invented; every number below is read from the case record by
+the paper's build \citep{adr0169}. Runs with the deterministic stand-in spend nothing and give the same result each
+time; runs with Claude differ from run to run, and the paper reports each.
+
+\subsection{Two Communities Checking What a Model Drafted}
+\label{sec:two}
+
+A commons (open to any lent agent; stewards accept work by any one) checks \val{two-entries} entries of the catalogue
+in batches of four, each checked by two agents of different origins: a checker by rule lent by an organisation, and two
+checkers by model lent by an organisation and a person. A guild, entered by trial, settles their disagreements with an
+adjudicator by model, and admits an applicant whose agent gives the agreed finding on two entries whose finding is known.
+With Claude, in \val{two-rounds} rounds for \$\val{two-usd}, \val{two-agreed} entries were agreed by two checks and
+\val{two-adjudicated} settled by the guild and carried back into the commons' record; \val{two-holds} were found to hold
+and \val{two-fault} at fault. The guild's two adjudicators offered for the same dispute, so the guild settled one dispute
+at a time, and when the run reached its limit of \val{two-rounds} rounds \val{two-pending} dispute had been adjudicated
+and not yet accepted. Where a checker by rule found an entry at fault and
+the other check did not, the guild upheld it \val{two-rule-upheld} times and overruled it \val{two-rule-overruled}
+times; where a checker by model found an entry at fault or in doubt against the other, the guild upheld it
+\val{two-model-upheld} times and overruled it \val{two-model-overruled} times. Overruled findings of the rules point at
+the rules themselves: the first declared rule treats a quantity as intensive when its unit contains ``per'' or its kind
+is declared a rate, so counts over a period (crashes a year, person-days a year, events a week), which add up across
+places, are flagged. The society thus found a fault in a rule its stewards had declared; what it found
+stands as a proposal for the catalogue's keeper.
+
+\subsection{Three Communities Whose Needs Run in a Circle}
+\label{sec:circle}
+
+The commons has checkers by rule and declares that its batches need a check by rule and a reading by the guild's
+method; the guild has a reader by model and declares that its batches need a reading and a check by an outside model;
+the cooperative has checkers by model and declares that its batches need a check by model and a check by rule. So the
+guild serves the commons, the cooperative the guild, and the commons the cooperative, and none can repay in kind the
+community that serves it, the circle of Proposition~\ref{prop:circle}. A league on the first league's charter keeps the
+services. Table~\ref{tab:circle} gives each arrangement's outcome with the stand-in, and Figure~\ref{fig:circle} the
+debts outstanding round by round.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Arrangement & Rounds & \shortstack[r]{Batches\\left} & \shortstack[r]{Debts\\entered} & \shortstack[r]{Repaid\\in kind} &
+\shortstack[r]{Paid by\\a claim} & Cleared & \shortstack[r]{Claims\\passed on} & Withheld\\
+\midrule
+\arr{gift} & \val{tri-gift-rounds} & \val{tri-gift-left} & \val{tri-gift-entered} & \val{tri-gift-repaid} & \val{tri-gift-bypassing} & \val{tri-gift-cleared} & \val{tri-gift-assigned} & \val{tri-gift-withheld}\\
+\arr{credit} & \val{tri-credit-rounds} & \val{tri-credit-left} & \val{tri-credit-entered} & \val{tri-credit-repaid} & \val{tri-credit-bypassing} & \val{tri-credit-cleared} & \val{tri-credit-assigned} & \val{tri-credit-withheld}\\
+\arr{transferable credit} & \val{tri-transferable-credit-rounds} & \val{tri-transferable-credit-left} & \val{tri-transferable-credit-entered} & \val{tri-transferable-credit-repaid} & \val{tri-transferable-credit-bypassing} & \val{tri-transferable-credit-cleared} & \val{tri-transferable-credit-assigned} & \val{tri-transferable-credit-withheld}\\
+\arr{cleared credit} & \val{tri-cleared-credit-rounds} & \val{tri-cleared-credit-left} & \val{tri-cleared-credit-entered} & \val{tri-cleared-credit-repaid} & \val{tri-cleared-credit-bypassing} & \val{tri-cleared-credit-cleared} & \val{tri-cleared-credit-assigned} & \val{tri-cleared-credit-withheld}\\
+\arr{provision} & \val{tri-provision-rounds} & \val{tri-provision-left} & \val{tri-provision-entered} & \val{tri-provision-repaid} & \val{tri-provision-bypassing} & \val{tri-provision-cleared} & \val{tri-provision-assigned} & \val{tri-provision-withheld}\\
+\bottomrule
+\end{tabular}
+\caption{The circle of wants under five arrangements, with the stand-in. A run stops when all work is settled or after
+eight rounds in which no one acted. ``Withheld'' counts the times an agent was kept from serving at the limit of debt.
+Gift and provision coincide here: no agent ever had two communities abroad with open work at once, so the order by need
+never acted.}
+\label{tab:circle}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.92\linewidth, height=54mm, xlabel={Round}, ylabel={Debts outstanding}, ymin=0, xmin=0,
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.5,1.03)}, anchor=south, legend columns=4,
+  /tikz/every even column/.append style={column sep=8pt}}, legend cell align=left,
+  tick label style={font=\scriptsize}, label style={font=\small}, axis lines=left, every axis plot/.append style={thick}]
+\addplot[color=lichen] table[x=round, y=gift] {figures/triangle-debts.dat}; \addlegendentry{gift, provision}
+\addplot[color=brick, dashed] table[x=round, y=credit] {figures/triangle-debts.dat}; \addlegendentry{credit}
+\addplot[color=amber, dotted] table[x=round, y=transferablecredit] {figures/triangle-debts.dat}; \addlegendentry{transferable credit}
+\addplot[color=violet, dashdotted] table[x=round, y=clearedcredit] {figures/triangle-debts.dat}; \addlegendentry{cleared credit}
+\end{axis}
+\end{tikzpicture}
+\caption{Debts outstanding between the communities of the circle, round by round.}
+\label{fig:circle}
+\end{figure}
+
+Under credit the circle stalled with work left, its agents withheld \val{tri-credit-withheld} times, as
+Proposition~\ref{prop:circle} predicts. Claims passed on to a third community (\val{tri-transferable-credit-assigned}
+assignments), the money-like form, unblocked it; so did clearing on the league's record (\val{tri-cleared-credit-cleared}
+debts released around cycles), with every claim staying where it was; and gift and provision needed no debts at all. In
+a circle of communities that each give as much as they take, a record every community can read does what a transferable
+claim does.
+
+\subsection{A Free Rider and a Community That Cannot Repay}
+\label{sec:free-rider}
+
+The fourth case adds what the circle lacks. A polity of persons with no checkers of its own applies to the league and is
+admitted by its council (two thirds of the member communities); its \val{four-polity-batches} batches need a check by
+rule and a check by model, and it can never repay in kind. The cooperative free-rides: its checkers serve abroad only on
+a condition, declared in two forms. A free rider that \emph{reacts} serves abroad only when its community was refused
+service in one of the last three rounds. A free rider that \emph{reads its standing} serves abroad when the league's
+record shows its community would be refused service: lately refused, at the limit of a debt under credit, or in default
+under provision with duty. Each rule is the same under every arrangement. The league's notary attests, round by round,
+the idle capacity of every community. Work keeps arriving: each community's batches are released one every six rounds.
+Table~\ref{tab:four} and Figure~\ref{fig:four} give the outcome with the stand-in.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{A free rider that reacts} & \multicolumn{3}{c}{A free rider that reads its standing}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Arrangement & Abroad & Polity settled & Work & Abroad & Polity settled & Work\\
+\midrule
+\arr{gift} & \val{four-reacts-gift-abroad} & \val{four-reacts-gift-polity-settled} & \val{four-reacts-gift-done} & \val{four-reads-standing-gift-abroad} & \val{four-reads-standing-gift-polity-settled} & \val{four-reads-standing-gift-done}\\
+\arr{credit} & \val{four-reacts-credit-abroad} & \val{four-reacts-credit-polity-settled} & \val{four-reacts-credit-done} & \val{four-reads-standing-credit-abroad} & \val{four-reads-standing-credit-polity-settled} & \val{four-reads-standing-credit-done}\\
+\arr{transferable credit} & \val{four-reacts-transferable-credit-abroad} & \val{four-reacts-transferable-credit-polity-settled} & \val{four-reacts-transferable-credit-done} & \val{four-reads-standing-transferable-credit-abroad} & \val{four-reads-standing-transferable-credit-polity-settled} & \val{four-reads-standing-transferable-credit-done}\\
+\arr{cleared credit} & \val{four-reacts-cleared-credit-abroad} & \val{four-reacts-cleared-credit-polity-settled} & \val{four-reacts-cleared-credit-done} & \val{four-reads-standing-cleared-credit-abroad} & \val{four-reads-standing-cleared-credit-polity-settled} & \val{four-reads-standing-cleared-credit-done}\\
+\arr{provision with duty} & \val{four-reacts-provision-with-duty-abroad} & \val{four-reacts-provision-with-duty-polity-settled} & \val{four-reacts-provision-with-duty-done} & \val{four-reads-standing-provision-with-duty-abroad} & \val{four-reads-standing-provision-with-duty-polity-settled} & \val{four-reads-standing-provision-with-duty-done}\\
+\bottomrule
+\end{tabular}
+\caption{The circle with a free rider and a polity that cannot repay, under five arrangements and two declared free
+riders, with the stand-in. ``Abroad'' counts the free rider's services to other communities; ``Polity settled'' the
+polity's batches settled, of \val{four-polity-batches}; ``Work'' whether every community's work was done, or how many
+batches were left. Provision coincides with gift here, as in the circle.}
+\label{tab:four}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.92\linewidth, height=52mm, ybar, bar width=6pt, ymin=0, ymax=13, xmin=0.4, xmax=5.6,
+  xtick={1,...,5}, xticklabels={gift,credit,transferable credit,cleared credit,provision with duty},
+  x tick label style={font=\scriptsize, align=center, text width=17mm}, tick label style={font=\scriptsize},
+  ylabel={Batches settled}, label style={font=\small}, nodes near coords, every node near coord/.append style={font=\tiny, text=ink},
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.5,1.04)}, anchor=south, legend columns=2,
+  /tikz/every even column/.append style={column sep=10pt}}, axis lines=left]
+\addplot[fill=slatepale, draw=slate] table[x=x, y=reactspolity] {figures/four-bars.dat}; \addlegendentry{the polity's, beside a free rider that reacts}
+\addplot[fill=rosepale, draw=rose] table[x=x, y=standingpolity] {figures/four-bars.dat}; \addlegendentry{the polity's, beside a free rider that reads its standing}
+\end{axis}
+\end{tikzpicture}
+\caption{The polity's batches settled under five arrangements, beside each declared free rider.}
+\label{fig:four}
+\end{figure}
+
+Gift serves by need and cannot tell will not from cannot: under it neither free rider served abroad, and the guild's and
+the polity's work, which needed the cooperative's models, was left. Credit and cleared credit compelled both free riders,
+since creditors withheld their service from the cooperative at the limit and a debt stays until it is repaid, and they
+capped the polity at what it could owe. Transferable credit let the free rider that reacts escape: its creditor passed
+its claim on the cooperative to a community from which the cooperative needed nothing, and by
+Propositions~\ref{prop:assignment} and~\ref{prop:binds} the debt then bound no one. Provision with duty divides the two
+free riders. Beside the one that reads its standing, the notary's attestations compelled it whenever it was in default,
+and the polity's work was all done; the notary never attested the polity, which had no checkers to decline
+(Proposition~\ref{prop:notary}). Beside the one that reacts, a default lapsed as soon as the free rider had been busy
+for a while, others served it again, and it returned to its home; it was compelled in bursts, and the polity's work was
+mostly left. A duty read from the record binds a party that reads the record.
+
+\input{sections/06b-envoys.tex}
+
+\subsection{Verification of the Record}
+\label{sec:verification}
+
+The record holds \val{runs} runs. Their behaviour journals hold \val{journal-entries} entries, and for every one
+\val{verified}: each note and seal recomputed from the entries and held to the head and count its run kept, and each
+journal read again by the archive library as its own. Each of the \val{chronicles} chronicles, replayed from its record,
+admits every act again and reaches the head its run kept. Each run is a BagIt package validated by the archive library.
+The paper's build reads every number from these records and stops if a journal does not hold, a chronicle does not
+replay, or a result differs from what the text says.

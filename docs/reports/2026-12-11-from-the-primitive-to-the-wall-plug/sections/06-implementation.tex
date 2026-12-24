@@ -1,0 +1,58 @@
+\section{Implementation and Computational Study Protocol}
+\label{sec:implementation}
+
+\subsection{Implementation Architecture}
+
+The repository separates physical models, accounting methods, experiment interfaces and visualisation. This structure
+allows the study and the workbench to use the same computational components.
+
+\begin{itemize}
+  \item \textbf{Physical simulation.} Header-only C++20 implementations are organised by substrate family under
+  \code{domains/physical-computing/substrates/}. Simulator checks compare numerical behaviour with closed forms,
+  published values or examples from the source text. Shared physical laws reside in the theoretical-physics foundation;
+  their implementation added thirty-three headers covering models such as unitary meshes, magnetisation, delay equations,
+  phase and inertial oscillators, lattice Boltzmann, shallow water, Stefan's problem, magnetohydrodynamics, the Ising model,
+  Langevin dynamics and qubit registers. Readout fitting and baseline comparison reside in the inference foundation.
+  \item \textbf{Energy accounting.} \code{computer::overheads} implements profile stages, physical bounds, comparisons and
+  sensitivity diagnostics. \code{computer::hardware} implements systems with \val{n-kinds} device kinds, thermal zones,
+  supply and refrigeration dependencies, interval enclosures and profile translation. Versioned data formats describe
+  energy profiles under \code{profiles/}, device catalogues under \code{devices/} and example systems under \code{systems/}.
+  \item \textbf{Experiment access.} The API composition \code{science/physical\_computing.hpp} connects family engines
+  with the accounting engine. The Python client \code{science.physical\_computing} exposes that composition to study scripts.
+  \item \textbf{Interactive inspection.} \code{applications/emerging-computing-workbench} supplies the application server
+  and interface, using the visualisation layer's \code{energy/} module to display simulation and accounting outputs.
+\end{itemize}
+
+\subsection{Numerical and Software Verification}
+
+Verification addresses numerical agreement with the specified models and consistency of the accounting implementation.
+The domain registers 126 check programs with CTest. Within this suite, \code{check\_overheads} contains 59 checks of
+Proposition~\ref{prop:exact}, repetition rules, physical floors and the corollary on incomplete accounts; its interval checks
+include corner and interior evaluations of 300 random boxes. The 63 checks in \code{check\_hardware} address the cases of
+Proposition~\ref{prop:enclosure}, profile translation in Proposition~\ref{prop:profile}, refrigeration composition in
+Proposition~\ref{prop:cascade} and reported faults.
+
+Additional checks address the API composition, visualisation modules and application server, while a headless-browser
+walkthrough exercises the interface. These procedures provide evidence about implementation behaviour relative to its
+specification. Empirical validation of the physical models requires comparison with observations and measurements, as
+discussed in Section~\ref{sec:limits}.
+
+Endpoint evaluation uses double precision. Numerical comparisons apply stated tolerances. The exactness and
+enclosure propositions describe the real-arithmetic models. A machine-certified enclosure that also covers floating-point
+roundoff requires directed rounding or a validated bound on numerical error. The repetition helpers also apply a relative
+adjustment of $10^{-12}$ before the ceiling operation to stabilise values close to an integer; the mathematical repetition
+rules in Section~\ref{sec:account} state the intended real-arithmetic requirements.
+
+\subsection{Study Execution and Result Provenance}
+
+The study record resides in the experiment directory specified in Appendix~\ref{app:reproduction}. The initial
+survey evaluates the experiment catalogue at its declared defaults, generating profile accounts and utilisation curves.
+It evaluates the example systems through device-level descriptions, translated profiles and the original profile accounts.
+For the room-temperature systems, ambient sweeps cover 5~\textdegree C to 40~\textdegree C. The script also evaluates each
+sweep point separately to retain fault information alongside the energy bounds (Section~\ref{sec:systems}).
+
+The recorded execution used commit \code{\val{commit}} on \val{ran} and took \val{study-seconds}~s; the slowest experiment
+took \val{slowest}~s. Outputs are retained as JSON. A subsequent script derives the reported numerical values and result
+tables from these records, with assertions checking findings used in the prose, including the dominant stages, the
+completeness of inferior verdicts and agreement between translated and profile accounts. A changed finding stops document
+generation for review. Figure generation uses the same retained results.

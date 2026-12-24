@@ -1,0 +1,8 @@
+The engine api/progress is current.
+{"kind": "assert", "name": "progress: a quantity halved in five years toward zero: ρ = 0.875, moderate progress", "ok": true, "detail": ""}
+{"kind": "assert", "name": "progress: the classes are counted and weighted by population", "ok": true, "detail": ""}
+{"kind": "assert", "name": "progress: Theil's T is its parts within and between groups", "ok": true, "detail": ""}
+{"kind": "assert", "name": "progress: a unit without a weight is left out of a weighted spread", "ok": true, "detail": ""}
+{"kind": "assert", "name": "progress: countries starting higher that fall faster give a negative β", "ok": true, "detail": ""}
+{"kind": "assert", "name": "progress: a series whose annual fall halves has a break near it", "ok": true, "detail": ""}
+{"kind": "assert", "name": "progress: two series moving together have rank correlations of one", "ok": true, "detail": ""}

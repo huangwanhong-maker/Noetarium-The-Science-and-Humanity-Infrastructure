@@ -1,0 +1,474 @@
+\section{Dynamical Specifications of the Substrate Families}
+\label{app:families}
+
+This appendix specifies the state spaces, evolution laws, numerical schemes, input encodings, readouts and accounting
+outputs implemented by representative experiments in each substrate family. Family summaries identify the remaining
+implementations. The descriptions follow the API adapters (\code{api/cpp/science/physical\_computing/}), domain simulators
+(\code{domains/physical-computing/substrates/}) and foundation routines called by the code. Simplifications, stand-in laws and
+departures from source models are identified where they affect interpretation. Numerical integration, direct equilibrium
+solutions and closed-form accounting models are distinguished within the catalogue. The workload field
+\code{core\_energy} supplies the reported primitive-energy term: an unset field leaves that stage unspecified
+(Section~\ref{sec:account}), while an explicit zero declares zero primitive cost.
+
+\subsection{Shared Readout and Temporal Alignment of Reservoir Benchmarks}
+\label{app:reservoirs}
+
+Every reservoir is read by the ridge readout of Definition~\ref{def:readout}, implemented once in the foundation tyche
+(\code{tyche/learning/readout.hpp}): the columns and the target are centred on the training rows, the penalised problem is
+solved by the QR factorisation of $[X_c;\ \sqrt\lambda I]$, and the intercept $\bar y - \bar x^\top \hat\beta$ is not
+penalised. The shared temporal benchmark is NARMA of order $n$ \citep{atiya2000new}, computed from the input $u_t$ by
+\begin{equation}
+\label{eq:narma}
+y_{t+1} = 0.3\,y_t + 0.05\,y_t \sum_{i=0}^{n-1} y_{t-i} + 1.5\,u_{t+1-n}\,u_t + 0.1, \qquad y_t = 0 \ \text{for}\ t < n,
+\end{equation}
+with the same constants for $n = 2$ as for $n = 10$. The input is drawn uniformly from $[0, 0.5]$; a value that leaves
+$[-10, 10]$ is set to zero and the stream marked unbounded. The thermal and district reservoirs then refuse the run (the seeds that diverged in
+Section~\ref{sec:size}); the elastic reservoir leaves boundedness unchecked. Row $t$ contains the state after observing
+$u_t$ and is paired with target $y_t$, whose driving term uses $u_{t-1}$ and $u_{t-n}$. The reported error therefore evaluates
+driven target reconstruction under this temporal alignment. The memory capacity is
+$\mathrm{MC} = \sum_{k=1}^{K} \mathrm{MC}_k$, where $\mathrm{MC}_k$ is the squared correlation on the test rows between $u_{t-k}$
+and its ridge readout from the state \citep{jaeger2001echo,dambre2012information}; the washout must be at least $K$.
+
+The delay line applies the same readout to taps $(u_t, \dots, u_{t-L+1})$. Each experiment specifies its length $L$, commonly
+using the reservoir's feature dimension. Each experiment also constructs its linear twin by setting nonlinear coefficients
+to zero or evolving the Jacobian model about the operating point, then supplies the resulting states to the shared comparison. The gain of Table~\ref{tab:reservoirs} is the ratio of the better baseline's error to the reservoir's.
+
+\subsection{Fluid Tasks Use Propagation and Network Flows}
+
+Fluid implementations encode tasks in propagation, hydraulic networks and physical analogues. Wave-based experiments
+include camera-read tanks, a gauged flume, solitons, gradient-designed bathymetry, a channel with a sill and station-read Rossby
+waves. Network and device models include capillary mazes, bubble logic, Coandă jets, pores, capillary and sediment memories,
+wax pixels, electrowetting and electropermanent valves, hydrogel membranes and viscous electron gates. Analogue and latching
+models cover convection, Lorenz dynamics, a two-layer rotating annulus, Faraday waves, walking droplets, coarsening foam,
+Phillips's machine, thermohaline circulation, the Dujiangyan weir and quantised circulation in a polariton ring. The droplet
+junction experiment separately audits a closed-form tolerance criterion.
+
+\paragraph{The flume as a reservoir (\code{fluids.channel-reservoir}).} The state is the depth and discharge $(h_i, q_i)$ of
+$N = 32$ cells of a channel 10~m long, giving 64 state components. They obey the Saint-Venant equations with quadratic friction,
+\[
+h_t + q_x = 0, \qquad q_t + \big(q^2/h + g h^2/2\big)_x = -C_f\, u|u|, \qquad u = q/h,
+\]
+discretised by first-order finite volumes with HLL fluxes and stepped by Heun's method at a time step of 0.45 of the
+Courant limit, the friction applied after each step implicitly, $q \leftarrow q/(1 + \Delta t\, C_f |u|/h)$, with $C_f = 0.45$
+and a rest depth $h_0 = 0.5$~m. The input is imposed as the upstream level, $h_b = h_0 + u_k$, the ghost cell keeping the
+outgoing Riemann invariant; the far end is open. The default task is EC2's target,
+$y_k = 1.4 u_{k-4}u_{k-9} + 0.8 u_{k-6}^2 - 0.5 u_{k-11}u_{k-3}^2 + 0.3 u_{k-7}$, on a deterministic sum of three sinusoids;
+the alternatives are NARMA10 and a product of two lags. The readout is ridge ($\lambda = 10^{-5}$) on the 32 gauges' elevations
+$\eta_i = h_i - h_0$, against a delay line of 12 taps and a linear twin, $\eta_t + q_x = 0$, $q_t + c_0^2 \eta_x = -rq$,
+whose drag $r = \frac{8}{3\pi} C_f U/h_0$ is Lorentz's equivalent linearisation at the nonlinear run's velocity and is also
+scanned from 0 to eight times that value; the gain is taken over the best of the scan. A sample takes $\Delta t_s =
+0.015$~s; the run reports $N$ outputs and an emulation of $\lceil \Delta t_s c_0/(0.45\,\Delta x)\rceil \cdot 60N + 2N$ digital
+operations (1{,}984 at the defaults), and declares no energy of its own.
+
+\paragraph{The capillary maze (\code{fluids.capillary-maze}).} A perfect maze of $12 \times 12$ cells, a spanning tree of 143
+tubes carved by a randomised depth-first search, carries water from one corner to the other under $\Delta p = 100$~Pa. Each
+tube conducts by Hagen and Poiseuille, $g = \pi r^4/(8\mu L)$, and the pressures solve Kirchhoff's law $\sum_e g_e(p_a - p_b)
+= 0$ at the free cells, a single linear solve with no dependence on time. The tubes that carry more than $10^{-9}$ of the largest flow
+are read as the solution and compared with Dijkstra's shortest path; the flow along it is $Q = \Delta p\, g/|\text{path}|$.
+The run's duration is the time for water to cross the path, and its energy the dissipation $\sum_e g_e \Delta p_e^2$ over that
+time.
+
+\subsection{Reaction Dynamics Support Chemical Programmes and Readout}
+
+Chemical implementations include stirred and spatial Oregonators, coupled BZ cells, Kuramoto-type electrochemical
+oscillators, programmed reaction networks, dual-rail Lorenz dynamics and reservoir models. The catalogue also covers a
+coevolving Brusselator library, thermochemical folds, compartmental Schlögl reactions, enzyme gates, chemical fold warnings,
+the monograph's energy-audit workloads, exactly computed pump and switch currents, lumpable generators, vibrational ladders,
+polymer-word assembly, competing quench and clock processes, and pulse-collision exclusive-or gates.
+
+\paragraph{The BZ reservoir (\code{chemical.bz-reservoir}).} The state comprises twelve Oregonator cells, each with an activator $u_i$ and a
+catalyst $v_i$, giving 24 components on a ring with three chords. Each is lit by its own share of the input:
+\[
+\dot u_i = \frac{1}{\varepsilon_i}\Big[u_i(1 - u_i) - (f_i v_i + \varphi_i)\frac{u_i - q}{u_i + q}\Big] - \sum_j w_{ij}(u_i - u_j),
+\qquad \dot v_i = u_i - v_i,
+\]
+with $q = 0.002$, $\varepsilon_i \sim U(0.04, 0.08)$, $f_i$ above the upper Hopf point by $U(0.1, 0.3)$ so that every cell is a
+stable focus, ring weights 0.5 and chords 0.3, and light $\varphi_i = 0.01 + 0.01\, w_i (u_k - 0.25)$ with $w_i \sim U(-1,
+1)$, held for $\tau_h = 0.25$. The integrator splits the coupling from the kinetics (Strang): half a step of coupling by RK4,
+the kinetics by Alexander's two-stage SDIRK with a damped Newton, half a step of coupling, at $h = 0.01$. The readout is ridge
+($\lambda = 10^{-6}$) on the 24 states z-scored on the training rows, against a delay line of 10 taps and a twin that is the
+Jacobian at rest discretised exactly over each hold by the exponential of $\big[\begin{smallmatrix} J & b \\ 0 &
+0\end{smallmatrix}\big]\tau_h$. The run declares a 5~mW light source as its delivered power and no core.
+
+\paragraph{Reaction networks as programs (\code{chemical.programs}).} The default program computes $\max(x_1, x_2)$ by
+$X_1 \to Y + A$, $X_2 \to Y + B$, $A + B \to K$, $Y + K \to \varnothing$. Its state is a vector of counts in $\mathbb N^6$ and
+its law the chemical master equation with propensities $a_r(n) = c_r \prod_i \binom{n_i}{\alpha_{ir}}$. The output's law is
+computed exactly, in rational numbers, as the absorbing law of the embedded jump chain, and one path by Gillespie's algorithm
+gives the time. The success is $P(Y = g(x)) = 1$ exactly; the baseline is one 8-bit operation.
+
+\subsection{Molecular Reactions Realise Gates and Reaction Programmes}
+
+Molecular models realise reaction networks through strand displacement and threshold logic through seesaw gates. PEN
+chemistry supplies models of predator--prey oscillation and reaction fronts. Further examples record assembly histories
+and route vibrational heat along a chain of six residues.
+
+\paragraph{Strand displacement (\code{molecular.strand-displacement}).} The formal network $X \to Y$, $X + Y \to Z$ has the
+law $\dot x = -x - xy$, $\dot y = x - xy$, $\dot z = xy$ from $(1, 0, 0)$, integrated by RK4 at $h = 10^{-4}$. Its
+realisation after Soloveichik, Seelig and Winfree has eleven species: gates and thresholds that turn $X$ into $Y$ through an
+intermediate, $X + G_0 \to O_0$ at $k_1/C_{\max}$ and $O_0 + T_0 \to Y$ at $q_{\max}$, and a bimolecular module $X + L_1
+\rightleftharpoons H_1 + B_1$, $Y + H_1 \to O_1$, $O_1 + T_1 \to Z$, every auxiliary species starting at $C_{\max} = 1000$
+with $q_{\max} = 10^4$. Mass action is integrated by an SDIRK at $h = 10^{-3}$. The error is the largest difference between
+the realised and the formal concentrations at 40 instants, and the claim tested is that it decreases by more than a factor of five when
+$C_{\max}$ and $q_{\max}$ are raised tenfold. A leak of $10^{-6}$ is run separately from $X = 0$.
+
+\paragraph{Seesaw gates (\code{molecular.seesaw}).} The model uses fourteen species for an integrating gate, a threshold and an amplifying
+seesaw with its fuel. The integrating step $x_j + \mathrm{Gi}_j \to \mathrm{Gi}_j{:}x_j + s$ is made irreversible, a
+simplification of the gate; the threshold $s + \mathrm{Th} \to \varnothing$ is fast ($k_f = 100$); the seesaw and the fuel
+exchange reversibly at $k_s = 1$. Mass action runs by RK4 to $t = 200$; the output is read as on above 0.6 and off below
+0.05, and the threshold's amount $\theta$ makes the gate an OR at 0.6 and an AND at 1.2. The run declares the bits it erases,
+$2 - H_2(p_{\mathrm{on}})$.
+
+\subsection{Heat Transport Provides Thermal State Encoding}
+
+Thermal models encompass Frenkel--Kontorova lattice diodes between Langevin baths, bulk diodes with temperature-dependent
+conductivity, radiative transistors and sky-coupled switches, phase-change memory, Cattaneo--Vernotte heat waves in silicon,
+heat-current statistics, and waste-heat reservoir readout.
+
+\paragraph{Waste heat as a reservoir (\code{thermal.waste-heat-reservoir}).} The lumped network of chapter~17 carries temperatures $T_i$ on twelve nodes and obeys
+\[
+C_i \dot T_i = \beta_i u - h(T_i - T_{\mathrm{amb}}) - \epsilon\sigma(T_i^4 - T_{\mathrm{sky}}^4) - \sum_j \Phi_{ij}(T_i -
+T_j),
+\]
+with capacities cycling through 1{,}700, 3{,}400 and 5{,}950~J/(m$^2$K), the input entering only at nodes 0 and 6 at
+120~W/m$^2$, $h = 8$, $\epsilon = 0.9$, $T_{\mathrm{amb}} = 300$~K and $T_{\mathrm{sky}} = 280$~K. Conducting bridges join
+neighbours with $\Phi = g_0\Delta$, $g_0 = 3$; four bridges of negative differential thermal resistance join nodes 0, 3, 6 and
+9 in a ring with $\Phi = g_0\Delta\, e^{-\Delta^2/(2w^2)}$, $g_0 = 5$, $w = 1$~K. The code supplies this flux law as a stand-in for the bridges named in the monograph; its functional form is an
+implementation assumption. The input $u \sim U(0, 0.5)$ is held for 20~s and integrated
+by RK4 at 2~s from the steady state at the mean input. The twin is the flux Jacobian about that state; the delay line has 12
+taps. The run declares its core to be zero, since the heat with which it computes is waste heat.
+
+\paragraph{The phase-change cell (\code{thermal.phase-change-cell}).} A slab of paraffin 2~mm thick is divided into 200 cells
+whose enthalpy $e_i$ gives the temperature and the liquid fraction $\phi = \min(1, \max(0, e/\rho L))$. The enthalpy method
+$\partial_t e = \partial_x(k(\phi)\partial_x T)$, with $k$ interpolated between the solid and the liquid, is stepped
+explicitly at 0.9 of its stability limit, the far face insulated. A bit is written by holding the near face at 330~K until
+95\% has melted and erased by holding it at 300~K until 95\% has frozen, the melting point being 315~K; it is read as a melted
+fraction above one half. The run is checked against Neumann's solution, and books as its core the heat absorbed during the write. The
+solid's conductivity and heat capacity are assumptions of the code.
+
+\subsection{Mechanical States Encode Memory and Dynamical Responses}
+
+Mechanical models use elastic reservoirs, snap-through latches, bistable shift registers, hysteron arrays and metronomes on
+moving platforms. Additional implementations evaluate mass-in-mass filtering, topological domain walls, stochastic resonance,
+transition-wave logic at junctions and fatigue-dependent latch retention.
+
+\paragraph{The elastic reservoir (\code{mechanical.elastic-reservoir}).} The state of a chain of $N = 20$ Duffing nodes has 40 components and obeys
+\[
+m\ddot q_r = -k_r q_r - (\beta q_r^3 + \alpha q_r^2 - \kappa q_r) + b_r u - \sum_{s = r \pm 1}\big[k_c(q_r - q_s) + 2\chi(q_r -
+q_s)^3\big] - 2\gamma m\, \dot q_r ,
+\]
+open at both ends, with $k_r = k_0(1 + 0.5\,U(-1, 1))$, $b_r = 0.3\,U(-1, 1)$, $\gamma = 0.3$, $k_c = 0.3$, $\alpha = 0.5$,
+$\beta = 1$, $\chi = 0.5$ and $\kappa = 0$. The input is held for $\Delta t = 1.5$ and integrated by RK4 in 30 substeps from
+rest, with no noise. For NARMA10 the input $u \sim U(-1, 1)$ is mapped to $(u + 1)/4 \in [0, 0.5]$; the memory capacity is
+measured on separate runs driven by the raw input. The twin is the same chain with $\alpha = \beta = \chi = 0$; the delay line
+has 20 taps. The adapter leaves boundedness of the NARMA10 stream unchecked. Primitive energy remains unspecified in the model and
+therefore missing from the account.
+
+\paragraph{The snap-through latch (\code{mechanical.snap-latch}).} The latch has one degree of freedom in a quartic double well,
+$m\ddot q + \gamma\dot q + U'(q) = F(t)$ with $U = k_4 q^4/4 - k_2 q^2/2 - Fq$, $k_2 = 4.2$, $k_4 = 8.5$, holds a bit in its
+two wells $\pm\sqrt{k_2/k_4}$. The force is ramped from $-1.5F_c$ to $+1.5F_c$ and back, $F_c = \frac{2}{3\sqrt3}k_2^{3/2}k_4^{-1/2}$
+being the snap force, and the motion integrated by RK4; the core is the work $\int F\,dq$ of one switch, half that of the full cycle. The
+retention is Kramers's rate over the barrier $k_2^2/(4k_4)$ at 300~K, a closed form, since the dynamics carry no noise.
+
+\subsection{Soft Matter Encodes Optical and Topological States}
+
+Soft-matter experiments use a liquid-crystal light valve, trap-driven defect braiding in a nematic model, and a hydrogel
+latch controlled through its bath.
+
+\paragraph{A liquid-crystal cell (\code{soft\_matter.liquid-crystal-cell}).} The director's tilt $\theta(z)$ across a cell
+$d = 5$~\textmu m thick, held at zero at the walls, obeys the one-constant Fréedericksz equation without backflow,
+\[
+\gamma_1 \theta_t = K\theta_{zz} + \varepsilon_a E^2 \sin\theta\cos\theta, \qquad E = V/d,
+\]
+with $K = 6.4$~pN, $\varepsilon_a = 11.5\,\varepsilon_0$ and $\gamma_1 = 0.08$~Pa\,s, on 99 interior points by centred
+differences and RK4 below its stability limit. The voltage, twice the threshold $V_c = \pi\sqrt{K/\varepsilon_a}$, is applied
+and then removed, and the cell is read by its retardation $\delta = \frac{2\pi}{\lambda}\int (n_{\mathrm{eff}}(\theta) - n_o)\,dz$
+and transmission $\sin^2(\delta/2)$. The steady retardation is held to the first integral by quadrature and the decay to
+$2/\tau_{\mathrm{off}}$, $\tau_{\mathrm{off}} = \gamma_1 d^2/(K\pi^2)$. The cell exposes no electrical energy, so no core is
+booked.
+
+\paragraph{Braided defects (\code{soft\_matter.active-nematic}).} The planar positions of three $+\frac12$ defects form a six-component state with evolution
+\[
+\dot{\mathbf r}_i = \frac{2\pi K}{\zeta}\sum_{j \ne i} q_i q_j \frac{\mathbf r_i - \mathbf r_j}{r_{ij}^2} +
+\frac{k}{\zeta}\big(\mathbf r_i^{\mathrm{trap}}(t) - \mathbf r_i\big) + \sqrt{2D}\,\xi_i ,
+\]
+RK4 on the drift with additive noise, at $h = 0.005$. Traps exchange pairs of defects, and the worldlines are read as a braid
+word by the foundation kinesis and compared with the word written. In the runs reported here the self-propulsion is off ($v_0 = 0$), so
+that elasticity and trapping determine their motion. Noise is also disabled ($D = 0$). The ten success-estimation repetitions
+are consequently identical, and the reported success of 1 constitutes a deterministic consistency result.
+
+\subsection{Optical Models Implement Transformations and Temporal Readout}
+
+Photonic implementations include delay reservoirs, interferometer meshes, coherent Ising machines, Kerr combs, coherent and
+ambient-light correlators, and diffractive networks. The lossy optical product of chapter~33 and pre-converter optics of
+chapter~34 are closed-form energy budgets evaluated from declared parameters.
+
+\paragraph{The delay reservoir (\code{photonics.delay-reservoir}).} The state comprises a scalar $x$ and its delay history, represented numerically on the integrator's grid. Its
+infinite-dimensional evolution follows Ikeda's equation,
+\[
+\tau_L \dot x(t) = -x(t) + \beta\sin^2\!\big(x(t - \tau_D) + \gamma J(t) + \Phi_0\big),
+\]
+with $\beta = 0.7$, $\gamma = 0.5$, and $\Phi_0 = \varphi - \beta\sin^2\varphi$ at $\varphi = \pi/4$, which places the fixed
+point where the loop's gain is $\beta\sin 2\varphi = 0.7$. The input is time-multiplexed: in slot $k$ of symbol $n$ the drive is
+$J = m_k u_n$ with a mask $m_k \in [-1, 1]$, each of the $N = 50$ slots of length $\theta = 1$ (in units of $\tau_L = 100$~ns),
+and $\tau_D = (N + 1)\theta$. The integrator is RK4 with Hermite interpolation of the delayed state, four steps per slot. The $N$
+virtual nodes are read at the ends of their slots; the twin linearises the $\sin^2$ about the fixed point; the delay line has $N$
+taps. The core books the laser's 10~mW over the symbol, and the drive the loop's 0.5~W amplifier.
+
+\paragraph{The interferometer mesh (\code{photonics.mesh}).} The mesh realises a general complex matrix $A$, with entries
+$(g + ig')/\sqrt{2N}$, by its singular value decomposition $A = W\Sigma V^\dagger$: a rectangle of Mach--Zehnder interferometers
+programmed to $V^\dagger$ after Clements, attenuators $\sigma_j/\sigma_{\max}$, a second rectangle programmed to $W$, and a gain
+$\sigma_{\max}$. The transfer matrix is evaluated directly as a static input--output transformation. Each interferometer passes an amplitude $t =
+10^{-0.1/20}$, and with phase quantisation, crosstalk, splitter and phase errors at their default zero the realised matrix is
+$t^{D}A$ at depth $D$. The heaters hold the phases at $P_\pi\sum_k \phi_k/\pi$, $P_\pi = 10$~mW, and the light the outputs need,
+$E_b = \frac32 4^b h\nu/\eta_{\det}$ per output for $b = 6$ bits, is launched through the mesh's power transmission
+$10^{-0.1D/10}$ times the attenuators' mean. The heaters' holding power is the drive and the light the core.
+
+\paragraph{The coherent Ising machine (\code{photonics.coherent-ising}).} The amplitudes $c_i$ of $N$ degenerate parametric
+oscillators with measurement feedback obey
+\[
+\dot c_i = \big(-1 + p(t) - c_i^2\big)c_i + \xi \sum_j J_{ij} \tilde c_j + \sqrt{D}\,\eta_i ,
+\]
+$\tilde c$ being the amplitudes as the feedback measures them, by Euler--Maruyama at one round trip, the pump ramped to $p = 1.5$ over 5{,}000 round trips, with $\xi = 0.1$ and $D = 10^{-4}$
+on a Sherrington--Kirkpatrick instance; the spins are the signs of the amplitudes, and success is the share of 100 runs that
+reach the enumerated ground state. Chaotic amplitude control is available but disabled. The core is the 1~W pump over the run, the
+same at every size, and the feedback reads $8N^2$ bits each round trip.
+
+\subsection{Magnetic Dynamics Provide Oscillatory and Stochastic States}
+
+Spintronic implementations use spin-torque oscillators for reservoir states, perpendicular magnetic cells for memory,
+stochastic junctions for biased bits, spin waves for majority logic, and skyrmion tracks for shift registers.
+
+\paragraph{The oscillator reservoir (\code{spintronics.oscillator-reservoir}).} The oscillator state is a complex amplitude $c$ in a frame rotating
+at 5~GHz. It follows Slavin and Tiberkevich's universal equation,
+\[
+\dot c = \big[\sigma I(1 - p) - \Gamma_G(1 + Qp) - i N_\omega p\big]c, \qquad p = |c|^2,
+\]
+with nonlinear shift $N_\omega/2\pi = -2$~GHz, damping $\Gamma_G/2\pi = 50$~MHz and $Q = 2$, integrated by RK4 at about 1.6~ps.
+The current $I = I_{dc}(1 + 0.3\, m_k u'_n)$, biased at twice threshold, carries the masked input over 24 virtual nodes of
+$0.4/\Gamma_p$ each, $\Gamma_p$ the power's relaxation rate; each node is read as $\sqrt p$. The twin is the power equation
+linearised and integrated exactly. The core is the bias current's Joule heat in 100~$\Omega$, the modulation being excluded.
+
+\paragraph{The stochastic junction (\code{spintronics.stochastic-junction}).} The free layer's magnetisation $m \in S^2$ obeys
+the Landau--Lifshitz--Gilbert equation with Brown's thermal field, of variance $2\alpha k_B T/(\gamma M_s V\Delta t)$ per component
+and per step, integrated by Heun's method as rotations, interpreted in Stratonovich's sense; the bias enters as a field $h B_K$, at barrier
+$\Delta = 1.5$, $\alpha = 0.05$ and $h = 0.3$. The output switches with hysteresis at $m_z = \pm 0.5$, and its mean is held to
+the exact law of the renewal process the dwells make and to $\tanh(2\Delta h)$. The simulation applies the bias as a field and
+books its energy as the Joule heat of the equivalent current.
+
+\subsection{Memristive Circuits Couple Stored Conductance to Current}
+
+Memristive implementations include linear-drift and bounded memristors, resistor crossbars, conical ionic channels and
+Mott oscillators.
+
+\paragraph{The crossbar (\code{memristive.crossbar}).} A tile of $n \times n$ cells defines a static resistor network:
+each crosspoint has a row node and a column node joined by its cell's conductance $G_{rc}$, neighbouring nodes of a line are
+joined by a wire segment of $r_w = 1.5~\Omega$, each row is driven at its start and each column grounded at its end, and
+Kirchhoff's law $L\phi = s$ is solved directly. The conductances are drawn in $[2.5\times10^{-7}, 2.5\times10^{-6}]$~S, the
+voltages in $[-0.2, 0.2]$~V, and each column current is rounded by an 8-bit converter whose full scale is $n g_{\max}\cdot
+0.2$~V, the worst case. The error is the largest rounded column current's departure from $\sum_r G_{rj}V_r$, relative to the
+largest; the core is the network's dissipation over a 20~ns read.
+
+\paragraph{The HP memristor (\code{memristive.hp-memristor}).} The doped fraction $x \in [0, 1]$ sets the resistance $M = R_{on}x
++ R_{off}(1 - x)$ and drifts as $\dot x = \mu_v R_{on} i(t) f(x)/D^2$, Joglekar and Wolf's window $f$ available but disabled. A
+sinusoidal current is integrated by RK4, $x$ clamped to its interval, and the pinched loop of $v = Mi$ is the output; the core
+is $\int vi\,dt$ by Simpson's rule. No digital counterpart is declared.
+
+\subsection{Probabilistic Substrates Sample Distributions and Equilibria}
+
+Probabilistic models use p-bits for spin-glass annealing and Boltzmann learning, and Langevin relaxation for linear-system
+estimation.
+
+\paragraph{The p-bits (\code{probabilistic.pbits}).} Binary units $m_i \in \{\pm1\}$ are updated in sequence by
+\[
+I_i = \sum_j J_{ij} m_j + h_i, \qquad m_i \leftarrow \operatorname{sgn}\big(\tanh(\beta I_i) - r_i\big), \quad r_i \sim U(-1, 1),
+\]
+so that $P(m_i = 1) = 1/(1 + e^{-2\beta I_i})$, Glauber's heat bath. The inverse temperature rises geometrically from 0.1 to 6
+over 2{,}000 sweeps, and the best state encountered is retained. The couplings $J_{ij} \sim \mathcal N(0, 1/n)$ form a spin glass whose
+ground state is enumerated; success is the share of 20 anneals that reach it. The device enters through $\beta$ and a 1~ns
+clock; the update energy of 15~fJ is a declared parameter.
+
+\paragraph{The thermodynamic solver (\code{probabilistic.thermodynamic-solver}).} Coupled units $x \in \R^d$ in the potential
+$U = \frac\kappa2 x^\top A x - \kappa b^\top x$ at the bath's temperature relax by Langevin dynamics, stepped exactly as a
+linear stochastic system, to the Gibbs law $\mathcal N(A^{-1}b, (k_BT/\kappa)A^{-1})$; the readout is the time average of $x$,
+which estimates $A^{-1}b$, and its error is held to the exact covariance of the time average. The core is the mean heat of
+switching $b$ on, $\frac12\kappa\, b^\top A^{-1} b$, after Sekimoto.
+
+\subsection{Analogue Circuits Realise Continuous State Dynamics}
+
+Analogue implementations include a general-purpose analogue computer compiled from Lorenz polynomials with operational-
+amplifier imperfections, a phase-oscillator Ising machine, and a nonlinear reservoir.
+
+\paragraph{The analogue reservoir (\code{analogue.reservoir}).} The reservoir consists of fifty leaky integrators with saturating amplifiers and evolution
+\[
+\tau \dot x = -x + \tanh(Wx + W_{\mathrm{in}}\tilde u + b),
+\]
+with $W$ sparse (each entry kept with probability 0.12) and scaled to spectral radius 0.5, $W_{\mathrm{in}} \sim U(-1, 1)$, $b \sim
+U(-0.5, 0.5)$ and $\tilde u = u - 0.25$; RK4 takes two steps per sample. The twin replaces $\tanh$ by the identity; the delay line
+has 10 taps. Both substrate and baseline accounts use the complete series of 4{,}000 samples as the result unit.
+
+\paragraph{The oscillator Ising machine (\code{analogue.oscillator-ising}).} The phases $\theta_i$ of $N$ oscillators under a
+second-harmonic injection obey
+\[
+\dot\theta_i = -K\sum_j J_{ij}\sin(\theta_i - \theta_j) - K_s(t)\sin 2\theta_i ,
+\]
+with $J_{ij} = -w_{ij}$ on a random graph of density 0.5, $K = 1$, and the injection ramped from zero to $1.5KD_{\max}$ and held,
+by RK4; the spins are the signs of $\cos\theta_i$, and success is the share of 60 anneals that find the enumerated maximum cut.
+The baseline is exhaustive search, $2^N(2E + 1)$ operations.
+
+\subsection{Quantum Evolution Supports Reservoir and Optimisation Tasks}
+
+Quantum implementations evaluate spin-reservoir readout, ideal and noisy variational eigensolvers, measurement-based
+cluster-state rotation, independent-set search with Rydberg arrays, and a closed-form account of a fault-tolerant plant.
+
+\paragraph{The quantum reservoir (\code{quantum.ising-reservoir}).} A density matrix of $N$ spins evolves under
+$H = \sum_{i<j} J_{ij} X_i X_j + h\sum_i Z_i$, $J_{ij} \sim U(-\frac12, \frac12)$, $h = 0.5$, exactly in the Hamiltonian's
+eigenbasis. The injection value $u$ is twice the benchmark input drawn from $[0, 0.5]$. It is written by replacing the first spin, $\rho \mapsto \sigma_u \otimes \operatorname{tr}_1\rho$, with
+$\sigma_u$ of diagonal $(1 - u, u)$ and coherence $\sqrt{u(1-u)}$, and $\langle Z_i\rangle$ is read exactly at $V = 10$ times
+between inputs, $NV$ features. The twin linearises the injection about the mean input. Primitive energy remains unspecified;
+the profile account evaluates conversion, memory and support demand over 3.18~ms per input at the default coupling scale.
+The digital emulation has state cost of order $4^N$.
+
+\paragraph{The Rydberg array (\code{quantum.rydberg-mis}).} $N$ atoms on a $3 \times 3$ grid evolve under
+$H(t) = \frac{\Omega(t)}{2}\sum_i X_i - \Delta(t)\sum_i n_i + \sum_{i<j} \frac{C_6}{r_{ij}^6} n_i n_j$, every pair kept, by Strang
+splitting of the diagonal and the drive at steps of at most 1~ns, the detuning swept from $-16$ to 12~MHz over 1.6~\textmu s. The
+success is the exact probability of a maximum independent set of the unit-disk graph.
+
+
+\subsection{Living-System Models Couple Adaptation to Readout}
+
+Living-system implementations cover an energy ledger for biological primitives, genetic toggles and oscillators, genetic
+logic and integrase memory, population readout of transcriptional bursting, quorum sensing, mutational escape, bioelectric
+patterns and biosensors. Adaptive-system models include \emph{Physarum} networks, leaf stomata, microbial reservoirs and
+mycelial growth.
+
+\paragraph{The microbial reservoir (\code{living.microcosm}).} The model comprises eight uncoupled chemostats sharing a substrate inflow.
+Substrate concentrations $S_i$ and biomasses $x_i$ form a 16-component state governed by Monod's law,
+\[
+\dot S_i = D_i\big(S_{\mathrm{in}}(t) - S_i\big) - \frac{\mu S_i x_i}{(K + S_i)Y}, \qquad
+\dot x_i = \Big(\frac{\mu S_i}{K + S_i} - D_i\Big) x_i,
+\]
+with dilution rates $D_i = 0.1 + 0.6\,i/7$ per day, $\mu = K = Y = 1$, and the inflow $S_{\mathrm{in}} = 5(1 + 0.5\,u_k)$ held for
+a day, $u_k = 0.5\,U(0, 1)$. RK4 steps at 0.05 of a day from the unforced rest. The twin is the Jacobian about that rest,
+driven by $D_i(S_{\mathrm{in}} - S_0)$; the delay line has 16 taps; the 16 signals are read raw. The adapter's documentation describes the
+step and the dilution rates as ``per hold'', whereas the simulator interprets them per day; the two coincide at the default hold of one day,
+at which every run reported here was made.
+
+\paragraph{\emph{Physarum} (\code{living.physarum}).} A lattice of $7 \times 7$ nodes with its diagonals, 156 tubes, carries
+the conductivities $D_e$ of Tero, Kobayashi and Nakagaki's model \citep{tero2007mathematical}:
+\[
+L(D)\,p = I, \qquad Q_e = \frac{D_e}{\ell_e}(p_a - p_b), \qquad \dot D_e = \frac{|Q_e|^{\mu}}{1 + |Q_e|^{\mu}} - D_e ,
+\]
+with $\mu = 1.8$. At each step one of six food sources, drawn from a keyed stream, injects $I_0 = 0.3$ and the other five each
+withdraw a fifth of it; RK4 steps at $h = 0.1$ for 1{,}000 steps, every stage floored at $10^{-12}$. The tubes kept are those above
+$10^{-3}$ of the largest, and the network must join the sources, its length being at least that of the exact Steiner tree. The core is
+taken from a separate run between two sources: its dissipated power, read once at the end, multiplied by the duration.
+
+\subsection{Learning Networks Adapt Through Equilibrium Responses}
+
+Resistor, tube and spring networks adjust conductances or stiffnesses through local learning rules
+\citep{scellier2017equilibrium,stern2021supervised}. Each learning phase is evaluated by a direct equilibrium solution.
+
+\paragraph{Coupled learning in a resistor network (\code{learning.coupled}).} A random network of 16 nodes and 40 resistors
+with four inputs and two outputs has, in its free phase, the node voltages of Kirchhoff's law with the inputs imposed, solved by
+Cholesky's factorisation. In its clamped phase the outputs are nudged toward the target, $v_O^C = v_O^F + \eta(y - v_O^F)$, and
+each conductance moves by the difference of its squared voltage drops,
+\[
+k_e \leftarrow \mathrm{clip}\Big(k_e - \frac{\alpha}{2\eta}\big[(\Delta V_e^C)^2 - (\Delta V_e^F)^2\big]\Big),
+\]
+clipped to $[0.05, 20]$ and optionally snapped to geometric levels, with $\eta = 0.1$ and $\alpha = 1$. The task is a teacher
+network's linear map; 200 epochs of 20 examples reduce the held-out cost by a factor of more than 300. The core is the power
+dissipated in both phases over their duration, $\sum_e k_e \Delta V_e^2$ at $k_0 = 1$~mS for 1~ms each.
+
+\paragraph{A spring network (\code{learning.spring}).} The nodes of a triangular lattice of side 6, its bottom row held, sit at
+the minimum of $E = \frac12\sum_e k_e(d_e - \ell_e)^2$, found by Newton's method with a Levenberg shift. By symmetric
+equilibrium propagation the stiffnesses follow $g_e = [\partial_{k_e}E(x^{+\beta}) - \partial_{k_e}E(x^{-\beta})]/(2\beta)$,
+with $\partial_{k_e}E = \frac12(d_e - \ell_e)^2$ and $x^{\pm\beta}$ the minima of $E \pm \beta C$; coupled learning is the
+alternative. The task is an allosteric response: a pull at one node moves two others by $\mp 0.3$ of the pull.
+
+\subsection{Geophysical Models Recover Information from Propagation}
+
+Geophysical models use seismic coda to estimate subsurface change, evaluate enhanced forsterite weathering, and reconstruct
+unstable modes from sparse observations.
+
+\paragraph{The seismic coda (\code{geophysical.seismic-coda}).} Shear waves at vertical incidence cross five strata 600~m thick
+over a half-space. The law $\rho u_{tt} = \partial_z(\mu\partial_z u)$ is solved exactly in frequency by the Thomson--Haskell
+propagator of each layer,
+\[
+P_l(\omega) = \begin{pmatrix} \cos k H & \sin k H/(\mu k) \\ -\mu k \sin k H & \cos k H \end{pmatrix}, \qquad k = \omega/c,
+\]
+under a Ricker source of 12~Hz, and brought back to time by one FFT of 16{,}384 points at 5~ms. The time-domain signal is reconstructed from the frequency-domain solution.
+The quantity to estimate is $\theta = \delta c_3/c_3$, the change of the third stratum's speed; 400 shots with $\theta \sim
+U(-0.01, 0.01)$ are synthesised exactly and read by ridge on 160 samples of the coda, against the direct arrival's window
+and a delay line. No digital counterpart is declared, so the experiment is not compared.
+
+\paragraph{Observer of an unstable medium (\code{geophysical.observer}).} The field $u_t = \kappa u_{xx} + ru$ on 29 points,
+$\kappa = 1$, $r = 5\times10^{-3}$, has two unstable modes. A Luenberger observer of them,
+$\dot{\hat a} = \Lambda_+ \hat a + \ell\,(y - C\Phi_+\hat a)$, with its poles at $-p$ and $-2p$ by Ackermann's formula, reads
+one sensor placed greedily on the log-determinant of the unstable Gramian. Plant and observer are stepped together by RK4 at
+0.5~s for 3{,}000~s, and the error's decay is held to $\min(p, |\lambda_3|)$. The core is declared zero. The workload counts the
+samples of two sensors, whereas the run reads one.
+
+\subsection{Plasma Models Relate Propagation to Detection and Control}
+
+The plasma implementations evaluate wave transmission along an Alfvén guide and the detection and control of a tearing mode.
+
+\paragraph{An Alfvén waveguide (\code{plasma.alfven-waveguide}).} A coronal loop with dense footpoints carries transverse
+waves, $\rho(z)\xi_{tt} = (B^2/\mu_0)\xi_{zz}$, with impedance $Z = B\sqrt{\rho/\mu_0}$ in each segment. The numerical representation is an exact Goupillaud lattice on the characteristics $w^\pm = \tau \mp Zv$, each
+cell of one travel time, every interface scattering exactly, both ends absorbing. Each segment's length is rounded to whole
+steps. A traction is applied for one step at the top, and the velocity at the bottom is the delayed signal; the arrival is held
+to its closed form. The core is the traction's power over that step.
+
+\paragraph{A tearing mode and its coils (\code{plasma.tearing-mode}).} The island's width obeys the modified Rutherford equation
+with bootstrap, polarisation and current drive,
+\[
+\frac{dw}{dt} = k_R\Big[\Delta_0' + \frac{a_{bs}w}{w^2 + w_d^2} - \frac{a_{pol}w}{w^4 + w_p^4} - \frac{a_{cd}}{w^2 +
+w_{\mathrm{dep}}^2} + c_{\mathrm{lock}} w\Big],
+\]
+with drive activated after detection and latency. The default adds EC11's term $c_{\mathrm{lock}}w$, identified in the code
+as an extension to the literature equation, and interprets the monograph's unit for $a_{pol}$ as cm$^2$. RK4 steps at 1~\textmu s;
+the coils read $(w/w_{\det})^2$, and the lead time before the wall is computed by quadrature of $dt = dw/\dot w$. No core is
+booked.
+
+\subsection{Infrastructure Dynamics Provide Aggregate and Delayed Readouts}
+
+Infrastructure models evaluate aggregate deficit estimation by power-grid dynamics, controller delay margins, and the
+memory carried by district-heating loops.
+
+\paragraph{Averaging by droop control (\code{infrastructure.grid-droop}).} The grid comprises twelve buses governed by the swing equation,
+\[
+\dot\theta_i = \omega_i, \qquad M_i \dot\omega_i = P_i(t) - D_i\omega_i - \sum_j K_{ij}\sin(\theta_i - \theta_j),
+\]
+on a ring with five chords, with EC13's inertias, damping and powers, four buses faulted to 0.65 of their output at $t = 2$~s.
+RK4 steps at 5~ms from the locked state. The grid's frequency settles at $\Omega = -\Delta P/\sum_i D_i$, the deficit's average,
+which is the computation; its digital counterpart is that average, $2N + 2$ operations. The core is declared zero.
+
+\paragraph{District heating as a reservoir (\code{infrastructure.district-heating}).} The network has six pipes joining five nodes, with the plant at
+node 0 imposing its supply temperature $T_{\mathrm{soil}} + 60 + 20\,u_k$. Each pipe is a pure delay with exponential loss to
+the soil, and each node mixes its inflows by enthalpy:
+\[
+T_{\mathrm{out}}(t) - T_{\mathrm{soil}} = e^{-\mu}\big(T_{\mathrm{in}}(t - \tau) - T_{\mathrm{soil}}\big), \qquad
+T_i = \frac{\sum_{p \to i} Q_p T_{\mathrm{out},p} + P_i/(\rho c_p)}{\sum_{p \to i} Q_p},
+\]
+with $\tau = AL/Q$ and $\mu = UL/(\rho c_p Q)$; fractional delays are read by linear interpolation at steps of 60~s. Every node
+temperature is therefore an affine function of the plant's recent supply, and so of a finite stretch of the input: the network
+meets the hypothesis of Proposition~\ref{prop:fir}, and its four junctions' readout cannot fit its training rows better than the
+delay line of $\lceil \text{flush}/\Delta t\rceil + 2$ taps with which it is compared, the flush being the transit time of
+the longest path. It has no separate twin, since it is its own linear twin. It is outperformed on NARMA10 by the margin of
+Table~\ref{tab:reservoirs}, as the proposition predicts.
+
+\subsection{Language Models Form a Provisional Analytical Category}
+
+The provisional language category collects formal models of discourse, adoption and semantic structure. Its tasks leave
+encoding and readout unspecified, so their interpretation falls outside Definition~\ref{def:computer}. Energy is unspecified
+except in the semantic-energy account, which declares an energy per bit of meaning. The dynamically evolving models are a
+discourse chain and a social-adoption system. The discourse chain is a Markov chain on
+four states, $\dot p = pG$ with a fixed generator, evolved exactly by the matrix exponential, its stationary law, currents and
+entropy production computed in closed form. Social tipping couples the share $x$ of a population that has adopted a norm to a
+concentration $C$,
+\[
+\dot x = \kappa x(1 - x)\big[(x - x_c - s(t)) + \gamma(C/C_0 - \eta_0)\big], \qquad \dot C = E_0(1 - \beta x) - \lambda C,
+\]
+integrated by RK4 at 0.01~yr and, as the monograph's engine does, by an Euler map at 0.05 that clips $x$ to $[0.01, 0.99]$; the
+two are compared, and a naming game of 1{,}000 agents with a committed minority runs beside them. The others concern combinatorics,
+algebra and series: grammars as symmetrisers and pregroup reductions, concept complexes counted against enumeration, belief
+diffusion solved by a cosine series, and framing as holonomies in SO(3).
