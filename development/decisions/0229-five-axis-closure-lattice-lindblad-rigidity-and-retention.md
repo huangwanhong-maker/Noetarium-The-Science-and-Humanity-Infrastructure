@@ -1,0 +1,47 @@
+# 0229. Five-Axis Closure Lattice, Faithful-State Lindblad Rigidity, and Early-History Retention (`science.closure_lattice` and `Noetarium.Category.ClosureLattice`)
+
+- **Status:** Accepted and verified (2026-12-13); implemented as part of Wave 2 of the Open Formalisms research program (`P02`).
+- **Date:** 2026-12-13
+- **Decided by:** Wanhong HUANG (program directive, 2026-12-13) and Antigravity (implementation and verification).
+- **Relates to:**
+  - [ADR 0185](0185-lean-categorical-verification-and-hermeneia.md) (Noetarium Lean 4 library and categorical gluing),
+  - [ADR 0225](0225-revision-rights-signed-graphs-and-cycle-localization.md) (Wave 1 `P08` revision rights and cycle localization),
+  - [ADR 0226](0226-proof-generativity-farkas-reuse-and-factored-certificates.md) (Wave 1 `P25` proof generativity),
+  - [ADR 0227](0227-claim-vitality-lindy-upkeep-and-sequential-auditing.md) (Wave 1 `P05` claim vitality and sequential auditing),
+  - `knowlege-dissimulation-space/01-inquiries/2026-12-open-formalisms-level3-type-theory/00-living-discussion-and-paper-plan.md`.
+
+## 1. Context
+
+Informal classifications of open formal and physical systems along closure dimensions suffer from three documented failure modes: (i) conflating distinct operational criteria (for example, assigning classical Lean 4 to `(B, C, C, C, C)` despite Gödel incompleteness and the absence of Reiter's Closed-World Assumption), (ii) stipulating exclusion traps (such as deleting `(O, O, O, O, O)`) that destroy lattice join-closure without distinguishing viable timescale-stratified systems from pure noise, and (iii) equating open-endedness with state-space growth rather than persistent early-history readability.
+
+To ground `P02` (*The Five-Axis Closure Lattice and Invariant Migration Across Open Formal Systems*) with exact mathematics and falsifiable physical controls, the workspace requires reusable infrastructure covering:
+
+1. exact finite-lattice Horn sublattice closure and non-Horn counterexamples over `{C, B, O}^5` (`Prop 1`), paired with Simon's (1962) stable-subassembly effort bounds (`Prop 2`);
+2. finite-dimensional GKSL/Lindblad symmetry-conservation realizability across all four `(Covariant, Mean-Conserved)` Boolean cells (Buča & Prosen 2012; Albert & Jiang 2013; Baez & Fong 2013) alongside the quantitative faithful-state rigidity bound `m * sum ||[L_j, Q]||_F^2 <= 2 ||Q||_op ||E||_op` (`Vol VI Prop 5.1`, extending the exact `E = 0` theorem of Gough, Ratiu & Smolyanov 2015 `arXiv:1410.7711` and Frigerio & Verri 1982);
+3. discrete Markov `r - w` invariant fate accounting (`Prop 29`) and lamplighter early-history mutual-information retention `F_t = I(X_0; L_t(0))` over `Z`, `Z^2`, and `Z^3` (Kaimanovich & Vershik 1983; Lyons & Peres 2015);
+4. operational-witness five-axis classification with quantitative inter-rater rubric sensitivity (`Fleiss kappa`).
+
+## 2. Decision
+
+Implement a dual Python + genuine `F2` Lean 4.36.0 infrastructure pair inside *The Science* workspace:
+
+1. **Reusable Python module:** [`api/python/science/closure_lattice.py`](../../api/python/science/closure_lattice.py)
+   - `ClosureRegime`, `ClosureProfile`, `HornRule`, `horn_sublattice_closure(...)`, `count_feasible_regimes(...)`, `verify_sublattice_closure(...)`, `simon_expected_effort(...)`, and `simon_hierarchical_effort(...)`.
+   - `lindblad_generator_analysis(H, Ls, Q)`: computes exact covariance residual, Heisenberg mean drift `E = L*(Q)`, second-moment drift `L*(Q^2)`, strong-symmetry commutator sum `sum ||[L_j, Q]||_F^2`, exact Dirichlet identity residual (`Vol VI Eq. 5.3`), maximal-support stationary density `sigma` with minimum eigenvalue `m`, and quantitative verification of `Vol VI Prop 5.1`.
+   - `markov_fate_analysis(W)`: exact closed classes `r`, weakly connected components `w`, harmonic vs. pathwise-conserved dimensions, and fate surplus `r - w` (`Prop 29`).
+   - `lamplighter_exact_curves(dim, steps)` and `lamplighter_retention_simulation(dim, steps, trials)`: exact renewal-equation and Monte Carlo evaluation of escape probability `p_esc(t)`, early-history mutual information `F_t = I(X_0; L_t(0))`, and active configuration range `E[R_t]` on `Z`, `Z^2`, and `Z^3`.
+   - `invariant_migration_audit(systems)`: maps real formal and physical systems onto `{C, B, O}^5` under pinned operational witnesses, verifies Horn-sublattice feasibility, and computes `Cohen kappa` / `Fleiss kappa` sensitivity against informal charter rubrics.
+2. **Genuine `F2` Lean 4.36.0 module:** [`formal/lean/Noetarium/Category/ClosureLattice.lean`](../../formal/lean/Noetarium/Category/ClosureLattice.lean)
+   - 28 machine-checked zero-sorry theorems compiling cleanly under Lean `4.36.0` with zero warnings and standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`), covering:
+     - `Prop 1` Horn sublattice meet/join closure (`hornClosed_inf`, `hornClosed_sup`, `hornClosed_finset_inf'`, `hornClosed_finset_sup'`) and explicit non-closure witnesses (`topExclusion_breaks_joinClosure`, `disjunctiveConstraint_breaks_meetClosure`, `antitoneCoupling_breaks_joinClosure`);
+     - `Prop 2` exact rational Simon stable-subassembly effort (`simonEffort_closed_form`, `simonEffort_monolithic_factorization`, `subassembly_dominates_monolithic`, `hierarchical_subassembly_dominates_monolithic`);
+     - `Vol VI Prop 5.1` discrete Dirichlet-form commutator rigidity (`dirichlet_pointwise_identity`, `stationary_dirichlet_identity`, `dirichlet_rigidity_bound`, `dirichlet_rigidity_ratio_bound`, exact `E = 0` Gough-Ratiu-Smolyanov rigidity `faithful_conserved_forces_pathwise_invariance`, and the 3-state non-faithful drain counterexample `nonfaithful_conserved_breaks_invariance`);
+     - early-history post-processing monotonicity (`retention_mono_under_postprocessing`, `retention_eq_iff_injOn_image`) and `Prop 29` `r - w` invariant fate subspaces (`pathInv_le_meanInv`, `faithful_fate_surplus_zero`, `drain_has_positive_fate_surplus`, `migration_fate_accounting`).
+
+## 3. Empirical and Numerical Verification
+
+Executed via [`experiments/run_p02_benchmarks.py`](../../knowlege-dissimulation-space/02-proposals-and-reports/paper-five-axis-closure-lattice-invariant-migration/experiments/run_p02_benchmarks.py), archived in `results/p02_results.json` and plotted in `figures/fig_p02_lindblad_rigidity_4cells.pdf` and `figures/fig_p02_lamplighter_retention_and_lattice.pdf`:
+
+- **3-State Lindblad 4-Cell Realizability & 500-Generator Sweep (`Vol VI Prop 5.1`):** All four `(Covariant, Mean-Conserved)` Boolean cells plus weak-vs.-strong `{A, B}` are explicitly realized (`Q`, `A`, `A+B`, `A+2B`, `{A, B}`). Across `500` GKSL generators (`200` faithful near-conserved + `200` faithful general random + `100` non-faithful drains including `50` exact mean-conserving drains breaking strong symmetry with median `sum ||[L_j, Q]||_F^2 = 2.724`), `Vol VI Prop 5.1` holds with `0 / 500` violations (max `Eq. 5.3` identity error `1.76e-13`; faithful tightness ratio median `0.165`, p90 `0.499`, max `0.870`). The symmetric 2-state spin-flip channel (`Q = diag(-1, 1)`, jumps `|0><1|, |1><0|`) attains exact equality `LHS = RHS = 4.0` (tightness ratio `1.000`), proving the constant `2` in `Prop 5.1` is sharp. On `500` random 6-state Markov chains, `Prop 29` matches `500 / 500` exactly (`148` with positive fate surplus `r - w > 0`, `310` transient without fate, `42` all-recurrent with `r - w = 0`).
+- **Lamplighter Early-History Retention & Matched-Growth Adverse Control (`t = 1..512`, `2,000` trials):** Exact renewal curves match 2,000-trial Monte Carlo across `Z^1`, `Z^2`, and `Z^3`. At `t = 512`, recurrent `Z^1` decays to `p_esc = 0.0352` (`MC 0.0415`), `F_512 = 0.0009` bits (`MC 0.0045`, second-half revisit `52.65%`) and `Z^2` decays logarithmically (`p_esc = 0.3448`, `F_512 = 0.0875` bits, asymptote `0`), whereas transient `Z^3` stabilizes at `p_esc = 0.6721` (`MC 0.6575`, Pólya limit `0.65946`) and `F_512 = 0.3564` bits (`MC 0.3491`, asymptotic limit `0.34168` bits, second-half revisit `0.70%`). In the matched-growth adverse control (`Z_2^{10} wr Z^1`), 10-bit lamps on `Z^1` reach `361.3` active bits at `t = 512` (strictly exceeding `Z^3`'s `351.2` bits) while origin mutual information collapses to `0.0090` bits (`0` asymptotically) versus `0.3564` bits on `Z^3`. Simon's (1962) watchmaker scaling at `p = 0.01, k = 10, n = 1000` yields `2,316,256.5` monolithic vs. `1,173.6` hierarchical additions (`1,973.7x` speedup).
+- **Five-Axis Classification & Rubric-Sensitivity Adverse Control (`12` Real Systems):** Exact Horn sublattice counts confirm `243` unconstrained, `216` (`R1`), `189` (`R2`), `168` (`R1 + R2`), `167` (`R1 + R2` without top, non-join-closed), and `144` (`R1 + R2 + R2'`). All `12 / 12` pinned systems (retiring classical Lean `(B, C, C, C, C)` in favor of `(B, B, B, C, C)`) lie inside the `168`-element Horn sublattice across `11` distinct profiles. Under the informal charter rubric, 3-rater `Fleiss kappa` is only `0.507` overall (`51.7%` per-axis unanimity; `16.7%` full-profile unanimity; worst on epistemic `0.390`, semantic `0.407`, operational `0.407`). Pinning operational axis witnesses lifts `Fleiss kappa` to `0.965` overall (`96.7%` per-axis unanimity; `83.3%` full-profile unanimity), while honestly retaining two documented domain-boundary edge cases (Adaptive ML generative `B` vs. `O` under architecture search; Open GKSL semantic `B` vs. `C`).
