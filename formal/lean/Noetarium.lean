@@ -1,24 +1,162 @@
 import Noetarium.Kernel.Verdict
 import Noetarium.Logic.Sequent
+import Noetarium.Logic.FixationEscape
 import Noetarium.Category.Factorization
 import Noetarium.Category.Sheaf
 import Noetarium.Category.Procedural
 import Noetarium.Category.AlgebraicSpaces
 import Noetarium.Category.Diagram
+import Noetarium.Category.RevisionRights
+import Noetarium.Category.ProofGenerativity
+import Noetarium.Category.ClosureLattice
+import Noetarium.Category.RepairElegance
+import Noetarium.Category.ProcessMining
+import Noetarium.Category.GenerativeInvariantTaxonomy
+import Noetarium.Category.MorphogeneticCultivation
+import Noetarium.Category.LegalGrammarCore
 import Noetarium.Semantics.MetaTree
 import Noetarium.Semantics.Framework
+import Noetarium.Semantics.ClaimVitality
+import Noetarium.Semantics.OpenCIC
+import Noetarium.Semantics.AIScienceVerification
+import Noetarium.Semantics.MortalInvariants
+import Noetarium.Semantics.DyingProofDetection
+import Noetarium.Semantics.SearchOpenLanguage
+import Noetarium.Semantics.OpenFormalismsSynthesis
+import Noetarium.Field.ProofSpacetime
+import Noetarium.Field.Renormalization
+import Noetarium.Field.VerificationInvariants
+import Noetarium.Field.PhysicalProofEngines
+import Noetarium.Field.DeformationModuli
+import Noetarium.Field.MaintenanceThermodynamics
+import Noetarium.Field.ConstraintStress
+import Noetarium.Field.DualEvolutionaryVerification
+import Noetarium.Field.HorizonEntrenchment
+import Noetarium.Field.MorphogeneticEA
+import Noetarium.Field.ArithmeticTensorFields
+import Noetarium.Grammar.CWBridge
+import Noetarium.Social.SocialFact
+import Noetarium.Social.EcosystemBowTie
+import Noetarium.Social.BioConstraintClosure
+import Noetarium.Social.CoemergentEvaluation
+import Noetarium.Social.HumanistGovernance
+import Noetarium.Social.LegalInterpretationFibers
+import Noetarium.Social.RelationalJusticeAndGRMTE
+import Noetarium.SNN.TVHDCore
+import Noetarium.SNN.StructuralIndex
+import Noetarium.CFSEOS.RevisionCarry
+import Noetarium.CFSEOS.DossierFaults
+import Noetarium.CFSEOS.HigherGauge
+import Noetarium.CFSEOS.BoundaryInverse
+import Noetarium.AstroLang.MinimalSubshift
+import Noetarium.AstroLang.FareyMarkov
+import Noetarium.AstroLang.PlanarBraidSyzygy
+import Noetarium.AstroLang.ClockFibreCoupling
+import Noetarium.AstroLang.HodgeTorsionSeparation
+import Noetarium.AstroLang.NegativeHeatCapacity
+import Noetarium.MusicCloth.CrystallographicAction
+import Noetarium.MusicCloth.CWComplexTopology
+import Noetarium.MusicCloth.FieldGaugeHolonomy
+import Noetarium.MusicCloth.IntermediateLanguage
+import Noetarium.MusicCloth.LearningEquivariance
+import Noetarium.MusicCloth.GeneralHodgeAndOrigami
+import Noetarium.Probing.SchurDecimation
+import Noetarium.Probing.FisherIdentifiability
+import Noetarium.Probing.ActiveCollapseLimit
+import Noetarium.Probing.NonIdentifiabilityObstructions
+import Noetarium.Probing.FastSlowCriticality
+import Noetarium.AgroProbing.AgroSixFactorSchur
+import Noetarium.AgroProbing.SubsidyFadingSynergy
+import Noetarium.AgroProbing.CausalReachCriticality
+import Noetarium.AgroProbing.EthicalAgroProbing
+import Noetarium.SymphonicDress.ComplexSpacetime
+import Noetarium.SymphonicDress.ChromaticGaugeSSB
+import Noetarium.SymphonicDress.SymphonicCounterpoint
+import Noetarium.SymphonicDress.CoutureTwoComplex
+import Noetarium.SymphonicDress.SGFCompilerIR
+import Noetarium.SymphonicDress.SpinfoamAndOrbits
+import Noetarium.FractalGrammar.GenerativeGrammar
+import Noetarium.FractalGrammar.FieldTheoreticGrammar
+import Noetarium.FractalGrammar.FractalDimension
+import Noetarium.FractalGrammar.MultifractalSpectrum
+import Noetarium.FractalGrammar.RenormalizationBridge
+import Noetarium.PoemMusic.PoeticFockSpace
+import Noetarium.PoemMusic.SemanticManifold
+import Noetarium.PoemMusic.PoeticGrammarUnfolding
+import Noetarium.PoemMusic.ComplexSpacetimeMusicLift
+import Noetarium.PoemMusic.MusicalStaffLowering
+import Noetarium.PoemMusic.WeightedGrammarSampling
+import Noetarium.PoemDress.FunctorialComposition
+import Noetarium.PoemDress.ProsodicShapeSSB
+import Noetarium.PoemDress.PoeticChromaticGauge
+import Noetarium.PoemDress.StanzaCoutureSurgery
+import Noetarium.PoemDress.PoeticDressEquivalence
+import Noetarium.PoemDress.MorphogeneticFractalGrammar
+import Noetarium.PoemDress.CoupledSFMInterpreter
+import Noetarium.EEGMusic.ERPSpinfoam
+import Noetarium.EEGMusic.MusicalGaugeBundle
+import Noetarium.EEGMusic.HarmonicConsonanceAction
+import Noetarium.EEGMusic.PersistenceAndTransition
+import Noetarium.EEGMusic.EEGMusicIR
+import Noetarium.HyperEEGMusic.MultiBraneSpinfoam
+import Noetarium.HyperEEGMusic.CoupledChoirGauge
+import Noetarium.HyperEEGMusic.SynchronizationSSB
+import Noetarium.HyperEEGMusic.SymphonicCounterpointEngine
+import Noetarium.HyperEEGMusic.HSGCompilerIR
+import Noetarium.MolecularBraid.BraidGroupAndYangBaxter
+import Noetarium.MolecularBraid.KauffmanSkeinSemantics
+import Noetarium.MolecularBraid.TangleOperadAndWeaves
+import Noetarium.MolecularBraid.LinkingMatrixAndChirality
+import Noetarium.MolecularBraid.MolecularSemanticsIR
+import Noetarium.MaterialTopology.ProteinKnotClosure
+import Noetarium.MaterialTopology.AlexanderSeifertMatrix
+import Noetarium.MaterialTopology.PeriodicWeaveNets
+import Noetarium.MaterialTopology.PorosityAndEntanglementScaling
+import Noetarium.MaterialTopology.MaterialTopologyIR
+import Noetarium.WorldlineGrammar.ChomskyAndWordRewriting
+import Noetarium.WorldlineGrammar.GarsideNormalForm
+import Noetarium.WorldlineGrammar.HeckeAndHomflyAlgebra
+import Noetarium.WorldlineGrammar.ConwayTangleAndDPOGraph
+import Noetarium.WorldlineGrammar.TwoComplexAndSeifertSpinfoam
+import Noetarium.WorldlineGrammar.WorldlineGrammarIR
+import Noetarium.ContrapuntalBraid.ContrapuntalWorldlineBraid
+import Noetarium.ContrapuntalBraid.MusicalGaugeAndSSB
+import Noetarium.ContrapuntalBraid.FuxCounterpointAction
+import Noetarium.ContrapuntalBraid.OperatorAlgebraMusicDuality
+import Noetarium.ContrapuntalBraid.OperadicCanonAndSlipknot
+import Noetarium.ContrapuntalBraid.ContrapuntalCompilerIR
+import Noetarium.GeomInfoDuality.MetaphysicalEpocheAndPrimitives
+import Noetarium.GeomInfoDuality.MaxCalActionLegendreDuality
+import Noetarium.GeomInfoDuality.HodgeFisherComplexDuality
+import Noetarium.GeomInfoDuality.TransferEntropyAndPIDSynergy
+import Noetarium.GeomInfoDuality.CobordismEntropyAndMemoryHorizon
+import Noetarium.GeomInfoDuality.GeomInfoTranslatorIR
+import Noetarium.GeomInfoDuality.TranslationMorphismAndLossObstructions
+import Noetarium.NaturalCrystalMemory.MultiHeterogeneousAction
+import Noetarium.NaturalCrystalMemory.StefanFoliationAndResorption
+import Noetarium.NaturalCrystalMemory.CrystalSpaceGroupAndZoning
+import Noetarium.NaturalCrystalMemory.DiffusionChronometryAndArrest
+import Noetarium.NaturalCrystalMemory.GeophysicalTransferAndSynergy
+import Noetarium.NaturalCrystalMemory.NaturalCrystalMemoryIR
+import Noetarium.PerformanceCrystalMusic.MultiPhaseSymphonicAction
+import Noetarium.PerformanceCrystalMusic.AcousticNonArrestTheorem
+import Noetarium.PerformanceCrystalMusic.PolyphonicTransferAndSynergy
+import Noetarium.PerformanceCrystalMusic.SyntheticPerformanceCrystal
+import Noetarium.PerformanceCrystalMusic.GeophysicalScoreCompiler
+import Noetarium.PerformanceCrystalMusic.PerformanceCrystalIR
 
 /-!
 # Noetarium Formal Verification Library (Lean 4)
 
 Root module of the Noetarium Lean 4 library over Mathlib.
-Imports every verified kernel, logic, categorical, algebraic-space, and
-space-agnostic semantic reasoning module.
+Imports every verified kernel, logic, categorical, algebraic-space,
+space-agnostic semantic, field-theoretic, CW-grammar, and social-governance
+reasoning module.
 -/
 
 namespace Noetarium
 
 /-- Library version identifier matching the Noetarium Lean workspace. -/
-def libraryVersion : String := "0.1.0"
+def libraryVersion : String := "0.14.0"
 
 end Noetarium

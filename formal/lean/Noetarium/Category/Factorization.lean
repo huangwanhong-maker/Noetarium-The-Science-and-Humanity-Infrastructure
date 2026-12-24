@@ -116,7 +116,7 @@ theorem natural_factor_iff
       ∃! π : R ⟶ A, q ≫ π = j := by
   constructor
   · intro hKer
-    haveI : ∀ c, Epi (q.app c) := fun c => (CategoryTheory.epi_iff_surjective (q.app c)).2 (hSurj c)
+    have : ∀ c, Epi (q.app c) := fun c => (CategoryTheory.epi_iff_surjective (q.app c)).2 (hSurj c)
     let d : ∀ c, R.obj c ⟶ A.obj c := fun c =>
       TypeCat.ofHom (fun r => j.app c (Classical.choose (hSurj c r)))
     have hFac : ∀ c, q.app c ≫ d c = j.app c := by
@@ -253,7 +253,7 @@ theorem path_0_0_1_spurious :
   match k, hk with
   | 0, _ => simp [qEx, tEx] at h2
   | 1, _ => simp [qEx, tEx] at h1
-  | 2, _ => simp [qEx, tEx] at h0
+  | 2, _ => simp [qEx] at h0
 
 end ThreeStateCounterexample
 

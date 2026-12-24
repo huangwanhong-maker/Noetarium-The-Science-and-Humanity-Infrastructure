@@ -1,7 +1,7 @@
 name = "Noetarium"
 version = "0.1.0"
 keywords = ["math", "category-theory", "semantics", "formal-verification", "law"]
-defaultTargets = ["Noetarium"]
+defaultTargets = ["Noetarium", "CaseStudies"]
 
 [leanOptions]
 pp.unicode.fun = true

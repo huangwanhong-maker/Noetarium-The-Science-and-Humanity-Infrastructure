@@ -1,0 +1,783 @@
+{
+  "schema_version": "phase8-lean-audit-v1",
+  "derived_from_lean_environment": true,
+  "toolchain": {
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "autoImplicit": false,
+    "relaxedAutoImplicit": false,
+    "lake_build_exit_code": 0,
+    "audit_all_exit_code": 0,
+    "env_audit_exit_code": 0,
+    "compiler_errors": 0,
+    "non_module_system_warnings": 0
+  },
+  "totals": {
+    "total_audited_declarations": 1060,
+    "distinct_audited_declarations": 1060,
+    "previous_phase7_audited_declarations": 1047,
+    "net_new_phase8_declarations": 13,
+    "lean_theorem_count": 1059,
+    "lean_def_count": 1,
+    "non_theorem_declarations": [
+      {
+        "name": "Noetarium.Category.assemble_epi",
+        "module": "Noetarium.Category.Factorization",
+        "kind": "def",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "project_modules_total": 45,
+    "declaration_bearing_modules": 43,
+    "import_root_modules": [
+      "Noetarium",
+      "CaseStudies"
+    ],
+    "zero_axiom_count": 110,
+    "standard_axiom_count": 950,
+    "sorry_count": 0,
+    "custom_axiom_count": 0
+  },
+  "registry_corrections_from_phase6": {
+    "method": "Direct Lean 4 kernel environment query (Environment.getModuleIdxFor? + env.header.moduleNames + ConstantInfo + Lean.collectAxioms)",
+    "fixes": [
+      {
+        "module": "Noetarium.Category.AlgebraicSpaces",
+        "phase6_recorded": 8,
+        "actual_environment_count": 7,
+        "note": "Phase 6 misattributed 1 Noetarium.Category declaration from Factorization to AlgebraicSpaces."
+      },
+      {
+        "module": "Noetarium.Category.Factorization",
+        "phase6_recorded": 15,
+        "actual_environment_count": 16,
+        "note": "Contains 15 theorems + 1 def (Noetarium.Category.assemble_epi) = 16 audited declarations."
+      }
+    ]
+  },
+  "modified_lean_files": [
+    "formal/lean/Noetarium/Category/ProofGenerativity.lean",
+    "formal/lean/Noetarium/Field/DualEvolutionaryVerification.lean",
+    "formal/lean/Noetarium/Semantics/OpenCIC.lean",
+    "formal/lean/Noetarium/Semantics/OpenFormalismsSynthesis.lean",
+    "formal/lean/Noetarium/Semantics/SearchOpenLanguage.lean",
+    "formal/lean/Tests/AuditAll.lean"
+  ],
+  "phase8_added_theorems": [
+    {
+      "name": "Noetarium.Category.ProofGenerativity.farkas_nonzero_residual_admits_feasible_negative_shift",
+      "module": "Noetarium.Category.ProofGenerativity",
+      "kind": "theorem",
+      "paper": "P25",
+      "review_ref": "IX/P25 & ReleaseControls.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Any nonzero residual A^T y != 0 admits a feasible RHS shift b with y^T b < 0 (no sign assumption needed on y)."
+    },
+    {
+      "name": "Noetarium.Category.ProofGenerativity.choi_lam_unrestricted_five_square_compressed_gram",
+      "module": "Noetarium.Category.ProofGenerativity",
+      "kind": "theorem",
+      "paper": "P25",
+      "review_ref": "IX/P25",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Establishes the unrestricted five-square compressed Gram representation for the perturbed Choi-Lam polynomial."
+    },
+    {
+      "name": "Noetarium.Category.ProofGenerativity.choi_lam_isolated_constant_rank4_forces_boundary",
+      "module": "Noetarium.Category.ProofGenerativity",
+      "kind": "theorem",
+      "paper": "P25",
+      "review_ref": "IX/P25",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves that isolated constant-term rank-4 Gram compression forces the boundary parameter."
+    },
+    {
+      "name": "Noetarium.Field.DualEvolutionaryVerification.safetyPre_eq_unionSafetyPre_of_serial",
+      "module": "Noetarium.Field.DualEvolutionaryVerification",
+      "kind": "theorem",
+      "paper": "P09",
+      "review_ref": "X/P09",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves exact equivalence between safetyPre and unionSafetyPre under serial transition relations."
+    },
+    {
+      "name": "Noetarium.Semantics.OpenCIC.affineJoin_le_iff",
+      "module": "Noetarium.Semantics.OpenCIC",
+      "kind": "theorem",
+      "paper": "P06",
+      "review_ref": "X/P06",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Characterizes coordinatewise join ordering on nonnegative AffineBound pairs."
+    },
+    {
+      "name": "Noetarium.Semantics.OpenCIC.affineComp_not_right_distributive_over_join",
+      "module": "Noetarium.Semantics.OpenCIC",
+      "kind": "theorem",
+      "paper": "P06",
+      "review_ref": "X/P06",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves single-pair affine composition fails right-distributivity over coordinatewise join via explicit witness (1,0), (0,1), (1,1), motivating the downset quantale."
+    },
+    {
+      "name": "Noetarium.Semantics.OpenFormalismsSynthesis.synthesis_with_bridges",
+      "module": "Noetarium.Semantics.OpenFormalismsSynthesis",
+      "kind": "theorem",
+      "paper": "P19",
+      "review_ref": "X/P19 & Bridges.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves that attaching explicit derivability link (kernelValid -> check statement) and monitoring coverage over supports yields external checker acceptance and a surviving support family."
+    },
+    {
+      "name": "Noetarium.Semantics.OpenFormalismsSynthesis.synthesis_interface_gap_witness",
+      "module": "Noetarium.Semantics.OpenFormalismsSynthesis",
+      "kind": "theorem",
+      "paper": "P19",
+      "review_ref": "X/P19 & Bridges.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Documents honestly via an explicit populated SynthesisCertificate countermodel that record obligations alone do not bind an external checker or unmonitored supports without explicit bridges."
+    },
+    {
+      "name": "Noetarium.Semantics.OpenFormalismsSynthesis.single_shot_posterior_error_below_half",
+      "module": "Noetarium.Semantics.OpenFormalismsSynthesis",
+      "kind": "theorem",
+      "paper": "P19",
+      "review_ref": "X/P19 & Bridges.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Isolates the static single-shot posterior error inequality (1-q)/2 + q*eps < 1/2 for all q in (0,1] and eps in [0,1/2), separate from the dynamic fold q_c = 3 - 2*sqrt(2)."
+    },
+    {
+      "name": "Noetarium.Semantics.SearchOpenLanguage.elabTerm_quotients_surface_syntax",
+      "module": "Noetarium.Semantics.SearchOpenLanguage",
+      "kind": "theorem",
+      "paper": "P17",
+      "review_ref": "X/P17",
+      "axioms": [],
+      "summary": "Zero-axiom kernel proof that elaboration quotients distinct surface syntax expressions to a shared kernel term."
+    },
+    {
+      "name": "Noetarium.Semantics.SearchOpenLanguage.bijectiveHyperAffine_injective",
+      "module": "Noetarium.Semantics.SearchOpenLanguage",
+      "kind": "theorem",
+      "paper": "P17",
+      "review_ref": "X/P17",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves injectivity of bijective hyper-affine syntax transformations."
+    },
+    {
+      "name": "Noetarium.Semantics.SearchOpenLanguage.bijectiveHyperAffine_bijective",
+      "module": "Noetarium.Semantics.SearchOpenLanguage",
+      "kind": "theorem",
+      "paper": "P17",
+      "review_ref": "X/P17",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves bijectivity of bijective hyper-affine syntax transformations."
+    },
+    {
+      "name": "Noetarium.Semantics.SearchOpenLanguage.nonbijective_hyperAffine_not_injective",
+      "module": "Noetarium.Semantics.SearchOpenLanguage",
+      "kind": "theorem",
+      "paper": "P17",
+      "review_ref": "X/P17",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves non-bijective hyper-affine transformations fail injectivity."
+    }
+  ],
+  "phase7_added_theorems": [
+    {
+      "name": "Noetarium.Category.MorphogeneticCultivation.simpleGraph_cycleGraph_vertex_edge_connected_betti",
+      "module": "Noetarium.Category.MorphogeneticCultivation",
+      "kind": "theorem",
+      "paper": "P20",
+      "review_ref": "Claude \u00a74.3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves |V|=k, |E|=k (via handshaking from 2-regularity), Connected, b_0=1, and simpleGraphFirstBetti=1 directly on Mathlib's SimpleGraph.cycleGraph k for every k >= 3."
+    },
+    {
+      "name": "Noetarium.Category.MorphogeneticCultivation.marked_circle_simpleGraph_betti_vs_lineage_decay",
+      "module": "Noetarium.Category.MorphogeneticCultivation",
+      "kind": "theorem",
+      "paper": "P20",
+      "review_ref": "Claude \u00a74.3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Along the marked-circle replacement chain carrying Mathlib's SimpleGraph.cycleGraph k0 and SimpleGraph.cycleGraph k1 (k0, k1 >= 3), expected genuine SimpleGraph first Betti number stays identically 1 while original-generator survival decays as (1 - u)^n < 1."
+    },
+    {
+      "name": "Noetarium.Social.HumanistGovernance.finite_digest_all_length_pruning_noncollision_impossible",
+      "module": "Noetarium.Social.HumanistGovernance",
+      "kind": "theorem",
+      "paper": "P13",
+      "review_ref": "ChatGPT P13 / Claude \u00a74.3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves by repeated-entry pigeonhole that no finite-digest map List Entry -> Fin M satisfies the universal all-length pruning non-collision premise."
+    },
+    {
+      "name": "Noetarium.Social.HumanistGovernance.multi_witness_commit_collusion_under_pointwise_noncollision",
+      "module": "Noetarium.Social.HumanistGovernance",
+      "kind": "theorem",
+      "paper": "P13",
+      "review_ref": "Claude \u00a74.3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Replaces impossible global Function.Injective in multi-witness collusion threshold with the single-archive pointwise non-collision hypothesis LocalSecondPreimageResistant (PointwiseNonCollidingWith) at A."
+    },
+    {
+      "name": "Noetarium.Semantics.OpenCIC.hasStageType_subst",
+      "module": "Noetarium.Semantics.OpenCIC",
+      "kind": "theorem",
+      "paper": "P06",
+      "review_ref": "ChatGPT R15",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves typing preservation under simultaneous variable substitution substStageTerm by structural induction on the binder-free StageTerm fragment."
+    },
+    {
+      "name": "Noetarium.Semantics.OpenCIC.baseKernel_eval_subst",
+      "module": "Noetarium.Semantics.OpenCIC",
+      "kind": "theorem",
+      "paper": "P06",
+      "review_ref": "ChatGPT R15",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves BaseKernel.eval commutes identically with simultaneous substitution and the induced substituted environment."
+    },
+    {
+      "name": "Noetarium.Semantics.OpenCIC.baseKernel_eval_subst_sound",
+      "module": "Noetarium.Semantics.OpenCIC",
+      "kind": "theorem",
+      "paper": "P06",
+      "review_ref": "ChatGPT R15",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves induced environment well-typedness, bound soundness under substitution, and exact certified-domain invariance for semantically equivalent replacements."
+    },
+    {
+      "name": "Noetarium.Semantics.AIScienceVerification.sequential_transcript_flattening_and_unit_mass",
+      "module": "Noetarium.Semantics.AIScienceVerification",
+      "kind": "theorem",
+      "paper": "P01",
+      "review_ref": "ChatGPT R05",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Flattens the recursive chronological policy-environment interaction (SeqPolicy, SeqEnv) identically to the double sum over transcripts and proves nonnegative unit-mass normalization from both sequential kernels."
+    },
+    {
+      "name": "Noetarium.Semantics.AIScienceVerification.sequential_transcript_tv_probability_bound",
+      "module": "Noetarium.Semantics.AIScienceVerification",
+      "kind": "theorem",
+      "paper": "P01",
+      "review_ref": "ChatGPT R05",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Derives the genuine probability-valued adaptive transcript TV bound exclusively from chronological sequential kernels SeqPolicy and SeqEnv without unproved unit-mass hypotheses."
+    },
+    {
+      "name": "Noetarium.Semantics.AIScienceVerification.anticipatory_policy_and_env_dual_obstruction",
+      "module": "Noetarium.Semantics.AIScienceVerification",
+      "kind": "theorem",
+      "paper": "P01",
+      "review_ref": "ChatGPT R05",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves both anticipatory policies and row-normalized anticipatory environments (y0 = a1 and y0 = 1 - a1 against lawfulCopyPolicy giving masses 2 and 0) are rejected by SeqPolicy / SeqEnv."
+    },
+    {
+      "name": "Noetarium.Category.ProofGenerativity.farkas_exact_shift_requires_strict_neg_pairing",
+      "module": "Noetarium.Category.ProofGenerativity",
+      "kind": "theorem",
+      "paper": "P25 / P19",
+      "review_ref": "ChatGPT R57 / P19 \u00a714",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Proves soundness of exact Farkas shift (y >= 0, A^T y = 0, y^T b' < 0) and necessity of y^T b' < 0 via the exact witness A = (1,-1)^T, y = (1,1)^T, b = (-1,0)^T, b' = (1,1)^T, x = 0."
+    },
+    {
+      "name": "Noetarium.Category.ProofGenerativity.choi_lam_gram_matrix_congruence_psd_and_exact_rank",
+      "module": "Noetarium.Category.ProofGenerativity",
+      "kind": "theorem",
+      "paper": "P25",
+      "review_ref": "ChatGPT R58",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Formalizes the explicit 7x7 symmetric block-diagonal Choi-Lam Gram matrix Q, unit-det congruence L Q L^T = diag(...), exact PSD/PD iff thresholds, and machine-checked Matrix.rank = 4 (boundary) vs. 7 (strict interior)."
+    }
+  ],
+  "per_module_theorem_counts": {
+    "CaseStudies.EvolutionaryArchiveGovernance": {
+      "total_audited": 8,
+      "theorem_count": 8,
+      "def_count": 0,
+      "zero_axiom": 1,
+      "standard_axiom": 7,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "CaseStudies.UNCLOS121": {
+      "total_audited": 12,
+      "theorem_count": 12,
+      "def_count": 0,
+      "zero_axiom": 2,
+      "standard_axiom": 10,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.AlgebraicSpaces": {
+      "total_audited": 7,
+      "theorem_count": 7,
+      "def_count": 0,
+      "zero_axiom": 4,
+      "standard_axiom": 3,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.ClosureLattice": {
+      "total_audited": 37,
+      "theorem_count": 37,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 37,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.Diagram": {
+      "total_audited": 1,
+      "theorem_count": 1,
+      "def_count": 0,
+      "zero_axiom": 1,
+      "standard_axiom": 0,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.Factorization": {
+      "total_audited": 16,
+      "theorem_count": 15,
+      "def_count": 1,
+      "zero_axiom": 4,
+      "standard_axiom": 12,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.GenerativeInvariantTaxonomy": {
+      "total_audited": 38,
+      "theorem_count": 38,
+      "def_count": 0,
+      "zero_axiom": 1,
+      "standard_axiom": 37,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.MorphogeneticCultivation": {
+      "total_audited": 41,
+      "theorem_count": 41,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 41,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.Procedural": {
+      "total_audited": 3,
+      "theorem_count": 3,
+      "def_count": 0,
+      "zero_axiom": 1,
+      "standard_axiom": 2,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.ProcessMining": {
+      "total_audited": 30,
+      "theorem_count": 30,
+      "def_count": 0,
+      "zero_axiom": 4,
+      "standard_axiom": 26,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.ProofGenerativity": {
+      "total_audited": 31,
+      "theorem_count": 31,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 31,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.RepairElegance": {
+      "total_audited": 47,
+      "theorem_count": 47,
+      "def_count": 0,
+      "zero_axiom": 1,
+      "standard_axiom": 46,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.RevisionRights": {
+      "total_audited": 35,
+      "theorem_count": 35,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 35,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Category.Sheaf": {
+      "total_audited": 3,
+      "theorem_count": 3,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 3,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.ConstraintStress": {
+      "total_audited": 32,
+      "theorem_count": 32,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 32,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.DeformationModuli": {
+      "total_audited": 34,
+      "theorem_count": 34,
+      "def_count": 0,
+      "zero_axiom": 5,
+      "standard_axiom": 29,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.DualEvolutionaryVerification": {
+      "total_audited": 35,
+      "theorem_count": 35,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 35,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.HorizonEntrenchment": {
+      "total_audited": 39,
+      "theorem_count": 39,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 39,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.MaintenanceThermodynamics": {
+      "total_audited": 31,
+      "theorem_count": 31,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 31,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.MorphogeneticEA": {
+      "total_audited": 34,
+      "theorem_count": 34,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 34,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.PhysicalProofEngines": {
+      "total_audited": 32,
+      "theorem_count": 32,
+      "def_count": 0,
+      "zero_axiom": 8,
+      "standard_axiom": 24,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.ProofSpacetime": {
+      "total_audited": 20,
+      "theorem_count": 20,
+      "def_count": 0,
+      "zero_axiom": 6,
+      "standard_axiom": 14,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.Renormalization": {
+      "total_audited": 17,
+      "theorem_count": 17,
+      "def_count": 0,
+      "zero_axiom": 7,
+      "standard_axiom": 10,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Field.VerificationInvariants": {
+      "total_audited": 27,
+      "theorem_count": 27,
+      "def_count": 0,
+      "zero_axiom": 11,
+      "standard_axiom": 16,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Grammar.CWBridge": {
+      "total_audited": 12,
+      "theorem_count": 12,
+      "def_count": 0,
+      "zero_axiom": 5,
+      "standard_axiom": 7,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Kernel.Verdict": {
+      "total_audited": 1,
+      "theorem_count": 1,
+      "def_count": 0,
+      "zero_axiom": 1,
+      "standard_axiom": 0,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Logic.FixationEscape": {
+      "total_audited": 28,
+      "theorem_count": 28,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 28,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Logic.Sequent": {
+      "total_audited": 2,
+      "theorem_count": 2,
+      "def_count": 0,
+      "zero_axiom": 2,
+      "standard_axiom": 0,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.AIScienceVerification": {
+      "total_audited": 47,
+      "theorem_count": 47,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 47,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.ClaimVitality": {
+      "total_audited": 19,
+      "theorem_count": 19,
+      "def_count": 0,
+      "zero_axiom": 2,
+      "standard_axiom": 17,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.DyingProofDetection": {
+      "total_audited": 41,
+      "theorem_count": 41,
+      "def_count": 0,
+      "zero_axiom": 1,
+      "standard_axiom": 40,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.Framework": {
+      "total_audited": 4,
+      "theorem_count": 4,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 4,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.MetaTree": {
+      "total_audited": 15,
+      "theorem_count": 15,
+      "def_count": 0,
+      "zero_axiom": 1,
+      "standard_axiom": 14,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.MortalInvariants": {
+      "total_audited": 30,
+      "theorem_count": 30,
+      "def_count": 0,
+      "zero_axiom": 5,
+      "standard_axiom": 25,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.OpenCIC": {
+      "total_audited": 32,
+      "theorem_count": 32,
+      "def_count": 0,
+      "zero_axiom": 6,
+      "standard_axiom": 26,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.OpenFormalismsSynthesis": {
+      "total_audited": 20,
+      "theorem_count": 20,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 20,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Semantics.SearchOpenLanguage": {
+      "total_audited": 51,
+      "theorem_count": 51,
+      "def_count": 0,
+      "zero_axiom": 2,
+      "standard_axiom": 49,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Social.BioConstraintClosure": {
+      "total_audited": 29,
+      "theorem_count": 29,
+      "def_count": 0,
+      "zero_axiom": 2,
+      "standard_axiom": 27,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Social.CoemergentEvaluation": {
+      "total_audited": 33,
+      "theorem_count": 33,
+      "def_count": 0,
+      "zero_axiom": 0,
+      "standard_axiom": 33,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Social.EcosystemBowTie": {
+      "total_audited": 7,
+      "theorem_count": 7,
+      "def_count": 0,
+      "zero_axiom": 3,
+      "standard_axiom": 4,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Social.HumanistGovernance": {
+      "total_audited": 35,
+      "theorem_count": 35,
+      "def_count": 0,
+      "zero_axiom": 8,
+      "standard_axiom": 27,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Social.LegalInterpretationFibers": {
+      "total_audited": 32,
+      "theorem_count": 32,
+      "def_count": 0,
+      "zero_axiom": 7,
+      "standard_axiom": 25,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    },
+    "Noetarium.Social.SocialFact": {
+      "total_audited": 12,
+      "theorem_count": 12,
+      "def_count": 0,
+      "zero_axiom": 9,
+      "standard_axiom": 3,
+      "sorry_count": 0,
+      "custom_axiom_count": 0
+    }
+  }
+}
