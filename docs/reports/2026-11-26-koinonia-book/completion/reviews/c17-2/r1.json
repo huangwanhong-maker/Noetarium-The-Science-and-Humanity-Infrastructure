@@ -1,0 +1,17 @@
+{
+ "by": {
+  "agent": "Claude Code review desk",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "adopt",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "paragraph 1 and gaps",
+   "what": "The section establishes that the shelf holds no prison or unsentenced-detainee series (a search for 'prison', 'detainees' and 'sentence' confirms it) but never names the target's own indicator, unsentenced detainees as a share of the overall prison population (16.3.2), or its custodian, the United Nations Office on Drugs and Crime. Naming both would tell the reader where the missing figure is compiled and give proposal 2 an addressee."
+  }
+ ],
+ "of version": "8a12bd6f66fe18ff"
+}

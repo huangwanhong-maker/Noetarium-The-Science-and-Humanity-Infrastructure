@@ -1,0 +1,2997 @@
+{
+ "c11-3.k1": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.POV.GINI",
+   "year_start": 2015,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.GINI",
+    "sha256": "6314e05275df4b3d38a9cfbff381ddb52dbb9b8a4015d81bde5adb4269ea4036",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 57.0,
+   "mean_start": 36.23,
+   "mean_end": 35.24,
+   "mean_change": -0.99,
+   "median_change": -1.3,
+   "countries_with_decline": 40.0,
+   "largest_fall_country": "Dominican Republic",
+   "largest_fall": -8.2,
+   "largest_rise_country": "Kosovo (UNSCR 1244)",
+   "largest_rise": 11.8
+  },
+  "summary": "Across 57 countries reporting in both 2015 and 2022, the unweighted mean of SI.POV.GINI moved from 36.23 to 35.24 (percentage of population); the median change was -1.3 points. 40 of 57 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "3cbe88281c44df22",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k2": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.POV.GINI",
+   "year_start": 2015,
+   "year_end": 2019
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.GINI",
+    "sha256": "6314e05275df4b3d38a9cfbff381ddb52dbb9b8a4015d81bde5adb4269ea4036",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 65.0,
+   "mean_start": 35.22,
+   "mean_end": 34.58,
+   "mean_change": -0.64,
+   "median_change": -0.6,
+   "countries_with_decline": 43.0,
+   "largest_fall_country": "Serbia",
+   "largest_fall": -6.0,
+   "largest_rise_country": "Kosovo (UNSCR 1244)",
+   "largest_rise": 13.7
+  },
+  "summary": "Across 65 countries reporting in both 2015 and 2019, the unweighted mean of SI.POV.GINI moved from 35.22 to 34.58 (percentage of population); the median change was -0.6 points. 43 of 65 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "c6c6975c2239176c",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k3": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.POV.GINI",
+   "year_start": 2019,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.GINI",
+    "sha256": "6314e05275df4b3d38a9cfbff381ddb52dbb9b8a4015d81bde5adb4269ea4036",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 54.0,
+   "mean_start": 35.39,
+   "mean_end": 35.05,
+   "mean_change": -0.34,
+   "median_change": -0.2,
+   "countries_with_decline": 32.0,
+   "largest_fall_country": "Dominican Republic",
+   "largest_fall": -4.9,
+   "largest_rise_country": "Malta",
+   "largest_rise": 3.6
+  },
+  "summary": "Across 54 countries reporting in both 2019 and 2022, the unweighted mean of SI.POV.GINI moved from 35.39 to 35.05 (percentage of population); the median change was -0.2 points. 32 of 54 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "744752187bd24e3d",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k4": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.DST.10TH.10",
+   "year_start": 2015,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.DST.10TH.10",
+    "sha256": "6d3236205c809410692ab06999baa5d783a1244703877ac883ae55100c5ebae1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 57.0,
+   "mean_start": 28.04,
+   "mean_end": 27.4,
+   "mean_change": -0.63,
+   "median_change": -0.6,
+   "countries_with_decline": 37.0,
+   "largest_fall_country": "Dominican Republic",
+   "largest_fall": -6.5,
+   "largest_rise_country": "Tajikistan",
+   "largest_rise": 4.9
+  },
+  "summary": "Across 57 countries reporting in both 2015 and 2022, the unweighted mean of SI.DST.10TH.10 moved from 28.04 to 27.4 (percentage of population); the median change was -0.6 points. 37 of 57 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "e3a400ba1c214785",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k5": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.DST.FRST.10",
+   "year_start": 2015,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.DST.FRST.10",
+    "sha256": "21e295a127a1f5d5b244a853c64cd0254d93a893f2fdb46875fc26ba844484a6",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 57.0,
+   "mean_start": 2.56,
+   "mean_end": 2.68,
+   "mean_change": 0.12,
+   "median_change": 0.1,
+   "countries_with_decline": 15.0,
+   "largest_fall_country": "Kosovo (UNSCR 1244)",
+   "largest_fall": -2.9,
+   "largest_rise_country": "Serbia",
+   "largest_rise": 1.3
+  },
+  "summary": "Across 57 countries reporting in both 2015 and 2022, the unweighted mean of SI.DST.FRST.10 moved from 2.56 to 2.68 (percentage of population); the median change was 0.1 points. 15 of 57 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "35600698dd5624c8",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k6": {
+  "tool": "spread",
+  "params": {
+   "series": "SI.POV.GINI",
+   "years": [
+    2015,
+    2019,
+    2022
+   ]
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.GINI",
+    "sha256": "6314e05275df4b3d38a9cfbff381ddb52dbb9b8a4015d81bde5adb4269ea4036",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "gini 2015": 0.0756,
+   "theil_t 2015": 0.0101,
+   "cv 2015": 0.1436,
+   "between-region share of Theil 2015": 0.6163,
+   "countries 2015": 87,
+   "gini 2019": 0.0788,
+   "theil_t 2019": 0.0112,
+   "cv 2019": 0.1519,
+   "between-region share of Theil 2019": 0.6613,
+   "countries 2019": 78,
+   "gini 2022": 0.1135,
+   "theil_t 2022": 0.0217,
+   "cv 2022": 0.2114,
+   "between-region share of Theil 2022": 0.7922,
+   "countries 2022": 73
+  },
+  "summary": "Spread of Gini index among countries, population-weighted:\n2015: n 87, Gini 0.076, Theil 0.010, between regions 61.6%\n2019: n 78, Gini 0.079, Theil 0.011, between regions 66.1%\n2022: n 73, Gini 0.114, Theil 0.022, between regions 79.2%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Gini index",
+   "series": {
+    "gini": [
+     [
+      2015,
+      0.07562386350859471
+     ],
+     [
+      2019,
+      0.0787621256636196
+     ],
+     [
+      2022,
+      0.11354516099451113
+     ]
+    ],
+    "theil_t": [
+     [
+      2015,
+      0.010086988073578393
+     ],
+     [
+      2019,
+      0.011153160015634139
+     ],
+     [
+      2022,
+      0.021715462813590842
+     ]
+    ],
+    "cv": [
+     [
+      2015,
+      0.14360840414628134
+     ],
+     [
+      2019,
+      0.15185418698957268
+     ],
+     [
+      2022,
+      0.2114279235644342
+     ]
+    ],
+    "between share": [
+     [
+      2015,
+      0.6162945461146793
+     ],
+     [
+      2019,
+      0.6612700843500235
+     ],
+     [
+      2022,
+      0.7921860057447856
+     ]
+    ]
+   }
+  },
+  "digest": "9f8ba8318d443fac",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k7": {
+  "tool": "links",
+  "params": {
+   "series": "SI.POV.GINI",
+   "other": "GC.TAX.TOTL.GD.ZS",
+   "from": 2015,
+   "to": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.GINI",
+    "sha256": "6314e05275df4b3d38a9cfbff381ddb52dbb9b8a4015d81bde5adb4269ea4036",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "GC.TAX.TOTL.GD.ZS",
+    "sha256": "897e12c56a7c6880818f77dc024db7adb4da1a550bda8def25b6d063757ca2b6",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "spearman_change": -0.2352,
+   "kendall_change": -0.1577,
+   "spearman_level": -0.3821,
+   "kendall_level": -0.2498,
+   "countries": 50
+  },
+  "summary": "Links between Gini index and Tax revenue (% of GDP) across 50 countries, 2015-2022: Spearman of changes -0.235, of 2022 levels -0.382. How to read it: rank correlations from -1 to 1 of the two series' changes and of their later levels across the same countries; an association, not a cause.",
+  "figure": null,
+  "digest": "4795aa6dbb4b9465",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k8": {
+  "tool": "trend",
+  "params": {
+   "series": "GC.TAX.TOTL.GD.ZS",
+   "desired": "increase",
+   "target": null,
+   "target_reading": "Tax revenue as a share of GDP, a measure of the fiscal policy target 10.4 names; no number, classed by the compound rate",
+   "units": "aggregates"
+  },
+  "inputs": [
+   {
+    "code": "GC.TAX.TOTL.GD.ZS",
+    "sha256": "897e12c56a7c6880818f77dc024db7adb4da1a550bda8def25b6d063757ca2b6",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "East Asia & Pacific trend": "regression",
+   "East Asia & Pacific rate": -0.00836,
+   "Europe & Central Asia trend": "stagnation",
+   "Europe & Central Asia rate": 0.00263,
+   "High income trend": "regression",
+   "High income rate": -0.00016,
+   "Latin America & Caribbean trend": "marginal progress, and significant acceleration needed",
+   "Latin America & Caribbean rate": 0.00825,
+   "Low income trend": "regression",
+   "Low income rate": -0.00202,
+   "Lower middle income trend": "on track or target met",
+   "Lower middle income rate": 0.02096,
+   "North America trend": "regression",
+   "North America rate": -0.00264,
+   "South Asia trend": "regression",
+   "South Asia rate": -0.05729,
+   "Upper middle income trend": "regression",
+   "Upper middle income rate": -0.0102,
+   "World trend": "regression",
+   "World rate": -0.00108
+  },
+  "summary": "Trend to target of Tax revenue (% of GDP) (target none by 2030, increase):\nEast Asia & Pacific: 11.42 (2015) -> 10.77 (2022); rate -0.0084; regression\nEurope & Central Asia: 19.2 (2015) -> 19.66 (2024); rate 0.0026; stagnation\nHigh income: 15.29 (2015) -> 15.26 (2024); rate -0.0002; regression\nLatin America & Caribbean: 13.67 (2015) -> 14.72 (2024); rate 0.0082; marginal progress, and significant acceleration needed\nLow income: 9.946 (2015) -> 9.926 (2016); rate -0.0020; regression\nLower middle income: 11.36 (2015) -> 12.09 (2018); rate 0.0210; on track or target met\nNorth America: 11.29 (2015) -> 11.02 (2024); rate -0.0026; regression\nSouth Asia: 10.5 (2015) -> 6.946 (2022); rate -0.0573; regression\nUpper middle income: 11.42 (2015) -> 10.41 (2024); rate -0.0102; regression\nWorld: 14 (2015) -> 13.86 (2024); rate -0.0011; regression\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Tax revenue (% of GDP)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      11.123330538472928
+     ],
+     [
+      2006,
+      11.55252880986318
+     ],
+     [
+      2007,
+      12.080099508698327
+     ],
+     [
+      2008,
+      12.402269015022517
+     ],
+     [
+      2009,
+      12.047994535335667
+     ],
+     [
+      2010,
+      11.841032188841002
+     ],
+     [
+      2011,
+      12.029203553962896
+     ],
+     [
+      2012,
+      12.073622112410344
+     ],
+     [
+      2013,
+      11.905397552190944
+     ],
+     [
+      2014,
+      11.673470667937744
+     ],
+     [
+      2015,
+      11.418023914281791
+     ],
+     [
+      2016,
+      11.31641846712299
+     ],
+     [
+      2017,
+      11.55814765458837
+     ],
+     [
+      2018,
+      11.469771877747709
+     ],
+     [
+      2019,
+      11.086919476591829
+     ],
+     [
+      2020,
+      10.625219598508629
+     ],
+     [
+      2021,
+      10.76391800949893
+     ],
+     [
+      2022,
+      10.766358520280502
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      19.921558781479703
+     ],
+     [
+      2001,
+      19.621202105580096
+     ],
+     [
+      2002,
+      19.11783764061591
+     ],
+     [
+      2003,
+      18.893281321051116
+     ],
+     [
+      2004,
+      18.907522828849157
+     ],
+     [
+      2005,
+      19.53164021871321
+     ],
+     [
+      2006,
+      19.818896163443597
+     ],
+     [
+      2007,
+      20.023297819098453
+     ],
+     [
+      2008,
+      19.63987613987994
+     ],
+     [
+      2009,
+      18.5368851516176
+     ],
+     [
+      2010,
+      18.914003381504372
+     ],
+     [
+      2011,
+      19.134136199593353
+     ],
+     [
+      2012,
+      19.22341579372767
+     ],
+     [
+      2013,
+      19.468001899762168
+     ],
+     [
+      2014,
+      19.47326148336475
+     ],
+     [
+      2015,
+      19.19796839730432
+     ],
+     [
+      2016,
+      19.092975110659722
+     ],
+     [
+      2017,
+      19.27334016111057
+     ],
+     [
+      2018,
+      19.402879834985313
+     ],
+     [
+      2019,
+      19.326159435035677
+     ],
+     [
+      2020,
+      19.005997500021714
+     ],
+     [
+      2021,
+      19.579626008831916
+     ],
+     [
+      2022,
+      19.66848043820215
+     ],
+     [
+      2023,
+      19.575170012740497
+     ],
+     [
+      2024,
+      19.657620322852814
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      13.054488359123981
+     ],
+     [
+      2011,
+      13.544286331979846
+     ],
+     [
+      2012,
+      13.233063724903886
+     ],
+     [
+      2013,
+      13.221014342712841
+     ],
+     [
+      2014,
+      13.138533442833078
+     ],
+     [
+      2015,
+      13.668940461086024
+     ],
+     [
+      2016,
+      13.722924124288111
+     ],
+     [
+      2017,
+      13.392877351358694
+     ],
+     [
+      2018,
+      13.495197738766244
+     ],
+     [
+      2019,
+      13.456685050303363
+     ],
+     [
+      2020,
+      13.112728034142174
+     ],
+     [
+      2021,
+      13.95256389115012
+     ],
+     [
+      2022,
+      14.272874843371183
+     ],
+     [
+      2023,
+      14.05578948784247
+     ],
+     [
+      2024,
+      14.717704835542657
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      13.131898201269404
+     ],
+     [
+      2001,
+      12.056102888298554
+     ],
+     [
+      2002,
+      10.167656576994244
+     ],
+     [
+      2003,
+      9.718390317589465
+     ],
+     [
+      2004,
+      9.8625257573734
+     ],
+     [
+      2005,
+      10.90522116162435
+     ],
+     [
+      2006,
+      11.48443336363809
+     ],
+     [
+      2007,
+      11.464468625351515
+     ],
+     [
+      2008,
+      10.456671663979536
+     ],
+     [
+      2009,
+      8.27925029193916
+     ],
+     [
+      2010,
+      8.833829876890926
+     ],
+     [
+      2011,
+      9.732302928325675
+     ],
+     [
+      2012,
+      9.92618198663887
+     ],
+     [
+      2013,
+      10.559550629368786
+     ],
+     [
+      2014,
+      10.97732380260905
+     ],
+     [
+      2015,
+      11.285876090053879
+     ],
+     [
+      2016,
+      10.994707865928367
+     ],
+     [
+      2017,
+      11.598493588362588
+     ],
+     [
+      2018,
+      10.196611222230215
+     ],
+     [
+      2019,
+      10.128702182110414
+     ],
+     [
+      2020,
+      10.432100834818232
+     ],
+     [
+      2021,
+      11.612760479682583
+     ],
+     [
+      2022,
+      12.703722092062902
+     ],
+     [
+      2023,
+      10.88414727414286
+     ],
+     [
+      2024,
+      11.020918178603688
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      9.021051642099183
+     ],
+     [
+      2001,
+      8.18722566659978
+     ],
+     [
+      2002,
+      8.69362897701967
+     ],
+     [
+      2003,
+      9.051146841746029
+     ],
+     [
+      2004,
+      9.49094289846787
+     ],
+     [
+      2005,
+      9.957285114536418
+     ],
+     [
+      2006,
+      10.891826537885272
+     ],
+     [
+      2007,
+      11.736228262125266
+     ],
+     [
+      2008,
+      10.780894083744691
+     ],
+     [
+      2009,
+      9.742140118884025
+     ],
+     [
+      2010,
+      10.231549127099825
+     ],
+     [
+      2011,
+      10.099425327310863
+     ],
+     [
+      2012,
+      10.68229955163862
+     ],
+     [
+      2013,
+      10.834586500541086
+     ],
+     [
+      2014,
+      9.925036474165061
+     ],
+     [
+      2015,
+      10.498012786115469
+     ],
+     [
+      2016,
+      10.914723037219742
+     ],
+     [
+      2017,
+      11.124737259984043
+     ],
+     [
+      2018,
+      11.732826921234086
+     ],
+     [
+      2022,
+      6.946151642592238
+     ]
+    ],
+    "World": [
+     [
+      2002,
+      14.580405049741922
+     ],
+     [
+      2003,
+      14.383803692586564
+     ],
+     [
+      2004,
+      14.495828067459177
+     ],
+     [
+      2005,
+      14.076905392145473
+     ],
+     [
+      2006,
+      14.540244418119052
+     ],
+     [
+      2007,
+      14.77089100104822
+     ],
+     [
+      2008,
+      14.317526724974153
+     ],
+     [
+      2009,
+      13.078366923748527
+     ],
+     [
+      2010,
+      13.336357860189032
+     ],
+     [
+      2011,
+      13.68140786865541
+     ],
+     [
+      2012,
+      13.770980472914529
+     ],
+     [
+      2013,
+      14.002017127146916
+     ],
+     [
+      2014,
+      13.995469891860347
+     ],
+     [
+      2015,
+      13.999129840444194
+     ],
+     [
+      2016,
+      13.880483378502715
+     ],
+     [
+      2017,
+      14.164771821400242
+     ],
+     [
+      2018,
+      13.85559019278925
+     ],
+     [
+      2019,
+      13.76835011836496
+     ],
+     [
+      2020,
+      13.664114807889545
+     ],
+     [
+      2021,
+      14.33242687490295
+     ],
+     [
+      2022,
+      14.500936496895948
+     ],
+     [
+      2023,
+      13.891446242473231
+     ],
+     [
+      2024,
+      13.863748564828155
+     ]
+    ]
+   },
+   "target": null
+  },
+  "digest": "df2a9b3728861356",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k9": {
+  "tool": "levels",
+  "params": {
+   "series": "SL.EMP.WORK.ZS"
+  },
+  "inputs": [
+   {
+    "code": "SL.EMP.WORK.ZS",
+    "sha256": "e97bc3fbd5c8a62d0a4ab91b668dfdf55ef1356eff34b77a9980b6b471bdad37",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 53.133,
+   "World 2025": 53.6195,
+   "East Asia & Pacific 2015": 58.141,
+   "East Asia & Pacific 2025": 60.9528,
+   "Europe & Central Asia 2015": 81.531,
+   "Europe & Central Asia 2025": 83.3358,
+   "Latin America & Caribbean 2015": 64.4567,
+   "Latin America & Caribbean 2025": 64.3883,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 58.429,
+   "Middle East, North Africa, Afghanistan & Pakistan 2025": 60.9727,
+   "North America 2015": 92.2421,
+   "North America 2025": 93.156,
+   "South Asia 2015": 23.0281,
+   "South Asia 2025": 26.9307,
+   "Sub-Saharan Africa 2015": 22.321,
+   "Sub-Saharan Africa 2025": 22.3335,
+   "Low income 2015": 21.5461,
+   "Low income 2025": 21.0841,
+   "Lower middle income 2015": 27.1321,
+   "Lower middle income 2025": 29.6478,
+   "Upper middle income 2015": 59.0268,
+   "Upper middle income 2025": 61.2629,
+   "High income 2015": 87.5402,
+   "High income 2025": 88.8863,
+   "countries reporting 2025": 182
+  },
+  "summary": "Wage and salaried workers, total (% of total employment) (modeled ILO estimate)\nWorld: 53.133 (2015) -> 53.6195 (2025)\nEast Asia & Pacific: 58.141 (2015) -> 60.9528 (2025)\nEurope & Central Asia: 81.531 (2015) -> 83.3358 (2025)\nLatin America & Caribbean: 64.4567 (2015) -> 64.3883 (2025)\nMiddle East, North Africa, Afghanistan & Pakistan: 58.429 (2015) -> 60.9727 (2025)\nNorth America: 92.2421 (2015) -> 93.156 (2025)\nSouth Asia: 23.0281 (2015) -> 26.9307 (2025)\nSub-Saharan Africa: 22.321 (2015) -> 22.3335 (2025)\nLow income: 21.5461 (2015) -> 21.0841 (2025)\nLower middle income: 27.1321 (2015) -> 29.6478 (2025)\nUpper middle income: 59.0268 (2015) -> 61.2629 (2025)\nHigh income: 87.5402 (2015) -> 88.8863 (2025)\ncountries reporting in 2025: 182",
+  "figure": {
+   "kind": "lines",
+   "title": "Wage and salaried workers, total (% of total employment) (modeled ILO estimate)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      48.44403230963102
+     ],
+     [
+      2001,
+      49.29972672321483
+     ],
+     [
+      2002,
+      49.70604272594983
+     ],
+     [
+      2003,
+      50.12616747600775
+     ],
+     [
+      2004,
+      51.03851319296063
+     ],
+     [
+      2005,
+      51.763162572480546
+     ],
+     [
+      2006,
+      52.409843203705385
+     ],
+     [
+      2007,
+      52.88651005268485
+     ],
+     [
+      2008,
+      53.563723908503476
+     ],
+     [
+      2009,
+      54.12625604431599
+     ],
+     [
+      2010,
+      54.75373836316526
+     ],
+     [
+      2011,
+      55.44091710064474
+     ],
+     [
+      2012,
+      56.144193600474814
+     ],
+     [
+      2013,
+      56.664801493647445
+     ],
+     [
+      2014,
+      57.29029912736693
+     ],
+     [
+      2015,
+      58.1410406972987
+     ],
+     [
+      2016,
+      58.62416710310413
+     ],
+     [
+      2017,
+      59.05763054441402
+     ],
+     [
+      2018,
+      59.34385187174661
+     ],
+     [
+      2019,
+      59.749489818546365
+     ],
+     [
+      2020,
+      59.55289940844125
+     ],
+     [
+      2021,
+      59.828019222643704
+     ],
+     [
+      2022,
+      60.0678571636114
+     ],
+     [
+      2023,
+      60.2759973448617
+     ],
+     [
+      2024,
+      60.64742198441983
+     ],
+     [
+      2025,
+      60.95280961732967
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      79.04415187812212
+     ],
+     [
+      2001,
+      79.05302998830197
+     ],
+     [
+      2002,
+      79.58511747448085
+     ],
+     [
+      2003,
+      79.63906490807918
+     ],
+     [
+      2004,
+      80.05245518809551
+     ],
+     [
+      2005,
+      80.35953968810787
+     ],
+     [
+      2006,
+      80.599939677086
+     ],
+     [
+      2007,
+      80.98293928290154
+     ],
+     [
+      2008,
+      81.24440679765142
+     ],
+     [
+      2009,
+      81.06874721095967
+     ],
+     [
+      2010,
+      80.9987139362388
+     ],
+     [
+      2011,
+      81.0124674618244
+     ],
+     [
+      2012,
+      81.1596863774979
+     ],
+     [
+      2013,
+      81.24093150154593
+     ],
+     [
+      2014,
+      81.29093929963278
+     ],
+     [
+      2015,
+      81.53098128728833
+     ],
+     [
+      2016,
+      81.6618286795614
+     ],
+     [
+      2017,
+      81.94822401129584
+     ],
+     [
+      2018,
+      82.14295043611688
+     ],
+     [
+      2019,
+      82.2879923729352
+     ],
+     [
+      2020,
+      82.42878839131698
+     ],
+     [
+      2021,
+      82.66579129314535
+     ],
+     [
+      2022,
+      82.99433662379381
+     ],
+     [
+      2023,
+      83.18786231418085
+     ],
+     [
+      2024,
+      83.26655021223497
+     ],
+     [
+      2025,
+      83.33576613516345
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2000,
+      61.847837273396735
+     ],
+     [
+      2001,
+      61.84311383238068
+     ],
+     [
+      2002,
+      61.72549482932037
+     ],
+     [
+      2003,
+      61.93907057196029
+     ],
+     [
+      2004,
+      62.21453960732772
+     ],
+     [
+      2005,
+      62.484067421279114
+     ],
+     [
+      2006,
+      63.04394053245411
+     ],
+     [
+      2007,
+      63.792380745730775
+     ],
+     [
+      2008,
+      63.99832332781279
+     ],
+     [
+      2009,
+      63.738386313464815
+     ],
+     [
+      2010,
+      64.09923661299008
+     ],
+     [
+      2011,
+      64.32081765110608
+     ],
+     [
+      2012,
+      64.54589694075969
+     ],
+     [
+      2013,
+      64.62417286841882
+     ],
+     [
+      2014,
+      64.90253385772148
+     ],
+     [
+      2015,
+      64.45668372762131
+     ],
+     [
+      2016,
+      64.21005192280752
+     ],
+     [
+      2017,
+      63.665907755937184
+     ],
+     [
+      2018,
+      63.33072615666025
+     ],
+     [
+      2019,
+      63.36123522268276
+     ],
+     [
+      2020,
+      62.80257336190512
+     ],
+     [
+      2021,
+      62.23749053145684
+     ],
+     [
+      2022,
+      63.009977950340634
+     ],
+     [
+      2023,
+      63.836768346402636
+     ],
+     [
+      2024,
+      64.28309030303986
+     ],
+     [
+      2025,
+      64.3882955635589
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2000,
+      52.57706205038688
+     ],
+     [
+      2001,
+      52.830277192740986
+     ],
+     [
+      2002,
+      54.11157186265824
+     ],
+     [
+      2003,
+      53.977764011825755
+     ],
+     [
+      2004,
+      53.3466303385238
+     ],
+     [
+      2005,
+      55.26061829184205
+     ],
+     [
+      2006,
+      55.98229497860232
+     ],
+     [
+      2007,
+      55.80921133589705
+     ],
+     [
+      2008,
+      56.18961541123207
+     ],
+     [
+      2009,
+      56.42001641153835
+     ],
+     [
+      2010,
+      56.906679985273854
+     ],
+     [
+      2011,
+      57.25576202229748
+     ],
+     [
+      2012,
+      57.904411069431376
+     ],
+     [
+      2013,
+      57.96936176112595
+     ],
+     [
+      2014,
+      58.08681893105981
+     ],
+     [
+      2015,
+      58.42902568360089
+     ],
+     [
+      2016,
+      58.905305069580834
+     ],
+     [
+      2017,
+      59.07044706587795
+     ],
+     [
+      2018,
+      59.594957898272455
+     ],
+     [
+      2019,
+      58.85179643775681
+     ],
+     [
+      2020,
+      59.294299058756025
+     ],
+     [
+      2021,
+      59.79126060153177
+     ],
+     [
+      2022,
+      60.47079712249085
+     ],
+     [
+      2023,
+      60.63533563008729
+     ],
+     [
+      2024,
+      60.764960335131825
+     ],
+     [
+      2025,
+      60.97274784580976
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      91.20458139394383
+     ],
+     [
+      2001,
+      91.35688829214779
+     ],
+     [
+      2002,
+      91.45122716613861
+     ],
+     [
+      2003,
+      91.23167377633185
+     ],
+     [
+      2004,
+      91.21971119725178
+     ],
+     [
+      2005,
+      91.29786237090306
+     ],
+     [
+      2006,
+      91.38781943541402
+     ],
+     [
+      2007,
+      91.53790380412278
+     ],
+     [
+      2008,
+      91.70621031424075
+     ],
+     [
+      2009,
+      91.56580127350169
+     ],
+     [
+      2010,
+      91.63555493827923
+     ],
+     [
+      2011,
+      91.85238237274852
+     ],
+     [
+      2012,
+      91.92905039427475
+     ],
+     [
+      2013,
+      92.06889814586324
+     ],
+     [
+      2014,
+      92.23373825968646
+     ],
+     [
+      2015,
+      92.24211510792325
+     ],
+     [
+      2016,
+      92.3066318079276
+     ],
+     [
+      2017,
+      92.43098275457731
+     ],
+     [
+      2018,
+      92.38000272491858
+     ],
+     [
+      2019,
+      92.57065692985098
+     ],
+     [
+      2020,
+      92.73784330732882
+     ],
+     [
+      2021,
+      92.605430810605
+     ],
+     [
+      2022,
+      92.9208391791163
+     ],
+     [
+      2023,
+      93.1217214949043
+     ],
+     [
+      2024,
+      93.04262683248305
+     ],
+     [
+      2025,
+      93.15598839918933
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      17.91444196765721
+     ],
+     [
+      2001,
+      18.033857785259958
+     ],
+     [
+      2002,
+      18.090816844165182
+     ],
+     [
+      2003,
+      18.190291249348597
+     ],
+     [
+      2004,
+      18.354582389163916
+     ],
+     [
+      2005,
+      18.512096667922478
+     ],
+     [
+      2006,
+      18.68946016159325
+     ],
+     [
+      2007,
+      18.932014784608274
+     ],
+     [
+      2008,
+      19.103376458405016
+     ],
+     [
+      2009,
+      19.322695193137783
+     ],
+     [
+      2010,
+      19.585235130040726
+     ],
+     [
+      2011,
+      20.636662829764774
+     ],
+     [
+      2012,
+      21.693395322617942
+     ],
+     [
+      2013,
+      22.086732587301263
+     ],
+     [
+      2014,
+      22.540298789314292
+     ],
+     [
+      2015,
+      23.028052006550727
+     ],
+     [
+      2016,
+      23.568184478415482
+     ],
+     [
+      2017,
+      24.175703580333835
+     ],
+     [
+      2018,
+      24.689859886410805
+     ],
+     [
+      2019,
+      25.170421452608164
+     ],
+     [
+      2020,
+      25.100465361155496
+     ],
+     [
+      2021,
+      25.510025234227292
+     ],
+     [
+      2022,
+      25.303986764347357
+     ],
+     [
+      2023,
+      25.84601029774613
+     ],
+     [
+      2024,
+      26.465087437935775
+     ],
+     [
+      2025,
+      26.930721787650718
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      19.351719904462318
+     ],
+     [
+      2001,
+      19.419314948842285
+     ],
+     [
+      2002,
+      19.550622610302828
+     ],
+     [
+      2003,
+      19.69296575621538
+     ],
+     [
+      2004,
+      19.87239686167033
+     ],
+     [
+      2005,
+      20.003511187136706
+     ],
+     [
+      2006,
+      20.20413362005824
+     ],
+     [
+      2007,
+      20.517457182602396
+     ],
+     [
+      2008,
+      20.754167112135296
+     ],
+     [
+      2009,
+      20.871395018026703
+     ],
+     [
+      2010,
+      20.96221074226696
+     ],
+     [
+      2011,
+      21.16019023008883
+     ],
+     [
+      2012,
+      21.390561816842638
+     ],
+     [
+      2013,
+      21.710100441982988
+     ],
+     [
+      2014,
+      22.034202798955548
+     ],
+     [
+      2015,
+      22.32096023283633
+     ],
+     [
+      2016,
+      22.42022786170407
+     ],
+     [
+      2017,
+      22.564104765280195
+     ],
+     [
+      2018,
+      22.717528719989666
+     ],
+     [
+      2019,
+      22.74532442392422
+     ],
+     [
+      2020,
+      21.78846952941649
+     ],
+     [
+      2021,
+      22.09125313399712
+     ],
+     [
+      2022,
+      22.36608386233826
+     ],
+     [
+      2023,
+      21.96334148093142
+     ],
+     [
+      2024,
+      22.152725512485247
+     ],
+     [
+      2025,
+      22.333460401384496
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      48.43660637846183
+     ],
+     [
+      2001,
+      48.70109780816967
+     ],
+     [
+      2002,
+      48.88871450124247
+     ],
+     [
+      2003,
+      48.972259650428725
+     ],
+     [
+      2004,
+      49.33361128859017
+     ],
+     [
+      2005,
+      49.77622902829009
+     ],
+     [
+      2006,
+      50.229040411209176
+     ],
+     [
+      2007,
+      50.62064620989351
+     ],
+     [
+      2008,
+      50.987861943295485
+     ],
+     [
+      2009,
+      50.98886721760907
+     ],
+     [
+      2010,
+      51.270097392869054
+     ],
+     [
+      2011,
+      51.72467455407147
+     ],
+     [
+      2012,
+      52.24497079264919
+     ],
+     [
+      2013,
+      52.425976765421915
+     ],
+     [
+      2014,
+      52.76244706928026
+     ],
+     [
+      2015,
+      53.13304591262627
+     ],
+     [
+      2016,
+      53.368117317744975
+     ],
+     [
+      2017,
+      53.56972315468949
+     ],
+     [
+      2018,
+      53.73484850854875
+     ],
+     [
+      2019,
+      53.80401364218321
+     ],
+     [
+      2020,
+      53.31752628190092
+     ],
+     [
+      2021,
+      53.38670936662137
+     ],
+     [
+      2022,
+      53.2505945703987
+     ],
+     [
+      2023,
+      53.36118713104913
+     ],
+     [
+      2024,
+      53.525241932900705
+     ],
+     [
+      2025,
+      53.619547270902984
+     ]
+    ]
+   }
+  },
+  "digest": "d709cb63f8aadbdf",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k10": {
+  "tool": "levels",
+  "params": {
+   "series": "GC.TAX.TOTL.GD.ZS"
+  },
+  "inputs": [
+   {
+    "code": "GC.TAX.TOTL.GD.ZS",
+    "sha256": "897e12c56a7c6880818f77dc024db7adb4da1a550bda8def25b6d063757ca2b6",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 13.9991,
+   "World 2024": 13.8637,
+   "East Asia & Pacific 2015": 11.418,
+   "East Asia & Pacific 2022": 10.7664,
+   "Europe & Central Asia 2015": 19.198,
+   "Europe & Central Asia 2024": 19.6576,
+   "Latin America & Caribbean 2015": 13.6689,
+   "Latin America & Caribbean 2024": 14.7177,
+   "North America 2015": 11.2859,
+   "North America 2024": 11.0209,
+   "South Asia 2015": 10.498,
+   "South Asia 2022": 6.9462,
+   "Low income 2015": 9.9456,
+   "Low income 2016": 9.9256,
+   "Lower middle income 2015": 11.3642,
+   "Lower middle income 2018": 12.0938,
+   "Upper middle income 2015": 11.4184,
+   "Upper middle income 2024": 10.4122,
+   "High income 2015": 15.2851,
+   "High income 2024": 15.2635,
+   "countries reporting 2024": 93
+  },
+  "summary": "Tax revenue (% of GDP)\nWorld: 13.9991 (2015) -> 13.8637 (2024)\nEast Asia & Pacific: 11.418 (2015) -> 10.7664 (2022)\nEurope & Central Asia: 19.198 (2015) -> 19.6576 (2024)\nLatin America & Caribbean: 13.6689 (2015) -> 14.7177 (2024)\nNorth America: 11.2859 (2015) -> 11.0209 (2024)\nSouth Asia: 10.498 (2015) -> 6.9462 (2022)\nLow income: 9.9456 (2015) -> 9.9256 (2016)\nLower middle income: 11.3642 (2015) -> 12.0938 (2018)\nUpper middle income: 11.4184 (2015) -> 10.4122 (2024)\nHigh income: 15.2851 (2015) -> 15.2635 (2024)\ncountries reporting in 2024: 93",
+  "figure": {
+   "kind": "lines",
+   "title": "Tax revenue (% of GDP)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      11.123330538472928
+     ],
+     [
+      2006,
+      11.55252880986318
+     ],
+     [
+      2007,
+      12.080099508698327
+     ],
+     [
+      2008,
+      12.402269015022517
+     ],
+     [
+      2009,
+      12.047994535335667
+     ],
+     [
+      2010,
+      11.841032188841002
+     ],
+     [
+      2011,
+      12.029203553962896
+     ],
+     [
+      2012,
+      12.073622112410344
+     ],
+     [
+      2013,
+      11.905397552190944
+     ],
+     [
+      2014,
+      11.673470667937744
+     ],
+     [
+      2015,
+      11.418023914281791
+     ],
+     [
+      2016,
+      11.31641846712299
+     ],
+     [
+      2017,
+      11.55814765458837
+     ],
+     [
+      2018,
+      11.469771877747709
+     ],
+     [
+      2019,
+      11.086919476591829
+     ],
+     [
+      2020,
+      10.625219598508629
+     ],
+     [
+      2021,
+      10.76391800949893
+     ],
+     [
+      2022,
+      10.766358520280502
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      19.921558781479703
+     ],
+     [
+      2001,
+      19.621202105580096
+     ],
+     [
+      2002,
+      19.11783764061591
+     ],
+     [
+      2003,
+      18.893281321051116
+     ],
+     [
+      2004,
+      18.907522828849157
+     ],
+     [
+      2005,
+      19.53164021871321
+     ],
+     [
+      2006,
+      19.818896163443597
+     ],
+     [
+      2007,
+      20.023297819098453
+     ],
+     [
+      2008,
+      19.63987613987994
+     ],
+     [
+      2009,
+      18.5368851516176
+     ],
+     [
+      2010,
+      18.914003381504372
+     ],
+     [
+      2011,
+      19.134136199593353
+     ],
+     [
+      2012,
+      19.22341579372767
+     ],
+     [
+      2013,
+      19.468001899762168
+     ],
+     [
+      2014,
+      19.47326148336475
+     ],
+     [
+      2015,
+      19.19796839730432
+     ],
+     [
+      2016,
+      19.092975110659722
+     ],
+     [
+      2017,
+      19.27334016111057
+     ],
+     [
+      2018,
+      19.402879834985313
+     ],
+     [
+      2019,
+      19.326159435035677
+     ],
+     [
+      2020,
+      19.005997500021714
+     ],
+     [
+      2021,
+      19.579626008831916
+     ],
+     [
+      2022,
+      19.66848043820215
+     ],
+     [
+      2023,
+      19.575170012740497
+     ],
+     [
+      2024,
+      19.657620322852814
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      13.054488359123981
+     ],
+     [
+      2011,
+      13.544286331979846
+     ],
+     [
+      2012,
+      13.233063724903886
+     ],
+     [
+      2013,
+      13.221014342712841
+     ],
+     [
+      2014,
+      13.138533442833078
+     ],
+     [
+      2015,
+      13.668940461086024
+     ],
+     [
+      2016,
+      13.722924124288111
+     ],
+     [
+      2017,
+      13.392877351358694
+     ],
+     [
+      2018,
+      13.495197738766244
+     ],
+     [
+      2019,
+      13.456685050303363
+     ],
+     [
+      2020,
+      13.112728034142174
+     ],
+     [
+      2021,
+      13.95256389115012
+     ],
+     [
+      2022,
+      14.272874843371183
+     ],
+     [
+      2023,
+      14.05578948784247
+     ],
+     [
+      2024,
+      14.717704835542657
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      13.131898201269404
+     ],
+     [
+      2001,
+      12.056102888298554
+     ],
+     [
+      2002,
+      10.167656576994244
+     ],
+     [
+      2003,
+      9.718390317589465
+     ],
+     [
+      2004,
+      9.8625257573734
+     ],
+     [
+      2005,
+      10.90522116162435
+     ],
+     [
+      2006,
+      11.48443336363809
+     ],
+     [
+      2007,
+      11.464468625351515
+     ],
+     [
+      2008,
+      10.456671663979536
+     ],
+     [
+      2009,
+      8.27925029193916
+     ],
+     [
+      2010,
+      8.833829876890926
+     ],
+     [
+      2011,
+      9.732302928325675
+     ],
+     [
+      2012,
+      9.92618198663887
+     ],
+     [
+      2013,
+      10.559550629368786
+     ],
+     [
+      2014,
+      10.97732380260905
+     ],
+     [
+      2015,
+      11.285876090053879
+     ],
+     [
+      2016,
+      10.994707865928367
+     ],
+     [
+      2017,
+      11.598493588362588
+     ],
+     [
+      2018,
+      10.196611222230215
+     ],
+     [
+      2019,
+      10.128702182110414
+     ],
+     [
+      2020,
+      10.432100834818232
+     ],
+     [
+      2021,
+      11.612760479682583
+     ],
+     [
+      2022,
+      12.703722092062902
+     ],
+     [
+      2023,
+      10.88414727414286
+     ],
+     [
+      2024,
+      11.020918178603688
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      9.021051642099183
+     ],
+     [
+      2001,
+      8.18722566659978
+     ],
+     [
+      2002,
+      8.69362897701967
+     ],
+     [
+      2003,
+      9.051146841746029
+     ],
+     [
+      2004,
+      9.49094289846787
+     ],
+     [
+      2005,
+      9.957285114536418
+     ],
+     [
+      2006,
+      10.891826537885272
+     ],
+     [
+      2007,
+      11.736228262125266
+     ],
+     [
+      2008,
+      10.780894083744691
+     ],
+     [
+      2009,
+      9.742140118884025
+     ],
+     [
+      2010,
+      10.231549127099825
+     ],
+     [
+      2011,
+      10.099425327310863
+     ],
+     [
+      2012,
+      10.68229955163862
+     ],
+     [
+      2013,
+      10.834586500541086
+     ],
+     [
+      2014,
+      9.925036474165061
+     ],
+     [
+      2015,
+      10.498012786115469
+     ],
+     [
+      2016,
+      10.914723037219742
+     ],
+     [
+      2017,
+      11.124737259984043
+     ],
+     [
+      2018,
+      11.732826921234086
+     ],
+     [
+      2022,
+      6.946151642592238
+     ]
+    ],
+    "World": [
+     [
+      2002,
+      14.580405049741922
+     ],
+     [
+      2003,
+      14.383803692586564
+     ],
+     [
+      2004,
+      14.495828067459177
+     ],
+     [
+      2005,
+      14.076905392145473
+     ],
+     [
+      2006,
+      14.540244418119052
+     ],
+     [
+      2007,
+      14.77089100104822
+     ],
+     [
+      2008,
+      14.317526724974153
+     ],
+     [
+      2009,
+      13.078366923748527
+     ],
+     [
+      2010,
+      13.336357860189032
+     ],
+     [
+      2011,
+      13.68140786865541
+     ],
+     [
+      2012,
+      13.770980472914529
+     ],
+     [
+      2013,
+      14.002017127146916
+     ],
+     [
+      2014,
+      13.995469891860347
+     ],
+     [
+      2015,
+      13.999129840444194
+     ],
+     [
+      2016,
+      13.880483378502715
+     ],
+     [
+      2017,
+      14.164771821400242
+     ],
+     [
+      2018,
+      13.85559019278925
+     ],
+     [
+      2019,
+      13.76835011836496
+     ],
+     [
+      2020,
+      13.664114807889545
+     ],
+     [
+      2021,
+      14.33242687490295
+     ],
+     [
+      2022,
+      14.500936496895948
+     ],
+     [
+      2023,
+      13.891446242473231
+     ],
+     [
+      2024,
+      13.863748564828155
+     ]
+    ]
+   }
+  },
+  "digest": "b95d53df13d7c3e4",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k11": {
+  "tool": "levels",
+  "params": {
+   "series": "per_allsp.cov_pop_tot"
+  },
+  "inputs": [
+   {
+    "code": "per_allsp.cov_pop_tot",
+    "sha256": "44db58045781b2f53eddaede0c7e08138a4c7d152824ba0045872168d9172582",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2021": 56.2647,
+   "East Asia & Pacific 2021": 61.5153,
+   "Europe & Central Asia 2021": 63.7314,
+   "Latin America & Caribbean 2021": 54.5295,
+   "Middle East, North Africa, Afghanistan & Pakistan 2021": 50.644,
+   "South Asia 2021": 72.5427,
+   "Low income 2021": 18.2813,
+   "Lower middle income 2021": 55.1118,
+   "Upper middle income 2021": 62.2174,
+   "High income 2021": 77.8267,
+   "countries reporting 2023": 1
+  },
+  "summary": "Coverage of social protection and labor programs (% of population)\nWorld: 56.2647 (2021) -> 56.2647 (2021)\nEast Asia & Pacific: 61.5153 (2021) -> 61.5153 (2021)\nEurope & Central Asia: 63.7314 (2021) -> 63.7314 (2021)\nLatin America & Caribbean: 54.5295 (2021) -> 54.5295 (2021)\nMiddle East, North Africa, Afghanistan & Pakistan: 50.644 (2021) -> 50.644 (2021)\nSouth Asia: 72.5427 (2021) -> 72.5427 (2021)\nLow income: 18.2813 (2021) -> 18.2813 (2021)\nLower middle income: 55.1118 (2021) -> 55.1118 (2021)\nUpper middle income: 62.2174 (2021) -> 62.2174 (2021)\nHigh income: 77.8267 (2021) -> 77.8267 (2021)\ncountries reporting in 2023: 1",
+  "figure": {
+   "kind": "lines",
+   "title": "Coverage of social protection and labor programs (% of population)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2021,
+      61.5152893066406
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2021,
+      63.7313919067383
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2021,
+      54.5294761657715
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2021,
+      50.6439552307129
+     ]
+    ],
+    "South Asia": [
+     [
+      2021,
+      72.5427322387695
+     ]
+    ],
+    "World": [
+     [
+      2021,
+      56.2646598815918
+     ]
+    ]
+   }
+  },
+  "digest": "3b3eeb2c4ad69c29",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k12": {
+  "tool": "levels",
+  "params": {
+   "series": "per_allsp.ben_q1_tot"
+  },
+  "inputs": [
+   {
+    "code": "per_allsp.ben_q1_tot",
+    "sha256": "00231d0f1999a9c0a28d7aa1df14f22ef5e3fe652688ad7a74bf99ad57fbe510",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2023": 1
+  },
+  "summary": "Benefit incidence of social protection and labor programs to poorest quintile (% of total SPL benefits)\n\ncountries reporting in 2023: 1",
+  "figure": {
+   "kind": "lines",
+   "title": "Benefit incidence of social protection and labor programs to poorest quintile (% of total SPL benefits)",
+   "series": {}
+  },
+  "digest": "bb8c4c75147a7229",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k13": {
+  "tool": "levels",
+  "params": {
+   "series": "per_allsp.adq_pop_tot"
+  },
+  "inputs": [
+   {
+    "code": "per_allsp.adq_pop_tot",
+    "sha256": "7d18617291cece93ed00a15eaca3c16983b6001905f6dbab5d7c51954eba51b7",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2023": 1
+  },
+  "summary": "Adequacy of social protection and labor programs (% of total welfare of beneficiary households)\n\ncountries reporting in 2023: 1",
+  "figure": {
+   "kind": "lines",
+   "title": "Adequacy of social protection and labor programs (% of total welfare of beneficiary households)",
+   "series": {}
+  },
+  "digest": "5c2927b185ac54cc",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-3.k14": {
+  "tool": "trend",
+  "params": {
+   "series": "GC.TAX.TOTL.GD.ZS",
+   "desired": "increase",
+   "target": null,
+   "target_reading": "Tax revenue as a share of GDP, a measure of the fiscal policy target 10.4 names; no number, classed by the compound rate",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "GC.TAX.TOTL.GD.ZS",
+    "sha256": "897e12c56a7c6880818f77dc024db7adb4da1a550bda8def25b6d063757ca2b6",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 27,
+   "population share on track or target met": 0.0809,
+   "countries moderate progress, but acceleration needed": 18,
+   "population share moderate progress, but acceleration needed": 0.0779,
+   "countries marginal progress, and significant acceleration needed": 23,
+   "population share marginal progress, and significant acceleration needed": 0.0843,
+   "countries stagnation": 21,
+   "population share stagnation": 0.0794,
+   "countries regression": 60,
+   "population share regression": 0.6775,
+   "countries assessed": 149
+  },
+  "summary": "Trend to target of Tax revenue (% of GDP) (target none by 2030, increase):\ncountries by class: on track or target met: 27 (8.1% of their population); moderate progress, but acceleration needed: 18 (7.8% of their population); marginal progress, and significant acceleration needed: 23 (8.4% of their population); stagnation: 21 (7.9% of their population); regression: 60 (67.8% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Tax revenue (% of GDP)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      11.123330538472928
+     ],
+     [
+      2006,
+      11.55252880986318
+     ],
+     [
+      2007,
+      12.080099508698327
+     ],
+     [
+      2008,
+      12.402269015022517
+     ],
+     [
+      2009,
+      12.047994535335667
+     ],
+     [
+      2010,
+      11.841032188841002
+     ],
+     [
+      2011,
+      12.029203553962896
+     ],
+     [
+      2012,
+      12.073622112410344
+     ],
+     [
+      2013,
+      11.905397552190944
+     ],
+     [
+      2014,
+      11.673470667937744
+     ],
+     [
+      2015,
+      11.418023914281791
+     ],
+     [
+      2016,
+      11.31641846712299
+     ],
+     [
+      2017,
+      11.55814765458837
+     ],
+     [
+      2018,
+      11.469771877747709
+     ],
+     [
+      2019,
+      11.086919476591829
+     ],
+     [
+      2020,
+      10.625219598508629
+     ],
+     [
+      2021,
+      10.76391800949893
+     ],
+     [
+      2022,
+      10.766358520280502
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      19.921558781479703
+     ],
+     [
+      2001,
+      19.621202105580096
+     ],
+     [
+      2002,
+      19.11783764061591
+     ],
+     [
+      2003,
+      18.893281321051116
+     ],
+     [
+      2004,
+      18.907522828849157
+     ],
+     [
+      2005,
+      19.53164021871321
+     ],
+     [
+      2006,
+      19.818896163443597
+     ],
+     [
+      2007,
+      20.023297819098453
+     ],
+     [
+      2008,
+      19.63987613987994
+     ],
+     [
+      2009,
+      18.5368851516176
+     ],
+     [
+      2010,
+      18.914003381504372
+     ],
+     [
+      2011,
+      19.134136199593353
+     ],
+     [
+      2012,
+      19.22341579372767
+     ],
+     [
+      2013,
+      19.468001899762168
+     ],
+     [
+      2014,
+      19.47326148336475
+     ],
+     [
+      2015,
+      19.19796839730432
+     ],
+     [
+      2016,
+      19.092975110659722
+     ],
+     [
+      2017,
+      19.27334016111057
+     ],
+     [
+      2018,
+      19.402879834985313
+     ],
+     [
+      2019,
+      19.326159435035677
+     ],
+     [
+      2020,
+      19.005997500021714
+     ],
+     [
+      2021,
+      19.579626008831916
+     ],
+     [
+      2022,
+      19.66848043820215
+     ],
+     [
+      2023,
+      19.575170012740497
+     ],
+     [
+      2024,
+      19.657620322852814
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      13.054488359123981
+     ],
+     [
+      2011,
+      13.544286331979846
+     ],
+     [
+      2012,
+      13.233063724903886
+     ],
+     [
+      2013,
+      13.221014342712841
+     ],
+     [
+      2014,
+      13.138533442833078
+     ],
+     [
+      2015,
+      13.668940461086024
+     ],
+     [
+      2016,
+      13.722924124288111
+     ],
+     [
+      2017,
+      13.392877351358694
+     ],
+     [
+      2018,
+      13.495197738766244
+     ],
+     [
+      2019,
+      13.456685050303363
+     ],
+     [
+      2020,
+      13.112728034142174
+     ],
+     [
+      2021,
+      13.95256389115012
+     ],
+     [
+      2022,
+      14.272874843371183
+     ],
+     [
+      2023,
+      14.05578948784247
+     ],
+     [
+      2024,
+      14.717704835542657
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      13.131898201269404
+     ],
+     [
+      2001,
+      12.056102888298554
+     ],
+     [
+      2002,
+      10.167656576994244
+     ],
+     [
+      2003,
+      9.718390317589465
+     ],
+     [
+      2004,
+      9.8625257573734
+     ],
+     [
+      2005,
+      10.90522116162435
+     ],
+     [
+      2006,
+      11.48443336363809
+     ],
+     [
+      2007,
+      11.464468625351515
+     ],
+     [
+      2008,
+      10.456671663979536
+     ],
+     [
+      2009,
+      8.27925029193916
+     ],
+     [
+      2010,
+      8.833829876890926
+     ],
+     [
+      2011,
+      9.732302928325675
+     ],
+     [
+      2012,
+      9.92618198663887
+     ],
+     [
+      2013,
+      10.559550629368786
+     ],
+     [
+      2014,
+      10.97732380260905
+     ],
+     [
+      2015,
+      11.285876090053879
+     ],
+     [
+      2016,
+      10.994707865928367
+     ],
+     [
+      2017,
+      11.598493588362588
+     ],
+     [
+      2018,
+      10.196611222230215
+     ],
+     [
+      2019,
+      10.128702182110414
+     ],
+     [
+      2020,
+      10.432100834818232
+     ],
+     [
+      2021,
+      11.612760479682583
+     ],
+     [
+      2022,
+      12.703722092062902
+     ],
+     [
+      2023,
+      10.88414727414286
+     ],
+     [
+      2024,
+      11.020918178603688
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      9.021051642099183
+     ],
+     [
+      2001,
+      8.18722566659978
+     ],
+     [
+      2002,
+      8.69362897701967
+     ],
+     [
+      2003,
+      9.051146841746029
+     ],
+     [
+      2004,
+      9.49094289846787
+     ],
+     [
+      2005,
+      9.957285114536418
+     ],
+     [
+      2006,
+      10.891826537885272
+     ],
+     [
+      2007,
+      11.736228262125266
+     ],
+     [
+      2008,
+      10.780894083744691
+     ],
+     [
+      2009,
+      9.742140118884025
+     ],
+     [
+      2010,
+      10.231549127099825
+     ],
+     [
+      2011,
+      10.099425327310863
+     ],
+     [
+      2012,
+      10.68229955163862
+     ],
+     [
+      2013,
+      10.834586500541086
+     ],
+     [
+      2014,
+      9.925036474165061
+     ],
+     [
+      2015,
+      10.498012786115469
+     ],
+     [
+      2016,
+      10.914723037219742
+     ],
+     [
+      2017,
+      11.124737259984043
+     ],
+     [
+      2018,
+      11.732826921234086
+     ],
+     [
+      2022,
+      6.946151642592238
+     ]
+    ],
+    "World": [
+     [
+      2002,
+      14.580405049741922
+     ],
+     [
+      2003,
+      14.383803692586564
+     ],
+     [
+      2004,
+      14.495828067459177
+     ],
+     [
+      2005,
+      14.076905392145473
+     ],
+     [
+      2006,
+      14.540244418119052
+     ],
+     [
+      2007,
+      14.77089100104822
+     ],
+     [
+      2008,
+      14.317526724974153
+     ],
+     [
+      2009,
+      13.078366923748527
+     ],
+     [
+      2010,
+      13.336357860189032
+     ],
+     [
+      2011,
+      13.68140786865541
+     ],
+     [
+      2012,
+      13.770980472914529
+     ],
+     [
+      2013,
+      14.002017127146916
+     ],
+     [
+      2014,
+      13.995469891860347
+     ],
+     [
+      2015,
+      13.999129840444194
+     ],
+     [
+      2016,
+      13.880483378502715
+     ],
+     [
+      2017,
+      14.164771821400242
+     ],
+     [
+      2018,
+      13.85559019278925
+     ],
+     [
+      2019,
+      13.76835011836496
+     ],
+     [
+      2020,
+      13.664114807889545
+     ],
+     [
+      2021,
+      14.33242687490295
+     ],
+     [
+      2022,
+      14.500936496895948
+     ],
+     [
+      2023,
+      13.891446242473231
+     ],
+     [
+      2024,
+      13.863748564828155
+     ]
+    ]
+   },
+   "target": null
+  },
+  "digest": "d72ae715b136f091",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ }
+}

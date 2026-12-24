@@ -1,0 +1,16 @@
+{
+ "c06-1.r1": {
+  "tool": "coverage",
+  "params": {
+   "series": "GD_WBL_OVL_LAW"
+  },
+  "facts": {
+   "countries reporting 2025": 189,
+   "countries reporting in any year": 189
+  },
+  "summary": "WBL: Legal Framework Index (scale 0-100): countries reporting by year 2025: 189; aggregates: HIC, LIC, LMC, SAS, UMC, WLD",
+  "by": "birchwood/analyst-2",
+  "replicated_by": null,
+  "figure": null
+ }
+}

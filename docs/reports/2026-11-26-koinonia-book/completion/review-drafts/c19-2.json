@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk 2", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 5", "what": "'The international shelf contains national completion values for 11 countries in 2025; the latest regional completion value belongs to 2024' sets a 2025 count (c19-2.k1: countries reporting 2025 = 11) beside a 2024 aggregate whose own count the section never gives, so the reader cannot judge how many countries stand behind 97.3%. Run coverage on SE.SEC.CMPT.LO.ZS and state the 2024 count; the 182 labour values are ILO modelled estimates, which 'carries values' should say."},
+  {"severity": "minor", "where": "paragraphs 1, 2 and 7", "what": "Target 4.1 asks that all children complete primary and secondary education; the section reads only lower secondary completion and writes that it 'rose towards universal coverage'. Say that primary and upper secondary completion are not assessed, in the text or in the gaps, so that the finding is not read as the target nearly met."},
+  {"severity": "minor", "where": "paragraph 4", "what": "Target 8.2 has no number and the section names no reading of it. It compares only the 2025 levels (49219.4 against the world's 50671.7) and leaves out the pace, which answers the question: the region rose from 33563.5 to 49219.4 while the world rose from 42386.2 (c19-2.k3: World 2015) to 50671.7. Figures of this size should carry thousands separators (33,563.5)."}
+ ]}

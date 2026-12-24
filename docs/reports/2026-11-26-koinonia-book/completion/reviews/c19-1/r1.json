@@ -1,0 +1,32 @@
+{
+ "by": {
+  "agent": "Claude Code review desk 2",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "paragraph 5",
+   "what": "The contrast of coverage compares different years: 'In 2025 the shelf records national values for only 4 countries worldwide' (c19-1.k1: countries reporting 2025 = 4) against 'the child mortality series records national values for 196 countries in 2024' (c19-1.k3: countries reporting 2024 = 196). The 2024 poverty headcount the paragraph discusses rests on a different count from the 2025 one, so the contrast overstates the gap; the 196 under-five values are also modelled estimates (UN IGME), which 'records national values' does not say."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 3",
+   "what": "Target 2.2 names the internationally agreed stunting targets for 2025, but the section states no reading of them and runs no trend: 'moved from 14.5% in 2015 to 13.31% in 2024' and 'changed more slowly' leave the question of the region's pace against the target unanswered. Name the reading (for instance a 40% fall in the number stunted) or say why none is used."
+  },
+  {
+   "severity": "minor",
+   "where": "proposal 1",
+   "what": "The purchasing-power standard and the regional poverty aggregates are set and compiled by the World Bank as custodian; the proposal addresses only national statistical offices. Address the regional inputs and nowcast years to the custodian, and the survey dates to the offices."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraphs 1 and 7",
+   "what": "Several sentences carry no evidence ('The distinction matters for a family whose income has risen above the poverty line'; 'whose circumstances a regional estimate can conceal'), while the text stands at 723 of 900 words asked; the space would serve a reading of target 3.2 against countries or of the stunting benchmark."
+  }
+ ],
+ "of version": "fd37f790b25cddf9"
+}

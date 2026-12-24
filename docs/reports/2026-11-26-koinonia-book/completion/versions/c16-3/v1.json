@@ -1,0 +1,99 @@
+{
+ "digest": "1d2c4cb920cf0162",
+ "body": {
+  "text": "The shelf contains separate counts of threatened mammals, birds, fish and higher plants. Its entries labelled World for 2017 are 3,434 for mammals, 4,584 for birds, 8,233 for fish and 15,735 for higher plants. These are the values of the published aggregates. Before interpreting them as a count of distinct species globally, a reader would need the aggregation rule and the underlying species lists. A species present in several countries may generate several national records. Adding country counts without a common identifier can therefore count the same species repeatedly.\n\nThere is a further difficulty with time. For each group the first and last World observations returned by the bench are the same observation in the same year. Their numerical equality contains no evidence about change. Regional and national records do supply later snapshots, but the published world figure cannot be advanced by attaching one region's percentage change to it. Doing so would assume comparable changes elsewhere as well as equivalent assessment coverage. The global question of whether risk rose or fell after that observation remains open in these series.\n\nEast Asia & Pacific illustrates what the later snapshots can show. Its mammal count rose from 934 in 2018 to 1,031 in 2022. The corresponding bird counts were 1,224 and 1,244. The higher plant count moved from 3,799 to 7,598. These are different changes in the numbers recorded in the threatened categories. A rise can accompany an increase in extinction risk among previously assessed species, the first assessment of species already at risk, or a change in taxonomy. The counts supply no division among these explanations.\n\nLatin America & Caribbean gives a useful example in the opposite direction. Its bird series went from 1,117 to 992, while its higher plant series went from 5,439 to 9,805. A smaller threatened list could reflect a genuine improvement for some species. It could also reflect corrections to range or classification, or movement out of the threatened categories following extinction. The policy interpretation of those transitions would be entirely different. A conservation authority needs the reason for each status transition before treating a falling count as evidence of recovery.\n\nEven comparisons at a common date have a denominator problem. A country with a rich native flora and extensive assessment may report many threatened species. A country with fewer recorded species or a shorter history of assessment may report fewer. The ranking alone cannot distinguish the fraction of the native flora in danger from the success of its documentation. Reporting both the number assessed and the number eligible for assessment would make this distinction visible. Endemic and shared species also call for different geographical interpretation, especially when neighbouring countries report threats to the same population.\n\nThe mammal series had 215 reporting countries in its earlier national snapshot and 215 in the later one. That breadth supports the comparison of recorded observations. Country coverage and species coverage are nevertheless different quantities. An entry for a country can exist even where some national species groups have received much more survey effort than others. An unchanged country count also supplies no information about the distribution of survey dates or the quality of the field evidence underlying the classifications.\n\nAn account of the target would ideally start with the species assessed at comparable dates, retain their identities, and distinguish genuine status changes from new information. The complete lists would still be needed for decisions about protection. An apparent deterioration in the complete list caused by the addition of long-overlooked threatened species is valuable new information for setting priorities. It carries a different meaning for the trend in extinction risk among species already followed. Keeping both views would let the count serve conservation planning while supporting a defensible assessment of progress over time.",
+  "claims": [
+   {
+    "fact": "c16-3.k1: World 2017",
+    "value": "3,434"
+   },
+   {
+    "fact": "c16-3.k2: World 2017",
+    "value": "4,584"
+   },
+   {
+    "fact": "c16-3.k4: World 2017",
+    "value": "8,233"
+   },
+   {
+    "fact": "c16-3.k3: World 2017",
+    "value": "15,735"
+   },
+   {
+    "fact": "c16-3.k1: East Asia & Pacific 2018",
+    "value": "934"
+   },
+   {
+    "fact": "c16-3.k1: East Asia & Pacific 2022",
+    "value": "1,031"
+   },
+   {
+    "fact": "c16-3.k2: East Asia & Pacific 2018",
+    "value": "1,224"
+   },
+   {
+    "fact": "c16-3.k2: East Asia & Pacific 2022",
+    "value": "1,244"
+   },
+   {
+    "fact": "c16-3.k3: East Asia & Pacific 2018",
+    "value": "3,799"
+   },
+   {
+    "fact": "c16-3.k3: East Asia & Pacific 2022",
+    "value": "7,598"
+   },
+   {
+    "fact": "c16-3.k2: Latin America & Caribbean 2018",
+    "value": "1,117"
+   },
+   {
+    "fact": "c16-3.k2: Latin America & Caribbean 2022",
+    "value": "992"
+   },
+   {
+    "fact": "c16-3.k3: Latin America & Caribbean 2018",
+    "value": "5,439"
+   },
+   {
+    "fact": "c16-3.k3: Latin America & Caribbean 2022",
+    "value": "9,805"
+   },
+   {
+    "fact": "c16-3.k5: countries reporting 2018",
+    "value": "215"
+   },
+   {
+    "fact": "c16-3.k5: countries reporting 2022",
+    "value": "215"
+   }
+  ],
+  "series": [
+   "EN.MAM.THRD.NO",
+   "EN.BIR.THRD.NO",
+   "EN.HPT.THRD.NO",
+   "EN.FSH.THRD.NO"
+  ],
+  "figures": [
+   "c16-3.k1",
+   "c16-3.k3"
+  ],
+  "proposals": [
+   "Biodiversity custodians should publish species identifiers, assessment dates and reasons for status changes alongside country totals, allowing duplicate occurrences and revised assessments to be identified.",
+   "National agencies should report assessed and eligible species by taxonomic group and publish a comparison restricted to repeatedly assessed species alongside the full list."
+  ],
+  "gaps": "World entries are single-year observations and do not supply a world trend. Counts lack denominators for assessment coverage, transition histories and identifiers needed to deduplicate species across countries.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 622,
+  "claims": 16
+ }
+}

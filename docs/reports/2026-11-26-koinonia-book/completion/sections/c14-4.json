@@ -1,0 +1,58 @@
+{
+ "text": "The commitment was for developed-country parties to mobilise jointly one hundred billion United States dollars annually, from all sources, to address the needs of developing countries. Assessing it requires an annual climate-finance total with rules for identifying eligible providers, recipients, purposes and instruments. The shelf's financial observations describe net flows from named multilateral lending institutions. They do not identify the climate share of each flow, bilateral contributions, or private finance mobilised by public action. They therefore cannot establish whether the collective commitment was met or calculate a shortfall.\n\nThe difference can be illustrated with the International Bank for Reconstruction and Development. The World series for its net financial flows stood at US$12,302,948,000 in 2021 and US$9,369,275,000 in 2025. The International Development Association series recorded US$8,688,822,000 and US$10,271,332,000 at those respective dates. These are current-dollar observations for the institutions' reported net flows, with no climate-purpose breakdown. A water, energy or transport project could contain a qualifying climate component, but its size and eligibility cannot be derived from the lender's name. Adding the institutional amounts would produce neither a total climate contribution nor a lower bound on eligible finance.\n\nNet flows also differ from commitments and gross disbursements. A loan may be approved in one period, disbursed across several periods and repaid later. An institution can continue to finance projects in a recipient economy while repayments on past lending exceed new disbursements. In the South Asia aggregate, the International Bank for Reconstruction and Development series recorded US$-771,665,000 in 2025. The negative sign belongs to the net measure. It says nothing directly about the climate content of current disbursements or the amount of grant finance received from other sources. Applying a climate commitment benchmark to that figure would mix different stages in the financing process.\n\nReporting coverage is uneven as well. The International Development Association series has 100 reporting countries in 2015 and 97 in 2025. The concessional regional development bank series has 89 reporting countries in the later year and no World aggregate in the levels result. Coverage of a particular creditor category reflects both the scope of the data and its lending relationships. It cannot be used as the number of countries that received climate support. Nor does the absence of a creditor observation establish the absence of climate assistance from a bilateral programme or another fund.\n\nAn assessment of the collective goal needs to resolve attribution across intermediaries. A government may contribute funds to a multilateral institution that subsequently disburses a loan for a project with several financiers. Counting the government payment and the entire project disbursement under the same definition could count part of the same resources twice. The account should specify the point at which an eligible flow enters the total, the climate-related share, any adjustment for donor attribution, and how co-financing is handled. Private finance requires a documented basis for linking mobilisation to public action. A private investment in the same sector is insufficient on its own.\n\nFurther questions concern the terms on which support reaches the recipient. A grant, a loan at market terms and a concessional loan with a long maturity may have the same face value and different implications for debt and net resources. Publishing the instrument and financial terms would allow readers to interpret a reported amount under the agreed accounting rule. Recipient records of actual disbursements, project activities and timing would help reconcile provider reports with implementation. The capitalisation of the Green Climate Fund, also named in the target, would require its own record of pledges, confirmed contributions and paid-in resources.\n\nThe multilateral flow series is therefore valuable for understanding parts of the wider financing environment. It identifies the scale, timing and sometimes the reversal of net lending. It can direct investigators to the institutions whose project accounts need examination, while providing no substitute for the climate-specific reconciliation. Reporting the collective outcome requires that reconciliation for each relevant year, with the boundaries and outstanding coverage gaps visible alongside the total.",
+ "claims": [
+  {
+   "fact": "c14-4.k1: World 2021",
+   "value": "12,302,948,000"
+  },
+  {
+   "fact": "c14-4.k1: World 2025",
+   "value": "9,369,275,000"
+  },
+  {
+   "fact": "c14-4.k2: World 2021",
+   "value": "8,688,822,000"
+  },
+  {
+   "fact": "c14-4.k2: World 2025",
+   "value": "10,271,332,000"
+  },
+  {
+   "fact": "c14-4.k1: South Asia 2025",
+   "value": "-771,665,000"
+  },
+  {
+   "fact": "c14-4.k4: countries reporting 2015",
+   "value": "100"
+  },
+  {
+   "fact": "c14-4.k4: countries reporting 2025",
+   "value": "97"
+  },
+  {
+   "fact": "c14-4.k3: countries reporting 2025",
+   "value": "89"
+  }
+ ],
+ "figures": [
+  "c14-4.k1",
+  "c14-4.k2"
+ ],
+ "gaps": "The creditor series contain no climate-purpose attribution, bilateral inventory, private mobilisation record or Green Climate Fund capitalisation account. Their net-flow basis and incomplete recipient coverage prevent a comparison with the collective annual commitment.",
+ "series": [
+  "DT.NFL.MIBR.CD",
+  "DT.NFL.MIDA.CD",
+  "DT.NFL.RDBC.CD"
+ ],
+ "proposals": [
+  "Climate-finance reporting authorities should reconcile project-level climate shares, donor attribution and private mobilisation under a common annual accounting boundary.",
+  "Multilateral development banks should publish commitments, disbursements, repayments and grant terms separately so that net creditor flows cannot be mistaken for climate finance.",
+  "Recipient finance ministries and the Green Climate Fund should report actual receipts and paid-in contributions with dates that can be reconciled to provider records."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

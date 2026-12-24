@@ -1,0 +1,96 @@
+{
+ "digest": "3012b3ffb8ef1174",
+ "body": {
+  "text": "East Asia & Pacific used more renewable energy as a share of final consumption at the end of the regional series than at its beginning. Energy use per unit of output also declined. Over a longer interval, greenhouse gas emissions per person increased, even as population exposure to fine particulate pollution fell. A household exposed to cleaner air and an economy emitting more greenhouse gases per resident can belong to the same region. The pollutants differ, and an average across residents of many countries cannot identify the source of either change.\n\nRenewables supplied 13.0% of final energy consumption in 2015 and 14.8% in 2020. The world share in the latter year was 19.7%. Final consumption includes energy used for heat, transport and other purposes as well as electricity. The measure therefore follows a wider set of activities than renewable power generation. A system can add renewable generating capacity while changes in the demand for fuels in transport or industry alter the final consumption share. The goal calls for a substantial increase in the share. Its text supplies no common numerical endpoint for this region. An increase in the recorded share is evidence in the intended direction, with the scale and composition of the energy transition still open to examination. The world share began at 17.4%. It rose by a larger number of percentage points than the region's share over the common interval. The region therefore finished further below the world share than it began, despite moving in the desired direction.\n\nPrimary energy intensity moved from 5.7 to 5.2 megajoules per purchasing-power-adjusted dollar of output between 2015 and 2021. The lower figure means that the economy used less primary energy per unit of measured output. It leaves open whether individual factories used energy more efficiently, output moved towards less energy-intensive industries, or GDP grew faster than energy supply. A ministry testing the effect of an efficiency standard would need energy use and physical output for the sector covered by that standard. The regional ratio supplies a benchmark for that investigation and a common economic denominator.\n\nTerritorial greenhouse gas emissions excluding land use, land-use change and forestry stood at 8.0 tonnes of carbon dioxide equivalent per person in 2015 and 9.1 tonnes in 2024. The world value for the latest year was 6.4 tonnes. The exclusion matters for a region containing forests, farmland and industrial centres. A per-person territorial account attributes emissions to production within a territory, including production for export. It does not assign emissions embodied in imports to domestic consumers. Nor can the comparison establish whether any particular climate policy reduced emissions against the trajectory that would otherwise have occurred. The world began at 6.33 tonnes per person and changed comparatively little, while the region moved upwards. For the commitment to integrate climate measures into policy, the section treats territorial emissions per resident as an outcome proxy. Verification of policy integration requires dated plans and implementation reports.\n\nMean annual exposure to fine particulate matter fell from 39.0 micrograms per cubic metre in 2015 to 27.3 in 2023. Regional exposure was below the world figure of 32.9 in the last observation. A population-weighted exposure measure gives greater weight to the air breathed where more people live. Changes in a small neighbourhood near an industrial site or a busy road may contribute very little to that average. To judge the urban environmental commitment, public health and municipal agencies also need spatial exposure estimates and measurements near the communities whose exposure they seek to reduce. The directional reading of the urban air target is lower exposure over time. This modelled population-weighted aggregate includes people living outside cities. A city-specific test would require the corresponding urban populations and annual concentrations. A numerical exposure guideline is outside the target text and has not been imposed on the series.\n\nThe records end in different years. The shelf carries national renewable consumption observations for 71 countries worldwide in 2022, later than the regional observation. Its greenhouse gas series includes 203 countries worldwide in 2024. The difference rules out describing these changes as a common final-year balance. It also matters for evaluation. An investment entering service after the final regional renewables observation could have affected the emissions interval without being represented in the comparison of energy shares. Agencies publishing the figures together should show the observation dates beside the series.\n\nThese results support different priorities for measurement at different levels. Energy planners can track electricity, heat and transport separately while maintaining the final consumption total. Climate inventories can identify the sectors and gases contributing to the per-person increase. Air quality authorities can show how exposure is distributed within cities alongside the regional decline. Comparing these accounts at compatible dates would help distinguish a change in the overall scale of production from changes in fuel mix and residents’ exposure.",
+  "claims": [
+   {
+    "fact": "c19-3.k1: East Asia & Pacific 2015",
+    "value": "13.0"
+   },
+   {
+    "fact": "c19-3.k1: East Asia & Pacific 2020",
+    "value": "14.8"
+   },
+   {
+    "fact": "c19-3.k1: World 2020",
+    "value": "19.7"
+   },
+   {
+    "fact": "c19-3.k4: East Asia & Pacific 2015",
+    "value": "5.7"
+   },
+   {
+    "fact": "c19-3.k4: East Asia & Pacific 2021",
+    "value": "5.2"
+   },
+   {
+    "fact": "c19-3.k2: East Asia & Pacific 2015",
+    "value": "8.0"
+   },
+   {
+    "fact": "c19-3.k2: East Asia & Pacific 2024",
+    "value": "9.1"
+   },
+   {
+    "fact": "c19-3.k2: World 2024",
+    "value": "6.4"
+   },
+   {
+    "fact": "c19-3.k3: East Asia & Pacific 2015",
+    "value": "39.0"
+   },
+   {
+    "fact": "c19-3.k3: East Asia & Pacific 2023",
+    "value": "27.3"
+   },
+   {
+    "fact": "c19-3.k3: World 2023",
+    "value": "32.9"
+   },
+   {
+    "fact": "c19-3.k1: countries reporting 2022",
+    "value": "71"
+   },
+   {
+    "fact": "c19-3.k2: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c19-3.k1: World 2015",
+    "value": "17.4%"
+   },
+   {
+    "fact": "c19-3.k2: World 2015",
+    "value": "6.33"
+   }
+  ],
+  "figures": [
+   "c19-3.k1",
+   "c19-3.k2",
+   "c19-3.k3"
+  ],
+  "proposals": [
+   "Custodian agencies should date the regional renewable energy share and identify its inputs. National energy ministries should release their underlying end-use energy balances for electricity, heat and transport.",
+   "Environmental agencies should compare sector emissions inventories with population-weighted and neighbourhood air quality estimates, preserving their different pollutants and geographic scope."
+  ],
+  "gaps": "The series cover different periods. They do not allocate emissions to consumption, measure land-sector emissions or show exposure at the level of a city or neighbourhood.",
+  "series": [
+   "EG.FEC.RNEW.ZS",
+   "EN.GHG.ALL.PC.CE.AR5",
+   "EN.ATM.PM25.MC.M3",
+   "EG.EGY.PRIM.PP.KD"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 800,
+  "claims": 15
+ }
+}

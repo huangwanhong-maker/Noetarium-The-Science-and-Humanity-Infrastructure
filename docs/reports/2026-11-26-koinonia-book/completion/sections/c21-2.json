@@ -1,0 +1,74 @@
+{
+ "text": "A regional health and education report can give three very different answers to the question of progress in Latin America & Caribbean. The estimated maternal mortality ratio ended somewhat higher than it began. Lower secondary school completion changed little between endpoints. The intentional homicide rate fell, while remaining well above the world figure. Reading these results together requires attention to whose experience enters each denominator. Births, pupils of the relevant age and the resident population each form a different basis for comparison.\n\nMaternal mortality was estimated at 74 deaths per hundred thousand live births in 2015 and 77 in 2023. Over the same years the world figure fell from 228 to 197. The regional endpoint exceeds the ceiling named in the global maternal mortality target, whose formal reference is the world ratio. A regional comparison with that ceiling can guide discussion of the distance remaining. It cannot establish whether a particular country has reached its national objective. A difference between these point estimates also warrants care. The bench supplies no uncertainty interval for the change, so the size and statistical significance of the movement remain unresolved.\n\nFor health services this distinction affects what to do with the result. A review of maternal deaths would ask about the timing and circumstances of each death, access to antenatal and emergency care, and the quality of the certification. Those data might identify preventable delays that a regional ratio cannot reveal. The denominator is live births and the numerator is maternal deaths as defined by the series. The ratio is a population monitoring measure, distinct from a woman's lifetime risk or the probability of dying at a particular facility. Referral hospitals, for example, can receive unusually complex cases.\n\nLower secondary completion stood at 81.3% in 2015 and 81.5% in 2024. A small difference between the two estimates is consistent with little net change in the regional indicator. It leaves open sizeable gains and losses in different countries or groups of pupils. The ratio relates pupils reaching the end of the level to the population of the relevant age. Administrative coverage, grade repetition and the accuracy of population estimates can therefore affect its interpretation. The education goal includes effective learning and equitable access. Completion by itself records neither what a pupil learnt nor whether all children in the relevant cohort had a comparable opportunity to finish.\n\nIntentional homicide fell from 22.7 to 19.7 deaths per hundred thousand people between 2015 and 2023. The world rate at the last endpoint was 5.2. The regional decline is movement in the direction of reducing violent deaths. A homicide series does not encompass the full burden of violence, including nonfatal victimisation. Completeness of death registration and the classification of causes affect comparisons across places. The rate also averages over variation by age, sex and locality. A resident’s exposure to violence in a particular community may differ substantially from the experience summarised by the regional result.\n\nDifferences in reporting matter when placing these figures side by side. The shelf contains 83 national homicide estimates worldwide in 2023 and 194 national maternal mortality estimates in 2023. The comparable completion series has national records for 11 countries worldwide in 2025, later than the regional completion endpoint. Presence of a modelled record does not ensure that a recent event was directly observed. The counts identify series whose latest records merit inspection, especially when a reader seeks to compare national outcomes or evaluate a local intervention.\n\nA national response can use these measures to organise more specific enquiries. Maternal death reviews require clinical and civil registration records. Monitoring educational exclusion requires following children who left school and assessing learning among those who stayed. Understanding violent mortality requires reconciliation of vital registration and justice statistics using consistent definitions. None of the regional comparisons identifies a link between incomplete schooling, maternal mortality and homicide for the same people. Connecting them analytically would require appropriate geographic detail, matched periods and careful protection for the people represented in the data.",
+ "claims": [
+  {
+   "fact": "c21-2.k1: Latin America & Caribbean 2015",
+   "value": "74"
+  },
+  {
+   "fact": "c21-2.k1: Latin America & Caribbean 2023",
+   "value": "77"
+  },
+  {
+   "fact": "c21-2.k1: World 2015",
+   "value": "228"
+  },
+  {
+   "fact": "c21-2.k1: World 2023",
+   "value": "197"
+  },
+  {
+   "fact": "c21-2.k2: Latin America & Caribbean 2015",
+   "value": "81.3"
+  },
+  {
+   "fact": "c21-2.k2: Latin America & Caribbean 2024",
+   "value": "81.5"
+  },
+  {
+   "fact": "c21-2.k3: Latin America & Caribbean 2015",
+   "value": "22.7"
+  },
+  {
+   "fact": "c21-2.k3: Latin America & Caribbean 2023",
+   "value": "19.7"
+  },
+  {
+   "fact": "c21-2.k3: World 2023",
+   "value": "5.2"
+  },
+  {
+   "fact": "c21-2.k3: countries reporting 2023",
+   "value": "83"
+  },
+  {
+   "fact": "c21-2.k1: countries reporting 2023",
+   "value": "194"
+  },
+  {
+   "fact": "c21-2.k2: countries reporting 2025",
+   "value": "11"
+  }
+ ],
+ "figures": [
+  "c21-2.k1",
+  "c21-2.k2",
+  "c21-2.k3"
+ ],
+ "proposals": [
+  "Health authorities should publish maternal death review coverage and uncertainty alongside the ratio, especially where the endpoint change is small.",
+  "Education ministries should disaggregate completion and publish learning results. Statistical and justice agencies should reconcile the coverage and classifications behind the regional homicide rate."
+ ],
+ "gaps": "The three populations and reporting systems differ. National inequalities, learning outcomes, nonfatal violence and uncertainty around changes in maternal mortality remain outside the level comparisons.",
+ "series": [
+  "SH.STA.MMRT",
+  "SE.SEC.CMPT.LO.ZS",
+  "VC.IHR.PSRC.P5"
+ ],
+ "by": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Paragraphs 3 and 7",
+   "what": "Separate decline counts for the two quintile shares cannot establish a bottom-40 majority. Even on identical 57-country panels, 16 and 15 declines could occur in 31 different countries, guaranteeing only 26 with neither decline. Non-decline also includes ties. Report endpoints and marginal counts, or supply a paired count before concluding that most gained faster."
+  },
+  {
+   "severity": "minor",
+   "where": "Paragraph 5",
+   "what": "Identical counts of reporting countries across indicators do not verify identical panel membership; qualify 'the same countries' unless membership was checked."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "f7863b674eba5053"
+}

@@ -1,0 +1,699 @@
+{
+ "c15-1.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "ER.MRN.PTMR.ZS",
+   "from": 2015,
+   "to": 2020,
+   "years": [
+    2015,
+    2020
+   ]
+  },
+  "inputs": [
+   {
+    "code": "ER.MRN.PTMR.ZS",
+    "sha256": "2d5a28cbdab3205933b67ad786e8064a4ce38a69182f1bc8db5ca62a2f206207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 9.0062,
+   "World 2025": 17.4642,
+   "East Asia & Pacific 2015": 13.3444,
+   "East Asia & Pacific 2025": 24.0835,
+   "Europe & Central Asia 2015": 4.5633,
+   "Europe & Central Asia 2025": 8.668,
+   "Latin America & Caribbean 2015": 2.9742,
+   "Latin America & Caribbean 2025": 22.2367,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 1.1052,
+   "Middle East, North Africa, Afghanistan & Pakistan 2025": 4.2858,
+   "North America 2015": 16.492,
+   "North America 2025": 14.6298,
+   "South Asia 2015": 0.2526,
+   "South Asia 2025": 0.4347,
+   "Sub-Saharan Africa 2015": 2.2955,
+   "Sub-Saharan Africa 2025": 7.0777,
+   "Low income 2015": 1.0147,
+   "Low income 2025": 1.4079,
+   "Lower middle income 2015": 3.1704,
+   "Lower middle income 2025": 3.3426,
+   "Upper middle income 2015": 2.2776,
+   "Upper middle income 2025": 8.6458,
+   "High income 2015": 14.5992,
+   "High income 2025": 26.7741,
+   "countries reporting 2025": 174
+  },
+  "summary": "Marine protected areas (% of territorial waters)\nWorld: 9.0062 (2015) -> 17.4642 (2025)\nEast Asia & Pacific: 13.3444 (2015) -> 24.0835 (2025)\nEurope & Central Asia: 4.5633 (2015) -> 8.668 (2025)\nLatin America & Caribbean: 2.9742 (2015) -> 22.2367 (2025)\nMiddle East, North Africa, Afghanistan & Pakistan: 1.1052 (2015) -> 4.2858 (2025)\nNorth America: 16.492 (2015) -> 14.6298 (2025)\nSouth Asia: 0.2526 (2015) -> 0.4347 (2025)\nSub-Saharan Africa: 2.2955 (2015) -> 7.0777 (2025)\nLow income: 1.0147 (2015) -> 1.4079 (2025)\nLower middle income: 3.1704 (2015) -> 3.3426 (2025)\nUpper middle income: 2.2776 (2015) -> 8.6458 (2025)\nHigh income: 14.5992 (2015) -> 26.7741 (2025)\ncountries reporting in 2025: 174",
+  "figure": {
+   "kind": "lines",
+   "title": "Marine protected areas (% of territorial waters)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2013,
+      10.700952052929104
+     ],
+     [
+      2014,
+      14.48231729782673
+     ],
+     [
+      2015,
+      13.344361667915564
+     ],
+     [
+      2016,
+      14.597954024205482
+     ],
+     [
+      2017,
+      14.577764677071544
+     ],
+     [
+      2018,
+      14.66176281312427
+     ],
+     [
+      2019,
+      14.758081251453225
+     ],
+     [
+      2020,
+      14.703609366227594
+     ],
+     [
+      2021,
+      15.692547926411658
+     ],
+     [
+      2022,
+      15.692547926205084
+     ],
+     [
+      2023,
+      15.77756841502935
+     ],
+     [
+      2024,
+      15.978222198018088
+     ],
+     [
+      2025,
+      24.0834821229186
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2013,
+      4.00113643165812
+     ],
+     [
+      2014,
+      4.375923642382575
+     ],
+     [
+      2015,
+      4.563266127809838
+     ],
+     [
+      2016,
+      5.376961660174913
+     ],
+     [
+      2017,
+      6.574555385360638
+     ],
+     [
+      2018,
+      6.949066205394848
+     ],
+     [
+      2019,
+      7.274640650289309
+     ],
+     [
+      2020,
+      8.004872600395467
+     ],
+     [
+      2021,
+      8.502832340740754
+     ],
+     [
+      2022,
+      8.507314983392307
+     ],
+     [
+      2023,
+      8.089660647280036
+     ],
+     [
+      2024,
+      8.281324715505887
+     ],
+     [
+      2025,
+      8.667950448329535
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2013,
+      2.9364074160985845
+     ],
+     [
+      2014,
+      3.2497511409112456
+     ],
+     [
+      2015,
+      2.9741878961984667
+     ],
+     [
+      2016,
+      7.912962854764517
+     ],
+     [
+      2017,
+      8.503431257293283
+     ],
+     [
+      2018,
+      16.502983463188873
+     ],
+     [
+      2019,
+      19.363724716865327
+     ],
+     [
+      2020,
+      19.588005467373144
+     ],
+     [
+      2021,
+      19.847609711736613
+     ],
+     [
+      2022,
+      21.273629916905023
+     ],
+     [
+      2023,
+      21.271206586987418
+     ],
+     [
+      2024,
+      22.2350896608073
+     ],
+     [
+      2025,
+      22.23670890921613
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2013,
+      1.0638885842717452
+     ],
+     [
+      2014,
+      1.1264219322786129
+     ],
+     [
+      2015,
+      1.1051743479286114
+     ],
+     [
+      2016,
+      1.0604308938193752
+     ],
+     [
+      2017,
+      1.1385296580370108
+     ],
+     [
+      2018,
+      1.2627813207815783
+     ],
+     [
+      2019,
+      1.2822759326053927
+     ],
+     [
+      2020,
+      1.3268344599553334
+     ],
+     [
+      2021,
+      1.3618082701629475
+     ],
+     [
+      2022,
+      1.4110889966274667
+     ],
+     [
+      2023,
+      1.4355230457325
+     ],
+     [
+      2024,
+      4.247466388544365
+     ],
+     [
+      2025,
+      4.285792120364162
+     ]
+    ],
+    "North America": [
+     [
+      2013,
+      8.060752666358438
+     ],
+     [
+      2014,
+      6.603700029024058
+     ],
+     [
+      2015,
+      16.492029936871912
+     ],
+     [
+      2016,
+      24.301832072984194
+     ],
+     [
+      2017,
+      24.243549967490814
+     ],
+     [
+      2018,
+      25.074913662333024
+     ],
+     [
+      2019,
+      25.15222182126791
+     ],
+     [
+      2020,
+      25.199066447657195
+     ],
+     [
+      2021,
+      14.513813116343597
+     ],
+     [
+      2022,
+      14.59112127527848
+     ],
+     [
+      2023,
+      14.649403380771856
+     ],
+     [
+      2024,
+      14.629775354745922
+     ],
+     [
+      2025,
+      14.629775354745922
+     ]
+    ],
+    "South Asia": [
+     [
+      2013,
+      0.2164621242137548
+     ],
+     [
+      2014,
+      0.2525504799641706
+     ],
+     [
+      2015,
+      0.2525504799641706
+     ],
+     [
+      2016,
+      0.2525504799641706
+     ],
+     [
+      2017,
+      0.2525504799641706
+     ],
+     [
+      2018,
+      0.2765513563861928
+     ],
+     [
+      2019,
+      0.2765513563861928
+     ],
+     [
+      2020,
+      0.2765513563861928
+     ],
+     [
+      2021,
+      0.2765513563861928
+     ],
+     [
+      2022,
+      0.2765513563861928
+     ],
+     [
+      2023,
+      0.3337781121304309
+     ],
+     [
+      2024,
+      0.3936749279610613
+     ],
+     [
+      2025,
+      0.43468365972410034
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2013,
+      2.263721398929129
+     ],
+     [
+      2014,
+      2.2806762492239336
+     ],
+     [
+      2015,
+      2.295518658111614
+     ],
+     [
+      2016,
+      2.3849050897686186
+     ],
+     [
+      2017,
+      2.940234190058409
+     ],
+     [
+      2018,
+      2.9290315386242853
+     ],
+     [
+      2019,
+      4.897196592525049
+     ],
+     [
+      2020,
+      7.014804375968322
+     ],
+     [
+      2021,
+      7.041062820075113
+     ],
+     [
+      2022,
+      7.040089508655525
+     ],
+     [
+      2023,
+      7.0400895086555275
+     ],
+     [
+      2024,
+      7.02214323832009
+     ],
+     [
+      2025,
+      7.077702645638934
+     ]
+    ],
+    "World": [
+     [
+      2013,
+      6.828930713239682
+     ],
+     [
+      2014,
+      8.29670076488491
+     ],
+     [
+      2015,
+      9.006208329308357
+     ],
+     [
+      2016,
+      11.405331752282022
+     ],
+     [
+      2017,
+      11.719786825845523
+     ],
+     [
+      2018,
+      13.203227069172609
+     ],
+     [
+      2019,
+      13.882518278077335
+     ],
+     [
+      2020,
+      14.212875940348843
+     ],
+     [
+      2021,
+      13.466414266432063
+     ],
+     [
+      2022,
+      13.704244987216928
+     ],
+     [
+      2023,
+      13.67968155002075
+     ],
+     [
+      2024,
+      14.014828443510396
+     ],
+     [
+      2025,
+      17.464167995469197
+     ]
+    ]
+   }
+  },
+  "digest": "3540957c2073494a",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c15-1.k2": {
+  "tool": "compound-annual-growth-rate-over-a-chose",
+  "params": {
+   "series": "ER.MRN.PTMR.ZS",
+   "unit": "WLD",
+   "start_year": 2015,
+   "end_year": 2020
+  },
+  "inputs": [
+   {
+    "code": "ER.MRN.PTMR.ZS",
+    "sha256": "2d5a28cbdab3205933b67ad786e8064a4ce38a69182f1bc8db5ca62a2f206207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_with_both_years": 132.0,
+   "countries_skipped": 42.0,
+   "years_spanned": 5.0,
+   "coverage_met": "yes",
+   "median_cagr_pct": 0.0,
+   "mean_cagr_pct": 16.7,
+   "fastest_country": "Monaco",
+   "fastest_cagr_pct": 297.95,
+   "slowest_country": "Slovenia",
+   "slowest_cagr_pct": -52.97,
+   "median_cagr_pct_region_ECS": 0.16,
+   "median_cagr_pct_region_MEA": 0.0,
+   "median_cagr_pct_region_LCN": 3.72,
+   "median_cagr_pct_region_EAS": 0.0,
+   "median_cagr_pct_region_SAS": 0.0,
+   "median_cagr_pct_region_SSF": 0.0
+  },
+  "summary": "Between 2015 and 2020, the median compound annual growth rate of ER.MRN.PTMR.ZS across 132 countries was 0.0 per cent a year. 42 countries lacked a positive value in one of the two years and are excluded. The rate is computed from end points only and ignores movement between them.",
+  "figure": null,
+  "digest": "5f9a325d61dc4bee",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c15-1.k3": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "ER.MRN.PTMR.ZS",
+   "unit": "WLD",
+   "target": 10,
+   "base_year": 2016,
+   "target_reading": "One tenth of the territorial-water denominator compared at the recorded baseline. No forward pace inferred."
+  },
+  "inputs": [
+   {
+    "code": "ER.MRN.PTMR.ZS",
+    "sha256": "2d5a28cbdab3205933b67ad786e8064a4ce38a69182f1bc8db5ca62a2f206207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2025.0,
+   "latest_value": 17.464,
+   "base_year_used": 2016.0,
+   "base_value": 11.405,
+   "target": 10.0,
+   "required_change_per_year": -1.4928,
+   "observed_change_per_year": 0.6732,
+   "ratio_required_to_observed": -2.218
+  },
+  "summary": "ER.MRN.PTMR.ZS stood at 17.46 (WLD) in 2025. Reaching 10 by 2030 needs a change of -1.493 per year; the observed change from 2016 was 0.673 per year. The required pace is -2.22 times the observed pace and in the opposite direction to it. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "7cf9e9520528cc9f",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c15-1.k4": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "ER.MRN.PTMR.ZS",
+   "unit": "WLD",
+   "target": 10,
+   "base_year": 2020,
+   "target_reading": "One tenth of the territorial-water denominator compared at the recorded baseline. No forward pace inferred."
+  },
+  "inputs": [
+   {
+    "code": "ER.MRN.PTMR.ZS",
+    "sha256": "2d5a28cbdab3205933b67ad786e8064a4ce38a69182f1bc8db5ca62a2f206207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2025.0,
+   "latest_value": 17.464,
+   "base_year_used": 2020.0,
+   "base_value": 14.213,
+   "target": 10.0,
+   "required_change_per_year": -1.4928,
+   "observed_change_per_year": 0.6503,
+   "ratio_required_to_observed": -2.296
+  },
+  "summary": "ER.MRN.PTMR.ZS stood at 17.46 (WLD) in 2025. Reaching 10 by 2030 needs a change of -1.493 per year; the observed change from 2020 was 0.65 per year. The required pace is -2.3 times the observed pace and in the opposite direction to it. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "b00d4d9a770200aa",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c15-1.k5": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "ER.MRN.PTMR.ZS",
+   "unit": "WLD",
+   "target": 10,
+   "base_year": 2021,
+   "target_reading": "One tenth of the territorial-water denominator compared at the recorded baseline. No forward pace inferred."
+  },
+  "inputs": [
+   {
+    "code": "ER.MRN.PTMR.ZS",
+    "sha256": "2d5a28cbdab3205933b67ad786e8064a4ce38a69182f1bc8db5ca62a2f206207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2025.0,
+   "latest_value": 17.464,
+   "base_year_used": 2021.0,
+   "base_value": 13.466,
+   "target": 10.0,
+   "required_change_per_year": -1.4928,
+   "observed_change_per_year": 0.9994,
+   "ratio_required_to_observed": -1.494
+  },
+  "summary": "ER.MRN.PTMR.ZS stood at 17.46 (WLD) in 2025. Reaching 10 by 2030 needs a change of -1.493 per year; the observed change from 2021 was 0.999 per year. The required pace is -1.49 times the observed pace and in the opposite direction to it. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "14508cb2d9ca5849",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c15-1.k6": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "ER.MRN.PTMR.ZS",
+   "unit": "EAS",
+   "target": 10,
+   "base_year": 2024,
+   "target_reading": "One tenth of the territorial-water denominator compared at the recorded baseline. No forward pace inferred."
+  },
+  "inputs": [
+   {
+    "code": "ER.MRN.PTMR.ZS",
+    "sha256": "2d5a28cbdab3205933b67ad786e8064a4ce38a69182f1bc8db5ca62a2f206207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2025.0,
+   "latest_value": 24.083,
+   "base_year_used": 2024.0,
+   "base_value": 15.978,
+   "target": 10.0,
+   "required_change_per_year": -2.8167,
+   "observed_change_per_year": 8.1053,
+   "ratio_required_to_observed": -0.348
+  },
+  "summary": "ER.MRN.PTMR.ZS stood at 24.08 (EAS) in 2025. Reaching 10 by 2030 needs a change of -2.817 per year; the observed change from 2024 was 8.105 per year. The required pace is -0.35 times the observed pace and in the opposite direction to it. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "5bbd278c870f5bd8",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

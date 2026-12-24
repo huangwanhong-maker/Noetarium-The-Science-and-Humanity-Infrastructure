@@ -1,0 +1,238 @@
+{
+ "c11-1.k1": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.DST.FRST.20",
+   "year_start": 2015,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.DST.FRST.20",
+    "sha256": "9270c5c41e281635b0974c00c4a476e1513cc290cb6c0b170818dcd896a58b9d",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 57.0,
+   "mean_start": 6.78,
+   "mean_end": 7.04,
+   "mean_change": 0.26,
+   "median_change": 0.2,
+   "countries_with_decline": 16.0,
+   "largest_fall_country": "Kosovo (UNSCR 1244)",
+   "largest_fall": -5.0,
+   "largest_rise_country": "Serbia",
+   "largest_rise": 2.5
+  },
+  "summary": "Across 57 countries reporting in both 2015 and 2022, the unweighted mean of SI.DST.FRST.20 moved from 6.78 to 7.04 (percentage of population); the median change was 0.2 points. 16 of 57 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "6a453993955112ae",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-1.k2": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.DST.02ND.20",
+   "year_start": 2015,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.DST.02ND.20",
+    "sha256": "5d8e3654d0474842ba3d9983392dd3910876ecf181a47f9e15dc280aa86e5b9d",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 57.0,
+   "mean_start": 11.65,
+   "mean_end": 11.93,
+   "mean_change": 0.27,
+   "median_change": 0.3,
+   "countries_with_decline": 15.0,
+   "largest_fall_country": "Kosovo (UNSCR 1244)",
+   "largest_fall": -2.9,
+   "largest_rise_country": "Dominican Republic",
+   "largest_rise": 2.0
+  },
+  "summary": "Across 57 countries reporting in both 2015 and 2022, the unweighted mean of SI.DST.02ND.20 moved from 11.65 to 11.93 (percentage of population); the median change was 0.3 points. 15 of 57 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "6febdb8792cf2ab7",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-1.k3": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.DST.05TH.20",
+   "year_start": 2015,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.DST.05TH.20",
+    "sha256": "2b753ee9f34420945852b745f222d74deb019155b4e426f5e0614746888da40e",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 57.0,
+   "mean_start": 43.35,
+   "mean_end": 42.61,
+   "mean_change": -0.74,
+   "median_change": -0.9,
+   "countries_with_decline": 39.0,
+   "largest_fall_country": "Dominican Republic",
+   "largest_fall": -7.1,
+   "largest_rise_country": "Kosovo (UNSCR 1244)",
+   "largest_rise": 6.3
+  },
+  "summary": "Across 57 countries reporting in both 2015 and 2022, the unweighted mean of SI.DST.05TH.20 moved from 43.35 to 42.61 (percentage of population); the median change was -0.9 points. 39 of 57 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "d4cb7998ee153309",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-1.k4": {
+  "tool": "compound-annual-growth-rate-over-a-chose",
+  "params": {
+   "series": "SI.SPR.PC40",
+   "start_year": 2015,
+   "end_year": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.SPR.PC40",
+    "sha256": "f1ea5f493342fc77759caddc24b3c764dc40c5b866b78634d8a2a1d1b74d8c20",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_with_both_years": 1.0,
+   "countries_skipped": 122.0,
+   "years_spanned": 7.0,
+   "coverage_met": "no"
+  },
+  "summary": "Coverage is below the minimum of 10 countries: only 1 have values in both 2015 and 2022 for SI.SPR.PC40. No growth rate is reported.",
+  "figure": null,
+  "digest": "9fb1eff42616ceab",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-1.k5": {
+  "tool": "compound-annual-growth-rate-over-a-chose",
+  "params": {
+   "series": "SI.SPR.PCAP",
+   "start_year": 2015,
+   "end_year": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.SPR.PCAP",
+    "sha256": "4124c56c409e7cc7cd565dbe4e77bf900befe281f877b4e7bceab261d1f9d1c1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_with_both_years": 1.0,
+   "countries_skipped": 122.0,
+   "years_spanned": 7.0,
+   "coverage_met": "no"
+  },
+  "summary": "Coverage is below the minimum of 10 countries: only 1 have values in both 2015 and 2022 for SI.SPR.PCAP. No growth rate is reported.",
+  "figure": null,
+  "digest": "c017cc3e2764f889",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-1.k6": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.DST.FRST.20",
+   "year_start": 2015,
+   "year_end": 2019
+  },
+  "inputs": [
+   {
+    "code": "SI.DST.FRST.20",
+    "sha256": "9270c5c41e281635b0974c00c4a476e1513cc290cb6c0b170818dcd896a58b9d",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 65.0,
+   "mean_start": 7.0,
+   "mean_end": 7.17,
+   "mean_change": 0.17,
+   "median_change": 0.2,
+   "countries_with_decline": 23.0,
+   "largest_fall_country": "Kosovo (UNSCR 1244)",
+   "largest_fall": -5.2,
+   "largest_rise_country": "Serbia",
+   "largest_rise": 2.0
+  },
+  "summary": "Across 65 countries reporting in both 2015 and 2019, the unweighted mean of SI.DST.FRST.20 moved from 7.0 to 7.17 (percentage of population); the median change was 0.2 points. 23 of 65 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "d517198b684b5f4b",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-1.k7": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.DST.FRST.20",
+   "year_start": 2019,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.DST.FRST.20",
+    "sha256": "9270c5c41e281635b0974c00c4a476e1513cc290cb6c0b170818dcd896a58b9d",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 54.0,
+   "mean_start": 6.99,
+   "mean_end": 7.05,
+   "mean_change": 0.06,
+   "median_change": 0.1,
+   "countries_with_decline": 15.0,
+   "largest_fall_country": "Slovak Republic",
+   "largest_fall": -1.1,
+   "largest_rise_country": "Argentina",
+   "largest_rise": 0.8
+  },
+  "summary": "Across 54 countries reporting in both 2019 and 2022, the unweighted mean of SI.DST.FRST.20 moved from 6.99 to 7.05 (percentage of population); the median change was 0.1 points. 15 of 54 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "be5a0e0332d2b00d",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c11-1.k8": {
+  "tool": "fixed-panel-national-poverty-comparison",
+  "params": {
+   "series": "SI.POV.DDAY",
+   "year_start": 2015,
+   "year_end": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.DDAY",
+    "sha256": "8ca9d3b1409067424f078d70f0d339ed0bb73b87e780bece93ca481dddcd0a47",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_in_panel": 57.0,
+   "mean_start": 5.23,
+   "mean_end": 4.52,
+   "mean_change": -0.7,
+   "median_change": -0.2,
+   "countries_with_decline": 40.0,
+   "largest_fall_country": "Indonesia",
+   "largest_fall": -13.7,
+   "largest_rise_country": "Kenya",
+   "largest_rise": 7.8
+  },
+  "summary": "Across 57 countries reporting in both 2015 and 2022, the unweighted mean of SI.POV.DDAY moved from 5.23 to 4.52 (percentage of population); the median change was -0.2 points. 40 of 57 countries recorded a decline. Countries missing either year are excluded, and survey years are matched exactly, so the panel may be small. Means are unweighted by population.",
+  "figure": null,
+  "digest": "b38aa5766cc47bf6",
+  "by": "Claude Code subagent (Goals 9-10) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ }
+}

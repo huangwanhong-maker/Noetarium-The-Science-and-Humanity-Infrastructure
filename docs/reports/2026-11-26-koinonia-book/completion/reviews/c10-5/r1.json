@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 4, 7 and 11",
+   "what": "The improving spending classes include 42 + 4 + 10 = 56 of 108 countries, and their number or population share does not establish their contributions to the global spending ratio. Describe the researcher Gini as dispersion of national researcher densities among changing sets of countries; it does not measure individuals? access to research."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "48d2785a939f4414"
+}

@@ -1,0 +1,79 @@
+{
+ "digest": "c72adb4802e173f6",
+ "body": {
+  "text": "North America's employment-to-population ratio was almost identical at the two endpoints. Gross tertiary enrolment was lower at the end of its series, while research and development expenditure took a larger share of economic output. Each result has a distinct implication. The employment ratio describes the reach of work among people of working age and older. Gross enrolment describes student numbers relative to a reference population. Research expenditure describes a commitment of resources. Their movements cannot be combined into a judgement about the productivity or employment of individual graduates.\n\nThe regional employment ratio was approximately 59.2% in 2015 and 59.2% in 2025, with the two values coinciding at this precision. The world ratio stood at 58.1% in the latter year. Stability in this comparison concerns the share of the population aged fifteen and above in employment. The number of people in employment could change alongside the size of the population. Rising employment in one age group or locality can also offset falling employment elsewhere. The endpoints provide no history of interruptions during the interval or of how quickly workers returned to their jobs afterwards.\n\nFull and productive employment includes aspects that a headcount of workers cannot capture. A worker on very few paid hours and another working a full week both enter employment under the relevant definitions. A person who wants more work or has lost access to a suitable occupation may therefore remain inside the ratio. To interpret stable participation in employment, labour agencies would need hours, earnings, involuntary part-time work, job security and the changes in participation associated with retirement or family responsibilities. The regional result supplies a reason to examine these components even when the headline share appears unchanged.\n\nGross tertiary enrolment moved from 86.8% in 2015 to 79.0% in 2024. The world ratio at the endpoint was 43.6%. The numerator includes students of all ages enrolled in tertiary education and the denominator represents the age group conventionally associated with that level. A fall in the ratio can arise from changes in student numbers, the reference population or both. It cannot by itself show that a young person became less likely to obtain a place or that access for lower-income learners deteriorated. Entry rates for successive cohorts, participation by mature learners and the fees and support faced by students would address these questions more directly.\n\nResearch and development expenditure rose from 2.7% of GDP in 2015 to 3.3% in 2023. The world figure at the end of that interval was 2.6%. Research intensity measures spending relative to economic output across the sectors covered by the accounts. It does not identify the source of funds, the disciplines receiving them, the number of researchers, or whether particular research led to a widely used product or public service. A larger intensity can reflect changes in expenditure, GDP or both. The research target includes capabilities and personnel as well as financial inputs, so the rise covers only part of the commitment.\n\nThe observation dates create an additional limit. Research spending ends in 2023, gross enrolment in 2024 and employment extends through 2025. The shelf carries research expenditure values for 30 countries worldwide in 2024 and gross tertiary enrolment for 9 in 2025. Both counts refer to national records in the international shelf. They cannot be read as information about the completeness of every North American institution's return. A claim that investment in a particular period changed subsequent enrolment or employment would need matched cohorts, institutions and exposure to that investment.\n\nNational agencies could address these questions by following students into employment with clear definitions of completion, job quality and field of study, and by publishing the sectors performing and financing research. The data should retain people outside employment and enrolment in the reference populations so that exclusion remains visible. Such an account would allow readers to investigate the combination observed in the regional series. The observations show a stable share employed, a smaller gross tertiary enrolment ratio and a higher research spending share, each measured over its own interval.",
+  "claims": [
+   {
+    "fact": "c23-2.k1: North America 2015",
+    "value": "59.2"
+   },
+   {
+    "fact": "c23-2.k1: North America 2025",
+    "value": "59.2"
+   },
+   {
+    "fact": "c23-2.k1: World 2025",
+    "value": "58.1"
+   },
+   {
+    "fact": "c23-2.k2: North America 2015",
+    "value": "86.8"
+   },
+   {
+    "fact": "c23-2.k2: North America 2024",
+    "value": "79.0"
+   },
+   {
+    "fact": "c23-2.k2: World 2024",
+    "value": "43.6"
+   },
+   {
+    "fact": "c23-2.k3: North America 2015",
+    "value": "2.7"
+   },
+   {
+    "fact": "c23-2.k3: North America 2023",
+    "value": "3.3"
+   },
+   {
+    "fact": "c23-2.k3: World 2023",
+    "value": "2.6"
+   },
+   {
+    "fact": "c23-2.k3: countries reporting 2024",
+    "value": "30"
+   },
+   {
+    "fact": "c23-2.k2: countries reporting 2025",
+    "value": "9"
+   }
+  ],
+  "figures": [
+   "c23-2.k1",
+   "c23-2.k2",
+   "c23-2.k3"
+  ],
+  "proposals": [
+   "Labour and education agencies should link age-specific completion to later hours and earnings, distinguishing cohort entry from gross enrolment.",
+   "Statistical offices should disaggregate research expenditure by funding and performing sector and publish researcher counts with aligned reference years."
+  ],
+  "gaps": "The indicators do not follow individuals or measure education affordability, job quality, research outcomes or the causes of changes in enrolment and spending.",
+  "series": [
+   "SL.EMP.TOTL.SP.ZS",
+   "SE.TER.ENRR",
+   "GB.XPD.RSDV.GD.ZS"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 667,
+  "claims": 11
+ }
+}

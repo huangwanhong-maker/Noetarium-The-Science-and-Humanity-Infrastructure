@@ -1,0 +1,162 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 10.6 asks for enhanced representation and voice for developing countries in the decisions of the international economic and financial institutions, so that those institutions become more effective, credible, accountable and legitimate.** Its indicator is the share of members and of voting rights held by developing countries in a list of international organizations, among them the International Monetary Fund and the World Bank. The shelf holds no such series: neither votes, nor quotas, nor shares of seats on any board. The question whether the indicators can show the share of votes developing countries hold therefore has a short answer. They cannot. What the shelf can show is the weight against which representation is commonly judged: the share of the world's output and people that developing countries account for. In the International Monetary Fund's quota formula, GDP measured both at market exchange rates and at purchasing power parity carries the largest weight, so the movement of these two measures indicates the direction in which a formula-based allocation of votes would move. This section reads them for that purpose, and takes the high-income group as the shelf's nearest complement to the developing countries. The reading is indirect by construction: a share of output or of people is the base on which a claim to representation rests, and the indicator asks whether representation has followed it.\n\n**Measured at purchasing power parity, the high-income countries' share of world output fell below half.** In 2015 the world's GDP at purchasing power parity was 113.7 trillion international dollars, of which the high-income group produced 59.0 trillion, more than half. In 2025 the world's was 211.2 trillion and the high-income group's 99.6 trillion, less than half. Over the decade the high-income group's output grew at a compound 5.37% a year in current international dollars, below the world's 6.39%, while the lower-middle-income group grew at 8.22% a year, from 14.6 trillion to 32.2 trillion, the upper-middle-income group at 7.11%, from 39.5 trillion to 78.6 trillion, and the low-income group at 7.13%, from 1.05 trillion to 2.08 trillion. South Asia grew fastest of the regions, at 9.33% a year, and Sub-Saharan Africa at 6.02%. The rates are in current prices and include price changes, so they compare the groups' weights and do not measure growth in volume. In 2025, 185 countries reported the series.\n\n**At market exchange rates, the high-income group still produced about two thirds of world output.** The world's GDP in current dollars was 75.8 trillion in 2015 and 118.4 trillion in 2025; the high-income group's was 50.2 trillion and 76.9 trillion. The low-income group's output was 418 billion dollars in 2015 and 643 billion in 2025, a sliver of the world's by this measure. The gap between the two measures is the gap between what a country's output buys at home and what it is worth in foreign exchange, and the choice between them in a quota formula moves votes between richer and poorer members.\n\n**Measured by people, the developing countries are the great majority.** The world's population was 7.441 billion in 2015 and 8.215 billion in 2025. The high-income group held 1.366 billion people in 2015 and 1.424 billion in 2025, under a fifth of the total at both dates. The low-income group grew fastest, from 585 million to 767 million people, the lower-middle-income group from 2.574 billion to 2.945 billion, and the upper-middle-income group from 2.917 billion to 3.079 billion. Population carries no weight in the International Monetary Fund's quota formula, though it is central to arguments that representation should reflect the people affected by an institution's decisions.\n\n**What the evidence allows.** On every measure the shelf holds, the economic and demographic weight of developing countries rose between 2015 and 2025: their output at purchasing power parity overtook that of the high-income countries, their output at market rates grew faster than the high-income group's, and they held more than four in five of the world's people. Whether their votes in the international financial institutions moved with that weight the shelf cannot say, because it holds no measure of votes or seats; and since votes are reallocated only at periodic reviews of quotas and shares, they can lag behind the economic weights for years. A measured judgement on target 10.6 requires the indicator itself.",
+ "claims": [
+  {
+   "fact": "c11-5.r1: World 2015",
+   "value": "113.7 trillion"
+  },
+  {
+   "fact": "c11-5.r1: High income 2015",
+   "value": "59.0 trillion"
+  },
+  {
+   "fact": "c11-5.r1: World 2025",
+   "value": "211.2 trillion"
+  },
+  {
+   "fact": "c11-5.r1: High income 2025",
+   "value": "99.6 trillion"
+  },
+  {
+   "fact": "c11-5.k1: High income rate",
+   "value": "5.37%"
+  },
+  {
+   "fact": "c11-5.k1: World rate",
+   "value": "6.39%"
+  },
+  {
+   "fact": "c11-5.k1: Lower middle income rate",
+   "value": "8.22%"
+  },
+  {
+   "fact": "c11-5.r1: Lower middle income 2015",
+   "value": "14.6 trillion"
+  },
+  {
+   "fact": "c11-5.r1: Lower middle income 2025",
+   "value": "32.2 trillion"
+  },
+  {
+   "fact": "c11-5.k1: Upper middle income rate",
+   "value": "7.11%"
+  },
+  {
+   "fact": "c11-5.r1: Upper middle income 2015",
+   "value": "39.5 trillion"
+  },
+  {
+   "fact": "c11-5.r1: Upper middle income 2025",
+   "value": "78.6 trillion"
+  },
+  {
+   "fact": "c11-5.k1: Low income rate",
+   "value": "7.13%"
+  },
+  {
+   "fact": "c11-5.r1: Low income 2015",
+   "value": "1.05 trillion"
+  },
+  {
+   "fact": "c11-5.r1: Low income 2025",
+   "value": "2.08 trillion"
+  },
+  {
+   "fact": "c11-5.k1: South Asia rate",
+   "value": "9.33%"
+  },
+  {
+   "fact": "c11-5.k1: Sub-Saharan Africa rate",
+   "value": "6.02%"
+  },
+  {
+   "fact": "c11-5.r1: countries reporting 2025",
+   "value": "185"
+  },
+  {
+   "fact": "c11-5.r2: World 2015",
+   "value": "75.8 trillion"
+  },
+  {
+   "fact": "c11-5.r2: World 2025",
+   "value": "118.4 trillion"
+  },
+  {
+   "fact": "c11-5.r2: High income 2015",
+   "value": "50.2 trillion"
+  },
+  {
+   "fact": "c11-5.r2: High income 2025",
+   "value": "76.9 trillion"
+  },
+  {
+   "fact": "c11-5.r2: Low income 2015",
+   "value": "418 billion"
+  },
+  {
+   "fact": "c11-5.r2: Low income 2025",
+   "value": "643 billion"
+  },
+  {
+   "fact": "c11-5.r3: World 2015",
+   "value": "7.441 billion"
+  },
+  {
+   "fact": "c11-5.r3: World 2025",
+   "value": "8.215 billion"
+  },
+  {
+   "fact": "c11-5.r3: High income 2015",
+   "value": "1.366 billion"
+  },
+  {
+   "fact": "c11-5.r3: High income 2025",
+   "value": "1.424 billion"
+  },
+  {
+   "fact": "c11-5.r3: Low income 2015",
+   "value": "585 million"
+  },
+  {
+   "fact": "c11-5.r3: Low income 2025",
+   "value": "767 million"
+  },
+  {
+   "fact": "c11-5.r3: Lower middle income 2015",
+   "value": "2.574 billion"
+  },
+  {
+   "fact": "c11-5.r3: Lower middle income 2025",
+   "value": "2.945 billion"
+  },
+  {
+   "fact": "c11-5.r3: Upper middle income 2015",
+   "value": "2.917 billion"
+  },
+  {
+   "fact": "c11-5.r3: Upper middle income 2025",
+   "value": "3.079 billion"
+  }
+ ],
+ "figures": [
+  "c11-5.r1",
+  "c11-5.r3"
+ ],
+ "proposals": [
+  "The custodian agency of indicator 10.6.1 and the World Bank should carry the shares of membership and of voting rights held by developing countries in each listed institution into the World Development Indicators, year by year, since the shelf holds no measure of votes or seats and this section could report only the weights against which representation is judged.",
+  "The governors of the International Monetary Fund and the World Bank should publish, at each review of quotas and shares, the voting share each country group would hold under the formula with current data beside the share it holds, since the high-income group's output at purchasing power parity fell from 59.0 trillion of 113.7 trillion international dollars in 2015 to 99.6 trillion of 211.2 trillion in 2025, below half, and votes reallocated only at periodic reviews can lag behind such shifts.",
+  "Governments of developing countries, acting together in the institutions' governing bodies, should press for a measure of representation that states openly the weight it gives to output at purchasing power parity, at market rates and to population, since the three measures give very different pictures of the developing countries' weight: under half of world output for the high-income group at purchasing power parity, about two thirds at market rates and under a fifth of the world's people."
+ ],
+ "gaps": "The shelf holds no series of membership, voting rights, quotas or board seats in any international institution, the quantities indicator 10.6.1 measures, so the share of votes held by developing countries cannot be stated or traced. The weights read here are proxies for the base against which representation is judged; they say nothing about voice exercised in practice, decision rules, or the selection of institutions' leadership. The shelf has no aggregate of developing countries as the target defines them, and the high-income group stands in as their complement. Output in current prices mixes growth in volume with changes in prices and exchange rates.",
+ "series": [
+  "NY.GDP.MKTP.PP.CD",
+  "NY.GDP.MKTP.CD",
+  "SP.POP.TOTL"
+ ]
+}

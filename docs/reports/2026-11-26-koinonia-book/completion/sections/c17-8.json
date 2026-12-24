@@ -1,0 +1,63 @@
+{
+ "text": "Internet use expanded during the goals period, providing a wider potential route to public information. The World estimate rose from 39.9% of people in 2015 to 73.6% in 2025. An individual who used the internet may have used it for any purpose. The indicator does not record whether that person sought a public document, could find it, obtained an answer to a request or exercised a protected freedom. It describes the reach of a communication channel. Access to public information requires evidence about what authorities provide and what people can actually obtain.\n\nThe distinction has practical consequences for comparing places. In Low income the reported proportion of internet users increased from 7.9% to 23.4%. In High income it moved from 78.3% to 94.2%. An authority publishing a document only on a website therefore faces quite different circumstances across these groups. Even among internet users, language, accessibility, cost and the ability to locate the correct authority affect whether a document can be used. Offline arrangements can also provide access for people outside the internet user population.\n\nThe latest coverage record requires particular care. The series lists 201 national entries at the baseline and 182 in 2024, followed by 10 at the final date. The published World figure is available for that final year. The shelf's small number of contemporaneous national returns does not show how the custodian constructed the aggregate or what other input years it used. The national rows available here are insufficient to reconstruct the latest global estimate. Reporting dates and methods should travel with the aggregate, especially where a reader might otherwise interpret it as a census of national observations for that year.\n\nThe voice and accountability governance series supplies national coverage for 203 countries in the final year. Its assessment covers a broader institutional setting. A governance score cannot count access laws, determine whether a specific authority honoured an information request or measure how many people were able to use an appeal process. Two jurisdictions with similar assessments may differ in publication practice, legal exemptions and avenues of review. Broad coverage of a related construct cannot repair the missing direct outcome.\n\nA direct assessment could distinguish publication from disclosure on request. For proactive publication, a defined list of documents with dates, accessible formats and responsible authorities would make follow-up possible. A budget published after the spending period, for example, may be of historical use while arriving too late for public participation in the decision. The relevant observation is the date at which the usable document became available to the public, with a record of revisions. Counting pages on a website would reward volume while giving little information about timeliness or usefulness.\n\nFor requests, an administrative series could record the number received, answered in full, answered in part, refused or still pending at the end of the period. Requests and documents are different units because one request can seek several records. The time to a first response can also differ from the time to receipt of the requested information. A comparable publication would specify its unit and the point at which the clock stops. Appeal outcomes can add evidence about initial decisions, although they concern only people who pursued an appeal. Protecting the identities of requesters would be essential to a credible public release.\n\nThe target also includes fundamental freedoms. A person may be able to retrieve a document online while facing barriers to discussing it publicly or participating in a decision. The internet and governance series examined here offer no direct observation of such events, their legal resolution or the experiences of affected people. A defensible account would place connectivity, institutional procedures and the exercise of freedoms in separately defined measures. This keeps the documented rise in internet use visible while giving governments a concrete way to investigate the distance between making an information channel available and delivering the right of access in practice.",
+ "claims": [
+  {
+   "fact": "c17-8.k1: World 2015",
+   "value": "39.9%"
+  },
+  {
+   "fact": "c17-8.k1: World 2025",
+   "value": "73.6%"
+  },
+  {
+   "fact": "c17-8.k1: Low income 2015",
+   "value": "7.9%"
+  },
+  {
+   "fact": "c17-8.k1: Low income 2025",
+   "value": "23.4%"
+  },
+  {
+   "fact": "c17-8.k1: High income 2015",
+   "value": "78.3%"
+  },
+  {
+   "fact": "c17-8.k1: High income 2025",
+   "value": "94.2%"
+  },
+  {
+   "fact": "c17-8.k2: countries reporting 2015",
+   "value": "201"
+  },
+  {
+   "fact": "c17-8.k2: countries reporting 2024",
+   "value": "182"
+  },
+  {
+   "fact": "c17-8.k2: countries reporting 2025",
+   "value": "10"
+  },
+  {
+   "fact": "c17-8.k3: countries reporting 2025",
+   "value": "203"
+  }
+ ],
+ "series": [
+  "IT.NET.USER.ZS",
+  "GOV_WGI_VA_SC"
+ ],
+ "figures": [
+  "c17-8.k1"
+ ],
+ "proposals": [
+  "Public authorities should publish dated registers of required documents and disclose response, refusal, delay and appeal outcomes for information requests in aggregate form.",
+  "Statistical custodians should document recent input years for the internet aggregate and retain accessible offline channels where the user share remains low."
+ ],
+ "gaps": "Internet use does not identify access to official records or exercise of fundamental freedoms. The shelf provides no direct inventory of legal guarantees, implementation, response times or individual outcomes for this target.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

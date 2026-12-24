@@ -1,0 +1,94 @@
+{
+ "text": "The world forest area series gives little evidence of a sustained slowing in net loss after 2015. In its final multi-year segment the mean annual change was -49,660 square kilometres. The comparable segment immediately before the goals, covering 2013 to 2015, averaged -44,871 square kilometres a year. Both figures refer to net change in the area classified as forest. The later loss was somewhat larger in absolute terms. Other choices of comparison period give different changes in pace, so the evidence for a general turning point should be judged from the whole sequence.\n\nThe world inventory stood at 40,748,916 square kilometres in the baseline year, compared with 40,349,919 in 2023. The annual series is constructed from periodic forest assessments. Values between assessment dates can be interpolated and recent values extrapolated, so differences between successive annual entries are not independent annual forest inventories. Segment means are best read as summaries of the assessment series. The first annual change after the baseline was -32,622 square kilometres, followed by -68,414. Selecting the first observation might suggest an improvement and selecting the next might suggest a sharp deterioration. The subsequent longer segment gives the reader a more stable comparison with the pre-goal years. A boundary selected by the break procedure records a statistical feature of the published series. It gives no evidence by itself about a new law, a fire season or a revision to the inventory.\n\nAn earlier feature of the series shows why the choice of baseline deserves attention. In 2012 the recorded annual change was 225,767 square kilometres, an increase amid several intervals with average losses. Including that observation in a short pre-goal period would markedly alter its estimated average. Country coverage rose from 212 in 2011 to 214 in 2012. The coincidence warrants checking which countries entered the series and how the World aggregate was compiled. It does not establish that the new returns account for the jump. Survey revisions and changes in the reporting set are possibilities that an analyst could check alongside genuine changes on the land. Labelling such a discontinuity as successful restoration would require evidence that the affected land actually underwent that transition.\n\nThe picture also depends on the unit being compared. Across countries with positive endpoint values, the median annual compound change rounded to 0% between 2005 and 2015 and 0% between 2015 and 2023. The earlier calculation included 204 countries and the later calculation 210. A median treats each country equally and describes the middle of a distribution of proportional changes. A reduction in a very large forest can dominate the change in world square kilometres while leaving the median national rate close to zero. Moreover, the two samples have different sizes, so their comparison need not track precisely the same countries.\n\nRegional results show where some of the net change occurred. Sub-Saharan Africa's recorded area fell from 6,470,986 to 6,151,656 square kilometres. Latin America & Caribbean fell from 9,456,706 to 9,247,141 square kilometres. Together the endpoint losses in these two regions exceed the net World loss. Gains in other regions, including East Asia & Pacific, offset part of their decline. Geographical offsets matter when reading a world total. They also matter ecologically. Forest lost in one landscape and gained in another can differ in species composition, age and connectivity. Matching areas in an aggregate cannot by itself establish that a habitat has been replaced or that a restored site provides comparable ecological services.\n\nThe target calls for halting deforestation, restoring degraded forests and expanding afforestation and reforestation. The forest inventory answers a narrower accounting question. Conversion out of forest and a gain elsewhere can leave the net figure unchanged. Disturbance, selective logging and recovery can also change forest condition while land continues to meet the classification. Measuring gross conversion requires repeated observations of land parcels and their transitions. Separating natural regeneration, plantations, temporary canopy loss and permanent changes of land use would give the movements a clearer ecological meaning.\n\nCountry reporting extends beyond the date of the world endpoint. The shelf contains 213 national values in the final year of the world comparison. Later national observations can help update individual inventories, though they do not by themselves supply a newer world figure. A well-documented comparison would retain the original returns, flag revisions and publish both gross losses and gains alongside their net balance. This would allow readers to investigate a slowing or acceleration without assuming that every discontinuity originated in the forest itself.",
+ "claims": [
+  {
+   "fact": "c16-2.k2: mean annual change 2018-2023",
+   "value": "-49,660"
+  },
+  {
+   "fact": "c16-2.k2: mean annual change 2013-2015",
+   "value": "-44,871"
+  },
+  {
+   "fact": "c16-2.k1: World 2015",
+   "value": "40,748,916"
+  },
+  {
+   "fact": "c16-2.k1: World 2023",
+   "value": "40,349,919"
+  },
+  {
+   "fact": "c16-2.k2: mean annual change 2016-2016",
+   "value": "-32,622"
+  },
+  {
+   "fact": "c16-2.k2: mean annual change 2017-2017",
+   "value": "-68,414"
+  },
+  {
+   "fact": "c16-2.k2: mean annual change 2012-2012",
+   "value": "225,767"
+  },
+  {
+   "fact": "c16-2.k3: median_cagr_pct",
+   "value": "0%"
+  },
+  {
+   "fact": "c16-2.k4: median_cagr_pct",
+   "value": "0%"
+  },
+  {
+   "fact": "c16-2.k3: countries_with_both_years",
+   "value": "204"
+  },
+  {
+   "fact": "c16-2.k4: countries_with_both_years",
+   "value": "210"
+  },
+  {
+   "fact": "c16-2.k1: Sub-Saharan Africa 2015",
+   "value": "6,470,986"
+  },
+  {
+   "fact": "c16-2.k1: Sub-Saharan Africa 2023",
+   "value": "6,151,656"
+  },
+  {
+   "fact": "c16-2.k5: countries reporting 2023",
+   "value": "213"
+  },
+  {
+   "fact": "c16-2.k5: countries reporting 2011",
+   "value": "212"
+  },
+  {
+   "fact": "c16-2.k5: countries reporting 2012",
+   "value": "214"
+  },
+  {
+   "fact": "c16-2.k1: Latin America & Caribbean 2015",
+   "value": "9,456,706"
+  },
+  {
+   "fact": "c16-2.k1: Latin America & Caribbean 2023",
+   "value": "9,247,141"
+  }
+ ],
+ "series": [
+  "AG.LND.FRST.K2"
+ ],
+ "figures": [
+  "c16-2.k1"
+ ],
+ "proposals": [
+  "National forest agencies should publish gross gains and losses by previous and subsequent land use alongside changes in net forest area.",
+  "The forest inventory custodian should identify membership and revisions around the large one-year discontinuity and publish comparable series across inventory updates."
+ ],
+ "gaps": "The annual observations relate to net forest area. They do not separate clearing from regeneration, plantations from natural forest, or a change in land classification from a change on the ground. Countries with positive endpoints form different samples in the two growth comparisons.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

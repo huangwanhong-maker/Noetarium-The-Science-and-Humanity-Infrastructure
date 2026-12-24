@@ -1,0 +1,83 @@
+{
+ "digest": "f5040ebe20975714",
+ "body": {
+  "text": "North America used substantially more energy per person and emitted more greenhouse gases per person than the world average at both endpoints. Regional values fell over the period, while the corresponding world endpoints were slightly higher. Primary energy intensity relative to economic output also declined over a shorter interval. Energy is a resource used throughout production and daily life, but the measure is a partial reading of the goal on sustainable natural resource use. The results do not quantify the mass of materials consumed in North America or extracted elsewhere to satisfy its demand.\n\nEnergy use amounted to 6879.6 kilograms of oil equivalent per person in 2015 and 6525.7 in 2024. World values were 1791.3 and 1892.2 in the same years. Oil equivalent is a common energy unit. A value in that unit does not mean that every unit of energy came from oil. The series covers primary energy use per resident and brings together different fuels and purposes. It does not distinguish households’ direct use from energy used in industry, commerce and transport. Consequently the regional figure cannot be interpreted as a typical household's annual consumption or used to infer the bill that household faced.\n\nThe resource use target includes materials embodied in production and trade. An economy may import finished goods whose extraction and processing took place elsewhere. The energy supporting those processes will largely appear in other territorial energy accounts. Conversely, energy used to produce exports enters the producing economy’s account. A material footprint measures a different physical quantity and requires tracing raw material requirements through trade and production. The energy comparison gives a quantitative reading for an important resource. It leaves unanswered how much biomass, metal ore, nonmetallic minerals and fossil material the region's consumption required in total.\n\nTerritorial greenhouse gas emissions excluding land use, land-use change and forestry were 19.9 tonnes of carbon dioxide equivalent per resident in 2015 and 17.5 in 2024. The world figures were 6.3 and 6.4 tonnes. The decline in this region is directly visible in the per-person series, as is the high endpoint relative to the world. A per-person decline does not by itself establish the change in total regional emissions, since the population denominator may have changed. Nor does the series allocate emissions to households by income or include all emissions generated abroad in making goods consumed within the region.\n\nPrimary energy intensity fell from 5.0 megajoules per purchasing-power-adjusted dollar of output in 2015 to 4.4 in 2022. The lower ratio indicates less energy used relative to measured economic output. It does not distinguish more efficient machinery from changes in the types of goods and services produced. Energy per resident and energy per dollar use different denominators, so neither replaces the other in a resource account. The energy goal calls for a faster rate of improvement. Judging acceleration requires a consistently measured earlier period in addition to the endpoint decline shown here.\n\nThe intensity series ends in 2022, before the energy and greenhouse gas records end in 2024. Worldwide, the shelf contains national energy use estimates for 149 countries in 2024 and greenhouse gas values for 203 in 2024. The coverage reflects the availability of national series, including estimates, and supplies no count of directly metered consumption or independently verified inventories in North America. A comparison of the exact contribution of fuel switching, economic structure and population growth would require quantities and denominators from a harmonised energy balance and emissions inventory for each year.\n\nFor public reporting, the region’s findings invite a material account alongside the existing energy and territorial emissions accounts. An agency could identify extraction within the territory, imports, exports and the assumptions used to convert traded products into raw material equivalents. It could show household energy burdens and use by sector separately from per-resident totals. Readers would then be able to follow the decline in the measured energy and emissions indicators while asking whether the broader environmental demands associated with consumption also changed.",
+  "claims": [
+   {
+    "fact": "c23-3.k1: North America 2015",
+    "value": "6879.6"
+   },
+   {
+    "fact": "c23-3.k1: North America 2024",
+    "value": "6525.7"
+   },
+   {
+    "fact": "c23-3.k1: World 2015",
+    "value": "1791.3"
+   },
+   {
+    "fact": "c23-3.k1: World 2024",
+    "value": "1892.2"
+   },
+   {
+    "fact": "c23-3.k2: North America 2015",
+    "value": "19.9"
+   },
+   {
+    "fact": "c23-3.k2: North America 2024",
+    "value": "17.5"
+   },
+   {
+    "fact": "c23-3.k2: World 2015",
+    "value": "6.3"
+   },
+   {
+    "fact": "c23-3.k2: World 2024",
+    "value": "6.4"
+   },
+   {
+    "fact": "c23-3.k3: North America 2015",
+    "value": "5.0"
+   },
+   {
+    "fact": "c23-3.k3: North America 2022",
+    "value": "4.4"
+   },
+   {
+    "fact": "c23-3.k1: countries reporting 2024",
+    "value": "149"
+   },
+   {
+    "fact": "c23-3.k2: countries reporting 2024",
+    "value": "203"
+   }
+  ],
+  "figures": [
+   "c23-3.k1",
+   "c23-3.k2",
+   "c23-3.k3"
+  ],
+  "proposals": [
+   "Statistical offices should publish physical material flow and consumption-footprint accounts alongside energy per resident, with trade conversion assumptions disclosed.",
+   "Energy and inventory agencies should reconcile common-year totals, population and output, and distinguish sector changes from changes in the economy's composition."
+  ],
+  "gaps": "Energy use is a partial resource measure. The shelf comparisons do not quantify a consumption-based material or emissions footprint, total regional emissions, or the distribution of household use.",
+  "series": [
+   "EG.USE.PCAP.KG.OE",
+   "EN.GHG.ALL.PC.CE.AR5",
+   "EG.EGY.PRIM.PP.KD"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 657,
+  "claims": 12
+ }
+}

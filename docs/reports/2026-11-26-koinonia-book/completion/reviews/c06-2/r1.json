@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Paragraph 8",
+   "what": "Correlation between changes in male and female homicide cannot assign the residual to violence specific to women. Perpetrator and motive are unobserved."
+  },
+  {
+   "severity": "minor",
+   "where": "Paragraph 7",
+   "what": "The two samples have 103 and 104 reporting countries. Describe the change in the observed distributions and acknowledge possible changes in membership before claiming that countries diverged or that the range widened."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "ebf968e6119aff1b"
+}

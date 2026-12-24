@@ -1,0 +1,69 @@
+{
+ "digest": "70b4b32f4240e0a3",
+ "body": {
+  "text": "Recorded international arms transfers rose between the endpoints of the world import series. The Stockholm International Peace Research Institute trend-indicator values reported on the shelf were 28,670,000,000 in 2015 and 33,327,000,000 in 2025. The figures measure the volume of transfers within the scope of the series. Their unit is a trend-indicator value. It does not state the purchase price, the recipient's expenditure or the amount of money paid across a border. Most importantly for the target, the series gives no classification of the transactions by legality.\n\nThere is a corresponding world export series. It recorded 28,722,000,000 trend-indicator units at the opening endpoint and 33,535,000,000 at the closing one. Imports and exports describe different sides of transfers and the two series cover overlapping transactions. Summing them would count activity twice. The gap between the reported totals also supplies no estimate of illicit trade. Such a residual has meaning only after reconciliation of coverage, timing, scope and allocation rules. Even a perfect reconciliation of all recorded transfers would provide no independent measure of transactions outside both sets of records.\n\nCoverage varies over time. The import series had 120 national observations at the baseline, 130 in 2023 and 110 at the endpoint. The export series had 45 national observations at the baseline and 43 at the end. The numbers refer to countries with available national values. They do not constitute a count of national licensing authorities furnishing complete registers. A country without an entry might have no recorded transfer within the series' scope, or might lack an observation. Neither situation provides evidence of a breach of law.\n\nThe difference between volume and legality is central to interpretation. An authorised transfer can increase the volume recorded in the series without increasing the illicit component. Conversely, a reduction in recorded volume is compatible with several different paths for illicit activity. The aggregate carries no separate numerator for transfers found to be unauthorised or diverted. It also contains no denominator for the population of transactions subjected to a comparable legal determination. A target assessment would require a definition of the event being counted and the grounds on which it was classified.\n\nEvidence from investigations would answer a related but narrower question. Counts of confirmed cases concern the flows that came to official attention and for which the necessary determination was reached. A rise in confirmed cases can accompany a greater underlying problem, more effective detection, a change in reporting practice or an accumulation of cases resolved during the year. A public statistical release can make these alternatives easier to distinguish by giving the reference period, unit of observation, case status and scope of the institutions covered. It can do so without revealing confidential details of individual cases.\n\nThe target also covers illicit financial flows and the recovery and return of stolen assets. These require monetary accounts with an identifiable transaction or legal event. An amount frozen during a proceeding, an amount confiscated after adjudication and an amount subsequently returned can describe successive stages of the same asset. Combining them into a single total of money returned would misstate the result. Likewise, changes in the trend-indicator value of arms imports give no information about financial proceeds or recovered assets. These components need their own records and definitions.\n\nFor the present book the appropriate judgement is limited to a rise in the observed world transfer volume and an incomplete account of the wider target. The choice of direction and pace for illicit flows cannot be applied to the overall transfer series because the exposure measured is different. A more informative statistical account would put the volume series beside a separate, aggregated record of confirmed illicit flows and asset returns, with the limits of detection clearly stated. Readers could then follow recorded transfers as context and judge the available evidence on illicit activity on its own terms.",
+  "claims": [
+   {
+    "fact": "c17-3.k1: World 2015",
+    "value": "28,670,000,000"
+   },
+   {
+    "fact": "c17-3.k1: World 2025",
+    "value": "33,327,000,000"
+   },
+   {
+    "fact": "c17-3.k2: World 2015",
+    "value": "28,722,000,000"
+   },
+   {
+    "fact": "c17-3.k2: World 2025",
+    "value": "33,535,000,000"
+   },
+   {
+    "fact": "c17-3.k3: countries reporting 2015",
+    "value": "120"
+   },
+   {
+    "fact": "c17-3.k3: countries reporting 2023",
+    "value": "130"
+   },
+   {
+    "fact": "c17-3.k3: countries reporting 2025",
+    "value": "110"
+   },
+   {
+    "fact": "c17-3.k4: countries reporting 2015",
+    "value": "45"
+   },
+   {
+    "fact": "c17-3.k4: countries reporting 2025",
+    "value": "43"
+   }
+  ],
+  "series": [
+   "MS.MIL.MPRT.KD",
+   "MS.MIL.XPRT.KD"
+  ],
+  "figures": [
+   "c17-3.k1",
+   "c17-3.k2"
+  ],
+  "proposals": [
+   "Statistical custodians should label transfer-volume units, coverage and reference dates explicitly and distinguish missing country entries from verified zeros.",
+   "Justice and financial authorities should publish aggregate asset and case statistics by legal stage, with rules to prevent repeated counting and safeguards for confidential records."
+  ],
+  "gaps": "The transfer series omits legal classification, direct monetary values, illicit financial flows, asset recovery and the denominator of potential cases. Case-based data would still require an account of detection and reporting coverage.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 638,
+  "claims": 9
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "by": {
+  "agent": "Claude Code review desk",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "adopt",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "paragraph 8",
+   "what": "The trend classification is described but none of its classes is reported, though c14-3.r3 is one of the section's figures. Readers of the figure will see the world classed as regression on a rate of 0.0005 (6.33 to 6.36), which is near flat; say so, and give the income groups' classes (High income marginal progress, Upper middle income and Lower middle income regression, Low income stagnation) so that the text and the figure agree."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 9",
+   "what": "'Coverage ... 203 countries in the closing year and equally broad at the opening' (c14-3.k1 gives 203 in every year) describes a modelled inventory whose 2024 values are early estimates; broad coverage here is the model's reach, not measurement in each country."
+  }
+ ],
+ "of version": "018235b5e6eaa757"
+}

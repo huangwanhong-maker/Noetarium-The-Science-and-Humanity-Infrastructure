@@ -1,0 +1,111 @@
+{
+ "digest": "34c398f8f89ae16d",
+ "body": {
+  "text": "The World series records 20.11 fixed broadband subscriptions per hundred people in 2025, up from 11.3 in 2015. The underlying count grew from 841.3 million subscriptions to 1.654 billion. These quantities concern connections. A household subscription may serve several people, and a business, university or public institution may hold more than one. The rate therefore measures the density of fixed subscriptions relative to population. It cannot be read as the percentage of people online or the percentage of homes with a connection.\n\nThe income-group differences are wide. In High income the rate rose from 29.6 to 38.71 subscriptions per hundred people. In Low income it rose from 0.3 to 0.57. Both groups gained subscriptions, although their starting points and absolute gains differed markedly. The smaller group rate should not be interpreted as a count of places without any form of connectivity. Mobile access, shared facilities and alternative networks can provide other means of connection. Equally, the presence of a fixed subscription says little about affordability or the quality of service received.\n\nSouth Asia moved from 1.4 to 4.27 subscriptions per hundred people. Sub-Saharan Africa moved from 0.4 to 1.12. The corresponding later counts were 72 million and 15 million. The count matters to network operators seeking to understand the installed subscriber base. The population rate gives readers a way to compare that base across different-sized populations. Neither series reveals whether the connections serve concentrated urban markets or are distributed across rural settlements and institutions.\n\nThe annual country coverage differs from the period covered by the published aggregates. There were 202 national values at the baseline, 206 in 2022 and 151 in 2024, the last year with national rows in the coverage table. The World and regional estimates extend beyond that year. The table does not give all the inputs used to construct those later aggregates. A national table compiled from the latest available rows would consequently have a different date and coverage from the World line. Clear labelling of input years and estimation methods is especially important at this endpoint.\n\nVariation of the national subscription rates narrowed on one measure. The population-weighted Gini coefficient moved from 0.579 at the baseline to 0.515 in the latest national comparison. The countries contributing also changed. This measure gives larger populations more weight and describes relative differences among national subscription densities. It cannot establish that access became more equal between households within a country. A national increase concentrated among existing commercial districts might raise the mean while leaving the availability of access elsewhere almost unchanged.\n\nThe target concerns cooperation, knowledge sharing and access to science and technology. Broadband connections can support these activities when researchers, students and institutions are able to use them. The target supplies no prescribed number of subscriptions per inhabitant, and there is no direct conversion from the subscription rate to a measure of international cooperation. The same number of connections might support very different levels of scientific exchange depending on capacity, reliability, skills, licensing arrangements and available resources. The indicator provides a measure of infrastructure on which some cooperative activities depend.\n\nA practical extension would identify the places and users served. Regulators could distinguish residential and business subscriptions and report connection quality in a way that protects subscriber privacy. Education and research authorities could separately record whether institutions have reliable, affordable access suitable for the work undertaken. Measures of actual participation in shared research or training would then show whether improved infrastructure coincided with broader access to knowledge. Keeping those outcomes distinct from subscription counts would allow each to answer its own part of the target.",
+  "claims": [
+   {
+    "fact": "c18-5.k1: World 2025",
+    "value": "20.11"
+   },
+   {
+    "fact": "c18-5.k1: World 2015",
+    "value": "11.3"
+   },
+   {
+    "fact": "c18-5.k3: World 2015",
+    "value": "841.3 million"
+   },
+   {
+    "fact": "c18-5.k3: World 2025",
+    "value": "1.654 billion"
+   },
+   {
+    "fact": "c18-5.k1: High income 2015",
+    "value": "29.6"
+   },
+   {
+    "fact": "c18-5.k1: High income 2025",
+    "value": "38.71"
+   },
+   {
+    "fact": "c18-5.k1: Low income 2015",
+    "value": "0.3"
+   },
+   {
+    "fact": "c18-5.k1: Low income 2025",
+    "value": "0.57"
+   },
+   {
+    "fact": "c18-5.k1: South Asia 2015",
+    "value": "1.4"
+   },
+   {
+    "fact": "c18-5.k1: South Asia 2025",
+    "value": "4.27"
+   },
+   {
+    "fact": "c18-5.k1: Sub-Saharan Africa 2015",
+    "value": "0.4"
+   },
+   {
+    "fact": "c18-5.k1: Sub-Saharan Africa 2025",
+    "value": "1.12"
+   },
+   {
+    "fact": "c18-5.k3: South Asia 2025",
+    "value": "72 million"
+   },
+   {
+    "fact": "c18-5.k3: Sub-Saharan Africa 2025",
+    "value": "15 million"
+   },
+   {
+    "fact": "c18-5.k2: countries reporting 2015",
+    "value": "202"
+   },
+   {
+    "fact": "c18-5.k2: countries reporting 2022",
+    "value": "206"
+   },
+   {
+    "fact": "c18-5.k2: countries reporting 2024",
+    "value": "151"
+   },
+   {
+    "fact": "c18-5.k4: gini 2015",
+    "value": "0.579"
+   },
+   {
+    "fact": "c18-5.k4: gini 2024",
+    "value": "0.515"
+   }
+  ],
+  "series": [
+   "IT.NET.BBND.P2",
+   "IT.NET.BBND"
+  ],
+  "figures": [
+   "c18-5.k1",
+   "c18-5.k4"
+  ],
+  "proposals": [
+   "Telecommunications regulators should publish residential and enterprise subscriptions by location, service quality and reporting year alongside the population rate.",
+   "Research and education authorities should measure availability and reliability at institutions and document use in collaborative activities to connect infrastructure evidence to the cooperation target."
+  ],
+  "gaps": "Shared subscriptions, multiple lines and mobile alternatives prevent the rate from measuring people connected. The series lacks speed, affordability, service reliability and direct evidence of international knowledge sharing. Latest national rows precede the final aggregate date.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 596 words where about 900 were asked"
+  ],
+  "words": 596,
+  "claims": 19
+ }
+}

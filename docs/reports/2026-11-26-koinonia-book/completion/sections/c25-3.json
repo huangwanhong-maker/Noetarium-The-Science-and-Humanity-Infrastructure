@@ -1,0 +1,80 @@
+{
+ "text": "Electricity and drinking water services reached larger shares of the population in Sub-Saharan Africa over the period, while forest area declined as a share of regional land. Electricity access rose from 39.2% in 2015 to 55.1% in 2024. At least basic drinking water services rose from 59.2% to 67.5%, and safely managed drinking water rose from 26.4% to 32.4% over the same dates. Forest area moved from 27.1% of land in 2015 to 25.7% in 2023. The service and forest figures describe different populations, geographical units and endpoints. They support parallel accounts of change without establishing a trade-off between the goals.\n\nElectricity access measures residents with access under the series definition. It cannot tell whether households have a continuous supply, can afford the tariff or receive enough power to run appliances essential to livelihoods or health. A settlement connected to a network may still experience prolonged outages, while a household served by an off-grid system may receive useful services with a different capacity. To evaluate the modern energy target, an energy ministry needs information on the quality, reliability and price of service alongside the access rate. Equipment installation counts alone would not establish how many people can use that equipment throughout the year.\n\nThe World electricity share reached 91.9% in the closing year. The regional increase therefore coexists with a substantial gap from the world comparison. The global coverage run lists 215 national observations for electricity in 2024, but this count gives no breakdown of settlement coverage within the region. Population growth also affects how a rising percentage translates into people still lacking access. Assessing the future workload for utilities requires counts of both connected and unconnected residents, their locations and the expected demand in settlements where services have yet to arrive.\n\nThe water measures describe nested service levels. A safely managed supply must meet more demanding criteria concerning location, availability and quality than a basic improved supply. People with safely managed service are already included among those with at least basic service. Adding the regional percentages would count many residents twice. Conversely, a simple difference between the rates should be interpreted with care if different countries or data sources contribute to each estimate. A comparable local assessment can identify households that have an improved water source but lack reliable availability, access on the premises or water of adequate quality.\n\nService agencies can use that distinction to design follow-up. Where travel time is the main barrier, the location of collection points matters. Where an improved source is present but unsafe, water testing, treatment and safe storage become more immediate priorities. Where access breaks down during a dry season, the reliability of the source and the maintenance arrangements need investigation. The regional percentages cannot select a new borehole, a repair or an inspection for a particular community. A service register linked to household experience would help identify which condition prevents a household from reaching a higher service level.\n\nCoverage records underline the distinction. The basic water indicator has 202 national observations worldwide in 2024, while the safely managed indicator has 148. The latter requires information that can be harder to collect, including water quality and continuity. These global counts cannot be interpreted as numbers of reporting countries in Sub-Saharan Africa. A regional authority could calculate the share of residents represented by recent quality tests and household observations alongside the published service estimate. This would make it easier to distinguish a place with poor service from a place for which the information on quality is incomplete.\n\nForest area has a land denominator. The decrease in regional forest share concerns the net outcome under the land classification used in the series. A change in total forest area can combine losses of natural forest, regrowth, plantation establishment and revisions to classification. It cannot identify the location of clearing, the condition of remaining stands or changes in biodiversity. A net area gain in one district need not replace the ecological functions or community uses of an area lost elsewhere. The target calls for sustainable management, halting deforestation and restoring degraded forests; each of these requires evidence beyond a net percentage.\n\nThe World forest share was 31.1% in 2023. Comparing that figure with the regional level does not provide a universal desirable forest percentage. Appropriate land cover varies with ecology, historical land use and local rights. The decline across comparable dates raises a specific question about where gross losses occurred and how national land accounts distinguish conversion from temporary disturbance. Forest authorities could publish gross loss and gain by forest type and land-use transition, with confidence estimates and an account of community tenure. Such information would support a closer assessment of deforestation and restoration than the regional net figure alone.\n\nWater, energy and forests may interact locally. Power can be used for water pumping and treatment, and land-use decisions can affect catchments. An expanding grid or new water infrastructure may also have local environmental impacts. The co-occurring regional trends do not show that a particular electricity connection caused forest loss or that a change in forest cover improved or reduced water access. Establishing those links would require project locations, timing, hydrological context, service outcomes and comparable sites. Agencies can coordinate planning in sensitive catchments while keeping the evidence for an actual causal link distinct from a plausible reason to investigate.\n\nFor national reporting, a useful practice would be to present the service ratios together with underserved populations and service quality, and the forest share together with gross land transitions. Each series should name its reference year and geographic coverage. Community-level reporting could identify how residents experience interruptions and whether households whose land or water use is affected can participate in planning. These additions would allow governments to pursue universal access and responsible land management simultaneously while checking the local consequences that regional aggregates necessarily leave unresolved.\n\nRetaining the source maps used in successive releases would make it possible to tell a newly mapped settlement or forest boundary from a real change in access or land cover.",
+ "claims": [
+  {
+   "fact": "c25-3.k1: Sub-Saharan Africa 2015",
+   "value": "39.2"
+  },
+  {
+   "fact": "c25-3.k1: Sub-Saharan Africa 2024",
+   "value": "55.1"
+  },
+  {
+   "fact": "c25-3.k3: Sub-Saharan Africa 2015",
+   "value": "59.2"
+  },
+  {
+   "fact": "c25-3.k3: Sub-Saharan Africa 2024",
+   "value": "67.5"
+  },
+  {
+   "fact": "c25-3.k5: Sub-Saharan Africa 2015",
+   "value": "26.4"
+  },
+  {
+   "fact": "c25-3.k5: Sub-Saharan Africa 2024",
+   "value": "32.4"
+  },
+  {
+   "fact": "c25-3.k7: Sub-Saharan Africa 2015",
+   "value": "27.1"
+  },
+  {
+   "fact": "c25-3.k7: Sub-Saharan Africa 2023",
+   "value": "25.7"
+  },
+  {
+   "fact": "c25-3.k1: World 2024",
+   "value": "91.9"
+  },
+  {
+   "fact": "c25-3.k2: countries reporting 2024",
+   "value": "215"
+  },
+  {
+   "fact": "c25-3.k4: countries reporting 2024",
+   "value": "202"
+  },
+  {
+   "fact": "c25-3.k6: countries reporting 2024",
+   "value": "148"
+  },
+  {
+   "fact": "c25-3.k7: World 2023",
+   "value": "31.1"
+  }
+ ],
+ "figures": [
+  "c25-3.k1",
+  "c25-3.k5",
+  "c25-3.k7"
+ ],
+ "gaps": "Regional service coverage omits continuity, affordability and distribution within settlements. National source coverage differs across water measures. Net forest area does not show gross loss, ecological condition or land-use drivers, and the series do not identify interactions between infrastructure and forests.",
+ "series": [
+  "EG.ELC.ACCS.ZS",
+  "SH.H2O.BASW.ZS",
+  "SH.H2O.SMDW.ZS",
+  "AG.LND.FRST.ZS"
+ ],
+ "proposals": [
+  "Energy agencies should report service reliability, affordability and the population still unserved alongside connections.",
+  "Water authorities should report which conditions for safely managed service are unmet and the population represented by recent water quality testing.",
+  "Forest agencies should publish gross land transitions by forest type and tenure alongside net cover, and investigate any claimed infrastructure effects with geographically linked evidence."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

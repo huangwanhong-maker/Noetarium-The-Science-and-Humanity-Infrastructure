@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraph 7",
+   "what": "A percentage of formal respondents reporting informal competitors does not measure the share of enterprises excluded from the survey. Keep the geographic pattern in reported competition and leave the fraction of enterprises covered unknown."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "1fca865dddc6e0be"
+}

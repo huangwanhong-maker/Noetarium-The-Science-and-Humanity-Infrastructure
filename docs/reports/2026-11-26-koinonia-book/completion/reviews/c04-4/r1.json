@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Second proposal",
+   "what": "Reducing premature mortality by a third leaves two thirds of the baseline. The proposal to set levels at a third of baseline changes the policy target."
+  },
+  {
+   "severity": "minor",
+   "where": "Closing paragraph",
+   "what": "The magnitude and direction of future estimate revisions were not measured. Qualify the conclusion as conditional on the current series."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "f409d4ba0cadde0d"
+}

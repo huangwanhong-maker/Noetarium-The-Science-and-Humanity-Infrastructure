@@ -1,0 +1,85 @@
+{
+ "text": "A finance ministry planning a new public service needs to know what it can raise in tax, when existing obligations fall due and whether the accounts on which it relies are current. For East Asia & Pacific the international shelf gives a regional tax ratio. Its external debt service and statistical performance series have national observations and no corresponding regional figure. Indonesia and the Philippines provide illustrations because each has both an external service ratio and a statistical score at comparable endpoints. Selecting on availability does not make them representative. Treating that illustration separately preserves a distinction of consequence for public budgets. A ratio for one country cannot tell a government elsewhere in the region what debt payments it can afford.\n\nTax revenue amounted to 11.4% of GDP in 2015 and 10.8% in 2022 in the published regional aggregate. The later figure is lower. Both the tax numerator and the GDP denominator can change, and a falling share can accompany an increase in receipts measured in local currency. The revenue series principally describes taxes collected by the government units covered in the source. Grants, borrowing and the proceeds of selling an asset are distinct ways of financing activity. To assess the goal on domestic resource mobilisation, a reader needs to know which levels of government the fiscal return includes and which taxes account for the movement. The directional reading of domestic mobilisation is a stronger tax base relative to measured output. On that reading, the regional share moved away from the desired direction. The world ratio began at 14.0% and stood at 13.9% in 2024. The world and regional baselines share a date, while their latest values do not.\n\nEndpoint alignment matters even in this comparatively familiar measure. The shelf gives the world tax ratio for 2024, while the regional series stops in 2022. National tax observations are present for 93 countries worldwide in 2024. A world figure for a later year would answer a different comparison from the regional change. A finance ministry could improve the account by publishing an annual series on a consistent fiscal coverage, then explaining how revisions to GDP or consolidation of local accounts changed past ratios. Linking that explanation to the fiscal year would allow readers to compare the tax return with the budget it financed.\n\nIndonesia's total external debt service was 34.6% of exports of goods, services and primary income in 2015 and 16.6% in 2025. The lower ratio indicates a smaller flow of payments relative to this source of external earnings. Debt service includes repayments falling due over the year. It differs from the stock of borrowing still outstanding. The export denominator can rise or fall independently of a government's ability to raise domestic taxes. The indicator therefore supplies a measure of external payment pressure for the entities covered. It cannot settle a question of public solvency or identify how much of any annual change followed from a renegotiated loan. The Philippines also had a decline, from 19.2% of the same external earnings in 2015 to 11.2% in 2025. The declines in both countries can be investigated against their own export values and repayment schedules. They cannot supply a population-weighted or pooled regional service burden.\n\nThe statistical performance score for Indonesia rose from 70.5 points in 2017 to 82.3 in 2024. The score combines features of a statistical system. Movement in a composite can be followed up by looking at its component measures, such as data availability and infrastructure. The overall score alone gives a budget committee little information about the timely publication of a particular debt schedule, the reliability of a subnational tax register or the ability to produce disaggregated estimates. The goal calls attention to timely and reliable data for specific population groups. For assessing those obligations, the date of the last usable return and its coverage are directly relevant. The Philippines registered 74.5 points in 2017 and 83.8 in 2024. Both systems improved on this composite, while the sources and timeliness of particular fiscal statistics remain country-specific.\n\nThe series have different reporting footprints. National values are available for 112 countries worldwide for external debt service in 2025, and for 188 in the statistical performance series in 2024. Countries can have debt data, tax accounts and statistical scores for different years. National observations in either series also extend beyond the countries represented in this chapter. An unweighted average of the figures that happen to be available would give a small economy the same influence as a very large one. A debt service ratio pooled across countries would instead require a consistent numerator and denominator for the same set of reporting economies.\n\nThe practical implication is to make the units of comparison visible. A regional tax ratio can summarise changes in the measured tax base. A national debt service series can guide examination of repayment schedules and export earnings. A statistical score can identify a system whose components merit closer examination. A joint assessment of fiscal room would require corresponding tax, expenditure, borrowing and maturity data for the same government over the same period, together with the national statistical office's account of revisions.",
+ "claims": [
+  {
+   "fact": "c19-4.k1: East Asia & Pacific 2015",
+   "value": "11.4"
+  },
+  {
+   "fact": "c19-4.k1: East Asia & Pacific 2022",
+   "value": "10.8"
+  },
+  {
+   "fact": "c19-4.k1: countries reporting 2024",
+   "value": "93"
+  },
+  {
+   "fact": "c19-4.k4: base_value",
+   "value": "34.6"
+  },
+  {
+   "fact": "c19-4.k4: latest_value",
+   "value": "16.6"
+  },
+  {
+   "fact": "c19-4.k6: base_value",
+   "value": "70.5"
+  },
+  {
+   "fact": "c19-4.k6: latest_value",
+   "value": "82.3"
+  },
+  {
+   "fact": "c19-4.k2: countries reporting 2025",
+   "value": "112"
+  },
+  {
+   "fact": "c19-4.k3: countries reporting 2024",
+   "value": "188"
+  },
+  {
+   "fact": "c19-4.k1: World 2015",
+   "value": "14.0%"
+  },
+  {
+   "fact": "c19-4.k1: World 2024",
+   "value": "13.9%"
+  },
+  {
+   "fact": "c19-4.k7: base_value",
+   "value": "19.2"
+  },
+  {
+   "fact": "c19-4.k7: latest_value",
+   "value": "11.2"
+  },
+  {
+   "fact": "c19-4.k8: base_value",
+   "value": "74.5"
+  },
+  {
+   "fact": "c19-4.k8: latest_value",
+   "value": "83.8"
+  }
+ ],
+ "figures": [
+  "c19-4.k1"
+ ],
+ "proposals": [
+  "Finance ministries should publish tax coverage by level of government and reconcile changes in receipts and GDP behind the ratio.",
+  "Debt offices should publish repayments and export earnings separately alongside external service ratios.",
+  "National statistical offices should publish source dates and component scores to show which features of statistical performance improved."
+ ],
+ "gaps": "External debt service and statistical performance lack a regional aggregate here. Indonesia illustrates national measurements with different denominators. The shelf does not establish budgetary space, debt distress or the quality of individual administrative registers.",
+ "series": [
+  "GC.TAX.TOTL.GD.ZS",
+  "DT.TDS.DECT.EX.ZS",
+  "IQ.SPI.OVRL"
+ ],
+ "by": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

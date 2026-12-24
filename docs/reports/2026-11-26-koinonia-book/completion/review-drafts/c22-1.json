@@ -1,0 +1,8 @@
+{"by": {"agent": "Claude Code review desk 2", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 3", "what": "The finding that poverty rose (11.3% to 14.3%) is the section's most consequential, and its coverage is given as 'in 2025 the shelf records national values for 4 countries worldwide', a count for another year and for the whole world. How many of the region's countries stand behind the 2015 and 2024 headcounts, and how far the 2024 value rests on nowcasts for countries without recent surveys, is not said. Run coverage on SI.POV.DDAY and state the region's counts, or say that the rise may reflect estimates for the countries without surveys."},
+  {"severity": "minor", "where": "paragraph 5", "what": "Target 16.1 speaks of death rates; the section reads it through a count of battle deaths with no population denominator and states no reading of 'significantly'. Say that the count is not a rate and which reading is applied. Counts of this size should carry thousands separators (89,743 and 31,093)."},
+  {"severity": "minor", "where": "paragraph 4", "what": "The region's under-five rate fell from 46.2 to 36.4, from above the world's 42.9 (c22-1.k2: World 2015) to below its 37.4; the text gives only the world's end value and so misses that the region passed the world. The ceiling of 25 the paragraph refers to should be named with its number."},
+  {"severity": "minor", "where": "proposal 2", "what": "The item joins two proposals addressed to different actors (health and registration authorities; custodian agencies). Give each its own entry."}
+ ]}

@@ -1,0 +1,376 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**The shelf cannot measure generating capacity in developing countries directly, and the proxies it holds show expansion concentrated in a few middle-income economies, with Sub-Saharan Africa falling behind.** Target 7.a asks for international cooperation and investment in clean energy research, technology and infrastructure, and Target 7.b for the expansion of infrastructure and the upgrading of technology to supply modern and sustainable energy in developing countries, the least developed above all. Their indicators, international financial flows to developing countries in support of clean energy (7.a.1) and installed renewable generating capacity per person in developing countries (7.b.1), are both absent from the shelf. The section therefore answers the question through four proxies that the shelf does hold: electricity consumed per person, as a measure of the supply that infrastructure delivers; the share of electricity from renewable sources other than hydropower, as a measure of new clean capacity; investment in energy projects with private participation; and official development assistance to the least developed countries, as the broadest measure of the support the targets call for. None of them is the target's indicator, and the conclusions are drawn with that limit.\n\n**Reading of the targets.** Neither target states a number. Expansion and upgrading are read as rising electricity use per person and a rising share of non-hydro renewables, each classed by its compound annual rate since 2015, as the communities read them. Cooperation and investment are read by direction alone: whether investment and assistance rose for a fixed panel of countries reporting at both ends of the period, so that the comparison is not distorted by countries entering or leaving the record. Current-dollar flows are not deflated on the bench, so a part of any rise reflects prices.\n\n**Electricity used per person rose for the world, fastest in East and South Asia, and fell in Sub-Saharan Africa.** The world's electric power consumption rose from 3,083 kilowatt-hours per person in 2015 to 3,708 in 2024, a compound rate of 0.0207 a year, classed as on track under the reading by rate. Upper-middle-income economies rose from 2,986 to 4,606 kilowatt-hours, at 0.0493 a year, and East Asia & Pacific from 3,735 to 5,715, at 0.0484; South Asia rose from 773.6 to 1,140, at 0.044 a year, and lower-middle-income economies from 702.3 to 928.2, at 0.0315. Latin America & Caribbean rose from 2,183 to 2,828 by 2025, and the Middle East, North Africa, Afghanistan & Pakistan from 2,113 to 2,428, a class of moderate progress. Low-income economies rose only from 180.0 to 190.1 kilowatt-hours per person, a class of marginal progress, and Sub-Saharan Africa fell, from 427.8 to 380.2, at -0.013 a year, and is classed as regression. In the richest regions use per person was nearly flat: North America at 13,158 and then 13,236 kilowatt-hours, Europe & Central Asia at 5,399 and then 5,493, and high-income economies at 8,744 and then 8,989, all classed as stagnation, which in their case reflects efficiency and saturation and no failure of supply.\n\n**Sub-Saharan Africa's fall in use per person points to supply that did not keep pace.** Over the same years the share of Sub-Saharan Africa's people with electricity rose markedly, as the section on access records, so the fall in use per person cannot mean fewer connections. It means that the electricity supplied grew more slowly than the population and the number of connections together, so that each person, on average, used less. A regional aggregate weighted by population is also dominated by the largest power systems, and a shortage of generation in one of them lowers the region's figure for all. Either way, the infrastructure for supplying energy in the region expanded more slowly than its people's needs, which is the opposite of what Target 7.b asks. Low-income economies, where a person used about a fiftieth of the electricity of a person in a high-income economy in 2024, gained only a few kilowatt-hours a year.\n\n**Who reports the use series.** Electric power consumption is reported on the shelf for 149 countries in each of 2015, 2023 and 2024, and for 40 in 2025, so the latest aggregates rest increasingly on estimates and on the countries that report early, and two regions' latest values are for 2025 while the rest are for 2024. The comparison of 2015 with 2024 uses the full set; the 2025 values are best read as provisional.\n\n**New clean capacity grew fast everywhere except in the poorest economies.** The share of electricity generated from renewable sources other than hydropower, mostly wind and solar, rose for the world from 6.6312% in 2015 to 12.4234% in 2021, reported for 208 countries. Among developing regions it rose in East Asia & Pacific from 4.8007% to 11.974%, at 0.1645 a year; in Latin America & Caribbean from 6.9059% to 15.1273%, at 0.1396; in South Asia from 4.6424% to 8.546%, at 0.1071; in Sub-Saharan Africa from 2.0592% to 4.2924%, at 0.1302; and in the Middle East, North Africa, Afghanistan & Pakistan from 0.6414% to 2.8579%, at 0.2828, all classed as on track. Upper-middle-income economies rose from 4.6097% to 11.9086% and lower-middle-income economies from 4.0676% to 7.3395%. Low-income economies fell, from 0.7203% to 0.5104%, at -0.0558 a year, and are the only aggregate classed as regression. The cost of wind and solar power fell steeply in these years, and the shares show that the fall reached middle-income systems widely; on the shelf it had not reached the poorest economies by 2021.\n\n**Countries did not converge in clean capacity.** Across 208 countries, the annual change in the non-hydro share from 2015 to 2021 regressed on its 2015 level gives a slope of -0.00402 with a p-value of 0.882 and an R² of 0.001: there is no relation between where a country started and how fast its share grew. The coefficient of variation fell from 1.712 to 1.358, as most countries' shares rose from low levels, but countries further behind did not catch up at a measurable pace. Where new clean capacity arrived depended on things other than how little a country had, plausibly on its investment climate, grid and finance, which the bench cannot test.\n\n**Private investment in energy rose on average and fell for most countries.** Investment in energy projects with private participation is reported for 46 countries in 2024, and its regional aggregates cover only a few groups. In upper-middle-income economies it rose from 31.0 billion dollars in 2015 to 58.4 billion in 2024, and in South Asia from 2.39 billion to 3.45 billion; in lower-middle-income economies it was 7.42 billion and then 7.89 billion, nearly unchanged in current dollars; in Latin America & Caribbean it fell from 11.87 billion to 8.40 billion. For a fixed panel of the 20 countries that report in both 2015 and 2023, the mean rose from 1.63 billion dollars to 2.87 billion, but the median change was -56 million dollars, and 13 of the 20 countries recorded a fall. The mean was carried by a single country, China, whose investment rose by 35.2 billion dollars; for the typical country in the panel, private investment in energy fell. The series counts projects reaching financial close, which are lumpy from year to year, so a comparison of two single years is noisy; but the contrast between mean and median is large, and it says that private finance for energy concentrated in a few large markets.\n\n**Assistance to the least developed countries rose in current dollars, unevenly among donors.** Net official development assistance provided to the least developed countries is reported on the shelf by donors, 32 of them in 2023. For the fixed panel of 32 donors reporting in both 2015 and 2023, the mean per donor rose from 776 million dollars to 979 million, the median change was 35.5 million dollars, and 6 donors gave less in 2023 than in 2015. The largest rise was 4.38 billion dollars and the largest fall -2.62 billion. These are flows to the least developed countries for all purposes and in current dollars, so they measure the general direction of support that Target 7.b names, not support for energy; the share for energy, and for clean energy, is not on the shelf, and the rise in current dollars over eight years includes inflation.\n\n**Supply and access are two halves of one target.** Target 7.1 measures whether people are connected; Target 7.b asks whether the systems that serve them are expanded and upgraded. The two can move apart, and on the shelf they did in Sub-Saharan Africa, where connections spread while the electricity delivered per person fell. A connection that delivers a few hours of supply, or enough power for lights and a telephone but not for a pump or a mill, counts fully towards access and adds little to use per person. For the least developed countries the measure of success in Target 7.b is therefore the growth of supply that can carry productive uses, and the proxy of use per person, imperfect as it is, says that this growth was slowest exactly where the target aims hardest. The share of clean generation tells a parallel story: rising from a low base in most developing regions, it fell in the poorest group, where new supply, when it came, was not wind or solar.\n\n**What the evidence supports, taken together.** In the developing economies of East and South Asia and in Latin America & Caribbean, the infrastructure for supplying energy expanded and became cleaner between 2015 and the latest year: electricity used per person rose by a quarter or more, and by half in East Asia & Pacific and the upper-middle-income economies, and the share of wind and solar in generation roughly doubled or more. In Sub-Saharan Africa the share of clean generation rose but electricity used per person fell, and in the low-income economies use per person barely rose while the non-hydro share fell. Private investment grew on average and fell for most countries reporting, carried by one large market; assistance to the least developed countries rose in current dollars from most donors. The evidence is consistent with the targets' concern: the expansion of modern energy infrastructure is reaching middle-income economies and largely bypassing the least developed. It cannot show capacity installed, finance for clean energy, or the cause of either pattern.",
+ "claims": [
+  {
+   "fact": "c08-5.k1: World 2015",
+   "value": "3,083"
+  },
+  {
+   "fact": "c08-5.k1: World 2024",
+   "value": "3,708"
+  },
+  {
+   "fact": "c08-5.k2: World rate",
+   "value": "0.0207"
+  },
+  {
+   "fact": "c08-5.k1: Upper middle income 2015",
+   "value": "2,986"
+  },
+  {
+   "fact": "c08-5.k1: Upper middle income 2024",
+   "value": "4,606"
+  },
+  {
+   "fact": "c08-5.k2: Upper middle income rate",
+   "value": "0.0493"
+  },
+  {
+   "fact": "c08-5.k1: East Asia & Pacific 2015",
+   "value": "3,735"
+  },
+  {
+   "fact": "c08-5.k1: East Asia & Pacific 2024",
+   "value": "5,715"
+  },
+  {
+   "fact": "c08-5.k2: East Asia & Pacific rate",
+   "value": "0.0484"
+  },
+  {
+   "fact": "c08-5.k1: South Asia 2015",
+   "value": "773.6"
+  },
+  {
+   "fact": "c08-5.k1: South Asia 2024",
+   "value": "1,140"
+  },
+  {
+   "fact": "c08-5.k2: South Asia rate",
+   "value": "0.044"
+  },
+  {
+   "fact": "c08-5.k1: Lower middle income 2015",
+   "value": "702.3"
+  },
+  {
+   "fact": "c08-5.k1: Lower middle income 2024",
+   "value": "928.2"
+  },
+  {
+   "fact": "c08-5.k2: Lower middle income rate",
+   "value": "0.0315"
+  },
+  {
+   "fact": "c08-5.k1: Latin America & Caribbean 2015",
+   "value": "2,183"
+  },
+  {
+   "fact": "c08-5.k1: Latin America & Caribbean 2025",
+   "value": "2,828"
+  },
+  {
+   "fact": "c08-5.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "2,113"
+  },
+  {
+   "fact": "c08-5.k1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "2,428"
+  },
+  {
+   "fact": "c08-5.k1: Low income 2015",
+   "value": "180.0"
+  },
+  {
+   "fact": "c08-5.k1: Low income 2024",
+   "value": "190.1"
+  },
+  {
+   "fact": "c08-5.k1: Sub-Saharan Africa 2015",
+   "value": "427.8"
+  },
+  {
+   "fact": "c08-5.k1: Sub-Saharan Africa 2024",
+   "value": "380.2"
+  },
+  {
+   "fact": "c08-5.k2: Sub-Saharan Africa rate",
+   "value": "-0.013"
+  },
+  {
+   "fact": "c08-5.k1: North America 2015",
+   "value": "13,158"
+  },
+  {
+   "fact": "c08-5.k1: North America 2025",
+   "value": "13,236"
+  },
+  {
+   "fact": "c08-5.k1: Europe & Central Asia 2015",
+   "value": "5,399"
+  },
+  {
+   "fact": "c08-5.k1: Europe & Central Asia 2024",
+   "value": "5,493"
+  },
+  {
+   "fact": "c08-5.k1: High income 2015",
+   "value": "8,744"
+  },
+  {
+   "fact": "c08-5.k1: High income 2025",
+   "value": "8,989"
+  },
+  {
+   "fact": "c08-5.k1: countries reporting 2025",
+   "value": "40"
+  },
+  {
+   "fact": "c08-5.r2: World 2015",
+   "value": "6.6312%"
+  },
+  {
+   "fact": "c08-5.r2: World 2021",
+   "value": "12.4234%"
+  },
+  {
+   "fact": "c08-5.r2: countries reporting 2021",
+   "value": "208"
+  },
+  {
+   "fact": "c08-5.r2: East Asia & Pacific 2015",
+   "value": "4.8007%"
+  },
+  {
+   "fact": "c08-5.r2: East Asia & Pacific 2021",
+   "value": "11.974%"
+  },
+  {
+   "fact": "c08-5.r5: East Asia & Pacific rate",
+   "value": "0.1645"
+  },
+  {
+   "fact": "c08-5.r2: Latin America & Caribbean 2015",
+   "value": "6.9059%"
+  },
+  {
+   "fact": "c08-5.r2: Latin America & Caribbean 2021",
+   "value": "15.1273%"
+  },
+  {
+   "fact": "c08-5.r5: Latin America & Caribbean rate",
+   "value": "0.1396"
+  },
+  {
+   "fact": "c08-5.r2: South Asia 2015",
+   "value": "4.6424%"
+  },
+  {
+   "fact": "c08-5.r2: South Asia 2021",
+   "value": "8.546%"
+  },
+  {
+   "fact": "c08-5.r5: South Asia rate",
+   "value": "0.1071"
+  },
+  {
+   "fact": "c08-5.r2: Sub-Saharan Africa 2015",
+   "value": "2.0592%"
+  },
+  {
+   "fact": "c08-5.r2: Sub-Saharan Africa 2021",
+   "value": "4.2924%"
+  },
+  {
+   "fact": "c08-5.r5: Sub-Saharan Africa rate",
+   "value": "0.1302"
+  },
+  {
+   "fact": "c08-5.r2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "0.6414%"
+  },
+  {
+   "fact": "c08-5.r2: Middle East, North Africa, Afghanistan & Pakistan 2021",
+   "value": "2.8579%"
+  },
+  {
+   "fact": "c08-5.r5: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "0.2828"
+  },
+  {
+   "fact": "c08-5.r2: Upper middle income 2015",
+   "value": "4.6097%"
+  },
+  {
+   "fact": "c08-5.r2: Upper middle income 2021",
+   "value": "11.9086%"
+  },
+  {
+   "fact": "c08-5.r2: Lower middle income 2015",
+   "value": "4.0676%"
+  },
+  {
+   "fact": "c08-5.r2: Lower middle income 2021",
+   "value": "7.3395%"
+  },
+  {
+   "fact": "c08-5.r2: Low income 2015",
+   "value": "0.7203%"
+  },
+  {
+   "fact": "c08-5.r2: Low income 2021",
+   "value": "0.5104%"
+  },
+  {
+   "fact": "c08-5.r5: Low income rate",
+   "value": "-0.0558"
+  },
+  {
+   "fact": "c08-5.r4: countries",
+   "value": "208"
+  },
+  {
+   "fact": "c08-5.r4: beta",
+   "value": "-0.00402"
+  },
+  {
+   "fact": "c08-5.r4: beta p-value",
+   "value": "0.882"
+  },
+  {
+   "fact": "c08-5.r4: r squared",
+   "value": "0.001"
+  },
+  {
+   "fact": "c08-5.r4: cv 2015",
+   "value": "1.712"
+  },
+  {
+   "fact": "c08-5.r4: cv 2021",
+   "value": "1.358"
+  },
+  {
+   "fact": "c08-5.r1: countries reporting 2024",
+   "value": "46"
+  },
+  {
+   "fact": "c08-5.r1: Upper middle income 2015",
+   "value": "31.0 billion"
+  },
+  {
+   "fact": "c08-5.r1: Upper middle income 2024",
+   "value": "58.4 billion"
+  },
+  {
+   "fact": "c08-5.r1: South Asia 2015",
+   "value": "2.39 billion"
+  },
+  {
+   "fact": "c08-5.r1: South Asia 2024",
+   "value": "3.45 billion"
+  },
+  {
+   "fact": "c08-5.r1: Lower middle income 2015",
+   "value": "7.42 billion"
+  },
+  {
+   "fact": "c08-5.r1: Lower middle income 2024",
+   "value": "7.89 billion"
+  },
+  {
+   "fact": "c08-5.r1: Latin America & Caribbean 2015",
+   "value": "11.87 billion"
+  },
+  {
+   "fact": "c08-5.r1: Latin America & Caribbean 2024",
+   "value": "8.40 billion"
+  },
+  {
+   "fact": "c08-5.k3: countries_in_panel",
+   "value": "20"
+  },
+  {
+   "fact": "c08-5.k3: mean_start",
+   "value": "1.63 billion"
+  },
+  {
+   "fact": "c08-5.k3: mean_end",
+   "value": "2.87 billion"
+  },
+  {
+   "fact": "c08-5.k3: median_change",
+   "value": "-56 million"
+  },
+  {
+   "fact": "c08-5.k3: countries_with_decline",
+   "value": "13"
+  },
+  {
+   "fact": "c08-5.k3: largest_rise_country",
+   "value": "China"
+  },
+  {
+   "fact": "c08-5.k3: largest_rise",
+   "value": "35.2 billion"
+  },
+  {
+   "fact": "c08-5.k4: countries_in_panel",
+   "value": "32"
+  },
+  {
+   "fact": "c08-5.k4: mean_start",
+   "value": "776 million"
+  },
+  {
+   "fact": "c08-5.k4: mean_end",
+   "value": "979 million"
+  },
+  {
+   "fact": "c08-5.k4: median_change",
+   "value": "35.5 million"
+  },
+  {
+   "fact": "c08-5.k4: countries_with_decline",
+   "value": "6"
+  },
+  {
+   "fact": "c08-5.k4: largest_rise",
+   "value": "4.38 billion"
+  },
+  {
+   "fact": "c08-5.k4: largest_fall",
+   "value": "-2.62 billion"
+  },
+  {
+   "fact": "c08-5.k5: countries reporting 2015",
+   "value": "149"
+  },
+  {
+   "fact": "c08-5.k5: countries reporting 2025",
+   "value": "40"
+  }
+ ],
+ "figures": [
+  "c08-5.k1",
+  "c08-5.r2"
+ ],
+ "proposals": [
+  "The custodian agencies of indicators 7.a.1 and 7.b.1 (the International Renewable Energy Agency and the OECD) should publish on the shelf the international flows in support of clean energy and the renewable capacity per person in developing countries, since the targets' own indicators are absent and the proxies cannot show capacity or finance for clean energy.",
+  "Development partners and multilateral banks should direct concessional finance for wind and solar generation to low-income economies, where the non-hydro share of electricity fell from 0.7203% to 0.5104% between 2015 and 2021 while it rose in every other income group.",
+  "Governments and power utilities in Sub-Saharan Africa, with their partners, should plan generation and grid investment to grow faster than population and connections, since electricity used per person in the region fell from 427.8 to 380.2 kilowatt-hours between 2015 and 2024 even as access widened.",
+  "Development finance institutions should design risk-sharing instruments for private energy investment in smaller markets, since for the 20 countries reporting in both 2015 and 2023 the median change in private investment in energy was -56 million dollars and 13 recorded a fall, while one large market carried the mean."
+ ],
+ "gaps": "The targets' indicators, international flows in support of clean energy and installed renewable capacity per person in developing countries, are absent from the shelf, and so is any breakdown of assistance by sector, so the section relies on proxies. Electricity used per person measures delivered supply, mixes efficiency with expansion in rich economies, and reports for only 40 countries in 2025. Private investment counts projects at financial close for a varying set of 46 or so countries, with aggregates for four groups only, and is lumpy from year to year; assistance to the least developed countries is reported by donors for all purposes. All flows are in current dollars. Nothing on the shelf identifies small island developing States or landlocked developing countries, which Target 7.b names, or measures research and technology cooperation.",
+ "series": [
+  "EG.USE.ELEC.KH.PC",
+  "EG.ELC.RNWX.ZS",
+  "IE.PPI.ENGY.CD",
+  "DC.ODA.TLDC.CD"
+ ]
+}

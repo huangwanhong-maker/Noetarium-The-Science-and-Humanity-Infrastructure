@@ -1,0 +1,82 @@
+{
+ "text": "A school leaver can complete a course, enter paid work and take a job in a more productive industry at different points in life. The regional indicators for East Asia & Pacific record each stage on a different basis. Lower secondary completion rose on the published lower secondary measure. The share of the working-age population recorded as employed fell, while output per employed person rose. These movements can coexist. A person who stays in education longer, an older worker who retires and someone unable to find a job all stand outside employment, though their circumstances have different implications for public policy.\n\nLower secondary completion rose from 86.3% in 2015 to 97.3% in 2024. The world value at the end of the comparison was 77.9%. The completion series uses new entrants to the last grade relative to the population of the relevant age as a proxy for completing this level. It offers a much clearer account of progression through school than a simple count of places in classrooms. It still leaves open the question of what pupils have learnt. A qualification earned by a pupil whose reading opportunities were limited is recorded alongside one earned under different conditions. The goal's commitment to effective learning requires a separate reading or mathematics assessment, with information on which children were present to take it. The primary and upper secondary stages are outside this comparison. Attaining universal completion of all the stages named in the goal therefore remains an open question.\n\nThe employment-to-population ratio moved from 65.3% in 2015 to 62.7% in 2025. This is a modelled estimate of employment relative to the population aged fifteen and above. A decline in this ratio alone cannot establish a rise in the unemployment rate, whose denominator includes people participating in the labour force. Nor does the ratio say how many hours people worked, whether earnings met basic needs or whether workers could organise or claim social protection. Its strength here is that it keeps the population outside employment visible, including people whom a survey of employers would never encounter.\n\nGDP per employed person rose from 33,563.5 to 49,219.4 constant purchasing-power-adjusted dollars between 2015 and 2025. The world value in the final year was 50,671.7 in the same units. The series measures output across the economy and assigns it to the employed population as a whole. Within a country, output per worker can rise as firms improve production, as employment moves between sectors, or as the composition of measured employment changes. The regional comparison does not distinguish these channels. Published wage distributions and sector employment accounts would be needed to discover whether the gains reached workers in occupations with lower rates of pay. The target gives higher productivity as its direction and supplies no numerical rate. The world series began at 42,386.2 constant purchasing-power-adjusted dollars per worker. The regional compound rate of increase was 3.9% per year, compared with 1.8% worldwide. This faster pace narrowed the distance in the measured levels. It leaves the distribution of pay unanswered.\n\nA comparison across the endpoints also needs the observation calendar. The international shelf contains national completion values for 108 countries in 2024, the date of the latest regional figure. Coverage falls to 11 worldwide in 2025. The labour series carries ILO modelled values for 182 countries worldwide in 2025. Both counts refer to the shelf as a whole. They cannot establish which regional schooling systems contributed recent administrative returns or how often a labour force survey was conducted. School records normally describe an academic year and labour measures describe a reference period tied to a survey or model. A change in the calendar can place those observations in adjacent publication years without representing a change in the order of events for any pupil.\n\nFor assessing the transition into work, a national statistical office could follow school leavers of comparable ages and qualifications at regular intervals. The questions would distinguish paid employment, unpaid family work, further study, job search and caring responsibilities. Disaggregation by sex, disability and place would make visible groups whose average educational progression differed from their occupational opportunities. A follow-up would also need to account for people who moved away or could no longer be contacted. This design follows from the mismatch of denominators in the regional series. It would supply evidence on transitions that the regional figures presently leave open.\n\nThe aggregate pattern therefore supports separate judgements. Progress towards completing lower secondary education was substantial over the recorded interval. Output per worker also increased. For the goal of full and productive employment with decent work, the fall in the share employed warrants investigation of participation and population structure. Linking the education and work records would allow that investigation to follow the circumstances of people entering the labour market and to distinguish those circumstances from changes affecting the workforce as a whole.",
+ "claims": [
+  {
+   "fact": "c19-2.k1: East Asia & Pacific 2015",
+   "value": "86.3"
+  },
+  {
+   "fact": "c19-2.k1: East Asia & Pacific 2024",
+   "value": "97.3"
+  },
+  {
+   "fact": "c19-2.k1: World 2024",
+   "value": "77.9"
+  },
+  {
+   "fact": "c19-2.k2: East Asia & Pacific 2015",
+   "value": "65.3"
+  },
+  {
+   "fact": "c19-2.k2: East Asia & Pacific 2025",
+   "value": "62.7"
+  },
+  {
+   "fact": "c19-2.k1: countries reporting 2025",
+   "value": "11"
+  },
+  {
+   "fact": "c19-2.k2: countries reporting 2025",
+   "value": "182"
+  },
+  {
+   "fact": "c19-2.k3: East Asia & Pacific 2015",
+   "value": "33,563.5"
+  },
+  {
+   "fact": "c19-2.k3: East Asia & Pacific 2025",
+   "value": "49,219.4"
+  },
+  {
+   "fact": "c19-2.k3: World 2025",
+   "value": "50,671.7"
+  },
+  {
+   "fact": "c19-2.k3: World 2015",
+   "value": "42,386.2"
+  },
+  {
+   "fact": "c19-2.k5: East Asia & Pacific rate",
+   "value": "3.9%"
+  },
+  {
+   "fact": "c19-2.k5: World rate",
+   "value": "1.8%"
+  },
+  {
+   "fact": "c19-2.k4: countries reporting 2024",
+   "value": "108"
+  }
+ ],
+ "figures": [
+  "c19-2.k1",
+  "c19-2.k2",
+  "c19-2.k3"
+ ],
+ "proposals": [
+  "Education ministries should publish completion alongside learning assessments, including the coverage of pupils who are absent or outside school.",
+  "Labour and statistical agencies should align school-leaver surveys with employment, hours and earnings records to examine who shares in the rise in output per worker."
+ ],
+ "gaps": "The regional series do not observe learning, individual transitions, job quality or wages. Ages, reference periods, sources and the populations represented differ across indicators. Primary and upper secondary completion are not assessed.",
+ "series": [
+  "SE.SEC.CMPT.LO.ZS",
+  "SL.EMP.TOTL.SP.ZS",
+  "SL.GDP.PCAP.EM.KD"
+ ],
+ "by": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

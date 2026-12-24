@@ -1,0 +1,830 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 1.4 joins rights, resources and services in one sentence, and the shelf measures four of its services.** The target asks that by 2030 all men and women, in particular the poor and the vulnerable, have equal rights to economic resources and access to basic services, land, property, appropriate technology and financial services. Of that list the World Bank's shelf measures access to basic drinking water (SH.H2O.BASW.ZS), access to basic sanitation (SH.STA.BASS.ZS), access to electricity (EG.ELC.ACCS.ZS, with its rural share EG.ELC.ACCS.RU.ZS) and ownership of an account at a financial institution or with a mobile-money provider among the poorest 40% of adults in each country (FX.OWN.TOTL.40.ZS). The target sets no number. This section reads \"all men and women\" as universal access, a value of 100% by 2030, and uses the United Nations Statistics Division's trend to target to ask how far each service would go towards it at its pace since 2015. Water and sanitation are measured at the basic tier of the WHO and UNICEF Joint Monitoring Programme: an improved source within a round trip of thirty minutes, and an improved facility not shared with other households.\n\n**The question asks about the poor, and three of the four series describe whole populations.** Water, sanitation and electricity are reported for everyone in a country, with no breakdown by income or poverty on the shelf. Only account ownership is measured for the poorest 40%. The section therefore reads the poor's access in two ways: directly, for accounts; and through the aggregates where the share of people in extreme poverty is highest, the low-income group and Sub-Saharan Africa, and through rural access, where the shelf allows. Those are proxies. A country's average can rise while its poorest households stay unserved, and the shelf cannot show whether they did.\n\n**Basic drinking water rose slowly towards universal access, and the low-income countries remain far from it.** The share of the world's people using at least basic drinking water was 88.1% in 2015 and 91.5% in 2024, according to 202 countries reporting in 2024. Its compound rate since 2015 is 0.414% a year, which would bring it to about 93.7% by 2030, a ratio of 0.474 of the distance to universal access: marginal progress, with significant acceleration needed. The regions differ widely. South Asia rose from 90.5% to 95.9% and is the only region outside North America classed as on track, with a ratio of 0.973 and an expected 99.7% in 2030. East Asia and Pacific (91.4% to 95.3%, ratio 0.76), Latin America and the Caribbean (95.6% to 97.6%, ratio 0.745) and the lower-middle-income group (85.2% to 90.8%, ratio 0.645) make moderate progress. The region of the Middle East, North Africa, Afghanistan and Pakistan rose from 90.0% to 92.9%, a ratio of 0.483, marginal. Sub-Saharan Africa rose from 59.2% to 67.5% and the low-income group from 53.1% to 60.3%; on their trends they would reach about 73.7% and 65.6% by 2030, ratios of 0.356 and 0.266, both marginal progress. In the low-income countries, on present trends, roughly a third of the population would still lack basic water in 2030.\n\n**Country by country, a third of the people assessed live where water is on track.** Of 214 countries assessed, 60 are on track or have met universal basic water, holding 33.9% of the population assessed; 45 make moderate progress (33.8%), 55 marginal progress (20.9%), 17 stagnate (1.5%) and 37 regress (9.9%). A class of regression means that the country's share of people with basic water fell after 2015; the bench does not say whether this reflects population growth outpacing new connections, the deterioration of existing sources, conflict, or a revised survey, and the country series would be needed to tell these apart. Where rural water is concerned the evidence is more encouraging: across 167 countries with values in 2015 and 2024, the slope of the annual change of rural basic water on its 2015 level is −0.0164, with a p-value that rounds to 0.0000 and an R² of 0.272, so countries with less rural water in 2015 gained faster, and the coefficient of variation fell from 0.269 to 0.225. Rural water access drew together across countries, which is the direction the target asks for, although the same result shows that a large spread remains.\n\n**Basic sanitation is the service furthest from universal access, and it barely moves in the poorest countries.** The world's share of people using at least basic sanitation rose from 72.6% in 2015 to 82.2% in 2024, among 193 countries reporting in 2024. Its compound rate is 1.38% a year, and on that trend it would reach about 89.2% by 2030, a ratio of 0.606, moderate progress. Here the regional contrast is sharper than for water. South Asia rose from 56.8% to 82.0% and East Asia and Pacific from 83.7% to 94.8%, both classed as on track (ratios of 1.107 and 1.182), as is the upper-middle-income group (84.5% to 94.15%, ratio 1.078). The lower-middle-income group rose from 56.0% to 73.9% (ratio 0.747) and Latin America and the Caribbean from 85.6% to 90.3% (ratio 0.562), both moderate. The region of the Middle East, North Africa, Afghanistan and Pakistan rose from 77.3% to 83.7%, a ratio of 0.481, marginal. Sub-Saharan Africa rose from 30.8% to 37.1%, with a ratio of 0.162 and an expected 42.0% in 2030, marginal progress. The low-income group rose from 29.2% to 33.3%; its ratio of 0.099 falls just below the floor of a tenth and places it in stagnation, with an expected 36.2% in 2030. In the low-income countries, more than two thirds of the population lacked basic sanitation in 2015 and, on the trend since, close to two thirds would still lack it in 2030. North America's share moved from 99.7% to 99.5%, which the method classes as regression (a ratio of −1.033) because any fall at a level so close to the target is a large share of the small remaining distance; the change is about two tenths of a point and may lie within the precision of the estimate.\n\n**A seventh of the people assessed live in countries where sanitation fell back.** Of 213 countries assessed for basic sanitation, 49 are on track or have met universal access, holding 46.6% of the population assessed; 34 make moderate progress (17.7%), 54 marginal progress (16.5%), 37 stagnate (5.8%) and 39 regress (13.4%). More countries stagnate or regress for sanitation than for water, and they hold a larger share of the population assessed. The share of people in countries classed as on track is larger for sanitation than for water, because the populous countries of South Asia and East Asia rose fast from a low base; the countries left behind are many, smaller, and concentrated in the regions where the levels were lowest at the start.\n\n**Electricity spread faster than any other service, and the shortfall is concentrated in Sub-Saharan Africa.** The world's share of people with access to electricity rose from 86.9% in 2015 to 91.9% in 2024, among 215 countries reporting in 2024. Its compound rate is 0.623% a year, and on that trend it would reach about 95.4% by 2030, a ratio of 0.649, moderate progress. South Asia rose from 86.5% to 99.8%, on track with a ratio of 1.728, and the lower-middle-income group from 79.6% to 91.4%, on track with a ratio of 1.008. Sub-Saharan Africa rose from 39.2% to 55.1% and the low-income group from 32.2% to 48.8%, compound rates of 3.86% and 4.73% a year, the second the fastest of any aggregate for any of the four services. Even at those rates the two aggregates would reach only about 69.2% and 64.4% by 2030, ratios of 0.493 and 0.475, marginal progress, because they started so far below universal access. Latin America and the Caribbean (97.3% to 98.0%, ratio 0.468) is also classed as marginal, its last few points slow to close, while the region of the Middle East, North Africa, Afghanistan and Pakistan (93.4% to 96.8%, ratio 0.858) and East Asia and Pacific (96.95% to 98.6%, ratio 0.885) make moderate progress. Rural electricity, assessed country by country, shows how widely the gains were shared: of 211 countries assessed, 161 are on track or have met universal rural access, holding 77.4% of the population assessed; 23 make moderate progress (12.8%), 10 marginal progress (2.0%), 7 stagnate (2.3%) and 10 regress (5.4%).\n\n**Rural access gained fastest where it was lowest, and it still lags furthest there.** The shelf reports electricity and basic water for rural populations, which come closer to the question's concern than national averages do. Rural access to electricity rose from 76.6% of the world's rural people in 2015 to 84.9% in 2024, among 210 countries reporting in 2024. In South Asia it rose from 81.4% to 99.8%, closing almost all of the rural gap, and in the lower-middle-income group from 72.1% to 88.0%. In Sub-Saharan Africa it nearly doubled, from 18.5% to 35.7%, and in the low-income group it more than doubled, from 17.2% to 37.1%; even so, in 2024 nearly two thirds of the rural people of both aggregates lived without electricity, against a national share of 55.1% with access in Sub-Saharan Africa. Rural basic water rose from 78.7% to 84.5% of the world's rural people, among 168 countries reporting in 2024. Sub-Saharan Africa rose from 44.3% to 52.9% and the low-income group from 41.1% to 50.0%, so that half the rural people of the low-income countries lacked basic water in 2024; South Asia (88.2% to 95.2%), East Asia and Pacific (83.4% to 91.1%), Latin America and the Caribbean (84.4% to 91.1%), the lower-middle-income group (81.0% to 88.1%) and the region of the Middle East, North Africa, Afghanistan and Pakistan (82.9% to 88.0%) all gained several points. The difference between rural and national access is largest where national access is lowest, so that a national average overstates rural access by the widest margin in the low-income group and Sub-Saharan Africa. The rural series have no income split, so the shelf cannot say how far either average overstates the access of the rural poor; that would need a joint breakdown by residence and income.\n\n**Account ownership among the poorest 40% rose, and the gap with the richest 60% narrowed in most regions and widened in Sub-Saharan Africa.** Account ownership is surveyed by the Global Findex in rounds; the shelf's aggregates run from 2017 to 2024 for the world and the income groups, and from 2017 to 2021 for most regions. Among the poorest 40% of adults in each country, the world's share with an account rose from 61.7% in 2017 to 72.4% in 2024, while among the richest 60% it rose from 74.5% to 83.0%: the poor gained a little more in points, and the gap narrowed slightly. In the low-income group the poorest 40% rose from 22.5% to 37.3% and the richest 60% from 38.3% to 52.5%, so the gap stayed about the same while both rose. Latin America and the Caribbean shows the largest change: the poorest 40% rose from 42.9% in 2017 to 67.9% in 2021, against a rise from 63.4% to 77.3% for the richest 60%, closing more than half of the gap. In Sub-Saharan Africa the poorest 40% rose from 32.0% to 43.6% between 2017 and 2021, and the richest 60% from 49.85% to 62.7%, so the gap widened: the richer adults gained more. The region of the Middle East, North Africa, Afghanistan and Pakistan rose from 39.5% to 46.1% for the poorest 40%, against 52.8% to 57.3% for the richest 60%. South Asia's poorest 40% rose from 65.5% in 2017 to 73.25% in 2024, East Asia and Pacific's from 64.1% to 77.4% by 2021, and the lower-middle-income group's from 53.2% to 63.4% by 2024; the upper-middle-income group rose from 62.5% to 76.8% and the high-income group from 89.0% to 92.8%. With rounds three years apart and regional values ending in 2021, the shelf gives no trend to target for accounts in this section; the section therefore makes no judgement of pace for accounts. At the last survey on the shelf, fewer than half of the poorest 40% held an account in the low-income group (2024), Sub-Saharan Africa (2021) and the region of the Middle East, North Africa, Afghanistan and Pakistan (2021), and those levels, with the survey years beside them, are what the evidence supports.\n\n**Where poverty is higher, sanitation is lower, and the two moved together.** The links tool compares the poverty headcount at $3.00 a day with basic sanitation across the 55 countries that report both in 2015 and 2022. The rank correlation of their changes is −0.425 (Spearman; Kendall's −0.312): countries whose headcount fell more tended to see sanitation rise more. The rank correlation of their 2022 levels is −0.542 (Kendall's −0.385): countries with higher poverty had lower sanitation. These are associations among countries. They do not show that falling poverty raised sanitation, that sanitation reduced poverty, or that the poor within any country lack sanitation more than the non-poor; a common cause, such as the growth of household incomes and public budgets together, would produce the same pattern. They do show, for the subset of countries that measure both, that the national shortfall in sanitation and the national incidence of extreme poverty fall in the same places, which supports reading the low-income and Sub-Saharan aggregates as proxies for the poor's access, and they are limited by the small number of countries with poverty surveys in both years.\n\n**The four services describe one geography of deprivation.** Taken together, the series place the shortfall in the same aggregates. In 2024 the low-income group had basic water for 60.3% of its people, basic sanitation for 33.3%, electricity for 48.8%, and accounts for 37.3% of its poorest 40%; Sub-Saharan Africa's corresponding values were 67.5%, 37.1% and 55.1%, with accounts for 43.6% of its poorest 40% in 2021. Elsewhere, South Asia and East Asia and Pacific are on track for sanitation and South Asia for water and electricity, and the upper-middle-income and high-income groups are close to universal access for all three physical services. The section can describe this coincidence; apart from the association of poverty with sanitation, it cannot say how the services depend on one another or on income. The verdict for target 1.4, read as universal access, is confined to the three services the section tested for pace: the world is classed as on track for none of them (marginal progress for water, moderate progress for sanitation and electricity), electricity is moving fastest where coverage was lowest and sanitation fastest in South Asia, and on their trends the low-income group and Sub-Saharan Africa would reach 2030 with about a third of their people without basic water, about a third without electricity and around two thirds without basic sanitation. For accounts the section reports levels and survey years only.",
+ "claims": [
+  {
+   "fact": "c02-4.r1: World 2015",
+   "value": "88.1"
+  },
+  {
+   "fact": "c02-4.r1: World 2024",
+   "value": "91.5"
+  },
+  {
+   "fact": "c02-4.r1: countries reporting 2024",
+   "value": "202"
+  },
+  {
+   "fact": "c02-4.k2: World rate",
+   "value": "0.414"
+  },
+  {
+   "fact": "c02-4.k2: World expected 2030",
+   "value": "93.7"
+  },
+  {
+   "fact": "c02-4.k2: World ratio",
+   "value": "0.474"
+  },
+  {
+   "fact": "c02-4.r1: South Asia 2015",
+   "value": "90.5"
+  },
+  {
+   "fact": "c02-4.r1: South Asia 2024",
+   "value": "95.9"
+  },
+  {
+   "fact": "c02-4.k2: South Asia ratio",
+   "value": "0.973"
+  },
+  {
+   "fact": "c02-4.k2: South Asia expected 2030",
+   "value": "99.7"
+  },
+  {
+   "fact": "c02-4.r1: East Asia & Pacific 2015",
+   "value": "91.4"
+  },
+  {
+   "fact": "c02-4.r1: East Asia & Pacific 2024",
+   "value": "95.3"
+  },
+  {
+   "fact": "c02-4.k2: East Asia & Pacific ratio",
+   "value": "0.76"
+  },
+  {
+   "fact": "c02-4.r1: Latin America & Caribbean 2015",
+   "value": "95.6"
+  },
+  {
+   "fact": "c02-4.r1: Latin America & Caribbean 2024",
+   "value": "97.6"
+  },
+  {
+   "fact": "c02-4.k2: Latin America & Caribbean ratio",
+   "value": "0.745"
+  },
+  {
+   "fact": "c02-4.r1: Lower middle income 2015",
+   "value": "85.2"
+  },
+  {
+   "fact": "c02-4.r1: Lower middle income 2024",
+   "value": "90.8"
+  },
+  {
+   "fact": "c02-4.k2: Lower middle income ratio",
+   "value": "0.645"
+  },
+  {
+   "fact": "c02-4.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "90.0"
+  },
+  {
+   "fact": "c02-4.r1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "92.9"
+  },
+  {
+   "fact": "c02-4.k2: Middle East, North Africa, Afghanistan & Pakistan ratio",
+   "value": "0.483"
+  },
+  {
+   "fact": "c02-4.r1: Sub-Saharan Africa 2015",
+   "value": "59.2"
+  },
+  {
+   "fact": "c02-4.r1: Sub-Saharan Africa 2024",
+   "value": "67.5"
+  },
+  {
+   "fact": "c02-4.r1: Low income 2015",
+   "value": "53.1"
+  },
+  {
+   "fact": "c02-4.r1: Low income 2024",
+   "value": "60.3"
+  },
+  {
+   "fact": "c02-4.k2: Sub-Saharan Africa expected 2030",
+   "value": "73.7"
+  },
+  {
+   "fact": "c02-4.k2: Low income expected 2030",
+   "value": "65.6"
+  },
+  {
+   "fact": "c02-4.k2: Sub-Saharan Africa ratio",
+   "value": "0.356"
+  },
+  {
+   "fact": "c02-4.k2: Low income ratio",
+   "value": "0.266"
+  },
+  {
+   "fact": "c02-4.r2: countries assessed",
+   "value": "214"
+  },
+  {
+   "fact": "c02-4.r2: countries on track or target met",
+   "value": "60"
+  },
+  {
+   "fact": "c02-4.r2: population share on track or target met",
+   "value": "33.9"
+  },
+  {
+   "fact": "c02-4.r2: countries moderate progress, but acceleration needed",
+   "value": "45"
+  },
+  {
+   "fact": "c02-4.r2: population share moderate progress, but acceleration needed",
+   "value": "33.8"
+  },
+  {
+   "fact": "c02-4.r2: countries marginal progress, and significant acceleration needed",
+   "value": "55"
+  },
+  {
+   "fact": "c02-4.r2: population share marginal progress, and significant acceleration needed",
+   "value": "20.9"
+  },
+  {
+   "fact": "c02-4.r2: countries stagnation",
+   "value": "17"
+  },
+  {
+   "fact": "c02-4.r2: population share stagnation",
+   "value": "1.5"
+  },
+  {
+   "fact": "c02-4.r2: countries regression",
+   "value": "37"
+  },
+  {
+   "fact": "c02-4.r2: population share regression",
+   "value": "9.9"
+  },
+  {
+   "fact": "c02-4.r6: countries",
+   "value": "167"
+  },
+  {
+   "fact": "c02-4.r6: beta",
+   "value": "−0.0164"
+  },
+  {
+   "fact": "c02-4.r6: beta p-value",
+   "value": "0.0000"
+  },
+  {
+   "fact": "c02-4.r6: r squared",
+   "value": "0.272"
+  },
+  {
+   "fact": "c02-4.r6: cv 2015",
+   "value": "0.269"
+  },
+  {
+   "fact": "c02-4.r6: cv 2024",
+   "value": "0.225"
+  },
+  {
+   "fact": "c02-4.k1: World 2015",
+   "value": "72.6"
+  },
+  {
+   "fact": "c02-4.k1: World 2024",
+   "value": "82.2"
+  },
+  {
+   "fact": "c02-4.k1: countries reporting 2024",
+   "value": "193"
+  },
+  {
+   "fact": "c02-4.r3: World rate",
+   "value": "1.38"
+  },
+  {
+   "fact": "c02-4.r3: World expected 2030",
+   "value": "89.2"
+  },
+  {
+   "fact": "c02-4.r3: World ratio",
+   "value": "0.606"
+  },
+  {
+   "fact": "c02-4.k1: South Asia 2015",
+   "value": "56.8"
+  },
+  {
+   "fact": "c02-4.k1: South Asia 2024",
+   "value": "82.0"
+  },
+  {
+   "fact": "c02-4.k1: East Asia & Pacific 2015",
+   "value": "83.7"
+  },
+  {
+   "fact": "c02-4.k1: East Asia & Pacific 2024",
+   "value": "94.8"
+  },
+  {
+   "fact": "c02-4.r3: South Asia ratio",
+   "value": "1.107"
+  },
+  {
+   "fact": "c02-4.r3: East Asia & Pacific ratio",
+   "value": "1.182"
+  },
+  {
+   "fact": "c02-4.k1: Upper middle income 2015",
+   "value": "84.5"
+  },
+  {
+   "fact": "c02-4.k1: Upper middle income 2024",
+   "value": "94.15"
+  },
+  {
+   "fact": "c02-4.r3: Upper middle income ratio",
+   "value": "1.078"
+  },
+  {
+   "fact": "c02-4.k1: Lower middle income 2015",
+   "value": "56.0"
+  },
+  {
+   "fact": "c02-4.k1: Lower middle income 2024",
+   "value": "73.9"
+  },
+  {
+   "fact": "c02-4.r3: Lower middle income ratio",
+   "value": "0.747"
+  },
+  {
+   "fact": "c02-4.k1: Latin America & Caribbean 2015",
+   "value": "85.6"
+  },
+  {
+   "fact": "c02-4.k1: Latin America & Caribbean 2024",
+   "value": "90.3"
+  },
+  {
+   "fact": "c02-4.r3: Latin America & Caribbean ratio",
+   "value": "0.562"
+  },
+  {
+   "fact": "c02-4.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "77.3"
+  },
+  {
+   "fact": "c02-4.k1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "83.7"
+  },
+  {
+   "fact": "c02-4.r3: Middle East, North Africa, Afghanistan & Pakistan ratio",
+   "value": "0.481"
+  },
+  {
+   "fact": "c02-4.k1: Sub-Saharan Africa 2015",
+   "value": "30.8"
+  },
+  {
+   "fact": "c02-4.k1: Sub-Saharan Africa 2024",
+   "value": "37.1"
+  },
+  {
+   "fact": "c02-4.r3: Sub-Saharan Africa ratio",
+   "value": "0.162"
+  },
+  {
+   "fact": "c02-4.r3: Sub-Saharan Africa expected 2030",
+   "value": "42.0"
+  },
+  {
+   "fact": "c02-4.k1: Low income 2015",
+   "value": "29.2"
+  },
+  {
+   "fact": "c02-4.k1: Low income 2024",
+   "value": "33.3"
+  },
+  {
+   "fact": "c02-4.r3: Low income ratio",
+   "value": "0.099"
+  },
+  {
+   "fact": "c02-4.r3: Low income expected 2030",
+   "value": "36.2"
+  },
+  {
+   "fact": "c02-4.k1: North America 2015",
+   "value": "99.7"
+  },
+  {
+   "fact": "c02-4.k1: North America 2024",
+   "value": "99.5"
+  },
+  {
+   "fact": "c02-4.r3: North America ratio",
+   "value": "−1.033"
+  },
+  {
+   "fact": "c02-4.r7: countries assessed",
+   "value": "213"
+  },
+  {
+   "fact": "c02-4.r7: countries on track or target met",
+   "value": "49"
+  },
+  {
+   "fact": "c02-4.r7: population share on track or target met",
+   "value": "46.6"
+  },
+  {
+   "fact": "c02-4.r7: countries moderate progress, but acceleration needed",
+   "value": "34"
+  },
+  {
+   "fact": "c02-4.r7: population share moderate progress, but acceleration needed",
+   "value": "17.7"
+  },
+  {
+   "fact": "c02-4.r7: countries marginal progress, and significant acceleration needed",
+   "value": "54"
+  },
+  {
+   "fact": "c02-4.r7: population share marginal progress, and significant acceleration needed",
+   "value": "16.5"
+  },
+  {
+   "fact": "c02-4.r7: countries stagnation",
+   "value": "37"
+  },
+  {
+   "fact": "c02-4.r7: population share stagnation",
+   "value": "5.8"
+  },
+  {
+   "fact": "c02-4.r7: countries regression",
+   "value": "39"
+  },
+  {
+   "fact": "c02-4.r7: population share regression",
+   "value": "13.4"
+  },
+  {
+   "fact": "c02-4.r8: World 2015",
+   "value": "86.9"
+  },
+  {
+   "fact": "c02-4.r8: World 2024",
+   "value": "91.9"
+  },
+  {
+   "fact": "c02-4.r8: countries reporting 2024",
+   "value": "215"
+  },
+  {
+   "fact": "c02-4.k3: World rate",
+   "value": "0.623"
+  },
+  {
+   "fact": "c02-4.k3: World expected 2030",
+   "value": "95.4"
+  },
+  {
+   "fact": "c02-4.k3: World ratio",
+   "value": "0.649"
+  },
+  {
+   "fact": "c02-4.r8: South Asia 2015",
+   "value": "86.5"
+  },
+  {
+   "fact": "c02-4.r8: South Asia 2024",
+   "value": "99.8"
+  },
+  {
+   "fact": "c02-4.k3: South Asia ratio",
+   "value": "1.728"
+  },
+  {
+   "fact": "c02-4.r8: Lower middle income 2015",
+   "value": "79.6"
+  },
+  {
+   "fact": "c02-4.r8: Lower middle income 2024",
+   "value": "91.4"
+  },
+  {
+   "fact": "c02-4.k3: Lower middle income ratio",
+   "value": "1.008"
+  },
+  {
+   "fact": "c02-4.r8: Sub-Saharan Africa 2015",
+   "value": "39.2"
+  },
+  {
+   "fact": "c02-4.r8: Sub-Saharan Africa 2024",
+   "value": "55.1"
+  },
+  {
+   "fact": "c02-4.r8: Low income 2015",
+   "value": "32.2"
+  },
+  {
+   "fact": "c02-4.r8: Low income 2024",
+   "value": "48.8"
+  },
+  {
+   "fact": "c02-4.k3: Sub-Saharan Africa rate",
+   "value": "3.86"
+  },
+  {
+   "fact": "c02-4.k3: Low income rate",
+   "value": "4.73"
+  },
+  {
+   "fact": "c02-4.k3: Sub-Saharan Africa expected 2030",
+   "value": "69.2"
+  },
+  {
+   "fact": "c02-4.k3: Low income expected 2030",
+   "value": "64.4"
+  },
+  {
+   "fact": "c02-4.k3: Sub-Saharan Africa ratio",
+   "value": "0.493"
+  },
+  {
+   "fact": "c02-4.k3: Low income ratio",
+   "value": "0.475"
+  },
+  {
+   "fact": "c02-4.r8: Latin America & Caribbean 2015",
+   "value": "97.3"
+  },
+  {
+   "fact": "c02-4.r8: Latin America & Caribbean 2024",
+   "value": "98.0"
+  },
+  {
+   "fact": "c02-4.k3: Latin America & Caribbean ratio",
+   "value": "0.468"
+  },
+  {
+   "fact": "c02-4.r8: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "93.4"
+  },
+  {
+   "fact": "c02-4.r8: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "96.8"
+  },
+  {
+   "fact": "c02-4.k3: Middle East, North Africa, Afghanistan & Pakistan ratio",
+   "value": "0.858"
+  },
+  {
+   "fact": "c02-4.r8: East Asia & Pacific 2015",
+   "value": "96.95"
+  },
+  {
+   "fact": "c02-4.r8: East Asia & Pacific 2024",
+   "value": "98.6"
+  },
+  {
+   "fact": "c02-4.k3: East Asia & Pacific ratio",
+   "value": "0.885"
+  },
+  {
+   "fact": "c02-4.r4: countries assessed",
+   "value": "211"
+  },
+  {
+   "fact": "c02-4.r4: countries on track or target met",
+   "value": "161"
+  },
+  {
+   "fact": "c02-4.r4: population share on track or target met",
+   "value": "77.4"
+  },
+  {
+   "fact": "c02-4.r4: countries moderate progress, but acceleration needed",
+   "value": "23"
+  },
+  {
+   "fact": "c02-4.r4: population share moderate progress, but acceleration needed",
+   "value": "12.8"
+  },
+  {
+   "fact": "c02-4.r4: countries marginal progress, and significant acceleration needed",
+   "value": "10"
+  },
+  {
+   "fact": "c02-4.r4: population share marginal progress, and significant acceleration needed",
+   "value": "2.0"
+  },
+  {
+   "fact": "c02-4.r4: countries stagnation",
+   "value": "7"
+  },
+  {
+   "fact": "c02-4.r4: population share stagnation",
+   "value": "2.3"
+  },
+  {
+   "fact": "c02-4.r4: countries regression",
+   "value": "10"
+  },
+  {
+   "fact": "c02-4.r4: population share regression",
+   "value": "5.4"
+  },
+  {
+   "fact": "c02-4.r5: World 2017",
+   "value": "61.7"
+  },
+  {
+   "fact": "c02-4.r5: World 2024",
+   "value": "72.4"
+  },
+  {
+   "fact": "c02-4.k4: World 2017",
+   "value": "74.5"
+  },
+  {
+   "fact": "c02-4.k4: World 2024",
+   "value": "83.0"
+  },
+  {
+   "fact": "c02-4.r5: Low income 2017",
+   "value": "22.5"
+  },
+  {
+   "fact": "c02-4.r5: Low income 2024",
+   "value": "37.3"
+  },
+  {
+   "fact": "c02-4.k4: Low income 2017",
+   "value": "38.3"
+  },
+  {
+   "fact": "c02-4.k4: Low income 2024",
+   "value": "52.5"
+  },
+  {
+   "fact": "c02-4.r5: Latin America & Caribbean 2017",
+   "value": "42.9"
+  },
+  {
+   "fact": "c02-4.r5: Latin America & Caribbean 2021",
+   "value": "67.9"
+  },
+  {
+   "fact": "c02-4.k4: Latin America & Caribbean 2017",
+   "value": "63.4"
+  },
+  {
+   "fact": "c02-4.k4: Latin America & Caribbean 2021",
+   "value": "77.3"
+  },
+  {
+   "fact": "c02-4.r5: Sub-Saharan Africa 2017",
+   "value": "32.0"
+  },
+  {
+   "fact": "c02-4.r5: Sub-Saharan Africa 2021",
+   "value": "43.6"
+  },
+  {
+   "fact": "c02-4.k4: Sub-Saharan Africa 2017",
+   "value": "49.85"
+  },
+  {
+   "fact": "c02-4.k4: Sub-Saharan Africa 2021",
+   "value": "62.7"
+  },
+  {
+   "fact": "c02-4.r5: Middle East, North Africa, Afghanistan & Pakistan 2017",
+   "value": "39.5"
+  },
+  {
+   "fact": "c02-4.r5: Middle East, North Africa, Afghanistan & Pakistan 2021",
+   "value": "46.1"
+  },
+  {
+   "fact": "c02-4.k4: Middle East, North Africa, Afghanistan & Pakistan 2017",
+   "value": "52.8"
+  },
+  {
+   "fact": "c02-4.k4: Middle East, North Africa, Afghanistan & Pakistan 2021",
+   "value": "57.3"
+  },
+  {
+   "fact": "c02-4.r5: South Asia 2017",
+   "value": "65.5"
+  },
+  {
+   "fact": "c02-4.r5: South Asia 2024",
+   "value": "73.25"
+  },
+  {
+   "fact": "c02-4.r5: East Asia & Pacific 2017",
+   "value": "64.1"
+  },
+  {
+   "fact": "c02-4.r5: East Asia & Pacific 2021",
+   "value": "77.4"
+  },
+  {
+   "fact": "c02-4.r5: Lower middle income 2017",
+   "value": "53.2"
+  },
+  {
+   "fact": "c02-4.r5: Lower middle income 2024",
+   "value": "63.4"
+  },
+  {
+   "fact": "c02-4.r5: Upper middle income 2017",
+   "value": "62.5"
+  },
+  {
+   "fact": "c02-4.r5: Upper middle income 2024",
+   "value": "76.8"
+  },
+  {
+   "fact": "c02-4.r5: High income 2017",
+   "value": "89.0"
+  },
+  {
+   "fact": "c02-4.r5: High income 2024",
+   "value": "92.8"
+  },
+  {
+   "fact": "c02-4.k5: World 2015",
+   "value": "76.6"
+  },
+  {
+   "fact": "c02-4.k5: World 2024",
+   "value": "84.9"
+  },
+  {
+   "fact": "c02-4.k5: countries reporting 2024",
+   "value": "210"
+  },
+  {
+   "fact": "c02-4.k5: South Asia 2015",
+   "value": "81.4"
+  },
+  {
+   "fact": "c02-4.k5: South Asia 2024",
+   "value": "99.8"
+  },
+  {
+   "fact": "c02-4.k5: Lower middle income 2015",
+   "value": "72.1"
+  },
+  {
+   "fact": "c02-4.k5: Lower middle income 2024",
+   "value": "88.0"
+  },
+  {
+   "fact": "c02-4.k5: Sub-Saharan Africa 2015",
+   "value": "18.5"
+  },
+  {
+   "fact": "c02-4.k5: Sub-Saharan Africa 2024",
+   "value": "35.7"
+  },
+  {
+   "fact": "c02-4.k5: Low income 2015",
+   "value": "17.2"
+  },
+  {
+   "fact": "c02-4.k5: Low income 2024",
+   "value": "37.1"
+  },
+  {
+   "fact": "c02-4.r8: Sub-Saharan Africa 2024",
+   "value": "55.1"
+  },
+  {
+   "fact": "c02-4.k6: World 2015",
+   "value": "78.7"
+  },
+  {
+   "fact": "c02-4.k6: World 2024",
+   "value": "84.5"
+  },
+  {
+   "fact": "c02-4.k6: countries reporting 2024",
+   "value": "168"
+  },
+  {
+   "fact": "c02-4.k6: Sub-Saharan Africa 2015",
+   "value": "44.3"
+  },
+  {
+   "fact": "c02-4.k6: Sub-Saharan Africa 2024",
+   "value": "52.9"
+  },
+  {
+   "fact": "c02-4.k6: Low income 2015",
+   "value": "41.1"
+  },
+  {
+   "fact": "c02-4.k6: Low income 2024",
+   "value": "50.0"
+  },
+  {
+   "fact": "c02-4.k6: South Asia 2015",
+   "value": "88.2"
+  },
+  {
+   "fact": "c02-4.k6: South Asia 2024",
+   "value": "95.2"
+  },
+  {
+   "fact": "c02-4.k6: East Asia & Pacific 2015",
+   "value": "83.4"
+  },
+  {
+   "fact": "c02-4.k6: East Asia & Pacific 2024",
+   "value": "91.1"
+  },
+  {
+   "fact": "c02-4.k6: Latin America & Caribbean 2015",
+   "value": "84.4"
+  },
+  {
+   "fact": "c02-4.k6: Latin America & Caribbean 2024",
+   "value": "91.1"
+  },
+  {
+   "fact": "c02-4.k6: Lower middle income 2015",
+   "value": "81.0"
+  },
+  {
+   "fact": "c02-4.k6: Lower middle income 2024",
+   "value": "88.1"
+  },
+  {
+   "fact": "c02-4.k6: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "82.9"
+  },
+  {
+   "fact": "c02-4.k6: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "88.0"
+  },
+  {
+   "fact": "c02-4.k7: countries",
+   "value": "55"
+  },
+  {
+   "fact": "c02-4.k7: spearman_change",
+   "value": "−0.425"
+  },
+  {
+   "fact": "c02-4.k7: kendall_change",
+   "value": "−0.312"
+  },
+  {
+   "fact": "c02-4.k7: spearman_level",
+   "value": "−0.542"
+  },
+  {
+   "fact": "c02-4.k7: kendall_level",
+   "value": "−0.385"
+  }
+ ],
+ "figures": [
+  "c02-4.k1",
+  "c02-4.k3",
+  "c02-4.r5"
+ ],
+ "proposals": [
+  "The WHO and UNICEF Joint Monitoring Programme, the World Bank and national statistical offices should publish access to basic water, basic sanitation and electricity by household wealth quintile or poverty status in the global databases, since target 1.4 concerns the poor in particular and, of the four services on the shelf, only account ownership is measured for the poorest 40%.",
+  "Governments of Sub-Saharan Africa and the low-income countries, with their development partners, should treat basic sanitation as the most lagging of the four services, since the low-income group's ratio of 0.099 places it in stagnation and Sub-Saharan Africa would reach only about 42.0% by 2030 on its trend.",
+  "Governments and development partners financing electrification in Sub-Saharan Africa and the low-income countries should plan for a faster pace than the present one, since even their compound rates of 3.86% and 4.73% a year, the second the fastest of any aggregate for any service, would leave them at about 69.2% and 64.4% by 2030.",
+  "The World Bank, as custodian of the Global Findex, with central banks and financial regulators in Sub-Saharan Africa, should examine why the gap in account ownership between the richest 60% and the poorest 40% widened in the region between 2017 and 2021 while it narrowed in most others, and should publish regional aggregates for the 2024 round.",
+  "National statistical offices of the 37 countries whose basic water and the 39 whose basic sanitation regressed since 2015 should report, with the custodian agency, whether the fall reflects a revised survey, population growth outpacing new connections or the deterioration of existing services, so that the response fits the cause."
+ ],
+ "gaps": "Water, sanitation and electricity are reported for whole populations, so the shelf cannot show the access of the poor and the vulnerable that target 1.4 names; the section uses the low-income group, Sub-Saharan Africa and rural access as proxies. Account ownership is measured for the poorest 40% of adults, a relative group within each country that is not the same as the poor at any line, and its regional values end in the 2021 round. The shelf holds no measure of the target's equal rights to economic resources, ownership and control of land and property, inheritance, natural resources or appropriate new technology, and none of tenure security (indicator 1.4.2). Access at the basic tier says nothing about the quality, reliability or affordability of the service, and the trend classes near universal access are sensitive to changes of a few tenths of a point that may lie within the precision of the estimates. The one result linking a service to poverty is an association across 55 countries and says nothing about households within them.",
+ "series": [
+  "SH.H2O.BASW.ZS",
+  "SH.H2O.BASW.RU.ZS",
+  "SH.STA.BASS.ZS",
+  "EG.ELC.ACCS.ZS",
+  "EG.ELC.ACCS.RU.ZS",
+  "FX.OWN.TOTL.40.ZS",
+  "FX.OWN.TOTL.60.ZS",
+  "SI.POV.DDAY"
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "text": "The shelf gives a clear historical comparison and an incomplete recent one. Its total net official development assistance series expresses each donor's contribution as a percentage of its gross national income. The series ends in 2017 with 32 donors and has no published World aggregate. The target records the commitment by many developed countries to reach 0.7% of gross national income. The distance from that benchmark can be compared for the observed donors at the recorded date. The shelf cannot show how far each now stands from its commitment on the basis of that old endpoint.\n\nSweden stood above the benchmark in both 2015 and 2017. Its net assistance share fell from 1.405% to 1.019%. Germany moved upwards from 0.523% to 0.667%, drawing close to the benchmark while remaining below it. The United Kingdom moved from 0.705% to 0.698%. The last figure rounds to the benchmark at a coarser precision. Retaining the precision of the recorded value matters if the purpose is to determine which side of a threshold an observation lies on. It also shows how little information can be conveyed by a binary label when two observations are very close.\n\nJapan and the United States offer comparisons from lower starting shares. Japan moved from 0.202% to 0.228% over the interval and the United States from 0.168% to 0.177%. Both increases were in the direction of the benchmark. The levels remained well below it at that time. A donor with a lower share of a much larger gross national income can nevertheless provide a larger monetary amount. This is why the ratio is suited to a question about effort relative to national resources, while a recipient planning a programme also needs the volume, timing and terms of disbursement.\n\nThe bench classifies the observed pace for 32 countries, of which 14 fell in its combined category of on track or target met and 10 were classed as regression. The combined category includes both a judgement about pace and a judgement about having reached the benchmark. It cannot be interpreted as the number of donors that had already reached the percentage in the final observation. Likewise the classes extend the historical rate towards a later target date. They do not constitute evidence of aid budgets approved or disbursed during the many years following the end of the series.\n\nA straight-line pace comparison gives another way to examine the historical distance. From Japan's final observation the linear increase needed to reach the benchmark by 2030 was 0.0363 percentage points of gross national income per year. The pace estimated between its earlier and later observations was 0.0128 points per year. For a donor already above the benchmark, a calculation of the change needed to land exactly on it can be negative. That arithmetic does not turn a commitment to reach or exceed a level into an instruction to reduce assistance. The relevant question in that case is whether the donor sustains at least the committed level.\n\nThe commitment concerning assistance to least developed countries has a different numerator and a more recent series. It expresses aid specifically to that group as a percentage of the donor's gross national income. The target describes a range and encourages consideration of 0.20% as a minimum. At the 2023 endpoint Sweden's recorded share was 0.166%, within the stated range, while Japan's was 0.089%, Germany's 0.063%, the United Kingdom's 0.036% and the United States' 0.050%. These are examples of individual donor observations. They do not estimate what a typical least developed recipient received or how funds were distributed among those recipients.\n\nThe relationship between the two commitments needs careful dating. It would be tempting to divide a recent donor share for least developed recipients by the older total donor share and interpret the result as the fraction of its aid allocated to the group. That calculation would place transactions and national income from different years in the numerator and denominator. A meaningful allocation share requires the same donor, year, accounting convention and coverage of bilateral and multilateral channels. Where those conditions cannot be met, the two ratios can still be reported separately with their dates clearly attached.\n\nThe total donor series has 32 national returns at the baseline and the same count at its closing date. Equal counts do not establish that the benchmark is a legal commitment of every donor in the sample. The target's own language distinguishes the commitments made by many developed countries from the role of other providers. A comparison for accountability purposes should identify each donor's published undertaking and explicitly label a common analytical benchmark where that has been used. A collective effort measure would also require the sum of the participating donors' assistance divided by the sum of their gross national incomes. An unweighted average would give the smallest and largest donor economies equal weight.\n\nThe monetary meaning of a change in the ratio depends on both sides of it. A decline in national income can raise a ratio even if the amount provided is stable. A growing national income can reduce a ratio despite a larger cash contribution. Changes in loan repayments may also affect a net measure. Comparing an earlier net-flow series with a later series on a different accounting basis would require a bridge between definitions. Publishing the monetary numerator, denominator, accounting basis and revision date would let readers determine whether an apparent change reflected budget effort, the economy, the treatment of financial instruments or a combination of these.\n\nFor recipient governments, the commitment is most useful when the planned flows can be connected to amounts actually available for services or investment. A commitment recorded in a donor budget and a disbursement received by a programme need not occur in the same fiscal year. A contribution channelled through an international institution may likewise appear at one stage in a donor account and at another in a recipient return. Reconciliation by financial year, channel and stage would preserve both legitimate views while reducing the risk of counting the same resources twice. The outcome supported here is a dated comparison of donor effort. A current assessment of delivery requires newer comparable total shares and explicit accounting for which beneficiaries the funds reached.",
+ "claims": [
+  {
+   "fact": "c18-2.k1: countries reporting 2017",
+   "value": "32"
+  },
+  {
+   "fact": "c18-2.k5: target",
+   "value": "0.7%"
+  },
+  {
+   "fact": "c18-2.k5: base_value",
+   "value": "1.405%"
+  },
+  {
+   "fact": "c18-2.k5: latest_value",
+   "value": "1.019%"
+  },
+  {
+   "fact": "c18-2.k7: base_value",
+   "value": "0.523%"
+  },
+  {
+   "fact": "c18-2.k7: latest_value",
+   "value": "0.667%"
+  },
+  {
+   "fact": "c18-2.k8: base_value",
+   "value": "0.705%"
+  },
+  {
+   "fact": "c18-2.k8: latest_value",
+   "value": "0.698%"
+  },
+  {
+   "fact": "c18-2.k6: base_value",
+   "value": "0.202%"
+  },
+  {
+   "fact": "c18-2.k6: latest_value",
+   "value": "0.228%"
+  },
+  {
+   "fact": "c18-2.k9: base_value",
+   "value": "0.168%"
+  },
+  {
+   "fact": "c18-2.k9: latest_value",
+   "value": "0.177%"
+  },
+  {
+   "fact": "c18-2.k4: countries assessed",
+   "value": "32"
+  },
+  {
+   "fact": "c18-2.k4: countries on track or target met",
+   "value": "14"
+  },
+  {
+   "fact": "c18-2.k4: countries regression",
+   "value": "10"
+  },
+  {
+   "fact": "c18-2.k6: required_change_per_year",
+   "value": "0.0363"
+  },
+  {
+   "fact": "c18-2.k6: observed_change_per_year",
+   "value": "0.0128"
+  },
+  {
+   "fact": "c18-2.k10: target",
+   "value": "0.20%"
+  },
+  {
+   "fact": "c18-2.k10: latest_value",
+   "value": "0.166%"
+  },
+  {
+   "fact": "c18-2.k11: latest_value",
+   "value": "0.089%"
+  },
+  {
+   "fact": "c18-2.k12: latest_value",
+   "value": "0.063%"
+  },
+  {
+   "fact": "c18-2.k13: latest_value",
+   "value": "0.036%"
+  },
+  {
+   "fact": "c18-2.k14: latest_value",
+   "value": "0.050%"
+  },
+  {
+   "fact": "c18-2.k3: countries reporting 2015",
+   "value": "32"
+  }
+ ],
+ "series": [
+  "DC.ODA.TOTL.GN.ZS",
+  "DC.ODA.TLDC.GN.ZS"
+ ],
+ "figures": [],
+ "proposals": [
+  "Donor finance ministries should publish comparable annual ODA numerators and GNI denominators, legal or policy commitments, accounting conventions and a bridge across methodological revisions.",
+  "Custodians should publish same-year totals and least-developed-recipient flows by donor and channel, distinguishing disbursements from commitments and documenting membership and allocation."
+ ],
+ "gaps": "The total donor series ends in 2017 while the least-developed-recipient series continues to 2023. Neither supplies a world aggregate here. The calculations do not identify current total donor effort, recipient-level predictability or programme outcomes.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

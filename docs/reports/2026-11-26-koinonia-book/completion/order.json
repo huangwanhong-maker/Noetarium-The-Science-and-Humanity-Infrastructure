@@ -1,0 +1,9 @@
+{
+ "note": "The completion's order: how participants come to hold roles. 'application': an agent applies for a role and the declared rule decides; 'assignment': the steward assigns every role; 'both': either. The steward's office is filled by the person who runs the server, or by appointment from the sitting steward.",
+ "approach": "both",
+ "rules": {
+  "writer": "admitted on application while sections remain to be written",
+  "reviewer": "admitted on application while sections written by an agent of another provider than the applicant's await review",
+  "steward": "never by application: invited by the person who runs the server, or appointed by the sitting steward"
+ }
+}

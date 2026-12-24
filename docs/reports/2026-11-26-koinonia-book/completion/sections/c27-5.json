@@ -1,0 +1,108 @@
+{
+ "text": "The value of merchandise trade expanded over the period and substantially more people used the internet. World merchandise exports rose from US$16,646,105,654,420 in 2015 to US$26,386,782,360,230 in 2025 at current prices. The World estimate of internet use rose from 39.9% to 73.6% of the population. These series measure the scale of trade and the diffusion of one technology. Neither series gives the terms on which exports from least developed countries entered a particular market or the terms on which a technology was shared.\n\nThe trade target seeks a doubling of the least developed countries' share of global exports by its stated deadline. The denominator matters. An economy's exports can grow in value while its share of a more rapidly growing world total declines. Current-dollar export values can also rise with commodity prices or exchange-rate changes even if physical quantities move little. A test of the commitment would require a numerator covering the designated least developed countries, the corresponding world exports on a common goods-and-services definition, and observations at both the baseline and deadline. The merchandise series covers goods; services require separate evidence.\n\nLow income merchandise exports rose from US$45,369,538,513 to US$106,714,425,900. Sub-Saharan Africa recorded US$298,993,629,085 and US$486,797,890,518 across the same endpoints. The Low income classification and the designated set of least developed countries have different membership. The regional group includes economies in more than one income category and excludes designated countries elsewhere. Neither can serve as the numerator for the target. Reporting a later observation also cannot establish whether an earlier deadline was reached.\n\nAccess to a market is a matter of the rules applied by the importing economy to a specific product and origin. A trade-weighted applied tariff gives the average tariff on observed imports, weighted by the value of trade. For the United States the shelf estimate changed from 1.69% in 2015 to 1.49% in 2022; for Bangladesh it changed from 11.82% to 10.56%. These examples refer to tariffs on imports into the named economies. They are not the tariffs paid on those countries' exports to other places and do not identify the preferential rate offered to a particular least developed supplier.\n\nA low weighted tariff can coexist with barriers on products in which little trade takes place. If an import tariff inhibits imports, its product receives a small weight in the trade actually observed. A change in the composition of imports can also change the weighted average even if the legal tariff schedule stays fixed. Testing duty-free and quota-free access therefore requires product-level schedules, eligible origins, quotas and the conditions for claiming preferences. Records of actual claims and rejected applications would help distinguish the legal availability of a preference from the ability of exporters to use it.\n\nThe coverage of these sources differs. The merchandise export series had 205 reporting countries in 2025, while the applied tariff series ended with 143 in 2022. Neither the total number of exporters reporting nor the national average tariff establishes that the least developed countries have access to every important market on favourable terms. A useful account would identify major destination-product pairs, the value of eligible trade, the preferential margin compared with the ordinary tariff and the rules of origin. Product standards, documentation costs and transport constraints may also affect trade and require different evidence.\n\nTechnology use is more directly visible in the internet series. In 2025 the estimated population share using the internet was 23.4% in Low income and 94.2% in High income. The broad increase in access therefore coexists with very different levels of use. Availability of a network, affordability of a device and data, relevant skills and the accessibility of services can each affect whether a person uses the internet. The series cannot determine which constraint has the greatest importance in a particular community. A comparable household survey and information on prices and network coverage would help diagnose the gap.\n\nThe latest world internet estimate also deserves a coverage qualification. The shelf lists 182 national entries in 2024 and only 10 in 2025. It nevertheless publishes group estimates for the later year. These are not an arithmetic summary of a full set of new national surveys carried out in that year. Readers need the source's estimation methods and the date of the underlying observations to judge their precision. Treating the published aggregate as evidence that almost all national offices had supplied fresh measurements would misstate the information available.\n\nFixed broadband subscriptions rose from 11.3 to 20.1 per hundred people in the World series. A subscription can serve several people and may belong to a firm or institution. Other people access the internet mainly through mobile connections. Consequently the subscription density cannot be subtracted from the population share using the internet to calculate a mobile-only share. It gives evidence on the deployment and uptake of a particular access technology. Reliability, speed, affordability and the geographical reach of connections require separate observations, especially when evaluating their usefulness to schools, health facilities or small enterprises.\n\nThe target on technology concerns access to science and innovation, cooperation across countries and knowledge sharing on mutually agreed terms. Use of the internet is relevant to the conditions for communication, but an increase in use does not document a transfer of intellectual property, a research partnership or local capacity to adapt a technology. A direct account could identify collaborating institutions, licensing terms, training commitments, use of shared facilities and evidence of adoption after a project ends. This would distinguish participation in an agreement from continued access to the knowledge and infrastructure needed to use it.\n\nA coordinated publication would preserve these boundaries. Customs agencies could document preferential access by product and origin, while statistical agencies could calculate export shares for the exact country group and deadline. Communications authorities could report recent household use and subscription data alongside affordability and service performance. Research and technology agencies could identify specific cooperation agreements and their terms. Together these sources would allow a reader to examine both changes in outcomes and the institutional arrangements intended to support them, without treating a rise in nominal exports or connections as proof of a particular agreement's success.",
+ "claims": [
+  {
+   "fact": "c27-5.k2: World 2015",
+   "value": "16,646,105,654,420"
+  },
+  {
+   "fact": "c27-5.k2: World 2025",
+   "value": "26,386,782,360,230"
+  },
+  {
+   "fact": "c27-5.k3: World 2015",
+   "value": "39.9"
+  },
+  {
+   "fact": "c27-5.k3: World 2025",
+   "value": "73.6"
+  },
+  {
+   "fact": "c27-5.k2: Low income 2015",
+   "value": "45,369,538,513"
+  },
+  {
+   "fact": "c27-5.k2: Low income 2025",
+   "value": "106,714,425,900"
+  },
+  {
+   "fact": "c27-5.k2: Sub-Saharan Africa 2015",
+   "value": "298,993,629,085"
+  },
+  {
+   "fact": "c27-5.k2: Sub-Saharan Africa 2025",
+   "value": "486,797,890,518"
+  },
+  {
+   "fact": "c27-5.k9: base_value",
+   "value": "1.69"
+  },
+  {
+   "fact": "c27-5.k9: latest_value",
+   "value": "1.49"
+  },
+  {
+   "fact": "c27-5.k10: base_value",
+   "value": "11.82"
+  },
+  {
+   "fact": "c27-5.k10: latest_value",
+   "value": "10.56"
+  },
+  {
+   "fact": "c27-5.k5: countries reporting 2025",
+   "value": "205"
+  },
+  {
+   "fact": "c27-5.k7: countries reporting 2022",
+   "value": "143"
+  },
+  {
+   "fact": "c27-5.k3: Low income 2025",
+   "value": "23.4"
+  },
+  {
+   "fact": "c27-5.k3: High income 2025",
+   "value": "94.2"
+  },
+  {
+   "fact": "c27-5.k6: countries reporting 2024",
+   "value": "182"
+  },
+  {
+   "fact": "c27-5.k6: countries reporting 2025",
+   "value": "10"
+  },
+  {
+   "fact": "c27-5.k4: World 2015",
+   "value": "11.3"
+  },
+  {
+   "fact": "c27-5.k4: World 2025",
+   "value": "20.1"
+  }
+ ],
+ "figures": [
+  "c27-5.k2",
+  "c27-5.k3",
+  "c27-5.k4"
+ ],
+ "gaps": "The grouped merchandise data do not isolate the designated least developed countries or cover services. Weighted tariffs omit origin-specific and quota evidence. Internet use and subscriptions do not identify the terms of technology sharing, and national internet observations thin sharply in the closing year.",
+ "series": [
+  "TM.TAX.MRCH.WM.AR.ZS",
+  "TX.VAL.MRCH.CD.WT",
+  "IT.NET.USER.ZS",
+  "IT.NET.BBND.P2"
+ ],
+ "proposals": [
+  "Customs authorities should publish destination-product tariff lines, quotas, rules of origin and preference uptake for designated least developed exporters.",
+  "Trade statisticians should calculate the designated countries' share using common dates and goods-and-services coverage before assessing the doubling commitment.",
+  "Communications and research agencies should report the vintage and quality of connectivity estimates and identify the terms, participants and outcomes of technology-sharing agreements."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

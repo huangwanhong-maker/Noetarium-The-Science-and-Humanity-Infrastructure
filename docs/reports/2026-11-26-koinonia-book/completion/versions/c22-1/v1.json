@@ -1,0 +1,79 @@
+{
+ "digest": "0c376f97c25e8585",
+ "body": {
+  "text": "More people lived below the extreme poverty threshold as a share of the population at the end of the regional series, while mortality in early childhood declined. Recorded battle-related deaths were lower in the final regional observation than at the beginning. These findings concern the shelf's Middle East, North Africa, Afghanistan & Pakistan aggregate. Its geographic scope matters when interpreting a chapter whose title uses a shorter regional name. A change in the broader published aggregate cannot be assigned to any one part of it, and none of these results establishes how the three outcomes were connected for particular households.\n\nThe extreme poverty headcount was 11.3% in 2015 and 14.3% in 2024. The corresponding world values moved from 13.4% to 10.1%. Poverty under the regional measure therefore rose while the world share fell. The comparison uses the World Bank's international purchasing-power-adjusted line on its current price basis. It describes the share of people whose consumption or income lies below that line. It cannot show the depth of their shortfall or the condition of households whose resources fell but stayed above the threshold. Comparing this series with estimates at national poverty lines would also require attention to differences in definition and survey timing.\n\nAn increase in the regional share is particularly important to interpret alongside survey coverage. The latest regional poverty estimate is dated 2024; in 2025 the shelf records national values for 4 countries worldwide. In settings affected by displacement, households may change address, leave the survey area or be difficult for enumerators to reach. Whether this happened in any specific survey and what adjustments were made must be checked in the national documentation. The regional aggregate supplies no direct estimate of poverty among displaced people or among those who stayed in locations that a survey could not cover.\n\nThe estimated mortality rate before the fifth birthday fell from 46.2 to 36.4 deaths per thousand live births between 2015 and 2024. The world figure was 37.4 at the end of the interval. The regional value still exceeds the ceiling for under-five mortality set for every country in the target. A regional value above that ceiling is grounds for examining national figures. It does not identify which countries remain furthest from it. The measure also omits the distinction between deaths in the newborn period and later childhood, and it cannot identify causes or which deaths could have been prevented with timely care.\n\nRecorded battle-related deaths numbered 89743 in 2015 and 31093 in 2023. The count covers a narrower class of deaths than all deaths attributable to conflict. It excludes many indirect consequences that may follow disruption to food, shelter or healthcare. Differences between annual endpoints can be large because events are concentrated in time and place, reporting can be incomplete and estimates can be revised. A lower count in the later regional observation describes those years. A claim of sustained improvement would require examination of the intervening years and subsequent events under consistent definitions.\n\nThe conflict series contains national values for 41 countries worldwide in 2024. Its last regional count refers to 2023, earlier than the poverty and child mortality endpoints. The measures also have fundamentally different denominators. Battle deaths are a count; early childhood mortality is a rate per live births; poverty is a population share. Putting them on a common index would require decisions about population at risk, weights, missing observations and the meaning of a change. Direct presentation preserves the information each source actually contains.\n\nA public assessment can use the contrasting directions to identify questions for more local work. Civil registration and household surveys could document which populations and geographic areas they reach, including the treatment of people who moved during the reference period. Health planners could then examine whether services reached families in places with persistent child mortality, while poverty analysts could test how survey exclusions affect the headcount. The regional results justify these enquiries. A causal assessment of conflict, poverty and mortality would require matched timing, local exposure and credible comparison groups beyond the material assembled here.",
+  "claims": [
+   {
+    "fact": "c22-1.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "11.3"
+   },
+   {
+    "fact": "c22-1.k1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "14.3"
+   },
+   {
+    "fact": "c22-1.k1: World 2015",
+    "value": "13.4"
+   },
+   {
+    "fact": "c22-1.k1: World 2024",
+    "value": "10.1"
+   },
+   {
+    "fact": "c22-1.k1: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c22-1.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "46.2"
+   },
+   {
+    "fact": "c22-1.k2: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "36.4"
+   },
+   {
+    "fact": "c22-1.k2: World 2024",
+    "value": "37.4"
+   },
+   {
+    "fact": "c22-1.k3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "89743"
+   },
+   {
+    "fact": "c22-1.k3: Middle East, North Africa, Afghanistan & Pakistan 2023",
+    "value": "31093"
+   },
+   {
+    "fact": "c22-1.k3: countries reporting 2024",
+    "value": "41"
+   }
+  ],
+  "figures": [
+   "c22-1.k1",
+   "c22-1.k2",
+   "c22-1.k3"
+  ],
+  "proposals": [
+   "Statistical offices should identify geographic survey exclusions and the treatment of displaced households in poverty estimates, while protecting respondents' identities.",
+   "Health and civil registration authorities should publish national child mortality estimates and registration coverage. Custodian agencies should date revisions to recorded battle deaths and distinguish direct from indirect mortality."
+  ],
+  "gaps": "The published region includes Afghanistan and Pakistan. Its differently dated aggregates do not describe specific conflicts, displacement-related poverty, indirect deaths or the causal effects of conflict on children.",
+  "series": [
+   "SI.POV.DDAY",
+   "SH.DYN.MORT",
+   "VC.BTL.DETH"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 672,
+  "claims": 11
+ }
+}

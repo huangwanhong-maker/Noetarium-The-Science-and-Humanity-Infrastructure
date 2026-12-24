@@ -1,0 +1,84 @@
+{
+ "digest": "e783e7518126bb32",
+ "body": {
+  "text": "Women held 27.25% of seats in the World national-parliament series in 2025, up from 22.85% in 2015. This is a direct observation of one feature of representation, namely who occupies parliamentary seats. It concerns national institutions and leaves many of the public offices covered by the wider target outside the measurement. A country can have a rising share of women in parliament and a different composition in its executive, judiciary, local councils or senior civil service. The parliamentary share cannot be extended to those offices without their own rosters.\n\nThe record varies by region. Latin America & Caribbean moved from 27.90% to 36.57%. Sub-Saharan Africa moved from 23.64% to 27.03%. South Asia moved from 17.96% to 11.22%. The World increase therefore coexists with a decline in a regional aggregate. An observation on a given date records the membership then in place. National election calendars, vacancies and changes in the set of reporting parliaments can affect comparisons across dates. A regional movement gives no evidence that every member parliament followed the same path.\n\nThe target calls for representative decision-making at all levels and gives no numerical share for a particular group. Equal shares of seats provide an illustrative benchmark for examining the pace of change in this indicator. They are straightforward for readers to interpret and make the assumed destination explicit. A fuller account of representation could also compare the composition of offices with that of the populations served, using appropriate population definitions and additional characteristics. The parity benchmark is one analytical choice. National legal rules would require separate documentation.\n\nOn this reading the observed world compound pace would put the share at 29.76% in 2030 if it continued. The bench estimates that this would cover 25.4% of the original distance to parity. The second percentage is a fraction of the gap between the initial seat share and the chosen benchmark. It is distinct from the projected percentage of seats. The classification of marginal progress indicates a rising share at a pace that leaves a substantial part of the original gap open. The extrapolation is conditional and cannot anticipate election results or institutional changes.\n\nCoverage is broad but varies by year. The shelf has 189 reporting countries at the starting point, 183 in the penultimate year and 184 at the end. These counts refer to national entries and cannot tell readers how many seats were occupied or vacant on the reference date. A count of countries approaching parity would likewise answer a different question from the share of seats in the aggregate. Documenting the chamber included, the number of seats and the treatment of vacancies would help readers reproduce the comparison.\n\nA seat is a meaningful unit of formal representation. Its holder can take part in parliamentary proceedings under the rules of that chamber. Yet members occupy different committee, leadership and procedural positions. Numbers alone give no direct evidence on who shapes an agenda, whose proposals receive a hearing, or whether citizens regard decisions as responsive. Measuring those aspects would require information on parliamentary roles and participation as well as evidence from the people whose views institutions are meant to represent. Treating the seat share as one part of that record preserves its clarity.\n\nFor public offices beyond parliament, a comparable statistical account would start by listing the offices and levels of government covered. Appointment and election dates, terms of service and the denominator of occupied posts would have to be stated. Annual snapshots could then be supplemented with entries and exits to distinguish changes in recruitment from retention or promotion. Extending the account to other dimensions of representation would require care with definitions, consent and protection of small groups. A transparent record of which offices and characteristics can be measured would make it possible to assess the target beyond the one national parliamentary series currently available.",
+  "claims": [
+   {
+    "fact": "c17-6.k1: World 2025",
+    "value": "27.25%"
+   },
+   {
+    "fact": "c17-6.k1: World 2015",
+    "value": "22.85%"
+   },
+   {
+    "fact": "c17-6.k1: Latin America & Caribbean 2015",
+    "value": "27.90%"
+   },
+   {
+    "fact": "c17-6.k1: Latin America & Caribbean 2025",
+    "value": "36.57%"
+   },
+   {
+    "fact": "c17-6.k1: Sub-Saharan Africa 2015",
+    "value": "23.64%"
+   },
+   {
+    "fact": "c17-6.k1: Sub-Saharan Africa 2025",
+    "value": "27.03%"
+   },
+   {
+    "fact": "c17-6.k1: South Asia 2015",
+    "value": "17.96%"
+   },
+   {
+    "fact": "c17-6.k1: South Asia 2025",
+    "value": "11.22%"
+   },
+   {
+    "fact": "c17-6.k3: World expected 2030",
+    "value": "29.76%"
+   },
+   {
+    "fact": "c17-6.k3: World ratio",
+    "value": "25.4%"
+   },
+   {
+    "fact": "c17-6.k2: countries reporting 2015",
+    "value": "189"
+   },
+   {
+    "fact": "c17-6.k2: countries reporting 2024",
+    "value": "183"
+   },
+   {
+    "fact": "c17-6.k2: countries reporting 2025",
+    "value": "184"
+   }
+  ],
+  "series": [
+   "SG.GEN.PARL.ZS"
+  ],
+  "figures": [
+   "c17-6.k1",
+   "c17-6.k3"
+  ],
+  "proposals": [
+   "Parliamentary secretariats should publish reference dates, covered chambers, seat counts, vacancies and leadership roles alongside the proportion of seats held by women.",
+   "Public service commissions and local governments should report occupied posts and new appointments by office and level, using appropriate privacy protections and documented definitions."
+  ],
+  "gaps": "The parliamentary share does not cover executive, judicial, local or administrative offices, other aspects of representation or the influence of members on decisions. The continuation of past pace is an illustrative scenario conditioned on a parity benchmark.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 636,
+  "claims": 13
+ }
+}

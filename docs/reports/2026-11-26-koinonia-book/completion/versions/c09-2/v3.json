@@ -1,0 +1,403 @@
+{
+ "digest": "4b9fc9d4b7eb0cfd",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Output per worker grew for the world at about 1.8% a year from 2015 to 2025, fast in Asia, slowly in the high-income economies, not at all in Latin America & Caribbean, and it fell in Sub-Saharan Africa and the low-income economies.** Target 8.2 asks for higher economic productivity through diversification, technological upgrading and innovation. Its indicator is the annual growth of real gross domestic product per employed person, which the shelf gives as output per person employed in constant 2021 dollars at purchasing power parity, modelled by the International Labour Organization and reported for 168 countries in 2025. The world's output per worker rose from 42,386 dollars in 2015 to 50,672 in 2025, a compound rate of 0.01801 a year. The gaps between regions are very large, and in the decade they widened at the bottom: the poorest groups' output per worker fell while Asia's rose fast, so that the countries furthest behind did not, as a group, catch up.\n\n**Reading of the target.** Target 8.2 sets no number for productivity. Following the communities' reading, output per worker is classed by its own compound annual rate since 2015, with no value for 2030: the class says whether productivity grew at a pace the method counts as fast, moderate, marginal, nil or negative. The target's own text names a pathway (diversification, upgrading, innovation, and high value added and labour-intensive sectors) that the shelf does not measure directly; the section reads the outcome, output per worker, and says where the evidence would be needed to judge the pathway.\n\n**What the measure is.** Output per person employed divides a country's real output by the number of people in work, whether employees, the self-employed or contributing family workers. It rises when workers produce more in the same jobs, when workers move from low-productivity activities such as subsistence farming into higher-productivity ones, and when capital per worker grows; it falls when output falls faster than employment, or when employment grows in low-productivity work faster than output. Measured at purchasing power parity, it compares the real volume of goods and services per worker across countries. Many countries' employment is estimated by the Organization's models between labour force surveys, so a year's value for such a country is partly a model's.\n\n**Who reports.** The trend classes rest on the 177 countries with values in 2015 and a later year, and the spread on 177 countries in 2015 and 2020 and 168 in 2025. Most of the world's workers live in countries that report; the countries missing are mainly small states and countries in conflict, where productivity is likely to be low and falling, so their absence may flatter the latest aggregates slightly. The 2025 values for many countries combine a projected output with modelled employment, and both will be revised as national accounts and surveys arrive.\n\n**The world grew at a moderate pace, and the decade had a deep break.** At 0.01801 a year, the world's productivity is classed as moderate progress. Breaks in the world's annual change, found by penalised segmentation, fall in 2004, 2009, 2010, 2020, 2021 and 2022. From 2010 to 2019 output per worker rose by 967.50177 dollars a year on average; in 2020 it fell by 369.09683 dollars, the pandemic year, when output fell more than employment; in 2021 it rose by 1,566.79023 dollars, the rebound; and from 2022 to 2025 it rose by 815.45034 dollars a year. The pace after the pandemic is thus somewhat slower than in the decade before it, in absolute dollars per year, on a level that is itself higher; in proportion, the slowdown is larger. For comparison, from 2004 to 2008 the annual rise was 1,001.17021 dollars, and in 2009 output per worker fell by 403.96595 dollars.\n\n**The pandemic's arithmetic.** In 2020 world output fell, and employment fell too, as many lost their jobs or left the labour force. Output per worker fell by less than output itself, because the workers who lost their jobs were disproportionately in low-productivity work, so the average worker who remained produced more than the average worker before. The rebound of 2021 combined a recovery of output with a slower recovery of employment, which is why it appears as the largest annual rise of the period. Neither year measures a change in how productive any worker was; both measure the changing composition of who was working. The segments either side of the pandemic are the better guide, and they show a pace from 2022 to 2025 below that of the 2010s.\n\n**Asia's productivity grew fastest.** East Asia & Pacific's output per worker rose from 33,564 dollars in 2015 to 49,219 in 2025, a compound rate of 0.03903 a year, and upper-middle-income economies' from 32,182 to 45,650, at 0.03558. South Asia's rose from 17,922 to 24,604, at 0.0322 a year, and lower-middle-income economies' from 18,176 to 22,694, at 0.02245. All four are classed as on track. These are the groups in which workers continued to move from farming into manufacturing and services, and in which capital per worker grew fast; the shelf records the result and not its sources.\n\n**The high-income regions grew slowly from high levels.** North America's output per worker rose from 132,207 dollars to 152,091, at 0.01411 a year, and Europe & Central Asia's from 88,803 to 103,033, at 0.01497; both are classed as moderate progress. High-income economies as a group rose from 108,652 to 120,960 dollars, at 0.01079 a year, a class of marginal progress. Slow productivity growth in the richest economies has been a long-running feature of the period since 2008, and the decade continued it.\n\n**Latin America & Caribbean stood still, and the Middle East, North Africa, Afghanistan & Pakistan grew marginally.** Latin America & Caribbean's output per worker was 42,759 dollars in 2015 and 43,303 in 2025, a rate of 0.00127 a year, classed as stagnation. The region's workers produced, in real terms, almost exactly what they produced ten years earlier, while its employment grew. The Middle East, North Africa, Afghanistan & Pakistan rose from 46,188 to 50,325 dollars, at 0.00861 a year, a class of marginal progress.\n\n**Output per worker fell in Sub-Saharan Africa and in low-income economies.** Sub-Saharan Africa's output per worker was 13,373 dollars in 2015 and 12,931 in 2025, a rate of -0.00335 a year, and low-income economies' fell from 6,401 to 6,041, at -0.00576 a year; both are classed as regression. In these groups employment grew about as fast as the working-age population, which grew fast, while output grew more slowly than employment; much of the new employment was in agriculture and informal services, where output per worker is low. The fall in average productivity therefore says that the growth of jobs outpaced the growth of output, not necessarily that any worker produced less. It is nonetheless the opposite of the structural transformation that Target 8.2 envisages, in which workers move into higher-productivity work, and it leaves the average worker in low-income economies producing about a twentieth of what a worker in high-income economies produces.\n\n**The gaps in level are very large.** In 2025 a worker in North America produced, on average, nearly twelve times what a worker in Sub-Saharan Africa produced, and a worker in high-income economies about twenty times what a worker in low-income economies produced. A worker in East Asia & Pacific, who in 2015 produced about four fifths of what a worker in Latin America & Caribbean produced, produced more by 2025. These gaps reflect differences in capital, technology, skills, infrastructure and the sectors in which people work, and above all the share of workers still in low-productivity farming. Measured at purchasing power parity the gaps are smaller than at market exchange rates, but they remain the widest of any economic measure in this chapter, and the decade's movements closed them only where Asia's growth was fast.\n\n**Countries divided widely.** Of the 177 countries classed by their rate since 2015, 48 are on track, holding 52.9% of the population of the countries assessed; 30 make moderate progress, holding 17%; 34 make marginal progress, holding 7.4%; 19 stagnate, holding 8.1%; and 46 are in regression, holding 14.6%. In 65 countries, more than a third of those assessed, output per worker stagnated or fell over the decade. By count, the typical country's productivity grew slowly: across 171 countries with values in 2015 and 2024, the median compound growth was 0.95% a year and the mean 1.1%. The median was highest in South Asia, at 2.16% a year, and in East Asia & Pacific, at 1.61%, followed by Europe & Central Asia at 1.39%; it was 0.64% in Sub-Saharan Africa, 0.61% in Latin America & Caribbean and 0.38% in the Middle East, North Africa, Afghanistan & Pakistan. The population-weighted classes look better than the medians because the most populous countries of Asia grew fast; the typical country, counted once, grew at under 1% a year.\n\n**The gap between countries narrowed among people and barely among countries.** Weighted by population, the Gini coefficient of output per worker among countries fell from 0.4492 in 2015, across 177 countries, to 0.4267 in 2020 and 0.4117 in 2025, across 168; Theil's T fell from 0.3472 to 0.3081 and then 0.2855. The share of Theil's T due to differences between regions rose from 68.27% to 71.89% and then 75.21%. Among the world's workers, therefore, inequality of productivity between countries fell, carried by the fast growth of Asia's populous economies, while the part of what remains that lies between regions grew: by 2025 three quarters of it was the difference between regions. Counted country by country, the convergence is weak: the annual change from 2015 to 2025 regressed on the 2015 level across 168 countries gives a slope of -0.002492 with a p-value of 0.0541, at the edge of the conventional threshold, and an R² of 0.0129; the coefficient of variation moved only from 0.8929 to 0.8758. Countries starting further behind did not, on this evidence, grow measurably faster.\n\n**Productivity levels and growth.** Across 168 countries, the Spearman rank correlation between the level of output per worker and the growth of output in 2025 was -0.4125, and Kendall's coefficient -0.2854: countries with lower productivity tended to grow faster in that year. The correlation of the changes in the two series from 2015 to 2025 was -0.0476, close to nil. The level correlation is consistent with the catch-up that growth theory expects of poorer economies, but it concerns a single year's growth, and the decade's convergence test above finds that catch-up in productivity among countries was weak. The associations name no cause.\n\n**Diversification and upgrading cannot be read from the shelf.** Target 8.2's means, diversification, technological upgrading and innovation, are not measured by output per worker, and the shelf carries no measure of them at the level of sectors in this section's results. A country whose productivity rose may have done so by moving workers into manufacturing, by raising yields in farming, by a boom in mining that employs few, or by losing low-productivity jobs; the averages cannot distinguish these, and some of them are the opposite of what the target intends. The high growth of a few countries whose output rose with new extraction of oil or minerals shows how far the average can depart from the transformation the target names.\n\n**The target asks for two things that the measure can set against each other.** Target 8.2 names high value added sectors and labour-intensive sectors together. In economies where most people work in agriculture and informal services, creating jobs in labour-intensive activities can lower average output per worker in the short run, if the new jobs are less productive than the average, even as it lifts people out of unemployment and poverty. The fall in Sub-Saharan Africa's and low-income economies' output per worker may partly reflect that; it may equally reflect slow growth of output in a growing workforce. The two cannot be separated without data by sector. A target for productivity alone, read from the average, could favour growth that employs few; the target's wording guards against that reading, and the measure needs the companion of employment and of sectoral data to be read as the target intends.\n\n**What the remaining years would require.** Where output per worker fell, the target's ambition requires first a return to growth: output must grow faster than employment, which in economies whose working-age population grows by more than 2% a year means output growing well above that. Where productivity stagnated, as in Latin America & Caribbean, the requirement is growth within firms and sectors that the decade did not deliver. And where it grew fast, as in Asia, the question for 2030 is whether that pace can be held as the shift of workers out of farming slows. None of these requirements can be quantified from the target, which sets no number; the classes measure how far each group's pace since 2015 departs from steady improvement.\n\n**What the evidence supports, taken together.** Output per worker grew for the world at a moderate pace from 2015 to 2025, about 1.8% a year, with the deep break of 2020 and a somewhat slower recovery since. It grew fast in Asia's developing economies, slowly in the high-income economies, not at all in Latin America & Caribbean, and it fell in Sub-Saharan Africa and the low-income economies, where employment outran output. Among the world's workers the gap between countries narrowed, but it narrowed because of Asia; the typical country grew at under 1% a year, the countries furthest behind did not catch up, and the gap between regions came to account for three quarters of the remaining inequality. The trend classes and correlations describe pace and pattern; they do not show which policies or structural changes lay behind them.",
+  "claims": [
+   {
+    "fact": "c09-2.r1: countries reporting 2025",
+    "value": "168"
+   },
+   {
+    "fact": "c09-2.r1: World 2015",
+    "value": "42,386"
+   },
+   {
+    "fact": "c09-2.r1: World 2025",
+    "value": "50,672"
+   },
+   {
+    "fact": "c09-2.r2: World rate",
+    "value": "0.01801"
+   },
+   {
+    "fact": "c09-2.r2: World trend",
+    "value": "moderate progress"
+   },
+   {
+    "fact": "c09-2.r6: break 1",
+    "value": "2004"
+   },
+   {
+    "fact": "c09-2.r6: break 2",
+    "value": "2009"
+   },
+   {
+    "fact": "c09-2.r6: break 3",
+    "value": "2010"
+   },
+   {
+    "fact": "c09-2.r6: break 4",
+    "value": "2020"
+   },
+   {
+    "fact": "c09-2.r6: break 5",
+    "value": "2021"
+   },
+   {
+    "fact": "c09-2.r6: break 6",
+    "value": "2022"
+   },
+   {
+    "fact": "c09-2.r6: mean annual change 2010-2019",
+    "value": "967.50177"
+   },
+   {
+    "fact": "c09-2.r6: mean annual change 2020-2020",
+    "value": "-369.09683"
+   },
+   {
+    "fact": "c09-2.r6: mean annual change 2021-2021",
+    "value": "1,566.79023"
+   },
+   {
+    "fact": "c09-2.r6: mean annual change 2022-2025",
+    "value": "815.45034"
+   },
+   {
+    "fact": "c09-2.r6: mean annual change 2004-2008",
+    "value": "1,001.17021"
+   },
+   {
+    "fact": "c09-2.r6: mean annual change 2009-2009",
+    "value": "-403.96595"
+   },
+   {
+    "fact": "c09-2.r1: East Asia & Pacific 2015",
+    "value": "33,564"
+   },
+   {
+    "fact": "c09-2.r1: East Asia & Pacific 2025",
+    "value": "49,219"
+   },
+   {
+    "fact": "c09-2.r2: East Asia & Pacific rate",
+    "value": "0.03903"
+   },
+   {
+    "fact": "c09-2.r1: Upper middle income 2015",
+    "value": "32,182"
+   },
+   {
+    "fact": "c09-2.r1: Upper middle income 2025",
+    "value": "45,650"
+   },
+   {
+    "fact": "c09-2.r2: Upper middle income rate",
+    "value": "0.03558"
+   },
+   {
+    "fact": "c09-2.r1: South Asia 2015",
+    "value": "17,922"
+   },
+   {
+    "fact": "c09-2.r1: South Asia 2025",
+    "value": "24,604"
+   },
+   {
+    "fact": "c09-2.r2: South Asia rate",
+    "value": "0.0322"
+   },
+   {
+    "fact": "c09-2.r1: Lower middle income 2015",
+    "value": "18,176"
+   },
+   {
+    "fact": "c09-2.r1: Lower middle income 2025",
+    "value": "22,694"
+   },
+   {
+    "fact": "c09-2.r2: Lower middle income rate",
+    "value": "0.02245"
+   },
+   {
+    "fact": "c09-2.r1: North America 2015",
+    "value": "132,207"
+   },
+   {
+    "fact": "c09-2.r1: North America 2025",
+    "value": "152,091"
+   },
+   {
+    "fact": "c09-2.r2: North America rate",
+    "value": "0.01411"
+   },
+   {
+    "fact": "c09-2.r1: Europe & Central Asia 2015",
+    "value": "88,803"
+   },
+   {
+    "fact": "c09-2.r1: Europe & Central Asia 2025",
+    "value": "103,033"
+   },
+   {
+    "fact": "c09-2.r2: Europe & Central Asia rate",
+    "value": "0.01497"
+   },
+   {
+    "fact": "c09-2.r1: High income 2015",
+    "value": "108,652"
+   },
+   {
+    "fact": "c09-2.r1: High income 2025",
+    "value": "120,960"
+   },
+   {
+    "fact": "c09-2.r2: High income rate",
+    "value": "0.01079"
+   },
+   {
+    "fact": "c09-2.r1: Latin America & Caribbean 2015",
+    "value": "42,759"
+   },
+   {
+    "fact": "c09-2.r1: Latin America & Caribbean 2025",
+    "value": "43,303"
+   },
+   {
+    "fact": "c09-2.r2: Latin America & Caribbean rate",
+    "value": "0.00127"
+   },
+   {
+    "fact": "c09-2.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "46,188"
+   },
+   {
+    "fact": "c09-2.r1: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "50,325"
+   },
+   {
+    "fact": "c09-2.r2: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "0.00861"
+   },
+   {
+    "fact": "c09-2.r1: Sub-Saharan Africa 2015",
+    "value": "13,373"
+   },
+   {
+    "fact": "c09-2.r1: Sub-Saharan Africa 2025",
+    "value": "12,931"
+   },
+   {
+    "fact": "c09-2.r2: Sub-Saharan Africa rate",
+    "value": "-0.00335"
+   },
+   {
+    "fact": "c09-2.r1: Low income 2015",
+    "value": "6,401"
+   },
+   {
+    "fact": "c09-2.r1: Low income 2025",
+    "value": "6,041"
+   },
+   {
+    "fact": "c09-2.r2: Low income rate",
+    "value": "-0.00576"
+   },
+   {
+    "fact": "c09-2.r3: countries assessed",
+    "value": "177"
+   },
+   {
+    "fact": "c09-2.r3: countries on track or target met",
+    "value": "48"
+   },
+   {
+    "fact": "c09-2.r3: population share on track or target met",
+    "value": "52.9%"
+   },
+   {
+    "fact": "c09-2.r3: countries moderate progress, but acceleration needed",
+    "value": "30"
+   },
+   {
+    "fact": "c09-2.r3: population share moderate progress, but acceleration needed",
+    "value": "17%"
+   },
+   {
+    "fact": "c09-2.r3: countries marginal progress, and significant acceleration needed",
+    "value": "34"
+   },
+   {
+    "fact": "c09-2.r3: population share marginal progress, and significant acceleration needed",
+    "value": "7.4%"
+   },
+   {
+    "fact": "c09-2.r3: countries stagnation",
+    "value": "19"
+   },
+   {
+    "fact": "c09-2.r3: population share stagnation",
+    "value": "8.1%"
+   },
+   {
+    "fact": "c09-2.r3: countries regression",
+    "value": "46"
+   },
+   {
+    "fact": "c09-2.r3: population share regression",
+    "value": "14.6%"
+   },
+   {
+    "fact": "c09-2.k1: countries_with_both_years",
+    "value": "171"
+   },
+   {
+    "fact": "c09-2.k1: median_cagr_pct",
+    "value": "0.95%"
+   },
+   {
+    "fact": "c09-2.k1: mean_cagr_pct",
+    "value": "1.1%"
+   },
+   {
+    "fact": "c09-2.k1: median_cagr_pct_region_SAS",
+    "value": "2.16%"
+   },
+   {
+    "fact": "c09-2.k1: median_cagr_pct_region_EAS",
+    "value": "1.61%"
+   },
+   {
+    "fact": "c09-2.k1: median_cagr_pct_region_ECS",
+    "value": "1.39%"
+   },
+   {
+    "fact": "c09-2.k1: median_cagr_pct_region_SSF",
+    "value": "0.64%"
+   },
+   {
+    "fact": "c09-2.k1: median_cagr_pct_region_LCN",
+    "value": "0.61%"
+   },
+   {
+    "fact": "c09-2.k1: median_cagr_pct_region_MEA",
+    "value": "0.38%"
+   },
+   {
+    "fact": "c09-2.r4: gini 2015",
+    "value": "0.4492"
+   },
+   {
+    "fact": "c09-2.r4: countries 2015",
+    "value": "177"
+   },
+   {
+    "fact": "c09-2.r4: gini 2020",
+    "value": "0.4267"
+   },
+   {
+    "fact": "c09-2.r4: gini 2025",
+    "value": "0.4117"
+   },
+   {
+    "fact": "c09-2.r4: countries 2025",
+    "value": "168"
+   },
+   {
+    "fact": "c09-2.r4: theil_t 2015",
+    "value": "0.3472"
+   },
+   {
+    "fact": "c09-2.r4: theil_t 2020",
+    "value": "0.3081"
+   },
+   {
+    "fact": "c09-2.r4: theil_t 2025",
+    "value": "0.2855"
+   },
+   {
+    "fact": "c09-2.r4: between-region share of Theil 2015",
+    "value": "68.27%"
+   },
+   {
+    "fact": "c09-2.r4: between-region share of Theil 2020",
+    "value": "71.89%"
+   },
+   {
+    "fact": "c09-2.r4: between-region share of Theil 2025",
+    "value": "75.21%"
+   },
+   {
+    "fact": "c09-2.r5: countries",
+    "value": "168"
+   },
+   {
+    "fact": "c09-2.r5: beta",
+    "value": "-0.002492"
+   },
+   {
+    "fact": "c09-2.r5: beta p-value",
+    "value": "0.0541"
+   },
+   {
+    "fact": "c09-2.r5: r squared",
+    "value": "0.0129"
+   },
+   {
+    "fact": "c09-2.r5: cv 2015",
+    "value": "0.8929"
+   },
+   {
+    "fact": "c09-2.r5: cv 2025",
+    "value": "0.8758"
+   },
+   {
+    "fact": "c09-2.r7: countries",
+    "value": "168"
+   },
+   {
+    "fact": "c09-2.r7: spearman_level",
+    "value": "-0.4125"
+   },
+   {
+    "fact": "c09-2.r7: kendall_level",
+    "value": "-0.2854"
+   },
+   {
+    "fact": "c09-2.r7: spearman_change",
+    "value": "-0.0476"
+   },
+   {
+    "fact": "c09-2.r4: countries 2020",
+    "value": "177"
+   }
+  ],
+  "figures": [
+   "c09-2.r1",
+   "c09-2.r4"
+  ],
+  "proposals": [
+   "Governments of Sub-Saharan Africa and of low-income economies, with development partners, should direct investment towards raising output per worker in agriculture and towards labour-intensive manufacturing and services, since output per worker fell in both groups from 2015 to 2025 (at -0.00335 and -0.00576 a year) while employment grew.",
+   "Governments of Latin America & Caribbean should give priority to the drivers of productivity within firms (skills, infrastructure, competition and access to finance), since the region's output per worker barely changed over the decade, at 0.00127 a year, a class of stagnation.",
+   "The International Labour Organization and national statistical offices should publish output per worker by broad sector beside the national average, so that structural change can be told from productivity within sectors; the average cannot show whether the target's diversification and upgrading took place.",
+   "National statistical offices in countries whose employment is modelled should field labour force surveys at least every two years, since many countries' output per worker on the shelf rests on modelled employment, and the 2025 values cover 168 countries against 177 in 2015."
+  ],
+  "gaps": "Output per worker on the shelf is modelled by the International Labour Organization for many countries between surveys, and its latest year is reported for fewer countries; values for 2025 include estimates. It divides output by the number of people in work regardless of hours, so it understates productivity where many work part time and overstates the fall where underemployment rose. The shelf in this section gives no productivity by sector, no measure of diversification, technological upgrading, innovation or value added in labour-intensive sectors, which Target 8.2 names as its means, and no output per hour worked. Purchasing power parities for 2021 rest on price surveys that differ in quality between countries. The bench cannot attribute productivity growth to capital, skills, sectoral shifts or extraction.",
+  "series": [
+   "SL.GDP.PCAP.EM.KD",
+   "NY.GDP.MKTP.KD.ZG"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 2288,
+  "claims": 92
+ }
+}

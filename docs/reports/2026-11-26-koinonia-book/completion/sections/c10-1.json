@@ -1,0 +1,390 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 9.1 asks for quality, reliable, sustainable and resilient infrastructure with affordable and equitable access for all, and the shelf answers it only in part.** The target's own indicators, the share of the rural population living near an all-season road and the volumes of passengers and freight by mode of transport, are absent from the World Bank's series on the shelf. Three kinds of evidence bear on the question all the same: the passengers and freight carried by the air carriers registered in each country, the goods carried by rail, and the Logistics Performance Index, a survey in which freight forwarders and carriers score the trade and transport environment of the countries they work with on a scale from low to high. The air series measure use of one mode; the index measures perceived quality. Neither measures access in the sense of the target, and this section reads them for what they are.\n\n**Air passengers rose over the period as a whole, with a deep interruption in its middle.** Air carriers registered in the world's countries carried 3.525 billion passengers in 2015 and 4.269 billion in 2023, a compound rate of 2.42% a year over the eight years, with 149 countries reporting in 2023. The path was far from smooth. The breaks found in the world's annual changes put the mean gain at 198 million passengers a year from 2011 to 2019. In 2020, the first year of the COVID-19 pandemic, the change was −2,684 million. The series then gained 508 million in 2021 and 995 million a year on average in 2022 and 2023. The three years of recovery together added less than 2020 had taken away, so the 2023 level, though well above that of 2015, still stood below the level the world had reached in 2019. A compound rate measured from 2015 to 2023 therefore averages over a collapse and a rebound, and says little about the pace at which traffic grows in ordinary years.\n\n**Target 9.1 sets no number for traffic, so the trend was read by direction and pace alone.** Under the United Nations Statistics Division's floors for a series without a target, a compound rise of 2% a year or more is classed as on track, 1.25% as moderate and 0.5% as marginal. The world's 2.42% falls in the class on track in that sense. The class says only that the pace exceeded a floor; it says nothing about whether flying became more affordable or more equitably available, which is what the target asks.\n\n**The fastest growth in passengers was where traffic was smallest.** Carriers registered in low-income countries carried 12.4 million passengers in 2015 and 22.3 million in 2023, a rate of 7.54% a year; those of lower-middle-income countries grew at 5.7% a year and those of upper-middle-income countries at 3.1%. South Asia's carriers went from 109.8 million to 196.8 million passengers, at 7.56% a year, the fastest of the seven regions. High-income countries' carriers, which carried 2,248 million passengers in 2015 and 2,588 million in 2023, grew at 1.8% a year and are classed as moderate. Sub-Saharan Africa grew at about the world's pace, 2.20% a year, from 47.9 million to 57.0 million passengers, so the region whose carriers fly the fewest people did not close on the others. Two cautions apply to these readings. The counts follow the country in which a carrier is registered, so the passengers of a hub carrier include many who neither live in nor travel to its country; and a rate from a small base, such as the low-income group's, can follow from the expansion or the failure of a single airline.\n\n**Air freight grew more slowly than passengers, and fell in South Asia.** The freight carried by the world's registered carriers rose from 188,363 million tonne-kilometres in 2015 to 213,782 million in 2023, with 161 countries reporting in 2023: a rate of 1.595% a year, classed as moderate progress. In East Asia & Pacific, the largest region by freight, the rate was 0.88% a year and in the high-income group 0.76%, both marginal. Europe & Central Asia grew at 2.00% and the Middle East, North Africa, Afghanistan & Pakistan at 2.24%, both above the floor of the class on track, and North America at 1.4%. The freight of low-income countries' carriers rose from 1,300 million tonne-kilometres to 4,095 million, at 15.4% a year, and Sub-Saharan Africa's from 2,782 million to 4,829 million, at 7.13% a year. South Asia's carriers, by contrast, carried 2,283 million tonne-kilometres in 2015 and 2,231 million in 2023, a rate of −0.29% a year that is classed as regression. The series cannot say why: freight flown by foreign carriers into South Asian airports is counted in the carriers' own countries, so a fall in the region's registered freight is compatible with more cargo reaching the region by air.\n\n**Rail freight cannot be read at the scale of the world.** The goods carried by rail are reported by fewer countries each year, 50 in 2021, the latest year on the shelf. The aggregates compiled from them cover different years in different regions, and the world's series ends in 2007, so no comparison of regions since 2015 holds. Where a consistent pair of years exists, the readings are narrow: North America's rail freight, as the shelf compiles it, was 1,480,119 million tonne-kilometres in 2015 and 1,334,785 million in 2021. Rail is the mode the target's mention of regional and trans-border infrastructure most directly concerns, and its record is the thinnest of the series examined here.\n\n**Logistics performance improved a little, and least in the low-income group.** The overall Logistics Performance Index for the world rose from 2.88 in 2016, the first edition after the baseline, to 3.0 in 2022, with 138 countries scored in 2022. The high-income group moved from 3.51 to 3.525, the upper-middle-income group from 2.70 to 2.80 and the lower-middle-income group from 2.48 to 2.56. The low-income group stood at 2.36 at both dates. Among the regions, South Asia rose most, from 2.66 to 2.825, and Sub-Saharan Africa from 2.47 to 2.53; North America, the highest region, moved from 3.96 to 3.9. The distance between the groups thus stayed wide: in 2022 the high-income group scored 3.525 and the low-income group 2.36 on the same scale.\n\n**Across countries, those that began lower rose more, by a modest margin.** Regressing each country's annual change in the overall index from 2016 to 2022 on its 2016 score, across 131 countries, gives a slope of −0.0232 with a p-value that rounds to zero at four decimals, and an R² of 0.156. The coefficient of variation fell from 0.219 to 0.197, so the scores drew together relative to their mean. Two qualifications keep this reading measured. The regression weighs each country alike, while the low-income group's mean holds risers and fallers together, so a negative slope across countries and a flat score for the low-income group are compatible. And in a survey index, part of a negative slope can come from error alone, since a country scored too low in one edition tends to score higher in the next; the result may therefore overstate how far countries truly drew together.\n\n**The quality of trade and transport infrastructure, as forwarders perceive it, moved with the overall score.** The index's infrastructure component for the world rose from 2.75 in 2016 to 2.92 in 2022. East Asia & Pacific rose most, from 3.02 to 3.32; the high-income group moved from 3.46 to 3.56 and the upper-middle-income group from 2.54 to 2.67. The low-income group rose from 2.10 to 2.21 and Sub-Saharan Africa from 2.29 to 2.39, while South Asia stayed near 2.52, reaching 2.525 in 2022, and the lower-middle-income group moved from 2.33 to 2.37. Across 131 countries the rank correlation between the changes in the infrastructure component and the changes in the overall index was 0.669 (Spearman; 0.481 by Kendall), and between their 2022 levels 0.948. The association is partly built in, since the infrastructure score is one of the six components from which the overall index is formed; it shows that perceived infrastructure and overall logistics moved together, and it names no cause in either direction.\n\n**What the evidence shows, and what it leaves open.** Since 2015 the world has carried more passengers and more freight by air, and freight forwarders have scored logistics a little higher. Growth in passengers and in freight was fastest in the low-income group and in South Asia and Sub-Saharan Africa, from very small bases, while the perceived quality of logistics rose least in the low-income group, which in 2022 still scored far below every other income group. The evidence speaks to use and to perceived quality in trade; the target's concern with rural access, resilience and affordability for all lies beyond what these series measure.",
+ "claims": [
+  {
+   "fact": "c10-1.r1: World 2015",
+   "value": "3.525 billion"
+  },
+  {
+   "fact": "c10-1.r1: World 2023",
+   "value": "4.269 billion"
+  },
+  {
+   "fact": "c10-1.k1: World rate",
+   "value": "2.42%"
+  },
+  {
+   "fact": "c10-1.r1: countries reporting 2023",
+   "value": "149"
+  },
+  {
+   "fact": "c10-1.r2: mean annual change 2011-2019",
+   "value": "198 million"
+  },
+  {
+   "fact": "c10-1.r2: mean annual change 2020-2020",
+   "value": "-2,684 million"
+  },
+  {
+   "fact": "c10-1.r2: mean annual change 2021-2021",
+   "value": "508 million"
+  },
+  {
+   "fact": "c10-1.r2: mean annual change 2022-2023",
+   "value": "995 million"
+  },
+  {
+   "fact": "c10-1.k1: World trend",
+   "value": "on track"
+  },
+  {
+   "fact": "c10-1.r1: Low income 2015",
+   "value": "12.4 million"
+  },
+  {
+   "fact": "c10-1.r1: Low income 2023",
+   "value": "22.3 million"
+  },
+  {
+   "fact": "c10-1.k1: Low income rate",
+   "value": "7.54%"
+  },
+  {
+   "fact": "c10-1.k1: Lower middle income rate",
+   "value": "5.7%"
+  },
+  {
+   "fact": "c10-1.k1: Upper middle income rate",
+   "value": "3.1%"
+  },
+  {
+   "fact": "c10-1.r1: South Asia 2015",
+   "value": "109.8 million"
+  },
+  {
+   "fact": "c10-1.r1: South Asia 2023",
+   "value": "196.8 million"
+  },
+  {
+   "fact": "c10-1.k1: South Asia rate",
+   "value": "7.56%"
+  },
+  {
+   "fact": "c10-1.r1: High income 2015",
+   "value": "2,248 million"
+  },
+  {
+   "fact": "c10-1.r1: High income 2023",
+   "value": "2,588 million"
+  },
+  {
+   "fact": "c10-1.k1: High income rate",
+   "value": "1.8%"
+  },
+  {
+   "fact": "c10-1.k1: High income trend",
+   "value": "moderate"
+  },
+  {
+   "fact": "c10-1.k1: Sub-Saharan Africa rate",
+   "value": "2.20%"
+  },
+  {
+   "fact": "c10-1.r1: Sub-Saharan Africa 2015",
+   "value": "47.9 million"
+  },
+  {
+   "fact": "c10-1.r1: Sub-Saharan Africa 2023",
+   "value": "57.0 million"
+  },
+  {
+   "fact": "c10-1.r3: World 2015",
+   "value": "188,363"
+  },
+  {
+   "fact": "c10-1.r3: World 2023",
+   "value": "213,782"
+  },
+  {
+   "fact": "c10-1.r3: countries reporting 2023",
+   "value": "161"
+  },
+  {
+   "fact": "c10-1.k6: World rate",
+   "value": "1.595%"
+  },
+  {
+   "fact": "c10-1.k6: World trend",
+   "value": "moderate progress"
+  },
+  {
+   "fact": "c10-1.k6: East Asia & Pacific rate",
+   "value": "0.88%"
+  },
+  {
+   "fact": "c10-1.k6: High income rate",
+   "value": "0.76%"
+  },
+  {
+   "fact": "c10-1.k6: East Asia & Pacific trend",
+   "value": "marginal"
+  },
+  {
+   "fact": "c10-1.k6: Europe & Central Asia rate",
+   "value": "2.00%"
+  },
+  {
+   "fact": "c10-1.k6: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "2.24%"
+  },
+  {
+   "fact": "c10-1.k6: North America rate",
+   "value": "1.4%"
+  },
+  {
+   "fact": "c10-1.r3: Low income 2015",
+   "value": "1,300"
+  },
+  {
+   "fact": "c10-1.r3: Low income 2023",
+   "value": "4,095"
+  },
+  {
+   "fact": "c10-1.k6: Low income rate",
+   "value": "15.4%"
+  },
+  {
+   "fact": "c10-1.r3: Sub-Saharan Africa 2015",
+   "value": "2,782"
+  },
+  {
+   "fact": "c10-1.r3: Sub-Saharan Africa 2023",
+   "value": "4,829"
+  },
+  {
+   "fact": "c10-1.k6: Sub-Saharan Africa rate",
+   "value": "7.13%"
+  },
+  {
+   "fact": "c10-1.r3: South Asia 2015",
+   "value": "2,283"
+  },
+  {
+   "fact": "c10-1.r3: South Asia 2023",
+   "value": "2,231"
+  },
+  {
+   "fact": "c10-1.k6: South Asia rate",
+   "value": "-0.29%"
+  },
+  {
+   "fact": "c10-1.k6: South Asia trend",
+   "value": "regression"
+  },
+  {
+   "fact": "c10-1.k2: countries reporting 2021",
+   "value": "50"
+  },
+  {
+   "fact": "c10-1.k2: North America 2015",
+   "value": "1,480,119"
+  },
+  {
+   "fact": "c10-1.k2: North America 2021",
+   "value": "1,334,785"
+  },
+  {
+   "fact": "c10-1.r4: World 2016",
+   "value": "2.88"
+  },
+  {
+   "fact": "c10-1.r4: World 2022",
+   "value": "3.0"
+  },
+  {
+   "fact": "c10-1.r4: countries reporting 2022",
+   "value": "138"
+  },
+  {
+   "fact": "c10-1.r4: High income 2016",
+   "value": "3.51"
+  },
+  {
+   "fact": "c10-1.r4: High income 2022",
+   "value": "3.525"
+  },
+  {
+   "fact": "c10-1.r4: Upper middle income 2016",
+   "value": "2.70"
+  },
+  {
+   "fact": "c10-1.r4: Upper middle income 2022",
+   "value": "2.80"
+  },
+  {
+   "fact": "c10-1.r4: Lower middle income 2016",
+   "value": "2.48"
+  },
+  {
+   "fact": "c10-1.r4: Lower middle income 2022",
+   "value": "2.56"
+  },
+  {
+   "fact": "c10-1.r4: Low income 2016",
+   "value": "2.36"
+  },
+  {
+   "fact": "c10-1.r4: Low income 2022",
+   "value": "2.36"
+  },
+  {
+   "fact": "c10-1.r4: South Asia 2016",
+   "value": "2.66"
+  },
+  {
+   "fact": "c10-1.r4: South Asia 2022",
+   "value": "2.825"
+  },
+  {
+   "fact": "c10-1.r4: Sub-Saharan Africa 2016",
+   "value": "2.47"
+  },
+  {
+   "fact": "c10-1.r4: Sub-Saharan Africa 2022",
+   "value": "2.53"
+  },
+  {
+   "fact": "c10-1.r4: North America 2016",
+   "value": "3.96"
+  },
+  {
+   "fact": "c10-1.r4: North America 2022",
+   "value": "3.9"
+  },
+  {
+   "fact": "c10-1.k4: countries",
+   "value": "131"
+  },
+  {
+   "fact": "c10-1.k4: beta",
+   "value": "-0.0232"
+  },
+  {
+   "fact": "c10-1.k4: r squared",
+   "value": "0.156"
+  },
+  {
+   "fact": "c10-1.k4: cv 2016",
+   "value": "0.219"
+  },
+  {
+   "fact": "c10-1.k4: cv 2022",
+   "value": "0.197"
+  },
+  {
+   "fact": "c10-1.k3: World 2016",
+   "value": "2.75"
+  },
+  {
+   "fact": "c10-1.k3: World 2022",
+   "value": "2.92"
+  },
+  {
+   "fact": "c10-1.k3: East Asia & Pacific 2016",
+   "value": "3.02"
+  },
+  {
+   "fact": "c10-1.k3: East Asia & Pacific 2022",
+   "value": "3.32"
+  },
+  {
+   "fact": "c10-1.k3: High income 2016",
+   "value": "3.46"
+  },
+  {
+   "fact": "c10-1.k3: High income 2022",
+   "value": "3.56"
+  },
+  {
+   "fact": "c10-1.k3: Upper middle income 2016",
+   "value": "2.54"
+  },
+  {
+   "fact": "c10-1.k3: Upper middle income 2022",
+   "value": "2.67"
+  },
+  {
+   "fact": "c10-1.k3: Low income 2016",
+   "value": "2.10"
+  },
+  {
+   "fact": "c10-1.k3: Low income 2022",
+   "value": "2.21"
+  },
+  {
+   "fact": "c10-1.k3: Sub-Saharan Africa 2016",
+   "value": "2.29"
+  },
+  {
+   "fact": "c10-1.k3: Sub-Saharan Africa 2022",
+   "value": "2.39"
+  },
+  {
+   "fact": "c10-1.k3: South Asia 2016",
+   "value": "2.52"
+  },
+  {
+   "fact": "c10-1.k3: South Asia 2022",
+   "value": "2.525"
+  },
+  {
+   "fact": "c10-1.k3: Lower middle income 2016",
+   "value": "2.33"
+  },
+  {
+   "fact": "c10-1.k3: Lower middle income 2022",
+   "value": "2.37"
+  },
+  {
+   "fact": "c10-1.r5: countries",
+   "value": "131"
+  },
+  {
+   "fact": "c10-1.r5: spearman_change",
+   "value": "0.669"
+  },
+  {
+   "fact": "c10-1.r5: kendall_change",
+   "value": "0.481"
+  },
+  {
+   "fact": "c10-1.r5: spearman_level",
+   "value": "0.948"
+  }
+ ],
+ "figures": [
+  "c10-1.r1",
+  "c10-1.k6",
+  "c10-1.r4"
+ ],
+ "proposals": [
+  "The custodian agencies of indicators 9.1.1 and 9.1.2, with the World Bank's data team, should carry the rural population's access to all-season roads and passenger and freight volumes by mode into the World Development Indicators, since this section could read target 9.1 only through air traffic, a thin rail record and a perception index.",
+  "National statistical offices and transport ministries should report the goods carried by rail every year, since only 50 countries reported in 2021 and the regional aggregates cannot be compared since 2015, leaving the mode that most concerns regional and trans-border infrastructure the least measured.",
+  "Governments of low-income countries and the development partners that finance trade corridors with them should set objectives for the infrastructure and customs components of logistics performance and report them at each edition of the index, since the low-income group's overall score stood at 2.36 in both 2016 and 2022 while every middle-income group's score rose.",
+  "Civil aviation authorities and statistical offices in South Asia should publish air freight handled at their airports beside the freight carried by their registered carriers, since the registered carriers' freight fell at 0.29% a year from 2015 to 2023 and the carrier-based series cannot show whether cargo reaching the region by air rose or fell."
+ ],
+ "gaps": "The shelf holds neither indicator 9.1.1, the share of the rural population within reach of an all-season road, nor indicator 9.1.2 as defined, passenger and freight volumes by every mode; road and inland water transport are absent altogether. Air traffic is counted by the country in which a carrier is registered, which assigns transfer traffic to hub countries and hides cargo flown by foreign carriers. Rail freight is reported by 50 countries in 2021 and its aggregates cover different years in different regions, so it supports no comparison since 2015. The Logistics Performance Index is a survey of forwarders' perceptions, published in editions a few years apart, whose latest year on the shelf is 2022; it concerns trade logistics, and says nothing about the affordability of transport for households, the resilience of networks to shocks, or the equity of access that target 9.1 names.",
+ "series": [
+  "IS.AIR.PSGR",
+  "IS.AIR.GOOD.MT.K1",
+  "IS.RRS.GOOD.MT.K6",
+  "LP.LPI.OVRL.XQ",
+  "LP.LPI.INFR.XQ"
+ ]
+}

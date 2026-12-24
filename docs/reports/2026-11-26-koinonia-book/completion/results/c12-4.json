@@ -1,0 +1,636 @@
+{
+ "c12-4.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "VC.IDP.NWDS"
+  },
+  "inputs": [
+   {
+    "code": "VC.IDP.NWDS",
+    "sha256": "4cecb4117ec09f31fa74059121c37ae067f610146718215b115cb06a09406dee",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 19188817,
+   "World 2023": 26393278,
+   "East Asia & Pacific 2015": 8304660,
+   "East Asia & Pacific 2023": 9038561,
+   "Europe & Central Asia 2016": 56782.0,
+   "Europe & Central Asia 2023": 4275239,
+   "Latin America & Caribbean 2015": 1543360,
+   "Latin America & Caribbean 2023": 1728025,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 1212730,
+   "Middle East, North Africa, Afghanistan & Pakistan 2023": 2481660,
+   "North America 2015": 76000.0,
+   "North America 2023": 394000.0,
+   "South Asia 2015": 6877900,
+   "South Asia 2023": 2446054,
+   "Sub-Saharan Africa 2015": 1108287,
+   "Sub-Saharan Africa 2023": 6029739,
+   "Low income 2015": 992200.0,
+   "Low income 2023": 6177600,
+   "Lower middle income 2015": 9883673,
+   "Lower middle income 2023": 5649287,
+   "Upper middle income 2015": 6620044,
+   "Upper middle income 2023": 13815894,
+   "High income 2015": 1692900,
+   "High income 2023": 750497.0,
+   "countries reporting 2023": 145
+  },
+  "summary": "Internally displaced persons, new displacement associated with disasters (number of cases)\nWorld: 19188817 (2015) -> 26393278 (2023)\nEast Asia & Pacific: 8304660 (2015) -> 9038561 (2023)\nEurope & Central Asia: 56782.0 (2016) -> 4275239 (2023)\nLatin America & Caribbean: 1543360 (2015) -> 1728025 (2023)\nMiddle East, North Africa, Afghanistan & Pakistan: 1212730 (2015) -> 2481660 (2023)\nNorth America: 76000.0 (2015) -> 394000.0 (2023)\nSouth Asia: 6877900 (2015) -> 2446054 (2023)\nSub-Saharan Africa: 1108287 (2015) -> 6029739 (2023)\nLow income: 992200.0 (2015) -> 6177600 (2023)\nLower middle income: 9883673 (2015) -> 5649287 (2023)\nUpper middle income: 6620044 (2015) -> 13815894 (2023)\nHigh income: 1692900 (2015) -> 750497.0 (2023)\ncountries reporting in 2023: 145",
+  "figure": {
+   "kind": "lines",
+   "title": "Internally displaced persons, new displacement associated with disasters (number of cases)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2008,
+      24278485.0
+     ],
+     [
+      2009,
+      7382300.0
+     ],
+     [
+      2010,
+      19119550.0
+     ],
+     [
+      2011,
+      10107600.0
+     ],
+     [
+      2012,
+      10482800.0
+     ],
+     [
+      2013,
+      15612742.0
+     ],
+     [
+      2014,
+      11683477.0
+     ],
+     [
+      2015,
+      8304660.0
+     ],
+     [
+      2016,
+      16384753.0
+     ],
+     [
+      2017,
+      8602104.0
+     ],
+     [
+      2018,
+      9599768.0
+     ],
+     [
+      2019,
+      10003694.0
+     ],
+     [
+      2020,
+      12059683.0
+     ],
+     [
+      2021,
+      13723847.0
+     ],
+     [
+      2022,
+      10086154.0
+     ],
+     [
+      2023,
+      9038561.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2013,
+      149733.0
+     ],
+     [
+      2016,
+      56782.0
+     ],
+     [
+      2018,
+      38819.0
+     ],
+     [
+      2019,
+      106805.0
+     ],
+     [
+      2020,
+      237903.0
+     ],
+     [
+      2021,
+      276339.0
+     ],
+     [
+      2022,
+      106897.0
+     ],
+     [
+      2023,
+      4275239.0
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2008,
+      3492560.0
+     ],
+     [
+      2009,
+      984920.0
+     ],
+     [
+      2010,
+      8163600.0
+     ],
+     [
+      2011,
+      1014396.0
+     ],
+     [
+      2012,
+      873000.0
+     ],
+     [
+      2013,
+      354082.0
+     ],
+     [
+      2014,
+      1550762.0
+     ],
+     [
+      2015,
+      1543360.0
+     ],
+     [
+      2016,
+      1985880.0
+     ],
+     [
+      2017,
+      2713782.0
+     ],
+     [
+      2018,
+      420344.0
+     ],
+     [
+      2019,
+      597889.0
+     ],
+     [
+      2020,
+      2950810.0
+     ],
+     [
+      2021,
+      1019937.0
+     ],
+     [
+      2022,
+      1407573.0
+     ],
+     [
+      2023,
+      1728025.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2008,
+      165000.0
+     ],
+     [
+      2013,
+      464616.0
+     ],
+     [
+      2014,
+      806900.0
+     ],
+     [
+      2015,
+      1212730.0
+     ],
+     [
+      2016,
+      144088.0
+     ],
+     [
+      2017,
+      262500.0
+     ],
+     [
+      2018,
+      650707.0
+     ],
+     [
+      2019,
+      847320.0
+     ],
+     [
+      2020,
+      1219121.0
+     ],
+     [
+      2021,
+      338498.0
+     ],
+     [
+      2022,
+      8692944.0
+     ],
+     [
+      2023,
+      2481660.0
+     ]
+    ],
+    "North America": [
+     [
+      2008,
+      2022000.0
+     ],
+     [
+      2009,
+      1300.0
+     ],
+     [
+      2011,
+      52000.0
+     ],
+     [
+      2012,
+      901000.0
+     ],
+     [
+      2013,
+      308000.0
+     ],
+     [
+      2014,
+      39800.0
+     ],
+     [
+      2015,
+      76000.0
+     ],
+     [
+      2016,
+      1220000.0
+     ],
+     [
+      2017,
+      1666000.0
+     ],
+     [
+      2018,
+      1266000.0
+     ],
+     [
+      2019,
+      957000.0
+     ],
+     [
+      2020,
+      1741050.0
+     ],
+     [
+      2021,
+      633000.0
+     ],
+     [
+      2022,
+      690000.0
+     ],
+     [
+      2023,
+      394000.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2008,
+      7498000.0
+     ],
+     [
+      2009,
+      7027000.0
+     ],
+     [
+      2010,
+      2121000.0
+     ],
+     [
+      2011,
+      2654000.0
+     ],
+     [
+      2012,
+      9890600.0
+     ],
+     [
+      2013,
+      3641000.0
+     ],
+     [
+      2014,
+      4197000.0
+     ],
+     [
+      2015,
+      6877900.0
+     ],
+     [
+      2016,
+      3545640.0
+     ],
+     [
+      2017,
+      2811076.0
+     ],
+     [
+      2018,
+      2878020.0
+     ],
+     [
+      2019,
+      9310300.0
+     ],
+     [
+      2020,
+      8366120.0
+     ],
+     [
+      2021,
+      5155000.0
+     ],
+     [
+      2022,
+      4135370.0
+     ],
+     [
+      2023,
+      2446054.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2009,
+      1118590.0
+     ],
+     [
+      2010,
+      1692350.0
+     ],
+     [
+      2011,
+      603100.0
+     ],
+     [
+      2012,
+      5940720.0
+     ],
+     [
+      2013,
+      1595598.0
+     ],
+     [
+      2014,
+      651057.0
+     ],
+     [
+      2015,
+      1108287.0
+     ],
+     [
+      2016,
+      1081470.0
+     ],
+     [
+      2017,
+      2551842.0
+     ],
+     [
+      2018,
+      2609186.0
+     ],
+     [
+      2019,
+      3376750.0
+     ],
+     [
+      2020,
+      4409612.0
+     ],
+     [
+      2021,
+      2578690.0
+     ],
+     [
+      2022,
+      7422080.0
+     ],
+     [
+      2023,
+      6029739.0
+     ]
+    ],
+    "World": [
+     [
+      2008,
+      38240123.0
+     ],
+     [
+      2009,
+      16734280.0
+     ],
+     [
+      2010,
+      42350100.0
+     ],
+     [
+      2011,
+      15023796.0
+     ],
+     [
+      2012,
+      30148600.0
+     ],
+     [
+      2013,
+      22125771.0
+     ],
+     [
+      2014,
+      19119870.0
+     ],
+     [
+      2015,
+      19188817.0
+     ],
+     [
+      2016,
+      24418613.0
+     ],
+     [
+      2017,
+      18673256.0
+     ],
+     [
+      2018,
+      17462844.0
+     ],
+     [
+      2019,
+      25199758.0
+     ],
+     [
+      2020,
+      30984299.0
+     ],
+     [
+      2021,
+      23725311.0
+     ],
+     [
+      2022,
+      32541018.0
+     ],
+     [
+      2023,
+      26393278.0
+     ]
+    ]
+   }
+  },
+  "digest": "f466f34a20cec89e",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c12-4.k2": {
+  "tool": "coverage",
+  "params": {
+   "series": "VC.IDP.NWDS"
+  },
+  "inputs": [
+   {
+    "code": "VC.IDP.NWDS",
+    "sha256": "4cecb4117ec09f31fa74059121c37ae067f610146718215b115cb06a09406dee",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2008": 80,
+   "countries reporting 2009": 60,
+   "countries reporting 2010": 73,
+   "countries reporting 2011": 62,
+   "countries reporting 2012": 79,
+   "countries reporting 2013": 118,
+   "countries reporting 2014": 99,
+   "countries reporting 2015": 112,
+   "countries reporting 2016": 116,
+   "countries reporting 2017": 133,
+   "countries reporting 2018": 141,
+   "countries reporting 2019": 136,
+   "countries reporting 2020": 142,
+   "countries reporting 2021": 133,
+   "countries reporting 2022": 144,
+   "countries reporting 2023": 145,
+   "countries reporting in any year": 199
+  },
+  "summary": "Internally displaced persons, new displacement associated with disasters (number of cases): countries reporting by year 2008: 80, 2009: 60, 2010: 73, 2011: 62, 2012: 79, 2013: 118, 2014: 99, 2015: 112, 2016: 116, 2017: 133, 2018: 141, 2019: 136, 2020: 142, 2021: 133, 2022: 144, 2023: 145; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "figure": null,
+  "digest": "f1581f957e7081e8",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c12-4.k3": {
+  "tool": "levels",
+  "params": {
+   "series": "EN.CLC.MDAT.ZS"
+  },
+  "inputs": [
+   {
+    "code": "EN.CLC.MDAT.ZS",
+    "sha256": "622030fb40d3484e655dc034387f100d602c8c4d265de766a556612a96ac32b7",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2009": 168
+  },
+  "summary": "Droughts, floods, extreme temperatures (% of population, average 1990-2009)\n\ncountries reporting in 2009: 168",
+  "figure": {
+   "kind": "lines",
+   "title": "Droughts, floods, extreme temperatures (% of population, average 1990-2009)",
+   "series": {}
+  },
+  "digest": "ee9870a43f69f373",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c12-4.k4": {
+  "tool": "coverage",
+  "params": {
+   "series": "EN.CLC.MDAT.ZS"
+  },
+  "inputs": [
+   {
+    "code": "EN.CLC.MDAT.ZS",
+    "sha256": "622030fb40d3484e655dc034387f100d602c8c4d265de766a556612a96ac32b7",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2009": 168,
+   "countries reporting in any year": 168
+  },
+  "summary": "Droughts, floods, extreme temperatures (% of population, average 1990-2009): countries reporting by year 2009: 168; aggregates: none",
+  "figure": null,
+  "digest": "22db724c07f5805a",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ }
+}

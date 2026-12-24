@@ -1,0 +1,87 @@
+{
+ "text": "Budget execution can be assessed by comparing primary government spending with the budget originally approved for it. The reference value for this comparison is 100%, at which the recorded outturn equals the original allocation. That value is an accounting benchmark. The goal itself calls for effective, accountable and transparent institutions without specifying a numerical expenditure target. Spending either above or below the approved amount can warrant explanation. The relevant question is how close a government came, what changed and whether that change was properly authorised and disclosed.\n\nTwo national examples illustrate how the same direction of movement can have different meanings. Ghana's recorded ratio was 98.73% in 2015 and 105.82% in 2022. It went from slightly below the original budget to above it, ending farther from exact execution. Brazil's figure moved from 88.75% in 2015 to 100.83% in 2021. It also crossed the benchmark from below, ending much closer to the original allocation. These are examples drawn from the national series, with different final years. Neither movement by itself establishes whether the services budgeted for were delivered efficiently.\n\nAn outturn ratio has a precise denominator. Comparing actual expenditure with a revised appropriation answers a different question about compliance with the final authority to spend. The original budget comparison asks how accurately the initial plan described subsequent expenditure. Both can be useful. An emergency appropriation may widen the difference from the original plan even when the additional spending was transparent and lawful. Conversely, an aggregate outturn close to the plan can conceal large and offsetting changes between departments. A comparison by spending category, together with explanations for revisions, helps distinguish these cases.\n\nThe shelf has no published world budget execution ratio. The number of available national entries falls from 154 in the baseline year to 136 in 2020, 64 in 2023 and 29 in 2024. A result based on the last group therefore concerns a much smaller sample. Averaging available ratios would give small budgets the same weight as large ones. Combining nominal expenditures across currencies would raise a different set of comparability issues. Neither procedure supplies the missing World observation without a stated method and coverage assessment.\n\nThe population-weighted spread calculation describes the variation of the available national ratios. Its Gini was 0.051 at the baseline and 0.051 at the latest comparison after rounding. Relative dispersion among the observed values can be small even if all outturns differ from their original budgets in the same direction. This statistic therefore cannot measure average distance from exact execution. The change in sample composition adds a further reason to avoid reading the two similar values as evidence of stable budget credibility worldwide.\n\nGovernment effectiveness has a different measurement basis. The governance score supplies national observations for 205 countries in the comparison from 2015 to 2025. In the regression of annual score change on starting score the estimated slope was -0.0016, with a p-value of 0.427. The data give weak evidence for a systematic relationship between a country's initial score and its subsequent absolute annual change. The coefficient of variation rose from 0.356 to 0.369. On that measure the spread relative to the mean increased slightly in the paired observations. Neither calculation establishes a general rise or fall in the quality of public institutions.\n\nA governance assessment and a financial outturn represent different aspects of the target. They can be published together while retaining their original units and their different reporting windows. If a finance ministry wants to learn why planned and actual expenditure differ, the budget documentation, revised appropriations, timing of releases and audit findings offer a more direct line of inquiry. If it wants to establish whether the expenditure improved service delivery, it also needs information about the services purchased and the people reached. Reporting these links would make a budget comparison intelligible to people who rely on the services as well as to those who authorise the expenditure.",
+ "claims": [
+  {
+   "fact": "c17-5.k6: target",
+   "value": "100%"
+  },
+  {
+   "fact": "c17-5.k6: base_value",
+   "value": "98.73%"
+  },
+  {
+   "fact": "c17-5.k6: latest_value",
+   "value": "105.82%"
+  },
+  {
+   "fact": "c17-5.k7: base_value",
+   "value": "88.75%"
+  },
+  {
+   "fact": "c17-5.k7: latest_value",
+   "value": "100.83%"
+  },
+  {
+   "fact": "c17-5.k2: countries reporting 2015",
+   "value": "154"
+  },
+  {
+   "fact": "c17-5.k2: countries reporting 2020",
+   "value": "136"
+  },
+  {
+   "fact": "c17-5.k2: countries reporting 2023",
+   "value": "64"
+  },
+  {
+   "fact": "c17-5.k2: countries reporting 2024",
+   "value": "29"
+  },
+  {
+   "fact": "c17-5.k3: gini 2015",
+   "value": "0.051"
+  },
+  {
+   "fact": "c17-5.k3: gini 2024",
+   "value": "0.051"
+  },
+  {
+   "fact": "c17-5.k5: countries",
+   "value": "205"
+  },
+  {
+   "fact": "c17-5.k5: beta",
+   "value": "-0.0016"
+  },
+  {
+   "fact": "c17-5.k5: beta p-value",
+   "value": "0.427"
+  },
+  {
+   "fact": "c17-5.k5: cv 2015",
+   "value": "0.356"
+  },
+  {
+   "fact": "c17-5.k5: cv 2025",
+   "value": "0.369"
+  }
+ ],
+ "series": [
+  "GF.XPD.BUDG.ZS",
+  "GOV_WGI_GE_SC"
+ ],
+ "figures": [
+  "c17-5.k3"
+ ],
+ "proposals": [
+  "Finance ministries should publish original allocations, revised appropriations and actual spending by programme with explanations for large deviations in either direction.",
+  "Governance and fiscal data custodians should report their separate observation windows and publish paired-country coverage when comparing distributions over time."
+ ],
+ "gaps": "The budget series has no World aggregate, latest reporting is sparse, and an aggregate outturn can hide offsetting reallocations. The governance score does not identify budget execution or service outcomes.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

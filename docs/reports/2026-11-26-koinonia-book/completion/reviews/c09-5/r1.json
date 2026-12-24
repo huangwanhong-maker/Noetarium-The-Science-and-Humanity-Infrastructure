@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Opening and paragraph 7",
+   "what": "The participation-ratio results show improvement in several regions, although South Asia improved fastest. Distinguish narrowing from its speed. Sub-Saharan Africa and Low income also both recorded small falls in unemployment that the pace method classified as stagnation."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "cde274060e6210ad"
+}

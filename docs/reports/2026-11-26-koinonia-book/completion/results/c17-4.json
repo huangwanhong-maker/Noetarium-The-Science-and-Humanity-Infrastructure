@@ -1,0 +1,211 @@
+{
+ "c17-4.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "IC.FRM.BRIB.ZS"
+  },
+  "inputs": [
+   {
+    "code": "IC.FRM.BRIB.ZS",
+    "sha256": "ad124d220ec8279b99741650a431a590868c3b19b2b86a774f97ee3ea2095766",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2025": 11.3541,
+   "East Asia & Pacific 2025": 12.8165,
+   "Europe & Central Asia 2025": 5.3956,
+   "Latin America & Caribbean 2025": 8.5194,
+   "Middle East, North Africa, Afghanistan & Pakistan 2025": 16.9649,
+   "North America 2025": 4.3085,
+   "South Asia 2025": 11.1707,
+   "Sub-Saharan Africa 2025": 16.8014,
+   "Low income 2025": 20.8019,
+   "Lower middle income 2025": 16.7484,
+   "Upper middle income 2025": 10.3767,
+   "High income 2025": 4.487,
+   "countries reporting 2025": 62
+  },
+  "summary": "Bribery incidence (% of firms experiencing at least one bribe payment request)\nWorld: 11.3541 (2025) -> 11.3541 (2025)\nEast Asia & Pacific: 12.8165 (2025) -> 12.8165 (2025)\nEurope & Central Asia: 5.3956 (2025) -> 5.3956 (2025)\nLatin America & Caribbean: 8.5194 (2025) -> 8.5194 (2025)\nMiddle East, North Africa, Afghanistan & Pakistan: 16.9649 (2025) -> 16.9649 (2025)\nNorth America: 4.3085 (2025) -> 4.3085 (2025)\nSouth Asia: 11.1707 (2025) -> 11.1707 (2025)\nSub-Saharan Africa: 16.8014 (2025) -> 16.8014 (2025)\nLow income: 20.8019 (2025) -> 20.8019 (2025)\nLower middle income: 16.7484 (2025) -> 16.7484 (2025)\nUpper middle income: 10.3767 (2025) -> 10.3767 (2025)\nHigh income: 4.487 (2025) -> 4.487 (2025)\ncountries reporting in 2025: 62",
+  "figure": {
+   "kind": "lines",
+   "title": "Bribery incidence (% of firms experiencing at least one bribe payment request)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2025,
+      12.816477982765386
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2025,
+      5.395590369142856
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2025,
+      8.5193974396129
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2025,
+      16.964924066588893
+     ]
+    ],
+    "North America": [
+     [
+      2025,
+      4.30852294
+     ]
+    ],
+    "South Asia": [
+     [
+      2025,
+      11.170707612333336
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2025,
+      16.80141813165319
+     ]
+    ],
+    "World": [
+     [
+      2025,
+      11.35413549278324
+     ]
+    ]
+   }
+  },
+  "digest": "0fc2cea125e927b0",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-4.k2": {
+  "tool": "coverage",
+  "params": {
+   "series": "IC.FRM.BRIB.ZS"
+  },
+  "inputs": [
+   {
+    "code": "IC.FRM.BRIB.ZS",
+    "sha256": "ad124d220ec8279b99741650a431a590868c3b19b2b86a774f97ee3ea2095766",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2006": 35,
+   "countries reporting 2007": 17,
+   "countries reporting 2008": 8,
+   "countries reporting 2009": 54,
+   "countries reporting 2010": 35,
+   "countries reporting 2011": 6,
+   "countries reporting 2012": 3,
+   "countries reporting 2013": 49,
+   "countries reporting 2014": 12,
+   "countries reporting 2015": 9,
+   "countries reporting 2016": 18,
+   "countries reporting 2017": 11,
+   "countries reporting 2018": 8,
+   "countries reporting 2019": 39,
+   "countries reporting 2020": 11,
+   "countries reporting 2021": 5,
+   "countries reporting 2022": 6,
+   "countries reporting 2023": 45,
+   "countries reporting 2024": 50,
+   "countries reporting 2025": 62,
+   "countries reporting in any year": 181
+  },
+  "summary": "Bribery incidence (% of firms experiencing at least one bribe payment request): countries reporting by year 2006: 35, 2007: 17, 2008: 8, 2009: 54, 2010: 35, 2011: 6, 2012: 3, 2013: 49, 2014: 12, 2015: 9, 2016: 18, 2017: 11, 2018: 8, 2019: 39, 2020: 11, 2021: 5, 2022: 6, 2023: 45, 2024: 50, 2025: 62; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "figure": null,
+  "digest": "6bbc29f0b4410191",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-4.k3": {
+  "tool": "spread",
+  "params": {
+   "series": "IC.FRM.BRIB.ZS",
+   "years": [
+    2015,
+    2023,
+    2024
+   ]
+  },
+  "inputs": [
+   {
+    "code": "IC.FRM.BRIB.ZS",
+    "sha256": "ad124d220ec8279b99741650a431a590868c3b19b2b86a774f97ee3ea2095766",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "gini 2023": 0.3271,
+   "cv 2023": 0.5812,
+   "countries 2023": 45,
+   "gini 2024": 0.7722,
+   "cv 2024": 1.9662,
+   "countries 2024": 50
+  },
+  "summary": "Spread of Bribery incidence (% of firms experiencing at least one bribe payment request) among countries, population-weighted:\n2023: n 45, Gini 0.327, Theil nan, between regions nan%\n2024: n 50, Gini 0.772, Theil nan, between regions nan%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Bribery incidence (% of firms experiencing at least one bribe payment request)",
+   "series": {
+    "gini": [
+     [
+      2023,
+      0.3270721950525901
+     ],
+     [
+      2024,
+      0.7721817602337282
+     ]
+    ],
+    "cv": [
+     [
+      2023,
+      0.5812386501416149
+     ],
+     [
+      2024,
+      1.9662367112287318
+     ]
+    ]
+   }
+  },
+  "digest": "ca6eca2ceb7c9685",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

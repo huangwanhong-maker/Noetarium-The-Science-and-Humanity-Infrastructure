@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Bold leads of paragraphs 2, 3, 4 and 7 in this version",
+   "what": "The latest change removed the age claim but retained the death-count leads. For example, paragraph 3 should say that the attributed mortality rate was highest in Sub-Saharan Africa and South Asia. In paragraph 2 identify the two differently defined rates rather than comparing numbers of deaths."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "4130bbbaa9ff24f4"
+}

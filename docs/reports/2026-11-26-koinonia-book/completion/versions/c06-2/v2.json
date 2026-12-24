@@ -1,0 +1,385 @@
+{
+ "digest": "ebf968e6119aff1b",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**The shelf's measure of intimate partner violence is a scatter of single surveys, and no country's change since 2015 can be read from it.** Target 5.2 asks for the elimination of all forms of violence against women and girls, in public and in private. Its first indicator, the proportion of ever-partnered women aged 15 to 49 subjected to physical or sexual violence by a partner in the last twelve months, appears on the shelf for 106 countries in all. Each of those countries reports exactly once. The counts by year are 1 country in 2000, 2 in 2005, 4 in 2006, 3 in 2007, 4 in each of 2008 and 2009, 2 in 2010 and 3 in 2011; then 35 in 2012, 7 in 2013, 12 in 2014, 8 in 2015, 14 in 2016 and 7 in 2017, the latest year on the shelf. Because no country has a second observation, the trend to target can be assessed for none of them: the communities' attempt to class countries found 0 countries assessed, and the shelf carries no regional or world aggregate of the series. The section therefore answers the question in three parts: what the scattered surveys can say about the level and spread of partner violence, what can be learnt about change from two neighbouring series that do repeat, and what the absence of repeated measurement means for monitoring the target.\n\n**Reading of the target.** Target 5.2 names no number. Elimination is read as a value of zero, as the communities read it, and the share of the distance to zero that a trend would cover by 2030 is classed by the United Nations Statistics Division's floors. That reading is demanding and indicative only: a rate of violence cannot fall to zero in fifteen years by any trend observed anywhere, and the classes say how the pace since 2015 compares with that requirement. Where a series has no natural endpoint, as with attitudes, the class follows the rate of change alone.\n\n**What the single surveys show is a wide spread, most of it between regions.** The only year in which enough countries report for the spread among them to be measured is 2012, with 35 countries. Weighted by population, the Gini coefficient of the share of women subjected to partner violence among those countries was 0.2899, Theil's T was 0.1686 and the coefficient of variation 0.6581: among the countries surveyed, the prevalence in one country was commonly a large multiple of that in another. Of Theil's T, 66.2% is due to differences between the regions' means and the rest to differences within regions. The 35 countries of 2012 are those whose surveys fell in that year, not a sample drawn to represent the world, so the spread describes them alone. It nonetheless points in the same direction as the other measures in this section: violence against women is concentrated by region, and a regional account is the first step to a global one.\n\n**The most extreme violence against women has a repeated series, and it fell little.** Intentional homicides of women, per 100,000 women, are recorded by the United Nations Office on Drugs and Crime from police and health statistics and appear on the shelf with aggregates. The world's rate was 2.2 in 2015 and 2.1 in 2023. The rate is highest in Sub-Saharan Africa, 4.8 in 2015 and 4.6 in 2023, and in Latin America & Caribbean, 4.1 and then 4.0; it is lowest in East Asia & Pacific, 0.7 and then 0.5. Europe & Central Asia fell from 1.7 to 1.1, South Asia from 2.5 to 2.3, and the Middle East, North Africa, Afghanistan & Pakistan stayed at 2.1. North America rose, from 1.9 to 2.4. By income, the rate fell from 2.8 to 2.6 in lower-middle-income economies, from 1.6 to 1.5 in upper-middle-income economies and from 1.6 to 1.3 in high-income economies. The series counts all killings of women, by partners, relatives or others; the share committed by an intimate partner or family member, which the custodians estimate separately, is absent from the shelf.\n\n**Held against elimination, the world's trend is stagnation.** At the compound rate of change since 2015, -0.0058 a year, the world's female homicide rate would cover 0.084 of the distance to zero by 2030, and is classed as stagnation. Europe & Central Asia, falling at -0.05296 a year, covers 0.558 of the distance and is the only aggregate making moderate progress. East Asia & Pacific, at -0.04119 a year, covers 0.468, and high-income economies, at -0.02562, cover 0.322; both are classed as marginal progress, as are South Asia, covering 0.145, lower-middle-income economies, 0.13, and upper-middle-income economies, 0.114. The two regions with the highest rates are classed as stagnation: Sub-Saharan Africa covers 0.077 of the distance and Latin America & Caribbean 0.045. The Middle East, North Africa, Afghanistan & Pakistan, with a rate of change of 0.0, covers none, and North America, rising at 0.02963 a year, moves away from the target with a ratio of -0.55 and is classed as regression. Where women were already safest from homicide, rates fell fastest; where they were least safe, they barely moved.\n\n**Countries divide sharply, and regression is common.** Of the 129 countries with enough years to be classed, 3 are on track, holding 0.4% of the population of the countries assessed; 41 make moderate progress, holding 21.2%; 26 make marginal progress, holding 46.2%; 5 stagnate, holding 0.5%; and 54 are in regression, holding 31.7%. The largest single class by number of countries is therefore regression: in 54 countries the rate at which women are killed was higher at the latest observation than in 2015, or rising on trend. The population shares are dominated by the most populous countries assessed, so the near half of the population in countries making marginal progress reflects a few large countries more than a general tendency.\n\n**The killings of women became more unequal among countries.** Weighted by population, the Gini coefficient of the female homicide rate among countries rose from 0.3169 in 2015, across 103 countries, to 0.3681 in 2021, across 104; Theil's T rose from 0.1897 to 0.2553 and the coefficient of variation from 0.641 to 0.7477. The share of Theil's T due to differences between regions stayed near half, 46.4% in 2015 and 46% in 2021. The divergence is consistent with the classes: rates fell where they were low and held where they were high, so the distance between the safest and the least safe countries grew, as much within regions as between them.\n\n**Female and male homicide moved together.** Across 89 countries, the Spearman rank correlation between the change in the female homicide rate and the change in the male rate from 2015 to 2021 was 0.5484, and Kendall's coefficient 0.4127; between the levels of 2021 the Spearman correlation was 0.8594. Countries where men were killed more often were, to a high degree, countries where women were killed more often, and where one rate rose the other tended to rise. The association names no cause. It is consistent with a large part of lethal violence against women sharing its conditions with lethal violence in general, such as organised crime, conflict and firearms, and equally with differences in how countries record killings. The part of the change in women's rates that the male rate does not track remains for violence specific to women, which the shelf cannot isolate.\n\n**Attitudes that justify violence are measured more often, and where they were measured twice they mostly fell.** The share of women who believe a husband is justified in beating his wife for at least one of five reasons appears on the shelf for 72 countries in all. Reporting is thin: 8 countries in 2015, 12 in 2016, 7 in 2017 and 12 in 2018, then 2 in 2019, 3 in 2020, 6 in 2021, 7 in 2022, 4 in 2023 and 7 in 2024. Only 15 countries have two observations since 2015 and can be classed by their rate of change. Of these, 12 fell at a pace the method counts as fast, holding 96.8% of the population of the 15, and 3 rose, holding 3.2%. The share of population is dominated by the most populous of the fifteen; by count, four countries in five moved in the desired direction. Attitudes are a measure of norms, and a fall in the share of women who accept violence does not show that violence fell; it is, however, the only measure on the shelf of change in the conditions of partner violence for the countries surveyed.\n\n**Why one survey per country cannot carry the target.** A prevalence of partner violence comes from a dedicated survey module, administered privately by trained interviewers under ethical safeguards, and it is costly; countries field it once a decade or less, and many have never fielded it. Surveys differ in the acts they ask about, the age range and the definition of a partner, so two countries' figures from different instruments compare imperfectly, and a country's second survey must repeat the first instrument for its change to mean anything. The custodians publish modelled estimates that fill these gaps for every country, but they are absent from the shelf, and the shelf's own series stops in 2017. The female homicide series has the opposite difficulty: it repeats every year, but its coverage rose to 116 countries in 2017 and fell back to 81 by 2023, so its latest aggregates rest on fewer countries than its earlier ones. Monitoring Target 5.2 by 2030 therefore depends on surveys not yet fielded, and on registration of killings that is thinning in the latest years.\n\n**Taken together, the evidence on violence against women since 2015 is thin and mixed.** The one indicator the target names cannot be followed over time on the shelf. The one series of violence that repeats, female homicide, fell slightly for the world and fell fastest where it was already lowest, while 54 countries regressed and the gap between countries widened. Attitudes condoning violence fell in most of the few countries surveyed twice. None of these results measures the private violence that Target 5.2 places at its centre, and none can be read as the effect of a law, a programme or a crisis; they describe what the available series show, and the gaps define what the next round of measurement must supply.",
+  "claims": [
+   {
+    "fact": "c06-2.r1: countries reporting in any year",
+    "value": "106"
+   },
+   {
+    "fact": "c06-2.r1: countries reporting 2000",
+    "value": "1"
+   },
+   {
+    "fact": "c06-2.r1: countries reporting 2005",
+    "value": "2"
+   },
+   {
+    "fact": "c06-2.r1: countries reporting 2012",
+    "value": "35"
+   },
+   {
+    "fact": "c06-2.r3: countries assessed",
+    "value": "0"
+   },
+   {
+    "fact": "c06-2.r5: countries 2012",
+    "value": "35"
+   },
+   {
+    "fact": "c06-2.r5: gini 2012",
+    "value": "0.2899"
+   },
+   {
+    "fact": "c06-2.r5: theil_t 2012",
+    "value": "0.1686"
+   },
+   {
+    "fact": "c06-2.r5: cv 2012",
+    "value": "0.6581"
+   },
+   {
+    "fact": "c06-2.r5: between-region share of Theil 2012",
+    "value": "66.2%"
+   },
+   {
+    "fact": "c06-2.k1: World 2015",
+    "value": "2.2"
+   },
+   {
+    "fact": "c06-2.k1: World 2023",
+    "value": "2.1"
+   },
+   {
+    "fact": "c06-2.k1: Sub-Saharan Africa 2015",
+    "value": "4.8"
+   },
+   {
+    "fact": "c06-2.k1: Sub-Saharan Africa 2023",
+    "value": "4.6"
+   },
+   {
+    "fact": "c06-2.k1: Latin America & Caribbean 2015",
+    "value": "4.1"
+   },
+   {
+    "fact": "c06-2.k1: Latin America & Caribbean 2023",
+    "value": "4.0"
+   },
+   {
+    "fact": "c06-2.k1: East Asia & Pacific 2015",
+    "value": "0.7"
+   },
+   {
+    "fact": "c06-2.k1: East Asia & Pacific 2023",
+    "value": "0.5"
+   },
+   {
+    "fact": "c06-2.k1: Europe & Central Asia 2015",
+    "value": "1.7"
+   },
+   {
+    "fact": "c06-2.k1: Europe & Central Asia 2023",
+    "value": "1.1"
+   },
+   {
+    "fact": "c06-2.k1: South Asia 2015",
+    "value": "2.5"
+   },
+   {
+    "fact": "c06-2.k1: South Asia 2023",
+    "value": "2.3"
+   },
+   {
+    "fact": "c06-2.k1: Middle East, North Africa, Afghanistan & Pakistan 2023",
+    "value": "2.1"
+   },
+   {
+    "fact": "c06-2.k1: North America 2015",
+    "value": "1.9"
+   },
+   {
+    "fact": "c06-2.k1: North America 2023",
+    "value": "2.4"
+   },
+   {
+    "fact": "c06-2.k1: Lower middle income 2015",
+    "value": "2.8"
+   },
+   {
+    "fact": "c06-2.k1: Lower middle income 2023",
+    "value": "2.6"
+   },
+   {
+    "fact": "c06-2.k1: Upper middle income 2015",
+    "value": "1.6"
+   },
+   {
+    "fact": "c06-2.k1: Upper middle income 2023",
+    "value": "1.5"
+   },
+   {
+    "fact": "c06-2.k1: High income 2015",
+    "value": "1.6"
+   },
+   {
+    "fact": "c06-2.k1: High income 2023",
+    "value": "1.3"
+   },
+   {
+    "fact": "c06-2.k2: World rate",
+    "value": "-0.0058"
+   },
+   {
+    "fact": "c06-2.k2: World ratio",
+    "value": "0.084"
+   },
+   {
+    "fact": "c06-2.k2: World trend",
+    "value": "stagnation"
+   },
+   {
+    "fact": "c06-2.k2: Europe & Central Asia rate",
+    "value": "-0.05296"
+   },
+   {
+    "fact": "c06-2.k2: Europe & Central Asia ratio",
+    "value": "0.558"
+   },
+   {
+    "fact": "c06-2.k2: East Asia & Pacific rate",
+    "value": "-0.04119"
+   },
+   {
+    "fact": "c06-2.k2: East Asia & Pacific ratio",
+    "value": "0.468"
+   },
+   {
+    "fact": "c06-2.k2: High income rate",
+    "value": "-0.02562"
+   },
+   {
+    "fact": "c06-2.k2: High income ratio",
+    "value": "0.322"
+   },
+   {
+    "fact": "c06-2.k2: South Asia ratio",
+    "value": "0.145"
+   },
+   {
+    "fact": "c06-2.k2: Lower middle income ratio",
+    "value": "0.13"
+   },
+   {
+    "fact": "c06-2.k2: Upper middle income ratio",
+    "value": "0.114"
+   },
+   {
+    "fact": "c06-2.k2: Sub-Saharan Africa ratio",
+    "value": "0.077"
+   },
+   {
+    "fact": "c06-2.k2: Latin America & Caribbean ratio",
+    "value": "0.045"
+   },
+   {
+    "fact": "c06-2.k2: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "0.0"
+   },
+   {
+    "fact": "c06-2.k2: North America rate",
+    "value": "0.02963"
+   },
+   {
+    "fact": "c06-2.k2: North America ratio",
+    "value": "-0.55"
+   },
+   {
+    "fact": "c06-2.k3: countries assessed",
+    "value": "129"
+   },
+   {
+    "fact": "c06-2.k3: countries on track or target met",
+    "value": "3"
+   },
+   {
+    "fact": "c06-2.k3: population share on track or target met",
+    "value": "0.4%"
+   },
+   {
+    "fact": "c06-2.k3: countries moderate progress, but acceleration needed",
+    "value": "41"
+   },
+   {
+    "fact": "c06-2.k3: population share moderate progress, but acceleration needed",
+    "value": "21.2%"
+   },
+   {
+    "fact": "c06-2.k3: countries marginal progress, and significant acceleration needed",
+    "value": "26"
+   },
+   {
+    "fact": "c06-2.k3: population share marginal progress, and significant acceleration needed",
+    "value": "46.2%"
+   },
+   {
+    "fact": "c06-2.k3: countries stagnation",
+    "value": "5"
+   },
+   {
+    "fact": "c06-2.k3: population share stagnation",
+    "value": "0.5%"
+   },
+   {
+    "fact": "c06-2.k3: countries regression",
+    "value": "54"
+   },
+   {
+    "fact": "c06-2.k3: population share regression",
+    "value": "31.7%"
+   },
+   {
+    "fact": "c06-2.k6: gini 2015",
+    "value": "0.3169"
+   },
+   {
+    "fact": "c06-2.k6: countries 2015",
+    "value": "103"
+   },
+   {
+    "fact": "c06-2.k6: gini 2021",
+    "value": "0.3681"
+   },
+   {
+    "fact": "c06-2.k6: countries 2021",
+    "value": "104"
+   },
+   {
+    "fact": "c06-2.k6: theil_t 2015",
+    "value": "0.1897"
+   },
+   {
+    "fact": "c06-2.k6: theil_t 2021",
+    "value": "0.2553"
+   },
+   {
+    "fact": "c06-2.k6: cv 2015",
+    "value": "0.641"
+   },
+   {
+    "fact": "c06-2.k6: cv 2021",
+    "value": "0.7477"
+   },
+   {
+    "fact": "c06-2.k6: between-region share of Theil 2015",
+    "value": "46.4%"
+   },
+   {
+    "fact": "c06-2.k6: between-region share of Theil 2021",
+    "value": "46%"
+   },
+   {
+    "fact": "c06-2.k4: countries",
+    "value": "89"
+   },
+   {
+    "fact": "c06-2.k4: spearman_change",
+    "value": "0.5484"
+   },
+   {
+    "fact": "c06-2.k4: kendall_change",
+    "value": "0.4127"
+   },
+   {
+    "fact": "c06-2.k4: spearman_level",
+    "value": "0.8594"
+   },
+   {
+    "fact": "c06-2.r4: countries reporting in any year",
+    "value": "72"
+   },
+   {
+    "fact": "c06-2.r4: countries reporting 2015",
+    "value": "8"
+   },
+   {
+    "fact": "c06-2.r4: countries reporting 2018",
+    "value": "12"
+   },
+   {
+    "fact": "c06-2.r4: countries reporting 2019",
+    "value": "2"
+   },
+   {
+    "fact": "c06-2.k5: countries assessed",
+    "value": "15"
+   },
+   {
+    "fact": "c06-2.k5: countries on track or target met",
+    "value": "12"
+   },
+   {
+    "fact": "c06-2.k5: population share on track or target met",
+    "value": "96.8%"
+   },
+   {
+    "fact": "c06-2.k5: countries regression",
+    "value": "3"
+   },
+   {
+    "fact": "c06-2.k5: population share regression",
+    "value": "3.2%"
+   },
+   {
+    "fact": "c06-2.r1: countries reporting 2016",
+    "value": "14"
+   },
+   {
+    "fact": "c06-2.r1: countries reporting 2017",
+    "value": "7"
+   },
+   {
+    "fact": "c06-2.r4: countries reporting 2024",
+    "value": "7"
+   },
+   {
+    "fact": "c06-2.k7: countries reporting 2017",
+    "value": "116"
+   },
+   {
+    "fact": "c06-2.k7: countries reporting 2023",
+    "value": "81"
+   }
+  ],
+  "figures": [
+   "c06-2.k1",
+   "c06-2.k6"
+  ],
+  "proposals": [
+   "National statistical offices, with UN Women and the World Health Organization as custodians of indicator 5.2.1, should repeat a violence module in a household survey at least every five years in each country, so that change can be measured; on the shelf, each of the 106 countries with data has a single observation and none is later than 2017.",
+   "Governments in Sub-Saharan Africa and Latin America & Caribbean, where female homicide rates were highest in 2023 and classed as stagnation against elimination, should pair measures against general lethal violence with services for women at risk, since female and male homicide rates changed together across 89 countries (a rank correlation of 0.5484) and women's rates barely fell where they were highest.",
+   "The United Nations Office on Drugs and Crime and national statistical offices should publish the share of female homicides committed by intimate partners and family members as an annual series beside the total, so that the part of lethal violence specific to women can be followed; 54 of 129 countries regressed on the total, and the shelf cannot say how much of it was partner violence.",
+   "Development partners funding the Demographic and Health Surveys should keep the module on attitudes to violence in every round, since it is the only repeated measure on the shelf of the norms around partner violence, and only 15 countries could be compared since 2015, 12 of them showing a fall."
+  ],
+  "gaps": "The indicator Target 5.2 names, partner violence in the last twelve months, appears on the shelf once per country, for 106 countries between 2000 and 2017, with no aggregate and no country observed twice, so neither its level for any region nor its change since 2015 can be computed. The shelf holds no measure of non-partner sexual violence (indicator 5.2.2), of trafficking or of exploitation, no breakdown by age, disability or place, and nothing on girls under fifteen. Female homicide covers only the killing of women, by any perpetrator, and its reporting thinned from 116 countries in 2017 to 81 in 2023, so its latest aggregates rest on fewer countries and partly on estimates. The attitudes series measures norms and is surveyed in a few countries a year, so its classes rest on 15 countries. Under-reporting of violence to surveys and to police varies between countries and over time, and none of the series can correct for it.",
+  "series": [
+   "SG.VAW.1549.ZS",
+   "VC.IHR.PSRC.FE.P5",
+   "VC.IHR.PSRC.MA.P5",
+   "SG.VAW.REAS.ZS"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1726,
+  "claims": 87
+ }
+}

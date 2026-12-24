@@ -1,0 +1,619 @@
+{
+ "digest": "c4c839cf2b88b719",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 2.2 asks for the end of all forms of malnutrition, and two of those forms are moving the wrong way.** The target names stunting and wasting in children and the nutritional needs of adolescent girls and of pregnant and lactating women. This section takes up two forms the target covers by its words \"all forms\": overweight among children under five, measured by the modelled estimates of the UNICEF, WHO and World Bank Joint Malnutrition Estimates (SH.STA.OWGH.ME.ZS), and anaemia among women of reproductive age, aged 15 to 49 (SH.ANM.ALLW.ZS), with anaemia among pregnant women (SH.PRG.ANEM) beside it. The target sets no number for either. For overweight the section reads the target through the World Health Assembly's global nutrition target, extended to 2030, of reducing childhood overweight to less than 3%; that reading comes from outside the target's text and is stated as such. For anaemia the Assembly's target is to halve the prevalence among women of reproductive age, a relative goal that differs for every population; because the bench takes one target value for all units, the anaemia series is classed by its rate alone, as a series without a target. Under either reading, a rise in prevalence is a movement away from the target.\n\n**Child overweight rose in the world and in almost every region.** The modelled share of children under five who are overweight was 5.21% in the world in 2015 and 5.48% in 2024, for 163 countries in 2024. Its compound rate since 2015 is 0.563% a year, and on that trend it would stand at about 5.67% in 2030. Against the 3% reading the world's ratio is −0.207, the class of regression: the prevalence moved away from the target. The rise was widest in the Americas and in East Asia. In North America the share rose from 8.63% to 9.85%, in Latin America and the Caribbean from 7.57% to 8.77%, in East Asia and Pacific from 6.84% to 7.84%, and in the high-income group from 7.49% to 8.41%; their ratios are −0.378, −0.46, −0.455 and −0.355, all regression, and on their trends they would reach about 10.76%, 9.67%, 8.59% and 9.09% by 2030. The upper-middle-income group rose from 8.08% to 8.58%, a ratio of −0.167. Two regions fell. The region of the Middle East, North Africa, Afghanistan and Pakistan fell from 7.1% to 5.3%, a compound rate of −3.2% a year and a ratio of 0.668, moderate progress, with an expected 4.36% in 2030; Europe and Central Asia fell from 7.86% to 7.53%, a ratio of 0.112, marginal progress, with an expected 7.32%.\n\n**Where overweight is lowest it is rising fastest, from levels close to the target.** South Asia's share was 2.14% in 2015, already below 3%, and 3.37% in 2024, so the region has passed above the threshold it once met; its compound rate of 5.18% a year is the fastest of any aggregate, and on that trend it would reach about 4.56% in 2030. Sub-Saharan Africa rose from 3.24% to 3.84%, the low-income group from 3.12% to 3.54% and the lower-middle-income group from 3.43% to 4.01%. Their ratios are very large and negative (−4.419, −6.091 and −2.373) because they started only a fraction of a point above 3%, so that a small rise is a large multiple of the small distance to the target; the size of these ratios says how close the baseline lay to the threshold and should not be read as the speed of deterioration. Their expected values for 2030, about 4.30%, 3.85% and 4.45%, are the clearer measure: each would end the period further from the target than it began.\n\n**Two thirds of the children assessed live in countries where overweight rose.** Of 163 countries assessed against the 3% reading, 33 are on track or have met the target, holding 21.35% of the population of the countries assessed; 10 make moderate progress (2.0%), 20 marginal progress (7.5%), 8 stagnate (2.6%) and 92 regress (66.6%). The population shares weight each country by its total population, which stands in for its children. Most of the world's population thus lives in countries classed as regressing, and the countries on track, though a fifth of those assessed, hold about a fifth of the population. These classes rest on modelled estimates. The Joint Malnutrition Estimates fill the years between national surveys with a model, which is why 163 countries have values in 2024. The surveys themselves are sparse: of the 163 countries with a survey-based estimate of overweight in any year (SH.STA.OWGH.ZS), 32 have one for 2015, 47 for 2018, 22 for 2023 and 5 for 2024. The modelled trend in the latest years therefore leans on the model, and a country's class can change when a new survey arrives.\n\n**Anaemia among women rose everywhere.** The share of women aged 15 to 49 with anaemia was 28.0% in the world in 2015 and 30.7% in 2023, for 192 countries. Its compound rate is 1.15% a year, and the series is classed as regression: under any reading of \"addressing the nutritional needs\" of women, and certainly under the Assembly's reading of halving, prevalence moved away from the target. Every regional and income aggregate on the shelf is classed as regression. The levels are highest in South Asia, where the share rose from 48.3% to 51.1%, so that by 2023 more than half of women of reproductive age had anaemia, and in the lower-middle-income group (44.1% to 46.0%). Sub-Saharan Africa rose from 35.6% to 36.7%, the low-income group from 33.1% to 35.6%, and the region of the Middle East, North Africa, Afghanistan and Pakistan from 33.0% to 35.2%. The fastest rates are found in several of the aggregates where levels are lowest: North America rose from 11.2% to 14.9%, a compound rate of 3.59% a year, the high-income group from 14.3% to 17.3% (2.39% a year) and Europe and Central Asia from 18.1% to 21.3% (2.02% a year); Latin America and the Caribbean rose from 17.7% to 20.0% (1.51% a year). East Asia and Pacific (18.4% to 18.7%, 0.23% a year) and Sub-Saharan Africa (0.36% a year) rose most slowly. Country by country the picture is the same: of 192 countries assessed, 162 are classed as regression, holding 83.8% of the population assessed; 18 stagnate (5.5%), 9 make marginal progress (8.95%), 1 makes moderate progress (0.03%) and 2 are on track (1.7%).\n\n**Among pregnant women anaemia held steady at a high level.** The share of pregnant women with anaemia was 34.7% in the world in 2015 and 35.5% in 2023. It fell slightly in South Asia (47.2% to 45.1%), the lower-middle-income group (45.2% to 43.5%), East Asia and Pacific (23.0% to 21.8%), the high-income group (17.8% to 16.8%) and North America (11.0% to 10.6%); it was nearly unchanged in Sub-Saharan Africa (43.4% to 43.1%) and the region of the Middle East, North Africa, Afghanistan and Pakistan (35.6% to 35.5%); and it rose in the low-income group (39.9% to 41.0%), Latin America and the Caribbean (24.3% to 25.7%) and Europe and Central Asia (23.9% to 24.4%). Pregnant women are the group target 2.2 names, and in South Asia and Sub-Saharan Africa more than four in ten of them had anaemia in 2023. The contrast with all women of reproductive age, whose prevalence rose in South Asia while that of pregnant women fell, suggests that the rise among women is concentrated among those who are not pregnant, although the bench does not decompose the series to show it.\n\n**Anaemia differs more between regions than within them, and the differences narrowed slightly.** The spread tool, which weights countries by population, gives a Gini coefficient of anaemia among women across countries of 0.287 in 2015 and 0.272 in 2023, and a Theil index of 0.130 and 0.1165, for 192 countries in both years. The share of Theil's index lying between the seven regions rose from 74.1% to 77.9%: most of the inequality in anaemia among countries is a matter of which region a country lies in, and that share grew. The coefficient of variation fell from 0.510 to 0.487. Because prevalence rose in almost every country, the narrowing reflects faster rises where prevalence was low, as the regional rates show, and it is no sign of improvement where prevalence was high.\n\n**Overweight and anaemia fall in different places, and they changed independently.** Across the 162 countries with both series, the rank correlation of their 2023 levels is −0.469 (Spearman; Kendall's −0.317): countries with more child overweight tend to have less anaemia among women. The rank correlation of their changes from 2015 to 2023 is −0.030 (Kendall's −0.021), indistinguishable from none: a country's rise in one told nothing about its change in the other. The two forms of malnutrition therefore present different geographies, overweight concentrated in the Americas, East Asia and the high-income countries, anaemia in South Asia, Sub-Saharan Africa and the lower-income countries, and they offer no evidence of a common trend that a single policy could be expected to reverse. The correlation of levels describes where each form is common; it does not say that one protects against the other.\n\n**On present trends neither form will meet the target.** Read through the Assembly's thresholds, the world's child overweight would stand near 5.67% in 2030 against a target below 3%, and anaemia among women, rising at 1.15% a year, would move further from any halving with every year. The only aggregates moving towards the overweight threshold are the region of the Middle East, North Africa, Afghanistan and Pakistan and, marginally, Europe and Central Asia; no aggregate is moving towards a lower prevalence of anaemia among women. The verdict is regression for both, with the qualification that the overweight estimates in the latest years lean on a model and the anaemia estimates on modelled values for most countries.",
+  "claims": [
+   {
+    "fact": "c03-3.r1: World 2015",
+    "value": "5.21"
+   },
+   {
+    "fact": "c03-3.r1: World 2024",
+    "value": "5.48"
+   },
+   {
+    "fact": "c03-3.r1: countries reporting 2024",
+    "value": "163"
+   },
+   {
+    "fact": "c03-3.r2: World rate",
+    "value": "0.563"
+   },
+   {
+    "fact": "c03-3.r2: World expected 2030",
+    "value": "5.67"
+   },
+   {
+    "fact": "c03-3.r2: World ratio",
+    "value": "−0.207"
+   },
+   {
+    "fact": "c03-3.r2: World trend",
+    "value": "regression"
+   },
+   {
+    "fact": "c03-3.r1: North America 2015",
+    "value": "8.63"
+   },
+   {
+    "fact": "c03-3.r1: North America 2024",
+    "value": "9.85"
+   },
+   {
+    "fact": "c03-3.r1: Latin America & Caribbean 2015",
+    "value": "7.57"
+   },
+   {
+    "fact": "c03-3.r1: Latin America & Caribbean 2024",
+    "value": "8.77"
+   },
+   {
+    "fact": "c03-3.r1: East Asia & Pacific 2015",
+    "value": "6.84"
+   },
+   {
+    "fact": "c03-3.r1: East Asia & Pacific 2024",
+    "value": "7.84"
+   },
+   {
+    "fact": "c03-3.r1: High income 2015",
+    "value": "7.49"
+   },
+   {
+    "fact": "c03-3.r1: High income 2024",
+    "value": "8.41"
+   },
+   {
+    "fact": "c03-3.r2: North America ratio",
+    "value": "−0.378"
+   },
+   {
+    "fact": "c03-3.r2: Latin America & Caribbean ratio",
+    "value": "−0.46"
+   },
+   {
+    "fact": "c03-3.r2: East Asia & Pacific ratio",
+    "value": "−0.455"
+   },
+   {
+    "fact": "c03-3.r2: High income ratio",
+    "value": "−0.355"
+   },
+   {
+    "fact": "c03-3.r2: North America expected 2030",
+    "value": "10.76"
+   },
+   {
+    "fact": "c03-3.r2: Latin America & Caribbean expected 2030",
+    "value": "9.67"
+   },
+   {
+    "fact": "c03-3.r2: East Asia & Pacific expected 2030",
+    "value": "8.59"
+   },
+   {
+    "fact": "c03-3.r2: High income expected 2030",
+    "value": "9.09"
+   },
+   {
+    "fact": "c03-3.r1: Upper middle income 2015",
+    "value": "8.08"
+   },
+   {
+    "fact": "c03-3.r1: Upper middle income 2024",
+    "value": "8.58"
+   },
+   {
+    "fact": "c03-3.r2: Upper middle income ratio",
+    "value": "−0.167"
+   },
+   {
+    "fact": "c03-3.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "7.1"
+   },
+   {
+    "fact": "c03-3.r1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "5.3"
+   },
+   {
+    "fact": "c03-3.r2: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "−3.2"
+   },
+   {
+    "fact": "c03-3.r2: Middle East, North Africa, Afghanistan & Pakistan ratio",
+    "value": "0.668"
+   },
+   {
+    "fact": "c03-3.r2: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "4.36"
+   },
+   {
+    "fact": "c03-3.r1: Europe & Central Asia 2015",
+    "value": "7.86"
+   },
+   {
+    "fact": "c03-3.r1: Europe & Central Asia 2024",
+    "value": "7.53"
+   },
+   {
+    "fact": "c03-3.r2: Europe & Central Asia ratio",
+    "value": "0.112"
+   },
+   {
+    "fact": "c03-3.r2: Europe & Central Asia expected 2030",
+    "value": "7.32"
+   },
+   {
+    "fact": "c03-3.r1: South Asia 2015",
+    "value": "2.14"
+   },
+   {
+    "fact": "c03-3.r1: South Asia 2024",
+    "value": "3.37"
+   },
+   {
+    "fact": "c03-3.r2: South Asia rate",
+    "value": "5.18"
+   },
+   {
+    "fact": "c03-3.r2: South Asia expected 2030",
+    "value": "4.56"
+   },
+   {
+    "fact": "c03-3.r1: Sub-Saharan Africa 2015",
+    "value": "3.24"
+   },
+   {
+    "fact": "c03-3.r1: Sub-Saharan Africa 2024",
+    "value": "3.84"
+   },
+   {
+    "fact": "c03-3.r1: Low income 2015",
+    "value": "3.12"
+   },
+   {
+    "fact": "c03-3.r1: Low income 2024",
+    "value": "3.54"
+   },
+   {
+    "fact": "c03-3.r1: Lower middle income 2015",
+    "value": "3.43"
+   },
+   {
+    "fact": "c03-3.r1: Lower middle income 2024",
+    "value": "4.01"
+   },
+   {
+    "fact": "c03-3.r2: Sub-Saharan Africa ratio",
+    "value": "−4.419"
+   },
+   {
+    "fact": "c03-3.r2: Low income ratio",
+    "value": "−6.091"
+   },
+   {
+    "fact": "c03-3.r2: Lower middle income ratio",
+    "value": "−2.373"
+   },
+   {
+    "fact": "c03-3.r2: Sub-Saharan Africa expected 2030",
+    "value": "4.30"
+   },
+   {
+    "fact": "c03-3.r2: Low income expected 2030",
+    "value": "3.85"
+   },
+   {
+    "fact": "c03-3.r2: Lower middle income expected 2030",
+    "value": "4.45"
+   },
+   {
+    "fact": "c03-3.r3: countries assessed",
+    "value": "163"
+   },
+   {
+    "fact": "c03-3.r3: countries on track or target met",
+    "value": "33"
+   },
+   {
+    "fact": "c03-3.r3: population share on track or target met",
+    "value": "21.35"
+   },
+   {
+    "fact": "c03-3.r3: countries moderate progress, but acceleration needed",
+    "value": "10"
+   },
+   {
+    "fact": "c03-3.r3: population share moderate progress, but acceleration needed",
+    "value": "2.0"
+   },
+   {
+    "fact": "c03-3.r3: countries marginal progress, and significant acceleration needed",
+    "value": "20"
+   },
+   {
+    "fact": "c03-3.r3: population share marginal progress, and significant acceleration needed",
+    "value": "7.5"
+   },
+   {
+    "fact": "c03-3.r3: countries stagnation",
+    "value": "8"
+   },
+   {
+    "fact": "c03-3.r3: population share stagnation",
+    "value": "2.6"
+   },
+   {
+    "fact": "c03-3.r3: countries regression",
+    "value": "92"
+   },
+   {
+    "fact": "c03-3.r3: population share regression",
+    "value": "66.6"
+   },
+   {
+    "fact": "c03-3.k1: countries reporting in any year",
+    "value": "163"
+   },
+   {
+    "fact": "c03-3.k1: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c03-3.k1: countries reporting 2018",
+    "value": "47"
+   },
+   {
+    "fact": "c03-3.k1: countries reporting 2023",
+    "value": "22"
+   },
+   {
+    "fact": "c03-3.k1: countries reporting 2024",
+    "value": "5"
+   },
+   {
+    "fact": "c03-3.r4: World 2015",
+    "value": "28.0"
+   },
+   {
+    "fact": "c03-3.r4: World 2023",
+    "value": "30.7"
+   },
+   {
+    "fact": "c03-3.r4: countries reporting 2023",
+    "value": "192"
+   },
+   {
+    "fact": "c03-3.r5: World rate",
+    "value": "1.15"
+   },
+   {
+    "fact": "c03-3.r5: World trend",
+    "value": "regression"
+   },
+   {
+    "fact": "c03-3.r4: South Asia 2015",
+    "value": "48.3"
+   },
+   {
+    "fact": "c03-3.r4: South Asia 2023",
+    "value": "51.1"
+   },
+   {
+    "fact": "c03-3.r4: Lower middle income 2015",
+    "value": "44.1"
+   },
+   {
+    "fact": "c03-3.r4: Lower middle income 2023",
+    "value": "46.0"
+   },
+   {
+    "fact": "c03-3.r4: Sub-Saharan Africa 2015",
+    "value": "35.6"
+   },
+   {
+    "fact": "c03-3.r4: Sub-Saharan Africa 2023",
+    "value": "36.7"
+   },
+   {
+    "fact": "c03-3.r4: Low income 2015",
+    "value": "33.1"
+   },
+   {
+    "fact": "c03-3.r4: Low income 2023",
+    "value": "35.6"
+   },
+   {
+    "fact": "c03-3.r4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "33.0"
+   },
+   {
+    "fact": "c03-3.r4: Middle East, North Africa, Afghanistan & Pakistan 2023",
+    "value": "35.2"
+   },
+   {
+    "fact": "c03-3.r4: North America 2015",
+    "value": "11.2"
+   },
+   {
+    "fact": "c03-3.r4: North America 2023",
+    "value": "14.9"
+   },
+   {
+    "fact": "c03-3.r5: North America rate",
+    "value": "3.59"
+   },
+   {
+    "fact": "c03-3.r4: High income 2015",
+    "value": "14.3"
+   },
+   {
+    "fact": "c03-3.r4: High income 2023",
+    "value": "17.3"
+   },
+   {
+    "fact": "c03-3.r5: High income rate",
+    "value": "2.39"
+   },
+   {
+    "fact": "c03-3.r4: Europe & Central Asia 2015",
+    "value": "18.1"
+   },
+   {
+    "fact": "c03-3.r4: Europe & Central Asia 2023",
+    "value": "21.3"
+   },
+   {
+    "fact": "c03-3.r5: Europe & Central Asia rate",
+    "value": "2.02"
+   },
+   {
+    "fact": "c03-3.r4: Latin America & Caribbean 2015",
+    "value": "17.7"
+   },
+   {
+    "fact": "c03-3.r4: Latin America & Caribbean 2023",
+    "value": "20.0"
+   },
+   {
+    "fact": "c03-3.r5: Latin America & Caribbean rate",
+    "value": "1.51"
+   },
+   {
+    "fact": "c03-3.r4: East Asia & Pacific 2015",
+    "value": "18.4"
+   },
+   {
+    "fact": "c03-3.r4: East Asia & Pacific 2023",
+    "value": "18.7"
+   },
+   {
+    "fact": "c03-3.r5: East Asia & Pacific rate",
+    "value": "0.23"
+   },
+   {
+    "fact": "c03-3.r5: Sub-Saharan Africa rate",
+    "value": "0.36"
+   },
+   {
+    "fact": "c03-3.r6: countries assessed",
+    "value": "192"
+   },
+   {
+    "fact": "c03-3.r6: countries regression",
+    "value": "162"
+   },
+   {
+    "fact": "c03-3.r6: population share regression",
+    "value": "83.8"
+   },
+   {
+    "fact": "c03-3.r6: countries stagnation",
+    "value": "18"
+   },
+   {
+    "fact": "c03-3.r6: population share stagnation",
+    "value": "5.5"
+   },
+   {
+    "fact": "c03-3.r6: countries marginal progress, and significant acceleration needed",
+    "value": "9"
+   },
+   {
+    "fact": "c03-3.r6: population share marginal progress, and significant acceleration needed",
+    "value": "8.95"
+   },
+   {
+    "fact": "c03-3.r6: countries moderate progress, but acceleration needed",
+    "value": "1"
+   },
+   {
+    "fact": "c03-3.r6: population share moderate progress, but acceleration needed",
+    "value": "0.03"
+   },
+   {
+    "fact": "c03-3.r6: countries on track or target met",
+    "value": "2"
+   },
+   {
+    "fact": "c03-3.r6: population share on track or target met",
+    "value": "1.7"
+   },
+   {
+    "fact": "c03-3.k2: World 2015",
+    "value": "34.7"
+   },
+   {
+    "fact": "c03-3.k2: World 2023",
+    "value": "35.5"
+   },
+   {
+    "fact": "c03-3.k2: South Asia 2015",
+    "value": "47.2"
+   },
+   {
+    "fact": "c03-3.k2: South Asia 2023",
+    "value": "45.1"
+   },
+   {
+    "fact": "c03-3.k2: Lower middle income 2015",
+    "value": "45.2"
+   },
+   {
+    "fact": "c03-3.k2: Lower middle income 2023",
+    "value": "43.5"
+   },
+   {
+    "fact": "c03-3.k2: East Asia & Pacific 2015",
+    "value": "23.0"
+   },
+   {
+    "fact": "c03-3.k2: East Asia & Pacific 2023",
+    "value": "21.8"
+   },
+   {
+    "fact": "c03-3.k2: High income 2015",
+    "value": "17.8"
+   },
+   {
+    "fact": "c03-3.k2: High income 2023",
+    "value": "16.8"
+   },
+   {
+    "fact": "c03-3.k2: North America 2015",
+    "value": "11.0"
+   },
+   {
+    "fact": "c03-3.k2: North America 2023",
+    "value": "10.6"
+   },
+   {
+    "fact": "c03-3.k2: Sub-Saharan Africa 2015",
+    "value": "43.4"
+   },
+   {
+    "fact": "c03-3.k2: Sub-Saharan Africa 2023",
+    "value": "43.1"
+   },
+   {
+    "fact": "c03-3.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "35.6"
+   },
+   {
+    "fact": "c03-3.k2: Middle East, North Africa, Afghanistan & Pakistan 2023",
+    "value": "35.5"
+   },
+   {
+    "fact": "c03-3.k2: Low income 2015",
+    "value": "39.9"
+   },
+   {
+    "fact": "c03-3.k2: Low income 2023",
+    "value": "41.0"
+   },
+   {
+    "fact": "c03-3.k2: Latin America & Caribbean 2015",
+    "value": "24.3"
+   },
+   {
+    "fact": "c03-3.k2: Latin America & Caribbean 2023",
+    "value": "25.7"
+   },
+   {
+    "fact": "c03-3.k2: Europe & Central Asia 2015",
+    "value": "23.9"
+   },
+   {
+    "fact": "c03-3.k2: Europe & Central Asia 2023",
+    "value": "24.4"
+   },
+   {
+    "fact": "c03-3.r7: gini 2015",
+    "value": "0.287"
+   },
+   {
+    "fact": "c03-3.r7: gini 2023",
+    "value": "0.272"
+   },
+   {
+    "fact": "c03-3.r7: theil_t 2015",
+    "value": "0.130"
+   },
+   {
+    "fact": "c03-3.r7: theil_t 2023",
+    "value": "0.1165"
+   },
+   {
+    "fact": "c03-3.r7: countries 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c03-3.r7: between-region share of Theil 2015",
+    "value": "74.1"
+   },
+   {
+    "fact": "c03-3.r7: between-region share of Theil 2023",
+    "value": "77.9"
+   },
+   {
+    "fact": "c03-3.r7: cv 2015",
+    "value": "0.510"
+   },
+   {
+    "fact": "c03-3.r7: cv 2023",
+    "value": "0.487"
+   },
+   {
+    "fact": "c03-3.r8: countries",
+    "value": "162"
+   },
+   {
+    "fact": "c03-3.r8: spearman_level",
+    "value": "−0.469"
+   },
+   {
+    "fact": "c03-3.r8: kendall_level",
+    "value": "−0.317"
+   },
+   {
+    "fact": "c03-3.r8: spearman_change",
+    "value": "−0.030"
+   },
+   {
+    "fact": "c03-3.r8: kendall_change",
+    "value": "−0.021"
+   }
+  ],
+  "figures": [
+   "c03-3.r1",
+   "c03-3.r4",
+   "c03-3.k2"
+  ],
+  "proposals": [
+   "National statistical offices and health ministries, with UNICEF and the WHO as custodians, should field anthropometric surveys of children often enough to anchor the modelled overweight estimates, since only 22 countries have a survey-based estimate for 2023 and 5 for 2024 while the trend classes for 163 countries rest on the model.",
+   "Governments of South Asia, Sub-Saharan Africa and the lower-income countries should add child overweight to the nutrition programmes they run for stunting and wasting, since their prevalence started near the 3% threshold and has risen above it, South Asia's at the fastest rate of any aggregate.",
+   "Governments of the Americas, East Asia and Pacific and the high-income countries should adopt measures against child overweight with targets for 2030, since North America, Latin America and the Caribbean, East Asia and Pacific and the high-income group all regressed and would reach between 8.59% and 10.76% on their trends.",
+   "Health ministries in South Asia, Sub-Saharan Africa and the lower-middle-income countries, with development partners, should treat anaemia among women of reproductive age as a priority of target 2.2, since it rose in every aggregate, exceeded half of such women in South Asia by 2023, and is classed as regression in 162 of 192 countries.",
+   "The WHO, as custodian of the anaemia estimates, should publish them with the share of each country's value resting on a survey since 2015, and decompose regional change between pregnant and non-pregnant women, since the pregnant women's series fell in South Asia while that of all women rose."
+  ],
+  "gaps": "Target 2.2 names no number for overweight or anaemia, so both readings come from outside its text: the World Health Assembly's 3% for child overweight and its halving for anaemia, the latter applied here as direction alone. Both headline series are modelled for most country-years, and survey-based observations of child overweight are few in the latest years, so the trends after 2020 rest largely on models. The shelf gives prevalence without counts of children or women, no breakdown by wealth, residence or age within the group, and no measure of the causes of anaemia (iron deficiency, infection, inherited disorders) or of diet and physical activity behind overweight. Older persons and adolescent girls, whom the target names, have no series here, and the anaemia estimates for 2023 are the latest on the shelf. The correlations among countries cannot show what happens within households or to the same women and children.",
+  "series": [
+   "SH.STA.OWGH.ME.ZS",
+   "SH.STA.OWGH.ZS",
+   "SH.ANM.ALLW.ZS",
+   "SH.PRG.ANEM"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1626,
+  "claims": 145
+ }
+}

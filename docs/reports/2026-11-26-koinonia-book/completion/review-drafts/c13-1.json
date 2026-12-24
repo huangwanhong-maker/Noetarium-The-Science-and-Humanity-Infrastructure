@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 5", "what": "The rank correlations of 0.917 (levels) and 0.873 (changes) are read as 'consistent with both measures responding to aspects of resource production and valuation'. Adjusted savings' depletion is itself estimated from the rents of energy, minerals and forests, so the two ratios share their construction and a high correlation is expected by definition. Say so; the correlation carries little evidence beyond that."},
+  {"severity": "minor", "where": "paragraph 6", "what": "'108 countries in the regression group and 58 in the strongest favourable group' needs the population weights (86.0% against 11.0% of the assessed population in c13-1.r2) and the reason most likely behind them: the trend runs from a 2015 baseline after the commodity price fall to a 2021 end after the rebound that c13-1.r3 marks as a break. Under the declining-depletion reading, regression here largely records a valuation swing; paragraph 3 makes this point for rents and it should be carried to the classes."},
+  {"severity": "minor", "where": "paragraph 6", "what": "The reading 'a declining depletion charge relative to income' is stated but not justified. A falling ratio can come from a rising denominator with unchanged extraction; give the reason for choosing this reading and name that limitation, as the writing rules ask where a target has no number."}
+ ]}

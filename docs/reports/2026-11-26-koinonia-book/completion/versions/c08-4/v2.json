@@ -1,0 +1,414 @@
+{
+ "digest": "9dcd33adeea95f18",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Energy intensity is improving at well under twice the earlier rate, and on the median country's measure it is improving more slowly than before.** Target 7.3 asks that the global rate of improvement in energy efficiency be doubled by 2030. Its indicator is the energy intensity of the economy: primary energy supplied per unit of gross domestic product, measured on the shelf in megajoules per 2021 dollar at purchasing power parity. The world's intensity fell from 4.8556 megajoules per dollar in 2015 to 4.5449 in 2021, the latest year of the world aggregate, a compound annual rate of -0.01096, a fall of about 1.1% a year. That is less than half of the 2.6% a year that the doubling requires under the reading used by the United Nations' monitoring, and below the 1.3% a year from which the doubling was reckoned. Among countries, the median compound annual rate was -0.75% from 2015 to 2021, against -1.22% from 2000 to 2010. On both measures the pace since 2015 falls short of the target, and on the countries' measure it has slowed.\n\n**Reading of the target.** Target 7.3 states a doubling of a rate without a number, and the text does not say which earlier rate is doubled. The section uses the reading of the United Nations' monitoring of Goal 7: the world's energy intensity fell by about 1.3% a year from 1990 to 2010, so the doubled rate is 2.6% a year. Applied to the world's 2015 level, a fall of 2.6% a year would bring intensity to 3.27 megajoules per dollar in 2030, and that value serves as the world's target in the trend to target. The value is a construction from the benchmark, not a figure in the target, and it belongs to the world alone: for regions and countries, whose earlier rates differed, the section classes trends by their rate, as the communities did. Since the custodians have revised the benchmark upwards as years of slower progress accumulated, a reading at 2.6% is the less demanding of the readings in use, and a shortfall against it is a shortfall against any.\n\n**The world's trend is classed as marginal progress against the doubled rate.** At its compound rate since 2015, the world's intensity would reach 4.1158 megajoules per dollar in 2030, covering 0.467 of the distance from its 2015 level to the 3.27 that the doubled rate implies, a class of marginal progress requiring significant acceleration. Reading the rates directly gives the same answer: the world's rate of -0.01096 a year amounts to about four tenths of the 2.6% fall the target asks, and somewhat below even the undoubled rate of 1.3%. The world aggregate rests on the countries reporting, 116 of them in 2022, and the latest world value is for 2021.\n\n**The pace slowed after 2017.** Breaks in the world's annual change, found by penalised segmentation, fall in 2005, 2009, 2011 and 2018. The mean annual change was -0.04984 megajoules per dollar from 2001 to 2004 and -0.11539 from 2005 to 2008; in 2009 and 2010, the years of the financial crisis and its recovery, it was 0.00701, a slight rise; from 2011 to 2017 it was -0.10452, and from 2018 to 2021 only -0.03247. The period of the Sustainable Development Goals thus spans a fast segment and a slow one: the years to 2017 kept the pace of the early 2010s, and the years from 2018 fell to about a third of it. The slow segment includes 2020, when output and energy use both fell sharply and intensity changed little, and 2021, when both rebounded; a part of the slowdown may therefore belong to the pandemic's disturbance, and the segment is short. The breaks describe when the pace changed; they do not identify why.\n\n**Regions improved at very different rates.** Europe & Central Asia improved fastest, from 4.002 megajoules per dollar in 2015 to 2.5791 in 2022, a compound annual rate of -0.06083, more than twice the doubled rate. High-income economies fell from 4.3961 to 3.4666, at -0.03337 a year, also above the doubled rate. South Asia fell from 4.5047 to 3.9427 at -0.02197 a year and North America from 5.0428 to 4.364 at -0.02044 a year, both close to the doubled rate and classed by their rate as on track. East Asia & Pacific, from 5.6997 to 5.2313, fell at -0.01419 a year, and lower-middle-income economies, from 4.644 to 4.2707, at -0.01387; both are classed as moderate progress, at a little over half the doubled rate. Upper-middle-income economies, from 5.5767 to 5.2119 at -0.01121 a year, Latin America & Caribbean, from 3.4822 to 3.265 at -0.00916, and low-income economies, from 7.415 to 7.1393 at -0.00629, made marginal progress. Sub-Saharan Africa, from 6.2412 to 6.1403 at -0.00271 a year, and the Middle East, North Africa, Afghanistan & Pakistan, from 5.3599 to 5.332 at -0.00087 a year, stagnated.\n\n**Intensity is highest where incomes are lowest, and fell least there.** Low-income economies used 7.1393 megajoules per dollar in 2021, more than twice what high-income economies used in 2022, and Sub-Saharan Africa used 6.1403. A high intensity in the poorest economies reflects in large part the traditional biomass that households burn at low efficiency for cooking and heating, counted in primary energy, and an output that is small in dollars; it does not mean that their industries are wasteful in the sense the target has in mind. As households move to modern fuels and electricity, which deliver more useful energy per megajoule, intensity there can fall without any change in industrial efficiency, and the slow fall observed is consistent with the slow spread of clean cooking that the section on access records. In the high-income and European economies, by contrast, the fall reflects both efficiency in use and a shift of output towards services; the indicator cannot separate the two.\n\n**Countries divided widely, and one in three regressed.** Of the 201 countries classed by their rate since 2015, 57 improved at a pace the method counts as fast, holding 52.2% of the population of the countries assessed; 29 made moderate progress, holding 9.9%; 32 marginal progress, holding 15.1%; 15 stagnated, holding 2.1%; and 68 regressed, holding 20.7%. In 68 countries, therefore, more energy was used per dollar of output at the latest observation than in 2015, on trend. That more than half of the population assessed lives in countries classed as on track reflects a few populous countries that improved quickly; by count, fewer than three countries in ten did.\n\n**The median country improved more slowly after 2015 than in the decade before.** Computing each country's compound annual rate between end points, the median across 194 countries from 2000 to 2010 was -1.22% a year, and the mean -1.24%. From 2015 to 2021, across 201 countries, the median was -0.75% a year and the mean -0.35%. The slowdown appears in every region's median: in South Asia from -2.07% a year to -0.47%; in Europe & Central Asia from -1.91% to -1.63%; in North America from -1.63% to -0.75%; in Sub-Saharan Africa from -1.21% to -0.84%; in East Asia & Pacific from -1.15% to -0.27%; and in Latin America & Caribbean from 0.08% to -0.04%, essentially no change in either period. In the Middle East, North Africa, Afghanistan & Pakistan the median moved from -0.49% a year, a fall, to 0.32% a year, a rise. The medians count each country once, whatever its size, and the end-point rates ignore movement between the years, so they answer a different question from the population-weighted world aggregate; that the two differ, the world improving faster than the median country, means that large economies improved faster than small ones.\n\n**Intensity among countries neither converged nor spread apart.** Weighted by population, the Gini coefficient of energy intensity among 201 countries was 0.2205 in 2015 and 0.2181 in 2021, and Theil's T 0.0805 and then 0.0807. Only 26.49% of Theil's T in 2015, and 25.26% in 2021, was due to differences between regions; three quarters of the inequality in intensity lies among countries within the same region. Regressing each country's annual change from 2015 to 2021 on its 2015 level gives a slope of -0.029038, with a p-value of 0.1447, so the slope is not distinguished from zero, though the unweighted coefficient of variation fell from 0.6275 to 0.5852. The countries with the highest intensities did not, on this evidence, close the gap with the rest at a measurable pace. Because so much of the variation lies within regions, the experience of neighbours offers both examples to learn from and a reminder that a regional average conceals very different national paths.\n\n**Why the world aggregate and the median country tell different stories.** The world's intensity is total primary energy divided by total output, so it is weighted by the size of each economy's energy use and output. A fall in the intensity of a few very large economies, through efficiency or a shift from heavy industry to services, lowers the world figure even if most small economies stand still. The median, by contrast, describes the typical country. On the shelf the world fell at about 1.1% a year while the typical country fell at 0.75%, and the typical country's pace has slowed by more than a third since the 2000s. For the target, which speaks of the global rate, the world aggregate is the measure; for the question of whether efficiency is spreading, the median says that it is spreading more slowly than before.\n\n**Growth and falling intensity went together, partly by construction.** Across 196 countries, the Spearman rank correlation between the change in energy intensity and the change in gross domestic product per person from 2015 to 2021 was -0.4383, and Kendall's coefficient -0.3042: countries whose income per person grew more tended to see their intensity fall more. Between the levels of 2021 the Spearman correlation was -0.3953, richer countries tending to use less energy per dollar. Both associations must be read with care. Output is the denominator of intensity, so faster growth lowers intensity arithmetically unless energy use grows as fast, and a country whose output fell in 2020 and 2021 saw its intensity rise for the same reason. The correlation of changes therefore mixes a mechanical link with whatever efficiency accompanies growth, and it shows no cause in either direction. It does suggest that the economies that stagnated after 2015 are also those whose intensity stagnated, so that efficiency and growth are bound up together in the regions that lag on both.\n\n**What the indicator measures, and what it does not.** Energy intensity is a proxy for efficiency, and an imperfect one. It falls when energy is used more efficiently in buildings, vehicles and machines, and also when the structure of output shifts towards activities that use little energy, when energy-intensive production moves abroad, when a cold winter is followed by a mild one, or when primary energy is counted differently, as when wind and solar power replace thermal plants whose conversion losses are counted in primary supply. Part of Europe & Central Asia's fast fall may therefore reflect the replacement of fossil power by renewables and a changing structure of output as much as efficiency in use. Conversely, intensity can rise in a country that industrialises, even as each factory becomes more efficient. The trend to target describes the proxy, and the target's intent, efficiency, is only partly visible in it.\n\n**What a doubling would ask between now and 2030.** The shortfall compounds. Each year in which intensity falls by about 1% instead of 2.6% leaves a larger fall for the years that remain, so that the rate needed from the latest year to reach the doubled path by 2030 is well above 2.6%; this is why the custodians' required rate has risen with each report. On the world's path since 2015 the gap between the expected 4.1158 megajoules per dollar and the 3.27 a doubled rate would give is large, and closing it in the years left would require improvement at a pace no region outside Europe & Central Asia has sustained since 2015. The bench's classes say how the pace compares with the requirement; they cannot say whether the requirement can be met.\n\n**What the evidence supports, taken together.** The world is not doubling its rate of improvement in energy efficiency. Its energy intensity fell by about 1.1% a year from 2015 to 2021, less than half the 2.6% that the target implies under the UN's reading and below the earlier rate it was meant to double; the pace slowed after 2017; and the typical country improved by 0.75% a year, against 1.22% in the 2000s. Europe & Central Asia and the high-income economies exceeded the doubled rate, South Asia and North America came close to it, and the regions with the highest intensities, Sub-Saharan Africa and the Middle East, North Africa, Afghanistan & Pakistan, stagnated. On the trend since 2015 the world would reach 4.1158 megajoules per dollar by 2030, against the 3.27 a doubled rate would give. These are measured paces of a proxy; they do not establish which policies, prices or shifts in output produced them.",
+  "claims": [
+   {
+    "fact": "c08-4.r1: World 2015",
+    "value": "4.8556"
+   },
+   {
+    "fact": "c08-4.r1: World 2021",
+    "value": "4.5449"
+   },
+   {
+    "fact": "c08-4.r2: World rate",
+    "value": "-0.01096"
+   },
+   {
+    "fact": "c08-4.k4: median_cagr_pct",
+    "value": "-0.75%"
+   },
+   {
+    "fact": "c08-4.k3: median_cagr_pct",
+    "value": "-1.22%"
+   },
+   {
+    "fact": "c08-4.k1: World expected 2030",
+    "value": "4.1158"
+   },
+   {
+    "fact": "c08-4.k1: World ratio",
+    "value": "0.467"
+   },
+   {
+    "fact": "c08-4.k1: World trend",
+    "value": "marginal progress"
+   },
+   {
+    "fact": "c08-4.r1: countries reporting 2022",
+    "value": "116"
+   },
+   {
+    "fact": "c08-4.r3: break 1",
+    "value": "2005"
+   },
+   {
+    "fact": "c08-4.r3: break 2",
+    "value": "2009"
+   },
+   {
+    "fact": "c08-4.r3: break 3",
+    "value": "2011"
+   },
+   {
+    "fact": "c08-4.r3: break 4",
+    "value": "2018"
+   },
+   {
+    "fact": "c08-4.r3: mean annual change 2001-2004",
+    "value": "-0.04984"
+   },
+   {
+    "fact": "c08-4.r3: mean annual change 2005-2008",
+    "value": "-0.11539"
+   },
+   {
+    "fact": "c08-4.r3: mean annual change 2009-2010",
+    "value": "0.00701"
+   },
+   {
+    "fact": "c08-4.r3: mean annual change 2011-2017",
+    "value": "-0.10452"
+   },
+   {
+    "fact": "c08-4.r3: mean annual change 2018-2021",
+    "value": "-0.03247"
+   },
+   {
+    "fact": "c08-4.r1: Europe & Central Asia 2015",
+    "value": "4.002"
+   },
+   {
+    "fact": "c08-4.r1: Europe & Central Asia 2022",
+    "value": "2.5791"
+   },
+   {
+    "fact": "c08-4.r2: Europe & Central Asia rate",
+    "value": "-0.06083"
+   },
+   {
+    "fact": "c08-4.r1: High income 2015",
+    "value": "4.3961"
+   },
+   {
+    "fact": "c08-4.r1: High income 2022",
+    "value": "3.4666"
+   },
+   {
+    "fact": "c08-4.r2: High income rate",
+    "value": "-0.03337"
+   },
+   {
+    "fact": "c08-4.r1: South Asia 2015",
+    "value": "4.5047"
+   },
+   {
+    "fact": "c08-4.r1: South Asia 2021",
+    "value": "3.9427"
+   },
+   {
+    "fact": "c08-4.r2: South Asia rate",
+    "value": "-0.02197"
+   },
+   {
+    "fact": "c08-4.r1: North America 2015",
+    "value": "5.0428"
+   },
+   {
+    "fact": "c08-4.r1: North America 2022",
+    "value": "4.364"
+   },
+   {
+    "fact": "c08-4.r2: North America rate",
+    "value": "-0.02044"
+   },
+   {
+    "fact": "c08-4.r1: East Asia & Pacific 2015",
+    "value": "5.6997"
+   },
+   {
+    "fact": "c08-4.r1: East Asia & Pacific 2021",
+    "value": "5.2313"
+   },
+   {
+    "fact": "c08-4.r2: East Asia & Pacific rate",
+    "value": "-0.01419"
+   },
+   {
+    "fact": "c08-4.r1: Lower middle income 2015",
+    "value": "4.644"
+   },
+   {
+    "fact": "c08-4.r1: Lower middle income 2021",
+    "value": "4.2707"
+   },
+   {
+    "fact": "c08-4.r2: Lower middle income rate",
+    "value": "-0.01387"
+   },
+   {
+    "fact": "c08-4.r1: Upper middle income 2015",
+    "value": "5.5767"
+   },
+   {
+    "fact": "c08-4.r1: Upper middle income 2021",
+    "value": "5.2119"
+   },
+   {
+    "fact": "c08-4.r2: Upper middle income rate",
+    "value": "-0.01121"
+   },
+   {
+    "fact": "c08-4.r1: Latin America & Caribbean 2015",
+    "value": "3.4822"
+   },
+   {
+    "fact": "c08-4.r1: Latin America & Caribbean 2022",
+    "value": "3.265"
+   },
+   {
+    "fact": "c08-4.r2: Latin America & Caribbean rate",
+    "value": "-0.00916"
+   },
+   {
+    "fact": "c08-4.r1: Low income 2015",
+    "value": "7.415"
+   },
+   {
+    "fact": "c08-4.r1: Low income 2021",
+    "value": "7.1393"
+   },
+   {
+    "fact": "c08-4.r2: Low income rate",
+    "value": "-0.00629"
+   },
+   {
+    "fact": "c08-4.r1: Sub-Saharan Africa 2015",
+    "value": "6.2412"
+   },
+   {
+    "fact": "c08-4.r1: Sub-Saharan Africa 2021",
+    "value": "6.1403"
+   },
+   {
+    "fact": "c08-4.r2: Sub-Saharan Africa rate",
+    "value": "-0.00271"
+   },
+   {
+    "fact": "c08-4.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "5.3599"
+   },
+   {
+    "fact": "c08-4.r1: Middle East, North Africa, Afghanistan & Pakistan 2021",
+    "value": "5.332"
+   },
+   {
+    "fact": "c08-4.r2: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "-0.00087"
+   },
+   {
+    "fact": "c08-4.k2: countries assessed",
+    "value": "201"
+   },
+   {
+    "fact": "c08-4.k2: countries on track or target met",
+    "value": "57"
+   },
+   {
+    "fact": "c08-4.k2: population share on track or target met",
+    "value": "52.2%"
+   },
+   {
+    "fact": "c08-4.k2: countries moderate progress, but acceleration needed",
+    "value": "29"
+   },
+   {
+    "fact": "c08-4.k2: population share moderate progress, but acceleration needed",
+    "value": "9.9%"
+   },
+   {
+    "fact": "c08-4.k2: countries marginal progress, and significant acceleration needed",
+    "value": "32"
+   },
+   {
+    "fact": "c08-4.k2: population share marginal progress, and significant acceleration needed",
+    "value": "15.1%"
+   },
+   {
+    "fact": "c08-4.k2: countries stagnation",
+    "value": "15"
+   },
+   {
+    "fact": "c08-4.k2: population share stagnation",
+    "value": "2.1%"
+   },
+   {
+    "fact": "c08-4.k2: countries regression",
+    "value": "68"
+   },
+   {
+    "fact": "c08-4.k2: population share regression",
+    "value": "20.7%"
+   },
+   {
+    "fact": "c08-4.k3: countries_with_both_years",
+    "value": "194"
+   },
+   {
+    "fact": "c08-4.k3: mean_cagr_pct",
+    "value": "-1.24%"
+   },
+   {
+    "fact": "c08-4.k4: countries_with_both_years",
+    "value": "201"
+   },
+   {
+    "fact": "c08-4.k4: mean_cagr_pct",
+    "value": "-0.35%"
+   },
+   {
+    "fact": "c08-4.k3: median_cagr_pct_region_SAS",
+    "value": "-2.07%"
+   },
+   {
+    "fact": "c08-4.k4: median_cagr_pct_region_SAS",
+    "value": "-0.47%"
+   },
+   {
+    "fact": "c08-4.k3: median_cagr_pct_region_ECS",
+    "value": "-1.91%"
+   },
+   {
+    "fact": "c08-4.k4: median_cagr_pct_region_ECS",
+    "value": "-1.63%"
+   },
+   {
+    "fact": "c08-4.k3: median_cagr_pct_region_NAC",
+    "value": "-1.63%"
+   },
+   {
+    "fact": "c08-4.k4: median_cagr_pct_region_NAC",
+    "value": "-0.75%"
+   },
+   {
+    "fact": "c08-4.k3: median_cagr_pct_region_SSF",
+    "value": "-1.21%"
+   },
+   {
+    "fact": "c08-4.k4: median_cagr_pct_region_SSF",
+    "value": "-0.84%"
+   },
+   {
+    "fact": "c08-4.k3: median_cagr_pct_region_EAS",
+    "value": "-1.15%"
+   },
+   {
+    "fact": "c08-4.k4: median_cagr_pct_region_EAS",
+    "value": "-0.27%"
+   },
+   {
+    "fact": "c08-4.k3: median_cagr_pct_region_LCN",
+    "value": "0.08%"
+   },
+   {
+    "fact": "c08-4.k4: median_cagr_pct_region_LCN",
+    "value": "-0.04%"
+   },
+   {
+    "fact": "c08-4.k3: median_cagr_pct_region_MEA",
+    "value": "-0.49%"
+   },
+   {
+    "fact": "c08-4.k4: median_cagr_pct_region_MEA",
+    "value": "0.32%"
+   },
+   {
+    "fact": "c08-4.k5: countries",
+    "value": "196"
+   },
+   {
+    "fact": "c08-4.k5: spearman_change",
+    "value": "-0.4383"
+   },
+   {
+    "fact": "c08-4.k5: kendall_change",
+    "value": "-0.3042"
+   },
+   {
+    "fact": "c08-4.k5: spearman_level",
+    "value": "-0.3953"
+   },
+   {
+    "fact": "c08-4.k6: countries 2015",
+    "value": "201"
+   },
+   {
+    "fact": "c08-4.k6: gini 2015",
+    "value": "0.2205"
+   },
+   {
+    "fact": "c08-4.k6: gini 2021",
+    "value": "0.2181"
+   },
+   {
+    "fact": "c08-4.k6: theil_t 2015",
+    "value": "0.0805"
+   },
+   {
+    "fact": "c08-4.k6: theil_t 2021",
+    "value": "0.0807"
+   },
+   {
+    "fact": "c08-4.k6: between-region share of Theil 2015",
+    "value": "26.49%"
+   },
+   {
+    "fact": "c08-4.k6: between-region share of Theil 2021",
+    "value": "25.26%"
+   },
+   {
+    "fact": "c08-4.k7: beta",
+    "value": "-0.029038"
+   },
+   {
+    "fact": "c08-4.k7: beta p-value",
+    "value": "0.1447"
+   },
+   {
+    "fact": "c08-4.k7: cv 2015",
+    "value": "0.6275"
+   },
+   {
+    "fact": "c08-4.k7: cv 2021",
+    "value": "0.5852"
+   }
+  ],
+  "figures": [
+   "c08-4.r1",
+   "c08-4.k1"
+  ],
+  "proposals": [
+   "Governments of the major energy-using economies outside Europe & Central Asia should adopt binding efficiency standards for buildings, vehicles, motors and appliances with a stated annual improvement, since the world's intensity fell by 0.01096 a year from 2015 to 2021, less than half the 2.6% a doubled rate requires, and the pace slowed to a third of its earlier level after 2017.",
+   "Governments in the Middle East, North Africa, Afghanistan & Pakistan, where intensity fell at only 0.00087 a year and the median country's intensity rose by 0.32% a year after 2015, should review energy prices and subsidies that weaken the return to efficiency, within reforms that protect poorer households.",
+   "Development partners working in Sub-Saharan Africa and low-income economies should count the move from traditional biomass to modern cooking as an efficiency measure in their programmes, since intensity there (7.1393 megajoules per dollar in low-income economies) is driven largely by low-efficiency household fuel use and fell only marginally.",
+   "The custodian agencies of indicator 7.3.1 should publish, beside energy intensity, a decomposition into efficiency within sectors and changes in the structure of output, so that the target's intent can be told from shifts of output; the world aggregate (about 1.1% a year) and the median country (0.75%) already tell different stories."
+  ],
+  "gaps": "Energy intensity is a proxy: it moves with the structure of output, the climate of a year, trade in energy-intensive goods and the accounting of primary energy (renewable power has no conversion losses, so replacing thermal plants lowers intensity without any change in end use). The shelf gives no decomposition into efficiency and structure, no sectoral intensities and no measure of final, as opposed to primary, energy per unit of output. The world aggregate ends in 2021 and reporting thins to 116 countries in 2022, so the latest years include the disturbance of the pandemic. The target's own baseline, the earlier global rate, is not on the shelf and is taken from the UN's monitoring reading; the country medians from end points ignore movement between the years.",
+  "series": [
+   "EG.EGY.PRIM.PP.KD"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 2189,
+  "claims": 95
+ }
+}

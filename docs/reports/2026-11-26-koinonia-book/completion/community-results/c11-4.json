@@ -1,0 +1,823 @@
+{
+ "c11-4.r1": {
+  "tool": "coverage",
+  "params": {
+   "series": "IQ.CPA.FINS.XQ"
+  },
+  "facts": {
+   "countries reporting 2005": 76,
+   "countries reporting 2006": 78,
+   "countries reporting 2007": 75,
+   "countries reporting 2008": 75,
+   "countries reporting 2009": 77,
+   "countries reporting 2010": 77,
+   "countries reporting 2011": 78,
+   "countries reporting 2012": 80,
+   "countries reporting 2013": 81,
+   "countries reporting 2014": 76,
+   "countries reporting 2015": 76,
+   "countries reporting 2016": 73,
+   "countries reporting 2017": 74,
+   "countries reporting 2018": 73,
+   "countries reporting 2019": 75,
+   "countries reporting 2020": 73,
+   "countries reporting 2021": 72,
+   "countries reporting 2022": 74,
+   "countries reporting 2023": 74,
+   "countries reporting 2024": 77,
+   "countries reporting 2025": 78,
+   "countries reporting in any year": 91
+  },
+  "summary": "CPIA financial sector rating (1=low to 6=high): countries reporting by year 2005: 76, 2006: 78, 2007: 75, 2008: 75, 2009: 77, 2010: 77, 2011: 78, 2012: 80, 2013: 81, 2014: 76, 2015: 76, 2016: 73, 2017: 74, 2018: 73, 2019: 75, 2020: 73, 2021: 72, 2022: 74, 2023: 74, 2024: 77, 2025: 78; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, SAS, SSF, UMC, WLD",
+  "by": "fernhill/analyst-1",
+  "replicated_by": "quarry/analyst-2",
+  "figure": null
+ },
+ "c11-4.r2": {
+  "tool": "coverage",
+  "params": {
+   "series": "IC.BRE.FS.OS"
+  },
+  "facts": {
+   "countries reporting 2025": 100,
+   "countries reporting in any year": 100
+  },
+  "summary": "B-READY: Financial Services: Overall Score: countries reporting by year 2025: 100; aggregates: none",
+  "by": "fernhill/analyst-1",
+  "replicated_by": "quarry/analyst-2",
+  "figure": null
+ },
+ "c11-4.r3": {
+  "tool": "levels",
+  "params": {
+   "series": "IQ.CPA.FINS.XQ"
+  },
+  "facts": {
+   "World 2015": 2.8947,
+   "World 2025": 2.8141,
+   "East Asia & Pacific 2015": 2.7333,
+   "East Asia & Pacific 2025": 2.7143,
+   "Europe & Central Asia 2015": 2.7,
+   "Europe & Central Asia 2025": 3.25,
+   "Latin America & Caribbean 2015": 3.2778,
+   "Latin America & Caribbean 2025": 3.1,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 2.625,
+   "Middle East, North Africa, Afghanistan & Pakistan 2025": 2.1,
+   "South Asia 2015": 3.1,
+   "South Asia 2025": 3.0,
+   "Sub-Saharan Africa 2015": 2.8947,
+   "Sub-Saharan Africa 2025": 2.8,
+   "Low income 2015": 2.6818,
+   "Low income 2025": 2.375,
+   "Lower middle income 2015": 2.9459,
+   "Lower middle income 2025": 2.9189,
+   "Upper middle income 2015": 3.0312,
+   "Upper middle income 2025": 3.1875,
+   "High income 2015": 3.5,
+   "High income 2025": 3.5,
+   "countries reporting 2025": 78
+  },
+  "summary": "CPIA financial sector rating (1=low to 6=high)\nWorld: 2.8947 (2015) -> 2.8141 (2025)\nEast Asia & Pacific: 2.7333 (2015) -> 2.7143 (2025)\nEurope & Central Asia: 2.7 (2015) -> 3.25 (2025)\nLatin America & Caribbean: 3.2778 (2015) -> 3.1 (2025)\nMiddle East, North Africa, Afghanistan & Pakistan: 2.625 (2015) -> 2.1 (2025)\nSouth Asia: 3.1 (2015) -> 3.0 (2025)\nSub-Saharan Africa: 2.8947 (2015) -> 2.8 (2025)\nLow income: 2.6818 (2015) -> 2.375 (2025)\nLower middle income: 2.9459 (2015) -> 2.9189 (2025)\nUpper middle income: 3.0312 (2015) -> 3.1875 (2025)\nHigh income: 3.5 (2015) -> 3.5 (2025)\ncountries reporting in 2025: 78",
+  "by": "fernhill/analyst-1",
+  "replicated_by": "quarry/analyst-2",
+  "figure": {
+   "kind": "lines",
+   "title": "CPIA financial sector rating (1=low to 6=high)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      2.909090909090909
+     ],
+     [
+      2006,
+      2.9583333333333335
+     ],
+     [
+      2007,
+      2.909090909090909
+     ],
+     [
+      2008,
+      2.8636363636363638
+     ],
+     [
+      2009,
+      2.8636363636363638
+     ],
+     [
+      2010,
+      2.909090909090909
+     ],
+     [
+      2011,
+      2.923076923076923
+     ],
+     [
+      2012,
+      2.857142857142857
+     ],
+     [
+      2013,
+      2.7666666666666666
+     ],
+     [
+      2014,
+      2.7666666666666666
+     ],
+     [
+      2015,
+      2.7333333333333334
+     ],
+     [
+      2016,
+      2.75
+     ],
+     [
+      2017,
+      2.75
+     ],
+     [
+      2018,
+      2.7857142857142856
+     ],
+     [
+      2019,
+      2.75
+     ],
+     [
+      2020,
+      2.7857142857142856
+     ],
+     [
+      2021,
+      2.6785714285714284
+     ],
+     [
+      2022,
+      2.6785714285714284
+     ],
+     [
+      2023,
+      2.6785714285714284
+     ],
+     [
+      2024,
+      2.75
+     ],
+     [
+      2025,
+      2.7142857142857144
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2005,
+      3.35
+     ],
+     [
+      2006,
+      3.35
+     ],
+     [
+      2007,
+      3.3125
+     ],
+     [
+      2008,
+      3.4375
+     ],
+     [
+      2009,
+      3.388888888888889
+     ],
+     [
+      2010,
+      3.2777777777777777
+     ],
+     [
+      2011,
+      3.375
+     ],
+     [
+      2012,
+      3.3125
+     ],
+     [
+      2013,
+      3.25
+     ],
+     [
+      2014,
+      2.9
+     ],
+     [
+      2015,
+      2.7
+     ],
+     [
+      2016,
+      2.7
+     ],
+     [
+      2017,
+      2.7
+     ],
+     [
+      2018,
+      2.7
+     ],
+     [
+      2019,
+      2.8
+     ],
+     [
+      2020,
+      3.0
+     ],
+     [
+      2021,
+      3.0
+     ],
+     [
+      2022,
+      3.0
+     ],
+     [
+      2023,
+      3.0
+     ],
+     [
+      2024,
+      3.0
+     ],
+     [
+      2025,
+      3.25
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2005,
+      3.5555555555555554
+     ],
+     [
+      2006,
+      3.611111111111111
+     ],
+     [
+      2007,
+      3.611111111111111
+     ],
+     [
+      2008,
+      3.6666666666666665
+     ],
+     [
+      2009,
+      3.4444444444444446
+     ],
+     [
+      2010,
+      3.388888888888889
+     ],
+     [
+      2011,
+      3.388888888888889
+     ],
+     [
+      2012,
+      3.388888888888889
+     ],
+     [
+      2013,
+      3.2777777777777777
+     ],
+     [
+      2014,
+      3.2777777777777777
+     ],
+     [
+      2015,
+      3.2777777777777777
+     ],
+     [
+      2016,
+      3.3125
+     ],
+     [
+      2017,
+      3.3125
+     ],
+     [
+      2018,
+      3.25
+     ],
+     [
+      2019,
+      3.25
+     ],
+     [
+      2020,
+      3.1875
+     ],
+     [
+      2021,
+      3.1875
+     ],
+     [
+      2022,
+      3.1875
+     ],
+     [
+      2023,
+      3.25
+     ],
+     [
+      2024,
+      2.9
+     ],
+     [
+      2025,
+      3.1
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2005,
+      3.5
+     ],
+     [
+      2006,
+      3.125
+     ],
+     [
+      2007,
+      3.125
+     ],
+     [
+      2008,
+      3.0
+     ],
+     [
+      2009,
+      2.875
+     ],
+     [
+      2010,
+      2.75
+     ],
+     [
+      2011,
+      2.875
+     ],
+     [
+      2012,
+      2.625
+     ],
+     [
+      2013,
+      2.625
+     ],
+     [
+      2014,
+      2.625
+     ],
+     [
+      2015,
+      2.625
+     ],
+     [
+      2016,
+      2.625
+     ],
+     [
+      2017,
+      2.5
+     ],
+     [
+      2018,
+      2.5
+     ],
+     [
+      2019,
+      2.5
+     ],
+     [
+      2020,
+      2.375
+     ],
+     [
+      2021,
+      2.6666666666666665
+     ],
+     [
+      2022,
+      2.375
+     ],
+     [
+      2023,
+      2.375
+     ],
+     [
+      2024,
+      2.375
+     ],
+     [
+      2025,
+      2.1
+     ]
+    ],
+    "South Asia": [
+     [
+      2005,
+      3.5
+     ],
+     [
+      2006,
+      3.5
+     ],
+     [
+      2007,
+      3.5
+     ],
+     [
+      2008,
+      3.3333333333333335
+     ],
+     [
+      2009,
+      3.3333333333333335
+     ],
+     [
+      2010,
+      3.4166666666666665
+     ],
+     [
+      2011,
+      3.4166666666666665
+     ],
+     [
+      2012,
+      3.25
+     ],
+     [
+      2013,
+      3.25
+     ],
+     [
+      2014,
+      3.3
+     ],
+     [
+      2015,
+      3.1
+     ],
+     [
+      2016,
+      3.0
+     ],
+     [
+      2017,
+      3.0
+     ],
+     [
+      2018,
+      3.125
+     ],
+     [
+      2019,
+      3.2
+     ],
+     [
+      2020,
+      3.125
+     ],
+     [
+      2021,
+      3.125
+     ],
+     [
+      2022,
+      3.1
+     ],
+     [
+      2023,
+      3.1
+     ],
+     [
+      2024,
+      3.1
+     ],
+     [
+      2025,
+      3.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2005,
+      2.945945945945946
+     ],
+     [
+      2006,
+      2.9864864864864864
+     ],
+     [
+      2007,
+      3.027027027027027
+     ],
+     [
+      2008,
+      2.945945945945946
+     ],
+     [
+      2009,
+      2.973684210526316
+     ],
+     [
+      2010,
+      2.960526315789474
+     ],
+     [
+      2011,
+      2.960526315789474
+     ],
+     [
+      2012,
+      2.923076923076923
+     ],
+     [
+      2013,
+      2.923076923076923
+     ],
+     [
+      2014,
+      2.9210526315789473
+     ],
+     [
+      2015,
+      2.8947368421052633
+     ],
+     [
+      2016,
+      2.789473684210526
+     ],
+     [
+      2017,
+      2.769230769230769
+     ],
+     [
+      2018,
+      2.776315789473684
+     ],
+     [
+      2019,
+      2.717948717948718
+     ],
+     [
+      2020,
+      2.6923076923076925
+     ],
+     [
+      2021,
+      2.6666666666666665
+     ],
+     [
+      2022,
+      2.7051282051282053
+     ],
+     [
+      2023,
+      2.7435897435897436
+     ],
+     [
+      2024,
+      2.75
+     ],
+     [
+      2025,
+      2.8
+     ]
+    ],
+    "World": [
+     [
+      2005,
+      3.1315789473684212
+     ],
+     [
+      2006,
+      3.1474358974358974
+     ],
+     [
+      2007,
+      3.1533333333333333
+     ],
+     [
+      2008,
+      3.1066666666666665
+     ],
+     [
+      2009,
+      3.0844155844155843
+     ],
+     [
+      2010,
+      3.064935064935065
+     ],
+     [
+      2011,
+      3.076923076923077
+     ],
+     [
+      2012,
+      3.0125
+     ],
+     [
+      2013,
+      2.9753086419753085
+     ],
+     [
+      2014,
+      2.9407894736842106
+     ],
+     [
+      2015,
+      2.8947368421052633
+     ],
+     [
+      2016,
+      2.835616438356164
+     ],
+     [
+      2017,
+      2.8175675675675675
+     ],
+     [
+      2018,
+      2.828767123287671
+     ],
+     [
+      2019,
+      2.8066666666666666
+     ],
+     [
+      2020,
+      2.787671232876712
+     ],
+     [
+      2021,
+      2.7708333333333335
+     ],
+     [
+      2022,
+      2.777027027027027
+     ],
+     [
+      2023,
+      2.804054054054054
+     ],
+     [
+      2024,
+      2.7857142857142856
+     ],
+     [
+      2025,
+      2.8141025641025643
+     ]
+    ]
+   }
+  }
+ },
+ "c11-4.r4": {
+  "tool": "levels",
+  "params": {
+   "series": "IC.BRE.FS.OS"
+  },
+  "facts": {
+   "countries reporting 2025": 100
+  },
+  "summary": "B-READY: Financial Services: Overall Score\n\ncountries reporting in 2025: 100",
+  "by": "fernhill/analyst-1",
+  "replicated_by": "quarry/analyst-2",
+  "figure": {
+   "kind": "lines",
+   "title": "B-READY: Financial Services: Overall Score",
+   "series": {}
+  }
+ },
+ "c11-4.r5": {
+  "tool": "spread",
+  "params": {
+   "series": "IQ.CPA.FINS.XQ",
+   "years": [
+    2015,
+    2020,
+    2025
+   ]
+  },
+  "facts": {
+   "gini 2015": 0.0886,
+   "theil_t 2015": 0.0141,
+   "cv 2015": 0.1642,
+   "between-region share of Theil 2015": 0.0884,
+   "countries 2015": 76,
+   "gini 2020": 0.1,
+   "theil_t 2020": 0.0183,
+   "cv 2020": 0.1877,
+   "between-region share of Theil 2020": 0.0323,
+   "countries 2020": 73,
+   "gini 2025": 0.141,
+   "theil_t 2025": 0.037,
+   "cv 2025": 0.2598,
+   "between-region share of Theil 2025": 0.1014,
+   "countries 2025": 78
+  },
+  "summary": "Spread of CPIA financial sector rating (1=low to 6=high) among countries, population-weighted:\n2015: n 76, Gini 0.089, Theil 0.014, between regions 8.8%\n2020: n 73, Gini 0.100, Theil 0.018, between regions 3.2%\n2025: n 78, Gini 0.141, Theil 0.037, between regions 10.1%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "by": "fernhill/analyst-1",
+  "replicated_by": "quarry/analyst-2",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of CPIA financial sector rating (1=low to 6=high)",
+   "series": {
+    "gini": [
+     [
+      2015,
+      0.08862103322918506
+     ],
+     [
+      2020,
+      0.10002042564045714
+     ],
+     [
+      2025,
+      0.1410293212032151
+     ]
+    ],
+    "theil_t": [
+     [
+      2015,
+      0.014050667041637691
+     ],
+     [
+      2020,
+      0.0183479053871559
+     ],
+     [
+      2025,
+      0.0369794937643507
+     ]
+    ],
+    "cv": [
+     [
+      2015,
+      0.16417349689243288
+     ],
+     [
+      2020,
+      0.1876958347708785
+     ],
+     [
+      2025,
+      0.25983536571457133
+     ]
+    ],
+    "between share": [
+     [
+      2015,
+      0.08843762495129057
+     ],
+     [
+      2020,
+      0.03231013259486252
+     ],
+     [
+      2025,
+      0.10138834520439333
+     ]
+    ]
+   }
+  }
+ },
+ "c11-4.r6": {
+  "tool": "convergence",
+  "params": {
+   "series": "IQ.CPA.FINS.XQ",
+   "from": 2015,
+   "to": 2025,
+   "log": false
+  },
+  "facts": {
+   "beta": -0.005571,
+   "beta p-value": 0.6023,
+   "r squared": 0.004,
+   "countries": 72,
+   "cv 2015": 0.183,
+   "cv 2025": 0.2433
+  },
+  "summary": "Convergence of CPIA financial sector rating (1=low to 6=high) 2015-2025 across 72 countries: beta -0.00557 (p 0.602), R2 0.004; CV 0.183 -> 0.243. How to read it: beta is the slope of each country's annual change on its 2015 level; a negative beta means countries that started higher changed by less each year (rose less, or fell more), so levels drew together; a positive beta that they drew apart; with p above 0.05 the slope is not distinguished from zero. The coefficient of variation falling from 2015 to 2025 means the spread narrowed relative to the mean.",
+  "by": "quarry/analyst-2",
+  "replicated_by": null,
+  "figure": null
+ }
+}

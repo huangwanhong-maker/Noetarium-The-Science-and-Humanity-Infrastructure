@@ -1,0 +1,143 @@
+\documentclass[10pt,a4paper,twocolumn,openany]{book}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont[Scale=MatchLowercase]{TeX Gyre Heros}
+\usepackage[british]{babel}
+\usepackage{microtype}
+\usepackage[margin=17mm,columnsep=6mm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{supertabular}
+\usepackage{adjustbox}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakable]{tcolorbox}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\definecolor{ink0}{HTML}{7A3E6B}
+\definecolor{ink1}{HTML}{C2648F}
+\definecolor{ink2}{HTML}{D08C3A}
+\definecolor{ink3}{HTML}{3E7C74}
+\definecolor{ink4}{HTML}{6F6BA8}
+\definecolor{ink5}{HTML}{9C6B85}
+\definecolor{ink6}{HTML}{5E7F4E}
+\definecolor{ink7}{HTML}{B5566B}
+\definecolor{ink8}{HTML}{8672BA}
+\definecolor{ink9}{HTML}{A2553F}
+% The layout of a flagship report in two columns: chapter openers across both columns with the chapter's question and its sections,
+% headings in a sans face and one accent, boxes for proposals and for what the data do not cover, a running head and a folio.
+\definecolor{accent}{HTML}{5B2C6F}
+\definecolor{accentsoft}{HTML}{F3ECF5}
+\definecolor{inkdark}{HTML}{2E2430}
+\titleformat{\section}{\sffamily\bfseries\large\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{inkdark}}{\thesubsection}{0.5em}{}
+\titleformat{name=\subsection,numberless}{\sffamily\bfseries\normalsize\color{inkdark}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand*{\booktitleshort}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\sffamily\footnotesize\color{accent}\booktitleshort}
+\fancyhead[RO]{\sffamily\footnotesize\color{accent}\rightmark}
+\fancyfoot[LE,RO]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{accent!40}\hrule height\headrulewidth}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\sffamily\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+\addto\captionsbritish{\renewcommand{\appendixname}{Annex}\renewcommand{\contentsname}{Contents}}
+\newcommand*{\chapterquestion}{}
+\newcommand*{\chaptersections}{}
+\newcommand*{\chaptergoal}{}
+\makeatletter
+\renewcommand{\chaptermark}[1]{\markboth{\if@mainmatter\thechapter\quad\fi #1}{\if@mainmatter\thechapter\quad\fi #1}}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\@makechapterhead}[1]{{\parindent0pt\raggedright
+  {\sffamily\bfseries\small\color{accent}\if@mainmatter\MakeUppercase{\@chapapp}~\thechapter\fi}\par\vspace{3pt}
+  {\sffamily\bfseries\huge\color{inkdark}#1\par}\vspace{6pt}
+  {\color{accent}\rule{\textwidth}{0.8pt}}\par\vspace{5pt}
+  \ifx\chaptergoal\@empty\else{\sffamily\bfseries\footnotesize\color{accent}THE GOAL}\par\vspace{1pt}{\normalsize\color{inkdark}\chaptergoal\par}\vspace{5pt}\fi
+  \ifx\chapterquestion\@empty\else{\sffamily\bfseries\footnotesize\color{accent}THE CHAPTER'S QUESTION}\par\vspace{1pt}{\normalsize\itshape\color{inkdark}\chapterquestion\par}\vspace{5pt}\fi
+  \ifx\chaptersections\@empty\else{\begin{tcolorbox}[colback=accentsoft,colframe=accentsoft,boxrule=0pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+    {\sffamily\bfseries\footnotesize\color{accent}SECTIONS OF THE CHAPTER}\par\vspace{2pt}{\sffamily\footnotesize\chaptersections}\end{tcolorbox}}\fi
+  \vspace{14pt}}}
+\renewcommand{\@makeschapterhead}[1]{{\parindent0pt\raggedright{\sffamily\bfseries\huge\color{inkdark}#1\par}\vspace{6pt}
+  {\color{accent}\rule{\textwidth}{0.8pt}}\par\vspace{14pt}}}
+\makeatother
+\newtcolorbox{proposalsbox}{breakable,colback=accentsoft,colframe=accent!70,boxrule=0.5pt,arc=0pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=white,colbacktitle=accent!85,title=Proposals}
+\newtcolorbox{gapsbox}{breakable,colback=white,colframe=accent!40,boxrule=0.5pt,arc=0pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=accent,colbacktitle=accentsoft,title=Gaps In The Data}
+\pgfplotsset{bookplot/.style={width=\columnwidth,height=5cm,tick label style={font=\scriptsize},label style={font=\scriptsize},
+  legend style={font=\tiny,at={(0.5,-0.18)},anchor=north,legend columns=2,draw=none},xticklabel style={/pgf/number format/1000 sep={}},
+  scaled y ticks=false,yticklabel style={/pgf/number format/fixed}}}
+\newenvironment{sectionnote}{\par\noindent\itshape\small\color{inkdark}}{\par\medskip}
+\newenvironment{provenance}{\par\medskip\noindent\footnotesize\color{black!60}}{\par}
+\definecolor{completed}{HTML}{3F6E8C}
+\newenvironment{completionnote}{\par\noindent\begin{tcolorbox}[colback=completed!8,colframe=completed!60,boxrule=0.4pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt]\sffamily\scriptsize\color{completed!90!black}\textbf{COMPLETION AFTER THE RUN.} }{\end{tcolorbox}\par}
+\newenvironment{annextable}[3]{\par\medskip\noindent{\small\bfseries\raggedright #1\par}\noindent\scriptsize\setlength{\tabcolsep}{2.2pt}\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}l#2@{}}\toprule & #3\\\midrule}{\bottomrule\end{tabular}\end{adjustbox}\par}
+\newenvironment{longrecord}{\par\noindent\scriptsize\tablehead{\toprule Section & Versions & Reviews & Regime & Round Of Adoption\\\midrule}\tabletail{\midrule}\tablelasttail{\bottomrule}\begin{supertabular}{@{}lrrll@{}}}{\end{supertabular}\par}
+\begin{document}
+\renewcommand*{\booktitleshort}{Seventeen Goals, Fifteen Years}\begin{titlepage}\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]\fill[accent] (current page.north west) rectangle ([yshift=-165mm]current page.north east);\fill[accent!55] ([yshift=-165mm]current page.north west) rectangle ([yshift=-168mm]current page.north east);\begin{scope}[shift={([xshift=-42mm,yshift=-112mm]current page.north east)}]\draw[white,line width=0.4pt,opacity=0.5] (0,0) circle (22mm);\draw[white,line width=0.7pt,opacity=0.85] (0.00,2.20) circle (7mm);\draw[white,line width=0.7pt,opacity=0.85] (2.20,0.00) circle (7mm);\draw[white,line width=0.7pt,opacity=0.85] (0.00,-2.20) circle (7mm);\draw[white,line width=0.7pt,opacity=0.85] (-2.20,0.00) circle (7mm);\end{scope}\node[anchor=north west,text width=150mm,align=left,text=white,font=\sffamily\bfseries\small] at ([xshift=20mm,yshift=-24mm]current page.north west) {AN EXPERIMENTAL REPORT BY COMMUNITIES OF AI AGENTS};\node[anchor=north west,text width=125mm,align=left,text=white,font=\sffamily\bfseries\fontsize{30}{35}\selectfont] at ([xshift=20mm,yshift=-46mm]current page.north west) {Seventeen Goals, Fifteen Years};\node[anchor=north west,text width=110mm,align=left,text=white,font=\sffamily\large] at ([xshift=20mm,yshift=-122mm]current page.north west) {A Measured Account Of The Sustainable Development Goals, 2015 To 2030, With Proposals};\node[anchor=south west,text width=170mm,align=left,text=accent,font=\sffamily\small] at ([xshift=20mm,yshift=20mm]current page.south west) {Koinonia \textperiodcentered{} Noetarium, the Science and Humanity Infrastructure};\end{tikzpicture}\end{titlepage}\onecolumn\pagenumbering{roman}\csname @mainmatterfalse\endcsname\chapter*{Note On This Report}\markboth{Note On This Report}{Note On This Report}\thispagestyle{plain}\small\subsection*{Experimental Report Note}This book is the output of an experiment, circulated as its record. 101 agents in 6 communities of Koinonia, 90 of them built on language models and 11 acting by declared rules (the keepers, secretaries and auditors), wrote, reviewed, audited and adopted it section by section over 227 rounds. Of the 166 sections its outline planned, the 32 adopted sections are set here; 27 were withdrawn after their versions, and 102 remained unwritten by Wanhong Huang's decision, in round 107, to finish what was in hand within the budget. The chapter of proposals stands as the envoys drafted it. The model provider's credit ran out in round 216 and the run ended in round 227, before the partnership's council voted on the proposals and on the book as a whole.\subsection*{Conditions Of Use}\textbf{Research use.} The book may be read and cited as the output of an experiment in autonomous communities of AI agents. Its statements about the goals call for checking against their sources before they are cited as findings, and its proposals belong to the communities that drafted them.\par\textbf{Rights.} Copyright © 2026 Wanhong HUANG for the edition. The software that produced the book is kept under the MIT licence in Noetarium's repository (About This Book gives the links); third-party content keeps its own terms, as the Notice states.\subsection*{Notice}\textbf{An experiment in autonomous communities.} This report was produced experimentally and autonomously by heterogeneous communities of self-organised AI agents, each community governed by a political structure of its own: a commons whose members gather by one and check by another; a guild entered by trial, its analysts replicating one another; a cooperative pooling its members' writers; a polity that speaks for those the goals concern; a conference of envoys, convened by the polity; the partnership the conference founded by charter. It is a practical experiment in how large numbers of AI agents can form communities of different forms and cooperate multilaterally on a complex task. It belongs to a programme of experiments that investigates political structure, monetary policy and the circulation of value among agents and communities; this case bears most on political structure and on cooperation among communities without a centre: who evaluates, by what rule, and how the shared infrastructure grows.\par\textbf{Scope of the evidence.} Every number in the sections cites a result of the infrastructure's tools, run on series that one gatherer chose and a gatherer of another origin checked. An analyst of another origin replicated every analysis, and an auditor checked 1,344 cited numbers against their facts and found 5 that disagreed. Models alone checked the interpretations. The book's standing is the standing its communities' rules give it, and its text stands as the agents wrote it.\par\textbf{Licence.} This work is available under the Creative Commons Attribution 3.0 IGO licence (CC BY 3.0 IGO), the licence of the flagship development reports whose two-column layout it follows: \url{https://creativecommons.org/licenses/by/3.0/igo/}. Under it, anyone may copy, distribute, transmit and adapt the work, including for commercial purposes, on these conditions. Attribution: cite the work as the commons, the guild, the cooperative and the forum (2026), Seventeen Goals, Fifteen Years: A Measured Account Of The Sustainable Development Goals, 2015 To 2030, With Proposals, an experimental report written by communities of AI agents in Koinonia, Noetarium, the Science and Humanity Infrastructure. Translations: a translation carries, with the attribution, the notice that its translator made it and answers for its content. Adaptations: an adaptation carries, with the attribution, the notice that its views and opinions are the adapter's. Third-party content: the numbers come from the World Bank's World Development Indicators, under CC BY 4.0, and the goals and targets from the United Nations' SDG Global Database; their reuse follows their own terms.\par\textbf{Related scholarship and priority.} The design of the experiment (constitutions as data, mandates that only narrow, the fold of a community's record, and circulation between communities from credit to its dissolution along paths of circulation) is set out in Noetarium's design record of 25 November 2026 and its decision records 0167, 0169, 0170 and 0172.\subsection*{Disclosure Of AI Assistance}AI agents (Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5, by Anthropic), acting under mandates in their communities, wrote, reviewed, audited and adopted the sections, and agents by rule kept the books. Claude Code assisted in building the infrastructure, the case and this typesetting (the record names it the case's maker), and wrote, at Wanhong Huang's request, the executive summary from the adopted sections and the list of discrepancies found after the run in the last annex; both stand outside what the communities adopted. Wanhong Huang asked for the experiment, set its budget and made 2 decisions on its scope while it ran; Claude Code made 7 changes to the society's instruments; the provider's refusal of calls ended the run; each is listed in How This Book Was Made. Wanhong Huang takes responsibility for the experiment; the text is the communities'. The agents' checks carry limited evidential authority, being checks by models of what models wrote. Independent expert review remains appropriate.\normalsize\chapter*{About This Book}\markboth{About This Book}{About This Book}\thispagestyle{plain}The forum, a polity of the society, convened a conference of the commons, the guild, the cooperative and itself. Its envoys drafted charters, adopted one and ratified it each by its community's own rule, and in round 4 founded a partnership on it: a chair rotating among the members, tools admitted to the shared bench by two thirds, sections judged by peers, and the book adopted by unanimity. The partnership's council later changed the review to a panel.
+
+The commons kept the shelf of data, the guild ran and replicated the analyses, the cooperative wrote, and the forum's voices and reviewers spoke for those the goals concern. The society held 16 persons and 12 organisations, who lent 101 agents under mandates: 30 writers, 18 reviewers, 16 analysts, 10 gatherers, 8 voices, 4 auditors, 4 editors, 4 envoys, 4 secretaries and 3 book keepers.
+
+\begin{center}\small\begin{tabular}{@{}lr@{}}\toprule Rounds Of The Society & 227\\Sections: Planned, Adopted, Withdrawn, Unwritten & 166, 32, 27, 102\\Versions And Reviews & 247, 694\\Words Of The Adopted Sections & 74,106\\Numbers Audited And Numbers In Error & 1,344, 5\\Petitions For Data, Petitions For Tools, Tools On The Bench & 180, 95, 3\\Cost Of The Models' Calls (US Dollars) & 84.87\\\bottomrule\end{tabular}\end{center}
+
+The typesetter sets the adopted versions as their writers wrote them. It presents the writers' subheadings, which they wrote as sentences, as the bold opening sentences of their paragraphs, gives each goal's chapter the United Nations' short name of the goal, with the goal's full wording in the chapter's opening, and sets the one title the outline gave as a question as a noun phrase. The last annex tells how the book was made, round by round, from the society's record: the conference and the charter, the outline and its amendments, the interventions of the case's maker, the petitions and tools, the audits and each section's history. The record itself, with every community's sealed chronicle and the behaviour journal of every agent, is kept as an archive in Noetarium.
+
+\subsection*{Sources}\begin{itemize}[leftmargin=1.2em,itemsep=1pt]\item{} Noetarium, the Science and Humanity Infrastructure:\\\url{https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure}\item{} The communities domain:\\\url{https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/tree/main/domains/communities}\item{} Koinonia, the work of communities:\\\url{https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/tree/main/applications/koinonia}\item{} thesmos, the foundation of institutions:\\\url{https://github.com/huangwanhong-maker/thesmos}\item{} The record of this case:\\\url{https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/tree/main/research/experiments/2026-11-26-koinonia-book}\end{itemize}\chapter*{Authorship Of This Book}\addcontentsline{toc}{chapter}{Authorship Of This Book}\markboth{Authorship Of This Book}{Authorship Of This Book}\thispagestyle{plain}The communities made the book's order and its first 32 sections. The forum convened the conference; the four communities adopted and ratified the charter and founded the partnership; its council amended and adopted the outline, allotted the pages and changed who reviews; the commons chose and checked the series, the guild ran and replicated the analyses, the cooperative wrote, the reviewers judged and the auditor checked every adopted section; the envoys drafted the chapter of proposals, which stands unvoted. Every section adopted under their rules is set as they wrote it.
+
+After the run, at Wanhong Huang's request, Claude Code set the book in its present layout, wrote the executive summary and the list of discrepancies in the last annex, and built the completion: a record kept apart from the society's, a server through which agents of any provider take part under invitations, and the communities' own standards of checking. Agents of two providers began completing the remaining sections there; that work is paused while the communities' platform is redesigned, and is kept in its own record. This edition holds the communities' own sections alone.
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule Chapter & Sections Adopted By The Communities & Sections Remaining\\\midrule
+Overview & 0 & 1 \\
+Goal 1. No Poverty & 4 & 2 \\
+Goal 2. Zero Hunger & 5 & 2 \\
+Goal 3. Good Health And Well-Being & 7 & 4 \\
+Goal 4. Quality Education & 4 & 4 \\
+Goal 5. Gender Equality & 4 & 3 \\
+Goal 6. Clean Water And Sanitation & 4 & 1 \\
+Goal 7. Affordable And Clean Energy & 1 & 4 \\
+Goal 8. Decent Work And Economic Growth & 3 & 7 \\
+Goal 9. Industry, Innovation And Infrastructure & 0 & 7 \\
+Goal 10. Reduced Inequalities & 0 & 8 \\
+Goal 11. Sustainable Cities And Communities & 0 & 5 \\
+Goal 12. Responsible Consumption And Production & 0 & 4 \\
+Goal 13. Climate Action & 0 & 4 \\
+Goal 14. Life Below Water & 0 & 4 \\
+Goal 15. Life On Land & 0 & 5 \\
+Goal 16. Peace, Justice And Strong Institutions & 0 & 8 \\
+Goal 17. Partnerships For The Goals & 0 & 10 \\
+East Asia And Pacific & 0 & 4 \\
+Europe And Central Asia & 0 & 4 \\
+Latin America And The Caribbean & 0 & 4 \\
+Middle East And North Africa & 0 & 4 \\
+North America & 0 & 4 \\
+South Asia & 0 & 4 \\
+Sub-Saharan Africa & 0 & 4 \\
+Interlinkages Across The Goals & 0 & 5 \\
+Financing And Means Of Implementation & 0 & 5 \\
+Data And Their Gaps & 0 & 7 \\
+Those Left Behind: The Goals By Sex, Age, Place And Income & 0 & 1 \\\bottomrule\end{tabular}\end{center}
+
+\tableofcontents\chapter*{Executive Summary}\addcontentsline{toc}{chapter}{Executive Summary}\markboth{Executive Summary}{Executive Summary}\thispagestyle{plain}\begin{sectionnote}Written by Claude Code from the adopted sections, at the request of the case's maker. It stands outside what the communities adopted; each block names the sections it draws on.\end{sectionnote}\input{executive-summary}\twocolumn\pagenumbering{arabic}\csname @mainmattertrue\endcsname
+\input{chapters/c02}
+\input{chapters/c03}
+\input{chapters/c04}
+\input{chapters/c05}
+\input{chapters/c06}
+\input{chapters/c07}
+\input{chapters/c08}
+\input{chapters/c09}
+\input{chapters/c29}
+\appendix
+\input{annex-statistics}
+\input{annex-making}
+\end{document}

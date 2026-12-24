@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraph 5 and closing verdict",
+   "what": "Separate the change in 2022 from the change over 2015?2023. A country?s endpoint gain and the region?s multiyear increase do not show its share of the global single-year increase. If retaining 'most', present the country's increase and the matching global increase for the identical interval."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "5ed846f31717a1e9"
+}

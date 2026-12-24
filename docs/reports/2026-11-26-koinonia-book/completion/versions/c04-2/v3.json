@@ -1,0 +1,913 @@
+{
+ "digest": "f4ffc92eeac402fd",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 3.2 sets two thresholds that every country is to reach.** It asks that by 2030 preventable deaths of newborns and children under five end, with all countries aiming to reduce neonatal mortality to at least as low as 12 deaths per 1,000 live births and under-five mortality to at least as low as 25. Unlike most targets, it gives numbers, and it gives them to each country: the thresholds are national ceilings, and a world or regional average below them can conceal countries above. This section reads the target in that way. It uses the neonatal mortality rate (SH.DYN.NMRT) and the under-five mortality rate (SH.DYN.MORT), both per 1,000 live births, from the estimates of the UN Inter-agency Group for Child Mortality Estimation, together with the numbers of neonatal and under-five deaths (SH.DTH.NMRT, SH.DTH.MORT). It applies the United Nations Statistics Division's trend to target with 12 and 25 as the targets, country by country and for the regional and income aggregates, and the society's tool of required pace to ask how much faster the regions furthest from the thresholds would have to move. The estimates are modelled: they combine civil registration, surveys and censuses, and they give a value for every country in every year, which is why 196 countries report in 2024. Where registration is incomplete, the latest years are projections of the model from the last data.\n\n**Child mortality fell in the world and in every region.** The world's under-five mortality rate was 42.9 deaths per 1,000 live births in 2015 and 37.4 in 2024; its neonatal rate was 19.4 and 17.2. The compound rate of the under-five series since 2015 is −1.51% a year, and on that trend the world would stand at about 34.1 in 2030, a ratio of 0.49 of the distance to 25: marginal progress, a hair below the floor of moderate progress. The neonatal series fell at −1.33% a year, and on its trend would stand at about 15.9 in 2030, a ratio of 0.477, also marginal progress. Applied to the world, the thresholds are a summary and no more, since the target asks each country to reach them; but the summary shows that the decline since 2015 has been about half as fast as a world that met the thresholds on average would have needed, and that newborn deaths have fallen more slowly than deaths of older children.\n\n**About two thirds of countries are classed as on track or as having met each threshold.** Of the 196 countries assessed against 25 per 1,000, 135 are classed as on track or as having met the threshold, about 69% of the countries assessed, and they hold 74.7% of the population of the countries assessed, a share weighted by population. A further 39 countries make moderate progress (16.1% of that population), 15 marginal progress (4.0%), 3 stagnate (4.9%) and 4 regress (0.29%). Against the neonatal threshold of 12, 130 countries are on track or have met it, holding 72.4% of the population assessed; 17 make moderate progress (7.8%), 36 marginal progress (11.9%), 4 stagnate (2.1%) and 9 regress (5.7%). The class \"on track or target met\" joins two kinds of country: those whose latest rate is already below the threshold and those whose trend would bring them below it by 2030. The bench does not separate them, so the section cannot say exactly how many countries have reached each threshold. Nor does membership of the class guarantee attainment: the method counts a trend as on track when it covers 95% of the distance to the threshold, so a member may end the period just above it, as South Asia's neonatal trend, classed on track with an expected 12.5, shows for an aggregate. What the section can say is that about two thirds of countries (135 and 130 of 196) are in the combined class, and that the remainder, sixty-one countries for under-five mortality and sixty-six for neonatal mortality, are classed below it. The neonatal threshold is the harder one: more countries fall short of it, more of them by a wide margin (36 marginal against 15), and more of them regress (9 against 4).\n\n**The countries classed below on track hold about a quarter of the population assessed, and the stagnating ones weigh heavily.** For under-five mortality the three countries classed as stagnating hold 4.9% of the population assessed, more than the 15 countries making marginal progress together (4.0%); the four that regress hold only 0.29%. For neonatal mortality the nine countries that regress hold 5.7% of the population assessed, and the 36 making marginal progress 11.9%. Population shares here weight countries by their total population, which stands in for the number of births; they show where large numbers of children live under rates that are not falling fast enough. Regression in a modelled series means that the model's estimate of the rate rose after 2015, which can reflect conflict, a health system's collapse, or new data that revised the level; the bench cannot tell these apart.\n\n**The regions that met the under-five threshold before 2015 continued to fall.** East Asia and Pacific (16.6 to 13.2), Europe and Central Asia (9.6 to 7.8), Latin America and the Caribbean (18.3 to 15.4), North America (6.6 to 6.4), the upper-middle-income group (16.2 to 13.1) and the high-income group (5.8 to 5.1) were all below 25 in 2015 and are classed as having met it. Their neonatal rates were likewise below 12 and fell further: in East Asia and Pacific from 8.3 to 6.7, in Europe and Central Asia from 5.1 to 4.1, in Latin America and the Caribbean from 10.0 to 8.3, in North America from 3.9 to 3.6, in the upper-middle-income group from 8.3 to 6.8 and in the high-income group from 3.2 to 2.8. On their trends Latin America and the Caribbean would reach about 13.7 for under-five mortality by 2030, and East Asia and Pacific about 11.3. A regional average below the threshold does not mean every country in the region is below it; the country classes above are the measure of that.\n\n**South Asia moved fastest and is classed as on track for both thresholds.** South Asia's under-five rate fell from 42.6 in 2015 to 26.8 in 2024, a compound rate of −5.02% a year, the fastest of any aggregate. On that trend it would reach about 19.7 by 2030, a ratio of 1.302 of the distance to 25. Its neonatal rate fell from 25.4 to 16.6, a compound rate of −4.62% a year, and on that trend it would reach about 12.5 by 2030, a ratio of 0.963. The neonatal class of on track rests on the method's floor of 0.95: the trend covers 96.3% of the distance, and the expected value of 12.5 lies just above the threshold itself. A small acceleration would carry the region below 12; a small slowing would leave it above. The number of under-five deaths in South Asia fell from 1.25 million in 2015 to 736,800 in 2024, and of neonatal deaths from 746,153 to 458,301.\n\n**The Middle East, North Africa, Afghanistan and Pakistan region and the lower-middle-income group make moderate progress for under-five mortality and less for newborns.** The region's under-five rate fell from 46.2 to 36.4, a compound rate of −2.61% a year, with an expected 31.1 in 2030 and a ratio of 0.715, moderate progress. Its neonatal rate fell from 26.9 to 22.7, a compound rate of −1.87% a year, with an expected 20.3 in 2030 and a ratio of 0.445, marginal progress. The required-pace tool puts the neonatal gap in plain terms: from 22.7 in 2024, reaching 12 by 2030 needs a fall of 1.78 points a year, where the region has fallen by 0.467 points a year since 2015, so the required pace is 3.82 times the observed. The lower-middle-income group's under-five rate fell from 55.3 to 43.8, with an expected 37.5 in 2030 and a ratio of 0.588, moderate progress; its neonatal rate fell from 26.9 to 21.6, with an expected 18.7 and a ratio of 0.553, also moderate progress.\n\n**Sub-Saharan Africa and the low-income group fall furthest short.** Sub-Saharan Africa's under-five rate fell from 85.0 in 2015 to 71.2 in 2024, a compound rate of −1.95% a year; on that trend it would reach about 63.3 by 2030, a ratio of 0.362 of the distance to 25, marginal progress. Its neonatal rate fell from 29.2 to 26.6, a compound rate of −1.03% a year, the slowest of any aggregate above the threshold; on that trend it would reach about 25.0 by 2030, a ratio of 0.244, marginal progress. The low-income group's under-five rate fell from 84.9 to 68.8 (−2.31% a year, an expected 59.8 in 2030, a ratio of 0.419) and its neonatal rate from 28.1 to 24.9 (−1.33% a year, an expected 23.0, a ratio of 0.319), both marginal progress. On these trends the region and the group would end the period with under-five mortality more than twice the threshold and neonatal mortality about twice it.\n\n**The first year of life carries most of the risk, and in Sub-Saharan Africa much of it continues beyond.** The infant mortality rate (SP.DYN.IMRT.IN), deaths before the first birthday per 1,000 live births, lies between the two rates the target names. For the world it fell from 31.5 in 2015 to 27.7 in 2024; in Sub-Saharan Africa from 54.2 to 47.1, in the low-income group from 55.2 to 46.7, in South Asia from 35.2 to 23.2, in the region of the Middle East, North Africa, Afghanistan and Pakistan from 39.8 to 32.0, in the lower-middle-income group from 41.3 to 33.1, and in East Asia and Pacific from 13.3 to 10.7. Read beside the neonatal and under-five rates, these values show where in childhood deaths occur. In the world about a quarter of the risk of dying before five falls after the first birthday; in South Asia about an eighth; in Sub-Saharan Africa about a third, where the under-five rate of 71.2 stands far above the infant rate of 47.1. The neonatal threshold addresses the first month, and the under-five threshold all five years; in Sub-Saharan Africa a large part of the gap to 25 lies in the years after infancy, which care at birth alone would not close.\n\n**The pace required in Sub-Saharan Africa is several times the pace observed.** From an under-five rate of 71.2 in 2024, reaching 25 by 2030 would require a fall of 7.7 points a year; the region has fallen by 1.53 points a year since 2015, so the required pace is 5.02 times the observed. From a neonatal rate of 26.6, reaching 12 would require a fall of 2.43 points a year against an observed 0.289 points a year, a ratio of 8.42. For the low-income group, reaching 25 from 68.8 would require 7.3 points a year against an observed 1.79, a ratio of 4.08. The ratio for newborns in Sub-Saharan Africa is the largest of these: the region's neonatal rate is falling at about an eighth of the pace the threshold demands, and its under-five rate at about a fifth. The world's own under-five series shows how unusual such a pace would be. Its breaks show a mean annual change of −2.81 points from 2001 to 2007 and −2.13 from 2008 to 2010, slowing to −1.25 from 2013 to 2016 and −0.625 from 2017 to 2020, with a segment of 2021 and 2022 in which the world's rate rose by an average of 0.4 points a year and one of 2023 and 2024 at −1.3. Because the rates are published to one decimal place, segments of one or two years are fragile, and the rise of 2021 and 2022 should be read as a pause; the longer segments show a world whose decline has slowed by more than half since the 2000s.\n\n**Most child deaths now occur in Sub-Saharan Africa, and its newborn deaths have risen in number.** The number of under-five deaths in the world fell from 6.10 million in 2015 to 4.86 million in 2024. In Sub-Saharan Africa it fell from 3.12 million to 2.93 million, so that the region's share of the world's under-five deaths rose from about half to about three in five. The low-income group's under-five deaths moved from 1.51 million to 1.44 million, the lower-middle-income group's from 3.60 million to 2.78 million, and the region of the Middle East, North Africa, Afghanistan and Pakistan's from 856,820 to 664,233. Elsewhere they fell faster: in East Asia and Pacific from 538,671 to 282,953, in Latin America and the Caribbean from 192,256 to 142,632, in Europe and Central Asia from 108,440 to 74,443, in the upper-middle-income group from 667,902 to 384,951, in the high-income group from 86,935 to 64,707 and in North America from 28,896 to 25,634. Neonatal deaths in the world fell from 2.79 million to 2.27 million, close to half of all under-five deaths in both years. In Sub-Saharan Africa neonatal deaths rose from 1,100,109 to 1,123,243 and in the low-income group from 513,861 to 537,523, while the rates fell: the number of births grew faster than the risk of death declined. Elsewhere neonatal deaths fell, in the lower-middle-income group from 1.77 million to 1.39 million, in the region of the Middle East, North Africa, Afghanistan and Pakistan from 502,865 to 418,109, and in East Asia and Pacific from 264,473 to 140,695. A falling rate and a rising count are compatible, and both matter: the rate measures each child's risk, the count the scale of the loss and of the services needed.\n\n**Countries drew together slowly.** The convergence tool, run on the logarithm of the under-five rate across 196 countries from 2015 to 2023, finds a slope of −0.0047 of the annual change on the 2015 level, with a p-value of 0.0051 and an R² of 0.034. The slope is negative and distinguished from zero: countries that started with higher mortality reduced it by a slightly larger proportion each year, so that levels drew together, and the coefficient of variation fell from 1.094 to 1.018. The R² shows how weak the tendency is: the starting level explains about three per cent of the differences in the pace of decline, and the rest varies from country to country for reasons the bench does not hold. The convergence is real and far too slow to bring the countries furthest behind to the thresholds by 2030.\n\n**Weighted by population, the differences between countries widened.** The spread tool weights each country by its population. By that measure the Gini coefficient of under-five mortality among countries rose from 0.464 in 2015 to 0.497 in 2024, Theil's index from 0.361 to 0.422 and the coefficient of variation from 0.909 to 1.026, for 196 countries in both years; the share of Theil's index lying between the seven regions was 75.3% in 2015 and 74.9% in 2024, so that three quarters of the inequality is a matter of region. The two results, slow convergence among countries counted equally and widening inequality among people, are compatible. The convergence tool counts each country once, and many small countries with high mortality reduced it by a slightly larger proportion; the spread tool counts people, and the populous countries of Asia reduced their rates quickly towards those of richer countries while the populations of the countries with the highest rates grew. The weighted measure says that the child born in 2024 faces a risk of death that depends more on the country of birth, relative to the average, than the child born in 2015 did.\n\n**Coverage of essential services barely moved, and where it is higher newborns die less.** The shelf's sub-index of universal health coverage for reproductive, maternal, newborn and child health (SH_UHC_SCI_RMNCH), a composite of family planning, antenatal care, immunisation and the treatment of childhood pneumonia on a scale of 0 to 100, was 73 for the world in 2015 and 72 in 2023, for 193 countries reporting in 2023. It rose in Sub-Saharan Africa from 49 to 53 and in Europe and Central Asia from 80 to 82; it was unchanged in the low-income group (51), the region of the Middle East, North Africa, Afghanistan and Pakistan (66), East Asia and Pacific (85), Latin America and the Caribbean (78), the upper-middle-income group (83), the high-income group (84) and North America (84); and it fell in South Asia from 72 to 69 and in the lower-middle-income group from 68 to 66. Across the 193 countries with both series, the rank correlation of neonatal mortality with the index in 2021 is −0.701 (Spearman; Kendall's −0.518): countries with higher coverage have much lower neonatal mortality. The correlation of their changes from 2015 to 2021 is −0.178 (Kendall's −0.128): countries whose coverage rose more saw neonatal mortality fall slightly more, a weak association. The strong correlation of levels describes how health systems and mortality differ between countries; it does not show that raising the index would lower mortality by any particular amount, and the weak correlation of changes, with an index that was flat for most aggregates while mortality fell, suggests that the decline since 2015 owed much to things the index does not measure, such as the quality of care at birth, which the shelf does not hold.\n\n**The answer to the question is a count with a caveat.** About two thirds of the world's countries, 135 of 196 for under-five mortality and 130 for neonatal mortality, are classed as on track or as having met the thresholds, and they hold about three quarters of the population assessed. Some sixty-one countries for the under-five threshold and sixty-six for the neonatal threshold are classed below on track. The aggregates furthest from the thresholds are Sub-Saharan Africa and the low-income group, where the required pace is four to eight times the observed and where three in five of the world's under-five deaths now occur; the bench does not name the countries in each class, so it cannot say how many of the countries below on track lie there. The caveat is that the counts join countries already below the thresholds with those projected to cross them, and that the latest values for many countries rest on modelled projections, so that the counts will move as new surveys and registrations arrive. The target's first clause, the end of preventable deaths, has no measure on the shelf; the thresholds are its numerical proxy, and even countries below them continue to lose children to causes that are preventable.",
+  "claims": [
+   {
+    "fact": "c04-2.r2: countries reporting 2024",
+    "value": "196"
+   },
+   {
+    "fact": "c04-2.r2: World 2015",
+    "value": "42.9"
+   },
+   {
+    "fact": "c04-2.r2: World 2024",
+    "value": "37.4"
+   },
+   {
+    "fact": "c04-2.r1: World 2015",
+    "value": "19.4"
+   },
+   {
+    "fact": "c04-2.r1: World 2024",
+    "value": "17.2"
+   },
+   {
+    "fact": "c04-2.r5: World rate",
+    "value": "−1.51"
+   },
+   {
+    "fact": "c04-2.r5: World expected 2030",
+    "value": "34.1"
+   },
+   {
+    "fact": "c04-2.r5: World ratio",
+    "value": "0.49"
+   },
+   {
+    "fact": "c04-2.r6: World rate",
+    "value": "−1.33"
+   },
+   {
+    "fact": "c04-2.r6: World expected 2030",
+    "value": "15.9"
+   },
+   {
+    "fact": "c04-2.r6: World ratio",
+    "value": "0.477"
+   },
+   {
+    "fact": "c04-2.r4: countries assessed",
+    "value": "196"
+   },
+   {
+    "fact": "c04-2.r4: countries on track or target met",
+    "value": "135"
+   },
+   {
+    "fact": "c04-2.r4: population share on track or target met",
+    "value": "74.7"
+   },
+   {
+    "fact": "c04-2.r4: countries moderate progress, but acceleration needed",
+    "value": "39"
+   },
+   {
+    "fact": "c04-2.r4: population share moderate progress, but acceleration needed",
+    "value": "16.1"
+   },
+   {
+    "fact": "c04-2.r4: countries marginal progress, and significant acceleration needed",
+    "value": "15"
+   },
+   {
+    "fact": "c04-2.r4: population share marginal progress, and significant acceleration needed",
+    "value": "4.0"
+   },
+   {
+    "fact": "c04-2.r4: countries stagnation",
+    "value": "3"
+   },
+   {
+    "fact": "c04-2.r4: population share stagnation",
+    "value": "4.9"
+   },
+   {
+    "fact": "c04-2.r4: countries regression",
+    "value": "4"
+   },
+   {
+    "fact": "c04-2.r4: population share regression",
+    "value": "0.29"
+   },
+   {
+    "fact": "c04-2.r3: countries on track or target met",
+    "value": "130"
+   },
+   {
+    "fact": "c04-2.r3: population share on track or target met",
+    "value": "72.4"
+   },
+   {
+    "fact": "c04-2.r3: countries moderate progress, but acceleration needed",
+    "value": "17"
+   },
+   {
+    "fact": "c04-2.r3: population share moderate progress, but acceleration needed",
+    "value": "7.8"
+   },
+   {
+    "fact": "c04-2.r3: countries marginal progress, and significant acceleration needed",
+    "value": "36"
+   },
+   {
+    "fact": "c04-2.r3: population share marginal progress, and significant acceleration needed",
+    "value": "11.9"
+   },
+   {
+    "fact": "c04-2.r3: countries stagnation",
+    "value": "4"
+   },
+   {
+    "fact": "c04-2.r3: population share stagnation",
+    "value": "2.1"
+   },
+   {
+    "fact": "c04-2.r3: countries regression",
+    "value": "9"
+   },
+   {
+    "fact": "c04-2.r3: population share regression",
+    "value": "5.7"
+   },
+   {
+    "fact": "c04-2.r2: East Asia & Pacific 2015",
+    "value": "16.6"
+   },
+   {
+    "fact": "c04-2.r2: East Asia & Pacific 2024",
+    "value": "13.2"
+   },
+   {
+    "fact": "c04-2.r2: Europe & Central Asia 2015",
+    "value": "9.6"
+   },
+   {
+    "fact": "c04-2.r2: Europe & Central Asia 2024",
+    "value": "7.8"
+   },
+   {
+    "fact": "c04-2.r2: Latin America & Caribbean 2015",
+    "value": "18.3"
+   },
+   {
+    "fact": "c04-2.r2: Latin America & Caribbean 2024",
+    "value": "15.4"
+   },
+   {
+    "fact": "c04-2.r2: North America 2015",
+    "value": "6.6"
+   },
+   {
+    "fact": "c04-2.r2: North America 2024",
+    "value": "6.4"
+   },
+   {
+    "fact": "c04-2.r2: Upper middle income 2015",
+    "value": "16.2"
+   },
+   {
+    "fact": "c04-2.r2: Upper middle income 2024",
+    "value": "13.1"
+   },
+   {
+    "fact": "c04-2.r2: High income 2015",
+    "value": "5.8"
+   },
+   {
+    "fact": "c04-2.r2: High income 2024",
+    "value": "5.1"
+   },
+   {
+    "fact": "c04-2.r1: East Asia & Pacific 2015",
+    "value": "8.3"
+   },
+   {
+    "fact": "c04-2.r1: East Asia & Pacific 2024",
+    "value": "6.7"
+   },
+   {
+    "fact": "c04-2.r1: Europe & Central Asia 2015",
+    "value": "5.1"
+   },
+   {
+    "fact": "c04-2.r1: Europe & Central Asia 2024",
+    "value": "4.1"
+   },
+   {
+    "fact": "c04-2.r1: Latin America & Caribbean 2015",
+    "value": "10.0"
+   },
+   {
+    "fact": "c04-2.r1: Latin America & Caribbean 2024",
+    "value": "8.3"
+   },
+   {
+    "fact": "c04-2.r1: North America 2015",
+    "value": "3.9"
+   },
+   {
+    "fact": "c04-2.r1: North America 2024",
+    "value": "3.6"
+   },
+   {
+    "fact": "c04-2.r1: Upper middle income 2015",
+    "value": "8.3"
+   },
+   {
+    "fact": "c04-2.r1: Upper middle income 2024",
+    "value": "6.8"
+   },
+   {
+    "fact": "c04-2.r1: High income 2015",
+    "value": "3.2"
+   },
+   {
+    "fact": "c04-2.r1: High income 2024",
+    "value": "2.8"
+   },
+   {
+    "fact": "c04-2.r5: Latin America & Caribbean expected 2030",
+    "value": "13.7"
+   },
+   {
+    "fact": "c04-2.r5: East Asia & Pacific expected 2030",
+    "value": "11.3"
+   },
+   {
+    "fact": "c04-2.r2: South Asia 2015",
+    "value": "42.6"
+   },
+   {
+    "fact": "c04-2.r2: South Asia 2024",
+    "value": "26.8"
+   },
+   {
+    "fact": "c04-2.r5: South Asia rate",
+    "value": "−5.02"
+   },
+   {
+    "fact": "c04-2.r5: South Asia expected 2030",
+    "value": "19.7"
+   },
+   {
+    "fact": "c04-2.r5: South Asia ratio",
+    "value": "1.302"
+   },
+   {
+    "fact": "c04-2.r1: South Asia 2015",
+    "value": "25.4"
+   },
+   {
+    "fact": "c04-2.r1: South Asia 2024",
+    "value": "16.6"
+   },
+   {
+    "fact": "c04-2.r6: South Asia rate",
+    "value": "−4.62"
+   },
+   {
+    "fact": "c04-2.r6: South Asia expected 2030",
+    "value": "12.5"
+   },
+   {
+    "fact": "c04-2.r6: South Asia ratio",
+    "value": "0.963"
+   },
+   {
+    "fact": "c04-2.r6: South Asia ratio",
+    "value": "96.3"
+   },
+   {
+    "fact": "c04-2.k3: South Asia 2015",
+    "value": "1.25 million"
+   },
+   {
+    "fact": "c04-2.k3: South Asia 2024",
+    "value": "736,800"
+   },
+   {
+    "fact": "c04-2.k4: South Asia 2015",
+    "value": "746,153"
+   },
+   {
+    "fact": "c04-2.k4: South Asia 2024",
+    "value": "458,301"
+   },
+   {
+    "fact": "c04-2.r2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "46.2"
+   },
+   {
+    "fact": "c04-2.r2: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "36.4"
+   },
+   {
+    "fact": "c04-2.r5: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "−2.61"
+   },
+   {
+    "fact": "c04-2.r5: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "31.1"
+   },
+   {
+    "fact": "c04-2.r5: Middle East, North Africa, Afghanistan & Pakistan ratio",
+    "value": "0.715"
+   },
+   {
+    "fact": "c04-2.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "26.9"
+   },
+   {
+    "fact": "c04-2.r1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "22.7"
+   },
+   {
+    "fact": "c04-2.r6: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "−1.87"
+   },
+   {
+    "fact": "c04-2.r6: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "20.3"
+   },
+   {
+    "fact": "c04-2.r6: Middle East, North Africa, Afghanistan & Pakistan ratio",
+    "value": "0.445"
+   },
+   {
+    "fact": "c04-2.k8: required_change_per_year",
+    "value": "−1.78"
+   },
+   {
+    "fact": "c04-2.k8: observed_change_per_year",
+    "value": "−0.467"
+   },
+   {
+    "fact": "c04-2.k8: ratio_required_to_observed",
+    "value": "3.82"
+   },
+   {
+    "fact": "c04-2.r2: Lower middle income 2015",
+    "value": "55.3"
+   },
+   {
+    "fact": "c04-2.r2: Lower middle income 2024",
+    "value": "43.8"
+   },
+   {
+    "fact": "c04-2.r5: Lower middle income expected 2030",
+    "value": "37.5"
+   },
+   {
+    "fact": "c04-2.r5: Lower middle income ratio",
+    "value": "0.588"
+   },
+   {
+    "fact": "c04-2.r1: Lower middle income 2015",
+    "value": "26.9"
+   },
+   {
+    "fact": "c04-2.r1: Lower middle income 2024",
+    "value": "21.6"
+   },
+   {
+    "fact": "c04-2.r6: Lower middle income expected 2030",
+    "value": "18.7"
+   },
+   {
+    "fact": "c04-2.r6: Lower middle income ratio",
+    "value": "0.553"
+   },
+   {
+    "fact": "c04-2.r2: Sub-Saharan Africa 2015",
+    "value": "85.0"
+   },
+   {
+    "fact": "c04-2.r2: Sub-Saharan Africa 2024",
+    "value": "71.2"
+   },
+   {
+    "fact": "c04-2.r5: Sub-Saharan Africa rate",
+    "value": "−1.95"
+   },
+   {
+    "fact": "c04-2.r5: Sub-Saharan Africa expected 2030",
+    "value": "63.3"
+   },
+   {
+    "fact": "c04-2.r5: Sub-Saharan Africa ratio",
+    "value": "0.362"
+   },
+   {
+    "fact": "c04-2.r1: Sub-Saharan Africa 2015",
+    "value": "29.2"
+   },
+   {
+    "fact": "c04-2.r1: Sub-Saharan Africa 2024",
+    "value": "26.6"
+   },
+   {
+    "fact": "c04-2.r6: Sub-Saharan Africa rate",
+    "value": "−1.03"
+   },
+   {
+    "fact": "c04-2.r6: Sub-Saharan Africa expected 2030",
+    "value": "25.0"
+   },
+   {
+    "fact": "c04-2.r6: Sub-Saharan Africa ratio",
+    "value": "0.244"
+   },
+   {
+    "fact": "c04-2.r2: Low income 2015",
+    "value": "84.9"
+   },
+   {
+    "fact": "c04-2.r2: Low income 2024",
+    "value": "68.8"
+   },
+   {
+    "fact": "c04-2.r5: Low income rate",
+    "value": "−2.31"
+   },
+   {
+    "fact": "c04-2.r5: Low income expected 2030",
+    "value": "59.8"
+   },
+   {
+    "fact": "c04-2.r5: Low income ratio",
+    "value": "0.419"
+   },
+   {
+    "fact": "c04-2.r1: Low income 2015",
+    "value": "28.1"
+   },
+   {
+    "fact": "c04-2.r1: Low income 2024",
+    "value": "24.9"
+   },
+   {
+    "fact": "c04-2.r6: Low income rate",
+    "value": "−1.33"
+   },
+   {
+    "fact": "c04-2.r6: Low income expected 2030",
+    "value": "23.0"
+   },
+   {
+    "fact": "c04-2.r6: Low income ratio",
+    "value": "0.319"
+   },
+   {
+    "fact": "c04-2.k1: latest_value",
+    "value": "71.2"
+   },
+   {
+    "fact": "c04-2.k1: required_change_per_year",
+    "value": "−7.7"
+   },
+   {
+    "fact": "c04-2.k1: observed_change_per_year",
+    "value": "−1.53"
+   },
+   {
+    "fact": "c04-2.k1: ratio_required_to_observed",
+    "value": "5.02"
+   },
+   {
+    "fact": "c04-2.k2: latest_value",
+    "value": "26.6"
+   },
+   {
+    "fact": "c04-2.k2: required_change_per_year",
+    "value": "−2.43"
+   },
+   {
+    "fact": "c04-2.k2: observed_change_per_year",
+    "value": "−0.289"
+   },
+   {
+    "fact": "c04-2.k2: ratio_required_to_observed",
+    "value": "8.42"
+   },
+   {
+    "fact": "c04-2.k7: latest_value",
+    "value": "68.8"
+   },
+   {
+    "fact": "c04-2.k7: required_change_per_year",
+    "value": "−7.3"
+   },
+   {
+    "fact": "c04-2.k7: observed_change_per_year",
+    "value": "−1.79"
+   },
+   {
+    "fact": "c04-2.k7: ratio_required_to_observed",
+    "value": "4.08"
+   },
+   {
+    "fact": "c04-2.k6: mean annual change 2001-2007",
+    "value": "−2.81"
+   },
+   {
+    "fact": "c04-2.k6: mean annual change 2008-2010",
+    "value": "−2.13"
+   },
+   {
+    "fact": "c04-2.k6: mean annual change 2013-2016",
+    "value": "−1.25"
+   },
+   {
+    "fact": "c04-2.k6: mean annual change 2017-2020",
+    "value": "−0.625"
+   },
+   {
+    "fact": "c04-2.k6: mean annual change 2021-2022",
+    "value": "0.4"
+   },
+   {
+    "fact": "c04-2.k6: mean annual change 2023-2024",
+    "value": "−1.3"
+   },
+   {
+    "fact": "c04-2.k3: World 2015",
+    "value": "6.10 million"
+   },
+   {
+    "fact": "c04-2.k3: World 2024",
+    "value": "4.86 million"
+   },
+   {
+    "fact": "c04-2.k3: Sub-Saharan Africa 2015",
+    "value": "3.12 million"
+   },
+   {
+    "fact": "c04-2.k3: Sub-Saharan Africa 2024",
+    "value": "2.93 million"
+   },
+   {
+    "fact": "c04-2.k3: Low income 2015",
+    "value": "1.51 million"
+   },
+   {
+    "fact": "c04-2.k3: Low income 2024",
+    "value": "1.44 million"
+   },
+   {
+    "fact": "c04-2.k3: Lower middle income 2015",
+    "value": "3.60 million"
+   },
+   {
+    "fact": "c04-2.k3: Lower middle income 2024",
+    "value": "2.78 million"
+   },
+   {
+    "fact": "c04-2.k3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "856,820"
+   },
+   {
+    "fact": "c04-2.k3: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "664,233"
+   },
+   {
+    "fact": "c04-2.k3: East Asia & Pacific 2015",
+    "value": "538,671"
+   },
+   {
+    "fact": "c04-2.k3: East Asia & Pacific 2024",
+    "value": "282,953"
+   },
+   {
+    "fact": "c04-2.k3: Latin America & Caribbean 2015",
+    "value": "192,256"
+   },
+   {
+    "fact": "c04-2.k3: Latin America & Caribbean 2024",
+    "value": "142,632"
+   },
+   {
+    "fact": "c04-2.k3: Europe & Central Asia 2015",
+    "value": "108,440"
+   },
+   {
+    "fact": "c04-2.k3: Europe & Central Asia 2024",
+    "value": "74,443"
+   },
+   {
+    "fact": "c04-2.k3: Upper middle income 2015",
+    "value": "667,902"
+   },
+   {
+    "fact": "c04-2.k3: Upper middle income 2024",
+    "value": "384,951"
+   },
+   {
+    "fact": "c04-2.k3: High income 2015",
+    "value": "86,935"
+   },
+   {
+    "fact": "c04-2.k3: High income 2024",
+    "value": "64,707"
+   },
+   {
+    "fact": "c04-2.k3: North America 2015",
+    "value": "28,896"
+   },
+   {
+    "fact": "c04-2.k3: North America 2024",
+    "value": "25,634"
+   },
+   {
+    "fact": "c04-2.k4: World 2015",
+    "value": "2.79 million"
+   },
+   {
+    "fact": "c04-2.k4: World 2024",
+    "value": "2.27 million"
+   },
+   {
+    "fact": "c04-2.k4: Sub-Saharan Africa 2015",
+    "value": "1,100,109"
+   },
+   {
+    "fact": "c04-2.k4: Sub-Saharan Africa 2024",
+    "value": "1,123,243"
+   },
+   {
+    "fact": "c04-2.k4: Low income 2015",
+    "value": "513,861"
+   },
+   {
+    "fact": "c04-2.k4: Low income 2024",
+    "value": "537,523"
+   },
+   {
+    "fact": "c04-2.k4: Lower middle income 2015",
+    "value": "1.77 million"
+   },
+   {
+    "fact": "c04-2.k4: Lower middle income 2024",
+    "value": "1.39 million"
+   },
+   {
+    "fact": "c04-2.k4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "502,865"
+   },
+   {
+    "fact": "c04-2.k4: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "418,109"
+   },
+   {
+    "fact": "c04-2.k4: East Asia & Pacific 2015",
+    "value": "264,473"
+   },
+   {
+    "fact": "c04-2.k4: East Asia & Pacific 2024",
+    "value": "140,695"
+   },
+   {
+    "fact": "c04-2.k5: countries",
+    "value": "196"
+   },
+   {
+    "fact": "c04-2.k5: beta",
+    "value": "−0.0047"
+   },
+   {
+    "fact": "c04-2.k5: beta p-value",
+    "value": "0.0051"
+   },
+   {
+    "fact": "c04-2.k5: r squared",
+    "value": "0.034"
+   },
+   {
+    "fact": "c04-2.k5: cv 2015",
+    "value": "1.094"
+   },
+   {
+    "fact": "c04-2.k5: cv 2023",
+    "value": "1.018"
+   },
+   {
+    "fact": "c04-2.k9: World 2015",
+    "value": "31.5"
+   },
+   {
+    "fact": "c04-2.k9: World 2024",
+    "value": "27.7"
+   },
+   {
+    "fact": "c04-2.k9: Sub-Saharan Africa 2015",
+    "value": "54.2"
+   },
+   {
+    "fact": "c04-2.k9: Sub-Saharan Africa 2024",
+    "value": "47.1"
+   },
+   {
+    "fact": "c04-2.k9: Low income 2015",
+    "value": "55.2"
+   },
+   {
+    "fact": "c04-2.k9: Low income 2024",
+    "value": "46.7"
+   },
+   {
+    "fact": "c04-2.k9: South Asia 2015",
+    "value": "35.2"
+   },
+   {
+    "fact": "c04-2.k9: South Asia 2024",
+    "value": "23.2"
+   },
+   {
+    "fact": "c04-2.k9: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "39.8"
+   },
+   {
+    "fact": "c04-2.k9: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "32.0"
+   },
+   {
+    "fact": "c04-2.k9: Lower middle income 2015",
+    "value": "41.3"
+   },
+   {
+    "fact": "c04-2.k9: Lower middle income 2024",
+    "value": "33.1"
+   },
+   {
+    "fact": "c04-2.k9: East Asia & Pacific 2015",
+    "value": "13.3"
+   },
+   {
+    "fact": "c04-2.k9: East Asia & Pacific 2024",
+    "value": "10.7"
+   },
+   {
+    "fact": "c04-2.k11: gini 2015",
+    "value": "0.464"
+   },
+   {
+    "fact": "c04-2.k11: gini 2024",
+    "value": "0.497"
+   },
+   {
+    "fact": "c04-2.k11: theil_t 2015",
+    "value": "0.361"
+   },
+   {
+    "fact": "c04-2.k11: theil_t 2024",
+    "value": "0.422"
+   },
+   {
+    "fact": "c04-2.k11: cv 2015",
+    "value": "0.909"
+   },
+   {
+    "fact": "c04-2.k11: cv 2024",
+    "value": "1.026"
+   },
+   {
+    "fact": "c04-2.k11: countries 2024",
+    "value": "196"
+   },
+   {
+    "fact": "c04-2.k11: between-region share of Theil 2015",
+    "value": "75.3"
+   },
+   {
+    "fact": "c04-2.k11: between-region share of Theil 2024",
+    "value": "74.9"
+   },
+   {
+    "fact": "c04-2.k10: World 2015",
+    "value": "73"
+   },
+   {
+    "fact": "c04-2.k10: World 2023",
+    "value": "72"
+   },
+   {
+    "fact": "c04-2.k10: countries reporting 2023",
+    "value": "193"
+   },
+   {
+    "fact": "c04-2.k10: Sub-Saharan Africa 2015",
+    "value": "49"
+   },
+   {
+    "fact": "c04-2.k10: Sub-Saharan Africa 2023",
+    "value": "53"
+   },
+   {
+    "fact": "c04-2.k10: Europe & Central Asia 2015",
+    "value": "80"
+   },
+   {
+    "fact": "c04-2.k10: Europe & Central Asia 2023",
+    "value": "82"
+   },
+   {
+    "fact": "c04-2.k10: Low income 2023",
+    "value": "51"
+   },
+   {
+    "fact": "c04-2.k10: Middle East, North Africa, Afghanistan & Pakistan 2023",
+    "value": "66"
+   },
+   {
+    "fact": "c04-2.k10: East Asia & Pacific 2023",
+    "value": "85"
+   },
+   {
+    "fact": "c04-2.k10: Latin America & Caribbean 2023",
+    "value": "78"
+   },
+   {
+    "fact": "c04-2.k10: Upper middle income 2023",
+    "value": "83"
+   },
+   {
+    "fact": "c04-2.k10: High income 2023",
+    "value": "84"
+   },
+   {
+    "fact": "c04-2.k10: North America 2023",
+    "value": "84"
+   },
+   {
+    "fact": "c04-2.k10: South Asia 2015",
+    "value": "72"
+   },
+   {
+    "fact": "c04-2.k10: South Asia 2023",
+    "value": "69"
+   },
+   {
+    "fact": "c04-2.k10: Lower middle income 2015",
+    "value": "68"
+   },
+   {
+    "fact": "c04-2.k10: Lower middle income 2023",
+    "value": "66"
+   },
+   {
+    "fact": "c04-2.k12: countries",
+    "value": "193"
+   },
+   {
+    "fact": "c04-2.k12: spearman_level",
+    "value": "−0.701"
+   },
+   {
+    "fact": "c04-2.k12: kendall_level",
+    "value": "−0.518"
+   },
+   {
+    "fact": "c04-2.k12: spearman_change",
+    "value": "−0.178"
+   },
+   {
+    "fact": "c04-2.k12: kendall_change",
+    "value": "−0.128"
+   }
+  ],
+  "figures": [
+   "c04-2.r2",
+   "c04-2.r1",
+   "c04-2.k3"
+  ],
+  "proposals": [
+   "Governments of Sub-Saharan Africa and the low-income countries, with their development partners, should give care around birth and in the first month of life a larger share of child-health budgets, since neonatal deaths rose in number in both from 2015 to 2024 and the pace required to reach 12 per 1,000 in Sub-Saharan Africa is 8.42 times the pace observed.",
+   "Development partners should weigh their support for child survival by the number of deaths as well as by rates, since Sub-Saharan Africa's share of the world's under-five deaths rose from about half in 2015 to about three in five in 2024 while its rate fell by only 1.53 points a year.",
+   "The UN Inter-agency Group for Child Mortality Estimation, as custodian, should publish for each country whether it has already reached each threshold or is projected to, and the year of the last data its estimate rests on, since the trend classes join the two and the latest values for many countries are projections.",
+   "National statistical offices and health ministries in the countries classed as stagnating or regressing should strengthen the registration of births and deaths, so that the rise or stall the model reports can be confirmed and its causes traced before 2030.",
+   "Governments of the Middle East, North Africa, Afghanistan and Pakistan region and of the lower-middle-income countries should set national milestones for neonatal mortality, since their under-five rates make moderate progress while their neonatal rates lag, the region's required pace being 3.82 times its observed pace."
+  ],
+  "gaps": "The estimates are modelled for every country and year; where civil registration is incomplete the latest values are projections from older surveys and censuses, so the trend classes may change when new data arrive. The trend classes join countries already below a threshold with those projected to cross it, so the shelf cannot give an exact count of countries that have reached 12 or 25. The target's first clause, the end of preventable deaths, has no measure here: the shelf holds no deaths by cause and no measure of which deaths could have been prevented. There is no breakdown by sex, wealth, residence or place within a country, so the section cannot say whether national averages below a threshold hide groups above it. The shelf gives no number of births by region, so the rise in neonatal deaths in Sub-Saharan Africa can be read only as births growing faster than risk declined, and stillbirths, which the target does not name, are not covered.",
+  "series": [
+   "SH.DYN.NMRT",
+   "SH.DYN.MORT",
+   "SH.DTH.NMRT",
+   "SH.DTH.MORT",
+   "SP.DYN.IMRT.IN",
+   "SH_UHC_SCI_RMNCH"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 3071,
+  "claims": 218
+ }
+}

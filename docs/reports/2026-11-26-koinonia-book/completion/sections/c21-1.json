@@ -1,0 +1,70 @@
+{
+ "text": "Crossing a poverty line and moving up the income distribution describe different changes in a household's circumstances. In Latin America & Caribbean, the share below the international extreme poverty line fell over the period examined. The average shortfall from that line also declined when measured across the entire population. The shelf supplies no regional Gini index or regional growth rate for the poorer two fifths of the population. Brazil provides a national example for those distributional measures. It shows how the additional questions can be investigated where a survey is available.\n\nThe regional poverty headcount fell from 6% in 2015 to 4.3% in 2024. The world estimate moved from 13.4% to 10.1% over the same period. The regional series uses the World Bank's international extreme poverty line at common purchasing power. Its current price basis and line differ from the historical wording in the target. The headcount tells how many people fell on one side of the threshold. A household just below the line carries the same weight in that count as a household substantially below it. A reduction therefore supplies evidence that extreme poverty became less prevalent under this definition while leaving its severity open.\n\nThe poverty gap supplies some of the missing information. In the same years, the regional gap fell from 2% to 1.5% of the line. For each person below the line the calculation considers the distance from the line, while people above it contribute a zero shortfall. The average is taken across the whole population. It can fall because fewer people live below the line, because their resources have moved closer to the threshold, or through both channels. The endpoint comparisons do not separately identify those contributions. Nor does the gap directly give the budget of an actual transfer programme, which would depend on eligibility, delivery and changes in household circumstances.\n\nFor Brazil the Gini index moved from 51.9 in 2015 to 50.3 in 2024. A lower index describes a less unequal measured distribution on this summary measure. The comparison does not locate the households whose relative positions changed. Different distributions can produce the same Gini index, and income from the very top can be difficult to represent reliably in a household survey. Comparisons also depend on whether incomes are measured before or after taxes and transfers and on whether survey definitions have changed. The regional headcount and the national Gini therefore establish results at different geographic levels.\n\nBrazil's annualised real growth in per-person survey income or consumption among the bottom two fifths was 4.8% for the interval ending in 2024. Income growth within the group is directly relevant to shared prosperity. The target also compares this growth with the national average. A positive growth rate for poorer households can coexist with faster growth elsewhere in the distribution. The comparison would require growth for the full population from the identical survey pair. The published endpoint labels a period comparison and should travel with both survey dates when the number is used in a national policy discussion.\n\nThe latest reporting year illustrates how easily a regional story can be overstated. National Gini observations appear for 4 countries worldwide in 2025; the bottom-group growth series has entries for 3 worldwide in 2025. Those figures refer to the shelf, regardless of geography, and indicate how little information is available at its newest edge. A country missing from that year may have an earlier household survey. An index computed by averaging national Ginis would also miss differences in living standards between countries, even if every national survey were current.\n\nFiscal policy enters the goals as a possible means of reducing inequality. The observed changes alone provide no attribution to a particular tax or social protection programme. A national distributional assessment could examine incomes for the same households before and after specified taxes and transfers and disclose assumptions on benefits in kind and consumption taxes. Combining that exercise with poverty headcounts and gaps would show which households gained, how close they remained to the poverty line and whether measured inequality also changed. Until such evidence is available, the regional conclusion concerns lower poverty and a narrower aggregate shortfall.",
+ "claims": [
+  {
+   "fact": "c21-1.k1: Latin America & Caribbean 2015",
+   "value": "6"
+  },
+  {
+   "fact": "c21-1.k1: Latin America & Caribbean 2024",
+   "value": "4.3"
+  },
+  {
+   "fact": "c21-1.k1: World 2015",
+   "value": "13.4"
+  },
+  {
+   "fact": "c21-1.k1: World 2024",
+   "value": "10.1"
+  },
+  {
+   "fact": "c21-1.k4: Latin America & Caribbean 2015",
+   "value": "2"
+  },
+  {
+   "fact": "c21-1.k4: Latin America & Caribbean 2024",
+   "value": "1.5"
+  },
+  {
+   "fact": "c21-1.k5: base_value",
+   "value": "51.9"
+  },
+  {
+   "fact": "c21-1.k5: latest_value",
+   "value": "50.3"
+  },
+  {
+   "fact": "c21-1.k6: latest_value",
+   "value": "4.8"
+  },
+  {
+   "fact": "c21-1.k2: countries reporting 2025",
+   "value": "4"
+  },
+  {
+   "fact": "c21-1.k3: countries reporting 2025",
+   "value": "3"
+  }
+ ],
+ "figures": [
+  "c21-1.k1",
+  "c21-1.k4"
+ ],
+ "proposals": [
+  "National statistical offices should release matched growth estimates for poorer households and the whole population, identifying both survey years and the welfare concept.",
+  "Finance ministries should publish distributional assessments of taxes and transfers alongside poverty gaps and headcounts when attributing changes to fiscal policy."
+ ],
+ "gaps": "The shelf has no regional Gini or bottom-group growth aggregate. Brazil supplies a national illustration, and the figures do not reveal whether policies caused the changes or whether regional inequality fell.",
+ "series": [
+  "SI.POV.DDAY",
+  "SI.POV.GINI",
+  "SI.SPR.PC40.ZG",
+  "SI.POV.GAPS"
+ ],
+ "by": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

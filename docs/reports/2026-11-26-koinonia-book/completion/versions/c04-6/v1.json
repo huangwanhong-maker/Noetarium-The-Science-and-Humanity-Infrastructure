@@ -1,0 +1,369 @@
+{
+ "digest": "9e4c220b45a6afe6",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 3.6 was the only target of Goal 3 due in 2020, and it asked for a halving.** Its text reads: by 2020, halve the number of global deaths and injuries from road traffic accidents. The deadline has passed, and the question is whether it was met. The shelf holds one series for the target, the WHO's estimate of mortality caused by road traffic injury per 100,000 people (SH.STA.TRAF.P5), which is a rate where the target speaks of a number. The section reads the halving as a fall to half the 2015 world rate, 8.5 per 100,000, and tests it twice with the society's tool of required pace: by the target's own deadline of 2020, and by 2030, the year to which the United Nations General Assembly carried the same goal when it proclaimed a second decade of action for road safety. The series is modelled for 183 countries in every year and ends in 2019, so the section measures progress over four years, from 2015 to 2019, and says nothing about 2020 itself. Because population grew over those years, a falling rate is compatible with a rising number of deaths; the shelf holds no count of road deaths with which to settle that.\n\n**The world's rate barely moved, and the target was not met.** The world's road traffic mortality rate was 17.0 per 100,000 people in 2015 and 16.75 in 2019. That is a compound rate of −0.37% a year, and on that trend the world would stand at about 16.1 in 2030. Against half the 2015 rate, the world's ratio is 0.107, the class of marginal progress, just above the floor of a tenth: the trend would cover about a tenth of the distance to a halving by 2030, let alone by 2020. The required-pace tool makes the scale of the shortfall plain. From 16.75 in 2019, reaching 8.5 by 2020 would have needed a fall of 8.25 points in a single year; the world fell by 0.062 points a year from 2015 to 2019, so the pace required was 133 times the pace observed. Measured against 2030, the required fall is 0.75 points a year, about 12 times the observed pace. The rate the target implies was out of reach by 2020 on any reading, and on its trend the world will not reach it by 2030 either.\n\n**Rates fell in the richer regions and rose in the poorest.** Europe and Central Asia fell fastest, from 9.24 to 7.45, a compound rate of −5.25% a year; on that trend it would reach about 4.11 by 2030, below half its own 2015 rate, the only aggregate whose trend would halve its own level. The high-income group fell from 9.33 to 8.73, at −1.64% a year, towards about 7.28; Latin America and the Caribbean from 18.3 to 17.3, at −1.41% a year, towards about 14.8; the upper-middle-income group from 17.9 to 17.2, at −1.10% a year, towards about 15.2; East Asia and Pacific from 17.0 to 16.5, at −0.775% a year, towards about 15.2; and the region of the Middle East, North Africa, Afghanistan and Pakistan from 17.3 to 17.0, at −0.446% a year, towards about 16.2. The lower-middle-income group stood still, from 17.5 to 17.4, a compound rate of −0.057% a year, the class of stagnation, and South Asia was unchanged at 15.6, with a rate of 0.043% a year. Rates rose in Sub-Saharan Africa, from 26.8 to 27.4, at 0.57% a year, towards about 29.2 in 2030; in the low-income group from 27.7 to 28.7, at 0.865% a year, towards about 31.5; and in North America from 11.5 to 11.9, at 1.01% a year, towards about 13.3. North America is the only high-income region whose rate rose. The highest rates in the world were also those that rose, so that a person in Sub-Saharan Africa or a low-income country faced, in 2019, a risk of dying on the roads three to four times that of a person in Europe and Central Asia or the high-income group, and the ratio was wider than in 2015.\n\n**Countries drew apart.** The convergence tool, run on the logarithm of the rate across 182 countries from 2015 to 2019, finds a slope of the annual change on the 2015 level of 0.031, with a p-value of 0.0058 and an R² of 0.108. The slope is positive and distinguished from zero: countries that started with higher rates saw them fall by less or rise by more, so that levels drew apart. The coefficient of variation rose from 0.538 to 0.625. The divergence is significant at the one per cent level, and the starting level explains about a tenth of the differences in later change; the remaining differences arise from what happened in each country, which the bench does not observe.\n\n**Country by country, the classes split almost evenly by population.** Because a halving is relative to each country's own level, the bench classes countries by the pace of their rate alone. Of 182 countries assessed, 67 are in the fastest class, holding 20.8% of the population of the countries assessed; 7 make moderate progress (20.7%), 19 marginal progress (12.6%), 17 stagnate (22.95%) and 72 regress (22.9%). The classes describe pace without a target, so the fastest class does not mean that a country halved its rate. The striking result is the size of the two weakest classes: 72 countries, more than in any other class, saw their rate rise, and together with the 17 that stagnated they hold close to half the population assessed. The seven countries making moderate progress hold a fifth of the population assessed, which shows how a handful of populous countries weigh on the world's aggregate; the shelf's classes do not name them.\n\n**The series rests on a model where deaths go unregistered.** Road traffic deaths are counted best where deaths are registered with their cause. The shelf's measure of that, the completeness of death registration with cause-of-death information (SP.REG.DTHS.ZS), was 66.9% for the world in 2015, near complete in North America (100), the high-income group (99.2%) and Europe and Central Asia (98.1%), 92.8% in Latin America and the Caribbean, 74.1% in the upper-middle-income group and 69.4% in East Asia and Pacific, and 10.0% in South Asia. The series has values for few countries after 2015, 13 in 2017. Where registration is incomplete, the WHO estimates road deaths by modelling them from other data, and those estimates carry wide uncertainty; the stagnation shown for South Asia, for instance, is a modelled result in a region where one death in ten was registered with its cause in 2015. The estimates for the regions with the highest rates, which are also among those with the least complete registration, are the least certain on the shelf.\n\n**What the target counted and what the shelf measures differ in three ways.** The target named deaths and injuries; the shelf measures deaths alone, so the half of the target concerned with injuries cannot be assessed. It named a number; the shelf gives a rate, and with populations growing in the regions where rates rose, the number of deaths there would have risen faster than the rate. It named 2020; the shelf ends in 2019, before the year in which lockdowns changed traffic in many countries. None of these differences could reverse the verdict. Even a world whose rate had fallen to half by 2020 would have needed a fall in 2020 more than a hundred times the yearly pace of 2015 to 2019.\n\n**The 2020 target was missed, and the 2030 goal is out of reach on present trends.** The world's rate fell by about one and a half per cent in four years, and on its trend would be about 16.1 per 100,000 in 2030 against a halving to 8.5. Only Europe and Central Asia is on a course that would halve its own rate by 2030; the rates of Sub-Saharan Africa, the low-income group and North America rose, those of South Asia and the lower-middle-income group stood still, and countries drew apart. The evidence supports a verdict of failure on the target's own terms and of widening inequality in the risk of death on the roads.",
+  "claims": [
+   {
+    "fact": "c04-6.r1: countries reporting 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c04-6.r2: World 2015",
+    "value": "17.0"
+   },
+   {
+    "fact": "c04-6.r2: World 2019",
+    "value": "16.75"
+   },
+   {
+    "fact": "c04-6.r4: World rate",
+    "value": "−0.37"
+   },
+   {
+    "fact": "c04-6.r4: World expected 2030",
+    "value": "16.1"
+   },
+   {
+    "fact": "c04-6.r4: World ratio",
+    "value": "0.107"
+   },
+   {
+    "fact": "c04-6.r4: World trend",
+    "value": "marginal progress"
+   },
+   {
+    "fact": "c04-6.k1: target",
+    "value": "8.5"
+   },
+   {
+    "fact": "c04-6.k1: latest_value",
+    "value": "16.75"
+   },
+   {
+    "fact": "c04-6.k1: required_change_per_year",
+    "value": "−8.25"
+   },
+   {
+    "fact": "c04-6.k1: observed_change_per_year",
+    "value": "−0.062"
+   },
+   {
+    "fact": "c04-6.k1: ratio_required_to_observed",
+    "value": "133"
+   },
+   {
+    "fact": "c04-6.k2: required_change_per_year",
+    "value": "−0.75"
+   },
+   {
+    "fact": "c04-6.k2: ratio_required_to_observed",
+    "value": "12"
+   },
+   {
+    "fact": "c04-6.r2: Europe & Central Asia 2015",
+    "value": "9.24"
+   },
+   {
+    "fact": "c04-6.r2: Europe & Central Asia 2019",
+    "value": "7.45"
+   },
+   {
+    "fact": "c04-6.r4: Europe & Central Asia rate",
+    "value": "−5.25"
+   },
+   {
+    "fact": "c04-6.r4: Europe & Central Asia expected 2030",
+    "value": "4.11"
+   },
+   {
+    "fact": "c04-6.r2: High income 2015",
+    "value": "9.33"
+   },
+   {
+    "fact": "c04-6.r2: High income 2019",
+    "value": "8.73"
+   },
+   {
+    "fact": "c04-6.r4: High income rate",
+    "value": "−1.64"
+   },
+   {
+    "fact": "c04-6.r4: High income expected 2030",
+    "value": "7.28"
+   },
+   {
+    "fact": "c04-6.r2: Latin America & Caribbean 2015",
+    "value": "18.3"
+   },
+   {
+    "fact": "c04-6.r2: Latin America & Caribbean 2019",
+    "value": "17.3"
+   },
+   {
+    "fact": "c04-6.r4: Latin America & Caribbean rate",
+    "value": "−1.41"
+   },
+   {
+    "fact": "c04-6.r4: Latin America & Caribbean expected 2030",
+    "value": "14.8"
+   },
+   {
+    "fact": "c04-6.r2: Upper middle income 2015",
+    "value": "17.9"
+   },
+   {
+    "fact": "c04-6.r2: Upper middle income 2019",
+    "value": "17.2"
+   },
+   {
+    "fact": "c04-6.r4: Upper middle income rate",
+    "value": "−1.10"
+   },
+   {
+    "fact": "c04-6.r4: Upper middle income expected 2030",
+    "value": "15.2"
+   },
+   {
+    "fact": "c04-6.r2: East Asia & Pacific 2015",
+    "value": "17.0"
+   },
+   {
+    "fact": "c04-6.r2: East Asia & Pacific 2019",
+    "value": "16.5"
+   },
+   {
+    "fact": "c04-6.r4: East Asia & Pacific rate",
+    "value": "−0.775"
+   },
+   {
+    "fact": "c04-6.r4: East Asia & Pacific expected 2030",
+    "value": "15.2"
+   },
+   {
+    "fact": "c04-6.r2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "17.3"
+   },
+   {
+    "fact": "c04-6.r2: Middle East, North Africa, Afghanistan & Pakistan 2019",
+    "value": "17.0"
+   },
+   {
+    "fact": "c04-6.r4: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "−0.446"
+   },
+   {
+    "fact": "c04-6.r4: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "16.2"
+   },
+   {
+    "fact": "c04-6.r2: Lower middle income 2015",
+    "value": "17.5"
+   },
+   {
+    "fact": "c04-6.r2: Lower middle income 2019",
+    "value": "17.4"
+   },
+   {
+    "fact": "c04-6.r4: Lower middle income rate",
+    "value": "−0.057"
+   },
+   {
+    "fact": "c04-6.r4: Lower middle income trend",
+    "value": "stagnation"
+   },
+   {
+    "fact": "c04-6.r2: South Asia 2015",
+    "value": "15.6"
+   },
+   {
+    "fact": "c04-6.r2: South Asia 2019",
+    "value": "15.6"
+   },
+   {
+    "fact": "c04-6.r4: South Asia rate",
+    "value": "0.043"
+   },
+   {
+    "fact": "c04-6.r2: Sub-Saharan Africa 2015",
+    "value": "26.8"
+   },
+   {
+    "fact": "c04-6.r2: Sub-Saharan Africa 2019",
+    "value": "27.4"
+   },
+   {
+    "fact": "c04-6.r4: Sub-Saharan Africa rate",
+    "value": "0.57"
+   },
+   {
+    "fact": "c04-6.r4: Sub-Saharan Africa expected 2030",
+    "value": "29.2"
+   },
+   {
+    "fact": "c04-6.r2: Low income 2015",
+    "value": "27.7"
+   },
+   {
+    "fact": "c04-6.r2: Low income 2019",
+    "value": "28.7"
+   },
+   {
+    "fact": "c04-6.r4: Low income rate",
+    "value": "0.865"
+   },
+   {
+    "fact": "c04-6.r4: Low income expected 2030",
+    "value": "31.5"
+   },
+   {
+    "fact": "c04-6.r2: North America 2015",
+    "value": "11.5"
+   },
+   {
+    "fact": "c04-6.r2: North America 2019",
+    "value": "11.9"
+   },
+   {
+    "fact": "c04-6.r4: North America rate",
+    "value": "1.01"
+   },
+   {
+    "fact": "c04-6.r4: North America expected 2030",
+    "value": "13.3"
+   },
+   {
+    "fact": "c04-6.r3: countries",
+    "value": "182"
+   },
+   {
+    "fact": "c04-6.r3: beta",
+    "value": "0.031"
+   },
+   {
+    "fact": "c04-6.r3: beta p-value",
+    "value": "0.0058"
+   },
+   {
+    "fact": "c04-6.r3: r squared",
+    "value": "0.108"
+   },
+   {
+    "fact": "c04-6.r3: cv 2015",
+    "value": "0.538"
+   },
+   {
+    "fact": "c04-6.r3: cv 2019",
+    "value": "0.625"
+   },
+   {
+    "fact": "c04-6.k3: countries assessed",
+    "value": "182"
+   },
+   {
+    "fact": "c04-6.k3: countries on track or target met",
+    "value": "67"
+   },
+   {
+    "fact": "c04-6.k3: population share on track or target met",
+    "value": "20.8"
+   },
+   {
+    "fact": "c04-6.k3: countries moderate progress, but acceleration needed",
+    "value": "7"
+   },
+   {
+    "fact": "c04-6.k3: population share moderate progress, but acceleration needed",
+    "value": "20.7"
+   },
+   {
+    "fact": "c04-6.k3: countries marginal progress, and significant acceleration needed",
+    "value": "19"
+   },
+   {
+    "fact": "c04-6.k3: population share marginal progress, and significant acceleration needed",
+    "value": "12.6"
+   },
+   {
+    "fact": "c04-6.k3: countries stagnation",
+    "value": "17"
+   },
+   {
+    "fact": "c04-6.k3: population share stagnation",
+    "value": "22.95"
+   },
+   {
+    "fact": "c04-6.k3: countries regression",
+    "value": "72"
+   },
+   {
+    "fact": "c04-6.k3: population share regression",
+    "value": "22.9"
+   },
+   {
+    "fact": "c04-6.k4: World 2015",
+    "value": "66.9"
+   },
+   {
+    "fact": "c04-6.k4: North America 2015",
+    "value": "100"
+   },
+   {
+    "fact": "c04-6.k4: High income 2015",
+    "value": "99.2"
+   },
+   {
+    "fact": "c04-6.k4: Europe & Central Asia 2015",
+    "value": "98.1"
+   },
+   {
+    "fact": "c04-6.k4: Latin America & Caribbean 2015",
+    "value": "92.8"
+   },
+   {
+    "fact": "c04-6.k4: Upper middle income 2015",
+    "value": "74.1"
+   },
+   {
+    "fact": "c04-6.k4: East Asia & Pacific 2015",
+    "value": "69.4"
+   },
+   {
+    "fact": "c04-6.k4: South Asia 2015",
+    "value": "10.0"
+   },
+   {
+    "fact": "c04-6.k4: countries reporting 2017",
+    "value": "13"
+   }
+  ],
+  "figures": [
+   "c04-6.r2",
+   "c04-6.r4"
+  ],
+  "proposals": [
+   "The WHO, as custodian of indicator 3.6.1, should publish estimates beyond 2019 together with the number of road traffic deaths and injuries by country and region, since the target named numbers of deaths and injuries and the shelf holds only a death rate ending in 2019.",
+   "Governments of Sub-Saharan Africa and the low-income countries, with development partners, should set national targets for halving road traffic deaths by 2030 and fund their road safety plans accordingly, since their rates, the highest in the world, rose from 2015 to 2019 (to 27.4 and 28.7 per 100,000) and countries drew apart.",
+   "National statistical offices and health ministries, above all in South Asia, should extend the registration of deaths with their cause, since in 2015 only 10.0% of deaths in South Asia were so registered and the road death rates of the regions with the highest risk are modelled with the widest uncertainty.",
+   "Governments of North America should examine why their road traffic mortality rose from 11.5 to 11.9 per 100,000 while every other high-income aggregate fell, and report the result with the next estimates."
+  ],
+  "gaps": "The target names numbers of deaths and injuries, and the shelf holds only a death rate per 100,000 people: injuries are not measured at all, and without population by region the number of deaths cannot be derived, so the section cannot say whether the number fell or rose. The series ends in 2019, before the target's deadline, and is modelled for most countries; completeness of death registration is on the shelf for 2015 alone in most aggregates and for few countries afterwards. The bench takes one target for every unit, so the halving is tested formally only for the world, and countries are classed by pace without a target. The shelf holds no breakdown by road user (pedestrians, cyclists, motorcyclists, occupants), age or sex, and no measure of the risk factors or policies (speed, helmets, seat belts, alcohol, vehicle standards) that the target's means would address.",
+  "series": [
+   "SH.STA.TRAF.P5",
+   "SP.REG.DTHS.ZS"
+  ]
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 1363 words where about 1900 were asked"
+  ],
+  "words": 1363,
+  "claims": 83
+ }
+}

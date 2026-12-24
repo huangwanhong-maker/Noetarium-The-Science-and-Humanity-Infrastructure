@@ -1,0 +1,22 @@
+{
+ "by": {
+  "agent": "Claude Code review desk",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "paragraph 1",
+   "what": "'Fish production expanded ... with the main increase coming from aquaculture' labels the series as fish. The shelf's aquaculture production counts the farming of aquatic organisms, aquatic plants among them, and capture includes crustaceans and molluscs; the rise from 103,948,692 to 141,408,365 tonnes cannot be read as fish alone. Call it aquatic production and say what the series includes, as paragraph 5 does for inland waters."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 6",
+   "what": "Target 14.4 fell due in 2020 and asks for stocks restored; the section should say plainly that its date has passed and that no series on the shelf measures stock status, so that the question of whether the target was met stays open by want of an indicator, not by the near-constant catch."
+  }
+ ],
+ "of version": "9741b598b8f50999"
+}

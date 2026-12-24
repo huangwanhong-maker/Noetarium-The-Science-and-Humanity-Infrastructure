@@ -1,0 +1,281 @@
+{
+ "c13-1.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "NY.ADJ.DRES.GN.ZS"
+  },
+  "inputs": [
+   {
+    "code": "NY.ADJ.DRES.GN.ZS",
+    "sha256": "1357dff3462ba5da4b13ab4d61c6faac4722025ff91737871329318ee8e5b08f",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2021": 169
+  },
+  "summary": "Adjusted savings: natural resources depletion (% of GNI)\n\ncountries reporting in 2021: 169",
+  "figure": {
+   "kind": "lines",
+   "title": "Adjusted savings: natural resources depletion (% of GNI)",
+   "series": {}
+  },
+  "digest": "264fb7b552f6293e",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c13-1.k2": {
+  "tool": "coverage",
+  "params": {
+   "series": "NY.ADJ.DRES.GN.ZS"
+  },
+  "inputs": [
+   {
+    "code": "NY.ADJ.DRES.GN.ZS",
+    "sha256": "1357dff3462ba5da4b13ab4d61c6faac4722025ff91737871329318ee8e5b08f",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 170,
+   "countries reporting 2001": 168,
+   "countries reporting 2002": 170,
+   "countries reporting 2003": 171,
+   "countries reporting 2004": 171,
+   "countries reporting 2005": 172,
+   "countries reporting 2006": 175,
+   "countries reporting 2007": 175,
+   "countries reporting 2008": 175,
+   "countries reporting 2009": 176,
+   "countries reporting 2010": 176,
+   "countries reporting 2011": 179,
+   "countries reporting 2012": 177,
+   "countries reporting 2013": 178,
+   "countries reporting 2014": 179,
+   "countries reporting 2015": 179,
+   "countries reporting 2016": 178,
+   "countries reporting 2017": 178,
+   "countries reporting 2018": 179,
+   "countries reporting 2019": 177,
+   "countries reporting 2020": 174,
+   "countries reporting 2021": 169,
+   "countries reporting in any year": 184
+  },
+  "summary": "Adjusted savings: natural resources depletion (% of GNI): countries reporting by year 2000: 170, 2001: 168, 2002: 170, 2003: 171, 2004: 171, 2005: 172, 2006: 175, 2007: 175, 2008: 175, 2009: 176, 2010: 176, 2011: 179, 2012: 177, 2013: 178, 2014: 179, 2015: 179, 2016: 178, 2017: 178, 2018: 179, 2019: 177, 2020: 174, 2021: 169; aggregates: none",
+  "figure": null,
+  "digest": "7cc11c7114421065",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c13-1.k3": {
+  "tool": "breaks",
+  "params": {
+   "series": "NY.ADJ.DRES.GN.ZS",
+   "unit": "BRA"
+  },
+  "inputs": [
+   {
+    "code": "NY.ADJ.DRES.GN.ZS",
+    "sha256": "1357dff3462ba5da4b13ab4d61c6faac4722025ff91737871329318ee8e5b08f",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "break 1": 2009,
+   "break 2": 2010,
+   "break 3": 2021,
+   "mean annual change 2001-2008": 0.18818,
+   "mean annual change 2009-2009": -1.53058,
+   "mean annual change 2010-2020": 0.01055,
+   "mean annual change 2021-2021": 2.4326
+  },
+  "summary": "Breaks in the annual change of Adjusted savings: natural resources depletion (% of GNI) for Brazil: 2009, 2010, 2021; segments: 2001-2008 mean change 0.1882; 2009-2009 mean change -1.531; 2010-2020 mean change 0.01055; 2021-2021 mean change 2.433",
+  "figure": {
+   "kind": "lines",
+   "title": "Adjusted savings: natural resources depletion (% of GNI), Brazil",
+   "series": {
+    "Brazil": [
+     [
+      2000,
+      1.223207166418289
+     ],
+     [
+      2001,
+      1.210015400948395
+     ],
+     [
+      2002,
+      1.52060488297841
+     ],
+     [
+      2003,
+      1.366524690934137
+     ],
+     [
+      2004,
+      1.4122526738847658
+     ],
+     [
+      2005,
+      2.017600869279343
+     ],
+     [
+      2006,
+      2.22067398046623
+     ],
+     [
+      2007,
+      2.263780584891542
+     ],
+     [
+      2008,
+      2.7286578025747072
+     ],
+     [
+      2009,
+      1.1980734799981592
+     ],
+     [
+      2010,
+      1.6781411164888729
+     ],
+     [
+      2011,
+      2.175243977050702
+     ],
+     [
+      2012,
+      1.961477054532737
+     ],
+     [
+      2013,
+      1.78797181123262
+     ],
+     [
+      2014,
+      1.74979758692364
+     ],
+     [
+      2015,
+      1.112644558961667
+     ],
+     [
+      2016,
+      1.02883412080618
+     ],
+     [
+      2017,
+      1.249054091777894
+     ],
+     [
+      2018,
+      1.898754630677375
+     ],
+     [
+      2019,
+      1.759773050253885
+     ],
+     [
+      2020,
+      1.314163489667248
+     ],
+     [
+      2021,
+      3.74676225993476
+     ]
+    ]
+   }
+  },
+  "digest": "776d006b2ecb1b23",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c13-1.k4": {
+  "tool": "spread",
+  "params": {
+   "series": "NY.ADJ.DRES.GN.ZS",
+   "years": [
+    2015,
+    2021
+   ]
+  },
+  "inputs": [
+   {
+    "code": "NY.ADJ.DRES.GN.ZS",
+    "sha256": "1357dff3462ba5da4b13ab4d61c6faac4722025ff91737871329318ee8e5b08f",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "gini 2015": 0.6481,
+   "cv 2015": 1.7213,
+   "countries 2015": 179,
+   "gini 2021": 0.6032,
+   "cv 2021": 1.5975,
+   "countries 2021": 169
+  },
+  "summary": "Spread of Adjusted savings: natural resources depletion (% of GNI) among countries, population-weighted:\n2015: n 179, Gini 0.648, Theil nan, between regions nan%\n2021: n 169, Gini 0.603, Theil nan, between regions nan%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Adjusted savings: natural resources depletion (% of GNI)",
+   "series": {
+    "gini": [
+     [
+      2015,
+      0.6481344336455224
+     ],
+     [
+      2021,
+      0.6032092316848359
+     ]
+    ],
+    "cv": [
+     [
+      2015,
+      1.721277562561054
+     ],
+     [
+      2021,
+      1.5974706009233022
+     ]
+    ]
+   }
+  },
+  "digest": "413d365add47aa2b",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "digest": "62409e661ba0f802",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 10.2 asks for the social, economic and political inclusion of all by 2030, whatever their age, sex, disability, race, ethnicity, origin, religion or status.** Its indicator is the share of people living below half the median income, a measure of relative poverty: it counts those whose living standard falls far below that of the typical person in their own country, and it rises or falls with the distance between the bottom and the middle, whatever the country's average income. The shelf holds the series from the World Bank's household surveys, measured as income in some countries and consumption in others. It compiles no aggregate, and its coverage thins in the latest years: 87 countries reported in 2015, 93 in 2018, 73 in 2022, 60 in 2023, 26 in 2024 and 4 in 2025, with 168 countries reporting in some year. The target names no number, so this section reads it by direction and pace, a fall being progress.\n\n**In a fixed panel of countries, relative poverty fell slightly.** Among the 57 countries that report the share in both 2015 and 2022, the unweighted mean fell from 13.56% to 12.74% of the population, a mean change of −0.81 percentage points and a median change of −0.5 points; 35 of the 57 recorded a decline, and the rest a rise or no change. The societal poverty line, which the World Bank sets partly by the median of each country's distribution and so also measures poverty relative to a country's own standard, tells the same story in the same 57 countries: its headcount fell from 20.28% to 19.01% on average, a median change of −1.2 points, with 40 recording a decline.\n\n**The fall began before the pandemic and slowed after it.** From 2015 to 2019, across a panel of 65 countries, the mean share below half the median fell from 13.03% to 12.59%, a median change of −0.4 points, with 34 of the 65 recording a decline. From 2019 to 2022, across 54 countries, it fell from 13.02% to 12.82%, a median change of −0.35 points, with 29 of the 54 recording a decline. The panels differ in membership, so the periods are compared only in direction: in both, relative poverty fell in a little over half the countries compared, and the mean fall was smaller in the later period, which includes the years of the COVID-19 pandemic. A fall in a relative measure can come from gains at the bottom or from losses in the middle, and the series cannot tell which.\n\n**Classed by pace, more people live where relative poverty fell fast than where it rose.** Under the United Nations Statistics Division's floors for a series meant to fall and lacking a target, a compound decline of 2% a year or more is classed as on track. Of 111 countries assessed from 2015 to their latest year, 40, holding 57.1% of the assessed population, cut the share at that pace or faster; 13 (7.5% of the population) at a moderate pace; 8 (7.4%) at a marginal pace; 12 (5.4%) stagnated; and 38, holding 22.6%, saw it rise. The rising group is large in number of countries, a third of those assessed, and smaller in people.\n\n**Countries did not converge.** Regressing each country's annual change in the logarithm of the share from 2015 to 2022 on its 2015 level, across 57 countries, gives a slope of −0.0202 with a p-value of 0.264 and an R² of 0.051, a slope not distinguished from zero; the coefficient of variation across countries moved from 0.362 to 0.369. Countries with high relative poverty in 2015 did not reduce it measurably faster than the others.\n\n**The two relative measures move together closely.** Across the same 57 countries, the rank correlation between the change in the share below half the median and the change in the societal poverty headcount from 2015 to 2022 was 0.666 by Spearman's measure, and between their 2022 levels 0.690. The association is expected, since both lines are tied to the median; it shows that the direction of change holds under both definitions.\n\n**What the evidence shows, and what it leaves aside.** Relative poverty, measured by income or consumption, fell modestly in most countries that can be compared, and rose in about a third of those assessed. The target's inclusion is wider than income: it names age, sex, disability, race, ethnicity, origin and religion, and asks for social and political as well as economic inclusion. None of these is visible in the series, which give no breakdown by any of the groups the target lists, and the fixed panel favours countries that survey every year, most of them in Latin America & Caribbean and Europe & Central Asia.",
+  "claims": [
+   {
+    "fact": "c11-2.r4: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c11-2.r4: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c11-2.r4: countries reporting 2022",
+    "value": "73"
+   },
+   {
+    "fact": "c11-2.r4: countries reporting 2023",
+    "value": "60"
+   },
+   {
+    "fact": "c11-2.r4: countries reporting 2024",
+    "value": "26"
+   },
+   {
+    "fact": "c11-2.r4: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c11-2.r4: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c11-2.k1: countries_in_panel",
+    "value": "57"
+   },
+   {
+    "fact": "c11-2.k1: mean_start",
+    "value": "13.56%"
+   },
+   {
+    "fact": "c11-2.k1: mean_end",
+    "value": "12.74%"
+   },
+   {
+    "fact": "c11-2.k1: mean_change",
+    "value": "-0.81"
+   },
+   {
+    "fact": "c11-2.k1: median_change",
+    "value": "-0.5"
+   },
+   {
+    "fact": "c11-2.k1: countries_with_decline",
+    "value": "35"
+   },
+   {
+    "fact": "c11-2.k2: countries_in_panel",
+    "value": "57"
+   },
+   {
+    "fact": "c11-2.k2: mean_start",
+    "value": "20.28%"
+   },
+   {
+    "fact": "c11-2.k2: mean_end",
+    "value": "19.01%"
+   },
+   {
+    "fact": "c11-2.k2: median_change",
+    "value": "-1.2"
+   },
+   {
+    "fact": "c11-2.k2: countries_with_decline",
+    "value": "40"
+   },
+   {
+    "fact": "c11-2.r2: countries assessed",
+    "value": "111"
+   },
+   {
+    "fact": "c11-2.r2: countries on track or target met",
+    "value": "40"
+   },
+   {
+    "fact": "c11-2.r2: population share on track or target met",
+    "value": "57.1%"
+   },
+   {
+    "fact": "c11-2.r2: countries moderate progress, but acceleration needed",
+    "value": "13"
+   },
+   {
+    "fact": "c11-2.r2: population share moderate progress, but acceleration needed",
+    "value": "7.5%"
+   },
+   {
+    "fact": "c11-2.r2: countries marginal progress, and significant acceleration needed",
+    "value": "8"
+   },
+   {
+    "fact": "c11-2.r2: population share marginal progress, and significant acceleration needed",
+    "value": "7.4%"
+   },
+   {
+    "fact": "c11-2.r2: countries stagnation",
+    "value": "12"
+   },
+   {
+    "fact": "c11-2.r2: population share stagnation",
+    "value": "5.4%"
+   },
+   {
+    "fact": "c11-2.r2: countries regression",
+    "value": "38"
+   },
+   {
+    "fact": "c11-2.r2: population share regression",
+    "value": "22.6%"
+   },
+   {
+    "fact": "c11-2.r3: countries",
+    "value": "57"
+   },
+   {
+    "fact": "c11-2.r3: beta",
+    "value": "-0.0202"
+   },
+   {
+    "fact": "c11-2.r3: beta p-value",
+    "value": "0.264"
+   },
+   {
+    "fact": "c11-2.r3: r squared",
+    "value": "0.051"
+   },
+   {
+    "fact": "c11-2.r3: cv 2015",
+    "value": "0.362"
+   },
+   {
+    "fact": "c11-2.r3: cv 2022",
+    "value": "0.369"
+   },
+   {
+    "fact": "c11-2.r5: countries",
+    "value": "57"
+   },
+   {
+    "fact": "c11-2.r5: spearman_change",
+    "value": "0.666"
+   },
+   {
+    "fact": "c11-2.r5: spearman_level",
+    "value": "0.690"
+   },
+   {
+    "fact": "c11-2.k3: countries_in_panel",
+    "value": "65"
+   },
+   {
+    "fact": "c11-2.k3: mean_start",
+    "value": "13.03%"
+   },
+   {
+    "fact": "c11-2.k3: mean_end",
+    "value": "12.59%"
+   },
+   {
+    "fact": "c11-2.k3: median_change",
+    "value": "-0.4"
+   },
+   {
+    "fact": "c11-2.k3: countries_with_decline",
+    "value": "34"
+   },
+   {
+    "fact": "c11-2.k4: countries_in_panel",
+    "value": "54"
+   },
+   {
+    "fact": "c11-2.k4: mean_start",
+    "value": "13.02%"
+   },
+   {
+    "fact": "c11-2.k4: mean_end",
+    "value": "12.82%"
+   },
+   {
+    "fact": "c11-2.k4: median_change",
+    "value": "-0.35"
+   },
+   {
+    "fact": "c11-2.k4: countries_with_decline",
+    "value": "29"
+   }
+  ],
+  "figures": [],
+  "proposals": [
+   "National statistical offices should publish the share of people below half the median income broken down by sex, age, disability and, where lawful, ethnicity and migrant origin, from their household surveys, since target 10.2 names these groups and the shelf's series gives no breakdown by any of them.",
+   "The World Bank should compile regional and income-group aggregates of the share below half the median, with the countries behind each, since the shelf has none and its coverage falls from 87 countries in 2015 to 26 in 2024.",
+   "Governments of the countries where relative poverty rose between 2015 and their latest survey, 38 of the 111 assessed, should examine in their voluntary national reviews which groups fell further behind the median, since relative poverty measures the distance between the bottom and the middle and the shelf cannot show who makes up the bottom."
+  ],
+  "gaps": "The series has no aggregate and thins to 26 countries in 2024 and 4 in 2025, so no world or regional figure can be stated. It mixes income and consumption across countries. The fixed panel of 57 countries matches exact survey years and favours countries that survey annually, leaving out most of Sub-Saharan Africa and South Asia. Nothing on the shelf breaks relative poverty down by age, sex, disability, race, ethnicity, origin or religion, and the social and political inclusion the target asks for has no indicator here.",
+  "series": [
+   "SI.DST.50MD",
+   "SI.POV.SOPO"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 785,
+  "claims": 48
+ }
+}

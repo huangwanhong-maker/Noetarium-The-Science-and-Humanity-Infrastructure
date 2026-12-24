@@ -1,0 +1,69 @@
+{
+ "text": "A remittance arriving in a household account, a tax payment entering a treasury and a debt repayment leaving a borrowing economy are different financial events. For Latin America & Caribbean the regional tax share rose over the period measured, and personal remittances received became larger relative to GDP. The shelf supplies no corresponding regional aggregate for external debt service as a share of export earnings. Colombia illustrates how that obligation can be measured nationally. These results should be read with the identity of the payer, recipient and denominator in view.\n\nTax revenue in the regional series came to 13.7% of GDP in 2015 and 14.7% in 2024. At the final endpoint the world figure was 13.9%. This is evidence about collections relative to the size of the economy covered by the accounts. A higher tax ratio may arise from policy changes, compliance, the composition of economic activity or changes in the GDP estimate. The source totals do not separate these possibilities. They also give no distribution of the tax burden across households or firms. For assessing domestic resource mobilisation, the change is informative about the scale of the tax flow. Its fairness and the quality of the spending it supports require distinct evidence.\n\nPersonal remittances received rose from 1.4% of regional GDP in 2015 to 2.4% in 2025. The world share was 0.81% at the latter date. The balance-of-payments measure concerns private flows, including transfers associated with people living and working across borders under the source definitions. It follows neither the final use of the money nor the fees paid by every sender. A rising share is consistent with higher receipts, a changing domestic denominator or both. It can coexist with very different experiences for households that receive remittances, households that send them and households with no member abroad.\n\nThe distinction from taxation is particularly important for a development finance account. A government may benefit indirectly from economic activity supported by remittances, but the private flow cannot simply be added to tax revenue as money available for appropriation in the national budget. For analysing household resilience, evidence on the regularity and real purchasing power of transfers matters alongside the aggregate amount. For assessing the cost of sending money, an analyst needs the corridors, transaction sizes, exchange-rate margins and charges faced by senders. The remittance share alone does not establish whether the cost of transfer has fallen.\n\nColombia's total external debt service rose from 30.3% of exports of goods, services and primary income in 2015 to 45.4% in 2025. The national example shows that a larger share of the measured external earnings was required for payments in the final year. Higher repayments, changes in borrowing terms, a fall in export earnings or a combination could account for the difference. The series concerns debt service across the borrowers it covers. It does not state how much of the regional tax revenue was committed to servicing public debt. Judging the sustainability of Colombia's position would require the maturity profile, currency composition, future payment obligations and the resources available to borrowers.\n\nThe publication dates impose a further distinction. National tax records are present for 93 countries worldwide in 2024. For remittances the count is 131 in 2025, and for external debt service it is 112 in 2025. A later remittance observation does not bring the fiscal account forward to that same year. Nor would a simple average of the available country debt ratios supply the missing regional figure. A pooled service ratio needs debt payments and external earnings for the same reporting economies, expressed in compatible units and periods.\n\nA coherent public account would therefore use separate statements for government revenue, private international receipts and external obligations. Each statement could then answer a recognisable question. The first concerns the resources mobilised under the tax system. The second concerns the scale of private inflows relative to economic activity. The last concerns the ability of borrowers to meet payments from a wider set of external resources. Regional comparisons would become more informative if the statements identified their contributors and allowed the reader to reconstruct the underlying amounts for common years.",
+ "claims": [
+  {
+   "fact": "c21-4.k1: Latin America & Caribbean 2015",
+   "value": "13.7"
+  },
+  {
+   "fact": "c21-4.k1: Latin America & Caribbean 2024",
+   "value": "14.7"
+  },
+  {
+   "fact": "c21-4.k1: World 2024",
+   "value": "13.9"
+  },
+  {
+   "fact": "c21-4.k3: Latin America & Caribbean 2015",
+   "value": "1.4"
+  },
+  {
+   "fact": "c21-4.k3: Latin America & Caribbean 2025",
+   "value": "2.4"
+  },
+  {
+   "fact": "c21-4.k3: World 2025",
+   "value": "0.81"
+  },
+  {
+   "fact": "c21-4.k4: base_value",
+   "value": "30.3"
+  },
+  {
+   "fact": "c21-4.k4: latest_value",
+   "value": "45.4"
+  },
+  {
+   "fact": "c21-4.k1: countries reporting 2024",
+   "value": "93"
+  },
+  {
+   "fact": "c21-4.k3: countries reporting 2025",
+   "value": "131"
+  },
+  {
+   "fact": "c21-4.k2: countries reporting 2025",
+   "value": "112"
+  }
+ ],
+ "figures": [
+  "c21-4.k1",
+  "c21-4.k3"
+ ],
+ "proposals": [
+  "Finance ministries should publish the tax components and level of government covered alongside the GDP ratio, with revisions identified.",
+  "Central banks and debt offices should publish remittance receipts, external earnings and debt payments in their original accounting categories, with dates and borrower coverage."
+ ],
+ "gaps": "There is no regional external debt service ratio here. Tax incidence, transfer costs, household use and the sustainability of national debt require information beyond the published amounts and ratios.",
+ "series": [
+  "GC.TAX.TOTL.GD.ZS",
+  "DT.TDS.DECT.EX.ZS",
+  "BX.TRF.PWKR.DT.GD.ZS"
+ ],
+ "by": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

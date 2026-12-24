@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Paragraphs 1, 8 and 9",
+   "what": "The central question asks how many people lack electricity. Capture access shares and population for the same year, use population times the unserved share, and give the global and Sub-Saharan estimates with sources. The reported 2025 population and 2024 access do not establish the change in the urban unserved count."
+  },
+  {
+   "severity": "minor",
+   "where": "Paragraph 11",
+   "what": "The Gini and Theil calculations distribute national access rates using population weights. They exclude inequality within countries, so do not call them inequality in access among all people."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "2c45d9e625349410"
+}

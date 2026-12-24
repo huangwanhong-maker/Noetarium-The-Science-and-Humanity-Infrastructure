@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraphs 2 and 6", "what": "'The world observation rose from 23.0% in 2015 to 25.3% in 2025' and 'That consistency helps a reader judge the continuity' read the agglomeration series as observed. c12-2.k1 gives exactly 121 countries in every year from 2000 to 2025, including the latest year, which is the signature of a modelled series of estimates and projections; the 2025 value is a projection joined to earlier estimates. Call it an estimate, and read the unchanging count as a sign of modelling, not of steady measurement."},
+  {"severity": "minor", "where": "paragraph 8 and gaps", "what": "Target 11.2 names 'improving road safety', and the gaps say no series reaches 'safety'. The shelf holds SH.STA.TRAF.P5 (mortality caused by road traffic injury per 100,000), which measures that clause directly. Run it, or say why it was set aside."},
+  {"severity": "minor", "where": "proposals 2 and 3", "what": "Both proposals follow from the absence of a transport indicator in general, and neither cites a result of the section. Tie each to a stated finding (for instance the 121-country agglomeration frame, or the slum series' 181 reporters as a frame for informal settlements) so that the proposal rests on the section's evidence."}
+ ]}

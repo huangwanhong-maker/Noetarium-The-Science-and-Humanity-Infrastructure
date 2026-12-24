@@ -1,0 +1,149 @@
+{
+ "digest": "57345db14de07b49",
+ "body": {
+  "text": "Where girls? lower-secondary completion was higher, adolescent births tended to be less frequent. Across the 97 countries with both measures in 2015 and 2022, the Spearman rank correlation of their 2022 levels was -0.604. Yet countries where girls? completion increased particularly quickly did not consistently have the largest falls in adolescent fertility. The rank correlation of changes was -0.079. The distinction matters for monitoring. Knowing where completion is low can help identify places in which to examine adolescent health. A change in completion alone gives little guidance about the size of the change in births a health service should expect. The figures on child marriage add a further dimension, although the scarcity of repeated surveys prevents a comparable test of all three measures.\n\nThe measures refer to different stages of life. The schooling series is the female lower-secondary completion rate, expressed against the population of the corresponding age. The adolescent fertility rate counts live births per thousand women aged fifteen to nineteen over a period. It does not identify the proportion of adolescents who have given birth, since a person can contribute more than one birth. The child marriage series looks backwards. It records the share of women aged twenty to twenty-four who report having first married by eighteen. A marriage recorded in this indicator therefore generally occurred before the survey year. Matching observations by their publication year does not align a woman's schooling, marriage and birth history. The paired analysis is a comparison of national estimates.\n\nThese distinctions affect how the goals are read. Equal access to education calls for a comparison with boys as well as a measure of girls? progress. The requested end to child marriage gives a clear direction and supports zero prevalence as an operational benchmark. The goal of universal access to reproductive health services cannot be read directly from the number of births. A birth rate contains no information about whether a young woman wanted to conceive, could obtain her preferred method of contraception or received appropriate care. The fertility series therefore describes a demographic outcome alongside schooling. It supplies neither a target birth rate nor a measure of the quality of reproductive care.\n\nThe world's female lower-secondary completion rate was 75.1% in 2015 and 78.0% in 2024. The corresponding rates for boys were 74.5% and 77.8%. The closeness of those global figures sits alongside a much wider difference in the Low income group. Girls? completion there rose from 33.0% in 2015 to 36.5% in 2023, while boys? completion was 41.0% and 40.7%. The gap narrowed as female completion increased, and by the end of the series both rates remained low. Parity and access are distinct judgements. A system could bring its two rates together while a substantial share of both age groups remained outside the final years of schooling.\n\nThe world adolescent fertility rate fell from 46.0 live births per thousand women aged fifteen to nineteen in 2015 to 38.3 in 2024. In Sub-Saharan Africa it fell from 109.4 to 91.9, and in South Asia from 27.9 to 21.0. Both regions recorded declining birth rates over the same interval from very different starting levels. There is no basis in this comparison for assigning those declines to an education policy. The lower-secondary figures refer to pupils reaching an educational stage and the birth figures to a separate age-defined population. The membership of each population changes over time, even in a country with a continuous series.\n\nThe comparison of ranks helps to put the world figures in context. A negative association between the levels is consistent with high completion and low adolescent fertility occurring in the same countries at the endpoint. The association of national changes is much weaker. Kendall's rank statistic gives the same ordering of the strength of the relationships, with -0.431 for levels and -0.055 for changes. A range of long-standing national differences could influence either indicator. A comparison of changes also remains sensitive to which pupils reached the final grade, changes in the age composition of adolescents and how each series is measured. These results supply no estimate of the impact on an individual girl of completing another year at school, or of the effect of a birth on her likelihood of returning.\n\nThe 2022 world estimate indicates that 19.5% of women aged twenty to twenty-four had married by eighteen. For Sub-Saharan Africa the corresponding estimate was 31.1%, for South Asia 25.6%, and for East Asia & Pacific 5.6%. These published aggregates put a level on early marriage as experienced by the surveyed cohorts. The world series contains a single aggregate year on the shelf. Reading the earlier marriages reported by young adults as marriages occurring during that year would give the wrong interpretation and could lead an administration to expect a new law or programme to appear immediately in the indicator.\n\nThe uneven marriage survey calendar limits what can be inferred about joint change. Across the entire shelf 11 countries reported the marriage series for 2015 and 18 for 2022. The bench declined to estimate either matched association involving marriage at those endpoints because it found too few countries with all required observations. A second comparison using 2018 and 2023 encountered the same limitation. The number of surveys available separately at either end gives little guidance about how many countries have comparable surveys at both ends. Thus it is possible to compare levels of reported early marriage across published regions and still have too little evidence for the national change comparison.\n\nAllowing the available survey dates to vary by country brings 20 countries into an assessment of the direction and pace of early marriage. Under the zero-prevalence reading, 14 were classed as making marginal progress and 3 as regressing. No assessed country was classed as on track or already at the target. This classification is conditional on the intervals and pace observed. It concerns the share of a later cohort reporting an earlier marriage. A cohort that had already married before a reform may remain in the reporting population after the reform has taken effect. The class is therefore a poor short-term test of an implementation decision.\n\nFor education and health authorities, the most important missing information is the timing of events for the same young people. An education office can record whether a pupil who interrupted her schooling returns. A survey of young women may record education, age at first marriage and the timing of births, with appropriate safeguards. These records answer questions that national correlations cannot. They can distinguish an interruption before marriage from one after marriage, or a birth after school completion from one while a pupil was enrolled. They can also give people outside school a place in the evidence. Until comparable histories are available, average completion, adolescent birth rates and retrospective marriage prevalence should each be reported with its own age group and reference year.",
+  "proposals": [
+   "National statistical offices should use comparable questions on schooling histories, age at first marriage and birth timing in repeated, confidential household surveys. The available marriage surveys were too dispersed across years for either matched comparison.",
+   "Education ministries should publish lower-secondary completion for girls and boys together by place and household circumstances, since near parity in the world aggregate concealed a gap at much lower completion levels in the Low income group.",
+   "Health and education ministries should evaluate school participation and reproductive health access with direct measures of each. The ordering of countries by completion and fertility gave little indication of which countries improved most on both measures."
+  ],
+  "gaps": "The school and health series describe different populations, and the marriage measure recalls events among a later cohort. No sufficiently large exact-year marriage panel emerged in either interval tested. There is no linked history of marriage, births or disrupted schooling, nor a measure here of coercion, unmet demand for services or the ages at which pupils returned to education.",
+  "series": [
+   "SE.SEC.CMPT.LO.FE.ZS",
+   "SE.SEC.CMPT.LO.MA.ZS",
+   "SP.M18.2024.FE.ZS",
+   "SP.ADO.TFRT"
+  ],
+  "figures": [
+   "c26-2.k1",
+   "c26-2.k2",
+   "c26-2.k3"
+  ],
+  "claims": [
+   {
+    "fact": "c26-2.k4: countries",
+    "value": "97"
+   },
+   {
+    "fact": "c26-2.k4: spearman_level",
+    "value": "-0.604"
+   },
+   {
+    "fact": "c26-2.k4: spearman_change",
+    "value": "-0.079"
+   },
+   {
+    "fact": "c26-2.k1: World 2015",
+    "value": "75.1"
+   },
+   {
+    "fact": "c26-2.k1: World 2024",
+    "value": "78.0"
+   },
+   {
+    "fact": "c26-2.k6: World 2015",
+    "value": "74.5"
+   },
+   {
+    "fact": "c26-2.k6: World 2024",
+    "value": "77.8"
+   },
+   {
+    "fact": "c26-2.k1: Low income 2015",
+    "value": "33.0"
+   },
+   {
+    "fact": "c26-2.k1: Low income 2023",
+    "value": "36.5"
+   },
+   {
+    "fact": "c26-2.k6: Low income 2015",
+    "value": "41.0"
+   },
+   {
+    "fact": "c26-2.k6: Low income 2023",
+    "value": "40.7"
+   },
+   {
+    "fact": "c26-2.k3: World 2015",
+    "value": "46.0"
+   },
+   {
+    "fact": "c26-2.k3: World 2024",
+    "value": "38.3"
+   },
+   {
+    "fact": "c26-2.k3: Sub-Saharan Africa 2015",
+    "value": "109.4"
+   },
+   {
+    "fact": "c26-2.k3: Sub-Saharan Africa 2024",
+    "value": "91.9"
+   },
+   {
+    "fact": "c26-2.k3: South Asia 2015",
+    "value": "27.9"
+   },
+   {
+    "fact": "c26-2.k3: South Asia 2024",
+    "value": "21.0"
+   },
+   {
+    "fact": "c26-2.k4: kendall_level",
+    "value": "-0.431"
+   },
+   {
+    "fact": "c26-2.k4: kendall_change",
+    "value": "-0.055"
+   },
+   {
+    "fact": "c26-2.k2: World 2022",
+    "value": "19.5"
+   },
+   {
+    "fact": "c26-2.k2: Sub-Saharan Africa 2022",
+    "value": "31.1"
+   },
+   {
+    "fact": "c26-2.k2: South Asia 2022",
+    "value": "25.6"
+   },
+   {
+    "fact": "c26-2.k2: East Asia & Pacific 2022",
+    "value": "5.6"
+   },
+   {
+    "fact": "c26-2.k5: countries reporting 2015",
+    "value": "11"
+   },
+   {
+    "fact": "c26-2.k5: countries reporting 2022",
+    "value": "18"
+   },
+   {
+    "fact": "c26-2.k7: countries assessed",
+    "value": "20"
+   },
+   {
+    "fact": "c26-2.k7: countries marginal progress, and significant acceleration needed",
+    "value": "14"
+   },
+   {
+    "fact": "c26-2.k7: countries regression",
+    "value": "3"
+   }
+  ],
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1140,
+  "claims": 28
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "digest": "01dbd6b01184bfba",
+ "body": {
+  "text": "Public transport access starts with a journey. A resident needs to reach a stop or boarding point, board a service at a useful time, travel to a destination and afford the return trip. The available demographic series describe where potential passengers live and how settlement patterns are changing. They supply no observation that links an individual resident to a usable service. The evidence is sufficient to identify distinct measurement problems for transport authorities in different settings. It leaves the central global percentage, the share of people who have convenient access to public transport, undetermined.\n\nThe guild measured the share of the total population living in agglomerations with more than a million inhabitants. The world observation rose from 23.0% in 2015 to 25.3% in 2025. People in these places make up a substantial and growing part of the population represented by the series. The denominator includes rural residents and people living in smaller urban settlements. A rise therefore indicates a change in the distribution of residence relative to the national population. It contains no information about the proportion of residents living close to a stop, the capacity available on a bus route or the hours during which people can travel.\n\nThere is a practical consequence for a survey of access. If surveyors draw their sample solely from the large agglomerations that appear in this series, they will provide evidence on an important part of the urban system, while leaving smaller towns and dispersed settlements outside the frame. A national authority can start with a list of settlements of different sizes, identify the share of the resident population represented in each stratum, and report the strata separately. Transparent coverage matters especially where a capital city's transport operator publishes timetables and smaller operators publish little. The easiest services to map may serve a quite particular group of travellers.\n\nThe regional distributions make the sampling issue concrete. The series records 46.7% of the total population in large agglomerations in North America in 2025, against 16.3% in Sub-Saharan Africa. The former region would consequently have a much larger share of its residents represented by a survey restricted to these agglomerations, even before the surveyors considered routes or modes. A larger population share in large cities does not establish better transport access. It can coexist with short distances between residents and stops, difficult journeys across an urban fringe, or both within the same city. These observations support an explicit decision about sampling settlements, and no regional ranking of the performance of public transport.\n\nThere are similar differences among income groups. Within the Low income aggregate the large-agglomeration share was 12.2% at the end of the series, while the Upper middle income aggregate reached 30.0%. Neither group has a single typical transport market. A national population weighting and a comparison that gives each municipality equal prominence would answer different questions. The former can represent the chance that a resident has access, subject to adequate observations. The latter can indicate how widespread a problem is among local authorities. A publication that reports both should identify the unit of comparison in the title of each table.\n\nThe coverage run returned 121 countries in the last year of the agglomeration series. The annual counts are steady over the period under discussion. That consistency helps a reader judge the continuity of this particular demographic comparison. It says nothing about how many operators submitted service information or how many stops have reliable geographical coordinates. An absent observation for a country is also different from a measured absence of convenient transport. The same applies to a place with an incomplete register of operators. Assigning zero access to a blank register would confuse the availability of documentation with the experience of residents.\n\nHousing conditions provide a separate perspective on whose journeys a survey might overlook. The guild's slum series contains 181 reporting countries in 2022, with observations concentrated in particular survey rounds. A household living in a settlement recorded in this series might live alongside a frequent route or beyond the reach of reliable transport. The classification supplies no observation of either condition. Its appropriate role here is to alert a sampling team to check whether residents of informal settlements appear in the population frame and whether barriers on the walking route are represented. Assigning the measured slum share directly to transport deprivation would conceal precisely the variation such a survey needs to observe.\n\nThe trend exercise for urban population growth also needs a transport-specific interpretation. The guild classified rates using a desired decrease in urban growth as an analytical reading of demand pressure. Urban growth itself can accompany an improving network, an increasingly crowded network, or the emergence of entirely new travel patterns. A slower rate of population growth can still add many passengers to a network in a large city. The target calls for safe, accessible and sustainable transport with improved road safety and particular attention to vulnerable travellers. It gives no desired numerical rate of urban population growth. Its achievement therefore requires observations on service and safety in addition to any account of urban change.\n\nA defensible local access measure begins with the path a resident can actually take. The distance to a stop measured across a map can be quite different from the distance along a walkable route. Rivers, railways, controlled roads and closed entrances can interrupt an apparently short journey. The transport authority can record the path network used in the calculation, the availability of crossings and whether entrances are open at the times measured. It can publish a sensitivity comparison using alternative walking thresholds where local guidance allows. Doing so would show which neighbourhood results depend on a threshold choice and which remain low across plausible definitions.\n\nService at the boarding point is a second matter. A stop served only at certain times may be useful for a traveller making a regular daytime journey and of little use to a worker returning late. Route maps should be accompanied by scheduled departures and, where available, observations of services actually operated. Informal services may serve an area with no published timetable. Local observation and consultation with operators can establish their boarding places and typical service periods while preserving uncertainty in estimates of frequency. Keeping scheduled and observed service distinct allows passengers and planners to recognise a gap caused by reliability even when maps show extensive route coverage.\n\nAffordability and accessibility also depend on the traveller. A household survey can collect the fare and transfers needed for a usual journey together with the household's resources, avoiding an inference from the price of a single ticket to the burden on all passengers. Step-free access needs checks on boarding, vehicles, transfers and arrival as well as the pavement leading to the first stop. A question about personal safety can capture the journeys people avoid and the times they avoid them. These accounts would expand the evidence available on women, children, older residents and people with disabilities while allowing participants to describe the barrier in their own terms.\n\nThe resulting publication would have a clear division of responsibilities. National statistics could describe urban populations and the representativeness of the selected places. Local operators could document routes, hours, fares and physical access, and residents could describe completed and foregone journeys. Linking the observations by place and date would permit an access estimate with a named population, travel condition and service period. Until such observations are available across comparable places, the demographic series help authorities design that investigation and explain to readers why the current global record cannot supply a transport-access rate.\n\nA local estimate should also specify its date of observation. A route available during the household survey may subsequently have changed its timetable, while a new settlement may have opened after the population map was drawn. Publishing both dates makes that mismatch visible. A later survey can then separate growth in the population outside the original network from an actual withdrawal of service in previously covered neighbourhoods. These are distinct operational questions even when their effect on the overall access measure looks similar.",
+  "claims": [
+   {
+    "fact": "c12-2.r3: World 2015",
+    "value": "23.0"
+   },
+   {
+    "fact": "c12-2.r3: World 2025",
+    "value": "25.3"
+   },
+   {
+    "fact": "c12-2.r3: North America 2025",
+    "value": "46.7"
+   },
+   {
+    "fact": "c12-2.r3: Sub-Saharan Africa 2025",
+    "value": "16.3"
+   },
+   {
+    "fact": "c12-2.r3: Low income 2025",
+    "value": "12.2"
+   },
+   {
+    "fact": "c12-2.r3: Upper middle income 2025",
+    "value": "30.0"
+   },
+   {
+    "fact": "c12-2.k1: countries reporting 2025",
+    "value": "121"
+   },
+   {
+    "fact": "c12-2.r1: countries reporting 2022",
+    "value": "181"
+   }
+  ],
+  "figures": [
+   "c12-2.r3"
+  ],
+  "gaps": "The available series locate populations, describe urban growth and record housing conditions. None links a resident to walkable routes, usable services, fares, safety or specific destinations. Small settlements and operators without published schedules require direct sampling.",
+  "series": [
+   "EN.URB.MCTY.TL.ZS",
+   "EN.POP.SLUM.UR.ZS",
+   "SP.URB.GROW"
+  ],
+  "proposals": [
+   "Transport authorities should sample settlements across size groups and identify their population weights, since a survey limited to large agglomerations would cover strikingly different shares of the population in different regions.",
+   "Municipal operators should publish boarding locations, service periods, fares and step-free access, with verification in settlements absent from formal timetable sources.",
+   "National statistical offices should pair transport mapping with household questions on completed and foregone journeys, including the experiences of travellers named in the target."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1339,
+  "claims": 8
+ }
+}

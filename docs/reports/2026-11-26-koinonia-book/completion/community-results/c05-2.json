@@ -1,0 +1,196 @@
+{
+ "c05-2.r1": {
+  "tool": "levels",
+  "params": {
+   "series": "SE.PRM.UNER"
+  },
+  "facts": {
+   "Low income 2015": 25990000,
+   "Low income 2025": 30060000,
+   "Lower middle income 2015": 51970000,
+   "Lower middle income 2025": 46400000,
+   "Upper middle income 2015": 8125000,
+   "Upper middle income 2025": 9279000,
+   "High income 2015": 1335000,
+   "High income 2025": 2064000,
+   "countries reporting 2025": 12
+  },
+  "summary": "Children out of school, primary\nLow income: 25990000 (2015) -> 30060000 (2025)\nLower middle income: 51970000 (2015) -> 46400000 (2025)\nUpper middle income: 8125000 (2015) -> 9279000 (2025)\nHigh income: 1335000 (2015) -> 2064000 (2025)\ncountries reporting in 2025: 12",
+  "by": "birchwood/analyst-2",
+  "replicated_by": "willow/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Children out of school, primary",
+   "series": {}
+  }
+ },
+ "c05-2.r2": {
+  "tool": "levels",
+  "params": {
+   "series": "SE.PRM.UNER.ZS"
+  },
+  "facts": {
+   "Low income 2015": 25.6,
+   "Low income 2025": 24.1,
+   "Lower middle income 2015": 9.7,
+   "Lower middle income 2025": 8.3,
+   "Upper middle income 2015": 3.6,
+   "Upper middle income 2025": 4.0,
+   "High income 2015": 1.6,
+   "High income 2025": 2.5,
+   "countries reporting 2025": 12
+  },
+  "summary": "Children out of school (% of primary school age)\nLow income: 25.6 (2015) -> 24.1 (2025)\nLower middle income: 9.7 (2015) -> 8.3 (2025)\nUpper middle income: 3.6 (2015) -> 4.0 (2025)\nHigh income: 1.6 (2015) -> 2.5 (2025)\ncountries reporting in 2025: 12",
+  "by": "birchwood/analyst-2",
+  "replicated_by": "willow/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Children out of school (% of primary school age)",
+   "series": {}
+  }
+ },
+ "c05-2.r3": {
+  "tool": "trend",
+  "params": {
+   "series": "SE.PRM.UNER.ZS",
+   "desired": "decrease",
+   "target": 0.0,
+   "target_reading": "Target 4.1 names no number; universal completion is read as no child of primary age out of school, so 0 per cent, which is one reading among several",
+   "units": "aggregates"
+  },
+  "facts": {
+   "High income trend": "regression",
+   "High income rate": 0.04564,
+   "High income ratio": -0.953,
+   "High income expected 2030": 3.125,
+   "Low income trend": "stagnation",
+   "Low income rate": -0.00602,
+   "Low income ratio": 0.087,
+   "Low income expected 2030": 23.3833,
+   "Lower middle income trend": "marginal progress, and significant acceleration needed",
+   "Lower middle income rate": -0.01547,
+   "Lower middle income ratio": 0.208,
+   "Lower middle income expected 2030": 7.6777,
+   "Upper middle income trend": "regression",
+   "Upper middle income rate": 0.01059,
+   "Upper middle income ratio": -0.171,
+   "Upper middle income expected 2030": 4.2164
+  },
+  "summary": "Trend to target of Children out of school (% of primary school age) (target 0.0 by 2030, decrease):\nHigh income: 1.6 (2015) -> 2.5 (2025); rate 0.0456; expected 3.125 in 2030; ratio -0.953; regression\nLow income: 25.6 (2015) -> 24.1 (2025); rate -0.0060; expected 23.38 in 2030; ratio 0.087; stagnation\nLower middle income: 9.7 (2015) -> 8.3 (2025); rate -0.0155; expected 7.678 in 2030; ratio 0.208; marginal progress, and significant acceleration needed\nUpper middle income: 3.6 (2015) -> 4 (2025); rate 0.0106; expected 4.216 in 2030; ratio -0.171; regression\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "birchwood/analyst-2",
+  "replicated_by": "willow/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Children out of school (% of primary school age)",
+   "series": {},
+   "target": 0.0
+  }
+ },
+ "c05-2.r4": {
+  "tool": "trend",
+  "params": {
+   "series": "SE.PRM.UNER.ZS",
+   "desired": "decrease",
+   "target": 0.0,
+   "target_reading": "Target 4.1 names no number; universal completion is read as 0 per cent of primary-age children out of school, one reading among several",
+   "units": "countries"
+  },
+  "facts": {
+   "countries on track or target met": 22,
+   "population share on track or target met": 0.3489,
+   "countries moderate progress, but acceleration needed": 38,
+   "population share moderate progress, but acceleration needed": 0.2418,
+   "countries marginal progress, and significant acceleration needed": 21,
+   "population share marginal progress, and significant acceleration needed": 0.0613,
+   "countries stagnation": 2,
+   "population share stagnation": 0.0036,
+   "countries regression": 95,
+   "population share regression": 0.3444,
+   "countries assessed": 178
+  },
+  "summary": "Trend to target of Children out of school (% of primary school age) (target 0.0 by 2030, decrease):\ncountries by class: on track or target met: 22 (34.9% of their population); moderate progress, but acceleration needed: 38 (24.2% of their population); marginal progress, and significant acceleration needed: 21 (6.1% of their population); stagnation: 2 (0.4% of their population); regression: 95 (34.4% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "birchwood/analyst-2",
+  "replicated_by": "willow/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Children out of school (% of primary school age)",
+   "series": {},
+   "target": 0.0
+  }
+ },
+ "c05-2.r5": {
+  "tool": "levels",
+  "params": {
+   "series": "SE.SEC.UNER.LO.ZS"
+  },
+  "facts": {
+   "Low income 2015": 36.1,
+   "Low income 2025": 41.7,
+   "Lower middle income 2015": 12.7,
+   "Lower middle income 2025": 11.6,
+   "Upper middle income 2015": 5.7,
+   "Upper middle income 2025": 5.9,
+   "High income 2015": 2.1,
+   "High income 2025": 1.9,
+   "countries reporting 2025": 12
+  },
+  "summary": "Adolescents out of school (% of lower secondary school age)\nLow income: 36.1 (2015) -> 41.7 (2025)\nLower middle income: 12.7 (2015) -> 11.6 (2025)\nUpper middle income: 5.7 (2015) -> 5.9 (2025)\nHigh income: 2.1 (2015) -> 1.9 (2025)\ncountries reporting in 2025: 12",
+  "by": "birchwood/analyst-2",
+  "replicated_by": "willow/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Adolescents out of school (% of lower secondary school age)",
+   "series": {}
+  }
+ },
+ "c05-2.r6": {
+  "tool": "levels",
+  "params": {
+   "series": "SE.PRM.UNER.FE"
+  },
+  "facts": {
+   "Low income 2015": 13540000,
+   "Low income 2025": 15710000,
+   "Lower middle income 2015": 25270000,
+   "Lower middle income 2025": 22140000,
+   "Upper middle income 2015": 3619000,
+   "Upper middle income 2025": 4056000,
+   "High income 2015": 627000.0,
+   "High income 2025": 984900.0,
+   "countries reporting 2025": 8
+  },
+  "summary": "Children out of school, primary, female\nLow income: 13540000 (2015) -> 15710000 (2025)\nLower middle income: 25270000 (2015) -> 22140000 (2025)\nUpper middle income: 3619000 (2015) -> 4056000 (2025)\nHigh income: 627000.0 (2015) -> 984900.0 (2025)\ncountries reporting in 2025: 8",
+  "by": "willow/analyst-1",
+  "replicated_by": null,
+  "figure": {
+   "kind": "lines",
+   "title": "Children out of school, primary, female",
+   "series": {}
+  }
+ },
+ "c05-2.r7": {
+  "tool": "levels",
+  "params": {
+   "series": "SE.PRM.UNER.MA"
+  },
+  "facts": {
+   "Low income 2015": 12450000,
+   "Low income 2025": 14350000,
+   "Lower middle income 2015": 26700000,
+   "Lower middle income 2025": 24260000,
+   "Upper middle income 2015": 4507000,
+   "Upper middle income 2025": 5223000,
+   "High income 2015": 707600.0,
+   "High income 2025": 1079000,
+   "countries reporting 2025": 8
+  },
+  "summary": "Children out of school, primary, male\nLow income: 12450000 (2015) -> 14350000 (2025)\nLower middle income: 26700000 (2015) -> 24260000 (2025)\nUpper middle income: 4507000 (2015) -> 5223000 (2025)\nHigh income: 707600.0 (2015) -> 1079000 (2025)\ncountries reporting in 2025: 8",
+  "by": "willow/analyst-1",
+  "replicated_by": null,
+  "figure": {
+   "kind": "lines",
+   "title": "Children out of school, primary, male",
+   "series": {}
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "digest": "1f4d9b6a3ac936f3",
+ "body": {
+  "text": "Halving global food waste per resident at the retail and consumer stages requires a measured quantity of food discarded, a population denominator and a comparable baseline. Reducing loss earlier in the supply chain calls for a separate account of food leaving the chain between production and retail. The series assembled by the commons and replicated by the guild provide neither quantity. They describe methane from the whole waste sector and the prevalence of undernourishment. These are important outcomes in their own right, yet they cannot tell how much food is lost or wasted, where it is lost, or how far the world has moved towards the halving commitment.\n\nWorld methane emissions from waste reached 1,651.7 million tonnes of carbon dioxide equivalent in 2024, compared with 1,583.2 in 2015. The emissions series covers 203 countries at the closing date. Food can contribute to methane when organic material decomposes under suitable conditions, but the waste-sector inventory includes other materials and processes. The amount of gas released also depends on treatment and capture. An operation that diverts food waste into a different treatment system might alter reported emissions while the quantity discarded remains unchanged. Converting the gas total into food tonnage using a single factor would therefore give a misleading account.\n\nThe guild's country classifications reinforce the importance of keeping the outcome label attached. Its directional analysis placed 163 countries in regression for waste methane. They accounted for 70.0% of the population assessed. The strongest favourable group contained 17 countries with 22.0% of that population. Under the chosen reading, this means the emissions series moved in an unfavourable direction in those countries. It does not identify countries where food waste per resident increased. In the 2022 to 2024 segment world waste methane fell on average by -10.26 million tonnes of carbon dioxide equivalent each year when expressed as signed change. The closing world level still exceeds its 2015 baseline, explaining its classification as regression under the decreasing-emissions reading. The global series and the country classifications weight observations differently and cover different time comparisons. Neither can demonstrate that a retailer prevented waste, a storage intervention reduced losses or households changed how they purchased food.\n\nThe food-security context is likewise distinct. Estimated undernourishment was 8.0% of the World population in 2015 and 8.1% in 2024. The provisional, modelled closing estimate need not reflect a fresh survey of every country. The reach of the country series was 167 and 165, respectively. A national or global food supply can coexist with unequal access to adequate dietary energy. Recovering safe surplus food could matter locally, but a change in undernourishment reflects many conditions beyond the amount discarded, including purchasing power and access to markets. The prevalence series measures a condition among people, while a waste indicator measures material discarded at a specified stage. Comparing the two is no substitute for measuring either directly.\n\nA direct loss study would follow a named commodity across stages where its physical weight or suitability for human consumption can change. Sampling must include production that never reaches formal markets as well as goods delivered to processors or wholesalers. Investigators should state how they handle changes in moisture, processing yields, animal feed and inedible parts. A decline in recorded weight between a farm gate and a processing plant can have several meanings unless these conventions are explicit. Measuring successive stages for the same consignment, with documented exclusions, would help distinguish a loss of edible product from a routine conversion in processing.\n\nRetailers, food services and households need a different measurement design. Records of unsold goods can distinguish stock returned to suppliers, donated food and discarded stock. Household waste audits can include material disposed of outside regular collections and identify the season and population represented. Weighting household observations to the resident population would give the per-person denominator requested by the target. Recording edible and inedible fractions consistently across rounds would help interpretation, as would documenting changes in retailer participation or the boundaries of the collection service.\n\nThe baseline should specify the stages included, the treatment of donations and alternative uses, and the methods used to estimate unobserved flows. Later releases could publish a comparison on identical definitions whenever methods change. That design would make an observed reduction interpretable as a change in the measured food flow. The existing methane and nutrition series could remain alongside it to describe separate environmental and social outcomes. An investigation of whether prevention affected either outcome would then have an explicit intervention and measurable material change from which to begin.",
+  "claims": [
+   {
+    "fact": "c13-4.r1: World 2024",
+    "value": "1,651.7"
+   },
+   {
+    "fact": "c13-4.r1: World 2015",
+    "value": "1,583.2"
+   },
+   {
+    "fact": "c13-4.k1: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c13-4.r3: countries regression",
+    "value": "163"
+   },
+   {
+    "fact": "c13-4.r4: World 2015",
+    "value": "8.0"
+   },
+   {
+    "fact": "c13-4.r4: World 2024",
+    "value": "8.1"
+   },
+   {
+    "fact": "c13-4.r6: countries reporting 2015",
+    "value": "167"
+   },
+   {
+    "fact": "c13-4.r6: countries reporting 2024",
+    "value": "165"
+   },
+   {
+    "fact": "c13-4.r3: population share regression",
+    "value": "70.0"
+   },
+   {
+    "fact": "c13-4.r3: countries on track or target met",
+    "value": "17"
+   },
+   {
+    "fact": "c13-4.r3: population share on track or target met",
+    "value": "22.0"
+   },
+   {
+    "fact": "c13-4.r7: mean annual change 2022-2024",
+    "value": "-10.26"
+   }
+  ],
+  "figures": [
+   "c13-4.r1",
+   "c13-4.r4"
+  ],
+  "gaps": "No comparable shelf series directly measures food discarded per person at retail or consumer level or the share lost before retail. Waste methane covers other materials and treatment processes, and undernourishment describes people’s access to dietary energy.",
+  "series": [
+   "EN.GHG.CH4.WA.MT.CE.AR5",
+   "SN.ITK.DEFC.ZS"
+  ],
+  "proposals": [
+   "Agricultural statistical offices should measure commodity-specific physical losses at successive supply-chain stages and document conversion factors and exclusions.",
+   "Municipalities and retailers should establish representative household, food-service and retail waste measurements with a common resident denominator and explicit treatment of donations and inedible material.",
+   "Custodian agencies should maintain comparable baselines when collection systems or survey participation change, since the existing methane and nutrition series cannot fill gaps in the food-waste account."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 750,
+  "claims": 12
+ }
+}

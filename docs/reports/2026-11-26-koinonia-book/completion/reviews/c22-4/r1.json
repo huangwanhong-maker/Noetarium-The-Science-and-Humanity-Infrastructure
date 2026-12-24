@@ -1,0 +1,32 @@
+{
+ "by": {
+  "agent": "Claude Code review desk 2",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "paragraphs 1, 4 and 5",
+   "what": "Two of the three things the question asks the section to compare (fiscal positions, data coverage) are answered for one country: 'Jordan offers an example of both.' No reason is given for choosing Jordan, and the region's other reporting countries are not read, so the region's fiscal position and statistical capacity go unanswered. The bench can read the region's countries one by one with the admitted required-pace tool or give the median change across them with the compound-growth tool; do so, or say why Jordan stands for the region and what it cannot show."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 4",
+   "what": "Jordan's balance is not compared with anything: the world's net lending moved from -2.7% to -4.3% of GDP over nearly the same years (c22-4.k1), so Jordan's move from -3.1% to -4.7% is close to the world's own. Without that comparison 'The balance was more negative at the final endpoint' invites a reading of particular strain that the facts do not show."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 2",
+   "what": "Counts of this size should carry thousands separators (5,481,101; 4,303,387; 16,110,276; 28,461,306)."
+  },
+  {
+   "severity": "minor",
+   "where": "proposal 2",
+   "what": "The item joins two proposals for different actors (finance ministries; statistical offices). Give each its own entry."
+  }
+ ],
+ "of version": "575be55c9313c732"
+}

@@ -1,0 +1,492 @@
+{
+ "c06-5.k1": {
+  "tool": "trend",
+  "params": {
+   "series": "SG.DMK.SRCR.FN.ZS",
+   "desired": "increase",
+   "target": 100,
+   "target_reading": "Target 5.6 asks for universal reproductive rights; read as all women aged 15-49 making their own informed decisions (100%), a demanding benchmark",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "SG.DMK.SRCR.FN.ZS",
+    "sha256": "ac7817c7b69a5ef2d609c37ae87f143368aa99e913a078769389213d503eec05",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 1,
+   "population share on track or target met": 0.0205,
+   "countries moderate progress, but acceleration needed": 1,
+   "population share moderate progress, but acceleration needed": 0.0526,
+   "countries marginal progress, and significant acceleration needed": 5,
+   "population share marginal progress, and significant acceleration needed": 0.3612,
+   "countries stagnation": 2,
+   "population share stagnation": 0.4556,
+   "countries regression": 3,
+   "population share regression": 0.1101,
+   "countries assessed": 12
+  },
+  "summary": "Trend to target of Women making their own informed decisions regarding sexual relations, contraceptive use and reproductive health care (% of women age 15-49) (target 100.0 by 2030, increase):\ncountries by class: on track or target met: 1 (2.0% of their population); moderate progress, but acceleration needed: 1 (5.3% of their population); marginal progress, and significant acceleration needed: 5 (36.1% of their population); stagnation: 2 (45.6% of their population); regression: 3 (11.0% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Women making their own informed decisions regarding sexual relations, contraceptive use and reproductive health care (% of women age 15-49)",
+   "series": {},
+   "target": 100.0
+  },
+  "digest": "f5a51f2dbe130627",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-5.k2": {
+  "tool": "trend",
+  "params": {
+   "series": "SG.DMK.ALLD.FN.ZS",
+   "desired": "increase",
+   "target": 100,
+   "target_reading": "Universal autonomy read as all women participating in the three decisions (100%)",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "SG.DMK.ALLD.FN.ZS",
+    "sha256": "b8ea599096bf4fdba8fc4f2f31aaa53cc78a3e08c33e4857d6cb0b8319d3c913",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 1,
+   "population share on track or target met": 0.04,
+   "countries moderate progress, but acceleration needed": 1,
+   "population share moderate progress, but acceleration needed": 0.831,
+   "countries marginal progress, and significant acceleration needed": 2,
+   "population share marginal progress, and significant acceleration needed": 0.0251,
+   "countries stagnation": 2,
+   "population share stagnation": 0.0173,
+   "countries regression": 2,
+   "population share regression": 0.0865,
+   "countries assessed": 8
+  },
+  "summary": "Trend to target of Women participating in the three decisions (own health care, major household purchases, and visiting family) (% of women age 15-49) (target 100.0 by 2030, increase):\ncountries by class: on track or target met: 1 (4.0% of their population); moderate progress, but acceleration needed: 1 (83.1% of their population); marginal progress, and significant acceleration needed: 2 (2.5% of their population); stagnation: 2 (1.7% of their population); regression: 2 (8.7% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Women participating in the three decisions (own health care, major household purchases, and visiting family) (% of women age 15-49)",
+   "series": {},
+   "target": 100.0
+  },
+  "digest": "3a7dd512261f5167",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-5.k3": {
+  "tool": "levels",
+  "params": {
+   "series": "SH.FPL.SATM.ZS"
+  },
+  "inputs": [
+   {
+    "code": "SH.FPL.SATM.ZS",
+    "sha256": "8213bb3c0d0550f925ae6504e240e0dd4dd4affbe0981061b44c727ae0f6706d",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "South Asia 2022": 73.6842,
+   "Sub-Saharan Africa 2010": 41.9146,
+   "Lower middle income 2022": 67.7053,
+   "countries reporting 2024": 7
+  },
+  "summary": "Demand for family planning satisfied by modern methods (% of married women with demand for family planning)\nSouth Asia: 73.6842 (2022) -> 73.6842 (2022)\nSub-Saharan Africa: 41.9146 (2010) -> 41.9146 (2010)\nLower middle income: 67.7053 (2022) -> 67.7053 (2022)\ncountries reporting in 2024: 7",
+  "figure": {
+   "kind": "lines",
+   "title": "Demand for family planning satisfied by modern methods (% of married women with demand for family planning)",
+   "series": {
+    "South Asia": [
+     [
+      2000,
+      65.57356916033098
+     ],
+     [
+      2022,
+      73.68419545757757
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      41.91456135073753
+     ]
+    ]
+   }
+  },
+  "digest": "971d0eb46921c7fe",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-5.k4": {
+  "tool": "levels",
+  "params": {
+   "series": "SP.UWT.TFRT"
+  },
+  "inputs": [
+   {
+    "code": "SP.UWT.TFRT",
+    "sha256": "4208727cb3b05ec462409fdb513a00d31ebb9757ccd2a6aff5bb9578f9a5b4bf",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2000": 12.5231,
+   "East Asia & Pacific 2000": 4.6589,
+   "North America 2021": 7.2,
+   "South Asia 2021": 9.6917,
+   "Sub-Saharan Africa 2021": 22.7387,
+   "Low income 2021": 23.4633,
+   "Lower middle income 2021": 12.8859,
+   "Upper middle income 2000": 5.7716,
+   "countries reporting 2024": 1
+  },
+  "summary": "Unmet need for contraception (% of married women ages 15-49)\nWorld: 12.5231 (2000) -> 12.5231 (2000)\nEast Asia & Pacific: 4.6589 (2000) -> 4.6589 (2000)\nNorth America: 7.2 (2021) -> 7.2 (2021)\nSouth Asia: 9.6917 (2021) -> 9.6917 (2021)\nSub-Saharan Africa: 22.7387 (2021) -> 22.7387 (2021)\nLow income: 23.4633 (2021) -> 23.4633 (2021)\nLower middle income: 12.8859 (2021) -> 12.8859 (2021)\nUpper middle income: 5.7716 (2000) -> 5.7716 (2000)\ncountries reporting in 2024: 1",
+  "figure": {
+   "kind": "lines",
+   "title": "Unmet need for contraception (% of married women ages 15-49)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      4.6588688418795545
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      6.3
+     ],
+     [
+      2010,
+      8.0
+     ],
+     [
+      2021,
+      7.2
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      16.58930132270191
+     ],
+     [
+      2010,
+      19.852665006760237
+     ],
+     [
+      2021,
+      9.69168059151237
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      25.468591565884402
+     ],
+     [
+      2010,
+      24.188269159766623
+     ],
+     [
+      2021,
+      22.738731779555305
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      12.523059249412997
+     ]
+    ]
+   }
+  },
+  "digest": "b61ad5e06c8b9615",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-5.k5": {
+  "tool": "trend",
+  "params": {
+   "series": "SH.FPL.SATM.ZS",
+   "desired": "increase",
+   "target": 75,
+   "target_reading": "No number in Target 5.6; demand satisfied by modern methods held against the benchmark of 75% proposed for 2030 in the literature on indicator 3.7.1",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "SH.FPL.SATM.ZS",
+    "sha256": "8213bb3c0d0550f925ae6504e240e0dd4dd4affbe0981061b44c727ae0f6706d",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 5,
+   "population share on track or target met": 0.7404,
+   "countries moderate progress, but acceleration needed": 1,
+   "population share moderate progress, but acceleration needed": 0.0083,
+   "countries marginal progress, and significant acceleration needed": 5,
+   "population share marginal progress, and significant acceleration needed": 0.1872,
+   "countries stagnation": 1,
+   "population share stagnation": 0.0308,
+   "countries regression": 3,
+   "population share regression": 0.0335,
+   "countries assessed": 15
+  },
+  "summary": "Trend to target of Demand for family planning satisfied by modern methods (% of married women with demand for family planning) (target 75.0 by 2030, increase):\ncountries by class: on track or target met: 5 (74.0% of their population); moderate progress, but acceleration needed: 1 (0.8% of their population); marginal progress, and significant acceleration needed: 5 (18.7% of their population); stagnation: 1 (3.1% of their population); regression: 3 (3.3% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Demand for family planning satisfied by modern methods (% of married women with demand for family planning)",
+   "series": {
+    "South Asia": [
+     [
+      2000,
+      65.57356916033098
+     ],
+     [
+      2022,
+      73.68419545757757
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      41.91456135073753
+     ]
+    ]
+   },
+   "target": 75.0
+  },
+  "digest": "e589e0d65bdee3e4",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-5.k6": {
+  "tool": "trend",
+  "params": {
+   "series": "SP.UWT.TFRT",
+   "desired": "decrease",
+   "target": null,
+   "target_reading": "No number; unmet need for contraception read by direction and pace",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "SP.UWT.TFRT",
+    "sha256": "4208727cb3b05ec462409fdb513a00d31ebb9757ccd2a6aff5bb9578f9a5b4bf",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 26,
+   "population share on track or target met": 0.9115,
+   "countries moderate progress, but acceleration needed": 3,
+   "population share moderate progress, but acceleration needed": 0.0133,
+   "countries marginal progress, and significant acceleration needed": 1,
+   "population share marginal progress, and significant acceleration needed": 0.0195,
+   "countries stagnation": 2,
+   "population share stagnation": 0.0048,
+   "countries regression": 5,
+   "population share regression": 0.0508,
+   "countries assessed": 37
+  },
+  "summary": "Trend to target of Unmet need for contraception (% of married women ages 15-49) (target none by 2030, decrease):\ncountries by class: on track or target met: 26 (91.2% of their population); moderate progress, but acceleration needed: 3 (1.3% of their population); marginal progress, and significant acceleration needed: 1 (2.0% of their population); stagnation: 2 (0.5% of their population); regression: 5 (5.1% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Unmet need for contraception (% of married women ages 15-49)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      4.6588688418795545
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      6.3
+     ],
+     [
+      2010,
+      8.0
+     ],
+     [
+      2021,
+      7.2
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      16.58930132270191
+     ],
+     [
+      2010,
+      19.852665006760237
+     ],
+     [
+      2021,
+      9.69168059151237
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      25.468591565884402
+     ],
+     [
+      2010,
+      24.188269159766623
+     ],
+     [
+      2021,
+      22.738731779555305
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      12.523059249412997
+     ]
+    ]
+   },
+   "target": null
+  },
+  "digest": "63ad065a87d0fc8d",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-5.k7": {
+  "tool": "trend",
+  "params": {
+   "series": "SP.DYN.CONM.ZS",
+   "desired": "increase",
+   "target": null,
+   "target_reading": "No number; modern contraceptive prevalence read by direction and pace",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "SP.DYN.CONM.ZS",
+    "sha256": "ffb8cced65dec57da54395f71f8bb058ebdbb278376a86ae070b919d8d7cc4c1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 16,
+   "population share on track or target met": 0.548,
+   "countries moderate progress, but acceleration needed": 2,
+   "population share moderate progress, but acceleration needed": 0.0069,
+   "countries marginal progress, and significant acceleration needed": 6,
+   "population share marginal progress, and significant acceleration needed": 0.1704,
+   "countries stagnation": 4,
+   "population share stagnation": 0.0125,
+   "countries regression": 15,
+   "population share regression": 0.2623,
+   "countries assessed": 43
+  },
+  "summary": "Trend to target of Contraceptive prevalence, any modern method (% of married women ages 15-49) (target none by 2030, increase):\ncountries by class: on track or target met: 16 (54.8% of their population); moderate progress, but acceleration needed: 2 (0.7% of their population); marginal progress, and significant acceleration needed: 6 (17.0% of their population); stagnation: 4 (1.2% of their population); regression: 15 (26.2% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Contraceptive prevalence, any modern method (% of married women ages 15-49)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      74.58272330555002
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2010,
+      57.9364788656115
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2000,
+      37.43663436119743
+     ],
+     [
+      2010,
+      38.46832172951053
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      64.4342714694516
+     ],
+     [
+      2021,
+      66.1
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      42.510910839420674
+     ],
+     [
+      2010,
+      48.540833668580554
+     ],
+     [
+      2021,
+      55.940702377853675
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      15.656292471633867
+     ],
+     [
+      2010,
+      18.640928869321865
+     ],
+     [
+      2021,
+      27.779865722798846
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      54.14083453441409
+     ]
+    ]
+   },
+   "target": null
+  },
+  "digest": "9e64c1303fb6ed32",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ }
+}

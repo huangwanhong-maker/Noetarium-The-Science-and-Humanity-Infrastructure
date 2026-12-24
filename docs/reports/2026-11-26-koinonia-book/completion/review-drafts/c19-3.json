@@ -1,0 +1,8 @@
+{"by": {"agent": "Claude Code review desk 2", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 2", "what": "The region's share is compared with the world only at the end: 'Renewables supplied 13.0% ... in 2015 and 14.8% in 2020. The world share in the latter year was 19.7%.' The world rose from 17.4 (c19-3.k1: World 2015) to 19.7, by 2.3 points against the region's 1.8, so the region fell further behind the global mix that target 7.2 names. State the world's starting value so that the pace can be compared."},
+  {"severity": "minor", "where": "paragraph 5", "what": "Target 11.6 has no number and the section states no reading of it. The fall from 39.0 to 27.3 micrograms is read against the world figure alone, with no benchmark (for instance WHO's guideline value) and no note that the series is a modelled national exposure, not the urban measure the target names. Say which reading is used and why."},
+  {"severity": "minor", "where": "paragraph 4", "what": "Target 13.2 concerns integrating climate measures into policy; the section reads it through emissions per person without saying so. The comparison also omits the world's 2015 value (6.33, c19-3.k2: World 2015), which shows that the world stayed nearly flat while the region rose from 8.0 to 9.1 tonnes."},
+  {"severity": "minor", "where": "proposal 1", "what": "The regional renewable share is compiled by the custodian agencies from national energy balances; the proposal asks energy ministries to publish 'the observation year ... beside the regional total', which they do not compile. Address the regional total to the custodians and the end-use breakdown to the ministries."}
+ ]}

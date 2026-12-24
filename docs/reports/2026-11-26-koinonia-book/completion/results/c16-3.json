@@ -1,0 +1,560 @@
+{
+ "c16-3.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "EN.MAM.THRD.NO"
+  },
+  "inputs": [
+   {
+    "code": "EN.MAM.THRD.NO",
+    "sha256": "64f048cdb6e10320bef3ba8b11c8a007318e1755d81eb74a9187eea23d464c72",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2017": 3434.0,
+   "East Asia & Pacific 2018": 934.0,
+   "East Asia & Pacific 2022": 1031.0,
+   "Europe & Central Asia 2018": 350.0,
+   "Europe & Central Asia 2022": 388.0,
+   "Latin America & Caribbean 2018": 629.0,
+   "Latin America & Caribbean 2022": 663.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2018": 264.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2022": 273.0,
+   "North America 2018": 62.0,
+   "North America 2022": 65.0,
+   "South Asia 2018": 216.0,
+   "South Asia 2022": 228.0,
+   "Sub-Saharan Africa 2018": 967.0,
+   "Sub-Saharan Africa 2022": 1073.0,
+   "Low income 2018": 528.0,
+   "Low income 2022": 595.0,
+   "Lower middle income 2018": 975.0,
+   "Lower middle income 2022": 1065.0,
+   "Upper middle income 2018": 1282.0,
+   "Upper middle income 2022": 1370.0,
+   "High income 2018": 637.0,
+   "High income 2022": 691.0,
+   "countries reporting 2022": 215
+  },
+  "summary": "Mammal species, threatened\nWorld: 3434.0 (2017) -> 3434.0 (2017)\nEast Asia & Pacific: 934.0 (2018) -> 1031.0 (2022)\nEurope & Central Asia: 350.0 (2018) -> 388.0 (2022)\nLatin America & Caribbean: 629.0 (2018) -> 663.0 (2022)\nMiddle East, North Africa, Afghanistan & Pakistan: 264.0 (2018) -> 273.0 (2022)\nNorth America: 62.0 (2018) -> 65.0 (2022)\nSouth Asia: 216.0 (2018) -> 228.0 (2022)\nSub-Saharan Africa: 967.0 (2018) -> 1073.0 (2022)\nLow income: 528.0 (2018) -> 595.0 (2022)\nLower middle income: 975.0 (2018) -> 1065.0 (2022)\nUpper middle income: 1282.0 (2018) -> 1370.0 (2022)\nHigh income: 637.0 (2018) -> 691.0 (2022)\ncountries reporting in 2022: 215",
+  "figure": {
+   "kind": "lines",
+   "title": "Mammal species, threatened",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2018,
+      934.0
+     ],
+     [
+      2022,
+      1031.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2018,
+      350.0
+     ],
+     [
+      2022,
+      388.0
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2018,
+      629.0
+     ],
+     [
+      2022,
+      663.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2018,
+      264.0
+     ],
+     [
+      2022,
+      273.0
+     ]
+    ],
+    "North America": [
+     [
+      2018,
+      62.0
+     ],
+     [
+      2022,
+      65.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2018,
+      216.0
+     ],
+     [
+      2022,
+      228.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2018,
+      967.0
+     ],
+     [
+      2022,
+      1073.0
+     ]
+    ],
+    "World": [
+     [
+      2017,
+      3434.0
+     ]
+    ]
+   }
+  },
+  "digest": "7c244fe0c34a92c9",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c16-3.k2": {
+  "tool": "levels",
+  "params": {
+   "series": "EN.BIR.THRD.NO"
+  },
+  "inputs": [
+   {
+    "code": "EN.BIR.THRD.NO",
+    "sha256": "5c88ed38709028341d4a0db89cb493f67cb214ec16cf0829396debae910703d7",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2017": 4584.0,
+   "East Asia & Pacific 2018": 1224.0,
+   "East Asia & Pacific 2022": 1244.0,
+   "Europe & Central Asia 2018": 678.0,
+   "Europe & Central Asia 2022": 734.0,
+   "Latin America & Caribbean 2018": 1117.0,
+   "Latin America & Caribbean 2022": 992.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2018": 339.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2022": 373.0,
+   "North America 2018": 118.0,
+   "North America 2022": 112.0,
+   "South Asia 2018": 204.0,
+   "South Asia 2022": 199.0,
+   "Sub-Saharan Africa 2018": 993.0,
+   "Sub-Saharan Africa 2022": 1054.0,
+   "Low income 2018": 525.0,
+   "Low income 2022": 563.0,
+   "Lower middle income 2018": 1136.0,
+   "Lower middle income 2022": 1166.0,
+   "Upper middle income 2018": 1776.0,
+   "Upper middle income 2022": 1709.0,
+   "High income 2018": 1236.0,
+   "High income 2022": 1270.0,
+   "countries reporting 2022": 215
+  },
+  "summary": "Bird species, threatened\nWorld: 4584.0 (2017) -> 4584.0 (2017)\nEast Asia & Pacific: 1224.0 (2018) -> 1244.0 (2022)\nEurope & Central Asia: 678.0 (2018) -> 734.0 (2022)\nLatin America & Caribbean: 1117.0 (2018) -> 992.0 (2022)\nMiddle East, North Africa, Afghanistan & Pakistan: 339.0 (2018) -> 373.0 (2022)\nNorth America: 118.0 (2018) -> 112.0 (2022)\nSouth Asia: 204.0 (2018) -> 199.0 (2022)\nSub-Saharan Africa: 993.0 (2018) -> 1054.0 (2022)\nLow income: 525.0 (2018) -> 563.0 (2022)\nLower middle income: 1136.0 (2018) -> 1166.0 (2022)\nUpper middle income: 1776.0 (2018) -> 1709.0 (2022)\nHigh income: 1236.0 (2018) -> 1270.0 (2022)\ncountries reporting in 2022: 215",
+  "figure": {
+   "kind": "lines",
+   "title": "Bird species, threatened",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2018,
+      1224.0
+     ],
+     [
+      2022,
+      1244.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2018,
+      678.0
+     ],
+     [
+      2022,
+      734.0
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2018,
+      1117.0
+     ],
+     [
+      2022,
+      992.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2018,
+      339.0
+     ],
+     [
+      2022,
+      373.0
+     ]
+    ],
+    "North America": [
+     [
+      2018,
+      118.0
+     ],
+     [
+      2022,
+      112.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2018,
+      204.0
+     ],
+     [
+      2022,
+      199.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2018,
+      993.0
+     ],
+     [
+      2022,
+      1054.0
+     ]
+    ],
+    "World": [
+     [
+      2017,
+      4584.0
+     ]
+    ]
+   }
+  },
+  "digest": "7461e1bca1e9f460",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c16-3.k3": {
+  "tool": "levels",
+  "params": {
+   "series": "EN.HPT.THRD.NO"
+  },
+  "inputs": [
+   {
+    "code": "EN.HPT.THRD.NO",
+    "sha256": "0f7bc03cde2ef2dc00da9c2325276d8342ac567f3df7aac571dbc6c0e1347f63",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2017": 15735.0,
+   "East Asia & Pacific 2018": 3799.0,
+   "East Asia & Pacific 2022": 7598.0,
+   "Europe & Central Asia 2018": 1306.0,
+   "Europe & Central Asia 2022": 1648.0,
+   "Latin America & Caribbean 2018": 5439.0,
+   "Latin America & Caribbean 2022": 9805.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2018": 391.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2022": 557.0,
+   "North America 2018": 536.0,
+   "North America 2022": 717.0,
+   "South Asia 2018": 777.0,
+   "South Asia 2022": 940.0,
+   "Sub-Saharan Africa 2018": 4862.0,
+   "Sub-Saharan Africa 2022": 9574.0,
+   "Low income 2018": 2185.0,
+   "Low income 2022": 4962.0,
+   "Lower middle income 2018": 3723.0,
+   "Lower middle income 2022": 6717.0,
+   "Upper middle income 2018": 8063.0,
+   "Upper middle income 2022": 14064.0,
+   "High income 2018": 3139.0,
+   "High income 2022": 5096.0,
+   "countries reporting 2022": 215
+  },
+  "summary": "Plant species (higher), threatened\nWorld: 15735.0 (2017) -> 15735.0 (2017)\nEast Asia & Pacific: 3799.0 (2018) -> 7598.0 (2022)\nEurope & Central Asia: 1306.0 (2018) -> 1648.0 (2022)\nLatin America & Caribbean: 5439.0 (2018) -> 9805.0 (2022)\nMiddle East, North Africa, Afghanistan & Pakistan: 391.0 (2018) -> 557.0 (2022)\nNorth America: 536.0 (2018) -> 717.0 (2022)\nSouth Asia: 777.0 (2018) -> 940.0 (2022)\nSub-Saharan Africa: 4862.0 (2018) -> 9574.0 (2022)\nLow income: 2185.0 (2018) -> 4962.0 (2022)\nLower middle income: 3723.0 (2018) -> 6717.0 (2022)\nUpper middle income: 8063.0 (2018) -> 14064.0 (2022)\nHigh income: 3139.0 (2018) -> 5096.0 (2022)\ncountries reporting in 2022: 215",
+  "figure": {
+   "kind": "lines",
+   "title": "Plant species (higher), threatened",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2018,
+      3799.0
+     ],
+     [
+      2022,
+      7598.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2018,
+      1306.0
+     ],
+     [
+      2022,
+      1648.0
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2018,
+      5439.0
+     ],
+     [
+      2022,
+      9805.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2018,
+      391.0
+     ],
+     [
+      2022,
+      557.0
+     ]
+    ],
+    "North America": [
+     [
+      2018,
+      536.0
+     ],
+     [
+      2022,
+      717.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2018,
+      777.0
+     ],
+     [
+      2022,
+      940.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2018,
+      4862.0
+     ],
+     [
+      2022,
+      9574.0
+     ]
+    ],
+    "World": [
+     [
+      2017,
+      15735.0
+     ]
+    ]
+   }
+  },
+  "digest": "c8e2331efb8e1b3e",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c16-3.k4": {
+  "tool": "levels",
+  "params": {
+   "series": "EN.FSH.THRD.NO"
+  },
+  "inputs": [
+   {
+    "code": "EN.FSH.THRD.NO",
+    "sha256": "58d4bc77ef6386571922a331e502ad83ff3e3bfc7d0cadb579d543256e2659eb",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2017": 8233.0,
+   "East Asia & Pacific 2018": 1630.0,
+   "East Asia & Pacific 2022": 2958.0,
+   "Europe & Central Asia 2018": 1239.0,
+   "Europe & Central Asia 2022": 1641.0,
+   "Latin America & Caribbean 2018": 1716.0,
+   "Latin America & Caribbean 2022": 3262.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2018": 722.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2022": 1302.0,
+   "North America 2018": 322.0,
+   "North America 2022": 369.0,
+   "South Asia 2018": 347.0,
+   "South Asia 2022": 557.0,
+   "Sub-Saharan Africa 2018": 2064.0,
+   "Sub-Saharan Africa 2022": 2934.0,
+   "Low income 2018": 829.0,
+   "Low income 2022": 1194.0,
+   "Lower middle income 2018": 2016.0,
+   "Lower middle income 2022": 3212.0,
+   "Upper middle income 2018": 2559.0,
+   "Upper middle income 2022": 4421.0,
+   "High income 2018": 2636.0,
+   "High income 2022": 4196.0,
+   "countries reporting 2022": 215
+  },
+  "summary": "Fish species, threatened\nWorld: 8233.0 (2017) -> 8233.0 (2017)\nEast Asia & Pacific: 1630.0 (2018) -> 2958.0 (2022)\nEurope & Central Asia: 1239.0 (2018) -> 1641.0 (2022)\nLatin America & Caribbean: 1716.0 (2018) -> 3262.0 (2022)\nMiddle East, North Africa, Afghanistan & Pakistan: 722.0 (2018) -> 1302.0 (2022)\nNorth America: 322.0 (2018) -> 369.0 (2022)\nSouth Asia: 347.0 (2018) -> 557.0 (2022)\nSub-Saharan Africa: 2064.0 (2018) -> 2934.0 (2022)\nLow income: 829.0 (2018) -> 1194.0 (2022)\nLower middle income: 2016.0 (2018) -> 3212.0 (2022)\nUpper middle income: 2559.0 (2018) -> 4421.0 (2022)\nHigh income: 2636.0 (2018) -> 4196.0 (2022)\ncountries reporting in 2022: 215",
+  "figure": {
+   "kind": "lines",
+   "title": "Fish species, threatened",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2018,
+      1630.0
+     ],
+     [
+      2022,
+      2958.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2018,
+      1239.0
+     ],
+     [
+      2022,
+      1641.0
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2018,
+      1716.0
+     ],
+     [
+      2022,
+      3262.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2018,
+      722.0
+     ],
+     [
+      2022,
+      1302.0
+     ]
+    ],
+    "North America": [
+     [
+      2018,
+      322.0
+     ],
+     [
+      2022,
+      369.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2018,
+      347.0
+     ],
+     [
+      2022,
+      557.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2018,
+      2064.0
+     ],
+     [
+      2022,
+      2934.0
+     ]
+    ],
+    "World": [
+     [
+      2017,
+      8233.0
+     ]
+    ]
+   }
+  },
+  "digest": "747a959ce441fe48",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c16-3.k5": {
+  "tool": "coverage",
+  "params": {
+   "series": "EN.MAM.THRD.NO"
+  },
+  "inputs": [
+   {
+    "code": "EN.MAM.THRD.NO",
+    "sha256": "64f048cdb6e10320bef3ba8b11c8a007318e1755d81eb74a9187eea23d464c72",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2018": 215,
+   "countries reporting 2022": 215,
+   "countries reporting in any year": 215
+  },
+  "summary": "Mammal species, threatened: countries reporting by year 2018: 215, 2022: 215; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "figure": null,
+  "digest": "b47f5e6dab61bb07",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

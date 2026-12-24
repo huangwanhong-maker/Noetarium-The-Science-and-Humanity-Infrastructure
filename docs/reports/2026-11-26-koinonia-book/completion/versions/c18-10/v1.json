@@ -1,0 +1,142 @@
+{
+ "digest": "2c9a6753eea04425",
+ "body": {
+  "text": "National statistical performance scores rose across the income groups for which the shelf publishes an aggregate. The Low income overall score increased from 46.24 points in 2016 to 56.01 in 2024. High income moved from 72.96 to 80.94 over the same interval. These are points on the statistical performance scale. A score of a given value cannot be read as the percentage of a country's Sustainable Development Goal indicators that are complete. The index describes features of a statistical system, while completeness must refer to specified data, populations and reference periods.\n\nThe first common observations shown here fall after the start of the goals period. At the 2020 deadline for building capacity to improve disaggregated data, the Low income score stood at 49.76. Its movement through the deadline and afterwards describes the group average under the index. The target provides no numerical score required by that date and calls for high-quality, timely and reliable data for specified groups. An improvement in the overall score cannot establish that particular groups had acquired adequate data coverage by the deadline. That judgement would require an inventory of the relevant data products at that date.\n\nLower middle income moved from 51.29 overall points to 64.10, and Upper middle income from 58.23 to 69.27. These aggregates allow comparisons across the stated income groups. The target draws particular attention to least developed countries and small island developing States. Income-group membership is different from each of those groups, and the bench has no corresponding overall group score for them in this series. Reconstructing such scores would require the relevant membership lists, national score coverage and an explicit weighting rule.\n\nThe component results show why a single headline needs interpretation. For Low income the data services score rose from 34.52 to 57.27, and the data infrastructure score from 24.23 to 51.48. The data sources score changed much less, from 31.59 to 32.75. The observed gains in services and infrastructure coexist with a comparatively small movement in the source pillar. A new dissemination service can make existing datasets easier to find. Its introduction does not by itself generate observations on people missing from surveys or administrative registers.\n\nResults for Lower middle income support the same distinction. The data services score reached 66.31 in the final year while the data sources score reached 49.13. In High income the corresponding scores were 82.48 and 75.83. A difference between component scores directs attention to different functions of the system. It does not quantify how much money would be needed to remedy a particular gap or attribute the movement to an external assistance programme. Funding decisions would require national evidence about the sources, products and users affected.\n\nCoverage of the overall score broadened. There were 167 national observations in the opening year, 181 at the deadline and 188 at the endpoint. In that final year the data infrastructure component had 191 national observations and the sources component 189. Thus coverage of an individual pillar can differ from coverage of the overall index. An analyst following national progress should state which countries have comparable scores at both dates. A larger number of countries entering an index is itself a reporting change and can alter an aggregate even if the original reporters hold steady.\n\nOne specific data product illustrates the difference between system coverage and series coverage. The shelf's series for completeness of death registration with cause-of-death information has 47 national entries in 2016 and 13 in 2017, the latest year with national observations in that coverage table. These numbers count national observations available in the series. They do not mean that the other countries lacked vital registration systems, nor do they say how many deaths were registered in the reporting countries. They do show why a score for a later institution-wide assessment cannot replace a dated measure of a specific statistical product.\n\nThe target's demand for disaggregation presents a distinct challenge. A country may produce a national estimate with adequate precision while its survey has too few observations for a small geographical area or a particular age and disability combination. Enlarging a sample, combining compatible rounds or using administrative sources could improve precision under suitable conditions. Each changes what can be reported, and the method must distinguish an observed subgroup from a modelled estimate. Small samples also create disclosure risks. A public account can identify unavailable or suppressed categories and the reason, while protecting individuals in the underlying records.\n\nTimeliness needs a similar definition. The date a survey was conducted, the reference period of a release and the date the result was published can differ substantially. A website listing an updated publication may still contain observations collected years earlier. Conversely, a well-maintained statistical system may deliberately delay a release until a necessary validation is complete. Publishing all relevant dates, with provisional and revised estimates distinguished, would let readers assess the trade-off. A simple count of recent web updates would supply little information about whether the underlying data are timely enough for a decision.\n\nThe second target concerns measurements that complement gross domestic product. Statistical capacity is relevant to producing them, but the performance score neither chooses the outcomes nor specifies whose circumstances they represent. A national account of wellbeing, environmental condition or unequal service access would need explicit definitions, source coverage and a statement of the decisions the account is intended to inform. Consultation with users could identify the groups for whom national averages conceal important differences. Documenting where those data remain unavailable is itself an important part of a credible statistical release.\n\nFor a capacity-building programme, the most informative evaluation would connect a proposed intervention to a specific deficiency. A source register might lack geographic coverage, a survey might omit a population, or a statistical release might arrive after the budget decision it was intended to support. The initial condition and subsequent change could then be followed in the same terms. The rising income-group performance scores establish a broad improvement on the measured scale. A product-level account of coverage, timeliness, precision and protected disaggregation would determine how far those improvements translated into evidence people and institutions could use.",
+  "claims": [
+   {
+    "fact": "c18-10.k1: Low income 2016",
+    "value": "46.24"
+   },
+   {
+    "fact": "c18-10.k1: Low income 2024",
+    "value": "56.01"
+   },
+   {
+    "fact": "c18-10.k1: High income 2016",
+    "value": "72.96"
+   },
+   {
+    "fact": "c18-10.k1: High income 2024",
+    "value": "80.94"
+   },
+   {
+    "fact": "c18-10.k7: base_value",
+    "value": "49.76"
+   },
+   {
+    "fact": "c18-10.k1: Lower middle income 2016",
+    "value": "51.29"
+   },
+   {
+    "fact": "c18-10.k1: Lower middle income 2024",
+    "value": "64.10"
+   },
+   {
+    "fact": "c18-10.k1: Upper middle income 2016",
+    "value": "58.23"
+   },
+   {
+    "fact": "c18-10.k1: Upper middle income 2024",
+    "value": "69.27"
+   },
+   {
+    "fact": "c18-10.k2: Low income 2016",
+    "value": "34.52"
+   },
+   {
+    "fact": "c18-10.k2: Low income 2024",
+    "value": "57.27"
+   },
+   {
+    "fact": "c18-10.k4: Low income 2016",
+    "value": "24.23"
+   },
+   {
+    "fact": "c18-10.k4: Low income 2024",
+    "value": "51.48"
+   },
+   {
+    "fact": "c18-10.k3: Low income 2016",
+    "value": "31.59"
+   },
+   {
+    "fact": "c18-10.k3: Low income 2024",
+    "value": "32.75"
+   },
+   {
+    "fact": "c18-10.k2: Lower middle income 2024",
+    "value": "66.31"
+   },
+   {
+    "fact": "c18-10.k3: Lower middle income 2024",
+    "value": "49.13"
+   },
+   {
+    "fact": "c18-10.k2: High income 2024",
+    "value": "82.48"
+   },
+   {
+    "fact": "c18-10.k3: High income 2024",
+    "value": "75.83"
+   },
+   {
+    "fact": "c18-10.k5: countries reporting 2016",
+    "value": "167"
+   },
+   {
+    "fact": "c18-10.k5: countries reporting 2020",
+    "value": "181"
+   },
+   {
+    "fact": "c18-10.k5: countries reporting 2024",
+    "value": "188"
+   },
+   {
+    "fact": "c18-10.k4: countries reporting 2024",
+    "value": "191"
+   },
+   {
+    "fact": "c18-10.k3: countries reporting 2024",
+    "value": "189"
+   },
+   {
+    "fact": "c18-10.k6: countries reporting 2016",
+    "value": "47"
+   },
+   {
+    "fact": "c18-10.k6: countries reporting 2017",
+    "value": "13"
+   }
+  ],
+  "series": [
+   "IQ.SPI.OVRL",
+   "IQ.SPI.PIL2",
+   "IQ.SPI.PIL4",
+   "IQ.SPI.PIL5",
+   "SP.REG.DTHS.ZS"
+  ],
+  "figures": [
+   "c18-10.k1",
+   "c18-10.k2",
+   "c18-10.k3"
+  ],
+  "proposals": [
+   "National statistical offices should publish a data-product inventory with reference period, release date, source coverage, available subgroup estimates, uncertainty and reasons for suppression.",
+   "Development partners should link capacity support to documented gaps in source material and track the resulting statistical products separately from improvements in dissemination or infrastructure.",
+   "Custodians should distinguish country coverage of individual pillars from coverage of the overall score and publish comparable membership for target-specific groups."
+  ],
+  "gaps": "The index is a composite and has no direct measure of all required disaggregations or the success of a particular capacity-building project. The group series lacks separate aggregates for least developed countries and small island developing States. Specific product coverage must be examined indicator by indicator.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1015,
+  "claims": 26
+ }
+}

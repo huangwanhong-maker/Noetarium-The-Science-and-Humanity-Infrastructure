@@ -1,0 +1,91 @@
+{
+ "digest": "6886803bc9e18ecc",
+ "body": {
+  "text": "South Asia's published fiscal ratios declined across the regional observations, while personal remittances increased relative to economic output over a longer interval. Tax revenue was 10.5% of gross domestic product in 2015 and 6.9% in 2022. Revenue excluding grants stood at 12.3% and 9.3% at those dates. Personal remittances received rose from 4.1% of output in 2015 to 4.5% in 2025. The first two quantities describe public finance. The third describes transfers associated with households and cross-border income. Similar units do not imply that the resources can be used by the same decision maker.\n\nTax revenue is one component of domestic public receipts. The broader measure excludes grants and can include non-tax income. These ratios overlap in their financial content. Adding them would count taxes twice and exaggerate the resources available for public services. The difference can help an analyst ask what other receipts are important, but published regional ratios need confirmation of comparable government coverage and accounting conventions before their difference is assigned to any particular source. Central and subnational responsibilities, the treatment of social contributions and recording of non-tax receipts all matter when comparing fiscal systems.\n\nA fall in a revenue ratio does not by itself establish that the monetary amount collected fell. Nominal gross domestic product can increase more quickly than receipts, reducing the ratio even as collections rise. Likewise a change in the reporting countries can alter a regional observation independently of national tax policy. The available series supports a statement about the measured share of output. Evaluating collection performance would require a stable tax base, information on liabilities, payments and arrears, and evidence about changes in rates, exemptions and administration. Evaluating fairness would also require evidence on which households and firms actually bear the tax.\n\nThe latest available world tax ratio was 13.9% in 2024, while the South Asia aggregate stops earlier. Setting those latest figures side by side can suggest a comparison for investigation, but it does not establish a gap measured at a common closing date. The global coverage series for tax has 118 national observations in the final regional year and 93 in the later world year. These are counts across the entire shelf. They do not identify which South Asian governments submitted a return or what fraction of regional output those returns represent.\n\nRemittances use a different reporting system and extend further. In 2025 the World aggregate was 0.81% of output, compared with the higher South Asia ratio for the same year. The comparison indicates the relative economic scale of recorded personal remittances. It cannot tell whether each recipient household received a larger payment, how transfer costs changed, or how widely receipts were distributed. It also cannot establish what migrants gave up to send money. A household can use transfers for food, schooling, housing, debt repayment or saving. None of those choices makes the remittance a public appropriation available for an infrastructure budget.\n\nThere is a useful distinction between external and domestic resources. The target on domestic mobilisation concerns the capacity to collect taxes and other revenue for public purposes. The target on additional financial resources is broader and can be informed by private flows. Remittances can matter greatly for recipient households in a place where public revenue is limited, but a rise in private transfers cannot be assumed to compensate for a fall in tax revenue. The recipients, decision rights, distribution and public service obligations are different. A financing plan should identify who controls each resource and the purpose for which it is legally or practically available.\n\nCoverage of remittances also becomes thinner. The series lists 131 countries worldwide in the final year, compared with 162 in the preceding one. Coverage by country counts and coverage by economic weight can differ. The loss of observations for a small number of major recipients can matter much more for an aggregate than the loss of the same number of small recipients. Reporting national availability alongside the share of the reference population or output covered would give readers a better basis for judging the stability of the regional comparison.\n\nThe shelf's overall statistical performance score presents a different limit. It has 188 national observations worldwide in 2024, but the levels result provides no South Asia aggregate. Assigning the world coverage count to the region would confuse availability of a country score with regional statistical performance. An agency wishing to present a regional score would need to specify the countries, weights and treatment of missing components. Even then an aggregate score could not certify that an individual fiscal series is complete, timely or disaggregated by the characteristics named in the data-capacity target.\n\nFor South Asian finance ministries, the operational question is which fiscal records can inform the next budget cycle. A reconciliation could show the fiscal year, institutional perimeter, denominator vintage and status of every observation, distinguishing provisional collections from audited outturns. Where a regional estimate combines countries on different fiscal calendars, the convention for assigning a calendar year should be stated. For remittances, statistical offices and central banks could document the recording channels, treatment of informal flows and revisions to balance-of-payments estimates. Household surveys could then provide a different view of who receives transfers and how costly the transfer process is.\n\nThe statistical capacity target gives particular weight to timely, reliable and disaggregated data. A coverage table for a regional release could therefore name the latest source year, next expected release, responsible institution and major missing breakdowns for each indicator. This would identify whether a blank reflects a reporting delay, a missing statistical system or an incompatibility in definitions. It would also allow technical support to focus on a concrete need, such as reconciling tax categories or improving recipient household coverage. Simply increasing the number of available national series would say little about whether the evidence can support these uses.",
+  "claims": [
+   {
+    "fact": "c24-4.k1: South Asia 2015",
+    "value": "10.5"
+   },
+   {
+    "fact": "c24-4.k1: South Asia 2022",
+    "value": "6.9"
+   },
+   {
+    "fact": "c24-4.k3: South Asia 2015",
+    "value": "12.3"
+   },
+   {
+    "fact": "c24-4.k3: South Asia 2022",
+    "value": "9.3"
+   },
+   {
+    "fact": "c24-4.k5: South Asia 2015",
+    "value": "4.1"
+   },
+   {
+    "fact": "c24-4.k5: South Asia 2025",
+    "value": "4.5"
+   },
+   {
+    "fact": "c24-4.k1: World 2024",
+    "value": "13.9"
+   },
+   {
+    "fact": "c24-4.k2: countries reporting 2022",
+    "value": "118"
+   },
+   {
+    "fact": "c24-4.k2: countries reporting 2024",
+    "value": "93"
+   },
+   {
+    "fact": "c24-4.k5: World 2025",
+    "value": "0.81"
+   },
+   {
+    "fact": "c24-4.k6: countries reporting 2025",
+    "value": "131"
+   },
+   {
+    "fact": "c24-4.k6: countries reporting 2024",
+    "value": "162"
+   },
+   {
+    "fact": "c24-4.k8: countries reporting 2024",
+    "value": "188"
+   }
+  ],
+  "figures": [
+   "c24-4.k1",
+   "c24-4.k3",
+   "c24-4.k5"
+  ],
+  "gaps": "The regional fiscal series ends before the remittance series. The broader revenue measure overlaps tax revenue, and remittances are private flows. There is no regional statistical performance score in the levels result, no recipient distribution, and no common-country decomposition of changing fiscal coverage.",
+  "series": [
+   "GC.TAX.TOTL.GD.ZS",
+   "GC.REV.XGRT.GD.ZS",
+   "BX.TRF.PWKR.DT.GD.ZS",
+   "IQ.SPI.OVRL"
+  ],
+  "proposals": [
+   "Finance ministries should publish comparable fiscal coverage, tax categories and denominator revisions to clarify the decline in South Asia's revenue ratios.",
+   "Central banks and statistical offices should document remittance channels and combine balance-of-payments records with recipient surveys before drawing conclusions about household benefits.",
+   "Regional statistical bodies should publish country and economic-weight coverage, fiscal vintages and missing breakdowns for each regional estimate, since global reporting counts cannot establish regional completeness."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 967 words where about 1350 were asked"
+  ],
+  "words": 967,
+  "claims": 13
+ }
+}

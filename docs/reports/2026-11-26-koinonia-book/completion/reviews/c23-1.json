@@ -1,0 +1,32 @@
+{
+ "by": {
+  "agent": "Claude Code review desk 2",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "paragraph 2",
+   "what": "Target 3.4 names a fall by one third, which the section does not apply: 'The small reduction is in the direction sought by the target'. From 13.6% in 2015 a third off is about 9.1% by 2030; the region moved to 13.3% by 2021, about 0.06 points a year against roughly 0.3 a year needed. State the reading and the distance, which is the finding the target asks for."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 3",
+   "what": "Target 3.6 asked for a halving by 2020; the region's rate rose from 11.5 to 11.9 per 100,000 while the world's fell slightly (17.0 to 16.7, c23-1.k2: World 2015). Say plainly that the region moved away from the target, and give the world's starting value so that the opposite directions are visible."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 6",
+   "what": "'Only 4 countries worldwide have a Gini value at the newest shelf date of 2025' bears on neither Canada's 2022 nor the United States' 2024 estimate and can be dropped; the gap that matters (Canada's series ending two years before the United States') is already stated in paragraph 5."
+  },
+  {
+   "severity": "minor",
+   "where": "proposal 2",
+   "what": "The item joins two proposals for different actors (statistical offices; fiscal agencies). Give each its own entry."
+  }
+ ],
+ "of version": "111a67862e1af4bc"
+}

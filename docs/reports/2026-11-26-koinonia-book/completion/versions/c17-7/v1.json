@@ -1,0 +1,122 @@
+{
+ "digest": "d6114d254997163c",
+ "body": {
+  "text": "The shelf's World observation places birth registration completeness at 72.31% in 2018. For the purpose of the target, the question is whether the births of children under five have been registered with a civil authority. This is a statement about a group of young children at the time of observation. It differs from a count of birth certificates issued in a calendar year. A certificate may be issued after a birth has been entered in the register, and an older child's late registration may be completed in the same year as the registration of a newborn.\n\nThe World result is a single reference-year observation. The bench returns the same year for its opening and its closing value. Its repetition in an endpoint comparison gives no evidence of a stationary registration rate. Later national observations do exist, with 34 countries represented in 2022, but the shelf provides no corresponding later World observation. Updating an international estimate requires the relevant populations, a treatment of countries without a recent observation, and information on differences in the dates and sources of the national returns.\n\nThe available geographical comparison is substantial. In the World reference year completeness reached 99.59% in Europe & Central Asia and 94.81% in Latin America & Caribbean. South Asia recorded 85.04% and Sub-Saharan Africa 44.37%. The Low income aggregate had 38.80%. These percentages describe different groups of children in the published aggregates. Their denominators differ in size. An estimate of the number of children whose births were unregistered would require the relevant under-five population at the reference date as well as a completeness figure.\n\nCoverage differs particularly sharply by year for this subject. There were 20 national observations in 2015, 59 in 2017 and 32 in the year attached to the world estimate. Such a pattern makes an annual average of the national rows difficult to interpret. An international estimate with a common reference date may draw on national source material from different dates. The shelf's count of national observations in the reference year therefore should not be assumed to enumerate the complete inputs to the published aggregate. Documenting survey and register vintages would help readers trace that distinction.\n\nBangladesh supplies a national example in which the disaggregated observations refer to the same years. The total moved from 20.2% in 2014 to 56.0% in 2019. The earlier observation is the latest available at or before the goals baseline in the pace calculation. Because it predates that baseline, the rise spans years on both sides of the start of the goals period. It cannot all be assigned to a programme introduced after the goals were adopted. The size of the change nevertheless warrants attention to how registration occurred and how the source measured it.\n\nThe rural share in Bangladesh went from 19.3% to 56.6%. The urban share went from 22.8% to 53.8% over the same interval. The urban value began higher and the rural value ended higher. An assertion that rural children always had the lower coverage would therefore be inconsistent with these observations. They also supply no evidence that moving between rural and urban areas affected an individual child's registration. Changes in access, the composition of the two populations and the measurement process would require separate investigation. Sampling uncertainty would matter before treating the later difference as a stable disparity.\n\nThe female and male estimates in Bangladesh were close at the later observation, 56.1% and 56.0% respectively. Similar national percentages do not exclude a gap in a particular district or among children with different family circumstances. Nor do the country results provide World estimates by sex or residence. In each disaggregated series the bench returns just 4 reporting countries at its latest year, 2021, and no regional or world aggregate. Averaging the available rural, urban, female or male values without population weights would answer a question about reporting countries rather than children.\n\nUniversal coverage is a natural numerical reading of the target's call to provide legal identity for all, including birth registration. For Bangladesh, moving from the later total to universal registration by 2030 would have required a linear increase of 4.0 percentage points a year from that observation. The earlier annual change averaged 7.16 points. This comparison describes the arithmetic of an illustrative path. It cannot establish what happened after the latest national observation, and a constant increase cannot continue beyond universal coverage. Reaching children still missing from a register may require different processes from those that raised the initial share.\n\nA practical assessment of completeness would compare the civil register with an independent population source, using clearly defined residence, age and reference periods. Births recorded outside the place of residence can complicate a district comparison. Duplicate entries and late registrations can inflate a count of events relative to births occurring in the same period, while an inaccurate population denominator can affect the share in either direction. A public table should document how these cases were reconciled and distinguish the date of birth, date of registration and date of certificate issue. Sensitive identity records would require secure handling and publication in aggregate form.\n\nFinally, registration is one component of legal identity. An entry in a register need not show whether a family can obtain documentary proof, correct an error or use the document to access a service. A household survey asking whether a birth was registered may also yield different information from one requiring a certificate to be shown. Reporting the question and the source beside each estimate would make those distinctions visible. The international snapshot, the paired national observations and the reporting gaps then provide a consistent picture. Substantial differences were recorded and one national series improved, while a later global trend and the full experience of legal identity remain unmeasured here.",
+  "claims": [
+   {
+    "fact": "c17-7.k1: World 2018",
+    "value": "72.31%"
+   },
+   {
+    "fact": "c17-7.k6: countries reporting 2022",
+    "value": "34"
+   },
+   {
+    "fact": "c17-7.k1: Europe & Central Asia 2018",
+    "value": "99.59%"
+   },
+   {
+    "fact": "c17-7.k1: Latin America & Caribbean 2018",
+    "value": "94.81%"
+   },
+   {
+    "fact": "c17-7.k1: South Asia 2018",
+    "value": "85.04%"
+   },
+   {
+    "fact": "c17-7.k1: Sub-Saharan Africa 2018",
+    "value": "44.37%"
+   },
+   {
+    "fact": "c17-7.k1: Low income 2018",
+    "value": "38.80%"
+   },
+   {
+    "fact": "c17-7.k6: countries reporting 2015",
+    "value": "20"
+   },
+   {
+    "fact": "c17-7.k6: countries reporting 2017",
+    "value": "59"
+   },
+   {
+    "fact": "c17-7.k6: countries reporting 2018",
+    "value": "32"
+   },
+   {
+    "fact": "c17-7.k7: base_value",
+    "value": "20.2%"
+   },
+   {
+    "fact": "c17-7.k7: latest_value",
+    "value": "56.0%"
+   },
+   {
+    "fact": "c17-7.k8: base_value",
+    "value": "19.3%"
+   },
+   {
+    "fact": "c17-7.k8: latest_value",
+    "value": "56.6%"
+   },
+   {
+    "fact": "c17-7.k9: base_value",
+    "value": "22.8%"
+   },
+   {
+    "fact": "c17-7.k9: latest_value",
+    "value": "53.8%"
+   },
+   {
+    "fact": "c17-7.k10: latest_value",
+    "value": "56.1%"
+   },
+   {
+    "fact": "c17-7.k11: latest_value",
+    "value": "56.0%"
+   },
+   {
+    "fact": "c17-7.k2: countries reporting 2021",
+    "value": "4"
+   },
+   {
+    "fact": "c17-7.k7: required_change_per_year",
+    "value": "4.0"
+   },
+   {
+    "fact": "c17-7.k7: observed_change_per_year",
+    "value": "7.16"
+   }
+  ],
+  "series": [
+   "SP.REG.BRTH.ZS",
+   "SP.REG.BRTH.RU.ZS",
+   "SP.REG.BRTH.UR.ZS",
+   "SP.REG.BRTH.FE.ZS",
+   "SP.REG.BRTH.MA.ZS"
+  ],
+  "figures": [
+   "c17-7.k1"
+  ],
+  "proposals": [
+   "Civil registrars should publish birth, registration and certificate issue dates separately and document the treatment of late and out-of-area registrations.",
+   "Statistical offices should pair comparable household and administrative estimates by residence, sex and age, publish source dates and uncertainty, and protect identifiable records.",
+   "Custodian agencies should disclose national input years and population coverage when producing common-date estimates from irregular national observations."
+  ],
+  "gaps": "The sole World observation has no subsequent global endpoint. Residence and sex series lack regional and world aggregates. Registration status does not establish possession of a certificate, access to services or coverage of all aspects of legal identity.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 953 words where about 1350 were asked"
+  ],
+  "words": 953,
+  "claims": 21
+ }
+}

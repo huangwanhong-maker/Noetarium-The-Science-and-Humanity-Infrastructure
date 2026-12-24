@@ -1,0 +1,69 @@
+{
+ "digest": "956f2688b9fd3edd",
+ "body": {
+  "text": "The world series recorded 26,393,278 cases of new internal displacement associated with disasters in 2023. This is a count of movements, and the same person can move more than once. It has a concrete interpretation for an emergency service planning transport, shelter or temporary accommodation. It cannot answer the broader question of how many distinct people suffered losses. A household that remains in a damaged home may be seriously affected without entering a displacement count, and a preventive evacuation may generate a recorded movement even if the dwelling survives.\n\nThe opening observation was 19,188,817 movements in 2015. Reporting expanded between the endpoints, from 112 countries to 145. The later world figure exceeds the earlier one, but those observations combine the experience of different disasters and changing national coverage. A severe event affecting a large urban population can be disproportionately important to an annual total. The difference across the two years is therefore evidence about the recorded scale of displacement. It alone cannot establish a steady trend in hazard frequency, the efficacy of early warnings or the condition of buildings.\n\nThe geographical composition also differs. East Asia & Pacific recorded 9,038,561 cases in the latest year and Sub-Saharan Africa recorded 6,029,739. South Asia's recorded count fell from 6,877,900 to 2,446,054 across the available endpoints. A lower number within one region is consistent with many explanations, including the places reached by particular disasters, the number exposed, local evacuation practice and the quality of the return. Comparisons of risk would require a denominator of people exposed and comparable hazard information. The series supplies neither at municipal level.\n\nA separate source records the average population share affected by droughts, floods and extreme temperatures over a historical period ending before the goals began. The shelf has 168 reporting countries for the reference record in 2009 and no regional or world aggregate. This observation cannot be spliced to the recent displacement counts. It uses a different numerator, a population denominator and an average over multiple years. It can help a country locate an historical estimate and trace its original definition. It cannot establish a change in the number of residents affected during the period of the goals.\n\nThe target also addresses deaths and direct economic loss relative to global economic output. No compatible series in the present comparison attaches a monetary value to damaged assets. Valuing direct loss requires identifying the asset, the event, the geographic boundary and the valuation method. A household may lose a home, equipment or other property while its members remain in place. Conversely, successful evacuation can increase displacement recorded for an event while saving lives. Multiplying recorded movements by an assumed asset value would obscure both circumstances and produce an unsupported estimate of loss. The economic part of the target therefore remains open here.\n\nA municipality assembling an event register could preserve the distinctions that the national figures leave unresolved. It could assign each flood, storm or other event a reference shared across housing inspections, emergency accommodation records and civil registration. Each entry could distinguish people moving, households requesting shelter, properties inspected and assets damaged. Repeat movements and successive inspections could then be identified within their own records without assuming that all of the categories describe the same people. Publishing the dates and geographical reach of the assessment would indicate where an empty entry means no survey took place.\n\nThe target calls for substantial reductions and gives particular attention to poorer people and people in vulnerable situations. A fall in comparable deaths, people affected and direct losses would be the relevant direction. New displacement provides evidence about one consequence of disasters and one pressure on public services. The distributional question requires information about the circumstances of those affected and the support they received. Reporting recovery time, housing tenure and access to assistance alongside the event account would help an authority trace prolonged hardship that an initial movement count cannot reveal.",
+  "claims": [
+   {
+    "fact": "c12-4.k1: World 2023",
+    "value": "26,393,278"
+   },
+   {
+    "fact": "c12-4.k1: World 2015",
+    "value": "19,188,817"
+   },
+   {
+    "fact": "c12-4.k2: countries reporting 2015",
+    "value": "112"
+   },
+   {
+    "fact": "c12-4.k2: countries reporting 2023",
+    "value": "145"
+   },
+   {
+    "fact": "c12-4.k1: East Asia & Pacific 2023",
+    "value": "9,038,561"
+   },
+   {
+    "fact": "c12-4.k1: Sub-Saharan Africa 2023",
+    "value": "6,029,739"
+   },
+   {
+    "fact": "c12-4.k1: South Asia 2015",
+    "value": "6,877,900"
+   },
+   {
+    "fact": "c12-4.k1: South Asia 2023",
+    "value": "2,446,054"
+   },
+   {
+    "fact": "c12-4.k3: countries reporting 2009",
+    "value": "168"
+   }
+  ],
+  "figures": [
+   "c12-4.k1"
+  ],
+  "gaps": "Displacement is measured nationally and includes disasters beyond the selected climate-related hazards. The record gives no consistent city-level fatalities, number of unique affected residents, direct asset losses or distribution of losses by income. The older hazard measure has no observation within the period of the goals.",
+  "series": [
+   "VC.IDP.NWDS",
+   "EN.CLC.MDAT.ZS"
+  ],
+  "proposals": [
+   "National disaster agencies should publish reporting coverage and distinguish new movements from unique people affected, since the existing world totals count movements and the reporting base changes.",
+   "Municipal authorities should connect event, asset inspection and civil registration records using a common event reference and specify valuation methods before aggregating direct economic losses.",
+   "Statistical offices should publish the geography and timing of assessments alongside household recovery outcomes to identify gaps in evidence on people in vulnerable situations."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 649,
+  "claims": 9
+ }
+}

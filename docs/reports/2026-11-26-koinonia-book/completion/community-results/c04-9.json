@@ -1,0 +1,52 @@
+{
+ "c04-9.r1": {
+  "tool": "spread",
+  "params": {
+   "series": "SH.STA.WASH.P5",
+   "years": [
+    2015,
+    2019
+   ]
+  },
+  "facts": {
+   "gini 2019": 0.5349,
+   "theil_t 2019": 0.5022,
+   "cv 2019": 1.0293,
+   "between-region share of Theil 2019": 0.7515,
+   "countries 2019": 183
+  },
+  "summary": "Spread of Mortality rate attributed to unsafe water, unsafe sanitation and lack of hygiene (per 100,000 population) among countries, population-weighted:\n2019: n 183, Gini 0.535, Theil 0.502, between regions 75.2%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "by": "birchwood/analyst-2",
+  "replicated_by": "fernhill/analyst-2",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Mortality rate attributed to unsafe water, unsafe sanitation and lack of hygiene (per 100,000 population)",
+   "series": {
+    "gini": [
+     [
+      2019,
+      0.5349412931855848
+     ]
+    ],
+    "theil_t": [
+     [
+      2019,
+      0.5021779340522914
+     ]
+    ],
+    "cv": [
+     [
+      2019,
+      1.0293263600407259
+     ]
+    ],
+    "between share": [
+     [
+      2019,
+      0.7515387434430834
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "text": "Forests covered a smaller share of land in Latin America & Caribbean at the end of the regional record, while a larger share of land carried a protected-area designation. Both findings can hold at once. Protected areas include ecosystems other than forest, and changes in forest extent can occur within and outside designated areas. The available disaster series adds a third measure, the number of new internal displacements associated with disasters. It records a human consequence during a particular year and leaves the population and assets exposed to hazards largely unmeasured.\n\nThe region's forest share moved from 47.2% of land area in 2015 to 46.1% in 2023. The world share was 31.1% at the latter endpoint. The region's relatively high share means that the question of maintaining forests is material to its land account. The decline shows net loss relative to the land denominator. It cannot show how much natural forest was cleared, how much area was planted elsewhere, or whether land that continued to be classified as forest retained its ecological condition. A simultaneous loss of mature forest and gain in planted cover can be concealed in a net total. Those distinctions are central to the goals of conservation and sustainable forest management.\n\nTerrestrial protected areas covered 23.5% of land in 2015 and 24.4% in 2025. A designation gives information about the area placed within a conservation framework under the classifications in the shelf. It does not by itself establish that management plans were funded, tenure arrangements were respected, habitats were connected or declining species recovered. The forest and protected-area percentages should also be kept separate. Their overlap is unknown here. Adding them would count some land twice, while subtracting them would assume a geographic relationship that these regional totals do not supply.\n\nNew disaster-related internal displacements numbered 1543360 in 2015 and 1728025 in 2023. The second endpoint was higher. The count refers to displacement movements during the period; a person can move more than once. It differs from the number of people still displaced on a particular date. A severe event in a single year can have a large influence on the regional count, and events that cause substantial losses without displacement contribute little to this measure. The difference between two annual counts is evidence about those years. It is insufficient for establishing a sustained rise in hazard exposure or a decline in the effectiveness of disaster planning.\n\nThe place where a disaster displacement occurs cannot be recovered from the regional count. To test a proposition about forests and disaster outcomes, an analyst would need the locations and dates of land-cover change, the physical hazard and its intensity, and information about settlement, vulnerability and displacement. Catchment boundaries may matter for one type of hazard and the location of housing for another. Communities with similar forest cover can experience different outcomes because they face different hazards and have different options for evacuation or temporary accommodation. The aggregate comparisons supply no causal estimate of a protective effect.\n\nTiming also sets limits on the comparison. Forest observations in the regional series end in 2023, protected areas extend to 2025, and disaster displacements end in 2023. Worldwide, the shelf records national displacement values for 145 countries in 2023, whereas protected areas have 213 national values in 2025. These counts describe the reporting systems. They are not the number of countries in the region experiencing an event or improving protection. Missing observations, a year without a recorded event and an observed zero have different meanings for an assessment of resilience.\n\nRegional agencies can put the evidence to work by maintaining two complementary records. One would reconcile gross forest losses, gains and conservation designations on common maps, with consultation over the rights and knowledge of residents. The other would distinguish hazard exposure, displacement movements, people still displaced and the time required for safe return or settlement. Used together at an appropriate local scale, these records could support an assessment of whose land and safety are at risk. The present regional account establishes the net land changes and the recorded displacement burden while keeping those deeper questions open.",
+ "claims": [
+  {
+   "fact": "c21-3.k1: Latin America & Caribbean 2015",
+   "value": "47.2"
+  },
+  {
+   "fact": "c21-3.k1: Latin America & Caribbean 2023",
+   "value": "46.1"
+  },
+  {
+   "fact": "c21-3.k1: World 2023",
+   "value": "31.1"
+  },
+  {
+   "fact": "c21-3.k2: Latin America & Caribbean 2015",
+   "value": "23.5"
+  },
+  {
+   "fact": "c21-3.k2: Latin America & Caribbean 2025",
+   "value": "24.4"
+  },
+  {
+   "fact": "c21-3.k3: Latin America & Caribbean 2015",
+   "value": "1543360"
+  },
+  {
+   "fact": "c21-3.k3: Latin America & Caribbean 2023",
+   "value": "1728025"
+  },
+  {
+   "fact": "c21-3.k3: countries reporting 2023",
+   "value": "145"
+  },
+  {
+   "fact": "c21-3.k2: countries reporting 2025",
+   "value": "213"
+  }
+ ],
+ "figures": [
+  "c21-3.k1",
+  "c21-3.k2",
+  "c21-3.k3"
+ ],
+ "proposals": [
+  "Forest agencies should publish gross losses and gains by forest type and show their overlap with protected areas using compatible dates and boundaries.",
+  "Disaster management agencies should report event-level displacement movements alongside people remaining displaced and estimates of the exposed population."
+ ],
+ "gaps": "Forest and protected-area totals do not establish management quality or spatial overlap. Displacement is an annual flow of movements and has no common exposure denominator or direct link to forest change.",
+ "series": [
+  "AG.LND.FRST.ZS",
+  "ER.LND.PTLD.ZS",
+  "VC.IDP.NWDS"
+ ],
+ "by": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

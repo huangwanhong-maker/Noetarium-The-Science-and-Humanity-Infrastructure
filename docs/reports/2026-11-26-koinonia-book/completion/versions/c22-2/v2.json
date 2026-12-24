@@ -1,0 +1,101 @@
+{
+ "digest": "693e9c55a436ea38",
+ "body": {
+  "text": "An aggregate tertiary enrolment ratio in favour of women can coexist with a large difference in labour force participation. That is the pattern in the aggregate named Middle East, North Africa, Afghanistan & Pakistan on the shelf. The female labour force participation rate fell between the endpoints, while the male participation rate changed little. Almost half of young women were outside education, employment and training at the end of the measured period. A regional comparison puts these differences in view. It cannot follow the same woman from school into work or identify which barriers she faced.\n\nWomen's labour force participation was 21.1% in 2015 and 19.7% in 2025. Men's participation moved from 73.5% to 73.3% across the same years. Each share uses the corresponding population aged fifteen and above as its base. Participation includes people in employment and those who are unemployed and counted as part of the labour force. The series therefore says more about attachment to the measured labour market than about access to a job, earnings or hours. Unpaid care and domestic work may account for considerable time outside the labour force as statistically defined. The difference in rates supplies no estimate of how much time that work takes.\n\nAt the world level the corresponding female participation rate was 48.9% in 2025. The regional female share was considerably lower, while the regional male rate was close to its world counterpart of 73.1%. These aggregate comparisons frame a specific measurement question. A national labour force survey could distinguish active job search, availability, discouragement and caring responsibilities and show how each varies by age and place. A further question concerns decision-making roles. General participation is relevant to economic inclusion, while the target on women's leadership also requires their representation in management and public institutions, measures absent from these series.\n\nFor young women, the modelled share outside education, employment and training moved from 48.8% in 2015 to 48.6% in 2025. The female estimate was 50.3% at the 2020 deadline, above its 2015 value. A substantial reduction was therefore missed even under a minimal reading that requires a decline. For young men the regional estimates moved from 14.7% to 16.5% over the full interval, consistently far below the female endpoint rates. The world estimate at the end was 27.1%. A young woman attending school without employment falls outside the group measured here, as does a young woman in work who is no longer in education. The indicator brings together those outside all the named activities, whether or not they are seeking employment. It does not distinguish a brief interruption from a long absence or show whether appropriate work and training are accessible in the locality.\n\nThe female-to-male gross tertiary enrolment ratio was about 1.0 in 2015 and 1.058 in 2024. Using the customary parity band from zero point nine seven to one point zero three, the opening female-to-male ratio was within the band and the closing ratio was above it. The later value above unity indicates a higher female gross enrolment rate in the aggregate. It says nothing about the absolute level of either rate on its own. Two groups can reach parity with limited numbers in higher education, and a regional ratio can conceal inequalities by household resources, disability, field of study and country. Completion and the transition into paid work require separate observations.\n\nReporting dates differ between the education and employment measures. The international shelf carries national tertiary parity values for 10 countries in 2025, after the last regional observation. The modelled labour measures include 182 national values worldwide in 2025. Model coverage does not establish the date of each underlying labour survey. The regional designation also includes Afghanistan and Pakistan, so the observed patterns cannot be assigned to the narrower set of countries often described by this chapter's short title. Publishing both the grouping and the contributing observations would make national comparisons easier to interpret.\n\nThe results give ministries a reason to link educational and employment monitoring in ways that protect privacy. Comparable cohort surveys could follow young adults from enrolment through completion, job search and subsequent work, recording care, transport and job characteristics. A time-use survey would bring unpaid work into the account, while employer and public-sector records could address access to leadership. The present data establish the coexistence of an enrolment ratio in favour of women and enduring differences in labour market attachment. They leave the timing, causes and distribution of those differences to direct investigation.",
+  "claims": [
+   {
+    "fact": "c22-2.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "21.1"
+   },
+   {
+    "fact": "c22-2.k1: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "19.7"
+   },
+   {
+    "fact": "c22-2.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "73.5"
+   },
+   {
+    "fact": "c22-2.k2: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "73.3"
+   },
+   {
+    "fact": "c22-2.k1: World 2025",
+    "value": "48.9"
+   },
+   {
+    "fact": "c22-2.k2: World 2025",
+    "value": "73.1"
+   },
+   {
+    "fact": "c22-2.k3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "48.8"
+   },
+   {
+    "fact": "c22-2.k3: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "48.6"
+   },
+   {
+    "fact": "c22-2.k3: World 2025",
+    "value": "27.1"
+   },
+   {
+    "fact": "c22-2.k4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "1.0"
+   },
+   {
+    "fact": "c22-2.k4: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "1.058"
+   },
+   {
+    "fact": "c22-2.k4: countries reporting 2025",
+    "value": "10"
+   },
+   {
+    "fact": "c22-2.k1: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c22-2.k6: base_value",
+    "value": "50.3"
+   },
+   {
+    "fact": "c22-2.k5: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "14.7"
+   },
+   {
+    "fact": "c22-2.k5: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "16.5"
+   }
+  ],
+  "figures": [
+   "c22-2.k1",
+   "c22-2.k2",
+   "c22-2.k3"
+  ],
+  "proposals": [
+   "Labour ministries and statistical offices should collect reasons and duration for young women's time outside learning and paid work, including care responsibilities through time-use surveys.",
+   "Education ministries should publish sex-specific tertiary enrolment and completion alongside the parity ratio and follow employment outcomes for comparable cohorts."
+  ],
+  "gaps": "The broader shelf region includes Afghanistan and Pakistan. These indicators do not observe individual transitions, unpaid work, pay, job quality, decision-making positions or differences within countries.",
+  "series": [
+   "SL.TLF.CACT.FE.ZS",
+   "SL.TLF.CACT.MA.ZS",
+   "SL.UEM.NEET.FE.ME.ZS",
+   "SE.ENR.TERT.FM.ZS",
+   "SL.UEM.NEET.MA.ME.ZS"
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 740,
+  "claims": 16
+ }
+}

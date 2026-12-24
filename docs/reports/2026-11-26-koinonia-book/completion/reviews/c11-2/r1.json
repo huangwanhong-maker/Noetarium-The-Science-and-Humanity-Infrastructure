@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 3 and 6",
+   "what": "The pre- and post-pandemic panels have different membership and durations. Compare annualised changes on a common panel or describe the panels separately before claiming a slowdown. Positive rank correlation of changes does not establish agreement in direction for individual countries."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "62409e661ba0f802"
+}

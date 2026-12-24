@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 9 and 10",
+   "what": "Stocks of internally displaced people at these dates do not establish that most will never cross a border. Annual new displacements count movements, potentially including repeated events, and cannot be added to the stock without exits and reclassification. Absence of a reported country observation is not evidence of zero displacement."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "70bdf6a3a824f95c"
+}

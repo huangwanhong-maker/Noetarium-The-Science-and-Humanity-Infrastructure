@@ -1,0 +1,88 @@
+{
+ "digest": "fd37f790b25cddf9",
+ "body": {
+  "text": "A child born in East Asia & Pacific faced a lower risk of dying before school age at the end of the period than at its beginning. The regional poverty headcount also fell, while the share of young children with low height for their age changed more slowly. The distinction matters for a family whose income has risen above the poverty line. A child’s attained height reflects conditions experienced over time. A survey of household resources and a measurement of a child’s height answer different questions even when they take place in the same village.\n\nThe World Bank’s international extreme poverty series places 6.1% of the region’s population below its threshold in 2015 and 2% in 2024. The equivalent world estimates were 13.4% and 10.1%. The comparison uses a line expressed at common purchasing power across countries. The shelf uses a newer purchasing-power standard and poverty line than the historical figure in the goal text. The headcount establishes the share below that line. It gives the same weight to someone immediately below the line as to someone living far below it. The data therefore support a conclusion about the reach of extreme income or consumption poverty. The depth of the shortfall calls for a different calculation.\n\nModelled stunting prevalence among children under five moved from 14.5% in 2015 to 13.31% in 2024. The region remained below the world estimate of 23.2% at the latest endpoint. The smaller movement in this indicator is important in its own right. Height for age records a cumulative dimension of child nutrition. A change in the age composition of children measured, changes in survey timing and revision of the model can all affect the comparison. Wasting, micronutrient deficiencies and the nutritional needs of women during pregnancy require other observations. A programme seeking to reach a child with acute malnutrition would have little basis for selecting that child from the regional prevalence of stunting.\n\nMortality before the fifth birthday fell from 16.6 to 13.2 deaths per thousand live births between 2015 and 2024. Deaths in the first month of life also became less frequent, moving from 8.3 to 6.7 per thousand over the same interval. Newborn deaths are included in the broader childhood mortality measure. Adding the rates would count part of the same experience twice. Their separate presentation makes visible an early period of risk that has distinct implications for maternity and newborn care. Both regional rates at the end of the period are below the corresponding ceilings named in the goal. The obligation is expressed for every country. Establishing how many countries meet either ceiling requires a country-by-country comparison.\n\nThe time stamps are especially important for poverty. In 2025 the shelf records national values for only 4 countries worldwide, while the latest regional headcount here refers to the preceding year. By comparison, the child mortality series records national values for 196 countries in 2024. These counts describe national series present in the shelf. A modelled estimate may fill years between observations, and a country contributing to the regional estimate may have conducted its most recent household survey earlier. The count gives a reason to keep the survey or registration date alongside the date assigned to each estimate. It gives no distribution of East Asia & Pacific countries by data quality.\n\nFor ministries following a birth cohort, an appropriate local question is whether districts with persistent growth faltering also face delays in reaching maternal or infant care. To investigate it, health and statistical offices would need comparable district boundaries, information on when children were measured and enough observations to protect families’ privacy. The regional figures identify the different trajectories that make this enquiry worth undertaking. They cannot identify which children experienced these conditions together. The same caution applies when comparing outcomes by household resources. Distributional estimates require the poverty measure and the child outcome to refer to compatible populations and dates.\n\nTaken together, the estimates show improvements across the measured dimensions and a continuing burden of childhood growth faltering. For judging the goals, the meaningful next comparison is among the people each commitment names. Children nearing school age, newborns and households below a purchasing-power threshold have different denominators. Keeping those denominators visible allows a national progress report to recognise the decline in early deaths while still asking where deprivation persists and whose circumstances a regional estimate can conceal.",
+  "claims": [
+   {
+    "fact": "c19-1.k1: East Asia & Pacific 2015",
+    "value": "6.1"
+   },
+   {
+    "fact": "c19-1.k1: East Asia & Pacific 2024",
+    "value": "2"
+   },
+   {
+    "fact": "c19-1.k1: World 2015",
+    "value": "13.4"
+   },
+   {
+    "fact": "c19-1.k1: World 2024",
+    "value": "10.1"
+   },
+   {
+    "fact": "c19-1.k2: East Asia & Pacific 2015",
+    "value": "14.5"
+   },
+   {
+    "fact": "c19-1.k2: East Asia & Pacific 2024",
+    "value": "13.31"
+   },
+   {
+    "fact": "c19-1.k2: World 2024",
+    "value": "23.2"
+   },
+   {
+    "fact": "c19-1.k3: East Asia & Pacific 2015",
+    "value": "16.6"
+   },
+   {
+    "fact": "c19-1.k3: East Asia & Pacific 2024",
+    "value": "13.2"
+   },
+   {
+    "fact": "c19-1.k4: East Asia & Pacific 2015",
+    "value": "8.3"
+   },
+   {
+    "fact": "c19-1.k4: East Asia & Pacific 2024",
+    "value": "6.7"
+   },
+   {
+    "fact": "c19-1.k1: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c19-1.k3: countries reporting 2024",
+    "value": "196"
+   }
+  ],
+  "figures": [
+   "c19-1.k1",
+   "c19-1.k2",
+   "c19-1.k3"
+  ],
+  "proposals": [
+   "National statistical offices should publish the survey dates and purchasing-power standard behind the regional poverty inputs, given the sparse national headcounts in the latest shelf year.",
+   "Health ministries should publish neonatal and under-five mortality against the separate country ceilings and pair them with child nutrition estimates by district where survey precision permits."
+  ],
+  "gaps": "Regional averages conceal variation within and among countries. The series do not link individual health outcomes to household poverty, identify preventable causes of death or cover every form of malnutrition.",
+  "series": [
+   "SI.POV.DDAY",
+   "SH.STA.STNT.ME.ZS",
+   "SH.DYN.MORT",
+   "SH.DYN.NMRT"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 723,
+  "claims": 13
+ }
+}

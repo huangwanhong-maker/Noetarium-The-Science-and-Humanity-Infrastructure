@@ -1,0 +1,586 @@
+{
+ "digest": "f2a83283724cc141",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 3.4 sets a relative goal: premature mortality from non-communicable diseases is to fall by a third.** The target asks that by 2030 premature mortality from non-communicable diseases be reduced by one third through prevention and treatment, and that mental health and well-being be promoted. Its first indicator, and the shelf's series SH.DYN.NCOM.ZS, is the probability that a person aged exactly 30 dies before exact age 70 from any of four diseases: cardiovascular disease, cancer, diabetes or chronic respiratory disease. Its second indicator is the suicide mortality rate (SH.STA.SUIC.P5), per 100,000 people. The target's third is relative to each population's own level, so the section reads it as a cut of one third from each population's 2015 value by 2030. For the world that gives a target of 12.57%, two thirds of its 2015 value; for a region it gives two thirds of the region's own value. Because the bench's trend to target takes one target for every unit, the trend class is used only for the world, and the regions are compared by their compound rates and expected values for 2030, with the society's tool of required pace for the world and for South Asia. A cut of a third over fifteen years requires a compound fall of close to three per cent a year. The estimates come from the WHO's Global Health Estimates, are modelled for many countries, and end in 2021 on the shelf.\n\n**The world's premature mortality from the four diseases fell slowly, at about a fifth of the pace required.** The probability of dying between 30 and 70 from the four diseases was 18.86% for the world in 2015 and 18.29% in 2021, for 185 countries. Its compound rate since 2015 is −0.51% a year, and on that trend it would stand at about 17.5% in 2030. Against the target of 12.57% the world's ratio is 0.221, the class of marginal progress with significant acceleration needed: the trend would cover about a fifth of the distance the target requires. The required-pace tool states the shortfall in points: from 18.29% in 2021, reaching 12.57% by 2030 needs a fall of 0.635 points a year, where the world has fallen by 0.095 points a year since 2015, so the required pace is 6.69 times the observed. At the observed pace the world would reach 2030 with roughly a sixth of people aged 30 still expected to die of these diseases before 70.\n\n**The decline slowed in 2015.** The breaks tool finds one break in the world's series, in 2015. From 2001 to 2014 the probability fell by an average of 0.262 points a year; from 2015 to 2021 by 0.0873 points a year, about a third of the earlier pace. The years since the goals were adopted thus show a slower decline than the years before them. The period includes 2020 and 2021, when the pandemic disrupted the diagnosis and treatment of chronic disease in many countries; deaths from the virus itself are not counted in the series, and the bench cannot say how much of the slowing came from disruption, how much from ageing and changing risk factors, and how much from the model's handling of those years. The break at 2015 is a finding about the series; it does not show what caused the slowing.\n\n**No region is on course for a third, and the fastest moves at about two thirds of the required pace.** Every aggregate's expected value for 2030 lies above two thirds of its own 2015 level. Europe and Central Asia fell fastest, from 17.5% in 2015 to 15.7% in 2021, a compound rate of −1.74% a year, and on that trend it would reach about 13.4% by 2030. The high-income group fell from 13.8% to 12.8%, at −1.30% a year, towards about 11.4%; the region of the Middle East, North Africa, Afghanistan and Pakistan from 22.3% to 20.7%, at −1.22% a year, towards about 18.5%; the upper-middle-income group from 18.1% to 17.1%, at −0.99% a year, towards about 15.6%; and East Asia and Pacific from 17.8% to 16.9%, at −0.88% a year, also towards about 15.6%. Slower still were the low-income group (24.0% to 23.0%, −0.73% a year, towards about 21.5%), Latin America and the Caribbean (15.3% to 14.7%, −0.62% a year, towards about 13.9%), Sub-Saharan Africa (21.9% to 21.3%, −0.47% a year, towards about 20.4%) and North America (13.6% to 13.3%, −0.43% a year, towards about 12.8%). The lower-middle-income group stood still at 22.8% in both years, a compound rate of −0.012% a year, which the method classes as stagnation, with an expected 22.8% in 2030.\n\n**South Asia moved away from the target.** South Asia is the only aggregate whose premature mortality from the four diseases rose: from 22.1% in 2015 to 22.9% in 2021, a compound rate of 0.54% a year, which the method classes as regression, with an expected 24.0% in 2030. The required-pace tool, given the region's own target of two thirds of its 2015 value (14.76%), finds that from 22.86% in 2021 the region would need to fall by 0.901 points a year, where it has risen by 0.122 points a year since 2015; the ratio of required to observed pace, −7.39, is negative because the region is moving away from its target. In 2021 a person aged 30 in South Asia faced a higher probability of dying of these diseases before 70 than in any other region, and higher than in 2015.\n\n**The rise in South Asia is a rise among women.** The shelf reports the series by sex. Among men the world's probability fell from 22.5% in 2015 to 21.0% in 2021; among women it rose, from 15.2% to 15.6%. In South Asia the male probability fell from 24.9% to 23.5% while the female probability rose from 19.3% to 22.1%, so that the region's overall rise comes from women alone. The lower-middle-income group shows the same pattern among women, rising from 20.2% to 21.7%, and in Sub-Saharan Africa women's probability moved from 20.6% to 20.8% while men's fell from 23.5% to 22.0%. In the low-income group men's probability fell from 26.1% to 24.2% and women's from 22.2% to 22.0%. In the high-income group both fell, men's from 17.7% to 16.2% and women's from 10.1% to 9.44%, and in Europe and Central Asia men's from 23.3% to 20.7% and women's from 12.2% to 11.2%. Men still face higher probabilities than women nearly everywhere, but the gap is narrowing in the lower-income regions for the wrong reason: women's mortality from these diseases is rising or standing still while men's falls. The series does not say which of the four diseases drove the rise among women, and the shelf holds no deaths by cause.\n\n**Countries did not draw together, and the differences between regions grew.** Across 185 countries, the slope of the annual change in the logarithm of the probability from 2015 to 2021 on its 2015 level is 0.0016, with a p-value of 0.697 and an R² of 0.0011: the starting level says nothing about later change, and there is no convergence. The coefficient of variation of the logarithms rose from 0.360 to 0.380. Weighted by population, the Gini coefficient of the probability among countries rose from 0.152 to 0.158, Theil's index from 0.038 to 0.0413 and the coefficient of variation from 0.271 to 0.282. These levels of inequality are low, since the probability ranges over a narrow band compared with most indicators, but the share of Theil's index lying between the seven regions rose from 27.0% to 33.1%. More of the variation among countries is now a matter of region, which is consistent with the divergence between South Asia, where the probability rose, and Europe and Central Asia, where it fell fastest.\n\n**Coverage of treatment is only weakly associated with mortality.** The shelf's sub-index of universal health coverage for non-communicable diseases (SH_UHC_SCI_NCD) combines the treatment of hypertension and diabetes with tobacco control. Across 184 countries with both series, the rank correlation of the probability of premature death with the index in 2021 is −0.247 (Spearman; Kendall's −0.171): countries with higher coverage have somewhat lower premature mortality, a weak association. The correlation of their changes from 2015 to 2021 is 0.098 (Kendall's 0.071), close to none. The target names prevention and treatment as its means; the shelf shows that across countries the coverage index tells little about the level or change of premature mortality from these diseases. That may reflect the index's narrowness, the long delay between treatment and its effect on mortality, or the modelled nature of both series; it does not show that treatment is ineffective, a conclusion that would require evidence within countries over time.\n\n**Suicide mortality fell in the world, with rises in several regions.** The suicide mortality rate was 9.74 per 100,000 people in the world in 2015 and 9.13 in 2021, for 185 countries. It fell most in Europe and Central Asia, from 14.9 to 12.5, and in South Asia, from 13.3 to 11.5; it fell in the high-income group from 15.6 to 14.3, in the lower-middle-income group from 10.0 to 8.83, and in the region of the Middle East, North Africa, Afghanistan and Pakistan from 3.90 to 3.43. It rose in North America, from 14.3 to 15.0, in Latin America and the Caribbean from 6.28 to 6.88, in Sub-Saharan Africa from 6.89 to 7.30, in the low-income group from 6.06 to 6.33, in the upper-middle-income group from 7.54 to 7.73, and slightly in East Asia and Pacific from 8.53 to 8.61. The target's text promotes mental health without a number; the WHO's action plan on mental health uses a reduction of one third in the suicide rate, and by that reading the world's fall, about a sixteenth in six years, is far short of the pace a third by 2030 would require. Suicide is under-recorded where registration of deaths is weak, so the rates for regions with low reported levels, including the region of the Middle East, North Africa, Afghanistan and Pakistan and Sub-Saharan Africa, should be read with particular caution.\n\n**On present trends the target will not be met.** The world's premature mortality from the four diseases is falling at about a fifth of the pace a third by 2030 requires, and more slowly since 2015 than before. No region is on course; Europe and Central Asia comes closest, at about two thirds of the required pace; the lower-middle-income group stands still and South Asia moves away, driven by rising mortality among women. The verdict rests on modelled estimates that end in 2021 and include the years of the pandemic, so it will be revised when later estimates appear; but the gap between the required and the observed pace, more than six times for the world, is too wide for revisions of that kind to close.",
+  "claims": [
+   {
+    "fact": "c04-4.k2: target",
+    "value": "12.57"
+   },
+   {
+    "fact": "c04-4.r1: World 2015",
+    "value": "18.86"
+   },
+   {
+    "fact": "c04-4.r1: World 2021",
+    "value": "18.29"
+   },
+   {
+    "fact": "c04-4.r1: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c04-4.r5: World rate",
+    "value": "−0.51"
+   },
+   {
+    "fact": "c04-4.r5: World expected 2030",
+    "value": "17.5"
+   },
+   {
+    "fact": "c04-4.r5: World ratio",
+    "value": "0.221"
+   },
+   {
+    "fact": "c04-4.r5: World trend",
+    "value": "marginal progress"
+   },
+   {
+    "fact": "c04-4.k2: latest_value",
+    "value": "18.29"
+   },
+   {
+    "fact": "c04-4.k2: required_change_per_year",
+    "value": "−0.635"
+   },
+   {
+    "fact": "c04-4.k2: observed_change_per_year",
+    "value": "−0.095"
+   },
+   {
+    "fact": "c04-4.k2: ratio_required_to_observed",
+    "value": "6.69"
+   },
+   {
+    "fact": "c04-4.r4: break 1",
+    "value": "2015"
+   },
+   {
+    "fact": "c04-4.r4: mean annual change 2001-2014",
+    "value": "−0.262"
+   },
+   {
+    "fact": "c04-4.r4: mean annual change 2015-2021",
+    "value": "−0.0873"
+   },
+   {
+    "fact": "c04-4.r1: Europe & Central Asia 2015",
+    "value": "17.5"
+   },
+   {
+    "fact": "c04-4.r1: Europe & Central Asia 2021",
+    "value": "15.7"
+   },
+   {
+    "fact": "c04-4.r5: Europe & Central Asia rate",
+    "value": "−1.74"
+   },
+   {
+    "fact": "c04-4.r5: Europe & Central Asia expected 2030",
+    "value": "13.4"
+   },
+   {
+    "fact": "c04-4.r1: High income 2015",
+    "value": "13.8"
+   },
+   {
+    "fact": "c04-4.r1: High income 2021",
+    "value": "12.8"
+   },
+   {
+    "fact": "c04-4.r5: High income rate",
+    "value": "−1.30"
+   },
+   {
+    "fact": "c04-4.r5: High income expected 2030",
+    "value": "11.4"
+   },
+   {
+    "fact": "c04-4.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "22.3"
+   },
+   {
+    "fact": "c04-4.r1: Middle East, North Africa, Afghanistan & Pakistan 2021",
+    "value": "20.7"
+   },
+   {
+    "fact": "c04-4.r5: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "−1.22"
+   },
+   {
+    "fact": "c04-4.r5: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "18.5"
+   },
+   {
+    "fact": "c04-4.r1: Upper middle income 2015",
+    "value": "18.1"
+   },
+   {
+    "fact": "c04-4.r1: Upper middle income 2021",
+    "value": "17.1"
+   },
+   {
+    "fact": "c04-4.r5: Upper middle income rate",
+    "value": "−0.99"
+   },
+   {
+    "fact": "c04-4.r5: Upper middle income expected 2030",
+    "value": "15.6"
+   },
+   {
+    "fact": "c04-4.r1: East Asia & Pacific 2015",
+    "value": "17.8"
+   },
+   {
+    "fact": "c04-4.r1: East Asia & Pacific 2021",
+    "value": "16.9"
+   },
+   {
+    "fact": "c04-4.r5: East Asia & Pacific rate",
+    "value": "−0.88"
+   },
+   {
+    "fact": "c04-4.r5: East Asia & Pacific expected 2030",
+    "value": "15.6"
+   },
+   {
+    "fact": "c04-4.r1: Low income 2015",
+    "value": "24.0"
+   },
+   {
+    "fact": "c04-4.r1: Low income 2021",
+    "value": "23.0"
+   },
+   {
+    "fact": "c04-4.r5: Low income rate",
+    "value": "−0.73"
+   },
+   {
+    "fact": "c04-4.r5: Low income expected 2030",
+    "value": "21.5"
+   },
+   {
+    "fact": "c04-4.r1: Latin America & Caribbean 2015",
+    "value": "15.3"
+   },
+   {
+    "fact": "c04-4.r1: Latin America & Caribbean 2021",
+    "value": "14.7"
+   },
+   {
+    "fact": "c04-4.r5: Latin America & Caribbean rate",
+    "value": "−0.62"
+   },
+   {
+    "fact": "c04-4.r5: Latin America & Caribbean expected 2030",
+    "value": "13.9"
+   },
+   {
+    "fact": "c04-4.r1: Sub-Saharan Africa 2015",
+    "value": "21.9"
+   },
+   {
+    "fact": "c04-4.r1: Sub-Saharan Africa 2021",
+    "value": "21.3"
+   },
+   {
+    "fact": "c04-4.r5: Sub-Saharan Africa rate",
+    "value": "−0.47"
+   },
+   {
+    "fact": "c04-4.r5: Sub-Saharan Africa expected 2030",
+    "value": "20.4"
+   },
+   {
+    "fact": "c04-4.r1: North America 2015",
+    "value": "13.6"
+   },
+   {
+    "fact": "c04-4.r1: North America 2021",
+    "value": "13.3"
+   },
+   {
+    "fact": "c04-4.r5: North America rate",
+    "value": "−0.43"
+   },
+   {
+    "fact": "c04-4.r5: North America expected 2030",
+    "value": "12.8"
+   },
+   {
+    "fact": "c04-4.r1: Lower middle income 2015",
+    "value": "22.8"
+   },
+   {
+    "fact": "c04-4.r1: Lower middle income 2021",
+    "value": "22.8"
+   },
+   {
+    "fact": "c04-4.r5: Lower middle income rate",
+    "value": "−0.012"
+   },
+   {
+    "fact": "c04-4.r5: Lower middle income trend",
+    "value": "stagnation"
+   },
+   {
+    "fact": "c04-4.r5: Lower middle income expected 2030",
+    "value": "22.8"
+   },
+   {
+    "fact": "c04-4.r1: South Asia 2015",
+    "value": "22.1"
+   },
+   {
+    "fact": "c04-4.r1: South Asia 2021",
+    "value": "22.9"
+   },
+   {
+    "fact": "c04-4.r5: South Asia rate",
+    "value": "0.54"
+   },
+   {
+    "fact": "c04-4.r5: South Asia trend",
+    "value": "regression"
+   },
+   {
+    "fact": "c04-4.r5: South Asia expected 2030",
+    "value": "24.0"
+   },
+   {
+    "fact": "c04-4.k3: target",
+    "value": "14.76"
+   },
+   {
+    "fact": "c04-4.k3: latest_value",
+    "value": "22.86"
+   },
+   {
+    "fact": "c04-4.k3: required_change_per_year",
+    "value": "−0.901"
+   },
+   {
+    "fact": "c04-4.k3: observed_change_per_year",
+    "value": "0.122"
+   },
+   {
+    "fact": "c04-4.k3: ratio_required_to_observed",
+    "value": "−7.39"
+   },
+   {
+    "fact": "c04-4.k4: World 2015",
+    "value": "22.5"
+   },
+   {
+    "fact": "c04-4.k4: World 2021",
+    "value": "21.0"
+   },
+   {
+    "fact": "c04-4.k5: World 2015",
+    "value": "15.2"
+   },
+   {
+    "fact": "c04-4.k5: World 2021",
+    "value": "15.6"
+   },
+   {
+    "fact": "c04-4.k4: South Asia 2015",
+    "value": "24.9"
+   },
+   {
+    "fact": "c04-4.k4: South Asia 2021",
+    "value": "23.5"
+   },
+   {
+    "fact": "c04-4.k5: South Asia 2015",
+    "value": "19.3"
+   },
+   {
+    "fact": "c04-4.k5: South Asia 2021",
+    "value": "22.1"
+   },
+   {
+    "fact": "c04-4.k5: Lower middle income 2015",
+    "value": "20.2"
+   },
+   {
+    "fact": "c04-4.k5: Lower middle income 2021",
+    "value": "21.7"
+   },
+   {
+    "fact": "c04-4.k5: Sub-Saharan Africa 2015",
+    "value": "20.6"
+   },
+   {
+    "fact": "c04-4.k5: Sub-Saharan Africa 2021",
+    "value": "20.8"
+   },
+   {
+    "fact": "c04-4.k4: Sub-Saharan Africa 2015",
+    "value": "23.5"
+   },
+   {
+    "fact": "c04-4.k4: Sub-Saharan Africa 2021",
+    "value": "22.0"
+   },
+   {
+    "fact": "c04-4.k4: Low income 2015",
+    "value": "26.1"
+   },
+   {
+    "fact": "c04-4.k4: Low income 2021",
+    "value": "24.2"
+   },
+   {
+    "fact": "c04-4.k5: Low income 2015",
+    "value": "22.2"
+   },
+   {
+    "fact": "c04-4.k5: Low income 2021",
+    "value": "22.0"
+   },
+   {
+    "fact": "c04-4.k4: High income 2015",
+    "value": "17.7"
+   },
+   {
+    "fact": "c04-4.k4: High income 2021",
+    "value": "16.2"
+   },
+   {
+    "fact": "c04-4.k5: High income 2015",
+    "value": "10.1"
+   },
+   {
+    "fact": "c04-4.k5: High income 2021",
+    "value": "9.44"
+   },
+   {
+    "fact": "c04-4.k4: Europe & Central Asia 2015",
+    "value": "23.3"
+   },
+   {
+    "fact": "c04-4.k4: Europe & Central Asia 2021",
+    "value": "20.7"
+   },
+   {
+    "fact": "c04-4.k5: Europe & Central Asia 2015",
+    "value": "12.2"
+   },
+   {
+    "fact": "c04-4.k5: Europe & Central Asia 2021",
+    "value": "11.2"
+   },
+   {
+    "fact": "c04-4.r3: countries",
+    "value": "185"
+   },
+   {
+    "fact": "c04-4.r3: beta",
+    "value": "0.0016"
+   },
+   {
+    "fact": "c04-4.r3: beta p-value",
+    "value": "0.697"
+   },
+   {
+    "fact": "c04-4.r3: r squared",
+    "value": "0.0011"
+   },
+   {
+    "fact": "c04-4.r3: cv 2015",
+    "value": "0.360"
+   },
+   {
+    "fact": "c04-4.r3: cv 2021",
+    "value": "0.380"
+   },
+   {
+    "fact": "c04-4.r2: gini 2015",
+    "value": "0.152"
+   },
+   {
+    "fact": "c04-4.r2: gini 2021",
+    "value": "0.158"
+   },
+   {
+    "fact": "c04-4.r2: theil_t 2015",
+    "value": "0.038"
+   },
+   {
+    "fact": "c04-4.r2: theil_t 2021",
+    "value": "0.0413"
+   },
+   {
+    "fact": "c04-4.r2: cv 2015",
+    "value": "0.271"
+   },
+   {
+    "fact": "c04-4.r2: cv 2021",
+    "value": "0.282"
+   },
+   {
+    "fact": "c04-4.r2: between-region share of Theil 2015",
+    "value": "27.0"
+   },
+   {
+    "fact": "c04-4.r2: between-region share of Theil 2021",
+    "value": "33.1"
+   },
+   {
+    "fact": "c04-4.r6: countries",
+    "value": "184"
+   },
+   {
+    "fact": "c04-4.r6: spearman_level",
+    "value": "−0.247"
+   },
+   {
+    "fact": "c04-4.r6: kendall_level",
+    "value": "−0.171"
+   },
+   {
+    "fact": "c04-4.r6: spearman_change",
+    "value": "0.098"
+   },
+   {
+    "fact": "c04-4.r6: kendall_change",
+    "value": "0.071"
+   },
+   {
+    "fact": "c04-4.k1: World 2015",
+    "value": "9.74"
+   },
+   {
+    "fact": "c04-4.k1: World 2021",
+    "value": "9.13"
+   },
+   {
+    "fact": "c04-4.k1: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c04-4.k1: Europe & Central Asia 2015",
+    "value": "14.9"
+   },
+   {
+    "fact": "c04-4.k1: Europe & Central Asia 2021",
+    "value": "12.5"
+   },
+   {
+    "fact": "c04-4.k1: South Asia 2015",
+    "value": "13.3"
+   },
+   {
+    "fact": "c04-4.k1: South Asia 2021",
+    "value": "11.5"
+   },
+   {
+    "fact": "c04-4.k1: High income 2015",
+    "value": "15.6"
+   },
+   {
+    "fact": "c04-4.k1: High income 2021",
+    "value": "14.3"
+   },
+   {
+    "fact": "c04-4.k1: Lower middle income 2015",
+    "value": "10.0"
+   },
+   {
+    "fact": "c04-4.k1: Lower middle income 2021",
+    "value": "8.83"
+   },
+   {
+    "fact": "c04-4.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "3.90"
+   },
+   {
+    "fact": "c04-4.k1: Middle East, North Africa, Afghanistan & Pakistan 2021",
+    "value": "3.43"
+   },
+   {
+    "fact": "c04-4.k1: North America 2015",
+    "value": "14.3"
+   },
+   {
+    "fact": "c04-4.k1: North America 2021",
+    "value": "15.0"
+   },
+   {
+    "fact": "c04-4.k1: Latin America & Caribbean 2015",
+    "value": "6.28"
+   },
+   {
+    "fact": "c04-4.k1: Latin America & Caribbean 2021",
+    "value": "6.88"
+   },
+   {
+    "fact": "c04-4.k1: Sub-Saharan Africa 2015",
+    "value": "6.89"
+   },
+   {
+    "fact": "c04-4.k1: Sub-Saharan Africa 2021",
+    "value": "7.30"
+   },
+   {
+    "fact": "c04-4.k1: Low income 2015",
+    "value": "6.06"
+   },
+   {
+    "fact": "c04-4.k1: Low income 2021",
+    "value": "6.33"
+   },
+   {
+    "fact": "c04-4.k1: Upper middle income 2015",
+    "value": "7.54"
+   },
+   {
+    "fact": "c04-4.k1: Upper middle income 2021",
+    "value": "7.73"
+   },
+   {
+    "fact": "c04-4.k1: East Asia & Pacific 2015",
+    "value": "8.53"
+   },
+   {
+    "fact": "c04-4.k1: East Asia & Pacific 2021",
+    "value": "8.61"
+   }
+  ],
+  "figures": [
+   "c04-4.r1",
+   "c04-4.k5",
+   "c04-4.k1"
+  ],
+  "proposals": [
+   "Health ministries of South Asia and the lower-middle-income countries, with the WHO, should establish from cause-specific data which of the four diseases drove the rise in women's premature mortality (from 19.3% to 22.1% in South Asia between 2015 and 2021) and direct screening and treatment to it, since the region's overall regression comes from women alone.",
+   "Governments should adopt national targets for premature mortality from non-communicable diseases stated as a third of their own 2015 levels, with budgets for prevention and treatment sized to the pace required, since the world's required pace is 6.69 times its observed pace and no region's trend reaches a third.",
+   "The WHO, as custodian of indicators 3.4.1 and 3.4.2, should publish estimates beyond 2021 with the four causes shown separately, so that the slowing found from 2015 can be attributed among the diseases and separated from the disruption of the pandemic years.",
+   "National statistical offices and health ministries should strengthen the medical certification and registration of causes of death, since both series are modelled for many countries and suicide in particular is under-recorded where registration is weak.",
+   "Governments of North America, Latin America and the Caribbean and Sub-Saharan Africa, where suicide mortality rose between 2015 and 2021, should adopt or renew national strategies for the prevention of suicide with measured goals, and report their rates by sex and age."
+  ],
+  "gaps": "The series ends in 2021 and is modelled for many countries by the WHO, so the trends rest on six years, include the pandemic years, and will be revised. The bench takes one target value for all units, so the relative target of a third is tested formally only for the world, and the regions are judged by their rates and expected values against their own 2015 levels. The shelf holds no deaths by cause, so the section cannot say which of cardiovascular disease, cancer, diabetes or chronic respiratory disease drove the slowing or the rise among women, nor measure risk factors such as tobacco, blood pressure, diet or air pollution. Mental health and well-being, which the target promotes, have no measure here beyond suicide, which is under-recorded where registration is weak. There is no breakdown by income or place within countries, and the correlation with the coverage index cannot show what treatment achieves within a country.",
+  "series": [
+   "SH.DYN.NCOM.ZS",
+   "SH.DYN.NCOM.MA.ZS",
+   "SH.DYN.NCOM.FE.ZS",
+   "SH.STA.SUIC.P5",
+   "SH_UHC_SCI_NCD"
+  ]
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 1798 words where about 2850 were asked"
+  ],
+  "words": 1798,
+  "claims": 136
+ }
+}

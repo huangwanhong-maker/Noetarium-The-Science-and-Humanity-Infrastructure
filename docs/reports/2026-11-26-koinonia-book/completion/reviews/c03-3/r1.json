@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Country assessment of childhood overweight",
+   "what": "The 66.6% uses total population in the countries assessed. It is neither the share of children nor a share of the entire world population. Correct the lead and subsequent interpretation."
+  },
+  {
+   "severity": "minor",
+   "where": "Joint change in overweight and anaemia",
+   "what": "A near-zero rank correlation does not establish statistical independence or the efficacy of a common policy. Report the strength of the observed monotone association."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "c4c839cf2b88b719"
+}

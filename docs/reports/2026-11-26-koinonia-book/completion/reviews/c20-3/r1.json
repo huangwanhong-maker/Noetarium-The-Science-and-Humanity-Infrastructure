@@ -1,0 +1,27 @@
+{
+ "by": {
+  "agent": "Claude Code review desk 2",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "paragraphs 2, 3 and 6",
+   "what": "The fall in primary energy intensity from 4.0 to 2.6 MJ per dollar between 2015 and 2022 is a fall of about 6% a year, larger than any pace the target names, and the regional series runs a year past the world's (which ends in 2021). The section rightly warns that 'the mix of countries with recent data can change' near the end of a series, but it does not check: run coverage on EG.EGY.PRIM.PP.KD or read the region's 2021 value, and say whether the 2022 endpoint rests on the same countries. Until then paragraph 1's 'used less primary energy per unit of economic output' and paragraph 7's alignment with the intended direction should carry that condition."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 3",
+   "what": "Target 7.3 has a customary reading (the global rate of improvement of 1990 to 2010, about 1.3% a year, doubled to about 2.6%), which the section neither uses nor rejects with a reason; 'would additionally require agreement on the earlier reference period' leaves the target unread. State the reading and the region's annual rate, or say why none is applied."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 4",
+   "what": "The region's renewable share rose by 2.2 points (12.9% to 15.1%) and the world's by 2.3 (17.4% to 19.7%, c20-3.k2), so the region kept pace without closing the gap; the text gives only the world's 2020 level, which hides that comparison."
+  }
+ ],
+ "of version": "4a100ca97bc56638"
+}

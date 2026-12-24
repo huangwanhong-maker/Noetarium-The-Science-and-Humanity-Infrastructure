@@ -1,0 +1,17 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Opening judgement and concluding paragraphs",
+   "what": "The data end in 2019 and measure a rate, while the 2020 target concerns counts of deaths and injuries. The high required pace supports an assessment that the rate proxy was far off course. It cannot establish failure on the target's own terms in 2020."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "c5863b7876786065"
+}

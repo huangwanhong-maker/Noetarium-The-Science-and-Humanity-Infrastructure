@@ -1,0 +1,17 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Opening interpretation, first proposal and gaps",
+   "what": "Internet use via any connection does not bound mobile-broadband signal coverage from below. Fixed-line users can live outside such coverage, while covered residents may never use the Internet. SIM subscriptions do not establish mobile-broadband coverage either. Retain them as distinct contextual measures."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "34ddf25bafe1e564"
+}

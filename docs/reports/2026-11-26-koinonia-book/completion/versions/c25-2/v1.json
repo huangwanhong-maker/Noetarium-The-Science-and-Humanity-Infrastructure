@@ -1,0 +1,98 @@
+{
+ "digest": "46e69eac4dcb1d2d",
+ "body": {
+  "text": "More pupils reached the final stages of primary and lower-secondary school in Sub-Saharan Africa relative to the relevant age groups over the observed period. The estimated shares of young people and adults who were literate also rose. The structure of employment changed less on the selected measure. Vulnerable employment remained a large share of total employment in the region. Each observation concerns a different population and stage of life. Following the sequence from schooling to skills to work requires evidence beyond the separate regional trends.\n\nThe primary completion rate rose from 66.3% of the relevant age group in 2015 to 68.9% in 2024. The lower-secondary completion rate rose from 42.3% in 2015 to 44.4% in 2023, the last regional observation in that series. These ratios indicate substantial gaps in the progression represented by the indicators, particularly at the later stage of schooling. They cannot identify which specific pupils failed to reach the next grade, and the latest values describe different years. Subtracting them would not produce a dropout rate for a cohort of children.\n\nA completion rate expressed relative to the official age group can be influenced by changes in the ages at which pupils enter and move through school. Late entry, repetition and interrupted attendance can mean that the students counted in the final grade are older or younger than the age group used in the denominator. An improvement in a reported ratio can therefore reflect several developments. To distinguish these, education ministries need figures on entry, progression by age, repetition, transfers and completion. Household surveys can add evidence on children who have never appeared in school registers or who moved to a place where their previous records are unavailable.\n\nThe World primary completion rate was 88.0% in 2024. The corresponding regional figure was lower. A larger regional gap in this comparison does not establish a single common cause across Sub-Saharan Africa. The availability of schools, travel distances, the cost of materials, language of instruction, interruptions to household livelihoods and accessibility for children with disabilities may all be relevant questions to investigate. Which factor matters in a particular district requires local observation and consultation. A regional resource allocation formula needs population numbers and cost differences as well as the regional ratio.\n\nLiteracy provides a separate outcome. Among people aged fifteen and over, the regional literacy estimate increased from 64.3% to 68.7%. For young people aged fifteen to twenty-four it increased from 75.2% to 79.0%. Younger residents had a higher reported literacy rate at both dates. The adult category includes the youth category. These are overlapping populations, so their rates cannot be added or interpreted as the difference between young people and all older adults. A direct comparison of younger and older groups would need disjoint age categories and the population weights for each.\n\nThe difference between youth and adult levels can reflect the schooling opportunities experienced by successive generations as well as adult learning, migration and demographic change. It does not show that a particular adult acquired literacy between the dates. Similarly the increase among young people compares different cohorts of young residents at each observation. A programme evaluating literacy classes would need evidence on attendance, the skills of participants before and after instruction and the circumstances of comparable learners. Identification of programme effects requires a design that distinguishes instruction from other influences. The regional movement can establish a broader context for the evaluation.\n\nThe learning target also includes numeracy and the ability to use skills in everyday life. A headline literacy measure cannot substitute for an assessment of these abilities. Results can depend on whether a survey asks respondents to report their own literacy, tests the reading of a short sentence, or draws from administrative classifications. The language and accessibility of the assessment matter in multilingual communities. A statistical office can publish the method, age range and major breaks in the series. Supplementary assessments can then examine comprehension, applied numeracy and skills used at work or in public services without treating all of these as equivalent to basic literacy.\n\nCoverage is particularly relevant for the closing years. The adult literacy country series has 29 national observations worldwide in 2024, while primary completion has 111 and lower-secondary completion has 108. Those counts refer to the whole shelf, not the number of countries in the regional estimate. They give an indication of how differently the indicators are sourced and updated. An aggregate can draw on estimates or surveys from different years. Publishing the proportion of regional residents represented by recent direct observations would help readers assess how much confidence to place in small endpoint changes.\n\nThe employment series addresses the status of workers. Vulnerable employment, defined around own-account workers and contributing family workers, accounted for 71.5% of total regional employment in 2015 and 71.0% in 2025 in the modelled International Labour Organization estimates. In the closing year the corresponding World share was 42.4%. This indicator concerns the composition of employment among people who are employed. It supplies no unemployment rate or estimate of how many adults were outside the labour force, and it does not count the number of jobs newly created between the two observations.\n\nEmployment status serves as an imperfect indicator of the conditions in which people earn a living. An own-account worker may have a stable business and a wage worker can face insecure contracts, low pay or a lack of protection. The status-based measure cannot tell which workers earn a living wage, have access to social insurance, can bargain over working conditions or have reliable hours. It also differs from informality as defined through enterprise characteristics or social protection coverage. The target concerned with productive jobs and formalisation therefore requires direct measures of these characteristics alongside the occupational status comparison.\n\nIt is especially important to resist a causal reading across education and employment here. The school figures concern children of school age, the youth literacy rate concerns a later and partly overlapping age range, and vulnerable employment concerns workers of all relevant ages. Employment structure can remain broadly stable while new entrants with more schooling move into different occupations, because the total workforce includes many earlier cohorts. A cohort-based labour survey could ask when respondents left education, the qualifications they obtained, their employment history and the attributes of their current job. Comparable observations across years would allow the transition from school into work to be examined directly.\n\nThe data also suggest different time horizons for policy. Improving primary progression can affect school completion long before it changes the measured skills of the entire adult population. Adult education can reach people already outside schools and may have little immediate effect on a primary completion ratio. Changes to business registration, labour protection or access to finance can affect workers independently of their initial schooling. Choosing an evaluation outcome close to each policy's intended mechanism would make its effect easier to interpret. The regional series describe where needs persist and cannot by themselves isolate any such mechanism.\n\nFor the next release, national statistical offices and education ministries could align survey and administrative dates, publish information on missing schools and disaggregate progression and literacy by age, sex and residence where the sample supports it. Labour agencies could report employment status together with earnings, working time and social insurance coverage. A regional account could then identify which comparisons are made at a common date, which rely on modelled values and which describe a narrower group of reporting countries. Those distinctions would allow readers to assess the reach of the education and work targets without inferring that a change at one stage automatically produced change at another.\n\nA further use of local records would be to identify transition points where support is interrupted. For example, a pupil who transfers across a district boundary can disappear from one register before entering the next. Recording the transfer and separately checking the destination would reduce the risk of interpreting mobility as permanent school exit. That kind of record reconciliation, paired with a household measure of attendance, would be more informative for local education planning than a comparison of regional completion percentages alone.",
+  "claims": [
+   {
+    "fact": "c25-2.k1: Sub-Saharan Africa 2015",
+    "value": "66.3"
+   },
+   {
+    "fact": "c25-2.k1: Sub-Saharan Africa 2024",
+    "value": "68.9"
+   },
+   {
+    "fact": "c25-2.k3: Sub-Saharan Africa 2015",
+    "value": "42.3"
+   },
+   {
+    "fact": "c25-2.k3: Sub-Saharan Africa 2023",
+    "value": "44.4"
+   },
+   {
+    "fact": "c25-2.k1: World 2024",
+    "value": "88.0"
+   },
+   {
+    "fact": "c25-2.k5: Sub-Saharan Africa 2015",
+    "value": "64.3"
+   },
+   {
+    "fact": "c25-2.k5: Sub-Saharan Africa 2024",
+    "value": "68.7"
+   },
+   {
+    "fact": "c25-2.k7: Sub-Saharan Africa 2015",
+    "value": "75.2"
+   },
+   {
+    "fact": "c25-2.k7: Sub-Saharan Africa 2024",
+    "value": "79.0"
+   },
+   {
+    "fact": "c25-2.k6: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c25-2.k2: countries reporting 2024",
+    "value": "111"
+   },
+   {
+    "fact": "c25-2.k4: countries reporting 2024",
+    "value": "108"
+   },
+   {
+    "fact": "c25-2.k9: Sub-Saharan Africa 2015",
+    "value": "71.5"
+   },
+   {
+    "fact": "c25-2.k9: Sub-Saharan Africa 2025",
+    "value": "71.0"
+   },
+   {
+    "fact": "c25-2.k9: World 2025",
+    "value": "42.4"
+   }
+  ],
+  "figures": [
+   "c25-2.k1",
+   "c25-2.k5",
+   "c25-2.k9"
+  ],
+  "gaps": "School completion ratios do not measure individual progression or learning. Literacy estimates concern overlapping age groups and sparse current country observations. Employment status is a proxy for vulnerability and cannot establish job quality, informality or the impact of education on employment.",
+  "series": [
+   "SE.PRM.CMPT.ZS",
+   "SE.SEC.CMPT.LO.ZS",
+   "SE.ADT.LITR.ZS",
+   "SE.ADT.1524.LT.ZS",
+   "SL.EMP.VULN.ZS"
+  ],
+  "proposals": [
+   "Education ministries should reconcile enrolment and transfer records with household observations of attendance and publish age-specific progression across school stages.",
+   "Statistical offices should document assessment methods and languages, survey vintages and regional coverage for youth and adult literacy, and add direct measures of numeracy.",
+   "Labour agencies should report employment status alongside earnings, hours and protection and use cohort evidence to study transitions from education into work."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1347,
+  "claims": 15
+ }
+}

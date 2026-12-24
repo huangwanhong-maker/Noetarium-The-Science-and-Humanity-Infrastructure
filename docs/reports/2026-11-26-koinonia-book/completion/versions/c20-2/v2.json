@@ -1,0 +1,111 @@
+{
+ "digest": "b5d4d2b23f79bc8e",
+ "body": {
+  "text": "Two young adults outside employment can have quite different prospects. One may be studying for a qualification while another has left both study and paid work. Europe & Central Asia's indicators allow a distinction between the reach of higher education, employment among the wider adult population and the share of young people who are outside education, employment and training. All three indicators moved in the direction of wider participation across their respective intervals. Their different denominators prevent a direct calculation of how many of the additional students subsequently entered work.\n\nGross tertiary enrolment in the region was 67.4% in 2015, rising to 84.9% in 2024. The world ratio reached 43.6% in the latter year. Gross enrolment counts students irrespective of age and relates them to the size of the age group normally associated with tertiary study. A mature student returning to gain a qualification contributes to the numerator. The ratio therefore cannot be read as the percentage of a cohort entering college or obtaining a degree. For the goal of equal access to affordable quality education, rising enrolment is evidence of an expanding reach relative to the reference population. Household costs, qualifications gained and inequalities in access would need their own measures. For women the gross enrolment ratio rose from 72.1% to 92.2%. For men it rose from 62.9% to 78.0%. Thus both enrolment ratios rose and the difference in their displayed levels widened. This comparison concerns access as represented by gross enrolment and gives no measure of affordability.\n\nEmployment among the population aged fifteen and above rose from 53.0% in 2015 to 55.1% in 2025. This is the share in employment, including people working outside formal salaried jobs where the source definition covers them. The series describes a different population from a survey of recent graduates. A rise can reflect increased participation, demographic shifts or greater opportunities for employment among people already in the labour force. Hours, pay and contractual security remain unknown. An employment ministry following the region's increase would therefore need disaggregated labour force estimates before deciding which groups had gained access to decent work. In 2025 the corresponding employment ratios were 48.2% for women and 62.6% for men. The total conceals this difference. Age structure and access to work require separate analysis before interpreting its sources.\n\nThe modelled share of young people outside employment, education and training fell from 15.3% in 2015 to 13.0% in 2025, compared with a world endpoint of 19.8%. This measure counts people without work who are outside study and training whether or not they are actively looking for a job. It makes visible a group that can disappear from the unemployment rate when people cease searching. Its categories also include different circumstances, such as caring responsibilities and a short interval between courses. The indicator supports a judgement about the direction of participation. It does not measure the duration of disengagement or demonstrate a benefit from a given training scheme. The target's deadline was 2020. For an explicit sensitivity test, a decline of at least a quarter from the baseline is treated here as substantial. This is an illustrative threshold for a change large enough to distinguish from a marginal fluctuation. It is not a numerical obligation in the target. By 2020 the share was 15.1%, only slightly below its baseline and well above a quarter reduction. The later improvement cannot be counted as attainment by the original deadline.\n\nThe question of duration changes what evidence a public employment service would collect. For someone waiting to start work, a survey conducted a week earlier can classify the same transition differently. For a person outside both work and learning over an extended period, information on transport, care, health and local job availability may be decisive. A follow-up survey can distinguish these histories if it records the timing of entry and exit and follows people who change address. The regional series makes the size of the category visible. It cannot identify the right response for an individual who falls within it.\n\nThe endpoint for enrolment also arrives earlier than those for the modelled labour measures. The shelf contains national tertiary enrolment observations for 9 countries worldwide in 2025, while the last regional enrolment value belongs to 2024. For youth outside work and study, it contains 182 national observations in 2025. The coverage count identifies the presence of a value, including modelled values. It does not imply the same number of recent education returns or labour force surveys in Europe & Central Asia. Publication dates and the period actually observed belong beside each comparison. At the date of the regional enrolment estimate, 2024, the shelf has 94 national values worldwide. This matched-year count describes the breadth of national reporting, while the country weights used in the regional estimate remain a separate matter.\n\nRead together, the indicators justify tracking transitions more closely. Access to tertiary education includes mature learners, access to decent work extends beyond graduates, and disengagement may begin before a young person reaches tertiary age. National accounts that retain these distinctions can show where a rise in enrolment coincides with sustained employment, who remains outside both systems and where fees or care responsibilities limit participation. Those judgements require compatible age groups and follow-up evidence.",
+  "claims": [
+   {
+    "fact": "c20-2.k1: Europe & Central Asia 2015",
+    "value": "67.4"
+   },
+   {
+    "fact": "c20-2.k1: Europe & Central Asia 2024",
+    "value": "84.9"
+   },
+   {
+    "fact": "c20-2.k1: World 2024",
+    "value": "43.6"
+   },
+   {
+    "fact": "c20-2.k2: Europe & Central Asia 2015",
+    "value": "53.0"
+   },
+   {
+    "fact": "c20-2.k2: Europe & Central Asia 2025",
+    "value": "55.1"
+   },
+   {
+    "fact": "c20-2.k3: Europe & Central Asia 2015",
+    "value": "15.3"
+   },
+   {
+    "fact": "c20-2.k3: Europe & Central Asia 2025",
+    "value": "13.0"
+   },
+   {
+    "fact": "c20-2.k3: World 2025",
+    "value": "19.8"
+   },
+   {
+    "fact": "c20-2.k1: countries reporting 2025",
+    "value": "9"
+   },
+   {
+    "fact": "c20-2.k3: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c20-2.k6: Europe & Central Asia 2015",
+    "value": "72.1"
+   },
+   {
+    "fact": "c20-2.k6: Europe & Central Asia 2024",
+    "value": "92.2"
+   },
+   {
+    "fact": "c20-2.k7: Europe & Central Asia 2015",
+    "value": "62.9"
+   },
+   {
+    "fact": "c20-2.k7: Europe & Central Asia 2024",
+    "value": "78.0"
+   },
+   {
+    "fact": "c20-2.k8: Europe & Central Asia 2025",
+    "value": "48.2"
+   },
+   {
+    "fact": "c20-2.k9: Europe & Central Asia 2025",
+    "value": "62.6"
+   },
+   {
+    "fact": "c20-2.k4: base_value",
+    "value": "15.1"
+   },
+   {
+    "fact": "c20-2.k5: countries reporting 2024",
+    "value": "94"
+   }
+  ],
+  "figures": [
+   "c20-2.k1",
+   "c20-2.k2",
+   "c20-2.k3"
+  ],
+  "proposals": [
+   "Education ministries should publish age-specific entry, completion and costs alongside gross enrolment to test how far access has widened.",
+   "Labour agencies should distinguish time spent outside learning and work, reasons for inactivity and subsequent destinations in follow-up surveys of young people."
+  ],
+  "gaps": "Gross enrolment measures neither affordability nor completion. Employment measures omit job quality, and the youth series supplies no duration or shared record linking a person’s education to employment.",
+  "series": [
+   "SE.TER.ENRR",
+   "SL.EMP.TOTL.SP.ZS",
+   "SL.UEM.NEET.ME.ZS",
+   "SE.TER.ENRR.FE",
+   "SE.TER.ENRR.MA",
+   "SL.EMP.TOTL.SP.FE.ZS",
+   "SL.EMP.TOTL.SP.MA.ZS"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 870,
+  "claims": 18
+ }
+}

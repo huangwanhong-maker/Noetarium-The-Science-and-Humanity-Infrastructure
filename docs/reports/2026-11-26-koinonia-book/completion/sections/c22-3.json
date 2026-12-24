@@ -1,0 +1,69 @@
+{
+ "text": "The international shelf offers two different views of water and energy. It gives renewable energy shares for Middle East, North Africa, Afghanistan & Pakistan as a whole. It gives water stress observations for individual countries without publishing a corresponding regional aggregate. Jordan and Morocco illustrate why the distinction matters. The freshwater withdrawal ratio was above the available-resource denominator in Jordan at the final endpoint, while Morocco's ratio was lower and unchanged between the selected years. Neither national result can establish how much water is available to a particular town or farm.\n\nJordan's water stress indicator rose from 96.2% in 2015 to 105.2% in 2022. The indicator relates freshwater withdrawals to available freshwater resources after allowing for environmental flow requirements. A figure above one hundred per cent is possible. It indicates that withdrawals in the calculation exceed the denominator, an important signal for examining supply and demand under the definitions used. It does not by itself give the rate of groundwater depletion or tell which users lacked service. Water authorities would need aquifer records, source-specific withdrawals, seasonal flows and information on water reuse to trace the balance locally.\n\nFor Morocco the estimate was 50.8% in 2015 and 50.8% in 2022. The reported endpoints coincide at the displayed precision. That observation warrants attention to the dates and methods behind the underlying water resource and withdrawal estimates. Identical national ratios can conceal changes in the balance among basins or sectors, and they may also reflect infrequent updating of inputs. The shelf includes 176 national water stress values worldwide in 2022. It supplies no basis here for averaging Jordan and Morocco to represent the region. A pooled calculation would need consistent withdrawal and available-resource volumes for the reporting territories, with careful treatment of shared catchments.\n\nTurning to energy, renewable sources supplied 7.1% of final consumption in 2015 and 7.5% in 2020 in the regional aggregate. The world share in the latter year was 19.7%. The rise is in the direction sought by the energy target, whose text calls for a substantial increase without setting a common regional percentage. Final consumption includes energy delivered for transport and heat alongside electricity. Its denominator can expand quickly enough that substantial additions of renewable energy produce only a modest movement in the share. A physical energy balance is needed to establish how much additional renewable energy was actually supplied.\n\nRenewable electricity output increased from 5.0% of all electricity output in 2015 to 6.3% in 2021. The corresponding world share was 27.8%. Electricity therefore shows a rise on its own denominator and dates. Comparing the percentage-point movement directly with the change in final energy would mix electrical generation with all end uses. The latest regional electricity observation also follows the latest final energy observation. The power series cannot tell how far road transport or industrial heat shifted away from fossil fuels. Neither energy series identifies the subsidies paid, their recipients or the budgetary costs of reform.\n\nThe connection between water and energy is an operational question for particular systems. Water supply may depend on pumping or treatment, while power generation can have different water requirements according to technology and location. To examine a project, the relevant evidence includes the source and season of withdrawals, the energy required to deliver water and the reliability of supply under different conditions. The regional renewable share and the two selected national water ratios do not establish a causal relationship between changes in energy supply and water stress.\n\nThe practical reading is that the available data justify closer attention to the water balance in the national examples and establish a rising regional renewable share from a comparatively low level. The region’s published boundary includes Afghanistan and Pakistan, and its energy aggregate covers a different set of observations from either water example. National water accounts with basin detail, accompanied by dated electricity and final energy balances, would make it possible to identify where the transition in energy supply and the pressure on freshwater require coordinated decisions.",
+ "claims": [
+  {
+   "fact": "c22-3.k4: base_value",
+   "value": "96.2"
+  },
+  {
+   "fact": "c22-3.k4: latest_value",
+   "value": "105.2"
+  },
+  {
+   "fact": "c22-3.k5: base_value",
+   "value": "50.8"
+  },
+  {
+   "fact": "c22-3.k5: latest_value",
+   "value": "50.8"
+  },
+  {
+   "fact": "c22-3.k1: countries reporting 2022",
+   "value": "176"
+  },
+  {
+   "fact": "c22-3.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "7.1"
+  },
+  {
+   "fact": "c22-3.k2: Middle East, North Africa, Afghanistan & Pakistan 2020",
+   "value": "7.5"
+  },
+  {
+   "fact": "c22-3.k2: World 2020",
+   "value": "19.7"
+  },
+  {
+   "fact": "c22-3.k3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "5.0"
+  },
+  {
+   "fact": "c22-3.k3: Middle East, North Africa, Afghanistan & Pakistan 2021",
+   "value": "6.3"
+  },
+  {
+   "fact": "c22-3.k3: World 2021",
+   "value": "27.8"
+  }
+ ],
+ "figures": [
+  "c22-3.k2",
+  "c22-3.k3"
+ ],
+ "proposals": [
+  "Water agencies in Jordan and Morocco should publish dated withdrawal and available-resource components by basin and explain the treatment of environmental flows.",
+  "Energy ministries should reconcile renewable electricity with final consumption in transport and heat, and publish subsidy expenditure separately when assessing fossil fuel support."
+ ],
+ "gaps": "Water stress has no regional aggregate here. National ratios conceal seasonal and basin variation. Regional renewable shares do not measure subsidy expenditure or water use by energy technology.",
+ "series": [
+  "ER.H2O.FWST.ZS",
+  "EG.FEC.RNEW.ZS",
+  "EG.ELC.RNEW.ZS"
+ ],
+ "by": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

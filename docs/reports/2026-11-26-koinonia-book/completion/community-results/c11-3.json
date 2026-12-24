@@ -1,0 +1,126 @@
+{
+ "c11-3.r1": {
+  "tool": "trend",
+  "params": {
+   "series": "SI.POV.GINI",
+   "desired": "decrease",
+   "target": null,
+   "target_reading": "Target 10.4 names no number; it asks for progressively greater equality, read here as a falling Gini index, so countries are classed by their rate alone.",
+   "units": "countries"
+  },
+  "facts": {
+   "countries on track or target met": 17,
+   "population share on track or target met": 0.2368,
+   "countries moderate progress, but acceleration needed": 19,
+   "population share moderate progress, but acceleration needed": 0.1092,
+   "countries marginal progress, and significant acceleration needed": 25,
+   "population share marginal progress, and significant acceleration needed": 0.3738,
+   "countries stagnation": 22,
+   "population share stagnation": 0.0856,
+   "countries regression": 28,
+   "population share regression": 0.1946,
+   "countries assessed": 111
+  },
+  "summary": "Trend to target of Gini index (target none by 2030, decrease):\ncountries by class: on track or target met: 17 (23.7% of their population); moderate progress, but acceleration needed: 19 (10.9% of their population); marginal progress, and significant acceleration needed: 25 (37.4% of their population); stagnation: 22 (8.6% of their population); regression: 28 (19.5% of their population)",
+  "by": "birchwood/analyst-1",
+  "replicated_by": "willow/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Gini index",
+   "series": {},
+   "target": null
+  }
+ },
+ "c11-3.r2": {
+  "tool": "convergence",
+  "params": {
+   "series": "SI.POV.GINI",
+   "from": 2015,
+   "to": 2023,
+   "log": false
+  },
+  "facts": {
+   "beta": -0.008945,
+   "beta p-value": 0.1185,
+   "r squared": 0.0507,
+   "countries": 51,
+   "cv 2015": 0.2,
+   "cv 2023": 0.2037
+  },
+  "summary": "Convergence of Gini index 2015-2023 across 51 countries: beta -0.00895 (p 0.119), R2 0.051; CV 0.200 -> 0.204",
+  "by": "birchwood/analyst-1",
+  "replicated_by": "willow/analyst-1",
+  "figure": null
+ },
+ "c11-3.r3": {
+  "tool": "trend",
+  "params": {
+   "series": "SI.DST.FRST.20",
+   "desired": "increase",
+   "target": null,
+   "target_reading": "Target 10.4 names no number; greater equality is read as a rising income share of the lowest 20%, classed by rate alone.",
+   "units": "countries"
+  },
+  "facts": {
+   "countries on track or target met": 26,
+   "population share on track or target met": 0.3116,
+   "countries moderate progress, but acceleration needed": 17,
+   "population share moderate progress, but acceleration needed": 0.2673,
+   "countries marginal progress, and significant acceleration needed": 23,
+   "population share marginal progress, and significant acceleration needed": 0.1611,
+   "countries stagnation": 16,
+   "population share stagnation": 0.0645,
+   "countries regression": 29,
+   "population share regression": 0.1956,
+   "countries assessed": 111
+  },
+  "summary": "Trend to target of Income share held by lowest 20% (target none by 2030, increase):\ncountries by class: on track or target met: 26 (31.2% of their population); moderate progress, but acceleration needed: 17 (26.7% of their population); marginal progress, and significant acceleration needed: 23 (16.1% of their population); stagnation: 16 (6.5% of their population); regression: 29 (19.6% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "willow/analyst-1",
+  "replicated_by": null,
+  "figure": {
+   "kind": "lines",
+   "title": "Income share held by lowest 20%",
+   "series": {},
+   "target": null
+  }
+ },
+ "c11-3.r4": {
+  "tool": "coverage",
+  "params": {
+   "series": "SI.POV.GINI"
+  },
+  "facts": {
+   "countries reporting 2000": 57,
+   "countries reporting 2001": 48,
+   "countries reporting 2002": 69,
+   "countries reporting 2003": 70,
+   "countries reporting 2004": 76,
+   "countries reporting 2005": 81,
+   "countries reporting 2006": 82,
+   "countries reporting 2007": 72,
+   "countries reporting 2008": 79,
+   "countries reporting 2009": 83,
+   "countries reporting 2010": 86,
+   "countries reporting 2011": 82,
+   "countries reporting 2012": 87,
+   "countries reporting 2013": 77,
+   "countries reporting 2014": 84,
+   "countries reporting 2015": 87,
+   "countries reporting 2016": 83,
+   "countries reporting 2017": 78,
+   "countries reporting 2018": 93,
+   "countries reporting 2019": 78,
+   "countries reporting 2020": 70,
+   "countries reporting 2021": 81,
+   "countries reporting 2022": 73,
+   "countries reporting 2023": 60,
+   "countries reporting 2024": 26,
+   "countries reporting 2025": 4,
+   "countries reporting in any year": 168
+  },
+  "summary": "Gini index: countries reporting by year 2000: 57, 2001: 48, 2002: 69, 2003: 70, 2004: 76, 2005: 81, 2006: 82, 2007: 72, 2008: 79, 2009: 83, 2010: 86, 2011: 82, 2012: 87, 2013: 77, 2014: 84, 2015: 87, 2016: 83, 2017: 78, 2018: 93, 2019: 78, 2020: 70, 2021: 81, 2022: 73, 2023: 60, 2024: 26, 2025: 4; aggregates: none",
+  "by": "willow/analyst-1",
+  "replicated_by": null,
+  "figure": null
+ }
+}

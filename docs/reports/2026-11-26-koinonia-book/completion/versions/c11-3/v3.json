@@ -1,0 +1,565 @@
+{
+ "digest": "298da17fa0744d2e",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 10.4 asks countries to adopt policies, especially fiscal, wage and social protection policies, and progressively to achieve greater equality.** Its two indicators are the labour share of GDP, the part of national income paid to work, and the redistributive impact of fiscal policy, the difference between inequality before and after taxes and transfers. The shelf holds neither. It holds the Gini index of household income or consumption per person from the World Bank's household surveys, the shares of that income or consumption held by quintiles and deciles of the population, and three measures of the policies the target names: central government tax revenue as a share of GDP, the coverage of social protection and labour programmes, and the share of workers in wage employment, a modelled estimate of the International Labour Organization. This section reads greater equality as a falling Gini index and a rising share for the poorest groups. The target sets no number, so each series is read by direction and pace, and the labour share and the redistributive effect of fiscal policy are left as the gaps they are. The Gini index summarises the whole distribution in one number, from 0 when everyone has the same to 100 when one person has everything, and it is most sensitive to changes in the middle of the distribution; the shares of the poorest and richest tenths and fifths are read beside it because they show the ends, where the target's concern with those left behind lies.\n\n**The Gini index is measured in few countries in any one year, and the shelf compiles no aggregate.** It was reported by 87 countries in 2015, 93 in 2018, 73 in 2022, 60 in 2023, 26 in 2024 and 4 in 2025. Each value is a survey year, and many countries survey only every few years, so a comparison between two exact years covers only the countries that surveyed in both. The fixed panels below are of that kind, and their means are unweighted, so a small country counts as much as a large one.\n\n**In a fixed panel, inequality fell modestly between 2015 and 2022.** Among the 57 countries with a Gini index in both years, the mean fell from 36.23 to 35.24, a mean change of −0.99 points and a median change of −1.3 points; 40 of the 57 recorded a decline, and the rest a rise or no change. The fall was larger before the pandemic than after it. From 2015 to 2019, across 65 countries, the mean fell from 35.22 to 34.58, a median change of −0.6 points, with 43 of the 65 recording a decline. From 2019 to 2022, across 54 countries, it fell from 35.39 to 35.05, a median change of −0.2 points, with 32 of the 54 recording a decline. The panels differ in membership, so the periods are compared in direction only: in both, inequality fell in a majority of the countries compared, by smaller steps in the later years, which include those of the COVID-19 pandemic.\n\n**Classed by pace, most people live in countries where the Gini index fell slowly.** Under the United Nations Statistics Division's floors for a series meant to fall and lacking a target, a compound decline of 2% a year or more is classed as on track, 1.25% as moderate and 0.5% as marginal. Of 111 countries assessed from 2015 to their latest survey, 17, holding 23.7% of the assessed population, reduced inequality at 2% a year or more; 19 (10.9% of the population) at a moderate pace; 25 (37.4%) at a marginal pace; 22 (8.6%) stagnated; and 28, holding 19.5%, saw inequality rise. The floors were designed for indicators of many kinds, and for an index as slow-moving as the Gini a compound decline of 2% a year is demanding: the class of marginal progress, which holds the largest share of people, still denotes inequality that fell. Progressively greater equality in the target's sense holds, by direction, for most people assessed, and at a pace that would leave inequality in most countries close to where it now stands by 2030.\n\n**The poorest gained a little ground, and the richest lost a little.** The share of income or consumption held by the poorest fifth, classed by pace across 111 countries, rose at 2% a year or more in 26 countries holding 31.2% of the assessed population; moderately in 17 (26.7%); marginally in 23 (16.1%); it stagnated in 16 (6.45%) and fell in 29 (19.6%). Between 2015 and 2022, in the fixed panel of 57 countries, the poorest tenth's mean share rose from 2.56% to 2.68%, a median change of 0.1 points, falling in 15 of the 57; the richest tenth's mean share fell from 28.04% to 27.40%, a mean change of −0.63 points and a median change of −0.6, falling in 37 of the 57. The changes are small against the distance between the two tenths: at the end of the period the richest tenth in the average panel country still held many times the share of the poorest, and the distance between them barely moved.\n\n**Countries with high inequality did not catch up with the others.** Regressing each country's annual change in the Gini index from 2015 to 2023 on its 2015 level, across 51 countries, gives a slope of −0.0089 with a p-value of 0.12 and an R² of 0.051, a slope not distinguished from zero; the coefficient of variation of the index across countries moved from 0.200 to 0.204. The countries most unequal in 2015 did not reduce inequality measurably faster than the least unequal.\n\n**The spread of inequality among countries widened in the years reported, and came to lie more between regions.** Weighted by population, the Gini index of countries' Gini indices was 0.076 in 2015, with 87 countries, 0.079 in 2019, with 78, and 0.1135 in 2022, with 73; Theil's T moved from 0.010 to 0.011 and then 0.022. The share of Theil's T lying between the seven regions rose from 61.6% to 66.1% and then 79.2%. Taken at face value, by 2022 the region in which a person lived told more about the inequality of the society around them than it had in 2015. The three years hold different sets of countries, however, and a populous country entering or leaving the set moves a population-weighted measure, so the widening in 2022 may reflect in part which countries happened to survey.\n\n**The labour share is absent, and the shelf's nearest measure describes the structure of work.** The labour share counts the income from work, wages and the labour income of the self-employed, as a share of GDP; it is the measure through which wage policy reaches the target. The shelf holds only the share of workers who earn wages or salaries, modelled for 182 countries in 2025. In the world it was 53.1% in 2015 and 53.6% in 2025; in the high-income group 87.5% and 88.9%; in South Asia 23.0% and 26.9%; in the lower-middle-income group 27.1% and 29.6%; in Sub-Saharan Africa 22.3% at both dates; and in the low-income group 21.5% and 21.1%. Where four workers in five are self-employed or work in family enterprises, as in the low-income group, wage policy reaches few of them directly, and the labour share cannot be read from wages alone. The series shows where wage policy has a base to act on; it says nothing of how the income from work moved relative to the income from capital.\n\n**Tax revenue, the most direct measure of fiscal capacity on the shelf, fell slightly in the world.** Central government tax revenue was 14.0% of the world's GDP in 2015 and 13.86% in 2024, a compound rate of −0.11% a year, with 93 countries reporting in 2024. It rose in Latin America & Caribbean, from 13.67% to 14.72% (0.8% a year), and in Europe & Central Asia, from 19.2% to 19.66% (0.26%), and in the lower-middle-income group at 2.10% a year to 2018, that group's latest year. It held level in the high-income group, from 15.29% to 15.26%, and fell in the upper-middle-income group, from 11.42% to 10.41% (−1.02% a year), in East Asia & Pacific (−0.84% a year), in North America (−0.26%) and, most of all, in South Asia, from 10.50% in 2015 to 6.95% in 2022, at −5.73% a year. The series counts central government taxes only, leaving out social contributions and the taxes of regional and local governments, and it measures how much is raised, saying nothing about who pays.\n\n**Country by country, tax revenue fell where most people live.** Classed by pace across 149 countries from 2015 to their latest year, tax revenue as a share of GDP rose at 2% a year or more in 27 countries holding 8.1% of the assessed population; moderately in 18 (7.8%); marginally in 23 (8.4%); it stagnated in 21 (7.9%) and fell in 60, which hold 67.8% of the assessed population. More countries raised their tax take than lowered it, but the countries that lowered it include the most populous, so that two people in three among those assessed live where central government raised less tax relative to GDP at the end of the period than at its start. A ratio of tax to GDP falls when GDP grows faster than revenue, as well as when taxes are cut, so these falls describe fiscal capacity relative to the economy; a change in tax policy would need the tax schedules themselves to show. For target 10.4, which names fiscal policy first among the instruments of greater equality, the direction is unfavourable for most people assessed, whatever its cause.\n\n**Countries that tax more are less unequal, and the association of changes is weak.** Across 50 countries, the rank correlation between the Gini index and tax revenue as a share of GDP was −0.382 in their 2022 levels, and −0.235 between their changes from 2015 to 2022 (−0.158 by Kendall's measure). Countries that raised more tax tended to be less unequal, and those whose tax revenue rose tended, weakly, to see inequality fall. The correlation cannot say that taxes reduced inequality: richer countries both tax more and often measure income, which taxes and transfers touch directly, where poorer countries measure consumption. The redistributive impact of fiscal policy, which would answer the question, is absent from the shelf.\n\n**Social protection reached just over half the world's people around 2021, and fewer than one in five in the low-income group.** The coverage of social protection and labour programmes, measured in household surveys, has aggregates for 2021 only: 56.3% of the world's population lived in households receiving at least one programme. Coverage was 77.8% in the high-income group, 62.2% in the upper-middle-income group, 55.1% in the lower-middle-income group and 18.3% in the low-income group. Among the regions, South Asia stood at 72.5%, Europe & Central Asia at 63.7%, East Asia & Pacific at 61.5%, Latin America & Caribbean at 54.5% and the Middle East, North Africa, Afghanistan & Pakistan at 50.6%. Only one country reported for 2023, so the aggregates are a single snapshot built from surveys around 2021, and coverage says nothing about the size of the benefits received.\n\n**What the evidence allows.** Where inequality can be compared over time, it fell modestly in most countries between 2015 and 2022, more before the pandemic than after it, and the poorest tenth's and fifth's shares rose slightly while the richest tenth's fell. The fall was slow almost everywhere, and countries with high inequality did not converge on the others. Of the policies the target names, the shelf shows fiscal capacity falling slightly in the world and sharply in South Asia, social protection reaching few people in the low-income group, and a structure of work in which wage policy reaches a minority of workers in the poorest countries. It cannot show how the labour share moved or how much fiscal policy redistributes, the two quantities the target's indicators name.",
+  "claims": [
+   {
+    "fact": "c11-3.r4: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c11-3.r4: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c11-3.r4: countries reporting 2022",
+    "value": "73"
+   },
+   {
+    "fact": "c11-3.r4: countries reporting 2023",
+    "value": "60"
+   },
+   {
+    "fact": "c11-3.r4: countries reporting 2024",
+    "value": "26"
+   },
+   {
+    "fact": "c11-3.r4: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c11-3.k1: countries_in_panel",
+    "value": "57"
+   },
+   {
+    "fact": "c11-3.k1: mean_start",
+    "value": "36.23"
+   },
+   {
+    "fact": "c11-3.k1: mean_end",
+    "value": "35.24"
+   },
+   {
+    "fact": "c11-3.k1: mean_change",
+    "value": "-0.99"
+   },
+   {
+    "fact": "c11-3.k1: median_change",
+    "value": "-1.3"
+   },
+   {
+    "fact": "c11-3.k1: countries_with_decline",
+    "value": "40"
+   },
+   {
+    "fact": "c11-3.k2: countries_in_panel",
+    "value": "65"
+   },
+   {
+    "fact": "c11-3.k2: mean_start",
+    "value": "35.22"
+   },
+   {
+    "fact": "c11-3.k2: mean_end",
+    "value": "34.58"
+   },
+   {
+    "fact": "c11-3.k2: median_change",
+    "value": "-0.6"
+   },
+   {
+    "fact": "c11-3.k2: countries_with_decline",
+    "value": "43"
+   },
+   {
+    "fact": "c11-3.k3: countries_in_panel",
+    "value": "54"
+   },
+   {
+    "fact": "c11-3.k3: mean_start",
+    "value": "35.39"
+   },
+   {
+    "fact": "c11-3.k3: mean_end",
+    "value": "35.05"
+   },
+   {
+    "fact": "c11-3.k3: median_change",
+    "value": "-0.2"
+   },
+   {
+    "fact": "c11-3.k3: countries_with_decline",
+    "value": "32"
+   },
+   {
+    "fact": "c11-3.r1: countries assessed",
+    "value": "111"
+   },
+   {
+    "fact": "c11-3.r1: countries on track or target met",
+    "value": "17"
+   },
+   {
+    "fact": "c11-3.r1: population share on track or target met",
+    "value": "23.7%"
+   },
+   {
+    "fact": "c11-3.r1: countries moderate progress, but acceleration needed",
+    "value": "19"
+   },
+   {
+    "fact": "c11-3.r1: population share moderate progress, but acceleration needed",
+    "value": "10.9%"
+   },
+   {
+    "fact": "c11-3.r1: countries marginal progress, and significant acceleration needed",
+    "value": "25"
+   },
+   {
+    "fact": "c11-3.r1: population share marginal progress, and significant acceleration needed",
+    "value": "37.4%"
+   },
+   {
+    "fact": "c11-3.r1: countries stagnation",
+    "value": "22"
+   },
+   {
+    "fact": "c11-3.r1: population share stagnation",
+    "value": "8.6%"
+   },
+   {
+    "fact": "c11-3.r1: countries regression",
+    "value": "28"
+   },
+   {
+    "fact": "c11-3.r1: population share regression",
+    "value": "19.5%"
+   },
+   {
+    "fact": "c11-3.r3: countries assessed",
+    "value": "111"
+   },
+   {
+    "fact": "c11-3.r3: countries on track or target met",
+    "value": "26"
+   },
+   {
+    "fact": "c11-3.r3: population share on track or target met",
+    "value": "31.2%"
+   },
+   {
+    "fact": "c11-3.r3: countries moderate progress, but acceleration needed",
+    "value": "17"
+   },
+   {
+    "fact": "c11-3.r3: population share moderate progress, but acceleration needed",
+    "value": "26.7%"
+   },
+   {
+    "fact": "c11-3.r3: countries marginal progress, and significant acceleration needed",
+    "value": "23"
+   },
+   {
+    "fact": "c11-3.r3: population share marginal progress, and significant acceleration needed",
+    "value": "16.1%"
+   },
+   {
+    "fact": "c11-3.r3: countries stagnation",
+    "value": "16"
+   },
+   {
+    "fact": "c11-3.r3: population share stagnation",
+    "value": "6.45%"
+   },
+   {
+    "fact": "c11-3.r3: countries regression",
+    "value": "29"
+   },
+   {
+    "fact": "c11-3.r3: population share regression",
+    "value": "19.6%"
+   },
+   {
+    "fact": "c11-3.k5: mean_start",
+    "value": "2.56%"
+   },
+   {
+    "fact": "c11-3.k5: mean_end",
+    "value": "2.68%"
+   },
+   {
+    "fact": "c11-3.k5: median_change",
+    "value": "0.1"
+   },
+   {
+    "fact": "c11-3.k5: countries_with_decline",
+    "value": "15"
+   },
+   {
+    "fact": "c11-3.k4: mean_start",
+    "value": "28.04%"
+   },
+   {
+    "fact": "c11-3.k4: mean_end",
+    "value": "27.40%"
+   },
+   {
+    "fact": "c11-3.k4: mean_change",
+    "value": "-0.63"
+   },
+   {
+    "fact": "c11-3.k4: median_change",
+    "value": "-0.6"
+   },
+   {
+    "fact": "c11-3.k4: countries_with_decline",
+    "value": "37"
+   },
+   {
+    "fact": "c11-3.r2: countries",
+    "value": "51"
+   },
+   {
+    "fact": "c11-3.r2: beta",
+    "value": "-0.0089"
+   },
+   {
+    "fact": "c11-3.r2: beta p-value",
+    "value": "0.12"
+   },
+   {
+    "fact": "c11-3.r2: r squared",
+    "value": "0.051"
+   },
+   {
+    "fact": "c11-3.r2: cv 2015",
+    "value": "0.200"
+   },
+   {
+    "fact": "c11-3.r2: cv 2023",
+    "value": "0.204"
+   },
+   {
+    "fact": "c11-3.k6: gini 2015",
+    "value": "0.076"
+   },
+   {
+    "fact": "c11-3.k6: countries 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c11-3.k6: gini 2019",
+    "value": "0.079"
+   },
+   {
+    "fact": "c11-3.k6: countries 2019",
+    "value": "78"
+   },
+   {
+    "fact": "c11-3.k6: gini 2022",
+    "value": "0.1135"
+   },
+   {
+    "fact": "c11-3.k6: countries 2022",
+    "value": "73"
+   },
+   {
+    "fact": "c11-3.k6: theil_t 2015",
+    "value": "0.010"
+   },
+   {
+    "fact": "c11-3.k6: theil_t 2019",
+    "value": "0.011"
+   },
+   {
+    "fact": "c11-3.k6: theil_t 2022",
+    "value": "0.022"
+   },
+   {
+    "fact": "c11-3.k6: between-region share of Theil 2015",
+    "value": "61.6%"
+   },
+   {
+    "fact": "c11-3.k6: between-region share of Theil 2019",
+    "value": "66.1%"
+   },
+   {
+    "fact": "c11-3.k6: between-region share of Theil 2022",
+    "value": "79.2%"
+   },
+   {
+    "fact": "c11-3.k9: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c11-3.k9: World 2015",
+    "value": "53.1%"
+   },
+   {
+    "fact": "c11-3.k9: World 2025",
+    "value": "53.6%"
+   },
+   {
+    "fact": "c11-3.k9: High income 2015",
+    "value": "87.5%"
+   },
+   {
+    "fact": "c11-3.k9: High income 2025",
+    "value": "88.9%"
+   },
+   {
+    "fact": "c11-3.k9: South Asia 2015",
+    "value": "23.0%"
+   },
+   {
+    "fact": "c11-3.k9: South Asia 2025",
+    "value": "26.9%"
+   },
+   {
+    "fact": "c11-3.k9: Lower middle income 2015",
+    "value": "27.1%"
+   },
+   {
+    "fact": "c11-3.k9: Lower middle income 2025",
+    "value": "29.6%"
+   },
+   {
+    "fact": "c11-3.k9: Sub-Saharan Africa 2015",
+    "value": "22.3%"
+   },
+   {
+    "fact": "c11-3.k9: Sub-Saharan Africa 2025",
+    "value": "22.3%"
+   },
+   {
+    "fact": "c11-3.k9: Low income 2015",
+    "value": "21.5%"
+   },
+   {
+    "fact": "c11-3.k9: Low income 2025",
+    "value": "21.1%"
+   },
+   {
+    "fact": "c11-3.k10: World 2015",
+    "value": "14.0%"
+   },
+   {
+    "fact": "c11-3.k10: World 2024",
+    "value": "13.86%"
+   },
+   {
+    "fact": "c11-3.k8: World rate",
+    "value": "-0.11%"
+   },
+   {
+    "fact": "c11-3.k10: countries reporting 2024",
+    "value": "93"
+   },
+   {
+    "fact": "c11-3.k10: Latin America & Caribbean 2015",
+    "value": "13.67%"
+   },
+   {
+    "fact": "c11-3.k10: Latin America & Caribbean 2024",
+    "value": "14.72%"
+   },
+   {
+    "fact": "c11-3.k8: Latin America & Caribbean rate",
+    "value": "0.8%"
+   },
+   {
+    "fact": "c11-3.k10: Europe & Central Asia 2015",
+    "value": "19.2%"
+   },
+   {
+    "fact": "c11-3.k10: Europe & Central Asia 2024",
+    "value": "19.66%"
+   },
+   {
+    "fact": "c11-3.k8: Europe & Central Asia rate",
+    "value": "0.26%"
+   },
+   {
+    "fact": "c11-3.k8: Lower middle income rate",
+    "value": "2.10%"
+   },
+   {
+    "fact": "c11-3.k10: High income 2015",
+    "value": "15.29%"
+   },
+   {
+    "fact": "c11-3.k10: High income 2024",
+    "value": "15.26%"
+   },
+   {
+    "fact": "c11-3.k10: Upper middle income 2015",
+    "value": "11.42%"
+   },
+   {
+    "fact": "c11-3.k10: Upper middle income 2024",
+    "value": "10.41%"
+   },
+   {
+    "fact": "c11-3.k8: Upper middle income rate",
+    "value": "-1.02%"
+   },
+   {
+    "fact": "c11-3.k8: East Asia & Pacific rate",
+    "value": "-0.84%"
+   },
+   {
+    "fact": "c11-3.k8: North America rate",
+    "value": "-0.26%"
+   },
+   {
+    "fact": "c11-3.k10: South Asia 2015",
+    "value": "10.50%"
+   },
+   {
+    "fact": "c11-3.k10: South Asia 2022",
+    "value": "6.95%"
+   },
+   {
+    "fact": "c11-3.k8: South Asia rate",
+    "value": "-5.73%"
+   },
+   {
+    "fact": "c11-3.k7: countries",
+    "value": "50"
+   },
+   {
+    "fact": "c11-3.k7: spearman_level",
+    "value": "-0.382"
+   },
+   {
+    "fact": "c11-3.k7: spearman_change",
+    "value": "-0.235"
+   },
+   {
+    "fact": "c11-3.k7: kendall_change",
+    "value": "-0.158"
+   },
+   {
+    "fact": "c11-3.k11: World 2021",
+    "value": "56.3%"
+   },
+   {
+    "fact": "c11-3.k11: High income 2021",
+    "value": "77.8%"
+   },
+   {
+    "fact": "c11-3.k11: Upper middle income 2021",
+    "value": "62.2%"
+   },
+   {
+    "fact": "c11-3.k11: Lower middle income 2021",
+    "value": "55.1%"
+   },
+   {
+    "fact": "c11-3.k11: Low income 2021",
+    "value": "18.3%"
+   },
+   {
+    "fact": "c11-3.k11: South Asia 2021",
+    "value": "72.5%"
+   },
+   {
+    "fact": "c11-3.k11: Europe & Central Asia 2021",
+    "value": "63.7%"
+   },
+   {
+    "fact": "c11-3.k11: East Asia & Pacific 2021",
+    "value": "61.5%"
+   },
+   {
+    "fact": "c11-3.k11: Latin America & Caribbean 2021",
+    "value": "54.5%"
+   },
+   {
+    "fact": "c11-3.k11: Middle East, North Africa, Afghanistan & Pakistan 2021",
+    "value": "50.6%"
+   },
+   {
+    "fact": "c11-3.k11: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c11-3.k14: countries assessed",
+    "value": "149"
+   },
+   {
+    "fact": "c11-3.k14: countries on track or target met",
+    "value": "27"
+   },
+   {
+    "fact": "c11-3.k14: population share on track or target met",
+    "value": "8.1%"
+   },
+   {
+    "fact": "c11-3.k14: countries moderate progress, but acceleration needed",
+    "value": "18"
+   },
+   {
+    "fact": "c11-3.k14: population share moderate progress, but acceleration needed",
+    "value": "7.8%"
+   },
+   {
+    "fact": "c11-3.k14: countries marginal progress, and significant acceleration needed",
+    "value": "23"
+   },
+   {
+    "fact": "c11-3.k14: population share marginal progress, and significant acceleration needed",
+    "value": "8.4%"
+   },
+   {
+    "fact": "c11-3.k14: countries stagnation",
+    "value": "21"
+   },
+   {
+    "fact": "c11-3.k14: population share stagnation",
+    "value": "7.9%"
+   },
+   {
+    "fact": "c11-3.k14: countries regression",
+    "value": "60"
+   },
+   {
+    "fact": "c11-3.k14: population share regression",
+    "value": "67.8%"
+   }
+  ],
+  "figures": [
+   "c11-3.k6",
+   "c11-3.k10",
+   "c11-3.k9"
+  ],
+  "proposals": [
+   "The International Labour Organization, custodian of indicator 10.4.1, and the World Bank should carry the labour share of GDP into the World Development Indicators, since the shelf's only measure of work is the share of workers in wage employment, which in the low-income group covers 21.1% of workers and cannot stand for the income from work.",
+   "Ministries of finance and national statistical offices, with the World Bank, should publish the redistributive impact of fiscal policy, the Gini index before and after taxes and transfers, at least once in each survey round, since across 50 countries tax revenue and inequality are associated (−0.382 in levels) and only such an analysis can show how much taxes and transfers themselves equalise.",
+   "Governments in South Asia and in the upper-middle-income group should publish the incidence of their tax systems, by income group, before further changes to revenue, since central government tax revenue fell from 10.50% to 6.95% of GDP in South Asia between 2015 and 2022 and from 11.42% to 10.41% in the upper-middle-income group, and the target names fiscal policy first.",
+   "The World Bank and national statistical offices should field household surveys at least every three years and refresh the measures of social protection coverage after each, since the Gini index is reported by 26 countries for 2024 and social protection coverage has aggregates for 2021 alone, with a single country reporting for 2023."
+  ],
+  "gaps": "The shelf holds neither indicator of target 10.4: the labour share of GDP and the redistributive impact of fiscal policy are both absent. The Gini index has no aggregate and is reported by 26 countries for 2024; the fixed panels match exact survey years, weight countries equally and favour countries that survey annually. Income and consumption surveys are mixed across countries. Tax revenue covers central government only and says nothing about progressivity. Social protection coverage is a single snapshot around 2021 and says nothing of benefit size. Wage employment is a modelled estimate. Wage policy itself, minimum wages and collective bargaining, has no series on the shelf.",
+  "series": [
+   "SI.POV.GINI",
+   "SI.DST.FRST.20",
+   "SI.DST.FRST.10",
+   "SI.DST.10TH.10",
+   "GC.TAX.TOTL.GD.ZS",
+   "SL.EMP.WORK.ZS",
+   "per_allsp.cov_pop_tot"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1984,
+  "claims": 131
+ }
+}

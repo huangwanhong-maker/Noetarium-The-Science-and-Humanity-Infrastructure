@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraph 2 and first two proposals",
+   "what": "The series identify which supervisors reported, not their reasons for missing observations or the sequence of warning signs. Qualify the non-random selection and 'earliest sign' claims. In the first proposal preserve the paragraph's distinction that the liquidity proxy does have aggregates."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "7d0a97abb11fdf85"
+}

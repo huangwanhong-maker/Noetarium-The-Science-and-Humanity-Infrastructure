@@ -1,0 +1,134 @@
+{
+ "digest": "a870c822b2bf9ad0",
+ "body": {
+  "text": "Annual consumer price inflation in the World series rose from 1.44% in 2015 to 3.04% in 2025. Reserves expressed in months of imports moved from 13.10 months to 8.62. The current-account-to-GDP series supplies national observations but no World aggregate. These measures describe different aspects of economic conditions, including changes in consumer prices, the scale of a reserve stock relative to imports, and an external flow relative to national output. No number in the target gives a common threshold for their combination.\n\nInflation is a rate of change of a price index. Positive inflation at a lower rate means that the index is still rising over the year, with a slower increase. It does not imply a return to an earlier price level. The South Asia rate moved from 4.73% to 3.10%, while High income moved from 0.33% to 2.34%. These endpoints can be compared without assuming that prices or inflation followed a smooth path in the intervening years. A full assessment of stability would also examine the timing, size and persistence of fluctuations and how changes affected households with different consumption baskets.\n\nReserve cover compares a stock of international reserves with an import flow. It can fall because reserves decline, because the value of imports rises or through both changes. The World decline in months of cover is therefore not a direct measure of reserve depletion. In Sub-Saharan Africa the series rose from 4.79 months to 6.12, while in South Asia it moved from 7.93 to 7.91. A ratio close to its starting level does not establish that the reserve stock or import bill was unchanged. It establishes only that the relationship between the two was similar at the endpoints.\n\nThe current-account balance adds information about net external transactions. Japan recorded 3.01% of GDP at the baseline and 4.87% at the final observation. The United States recorded -2.14% and -3.83%, while Brazil moved from -3.52% to -2.93%. A positive value is a surplus and a negative value a deficit. The United States deficit widened relative to GDP in these observations, whereas Brazil's narrowed. The countries are examples only. The sign of a balance is insufficient to establish instability. That judgement would require information about financing, the uses of funds and the economy's exposure to changes in external conditions.\n\nComparisons across indicators must retain the observation year. Low income had 3.28 months of reserve cover in 2024, its latest group estimate, while the inflation estimate continues to the following year. Combining the two as if they were contemporaneous could give a misleading account of a short-lived shock. A price increase for imported goods, for example, can affect consumer prices and the import bill over different time intervals. Establishing such a mechanism would require a dated series of prices, quantities and policy changes, together with evidence on the composition of imports. The juxtaposed endpoints cannot identify it.\n\nCoverage also varies. In the final year the inflation series had 169 national returns, reserve cover 113 and current accounts 136. Their baseline counts were 189, 169 and 188 respectively. A joint analysis should identify countries present in all relevant series and state what share of activity they represent. Countries without a return cannot be assigned a zero current-account balance or unchanged reserves merely to fill a table.\n\nPolicy coordination is a process as well as a possible influence on these outcomes. An authority assessing coordination would need information on the commitments made, their timing, implementation and exposure to common shocks. Simultaneous changes in inflation or reserves across several economies could also arise from shared market conditions. Publishing underlying stocks and flows, regional coverage and revisions alongside the ratios would help policymakers distinguish genuine changes in exposure from movements in denominators or reporting. It would leave the evaluation of specific policies to evidence that connects the policy to the result.",
+  "claims": [
+   {
+    "fact": "c18-9.k1: World 2015",
+    "value": "1.44%"
+   },
+   {
+    "fact": "c18-9.k1: World 2025",
+    "value": "3.04%"
+   },
+   {
+    "fact": "c18-9.k2: World 2015",
+    "value": "13.10"
+   },
+   {
+    "fact": "c18-9.k2: World 2025",
+    "value": "8.62"
+   },
+   {
+    "fact": "c18-9.k1: South Asia 2015",
+    "value": "4.73%"
+   },
+   {
+    "fact": "c18-9.k1: South Asia 2025",
+    "value": "3.10%"
+   },
+   {
+    "fact": "c18-9.k1: High income 2015",
+    "value": "0.33%"
+   },
+   {
+    "fact": "c18-9.k1: High income 2025",
+    "value": "2.34%"
+   },
+   {
+    "fact": "c18-9.k2: Sub-Saharan Africa 2015",
+    "value": "4.79"
+   },
+   {
+    "fact": "c18-9.k2: Sub-Saharan Africa 2025",
+    "value": "6.12"
+   },
+   {
+    "fact": "c18-9.k2: South Asia 2015",
+    "value": "7.93"
+   },
+   {
+    "fact": "c18-9.k2: South Asia 2025",
+    "value": "7.91"
+   },
+   {
+    "fact": "c18-9.k7: base_value",
+    "value": "3.01%"
+   },
+   {
+    "fact": "c18-9.k7: latest_value",
+    "value": "4.87%"
+   },
+   {
+    "fact": "c18-9.k8: base_value",
+    "value": "-2.14%"
+   },
+   {
+    "fact": "c18-9.k8: latest_value",
+    "value": "-3.83%"
+   },
+   {
+    "fact": "c18-9.k9: base_value",
+    "value": "-3.52%"
+   },
+   {
+    "fact": "c18-9.k9: latest_value",
+    "value": "-2.93%"
+   },
+   {
+    "fact": "c18-9.k2: Low income 2024",
+    "value": "3.28"
+   },
+   {
+    "fact": "c18-9.k4: countries reporting 2025",
+    "value": "169"
+   },
+   {
+    "fact": "c18-9.k5: countries reporting 2025",
+    "value": "113"
+   },
+   {
+    "fact": "c18-9.k6: countries reporting 2025",
+    "value": "136"
+   },
+   {
+    "fact": "c18-9.k4: countries reporting 2015",
+    "value": "189"
+   },
+   {
+    "fact": "c18-9.k5: countries reporting 2015",
+    "value": "169"
+   },
+   {
+    "fact": "c18-9.k6: countries reporting 2015",
+    "value": "188"
+   }
+  ],
+  "series": [
+   "FP.CPI.TOTL.ZG",
+   "FI.RES.TOTL.MO",
+   "BN.CAB.XOKA.GD.ZS"
+  ],
+  "figures": [
+   "c18-9.k1",
+   "c18-9.k2"
+  ],
+  "proposals": [
+   "Central banks and statistical offices should publish the reserve stock and import denominator together and retain observation dates and revisions for cross-indicator comparisons.",
+   "Institutions assessing policy coordination should document commitments and implementation dates and distinguish common external shocks from evidence about particular policy effects."
+  ],
+  "gaps": "Current-account ratios lack a World aggregate here, observation years and reporting populations differ, and endpoints omit within-period volatility. The three indicators do not establish reserve adequacy, distress or the effects of policy coordination.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 635,
+  "claims": 25
+ }
+}

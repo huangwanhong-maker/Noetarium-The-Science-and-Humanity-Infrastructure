@@ -1,0 +1,366 @@
+{
+ "c18-7.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "TM.TAX.MRCH.SM.AR.ZS"
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.SM.AR.ZS",
+    "sha256": "9bd22c48720fad253240c73870f3849424a1c8c017a22e595c08c7c682e64a7a",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2022": 143
+  },
+  "summary": "Tariff rate, applied, simple mean, all products (%)\n\ncountries reporting in 2022: 143",
+  "figure": {
+   "kind": "lines",
+   "title": "Tariff rate, applied, simple mean, all products (%)",
+   "series": {}
+  },
+  "digest": "c7722cd75972379f",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k2": {
+  "tool": "levels",
+  "params": {
+   "series": "TM.TAX.MRCH.WM.AR.ZS"
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.WM.AR.ZS",
+    "sha256": "7b74bd342acaa6df8c43f215ad040729a7970dce7352a28ab39423a3eec4f950",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2022": 143
+  },
+  "summary": "Tariff rate, applied, weighted mean, all products (%)\n\ncountries reporting in 2022: 143",
+  "figure": {
+   "kind": "lines",
+   "title": "Tariff rate, applied, weighted mean, all products (%)",
+   "series": {}
+  },
+  "digest": "ea4eb4e993196a56",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k3": {
+  "tool": "levels",
+  "params": {
+   "series": "TM.TAX.MRCH.SM.FN.ZS"
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.SM.FN.ZS",
+    "sha256": "563cf9032e93d111345edcd0688d4a916be5e3ebea62974a94bee7b38588ed40",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2022": 143
+  },
+  "summary": "Tariff rate, most favored nation, simple mean, all products (%)\n\ncountries reporting in 2022: 143",
+  "figure": {
+   "kind": "lines",
+   "title": "Tariff rate, most favored nation, simple mean, all products (%)",
+   "series": {}
+  },
+  "digest": "f0f061649cf92eda",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k4": {
+  "tool": "levels",
+  "params": {
+   "series": "TM.TAX.MANF.WM.AR.ZS"
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MANF.WM.AR.ZS",
+    "sha256": "222c663501313b08c8a279c139f17e15900da682973663c9f2f9123c835aa194",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2022": 143
+  },
+  "summary": "Tariff rate, applied, weighted mean, manufactured products (%)\n\ncountries reporting in 2022: 143",
+  "figure": {
+   "kind": "lines",
+   "title": "Tariff rate, applied, weighted mean, manufactured products (%)",
+   "series": {}
+  },
+  "digest": "d89bca7531d4d3dd",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k5": {
+  "tool": "coverage",
+  "params": {
+   "series": "TM.TAX.MRCH.WM.AR.ZS"
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.WM.AR.ZS",
+    "sha256": "7b74bd342acaa6df8c43f215ad040729a7970dce7352a28ab39423a3eec4f950",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 106,
+   "countries reporting 2001": 137,
+   "countries reporting 2002": 144,
+   "countries reporting 2003": 127,
+   "countries reporting 2004": 127,
+   "countries reporting 2005": 138,
+   "countries reporting 2006": 154,
+   "countries reporting 2007": 154,
+   "countries reporting 2008": 157,
+   "countries reporting 2009": 151,
+   "countries reporting 2010": 158,
+   "countries reporting 2011": 161,
+   "countries reporting 2012": 157,
+   "countries reporting 2013": 157,
+   "countries reporting 2014": 133,
+   "countries reporting 2015": 158,
+   "countries reporting 2016": 148,
+   "countries reporting 2017": 129,
+   "countries reporting 2018": 133,
+   "countries reporting 2019": 137,
+   "countries reporting 2020": 157,
+   "countries reporting 2021": 158,
+   "countries reporting 2022": 143,
+   "countries reporting in any year": 188
+  },
+  "summary": "Tariff rate, applied, weighted mean, all products (%): countries reporting by year 2000: 106, 2001: 137, 2002: 144, 2003: 127, 2004: 127, 2005: 138, 2006: 154, 2007: 154, 2008: 157, 2009: 151, 2010: 158, 2011: 161, 2012: 157, 2013: 157, 2014: 133, 2015: 158, 2016: 148, 2017: 129, 2018: 133, 2019: 137, 2020: 157, 2021: 158, 2022: 143; aggregates: none",
+  "figure": null,
+  "digest": "8d038ddddf730879",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k6": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "TM.TAX.MRCH.SM.AR.ZS",
+   "unit": "USA",
+   "target": 0
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.SM.AR.ZS",
+    "sha256": "9bd22c48720fad253240c73870f3849424a1c8c017a22e595c08c7c682e64a7a",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2022.0,
+   "latest_value": 2.72,
+   "base_year_used": 2015.0,
+   "base_value": 2.8,
+   "target": 0.0,
+   "required_change_per_year": -0.34,
+   "observed_change_per_year": -0.0114,
+   "ratio_required_to_observed": 29.75
+  },
+  "summary": "TM.TAX.MRCH.SM.AR.ZS stood at 2.72 (USA) in 2022. Reaching 0 by 2030 needs a change of -0.34 per year; the observed change from 2015 was -0.011 per year. The required pace is 29.75 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "5d2f0cc9464c86b2",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k7": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "TM.TAX.MRCH.WM.AR.ZS",
+   "unit": "USA",
+   "target": 0
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.WM.AR.ZS",
+    "sha256": "7b74bd342acaa6df8c43f215ad040729a7970dce7352a28ab39423a3eec4f950",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2022.0,
+   "latest_value": 1.49,
+   "base_year_used": 2015.0,
+   "base_value": 1.69,
+   "target": 0.0,
+   "required_change_per_year": -0.1862,
+   "observed_change_per_year": -0.0286,
+   "ratio_required_to_observed": 6.519
+  },
+  "summary": "TM.TAX.MRCH.WM.AR.ZS stood at 1.49 (USA) in 2022. Reaching 0 by 2030 needs a change of -0.186 per year; the observed change from 2015 was -0.029 per year. The required pace is 6.52 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "e7e4bba4fa7e71fa",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k8": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "TM.TAX.MRCH.SM.FN.ZS",
+   "unit": "USA",
+   "target": 0
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.SM.FN.ZS",
+    "sha256": "563cf9032e93d111345edcd0688d4a916be5e3ebea62974a94bee7b38588ed40",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2022.0,
+   "latest_value": 3.53,
+   "base_year_used": 2015.0,
+   "base_value": 3.56,
+   "target": 0.0,
+   "required_change_per_year": -0.4412,
+   "observed_change_per_year": -0.0043,
+   "ratio_required_to_observed": 102.958
+  },
+  "summary": "TM.TAX.MRCH.SM.FN.ZS stood at 3.53 (USA) in 2022. Reaching 0 by 2030 needs a change of -0.441 per year; the observed change from 2015 was -0.004 per year. The required pace is 102.96 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "9f904525b224c224",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k9": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "TM.TAX.MRCH.WM.AR.ZS",
+   "unit": "BGD",
+   "target": 0
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.WM.AR.ZS",
+    "sha256": "7b74bd342acaa6df8c43f215ad040729a7970dce7352a28ab39423a3eec4f950",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2022.0,
+   "latest_value": 10.56,
+   "base_year_used": 2015.0,
+   "base_value": 11.82,
+   "target": 0.0,
+   "required_change_per_year": -1.32,
+   "observed_change_per_year": -0.18,
+   "ratio_required_to_observed": 7.333
+  },
+  "summary": "TM.TAX.MRCH.WM.AR.ZS stood at 10.56 (BGD) in 2022. Reaching 0 by 2030 needs a change of -1.32 per year; the observed change from 2015 was -0.18 per year. The required pace is 7.33 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "44f4a6f04539459d",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-7.k10": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "TM.TAX.MRCH.WM.AR.ZS",
+   "unit": "JPN",
+   "target": 0
+  },
+  "inputs": [
+   {
+    "code": "TM.TAX.MRCH.WM.AR.ZS",
+    "sha256": "7b74bd342acaa6df8c43f215ad040729a7970dce7352a28ab39423a3eec4f950",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2022.0,
+   "latest_value": 1.64,
+   "base_year_used": 2015.0,
+   "base_value": 2.3,
+   "target": 0.0,
+   "required_change_per_year": -0.205,
+   "observed_change_per_year": -0.0943,
+   "ratio_required_to_observed": 2.174
+  },
+  "summary": "TM.TAX.MRCH.WM.AR.ZS stood at 1.64 (JPN) in 2022. Reaching 0 by 2030 needs a change of -0.205 per year; the observed change from 2015 was -0.094 per year. The required pace is 2.17 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "6775791a92c19fed",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

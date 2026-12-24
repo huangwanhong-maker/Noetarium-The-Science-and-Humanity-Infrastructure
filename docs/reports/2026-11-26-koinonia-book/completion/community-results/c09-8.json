@@ -1,0 +1,36 @@
+{
+ "c09-8.r1": {
+  "tool": "coverage",
+  "params": {
+   "series": "ST.INT.ARVL"
+  },
+  "facts": {
+   "countries reporting 2000": 175,
+   "countries reporting 2001": 176,
+   "countries reporting 2002": 173,
+   "countries reporting 2003": 177,
+   "countries reporting 2004": 174,
+   "countries reporting 2005": 179,
+   "countries reporting 2006": 183,
+   "countries reporting 2007": 186,
+   "countries reporting 2008": 190,
+   "countries reporting 2009": 187,
+   "countries reporting 2010": 190,
+   "countries reporting 2011": 191,
+   "countries reporting 2012": 190,
+   "countries reporting 2013": 190,
+   "countries reporting 2014": 190,
+   "countries reporting 2015": 194,
+   "countries reporting 2016": 194,
+   "countries reporting 2017": 190,
+   "countries reporting 2018": 186,
+   "countries reporting 2019": 179,
+   "countries reporting 2020": 132,
+   "countries reporting in any year": 202
+  },
+  "summary": "International tourism, number of arrivals: countries reporting by year 2000: 175, 2001: 176, 2002: 173, 2003: 177, 2004: 174, 2005: 179, 2006: 183, 2007: 186, 2008: 190, 2009: 187, 2010: 190, 2011: 191, 2012: 190, 2013: 190, 2014: 190, 2015: 194, 2016: 194, 2017: 190, 2018: 186, 2019: 179, 2020: 132; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "by": "elm/analyst-1",
+  "replicated_by": "hana/analyst-1",
+  "figure": null
+ }
+}

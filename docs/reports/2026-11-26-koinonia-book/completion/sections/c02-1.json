@@ -1,0 +1,621 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 1.1 asks that extreme poverty be eradicated for all people everywhere by 2030.** Its text measures extreme poverty as living on less than $1.25 a day, a line drawn in the prices of 2005. The World Bank has revised the international poverty line each time a new round of purchasing power parities was published, and the shelf's headline series, the poverty headcount ratio at $3.00 a day in the prices of 2021 (SI.POV.DDAY), is the present form of that line. This section reads the target through that series, together with two companions on the same shelf: the poverty gap at the same line (SI.POV.GAPS), which measures how far below the line the poor live on average, expressed as a share of the line and averaged over the whole population, and the headcount at $4.20 a day (SI.POV.LMIC), the line typical of lower-middle-income countries. Because the target says \"eradicate\" and gives no number, two readings are held side by side throughout. The strict reading takes eradication literally, as a headcount of zero by 2030. The practical reading takes it as a headcount of 3% or below, the threshold the World Bank uses for eradication in practice, since a survey-based headcount is never exactly zero: households pass through short spells of hardship, and measurement itself carries error at the bottom of the distribution. The strict reading tests whether a population is approaching the target at all; the practical reading tests whether the target can plausibly be met.\n\n**The world's headcount fell, at a pace too slow for either reading.** The share of the world's people living below $3.00 a day was 13.4% in 2015 and 10.1% in 2024, according to the aggregate the shelf holds. Taken as a compound rate from 2015, as the United Nations Statistics Division's method of trend to target prescribes, that is an annual change of −3.1%. Carried forward to 2030 at the same rate, the share would stand at about 8.4%. Under the strict reading this covers 37.6% of the distance from the 2015 level to zero; under the practical reading it covers 48.4% of the distance to 3%. Both ratios fall in the class of marginal progress, with significant acceleration needed, the class that lies between a tenth and a half of the distance required. The world is moving towards the target, and at its present pace it will reach 2030 with roughly a twelfth of its people still below the line. A compound rate is a demanding measure for a series that approaches zero: each year's fall in points shrinks as the level falls, so that a constant proportional pace yields ever smaller absolute gains. That property works against the strict reading, and it is one reason the practical reading is the more informative test of whether the target is within reach.\n\n**The pace has slowed twice since 2000.** The breaks tool, which looks for changes in the mean annual change of the world's series, finds breaks in 2014 and in 2021. From 2001 to 2013 the world's headcount changed by an average of −1.59 percentage points a year. In the segment the tool reports for 2014 to 2018 the average was −0.88 points a year, a little more than half the earlier pace, and from 2021 to 2024 it was −0.325 points a year, about a fifth of the pace of the 2000s. The years 2019 and 2020, which include the first year of the pandemic, sit at the junction of the second and third segments. The breaks describe the world's series and do not by themselves say why it slowed. One possible arithmetic reason is composition: if the people below the line came increasingly to live where the headcount has changed least, a world average built from such parts would slow even if no region slowed. The shelf gives regional shares without regional populations, and the bench does not decompose the world's change into regional contributions, so the section cannot test that explanation; slower growth of household consumption in the regions with the highest shares would produce the same pattern, and the breaks alone do not choose between them.\n\n**East Asia and Pacific, Europe and Central Asia and North America stand near or below the practical threshold.** In East Asia and Pacific the headcount fell from 6.1% in 2015 to 2.0% in 2024, an annual change of −11.7%, the fastest sustained fall of any region measured from 2015. At that pace the region would reach about 0.95% by 2030. Under the strict reading this covers 84.4% of the distance to zero, the class of moderate progress with acceleration needed; under the practical reading the region is classed as on track, its trend covering more than the whole distance to 3% (a ratio of 1.661). Europe and Central Asia fell from 1.2% to 0.6%, a ratio of 0.685 to zero, also moderate progress. North America moved from 1.1% to 0.9% and the high-income group from 0.7% to 0.6%; under the strict reading these record ratios of 0.284 and 0.227, marginal progress, and under the practical reading both count as met, being already below 3%. The upper-middle-income group, which holds many of the countries that crossed the line in the 2000s, fell from 5.8% to 2.1%, a ratio of 0.816 to zero (moderate) and 1.69 to 3% (on track). The marginal classes of North America and the high-income group under the strict reading show what that reading asks: a residual below one percent that changes slowly is classed as far from zero, though it may lie close to what household surveys can resolve. For these regions the practical reading is the meaningful one, and by it they have met or will meet the target.\n\n**South Asia and the lower-middle-income group are classed as on track or moving, on a baseline of 2020.** The shelf's aggregate for South Asia begins in 2020, when the headcount stood at 9.4%, and reaches 2.6% in 2024. Measured from 2020, that is an annual change of −27.5%, and at that pace the region would reach about 0.38% by 2030, a ratio of 0.96 to zero and 1.41 to 3%: on track under both readings. The lower-middle-income group's aggregate also begins in 2020, at 16.0%, and reaches 12.4% in 2024, an annual change of −6.2%, with an expected 8.5% in 2030; its ratio is 0.471 to zero (marginal) and 0.58 to 3% (moderate progress). Both results must be read with care. A rate measured from 2020 is measured from a year of shock and the recovery that followed it, and a recovery's pace is seldom the pace a series can sustain for another six years. The method of trend to target uses the first year with data after 2015 as its baseline, so these two classes are formally comparable with the others, but they describe four years where the others describe nine. South Asia's 2024 value, taken by itself, places the region close to the practical threshold; whether its fall continues at a recovery's pace is a question the shelf cannot yet answer.\n\n**Latin America and the Caribbean is moving towards the practical threshold, too slowly to meet the strict reading.** The region's headcount fell from 6.0% in 2015 to 4.3% in 2024, an annual change of −3.6%. At that pace it would stand at about 3.4% in 2030. Under the strict reading its ratio is 0.426, marginal progress; under the practical reading it is 0.852, moderate progress with acceleration needed. The region would come within half a point of the practical threshold by 2030, and a modest acceleration would close the remaining distance. Its verdict turns on the reading: under the strict reading it is far from the target, under the practical reading it is close, and it is the only region still above 3% in 2024 whose trend would carry it most of the way there.\n\n**Sub-Saharan Africa has stood still since 2015.** The region's headcount was 45.4% in 2015 and 45.0% in 2024. Its annual change from 2015 is −0.1%, and at that pace it would stand at about 44.7% in 2030. Its ratio is 0.015 to zero and 0.016 to 3%, the class of stagnation under both readings. Nearly half of the region's people lived below $3.00 a day at the start of the period and nearly half still do. The breaks tool, run on the region's own series, shows how the region arrived there. From 2005 to 2014 the headcount changed by an average of −1.16 points a year. From 2015 to 2019 the average was −0.28 points a year, about a quarter of the earlier pace. In 2020 the headcount rose by 2.1 points, and from 2021 to 2024 it changed by an average of −0.25 points a year, slower than before the shock. The region's pace had therefore slowed before 2020, and its recovery since has not returned it to the pace of the decade before the goals were adopted. These are changes in an aggregate and do not identify their causes; the bench holds no decomposition by country, and slower growth of household consumption, the growth of population in the poorest countries and conflict in parts of the region are all compatible with the same series.\n\n**The low-income group and the Middle East, North Africa, Afghanistan and Pakistan region moved away from the target.** The low-income group's headcount rose from 50.1% in 2015 to 52.5% in 2024, an annual change of 0.5%; at that pace it would reach about 54.2% by 2030. Its ratio is −0.081 to zero and −0.086 to 3%, the class of regression: the series moved away from the target, and by 2030, on its trend, more than half of the people of the low-income countries would still live below the line. The region of the Middle East, North Africa, Afghanistan and Pakistan rose from 11.3% to 14.3%, an annual change of 2.65%, and on that trend would reach about 16.7% by 2030. Its ratio is −0.481 to zero and −0.654 to 3%, also regression, and the largest movement away from the target of any aggregate on the shelf. A class of regression states that the trend points away from the target; it does not identify why. The region joins economies at very different levels, and the bench cannot say which of its countries drove the rise, nor whether it reflects new surveys in countries that were previously estimated or a change in living standards among the countries already measured. That question belongs to the region's national statistical offices and to the custodian agency, which hold the country series.\n\n**Under the practical reading most countries assessed are classed as on track or as having met the threshold, and under either reading a group is moving away from zero.** The trend to target can also be computed for every country with a value in or after 2015 and a later value. Of the 168 countries that report the headcount in any year, 105 can be assessed in that way. Under the strict reading, 18 countries are on track or have met the target, and they hold 45.6% of the population of the countries assessed; 41 countries make moderate progress (23.1% of that population), 15 make marginal progress (11.25%), 7 stagnate (2.2%) and 24 regress (17.9%). Under the practical reading, 79 countries are on track or have met the target, holding 83.8% of the population assessed; 7 make moderate progress (1.7%), 6 marginal progress (2.55%), 1 stagnates (0.5%) and 12 regress (11.4%). The class joins two kinds of country, those whose latest headcount is already at or below the threshold and those whose trend would bring them to it by 2030, and the bench does not separate them; the section therefore cannot say how many of the 79 have already met 3%, nor how many of the 18 have reached zero. The shift from 18 to 79 is consistent with many countries standing between zero and 3%, which the strict reading asks to go further and the practical reading accepts, but the bench does not count them. The population shares are weighted by each country's latest population and are therefore dominated by the most populous countries assessed; a class with few countries can hold a large share of people, as the 18 countries on track under the strict reading do. Under either reading a group of countries, 24 under the strict reading and 12 under the practical one, saw its headcount rise, and those 12 countries alone hold more than a tenth of the population assessed. Sixty-three countries that report in some year cannot be assessed at all, which is itself a finding about the evidence.\n\n**Those who remain poor live further below the line.** The poverty gap at $3.00 a day measures the average shortfall from the line across the whole population, counting the non-poor as having no shortfall. For the world it was 3.9% of the line in 2015 and 3.5% in 2024. Over the same years the headcount fell by about a quarter, while the gap fell by about a tenth. The ratio of the gap to the headcount is the average shortfall of the poor themselves, as a share of the line, and because the gap fell proportionally less than the headcount, that ratio rose: the people who remain below the line are, on average, further from it than the poor of 2015 were. The regional series show where. In Sub-Saharan Africa the gap was 17.6% in 2015 and 17.1% in 2024, with a headcount near 45%, so that the average poor person in the region lives more than a third of the line below it. In the low-income group the gap rose from 20.4% to 21.5%, and in the region of the Middle East, North Africa, Afghanistan and Pakistan from 2.6% to 4.1%, in step with the headcount. Where the headcount fell, the gap fell with it: in East Asia and Pacific from 1.2% to 0.4%, in the upper-middle-income group from 1.3% to 0.5%, in Latin America and the Caribbean from 2.0% to 1.5%, and in South Asia from 1.5% in 2020 to 0.3% in 2024. In the lower-middle-income group it moved from 4.1% in 2020 to 3.6% in 2024. The gap matters for the target because eradication requires closing it, and its depth in the poorest regions means that the transfers or income growth needed there are large relative to the line, larger than the headcount alone conveys.\n\n**At the higher line of $4.20 a day the pattern is the same, with larger falls in Asia.** The world's headcount at $4.20 a day was 26.3% in 2015 and 18.2% in 2024, a larger fall in percentage points than at $3.00. In East Asia and Pacific it fell from 15.2% to 5.5%, in the upper-middle-income group from 13.9% to 5.4%, in South Asia from 32.6% in 2020 to 15.0% in 2024, and in the lower-middle-income group from 37.1% in 2020 to 26.9% in 2024; Latin America and the Caribbean fell from 11.1% to 8.0%. In Sub-Saharan Africa the share rose from 62.5% to 63.2%, in the low-income group from 66.9% to 70.3%, and in the region of the Middle East, North Africa, Afghanistan and Pakistan from 24.9% to 26.8%. Where the share below $3.00 fell, the share below $4.20 fell as well, and where the share below $3.00 stagnated or rose, the share below $4.20 rose. Two cross-sectional series of shares cannot show which people crossed which line, so the section reports the changes in shares and draws no conclusion about movements of households between the lines. The conclusion about the target therefore does not depend on the precise line chosen: whichever line is used, the aggregates with the highest shares show no fall.\n\n**Countries did not draw together.** The convergence tool asks whether countries with higher headcounts in 2015 reduced them faster to 2022. Across the 57 countries with values in both years, the slope of the annual change on the 2015 level is 0.0066, with a p-value of 0.40 and an R² of 0.029: the slope is indistinguishable from zero, and the 2015 level explains almost none of the variation in later change. There is therefore no evidence on the shelf that the countries furthest behind moved faster. Over the same years the coefficient of variation across those countries rose from 2.14 to 2.68, meaning that the dispersion of headcounts widened relative to their mean: as the average fell, the differences between countries grew in proportion. The spread tool, which weights countries by population, gives a Gini coefficient of the headcount among countries of 0.649 in 2015 (87 countries), 0.724 in 2018 (93 countries), 0.816 in 2021 (81 countries) and 0.704 in 2022 (73 countries). Because the countries reporting change from year to year, these values mix real change with the entry and exit of countries from the sample, and their year-to-year movement should not be read as a trend. Taken with the convergence result, they describe headcount shares that drew apart across the countries with data in both years, which is what the regional classes would lead one to expect; how the number of poor people is distributed among countries is beyond what shares can show.\n\n**The latest years rest on few surveys.** Poverty headcounts come from household surveys of consumption or income, which most countries field every few years. Of the 168 countries on the shelf that report in some year, 87 report a value for 2015 and 93 for 2018. The count falls to 70 in 2020, recovers to 73 in 2022, and then thins sharply: 60 countries report for 2023, 26 for 2024 and 4 for 2025. The aggregates for 2024, which supply the latest point of every regional trend in this section, therefore rest largely on estimates carried forward from earlier surveys for the countries without a recent one. They are provisional, and a new round of surveys could move them in either direction. The thinning is most consequential where poverty is highest, since a regional aggregate built mostly from projections cannot register a change that no survey has yet observed. The trend classes reported here are the best reading the shelf allows, and they will be revised as surveys for 2023 to 2025 enter the record.\n\n**The target is out of reach at the present pace under either reading, and the shortfall lies in three aggregates.** Under the strict reading, no region measured from 2015 is on track to reach zero, and the world would end the period at about 8.4%. Under the practical reading, the aggregates of East Asia and Pacific, South Asia (on its later baseline), Europe and Central Asia and North America, and the upper-middle-income and high-income groups, stood below 3% in 2024, and Latin America and the Caribbean stood close to it. The world as a whole would still stand near 8.4% in 2030, far above 3%, because Sub-Saharan Africa, the low-income group and the region of the Middle East, North Africa, Afghanistan and Pakistan stagnated or regressed, and their expected values for 2030 are about 44.7%, 54.2% and 16.7%. Even the fastest pace Sub-Saharan Africa sustained over a decade, −1.16 points a year from 2005 to 2014, would, if resumed from 2024 and held to 2030, still leave well over a third of the region's people below the line. Meeting the target in those places would take a fall faster than any the region's series records since 2000. What the evidence supports, then, is a verdict in two parts: the regional aggregates of East Asia and Pacific, South Asia, Europe and Central Asia and North America have reached the practical threshold, and the share below the line has not fallen since 2015 in the aggregates where it is highest. Because the country classes join countries that have met a threshold with those projected to meet it, the verdict for individual countries awaits a count the bench does not give.",
+ "claims": [
+  {
+   "fact": "c02-1.r1: World 2015",
+   "value": "13.4"
+  },
+  {
+   "fact": "c02-1.r1: World 2024",
+   "value": "10.1"
+  },
+  {
+   "fact": "c02-1.r2: World rate",
+   "value": "−3.1"
+  },
+  {
+   "fact": "c02-1.r2: World expected 2030",
+   "value": "8.4"
+  },
+  {
+   "fact": "c02-1.r2: World ratio",
+   "value": "37.6"
+  },
+  {
+   "fact": "c02-1.k1: World ratio",
+   "value": "48.4"
+  },
+  {
+   "fact": "c02-1.r2: World trend",
+   "value": "marginal progress"
+  },
+  {
+   "fact": "c02-1.r4: mean annual change 2001-2013",
+   "value": "−1.59"
+  },
+  {
+   "fact": "c02-1.r4: mean annual change 2014-2018",
+   "value": "−0.88"
+  },
+  {
+   "fact": "c02-1.r4: mean annual change 2021-2024",
+   "value": "−0.325"
+  },
+  {
+   "fact": "c02-1.r1: East Asia & Pacific 2015",
+   "value": "6.1"
+  },
+  {
+   "fact": "c02-1.r1: East Asia & Pacific 2024",
+   "value": "2.0"
+  },
+  {
+   "fact": "c02-1.r2: East Asia & Pacific rate",
+   "value": "−11.7"
+  },
+  {
+   "fact": "c02-1.r2: East Asia & Pacific expected 2030",
+   "value": "0.95"
+  },
+  {
+   "fact": "c02-1.r2: East Asia & Pacific ratio",
+   "value": "84.4"
+  },
+  {
+   "fact": "c02-1.k1: East Asia & Pacific ratio",
+   "value": "1.661"
+  },
+  {
+   "fact": "c02-1.r1: Europe & Central Asia 2015",
+   "value": "1.2"
+  },
+  {
+   "fact": "c02-1.r1: Europe & Central Asia 2024",
+   "value": "0.6"
+  },
+  {
+   "fact": "c02-1.r2: Europe & Central Asia ratio",
+   "value": "0.685"
+  },
+  {
+   "fact": "c02-1.r1: North America 2015",
+   "value": "1.1"
+  },
+  {
+   "fact": "c02-1.r1: North America 2024",
+   "value": "0.9"
+  },
+  {
+   "fact": "c02-1.r1: High income 2015",
+   "value": "0.7"
+  },
+  {
+   "fact": "c02-1.r1: High income 2024",
+   "value": "0.6"
+  },
+  {
+   "fact": "c02-1.r2: North America ratio",
+   "value": "0.284"
+  },
+  {
+   "fact": "c02-1.r2: High income ratio",
+   "value": "0.227"
+  },
+  {
+   "fact": "c02-1.r1: Upper middle income 2015",
+   "value": "5.8"
+  },
+  {
+   "fact": "c02-1.r1: Upper middle income 2024",
+   "value": "2.1"
+  },
+  {
+   "fact": "c02-1.r2: Upper middle income ratio",
+   "value": "0.816"
+  },
+  {
+   "fact": "c02-1.k1: Upper middle income ratio",
+   "value": "1.69"
+  },
+  {
+   "fact": "c02-1.r1: South Asia 2020",
+   "value": "9.4"
+  },
+  {
+   "fact": "c02-1.r1: South Asia 2024",
+   "value": "2.6"
+  },
+  {
+   "fact": "c02-1.r2: South Asia rate",
+   "value": "−27.5"
+  },
+  {
+   "fact": "c02-1.r2: South Asia expected 2030",
+   "value": "0.38"
+  },
+  {
+   "fact": "c02-1.r2: South Asia ratio",
+   "value": "0.96"
+  },
+  {
+   "fact": "c02-1.k1: South Asia ratio",
+   "value": "1.41"
+  },
+  {
+   "fact": "c02-1.r1: Lower middle income 2020",
+   "value": "16.0"
+  },
+  {
+   "fact": "c02-1.r1: Lower middle income 2024",
+   "value": "12.4"
+  },
+  {
+   "fact": "c02-1.r2: Lower middle income rate",
+   "value": "−6.2"
+  },
+  {
+   "fact": "c02-1.r2: Lower middle income expected 2030",
+   "value": "8.5"
+  },
+  {
+   "fact": "c02-1.r2: Lower middle income ratio",
+   "value": "0.471"
+  },
+  {
+   "fact": "c02-1.k1: Lower middle income ratio",
+   "value": "0.58"
+  },
+  {
+   "fact": "c02-1.r1: Latin America & Caribbean 2015",
+   "value": "6.0"
+  },
+  {
+   "fact": "c02-1.r1: Latin America & Caribbean 2024",
+   "value": "4.3"
+  },
+  {
+   "fact": "c02-1.r2: Latin America & Caribbean rate",
+   "value": "−3.6"
+  },
+  {
+   "fact": "c02-1.r2: Latin America & Caribbean expected 2030",
+   "value": "3.4"
+  },
+  {
+   "fact": "c02-1.r2: Latin America & Caribbean ratio",
+   "value": "0.426"
+  },
+  {
+   "fact": "c02-1.k1: Latin America & Caribbean ratio",
+   "value": "0.852"
+  },
+  {
+   "fact": "c02-1.r1: Sub-Saharan Africa 2015",
+   "value": "45.4"
+  },
+  {
+   "fact": "c02-1.r1: Sub-Saharan Africa 2024",
+   "value": "45.0"
+  },
+  {
+   "fact": "c02-1.r2: Sub-Saharan Africa rate",
+   "value": "−0.1"
+  },
+  {
+   "fact": "c02-1.r2: Sub-Saharan Africa expected 2030",
+   "value": "44.7"
+  },
+  {
+   "fact": "c02-1.r2: Sub-Saharan Africa ratio",
+   "value": "0.015"
+  },
+  {
+   "fact": "c02-1.k1: Sub-Saharan Africa ratio",
+   "value": "0.016"
+  },
+  {
+   "fact": "c02-1.k5: mean annual change 2005-2014",
+   "value": "−1.16"
+  },
+  {
+   "fact": "c02-1.k5: mean annual change 2015-2019",
+   "value": "−0.28"
+  },
+  {
+   "fact": "c02-1.k5: mean annual change 2020-2020",
+   "value": "2.1"
+  },
+  {
+   "fact": "c02-1.k5: mean annual change 2021-2024",
+   "value": "−0.25"
+  },
+  {
+   "fact": "c02-1.r1: Low income 2015",
+   "value": "50.1"
+  },
+  {
+   "fact": "c02-1.r1: Low income 2024",
+   "value": "52.5"
+  },
+  {
+   "fact": "c02-1.r2: Low income rate",
+   "value": "0.5"
+  },
+  {
+   "fact": "c02-1.r2: Low income expected 2030",
+   "value": "54.2"
+  },
+  {
+   "fact": "c02-1.r2: Low income ratio",
+   "value": "−0.081"
+  },
+  {
+   "fact": "c02-1.k1: Low income ratio",
+   "value": "−0.086"
+  },
+  {
+   "fact": "c02-1.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "11.3"
+  },
+  {
+   "fact": "c02-1.r1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "14.3"
+  },
+  {
+   "fact": "c02-1.r2: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "2.65"
+  },
+  {
+   "fact": "c02-1.r2: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+   "value": "16.7"
+  },
+  {
+   "fact": "c02-1.r2: Middle East, North Africa, Afghanistan & Pakistan ratio",
+   "value": "−0.481"
+  },
+  {
+   "fact": "c02-1.k1: Middle East, North Africa, Afghanistan & Pakistan ratio",
+   "value": "−0.654"
+  },
+  {
+   "fact": "c02-1.r5: countries reporting in any year",
+   "value": "168"
+  },
+  {
+   "fact": "c02-1.r3: countries assessed",
+   "value": "105"
+  },
+  {
+   "fact": "c02-1.r3: countries on track or target met",
+   "value": "18"
+  },
+  {
+   "fact": "c02-1.r3: population share on track or target met",
+   "value": "45.6"
+  },
+  {
+   "fact": "c02-1.r3: countries moderate progress, but acceleration needed",
+   "value": "41"
+  },
+  {
+   "fact": "c02-1.r3: population share moderate progress, but acceleration needed",
+   "value": "23.1"
+  },
+  {
+   "fact": "c02-1.r3: countries marginal progress, and significant acceleration needed",
+   "value": "15"
+  },
+  {
+   "fact": "c02-1.r3: population share marginal progress, and significant acceleration needed",
+   "value": "11.25"
+  },
+  {
+   "fact": "c02-1.r3: countries stagnation",
+   "value": "7"
+  },
+  {
+   "fact": "c02-1.r3: population share stagnation",
+   "value": "2.2"
+  },
+  {
+   "fact": "c02-1.r3: countries regression",
+   "value": "24"
+  },
+  {
+   "fact": "c02-1.r3: population share regression",
+   "value": "17.9"
+  },
+  {
+   "fact": "c02-1.k6: countries on track or target met",
+   "value": "79"
+  },
+  {
+   "fact": "c02-1.k6: population share on track or target met",
+   "value": "83.8"
+  },
+  {
+   "fact": "c02-1.k6: countries moderate progress, but acceleration needed",
+   "value": "7"
+  },
+  {
+   "fact": "c02-1.k6: population share moderate progress, but acceleration needed",
+   "value": "1.7"
+  },
+  {
+   "fact": "c02-1.k6: countries marginal progress, and significant acceleration needed",
+   "value": "6"
+  },
+  {
+   "fact": "c02-1.k6: population share marginal progress, and significant acceleration needed",
+   "value": "2.55"
+  },
+  {
+   "fact": "c02-1.k6: countries stagnation",
+   "value": "1"
+  },
+  {
+   "fact": "c02-1.k6: population share stagnation",
+   "value": "0.5"
+  },
+  {
+   "fact": "c02-1.k6: countries regression",
+   "value": "12"
+  },
+  {
+   "fact": "c02-1.k6: population share regression",
+   "value": "11.4"
+  },
+  {
+   "fact": "c02-1.k2: World 2015",
+   "value": "3.9"
+  },
+  {
+   "fact": "c02-1.k2: World 2024",
+   "value": "3.5"
+  },
+  {
+   "fact": "c02-1.k2: Sub-Saharan Africa 2015",
+   "value": "17.6"
+  },
+  {
+   "fact": "c02-1.k2: Sub-Saharan Africa 2024",
+   "value": "17.1"
+  },
+  {
+   "fact": "c02-1.k2: Low income 2015",
+   "value": "20.4"
+  },
+  {
+   "fact": "c02-1.k2: Low income 2024",
+   "value": "21.5"
+  },
+  {
+   "fact": "c02-1.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "2.6"
+  },
+  {
+   "fact": "c02-1.k2: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "4.1"
+  },
+  {
+   "fact": "c02-1.k2: East Asia & Pacific 2015",
+   "value": "1.2"
+  },
+  {
+   "fact": "c02-1.k2: East Asia & Pacific 2024",
+   "value": "0.4"
+  },
+  {
+   "fact": "c02-1.k2: Upper middle income 2015",
+   "value": "1.3"
+  },
+  {
+   "fact": "c02-1.k2: Upper middle income 2024",
+   "value": "0.5"
+  },
+  {
+   "fact": "c02-1.k2: Latin America & Caribbean 2015",
+   "value": "2.0"
+  },
+  {
+   "fact": "c02-1.k2: Latin America & Caribbean 2024",
+   "value": "1.5"
+  },
+  {
+   "fact": "c02-1.k2: South Asia 2020",
+   "value": "1.5"
+  },
+  {
+   "fact": "c02-1.k2: South Asia 2024",
+   "value": "0.3"
+  },
+  {
+   "fact": "c02-1.k2: Lower middle income 2020",
+   "value": "4.1"
+  },
+  {
+   "fact": "c02-1.k2: Lower middle income 2024",
+   "value": "3.6"
+  },
+  {
+   "fact": "c02-1.k4: World 2015",
+   "value": "26.3"
+  },
+  {
+   "fact": "c02-1.k4: World 2024",
+   "value": "18.2"
+  },
+  {
+   "fact": "c02-1.k4: East Asia & Pacific 2015",
+   "value": "15.2"
+  },
+  {
+   "fact": "c02-1.k4: East Asia & Pacific 2024",
+   "value": "5.5"
+  },
+  {
+   "fact": "c02-1.k4: Upper middle income 2015",
+   "value": "13.9"
+  },
+  {
+   "fact": "c02-1.k4: Upper middle income 2024",
+   "value": "5.4"
+  },
+  {
+   "fact": "c02-1.k4: South Asia 2020",
+   "value": "32.6"
+  },
+  {
+   "fact": "c02-1.k4: South Asia 2024",
+   "value": "15.0"
+  },
+  {
+   "fact": "c02-1.k4: Lower middle income 2020",
+   "value": "37.1"
+  },
+  {
+   "fact": "c02-1.k4: Lower middle income 2024",
+   "value": "26.9"
+  },
+  {
+   "fact": "c02-1.k4: Latin America & Caribbean 2015",
+   "value": "11.1"
+  },
+  {
+   "fact": "c02-1.k4: Latin America & Caribbean 2024",
+   "value": "8.0"
+  },
+  {
+   "fact": "c02-1.k4: Sub-Saharan Africa 2015",
+   "value": "62.5"
+  },
+  {
+   "fact": "c02-1.k4: Sub-Saharan Africa 2024",
+   "value": "63.2"
+  },
+  {
+   "fact": "c02-1.k4: Low income 2015",
+   "value": "66.9"
+  },
+  {
+   "fact": "c02-1.k4: Low income 2024",
+   "value": "70.3"
+  },
+  {
+   "fact": "c02-1.k4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "24.9"
+  },
+  {
+   "fact": "c02-1.k4: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "26.8"
+  },
+  {
+   "fact": "c02-1.r6: countries",
+   "value": "57"
+  },
+  {
+   "fact": "c02-1.r6: beta",
+   "value": "0.0066"
+  },
+  {
+   "fact": "c02-1.r6: beta p-value",
+   "value": "0.40"
+  },
+  {
+   "fact": "c02-1.r6: r squared",
+   "value": "0.029"
+  },
+  {
+   "fact": "c02-1.r6: cv 2015",
+   "value": "2.14"
+  },
+  {
+   "fact": "c02-1.r6: cv 2022",
+   "value": "2.68"
+  },
+  {
+   "fact": "c02-1.k3: gini 2015",
+   "value": "0.649"
+  },
+  {
+   "fact": "c02-1.k3: countries 2015",
+   "value": "87"
+  },
+  {
+   "fact": "c02-1.k3: gini 2018",
+   "value": "0.724"
+  },
+  {
+   "fact": "c02-1.k3: countries 2018",
+   "value": "93"
+  },
+  {
+   "fact": "c02-1.k3: gini 2021",
+   "value": "0.816"
+  },
+  {
+   "fact": "c02-1.k3: countries 2021",
+   "value": "81"
+  },
+  {
+   "fact": "c02-1.k3: gini 2022",
+   "value": "0.704"
+  },
+  {
+   "fact": "c02-1.k3: countries 2022",
+   "value": "73"
+  },
+  {
+   "fact": "c02-1.r5: countries reporting 2015",
+   "value": "87"
+  },
+  {
+   "fact": "c02-1.r5: countries reporting 2018",
+   "value": "93"
+  },
+  {
+   "fact": "c02-1.r5: countries reporting 2020",
+   "value": "70"
+  },
+  {
+   "fact": "c02-1.r5: countries reporting 2022",
+   "value": "73"
+  },
+  {
+   "fact": "c02-1.r5: countries reporting 2023",
+   "value": "60"
+  },
+  {
+   "fact": "c02-1.r5: countries reporting 2024",
+   "value": "26"
+  },
+  {
+   "fact": "c02-1.r5: countries reporting 2025",
+   "value": "4"
+  }
+ ],
+ "figures": [
+  "c02-1.r1",
+  "c02-1.k1",
+  "c02-1.k2"
+ ],
+ "proposals": [
+  "National statistical offices in Sub-Saharan Africa and the low-income countries, with the World Bank and development partners as funders, should field a household consumption or income survey at least every three years, since only 26 countries report a headcount for 2024 and the latest point of every regional trend rests largely on estimates carried forward from older surveys.",
+  "Governments of Sub-Saharan Africa and the low-income countries, and the development partners that finance them, should size poverty programmes by the poverty gap as well as by the headcount, since the gap stands at 17.1% of the line in Sub-Saharan Africa and 21.5% in the low-income group and the average shortfall of those who remain poor widened after 2015.",
+  "The World Bank, as custodian agency, should publish country trend classes for target 1.1 under stated readings of eradication (zero and 3%), and report beside each regional aggregate the share of its population covered by a survey in the previous three years, since the classes change from 18 to 79 countries on track with the reading and the aggregates for 2024 rest on few surveys.",
+  "National statistical offices of the Middle East, North Africa, Afghanistan and Pakistan region, with the custodian agency, should decompose the region's rise from 11.3% to 14.3% by country and survey year, to establish whether it reflects new surveys of previously estimated countries or a fall in living standards, before policy responses are designed.",
+  "The custodian agency should extend the aggregates for South Asia and the lower-middle-income group back to 2015 on the current line, so that their trend to target is measured over the whole period and their present classes, measured from the shock year 2020, can be confirmed or revised."
+ ],
+ "gaps": "The headcount is computed from household consumption or income per person, so it cannot show poverty within households, by sex or age, or by place within a country, although target 1.1 asks for eradication for all people everywhere; the shelf holds no such breakdowns for this line. It gives shares, and no counts of people by region, so the section cannot say how many people remain below the line or what share of them live in each region. The aggregates for South Asia and the lower-middle-income group begin only in 2020, so their trends cover four years. Countries reporting thin from 73 in 2022 to 26 in 2024 and 4 in 2025, so the latest values rest largely on projections from older surveys and will be revised. The series is drawn at $3.00 a day in the prices of 2021, so it cannot be compared directly with the $1.25 line of the target's text. The spread measures are computed over different sets of countries each year and cannot show a trend in inequality among countries, and the bench holds no decomposition of the world's change into the contributions of regions or countries.",
+ "series": [
+  "SI.POV.DDAY",
+  "SI.POV.GAPS",
+  "SI.POV.LMIC"
+ ]
+}

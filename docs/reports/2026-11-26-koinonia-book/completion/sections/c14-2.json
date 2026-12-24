@@ -1,0 +1,116 @@
+{
+ "text": "Annual world greenhouse gas emissions increased between 2015 and 2024. Excluding land use, land-use change and forestry, the inventory rose from 48,451 to 53,206 million tonnes of carbon dioxide equivalent. Including the land sector, the corresponding World totals were 51,611 and 54,077 million tonnes. Both accounting boundaries therefore give the same direction over the interval. They give different levels and different increases. Whenever an authority describes its emissions path or compares it with a pledge, the treatment of the land sector needs to appear with the headline figure.\n\nThe unit also matters. The inventory combines gases on a carbon dioxide equivalent basis, applying the conversion conventions associated with the series. A tonne of carbon dioxide equivalent allows contributions from different gases to be expressed on an accounting scale. It is distinct from a tonne of methane physically emitted. Two inventories can give different equivalents for the same gas quantities if they apply different warming metrics. Reporting the inventory convention, gases covered and revisions to the historical series is therefore necessary for comparing releases over time. It also helps an agency trace whether a revision reflects changed physical activity or a revised estimate of its emissions.\n\nCarbon dioxide made up the largest of the gas-specific amounts examined here. The world total excluding the land sector moved from 36,293 to 39,633 million tonnes of carbon dioxide equivalent. Methane on the same boundary moved from 8,813 to 9,536 million tonnes of carbon dioxide equivalent. These increases help explain the direction of the combined inventory in accounting terms. They leave other gases outside this comparison. An attribution to a particular fuel, industry or policy would require a breakdown of each gas by source, alongside information about the activities that produced it.\n\nThe geographical results differ. Excluding the land sector, East Asia & Pacific increased from 18,182 to 21,427 million tonnes of carbon dioxide equivalent, and South Asia increased from 3,564 to 4,676. Europe & Central Asia recorded 8,365 initially and 7,953 at the close. Falling totals in a region can consequently coexist with a rising world total. The differences describe the quantities recorded within the inventory boundaries. They are insufficient to tell whether national programmes caused the changes or whether particular population groups gained or lost from them.\n\nAn absolute regional total combines population size with emissions per resident. It is appropriate for identifying the scale of the flow into the global inventory. A ranking by that total would be a poor description of the typical resident's emissions or of a government's capacity to finance a transition. A comparison of the same regions per resident would address another part of the question, while historical cumulative emissions would address yet another. Keeping those measures explicit avoids attributing the whole regional amount to a representative household or interpreting a small country's absolute total as evidence of particularly effective policy.\n\nThe income-group results underline the distinction. The Upper middle income aggregate rose from 21,335 to 25,498 million tonnes of carbon dioxide equivalent. The High income aggregate fell from 18,571 to 17,427 on the same boundary. These aggregates overlap the geographical groupings because the same countries appear in both classifications. Combining the regional and income-group changes in a single sum would double count countries. A shift in the relationship between production, trade and consumption could also alter territorial inventories without a corresponding shift in the footprint of final consumption. The present comparison does not allocate emissions embodied in trade.\n\nLand-use accounting introduces another issue of comparability. Net emissions from land-related activities may include removals as well as emissions, and their treatment can substantially change a total. The World series including land use has an observation in the closing year, while several of its regional series stop earlier. A table drawn from whichever observation is latest in each regional series would therefore mix vintages. A valid comparison between the two inventory boundaries within a region must use the same reference year. A reconciliation should preserve the signs of both emissions and removals and explain how estimates of land-cover change and carbon stocks enter the account.\n\nThe coverage run recorded 203 countries for the total excluding land use in the latest year. The reporting count was stable throughout the comparison. Coverage by country is one dimension of completeness. It does not establish that every gas and source is directly measured or that inventories in all countries have identical uncertainty. Some sectors may depend on estimated activity levels and emissions factors, with later revisions when better evidence becomes available. A release can distinguish revisions to recent years from changes that consistently restate the whole historical series. Comparing old and new publications solely by their headline total would otherwise obscure the nature of the revision.\n\nThe target requires climate measures to be integrated into national policies, strategies and planning. It supplies no numerical world emissions endpoint. For the country trend exercise, a decline in total emissions excluding the land sector was used as a favourable direction. Of 203 assessed countries, 143 fell in the regression class and 23 in the strongest favourable class. These labels summarise the pace and direction of the inventory under that reading. They do not certify consistency with an individual country's climate commitment or establish compliance with the policy-integration requirement. A country's pledge may use a different base period, boundary, target type or condition on international support.\n\nAn agency assessing integration would have to trace an institutional chain that the inventory cannot supply. A strategy can name a measure, a budget can finance its implementation, and an administrative system can document whether it reached the intended activity. Each link requires a date, a responsible institution and evidence that the action occurred. The inventory is relevant to the subsequent assessment of outcomes, but the observed national change combines all activities within its boundary. To estimate the contribution of one policy, evaluators would need sector-specific observations and a defensible account of what would have happened without the measure.\n\nThese distinctions matter when a government revises an existing plan. For example, a transport measure may initially report vehicles procured or passenger services introduced. Translating that output into a change in emissions would require evidence about use, displacement of other travel and the source of energy. A land programme may report area under management while its inventory contribution depends on changes in stocks over time. Setting out the assumptions and uncertainty in each link permits readers to judge the credibility of an expected reduction. The annual world series identifies the direction of the aggregate outcome, and the regional findings identify where fuller sector accounts could clarify especially large changes.\n\nFor publication, it would be useful to display the series including and excluding the land sector side by side, with the latest common year stated for every comparison. A companion table could separate gas-specific values and indicate whether its units are physical tonnes of gas or carbon dioxide equivalent. Governments could then connect the account to policy through a register of implemented measures, budget provision and evaluation evidence. Readers would be able to distinguish a change in emissions, a change in estimation method and an assertion about the cause of a change. Each is relevant to climate planning, and each requires a different kind of evidence.\n\nThere is also a timing issue for public oversight. An adopted plan can take time to change investment decisions, and an inventory may be published after the underlying activity has occurred. Reporting the date of policy implementation and the latest year of comparable inventory data prevents a new measure from being credited with changes already under way. It also gives an evaluator a basis for specifying which future observations could reasonably capture that measure's effects.\n\nWhen responsibilities span several ministries, the inventory authority can preserve a common source classification across their reports. A programme that changes electricity generation and another that shifts demand towards electricity may refer to the same resulting change in the power sector. Crediting both with the full change would overstate delivery. An explicit reconciliation of overlapping measures, with the national inventory kept as an independent total, would improve the interpretation of sector plans and support consistent reporting as new data arrive.",
+ "claims": [
+  {
+   "fact": "c14-2.k1: World 2015",
+   "value": "48,451"
+  },
+  {
+   "fact": "c14-2.k1: World 2024",
+   "value": "53,206"
+  },
+  {
+   "fact": "c14-2.k2: World 2015",
+   "value": "51,611"
+  },
+  {
+   "fact": "c14-2.k2: World 2024",
+   "value": "54,077"
+  },
+  {
+   "fact": "c14-2.k3: World 2015",
+   "value": "36,293"
+  },
+  {
+   "fact": "c14-2.k3: World 2024",
+   "value": "39,633"
+  },
+  {
+   "fact": "c14-2.k4: World 2015",
+   "value": "8,813"
+  },
+  {
+   "fact": "c14-2.k4: World 2024",
+   "value": "9,536"
+  },
+  {
+   "fact": "c14-2.k1: East Asia & Pacific 2015",
+   "value": "18,182"
+  },
+  {
+   "fact": "c14-2.k1: East Asia & Pacific 2024",
+   "value": "21,427"
+  },
+  {
+   "fact": "c14-2.k1: South Asia 2015",
+   "value": "3,564"
+  },
+  {
+   "fact": "c14-2.k1: South Asia 2024",
+   "value": "4,676"
+  },
+  {
+   "fact": "c14-2.k1: Europe & Central Asia 2015",
+   "value": "8,365"
+  },
+  {
+   "fact": "c14-2.k1: Europe & Central Asia 2024",
+   "value": "7,953"
+  },
+  {
+   "fact": "c14-2.k1: Upper middle income 2015",
+   "value": "21,335"
+  },
+  {
+   "fact": "c14-2.k1: Upper middle income 2024",
+   "value": "25,498"
+  },
+  {
+   "fact": "c14-2.k1: High income 2015",
+   "value": "18,571"
+  },
+  {
+   "fact": "c14-2.k1: High income 2024",
+   "value": "17,427"
+  },
+  {
+   "fact": "c14-2.k5: countries reporting 2024",
+   "value": "203"
+  },
+  {
+   "fact": "c14-2.k6: countries assessed",
+   "value": "203"
+  },
+  {
+   "fact": "c14-2.k6: countries regression",
+   "value": "143"
+  },
+  {
+   "fact": "c14-2.k6: countries on track or target met",
+   "value": "23"
+  }
+ ],
+ "figures": [
+  "c14-2.k1",
+  "c14-2.k2",
+  "c14-2.k3"
+ ],
+ "gaps": "The series report annual inventory flows under defined boundaries. They do not identify policy effects, consumption footprints, historical cumulative contributions or the distribution of emissions within countries. Regional series including land use may stop before the latest World observation.",
+ "series": [
+  "EN.GHG.ALL.MT.CE.AR5",
+  "EN.GHG.ALL.LU.MT.CE.AR5",
+  "EN.GHG.CO2.MT.CE.AR5",
+  "EN.GHG.CH4.MT.CE.AR5"
+ ],
+ "proposals": [
+  "Inventory agencies should publish parallel totals with and without land use, disclose gas conversion conventions and identify the latest common year for regional comparisons.",
+  "Climate and finance ministries should connect implemented measures to budget lines, sector activity indicators and dated evaluation records before attributing national emissions changes to a programme.",
+  "Custodian agencies should document revisions and uncertainty by gas and sector alongside country coverage, since broad reporting alone does not establish measurement quality."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

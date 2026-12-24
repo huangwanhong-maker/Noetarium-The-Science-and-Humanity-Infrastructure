@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 4", "what": "The tally '46 fell in its fastest favourable class and 44 in its regression class' omits that stagnation holds 32 countries and the largest share of the assessed population (39.1% in c12-1.r2, against 14.5% on track). Counting countries alone makes the picture look more balanced than the population weights show; state the population shares beside the counts."},
+  {"severity": "minor", "where": "paragraph 3", "what": "Only the 2022 regional levels are given, so the section never says whether regional shares moved over 2016 to 2022, which c12-1.k1 shows (Sub-Saharan Africa 53.5 to 53.7, Latin America & Caribbean 17.8 to 18.9, Middle East, North Africa, Afghanistan & Pakistan 34.6 to 31.9). These same-region comparisons are the change the reader most needs once the world aggregate is flagged as composition-sensitive."},
+  {"severity": "minor", "where": "proposal 1", "what": "A 'comparable-country change' of the slum share across countries is an aggregate that a national statistical office cannot compute; it belongs to the custodian agency (UN-Habitat) and the World Bank as compilers of the world series. Address the aggregate to them and keep the national denominator with the offices."}
+ ]}

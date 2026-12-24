@@ -1,0 +1,83 @@
+{
+ "text": "Net official development assistance received in the World series rose from US$169,718,453,125 in 2015 to US$259,484,140,625 in 2023, with both amounts expressed in constant 2023 dollars. This is the appropriate pair for describing a change in real terms on the shelf's price basis. At current prices the opening observation was US$147,139,046,875. The closing current and constant figures coincide because the series uses that year as its price reference. Nominal growth across the endpoints includes changes in prices and should not be read as the change in purchasing power alone.\n\nThe recipient series records net assistance. It is distinct from pledges, new commitments approved in a year and the face value of gross disbursements. A recipient can continue to receive new official loans while repaying principal on earlier loans. A large commitment can also disburse across multiple years. For a ministry planning procurement or staffing, the relevant questions are when funds become available, whether they can cover the proposed activity and what future repayment or maintenance obligations follow. The world annual total gives the scale of recorded flows while leaving these implementation questions open.\n\nSub-Saharan Africa received US$64,836,446,621 in the closing year and South Asia received US$10,656,686,218. These are aggregate amounts for the reporting populations in each geographic group. They do not establish how much an individual resident received or what fraction was available to any national treasury. Assistance can be delivered through a public budget, a multilateral programme, a humanitarian organisation or a technical project administered by a provider. A comparison of amounts per resident or relative to the need to deliver a service would require population and cost denominators matched to these same accounts.\n\nThe financial significance of assistance differs from its absolute amount. In 2023 net receipts represented 8.18% of gross national income in Low income and 0.19% in Upper middle income. Yet Upper middle income received US$57,444,107,073 in that year, compared with US$44,640,685,851 for Low income. A larger absolute amount can represent a smaller share of the recipient group's economy. The geographic and income classifications overlap and should be read separately. Adding a region to an income group would include some of the same recipients more than once.\n\nThe target identifies least developed countries, African countries, small island developing States and landlocked developing countries as recipients of particular concern. The shelf's Low income group and its Sub-Saharan Africa group each answer a different classification question. Neither is identical to the set of least developed countries, and no broad income grouping can represent the particular costs and vulnerabilities of island or landlocked States. An assessment of allocation to those recipients should use the designated country lists for the relevant year, disclose changes in membership and state how unallocated regional programmes are handled.\n\nThe target on donor effort uses official development assistance relative to the donor's gross national income, including a specific commitment concerning least developed recipients. The percentages reported above use the income of recipient economies. They cannot determine whether a donor achieved a commitment expressed against its own income. Testing such a commitment requires an eligible donor numerator, its own gross national income at the same date, the accounting basis for official development assistance, and consistent allocation of resources directed through multilateral institutions. The recipient evidence gives no sound reason to substitute its own ratio for that test.\n\nOne identifiable purpose on the shelf is technical co-operation. The balance-of-payments grant series covers transfers of technical and managerial skills or technology for general capacity building and support to particular investments. In Kenya the reported value was US$178,388,028 in 2024. Bangladesh recorded US$193,362,415 in that year. These current-dollar examples illustrate the availability of a particular type of grant at country level. They are not an account of the sectoral composition of world official assistance, and they do not show whether a recipient institution retained the skills, could maintain the technology or chose the activity as a national priority.\n\nPurpose itself needs careful definition. A financial record may classify a project by its main sector even when several goals are relevant. A water project can include investments in public health, energy for pumping and training of local authorities. Assigning the entire value to every stated objective would inflate the total. A provider could instead report a primary purpose, the attributes used to mark secondary purposes and, where the evidence supports it, the portion attributable to each activity. A recipient's own budget and programme codes would allow the accounting to be reconciled with national plans and the actual services delivered.\n\nCoverage declined from 140 national observations for constant-price receipts in 2015 to 136 in 2023. The ratio to recipient national income has 130 reported country values in the closing year. A country may have a flow recorded without a compatible income denominator. A world total may also contain assistance unallocated to particular countries. These possibilities make it important to reconcile the published total to country, regional and unallocated amounts before estimating the share directed to a given set of recipients. Missing allocations cannot be assigned to the group with the greatest apparent need without evidence.\n\nFor public accountability, each annual release could show commitments, actual disbursements, repayments and grants in separate columns, along with the exchange-rate and price conventions. A provider could identify who implements each project and whether its financial data appear in the recipient's budget. Recipients could report whether funds arrived when expected and whether they covered the planned expenditure. These records would permit a closer assessment of adequacy and predictability. The present figures establish the growth and differing economic significance of net assistance, while the evidence on specific purposes and the fulfilment of donor commitments remains incomplete.\n\nA particularly useful reconciliation would identify projects shared among several providers and the recipient itself. Distinguishing each party's contribution from the total project cost would prevent multiple reports on the same work from being added as independent assistance. Linking the entries through a common project identifier could also help the recipient identify differences between the amounts approved by donors and the expenditure actually recorded in its accounts.",
+ "claims": [
+  {
+   "fact": "c27-2.k1: World 2015",
+   "value": "169,718,453,125"
+  },
+  {
+   "fact": "c27-2.k1: World 2023",
+   "value": "259,484,140,625"
+  },
+  {
+   "fact": "c27-2.k2: World 2015",
+   "value": "147,139,046,875"
+  },
+  {
+   "fact": "c27-2.k1: Sub-Saharan Africa 2023",
+   "value": "64,836,446,621"
+  },
+  {
+   "fact": "c27-2.k1: South Asia 2023",
+   "value": "10,656,686,218"
+  },
+  {
+   "fact": "c27-2.k3: Low income 2023",
+   "value": "8.18"
+  },
+  {
+   "fact": "c27-2.k3: Upper middle income 2023",
+   "value": "0.19"
+  },
+  {
+   "fact": "c27-2.k1: Upper middle income 2023",
+   "value": "57,444,107,073"
+  },
+  {
+   "fact": "c27-2.k1: Low income 2023",
+   "value": "44,640,685,851"
+  },
+  {
+   "fact": "c27-2.k6: latest_value",
+   "value": "178,388,028"
+  },
+  {
+   "fact": "c27-2.k7: latest_value",
+   "value": "193,362,415"
+  },
+  {
+   "fact": "c27-2.k5: countries reporting 2015",
+   "value": "140"
+  },
+  {
+   "fact": "c27-2.k1: countries reporting 2023",
+   "value": "136"
+  },
+  {
+   "fact": "c27-2.k3: countries reporting 2023",
+   "value": "130"
+  }
+ ],
+ "figures": [
+  "c27-2.k1",
+  "c27-2.k3"
+ ],
+ "gaps": "The shelf's recipient groupings do not isolate every group named in the targets. The aggregate receipts series does not give donor effort, project purpose or beneficiary distribution. Technical co-operation grants illustrate one type of support and cannot establish the sectoral allocation or impact of total assistance.",
+ "series": [
+  "DT.ODA.ODAT.KD",
+  "DT.ODA.ODAT.CD",
+  "DT.ODA.ODAT.GN.ZS",
+  "BX.GRT.TECH.CD.WD"
+ ],
+ "proposals": [
+  "Providers should report donor-income effort and allocation to officially designated recipient groups separately from assistance as a share of recipient income.",
+  "Development partners and recipient ministries should reconcile project identifiers, purposes, commitments, disbursements and repayments, with a distinct record for regionally unallocated programmes.",
+  "Custodian agencies should publish coverage for both money amounts and ratios and explain the price basis used for real comparisons."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

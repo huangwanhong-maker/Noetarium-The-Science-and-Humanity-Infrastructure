@@ -1,0 +1,86 @@
+{
+ "digest": "111a67862e1af4bc",
+ "body": {
+  "text": "North America's probability of premature death from major noncommunicable diseases fell slightly between its recorded endpoints. Road traffic mortality rose over a shorter and earlier period. For income inequality, the shelf supplies national survey estimates and no regional Gini index. Canada and the United States illustrate different national movements over periods that begin in the same year and end at different dates. None of the comparisons shows how a person's income affected their risk of premature death or road injury.\n\nThe regional probability of dying from cardiovascular disease, cancer, diabetes or chronic respiratory disease between the thirtieth and seventieth birthdays was 13.6% in 2015 and 13.3% in 2021. The world probability was 18.3% at the final endpoint. This measure brings together specified causes over a defined age interval. Its level differs from an annual death rate, from a person's chance of dying after diagnosis and from the probability of death from all causes. The small reduction is in the direction sought by the target on premature mortality. The endpoint comparison supplies no uncertainty interval or evidence about the contribution of a particular preventive or clinical service.\n\nRoad traffic deaths were estimated at 11.5 per hundred thousand residents in 2015 and 11.9 in 2019. Regional road mortality remained below the world value of 16.7 in the latter year, while the regional endpoints moved upwards. A population-denominated rate concerns residents’ overall burden of fatal injury. It cannot tell how risky a particular journey was without information on the volume, distance and type of travel. Different choices of denominator can illuminate pedestrians, public transport users and drivers differently. The goal also covers injuries. A series confined to deaths omits people surviving injuries and the consequences for their health, income and mobility.\n\nThe road series ends in 2019, before the deadline originally specified in the road safety target and before the later observation for chronic disease mortality. Even the direction of change after that date is unobserved in this comparison. National values for road traffic mortality appear for 183 countries worldwide in 2019, while the chronic disease series contains 185 national estimates in 2021. These reporting counts indicate the international reach of the estimates. They do not certify that each national registration system recorded all deaths or applied the same cause-of-death coding in every year.\n\nCanada's Gini index fell from 33.7 in 2015 to 31.5 in 2022. In the United States the index moved from 41.5 in 2015 to 41.8 in 2024. A larger index describes a more unequal measured distribution. The small increase in the latter series and the decrease in the former are national findings. A pooled regional Gini would depend on the distributions and the population sizes, including income differences between countries. An average of national Gini values would omit that between-country component and would also mix the different final survey dates.\n\nThe Gini index is a broad distributional outcome relevant to policies on inequality. It says little about which households received a tax credit, who paid an additional tax or who benefited from a public service delivered in kind. Comparisons between countries also depend on survey coverage and the income or consumption concept used. Only 4 countries worldwide have a Gini value at the newest shelf date of 2025. For the present national examples a reader should use the dates attached to the actual survey-derived observations, even when newer entries are available elsewhere in the series.\n\nA public health office seeking to investigate inequality in avoidable deaths could compare age-specific mortality and travel exposure across areas with compatible income and population measures. It would need to distinguish individual risk from neighbourhood characteristics, account for small numbers and protect confidential health records. National budget analysts would need information on the distribution of income before and after their specific policy measures. These investigations follow different questions. The regional data make the contrasts visible and identify where dated, more detailed observations are needed before assigning a cause or selecting an intervention.",
+  "claims": [
+   {
+    "fact": "c23-1.k1: North America 2015",
+    "value": "13.6"
+   },
+   {
+    "fact": "c23-1.k1: North America 2021",
+    "value": "13.3"
+   },
+   {
+    "fact": "c23-1.k1: World 2021",
+    "value": "18.3"
+   },
+   {
+    "fact": "c23-1.k2: North America 2015",
+    "value": "11.5"
+   },
+   {
+    "fact": "c23-1.k2: North America 2019",
+    "value": "11.9"
+   },
+   {
+    "fact": "c23-1.k2: World 2019",
+    "value": "16.7"
+   },
+   {
+    "fact": "c23-1.k2: countries reporting 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c23-1.k1: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c23-1.k4: base_value",
+    "value": "33.7"
+   },
+   {
+    "fact": "c23-1.k4: latest_value",
+    "value": "31.5"
+   },
+   {
+    "fact": "c23-1.k5: base_value",
+    "value": "41.5"
+   },
+   {
+    "fact": "c23-1.k5: latest_value",
+    "value": "41.8"
+   },
+   {
+    "fact": "c23-1.k3: countries reporting 2025",
+    "value": "4"
+   }
+  ],
+  "figures": [
+   "c23-1.k1",
+   "c23-1.k2"
+  ],
+  "proposals": [
+   "Health and transport agencies should publish recent road deaths, nonfatal injuries and travel exposure by mode and population group alongside the per-resident rate.",
+   "National statistical offices should identify the welfare concept and survey dates behind the Gini estimates, and fiscal agencies should evaluate specific measures with matched distributional accounts."
+  ],
+  "gaps": "Road data end before the target deadline. No regional Gini or individual link between income, illness and road injury is available. Uncertainty in the estimated changes is not quantified here.",
+  "series": [
+   "SH.DYN.NCOM.ZS",
+   "SH.STA.TRAF.P5",
+   "SI.POV.GINI"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 658,
+  "claims": 13
+ }
+}

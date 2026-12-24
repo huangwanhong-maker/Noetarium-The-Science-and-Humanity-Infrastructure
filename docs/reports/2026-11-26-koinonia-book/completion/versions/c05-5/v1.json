@@ -1,0 +1,652 @@
+{
+ "digest": "619c008c8b1cd678",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 4.5 asks for the elimination of gender disparities at every level of education.** It reads: by 2030, eliminate gender disparities in education and ensure equal access to all levels of education and vocational training for the vulnerable, including persons with disabilities, indigenous peoples and children in vulnerable situations. Its indicator is a family of parity indices. On the shelf the section uses the gender parity index of gross enrolment, the ratio of the female to the male gross enrolment ratio, at the primary (SE.ENR.PRIM.FM.ZS), secondary (SE.ENR.SECO.FM.ZS) and tertiary (SE.ENR.TERT.FM.ZS) levels, and the completion rates of girls and boys at the primary and lower-secondary levels (SE.PRM.CMPT.FE.ZS, SE.PRM.CMPT.MA.ZS, SE.SEC.CMPT.LO.FE.ZS, SE.SEC.CMPT.LO.MA.ZS). The target names no number. The section reads \"eliminate disparities\" through the convention of the UNESCO Institute for Statistics, under which an index between 0.97 and 1.03 counts as parity; below 0.97 the disparity is at girls' expense, above 1.03 at boys'. Because a disparity can lie on either side of parity, the trend to target, which needs a single desired direction, does not fit these indices, and the section compares levels and their change. The regional aggregates of the primary and secondary indices end in 2020 on the shelf, with 4 and 2 countries reporting for 2022, so their latest values are five or more years old.\n\n**At the primary level most aggregates stand at parity; the low-income group and Sub-Saharan Africa do not.** The world's primary parity index was 0.999 in 2015 and 0.9825 in 2020, within the band of parity in both years. East Asia and Pacific (0.993 to 0.997), Europe and Central Asia (0.999 to 0.997), North America (1.000 to 0.995), the upper-middle-income group (0.988 to 0.993) and the high-income group (1.001 to 0.9995) are at parity, as are Latin America and the Caribbean (0.979 to 0.982) and the region of the Middle East, North Africa, Afghanistan and Pakistan, which rose from 0.970 to 0.976, from the edge of the band to inside it. South Asia's index fell from 1.061 to 0.991 and the lower-middle-income group's from 1.028 to 0.992: in 2015 South Asia's gross enrolment favoured girls beyond the band, and by 2020 it stood at parity. Sub-Saharan Africa (0.956 to 0.958) and the low-income group (0.922 to 0.926) remained below the band, with little change: in the low-income countries, girls' gross enrolment in primary school was about 93% of boys' in 2020.\n\n**At the secondary level the disparity at girls' expense is wider in the poorest countries, and it narrowed.** The world's secondary parity index was 0.990 in 2015 and 0.989 in 2020, at parity. The disparity at girls' expense is largest in the low-income group, where the index rose from 0.806 to 0.819, and in Sub-Saharan Africa, where it rose from 0.868 to 0.900. In both, girls' gross enrolment in secondary school was well below boys', at about eight girls for every ten boys in the low-income group in 2020 and nine in Sub-Saharan Africa, and in both the gap narrowed by a few points in five years. The region of the Middle East, North Africa, Afghanistan and Pakistan rose from 0.952 to 0.965, just below the band. On the other side of parity, Latin America and the Caribbean stood at 1.055 in 2015 and 1.052 in 2020, a disparity at boys' expense that did not narrow. East Asia and Pacific (1.0125 to 1.018), the upper-middle-income group (1.024 to 1.021), Europe and Central Asia (0.993 in both years), the lower-middle-income group (0.991 to 0.997), South Asia (1.001 to 0.992), North America (1.010 to 0.982) and the high-income group (1.001 to 0.994) lie within the band.\n\n**At the tertiary level the disparity runs strongly against men in most of the world, and against women in the poorest countries.** The world's tertiary parity index rose from 1.103 in 2015 to 1.122 in 2024: more women than men enrol in tertiary education relative to their age groups, and the disparity widened. It is widest in North America (1.264 to 1.301) and Latin America and the Caribbean (1.225 to 1.291), and large in the high-income group (1.192 to 1.209), the upper-middle-income group (1.151 to 1.165), Europe and Central Asia (1.129 to 1.153) and East Asia and Pacific (1.136 to 1.1275). In the region of the Middle East, North Africa, Afghanistan and Pakistan the index rose from 0.9995 to 1.058 and in the lower-middle-income group from 0.959 to 1.038: two aggregates that moved from parity, or from a disparity against women, to a disparity against men within nine years. South Asia rose from 0.954, below the band, to 1.0285, just inside its upper edge. Sub-Saharan Africa (0.7345 in 2015, 0.794 in 2021) and the low-income group (0.6315 to 0.672 in 2021) stand far below parity, with about two women enrolled in tertiary education for every three men in the low-income countries. The tertiary index is the level at which the target's disparity is now largest in both directions, and in most aggregates it is moving away from parity.\n\n**Completion shows the same geography, and in the poorest countries girls are closing the gap.** Gross enrolment counts children in school; completion counts those who finish a stage. At the primary level the world's completion rate for girls was 87.3% in 2015 and 87.7% in 2024, against 88.4% and 88.3% for boys, so the gap narrowed to under a point. In the region of the Middle East, North Africa, Afghanistan and Pakistan girls' primary completion rose from 69.7% to 81.1% and boys' from 77.7% to 86.1%, narrowing the gap; in Sub-Saharan Africa girls' rose from 64.2% to 68.1% and boys' from 68.3% to 69.7%; in the low-income group girls' rose from 57.9% to 61.0% and boys' from 62.9% to 64.8% (to 2023). In each of the three, girls remain behind and gained faster. South Asia's rates exceed or approach 100% for girls (100.6% in 2015, 96.1% in 2024) and are lower for boys (96.5% and 92.7%), and in North America girls' completion (97.5% to 94.5%) is below boys' (100.3% to 97.4%); values above 100% arise because the completion rate is a gross measure, so small differences near 100% should not be read as disparities. In Latin America and the Caribbean girls' rate moved from 98.5% to 96.95% and boys' from 98.3% to 96.0%, and in the high-income group girls' from 98.0% to 97.5% while boys' stayed at 98.2%.\n\n**At the lower-secondary level boys trail in Latin America and the Caribbean and South Asia, and girls in the poorest countries.** The world's lower-secondary completion rate was 75.1% for girls in 2015 and 78.0% in 2024, against 74.5% and 77.8% for boys, close to parity. In the low-income group girls' completion rose from 33.0% to 36.5% while boys' moved from 41.0% to 40.7%, both to 2023, so the gap at girls' expense halved while boys' completion stood still. In Sub-Saharan Africa girls rose from 39.7% to 43.5% and boys from 45.0% to 45.3%. In the region of the Middle East, North Africa, Afghanistan and Pakistan girls rose from 55.1% to 66.0% and boys from 59.0% to 67.3%. The gap runs the other way in Latin America and the Caribbean, where girls' completion was 83.9% in 2015 and 84.0% in 2024 against boys' 78.8% and 79.2%, and in South Asia, where girls rose from 85.9% to 88.3% and boys from 81.7% to 84.9%. East Asia and Pacific raised both, girls from 88.5% to 97.8% and boys from 84.3% to 96.8%, and the upper-middle-income group girls from 88.3% to 93.8% and boys from 84.5% to 92.3% (to 2023). North America's values, 102.4% for girls in 2016 and 99.8% in 2023 against 106.1% and 101.1% for boys, again show the gross measure above 100%. The pattern at this stage is a disparity against girls where completion is lowest and against boys where it is middling, with the narrowing in the poorest countries owed to girls' gains, since boys' completion there barely moved.\n\n**Among countries the secondary index varied little, and much of the variation lay within regions.** The spread tool, which weights countries by population, gives a Gini coefficient of the secondary parity index of 0.048 across 139 countries in 2015, a Theil index of 0.0062 and a coefficient of variation of 0.106. These are low values, as is to be expected for a ratio that clusters near one, and 45.5% of Theil's index lay between the seven regions, the rest within them. The tool reports no later year with enough countries, which is itself a measure of how thin reporting of the index has become.\n\n**Reporting has thinned in the latest years.** Of 192 countries that report girls' primary completion in some year, 132 report for 2015 and 136 for 2023, then 110 for 2024 and 11 for 2025. The enrolment parity indices are thinner still on the shelf, whose regional aggregates for primary and secondary enrolment end in 2020. The latest pictures of parity therefore describe the years before and around the pandemic, and disparities that opened or closed with the closures of schools after 2020 are not yet visible in the aggregates.\n\n**The answer, level by level.** Disparities at girls' expense remain in the low-income countries and Sub-Saharan Africa at every level, from primary enrolment (an index of 0.926 in the low-income group in 2020) through secondary (0.819) to tertiary (0.672 in 2021), and in the region of the Middle East, North Africa, Afghanistan and Pakistan at the secondary level, just below the band; in each of these places girls' completion rose faster than boys', and the gaps narrowed. Disparities at boys' expense remain in secondary enrolment and lower-secondary completion in Latin America and the Caribbean and in lower-secondary completion in South Asia, and they dominate tertiary education almost everywhere outside the poorest countries, where the world's index rose to 1.122. On the evidence of the shelf, parity has been reached at the primary level in most aggregates; the target's elimination of disparities at all levels is not yet in sight, and at the tertiary level most aggregates are moving away from it.",
+  "claims": [
+   {
+    "fact": "c05-5.r1: countries reporting 2022",
+    "value": "4"
+   },
+   {
+    "fact": "c05-5.r2: countries reporting 2022",
+    "value": "2"
+   },
+   {
+    "fact": "c05-5.r1: World 2015",
+    "value": "0.999"
+   },
+   {
+    "fact": "c05-5.r1: World 2020",
+    "value": "0.9825"
+   },
+   {
+    "fact": "c05-5.r1: East Asia & Pacific 2015",
+    "value": "0.993"
+   },
+   {
+    "fact": "c05-5.r1: East Asia & Pacific 2020",
+    "value": "0.997"
+   },
+   {
+    "fact": "c05-5.r1: Europe & Central Asia 2015",
+    "value": "0.999"
+   },
+   {
+    "fact": "c05-5.r1: Europe & Central Asia 2020",
+    "value": "0.997"
+   },
+   {
+    "fact": "c05-5.r1: North America 2015",
+    "value": "1.000"
+   },
+   {
+    "fact": "c05-5.r1: North America 2020",
+    "value": "0.995"
+   },
+   {
+    "fact": "c05-5.r1: Upper middle income 2015",
+    "value": "0.988"
+   },
+   {
+    "fact": "c05-5.r1: Upper middle income 2020",
+    "value": "0.993"
+   },
+   {
+    "fact": "c05-5.r1: High income 2015",
+    "value": "1.001"
+   },
+   {
+    "fact": "c05-5.r1: High income 2020",
+    "value": "0.9995"
+   },
+   {
+    "fact": "c05-5.r1: Latin America & Caribbean 2015",
+    "value": "0.979"
+   },
+   {
+    "fact": "c05-5.r1: Latin America & Caribbean 2020",
+    "value": "0.982"
+   },
+   {
+    "fact": "c05-5.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "0.970"
+   },
+   {
+    "fact": "c05-5.r1: Middle East, North Africa, Afghanistan & Pakistan 2020",
+    "value": "0.976"
+   },
+   {
+    "fact": "c05-5.r1: South Asia 2015",
+    "value": "1.061"
+   },
+   {
+    "fact": "c05-5.r1: South Asia 2020",
+    "value": "0.991"
+   },
+   {
+    "fact": "c05-5.r1: Lower middle income 2015",
+    "value": "1.028"
+   },
+   {
+    "fact": "c05-5.r1: Lower middle income 2020",
+    "value": "0.992"
+   },
+   {
+    "fact": "c05-5.r1: Sub-Saharan Africa 2015",
+    "value": "0.956"
+   },
+   {
+    "fact": "c05-5.r1: Sub-Saharan Africa 2020",
+    "value": "0.958"
+   },
+   {
+    "fact": "c05-5.r1: Low income 2015",
+    "value": "0.922"
+   },
+   {
+    "fact": "c05-5.r1: Low income 2020",
+    "value": "0.926"
+   },
+   {
+    "fact": "c05-5.r1: Low income 2020",
+    "value": "93"
+   },
+   {
+    "fact": "c05-5.r2: World 2015",
+    "value": "0.990"
+   },
+   {
+    "fact": "c05-5.r2: World 2020",
+    "value": "0.989"
+   },
+   {
+    "fact": "c05-5.r2: Low income 2015",
+    "value": "0.806"
+   },
+   {
+    "fact": "c05-5.r2: Low income 2020",
+    "value": "0.819"
+   },
+   {
+    "fact": "c05-5.r2: Sub-Saharan Africa 2015",
+    "value": "0.868"
+   },
+   {
+    "fact": "c05-5.r2: Sub-Saharan Africa 2020",
+    "value": "0.900"
+   },
+   {
+    "fact": "c05-5.r2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "0.952"
+   },
+   {
+    "fact": "c05-5.r2: Middle East, North Africa, Afghanistan & Pakistan 2020",
+    "value": "0.965"
+   },
+   {
+    "fact": "c05-5.r2: Latin America & Caribbean 2015",
+    "value": "1.055"
+   },
+   {
+    "fact": "c05-5.r2: Latin America & Caribbean 2020",
+    "value": "1.052"
+   },
+   {
+    "fact": "c05-5.r2: East Asia & Pacific 2015",
+    "value": "1.0125"
+   },
+   {
+    "fact": "c05-5.r2: East Asia & Pacific 2020",
+    "value": "1.018"
+   },
+   {
+    "fact": "c05-5.r2: Upper middle income 2015",
+    "value": "1.024"
+   },
+   {
+    "fact": "c05-5.r2: Upper middle income 2020",
+    "value": "1.021"
+   },
+   {
+    "fact": "c05-5.r2: Europe & Central Asia 2015",
+    "value": "0.993"
+   },
+   {
+    "fact": "c05-5.r2: Lower middle income 2015",
+    "value": "0.991"
+   },
+   {
+    "fact": "c05-5.r2: Lower middle income 2020",
+    "value": "0.997"
+   },
+   {
+    "fact": "c05-5.r2: South Asia 2015",
+    "value": "1.001"
+   },
+   {
+    "fact": "c05-5.r2: South Asia 2020",
+    "value": "0.992"
+   },
+   {
+    "fact": "c05-5.r2: North America 2015",
+    "value": "1.010"
+   },
+   {
+    "fact": "c05-5.r2: North America 2020",
+    "value": "0.982"
+   },
+   {
+    "fact": "c05-5.r2: High income 2015",
+    "value": "1.001"
+   },
+   {
+    "fact": "c05-5.r2: High income 2020",
+    "value": "0.994"
+   },
+   {
+    "fact": "c05-5.r3: World 2015",
+    "value": "1.103"
+   },
+   {
+    "fact": "c05-5.r3: World 2024",
+    "value": "1.122"
+   },
+   {
+    "fact": "c05-5.r3: North America 2015",
+    "value": "1.264"
+   },
+   {
+    "fact": "c05-5.r3: North America 2024",
+    "value": "1.301"
+   },
+   {
+    "fact": "c05-5.r3: Latin America & Caribbean 2015",
+    "value": "1.225"
+   },
+   {
+    "fact": "c05-5.r3: Latin America & Caribbean 2024",
+    "value": "1.291"
+   },
+   {
+    "fact": "c05-5.r3: High income 2015",
+    "value": "1.192"
+   },
+   {
+    "fact": "c05-5.r3: High income 2024",
+    "value": "1.209"
+   },
+   {
+    "fact": "c05-5.r3: Upper middle income 2015",
+    "value": "1.151"
+   },
+   {
+    "fact": "c05-5.r3: Upper middle income 2024",
+    "value": "1.165"
+   },
+   {
+    "fact": "c05-5.r3: Europe & Central Asia 2015",
+    "value": "1.129"
+   },
+   {
+    "fact": "c05-5.r3: Europe & Central Asia 2024",
+    "value": "1.153"
+   },
+   {
+    "fact": "c05-5.r3: East Asia & Pacific 2015",
+    "value": "1.136"
+   },
+   {
+    "fact": "c05-5.r3: East Asia & Pacific 2024",
+    "value": "1.1275"
+   },
+   {
+    "fact": "c05-5.r3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "0.9995"
+   },
+   {
+    "fact": "c05-5.r3: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "1.058"
+   },
+   {
+    "fact": "c05-5.r3: South Asia 2015",
+    "value": "0.954"
+   },
+   {
+    "fact": "c05-5.r3: South Asia 2024",
+    "value": "1.0285"
+   },
+   {
+    "fact": "c05-5.r3: Lower middle income 2015",
+    "value": "0.959"
+   },
+   {
+    "fact": "c05-5.r3: Lower middle income 2024",
+    "value": "1.038"
+   },
+   {
+    "fact": "c05-5.r3: Sub-Saharan Africa 2015",
+    "value": "0.7345"
+   },
+   {
+    "fact": "c05-5.r3: Sub-Saharan Africa 2021",
+    "value": "0.794"
+   },
+   {
+    "fact": "c05-5.r3: Low income 2015",
+    "value": "0.6315"
+   },
+   {
+    "fact": "c05-5.r3: Low income 2021",
+    "value": "0.672"
+   },
+   {
+    "fact": "c05-5.k1: World 2015",
+    "value": "87.3"
+   },
+   {
+    "fact": "c05-5.k1: World 2024",
+    "value": "87.7"
+   },
+   {
+    "fact": "c05-5.k2: World 2015",
+    "value": "88.4"
+   },
+   {
+    "fact": "c05-5.k2: World 2024",
+    "value": "88.3"
+   },
+   {
+    "fact": "c05-5.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "69.7"
+   },
+   {
+    "fact": "c05-5.k1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "81.1"
+   },
+   {
+    "fact": "c05-5.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "77.7"
+   },
+   {
+    "fact": "c05-5.k2: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "86.1"
+   },
+   {
+    "fact": "c05-5.k1: Sub-Saharan Africa 2015",
+    "value": "64.2"
+   },
+   {
+    "fact": "c05-5.k1: Sub-Saharan Africa 2024",
+    "value": "68.1"
+   },
+   {
+    "fact": "c05-5.k2: Sub-Saharan Africa 2015",
+    "value": "68.3"
+   },
+   {
+    "fact": "c05-5.k2: Sub-Saharan Africa 2024",
+    "value": "69.7"
+   },
+   {
+    "fact": "c05-5.k1: Low income 2015",
+    "value": "57.9"
+   },
+   {
+    "fact": "c05-5.k1: Low income 2023",
+    "value": "61.0"
+   },
+   {
+    "fact": "c05-5.k2: Low income 2015",
+    "value": "62.9"
+   },
+   {
+    "fact": "c05-5.k2: Low income 2023",
+    "value": "64.8"
+   },
+   {
+    "fact": "c05-5.k1: South Asia 2015",
+    "value": "100.6"
+   },
+   {
+    "fact": "c05-5.k1: South Asia 2024",
+    "value": "96.1"
+   },
+   {
+    "fact": "c05-5.k2: South Asia 2015",
+    "value": "96.5"
+   },
+   {
+    "fact": "c05-5.k2: South Asia 2024",
+    "value": "92.7"
+   },
+   {
+    "fact": "c05-5.k1: North America 2015",
+    "value": "97.5"
+   },
+   {
+    "fact": "c05-5.k1: North America 2023",
+    "value": "94.5"
+   },
+   {
+    "fact": "c05-5.k2: North America 2015",
+    "value": "100.3"
+   },
+   {
+    "fact": "c05-5.k2: North America 2023",
+    "value": "97.4"
+   },
+   {
+    "fact": "c05-5.k1: Latin America & Caribbean 2015",
+    "value": "98.5"
+   },
+   {
+    "fact": "c05-5.k1: Latin America & Caribbean 2024",
+    "value": "96.95"
+   },
+   {
+    "fact": "c05-5.k2: Latin America & Caribbean 2015",
+    "value": "98.3"
+   },
+   {
+    "fact": "c05-5.k2: Latin America & Caribbean 2024",
+    "value": "96.0"
+   },
+   {
+    "fact": "c05-5.k1: High income 2015",
+    "value": "98.0"
+   },
+   {
+    "fact": "c05-5.k1: High income 2024",
+    "value": "97.5"
+   },
+   {
+    "fact": "c05-5.k2: High income 2015",
+    "value": "98.2"
+   },
+   {
+    "fact": "c05-5.k2: High income 2024",
+    "value": "98.2"
+   },
+   {
+    "fact": "c05-5.k3: World 2015",
+    "value": "75.1"
+   },
+   {
+    "fact": "c05-5.k3: World 2024",
+    "value": "78.0"
+   },
+   {
+    "fact": "c05-5.k4: World 2015",
+    "value": "74.5"
+   },
+   {
+    "fact": "c05-5.k4: World 2024",
+    "value": "77.8"
+   },
+   {
+    "fact": "c05-5.k3: Low income 2015",
+    "value": "33.0"
+   },
+   {
+    "fact": "c05-5.k3: Low income 2023",
+    "value": "36.5"
+   },
+   {
+    "fact": "c05-5.k4: Low income 2015",
+    "value": "41.0"
+   },
+   {
+    "fact": "c05-5.k4: Low income 2023",
+    "value": "40.7"
+   },
+   {
+    "fact": "c05-5.k3: Sub-Saharan Africa 2015",
+    "value": "39.7"
+   },
+   {
+    "fact": "c05-5.k3: Sub-Saharan Africa 2023",
+    "value": "43.5"
+   },
+   {
+    "fact": "c05-5.k4: Sub-Saharan Africa 2015",
+    "value": "45.0"
+   },
+   {
+    "fact": "c05-5.k4: Sub-Saharan Africa 2023",
+    "value": "45.3"
+   },
+   {
+    "fact": "c05-5.k3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "55.1"
+   },
+   {
+    "fact": "c05-5.k3: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "66.0"
+   },
+   {
+    "fact": "c05-5.k4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "59.0"
+   },
+   {
+    "fact": "c05-5.k4: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "67.3"
+   },
+   {
+    "fact": "c05-5.k3: Latin America & Caribbean 2015",
+    "value": "83.9"
+   },
+   {
+    "fact": "c05-5.k3: Latin America & Caribbean 2024",
+    "value": "84.0"
+   },
+   {
+    "fact": "c05-5.k4: Latin America & Caribbean 2015",
+    "value": "78.8"
+   },
+   {
+    "fact": "c05-5.k4: Latin America & Caribbean 2024",
+    "value": "79.2"
+   },
+   {
+    "fact": "c05-5.k3: South Asia 2015",
+    "value": "85.9"
+   },
+   {
+    "fact": "c05-5.k3: South Asia 2024",
+    "value": "88.3"
+   },
+   {
+    "fact": "c05-5.k4: South Asia 2015",
+    "value": "81.7"
+   },
+   {
+    "fact": "c05-5.k4: South Asia 2024",
+    "value": "84.9"
+   },
+   {
+    "fact": "c05-5.k3: East Asia & Pacific 2015",
+    "value": "88.5"
+   },
+   {
+    "fact": "c05-5.k3: East Asia & Pacific 2024",
+    "value": "97.8"
+   },
+   {
+    "fact": "c05-5.k4: East Asia & Pacific 2015",
+    "value": "84.3"
+   },
+   {
+    "fact": "c05-5.k4: East Asia & Pacific 2024",
+    "value": "96.8"
+   },
+   {
+    "fact": "c05-5.k3: Upper middle income 2015",
+    "value": "88.3"
+   },
+   {
+    "fact": "c05-5.k3: Upper middle income 2023",
+    "value": "93.8"
+   },
+   {
+    "fact": "c05-5.k4: Upper middle income 2015",
+    "value": "84.5"
+   },
+   {
+    "fact": "c05-5.k4: Upper middle income 2023",
+    "value": "92.3"
+   },
+   {
+    "fact": "c05-5.k3: North America 2016",
+    "value": "102.4"
+   },
+   {
+    "fact": "c05-5.k3: North America 2023",
+    "value": "99.8"
+   },
+   {
+    "fact": "c05-5.k4: North America 2016",
+    "value": "106.1"
+   },
+   {
+    "fact": "c05-5.k4: North America 2023",
+    "value": "101.1"
+   },
+   {
+    "fact": "c05-5.r4: gini 2015",
+    "value": "0.048"
+   },
+   {
+    "fact": "c05-5.r4: countries 2015",
+    "value": "139"
+   },
+   {
+    "fact": "c05-5.r4: theil_t 2015",
+    "value": "0.0062"
+   },
+   {
+    "fact": "c05-5.r4: cv 2015",
+    "value": "0.106"
+   },
+   {
+    "fact": "c05-5.r4: between-region share of Theil 2015",
+    "value": "45.5"
+   },
+   {
+    "fact": "c05-5.r5: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c05-5.r5: countries reporting 2015",
+    "value": "132"
+   },
+   {
+    "fact": "c05-5.r5: countries reporting 2023",
+    "value": "136"
+   },
+   {
+    "fact": "c05-5.r5: countries reporting 2024",
+    "value": "110"
+   },
+   {
+    "fact": "c05-5.r5: countries reporting 2025",
+    "value": "11"
+   }
+  ],
+  "figures": [
+   "c05-5.r2",
+   "c05-5.r3",
+   "c05-5.k3"
+  ],
+  "proposals": [
+   "Governments of the low-income countries and of Sub-Saharan Africa, with development partners, should give priority to girls' transition into and through secondary and tertiary education, since their secondary parity indices (0.819 and 0.900 in 2020) and tertiary indices (0.672 and 0.794 in 2021) remain far below the band of parity, even though girls' completion there rose faster than boys'.",
+   "Education ministries in Latin America and the Caribbean and South Asia should treat boys' lower-secondary completion as a disparity under target 4.5, since boys trail girls there (79.2% against 84.0% in Latin America and the Caribbean in 2024) and, in Latin America and the Caribbean, the secondary parity index has stayed above 1.03 since 2015.",
+   "In the low-income countries, where boys' lower-secondary completion stood still while girls' rose, education ministries should monitor both sexes, so that the gap narrows through gains for both sexes, with boys' completion moving again alongside girls'.",
+   "Governments and tertiary institutions in the aggregates whose tertiary index moved above 1.03 since 2015 (the lower-middle-income group and the region of the Middle East, North Africa, Afghanistan and Pakistan, with South Asia at the band's upper edge) should examine why men's enrolment is falling behind, since the world's tertiary index rose from 1.103 to 1.122 and most aggregates are moving away from parity.",
+   "The UNESCO Institute for Statistics, as custodian, and national statistical offices should publish parity indices by wealth, location and disability as indicator 4.5.1 provides, and bring the regional enrolment aggregates past 2020, since the shelf holds sex parity alone and its primary and secondary aggregates end in 2020."
+  ],
+  "gaps": "The shelf measures only the sex dimension of target 4.5: it holds no parity indices by wealth, location or disability and nothing on indigenous peoples or children in vulnerable situations, whom the target names, and nothing on vocational training. The primary and secondary enrolment parity indices end in 2020 in the regional aggregates, with 4 and 2 countries reporting for 2022, so disparities opened or closed after the school closures are not visible. Gross enrolment ratios count over-age and repeating pupils, and completion rates are gross measures that can exceed 100%, so small differences near parity or near 100% are uncertain. The trend to target needs one desired direction and cannot assess a two-sided parity band, so the section compares levels and gives no trend classes, and no aggregate measures learning, where disparities may differ from those of access.",
+  "series": [
+   "SE.ENR.PRIM.FM.ZS",
+   "SE.ENR.SECO.FM.ZS",
+   "SE.ENR.TERT.FM.ZS",
+   "SE.PRM.CMPT.FE.ZS",
+   "SE.PRM.CMPT.MA.ZS",
+   "SE.SEC.CMPT.LO.FE.ZS",
+   "SE.SEC.CMPT.LO.MA.ZS"
+  ]
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 1670 words where about 2850 were asked"
+  ],
+  "words": 1670,
+  "claims": 152
+ }
+}

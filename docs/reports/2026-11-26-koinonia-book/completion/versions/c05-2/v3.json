@@ -1,0 +1,674 @@
+{
+ "digest": "c18d78a6006a699a",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 4.1 asks that every child complete primary and secondary school, and the first condition is to be in school.** The target reads: by 2030, ensure that all girls and boys complete free, equitable and quality primary and secondary education leading to relevant and effective learning outcomes. It names no number. This section reads \"all girls and boys\" as no child of school age out of school, a share of 0% by 2030, and asks how many children are out of school and how fast that number and share are moving. It uses the UNESCO Institute for Statistics' estimates on the shelf: the number of children of primary school age out of school (SE.PRM.UNER, with its female and male parts SE.PRM.UNER.FE and SE.PRM.UNER.MA), the share of children of primary age out of school (SE.PRM.UNER.ZS), and the share of adolescents of lower-secondary age out of school (SE.SEC.UNER.LO.ZS). For these series the shelf holds aggregates for the four income groups and none for the world or the regions, so the section speaks of income groups. Beside them it reads the primary completion rate (SE.PRM.CMPT.ZS), which is reported for the world and the regions and comes closer to the target's own word, \"complete\". The aggregates for 2025 rest on 12 countries reporting that year and are estimates of the Institute's model; the trends in this section should be read with that in mind.\n\n**An out-of-school child is defined by age and enrolment, and the definition shapes the count.** A child of primary school age is counted as out of school when enrolled neither in primary nor in secondary education, according to administrative records of enrolment set against estimates of the population of that age, or, where records are weak, according to household surveys. The count therefore depends on two sources that can disagree: an enrolment register that records a child who has stopped attending counts that child in school, and a population estimate that is too low makes the out-of-school share too small. Children who attend schools outside the official system, such as some religious or community schools, may be counted as out of school where those schools do not report. The official age differs from country to country, so the same child of nine may belong to the primary age group in one country and the lower-secondary group in another. None of these features makes the counts unusable; they make small changes, especially in countries with low shares, uncertain, and they explain why the Institute revises its estimates when censuses and surveys arrive. The section therefore gives most weight to the large and consistent movements, such as the rising count in the low-income countries, and less to the small rises recorded in the richer groups.\n\n**The number of primary-age children out of school rose in the low-income countries and fell in the lower-middle-income ones.** In the low-income group 26.0 million children of primary school age were out of school in 2015 and 30.1 million in 2025. In the lower-middle-income group the number fell from 52.0 million to 46.4 million, and it remains the largest of the four. In the upper-middle-income group it rose from 8.125 million to 9.28 million, and in the high-income group from 1.335 million to 2.06 million. Taken together, the four groups held about as many children of primary age out of school in 2025 as in 2015: the rise in the low-income countries and the richer groups offset the fall in the lower-middle-income countries. A decade of the goals has not reduced the number of primary-age children out of school, and it has moved more of them into the poorest countries.\n\n**As a share, out-of-school rates barely fell where they are highest and rose where they were lowest.** In the low-income group, 25.6% of children of primary age were out of school in 2015 and 24.1% in 2025, a compound rate of −0.60% a year; on that trend the share would stand at about 23.4% in 2030, a ratio of 0.087 of the distance to zero, the class of stagnation. One child in four of primary age in the low-income countries is out of school, and the share is barely moving; with the number of children rising, the count rose. In the lower-middle-income group the share fell from 9.7% to 8.3%, at −1.55% a year, towards about 7.68% in 2030, a ratio of 0.208, marginal progress. In the upper-middle-income group it rose from 3.6% to 4.0%, at 1.06% a year, towards about 4.22%, a ratio of −0.171, and in the high-income group from 1.6% to 2.5%, at 4.56% a year, towards about 3.1%, a ratio of −0.953: both are classed as regression. The rises in the richer groups are small in points and large in proportion; the bench cannot say whether they reflect children truly leaving school, the arrival of displaced and migrant children not yet enrolled, or revisions to the population estimates on which the shares depend.\n\n**Country by country, a third of the population assessed lives where the out-of-school share rose.** Of 178 countries assessed against zero, 22 are on track or have met the target, holding 34.9% of the population of the countries assessed; 38 make moderate progress (24.2%), 21 marginal progress (6.1%), 2 stagnate (0.36%) and 95 regress (34.4%). More than half of the countries assessed saw their share of primary-age children out of school rise after 2015. Many of them start from low shares, where a rise of a fraction of a point counts as regression, so the class says more about direction than about the size of the problem; the size lies in the low-income countries, whose shares are high and barely falling.\n\n**Among adolescents of lower-secondary age the low-income countries moved backwards.** In the low-income group the share of adolescents of lower-secondary age out of school rose from 36.1% in 2015 to 41.7% in 2025, a compound rate of 1.45% a year; on that trend it would reach about 44.8% in 2030, a ratio of −0.241, the class of regression. In 2025 more than two adolescents in five of lower-secondary age in the low-income countries were out of school, a larger share than in 2015. The lower-middle-income group's share fell from 12.7% to 11.6%, towards about 11.1% in 2030, a ratio of 0.127, marginal progress. The upper-middle-income group's rose slightly from 5.7% to 5.9%, towards about 6.0%, a ratio of −0.053, regression; the high-income group's fell from 2.1% to 1.9%, towards about 1.81%, a ratio of 0.139, marginal progress. The target asks for secondary as well as primary completion, and at the lower-secondary stage the poorest countries are further from it than when the goals were adopted.\n\n**In the low-income countries more girls than boys are out of school; elsewhere more boys.** The shelf divides the number of primary-age children out of school by sex. In the low-income group, girls out of school rose from 13.5 million in 2015 to 15.7 million in 2025, and boys from 12.45 million to 14.35 million, so that girls outnumber boys and both rose. In the lower-middle-income group girls out of school fell from 25.3 million to 22.1 million and boys from 26.7 million to 24.3 million; boys outnumber girls, and the number of girls fell faster. In the upper-middle-income group girls rose from 3.62 million to 4.06 million and boys from 4.51 million to 5.22 million, and in the high-income group girls from 627,000 to 984,900 and boys from 707,600 to 1.08 million; in both, more boys than girls are out of school. The pattern is consistent with girls' exclusion being concentrated in the poorest countries while boys' exclusion is more common elsewhere, though income groups mix countries with very different patterns, and the sex split for 2025 rests on 8 countries reporting that year.\n\n**Primary completion stood still for the world.** The primary completion rate, which compares the number completing the last grade of primary school with the population of the age to do so, was 87.9% for the world in 2015 and 88.0% in 2024. Its compound rate is 0.019% a year, and on that trend it would reach about 88.1% in 2030, a ratio of 0.021 of the distance to 100%, the class of stagnation. The region of the Middle East, North Africa, Afghanistan and Pakistan rose fastest, from 73.8% to 83.7%, a compound rate of 1.4% a year, with an expected 91.0% in 2030 and a ratio of 0.654, moderate progress; Europe and Central Asia rose from 97.2% to 98.1%, with a ratio of 0.541, also moderate progress, and an expected 98.7%. Sub-Saharan Africa rose from 66.3% to 68.9% and the low-income group from 60.45% to 62.9% (in 2023); on their trends they would reach about 70.7% and 65.2% by 2030, ratios of 0.133 and 0.12, marginal progress. In those aggregates about a third of children do not complete primary school, and on present trends about the same share would not complete it in 2030. East Asia and Pacific (94.1% to 95.4% in 2022, ratio 0.479) and the upper-middle-income group (94.4% to 95.2% in 2023, ratio 0.266) make marginal progress, with expected values of 96.9% and 95.9%.\n\n**Several regions near universal completion recorded falls, which the method magnifies.** South Asia's completion rate fell from 98.5% in 2015 to 94.4% in 2024, Latin America and the Caribbean's from 98.4% to 96.45%, North America's from 98.9% to 96.0% in 2023, and the high-income group's from 98.1% to 97.8%; the lower-middle-income group's moved from 88.2% to 88.0%. All are classed as regression, with expected values in 2030 of about 91.7%, 95.2%, 93.5%, 97.7% and 87.9%, and South Asia's ratio is −4.43 because it started so close to 100% that a fall of a few points is a large multiple of the small remaining distance. The primary completion rate is a gross measure: it can exceed 100% when over-age children complete, and it falls when that backlog clears or when population estimates are revised. A fall from near 100% may therefore reflect the end of late completion by older children as much as a loss of schooling; the shelf cannot distinguish them, and for South Asia the fall should be confirmed against survey-based completion rates before it is read as a decline in completion.\n\n**Lower-secondary completion rose for the world, and in the poorest countries fewer than two in five complete it.** The lower-secondary completion rate (SE.SEC.CMPT.LO.ZS), built in the same way as the primary rate, was 74.8% for the world in 2015 and 77.9% in 2024. It rose most in East Asia and Pacific, from 86.3% to 97.3%, in the upper-middle-income group from 86.3% to 93.0% (in 2023), and in the region of the Middle East, North Africa, Afghanistan and Pakistan from 57.1% to 66.7%. South Asia rose from 83.7% to 86.6%, the lower-middle-income group from 71.0% to 73.7%, Europe and Central Asia from 90.9% to 91.9% and the high-income group from 94.0% to 95.6%; Latin America and the Caribbean was nearly unchanged (81.3% to 81.5%). Sub-Saharan Africa rose from 42.3% to 44.4% and the low-income group from 37.0% to 38.6%, both to 2023. North America's values, 104.3% in 2016 and 100.8% in 2023, exceed 100% because the rate is a gross measure, which counts completers of any age against the population of the expected age. At the lower-secondary stage the distance to universal completion is therefore greatest in the same places as at the primary stage, and the gains there have been about two points in eight years, while the share of adolescents of that age out of school in the low-income group rose. The two series measure different things (completion against the cohort, and participation of the age group at a point in time), and the shelf allows them to be read side by side, though not reconciled.\n\n**Countries with higher out-of-school shares did not reduce them faster to a degree the data can distinguish.** Across the 117 countries with a primary out-of-school share in both 2015 and 2023, the slope of the annual change on the 2015 level is −0.0145, with a p-value of 0.132 and an R² of 0.030. The negative sign would mean that countries with higher shares reduced them by a little more each year, but the slope is not distinguished from zero at conventional levels, and the starting level accounts for about three per cent of the differences in later change. The coefficient of variation moved from 1.342 to 1.307, a small narrowing relative to the mean. The evidence is consistent with weak convergence or none, and it gives no ground for expecting the countries furthest behind to close the gap without a change of pace.\n\n**Reporting thins sharply in the latest years.** Of 197 countries that report the primary out-of-school share in some year, 145 report for 2015 and 146 for 2023; the count falls to 120 for 2024 and to 12 for 2025. The aggregates for 2025, which supply the latest point of the income groups' trends, therefore rest on the Institute's model for most countries, and the numbers of children out of school are estimates with margins the shelf does not show. The completion rate is reported for 11 countries in 2025. The direction of the findings, a rising count in the low-income countries and stagnant completion for the world, is consistent across the series; their precise values will change as administrative data and surveys for 2024 and 2025 arrive.\n\n**The answer to the question, and to the target.** Tens of millions of children of primary age remain out of school: 46.4 million in the lower-middle-income countries and 30.1 million in the low-income countries in 2025, with smaller numbers in the richer groups, and the total has not fallen since 2015. In the low-income countries a quarter of primary-age children and more than two fifths of lower-secondary-age adolescents are out of school, and both counts rose; primary completion for the world has stood still near 88%. On present trends the target of universal completion is out of reach, and the gap is widest, and widening, in the poorest countries.",
+  "claims": [
+   {
+    "fact": "c05-2.r1: countries reporting 2025",
+    "value": "12"
+   },
+   {
+    "fact": "c05-2.r1: Low income 2015",
+    "value": "26.0 million"
+   },
+   {
+    "fact": "c05-2.r1: Low income 2025",
+    "value": "30.1 million"
+   },
+   {
+    "fact": "c05-2.r1: Lower middle income 2015",
+    "value": "52.0 million"
+   },
+   {
+    "fact": "c05-2.r1: Lower middle income 2025",
+    "value": "46.4 million"
+   },
+   {
+    "fact": "c05-2.r1: Upper middle income 2015",
+    "value": "8.125 million"
+   },
+   {
+    "fact": "c05-2.r1: Upper middle income 2025",
+    "value": "9.28 million"
+   },
+   {
+    "fact": "c05-2.r1: High income 2015",
+    "value": "1.335 million"
+   },
+   {
+    "fact": "c05-2.r1: High income 2025",
+    "value": "2.06 million"
+   },
+   {
+    "fact": "c05-2.r2: Low income 2015",
+    "value": "25.6"
+   },
+   {
+    "fact": "c05-2.r2: Low income 2025",
+    "value": "24.1"
+   },
+   {
+    "fact": "c05-2.r3: Low income rate",
+    "value": "−0.60"
+   },
+   {
+    "fact": "c05-2.r3: Low income expected 2030",
+    "value": "23.4"
+   },
+   {
+    "fact": "c05-2.r3: Low income ratio",
+    "value": "0.087"
+   },
+   {
+    "fact": "c05-2.r3: Low income trend",
+    "value": "stagnation"
+   },
+   {
+    "fact": "c05-2.r2: Lower middle income 2015",
+    "value": "9.7"
+   },
+   {
+    "fact": "c05-2.r2: Lower middle income 2025",
+    "value": "8.3"
+   },
+   {
+    "fact": "c05-2.r3: Lower middle income rate",
+    "value": "−1.55"
+   },
+   {
+    "fact": "c05-2.r3: Lower middle income expected 2030",
+    "value": "7.68"
+   },
+   {
+    "fact": "c05-2.r3: Lower middle income ratio",
+    "value": "0.208"
+   },
+   {
+    "fact": "c05-2.r2: Upper middle income 2015",
+    "value": "3.6"
+   },
+   {
+    "fact": "c05-2.r2: Upper middle income 2025",
+    "value": "4.0"
+   },
+   {
+    "fact": "c05-2.r3: Upper middle income rate",
+    "value": "1.06"
+   },
+   {
+    "fact": "c05-2.r3: Upper middle income expected 2030",
+    "value": "4.22"
+   },
+   {
+    "fact": "c05-2.r3: Upper middle income ratio",
+    "value": "−0.171"
+   },
+   {
+    "fact": "c05-2.r2: High income 2015",
+    "value": "1.6"
+   },
+   {
+    "fact": "c05-2.r2: High income 2025",
+    "value": "2.5"
+   },
+   {
+    "fact": "c05-2.r3: High income rate",
+    "value": "4.56"
+   },
+   {
+    "fact": "c05-2.r3: High income expected 2030",
+    "value": "3.1"
+   },
+   {
+    "fact": "c05-2.r3: High income ratio",
+    "value": "−0.953"
+   },
+   {
+    "fact": "c05-2.r4: countries assessed",
+    "value": "178"
+   },
+   {
+    "fact": "c05-2.r4: countries on track or target met",
+    "value": "22"
+   },
+   {
+    "fact": "c05-2.r4: population share on track or target met",
+    "value": "34.9"
+   },
+   {
+    "fact": "c05-2.r4: countries moderate progress, but acceleration needed",
+    "value": "38"
+   },
+   {
+    "fact": "c05-2.r4: population share moderate progress, but acceleration needed",
+    "value": "24.2"
+   },
+   {
+    "fact": "c05-2.r4: countries marginal progress, and significant acceleration needed",
+    "value": "21"
+   },
+   {
+    "fact": "c05-2.r4: population share marginal progress, and significant acceleration needed",
+    "value": "6.1"
+   },
+   {
+    "fact": "c05-2.r4: countries stagnation",
+    "value": "2"
+   },
+   {
+    "fact": "c05-2.r4: population share stagnation",
+    "value": "0.36"
+   },
+   {
+    "fact": "c05-2.r4: countries regression",
+    "value": "95"
+   },
+   {
+    "fact": "c05-2.r4: population share regression",
+    "value": "34.4"
+   },
+   {
+    "fact": "c05-2.r5: Low income 2015",
+    "value": "36.1"
+   },
+   {
+    "fact": "c05-2.r5: Low income 2025",
+    "value": "41.7"
+   },
+   {
+    "fact": "c05-2.k2: Low income rate",
+    "value": "1.45"
+   },
+   {
+    "fact": "c05-2.k2: Low income expected 2030",
+    "value": "44.8"
+   },
+   {
+    "fact": "c05-2.k2: Low income ratio",
+    "value": "−0.241"
+   },
+   {
+    "fact": "c05-2.r5: Lower middle income 2015",
+    "value": "12.7"
+   },
+   {
+    "fact": "c05-2.r5: Lower middle income 2025",
+    "value": "11.6"
+   },
+   {
+    "fact": "c05-2.k2: Lower middle income expected 2030",
+    "value": "11.1"
+   },
+   {
+    "fact": "c05-2.k2: Lower middle income ratio",
+    "value": "0.127"
+   },
+   {
+    "fact": "c05-2.r5: Upper middle income 2015",
+    "value": "5.7"
+   },
+   {
+    "fact": "c05-2.r5: Upper middle income 2025",
+    "value": "5.9"
+   },
+   {
+    "fact": "c05-2.k2: Upper middle income expected 2030",
+    "value": "6.0"
+   },
+   {
+    "fact": "c05-2.k2: Upper middle income ratio",
+    "value": "−0.053"
+   },
+   {
+    "fact": "c05-2.r5: High income 2015",
+    "value": "2.1"
+   },
+   {
+    "fact": "c05-2.r5: High income 2025",
+    "value": "1.9"
+   },
+   {
+    "fact": "c05-2.k2: High income expected 2030",
+    "value": "1.81"
+   },
+   {
+    "fact": "c05-2.k2: High income ratio",
+    "value": "0.139"
+   },
+   {
+    "fact": "c05-2.r6: Low income 2015",
+    "value": "13.5 million"
+   },
+   {
+    "fact": "c05-2.r6: Low income 2025",
+    "value": "15.7 million"
+   },
+   {
+    "fact": "c05-2.r7: Low income 2015",
+    "value": "12.45 million"
+   },
+   {
+    "fact": "c05-2.r7: Low income 2025",
+    "value": "14.35 million"
+   },
+   {
+    "fact": "c05-2.r6: Lower middle income 2015",
+    "value": "25.3 million"
+   },
+   {
+    "fact": "c05-2.r6: Lower middle income 2025",
+    "value": "22.1 million"
+   },
+   {
+    "fact": "c05-2.r7: Lower middle income 2015",
+    "value": "26.7 million"
+   },
+   {
+    "fact": "c05-2.r7: Lower middle income 2025",
+    "value": "24.3 million"
+   },
+   {
+    "fact": "c05-2.r6: Upper middle income 2015",
+    "value": "3.62 million"
+   },
+   {
+    "fact": "c05-2.r6: Upper middle income 2025",
+    "value": "4.06 million"
+   },
+   {
+    "fact": "c05-2.r7: Upper middle income 2015",
+    "value": "4.51 million"
+   },
+   {
+    "fact": "c05-2.r7: Upper middle income 2025",
+    "value": "5.22 million"
+   },
+   {
+    "fact": "c05-2.r6: High income 2015",
+    "value": "627,000"
+   },
+   {
+    "fact": "c05-2.r6: High income 2025",
+    "value": "984,900"
+   },
+   {
+    "fact": "c05-2.r7: High income 2015",
+    "value": "707,600"
+   },
+   {
+    "fact": "c05-2.r7: High income 2025",
+    "value": "1.08 million"
+   },
+   {
+    "fact": "c05-2.r6: countries reporting 2025",
+    "value": "8"
+   },
+   {
+    "fact": "c05-2.k4: World 2015",
+    "value": "87.9"
+   },
+   {
+    "fact": "c05-2.k4: World 2024",
+    "value": "88.0"
+   },
+   {
+    "fact": "c05-2.k3: World rate",
+    "value": "0.019"
+   },
+   {
+    "fact": "c05-2.k3: World expected 2030",
+    "value": "88.1"
+   },
+   {
+    "fact": "c05-2.k3: World ratio",
+    "value": "0.021"
+   },
+   {
+    "fact": "c05-2.k3: World trend",
+    "value": "stagnation"
+   },
+   {
+    "fact": "c05-2.k4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "73.8"
+   },
+   {
+    "fact": "c05-2.k4: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "83.7"
+   },
+   {
+    "fact": "c05-2.k3: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "1.4"
+   },
+   {
+    "fact": "c05-2.k3: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "91.0"
+   },
+   {
+    "fact": "c05-2.k3: Middle East, North Africa, Afghanistan & Pakistan ratio",
+    "value": "0.654"
+   },
+   {
+    "fact": "c05-2.k4: Europe & Central Asia 2015",
+    "value": "97.2"
+   },
+   {
+    "fact": "c05-2.k4: Europe & Central Asia 2024",
+    "value": "98.1"
+   },
+   {
+    "fact": "c05-2.k3: Europe & Central Asia ratio",
+    "value": "0.541"
+   },
+   {
+    "fact": "c05-2.k3: Europe & Central Asia expected 2030",
+    "value": "98.7"
+   },
+   {
+    "fact": "c05-2.k4: Sub-Saharan Africa 2015",
+    "value": "66.3"
+   },
+   {
+    "fact": "c05-2.k4: Sub-Saharan Africa 2024",
+    "value": "68.9"
+   },
+   {
+    "fact": "c05-2.k4: Low income 2015",
+    "value": "60.45"
+   },
+   {
+    "fact": "c05-2.k4: Low income 2023",
+    "value": "62.9"
+   },
+   {
+    "fact": "c05-2.k3: Sub-Saharan Africa expected 2030",
+    "value": "70.7"
+   },
+   {
+    "fact": "c05-2.k3: Low income expected 2030",
+    "value": "65.2"
+   },
+   {
+    "fact": "c05-2.k3: Sub-Saharan Africa ratio",
+    "value": "0.133"
+   },
+   {
+    "fact": "c05-2.k3: Low income ratio",
+    "value": "0.12"
+   },
+   {
+    "fact": "c05-2.k4: East Asia & Pacific 2015",
+    "value": "94.1"
+   },
+   {
+    "fact": "c05-2.k4: East Asia & Pacific 2022",
+    "value": "95.4"
+   },
+   {
+    "fact": "c05-2.k3: East Asia & Pacific ratio",
+    "value": "0.479"
+   },
+   {
+    "fact": "c05-2.k4: Upper middle income 2015",
+    "value": "94.4"
+   },
+   {
+    "fact": "c05-2.k4: Upper middle income 2023",
+    "value": "95.2"
+   },
+   {
+    "fact": "c05-2.k3: Upper middle income ratio",
+    "value": "0.266"
+   },
+   {
+    "fact": "c05-2.k3: East Asia & Pacific expected 2030",
+    "value": "96.9"
+   },
+   {
+    "fact": "c05-2.k3: Upper middle income expected 2030",
+    "value": "95.9"
+   },
+   {
+    "fact": "c05-2.k4: South Asia 2015",
+    "value": "98.5"
+   },
+   {
+    "fact": "c05-2.k4: South Asia 2024",
+    "value": "94.4"
+   },
+   {
+    "fact": "c05-2.k4: Latin America & Caribbean 2015",
+    "value": "98.4"
+   },
+   {
+    "fact": "c05-2.k4: Latin America & Caribbean 2024",
+    "value": "96.45"
+   },
+   {
+    "fact": "c05-2.k4: North America 2015",
+    "value": "98.9"
+   },
+   {
+    "fact": "c05-2.k4: North America 2023",
+    "value": "96.0"
+   },
+   {
+    "fact": "c05-2.k4: High income 2015",
+    "value": "98.1"
+   },
+   {
+    "fact": "c05-2.k4: High income 2024",
+    "value": "97.8"
+   },
+   {
+    "fact": "c05-2.k4: Lower middle income 2015",
+    "value": "88.2"
+   },
+   {
+    "fact": "c05-2.k4: Lower middle income 2024",
+    "value": "88.0"
+   },
+   {
+    "fact": "c05-2.k3: South Asia expected 2030",
+    "value": "91.7"
+   },
+   {
+    "fact": "c05-2.k3: Latin America & Caribbean expected 2030",
+    "value": "95.2"
+   },
+   {
+    "fact": "c05-2.k3: North America expected 2030",
+    "value": "93.5"
+   },
+   {
+    "fact": "c05-2.k3: High income expected 2030",
+    "value": "97.7"
+   },
+   {
+    "fact": "c05-2.k3: Lower middle income expected 2030",
+    "value": "87.9"
+   },
+   {
+    "fact": "c05-2.k3: South Asia ratio",
+    "value": "−4.43"
+   },
+   {
+    "fact": "c05-2.k1: countries reporting in any year",
+    "value": "197"
+   },
+   {
+    "fact": "c05-2.k1: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c05-2.k1: countries reporting 2023",
+    "value": "146"
+   },
+   {
+    "fact": "c05-2.k1: countries reporting 2024",
+    "value": "120"
+   },
+   {
+    "fact": "c05-2.k1: countries reporting 2025",
+    "value": "12"
+   },
+   {
+    "fact": "c05-2.k4: countries reporting 2025",
+    "value": "11"
+   },
+   {
+    "fact": "c05-2.k5: World 2015",
+    "value": "74.8"
+   },
+   {
+    "fact": "c05-2.k5: World 2024",
+    "value": "77.9"
+   },
+   {
+    "fact": "c05-2.k5: East Asia & Pacific 2015",
+    "value": "86.3"
+   },
+   {
+    "fact": "c05-2.k5: East Asia & Pacific 2024",
+    "value": "97.3"
+   },
+   {
+    "fact": "c05-2.k5: Upper middle income 2015",
+    "value": "86.3"
+   },
+   {
+    "fact": "c05-2.k5: Upper middle income 2023",
+    "value": "93.0"
+   },
+   {
+    "fact": "c05-2.k5: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "57.1"
+   },
+   {
+    "fact": "c05-2.k5: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "66.7"
+   },
+   {
+    "fact": "c05-2.k5: South Asia 2015",
+    "value": "83.7"
+   },
+   {
+    "fact": "c05-2.k5: South Asia 2024",
+    "value": "86.6"
+   },
+   {
+    "fact": "c05-2.k5: Lower middle income 2015",
+    "value": "71.0"
+   },
+   {
+    "fact": "c05-2.k5: Lower middle income 2024",
+    "value": "73.7"
+   },
+   {
+    "fact": "c05-2.k5: Europe & Central Asia 2015",
+    "value": "90.9"
+   },
+   {
+    "fact": "c05-2.k5: Europe & Central Asia 2024",
+    "value": "91.9"
+   },
+   {
+    "fact": "c05-2.k5: High income 2015",
+    "value": "94.0"
+   },
+   {
+    "fact": "c05-2.k5: High income 2024",
+    "value": "95.6"
+   },
+   {
+    "fact": "c05-2.k5: Latin America & Caribbean 2015",
+    "value": "81.3"
+   },
+   {
+    "fact": "c05-2.k5: Latin America & Caribbean 2024",
+    "value": "81.5"
+   },
+   {
+    "fact": "c05-2.k5: Sub-Saharan Africa 2015",
+    "value": "42.3"
+   },
+   {
+    "fact": "c05-2.k5: Sub-Saharan Africa 2023",
+    "value": "44.4"
+   },
+   {
+    "fact": "c05-2.k5: Low income 2015",
+    "value": "37.0"
+   },
+   {
+    "fact": "c05-2.k5: Low income 2023",
+    "value": "38.6"
+   },
+   {
+    "fact": "c05-2.k5: North America 2016",
+    "value": "104.3"
+   },
+   {
+    "fact": "c05-2.k5: North America 2023",
+    "value": "100.8"
+   },
+   {
+    "fact": "c05-2.k6: countries",
+    "value": "117"
+   },
+   {
+    "fact": "c05-2.k6: beta",
+    "value": "−0.0145"
+   },
+   {
+    "fact": "c05-2.k6: beta p-value",
+    "value": "0.132"
+   },
+   {
+    "fact": "c05-2.k6: r squared",
+    "value": "0.030"
+   },
+   {
+    "fact": "c05-2.k6: cv 2015",
+    "value": "1.342"
+   },
+   {
+    "fact": "c05-2.k6: cv 2023",
+    "value": "1.307"
+   }
+  ],
+  "figures": [
+   "c05-2.r1",
+   "c05-2.r5",
+   "c05-2.k4"
+  ],
+  "proposals": [
+   "National statistical offices and education ministries, with the UNESCO Institute for Statistics as custodian, should report enrolment and population by single year of age annually, since only 12 countries report an out-of-school share for 2025 and 120 for 2024, so that the latest aggregates rest largely on the Institute's model.",
+   "Governments of the low-income countries, with development partners, should expand school places at the primary and lower-secondary stages at least in step with the growth of the school-age population, since the number of primary-age children out of school there rose from 26.0 million to 30.1 million and the lower-secondary out-of-school share rose from 36.1% to 41.7% between 2015 and 2025.",
+   "Governments of the low-income countries should direct measures for school participation at girls in particular, since girls out of school there rose from 13.5 million to 15.7 million and outnumber boys, unlike in the other income groups.",
+   "The UNESCO Institute for Statistics and the World Bank should publish world and regional aggregates of the out-of-school series on the shelf, which holds only income groups, and should report survey-based completion beside the gross completion rate, so that falls from near 100%, such as South Asia's from 98.5% to 94.4%, can be confirmed or explained.",
+   "Education ministries of the upper-middle-income and high-income countries whose out-of-school shares rose should establish whether the rise reflects children leaving school, displaced and migrant children not yet enrolled, or revised population estimates, and respond accordingly."
+  ],
+  "gaps": "The out-of-school series are held on the shelf only for the four income groups, with no world or regional aggregate, and the latest year rests on 12 countries reporting, so most of the 2025 values are model estimates whose margins the shelf does not give. The number of adolescents out of school at lower-secondary age, and any measure at upper-secondary age, are absent, although the target covers all of secondary education. The primary completion rate is a gross measure that can exceed 100% and moves with over-age completion and population revisions, and it is reported for 11 countries in 2025. Nothing here measures whether schooling is free, its quality or the learning outcomes the target names, and there is no breakdown by wealth, residence, disability or displacement, so the section cannot say which children within a country are out of school.",
+  "series": [
+   "SE.PRM.UNER",
+   "SE.PRM.UNER.FE",
+   "SE.PRM.UNER.MA",
+   "SE.PRM.UNER.ZS",
+   "SE.SEC.UNER.LO.ZS",
+   "SE.PRM.CMPT.ZS",
+   "SE.SEC.CMPT.LO.ZS"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 2336,
+  "claims": 158
+ }
+}

@@ -1,0 +1,454 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 9.b asks that domestic technology development, research and innovation in developing countries be supported, with a policy environment conducive to industrial diversification and to adding value to commodities.** Its indicator is the share of medium and high-technology industry in total manufacturing value added, the industries such as chemicals, machinery, electrical equipment and vehicles that spend most on research. The shelf holds this series from the United Nations Industrial Development Organization for 153 countries in every year from 2000 to 2021 and for 152 from 2022 to 2024. Coverage so complete and so even, year after year, means that the custodian fills years for which no industrial survey exists with its own estimates, and the shelf does not say which country-years are measured and which are estimated. The shelf also compiles no world, regional or income-group aggregate of the series. The question what share of manufacturing is medium and high-technology can therefore be answered country by country, or through the distribution of countries, and the shelf gives no single figure for the world or for any group.\n\n**In most countries, and for most people, the share stagnated or rose slowly after 2015.** The target names no number, so countries are classed by direction and pace under the United Nations Statistics Division's floors for a series meant to rise: a compound rise of 2% a year or more as on track, 1.25% as moderate and 0.5% as marginal. Of 153 countries assessed, 37 raised their share at 2% a year or more, but they hold only 5.85% of the assessed population; 10 rose at a moderate pace (7.4% of the population); 24 at a marginal pace (27.7%); 52 stagnated (40.6%); and 30 saw the share fall (18.4%). The populous countries are concentrated in the classes of stagnation and marginal progress, which together hold more than two thirds of the people assessed. A share of manufacturing that is already high has little room to rise at 2% a year, so stagnation in a country with a large medium and high-technology sector differs in meaning from stagnation in one with a small one; the classes say only how fast each share moved.\n\n**The spread among countries widened slightly, and more of it came to lie between regions.** Weighted by population, the Gini index of the share across countries was 0.217 in 2015, 0.223 in 2019 and 0.233 in 2024, with 153, 153 and 152 countries; Theil's T moved from 0.105 to 0.106 and then 0.112. The part of Theil's T lying between the seven regions' means was 36.55% in 2015, 34.5% in 2019 and 40.4% in 2024. By 2024 the region in which a country lies told somewhat more about its share of medium and high-technology manufacturing than it had in 2015, though most of the spread still lay within regions.\n\n**Countries with smaller shares did not catch up.** Regressing each country's annual change in the share from 2015 to 2024 on its 2015 level, across 152 countries, gives a slope of −0.000835 with a p-value of 0.784 and an R² of 0.0003: the slope cannot be told from zero, and the 2015 level explains almost none of the variation in later change. The coefficient of variation across countries, unweighted, moved from 0.722 to 0.7175. On this evidence the countries furthest from the industrial structure of the leaders moved neither faster nor slower than the others, which is to say that no general narrowing of the technological gap in manufacturing appears in the series.\n\n**The share is higher in richer countries, and rose only loosely with income.** Across 149 countries, the rank correlation between the share of medium and high-technology manufacturing and GDP per person in constant 2015 dollars was 0.587 in their 2024 levels, and 0.245 between their changes from 2015 to 2024. Richer countries tend to have more technology-intensive manufacturing, but over nine years the countries whose incomes grew most were only somewhat more likely to see their share grow. The correlation shows the two moving together; it cannot say whether a more technological industry raises income, whether rising income draws such industry, or both.\n\n**What countries make and what they export are related in level, and barely in change.** Across 152 countries, the rank correlation between the share of medium and high-technology industry in manufacturing value added and its share in manufactured exports was 0.607 in their 2024 levels, and 0.139 between their changes (0.094 by Kendall's measure). Country by country, of 153 countries assessed on the export share, 35 raised it at 2% a year or more, holding 27.75% of the assessed population; 8 rose moderately (7.6%); 24 marginally (24.9%); 16 stagnated (6.7%); and 70, holding 33.0%, saw it fall. More of the world's people live in countries whose medium and high-technology exports rose at speed than in countries whose medium and high-technology production did, which is consistent with exports that assemble imported components and add little domestic value; the two series cannot establish that reading on their own.\n\n**High-technology exports, a narrower category, have aggregates, and they rose for the world.** Products of high research intensity, such as aircraft, computers, pharmaceuticals and scientific instruments, made up 19.95% of the world's manufactured exports in 2015 and 24.69% in 2024, a rate of 2.40% a year, on track in the sense of pace, with 125 countries reporting in 2024. East Asia & Pacific rose from 28.04% to 34.65% (2.38% a year) and the high-income group from 19.34% to 25.80% (3.3%); Europe & Central Asia (1.94%) and North America (1.33%) rose at a moderate pace. The fastest rises came from low bases: South Asia from 7.17% to 18.06%, at 10.8% a year, the lower-middle-income group from 6.31% to 14.74%, at 9.88%, and the Middle East, North Africa, Afghanistan & Pakistan from 4.69% to 8.65% by 2023, at 7.94%. Elsewhere the share fell: in the upper-middle-income group from 24.19% to 23.20% (−0.46% a year), in Latin America & Caribbean from 13.80% to 13.13% (−0.55%), in Sub-Saharan Africa from 6.05% to 6.00% (−0.10%) and in the low-income group from 5.09% to 2.08% by 2023 (−10.6% a year). Two cautions apply. An export share counts the full value of goods shipped, so a country that assembles imported parts records high-technology exports with little technology of its own; and regional aggregates follow their largest exporters, so a rise in one large economy can carry a whole region.\n\n**Diversification away from commodities, the target's other concern, went backwards in Sub-Saharan Africa.** Manufactured goods made up 67.6% of the world's merchandise exports in 2015 and 69.7% in 2025, a rate of 0.31% a year, classed as stagnation. In Sub-Saharan Africa their share fell from 27.7% to 19.5%, at −3.47% a year, the steepest fall of any aggregate, so that the region's exports leaned more heavily on unprocessed commodities at the end of the period than at its start. The share also fell slightly in the lower-middle-income group, from 53.2% to 52.1% (−0.22% a year), in South Asia, from 71.5% to 69.8% (−0.25%), in Latin America & Caribbean, from 50.9% to 49.3% (−0.33%), and in the Middle East, North Africa, Afghanistan & Pakistan, from 23.3% to 22.2% by 2023 (−0.62%). The low-income group's aggregate covers only 2016 to 2018, when it rose from 15.5% to 17.5%, too short a span to read. A share of exports moves with commodity prices as well as with what a country makes: a rise in the price of oil or metals lowers the share of manufactures without any factory closing. In 2025, 103 countries reported the series.\n\n**What the evidence allows.** The shelf cannot state the share of medium and high-technology industry in the manufacturing of the world, of developing countries or of any group, because the custodian's series is compiled without aggregates. Country by country, the share stagnated or rose slowly where most people live, the spread among countries widened slightly, and the countries with the smallest shares did not catch up. High-technology exports rose for the world and very quickly from low bases in South Asia and the lower-middle-income group, while they fell in Sub-Saharan Africa and in the low-income group, and Sub-Saharan Africa's exports leaned more on commodities. The diversification and value addition that target 9.b asks of developing countries, read through these series, is advancing in parts of Asia and is not visible in the poorest countries.",
+ "claims": [
+  {
+   "fact": "c10-6.r6: countries reporting in any year",
+   "value": "153"
+  },
+  {
+   "fact": "c10-6.r6: countries reporting 2024",
+   "value": "152"
+  },
+  {
+   "fact": "c10-6.r3: countries assessed",
+   "value": "153"
+  },
+  {
+   "fact": "c10-6.r3: countries on track or target met",
+   "value": "37"
+  },
+  {
+   "fact": "c10-6.r3: population share on track or target met",
+   "value": "5.85%"
+  },
+  {
+   "fact": "c10-6.r3: countries moderate progress, but acceleration needed",
+   "value": "10"
+  },
+  {
+   "fact": "c10-6.r3: population share moderate progress, but acceleration needed",
+   "value": "7.4%"
+  },
+  {
+   "fact": "c10-6.r3: countries marginal progress, and significant acceleration needed",
+   "value": "24"
+  },
+  {
+   "fact": "c10-6.r3: population share marginal progress, and significant acceleration needed",
+   "value": "27.7%"
+  },
+  {
+   "fact": "c10-6.r3: countries stagnation",
+   "value": "52"
+  },
+  {
+   "fact": "c10-6.r3: population share stagnation",
+   "value": "40.6%"
+  },
+  {
+   "fact": "c10-6.r3: countries regression",
+   "value": "30"
+  },
+  {
+   "fact": "c10-6.r3: population share regression",
+   "value": "18.4%"
+  },
+  {
+   "fact": "c10-6.r4: gini 2015",
+   "value": "0.217"
+  },
+  {
+   "fact": "c10-6.r4: gini 2019",
+   "value": "0.223"
+  },
+  {
+   "fact": "c10-6.r4: gini 2024",
+   "value": "0.233"
+  },
+  {
+   "fact": "c10-6.r4: countries 2015",
+   "value": "153"
+  },
+  {
+   "fact": "c10-6.r4: countries 2019",
+   "value": "153"
+  },
+  {
+   "fact": "c10-6.r4: countries 2024",
+   "value": "152"
+  },
+  {
+   "fact": "c10-6.r4: theil_t 2015",
+   "value": "0.105"
+  },
+  {
+   "fact": "c10-6.r4: theil_t 2019",
+   "value": "0.106"
+  },
+  {
+   "fact": "c10-6.r4: theil_t 2024",
+   "value": "0.112"
+  },
+  {
+   "fact": "c10-6.r4: between-region share of Theil 2015",
+   "value": "36.55%"
+  },
+  {
+   "fact": "c10-6.r4: between-region share of Theil 2019",
+   "value": "34.5%"
+  },
+  {
+   "fact": "c10-6.r4: between-region share of Theil 2024",
+   "value": "40.4%"
+  },
+  {
+   "fact": "c10-6.r5: countries",
+   "value": "152"
+  },
+  {
+   "fact": "c10-6.r5: beta",
+   "value": "-0.000835"
+  },
+  {
+   "fact": "c10-6.r5: beta p-value",
+   "value": "0.784"
+  },
+  {
+   "fact": "c10-6.r5: r squared",
+   "value": "0.0003"
+  },
+  {
+   "fact": "c10-6.r5: cv 2015",
+   "value": "0.722"
+  },
+  {
+   "fact": "c10-6.r5: cv 2024",
+   "value": "0.7175"
+  },
+  {
+   "fact": "c10-6.k5: countries",
+   "value": "149"
+  },
+  {
+   "fact": "c10-6.k5: spearman_level",
+   "value": "0.587"
+  },
+  {
+   "fact": "c10-6.k5: spearman_change",
+   "value": "0.245"
+  },
+  {
+   "fact": "c10-6.r7: countries",
+   "value": "152"
+  },
+  {
+   "fact": "c10-6.r7: spearman_level",
+   "value": "0.607"
+  },
+  {
+   "fact": "c10-6.r7: spearman_change",
+   "value": "0.139"
+  },
+  {
+   "fact": "c10-6.r7: kendall_change",
+   "value": "0.094"
+  },
+  {
+   "fact": "c10-6.k6: countries assessed",
+   "value": "153"
+  },
+  {
+   "fact": "c10-6.k6: countries on track or target met",
+   "value": "35"
+  },
+  {
+   "fact": "c10-6.k6: population share on track or target met",
+   "value": "27.75%"
+  },
+  {
+   "fact": "c10-6.k6: countries moderate progress, but acceleration needed",
+   "value": "8"
+  },
+  {
+   "fact": "c10-6.k6: population share moderate progress, but acceleration needed",
+   "value": "7.6%"
+  },
+  {
+   "fact": "c10-6.k6: countries marginal progress, and significant acceleration needed",
+   "value": "24"
+  },
+  {
+   "fact": "c10-6.k6: population share marginal progress, and significant acceleration needed",
+   "value": "24.9%"
+  },
+  {
+   "fact": "c10-6.k6: countries stagnation",
+   "value": "16"
+  },
+  {
+   "fact": "c10-6.k6: population share stagnation",
+   "value": "6.7%"
+  },
+  {
+   "fact": "c10-6.k6: countries regression",
+   "value": "70"
+  },
+  {
+   "fact": "c10-6.k6: population share regression",
+   "value": "33.0%"
+  },
+  {
+   "fact": "c10-6.k3: World 2015",
+   "value": "19.95%"
+  },
+  {
+   "fact": "c10-6.k3: World 2024",
+   "value": "24.69%"
+  },
+  {
+   "fact": "c10-6.k4: World rate",
+   "value": "2.40%"
+  },
+  {
+   "fact": "c10-6.k4: World trend",
+   "value": "on track"
+  },
+  {
+   "fact": "c10-6.k3: countries reporting 2024",
+   "value": "125"
+  },
+  {
+   "fact": "c10-6.k3: East Asia & Pacific 2015",
+   "value": "28.04%"
+  },
+  {
+   "fact": "c10-6.k3: East Asia & Pacific 2024",
+   "value": "34.65%"
+  },
+  {
+   "fact": "c10-6.k4: East Asia & Pacific rate",
+   "value": "2.38%"
+  },
+  {
+   "fact": "c10-6.k3: High income 2015",
+   "value": "19.34%"
+  },
+  {
+   "fact": "c10-6.k3: High income 2024",
+   "value": "25.80%"
+  },
+  {
+   "fact": "c10-6.k4: High income rate",
+   "value": "3.3%"
+  },
+  {
+   "fact": "c10-6.k4: Europe & Central Asia rate",
+   "value": "1.94%"
+  },
+  {
+   "fact": "c10-6.k4: North America rate",
+   "value": "1.33%"
+  },
+  {
+   "fact": "c10-6.k4: North America trend",
+   "value": "moderate progress"
+  },
+  {
+   "fact": "c10-6.k3: South Asia 2015",
+   "value": "7.17%"
+  },
+  {
+   "fact": "c10-6.k3: South Asia 2024",
+   "value": "18.06%"
+  },
+  {
+   "fact": "c10-6.k4: South Asia rate",
+   "value": "10.8%"
+  },
+  {
+   "fact": "c10-6.k3: Lower middle income 2015",
+   "value": "6.31%"
+  },
+  {
+   "fact": "c10-6.k3: Lower middle income 2024",
+   "value": "14.74%"
+  },
+  {
+   "fact": "c10-6.k4: Lower middle income rate",
+   "value": "9.88%"
+  },
+  {
+   "fact": "c10-6.k3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "4.69%"
+  },
+  {
+   "fact": "c10-6.k3: Middle East, North Africa, Afghanistan & Pakistan 2023",
+   "value": "8.65%"
+  },
+  {
+   "fact": "c10-6.k4: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "7.94%"
+  },
+  {
+   "fact": "c10-6.k3: Upper middle income 2015",
+   "value": "24.19%"
+  },
+  {
+   "fact": "c10-6.k3: Upper middle income 2024",
+   "value": "23.20%"
+  },
+  {
+   "fact": "c10-6.k4: Upper middle income rate",
+   "value": "-0.46%"
+  },
+  {
+   "fact": "c10-6.k3: Latin America & Caribbean 2015",
+   "value": "13.80%"
+  },
+  {
+   "fact": "c10-6.k3: Latin America & Caribbean 2024",
+   "value": "13.13%"
+  },
+  {
+   "fact": "c10-6.k4: Latin America & Caribbean rate",
+   "value": "-0.55%"
+  },
+  {
+   "fact": "c10-6.k3: Sub-Saharan Africa 2015",
+   "value": "6.05%"
+  },
+  {
+   "fact": "c10-6.k3: Sub-Saharan Africa 2024",
+   "value": "6.00%"
+  },
+  {
+   "fact": "c10-6.k4: Sub-Saharan Africa rate",
+   "value": "-0.10%"
+  },
+  {
+   "fact": "c10-6.k3: Low income 2015",
+   "value": "5.09%"
+  },
+  {
+   "fact": "c10-6.k3: Low income 2023",
+   "value": "2.08%"
+  },
+  {
+   "fact": "c10-6.k4: Low income rate",
+   "value": "-10.6%"
+  },
+  {
+   "fact": "c10-6.k7: World 2015",
+   "value": "67.6%"
+  },
+  {
+   "fact": "c10-6.k7: World 2025",
+   "value": "69.7%"
+  },
+  {
+   "fact": "c10-6.k8: World rate",
+   "value": "0.31%"
+  },
+  {
+   "fact": "c10-6.k8: World trend",
+   "value": "stagnation"
+  },
+  {
+   "fact": "c10-6.k7: Sub-Saharan Africa 2015",
+   "value": "27.7%"
+  },
+  {
+   "fact": "c10-6.k7: Sub-Saharan Africa 2025",
+   "value": "19.5%"
+  },
+  {
+   "fact": "c10-6.k8: Sub-Saharan Africa rate",
+   "value": "-3.47%"
+  },
+  {
+   "fact": "c10-6.k7: Lower middle income 2015",
+   "value": "53.2%"
+  },
+  {
+   "fact": "c10-6.k7: Lower middle income 2025",
+   "value": "52.1%"
+  },
+  {
+   "fact": "c10-6.k8: Lower middle income rate",
+   "value": "-0.22%"
+  },
+  {
+   "fact": "c10-6.k7: South Asia 2015",
+   "value": "71.5%"
+  },
+  {
+   "fact": "c10-6.k7: South Asia 2025",
+   "value": "69.8%"
+  },
+  {
+   "fact": "c10-6.k8: South Asia rate",
+   "value": "-0.25%"
+  },
+  {
+   "fact": "c10-6.k7: Latin America & Caribbean 2015",
+   "value": "50.9%"
+  },
+  {
+   "fact": "c10-6.k7: Latin America & Caribbean 2025",
+   "value": "49.3%"
+  },
+  {
+   "fact": "c10-6.k8: Latin America & Caribbean rate",
+   "value": "-0.33%"
+  },
+  {
+   "fact": "c10-6.k7: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "23.3%"
+  },
+  {
+   "fact": "c10-6.k7: Middle East, North Africa, Afghanistan & Pakistan 2023",
+   "value": "22.2%"
+  },
+  {
+   "fact": "c10-6.k8: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "-0.62%"
+  },
+  {
+   "fact": "c10-6.k7: Low income 2016",
+   "value": "15.5%"
+  },
+  {
+   "fact": "c10-6.k7: Low income 2018",
+   "value": "17.5%"
+  },
+  {
+   "fact": "c10-6.k7: countries reporting 2025",
+   "value": "103"
+  }
+ ],
+ "figures": [
+  "c10-6.r4",
+  "c10-6.k3",
+  "c10-6.k4"
+ ],
+ "proposals": [
+  "The United Nations Industrial Development Organization, as custodian of indicator 9.b.1, and the World Bank should publish world, regional and income-group aggregates of the share of medium and high-technology industry in manufacturing value added, weighted by manufacturing value added, and mark which country-years are measured and which estimated, since the shelf holds the series for 153 countries with no aggregate and no flag of estimation.",
+  "National statistical offices in low-income and lower-middle-income countries should run industrial surveys that report value added by two-digit industry at regular intervals, so that the share of medium and high-technology manufacturing rests on measurement, since coverage that never changes from year to year implies that many years are filled by estimate.",
+  "Governments of low-income countries and of Sub-Saharan Africa, with the development partners that support their diversification strategies, should judge those strategies by domestic value added in technology-intensive industries as well as by exports, since the low-income group's high-technology exports fell from 5.09% to 2.08% of manufactured exports and Sub-Saharan Africa's stayed near 6%, while across countries the technology content of exports and of production barely moved together (0.139).",
+  "The custodian agencies and the statistical offices that compile trade in value added should publish the domestic value added embodied in medium and high-technology exports, since the rise of high-technology export shares from low bases in South Asia and the lower-middle-income group cannot be told apart from the assembly of imported components using the export series alone."
+ ],
+ "gaps": "The shelf compiles no aggregate of indicator 9.b.1, so no share can be stated for the world, for developing countries or for any group, and its unchanging coverage implies that the custodian estimates many country-years without saying which. The machinery and transport equipment series that might break the share down is reported by 14 countries in 2024. High-technology exports have aggregates but measure gross exports, which count imported components in full, and they are a narrower category than the indicator's industries. Nothing on the shelf measures domestic technology development, research by firms, or the value added to commodities that the target names, and the policy environment it asks for is beyond any series.",
+ "series": [
+  "NV.MNF.TECH.ZS.UN",
+  "TX.MNF.TECH.ZS.UN",
+  "TX.VAL.TECH.MF.ZS",
+  "NY.GDP.PCAP.KD",
+  "TX.VAL.MANF.ZS.UN"
+ ]
+}

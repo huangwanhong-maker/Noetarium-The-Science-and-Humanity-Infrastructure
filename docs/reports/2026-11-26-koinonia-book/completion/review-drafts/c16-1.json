@@ -1,0 +1,6 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "adopt",
+ "faults": [
+  {"severity": "minor", "where": "paragraphs 2 to 4", "what": "Every regional protected share cited rises, but c16-1.k2 shows one region where the designated share fell: Middle East, North Africa, Afghanistan & Pakistan, from 10.7% in 2015 to 8.7% in 2025. A fall in designation is worth a sentence, with the same caution about boundaries and denominators that paragraph 3 gives."},
+  {"severity": "minor", "where": "paragraphs 1 and 5", "what": "Forest area is assessed at intervals of several years and the annual values between assessments are interpolated or extrapolated, which the near-constant count of 213 or 214 countries reflects; the 2023 world value of 31.10% should be called an estimate. Target 15.1 also fell due in 2020, which the section should say when it reads the target in paragraph 6."}
+ ]}

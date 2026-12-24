@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraph 6",
+   "what": "The data compare youth and adult rates and do not decompose cohort turnover, adult learning or survey revisions. Describe cohort replacement as a possible explanation throughout, including the first sentence and the claim that it accounts for most change."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "3032cd3cea9c8076"
+}

@@ -1,0 +1,2292 @@
+{
+ "c25-4.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "DT.TDS.DECT.EX.ZS"
+  },
+  "inputs": [
+   {
+    "code": "DT.TDS.DECT.EX.ZS",
+    "sha256": "3dfdcdfd8323a61e1605df5c15fba03a33efc9ccdadb0b50fdee7b5d56373fb1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "South Asia 2015": 11.0515,
+   "South Asia 2025": 10.4609,
+   "Low income 2015": 10.1515,
+   "Low income 2025": 8.4252,
+   "Lower middle income 2015": 11.8575,
+   "Lower middle income 2025": 14.0282,
+   "Upper middle income 2015": 12.3884,
+   "Upper middle income 2025": 12.9375,
+   "countries reporting 2025": 112
+  },
+  "summary": "Total debt service (% of exports of goods, services and primary income)\nSouth Asia: 11.0515 (2015) -> 10.4609 (2025)\nLow income: 10.1515 (2015) -> 8.4252 (2025)\nLower middle income: 11.8575 (2015) -> 14.0282 (2025)\nUpper middle income: 12.3884 (2015) -> 12.9375 (2025)\ncountries reporting in 2025: 112",
+  "figure": {
+   "kind": "lines",
+   "title": "Total debt service (% of exports of goods, services and primary income)",
+   "series": {
+    "South Asia": [
+     [
+      2000,
+      15.802656744053065
+     ],
+     [
+      2001,
+      16.493519296439658
+     ],
+     [
+      2002,
+      19.213157614276884
+     ],
+     [
+      2003,
+      25.91363563674865
+     ],
+     [
+      2004,
+      13.681610588393228
+     ],
+     [
+      2005,
+      13.990537819869257
+     ],
+     [
+      2006,
+      8.526744587639996
+     ],
+     [
+      2007,
+      14.77743588165574
+     ],
+     [
+      2008,
+      9.480032827128019
+     ],
+     [
+      2009,
+      6.341643661212598
+     ],
+     [
+      2010,
+      6.895156874293646
+     ],
+     [
+      2011,
+      6.457556660324047
+     ],
+     [
+      2012,
+      6.934022347624872
+     ],
+     [
+      2013,
+      8.12092914088725
+     ],
+     [
+      2014,
+      18.34177549646953
+     ],
+     [
+      2015,
+      11.0514899970242
+     ],
+     [
+      2016,
+      16.281778638811733
+     ],
+     [
+      2017,
+      10.15060823587059
+     ],
+     [
+      2018,
+      11.856538513915119
+     ],
+     [
+      2019,
+      10.00361739268861
+     ],
+     [
+      2020,
+      15.266753528956349
+     ],
+     [
+      2021,
+      8.622396901412724
+     ],
+     [
+      2022,
+      8.774708116563746
+     ],
+     [
+      2023,
+      10.583654642172384
+     ],
+     [
+      2024,
+      11.097100909810216
+     ],
+     [
+      2025,
+      10.460899131272276
+     ]
+    ]
+   }
+  },
+  "digest": "df83382a81cd58fb",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k2": {
+  "tool": "coverage",
+  "params": {
+   "series": "DT.TDS.DECT.EX.ZS"
+  },
+  "inputs": [
+   {
+    "code": "DT.TDS.DECT.EX.ZS",
+    "sha256": "3dfdcdfd8323a61e1605df5c15fba03a33efc9ccdadb0b50fdee7b5d56373fb1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 93,
+   "countries reporting 2001": 94,
+   "countries reporting 2002": 96,
+   "countries reporting 2003": 98,
+   "countries reporting 2004": 100,
+   "countries reporting 2005": 106,
+   "countries reporting 2006": 106,
+   "countries reporting 2007": 109,
+   "countries reporting 2008": 111,
+   "countries reporting 2009": 112,
+   "countries reporting 2010": 114,
+   "countries reporting 2011": 113,
+   "countries reporting 2012": 114,
+   "countries reporting 2013": 115,
+   "countries reporting 2014": 115,
+   "countries reporting 2015": 117,
+   "countries reporting 2016": 117,
+   "countries reporting 2017": 115,
+   "countries reporting 2018": 115,
+   "countries reporting 2019": 118,
+   "countries reporting 2020": 118,
+   "countries reporting 2021": 118,
+   "countries reporting 2022": 117,
+   "countries reporting 2023": 116,
+   "countries reporting 2024": 116,
+   "countries reporting 2025": 112,
+   "countries reporting in any year": 121
+  },
+  "summary": "Total debt service (% of exports of goods, services and primary income): countries reporting by year 2000: 93, 2001: 94, 2002: 96, 2003: 98, 2004: 100, 2005: 106, 2006: 106, 2007: 109, 2008: 111, 2009: 112, 2010: 114, 2011: 113, 2012: 114, 2013: 115, 2014: 115, 2015: 117, 2016: 117, 2017: 115, 2018: 115, 2019: 118, 2020: 118, 2021: 118, 2022: 117, 2023: 116, 2024: 116, 2025: 112; aggregates: LIC, LMC, SAS, UMC",
+  "figure": null,
+  "digest": "3127c6bca9151081",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k3": {
+  "tool": "levels",
+  "params": {
+   "series": "DT.DOD.DECT.GN.ZS"
+  },
+  "inputs": [
+   {
+    "code": "DT.DOD.DECT.GN.ZS",
+    "sha256": "65cebb600b915868f544ea6dd2563c3b965b15ef860a87312402733f98a8893f",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "South Asia 2015": 23.6966,
+   "South Asia 2025": 20.9741,
+   "Low income 2015": 39.3942,
+   "Low income 2025": 42.2592,
+   "Lower middle income 2015": 26.806,
+   "Lower middle income 2025": 30.3065,
+   "Upper middle income 2015": 22.9684,
+   "Upper middle income 2025": 21.673,
+   "countries reporting 2025": 115
+  },
+  "summary": "External debt stocks (% of GNI)\nSouth Asia: 23.6966 (2015) -> 20.9741 (2025)\nLow income: 39.3942 (2015) -> 42.2592 (2025)\nLower middle income: 26.806 (2015) -> 30.3065 (2025)\nUpper middle income: 22.9684 (2015) -> 21.673 (2025)\ncountries reporting in 2025: 115",
+  "figure": {
+   "kind": "lines",
+   "title": "External debt stocks (% of GNI)",
+   "series": {
+    "South Asia": [
+     [
+      2000,
+      23.878659653434607
+     ],
+     [
+      2001,
+      22.633030733895655
+     ],
+     [
+      2002,
+      23.001759000477033
+     ],
+     [
+      2003,
+      21.957888996608276
+     ],
+     [
+      2004,
+      19.8655958246546
+     ],
+     [
+      2005,
+      16.84682109025659
+     ],
+     [
+      2006,
+      18.718995123581102
+     ],
+     [
+      2007,
+      18.256245084775408
+     ],
+     [
+      2008,
+      20.229819447282292
+     ],
+     [
+      2009,
+      20.442817520071277
+     ],
+     [
+      2010,
+      18.508651366721466
+     ],
+     [
+      2011,
+      19.28010666659624
+     ],
+     [
+      2012,
+      22.66324866526063
+     ],
+     [
+      2013,
+      24.108185691402745
+     ],
+     [
+      2014,
+      23.48490006856084
+     ],
+     [
+      2015,
+      23.696561323510927
+     ],
+     [
+      2016,
+      20.716000270235387
+     ],
+     [
+      2017,
+      20.381985158570835
+     ],
+     [
+      2018,
+      20.43487003513322
+     ],
+     [
+      2019,
+      20.945187193765015
+     ],
+     [
+      2020,
+      22.552898879982195
+     ],
+     [
+      2021,
+      21.04772115624727
+     ],
+     [
+      2022,
+      20.70886724855911
+     ],
+     [
+      2023,
+      20.48595150458571
+     ],
+     [
+      2024,
+      20.714432869662154
+     ],
+     [
+      2025,
+      20.97411168397356
+     ]
+    ]
+   }
+  },
+  "digest": "9e1ae646ad895d26",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k4": {
+  "tool": "coverage",
+  "params": {
+   "series": "DT.DOD.DECT.GN.ZS"
+  },
+  "inputs": [
+   {
+    "code": "DT.DOD.DECT.GN.ZS",
+    "sha256": "65cebb600b915868f544ea6dd2563c3b965b15ef860a87312402733f98a8893f",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 113,
+   "countries reporting 2001": 113,
+   "countries reporting 2002": 113,
+   "countries reporting 2003": 113,
+   "countries reporting 2004": 113,
+   "countries reporting 2005": 113,
+   "countries reporting 2006": 115,
+   "countries reporting 2007": 115,
+   "countries reporting 2008": 118,
+   "countries reporting 2009": 118,
+   "countries reporting 2010": 118,
+   "countries reporting 2011": 118,
+   "countries reporting 2012": 118,
+   "countries reporting 2013": 118,
+   "countries reporting 2014": 118,
+   "countries reporting 2015": 120,
+   "countries reporting 2016": 120,
+   "countries reporting 2017": 120,
+   "countries reporting 2018": 120,
+   "countries reporting 2019": 120,
+   "countries reporting 2020": 120,
+   "countries reporting 2021": 120,
+   "countries reporting 2022": 120,
+   "countries reporting 2023": 117,
+   "countries reporting 2024": 117,
+   "countries reporting 2025": 115,
+   "countries reporting in any year": 122
+  },
+  "summary": "External debt stocks (% of GNI): countries reporting by year 2000: 113, 2001: 113, 2002: 113, 2003: 113, 2004: 113, 2005: 113, 2006: 115, 2007: 115, 2008: 118, 2009: 118, 2010: 118, 2011: 118, 2012: 118, 2013: 118, 2014: 118, 2015: 120, 2016: 120, 2017: 120, 2018: 120, 2019: 120, 2020: 120, 2021: 120, 2022: 120, 2023: 117, 2024: 117, 2025: 115; aggregates: LIC, LMC, SAS, UMC",
+  "figure": null,
+  "digest": "580621dfdf460292",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k5": {
+  "tool": "levels",
+  "params": {
+   "series": "GC.REV.XGRT.GD.ZS"
+  },
+  "inputs": [
+   {
+    "code": "GC.REV.XGRT.GD.ZS",
+    "sha256": "eaa7513133e3d5b1e140b88d9b96ccad1d02341bcfc04d7e702b69007928c930",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 23.5884,
+   "World 2024": 23.9987,
+   "East Asia & Pacific 2015": 17.7829,
+   "East Asia & Pacific 2022": 17.6161,
+   "Europe & Central Asia 2015": 33.6985,
+   "Europe & Central Asia 2024": 34.6543,
+   "Latin America & Caribbean 2015": 22.6585,
+   "Latin America & Caribbean 2024": 22.8112,
+   "North America 2015": 18.8976,
+   "North America 2024": 17.9634,
+   "South Asia 2015": 12.2856,
+   "South Asia 2022": 9.3379,
+   "Low income 2015": 11.7987,
+   "Low income 2016": 11.4026,
+   "Lower middle income 2015": 14.5232,
+   "Lower middle income 2018": 14.2393,
+   "Upper middle income 2015": 19.1005,
+   "Upper middle income 2024": 18.5302,
+   "High income 2015": 26.1933,
+   "High income 2024": 26.2922,
+   "countries reporting 2024": 93
+  },
+  "summary": "Revenue, excluding grants (% of GDP)\nWorld: 23.5884 (2015) -> 23.9987 (2024)\nEast Asia & Pacific: 17.7829 (2015) -> 17.6161 (2022)\nEurope & Central Asia: 33.6985 (2015) -> 34.6543 (2024)\nLatin America & Caribbean: 22.6585 (2015) -> 22.8112 (2024)\nNorth America: 18.8976 (2015) -> 17.9634 (2024)\nSouth Asia: 12.2856 (2015) -> 9.3379 (2022)\nLow income: 11.7987 (2015) -> 11.4026 (2016)\nLower middle income: 14.5232 (2015) -> 14.2393 (2018)\nUpper middle income: 19.1005 (2015) -> 18.5302 (2024)\nHigh income: 26.1933 (2015) -> 26.2922 (2024)\ncountries reporting in 2024: 93",
+  "figure": {
+   "kind": "lines",
+   "title": "Revenue, excluding grants (% of GDP)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      13.097204067583526
+     ],
+     [
+      2006,
+      13.5729491628771
+     ],
+     [
+      2007,
+      18.219589837652332
+     ],
+     [
+      2008,
+      14.624921847209052
+     ],
+     [
+      2009,
+      14.370252753200328
+     ],
+     [
+      2010,
+      13.870971816193416
+     ],
+     [
+      2011,
+      13.983593212475624
+     ],
+     [
+      2012,
+      14.540662339055011
+     ],
+     [
+      2013,
+      14.47917377258248
+     ],
+     [
+      2014,
+      17.684304863059516
+     ],
+     [
+      2015,
+      17.782909849087996
+     ],
+     [
+      2016,
+      17.531778471624364
+     ],
+     [
+      2017,
+      17.766168948520576
+     ],
+     [
+      2018,
+      18.371962621128638
+     ],
+     [
+      2019,
+      18.24027430424249
+     ],
+     [
+      2020,
+      16.643821845019858
+     ],
+     [
+      2021,
+      17.369547254652066
+     ],
+     [
+      2022,
+      17.61613187155957
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      34.04882644920787
+     ],
+     [
+      2001,
+      33.863408779606644
+     ],
+     [
+      2002,
+      33.77780457806434
+     ],
+     [
+      2003,
+      33.33243406599235
+     ],
+     [
+      2004,
+      33.16874146469519
+     ],
+     [
+      2005,
+      33.961450800790125
+     ],
+     [
+      2006,
+      34.00268834868867
+     ],
+     [
+      2007,
+      34.336279740986406
+     ],
+     [
+      2008,
+      34.41949152517732
+     ],
+     [
+      2009,
+      33.17686720363751
+     ],
+     [
+      2010,
+      34.03232938423337
+     ],
+     [
+      2011,
+      33.71586394659682
+     ],
+     [
+      2012,
+      33.869500299037455
+     ],
+     [
+      2013,
+      34.259145985176055
+     ],
+     [
+      2014,
+      34.16245491798026
+     ],
+     [
+      2015,
+      33.69846435791879
+     ],
+     [
+      2016,
+      33.66149092199193
+     ],
+     [
+      2017,
+      33.739452371798805
+     ],
+     [
+      2018,
+      34.08371207568029
+     ],
+     [
+      2019,
+      33.93219780221816
+     ],
+     [
+      2020,
+      33.85353884183477
+     ],
+     [
+      2021,
+      34.00914837765086
+     ],
+     [
+      2022,
+      34.137209212864235
+     ],
+     [
+      2023,
+      34.20909829252239
+     ],
+     [
+      2024,
+      34.65430291101309
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      22.07290015076184
+     ],
+     [
+      2011,
+      22.430507830236678
+     ],
+     [
+      2012,
+      22.85266749569889
+     ],
+     [
+      2013,
+      22.523840129647834
+     ],
+     [
+      2014,
+      21.77447782695662
+     ],
+     [
+      2015,
+      22.658465108613434
+     ],
+     [
+      2016,
+      22.86425741802943
+     ],
+     [
+      2017,
+      21.832323672585353
+     ],
+     [
+      2018,
+      22.005021852643488
+     ],
+     [
+      2019,
+      22.278437323312854
+     ],
+     [
+      2020,
+      20.555280589604894
+     ],
+     [
+      2021,
+      21.94837441404691
+     ],
+     [
+      2022,
+      23.425955946597615
+     ],
+     [
+      2023,
+      22.605320264212263
+     ],
+     [
+      2024,
+      22.81122807291767
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      20.600521818177576
+     ],
+     [
+      2001,
+      19.5645157290092
+     ],
+     [
+      2002,
+      17.549889341244466
+     ],
+     [
+      2003,
+      16.97274357564398
+     ],
+     [
+      2004,
+      17.001115162500277
+     ],
+     [
+      2005,
+      17.979896858177465
+     ],
+     [
+      2006,
+      18.620406478508688
+     ],
+     [
+      2007,
+      18.660059144883572
+     ],
+     [
+      2008,
+      17.705268364451626
+     ],
+     [
+      2009,
+      15.835427579467014
+     ],
+     [
+      2010,
+      16.445505910362304
+     ],
+     [
+      2011,
+      16.65470484150576
+     ],
+     [
+      2012,
+      16.76248009849785
+     ],
+     [
+      2013,
+      18.58805970161172
+     ],
+     [
+      2014,
+      18.69836631042994
+     ],
+     [
+      2015,
+      18.897647034114563
+     ],
+     [
+      2016,
+      18.48312623168531
+     ],
+     [
+      2017,
+      19.107149229557702
+     ],
+     [
+      2018,
+      17.56898947823106
+     ],
+     [
+      2019,
+      17.375576536184525
+     ],
+     [
+      2020,
+      17.8001519883446
+     ],
+     [
+      2021,
+      18.88698868969182
+     ],
+     [
+      2022,
+      19.789008059021093
+     ],
+     [
+      2023,
+      17.66948492808889
+     ],
+     [
+      2024,
+      17.963359946850897
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      11.910651234502783
+     ],
+     [
+      2001,
+      11.042589473067526
+     ],
+     [
+      2002,
+      11.546098345997397
+     ],
+     [
+      2003,
+      11.719120754869108
+     ],
+     [
+      2004,
+      11.907742728086708
+     ],
+     [
+      2005,
+      12.1816881619708
+     ],
+     [
+      2006,
+      13.044792943916818
+     ],
+     [
+      2007,
+      14.030570569207828
+     ],
+     [
+      2008,
+      12.58748293525074
+     ],
+     [
+      2009,
+      11.422896503525193
+     ],
+     [
+      2010,
+      12.912027431255687
+     ],
+     [
+      2011,
+      11.481388320469712
+     ],
+     [
+      2012,
+      12.471704618629184
+     ],
+     [
+      2013,
+      12.485228466872934
+     ],
+     [
+      2014,
+      11.548944648816292
+     ],
+     [
+      2015,
+      12.28563260122448
+     ],
+     [
+      2016,
+      12.597034549504952
+     ],
+     [
+      2017,
+      12.45195749982515
+     ],
+     [
+      2018,
+      12.921719823412275
+     ],
+     [
+      2022,
+      9.33790982864689
+     ]
+    ],
+    "World": [
+     [
+      2002,
+      24.390086238271614
+     ],
+     [
+      2003,
+      24.0676448479776
+     ],
+     [
+      2004,
+      24.029690745328192
+     ],
+     [
+      2005,
+      22.212294473506446
+     ],
+     [
+      2006,
+      22.669123188273552
+     ],
+     [
+      2007,
+      23.994628421516122
+     ],
+     [
+      2008,
+      22.76177350596394
+     ],
+     [
+      2009,
+      21.49714859881126
+     ],
+     [
+      2010,
+      22.35618254352412
+     ],
+     [
+      2011,
+      22.31007521071253
+     ],
+     [
+      2012,
+      22.554443210726486
+     ],
+     [
+      2013,
+      23.129626402068478
+     ],
+     [
+      2014,
+      23.75013022930042
+     ],
+     [
+      2015,
+      23.58838295390901
+     ],
+     [
+      2016,
+      23.3783283889772
+     ],
+     [
+      2017,
+      23.648316996802258
+     ],
+     [
+      2018,
+      23.525301914955918
+     ],
+     [
+      2019,
+      23.753368219750104
+     ],
+     [
+      2020,
+      23.336702658069164
+     ],
+     [
+      2021,
+      23.956693840936456
+     ],
+     [
+      2022,
+      24.066083655816715
+     ],
+     [
+      2023,
+      23.810817414046596
+     ],
+     [
+      2024,
+      23.998678026080288
+     ]
+    ]
+   }
+  },
+  "digest": "17d70caa883deb5e",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k6": {
+  "tool": "coverage",
+  "params": {
+   "series": "GC.REV.XGRT.GD.ZS"
+  },
+  "inputs": [
+   {
+    "code": "GC.REV.XGRT.GD.ZS",
+    "sha256": "eaa7513133e3d5b1e140b88d9b96ccad1d02341bcfc04d7e702b69007928c930",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 87,
+   "countries reporting 2001": 93,
+   "countries reporting 2002": 99,
+   "countries reporting 2003": 103,
+   "countries reporting 2004": 105,
+   "countries reporting 2005": 106,
+   "countries reporting 2006": 110,
+   "countries reporting 2007": 111,
+   "countries reporting 2008": 119,
+   "countries reporting 2009": 123,
+   "countries reporting 2010": 127,
+   "countries reporting 2011": 131,
+   "countries reporting 2012": 135,
+   "countries reporting 2013": 133,
+   "countries reporting 2014": 143,
+   "countries reporting 2015": 146,
+   "countries reporting 2016": 144,
+   "countries reporting 2017": 144,
+   "countries reporting 2018": 139,
+   "countries reporting 2019": 138,
+   "countries reporting 2020": 137,
+   "countries reporting 2021": 128,
+   "countries reporting 2022": 118,
+   "countries reporting 2023": 111,
+   "countries reporting 2024": 93,
+   "countries reporting in any year": 155
+  },
+  "summary": "Revenue, excluding grants (% of GDP): countries reporting by year 2000: 87, 2001: 93, 2002: 99, 2003: 103, 2004: 105, 2005: 106, 2006: 110, 2007: 111, 2008: 119, 2009: 123, 2010: 127, 2011: 131, 2012: 135, 2013: 133, 2014: 143, 2015: 146, 2016: 144, 2017: 144, 2018: 139, 2019: 138, 2020: 137, 2021: 128, 2022: 118, 2023: 111, 2024: 93; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, NAC, SAS, UMC, WLD",
+  "figure": null,
+  "digest": "9d15a329b271e627",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k7": {
+  "tool": "levels",
+  "params": {
+   "series": "SP.REG.BRTH.ZS"
+  },
+  "inputs": [
+   {
+    "code": "SP.REG.BRTH.ZS",
+    "sha256": "fe539a41a556bee6d5e0392282ad201c5d956a8e3c34eeca5840d54d020f4741",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2018": 72.3124,
+   "Europe & Central Asia 2018": 99.5898,
+   "Latin America & Caribbean 2018": 94.8073,
+   "North America 2018": 100.0,
+   "South Asia 2018": 85.0433,
+   "Sub-Saharan Africa 2018": 44.3721,
+   "Low income 2018": 38.7974,
+   "Lower middle income 2018": 68.491,
+   "High income 2018": 99.9418,
+   "countries reporting 2022": 34
+  },
+  "summary": "Completeness of birth registration (%)\nWorld: 72.3124 (2018) -> 72.3124 (2018)\nEurope & Central Asia: 99.5898 (2018) -> 99.5898 (2018)\nLatin America & Caribbean: 94.8073 (2018) -> 94.8073 (2018)\nNorth America: 100.0 (2018) -> 100.0 (2018)\nSouth Asia: 85.0433 (2018) -> 85.0433 (2018)\nSub-Saharan Africa: 44.3721 (2018) -> 44.3721 (2018)\nLow income: 38.7974 (2018) -> 38.7974 (2018)\nLower middle income: 68.491 (2018) -> 68.491 (2018)\nHigh income: 99.9418 (2018) -> 99.9418 (2018)\ncountries reporting in 2022: 34",
+  "figure": {
+   "kind": "lines",
+   "title": "Completeness of birth registration (%)",
+   "series": {
+    "Europe & Central Asia": [
+     [
+      2010,
+      98.6874609118637
+     ],
+     [
+      2018,
+      99.58976726962057
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      92.39135793550123
+     ],
+     [
+      2018,
+      94.80729954137134
+     ]
+    ],
+    "North America": [
+     [
+      2010,
+      100.0
+     ],
+     [
+      2018,
+      100.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2010,
+      77.04772346764564
+     ],
+     [
+      2018,
+      85.04331852116427
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      50.7438493758412
+     ],
+     [
+      2018,
+      44.37214070415528
+     ]
+    ],
+    "World": [
+     [
+      2010,
+      74.745607684048
+     ],
+     [
+      2018,
+      72.31243595480329
+     ]
+    ]
+   }
+  },
+  "digest": "857996b53c8d0aed",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k8": {
+  "tool": "coverage",
+  "params": {
+   "series": "SP.REG.BRTH.ZS"
+  },
+  "inputs": [
+   {
+    "code": "SP.REG.BRTH.ZS",
+    "sha256": "fe539a41a556bee6d5e0392282ad201c5d956a8e3c34eeca5840d54d020f4741",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 11,
+   "countries reporting 2001": 3,
+   "countries reporting 2002": 1,
+   "countries reporting 2003": 6,
+   "countries reporting 2004": 6,
+   "countries reporting 2005": 26,
+   "countries reporting 2006": 46,
+   "countries reporting 2007": 20,
+   "countries reporting 2008": 15,
+   "countries reporting 2009": 18,
+   "countries reporting 2010": 40,
+   "countries reporting 2011": 51,
+   "countries reporting 2012": 41,
+   "countries reporting 2013": 26,
+   "countries reporting 2014": 66,
+   "countries reporting 2015": 20,
+   "countries reporting 2016": 21,
+   "countries reporting 2017": 59,
+   "countries reporting 2018": 32,
+   "countries reporting 2019": 23,
+   "countries reporting 2020": 21,
+   "countries reporting 2021": 5,
+   "countries reporting 2022": 34,
+   "countries reporting in any year": 180
+  },
+  "summary": "Completeness of birth registration (%): countries reporting by year 2000: 11, 2001: 3, 2002: 1, 2003: 6, 2004: 6, 2005: 26, 2006: 46, 2007: 20, 2008: 15, 2009: 18, 2010: 40, 2011: 51, 2012: 41, 2013: 26, 2014: 66, 2015: 20, 2016: 21, 2017: 59, 2018: 32, 2019: 23, 2020: 21, 2021: 5, 2022: 34; aggregates: ECS, HIC, LCN, LIC, LMC, NAC, SAS, SSF, WLD",
+  "figure": null,
+  "digest": "29c8e6187292fc45",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k9": {
+  "tool": "levels",
+  "params": {
+   "series": "DT.DOD.DECT.CD"
+  },
+  "inputs": [
+   {
+    "code": "DT.DOD.DECT.CD",
+    "sha256": "3459d6f1098bc3e7a7e8763ad735229893b1a80c142fb3a272843bf64834c188",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "South Asia 2015": 568863012491,
+   "South Asia 2025": 954590010958,
+   "Low income 2015": 148952767435,
+   "Low income 2025": 262357492106,
+   "Lower middle income 2015": 1172382564342,
+   "Lower middle income 2025": 2144382129201,
+   "Upper middle income 2015": 4594375717390,
+   "Upper middle income 2025": 7038277931468,
+   "countries reporting 2025": 120
+  },
+  "summary": "External debt stocks, total (DOD, current US$)\nSouth Asia: 568863012491 (2015) -> 954590010958 (2025)\nLow income: 148952767435 (2015) -> 262357492106 (2025)\nLower middle income: 1172382564342 (2015) -> 2144382129201 (2025)\nUpper middle income: 4594375717390 (2015) -> 7038277931468 (2025)\ncountries reporting in 2025: 120",
+  "figure": {
+   "kind": "lines",
+   "title": "External debt stocks, total (DOD, current US$)",
+   "series": {
+    "South Asia": [
+     [
+      2000,
+      129270994189.79999
+     ],
+     [
+      2001,
+      126677513858.30002
+     ],
+     [
+      2002,
+      136205615078.8
+     ],
+     [
+      2003,
+      152050803988.0
+     ],
+     [
+      2004,
+      159266348160.6
+     ],
+     [
+      2005,
+      155206573651.7
+     ],
+     [
+      2006,
+      196217275055.79996
+     ],
+     [
+      2007,
+      244928688398.7
+     ],
+     [
+      2008,
+      272316111545.4
+     ],
+     [
+      2009,
+      307140598439.6
+     ],
+     [
+      2010,
+      344319309197.8
+     ],
+     [
+      2011,
+      393108747246.49994
+     ],
+     [
+      2012,
+      463758901605.4
+     ],
+     [
+      2013,
+      505778128938.00006
+     ],
+     [
+      2014,
+      542150679466.9
+     ],
+     [
+      2015,
+      568863012490.8
+     ],
+     [
+      2016,
+      551672255042.8
+     ],
+     [
+      2017,
+      622631475702.5999
+     ],
+     [
+      2018,
+      641831602870.4
+     ],
+     [
+      2019,
+      691762605794.0
+     ],
+     [
+      2020,
+      710413313506.8999
+     ],
+     [
+      2021,
+      778594074200.2
+     ],
+     [
+      2022,
+      787785541279.2
+     ],
+     [
+      2023,
+      827181026526.6
+     ],
+     [
+      2024,
+      897423247895.7001
+     ],
+     [
+      2025,
+      954590010957.5
+     ]
+    ]
+   }
+  },
+  "digest": "086f86c620ad92c2",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k10": {
+  "tool": "coverage",
+  "params": {
+   "series": "DT.DOD.DECT.CD"
+  },
+  "inputs": [
+   {
+    "code": "DT.DOD.DECT.CD",
+    "sha256": "3459d6f1098bc3e7a7e8763ad735229893b1a80c142fb3a272843bf64834c188",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 115,
+   "countries reporting 2001": 115,
+   "countries reporting 2002": 115,
+   "countries reporting 2003": 115,
+   "countries reporting 2004": 115,
+   "countries reporting 2005": 115,
+   "countries reporting 2006": 117,
+   "countries reporting 2007": 117,
+   "countries reporting 2008": 118,
+   "countries reporting 2009": 118,
+   "countries reporting 2010": 118,
+   "countries reporting 2011": 118,
+   "countries reporting 2012": 119,
+   "countries reporting 2013": 119,
+   "countries reporting 2014": 119,
+   "countries reporting 2015": 121,
+   "countries reporting 2016": 121,
+   "countries reporting 2017": 121,
+   "countries reporting 2018": 121,
+   "countries reporting 2019": 122,
+   "countries reporting 2020": 122,
+   "countries reporting 2021": 122,
+   "countries reporting 2022": 122,
+   "countries reporting 2023": 120,
+   "countries reporting 2024": 120,
+   "countries reporting 2025": 120,
+   "countries reporting in any year": 122
+  },
+  "summary": "External debt stocks, total (DOD, current US$): countries reporting by year 2000: 115, 2001: 115, 2002: 115, 2003: 115, 2004: 115, 2005: 115, 2006: 117, 2007: 117, 2008: 118, 2009: 118, 2010: 118, 2011: 118, 2012: 119, 2013: 119, 2014: 119, 2015: 121, 2016: 121, 2017: 121, 2018: 121, 2019: 122, 2020: 122, 2021: 122, 2022: 122, 2023: 120, 2024: 120, 2025: 120; aggregates: LIC, LMC, SAS, UMC",
+  "figure": null,
+  "digest": "362ae941afd95cb2",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k11": {
+  "tool": "levels",
+  "params": {
+   "series": "DT.TDS.DECT.CD"
+  },
+  "inputs": [
+   {
+    "code": "DT.TDS.DECT.CD",
+    "sha256": "99c2352c86aa0f3e0bac0b6ffbaf12a51e0dbe52d49f0642ae65fff61d2ac76c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "South Asia 2015": 55470424333,
+   "South Asia 2025": 104996095895,
+   "Low income 2015": 5978180109,
+   "Low income 2025": 12295679606,
+   "Lower middle income 2015": 105089507884,
+   "Lower middle income 2025": 235427138201,
+   "Upper middle income 2015": 617100274959,
+   "Upper middle income 2025": 1151061045850,
+   "countries reporting 2025": 122
+  },
+  "summary": "Debt service on external debt, total (TDS, current US$)\nSouth Asia: 55470424333 (2015) -> 104996095895 (2025)\nLow income: 5978180109 (2015) -> 12295679606 (2025)\nLower middle income: 105089507884 (2015) -> 235427138201 (2025)\nUpper middle income: 617100274959 (2015) -> 1151061045850 (2025)\ncountries reporting in 2025: 122",
+  "figure": {
+   "kind": "lines",
+   "title": "Debt service on external debt, total (TDS, current US$)",
+   "series": {
+    "South Asia": [
+     [
+      2000,
+      12361893072.900002
+     ],
+     [
+      2001,
+      13303773605.4
+     ],
+     [
+      2002,
+      16991477212.4
+     ],
+     [
+      2003,
+      27177092592.300003
+     ],
+     [
+      2004,
+      19099737306.0
+     ],
+     [
+      2005,
+      25334521655.499996
+     ],
+     [
+      2006,
+      19267611244.4
+     ],
+     [
+      2007,
+      41537079455.799995
+     ],
+     [
+      2008,
+      33498262596.600006
+     ],
+     [
+      2009,
+      19331017758.3
+     ],
+     [
+      2010,
+      27276084490.9
+     ],
+     [
+      2011,
+      32490592834.199997
+     ],
+     [
+      2012,
+      34714537787.899994
+     ],
+     [
+      2013,
+      43251467863.700005
+     ],
+     [
+      2014,
+      101803105849.3
+     ],
+     [
+      2015,
+      55470424333.19999
+     ],
+     [
+      2016,
+      82654774772.0
+     ],
+     [
+      2017,
+      58219690903.2
+     ],
+     [
+      2018,
+      74845558651.09999
+     ],
+     [
+      2019,
+      64242841678.600006
+     ],
+     [
+      2020,
+      86128934596.0
+     ],
+     [
+      2021,
+      63740601082.600006
+     ],
+     [
+      2022,
+      77021221641.00002
+     ],
+     [
+      2023,
+      93890110741.20001
+     ],
+     [
+      2024,
+      106227626402.5
+     ],
+     [
+      2025,
+      104996095894.6
+     ]
+    ]
+   }
+  },
+  "digest": "ba2b9948b2ea5d9e",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k12": {
+  "tool": "coverage",
+  "params": {
+   "series": "DT.TDS.DECT.CD"
+  },
+  "inputs": [
+   {
+    "code": "DT.TDS.DECT.CD",
+    "sha256": "99c2352c86aa0f3e0bac0b6ffbaf12a51e0dbe52d49f0642ae65fff61d2ac76c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 115,
+   "countries reporting 2001": 115,
+   "countries reporting 2002": 115,
+   "countries reporting 2003": 115,
+   "countries reporting 2004": 115,
+   "countries reporting 2005": 115,
+   "countries reporting 2006": 117,
+   "countries reporting 2007": 117,
+   "countries reporting 2008": 118,
+   "countries reporting 2009": 118,
+   "countries reporting 2010": 118,
+   "countries reporting 2011": 118,
+   "countries reporting 2012": 119,
+   "countries reporting 2013": 119,
+   "countries reporting 2014": 119,
+   "countries reporting 2015": 121,
+   "countries reporting 2016": 121,
+   "countries reporting 2017": 121,
+   "countries reporting 2018": 121,
+   "countries reporting 2019": 122,
+   "countries reporting 2020": 122,
+   "countries reporting 2021": 122,
+   "countries reporting 2022": 122,
+   "countries reporting 2023": 122,
+   "countries reporting 2024": 122,
+   "countries reporting 2025": 122,
+   "countries reporting in any year": 122
+  },
+  "summary": "Debt service on external debt, total (TDS, current US$): countries reporting by year 2000: 115, 2001: 115, 2002: 115, 2003: 115, 2004: 115, 2005: 115, 2006: 117, 2007: 117, 2008: 118, 2009: 118, 2010: 118, 2011: 118, 2012: 119, 2013: 119, 2014: 119, 2015: 121, 2016: 121, 2017: 121, 2018: 121, 2019: 122, 2020: 122, 2021: 122, 2022: 122, 2023: 122, 2024: 122, 2025: 122; aggregates: LIC, LMC, SAS, UMC",
+  "figure": null,
+  "digest": "c58953a731030cd4",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k13": {
+  "tool": "levels",
+  "params": {
+   "series": "GC.TAX.TOTL.GD.ZS"
+  },
+  "inputs": [
+   {
+    "code": "GC.TAX.TOTL.GD.ZS",
+    "sha256": "897e12c56a7c6880818f77dc024db7adb4da1a550bda8def25b6d063757ca2b6",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 13.9991,
+   "World 2024": 13.8637,
+   "East Asia & Pacific 2015": 11.418,
+   "East Asia & Pacific 2022": 10.7664,
+   "Europe & Central Asia 2015": 19.198,
+   "Europe & Central Asia 2024": 19.6576,
+   "Latin America & Caribbean 2015": 13.6689,
+   "Latin America & Caribbean 2024": 14.7177,
+   "North America 2015": 11.2859,
+   "North America 2024": 11.0209,
+   "South Asia 2015": 10.498,
+   "South Asia 2022": 6.9462,
+   "Low income 2015": 9.9456,
+   "Low income 2016": 9.9256,
+   "Lower middle income 2015": 11.3642,
+   "Lower middle income 2018": 12.0938,
+   "Upper middle income 2015": 11.4184,
+   "Upper middle income 2024": 10.4122,
+   "High income 2015": 15.2851,
+   "High income 2024": 15.2635,
+   "countries reporting 2024": 93
+  },
+  "summary": "Tax revenue (% of GDP)\nWorld: 13.9991 (2015) -> 13.8637 (2024)\nEast Asia & Pacific: 11.418 (2015) -> 10.7664 (2022)\nEurope & Central Asia: 19.198 (2015) -> 19.6576 (2024)\nLatin America & Caribbean: 13.6689 (2015) -> 14.7177 (2024)\nNorth America: 11.2859 (2015) -> 11.0209 (2024)\nSouth Asia: 10.498 (2015) -> 6.9462 (2022)\nLow income: 9.9456 (2015) -> 9.9256 (2016)\nLower middle income: 11.3642 (2015) -> 12.0938 (2018)\nUpper middle income: 11.4184 (2015) -> 10.4122 (2024)\nHigh income: 15.2851 (2015) -> 15.2635 (2024)\ncountries reporting in 2024: 93",
+  "figure": {
+   "kind": "lines",
+   "title": "Tax revenue (% of GDP)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      11.123330538472928
+     ],
+     [
+      2006,
+      11.55252880986318
+     ],
+     [
+      2007,
+      12.080099508698327
+     ],
+     [
+      2008,
+      12.402269015022517
+     ],
+     [
+      2009,
+      12.047994535335667
+     ],
+     [
+      2010,
+      11.841032188841002
+     ],
+     [
+      2011,
+      12.029203553962896
+     ],
+     [
+      2012,
+      12.073622112410344
+     ],
+     [
+      2013,
+      11.905397552190944
+     ],
+     [
+      2014,
+      11.673470667937744
+     ],
+     [
+      2015,
+      11.418023914281791
+     ],
+     [
+      2016,
+      11.31641846712299
+     ],
+     [
+      2017,
+      11.55814765458837
+     ],
+     [
+      2018,
+      11.469771877747709
+     ],
+     [
+      2019,
+      11.086919476591829
+     ],
+     [
+      2020,
+      10.625219598508629
+     ],
+     [
+      2021,
+      10.76391800949893
+     ],
+     [
+      2022,
+      10.766358520280502
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      19.921558781479703
+     ],
+     [
+      2001,
+      19.621202105580096
+     ],
+     [
+      2002,
+      19.11783764061591
+     ],
+     [
+      2003,
+      18.893281321051116
+     ],
+     [
+      2004,
+      18.907522828849157
+     ],
+     [
+      2005,
+      19.53164021871321
+     ],
+     [
+      2006,
+      19.818896163443597
+     ],
+     [
+      2007,
+      20.023297819098453
+     ],
+     [
+      2008,
+      19.63987613987994
+     ],
+     [
+      2009,
+      18.5368851516176
+     ],
+     [
+      2010,
+      18.914003381504372
+     ],
+     [
+      2011,
+      19.134136199593353
+     ],
+     [
+      2012,
+      19.22341579372767
+     ],
+     [
+      2013,
+      19.468001899762168
+     ],
+     [
+      2014,
+      19.47326148336475
+     ],
+     [
+      2015,
+      19.19796839730432
+     ],
+     [
+      2016,
+      19.092975110659722
+     ],
+     [
+      2017,
+      19.27334016111057
+     ],
+     [
+      2018,
+      19.402879834985313
+     ],
+     [
+      2019,
+      19.326159435035677
+     ],
+     [
+      2020,
+      19.005997500021714
+     ],
+     [
+      2021,
+      19.579626008831916
+     ],
+     [
+      2022,
+      19.66848043820215
+     ],
+     [
+      2023,
+      19.575170012740497
+     ],
+     [
+      2024,
+      19.657620322852814
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      13.054488359123981
+     ],
+     [
+      2011,
+      13.544286331979846
+     ],
+     [
+      2012,
+      13.233063724903886
+     ],
+     [
+      2013,
+      13.221014342712841
+     ],
+     [
+      2014,
+      13.138533442833078
+     ],
+     [
+      2015,
+      13.668940461086024
+     ],
+     [
+      2016,
+      13.722924124288111
+     ],
+     [
+      2017,
+      13.392877351358694
+     ],
+     [
+      2018,
+      13.495197738766244
+     ],
+     [
+      2019,
+      13.456685050303363
+     ],
+     [
+      2020,
+      13.112728034142174
+     ],
+     [
+      2021,
+      13.95256389115012
+     ],
+     [
+      2022,
+      14.272874843371183
+     ],
+     [
+      2023,
+      14.05578948784247
+     ],
+     [
+      2024,
+      14.717704835542657
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      13.131898201269404
+     ],
+     [
+      2001,
+      12.056102888298554
+     ],
+     [
+      2002,
+      10.167656576994244
+     ],
+     [
+      2003,
+      9.718390317589465
+     ],
+     [
+      2004,
+      9.8625257573734
+     ],
+     [
+      2005,
+      10.90522116162435
+     ],
+     [
+      2006,
+      11.48443336363809
+     ],
+     [
+      2007,
+      11.464468625351515
+     ],
+     [
+      2008,
+      10.456671663979536
+     ],
+     [
+      2009,
+      8.27925029193916
+     ],
+     [
+      2010,
+      8.833829876890926
+     ],
+     [
+      2011,
+      9.732302928325675
+     ],
+     [
+      2012,
+      9.92618198663887
+     ],
+     [
+      2013,
+      10.559550629368786
+     ],
+     [
+      2014,
+      10.97732380260905
+     ],
+     [
+      2015,
+      11.285876090053879
+     ],
+     [
+      2016,
+      10.994707865928367
+     ],
+     [
+      2017,
+      11.598493588362588
+     ],
+     [
+      2018,
+      10.196611222230215
+     ],
+     [
+      2019,
+      10.128702182110414
+     ],
+     [
+      2020,
+      10.432100834818232
+     ],
+     [
+      2021,
+      11.612760479682583
+     ],
+     [
+      2022,
+      12.703722092062902
+     ],
+     [
+      2023,
+      10.88414727414286
+     ],
+     [
+      2024,
+      11.020918178603688
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      9.021051642099183
+     ],
+     [
+      2001,
+      8.18722566659978
+     ],
+     [
+      2002,
+      8.69362897701967
+     ],
+     [
+      2003,
+      9.051146841746029
+     ],
+     [
+      2004,
+      9.49094289846787
+     ],
+     [
+      2005,
+      9.957285114536418
+     ],
+     [
+      2006,
+      10.891826537885272
+     ],
+     [
+      2007,
+      11.736228262125266
+     ],
+     [
+      2008,
+      10.780894083744691
+     ],
+     [
+      2009,
+      9.742140118884025
+     ],
+     [
+      2010,
+      10.231549127099825
+     ],
+     [
+      2011,
+      10.099425327310863
+     ],
+     [
+      2012,
+      10.68229955163862
+     ],
+     [
+      2013,
+      10.834586500541086
+     ],
+     [
+      2014,
+      9.925036474165061
+     ],
+     [
+      2015,
+      10.498012786115469
+     ],
+     [
+      2016,
+      10.914723037219742
+     ],
+     [
+      2017,
+      11.124737259984043
+     ],
+     [
+      2018,
+      11.732826921234086
+     ],
+     [
+      2022,
+      6.946151642592238
+     ]
+    ],
+    "World": [
+     [
+      2002,
+      14.580405049741922
+     ],
+     [
+      2003,
+      14.383803692586564
+     ],
+     [
+      2004,
+      14.495828067459177
+     ],
+     [
+      2005,
+      14.076905392145473
+     ],
+     [
+      2006,
+      14.540244418119052
+     ],
+     [
+      2007,
+      14.77089100104822
+     ],
+     [
+      2008,
+      14.317526724974153
+     ],
+     [
+      2009,
+      13.078366923748527
+     ],
+     [
+      2010,
+      13.336357860189032
+     ],
+     [
+      2011,
+      13.68140786865541
+     ],
+     [
+      2012,
+      13.770980472914529
+     ],
+     [
+      2013,
+      14.002017127146916
+     ],
+     [
+      2014,
+      13.995469891860347
+     ],
+     [
+      2015,
+      13.999129840444194
+     ],
+     [
+      2016,
+      13.880483378502715
+     ],
+     [
+      2017,
+      14.164771821400242
+     ],
+     [
+      2018,
+      13.85559019278925
+     ],
+     [
+      2019,
+      13.76835011836496
+     ],
+     [
+      2020,
+      13.664114807889545
+     ],
+     [
+      2021,
+      14.33242687490295
+     ],
+     [
+      2022,
+      14.500936496895948
+     ],
+     [
+      2023,
+      13.891446242473231
+     ],
+     [
+      2024,
+      13.863748564828155
+     ]
+    ]
+   }
+  },
+  "digest": "b95d53df13d7c3e4",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k14": {
+  "tool": "coverage",
+  "params": {
+   "series": "GC.TAX.TOTL.GD.ZS"
+  },
+  "inputs": [
+   {
+    "code": "GC.TAX.TOTL.GD.ZS",
+    "sha256": "897e12c56a7c6880818f77dc024db7adb4da1a550bda8def25b6d063757ca2b6",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 88,
+   "countries reporting 2001": 94,
+   "countries reporting 2002": 99,
+   "countries reporting 2003": 103,
+   "countries reporting 2004": 105,
+   "countries reporting 2005": 106,
+   "countries reporting 2006": 109,
+   "countries reporting 2007": 110,
+   "countries reporting 2008": 119,
+   "countries reporting 2009": 123,
+   "countries reporting 2010": 127,
+   "countries reporting 2011": 131,
+   "countries reporting 2012": 135,
+   "countries reporting 2013": 133,
+   "countries reporting 2014": 143,
+   "countries reporting 2015": 146,
+   "countries reporting 2016": 144,
+   "countries reporting 2017": 144,
+   "countries reporting 2018": 139,
+   "countries reporting 2019": 138,
+   "countries reporting 2020": 137,
+   "countries reporting 2021": 128,
+   "countries reporting 2022": 118,
+   "countries reporting 2023": 111,
+   "countries reporting 2024": 93,
+   "countries reporting in any year": 155
+  },
+  "summary": "Tax revenue (% of GDP): countries reporting by year 2000: 88, 2001: 94, 2002: 99, 2003: 103, 2004: 105, 2005: 106, 2006: 109, 2007: 110, 2008: 119, 2009: 123, 2010: 127, 2011: 131, 2012: 135, 2013: 133, 2014: 143, 2015: 146, 2016: 144, 2017: 144, 2018: 139, 2019: 138, 2020: 137, 2021: 128, 2022: 118, 2023: 111, 2024: 93; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, NAC, SAS, UMC, WLD",
+  "figure": null,
+  "digest": "f27befb9f79f1074",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k15": {
+  "tool": "compound-annual-growth-rate-over-a-chose",
+  "params": {
+   "series": "DT.TDS.DECT.EX.ZS",
+   "start_year": 2015,
+   "end_year": 2022
+  },
+  "inputs": [
+   {
+    "code": "DT.TDS.DECT.EX.ZS",
+    "sha256": "3dfdcdfd8323a61e1605df5c15fba03a33efc9ccdadb0b50fdee7b5d56373fb1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_with_both_years": 115.0,
+   "countries_skipped": 6.0,
+   "years_spanned": 7.0,
+   "coverage_met": "yes",
+   "median_cagr_pct": -0.09,
+   "mean_cagr_pct": 2.13,
+   "fastest_country": "Somalia, Fed. Rep.",
+   "fastest_cagr_pct": 132.49,
+   "slowest_country": "Mauritius",
+   "slowest_cagr_pct": -25.09,
+   "median_cagr_pct_region_ECS": -5.92,
+   "median_cagr_pct_region_MEA": 0.83,
+   "median_cagr_pct_region_SSF": 5.32,
+   "median_cagr_pct_region_LCN": -0.63,
+   "median_cagr_pct_region_SAS": 1.43,
+   "median_cagr_pct_region_EAS": 7.99
+  },
+  "summary": "Between 2015 and 2022, the median compound annual growth rate of DT.TDS.DECT.EX.ZS across 115 countries was -0.09 per cent a year. 6 countries lacked a positive value in one of the two years and are excluded. The rate is computed from end points only and ignores movement between them.",
+  "figure": null,
+  "digest": "b0e1a7c21e6e5137",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c25-4.k16": {
+  "tool": "compound-annual-growth-rate-over-a-chose",
+  "params": {
+   "series": "GC.REV.XGRT.GD.ZS",
+   "start_year": 2015,
+   "end_year": 2022
+  },
+  "inputs": [
+   {
+    "code": "GC.REV.XGRT.GD.ZS",
+    "sha256": "eaa7513133e3d5b1e140b88d9b96ccad1d02341bcfc04d7e702b69007928c930",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_with_both_years": 114.0,
+   "countries_skipped": 41.0,
+   "years_spanned": 7.0,
+   "coverage_met": "yes",
+   "median_cagr_pct": 0.21,
+   "mean_cagr_pct": 0.26,
+   "fastest_country": "Mauritius",
+   "fastest_cagr_pct": 11.66,
+   "slowest_country": "Ethiopia",
+   "slowest_cagr_pct": -9.21,
+   "median_cagr_pct_region_ECS": 0.07,
+   "median_cagr_pct_region_SSF": 0.43,
+   "median_cagr_pct_region_LCN": 0.76,
+   "median_cagr_pct_region_EAS": -1.01,
+   "median_cagr_pct_region_MEA": 0.91
+  },
+  "summary": "Between 2015 and 2022, the median compound annual growth rate of GC.REV.XGRT.GD.ZS across 114 countries was 0.21 per cent a year. 41 countries lacked a positive value in one of the two years and are excluded. The rate is computed from end points only and ignores movement between them.",
+  "figure": null,
+  "digest": "792d6a0a3baf74f5",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ }
+}

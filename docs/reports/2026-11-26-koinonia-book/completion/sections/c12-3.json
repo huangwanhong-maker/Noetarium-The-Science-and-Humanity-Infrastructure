@@ -1,0 +1,120 @@
+{
+ "text": "The urban population continued to grow as its annual growth rate slowed. The World Bank's population estimates and the United Nations urban shares put the World total at 4,049,873,449 urban residents in 2015 and 4,750,578,960 in 2025. Over those same dates the estimated annual growth rate moved from 2.14% to 1.36%. The latter observations describe the pace around each endpoint. They are distinct from the cumulative change over the intervening years. A slowing pace on a very large and still growing base leaves cities with substantial additions to the number of people requiring homes, water, transport, schools and accessible public space.\n\nThe geographical distribution of the additions matters to the agencies that must plan for them. In Sub-Saharan Africa annual urban growth stood at 3.91% at the opening observation and 3.58% at the closing one. Across the interval the average estimated annual addition was 18,202,668 residents in Sub-Saharan Africa, compared with 22,046,910 in East Asia & Pacific and 70,070,551 in the world. These quantities are endpoint differences divided by the years spanned; population growth need not have been uniform from year to year. A regional slowing of the annual rate is therefore consistent with expanding demand for services. The requirements of an individual city will depend on the location, household composition and existing level of provision in the areas where that expansion occurs. A settlement with unused network capacity faces a different investment decision from one extending into areas beyond the reach of its current system.\n\nEurope & Central Asia recorded 0.56% annual urban growth in the closing year. The regional percentage indicates a slower pace than in Sub-Saharan Africa. Both regions contain individual municipalities that may grow much faster or more slowly than their neighbours. The geographical unit changes the question: growth in a metropolitan area can include a movement of households out of its central municipality, and a decline in the central municipality can coincide with growth across the surrounding labour market. A regional comparison becomes more actionable when the responsible authority can identify whether new residents are concentrated along existing corridors, in satellite towns or in dispersed developments.\n\nIncome groups furnish another comparison. The Low income aggregate recorded 3.35% urban growth in 2015 and 3.92% in 2025. This group shows a rise in the rate while the World aggregate shows a decline. Group values describe the areas covered by the series and do not describe every country assigned to a group. A comparison by income group also cuts across the geographical classification. Adding this group's growth to an amount already calculated by region would count some of the same residents twice. The two forms of comparison are useful for different decisions, including regional co-operation on urban networks and the design of finance for municipalities with differing resources.\n\nThe spread of national growth rates relative to their mean widened in the comparison replicated by the guild. Its population-weighted Gini for the countries included rose from 0.295 in 2015 to 0.401 in 2025. The statistic describes differences among national urban growth rates, with countries weighted by population. It says nothing directly about the distribution of individual incomes or the allocation of infrastructure between neighbourhoods. Nor does it identify which countries contributed most of the absolute increase in urban population. That country contribution calculation would require national population estimates on consistent boundaries and their change over the interval. A small country can post a high growth rate while adding comparatively few urban residents.\n\nThe decomposition of the spread points to a further distinction. The share of the measured Theil dispersion associated with differences between regional means was 44.1% initially and 66.8% at the end. This describes the composition of inequality in the selected rates. It gives no share of the world's additional urban inhabitants assigned to a region. The comparison used 184 countries in the final year, a narrower base than the series of observed rates. Readers assessing regional differences need both the analytic sample and the underlying country coverage, particularly where a statistic handles zero or negative rates differently from a table of levels.\n\nLarge agglomerations also became more prominent in the world population. The modelled share living in agglomerations with more than a million inhabitants in the source's 2018 reference year rose from 23.0% to 25.3%. The denominator is everyone, urban and rural. These figures establish a growing demographic share for the category. They cannot identify the growth rate of a typical city above that threshold. The source follows a frame defined in its reference year; a city that newly becomes large after that reference year does not enter simply because it crosses the threshold. The later value is a projection from the source edition. A local boundary revision can also change which residents are assigned to the same urban area. Measuring growth across a fixed cohort of cities requires separately identified agglomerations with comparable boundaries.\n\nFor metropolitan governance, it is useful to distinguish expansion of a functional urban area from expansion of the institutions serving it. A water utility may serve several municipalities, while responsibility for planning permission or road maintenance stays within each municipality. Growth near a boundary can place the main service burden in a different jurisdiction from the one recording new buildings. The population series gives an indication of the scale of the planning task. A metropolitan investment decision also needs the geography of service catchments, expected demand, and places where residents or local councils can challenge assumptions. These observations would speak much more directly to the target's requirement for participatory and integrated settlement planning.\n\nThe joint analysis describes how closely countries' urban and rural growth rates were ranked. Across 205 countries, the rank correlation of urban and rural annual growth rates at the final observation was 0.689. The rank correlation of the changes in those rates across the interval was 0.201. Countries with high urban growth often also had high rural growth in the final cross-section, while the association between changes was weaker. A correlation across countries measures the alignment of ranks. It does not establish whether an individual moved from a rural to an urban area, or how much births, deaths, migration and reclassification each contributed to the urban count.\n\nThose components have practical consequences. A growing population of children creates different needs for schools and open space from those arising when adults move for work. Changes in the legal definition of an urban place may place existing residents under a new planning authority without adding a single dwelling. National statistical offices can document such changes when releasing the counts. Municipalities can then combine the demographic series with information about household structure, building occupancy and the extent of infrastructure networks. This would make it possible to trace the particular service duties associated with a recorded population increase and to distinguish them from changes in statistical treatment.\n\nThe growth series has broad coverage. The bench counted 217 countries represented in the closing estimates. That breadth enables a global description, although a country value remains an aggregate of places with different practices for classifying urban residents. Interpreting a reported annual rate also requires knowing whether the value is grounded in a recent enumeration, a post-census estimate or a revision. Where a new census changes earlier population estimates, planners should retain the previous vintage and describe the effect of the revision. Apparent acceleration between releases may otherwise represent a newly counted settlement or an updated baseline.\n\nThe target gives no preferred annual growth rate for cities, and fast growth by itself establishes neither successful planning nor its absence. The practical test is whether planning bodies can identify where residents are settling, connect that information to decisions about land and services, and include affected households in those decisions. A budget submission can show the population geography it used and explain how residents contributed to identifying priorities. An assessment of inclusion would then draw on service access, participation and the distribution of investment alongside the growth series. The demographic record sets the scale of the challenge and identifies where local investigation is especially important.",
+ "claims": [
+  {
+   "fact": "c12-3.r1: World 2015",
+   "value": "4,049,873,449"
+  },
+  {
+   "fact": "c12-3.r1: World 2025",
+   "value": "4,750,578,960"
+  },
+  {
+   "fact": "c12-3.r2: World 2015",
+   "value": "2.14"
+  },
+  {
+   "fact": "c12-3.r2: World 2025",
+   "value": "1.36"
+  },
+  {
+   "fact": "c12-3.r2: Sub-Saharan Africa 2015",
+   "value": "3.91"
+  },
+  {
+   "fact": "c12-3.r2: Sub-Saharan Africa 2025",
+   "value": "3.58"
+  },
+  {
+   "fact": "c12-3.r2: Europe & Central Asia 2025",
+   "value": "0.56"
+  },
+  {
+   "fact": "c12-3.r2: Low income 2015",
+   "value": "3.35"
+  },
+  {
+   "fact": "c12-3.r2: Low income 2025",
+   "value": "3.92"
+  },
+  {
+   "fact": "c12-3.r3: gini 2015",
+   "value": "0.295"
+  },
+  {
+   "fact": "c12-3.r3: gini 2025",
+   "value": "0.401"
+  },
+  {
+   "fact": "c12-3.r3: between-region share of Theil 2015",
+   "value": "44.1"
+  },
+  {
+   "fact": "c12-3.r3: between-region share of Theil 2025",
+   "value": "66.8"
+  },
+  {
+   "fact": "c12-3.r3: countries 2025",
+   "value": "184"
+  },
+  {
+   "fact": "c12-3.k1: World 2015",
+   "value": "23.0"
+  },
+  {
+   "fact": "c12-3.k1: World 2025",
+   "value": "25.3"
+  },
+  {
+   "fact": "c12-3.r4: countries",
+   "value": "205"
+  },
+  {
+   "fact": "c12-3.r4: spearman_level",
+   "value": "0.689"
+  },
+  {
+   "fact": "c12-3.r4: spearman_change",
+   "value": "0.201"
+  },
+  {
+   "fact": "c12-3.k2: countries reporting 2025",
+   "value": "217"
+  },
+  {
+   "fact": "c12-3.k5: observed_change_per_year",
+   "value": "18,202,668"
+  },
+  {
+   "fact": "c12-3.k4: observed_change_per_year",
+   "value": "22,046,910"
+  },
+  {
+   "fact": "c12-3.k3: observed_change_per_year",
+   "value": "70,070,551"
+  }
+ ],
+ "figures": [
+  "c12-3.r2",
+  "c12-3.r3",
+  "c12-3.k1"
+ ],
+ "gaps": "Growth is estimated from population and urban shares and does not separate demographic components or reclassification. The large-agglomeration series uses a reference-year frame and includes projections. No comparable city-level panel or direct measure of planning participation is available here.",
+ "series": [
+  "SP.URB.TOTL",
+  "SP.URB.GROW",
+  "SP.RUR.TOTL.ZG",
+  "EN.URB.MCTY.TL.ZS"
+ ],
+ "proposals": [
+  "National statistical offices should release comparable settlement boundaries and flag reclassification when revising urban population estimates, so demographic additions can be distinguished from changes in statistical coverage.",
+  "Metropolitan planning bodies should map population additions against service catchments and publish how affected residents informed spending priorities, since aggregate growth rates cannot show whether planning is inclusive.",
+  "Custodian agencies should show the reference year used to define large agglomerations, publish projections separately from historical estimates, and provide individual city series where possible."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

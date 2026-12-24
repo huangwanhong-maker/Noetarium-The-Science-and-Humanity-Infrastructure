@@ -1,0 +1,83 @@
+{
+ "digest": "96289186dd35d8f1",
+ "body": {
+  "text": "Europe & Central Asia saw lower poverty at the World Bank's societal poverty line and a lower probability of premature death from major noncommunicable diseases at the end of the available regional series. The question of who shared in income growth is harder to answer for the region. The series describing growth among poorer households is tied to pairs of national surveys and provides no regional estimate. Romania illustrates what can be learnt when household survey measures are kept in their national context. Its experience gives a reference for interpretation without standing in for the rest of the region.\n\nAt the societal poverty line, 15.7% of the regional population lived in poverty in 2015, falling to 14.2% in 2024. The world figures were 27.9% and 24.4% over the same period. The societal measure recognises that the resources needed to participate in society can differ as typical living standards change. It therefore addresses a different question from simply applying one national government’s threshold across the region. A decline in this headcount can be read as a reduction in poverty under this particular definition. It does not count the proportion living in poverty in all its dimensions according to national definitions, which is the measure specified by the goal.\n\nRomania's national poverty headcount moved from 25.3% in 2015 to 18.4% in 2024. Comparing Romania's own headcount over time preserves the national policy context, subject to continuity in the definition and the survey. The exercise could be repeated for other countries with appropriate documentation. Adding together national headcounts without examining the underlying thresholds would obscure differences in the standards used, as well as differences in population. The published regional societal ratio and the national illustration are thus complementary readings. Each tells the reader which threshold is being applied and to whom.\n\nFor distribution, the national survey series gives an annualised real growth rate of 11.9% for per-person consumption or income among the bottom two fifths of Romania's population in the survey interval labelled 2023. That date identifies the endpoint assigned to an interval. It does not turn the observation into growth over a single calendar year. The target compares growth for this group with growth for the whole population. A positive rate for the group is compatible with a narrowing or a widening of relative disparities, depending on the rate for the population as a whole. Assessing the comparison requires each group’s rate from the same surveys and the same welfare measure.\n\nThe regional probability of dying between the thirtieth and seventieth birthdays from cardiovascular disease, cancer, diabetes or chronic respiratory disease fell from 17.5% in 2015 to 15.7% in 2021. The world estimate at the end of this interval was 18.3%. The regional figure describes a population-level mortality risk over a defined age range. An individual family's experience, or the risk associated with a particular diagnosis, cannot be inferred from it. The reduction is in the direction the target seeks. The regional series ends before the latest poverty estimate, and the evidence supplies no test of whether changes in household resources caused the change in mortality.\n\nThe household surveys also have a different reporting rhythm from the mortality estimates. Only 3 countries worldwide have an entry for the poorer group's growth in 2025. The mortality series contains 185 national values in 2021. These counts reflect what is present in each year on the international shelf. They are a reason to disclose the surveys used and their intervals, especially before interpreting the experience of the last reporters as representative of other countries. The count of mortality estimates also says little about how many deaths were registered directly in a given country or how their causes were assigned.\n\nA country assessing these commitments together would gain most from an account that lets the reader follow households and health risks on their own terms. Publishing growth for the bottom group and the whole population from a common survey pair would resolve the principal ambiguity in the income comparison. Publishing mortality by sex, age, cause and area would allow health planners to locate persistent risks. A subsequent analysis could then ask whether social and health disadvantages coincide, with the geography and dates of the records matched explicitly.",
+  "claims": [
+   {
+    "fact": "c20-1.k2: Europe & Central Asia 2015",
+    "value": "15.7"
+   },
+   {
+    "fact": "c20-1.k2: Europe & Central Asia 2024",
+    "value": "14.2"
+   },
+   {
+    "fact": "c20-1.k2: World 2015",
+    "value": "27.9"
+   },
+   {
+    "fact": "c20-1.k2: World 2024",
+    "value": "24.4"
+   },
+   {
+    "fact": "c20-1.k5: base_value",
+    "value": "25.3"
+   },
+   {
+    "fact": "c20-1.k5: latest_value",
+    "value": "18.4"
+   },
+   {
+    "fact": "c20-1.k6: latest_value",
+    "value": "11.9"
+   },
+   {
+    "fact": "c20-1.k3: Europe & Central Asia 2015",
+    "value": "17.5"
+   },
+   {
+    "fact": "c20-1.k3: Europe & Central Asia 2021",
+    "value": "15.7"
+   },
+   {
+    "fact": "c20-1.k3: World 2021",
+    "value": "18.3"
+   },
+   {
+    "fact": "c20-1.k4: countries reporting 2025",
+    "value": "3"
+   },
+   {
+    "fact": "c20-1.k3: countries reporting 2021",
+    "value": "185"
+   }
+  ],
+  "figures": [
+   "c20-1.k2",
+   "c20-1.k3"
+  ],
+  "proposals": [
+   "National statistical offices should publish whole-population and bottom-group growth for the same survey pairs, with the welfare concept and fieldwork dates shown.",
+   "Health authorities should accompany the regional risk with national cause-specific and age-specific estimates and describe registration coverage."
+  ],
+  "gaps": "National poverty lines, societal poverty and survey-interval growth measure distinct aspects of deprivation. No regional bottom-group growth measure or matched individual income and mortality record is available here.",
+  "series": [
+   "SI.POV.NAHC",
+   "SI.POV.SOPO",
+   "SH.DYN.NCOM.ZS",
+   "SI.SPR.PC40.ZG"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 701,
+  "claims": 12
+ }
+}

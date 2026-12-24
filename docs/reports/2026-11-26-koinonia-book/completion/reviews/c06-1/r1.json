@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 7 and 8",
+   "what": "The spread run uses total-population weights. There is no unweighted comparator or female-population weighting. Retain the 61.8% between-region share and remove the claim that women?s inequality and its regional component exceed the unweighted measures."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "5e5bff7711dc0aad"
+}

@@ -1,0 +1,117 @@
+{
+ "digest": "24af637cf5d79419",
+ "body": {
+  "text": "The shelf cannot supply a verified count of countries in debt distress. It records debt stocks, debt service, interest and reserve ratios. It contains no dated country classification distinguishing present distress from risk of future distress. A count derived by applying a convenient threshold to one of these ratios would answer a different question. The available observations can identify countries or groups facing rising debt-service pressure, show which resources are used as the denominator, and indicate where a fuller assessment is especially important. A formal count requires the actual assessments, an explicit country universe and a common reporting date.\n\nA directional comparison provides a concrete illustration. The bench assessed 119 countries with sufficient observations on total external debt service relative to exports of goods and services and primary income. Under a reading that favours a reduction in that ratio, 67 countries fell in the regression class and 39 in the strongest favourable class. The former represented 48.9% of the population of assessed countries and the latter 23.7%. Neither tally is a distress count. Classes describe changes over the available interval. Population shares refer to residents of countries in each class and do not estimate how many people experienced a particular loss.\n\nThe choice of direction has a limited economic rationale. If other conditions are held constant, using a smaller share of external earnings to make debt payments leaves more foreign income available for other uses. Yet a falling ratio can occur because payments were deferred or because the borrower entered arrears. A rising ratio may reflect repayment of a large obligation as agreed or a temporary decline in exports. The shelf measures payments actually made, covering principal and interest on long-term external debt and the other components specified in the series. Payments due, amounts rescheduled and arrears need to be distinguished before interpreting a low or falling observed burden as improved capacity.\n\nIn the Low income aggregate the debt-service-to-exports ratio fell from 10.2% in 2015 to 8.4% in 2025. In the same group external debt stocks rose from 39.4% to 42.3% of gross national income. These observations can coexist. Outstanding debt is a stock relative to the size of the economy, while debt service concerns payments during a period relative to external earnings. Longer maturities, changes in interest rates or grace periods can change the relationship between a stock and current payments. To determine which mechanism mattered, an analyst would need the composition and contractual terms of the underlying portfolio.\n\nLower middle income followed a different pattern. External debt service rose from 11.9% of export-related earnings to 14.0%. External debt stocks moved from 26.8% to 30.3% of gross national income. The group ratios identify increased measures of financial pressure on both definitions. They do not establish that the representative country was unable to pay. A few large economies can materially influence a group aggregate. The distribution across countries and the schedules facing each borrower matter more to a count of countries than the direction of the group total.\n\nShort-term debt relative to total reserves gives a view of potential liquidity pressure. In Sub-Saharan Africa this ratio increased from 50.4% in 2015 to 56.1% in 2024. That does not mean the whole short-term stock came due on the same date or that every unit of recorded reserves was available to pay the borrower concerned. Some obligations can roll over, some are private, and usable reserves depend on the authorities and circumstances involved. A dated maturity calendar, currency breakdown and evidence on refinancing conditions would give a better picture of the cash needed at particular times.\n\nGovernment interest payments as a share of revenue describe a separate constraint. In South Asia the published aggregate rose from 22.8% to 43.9%. This concerns government revenue and interest payments within the fiscal reporting perimeter. The external debt-service indicator concerns external obligations and uses exports and primary income as its denominator. Neither should be subtracted from the other or read as an alternative estimate of the same liability. A government could face substantial domestic interest costs while its country has a manageable near-term external payment schedule. Conversely a shortage of foreign currency could affect private or public external borrowers without appearing immediately in a government interest ratio.\n\nCoverage differs. The external debt-service-to-exports series has 112 reporting countries at its final date, against 115 for the debt-stock-to-income series. The short-term debt and reserve ratio covers 96 countries in its final year. The larger pool for the trend classification includes countries with usable observations during the interval even if they lack a value at the very end. These country counts are evidence on the reach of the measures. Missing values do not imply an absence of debt or a favourable assessment, and an assessment drawn from only these records could omit governments facing serious data constraints.\n\nA distress assessment must specify which liabilities and which borrower it covers. Central government liabilities are distinct from broader public-sector debt, public guarantees and the external borrowing of private firms. A guarantee may generate no cash payment until it is called, while losses in a public enterprise can create significant exposure for a government. The currency of the debt and the resources available in that currency also matter. An apparently stable nominal debt stock can entail a larger domestic currency obligation following depreciation. Transparent reporting of guarantees, arrears, repayment terms and institutional coverage helps explain why the same headline ratio can accompany different assessments.\n\nAssessing future sustainability also requires assumptions about output, revenue, exports, borrowing costs and access to finance. A baseline projection may allow obligations to be met while a plausible shock creates serious difficulty. A classification of high risk under such an assessment differs from an observation that a government is already unable to meet obligations as agreed. Combining the two in a single count without distinguishing them would obscure both the event and the preventive policy question. A public table should identify the assessment date, framework, risk category, whether distress is already present and whether a previous assessment has been superseded.\n\nThe target calls for coordinated action on financing, relief and restructuring where appropriate. The figures here can inform the choice of questions for that coordination. Debt managers can publish payment calendars and identify periods of concentrated refinancing. Creditor and borrower records can be reconciled to identify differences in recorded stocks and terms. Fiscal authorities can show how scheduled payments interact with revenues, budget execution and planned essential services. These actions establish a common factual base. An inference that a specific restructuring is required, or that a particular relief amount will restore sustainability, needs the full borrower assessment and the terms under consideration.\n\nA reliable answer to the count question would also state its denominator. It might cover all countries assessed under a specified framework as of a particular date, or distinguish frameworks for different categories of borrower. An older assessment should carry its vintage, and a country with no current assessment should be shown as unassessed. Changes from one release to another could then be separated into countries entering or leaving distress, changes in framework coverage and updates to dated classifications. Without those distinctions, an apparent fall in the count could be caused by a country leaving the published sample.\n\nFor readers of the goals, the immediate result is a map of financial pressures with pronounced differences across groups and indicators. It is sufficient to show why debt-service capacity deserves attention alongside the size of outstanding debt. It leaves the number of countries in distress unverified. Providing dated assessments alongside the underlying service, stock, fiscal and liquidity measures would let readers see both the classification and the particular evidence on which it rests, while preserving the distinct meanings of rising risk, actual repayment difficulty and a change in a statistical ratio.\n\nWhere an authority publishes new information after a restructuring, it should preserve the old payment schedule and the revised schedule separately. That makes it possible to tell a reduction in obligations from a postponement and to compare observed payments with the terms that actually applied. The distinction can be consequential for the near-term fiscal budget even when a headline debt stock changes little.",
+  "claims": [
+   {
+    "fact": "c27-4.k5: countries assessed",
+    "value": "119"
+   },
+   {
+    "fact": "c27-4.k5: countries regression",
+    "value": "67"
+   },
+   {
+    "fact": "c27-4.k5: countries on track or target met",
+    "value": "39"
+   },
+   {
+    "fact": "c27-4.k5: population share regression",
+    "value": "48.9"
+   },
+   {
+    "fact": "c27-4.k5: population share on track or target met",
+    "value": "23.7"
+   },
+   {
+    "fact": "c27-4.k1: Low income 2015",
+    "value": "10.2"
+   },
+   {
+    "fact": "c27-4.k1: Low income 2025",
+    "value": "8.4"
+   },
+   {
+    "fact": "c27-4.k2: Low income 2015",
+    "value": "39.4"
+   },
+   {
+    "fact": "c27-4.k2: Low income 2025",
+    "value": "42.3"
+   },
+   {
+    "fact": "c27-4.k1: Lower middle income 2015",
+    "value": "11.9"
+   },
+   {
+    "fact": "c27-4.k1: Lower middle income 2025",
+    "value": "14.0"
+   },
+   {
+    "fact": "c27-4.k2: Lower middle income 2015",
+    "value": "26.8"
+   },
+   {
+    "fact": "c27-4.k2: Lower middle income 2025",
+    "value": "30.3"
+   },
+   {
+    "fact": "c27-4.k7: Sub-Saharan Africa 2015",
+    "value": "50.4"
+   },
+   {
+    "fact": "c27-4.k7: Sub-Saharan Africa 2024",
+    "value": "56.1"
+   },
+   {
+    "fact": "c27-4.k3: South Asia 2015",
+    "value": "22.8"
+   },
+   {
+    "fact": "c27-4.k3: South Asia 2023",
+    "value": "43.9"
+   },
+   {
+    "fact": "c27-4.k4: countries reporting 2025",
+    "value": "112"
+   },
+   {
+    "fact": "c27-4.k6: countries reporting 2025",
+    "value": "115"
+   },
+   {
+    "fact": "c27-4.k7: countries reporting 2024",
+    "value": "96"
+   }
+  ],
+  "figures": [
+   "c27-4.k1",
+   "c27-4.k2",
+   "c27-4.k5"
+  ],
+  "gaps": "The shelf provides no dated register of official distress ratings or comparable record of arrears and restructuring status. National reporting is incomplete, borrower and denominator coverage varies, and trends in actual payments cannot distinguish successful repayment from deferral without contractual information.",
+  "series": [
+   "DT.TDS.DECT.EX.ZS",
+   "DT.DOD.DECT.GN.ZS",
+   "GC.XPN.INTP.RV.ZS",
+   "DT.DOD.DSTC.IR.ZS"
+  ],
+  "proposals": [
+   "Debt management offices should publish amounts due, paid, rescheduled and in arrears by borrower, currency and maturity, since payment ratios alone can fall for different reasons.",
+   "Custodian agencies should publish a dated country table of distress and risk classifications with the assessment framework, eligible denominator and unassessed countries identified.",
+   "Finance ministries and creditors should reconcile guarantees, short-term obligations and fiscal interest commitments before using group ratios to infer a need for restructuring."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1356,
+  "claims": 20
+ }
+}

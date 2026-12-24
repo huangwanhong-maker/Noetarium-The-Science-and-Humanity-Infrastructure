@@ -1,0 +1,142 @@
+{
+ "digest": "05fcf0d5c49d622a",
+ "body": {
+  "text": "The world rate of intentional homicide fell from 5.9 in 2015 to 5.2 in 2023, measured as deaths per hundred thousand people. Battle-related deaths followed different paths across the regions for which observations are available. The shelf gives no world aggregate for the battle series. A conclusion about a decline in the recorded homicide rate is therefore possible, while the two series together leave the direction of total worldwide violent mortality unresolved. The target calls for reductions in all forms of violence and related death rates. It gives no numerical pace against which to declare that the observed decline was sufficient.\n\nSex-specific homicide rates show where some of the world change occurred. The rate for males moved from 9.6 to 8.3 deaths per hundred thousand males, while the rate for females moved from 2.2 to 2.1 per hundred thousand females. The male rate was higher at both dates and fell further in absolute rate units. These are rates within each population. Averaging them without the corresponding population counts would assign the same weight to each group regardless of its size. Differences in reporting can also matter when comparing the separate series with the overall rate.\n\nThere are considerable regional differences behind the world result. In Latin America & Caribbean, recorded homicide fell from 22.7 to 19.7 per hundred thousand people. In Sub-Saharan Africa the corresponding pair was 14.3 and 12.2. Europe & Central Asia moved from 3.3 to 2.1. Each of these series ended lower than it began. Their levels nevertheless remained quite different, and a regional decline supplies no assurance that every country or locality within the region experienced it.\n\nThe sex-specific comparisons vary within those regions too. The male homicide rate in Latin America & Caribbean stood at 36.0 at its latest observation, compared with 4.0 for females, each measured against its own population. A lower recorded female rate cannot reveal the setting of the deaths, the victim's relationship to the perpetrator or the visibility of unrecorded cases. Conversely, the high male rate provides no age breakdown. Such distinctions matter when identifying which services or preventive measures to evaluate. The rates alone cannot establish the effect of a particular policy.\n\nCountry coverage narrowed markedly towards the end of the homicide series. There were 130 reporting countries at the baseline, 129 in 2020 and 83 at the end. The final count was 81 for the female series and 82 for the male series. The world values are published aggregates observed alongside this uneven national reporting record. An absent country return and a reported value of zero carry different meanings. A check on the direction of change would compare a consistent set of national reporters, disclose its population coverage and retain the full aggregate for comparison. The declining number of available returns is a reason to investigate the estimates and their uncertainty.\n\nThe battle-related series uses a count of people. For Middle East, North Africa, Afghanistan & Pakistan, the available count fell from 89,743 in the baseline year to 31,093 at the later endpoint. East Asia & Pacific moved in the opposite direction, from 1,263 to 2,772. These figures describe the battle deaths entering their respective aggregates. They do not measure the likelihood of a randomly selected resident dying, and comparison of their absolute levels is sensitive to the size of the populations represented.\n\nSub-Saharan Africa's battle aggregate illustrates another dating issue. Its first returned endpoint is 2020, with 29,616 deaths. The subsequent endpoint in 2024 records 17,438. This is a decrease over the observed interval. It would be misleading to place these values in the same baseline and end-year columns as the other regional pairs without marking the different dates. A comparison of regions over a common interval would require observations at both common dates and clear rules about any missing years. Counting an absent regional value as zero would create a spurious baseline and possibly reverse the apparent direction of change.\n\nOnly 41 countries have a national observation in the final battle year. This count has a different interpretation from reporting coverage for routine mortality statistics. Event-based series may contain observations where qualifying events were identified. A missing row could reflect features of the series' inclusion rule as well as gaps in observation. Before constructing a global total, a statistician would need to establish which areas were monitored, distinguish no qualifying event from unknown status, reconcile geographically shared events and retain source uncertainty. Imputing zeros to every economy with a missing row would settle those questions by assumption.\n\nCombining the homicide and battle columns would raise further problems even if all the missing returns could be recovered. One series measures deaths relative to population and the other counts deaths. Their event definitions and geographical assignment would have to be reconciled, including the treatment of cases that might appear in both sources. Population changes matter when converting counts into rates. Displacement can alter the number of residents at risk and the place in which a death is registered. These matters influence the interpretation of a death rate without changing the fact that each recorded death represents a person.\n\nA practical record of progress would preserve the original observations and present them on parallel pages with dates, definitions and reporting coverage. Civil registration, health and justice authorities could compare homicide cases under agreed confidentiality protections and document the reasons for unresolved differences. Conflict mortality compilers could provide geographical coverage and uncertainty alongside their event-based counts. The reduction in the published world homicide rate and the opposing regional changes in battle deaths would then remain visible while readers could judge more precisely which parts of the wider violence target had evidence behind them.",
+  "claims": [
+   {
+    "fact": "c17-1.k1: World 2015",
+    "value": "5.9"
+   },
+   {
+    "fact": "c17-1.k1: World 2023",
+    "value": "5.2"
+   },
+   {
+    "fact": "c17-1.k3: World 2015",
+    "value": "9.6"
+   },
+   {
+    "fact": "c17-1.k3: World 2023",
+    "value": "8.3"
+   },
+   {
+    "fact": "c17-1.k2: World 2015",
+    "value": "2.2"
+   },
+   {
+    "fact": "c17-1.k2: World 2023",
+    "value": "2.1"
+   },
+   {
+    "fact": "c17-1.k1: Latin America & Caribbean 2015",
+    "value": "22.7"
+   },
+   {
+    "fact": "c17-1.k1: Latin America & Caribbean 2023",
+    "value": "19.7"
+   },
+   {
+    "fact": "c17-1.k1: Sub-Saharan Africa 2015",
+    "value": "14.3"
+   },
+   {
+    "fact": "c17-1.k1: Sub-Saharan Africa 2023",
+    "value": "12.2"
+   },
+   {
+    "fact": "c17-1.k1: Europe & Central Asia 2015",
+    "value": "3.3"
+   },
+   {
+    "fact": "c17-1.k1: Europe & Central Asia 2023",
+    "value": "2.1"
+   },
+   {
+    "fact": "c17-1.k3: Latin America & Caribbean 2023",
+    "value": "36.0"
+   },
+   {
+    "fact": "c17-1.k2: Latin America & Caribbean 2023",
+    "value": "4.0"
+   },
+   {
+    "fact": "c17-1.k5: countries reporting 2015",
+    "value": "130"
+   },
+   {
+    "fact": "c17-1.k5: countries reporting 2020",
+    "value": "129"
+   },
+   {
+    "fact": "c17-1.k5: countries reporting 2023",
+    "value": "83"
+   },
+   {
+    "fact": "c17-1.k2: countries reporting 2023",
+    "value": "81"
+   },
+   {
+    "fact": "c17-1.k3: countries reporting 2023",
+    "value": "82"
+   },
+   {
+    "fact": "c17-1.k4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "89,743"
+   },
+   {
+    "fact": "c17-1.k4: Middle East, North Africa, Afghanistan & Pakistan 2023",
+    "value": "31,093"
+   },
+   {
+    "fact": "c17-1.k4: East Asia & Pacific 2015",
+    "value": "1,263"
+   },
+   {
+    "fact": "c17-1.k4: East Asia & Pacific 2023",
+    "value": "2,772"
+   },
+   {
+    "fact": "c17-1.k4: Sub-Saharan Africa 2020",
+    "value": "29,616"
+   },
+   {
+    "fact": "c17-1.k4: Sub-Saharan Africa 2024",
+    "value": "17,438"
+   },
+   {
+    "fact": "c17-1.k6: countries reporting 2024",
+    "value": "41"
+   }
+  ],
+  "series": [
+   "VC.IHR.PSRC.P5",
+   "VC.IHR.PSRC.FE.P5",
+   "VC.IHR.PSRC.MA.P5",
+   "VC.BTL.DETH"
+  ],
+  "figures": [
+   "c17-1.k1",
+   "c17-1.k4"
+  ],
+  "proposals": [
+   "National statistical offices should publish the population and national coverage of homicide estimates, including matched-reporter comparisons and separately identified sex-specific returns.",
+   "Conflict mortality custodians should distinguish an observed zero from missing event coverage and present dates and uncertainty beside regional counts.",
+   "Justice and health authorities should reconcile homicide case definitions and publish aggregate evidence on unresolved differences while protecting identifying records."
+  ],
+  "gaps": "The battle series lacks a World aggregate and has different regional observation windows. Homicide reporting thins at the end. The series do not cover all violent deaths, identify causal effects of policies, or measure indirect mortality from conflict.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 942 words where about 1350 were asked"
+  ],
+  "words": 942,
+  "claims": 26
+ }
+}

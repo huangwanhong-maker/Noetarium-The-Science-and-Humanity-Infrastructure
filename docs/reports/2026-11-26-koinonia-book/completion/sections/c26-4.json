@@ -1,0 +1,161 @@
+{
+ "text": "Electricity reached a larger share of the world's population between 2015 and 2024, as did clean cooking. Carbon dioxide emissions per person changed little at world level, while total emissions rose. Those movements show that wider access and a reduction in total emissions did not coincide globally over this period. They do not establish the emissions required to connect the households still without service. The latter question depends on how electricity and cooking services are supplied, how much energy is used, and which existing fuels are displaced. A national carbon inventory combines these decisions with industrial production, transport and energy use by people who already had access.\n\nAt world level, electricity access rose from 86.9% to 91.9%, and access to clean fuels and technologies for cooking from 63.9% to 75.4%. The difference between those service levels matters for the meaning of universal energy access. A household may have an electricity connection yet lack affordable, dependable energy for cooking. The two shares cannot be multiplied or subtracted to identify households in that position without knowing their overlap. They measure coverage of services, not the consumption enabled by a new connection. Nor do they show whether the service was available throughout the day or within reach of a household's income.\n\nWorld carbon dioxide emissions excluding land use, land-use change and forestry were 4.698 tonnes per person in 2015 and 4.694 in 2024. The corresponding inventory totals rose from 36,293 to 39,633 million tonnes. For assessing energy policy the two measures answer different questions. Emissions per person permit a comparison across countries of very different sizes; absolute emissions measure the contribution to the flow of carbon dioxide covered by the inventory. An almost unchanged global per-person figure can coexist with a higher total as population grows. Neither series includes the full set of greenhouse gases. In particular, the figures here do not settle the climate consequences of replacing one kind of cooking fuel with another.\n\nHow closely did national changes in access and emissions coincide? Across 202 countries with matched observations for 2015 and 2024, the Spearman correlation between electricity access and emissions per person in 2024 was 0.704. The association of their changes was 0.319. Countries with more widespread access tended to have higher emissions per person. Countries that extended coverage more also tended to have larger increases, or smaller falls, in emissions per person, but the ordering was less consistent. The coefficient is a measure of ranks. It cannot be read as a percentage of emissions caused by electrification or as tonnes of carbon per household connected. A country already near universal access can have little measured coverage growth, even if electricity demand and emissions change greatly.\n\nFor clean cooking, the corresponding level association was 0.818 and the change association 0.410, across 186 countries. The stronger alignment of levels has a plausible practical interpretation. Cooking fuel markets, household incomes and electricity networks differ across countries in ways that can persist. Economies with widespread clean cooking may also have emissions-intensive activities quite unrelated to cooking. The analysis compares national series and does not follow stove replacements or fuel use in households. Moreover, fuels and technologies classified as clean for cooking are grouped by the service they provide and its implications for household pollution. This designation does not give every fuel the same carbon content. Comparing the two national series cannot identify the cleaner choice for a particular community.\n\nRegional figures show how differently access and emissions can move. In Sub-Saharan Africa electricity access rose from 39.2% to 55.1% between 2015 and 2024, while emissions per person fell from 0.822 to 0.701 tonnes. Total emissions over the same years rose from 833 to 896 million tonnes. A claim that access gains went together with emission cuts here therefore needs its denominator. The per-person figure fell while the region's overall contribution to the inventory grew. A regional aggregate also combines systems with different generation mixes. It cannot show that the places receiving new connections were the places where emissions per person fell.\n\nIn South Asia access rose from 86.5% to 99.8% while emissions per person rose from 1.557 to 1.980 tonnes. Clean cooking access increased from 45.3% to 74.3%. The two services approached universality at different paces, and neither gain can be assigned a share of the regional emissions increase from these data. In the High income group, by comparison, electricity access was already 99.4% at baseline. Emissions per person there fell from 11.07 to 9.75 tonnes. This is evidence about emissions in economies that began with extensive access. It supplies little direct evidence about the costs or emissions of reaching communities still without service.\n\nThe electricity mix offers another comparison. The renewable share of world electricity output rose from 23.0% in 2015 to 27.8% in 2021. Across 193 countries in that interval, the rank correlation between changes in the renewable generation share and changes in carbon dioxide emissions per person was -0.278. Countries with larger gains in renewable share tended to have smaller increases or larger declines in emissions per person. This association concerns a different interval from the access comparisons. A generation share can rise while fossil generation also grows if demand expands. Assessing the supply behind new connections would require actual generation by fuel, transfers of electricity across networks and the time pattern of the additional load.\n\nThe relevant readings of the goals follow from these distinctions. Universality is a benchmark for service coverage. A rising renewable share is a directional reading of a target that leaves the size of a substantial increase unspecified. Integrating climate measures into national policy is a commitment about planning; the national inventory measures an outcome alongside that commitment. It provides no numerical carbon allowance per household connected. An energy ministry assessing an extension can compare options that deliver the same hours and quality of service, keeping the assumed demand and displaced fuel explicit. The evidence here supports asking for that comparison. It does not supply the engineering or household observations needed to choose a technology for the places still waiting.\n\nThe tension is consequently measurable in more than one sense. National rankings show a positive, modest association between changes in coverage and emissions per person. World totals show rising emissions across a period of wider access. Regional experience demonstrates that electrically connecting a larger share of residents was compatible with falling emissions per person in at least one large region. Taken together these results argue for reporting carbon and coverage in parallel and for judging a particular investment against the service and energy supply it actually changes.",
+ "proposals": [
+  "Energy ministries should publish electricity access and clean cooking access alongside both total and per-person emissions. The Sub-Saharan Africa series gives different directions for the two emissions measures over an interval of wider access.",
+  "Utilities and development partners should compare electrification options at a common service level, recording the additional generation by fuel, operating hours and demand. Aggregate access correlations cannot give emissions per household connected.",
+  "Clean cooking programmes should record fuels displaced, actual stove use and affordability alongside the access indicator so that household health benefits and carbon effects can be evaluated separately."
+ ],
+ "gaps": "The inventories include emissions from the whole economy and exclude land use, land-use change and forestry. The access series give no volumes of electricity or fuel used by newly served households, and renewable generation shares do not identify which plants supplied them. The correlations have different reporting panels and endpoints and cannot identify causal effects or costs.",
+ "series": [
+  "EG.ELC.ACCS.ZS",
+  "EG.CFT.ACCS.ZS",
+  "EG.ELC.RNEW.ZS",
+  "EN.GHG.CO2.PC.CE.AR5",
+  "EN.GHG.CO2.MT.CE.AR5"
+ ],
+ "figures": [
+  "c26-4.k1",
+  "c26-4.k3",
+  "c26-4.k2"
+ ],
+ "claims": [
+  {
+   "fact": "c26-4.k1: World 2015",
+   "value": "86.9"
+  },
+  {
+   "fact": "c26-4.k1: World 2024",
+   "value": "91.9"
+  },
+  {
+   "fact": "c26-4.k3: World 2015",
+   "value": "63.9"
+  },
+  {
+   "fact": "c26-4.k3: World 2024",
+   "value": "75.4"
+  },
+  {
+   "fact": "c26-4.k2: World 2015",
+   "value": "4.698"
+  },
+  {
+   "fact": "c26-4.k2: World 2024",
+   "value": "4.694"
+  },
+  {
+   "fact": "c26-4.k8: World 2015",
+   "value": "36,293"
+  },
+  {
+   "fact": "c26-4.k8: World 2024",
+   "value": "39,633"
+  },
+  {
+   "fact": "c26-4.k5: countries",
+   "value": "202"
+  },
+  {
+   "fact": "c26-4.k5: spearman_level",
+   "value": "0.704"
+  },
+  {
+   "fact": "c26-4.k5: spearman_change",
+   "value": "0.319"
+  },
+  {
+   "fact": "c26-4.k6: spearman_level",
+   "value": "0.818"
+  },
+  {
+   "fact": "c26-4.k6: spearman_change",
+   "value": "0.410"
+  },
+  {
+   "fact": "c26-4.k6: countries",
+   "value": "186"
+  },
+  {
+   "fact": "c26-4.k1: Sub-Saharan Africa 2015",
+   "value": "39.2"
+  },
+  {
+   "fact": "c26-4.k1: Sub-Saharan Africa 2024",
+   "value": "55.1"
+  },
+  {
+   "fact": "c26-4.k2: Sub-Saharan Africa 2015",
+   "value": "0.822"
+  },
+  {
+   "fact": "c26-4.k2: Sub-Saharan Africa 2024",
+   "value": "0.701"
+  },
+  {
+   "fact": "c26-4.k8: Sub-Saharan Africa 2015",
+   "value": "833"
+  },
+  {
+   "fact": "c26-4.k8: Sub-Saharan Africa 2024",
+   "value": "896"
+  },
+  {
+   "fact": "c26-4.k1: South Asia 2015",
+   "value": "86.5"
+  },
+  {
+   "fact": "c26-4.k1: South Asia 2024",
+   "value": "99.8"
+  },
+  {
+   "fact": "c26-4.k2: South Asia 2015",
+   "value": "1.557"
+  },
+  {
+   "fact": "c26-4.k2: South Asia 2024",
+   "value": "1.980"
+  },
+  {
+   "fact": "c26-4.k3: South Asia 2015",
+   "value": "45.3"
+  },
+  {
+   "fact": "c26-4.k3: South Asia 2024",
+   "value": "74.3"
+  },
+  {
+   "fact": "c26-4.k1: High income 2015",
+   "value": "99.4"
+  },
+  {
+   "fact": "c26-4.k2: High income 2015",
+   "value": "11.07"
+  },
+  {
+   "fact": "c26-4.k2: High income 2024",
+   "value": "9.75"
+  },
+  {
+   "fact": "c26-4.k4: World 2015",
+   "value": "23.0"
+  },
+  {
+   "fact": "c26-4.k4: World 2021",
+   "value": "27.8"
+  },
+  {
+   "fact": "c26-4.k7: countries",
+   "value": "193"
+  },
+  {
+   "fact": "c26-4.k7: spearman_change",
+   "value": "-0.278"
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

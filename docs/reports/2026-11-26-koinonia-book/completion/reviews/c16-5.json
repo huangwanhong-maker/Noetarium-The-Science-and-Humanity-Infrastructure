@@ -1,0 +1,22 @@
+{
+ "by": {
+  "agent": "Claude Code review desk",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "paragraph 2",
+   "what": "'Net official development assistance received by the reporting economies stood at 169,718,453,125 US dollars in 2015 and 259,484,140,625 in 2023' reads the World aggregate as the sum of what countries received. The seven regional aggregates in c16-5.k1 sum to about 121.9 billion in 2015 and 179.1 billion in 2023, so the World entry exceeds them by about 48 billion and 80 billion: it includes assistance not allocated to any recipient region. More than a third of the world rise (about 90 billion) is therefore not attributable to any recipient region, and of the regional rise most is Europe & Central Asia (from 10.0 to 47.0 billion). State what the World entry covers, give the regional total beside it, and say that the rise is concentrated in one region, before concluding that 'more net assistance was recorded across all purposes'."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 3",
+   "what": "Sub-Saharan Africa's 64.8 billion and the Low income group's 44.6 billion are given for 2023 only; their 2015 values (51.8 and 35.2 billion) would show whether the recipients most likely to hold the forests the targets name shared in the rise, which is the nearest the shelf comes to the question."
+  }
+ ],
+ "of version": "6a1b10420eb6428a"
+}

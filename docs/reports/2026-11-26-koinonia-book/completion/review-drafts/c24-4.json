@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk 2", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraphs 1, 3 and 4", "what": "The fall in the regional tax ratio from 10.5% to 6.9% of GDP between 2015 and 2022 is large, and the worldwide count of countries reporting tax revenue fell over the same years from 146 to 118 (c24-4.k2). Paragraph 3 says in general that 'a change in the reporting countries can alter a regional observation', but the section never sets the two counts side by side or says that the region's own reporting may differ between the endpoints. Paragraph 1 opens with the decline as the finding; it should carry that condition, with the 2015 count stated."},
+  {"severity": "minor", "where": "paragraph 4", "what": "The section declines the comparison with the world at different dates but omits the one at a common date: in 2015 the region's tax ratio was 10.5% and the world's 14.0% (c24-4.k1: World 2015), and revenue excluding grants 12.3% against 23.6% (c24-4.k3)."},
+  {"severity": "minor", "where": "paragraph 8", "what": "Target 17.18 (data coverage, a third of the question) receives no reading for the region: the only fact is a worldwide count of statistical scores. The region's countries can be read one by one with the admitted required-pace tool; otherwise say plainly in the text that the section does not assess the region's statistical capacity."}
+ ]}

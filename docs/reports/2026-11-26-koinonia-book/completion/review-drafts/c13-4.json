@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 3", "what": "'a recent interval of declining average annual change in world waste methane' misdescribes c13-4.r7: its last segment, 2022 to 2024, has a mean annual change of -10.26 Mt CO2e, so the world level itself fell in those years after rising by 25.77 a year in 2006 to 2018. Say that the level fell from 2022, and that the world class is nonetheless regression because the 2024 level remains above 2015."},
+  {"severity": "minor", "where": "paragraph 3", "what": "The 163 countries in regression should carry their population weight (70.0% of the assessed population in c13-4.r3) and the 17 countries on track theirs (22.0%), so that the count is not read as covering people equally."},
+  {"severity": "minor", "where": "paragraph 4", "what": "Undernourishment's near-constant country count (166 or 167 in every year, 165 in 2023 and 2024) marks a modelled series whose latest years are estimates projected from earlier surveys; 'the underlying country coverage was 167 and 165' should be read as the model's reach, and the 2024 value as a provisional estimate."}
+ ]}

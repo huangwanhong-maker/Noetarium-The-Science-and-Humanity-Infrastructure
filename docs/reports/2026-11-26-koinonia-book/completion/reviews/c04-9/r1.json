@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 2 to 4 and 7",
+   "what": "Use 'attributed mortality rate' consistently. The air figure is age-standardised, and the analysis gives rates rather than death counts. The cited rates show where rates are high; they cannot show that most deaths occurred in those regions. The fivefold comparison should name both rate definitions."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "5630843a7f9e8a6e"
+}

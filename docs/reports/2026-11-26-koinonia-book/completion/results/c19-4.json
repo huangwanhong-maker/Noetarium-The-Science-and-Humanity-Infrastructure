@@ -1,0 +1,949 @@
+{
+ "c19-4.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "GC.TAX.TOTL.GD.ZS"
+  },
+  "inputs": [
+   {
+    "code": "GC.TAX.TOTL.GD.ZS",
+    "sha256": "897e12c56a7c6880818f77dc024db7adb4da1a550bda8def25b6d063757ca2b6",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 13.9991,
+   "World 2024": 13.8637,
+   "East Asia & Pacific 2015": 11.418,
+   "East Asia & Pacific 2022": 10.7664,
+   "Europe & Central Asia 2015": 19.198,
+   "Europe & Central Asia 2024": 19.6576,
+   "Latin America & Caribbean 2015": 13.6689,
+   "Latin America & Caribbean 2024": 14.7177,
+   "North America 2015": 11.2859,
+   "North America 2024": 11.0209,
+   "South Asia 2015": 10.498,
+   "South Asia 2022": 6.9462,
+   "Low income 2015": 9.9456,
+   "Low income 2016": 9.9256,
+   "Lower middle income 2015": 11.3642,
+   "Lower middle income 2018": 12.0938,
+   "Upper middle income 2015": 11.4184,
+   "Upper middle income 2024": 10.4122,
+   "High income 2015": 15.2851,
+   "High income 2024": 15.2635,
+   "countries reporting 2024": 93
+  },
+  "summary": "Tax revenue (% of GDP)\nWorld: 13.9991 (2015) -> 13.8637 (2024)\nEast Asia & Pacific: 11.418 (2015) -> 10.7664 (2022)\nEurope & Central Asia: 19.198 (2015) -> 19.6576 (2024)\nLatin America & Caribbean: 13.6689 (2015) -> 14.7177 (2024)\nNorth America: 11.2859 (2015) -> 11.0209 (2024)\nSouth Asia: 10.498 (2015) -> 6.9462 (2022)\nLow income: 9.9456 (2015) -> 9.9256 (2016)\nLower middle income: 11.3642 (2015) -> 12.0938 (2018)\nUpper middle income: 11.4184 (2015) -> 10.4122 (2024)\nHigh income: 15.2851 (2015) -> 15.2635 (2024)\ncountries reporting in 2024: 93",
+  "figure": {
+   "kind": "lines",
+   "title": "Tax revenue (% of GDP)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      11.123330538472928
+     ],
+     [
+      2006,
+      11.55252880986318
+     ],
+     [
+      2007,
+      12.080099508698327
+     ],
+     [
+      2008,
+      12.402269015022517
+     ],
+     [
+      2009,
+      12.047994535335667
+     ],
+     [
+      2010,
+      11.841032188841002
+     ],
+     [
+      2011,
+      12.029203553962896
+     ],
+     [
+      2012,
+      12.073622112410344
+     ],
+     [
+      2013,
+      11.905397552190944
+     ],
+     [
+      2014,
+      11.673470667937744
+     ],
+     [
+      2015,
+      11.418023914281791
+     ],
+     [
+      2016,
+      11.31641846712299
+     ],
+     [
+      2017,
+      11.55814765458837
+     ],
+     [
+      2018,
+      11.469771877747709
+     ],
+     [
+      2019,
+      11.086919476591829
+     ],
+     [
+      2020,
+      10.625219598508629
+     ],
+     [
+      2021,
+      10.76391800949893
+     ],
+     [
+      2022,
+      10.766358520280502
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      19.921558781479703
+     ],
+     [
+      2001,
+      19.621202105580096
+     ],
+     [
+      2002,
+      19.11783764061591
+     ],
+     [
+      2003,
+      18.893281321051116
+     ],
+     [
+      2004,
+      18.907522828849157
+     ],
+     [
+      2005,
+      19.53164021871321
+     ],
+     [
+      2006,
+      19.818896163443597
+     ],
+     [
+      2007,
+      20.023297819098453
+     ],
+     [
+      2008,
+      19.63987613987994
+     ],
+     [
+      2009,
+      18.5368851516176
+     ],
+     [
+      2010,
+      18.914003381504372
+     ],
+     [
+      2011,
+      19.134136199593353
+     ],
+     [
+      2012,
+      19.22341579372767
+     ],
+     [
+      2013,
+      19.468001899762168
+     ],
+     [
+      2014,
+      19.47326148336475
+     ],
+     [
+      2015,
+      19.19796839730432
+     ],
+     [
+      2016,
+      19.092975110659722
+     ],
+     [
+      2017,
+      19.27334016111057
+     ],
+     [
+      2018,
+      19.402879834985313
+     ],
+     [
+      2019,
+      19.326159435035677
+     ],
+     [
+      2020,
+      19.005997500021714
+     ],
+     [
+      2021,
+      19.579626008831916
+     ],
+     [
+      2022,
+      19.66848043820215
+     ],
+     [
+      2023,
+      19.575170012740497
+     ],
+     [
+      2024,
+      19.657620322852814
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      13.054488359123981
+     ],
+     [
+      2011,
+      13.544286331979846
+     ],
+     [
+      2012,
+      13.233063724903886
+     ],
+     [
+      2013,
+      13.221014342712841
+     ],
+     [
+      2014,
+      13.138533442833078
+     ],
+     [
+      2015,
+      13.668940461086024
+     ],
+     [
+      2016,
+      13.722924124288111
+     ],
+     [
+      2017,
+      13.392877351358694
+     ],
+     [
+      2018,
+      13.495197738766244
+     ],
+     [
+      2019,
+      13.456685050303363
+     ],
+     [
+      2020,
+      13.112728034142174
+     ],
+     [
+      2021,
+      13.95256389115012
+     ],
+     [
+      2022,
+      14.272874843371183
+     ],
+     [
+      2023,
+      14.05578948784247
+     ],
+     [
+      2024,
+      14.717704835542657
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      13.131898201269404
+     ],
+     [
+      2001,
+      12.056102888298554
+     ],
+     [
+      2002,
+      10.167656576994244
+     ],
+     [
+      2003,
+      9.718390317589465
+     ],
+     [
+      2004,
+      9.8625257573734
+     ],
+     [
+      2005,
+      10.90522116162435
+     ],
+     [
+      2006,
+      11.48443336363809
+     ],
+     [
+      2007,
+      11.464468625351515
+     ],
+     [
+      2008,
+      10.456671663979536
+     ],
+     [
+      2009,
+      8.27925029193916
+     ],
+     [
+      2010,
+      8.833829876890926
+     ],
+     [
+      2011,
+      9.732302928325675
+     ],
+     [
+      2012,
+      9.92618198663887
+     ],
+     [
+      2013,
+      10.559550629368786
+     ],
+     [
+      2014,
+      10.97732380260905
+     ],
+     [
+      2015,
+      11.285876090053879
+     ],
+     [
+      2016,
+      10.994707865928367
+     ],
+     [
+      2017,
+      11.598493588362588
+     ],
+     [
+      2018,
+      10.196611222230215
+     ],
+     [
+      2019,
+      10.128702182110414
+     ],
+     [
+      2020,
+      10.432100834818232
+     ],
+     [
+      2021,
+      11.612760479682583
+     ],
+     [
+      2022,
+      12.703722092062902
+     ],
+     [
+      2023,
+      10.88414727414286
+     ],
+     [
+      2024,
+      11.020918178603688
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      9.021051642099183
+     ],
+     [
+      2001,
+      8.18722566659978
+     ],
+     [
+      2002,
+      8.69362897701967
+     ],
+     [
+      2003,
+      9.051146841746029
+     ],
+     [
+      2004,
+      9.49094289846787
+     ],
+     [
+      2005,
+      9.957285114536418
+     ],
+     [
+      2006,
+      10.891826537885272
+     ],
+     [
+      2007,
+      11.736228262125266
+     ],
+     [
+      2008,
+      10.780894083744691
+     ],
+     [
+      2009,
+      9.742140118884025
+     ],
+     [
+      2010,
+      10.231549127099825
+     ],
+     [
+      2011,
+      10.099425327310863
+     ],
+     [
+      2012,
+      10.68229955163862
+     ],
+     [
+      2013,
+      10.834586500541086
+     ],
+     [
+      2014,
+      9.925036474165061
+     ],
+     [
+      2015,
+      10.498012786115469
+     ],
+     [
+      2016,
+      10.914723037219742
+     ],
+     [
+      2017,
+      11.124737259984043
+     ],
+     [
+      2018,
+      11.732826921234086
+     ],
+     [
+      2022,
+      6.946151642592238
+     ]
+    ],
+    "World": [
+     [
+      2002,
+      14.580405049741922
+     ],
+     [
+      2003,
+      14.383803692586564
+     ],
+     [
+      2004,
+      14.495828067459177
+     ],
+     [
+      2005,
+      14.076905392145473
+     ],
+     [
+      2006,
+      14.540244418119052
+     ],
+     [
+      2007,
+      14.77089100104822
+     ],
+     [
+      2008,
+      14.317526724974153
+     ],
+     [
+      2009,
+      13.078366923748527
+     ],
+     [
+      2010,
+      13.336357860189032
+     ],
+     [
+      2011,
+      13.68140786865541
+     ],
+     [
+      2012,
+      13.770980472914529
+     ],
+     [
+      2013,
+      14.002017127146916
+     ],
+     [
+      2014,
+      13.995469891860347
+     ],
+     [
+      2015,
+      13.999129840444194
+     ],
+     [
+      2016,
+      13.880483378502715
+     ],
+     [
+      2017,
+      14.164771821400242
+     ],
+     [
+      2018,
+      13.85559019278925
+     ],
+     [
+      2019,
+      13.76835011836496
+     ],
+     [
+      2020,
+      13.664114807889545
+     ],
+     [
+      2021,
+      14.33242687490295
+     ],
+     [
+      2022,
+      14.500936496895948
+     ],
+     [
+      2023,
+      13.891446242473231
+     ],
+     [
+      2024,
+      13.863748564828155
+     ]
+    ]
+   }
+  },
+  "digest": "b95d53df13d7c3e4",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:22Z",
+   "id": "cf5bc42225d2"
+  }
+ },
+ "c19-4.k2": {
+  "tool": "levels",
+  "params": {
+   "series": "DT.TDS.DECT.EX.ZS"
+  },
+  "inputs": [
+   {
+    "code": "DT.TDS.DECT.EX.ZS",
+    "sha256": "3dfdcdfd8323a61e1605df5c15fba03a33efc9ccdadb0b50fdee7b5d56373fb1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "South Asia 2015": 11.0515,
+   "South Asia 2025": 10.4609,
+   "Low income 2015": 10.1515,
+   "Low income 2025": 8.4252,
+   "Lower middle income 2015": 11.8575,
+   "Lower middle income 2025": 14.0282,
+   "Upper middle income 2015": 12.3884,
+   "Upper middle income 2025": 12.9375,
+   "countries reporting 2025": 112
+  },
+  "summary": "Total debt service (% of exports of goods, services and primary income)\nSouth Asia: 11.0515 (2015) -> 10.4609 (2025)\nLow income: 10.1515 (2015) -> 8.4252 (2025)\nLower middle income: 11.8575 (2015) -> 14.0282 (2025)\nUpper middle income: 12.3884 (2015) -> 12.9375 (2025)\ncountries reporting in 2025: 112",
+  "figure": {
+   "kind": "lines",
+   "title": "Total debt service (% of exports of goods, services and primary income)",
+   "series": {
+    "South Asia": [
+     [
+      2000,
+      15.802656744053065
+     ],
+     [
+      2001,
+      16.493519296439658
+     ],
+     [
+      2002,
+      19.213157614276884
+     ],
+     [
+      2003,
+      25.91363563674865
+     ],
+     [
+      2004,
+      13.681610588393228
+     ],
+     [
+      2005,
+      13.990537819869257
+     ],
+     [
+      2006,
+      8.526744587639996
+     ],
+     [
+      2007,
+      14.77743588165574
+     ],
+     [
+      2008,
+      9.480032827128019
+     ],
+     [
+      2009,
+      6.341643661212598
+     ],
+     [
+      2010,
+      6.895156874293646
+     ],
+     [
+      2011,
+      6.457556660324047
+     ],
+     [
+      2012,
+      6.934022347624872
+     ],
+     [
+      2013,
+      8.12092914088725
+     ],
+     [
+      2014,
+      18.34177549646953
+     ],
+     [
+      2015,
+      11.0514899970242
+     ],
+     [
+      2016,
+      16.281778638811733
+     ],
+     [
+      2017,
+      10.15060823587059
+     ],
+     [
+      2018,
+      11.856538513915119
+     ],
+     [
+      2019,
+      10.00361739268861
+     ],
+     [
+      2020,
+      15.266753528956349
+     ],
+     [
+      2021,
+      8.622396901412724
+     ],
+     [
+      2022,
+      8.774708116563746
+     ],
+     [
+      2023,
+      10.583654642172384
+     ],
+     [
+      2024,
+      11.097100909810216
+     ],
+     [
+      2025,
+      10.460899131272276
+     ]
+    ]
+   }
+  },
+  "digest": "df83382a81cd58fb",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:22Z",
+   "id": "cf5bc42225d2"
+  }
+ },
+ "c19-4.k3": {
+  "tool": "levels",
+  "params": {
+   "series": "IQ.SPI.OVRL"
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.OVRL",
+    "sha256": "631f7119cff3f324231d7b79dc512013953d072fcea01a3ff3d3b20ec7b46ec2",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "Low income 2016": 46.24,
+   "Low income 2024": 56.01,
+   "Lower middle income 2016": 51.29,
+   "Lower middle income 2024": 64.1,
+   "Upper middle income 2016": 58.23,
+   "Upper middle income 2024": 69.27,
+   "High income 2016": 72.96,
+   "High income 2024": 80.94,
+   "countries reporting 2024": 188
+  },
+  "summary": "Statistical performance indicators (SPI): Overall score (scale 0-100)\nLow income: 46.24 (2016) -> 56.01 (2024)\nLower middle income: 51.29 (2016) -> 64.1 (2024)\nUpper middle income: 58.23 (2016) -> 69.27 (2024)\nHigh income: 72.96 (2016) -> 80.94 (2024)\ncountries reporting in 2024: 188",
+  "figure": {
+   "kind": "lines",
+   "title": "Statistical performance indicators (SPI): Overall score (scale 0-100)",
+   "series": {}
+  },
+  "digest": "00c88b1823c74429",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:22Z",
+   "id": "cf5bc42225d2"
+  }
+ },
+ "c19-4.k4": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DT.TDS.DECT.EX.ZS",
+   "unit": "IDN",
+   "target": 0,
+   "target_year": 2030,
+   "base_year": 2015,
+   "target_reading": "Endpoint extraction; only source levels will be cited. Supplied reference is not used as a policy target."
+  },
+  "inputs": [
+   {
+    "code": "DT.TDS.DECT.EX.ZS",
+    "sha256": "3dfdcdfd8323a61e1605df5c15fba03a33efc9ccdadb0b50fdee7b5d56373fb1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2025.0,
+   "latest_value": 16.639,
+   "base_year_used": 2015.0,
+   "base_value": 34.607,
+   "target": 0.0,
+   "required_change_per_year": -3.3277,
+   "observed_change_per_year": -1.7969,
+   "ratio_required_to_observed": 1.852
+  },
+  "summary": "DT.TDS.DECT.EX.ZS stood at 16.64 (IDN) in 2025. Reaching 0 by 2030 needs a change of -3.328 per year; the observed change from 2015 was -1.797 per year. The required pace is 1.85 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "c30a56eee342d416",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:22Z",
+   "id": "cf5bc42225d2"
+  }
+ },
+ "c19-4.k5": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "IQ.SPI.OVRL",
+   "unit": "IDN",
+   "target": 100,
+   "target_year": 2030,
+   "base_year": 2015,
+   "target_reading": "Endpoint extraction; only source levels will be cited. Supplied reference is not used as a policy target."
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.OVRL",
+    "sha256": "631f7119cff3f324231d7b79dc512013953d072fcea01a3ff3d3b20ec7b46ec2",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2024.0,
+   "latest_value": 82.3446,
+   "status": "no base year data"
+  },
+  "summary": "No observation exists in or before 2015 for IQ.SPI.OVRL, so the observed pace cannot be computed. The latest value is 82.34 in 2024.",
+  "figure": null,
+  "digest": "8a9fa81ad42f20cd",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:22Z",
+   "id": "cf5bc42225d2"
+  }
+ },
+ "c19-4.k6": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "IQ.SPI.OVRL",
+   "unit": "IDN",
+   "target": 100,
+   "base_year": 2017
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.OVRL",
+    "sha256": "631f7119cff3f324231d7b79dc512013953d072fcea01a3ff3d3b20ec7b46ec2",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2024.0,
+   "latest_value": 82.345,
+   "base_year_used": 2017.0,
+   "base_value": 70.454,
+   "target": 100.0,
+   "required_change_per_year": 2.9426,
+   "observed_change_per_year": 1.6986,
+   "ratio_required_to_observed": 1.732
+  },
+  "summary": "IQ.SPI.OVRL stood at 82.34 (IDN) in 2024. Reaching 100 by 2030 needs a change of 2.943 per year; the observed change from 2017 was 1.699 per year. The required pace is 1.73 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "3de0a50ca974869b",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:22Z",
+   "id": "cf5bc42225d2"
+  }
+ },
+ "c19-4.k7": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DT.TDS.DECT.EX.ZS",
+   "unit": "PHL",
+   "base_year": 2015,
+   "target": 0,
+   "target_year": 2030
+  },
+  "inputs": [
+   {
+    "code": "DT.TDS.DECT.EX.ZS",
+    "sha256": "3dfdcdfd8323a61e1605df5c15fba03a33efc9ccdadb0b50fdee7b5d56373fb1",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2025.0,
+   "latest_value": 11.15,
+   "base_year_used": 2015.0,
+   "base_value": 19.151,
+   "target": 0.0,
+   "required_change_per_year": -2.2299,
+   "observed_change_per_year": -0.8002,
+   "ratio_required_to_observed": 2.787
+  },
+  "summary": "DT.TDS.DECT.EX.ZS stood at 11.15 (PHL) in 2025. Reaching 0 by 2030 needs a change of -2.23 per year; the observed change from 2015 was -0.8 per year. The required pace is 2.79 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "5deab378568329f3",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:22Z",
+   "id": "cf5bc42225d2"
+  }
+ },
+ "c19-4.k8": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "IQ.SPI.OVRL",
+   "unit": "PHL",
+   "base_year": 2017,
+   "target": 100,
+   "target_year": 2030
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.OVRL",
+    "sha256": "631f7119cff3f324231d7b79dc512013953d072fcea01a3ff3d3b20ec7b46ec2",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2024.0,
+   "latest_value": 83.835,
+   "base_year_used": 2017.0,
+   "base_value": 74.492,
+   "target": 100.0,
+   "required_change_per_year": 2.6942,
+   "observed_change_per_year": 1.3347,
+   "ratio_required_to_observed": 2.019
+  },
+  "summary": "IQ.SPI.OVRL stood at 83.83 (PHL) in 2024. Reaching 100 by 2030 needs a change of 2.694 per year; the observed change from 2017 was 1.335 per year. The required pace is 2.02 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "6afa74a59272689f",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:22Z",
+   "id": "cf5bc42225d2"
+  }
+ }
+}

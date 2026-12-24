@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 7, 8 and 10",
+   "what": "Changing sectoral shares of employment establish a shift in the composition of jobs, not movements of the same workers. A near-zero rank correlation establishes little monotone association, not independence. Keep the conclusion about doubling explicitly conditional on the low-income proxy."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "3dc705076c308845"
+}

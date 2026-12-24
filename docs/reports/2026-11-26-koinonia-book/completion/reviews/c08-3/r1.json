@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 4, 8, 12 and 13",
+   "what": "The results measure shares, and the non-hydro group includes several technologies. Recast explanations involving the pandemic or substitution of biomass as possible mechanisms. The convergence regression does not isolate biomass, and a falling generation share does not establish that wind and solar had barely arrived."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "01276ee1115dc2dd"
+}

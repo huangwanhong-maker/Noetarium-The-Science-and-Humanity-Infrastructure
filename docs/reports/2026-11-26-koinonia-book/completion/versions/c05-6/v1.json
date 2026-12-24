@@ -1,0 +1,523 @@
+{
+ "digest": "3032cd3cea9c8076",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 4.6 asks that all youth and a substantial proportion of adults achieve literacy and numeracy.** The target names no number for adults and a universal one, by its word \"all\", for youth. This section reads it in two parts: youth literacy against 100%, with the United Nations Statistics Division's trend to target; and adult literacy, for which \"a substantial proportion\" sets no value, by the pace of its rate alone. It uses the shelf's literacy rates of the UNESCO Institute for Statistics for youth aged 15 to 24 (SE.ADT.1524.LT.ZS) and adults aged 15 and over (SE.ADT.LITR.ZS), with the youth gender parity index (SE.ADT.1524.LT.FM.ZS) and the adult rates for women and men (SE.ADT.LITR.FE.ZS, SE.ADT.LITR.MA.ZS). The shelf holds no measure of numeracy, so half of the target cannot be assessed. The question also asks how current the data are, and for literacy that question matters as much as the levels.\n\n**Few countries measure literacy in any year, and the latest aggregates rest on very few.** Literacy is measured in population censuses and household surveys, often by asking whether a person can read and write and sometimes by a short reading test. Of the 155 countries that report an adult literacy rate in some year, 47 report one for 2015, 56 for 2019, 45 for 2022, 33 for 2023 and 29 for 2024. For youth, of 160 countries, 48 report for 2015, 62 for 2019, 58 for 2022, 35 for 2023 and 29 for 2024. In a typical year, then, fewer than a third of the countries that ever report give a new value, and the regional and world aggregates for every year rest largely on the Institute's estimates for countries without a recent measurement, carried forward from older censuses and surveys by modelling. A trend in such an aggregate is partly the trend of the model, and a country's latest value may describe its population of a decade ago. Every figure that follows should be read with that in mind.\n\n**Youth literacy is high and rising for the world, at a pace too slow for universality.** The world's youth literacy rate was 91.4% in 2015 and 93.1% in 2024. Its compound rate is 0.206% a year, and on that trend it would reach about 94.3% by 2030, a ratio of 0.333 of the distance to 100%: marginal progress. South Asia rose fastest, from 89.6% to 96.9%, and is classed as on track, with a ratio of 1.199. The lower-middle-income group rose from 87.2% to 91.95%, with an expected 95.3% in 2030 and a ratio of 0.629, moderate progress. Europe and Central Asia (99.6% to 99.8%, ratio 0.677) and the high-income group (99.24% in 2020 to 99.28% in 2021, ratio 0.527) are classed as moderate progress, being close to universal, while East Asia and Pacific (98.9% to 99.1%, ratio 0.278), Latin America and the Caribbean (98.3% to 98.7%, ratio 0.388) and the upper-middle-income group (99.1% to 99.3%, ratio 0.352) are classed as marginal progress and North America (99.61% to 99.62%, ratio 0.067) as stagnation; at levels so near 100% the classes respond to changes of a few tenths of a point and say little. The aggregates that matter for the target are those far from universality. Sub-Saharan Africa rose from 75.2% to 79.0%, with an expected 81.6% in 2030 and a ratio of 0.257; the low-income group from 71.7% to 75.4%, with an expected 77.9% and a ratio of 0.22; and the region of the Middle East, North Africa, Afghanistan and Pakistan from 85.0% to 86.9%, with an expected 88.2% and a ratio of 0.21. All three make marginal progress, and on their trends roughly a fifth of young people in Sub-Saharan Africa and the low-income countries would not be literate in 2030.\n\n**Young women's literacy is catching up with young men's where it lagged.** The youth gender parity index, women's literacy rate divided by men's, was 0.97 for the world in 2015 and 0.98 in 2024. It rose in the low-income group from 0.87 to 0.93, in Sub-Saharan Africa from 0.90 to 0.94, in South Asia from 0.96 to 0.99, in the lower-middle-income group from 0.95 to 0.97 and in the region of the Middle East, North Africa, Afghanistan and Pakistan from 0.90 to 0.92. East Asia and Pacific, Europe and Central Asia, Latin America and the Caribbean, North America and the upper-middle-income and high-income groups stood at 1.0 in both years. Where young women lagged, their literacy rose faster than young men's, and the disparity narrowed in every aggregate where it existed; it remains widest in the region of the Middle East, North Africa, Afghanistan and Pakistan.\n\n**Adult literacy rose slowly, and the gap between women and men remains wide.** The world's adult literacy rate was 86.0% in 2015 and 87.7% in 2024, a compound rate of 0.228% a year, which the method, classing the series by its rate without a target, places in stagnation. South Asia rose from 72.0% to 78.2% (0.933% a year), the lower-middle-income group from 73.3% to 78.3% (0.731%), Sub-Saharan Africa from 64.3% to 68.7% (0.743%) and the low-income group from 59.7% to 63.6% (0.70%), all classed as marginal progress. The region of the Middle East, North Africa, Afghanistan and Pakistan rose from 72.75% to 75.6% (0.426% a year), which the method classes as stagnation, as it does East Asia and Pacific (95.3% to 96.6%), Latin America and the Caribbean (93.45% to 94.95%), the upper-middle-income group (94.9% to 96.2%), Europe and Central Asia (98.3% to 98.8% in 2023) and North America (98.75% in 2017, 98.79% in 2022), whose rates are already high. Among adults, women's literacy was 82.1% for the world in 2015 and 84.6% in 2024, against men's 89.8% and 90.9%. The gap is widest in the poorest aggregates: in the low-income group women's literacy rose from 50.9% to 56.4% and men's from 68.8% to 70.9%; in Sub-Saharan Africa women's from 56.8% to 62.7% and men's from 72.0% to 74.9%; in South Asia women's from 63.5% to 71.6% and men's from 80.1% to 84.6%; in the region of the Middle East, North Africa, Afghanistan and Pakistan women's from 63.0% to 67.4% and men's from 81.8% to 83.2%; and in the lower-middle-income group women's from 65.8% to 72.3% and men's from 80.7% to 84.15%. In each, women's literacy rose more than men's, and in each a large gap remains: in the low-income countries more than two in five adult women were not literate in 2024.\n\n**Adult literacy moves slowly because it is carried by generations.** An adult literacy rate changes mainly as older cohorts, who had less schooling, are replaced by younger ones who had more; adult education programmes add to that, but most of the change in a decade comes from the turnover of cohorts. The faster rise of youth literacy in South Asia, and the narrowing of young women's disadvantage, will therefore show in adult literacy over the following decades. The same mechanism explains why the adult gap between women and men is so much wider than the youth gap: it records the schooling of girls a generation and more ago. This reading is consistent with the shelf's series, which show youth rates above adult rates in every aggregate and women's adult rates rising faster than men's, but the bench does not decompose the change in adult literacy by cohort, so the mechanism is offered as an explanation the data are consistent with, and not one they demonstrate.\n\n**The answer to the question.** About 93.1% of the world's young people and 87.7% of its adults were counted as literate in 2024, by measures that are often self-reported and for figures that rest on 29 countries reporting that year. Youth literacy is close to universal in most regions and far from it in Sub-Saharan Africa, the low-income countries and the region of the Middle East, North Africa, Afghanistan and Pakistan, where on present trends it will remain below 90% in 2030. Adult literacy, which the target asks only to reach \"a substantial proportion\", rises slowly, with women still well behind men in the poorest aggregates. The data are not current in the sense the question asks: most countries' latest literacy rates come from censuses and surveys several years old, and the shelf holds nothing on numeracy, the target's second skill.",
+  "claims": [
+   {
+    "fact": "c05-6.r1: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c05-6.r1: countries reporting 2015",
+    "value": "47"
+   },
+   {
+    "fact": "c05-6.r1: countries reporting 2019",
+    "value": "56"
+   },
+   {
+    "fact": "c05-6.r1: countries reporting 2022",
+    "value": "45"
+   },
+   {
+    "fact": "c05-6.r1: countries reporting 2023",
+    "value": "33"
+   },
+   {
+    "fact": "c05-6.r1: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c05-6.r2: countries reporting in any year",
+    "value": "160"
+   },
+   {
+    "fact": "c05-6.r2: countries reporting 2015",
+    "value": "48"
+   },
+   {
+    "fact": "c05-6.r2: countries reporting 2019",
+    "value": "62"
+   },
+   {
+    "fact": "c05-6.r2: countries reporting 2022",
+    "value": "58"
+   },
+   {
+    "fact": "c05-6.r2: countries reporting 2023",
+    "value": "35"
+   },
+   {
+    "fact": "c05-6.r2: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c05-6.r4: World 2015",
+    "value": "91.4"
+   },
+   {
+    "fact": "c05-6.r4: World 2024",
+    "value": "93.1"
+   },
+   {
+    "fact": "c05-6.r5: World rate",
+    "value": "0.206"
+   },
+   {
+    "fact": "c05-6.r5: World expected 2030",
+    "value": "94.3"
+   },
+   {
+    "fact": "c05-6.r5: World ratio",
+    "value": "0.333"
+   },
+   {
+    "fact": "c05-6.r5: World trend",
+    "value": "marginal progress"
+   },
+   {
+    "fact": "c05-6.r4: South Asia 2015",
+    "value": "89.6"
+   },
+   {
+    "fact": "c05-6.r4: South Asia 2024",
+    "value": "96.9"
+   },
+   {
+    "fact": "c05-6.r5: South Asia ratio",
+    "value": "1.199"
+   },
+   {
+    "fact": "c05-6.r4: Lower middle income 2015",
+    "value": "87.2"
+   },
+   {
+    "fact": "c05-6.r4: Lower middle income 2024",
+    "value": "91.95"
+   },
+   {
+    "fact": "c05-6.r5: Lower middle income expected 2030",
+    "value": "95.3"
+   },
+   {
+    "fact": "c05-6.r5: Lower middle income ratio",
+    "value": "0.629"
+   },
+   {
+    "fact": "c05-6.r4: Europe & Central Asia 2015",
+    "value": "99.6"
+   },
+   {
+    "fact": "c05-6.r4: Europe & Central Asia 2023",
+    "value": "99.8"
+   },
+   {
+    "fact": "c05-6.r5: Europe & Central Asia ratio",
+    "value": "0.677"
+   },
+   {
+    "fact": "c05-6.r4: High income 2020",
+    "value": "99.24"
+   },
+   {
+    "fact": "c05-6.r4: High income 2021",
+    "value": "99.28"
+   },
+   {
+    "fact": "c05-6.r5: High income ratio",
+    "value": "0.527"
+   },
+   {
+    "fact": "c05-6.r4: East Asia & Pacific 2015",
+    "value": "98.9"
+   },
+   {
+    "fact": "c05-6.r4: East Asia & Pacific 2024",
+    "value": "99.1"
+   },
+   {
+    "fact": "c05-6.r5: East Asia & Pacific ratio",
+    "value": "0.278"
+   },
+   {
+    "fact": "c05-6.r4: Latin America & Caribbean 2015",
+    "value": "98.3"
+   },
+   {
+    "fact": "c05-6.r4: Latin America & Caribbean 2024",
+    "value": "98.7"
+   },
+   {
+    "fact": "c05-6.r5: Latin America & Caribbean ratio",
+    "value": "0.388"
+   },
+   {
+    "fact": "c05-6.r4: Upper middle income 2015",
+    "value": "99.1"
+   },
+   {
+    "fact": "c05-6.r4: Upper middle income 2024",
+    "value": "99.3"
+   },
+   {
+    "fact": "c05-6.r5: Upper middle income ratio",
+    "value": "0.352"
+   },
+   {
+    "fact": "c05-6.r4: North America 2017",
+    "value": "99.61"
+   },
+   {
+    "fact": "c05-6.r4: North America 2022",
+    "value": "99.62"
+   },
+   {
+    "fact": "c05-6.r5: North America ratio",
+    "value": "0.067"
+   },
+   {
+    "fact": "c05-6.r4: Sub-Saharan Africa 2015",
+    "value": "75.2"
+   },
+   {
+    "fact": "c05-6.r4: Sub-Saharan Africa 2024",
+    "value": "79.0"
+   },
+   {
+    "fact": "c05-6.r5: Sub-Saharan Africa expected 2030",
+    "value": "81.6"
+   },
+   {
+    "fact": "c05-6.r5: Sub-Saharan Africa ratio",
+    "value": "0.257"
+   },
+   {
+    "fact": "c05-6.r4: Low income 2015",
+    "value": "71.7"
+   },
+   {
+    "fact": "c05-6.r4: Low income 2024",
+    "value": "75.4"
+   },
+   {
+    "fact": "c05-6.r5: Low income expected 2030",
+    "value": "77.9"
+   },
+   {
+    "fact": "c05-6.r5: Low income ratio",
+    "value": "0.22"
+   },
+   {
+    "fact": "c05-6.r4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "85.0"
+   },
+   {
+    "fact": "c05-6.r4: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "86.9"
+   },
+   {
+    "fact": "c05-6.r5: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "88.2"
+   },
+   {
+    "fact": "c05-6.r5: Middle East, North Africa, Afghanistan & Pakistan ratio",
+    "value": "0.21"
+   },
+   {
+    "fact": "c05-6.r6: World 2015",
+    "value": "0.97"
+   },
+   {
+    "fact": "c05-6.r6: World 2024",
+    "value": "0.98"
+   },
+   {
+    "fact": "c05-6.r6: Low income 2015",
+    "value": "0.87"
+   },
+   {
+    "fact": "c05-6.r6: Low income 2024",
+    "value": "0.93"
+   },
+   {
+    "fact": "c05-6.r6: Sub-Saharan Africa 2015",
+    "value": "0.90"
+   },
+   {
+    "fact": "c05-6.r6: Sub-Saharan Africa 2024",
+    "value": "0.94"
+   },
+   {
+    "fact": "c05-6.r6: South Asia 2015",
+    "value": "0.96"
+   },
+   {
+    "fact": "c05-6.r6: South Asia 2024",
+    "value": "0.99"
+   },
+   {
+    "fact": "c05-6.r6: Lower middle income 2015",
+    "value": "0.95"
+   },
+   {
+    "fact": "c05-6.r6: Lower middle income 2024",
+    "value": "0.97"
+   },
+   {
+    "fact": "c05-6.r6: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "0.90"
+   },
+   {
+    "fact": "c05-6.r6: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "0.92"
+   },
+   {
+    "fact": "c05-6.r6: East Asia & Pacific 2024",
+    "value": "1.0"
+   },
+   {
+    "fact": "c05-6.r3: World 2015",
+    "value": "86.0"
+   },
+   {
+    "fact": "c05-6.r3: World 2024",
+    "value": "87.7"
+   },
+   {
+    "fact": "c05-6.k2: World rate",
+    "value": "0.228"
+   },
+   {
+    "fact": "c05-6.k2: World trend",
+    "value": "stagnation"
+   },
+   {
+    "fact": "c05-6.r3: South Asia 2015",
+    "value": "72.0"
+   },
+   {
+    "fact": "c05-6.r3: South Asia 2024",
+    "value": "78.2"
+   },
+   {
+    "fact": "c05-6.k2: South Asia rate",
+    "value": "0.933"
+   },
+   {
+    "fact": "c05-6.r3: Lower middle income 2015",
+    "value": "73.3"
+   },
+   {
+    "fact": "c05-6.r3: Lower middle income 2024",
+    "value": "78.3"
+   },
+   {
+    "fact": "c05-6.k2: Lower middle income rate",
+    "value": "0.731"
+   },
+   {
+    "fact": "c05-6.r3: Sub-Saharan Africa 2015",
+    "value": "64.3"
+   },
+   {
+    "fact": "c05-6.r3: Sub-Saharan Africa 2024",
+    "value": "68.7"
+   },
+   {
+    "fact": "c05-6.k2: Sub-Saharan Africa rate",
+    "value": "0.743"
+   },
+   {
+    "fact": "c05-6.r3: Low income 2015",
+    "value": "59.7"
+   },
+   {
+    "fact": "c05-6.r3: Low income 2024",
+    "value": "63.6"
+   },
+   {
+    "fact": "c05-6.k2: Low income rate",
+    "value": "0.70"
+   },
+   {
+    "fact": "c05-6.r3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "72.75"
+   },
+   {
+    "fact": "c05-6.r3: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "75.6"
+   },
+   {
+    "fact": "c05-6.k2: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "0.426"
+   },
+   {
+    "fact": "c05-6.r3: East Asia & Pacific 2015",
+    "value": "95.3"
+   },
+   {
+    "fact": "c05-6.r3: East Asia & Pacific 2024",
+    "value": "96.6"
+   },
+   {
+    "fact": "c05-6.r3: Latin America & Caribbean 2015",
+    "value": "93.45"
+   },
+   {
+    "fact": "c05-6.r3: Latin America & Caribbean 2024",
+    "value": "94.95"
+   },
+   {
+    "fact": "c05-6.r3: Upper middle income 2015",
+    "value": "94.9"
+   },
+   {
+    "fact": "c05-6.r3: Upper middle income 2024",
+    "value": "96.2"
+   },
+   {
+    "fact": "c05-6.r3: Europe & Central Asia 2015",
+    "value": "98.3"
+   },
+   {
+    "fact": "c05-6.r3: Europe & Central Asia 2023",
+    "value": "98.8"
+   },
+   {
+    "fact": "c05-6.r3: North America 2017",
+    "value": "98.75"
+   },
+   {
+    "fact": "c05-6.r3: North America 2022",
+    "value": "98.79"
+   },
+   {
+    "fact": "c05-6.r7: World 2015",
+    "value": "82.1"
+   },
+   {
+    "fact": "c05-6.r7: World 2024",
+    "value": "84.6"
+   },
+   {
+    "fact": "c05-6.k1: World 2015",
+    "value": "89.8"
+   },
+   {
+    "fact": "c05-6.k1: World 2024",
+    "value": "90.9"
+   },
+   {
+    "fact": "c05-6.r7: Low income 2015",
+    "value": "50.9"
+   },
+   {
+    "fact": "c05-6.r7: Low income 2024",
+    "value": "56.4"
+   },
+   {
+    "fact": "c05-6.k1: Low income 2015",
+    "value": "68.8"
+   },
+   {
+    "fact": "c05-6.k1: Low income 2024",
+    "value": "70.9"
+   },
+   {
+    "fact": "c05-6.r7: Sub-Saharan Africa 2015",
+    "value": "56.8"
+   },
+   {
+    "fact": "c05-6.r7: Sub-Saharan Africa 2024",
+    "value": "62.7"
+   },
+   {
+    "fact": "c05-6.k1: Sub-Saharan Africa 2015",
+    "value": "72.0"
+   },
+   {
+    "fact": "c05-6.k1: Sub-Saharan Africa 2024",
+    "value": "74.9"
+   },
+   {
+    "fact": "c05-6.r7: South Asia 2015",
+    "value": "63.5"
+   },
+   {
+    "fact": "c05-6.r7: South Asia 2024",
+    "value": "71.6"
+   },
+   {
+    "fact": "c05-6.k1: South Asia 2015",
+    "value": "80.1"
+   },
+   {
+    "fact": "c05-6.k1: South Asia 2024",
+    "value": "84.6"
+   },
+   {
+    "fact": "c05-6.r7: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "63.0"
+   },
+   {
+    "fact": "c05-6.r7: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "67.4"
+   },
+   {
+    "fact": "c05-6.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "81.8"
+   },
+   {
+    "fact": "c05-6.k1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "83.2"
+   },
+   {
+    "fact": "c05-6.r7: Lower middle income 2015",
+    "value": "65.8"
+   },
+   {
+    "fact": "c05-6.r7: Lower middle income 2024",
+    "value": "72.3"
+   },
+   {
+    "fact": "c05-6.k1: Lower middle income 2015",
+    "value": "80.7"
+   },
+   {
+    "fact": "c05-6.k1: Lower middle income 2024",
+    "value": "84.15"
+   }
+  ],
+  "figures": [
+   "c05-6.r4",
+   "c05-6.r7",
+   "c05-6.r2"
+  ],
+  "proposals": [
+   "National statistical offices should include a direct assessment of reading, and of numeracy, in a household survey or census at least every five years, with the UNESCO Institute for Statistics publishing which countries' values are measured and which modelled, since only 29 countries report a literacy rate for 2024 and the aggregates rest largely on estimates carried forward from older sources.",
+   "Governments of Sub-Saharan Africa, the low-income countries and the Middle East, North Africa, Afghanistan and Pakistan region, with development partners, should treat youth literacy as a measure of schooling's results, since on present trends their youth literacy would reach only about 81.6%, 77.9% and 88.2% by 2030 against the target's universality.",
+   "Governments of the low-income countries and Sub-Saharan Africa should offer literacy programmes for adult women, since women's adult literacy there stood at 56.4% and 62.7% in 2024, far below men's, and the target asks for literacy among both men and women.",
+   "The UNESCO Institute for Statistics, as custodian of indicator 4.6.1, should bring a measure of functional proficiency in literacy and numeracy onto the shelf, since the target names numeracy and the shelf holds no measure of it."
+  ],
+  "gaps": "The shelf holds no measure of numeracy, half of what the target asks, and its literacy rates are mostly self-reported or based on a simple test, which differs from the functional proficiency that indicator 4.6.1 defines. Fewer than a third of reporting countries give a new value in a typical year, and only 29 for 2024, so the aggregates rest largely on modelled estimates and a country's latest value may be years old. The target's \"substantial proportion\" of adults has no number, so adult literacy is classed by pace alone, and youth classes near 100% respond to changes of tenths of a point. There is no breakdown by wealth, residence or disability, and the bench does not decompose adult literacy by cohort, so the account of change through the turnover of generations is consistent with the data and untested by them.",
+  "series": [
+   "SE.ADT.1524.LT.ZS",
+   "SE.ADT.LITR.ZS",
+   "SE.ADT.1524.LT.FM.ZS",
+   "SE.ADT.LITR.FE.ZS",
+   "SE.ADT.LITR.MA.ZS"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1375,
+  "claims": 121
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "digest": "4a2c1f4ed607d2f1",
+ "body": {
+  "text": "South Asia recorded declines in monetary poverty, child stunting and undernourishment over the intervals for which the shelf supplies regional observations. The poverty headcount fell from 9.4% in 2020 to 2.6% in 2024. Modelled stunting declined from 37.8% to 31.5% of children under five between 2015 and 2024. Undernourishment declined from 12.5% to 9.5% of the population over the same longer interval. These observations establish the directions of the published series. The starting year, age group and deprivation being counted differ, so their changes cannot be combined into a single measure of people escaping poverty and hunger.\n\nFor the monetary comparison the shelf uses the international poverty line of three dollars per person per day in purchasing power parity terms based on the twenty twenty-one price comparison. Purchasing power parity expresses resources in units intended to have comparable purchasing power across countries. It does not convert a household's resources at the market exchange rate. The international line in the shelf therefore differs in price basis and face value from the line quoted in the original target text. The sensible comparison follows one consistent series across its dates. Subtracting an observation based on the original dollar line from the latest shelf value would mix changes in measurement with changes in people's circumstances.\n\nA headcount measures the share of people below a threshold. When a household moves a small distance across that threshold its members cease to count as poor under this measure, even if they remain vulnerable to a modest price rise or a loss of earnings. Conversely a household far below the line can gain substantial resources while remaining below it and therefore leave the headcount unchanged. A poverty gap or a distribution of household resources around the line would help a government understand those different experiences. A national programme can use the international measure for comparison while also publishing its own line, the living costs it represents and the protection offered to people close to it.\n\nThe regional poverty series begins later than the nutrition series. It does not establish the change in the South Asia headcount from the beginning of the goals to 2020. The world poverty series has a longer opening comparison and shows 10.1% in 2024, a higher share than the South Asia observation in that year. This common-date comparison describes reported levels under the same international line. It offers no estimate of the number of poor people in South Asia relative to other regions without comparable population denominators. Nor can the World figure stand in for an earlier observation missing from the regional series.\n\nThe poverty reporting base shrinks markedly towards the end. The coverage run finds 26 national observations worldwide in 2024 and 4 in the following year. Those counts refer to the country series across the entire shelf. They are not the number of South Asian countries contributing to the regional calculation. A published regional estimate and the number of household surveys conducted in its reference year answer different questions. To know how much of the regional population was observed close to the reference date, users need the contributing survey years, the weights and the method for aligning observations to a common year.\n\nStunting addresses a different deprivation and a different period of exposure. It measures low height for age in young children against a reference standard. Height captures the accumulated effects of conditions over time and cannot identify from a single observation whether food intake, illness or other circumstances were decisive for a particular child. The regional percentage is a modelled estimate. It allows comparison across years without implying that every child or every country was newly surveyed in each year. Measurements must have reliable ages and heights and sufficient coverage of the groups whose growth is being described. Publishing estimates with their uncertainty and survey dates would make its uses and limitations clearer.\n\nAt the end of the interval South Asia's stunting estimate exceeded the World value of 23.2%. That contrast remains important alongside the region's decline. A favourable change and a substantial remaining burden can coexist. It would be a mistake to assume that the young children represented in the stunting estimate belong exclusively to households below the international poverty line. The poverty and anthropometric series do not link observations for the same families. A household survey that measures both could estimate their overlap and identify deprived children missed by income-based eligibility, provided its sample and consent arrangements support that analysis.\n\nUndernourishment estimates the prevalence of insufficient habitual dietary energy in the total population. Its denominator includes adults and children, while stunting refers to young children. A household can have enough dietary energy in aggregate and still face problems of diet quality or unequal allocation within the household. Conversely a young child's growth can reflect conditions before the period described by an estimate of household resources. There is therefore no implication that the several percentages should coincide, even when access to nutritious food and material resources improve together. Reading them side by side helps distinguish the policy questions they raise.\n\nThe World undernourishment observation in 2024 was 8.1%, below that of South Asia. The direction of change in the region is favourable, while the regional level remains above the global comparison on this measure. The corresponding coverage run has 165 countries worldwide in the closing year. The modelled stunting series covers 162 in that year. The different national coverage and models further limit comparisons of small differences across indicators. A policy assessment should identify which series speaks to hunger, chronic growth deprivation or money poverty before comparing levels or discussing the pace needed to approach the targets.\n\nThese distinctions matter for responses to a local deterioration. A rise in household food prices may change the purchasing power of a cash transfer quickly, while the effect of persistent nutritional stress on children's growth can take longer to appear. An interruption to a household survey can delay the observation of monetary hardship independently of any change in the hardship itself. A monitoring system could combine price and transfer delivery information with repeated household consumption surveys and carefully sampled child measurements. Its purpose would be to establish the sequence of changes and the populations affected. Co-movement in the regional series alone cannot furnish that sequence or identify a particular intervention's contribution.\n\nNational and regional estimates also conceal geographical and social differences. Remote communities, displaced households and residents of informal settlements may be harder to include in a household survey. A national average can improve while small groups remain at high risk. Expanding a survey to include previously overlooked communities can itself change the aggregate, even if no household's circumstances have deteriorated. Statistical offices can preserve the established sample definition for comparison while publishing an additional estimate with the expanded coverage. Documenting non-response, seasonal timing and the comparability of survey instruments is especially important when food consumption varies across the year.\n\nThe targets call for ending extreme poverty and hunger and eliminating forms of malnutrition. A decline is the relevant direction for all the selected measures, but these endpoints do not demonstrate attainment. A government assessing progress should publish counts as well as rates for the relevant population and use the same price, age and regional definitions throughout a comparison. Nutrition services could report the reach of growth monitoring and food assistance in areas with persistent deprivation, while social protection agencies could examine whether household eligibility captures families whose children face chronic nutritional risks. These would be investigations grounded in distinct measures of need, without assuming that one improvement caused another.\n\nRegional co-operation can contribute by making survey and modelling practices easier to compare. Publishing a calendar of recent and planned observations, along with revised series and the reason for each revision, would help readers distinguish a newly observed change from a change in estimation. A statistical release could identify the latest truly comparable interval for each measure at a glance. This would be particularly helpful for the shorter poverty series, where comparisons that appear to span the whole goals period would convey more information than the available South Asia observations contain.",
+  "claims": [
+   {
+    "fact": "c24-1.k1: South Asia 2020",
+    "value": "9.4"
+   },
+   {
+    "fact": "c24-1.k1: South Asia 2024",
+    "value": "2.6"
+   },
+   {
+    "fact": "c24-1.k3: South Asia 2015",
+    "value": "37.8"
+   },
+   {
+    "fact": "c24-1.k3: South Asia 2024",
+    "value": "31.5"
+   },
+   {
+    "fact": "c24-1.k5: South Asia 2015",
+    "value": "12.5"
+   },
+   {
+    "fact": "c24-1.k5: South Asia 2024",
+    "value": "9.5"
+   },
+   {
+    "fact": "c24-1.k1: World 2024",
+    "value": "10.1"
+   },
+   {
+    "fact": "c24-1.k2: countries reporting 2024",
+    "value": "26"
+   },
+   {
+    "fact": "c24-1.k2: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c24-1.k3: World 2024",
+    "value": "23.2"
+   },
+   {
+    "fact": "c24-1.k5: World 2024",
+    "value": "8.1"
+   },
+   {
+    "fact": "c24-1.k6: countries reporting 2024",
+    "value": "165"
+   },
+   {
+    "fact": "c24-1.k4: countries reporting 2024",
+    "value": "162"
+   }
+  ],
+  "figures": [
+   "c24-1.k1",
+   "c24-1.k3",
+   "c24-1.k5"
+  ],
+  "gaps": "The regional poverty series starts later than the nutrition series, and country reporting counts apply globally. The three measures cover different populations and reference periods, contain no household-level linkage and cannot identify causes or distribution within South Asia.",
+  "series": [
+   "SI.POV.DDAY",
+   "SH.STA.STNT.ME.ZS",
+   "SN.ITK.DEFC.ZS"
+  ],
+  "proposals": [
+   "South Asian statistical offices should publish the dates, price basis, population coverage and alignment methods used in regional poverty estimates, particularly as recent direct country observations thin.",
+   "Nutrition and social protection agencies should use linked, representative household and child observations to examine overlap between poverty, food insecurity and stunting before setting eligibility rules.",
+   "Custodian agencies should release uncertainty intervals and survey vintages alongside modelled regional nutrition estimates, with comparable back-series when definitions change."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1348,
+  "claims": 13
+ }
+}

@@ -1,0 +1,8 @@
+{"by": {"agent": "Claude Code review desk 2", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "revise",
+ "faults": [
+  {"severity": "major", "where": "paragraphs 1, 4 and 5", "what": "Two of the section's three measures (debt service, statistical performance) are answered for one country: 'Indonesia provides a national illustration for those measures.' No reason is given for choosing Indonesia, and the region's other reporting countries are not read at all, so the question of how debt and statistical capacity compare across East Asia & Pacific goes unanswered. The bench can give the region's distribution (for instance spread or convergence over the reporting countries, or the median of the region's countries); use it, or state why one country stands for the region and what it cannot show."},
+  {"severity": "minor", "where": "paragraph 2", "what": "Target 17.1 asks that domestic revenue be strengthened; the regional ratio fell from 11.4% to 10.8%, against that direction. The paragraph hedges ('a falling share can accompany an increase in receipts') without stating plainly that the measured ratio moved away from what the target asks."},
+  {"severity": "minor", "where": "paragraph 3", "what": "The world's tax ratio is mentioned but not given (13.9991 in 2015 and 13.8637 in 2024, c19-4.k1), so the reader cannot compare the region's level with the world's, which the question asks."},
+  {"severity": "minor", "where": "proposal 2", "what": "The item joins two proposals addressed to different actors (debt offices; statistical offices). Give each its own entry, tied to its finding."}
+ ]}

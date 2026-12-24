@@ -1,0 +1,165 @@
+{
+ "digest": "6a7edcc5f539b0a5",
+ "body": {
+  "text": "Tax receipts in the World series amounted to 13.86% of gross domestic product in 2024. The comparable figure in 2015 was 14.00%. A broader measure, government revenue excluding grants, stood at 24.00% of GDP at the end and 23.59% at the beginning. These figures concern different sets of receipts. The broader account includes tax revenue and other domestic revenue under the reporting definition. Adding the tax share to the broader share would count tax receipts again. The figures describe recorded revenue relative to economic output, a starting point for assessing domestic resource mobilisation.\n\nA share of GDP answers a particular comparison. A government can raise more money in its own currency while its tax share falls if measured economic output rises faster. Conversely, a tax share can rise while both receipts and output decline if output falls more sharply. Changes in the GDP estimate can revise the share even when the recorded tax account is unchanged. For this reason a small difference between the opening and closing world percentages provides little information about the path of nominal receipts or real purchasing power. A budget authority concerned with services also needs an account of costs, population and the expenditure obligations financed from those receipts.\n\nThe separation of tax from other domestic revenue matters when interpreting the World figures. The tax share finished a little lower while the wider revenue share finished a little higher. A finance ministry may receive fees, income from public assets or other non-tax receipts as well as taxes. The mix can change over time. To estimate the size of any particular non-tax component, analysts would need a consistently classified account of receipts, common institutional boundaries and comparable national contributors. Simply assigning the difference between the World ratios to a single policy or type of receipt would go beyond the data. The word domestic in the target also makes it important to preserve the exclusion of grants in the broader comparison.\n\nRegional differences are substantial. In Europe & Central Asia the tax share moved from 19.20% to 19.66%, with the wider revenue share reaching 34.65% at the later observation. Latin America & Caribbean moved from 13.67% to 14.72% in the tax series, while the wider share reached 22.81%. These are comparisons for aggregate economies within each region. They do not tell a resident what fraction of household income was paid in taxes, and they do not describe the incidence of a tax across workers, consumers, businesses or owners of assets.\n\nRegional dates also differ. East Asia & Pacific has a tax share of 10.77% at its last returned endpoint in 2022. South Asia has 6.95% for that year. Comparing either value directly with a later figure for another region combines a geographical difference with a difference in observation year. The same issue is especially marked for the Low income group, whose latest tax entry here is 9.93% in 2016. That observation gives historical context. Repeating it across the remaining years would create an appearance of stable revenue capacity unsupported by a later group return.\n\nThe national coverage figures reinforce the dating problem. A tax share is available for 146 countries at the baseline, 137 in 2020, 118 in 2022 and 93 at the end. A count gives the same weight to every reporting national unit. Loss of a large economy and loss of a small economy can have different effects on the aggregate economic output represented. A useful addition would show the share of regional GDP accounted for by the reporting countries and document the treatment of gaps in the published World estimate. Missing returns cannot be interpreted as an absence of tax collection.\n\nA comparison confined to countries present at both endpoints helps examine a different question. There were 89 such countries in the bench calculation. Its coefficient of variation for tax shares narrowed from 0.374 to 0.358. This describes the spread relative to the mean within this particular sample. The regression of annual absolute change on the initial tax share had a slope of -0.0063 with a p-value of 0.185. The estimated association points towards smaller subsequent increases among countries starting higher, but it gives limited evidence of a systematic relationship. Nothing in that result identifies the effects of tax administration, changes in rates or international assistance.\n\nA second distributional calculation uses a different population of countries in each year and gives more influence to those with larger populations. Its Gini was 0.176 initially and 0.269 at the end. The statistic describes variation in national tax-to-GDP ratios under those weights. It measures neither inequality in the tax paid by households nor concentration of the world's collected revenue in a few countries. It can increase while relative dispersion in the fixed, unweighted sample falls. The samples, weights and measures all differ. Presenting both results helps show which conclusions depend on the choice of comparison.\n\nThe mix of taxes collected supplies another view. Taxes on income, profits and capital gains accounted for 22.97% of revenue initially and 26.06% at the end. Taxes on goods and services accounted for 33.25% and 31.09% respectively. The denominator in these figures is revenue, while the earlier tax and revenue levels have GDP in the denominator. A rise in the revenue share of a tax category means that its contribution rose relative to other revenue. It does not establish that its receipts grew in real terms or that any particular statutory rate increased. Other categories remain outside this comparison.\n\nThe income grouping illustrates that distinction. In High income the tax share of GDP was 15.29% initially and 15.26% at the end. Alongside this near-stable scale, income, profit and capital gains taxes reached 26.10% of revenue and taxes on goods and services accounted for 28.13%. A comparatively stable overall tax ratio can accommodate shifts in the revenue mix. An evaluation of fairness would require more detail about the bases, exemptions and distribution of the economic burden. The budget classification identifies the source of recorded payment, which may differ from the people who ultimately bear its cost.\n\nDomestic capacity is broader than a particular level of taxation. A government may change a tax rate, broaden or narrow a base, improve collection of existing obligations, or deliberately grant relief. Each could affect the recorded share. An economic downturn can alter profits, wages and consumption differently, shifting the mix of receipts with no change in collection practice. A cash-based return can also move receipts between years when payment deadlines or refunds change. To identify an administrative gain, a tax authority could compare assessed liabilities, timely payments, refunds and outstanding arrears under a documented set of rules. Those records are absent from the macroeconomic series.\n\nFor comparisons within a country, the institutional boundary is particularly important. A tax collected by a local government may fall outside a return limited to central government. A reassignment of a revenue source between levels of government can change a central return while leaving the total collected by public authorities similar. Consistent presentation would identify which levels are covered, how transfers between them are treated and whether the reported account is cash-based or accrual-based. An account that preserves a bridge across a change in coverage would support trend analysis while allowing the published figures to be updated.\n\nThe target asks for stronger collection capacity, including through international support, without prescribing a common tax-to-GDP ratio. An identical numerical benchmark for every country would imply a judgement about economic structure, public responsibilities and policy choices that these data cannot make. A country account could state its own fiscal objectives, the baseline administrative problems and the particular intervention undertaken. It could then examine revenue, compliance costs and distributional outcomes together. A rise that relies on a temporary windfall and a rise associated with sustained compliance may look similar in the annual GDP ratio yet carry quite different implications for future budgets.\n\nIn the available World record, tax revenue remained close to its opening share of GDP, wider domestic revenue edged higher, and the tax composition changed. These observations give a scale to the financing of government. The sharp fall in recent national coverage, the old endpoints for some groups and the lack of administrative or incidence information qualify any judgement of success. Publishing the dated receipts and the denominator beside the ratio, then linking them to disaggregated tax accounts, would let readers distinguish changes in the measured series from changes in the capacity the target seeks to develop.",
+  "claims": [
+   {
+    "fact": "c18-1.k1: World 2024",
+    "value": "13.86%"
+   },
+   {
+    "fact": "c18-1.k1: World 2015",
+    "value": "14.00%"
+   },
+   {
+    "fact": "c18-1.k2: World 2024",
+    "value": "24.00%"
+   },
+   {
+    "fact": "c18-1.k2: World 2015",
+    "value": "23.59%"
+   },
+   {
+    "fact": "c18-1.k1: Europe & Central Asia 2015",
+    "value": "19.20%"
+   },
+   {
+    "fact": "c18-1.k1: Europe & Central Asia 2024",
+    "value": "19.66%"
+   },
+   {
+    "fact": "c18-1.k2: Europe & Central Asia 2024",
+    "value": "34.65%"
+   },
+   {
+    "fact": "c18-1.k1: Latin America & Caribbean 2015",
+    "value": "13.67%"
+   },
+   {
+    "fact": "c18-1.k1: Latin America & Caribbean 2024",
+    "value": "14.72%"
+   },
+   {
+    "fact": "c18-1.k2: Latin America & Caribbean 2024",
+    "value": "22.81%"
+   },
+   {
+    "fact": "c18-1.k1: East Asia & Pacific 2022",
+    "value": "10.77%"
+   },
+   {
+    "fact": "c18-1.k1: South Asia 2022",
+    "value": "6.95%"
+   },
+   {
+    "fact": "c18-1.k1: Low income 2016",
+    "value": "9.93%"
+   },
+   {
+    "fact": "c18-1.k3: countries reporting 2015",
+    "value": "146"
+   },
+   {
+    "fact": "c18-1.k3: countries reporting 2020",
+    "value": "137"
+   },
+   {
+    "fact": "c18-1.k3: countries reporting 2022",
+    "value": "118"
+   },
+   {
+    "fact": "c18-1.k3: countries reporting 2024",
+    "value": "93"
+   },
+   {
+    "fact": "c18-1.k6: countries",
+    "value": "89"
+   },
+   {
+    "fact": "c18-1.k6: cv 2015",
+    "value": "0.374"
+   },
+   {
+    "fact": "c18-1.k6: cv 2024",
+    "value": "0.358"
+   },
+   {
+    "fact": "c18-1.k6: beta",
+    "value": "-0.0063"
+   },
+   {
+    "fact": "c18-1.k6: beta p-value",
+    "value": "0.185"
+   },
+   {
+    "fact": "c18-1.k7: gini 2015",
+    "value": "0.176"
+   },
+   {
+    "fact": "c18-1.k7: gini 2024",
+    "value": "0.269"
+   },
+   {
+    "fact": "c18-1.k4: World 2015",
+    "value": "22.97%"
+   },
+   {
+    "fact": "c18-1.k4: World 2024",
+    "value": "26.06%"
+   },
+   {
+    "fact": "c18-1.k5: World 2015",
+    "value": "33.25%"
+   },
+   {
+    "fact": "c18-1.k5: World 2024",
+    "value": "31.09%"
+   },
+   {
+    "fact": "c18-1.k1: High income 2015",
+    "value": "15.29%"
+   },
+   {
+    "fact": "c18-1.k1: High income 2024",
+    "value": "15.26%"
+   },
+   {
+    "fact": "c18-1.k4: High income 2024",
+    "value": "26.10%"
+   },
+   {
+    "fact": "c18-1.k5: High income 2024",
+    "value": "28.13%"
+   }
+  ],
+  "series": [
+   "GC.TAX.TOTL.GD.ZS",
+   "GC.REV.XGRT.GD.ZS",
+   "GC.TAX.YPKG.RV.ZS",
+   "GC.TAX.GSRV.RV.ZS"
+  ],
+  "figures": [
+   "c18-1.k1",
+   "c18-1.k2",
+   "c18-1.k7"
+  ],
+  "proposals": [
+   "Finance ministries should publish the GDP vintage, government boundary and tax and non-tax components of reported revenue, with reconciliations for reclassifications and revisions.",
+   "Custodian agencies should show current-year reporting countries and covered GDP for each aggregate, clearly dating older low-income observations.",
+   "Revenue administrations evaluating capacity should connect yield with assessed liabilities, refunds, arrears and distributional evidence before assigning changes to a reform."
+  ],
+  "gaps": "The macroeconomic ratios lack household incidence, administrative performance, sector exposure and causal identification of reforms. Some regional and income-group endpoints predate the latest world year and country coverage narrows substantially.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1402,
+  "claims": 32
+ }
+}

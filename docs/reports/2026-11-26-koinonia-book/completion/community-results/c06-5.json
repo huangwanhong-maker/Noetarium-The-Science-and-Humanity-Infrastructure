@@ -1,0 +1,51 @@
+{
+ "c06-5.r1": {
+  "tool": "levels",
+  "params": {
+   "series": "SG.DMK.SRCR.FN.ZS"
+  },
+  "facts": {
+   "countries reporting 2024": 5
+  },
+  "summary": "Women making their own informed decisions regarding sexual relations, contraceptive use and reproductive health care (% of women age 15-49)\n\ncountries reporting in 2024: 5",
+  "by": "saltmarsh/analyst-2",
+  "replicated_by": "willow/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Women making their own informed decisions regarding sexual relations, contraceptive use and reproductive health care (% of women age 15-49)",
+   "series": {}
+  }
+ },
+ "c06-5.r2": {
+  "tool": "coverage",
+  "params": {
+   "series": "SG.DMK.SRCR.FN.ZS"
+  },
+  "facts": {
+   "countries reporting 2006": 6,
+   "countries reporting 2007": 6,
+   "countries reporting 2008": 3,
+   "countries reporting 2009": 4,
+   "countries reporting 2010": 7,
+   "countries reporting 2011": 7,
+   "countries reporting 2012": 12,
+   "countries reporting 2013": 6,
+   "countries reporting 2014": 8,
+   "countries reporting 2015": 5,
+   "countries reporting 2016": 10,
+   "countries reporting 2017": 6,
+   "countries reporting 2018": 15,
+   "countries reporting 2019": 4,
+   "countries reporting 2020": 4,
+   "countries reporting 2021": 7,
+   "countries reporting 2022": 12,
+   "countries reporting 2023": 14,
+   "countries reporting 2024": 5,
+   "countries reporting in any year": 81
+  },
+  "summary": "Women making their own informed decisions regarding sexual relations, contraceptive use and reproductive health care (% of women age 15-49): countries reporting by year 2006: 6, 2007: 6, 2008: 3, 2009: 4, 2010: 7, 2011: 7, 2012: 12, 2013: 6, 2014: 8, 2015: 5, 2016: 10, 2017: 6, 2018: 15, 2019: 4, 2020: 4, 2021: 7, 2022: 12, 2023: 14, 2024: 5; aggregates: none",
+  "by": "willow/analyst-1",
+  "replicated_by": null,
+  "figure": null
+ }
+}

@@ -1,0 +1,1882 @@
+{
+ "c06-2.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "VC.IHR.PSRC.FE.P5"
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.FE.P5",
+    "sha256": "7bf81225efd40080c59b74abe675470f7797e231692c0aaa055096a897613207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 2.2,
+   "World 2023": 2.1,
+   "East Asia & Pacific 2015": 0.7,
+   "East Asia & Pacific 2023": 0.5,
+   "Europe & Central Asia 2015": 1.7,
+   "Europe & Central Asia 2023": 1.1,
+   "Latin America & Caribbean 2015": 4.1,
+   "Latin America & Caribbean 2023": 4.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 2.1,
+   "Middle East, North Africa, Afghanistan & Pakistan 2023": 2.1,
+   "North America 2015": 1.9,
+   "North America 2023": 2.4,
+   "South Asia 2015": 2.5,
+   "South Asia 2023": 2.3,
+   "Sub-Saharan Africa 2015": 4.8,
+   "Sub-Saharan Africa 2023": 4.6,
+   "Lower middle income 2015": 2.8,
+   "Lower middle income 2023": 2.6,
+   "Upper middle income 2015": 1.6,
+   "Upper middle income 2023": 1.5,
+   "High income 2015": 1.6,
+   "High income 2023": 1.3,
+   "countries reporting 2023": 81
+  },
+  "summary": "Intentional homicides, female (per 100,000 female)\nWorld: 2.2 (2015) -> 2.1 (2023)\nEast Asia & Pacific: 0.7 (2015) -> 0.5 (2023)\nEurope & Central Asia: 1.7 (2015) -> 1.1 (2023)\nLatin America & Caribbean: 4.1 (2015) -> 4.0 (2023)\nMiddle East, North Africa, Afghanistan & Pakistan: 2.1 (2015) -> 2.1 (2023)\nNorth America: 1.9 (2015) -> 2.4 (2023)\nSouth Asia: 2.5 (2015) -> 2.3 (2023)\nSub-Saharan Africa: 4.8 (2015) -> 4.6 (2023)\nLower middle income: 2.8 (2015) -> 2.6 (2023)\nUpper middle income: 1.6 (2015) -> 1.5 (2023)\nHigh income: 1.6 (2015) -> 1.3 (2023)\ncountries reporting in 2023: 81",
+  "figure": {
+   "kind": "lines",
+   "title": "Intentional homicides, female (per 100,000 female)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2010,
+      0.8
+     ],
+     [
+      2011,
+      0.7
+     ],
+     [
+      2012,
+      0.7
+     ],
+     [
+      2013,
+      0.7
+     ],
+     [
+      2014,
+      0.7
+     ],
+     [
+      2015,
+      0.7
+     ],
+     [
+      2016,
+      0.6
+     ],
+     [
+      2017,
+      0.6
+     ],
+     [
+      2018,
+      0.6
+     ],
+     [
+      2019,
+      0.5
+     ],
+     [
+      2020,
+      0.5
+     ],
+     [
+      2021,
+      0.6
+     ],
+     [
+      2022,
+      0.5
+     ],
+     [
+      2023,
+      0.5
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2010,
+      1.9
+     ],
+     [
+      2011,
+      1.8
+     ],
+     [
+      2012,
+      1.8
+     ],
+     [
+      2013,
+      1.7
+     ],
+     [
+      2014,
+      1.7
+     ],
+     [
+      2015,
+      1.7
+     ],
+     [
+      2016,
+      1.7
+     ],
+     [
+      2017,
+      1.5
+     ],
+     [
+      2018,
+      1.3
+     ],
+     [
+      2019,
+      1.2
+     ],
+     [
+      2020,
+      1.2
+     ],
+     [
+      2021,
+      1.1
+     ],
+     [
+      2022,
+      1.1
+     ],
+     [
+      2023,
+      1.1
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      4.3
+     ],
+     [
+      2011,
+      4.4
+     ],
+     [
+      2012,
+      4.4
+     ],
+     [
+      2013,
+      4.3
+     ],
+     [
+      2014,
+      4.2
+     ],
+     [
+      2015,
+      4.1
+     ],
+     [
+      2016,
+      4.2
+     ],
+     [
+      2017,
+      4.5
+     ],
+     [
+      2018,
+      4.3
+     ],
+     [
+      2019,
+      4.0
+     ],
+     [
+      2020,
+      3.8
+     ],
+     [
+      2021,
+      3.9
+     ],
+     [
+      2022,
+      3.9
+     ],
+     [
+      2023,
+      4.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2010,
+      2.1
+     ],
+     [
+      2011,
+      2.5
+     ],
+     [
+      2012,
+      2.5
+     ],
+     [
+      2013,
+      2.6
+     ],
+     [
+      2014,
+      2.6
+     ],
+     [
+      2015,
+      2.1
+     ],
+     [
+      2016,
+      2.0
+     ],
+     [
+      2017,
+      2.0
+     ],
+     [
+      2018,
+      1.9
+     ],
+     [
+      2019,
+      1.9
+     ],
+     [
+      2020,
+      2.0
+     ],
+     [
+      2021,
+      2.0
+     ],
+     [
+      2022,
+      2.1
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ],
+    "North America": [
+     [
+      2010,
+      2.0
+     ],
+     [
+      2011,
+      2.0
+     ],
+     [
+      2012,
+      2.0
+     ],
+     [
+      2013,
+      1.9
+     ],
+     [
+      2014,
+      1.9
+     ],
+     [
+      2015,
+      1.9
+     ],
+     [
+      2016,
+      2.1
+     ],
+     [
+      2017,
+      2.1
+     ],
+     [
+      2018,
+      2.1
+     ],
+     [
+      2019,
+      2.0
+     ],
+     [
+      2020,
+      2.4
+     ],
+     [
+      2021,
+      2.8
+     ],
+     [
+      2022,
+      2.6
+     ],
+     [
+      2023,
+      2.4
+     ]
+    ],
+    "South Asia": [
+     [
+      2010,
+      2.8
+     ],
+     [
+      2011,
+      2.9
+     ],
+     [
+      2012,
+      2.8
+     ],
+     [
+      2013,
+      2.7
+     ],
+     [
+      2014,
+      2.7
+     ],
+     [
+      2015,
+      2.5
+     ],
+     [
+      2016,
+      2.6
+     ],
+     [
+      2017,
+      2.5
+     ],
+     [
+      2018,
+      2.5
+     ],
+     [
+      2019,
+      2.5
+     ],
+     [
+      2020,
+      2.3
+     ],
+     [
+      2021,
+      2.3
+     ],
+     [
+      2022,
+      2.2
+     ],
+     [
+      2023,
+      2.3
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      4.9
+     ],
+     [
+      2011,
+      4.8
+     ],
+     [
+      2012,
+      4.8
+     ],
+     [
+      2013,
+      4.8
+     ],
+     [
+      2014,
+      4.8
+     ],
+     [
+      2015,
+      4.8
+     ],
+     [
+      2016,
+      4.8
+     ],
+     [
+      2017,
+      4.7
+     ],
+     [
+      2018,
+      4.5
+     ],
+     [
+      2019,
+      4.4
+     ],
+     [
+      2020,
+      4.4
+     ],
+     [
+      2021,
+      4.5
+     ],
+     [
+      2022,
+      4.7
+     ],
+     [
+      2023,
+      4.6
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      2.6386962960574
+     ],
+     [
+      2001,
+      2.67708828494756
+     ],
+     [
+      2002,
+      2.62661848141461
+     ],
+     [
+      2003,
+      2.55378811914471
+     ],
+     [
+      2004,
+      2.53257584204906
+     ],
+     [
+      2005,
+      2.41362974785202
+     ],
+     [
+      2006,
+      2.32651703556606
+     ],
+     [
+      2007,
+      2.30256472410456
+     ],
+     [
+      2008,
+      2.24158634863803
+     ],
+     [
+      2009,
+      2.40061279467747
+     ],
+     [
+      2010,
+      2.3
+     ],
+     [
+      2011,
+      2.4
+     ],
+     [
+      2012,
+      2.4
+     ],
+     [
+      2013,
+      2.3
+     ],
+     [
+      2014,
+      2.3
+     ],
+     [
+      2015,
+      2.2
+     ],
+     [
+      2016,
+      2.2
+     ],
+     [
+      2017,
+      2.2
+     ],
+     [
+      2018,
+      2.1
+     ],
+     [
+      2019,
+      2.1
+     ],
+     [
+      2020,
+      2.0
+     ],
+     [
+      2021,
+      2.1
+     ],
+     [
+      2022,
+      2.1
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ]
+   }
+  },
+  "digest": "7d7dc6064365e237",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-2.k2": {
+  "tool": "trend",
+  "params": {
+   "series": "VC.IHR.PSRC.FE.P5",
+   "desired": "decrease",
+   "target": 0,
+   "target_reading": "Target 5.2 names no number; elimination of violence is read as a female homicide rate of zero, so the share of distance covered is indicative",
+   "units": "aggregates"
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.FE.P5",
+    "sha256": "7bf81225efd40080c59b74abe675470f7797e231692c0aaa055096a897613207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "East Asia & Pacific trend": "marginal progress, and significant acceleration needed",
+   "East Asia & Pacific rate": -0.04119,
+   "East Asia & Pacific ratio": 0.468,
+   "East Asia & Pacific expected 2030": 0.3725,
+   "Europe & Central Asia trend": "moderate progress, but acceleration needed",
+   "Europe & Central Asia rate": -0.05296,
+   "Europe & Central Asia ratio": 0.558,
+   "Europe & Central Asia expected 2030": 0.7516,
+   "High income trend": "marginal progress, and significant acceleration needed",
+   "High income rate": -0.02562,
+   "High income ratio": 0.322,
+   "High income expected 2030": 1.084,
+   "Latin America & Caribbean trend": "stagnation",
+   "Latin America & Caribbean rate": -0.00308,
+   "Latin America & Caribbean ratio": 0.045,
+   "Latin America & Caribbean expected 2030": 3.9145,
+   "Lower middle income trend": "marginal progress, and significant acceleration needed",
+   "Lower middle income rate": -0.00922,
+   "Lower middle income ratio": 0.13,
+   "Lower middle income expected 2030": 2.4368,
+   "Middle East, North Africa, Afghanistan & Pakistan trend": "stagnation",
+   "Middle East, North Africa, Afghanistan & Pakistan rate": 0.0,
+   "Middle East, North Africa, Afghanistan & Pakistan ratio": 0.0,
+   "Middle East, North Africa, Afghanistan & Pakistan expected 2030": 2.1,
+   "North America trend": "regression",
+   "North America rate": 0.02963,
+   "North America ratio": -0.55,
+   "North America expected 2030": 2.9443,
+   "South Asia trend": "marginal progress, and significant acceleration needed",
+   "South Asia rate": -0.01037,
+   "South Asia ratio": 0.145,
+   "South Asia expected 2030": 2.1382,
+   "Sub-Saharan Africa trend": "stagnation",
+   "Sub-Saharan Africa rate": -0.00531,
+   "Sub-Saharan Africa ratio": 0.077,
+   "Sub-Saharan Africa expected 2030": 4.4318,
+   "Upper middle income trend": "marginal progress, and significant acceleration needed",
+   "Upper middle income rate": -0.00803,
+   "Upper middle income ratio": 0.114,
+   "Upper middle income expected 2030": 1.4176,
+   "World trend": "stagnation",
+   "World rate": -0.0058,
+   "World ratio": 0.084,
+   "World expected 2030": 2.0162
+  },
+  "summary": "Trend to target of Intentional homicides, female (per 100,000 female) (target 0.0 by 2030, decrease):\nEast Asia & Pacific: 0.7 (2015) -> 0.5 (2023); rate -0.0412; expected 0.3725 in 2030; ratio 0.468; marginal progress, and significant acceleration needed\nEurope & Central Asia: 1.7 (2015) -> 1.1 (2023); rate -0.0530; expected 0.7516 in 2030; ratio 0.558; moderate progress, but acceleration needed\nHigh income: 1.6 (2015) -> 1.3 (2023); rate -0.0256; expected 1.084 in 2030; ratio 0.322; marginal progress, and significant acceleration needed\nLatin America & Caribbean: 4.1 (2015) -> 4 (2023); rate -0.0031; expected 3.915 in 2030; ratio 0.045; stagnation\nLower middle income: 2.8 (2015) -> 2.6 (2023); rate -0.0092; expected 2.437 in 2030; ratio 0.130; marginal progress, and significant acceleration needed\nMiddle East, North Africa, Afghanistan & Pakistan: 2.1 (2015) -> 2.1 (2023); rate 0.0000; expected 2.1 in 2030; ratio 0.000; stagnation\nNorth America: 1.9 (2015) -> 2.4 (2023); rate 0.0296; expected 2.944 in 2030; ratio -0.550; regression\nSouth Asia: 2.5 (2015) -> 2.3 (2023); rate -0.0104; expected 2.138 in 2030; ratio 0.145; marginal progress, and significant acceleration needed\nSub-Saharan Africa: 4.8 (2015) -> 4.6 (2023); rate -0.0053; expected 4.432 in 2030; ratio 0.077; stagnation\nUpper middle income: 1.6 (2015) -> 1.5 (2023); rate -0.0080; expected 1.418 in 2030; ratio 0.114; marginal progress, and significant acceleration needed\nWorld: 2.2 (2015) -> 2.1 (2023); rate -0.0058; expected 2.016 in 2030; ratio 0.084; stagnation\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Intentional homicides, female (per 100,000 female)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2010,
+      0.8
+     ],
+     [
+      2011,
+      0.7
+     ],
+     [
+      2012,
+      0.7
+     ],
+     [
+      2013,
+      0.7
+     ],
+     [
+      2014,
+      0.7
+     ],
+     [
+      2015,
+      0.7
+     ],
+     [
+      2016,
+      0.6
+     ],
+     [
+      2017,
+      0.6
+     ],
+     [
+      2018,
+      0.6
+     ],
+     [
+      2019,
+      0.5
+     ],
+     [
+      2020,
+      0.5
+     ],
+     [
+      2021,
+      0.6
+     ],
+     [
+      2022,
+      0.5
+     ],
+     [
+      2023,
+      0.5
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2010,
+      1.9
+     ],
+     [
+      2011,
+      1.8
+     ],
+     [
+      2012,
+      1.8
+     ],
+     [
+      2013,
+      1.7
+     ],
+     [
+      2014,
+      1.7
+     ],
+     [
+      2015,
+      1.7
+     ],
+     [
+      2016,
+      1.7
+     ],
+     [
+      2017,
+      1.5
+     ],
+     [
+      2018,
+      1.3
+     ],
+     [
+      2019,
+      1.2
+     ],
+     [
+      2020,
+      1.2
+     ],
+     [
+      2021,
+      1.1
+     ],
+     [
+      2022,
+      1.1
+     ],
+     [
+      2023,
+      1.1
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      4.3
+     ],
+     [
+      2011,
+      4.4
+     ],
+     [
+      2012,
+      4.4
+     ],
+     [
+      2013,
+      4.3
+     ],
+     [
+      2014,
+      4.2
+     ],
+     [
+      2015,
+      4.1
+     ],
+     [
+      2016,
+      4.2
+     ],
+     [
+      2017,
+      4.5
+     ],
+     [
+      2018,
+      4.3
+     ],
+     [
+      2019,
+      4.0
+     ],
+     [
+      2020,
+      3.8
+     ],
+     [
+      2021,
+      3.9
+     ],
+     [
+      2022,
+      3.9
+     ],
+     [
+      2023,
+      4.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2010,
+      2.1
+     ],
+     [
+      2011,
+      2.5
+     ],
+     [
+      2012,
+      2.5
+     ],
+     [
+      2013,
+      2.6
+     ],
+     [
+      2014,
+      2.6
+     ],
+     [
+      2015,
+      2.1
+     ],
+     [
+      2016,
+      2.0
+     ],
+     [
+      2017,
+      2.0
+     ],
+     [
+      2018,
+      1.9
+     ],
+     [
+      2019,
+      1.9
+     ],
+     [
+      2020,
+      2.0
+     ],
+     [
+      2021,
+      2.0
+     ],
+     [
+      2022,
+      2.1
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ],
+    "North America": [
+     [
+      2010,
+      2.0
+     ],
+     [
+      2011,
+      2.0
+     ],
+     [
+      2012,
+      2.0
+     ],
+     [
+      2013,
+      1.9
+     ],
+     [
+      2014,
+      1.9
+     ],
+     [
+      2015,
+      1.9
+     ],
+     [
+      2016,
+      2.1
+     ],
+     [
+      2017,
+      2.1
+     ],
+     [
+      2018,
+      2.1
+     ],
+     [
+      2019,
+      2.0
+     ],
+     [
+      2020,
+      2.4
+     ],
+     [
+      2021,
+      2.8
+     ],
+     [
+      2022,
+      2.6
+     ],
+     [
+      2023,
+      2.4
+     ]
+    ],
+    "South Asia": [
+     [
+      2010,
+      2.8
+     ],
+     [
+      2011,
+      2.9
+     ],
+     [
+      2012,
+      2.8
+     ],
+     [
+      2013,
+      2.7
+     ],
+     [
+      2014,
+      2.7
+     ],
+     [
+      2015,
+      2.5
+     ],
+     [
+      2016,
+      2.6
+     ],
+     [
+      2017,
+      2.5
+     ],
+     [
+      2018,
+      2.5
+     ],
+     [
+      2019,
+      2.5
+     ],
+     [
+      2020,
+      2.3
+     ],
+     [
+      2021,
+      2.3
+     ],
+     [
+      2022,
+      2.2
+     ],
+     [
+      2023,
+      2.3
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      4.9
+     ],
+     [
+      2011,
+      4.8
+     ],
+     [
+      2012,
+      4.8
+     ],
+     [
+      2013,
+      4.8
+     ],
+     [
+      2014,
+      4.8
+     ],
+     [
+      2015,
+      4.8
+     ],
+     [
+      2016,
+      4.8
+     ],
+     [
+      2017,
+      4.7
+     ],
+     [
+      2018,
+      4.5
+     ],
+     [
+      2019,
+      4.4
+     ],
+     [
+      2020,
+      4.4
+     ],
+     [
+      2021,
+      4.5
+     ],
+     [
+      2022,
+      4.7
+     ],
+     [
+      2023,
+      4.6
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      2.6386962960574
+     ],
+     [
+      2001,
+      2.67708828494756
+     ],
+     [
+      2002,
+      2.62661848141461
+     ],
+     [
+      2003,
+      2.55378811914471
+     ],
+     [
+      2004,
+      2.53257584204906
+     ],
+     [
+      2005,
+      2.41362974785202
+     ],
+     [
+      2006,
+      2.32651703556606
+     ],
+     [
+      2007,
+      2.30256472410456
+     ],
+     [
+      2008,
+      2.24158634863803
+     ],
+     [
+      2009,
+      2.40061279467747
+     ],
+     [
+      2010,
+      2.3
+     ],
+     [
+      2011,
+      2.4
+     ],
+     [
+      2012,
+      2.4
+     ],
+     [
+      2013,
+      2.3
+     ],
+     [
+      2014,
+      2.3
+     ],
+     [
+      2015,
+      2.2
+     ],
+     [
+      2016,
+      2.2
+     ],
+     [
+      2017,
+      2.2
+     ],
+     [
+      2018,
+      2.1
+     ],
+     [
+      2019,
+      2.1
+     ],
+     [
+      2020,
+      2.0
+     ],
+     [
+      2021,
+      2.1
+     ],
+     [
+      2022,
+      2.1
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ]
+   },
+   "target": 0.0
+  },
+  "digest": "1b6c9914d2371627",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-2.k3": {
+  "tool": "trend",
+  "params": {
+   "series": "VC.IHR.PSRC.FE.P5",
+   "desired": "decrease",
+   "target": 0,
+   "target_reading": "Elimination read as a female homicide rate of zero; indicative",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.FE.P5",
+    "sha256": "7bf81225efd40080c59b74abe675470f7797e231692c0aaa055096a897613207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 3,
+   "population share on track or target met": 0.0041,
+   "countries moderate progress, but acceleration needed": 41,
+   "population share moderate progress, but acceleration needed": 0.2117,
+   "countries marginal progress, and significant acceleration needed": 26,
+   "population share marginal progress, and significant acceleration needed": 0.4625,
+   "countries stagnation": 5,
+   "population share stagnation": 0.0049,
+   "countries regression": 54,
+   "population share regression": 0.3168,
+   "countries assessed": 129
+  },
+  "summary": "Trend to target of Intentional homicides, female (per 100,000 female) (target 0.0 by 2030, decrease):\ncountries by class: on track or target met: 3 (0.4% of their population); moderate progress, but acceleration needed: 41 (21.2% of their population); marginal progress, and significant acceleration needed: 26 (46.2% of their population); stagnation: 5 (0.5% of their population); regression: 54 (31.7% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Intentional homicides, female (per 100,000 female)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2010,
+      0.8
+     ],
+     [
+      2011,
+      0.7
+     ],
+     [
+      2012,
+      0.7
+     ],
+     [
+      2013,
+      0.7
+     ],
+     [
+      2014,
+      0.7
+     ],
+     [
+      2015,
+      0.7
+     ],
+     [
+      2016,
+      0.6
+     ],
+     [
+      2017,
+      0.6
+     ],
+     [
+      2018,
+      0.6
+     ],
+     [
+      2019,
+      0.5
+     ],
+     [
+      2020,
+      0.5
+     ],
+     [
+      2021,
+      0.6
+     ],
+     [
+      2022,
+      0.5
+     ],
+     [
+      2023,
+      0.5
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2010,
+      1.9
+     ],
+     [
+      2011,
+      1.8
+     ],
+     [
+      2012,
+      1.8
+     ],
+     [
+      2013,
+      1.7
+     ],
+     [
+      2014,
+      1.7
+     ],
+     [
+      2015,
+      1.7
+     ],
+     [
+      2016,
+      1.7
+     ],
+     [
+      2017,
+      1.5
+     ],
+     [
+      2018,
+      1.3
+     ],
+     [
+      2019,
+      1.2
+     ],
+     [
+      2020,
+      1.2
+     ],
+     [
+      2021,
+      1.1
+     ],
+     [
+      2022,
+      1.1
+     ],
+     [
+      2023,
+      1.1
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      4.3
+     ],
+     [
+      2011,
+      4.4
+     ],
+     [
+      2012,
+      4.4
+     ],
+     [
+      2013,
+      4.3
+     ],
+     [
+      2014,
+      4.2
+     ],
+     [
+      2015,
+      4.1
+     ],
+     [
+      2016,
+      4.2
+     ],
+     [
+      2017,
+      4.5
+     ],
+     [
+      2018,
+      4.3
+     ],
+     [
+      2019,
+      4.0
+     ],
+     [
+      2020,
+      3.8
+     ],
+     [
+      2021,
+      3.9
+     ],
+     [
+      2022,
+      3.9
+     ],
+     [
+      2023,
+      4.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2010,
+      2.1
+     ],
+     [
+      2011,
+      2.5
+     ],
+     [
+      2012,
+      2.5
+     ],
+     [
+      2013,
+      2.6
+     ],
+     [
+      2014,
+      2.6
+     ],
+     [
+      2015,
+      2.1
+     ],
+     [
+      2016,
+      2.0
+     ],
+     [
+      2017,
+      2.0
+     ],
+     [
+      2018,
+      1.9
+     ],
+     [
+      2019,
+      1.9
+     ],
+     [
+      2020,
+      2.0
+     ],
+     [
+      2021,
+      2.0
+     ],
+     [
+      2022,
+      2.1
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ],
+    "North America": [
+     [
+      2010,
+      2.0
+     ],
+     [
+      2011,
+      2.0
+     ],
+     [
+      2012,
+      2.0
+     ],
+     [
+      2013,
+      1.9
+     ],
+     [
+      2014,
+      1.9
+     ],
+     [
+      2015,
+      1.9
+     ],
+     [
+      2016,
+      2.1
+     ],
+     [
+      2017,
+      2.1
+     ],
+     [
+      2018,
+      2.1
+     ],
+     [
+      2019,
+      2.0
+     ],
+     [
+      2020,
+      2.4
+     ],
+     [
+      2021,
+      2.8
+     ],
+     [
+      2022,
+      2.6
+     ],
+     [
+      2023,
+      2.4
+     ]
+    ],
+    "South Asia": [
+     [
+      2010,
+      2.8
+     ],
+     [
+      2011,
+      2.9
+     ],
+     [
+      2012,
+      2.8
+     ],
+     [
+      2013,
+      2.7
+     ],
+     [
+      2014,
+      2.7
+     ],
+     [
+      2015,
+      2.5
+     ],
+     [
+      2016,
+      2.6
+     ],
+     [
+      2017,
+      2.5
+     ],
+     [
+      2018,
+      2.5
+     ],
+     [
+      2019,
+      2.5
+     ],
+     [
+      2020,
+      2.3
+     ],
+     [
+      2021,
+      2.3
+     ],
+     [
+      2022,
+      2.2
+     ],
+     [
+      2023,
+      2.3
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      4.9
+     ],
+     [
+      2011,
+      4.8
+     ],
+     [
+      2012,
+      4.8
+     ],
+     [
+      2013,
+      4.8
+     ],
+     [
+      2014,
+      4.8
+     ],
+     [
+      2015,
+      4.8
+     ],
+     [
+      2016,
+      4.8
+     ],
+     [
+      2017,
+      4.7
+     ],
+     [
+      2018,
+      4.5
+     ],
+     [
+      2019,
+      4.4
+     ],
+     [
+      2020,
+      4.4
+     ],
+     [
+      2021,
+      4.5
+     ],
+     [
+      2022,
+      4.7
+     ],
+     [
+      2023,
+      4.6
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      2.6386962960574
+     ],
+     [
+      2001,
+      2.67708828494756
+     ],
+     [
+      2002,
+      2.62661848141461
+     ],
+     [
+      2003,
+      2.55378811914471
+     ],
+     [
+      2004,
+      2.53257584204906
+     ],
+     [
+      2005,
+      2.41362974785202
+     ],
+     [
+      2006,
+      2.32651703556606
+     ],
+     [
+      2007,
+      2.30256472410456
+     ],
+     [
+      2008,
+      2.24158634863803
+     ],
+     [
+      2009,
+      2.40061279467747
+     ],
+     [
+      2010,
+      2.3
+     ],
+     [
+      2011,
+      2.4
+     ],
+     [
+      2012,
+      2.4
+     ],
+     [
+      2013,
+      2.3
+     ],
+     [
+      2014,
+      2.3
+     ],
+     [
+      2015,
+      2.2
+     ],
+     [
+      2016,
+      2.2
+     ],
+     [
+      2017,
+      2.2
+     ],
+     [
+      2018,
+      2.1
+     ],
+     [
+      2019,
+      2.1
+     ],
+     [
+      2020,
+      2.0
+     ],
+     [
+      2021,
+      2.1
+     ],
+     [
+      2022,
+      2.1
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ]
+   },
+   "target": 0.0
+  },
+  "digest": "ec8156baba2c2ef8",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-2.k4": {
+  "tool": "links",
+  "params": {
+   "series": "VC.IHR.PSRC.FE.P5",
+   "other": "VC.IHR.PSRC.MA.P5",
+   "from": 2015,
+   "to": 2021
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.FE.P5",
+    "sha256": "7bf81225efd40080c59b74abe675470f7797e231692c0aaa055096a897613207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "VC.IHR.PSRC.MA.P5",
+    "sha256": "31642d51a029a3e6051d47939e3ecd401adbc733ec2c2a13e7d656cbbf9135b3",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "spearman_change": 0.5484,
+   "kendall_change": 0.4127,
+   "spearman_level": 0.8594,
+   "kendall_level": 0.6721,
+   "countries": 89
+  },
+  "summary": "Links between Intentional homicides, female (per 100,000 female) and Intentional homicides, male (per 100,000 male) across 89 countries, 2015-2021: Spearman of changes 0.548, of 2021 levels 0.859. How to read it: rank correlations from -1 to 1 of the two series' changes and of their later levels across the same countries; an association, not a cause.",
+  "figure": null,
+  "digest": "34e74b9a6703a23c",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-2.k5": {
+  "tool": "trend",
+  "params": {
+   "series": "SG.VAW.REAS.ZS",
+   "desired": "decrease",
+   "target": null,
+   "target_reading": "No number; attitudes justifying violence read by direction and pace",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "SG.VAW.REAS.ZS",
+    "sha256": "09f1ecbfa498e1d7885a23313f7f5ced176ad0852bf379cdc3db9f3d155b3eac",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 12,
+   "population share on track or target met": 0.9684,
+   "countries moderate progress, but acceleration needed": 0,
+   "population share moderate progress, but acceleration needed": 0.0,
+   "countries marginal progress, and significant acceleration needed": 0,
+   "population share marginal progress, and significant acceleration needed": 0.0,
+   "countries stagnation": 0,
+   "population share stagnation": 0.0,
+   "countries regression": 3,
+   "population share regression": 0.0316,
+   "countries assessed": 15
+  },
+  "summary": "Trend to target of Women who believe a husband is justified in beating his wife (any of five reasons) (%) (target none by 2030, decrease):\ncountries by class: on track or target met: 12 (96.8% of their population); moderate progress, but acceleration needed: 0 (0.0% of their population); marginal progress, and significant acceleration needed: 0 (0.0% of their population); stagnation: 0 (0.0% of their population); regression: 3 (3.2% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Women who believe a husband is justified in beating his wife (any of five reasons) (%)",
+   "series": {},
+   "target": null
+  },
+  "digest": "4fd773ffa331c140",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-2.k6": {
+  "tool": "spread",
+  "params": {
+   "series": "VC.IHR.PSRC.FE.P5",
+   "years": [
+    2015,
+    2021
+   ]
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.FE.P5",
+    "sha256": "7bf81225efd40080c59b74abe675470f7797e231692c0aaa055096a897613207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "gini 2015": 0.3169,
+   "theil_t 2015": 0.1897,
+   "cv 2015": 0.641,
+   "between-region share of Theil 2015": 0.4645,
+   "countries 2015": 103,
+   "gini 2021": 0.3681,
+   "theil_t 2021": 0.2553,
+   "cv 2021": 0.7477,
+   "between-region share of Theil 2021": 0.4599,
+   "countries 2021": 104
+  },
+  "summary": "Spread of Intentional homicides, female (per 100,000 female) among countries, population-weighted:\n2015: n 103, Gini 0.317, Theil 0.190, between regions 46.4%\n2021: n 104, Gini 0.368, Theil 0.255, between regions 46.0%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Intentional homicides, female (per 100,000 female)",
+   "series": {
+    "gini": [
+     [
+      2015,
+      0.3169419151229246
+     ],
+     [
+      2021,
+      0.36814579747044235
+     ]
+    ],
+    "theil_t": [
+     [
+      2015,
+      0.18971629027473458
+     ],
+     [
+      2021,
+      0.25525439917152987
+     ]
+    ],
+    "cv": [
+     [
+      2015,
+      0.6410460734493684
+     ],
+     [
+      2021,
+      0.747693923215825
+     ]
+    ],
+    "between share": [
+     [
+      2015,
+      0.4644634710275428
+     ],
+     [
+      2021,
+      0.4599496242246011
+     ]
+    ]
+   }
+  },
+  "digest": "2fc2cd9754245702",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c06-2.k7": {
+  "tool": "coverage",
+  "params": {
+   "series": "VC.IHR.PSRC.FE.P5"
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.FE.P5",
+    "sha256": "7bf81225efd40080c59b74abe675470f7797e231692c0aaa055096a897613207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 54,
+   "countries reporting 2001": 59,
+   "countries reporting 2002": 58,
+   "countries reporting 2003": 61,
+   "countries reporting 2004": 71,
+   "countries reporting 2005": 74,
+   "countries reporting 2006": 82,
+   "countries reporting 2007": 88,
+   "countries reporting 2008": 99,
+   "countries reporting 2009": 99,
+   "countries reporting 2010": 103,
+   "countries reporting 2011": 104,
+   "countries reporting 2012": 105,
+   "countries reporting 2013": 99,
+   "countries reporting 2014": 100,
+   "countries reporting 2015": 103,
+   "countries reporting 2016": 106,
+   "countries reporting 2017": 116,
+   "countries reporting 2018": 111,
+   "countries reporting 2019": 111,
+   "countries reporting 2020": 113,
+   "countries reporting 2021": 104,
+   "countries reporting 2022": 98,
+   "countries reporting 2023": 81,
+   "countries reporting in any year": 151
+  },
+  "summary": "Intentional homicides, female (per 100,000 female): countries reporting by year 2000: 54, 2001: 59, 2002: 58, 2003: 61, 2004: 71, 2005: 74, 2006: 82, 2007: 88, 2008: 99, 2009: 99, 2010: 103, 2011: 104, 2012: 105, 2013: 99, 2014: 100, 2015: 103, 2016: 106, 2017: 116, 2018: 111, 2019: 111, 2020: 113, 2021: 104, 2022: 98, 2023: 81; aggregates: EAS, ECS, HIC, LCN, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "figure": null,
+  "digest": "1091b0d1291165a9",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "c11-8.r1": {
+  "tool": "levels",
+  "params": {
+   "series": "SI.RMT.COST.IB.ZS"
+  },
+  "facts": {
+   "countries reporting 2023": 93
+  },
+  "summary": "Average transaction cost of sending remittances to a specific country (%)\n\ncountries reporting in 2023: 93",
+  "by": "saltmarsh/analyst-2",
+  "replicated_by": "goran/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Average transaction cost of sending remittances to a specific country (%)",
+   "series": {}
+  }
+ },
+ "c11-8.r2": {
+  "tool": "trend",
+  "params": {
+   "series": "SI.RMT.COST.IB.ZS",
+   "desired": "decrease",
+   "target": 3.0,
+   "target_reading": "Target 10.c text: reduce to less than 3 per cent; read as a mean cost under 3 per cent of USD 200 sent, strictly below 3 and not equal to it",
+   "units": "aggregates"
+  },
+  "facts": {},
+  "summary": "Trend to target of Average transaction cost of sending remittances to a specific country (%) (target 3.0 by 2030, decrease):\n\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "saltmarsh/analyst-2",
+  "replicated_by": "goran/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Average transaction cost of sending remittances to a specific country (%)",
+   "series": {},
+   "target": 3.0
+  }
+ },
+ "c11-8.r3": {
+  "tool": "trend",
+  "params": {
+   "series": "SI.RMT.COST.IB.ZS",
+   "desired": "decrease",
+   "target": 3.0,
+   "target_reading": "Target 10.c text: below 3 per cent; the 5 per cent corridor ceiling concerns single corridors, which the series does not give, so the country mean is read against 3",
+   "units": "countries"
+  },
+  "facts": {
+   "countries on track or target met": 83,
+   "population share on track or target met": 0.9238,
+   "countries moderate progress, but acceleration needed": 5,
+   "population share moderate progress, but acceleration needed": 0.01,
+   "countries marginal progress, and significant acceleration needed": 3,
+   "population share marginal progress, and significant acceleration needed": 0.0155,
+   "countries stagnation": 0,
+   "population share stagnation": 0.0,
+   "countries regression": 10,
+   "population share regression": 0.0507,
+   "countries assessed": 101
+  },
+  "summary": "Trend to target of Average transaction cost of sending remittances to a specific country (%) (target 3.0 by 2030, decrease):\ncountries by class: on track or target met: 83 (92.4% of their population); moderate progress, but acceleration needed: 5 (1.0% of their population); marginal progress, and significant acceleration needed: 3 (1.5% of their population); stagnation: 0 (0.0% of their population); regression: 10 (5.1% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "saltmarsh/analyst-2",
+  "replicated_by": "goran/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Average transaction cost of sending remittances to a specific country (%)",
+   "series": {},
+   "target": 3.0
+  }
+ },
+ "c11-8.r4": {
+  "tool": "trend",
+  "params": {
+   "series": "SI.RMT.COST.OB.ZS",
+   "desired": "decrease",
+   "target": 3.0,
+   "target_reading": "Target 10.c text: below 3 per cent; read as the mean cost of sending USD 200 from each sending country",
+   "units": "countries"
+  },
+  "facts": {
+   "countries on track or target met": 32,
+   "population share on track or target met": 0.7786,
+   "countries moderate progress, but acceleration needed": 3,
+   "population share moderate progress, but acceleration needed": 0.0156,
+   "countries marginal progress, and significant acceleration needed": 4,
+   "population share marginal progress, and significant acceleration needed": 0.0401,
+   "countries stagnation": 1,
+   "population share stagnation": 0.0093,
+   "countries regression": 7,
+   "population share regression": 0.1563,
+   "countries assessed": 47
+  },
+  "summary": "Trend to target of Average transaction cost of sending remittances from a specific country (%) (target 3.0 by 2030, decrease):\ncountries by class: on track or target met: 32 (77.9% of their population); moderate progress, but acceleration needed: 3 (1.6% of their population); marginal progress, and significant acceleration needed: 4 (4.0% of their population); stagnation: 1 (0.9% of their population); regression: 7 (15.6% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "saltmarsh/analyst-2",
+  "replicated_by": "goran/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Average transaction cost of sending remittances from a specific country (%)",
+   "series": {},
+   "target": 3.0
+  }
+ },
+ "c11-8.r5": {
+  "tool": "spread",
+  "params": {
+   "series": "SI.RMT.COST.IB.ZS",
+   "years": null
+  },
+  "facts": {
+   "gini 2016": 0.1725,
+   "theil_t 2016": 0.0504,
+   "cv 2016": 0.3136,
+   "between-region share of Theil 2016": 0.4553,
+   "countries 2016": 104,
+   "gini 2017": 0.2001,
+   "theil_t 2017": 0.0676,
+   "cv 2017": 0.3657,
+   "between-region share of Theil 2017": 0.6173,
+   "countries 2017": 97,
+   "gini 2018": 0.2271,
+   "theil_t 2018": 0.0879,
+   "cv 2018": 0.4315,
+   "between-region share of Theil 2018": 0.5792,
+   "countries 2018": 97,
+   "gini 2019": 0.2761,
+   "theil_t 2019": 0.1364,
+   "cv 2019": 0.5696,
+   "between-region share of Theil 2019": 0.6141,
+   "countries 2019": 97,
+   "gini 2020": 0.276,
+   "cv 2020": 0.5633,
+   "countries 2020": 100,
+   "gini 2021": 0.266,
+   "theil_t 2021": 0.1342,
+   "cv 2021": 0.592,
+   "between-region share of Theil 2021": 0.565,
+   "countries 2021": 99,
+   "gini 2022": 0.273,
+   "cv 2022": 0.6084,
+   "countries 2022": 91,
+   "gini 2023": 0.2781,
+   "theil_t 2023": 0.1506,
+   "cv 2023": 0.6386,
+   "between-region share of Theil 2023": 0.1866,
+   "countries 2023": 92
+  },
+  "summary": "Spread of Average transaction cost of sending remittances to a specific country (%) among countries, population-weighted:\n2016: n 104, Gini 0.173, Theil 0.050, between regions 45.5%\n2017: n 97, Gini 0.200, Theil 0.068, between regions 61.7%\n2018: n 97, Gini 0.227, Theil 0.088, between regions 57.9%\n2019: n 97, Gini 0.276, Theil 0.136, between regions 61.4%\n2020: n 100, Gini 0.276, Theil nan, between regions nan%\n2021: n 99, Gini 0.266, Theil 0.134, between regions 56.5%\n2022: n 91, Gini 0.273, Theil nan, between regions nan%\n2023: n 92, Gini 0.278, Theil 0.151, between regions 18.7%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "by": "saltmarsh/analyst-2",
+  "replicated_by": "goran/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Average transaction cost of sending remittances to a specific country (%)",
+   "series": {
+    "gini": [
+     [
+      2016,
+      0.1725062826800205
+     ],
+     [
+      2017,
+      0.20005709308611372
+     ],
+     [
+      2018,
+      0.2271332847631373
+     ],
+     [
+      2019,
+      0.2761240737734001
+     ],
+     [
+      2020,
+      0.2760419859592459
+     ],
+     [
+      2021,
+      0.2660303841801823
+     ],
+     [
+      2022,
+      0.2730122636052349
+     ],
+     [
+      2023,
+      0.2780991709012322
+     ]
+    ],
+    "theil_t": [
+     [
+      2016,
+      0.05039823604653102
+     ],
+     [
+      2017,
+      0.0675724766037184
+     ],
+     [
+      2018,
+      0.08793017518656347
+     ],
+     [
+      2019,
+      0.13643331535597553
+     ],
+     [
+      2021,
+      0.13415873561659752
+     ],
+     [
+      2023,
+      0.15057094989889316
+     ]
+    ],
+    "cv": [
+     [
+      2016,
+      0.31363960393877266
+     ],
+     [
+      2017,
+      0.3657205115119385
+     ],
+     [
+      2018,
+      0.4314992008135015
+     ],
+     [
+      2019,
+      0.569592767296734
+     ],
+     [
+      2020,
+      0.5632716220337486
+     ],
+     [
+      2021,
+      0.5919815026272512
+     ],
+     [
+      2022,
+      0.6084466202543642
+     ],
+     [
+      2023,
+      0.6386013891293262
+     ]
+    ],
+    "between share": [
+     [
+      2016,
+      0.45530947684643974
+     ],
+     [
+      2017,
+      0.6172752424460402
+     ],
+     [
+      2018,
+      0.5791743333186538
+     ],
+     [
+      2019,
+      0.6140638791605585
+     ],
+     [
+      2021,
+      0.5649584525257946
+     ],
+     [
+      2023,
+      0.18664187902935672
+     ]
+    ]
+   }
+  }
+ },
+ "c11-8.r6": {
+  "tool": "coverage",
+  "params": {
+   "series": "SI.RMT.COST.IB.ZS"
+  },
+  "facts": {
+   "countries reporting 2016": 104,
+   "countries reporting 2017": 97,
+   "countries reporting 2018": 97,
+   "countries reporting 2019": 97,
+   "countries reporting 2020": 100,
+   "countries reporting 2021": 99,
+   "countries reporting 2022": 93,
+   "countries reporting 2023": 93,
+   "countries reporting in any year": 104
+  },
+  "summary": "Average transaction cost of sending remittances to a specific country (%): countries reporting by year 2016: 104, 2017: 97, 2018: 97, 2019: 97, 2020: 100, 2021: 99, 2022: 93, 2023: 93; aggregates: none",
+  "by": "goran/analyst-1",
+  "replicated_by": null,
+  "figure": null
+ },
+ "c11-8.r7": {
+  "tool": "convergence",
+  "params": {
+   "series": "SI.RMT.COST.IB.ZS",
+   "from": 2016,
+   "to": 2023,
+   "log": false
+  },
+  "facts": {
+   "beta": -0.158315,
+   "beta p-value": 0.0073,
+   "r squared": 0.2181,
+   "countries": 93,
+   "cv 2016": 0.3639,
+   "cv 2023": 1.8306
+  },
+  "summary": "Convergence of Average transaction cost of sending remittances to a specific country (%) 2016-2023 across 93 countries: beta -0.15832 (p 0.00733), R2 0.218; CV 0.364 -> 1.831. How to read it: beta is the slope of each country's annual change on its 2016 level; a negative beta means countries that started higher changed by less each year (rose less, or fell more), so levels drew together; a positive beta that they drew apart; with p above 0.05 the slope is not distinguished from zero. The coefficient of variation falling from 2016 to 2023 means the spread narrowed relative to the mean.",
+  "by": "goran/analyst-1",
+  "replicated_by": null,
+  "figure": null
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "digest": "8a12bd6f66fe18ff",
+ "body": {
+  "text": "The share of prisoners held without sentence is unknown from this shelf. The catalogue search finds no prisoner population and no count of unsentenced detainees. It does contain an extensive rule-of-law governance series. That series records an assessment of institutions on a score scale. It neither counts persons in custody nor distinguishes the stages of their cases. Replacing the missing detention share with a governance score would change both the unit of observation and the question being asked.\n\nThe breadth of the governance data illustrates the difference between country coverage and coverage of a justice outcome. The score is available for 205 countries in 2015 and 207 in 2025. The bench returns no regional or world score for this series. Even a complete register of national governance assessments could not yield a world prisoner share without the detention numerator and denominator. A jurisdiction with a large prison population and another with a much smaller population appear equally in a count of reporting countries, while their contributions to a prisoner-weighted world figure would differ.\n\nA detention share can be defined for a stated reference date. The numerator consists of people held in the relevant custodial institutions whose recorded legal status on that date meets the agreed definition of unsentenced detention. The denominator consists of all prisoners within the same institutions on the same date. Each person should appear once. The rule for a person with several open cases, or someone convicted in one case and awaiting trial in another, must be specified before records are counted. The resulting statistic describes people in custody at that moment.\n\nA measure based on admissions would describe a different population. A person admitted for a short period may appear in a flow of admissions while being unlikely to appear in a snapshot taken months later. A person detained for a long period is more likely to appear in a snapshot. Consequently a rising stock share could reflect longer stays, more admissions awaiting sentence, fewer sentenced prisoners or a combination of changes. Publishing admissions, releases and time spent in the relevant status would help separate these mechanisms. A change in the stock share alone gives no diagnosis of delay.\n\nGeographical and institutional coverage matter as much as the date. A prison service may report its own establishments while the justice system also uses police custody or other authorised places of detention. Comparability depends on a common rule about which facilities and legal statuses the count includes. A prison return and a court case register have different units. One counts people at a facility, the other can count several proceedings involving the same person. A transfer between facilities can also create duplicate entries if reporting dates or person identifiers disagree.\n\nThe target concerns equal access to justice as well as the rule of law. Even an accurate share of unsentenced detainees would represent one aspect of that wider objective. It would leave open whether legal assistance was available, how long individuals waited for review, and whether the circumstances of particular cases justified continued detention. A low share could coincide with a large sentenced population. A high share could reflect differing lengths of detention or sentencing practice. Comparison therefore requires both the underlying counts and a description of the institutions and stages included.\n\nFor the immediate purpose, the most informative account would report the detention statistic as unavailable and state exactly which records are needed to fill the gap. Prison and justice authorities could reconcile an anonymised census of custody with case status on the same date and publish the unmatched and unknown-status counts. Disclosure rules would protect individuals in small facilities or categories. Repeating the exercise at regular intervals would establish whether the share and duration of unsentenced custody changed. The governance indicator could then supply a separate description of the institutional context, with its own unit, population and dates clearly labelled.\n\nA regional total could be calculated once participating jurisdictions provide comparable counts. The numerator and denominator should each be summed across those jurisdictions before calculating the share. A simple average of national percentages would answer a question about a typical jurisdiction and give a small prison system the same influence as a large one. Retaining the list of reporting systems, their legal definitions and their share of the covered prison population would make the resulting estimate interpretable.",
+  "claims": [
+   {
+    "fact": "c17-2.k2: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c17-2.k2: countries reporting 2025",
+    "value": "207"
+   }
+  ],
+  "series": [
+   "GOV_WGI_RL_SC"
+  ],
+  "figures": [],
+  "proposals": [
+   "Prison and court administrations should produce a common-date census of custodial status and report its numerator, denominator, unknown cases and covered institutions.",
+   "Justice statistics custodians should publish admissions, exits and detention duration alongside stock shares so changes can be interpreted in light of turnover and time spent awaiting sentence."
+  ],
+  "gaps": "No direct prison population or unsentenced detainee series appeared in the catalogue. Governance scores cannot provide the missing counts. A comparable share would require harmonised facility coverage, legal status and reference dates.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 722,
+  "claims": 2
+ }
+}

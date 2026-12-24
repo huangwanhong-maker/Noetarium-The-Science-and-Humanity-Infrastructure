@@ -1,0 +1,188 @@
+{
+ "digest": "0d7ce8ffb4c66c21",
+ "body": {
+  "text": "A country with a high poverty rate often also has high rates of childhood stunting and mortality. It is much harder to tell from the poverty rate how quickly either child outcome has improved. This distinction matters for a government deciding where to offer services and for one trying to judge whether those services have worked. The countries facing multiple disadvantages can be visible in a single year's figures even when successive surveys give different accounts of which disadvantage eased fastest. The comparison here starts in 2015 and follows the countries whose indicators can be paired at the start and end of the period.\n\nEach indicator describes a different population. The international poverty headcount is the share of all people living below the World Bank's international poverty line, measured here in purchasing-power-adjusted household income or consumption. The stunting series is the estimated share of children under five whose height for their age falls below the reference threshold. Child mortality measures the probability that a newborn would die before reaching the fifth birthday at the mortality rates of the period, expressed per thousand live births. A child may enter all these statistical populations, but the observations supplied here contain no record linking a particular child's household resources, height and survival.\n\nThe question concerns movement across the goals, so the comparison uses falling poverty, stunting and mortality as the desirable directions. The poverty series uses the updated international line on the shelf. Stunting is one component of the nutrition commitment, and the mortality threshold in the child-survival target applies to each country. A comparison of national ranks cannot establish eradication, the end of malnutrition or the attainment of a mortality ceiling. It can show whether countries with higher burdens rank higher on another measure, and whether countries with larger improvements also tend to improve more on that other measure. For that purpose ranks allow variables in quite different units to be compared without pretending that a point of poverty is equivalent to a death per thousand births.\n\nFor the poverty and stunting comparison, 40 countries supplied the values needed in both 2015 and 2022. The Spearman rank correlation between their 2022 levels was 0.687. Countries with a higher poverty headcount generally had a higher prevalence of stunting. The corresponding correlation between their changes was 0.321. Both variables generally represent improvement when they fall, so a positive association between changes means that larger falls in one tended to accompany larger falls in the other. It does not mean that stunting increased when poverty fell. Countries need not have experienced falls in either indicator for their changes to enter the calculation.\n\nThis is a consequential difference in what a poverty statistic can tell a nutrition service. A country with a high headcount may reasonably be examined for an equally pressing burden of stunting. Once the service knows that the headcount has fallen, however, its own recent height measurements remain important. Ranks do not give the size of the nutrition gain that would accompany a given reduction in poverty. They also make no allowance for when in childhood living conditions changed. Children measured near school entry have lived through a different period from infants in the same survey. Their measured heights summarise experience over time. The income or consumption survey, by contrast, describes the household in its survey reference period.\n\nThe poverty and child mortality comparison includes 57 countries. Their endpoint levels had a rank correlation of 0.638, compared with 0.367 for changes. The mortality result resembles the stunting result in its direction and in the more modest association of changes. The additional reporting countries mean that the estimates describe different groups. A precise ordering of how closely poverty is related to the two child outcomes would require running both comparisons on the same countries. A further distinction concerns the unit of the national series. A mortality decline is a reduction in risk per live birth; the number of children who die also depends on the number of births. Neither a country's population nor its number of births weights its place in this comparison.\n\nStunting and mortality have the broadest paired coverage. Across 162 countries their 2022 levels had a Spearman correlation of 0.823, and changes between 2015 and 2022 had a correlation of 0.493. Kendall's coefficients, which compare whether pairs of countries are ordered alike, were 0.621 for levels and 0.343 for changes. The two measures therefore agree on the contrast between a close ordering of levels and a looser ordering of changes. Their numerical scales differ. Neither statistic counts the children who experienced both disadvantages. The stunting estimate concerns children alive to be measured, while the mortality indicator captures deaths through early childhood. Even when both outcomes are recorded accurately, a mortality series cannot reveal the growth histories of children who died.\n\nAn earlier endpoint provides a check on the dependence of the result on the choice of years. From 2015 to 2019 the poverty and stunting change correlation was 0.380 across 47 countries, against 0.603 for levels at the endpoint. For poverty and child mortality the corresponding figures were 0.368 and 0.572 across 65 countries. For stunting and child mortality they were 0.562 and 0.832. The distinction between levels and changes therefore holds with either endpoint in each comparison. These overlapping intervals do not provide independent replications. A change between the earlier and later coefficient cannot be attributed to the pandemic or to any intervention. For the poverty pairs it also reflects an opportunity for different countries to enter as the survey year changes.\n\nThe published world series put the rank results in perspective. Between 2015 and 2024 the world poverty headcount moved from 13.4% to 10.1%, childhood stunting from 24.62% to 23.2%, and child mortality from 42.9 to 37.4 deaths per thousand live births. The three measures thus point in a favourable direction over this interval. The global aggregates and the country comparisons answer different questions. A large change in a populous country can influence the world figure substantially, whereas its national change occupies one place in the ordered list. The world observations also end later than the paired comparisons. Treating the aggregate lines as a test of the country correlations would conflate both the units and the periods.\n\nThe Low income aggregate shows why the distinction matters in practice. Its poverty headcount rose from 50.1% to 52.5%. Over the same interval the estimated stunting prevalence fell from 37.95% to 35.79%, and the child mortality rate fell from 84.9 to 68.8. An account based on the income group's poverty trend alone would have missed both improvements in child outcomes. Equally, falling child mortality would have been a poor basis for assuming that fewer people were living in extreme poverty. These are changes in aggregates with different denominators. They do not show that height or survival improved among the very families whose resources declined.\n\nThe comparison for Sub-Saharan Africa illustrates a further point about size. Its headcount was 45.4% at the start and 45.0% at the later endpoint. Its mortality rate moved from 85.0 to 71.2, and stunting prevalence from 34.39% to 32.29%. All three moved down, yet the headcount changed little as a share of the population. Ranking the directions alone discards that information. A monitoring report can use the national rank comparisons to locate an empirical association while retaining levels and changes in their own units for decisions about priorities. Sub-Saharan Africa and the Low income group overlap and should be read as separate perspectives on the figures.\n\nReporting determines which comparisons are possible. Modelled height estimates give a more continuous record than individual survey rounds, and the mortality series also incorporates estimates. An annual value need not mark a fresh measurement of children in that year. Exact-year matching to the poverty headcount excludes countries whose household surveys fell a year earlier or later. Among all countries on the shelf, just 4 reported a poverty headcount for 2025. That count is a reason to examine survey timing before using the latest year for a cross-country association. It is not a measure of how many surveys underlie the published regional estimates for the preceding year. For practical use, survey dates, estimation methods, the countries retained in each pair and the population each indicator describes belong beside the coefficients.\n\nFor a district health service, the remaining question is which children miss support. National correlations cannot identify those children. They can motivate a more informative comparison, with survey teams measuring household welfare and child growth in the same locations and health authorities assessing how well births and deaths are recorded there. A policymaker could then ask whether children in households with low resources face greater nutritional disadvantage within the district, and whether gains have reached places with higher mortality. Until linked, appropriately protected data are available, a national headcount, an estimate of stunting and a mortality rate each carry information the other two cannot supply.",
+  "proposals": [
+   "National statistical offices should publish the survey year and country membership for each poverty and child-health comparison, since the poverty pairs admit far fewer countries than the comparison between the two child outcomes.",
+   "Health ministries and statistical offices should plan compatible household welfare and child anthropometry modules, with privacy protections, to assess within-country differences that the national rank correlations cannot identify.",
+   "National SDG reporting teams should show levels and changes separately, with the denominator and year beside each estimate. The Low income series illustrates how falling mortality and stunting can coexist with a rising poverty headcount."
+  ],
+  "gaps": "The comparisons use national indicators with different populations, coverage and reporting methods. Neither the rank results nor the aggregates identify household transitions, a common cause, or the effect of an intervention. Modelled health series and intermittent poverty surveys limit exact-year matching. The links analyses supply no uncertainty intervals, no common three-indicator panel and no estimate of the time between a change in household welfare and a change in child outcomes.",
+  "series": [
+   "SI.POV.DDAY",
+   "SH.STA.STNT.ME.ZS",
+   "SH.DYN.MORT"
+  ],
+  "figures": [
+   "c26-1.k7",
+   "c26-1.k8",
+   "c26-1.k9"
+  ],
+  "claims": [
+   {
+    "fact": "c26-1.k1: countries",
+    "value": "40"
+   },
+   {
+    "fact": "c26-1.k1: spearman_level",
+    "value": "0.687"
+   },
+   {
+    "fact": "c26-1.k1: spearman_change",
+    "value": "0.321"
+   },
+   {
+    "fact": "c26-1.k2: countries",
+    "value": "57"
+   },
+   {
+    "fact": "c26-1.k2: spearman_level",
+    "value": "0.638"
+   },
+   {
+    "fact": "c26-1.k2: spearman_change",
+    "value": "0.367"
+   },
+   {
+    "fact": "c26-1.k3: countries",
+    "value": "162"
+   },
+   {
+    "fact": "c26-1.k3: spearman_level",
+    "value": "0.823"
+   },
+   {
+    "fact": "c26-1.k3: spearman_change",
+    "value": "0.493"
+   },
+   {
+    "fact": "c26-1.k3: kendall_level",
+    "value": "0.621"
+   },
+   {
+    "fact": "c26-1.k3: kendall_change",
+    "value": "0.343"
+   },
+   {
+    "fact": "c26-1.k4: spearman_change",
+    "value": "0.380"
+   },
+   {
+    "fact": "c26-1.k4: countries",
+    "value": "47"
+   },
+   {
+    "fact": "c26-1.k4: spearman_level",
+    "value": "0.603"
+   },
+   {
+    "fact": "c26-1.k5: spearman_change",
+    "value": "0.368"
+   },
+   {
+    "fact": "c26-1.k5: spearman_level",
+    "value": "0.572"
+   },
+   {
+    "fact": "c26-1.k5: countries",
+    "value": "65"
+   },
+   {
+    "fact": "c26-1.k6: spearman_change",
+    "value": "0.562"
+   },
+   {
+    "fact": "c26-1.k6: spearman_level",
+    "value": "0.832"
+   },
+   {
+    "fact": "c26-1.k7: World 2015",
+    "value": "13.4"
+   },
+   {
+    "fact": "c26-1.k7: World 2024",
+    "value": "10.1"
+   },
+   {
+    "fact": "c26-1.k8: World 2015",
+    "value": "24.62"
+   },
+   {
+    "fact": "c26-1.k8: World 2024",
+    "value": "23.2"
+   },
+   {
+    "fact": "c26-1.k9: World 2015",
+    "value": "42.9"
+   },
+   {
+    "fact": "c26-1.k9: World 2024",
+    "value": "37.4"
+   },
+   {
+    "fact": "c26-1.k7: Low income 2015",
+    "value": "50.1"
+   },
+   {
+    "fact": "c26-1.k7: Low income 2024",
+    "value": "52.5"
+   },
+   {
+    "fact": "c26-1.k8: Low income 2015",
+    "value": "37.95"
+   },
+   {
+    "fact": "c26-1.k8: Low income 2024",
+    "value": "35.79"
+   },
+   {
+    "fact": "c26-1.k9: Low income 2015",
+    "value": "84.9"
+   },
+   {
+    "fact": "c26-1.k9: Low income 2024",
+    "value": "68.8"
+   },
+   {
+    "fact": "c26-1.k7: Sub-Saharan Africa 2015",
+    "value": "45.4"
+   },
+   {
+    "fact": "c26-1.k7: Sub-Saharan Africa 2024",
+    "value": "45.0"
+   },
+   {
+    "fact": "c26-1.k9: Sub-Saharan Africa 2015",
+    "value": "85.0"
+   },
+   {
+    "fact": "c26-1.k9: Sub-Saharan Africa 2024",
+    "value": "71.2"
+   },
+   {
+    "fact": "c26-1.k8: Sub-Saharan Africa 2015",
+    "value": "34.39"
+   },
+   {
+    "fact": "c26-1.k8: Sub-Saharan Africa 2024",
+    "value": "32.29"
+   },
+   {
+    "fact": "c26-1.k7: countries reporting 2025",
+    "value": "4"
+   }
+  ],
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1482,
+  "claims": 38
+ }
+}

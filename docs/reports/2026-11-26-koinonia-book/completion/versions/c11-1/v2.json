@@ -1,0 +1,180 @@
+{
+ "digest": "ba91dfc707b9e140",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 10.1 asks that by 2030 the income of the bottom 40 per cent of each country's population grow, progressively and sustainably, faster than the national average.** Its indicator compares two growth rates: that of household consumption or income per person among the bottom 40 per cent, and that of the whole population. The shelf holds both, from the World Bank's Global Database of Shared Prosperity. Each is an annualised growth rate between two household surveys roughly five years apart, and each country appears once for each such window, in the year in which the window ends. The series cover 123 countries in some year, but few in any one year: 4 countries have a window ending in 2015, 22 in 2021, 35 in 2023, 17 in 2024 and 3 in 2025. The shelf compiles no aggregate of them.\n\n**The bench cannot count the countries directly, so this section answers through an identity.** The tools of the bench compare a series across years and across aggregates; none compares two series for the same country in the same year, so the number of countries in which the bottom 40 per cent grew faster than the average cannot be produced from the growth series themselves. An identity supplies the answer by another route. A group's share of total income or consumption rises exactly when the mean income of the group grows faster than the mean of the whole population, and falls exactly when it grows more slowly. Formally, the share held by a fifth of the population equals one fifth of the ratio of that fifth's mean to the overall mean; the share's growth factor between two surveys is therefore the ratio of the two means' growth factors, and it exceeds one exactly when the fifth's mean grew faster. The identity needs nothing beyond the survey itself, and it holds whether welfare is measured as income or as consumption, provided the same measure is used at both dates. Where a country's survey gives the share held by its poorest groups at two dates, the direction of the share's change therefore says whether the bottom grew faster than the average between those dates. The shelf holds the shares of the lowest fifth and of the second fifth, the two that make up the bottom 40 per cent, and the society's tool for a fixed panel of countries compares them for every country that reports in both of two chosen years.\n\n**Between 2015 and 2022, the poorest fifth's share rose or held in all but 16 of 57 countries.** In the 57 countries that report the shares in both years, the unweighted mean share of the lowest fifth rose from 6.78% of total income or consumption to 7.04%, a mean change of 0.26 percentage points and a median change of 0.2 points; 16 of the 57 recorded a decline. The second fifth's share rose from 11.65% to 11.93% on average, a median change of 0.3 points, and 15 of the 57 recorded a decline. The share held by the richest fifth moved the other way, from 43.35% to 42.61%, a median change of −0.9 points, falling in 39 of the 57 countries. By the identity, in most of the panel the incomes of the bottom two fifths grew faster than the average between 2015 and 2022, and the top fifth's grew more slowly. The two fifths are read separately because the shelf holds them separately; a country in which one rose and the other fell may have had a bottom 40 per cent whose combined share moved either way, so the panel bounds the count for the bottom 40 per cent without fixing it.\n\n**The pattern held before the pandemic and through it, with smaller gains in the later years.** From 2015 to 2019, across a panel of 65 countries, the lowest fifth's mean share rose from 7.0% to 7.17%, a median change of 0.2 points, and 23 of the 65 recorded a decline. From 2019 to 2022, across 54 countries, it rose from 6.99% to 7.05%, a median change of 0.1 points, with 15 of the 54 recording a decline. The panels differ in membership, so the two periods are compared with care; within each, most countries saw the poorest fifth's share rise.\n\n**Poverty fell in most of the same countries.** In the 57 countries that report the share of people below the international poverty line in both 2015 and 2022, the unweighted mean headcount fell from 5.23% to 4.52%, a median change of −0.2 points, and 40 of the 57 recorded a decline. A rising share for the bottom and a falling headcount are consistent with one another; neither shows what brought the change about, whether transfers, wages, prices or the timing of surveys.\n\n**Three limits bound the answer.** First, the panel is not the world. It holds only countries with surveys in both of two exact years, which favours countries that survey every year, most of them in Latin America & Caribbean and Europe & Central Asia, and it leaves out most of Sub-Saharan Africa and South Asia, where surveys are spaced further apart. Its means are unweighted, so a small country counts as much as a large one. Second, the share speaks of relative growth: the bottom's share can rise while its income falls, when the average falls further, as can happen in a recession. The premium the target asks for is relative, so the identity answers the target's question exactly, while saying nothing about whether the poor became better off in absolute terms. Third, welfare is measured as income in some countries and as consumption in others, and the two are compared here only within each country.\n\n**What the evidence allows.** The shelf cannot say in how many of the 123 countries with growth data the bottom 40 per cent grew faster than the average, because its growth series, a single window for most countries, cannot be paired on the bench. Among the 57 countries whose surveys give the distribution in both 2015 and 2022, the poorest fifth's share rose or held in all but 16 and the second fifth's in all but 15, so the bottom grew at least as fast as the average in most of them, while the richest fifth's share fell in 39. The target's words progressively achieve and sustain are read here as a premium that appears and then persists across successive survey rounds; with one or two rounds in most countries since 2015, the series cannot yet show whether it will be sustained to 2030.",
+  "claims": [
+   {
+    "fact": "c11-1.r1: countries reporting in any year",
+    "value": "123"
+   },
+   {
+    "fact": "c11-1.r1: countries reporting 2015",
+    "value": "4"
+   },
+   {
+    "fact": "c11-1.r1: countries reporting 2021",
+    "value": "22"
+   },
+   {
+    "fact": "c11-1.r1: countries reporting 2023",
+    "value": "35"
+   },
+   {
+    "fact": "c11-1.r1: countries reporting 2024",
+    "value": "17"
+   },
+   {
+    "fact": "c11-1.r1: countries reporting 2025",
+    "value": "3"
+   },
+   {
+    "fact": "c11-1.k1: countries_with_decline",
+    "value": "16"
+   },
+   {
+    "fact": "c11-1.k1: countries_in_panel",
+    "value": "57"
+   },
+   {
+    "fact": "c11-1.k1: mean_start",
+    "value": "6.78%"
+   },
+   {
+    "fact": "c11-1.k1: mean_end",
+    "value": "7.04%"
+   },
+   {
+    "fact": "c11-1.k1: mean_change",
+    "value": "0.26"
+   },
+   {
+    "fact": "c11-1.k1: median_change",
+    "value": "0.2"
+   },
+   {
+    "fact": "c11-1.k2: mean_start",
+    "value": "11.65%"
+   },
+   {
+    "fact": "c11-1.k2: mean_end",
+    "value": "11.93%"
+   },
+   {
+    "fact": "c11-1.k2: median_change",
+    "value": "0.3"
+   },
+   {
+    "fact": "c11-1.k2: countries_with_decline",
+    "value": "15"
+   },
+   {
+    "fact": "c11-1.k2: countries_in_panel",
+    "value": "57"
+   },
+   {
+    "fact": "c11-1.k3: mean_start",
+    "value": "43.35%"
+   },
+   {
+    "fact": "c11-1.k3: mean_end",
+    "value": "42.61%"
+   },
+   {
+    "fact": "c11-1.k3: median_change",
+    "value": "-0.9"
+   },
+   {
+    "fact": "c11-1.k3: countries_with_decline",
+    "value": "39"
+   },
+   {
+    "fact": "c11-1.k6: countries_in_panel",
+    "value": "65"
+   },
+   {
+    "fact": "c11-1.k6: mean_start",
+    "value": "7.0%"
+   },
+   {
+    "fact": "c11-1.k6: mean_end",
+    "value": "7.17%"
+   },
+   {
+    "fact": "c11-1.k6: median_change",
+    "value": "0.2"
+   },
+   {
+    "fact": "c11-1.k6: countries_with_decline",
+    "value": "23"
+   },
+   {
+    "fact": "c11-1.k7: countries_in_panel",
+    "value": "54"
+   },
+   {
+    "fact": "c11-1.k7: mean_start",
+    "value": "6.99%"
+   },
+   {
+    "fact": "c11-1.k7: mean_end",
+    "value": "7.05%"
+   },
+   {
+    "fact": "c11-1.k7: median_change",
+    "value": "0.1"
+   },
+   {
+    "fact": "c11-1.k7: countries_with_decline",
+    "value": "15"
+   },
+   {
+    "fact": "c11-1.k8: countries_in_panel",
+    "value": "57"
+   },
+   {
+    "fact": "c11-1.k8: mean_start",
+    "value": "5.23%"
+   },
+   {
+    "fact": "c11-1.k8: mean_end",
+    "value": "4.52%"
+   },
+   {
+    "fact": "c11-1.k8: median_change",
+    "value": "-0.2"
+   },
+   {
+    "fact": "c11-1.k8: countries_with_decline",
+    "value": "40"
+   }
+  ],
+  "figures": [],
+  "proposals": [
+   "The World Bank, custodian of indicator 10.1.1, should publish the shared prosperity premium, the difference between the two growth rates, as a series in the World Development Indicators, with a count by survey round of the countries in which it is positive, since the bench could not pair the two growth series and the shelf compiles no aggregate of them.",
+   "The World Bank should publish the share of income or consumption held by the bottom 40 per cent as one series beside the quintile shares, since the identity that answers target 10.1 applies to the bottom 40 per cent as a whole, and reading its two fifths separately bounds the count without fixing it.",
+   "National statistical offices, especially in Sub-Saharan Africa and South Asia, should field comparable household income or consumption surveys at least every three years, since only 4 countries have a growth window ending in 2015 and the fixed panel that could be compared between 2015 and 2022 holds 57 countries, few of them in those regions.",
+   "Governments should report the growth of the bottom 40 per cent beside the national average in their voluntary national reviews, with the welfare measure stated, since in the panel the poorest fifth's share fell in 16 of 57 countries and the target asks that the premium be sustained to 2030."
+  ],
+  "gaps": "The growth series of indicator 10.1.1 give most countries a single window, cover 123 countries in some year and few in any one, and have no aggregate; the bench cannot pair them, so the count the question asks is answered through the identity between a group's share and its relative growth. The shelf holds the shares of the lowest and second fifths separately, so the bottom 40 per cent as one group is bounded, not measured. The fixed panels match exact survey years, favour countries that survey annually, leave out most of Sub-Saharan Africa and South Asia, and weight countries equally. Income and consumption surveys are mixed across countries. Relative growth says nothing about absolute gains.",
+  "series": [
+   "SI.SPR.PC40.ZG",
+   "SI.SPR.PCAP.ZG",
+   "SI.DST.FRST.20",
+   "SI.DST.02ND.20",
+   "SI.DST.05TH.20",
+   "SI.POV.DDAY"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1092,
+  "claims": 36
+ }
+}

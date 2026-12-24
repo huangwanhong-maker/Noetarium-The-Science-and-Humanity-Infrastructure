@@ -1,0 +1,148 @@
+{
+ "digest": "790073fb516186d3",
+ "body": {
+  "text": "Foreign direct investment and remittances represent distinct sources of external finance. In the Lower middle income group, net direct investment inflows were US$108.7 billion in 2025, while personal remittances received were US$382.5 billion. In Upper middle income the order was reversed, with US$365.0 billion in investment and US$312.9 billion in remittances. The shelf's income groups provide identifiable comparison populations for the target's broader reference to developing countries. Results are stated for those groups so that readers can see which economies the comparisons concern.\n\nLow income recorded US$20.6 billion in direct investment and US$8.2 billion in remittances at the later endpoint. In 2015 the corresponding amounts were US$13.6 billion and US$11.2 billion. These are current-dollar values. A larger recorded dollar inflow need not have purchased proportionately more goods or services at local prices. Exchange rates, inflation and revisions to reporting can all affect comparisons across a decade. An individual country may also contribute a large fraction of an income group's flow, especially where investment is concentrated in a small number of transactions.\n\nThe World investment series fell from US$2.79 trillion to US$1.80 trillion, while world remittances received rose from US$544.1 billion to US$925.6 billion. These totals place the income-group amounts in perspective, but the World includes high-income recipients. Its movement is therefore an unsuitable substitute for a result about all developing economies. For example, the world decline in direct investment occurred while the Low income amount rose and the Lower middle income amount ended a little above its baseline. The direction of the global total does not identify the direction for a particular recipient group.\n\nThe GDP ratios help relate each flow to the size of the receiving economy. In Lower middle income direct investment went from 2.31% of GDP to 1.47%, while the remittance share rose from 4.39% to 5.77%. The fall in the investment ratio can coexist with a small rise in current-dollar investment because the denominator also changes. A GDP ratio expresses macroeconomic scale. A remittance ratio of that size does not imply that all households receive income from abroad or that every family receives the same proportion of its income through transfers.\n\nThe two flows answer different financing questions. Direct investment records a financial relationship between a foreign investor and an enterprise. Net inflows can reflect several components and movements in opposite directions within the same reporting period. The amount therefore need not equal spending on new factories, equipment or jobs. Remittances are flows attributed to individuals and households under the balance of payments definition. They can support consumption, saving, education or investment according to recipients' decisions. Neither amount represents money automatically available to the public budget. Treating both as a source of fiscal space would require separate evidence of taxes, public receipts or financing arrangements.\n\nSouth Asia gives a geographical illustration of the difference in scale. In the latest observation remittance receipts reached US$207.6 billion, compared with net investment of US$44.5 billion. As a proportion of GDP the series recorded 4.54% for remittances and 0.97% for investment. Sub-Saharan Africa recorded US$46.9 billion of investment and US$41.1 billion in remittances. These regional totals combine countries with very different economic structures. They cannot identify particular migrant corridors, destination industries or beneficiaries, and part of each regional population also appears in the income group comparisons.\n\nThe date attached to a ratio sometimes differs from that attached to the corresponding dollar series. The latest Low income remittance ratio is 3.43% of GDP in 2024, while the monetary series has the later observation already described. The same issue arises for Sub-Saharan Africa. Combining the latest dollar value with the earlier ratio to infer GDP would use mismatched observations. Even at the same date, distinct coverage and aggregation methods can matter. A practical comparison should preserve the unit, year and country set beside each value before using the numbers together.\n\nReporting also differs sharply between flows. The investment series has 199 national entries at the baseline and 200 at the end. Remittance receipts have 180 at the baseline, 163 in the penultimate year and 132 at the end. Comparing the latest national distributions without identifying their common members would mix differences in flows with differences in who reported. A national balance of payments return may also estimate transactions that never enter a bank transfer dataset. The relationship between administrative records and survey-based estimates needs to be documented before a change is assigned to households.\n\nFor the target, an additional resource is not necessarily a durable one. A single investment transaction can alter a year's total without signalling a sustained change in access to capital. A rise in remittances may help recipient households meet unexpected needs while reflecting events that also reduced their other income. The aggregate series cannot identify either effect. Tracking several years, reporting the distribution across recipients and distinguishing new investment from changes in financial positions would give a more useful basis for evaluating additionality. A household survey can separately examine reliance on remittances and how the costs of receiving them differ.\n\nThe practical implication is to preserve the channels through which the money enters the economy. Central banks can reconcile their reported amounts and classifications with survey evidence and publish how late or missing returns are treated. Investment agencies can connect financial inflows to enterprise activity where valid links exist. Statistical offices can examine household receipt without treating a regional total as a household outcome. Together these records would show whether additional foreign finance reached the intended uses and populations while retaining the monetary and GDP comparisons that the shelf can already support.\n\nAn additional step for evaluating a national financing strategy would be to define the period against which additional flows are measured. Comparing the latest observation with an unusually large or small transaction in the opening year can misstate the persistence of a change. Showing the annual path and identifying revisions or exceptional transactions would let readers judge the stability of the comparison. Where the aim is diversification, information on the countries of origin, industries and types of investor or transfer channel would also be needed. A larger total concentrated in one source can leave recipients more exposed to interruption than a smaller total drawn from several independent sources.",
+  "claims": [
+   {
+    "fact": "c18-3.k1: Lower middle income 2025",
+    "value": "108.7 billion"
+   },
+   {
+    "fact": "c18-3.k2: Lower middle income 2025",
+    "value": "382.5 billion"
+   },
+   {
+    "fact": "c18-3.k1: Upper middle income 2025",
+    "value": "365.0 billion"
+   },
+   {
+    "fact": "c18-3.k2: Upper middle income 2025",
+    "value": "312.9 billion"
+   },
+   {
+    "fact": "c18-3.k1: Low income 2025",
+    "value": "20.6 billion"
+   },
+   {
+    "fact": "c18-3.k2: Low income 2025",
+    "value": "8.2 billion"
+   },
+   {
+    "fact": "c18-3.k1: Low income 2015",
+    "value": "13.6 billion"
+   },
+   {
+    "fact": "c18-3.k2: Low income 2015",
+    "value": "11.2 billion"
+   },
+   {
+    "fact": "c18-3.k1: World 2015",
+    "value": "2.79 trillion"
+   },
+   {
+    "fact": "c18-3.k1: World 2025",
+    "value": "1.80 trillion"
+   },
+   {
+    "fact": "c18-3.k2: World 2015",
+    "value": "544.1 billion"
+   },
+   {
+    "fact": "c18-3.k2: World 2025",
+    "value": "925.6 billion"
+   },
+   {
+    "fact": "c18-3.k3: Lower middle income 2015",
+    "value": "2.31%"
+   },
+   {
+    "fact": "c18-3.k3: Lower middle income 2025",
+    "value": "1.47%"
+   },
+   {
+    "fact": "c18-3.k4: Lower middle income 2015",
+    "value": "4.39%"
+   },
+   {
+    "fact": "c18-3.k4: Lower middle income 2025",
+    "value": "5.77%"
+   },
+   {
+    "fact": "c18-3.k2: South Asia 2025",
+    "value": "207.6 billion"
+   },
+   {
+    "fact": "c18-3.k1: South Asia 2025",
+    "value": "44.5 billion"
+   },
+   {
+    "fact": "c18-3.k4: South Asia 2025",
+    "value": "4.54%"
+   },
+   {
+    "fact": "c18-3.k3: South Asia 2025",
+    "value": "0.97%"
+   },
+   {
+    "fact": "c18-3.k1: Sub-Saharan Africa 2025",
+    "value": "46.9 billion"
+   },
+   {
+    "fact": "c18-3.k2: Sub-Saharan Africa 2025",
+    "value": "41.1 billion"
+   },
+   {
+    "fact": "c18-3.k4: Low income 2024",
+    "value": "3.43%"
+   },
+   {
+    "fact": "c18-3.k5: countries reporting 2015",
+    "value": "199"
+   },
+   {
+    "fact": "c18-3.k5: countries reporting 2025",
+    "value": "200"
+   },
+   {
+    "fact": "c18-3.k6: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c18-3.k6: countries reporting 2024",
+    "value": "163"
+   },
+   {
+    "fact": "c18-3.k6: countries reporting 2025",
+    "value": "132"
+   }
+  ],
+  "series": [
+   "BX.KLT.DINV.CD.WD",
+   "BX.TRF.PWKR.CD.DT",
+   "BX.KLT.DINV.WD.GD.ZS",
+   "BX.TRF.PWKR.DT.GD.ZS"
+  ],
+  "figures": [
+   "c18-3.k1",
+   "c18-3.k2",
+   "c18-3.k4"
+  ],
+  "proposals": [
+   "Central banks should publish the year, country coverage and revision policy for each inflow and distinguish net direct investment components from personal remittances.",
+   "National statistical offices should connect aggregate remittance estimates to representative household evidence, while investment agencies should distinguish financial inflows from observed enterprise activity."
+  ],
+  "gaps": "Income groups are used as labelled and may differ from a specific institutional list of developing countries. Current-dollar flows do not measure purchasing power, fiscal receipts, distribution or welfare. Coverage differs by flow and some ratio series end earlier.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1032,
+  "claims": 28
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Paragraphs 9 and 11",
+   "what": "The section explicitly has no trend to target for accounts, yet calls universal ownership out of reach and declares a global pace verdict for all four services. Report the account levels and survey years, and confine formal pace judgements to the three services tested."
+  },
+  {
+   "severity": "minor",
+   "where": "Paragraph 8",
+   "what": "The rural and national series have no income split. They show rural access, but the claim about how far the national average overstates access for the rural poor requires a joint rural and income breakdown."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "6dfe7f4da5a13000"
+}

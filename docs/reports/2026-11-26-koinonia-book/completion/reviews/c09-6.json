@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 6 and 7",
+   "what": "The rate counts young people outside work, education and training but supplies no breakdown by reason. Keep changes in the availability of places and unpaid care as possible mechanisms. Neither their scale nor their contribution to the sex gap has been measured here."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "3613179539a8a08f"
+}

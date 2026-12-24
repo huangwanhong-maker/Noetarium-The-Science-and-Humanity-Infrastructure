@@ -1,0 +1,280 @@
+{
+ "c18-10.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "IQ.SPI.OVRL"
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.OVRL",
+    "sha256": "631f7119cff3f324231d7b79dc512013953d072fcea01a3ff3d3b20ec7b46ec2",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "Low income 2016": 46.24,
+   "Low income 2024": 56.01,
+   "Lower middle income 2016": 51.29,
+   "Lower middle income 2024": 64.1,
+   "Upper middle income 2016": 58.23,
+   "Upper middle income 2024": 69.27,
+   "High income 2016": 72.96,
+   "High income 2024": 80.94,
+   "countries reporting 2024": 188
+  },
+  "summary": "Statistical performance indicators (SPI): Overall score (scale 0-100)\nLow income: 46.24 (2016) -> 56.01 (2024)\nLower middle income: 51.29 (2016) -> 64.1 (2024)\nUpper middle income: 58.23 (2016) -> 69.27 (2024)\nHigh income: 72.96 (2016) -> 80.94 (2024)\ncountries reporting in 2024: 188",
+  "figure": {
+   "kind": "lines",
+   "title": "Statistical performance indicators (SPI): Overall score (scale 0-100)",
+   "series": {}
+  },
+  "digest": "00c88b1823c74429",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-10.k2": {
+  "tool": "levels",
+  "params": {
+   "series": "IQ.SPI.PIL2"
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.PIL2",
+    "sha256": "9e860e44c8b61903c50911b64c1a23a0e166c81f6d10f1a55dfa60c2b5bf8e9d",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "Low income 2016": 34.52,
+   "Low income 2024": 57.27,
+   "Lower middle income 2016": 37.57,
+   "Lower middle income 2024": 66.31,
+   "Upper middle income 2016": 46.62,
+   "Upper middle income 2024": 70.61,
+   "High income 2016": 63.37,
+   "High income 2024": 82.48,
+   "countries reporting 2024": 190
+  },
+  "summary": "Statistical performance indicators (SPI): Pillar 2 data services score (scale 0-100)\nLow income: 34.52 (2016) -> 57.27 (2024)\nLower middle income: 37.57 (2016) -> 66.31 (2024)\nUpper middle income: 46.62 (2016) -> 70.61 (2024)\nHigh income: 63.37 (2016) -> 82.48 (2024)\ncountries reporting in 2024: 190",
+  "figure": {
+   "kind": "lines",
+   "title": "Statistical performance indicators (SPI): Pillar 2 data services score (scale 0-100)",
+   "series": {}
+  },
+  "digest": "d410e5903e963cc9",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-10.k3": {
+  "tool": "levels",
+  "params": {
+   "series": "IQ.SPI.PIL4"
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.PIL4",
+    "sha256": "8dd0f11e9adec173b3e235d7caecf70e2ca9672912f1d817d708c34acbf52439",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "Low income 2016": 31.59,
+   "Low income 2024": 32.75,
+   "Lower middle income 2016": 43.35,
+   "Lower middle income 2024": 49.13,
+   "Upper middle income 2016": 52.47,
+   "Upper middle income 2024": 59.56,
+   "High income 2016": 67.96,
+   "High income 2024": 75.83,
+   "countries reporting 2024": 189
+  },
+  "summary": "Statistical performance indicators (SPI): Pillar 4 data sources score (scale 0-100)\nLow income: 31.59 (2016) -> 32.75 (2024)\nLower middle income: 43.35 (2016) -> 49.13 (2024)\nUpper middle income: 52.47 (2016) -> 59.56 (2024)\nHigh income: 67.96 (2016) -> 75.83 (2024)\ncountries reporting in 2024: 189",
+  "figure": {
+   "kind": "lines",
+   "title": "Statistical performance indicators (SPI): Pillar 4 data sources score (scale 0-100)",
+   "series": {}
+  },
+  "digest": "3c6cfcac7187ef39",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-10.k4": {
+  "tool": "levels",
+  "params": {
+   "series": "IQ.SPI.PIL5"
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.PIL5",
+    "sha256": "b21939759930e4664a89261404993f4a9b2f61d3e121b9dade3f4368253127b3",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "Low income 2016": 24.23,
+   "Low income 2024": 51.48,
+   "Lower middle income 2016": 33.08,
+   "Lower middle income 2024": 57.04,
+   "Upper middle income 2016": 45.49,
+   "Upper middle income 2024": 66.63,
+   "High income 2016": 74.27,
+   "High income 2024": 76.49,
+   "countries reporting 2024": 191
+  },
+  "summary": "Statistical performance indicators (SPI): Pillar 5 data infrastructure score (scale 0-100)\nLow income: 24.23 (2016) -> 51.48 (2024)\nLower middle income: 33.08 (2016) -> 57.04 (2024)\nUpper middle income: 45.49 (2016) -> 66.63 (2024)\nHigh income: 74.27 (2016) -> 76.49 (2024)\ncountries reporting in 2024: 191",
+  "figure": {
+   "kind": "lines",
+   "title": "Statistical performance indicators (SPI): Pillar 5 data infrastructure score (scale 0-100)",
+   "series": {}
+  },
+  "digest": "c47e71dd0e9e9101",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-10.k5": {
+  "tool": "coverage",
+  "params": {
+   "series": "IQ.SPI.OVRL"
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.OVRL",
+    "sha256": "631f7119cff3f324231d7b79dc512013953d072fcea01a3ff3d3b20ec7b46ec2",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2016": 167,
+   "countries reporting 2017": 174,
+   "countries reporting 2018": 174,
+   "countries reporting 2019": 174,
+   "countries reporting 2020": 181,
+   "countries reporting 2021": 181,
+   "countries reporting 2022": 187,
+   "countries reporting 2023": 187,
+   "countries reporting 2024": 188,
+   "countries reporting in any year": 188
+  },
+  "summary": "Statistical performance indicators (SPI): Overall score (scale 0-100): countries reporting by year 2016: 167, 2017: 174, 2018: 174, 2019: 174, 2020: 181, 2021: 181, 2022: 187, 2023: 187, 2024: 188; aggregates: HIC, LIC, LMC, UMC",
+  "figure": null,
+  "digest": "d124e5ceca5a586d",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-10.k6": {
+  "tool": "coverage",
+  "params": {
+   "series": "SP.REG.DTHS.ZS"
+  },
+  "inputs": [
+   {
+    "code": "SP.REG.DTHS.ZS",
+    "sha256": "aeae886160b28f7d025423753589654154bac90d971bdc7dd6cd47deb4423ef0",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2002": 99,
+   "countries reporting 2005": 3,
+   "countries reporting 2006": 6,
+   "countries reporting 2007": 10,
+   "countries reporting 2008": 24,
+   "countries reporting 2009": 39,
+   "countries reporting 2010": 50,
+   "countries reporting 2011": 62,
+   "countries reporting 2012": 15,
+   "countries reporting 2013": 8,
+   "countries reporting 2014": 15,
+   "countries reporting 2015": 23,
+   "countries reporting 2016": 47,
+   "countries reporting 2017": 13,
+   "countries reporting in any year": 121
+  },
+  "summary": "Completeness of death registration with cause-of-death information (%): countries reporting by year 2002: 99, 2005: 3, 2006: 6, 2007: 10, 2008: 24, 2009: 39, 2010: 50, 2011: 62, 2012: 15, 2013: 8, 2014: 15, 2015: 23, 2016: 47, 2017: 13; aggregates: EAS, ECS, HIC, LCN, NAC, SAS, UMC, WLD",
+  "figure": null,
+  "digest": "5a12cae21a036449",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-10.k7": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "IQ.SPI.OVRL",
+   "unit": "LIC",
+   "base_year": 2020,
+   "target": 100,
+   "target_reading": "Scale ceiling; only the observed 2020 value is used."
+  },
+  "inputs": [
+   {
+    "code": "IQ.SPI.OVRL",
+    "sha256": "631f7119cff3f324231d7b79dc512013953d072fcea01a3ff3d3b20ec7b46ec2",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2024.0,
+   "latest_value": 56.01,
+   "base_year_used": 2020.0,
+   "base_value": 49.76,
+   "target": 100.0,
+   "required_change_per_year": 7.3317,
+   "observed_change_per_year": 1.5625,
+   "ratio_required_to_observed": 4.692
+  },
+  "summary": "IQ.SPI.OVRL stood at 56.01 (LIC) in 2024. Reaching 100 by 2030 needs a change of 7.332 per year; the observed change from 2020 was 1.562 per year. The required pace is 4.69 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "0acfc26d2fd4a137",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

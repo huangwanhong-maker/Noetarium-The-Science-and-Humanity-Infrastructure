@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk 2", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 5", "what": "Target 7.3 has a customary reading (the 1990 to 2010 global rate of improvement, about 1.3% a year, doubled to about 2.6%), which the section neither applies nor rejects with a reason: 'Judging acceleration requires a consistently measured earlier period'. The region's intensity fell from 5.0 to 4.4 MJ per dollar over seven years, about 2% a year; state the reading and set the pace against it."},
+  {"severity": "minor", "where": "paragraph 1", "what": "'Regional values fell over the period, while the corresponding world endpoints were slightly higher' is ambiguous: it can be read as the world standing above the region. Say that the world's values rose slightly (energy use 1791.3 to 1892.2; emissions 6.3 to 6.4) while the region's fell."},
+  {"severity": "minor", "where": "paragraph 2", "what": "Figures of this size should carry thousands separators (6,879.6; 6,525.7; 1,791.3; 1,892.2)."}
+ ]}

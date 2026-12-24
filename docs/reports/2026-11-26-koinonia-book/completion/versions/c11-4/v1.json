@@ -1,0 +1,439 @@
+{
+ "digest": "2e19903174003fe9",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 10.5 asks for better regulation and monitoring of global financial markets and institutions, and for stronger implementation of such regulation.** Its indicator is the set of financial soundness indicators compiled by the International Monetary Fund from national supervisors: among them regulatory capital to risk-weighted assets, nonperforming loans to total gross loans, return on assets, liquid assets to short-term liabilities and the net open position in foreign exchange. The indicators describe the health of each country's banking system, the object of national supervision, and they bear on the target's global concern only in the sense that a global system is sound when its national parts are. The shelf holds three close relatives of them and two assessments of policy. The relatives are bank nonperforming loans to total gross loans, which is one of the core indicators; bank capital to assets, a measure of leverage that, unlike the regulatory ratio, does not weight assets by their risk; and bank liquid reserves to bank assets, which counts cash and deposits at the central bank and differs from the indicator's broader liquid assets. The assessments are the World Bank's rating of the financial sector policies of the countries eligible for its concessional lending (the CPIA financial sector rating, from 1 to 6) and the financial services score of its new survey of the business environment, B-READY. This section reads what they cover and what they show.\n\n**Coverage is wide for nonperforming loans and capital, and none of the soundness series has aggregates except liquidity.** Nonperforming loans were reported by 136 countries in 2015, by 148 in 2018, by 129 in 2024 and by 90 in 2025; bank capital to assets by 89 countries in 2025. The shelf compiles no world or regional aggregate of either, so they can be read only country by country. Liquid reserves have aggregates, with 111 countries reporting in 2025. The CPIA rating covers 76 countries in 2015 and 78 in 2025, almost all of them low-income and lower-middle-income. B-READY scored 100 countries in 2025, its first year, with no aggregates and no earlier year to compare.\n\n**Nonperforming loans fell quickly in about half the countries and rose in two fifths.** The target gives no number, so the share of bad loans is read by direction and pace, a fall being progress. Of 154 countries assessed from 2015 to their latest year, 77, holding 44.8% of the assessed population, reduced the ratio at 2% a year or more; 10 (7.3% of the population) at a moderate pace; 6 (19.9%) at a marginal pace; 1 (0.25%) stagnated; and 60, holding 27.7%, saw the ratio rise. The spread of the ratio among countries widened in the latest year: weighted by population, its Gini index across countries was 0.423 in 2015, 0.420 in 2020 and 0.457 in 2024, and Theil's T moved from 0.318 to 0.323 and then 0.426. The share of Theil's T lying between the seven regions fell from 59.2% to 56.4% and then 33.4%, so by 2024 differences in asset quality lay mostly between countries of the same region. The years compared hold different sets of countries, which moves the weighted measures in part.\n\n**Bank capital relative to assets rose in more countries than it fell, and the measure is a coarse one.** Of 149 countries assessed, 36, holding 29.7% of the assessed population, raised bank capital to assets at 2% a year or more; 16 (27.2%) at a moderate pace; 18 (11.55%) at a marginal pace; 18 (4.6%) stagnated; and 61, holding 27.0%, saw the ratio fall. A higher ratio means less leverage, which supervisors seek; but the measure takes every asset at face value, so a bank that shifts from government bonds to risky loans shows no change in it while its regulatory capital ratio falls, and a ratio can rise because assets shrink as well as because capital grows.\n\n**Banks in developing regions hold smaller liquid reserves than in 2015.** Bank liquid reserves were 18.6% of bank assets in the world in 2015 and 16.7% in 2025. They fell in Latin America & Caribbean from 22.5% to 16.5%, in South Asia from 13.7% to 7.8%, in Sub-Saharan Africa from 18.5% to 16.0%, in the Middle East, North Africa, Afghanistan & Pakistan from 17.4% to 14.8%, and in the lower-middle-income group from 21.2% to 16.7%; less in East Asia & Pacific, from 19.6% to 19.1% by 2024, and in the upper-middle-income group, from 21.6% to 19.5%; and in the low-income group from 18.5% to 16.4% by 2024. The shelf gives no figure for the high-income group, and North America's ends in 2008, so these aggregates describe developing regions. Lower reserves are not by themselves a weakness: they fall when central banks lower reserve requirements or when banks hold liquid securities in place of cash. The series measures a buffer narrower than the one the soundness indicator measures, and no direction is read here as progress.\n\n**The World Bank's rating of financial sector policies stagnated or declined in most of the countries it covers.** The CPIA financial sector rating, which judges the policies and regulation that govern the financial sector on a scale from 1 to 6, averaged 2.89 in 2015 and 2.81 in 2025 for the countries rated. It fell in the low-income group from 2.68 to 2.375, in the Middle East, North Africa, Afghanistan & Pakistan from 2.625 to 2.1, in Latin America & Caribbean from 3.28 to 3.1, in Sub-Saharan Africa from 2.89 to 2.8 and in South Asia from 3.1 to 3.0; it held near level in East Asia & Pacific (2.73 to 2.71) and the lower-middle-income group (2.95 to 2.92), and rose in Europe & Central Asia from 2.7 to 3.25 and in the upper-middle-income group from 3.03 to 3.19. The high-income countries rated stood at 3.5 at both dates. Of 79 countries classed by pace, 5 (1.05% of the assessed population) raised their rating at 2% a year or more and 13 (10.45%) at a moderate pace; none at a marginal pace; 39, holding 46.2%, stagnated, which for a rating given in half points mostly means no change; and 22, holding 42.3%, saw it fall. The ratings drew apart: weighted by population, their Gini index across countries rose from 0.089 in 2015 to 0.100 in 2020 and 0.141 in 2025, with the share between regions at 8.8%, 3.2% and 10.1%; across 72 countries rated in both 2015 and 2025, the slope of annual change on the 2015 rating was −0.0056, with a p-value of 0.602 and an R² of 0.004, not distinguished from zero, while the coefficient of variation rose from 0.183 to 0.243. The rating is a judgement by World Bank staff, consistent across countries by design, and it is the one series on the shelf that speaks to the quality of regulation and its implementation, the target's own words, for the poorest countries.\n\n**What the evidence covers, and what it shows.** The World Development Indicators cover target 10.5 thinly. Of the soundness indicators, one is present as defined, nonperforming loans, and two in narrower forms, leverage and cash reserves, all without aggregates except the last; return on assets and the net open position in foreign exchange are absent. Nothing on the shelf measures the regulation of global markets or institutions, the coordination among supervisors, or the implementation of international standards that the target names. For the years available, bad loans fell quickly in about half the countries and rose in about two fifths, banks' leverage fell in more countries than it rose, liquid reserves shrank in developing regions, and the World Bank's rating of financial sector policies in the countries eligible for its concessional lending declined or stood still in most of them, most clearly in the low-income group.",
+  "claims": [
+   {
+    "fact": "c11-4.k7: countries reporting 2015",
+    "value": "136"
+   },
+   {
+    "fact": "c11-4.k7: countries reporting 2018",
+    "value": "148"
+   },
+   {
+    "fact": "c11-4.k7: countries reporting 2024",
+    "value": "129"
+   },
+   {
+    "fact": "c11-4.k7: countries reporting 2025",
+    "value": "90"
+   },
+   {
+    "fact": "c11-4.k2: countries reporting 2025",
+    "value": "89"
+   },
+   {
+    "fact": "c11-4.k3: countries reporting 2025",
+    "value": "111"
+   },
+   {
+    "fact": "c11-4.r1: countries reporting 2015",
+    "value": "76"
+   },
+   {
+    "fact": "c11-4.r1: countries reporting 2025",
+    "value": "78"
+   },
+   {
+    "fact": "c11-4.r2: countries reporting 2025",
+    "value": "100"
+   },
+   {
+    "fact": "c11-4.k4: countries assessed",
+    "value": "154"
+   },
+   {
+    "fact": "c11-4.k4: countries on track or target met",
+    "value": "77"
+   },
+   {
+    "fact": "c11-4.k4: population share on track or target met",
+    "value": "44.8%"
+   },
+   {
+    "fact": "c11-4.k4: countries moderate progress, but acceleration needed",
+    "value": "10"
+   },
+   {
+    "fact": "c11-4.k4: population share moderate progress, but acceleration needed",
+    "value": "7.3%"
+   },
+   {
+    "fact": "c11-4.k4: countries marginal progress, and significant acceleration needed",
+    "value": "6"
+   },
+   {
+    "fact": "c11-4.k4: population share marginal progress, and significant acceleration needed",
+    "value": "19.9%"
+   },
+   {
+    "fact": "c11-4.k4: countries stagnation",
+    "value": "1"
+   },
+   {
+    "fact": "c11-4.k4: population share stagnation",
+    "value": "0.25%"
+   },
+   {
+    "fact": "c11-4.k4: countries regression",
+    "value": "60"
+   },
+   {
+    "fact": "c11-4.k4: population share regression",
+    "value": "27.7%"
+   },
+   {
+    "fact": "c11-4.k6: gini 2015",
+    "value": "0.423"
+   },
+   {
+    "fact": "c11-4.k6: gini 2020",
+    "value": "0.420"
+   },
+   {
+    "fact": "c11-4.k6: gini 2024",
+    "value": "0.457"
+   },
+   {
+    "fact": "c11-4.k6: theil_t 2015",
+    "value": "0.318"
+   },
+   {
+    "fact": "c11-4.k6: theil_t 2020",
+    "value": "0.323"
+   },
+   {
+    "fact": "c11-4.k6: theil_t 2024",
+    "value": "0.426"
+   },
+   {
+    "fact": "c11-4.k6: between-region share of Theil 2015",
+    "value": "59.2%"
+   },
+   {
+    "fact": "c11-4.k6: between-region share of Theil 2020",
+    "value": "56.4%"
+   },
+   {
+    "fact": "c11-4.k6: between-region share of Theil 2024",
+    "value": "33.4%"
+   },
+   {
+    "fact": "c11-4.k5: countries assessed",
+    "value": "149"
+   },
+   {
+    "fact": "c11-4.k5: countries on track or target met",
+    "value": "36"
+   },
+   {
+    "fact": "c11-4.k5: population share on track or target met",
+    "value": "29.7%"
+   },
+   {
+    "fact": "c11-4.k5: countries moderate progress, but acceleration needed",
+    "value": "16"
+   },
+   {
+    "fact": "c11-4.k5: population share moderate progress, but acceleration needed",
+    "value": "27.2%"
+   },
+   {
+    "fact": "c11-4.k5: countries marginal progress, and significant acceleration needed",
+    "value": "18"
+   },
+   {
+    "fact": "c11-4.k5: population share marginal progress, and significant acceleration needed",
+    "value": "11.55%"
+   },
+   {
+    "fact": "c11-4.k5: countries stagnation",
+    "value": "18"
+   },
+   {
+    "fact": "c11-4.k5: population share stagnation",
+    "value": "4.6%"
+   },
+   {
+    "fact": "c11-4.k5: countries regression",
+    "value": "61"
+   },
+   {
+    "fact": "c11-4.k5: population share regression",
+    "value": "27.0%"
+   },
+   {
+    "fact": "c11-4.k3: World 2015",
+    "value": "18.6%"
+   },
+   {
+    "fact": "c11-4.k3: World 2025",
+    "value": "16.7%"
+   },
+   {
+    "fact": "c11-4.k3: Latin America & Caribbean 2015",
+    "value": "22.5%"
+   },
+   {
+    "fact": "c11-4.k3: Latin America & Caribbean 2025",
+    "value": "16.5%"
+   },
+   {
+    "fact": "c11-4.k3: South Asia 2015",
+    "value": "13.7%"
+   },
+   {
+    "fact": "c11-4.k3: South Asia 2025",
+    "value": "7.8%"
+   },
+   {
+    "fact": "c11-4.k3: Sub-Saharan Africa 2015",
+    "value": "18.5%"
+   },
+   {
+    "fact": "c11-4.k3: Sub-Saharan Africa 2025",
+    "value": "16.0%"
+   },
+   {
+    "fact": "c11-4.k3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "17.4%"
+   },
+   {
+    "fact": "c11-4.k3: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "14.8%"
+   },
+   {
+    "fact": "c11-4.k3: Lower middle income 2015",
+    "value": "21.2%"
+   },
+   {
+    "fact": "c11-4.k3: Lower middle income 2025",
+    "value": "16.7%"
+   },
+   {
+    "fact": "c11-4.k3: East Asia & Pacific 2015",
+    "value": "19.6%"
+   },
+   {
+    "fact": "c11-4.k3: East Asia & Pacific 2024",
+    "value": "19.1%"
+   },
+   {
+    "fact": "c11-4.k3: Upper middle income 2015",
+    "value": "21.6%"
+   },
+   {
+    "fact": "c11-4.k3: Upper middle income 2025",
+    "value": "19.5%"
+   },
+   {
+    "fact": "c11-4.k3: Low income 2015",
+    "value": "18.5%"
+   },
+   {
+    "fact": "c11-4.k3: Low income 2024",
+    "value": "16.4%"
+   },
+   {
+    "fact": "c11-4.r3: World 2015",
+    "value": "2.89"
+   },
+   {
+    "fact": "c11-4.r3: World 2025",
+    "value": "2.81"
+   },
+   {
+    "fact": "c11-4.r3: Low income 2015",
+    "value": "2.68"
+   },
+   {
+    "fact": "c11-4.r3: Low income 2025",
+    "value": "2.375"
+   },
+   {
+    "fact": "c11-4.r3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "2.625"
+   },
+   {
+    "fact": "c11-4.r3: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "2.1"
+   },
+   {
+    "fact": "c11-4.r3: Latin America & Caribbean 2015",
+    "value": "3.28"
+   },
+   {
+    "fact": "c11-4.r3: Latin America & Caribbean 2025",
+    "value": "3.1"
+   },
+   {
+    "fact": "c11-4.r3: Sub-Saharan Africa 2015",
+    "value": "2.89"
+   },
+   {
+    "fact": "c11-4.r3: Sub-Saharan Africa 2025",
+    "value": "2.8"
+   },
+   {
+    "fact": "c11-4.r3: South Asia 2015",
+    "value": "3.1"
+   },
+   {
+    "fact": "c11-4.r3: South Asia 2025",
+    "value": "3.0"
+   },
+   {
+    "fact": "c11-4.r3: East Asia & Pacific 2015",
+    "value": "2.73"
+   },
+   {
+    "fact": "c11-4.r3: East Asia & Pacific 2025",
+    "value": "2.71"
+   },
+   {
+    "fact": "c11-4.r3: Lower middle income 2015",
+    "value": "2.95"
+   },
+   {
+    "fact": "c11-4.r3: Lower middle income 2025",
+    "value": "2.92"
+   },
+   {
+    "fact": "c11-4.r3: Europe & Central Asia 2015",
+    "value": "2.7"
+   },
+   {
+    "fact": "c11-4.r3: Europe & Central Asia 2025",
+    "value": "3.25"
+   },
+   {
+    "fact": "c11-4.r3: Upper middle income 2015",
+    "value": "3.03"
+   },
+   {
+    "fact": "c11-4.r3: Upper middle income 2025",
+    "value": "3.19"
+   },
+   {
+    "fact": "c11-4.r3: High income 2015",
+    "value": "3.5"
+   },
+   {
+    "fact": "c11-4.k8: countries assessed",
+    "value": "79"
+   },
+   {
+    "fact": "c11-4.k8: countries on track or target met",
+    "value": "5"
+   },
+   {
+    "fact": "c11-4.k8: population share on track or target met",
+    "value": "1.05%"
+   },
+   {
+    "fact": "c11-4.k8: countries moderate progress, but acceleration needed",
+    "value": "13"
+   },
+   {
+    "fact": "c11-4.k8: population share moderate progress, but acceleration needed",
+    "value": "10.45%"
+   },
+   {
+    "fact": "c11-4.k8: countries stagnation",
+    "value": "39"
+   },
+   {
+    "fact": "c11-4.k8: population share stagnation",
+    "value": "46.2%"
+   },
+   {
+    "fact": "c11-4.k8: countries regression",
+    "value": "22"
+   },
+   {
+    "fact": "c11-4.k8: population share regression",
+    "value": "42.3%"
+   },
+   {
+    "fact": "c11-4.r5: gini 2015",
+    "value": "0.089"
+   },
+   {
+    "fact": "c11-4.r5: gini 2020",
+    "value": "0.100"
+   },
+   {
+    "fact": "c11-4.r5: gini 2025",
+    "value": "0.141"
+   },
+   {
+    "fact": "c11-4.r5: between-region share of Theil 2015",
+    "value": "8.8%"
+   },
+   {
+    "fact": "c11-4.r5: between-region share of Theil 2020",
+    "value": "3.2%"
+   },
+   {
+    "fact": "c11-4.r5: between-region share of Theil 2025",
+    "value": "10.1%"
+   },
+   {
+    "fact": "c11-4.r6: countries",
+    "value": "72"
+   },
+   {
+    "fact": "c11-4.r6: beta",
+    "value": "-0.0056"
+   },
+   {
+    "fact": "c11-4.r6: beta p-value",
+    "value": "0.602"
+   },
+   {
+    "fact": "c11-4.r6: r squared",
+    "value": "0.004"
+   },
+   {
+    "fact": "c11-4.r6: cv 2015",
+    "value": "0.183"
+   },
+   {
+    "fact": "c11-4.r6: cv 2025",
+    "value": "0.243"
+   }
+  ],
+  "figures": [
+   "c11-4.r3",
+   "c11-4.k3",
+   "c11-4.k6"
+  ],
+  "proposals": [
+   "The International Monetary Fund, custodian of indicator 10.5.1, and the World Bank should carry the core financial soundness indicators as defined, regulatory capital to risk-weighted assets, return on assets, liquid assets to short-term liabilities and the net open position, into the World Development Indicators with regional and income-group aggregates, since the shelf holds one core indicator as defined and two in narrower forms, without aggregates.",
+   "National supervisors in the countries where nonperforming loans rose between 2015 and their latest year, 60 of the 154 assessed, should publish their full set of financial soundness indicators each quarter through the International Monetary Fund, since a rising share of bad loans is the earliest sign the shelf gives of weakness in a banking system and reporting falls to 90 countries in 2025.",
+   "Governments of low-income countries, with the development partners that support financial supervision, should give priority to the capacity of their supervisors and the enforcement of prudential rules, since the World Bank's rating of financial sector policies in the low-income group fell from 2.68 in 2015 to 2.375 in 2025, and the rating was unchanged or lower in most countries rated.",
+   "The World Bank should repeat B-READY's financial services assessment at a fixed interval and publish aggregates, since its first year scored 100 countries in 2025 and a measure of how financial regulation is implemented can show progress toward target 10.5 only once it forms a series."
+  ],
+  "gaps": "The shelf holds one core financial soundness indicator as defined (nonperforming loans) and two in narrower forms (unweighted capital to assets, cash reserves to assets), with aggregates only for the last; return on assets, the regulatory capital ratio and the net open position are absent, and nonperforming loans thin to 90 countries in 2025. Nothing measures the regulation of global markets and institutions, coordination among supervisors or the adoption of international standards. The CPIA rating covers only the countries eligible for concessional lending, and B-READY has a single year without aggregates. The weighted spreads compare different sets of countries across years.",
+  "series": [
+   "FB.AST.NPER.ZS",
+   "FB.BNK.CAPA.ZS",
+   "FD.RES.LIQU.AS.ZS",
+   "IQ.CPA.FINS.XQ",
+   "IC.BRE.FS.OS"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1289,
+  "claims": 100
+ }
+}

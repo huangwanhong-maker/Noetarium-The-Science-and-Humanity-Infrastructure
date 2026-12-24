@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 2 to 5",
+   "what": "Distinguish the non-high-income group from the institutions' own developing-country membership. Weighting output at PPP versus market rates changes this comparison; it cannot establish an actual transfer of votes. Keep the gap about voting records visible in the conclusion."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "64b9e0945ee17403"
+}

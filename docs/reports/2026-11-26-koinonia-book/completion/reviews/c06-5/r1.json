@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 6 and 9",
+   "what": "The large population share of the fast class does not rank individual populous countries. Service and autonomy classifications cover different countries and use different benchmarks. Give each distribution separately and remove the conclusion that one spread faster than the other."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "5725b2ca07566097"
+}

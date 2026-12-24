@@ -1,0 +1,223 @@
+{
+ "c17-2.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "GOV_WGI_RL_SC"
+  },
+  "inputs": [
+   {
+    "code": "GOV_WGI_RL_SC",
+    "sha256": "ec3d6765b3581a5b20a6842bd4fd8d9f8cfa98a62970d44040d7ab5cec30fac5",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2025": 207
+  },
+  "summary": "Rule of Law - Governance score (0-100)\n\ncountries reporting in 2025: 207",
+  "figure": {
+   "kind": "lines",
+   "title": "Rule of Law - Governance score (0-100)",
+   "series": {}
+  },
+  "digest": "b896fd38236b3a4f",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-2.k2": {
+  "tool": "coverage",
+  "params": {
+   "series": "GOV_WGI_RL_SC"
+  },
+  "inputs": [
+   {
+    "code": "GOV_WGI_RL_SC",
+    "sha256": "ec3d6765b3581a5b20a6842bd4fd8d9f8cfa98a62970d44040d7ab5cec30fac5",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 199,
+   "countries reporting 2002": 199,
+   "countries reporting 2003": 199,
+   "countries reporting 2004": 203,
+   "countries reporting 2005": 203,
+   "countries reporting 2006": 203,
+   "countries reporting 2007": 203,
+   "countries reporting 2008": 203,
+   "countries reporting 2009": 204,
+   "countries reporting 2010": 204,
+   "countries reporting 2011": 205,
+   "countries reporting 2012": 205,
+   "countries reporting 2013": 205,
+   "countries reporting 2014": 205,
+   "countries reporting 2015": 205,
+   "countries reporting 2016": 205,
+   "countries reporting 2017": 205,
+   "countries reporting 2018": 206,
+   "countries reporting 2019": 207,
+   "countries reporting 2020": 207,
+   "countries reporting 2021": 207,
+   "countries reporting 2022": 207,
+   "countries reporting 2023": 207,
+   "countries reporting 2024": 207,
+   "countries reporting 2025": 207,
+   "countries reporting in any year": 207
+  },
+  "summary": "Rule of Law - Governance score (0-100): countries reporting by year 2000: 199, 2002: 199, 2003: 199, 2004: 203, 2005: 203, 2006: 203, 2007: 203, 2008: 203, 2009: 204, 2010: 204, 2011: 205, 2012: 205, 2013: 205, 2014: 205, 2015: 205, 2016: 205, 2017: 205, 2018: 206, 2019: 207, 2020: 207, 2021: 207, 2022: 207, 2023: 207, 2024: 207, 2025: 207; aggregates: none",
+  "figure": null,
+  "digest": "935921546d0ded54",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-2.k3": {
+  "tool": "breaks",
+  "params": {
+   "series": "GOV_WGI_RL_SC",
+   "unit": "GBR"
+  },
+  "inputs": [
+   {
+    "code": "GOV_WGI_RL_SC",
+    "sha256": "ec3d6765b3581a5b20a6842bd4fd8d9f8cfa98a62970d44040d7ab5cec30fac5",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "mean annual change 2003-2025": -0.25281
+  },
+  "summary": "Breaks in the annual change of Rule of Law - Governance score (0-100) for United Kingdom: none; segments: 2003-2025 mean change -0.2528",
+  "figure": {
+   "kind": "lines",
+   "title": "Rule of Law - Governance score (0-100), United Kingdom",
+   "series": {
+    "United Kingdom": [
+     [
+      2000,
+      86.3912199
+     ],
+     [
+      2002,
+      85.3410003
+     ],
+     [
+      2003,
+      84.9998284
+     ],
+     [
+      2004,
+      83.808724
+     ],
+     [
+      2005,
+      83.892866
+     ],
+     [
+      2006,
+      84.9200711
+     ],
+     [
+      2007,
+      84.4763351
+     ],
+     [
+      2008,
+      82.7827992
+     ],
+     [
+      2009,
+      82.9526074
+     ],
+     [
+      2010,
+      85.4523092
+     ],
+     [
+      2011,
+      82.2060728
+     ],
+     [
+      2012,
+      83.0230448
+     ],
+     [
+      2013,
+      83.2865423
+     ],
+     [
+      2014,
+      84.7065738
+     ],
+     [
+      2015,
+      85.751214
+     ],
+     [
+      2016,
+      84.9124024
+     ],
+     [
+      2017,
+      84.941011
+     ],
+     [
+      2018,
+      82.6759953
+     ],
+     [
+      2019,
+      82.0837848
+     ],
+     [
+      2020,
+      80.9382612
+     ],
+     [
+      2021,
+      79.9580819
+     ],
+     [
+      2022,
+      80.0152713
+     ],
+     [
+      2023,
+      79.4988667
+     ],
+     [
+      2024,
+      79.6435067
+     ],
+     [
+      2025,
+      79.5262725
+     ]
+    ]
+   }
+  },
+  "digest": "3e22747afc9d9b88",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "text": "Of the 459 results the research guild kept, 333 carry a replication credit from an analyst of a different origin. A result is a single recorded calculation. A section may draw on several results, and several sections may use the same indicator. The credit identifies the analyst and the research organisation under which the analyst worked. It records who reproduced the calculation within the original exercise. The provider that supplied a model, the institution that published an indicator and the organisation credited with replication answer different questions about independence. An analyst can reproduce a calculation from the same World Development Indicators series even when everyone involved relies on the same national survey or modelled estimate.\n\nFor this completion the steward replayed the full set of 459 kept results on the shared bench. The comparison began with each result's recorded tool and parameters. These specify such choices as the series, the geographical unit, the dates of a comparison and any policy threshold supplied to a trend calculation. Where original entries called for identical computations, their records could each be compared with the same new output. For each entry the steward compared the original and current numerical facts by name and value, the input manifests, the figure data, the recorded digest and the generated summary. This procedure covers entries with and without an earlier replication credit. The original count of 333 describes the work done before completion.\n\nEvery paired output agreed on the numerical facts, including their year labels, the series identified by the input manifests, and the data used to draw the figure. The result digests agreed throughout. The comparison found no instance of a numerical value moving to a different year or to a different indicator unit. Some generated summaries had changed. In the Internet example a punctuation change separates the reported coefficient from the sentence explaining how to read it. In the stunting example the explanation of the starting level was edited. The numeric fields supply a way to test whether such edits altered the reported estimate. The full summary comparison is also necessary when a reader needs to recover the exact wording of an earlier edition.\n\nThe Internet example pairs the proportions of the female and male populations using the Internet within the same countries. For the change from 2019 to 2024, 54 countries supplied the paired observations. Spearman's correlation between the ranks of their changes was 0.958. The correlation between their ranks at the later date was 0.9481. These quantities differ in what is ranked, even though both use the same country set. A reader asking whether access was equally common among women and men also needs the level of each rate. A high rank correlation alone leaves the size and direction of a country's gender gap open.\n\nFor modelled child stunting, the convergence calculation uses linked observations for 162 countries. Over the 2015 to 2024 interval the slope on the starting level was -0.002442, with a p-value of 0.2275. The relative spread, expressed as the coefficient of variation, moved from 0.7234 to 0.79. The point estimate and the change in dispersion describe different features of the country distribution. Their agreement with the earlier calculation preserves the uncertainty as well as the estimated slope. The annual series consists of modelled estimates. A repeat calculation on those estimates cannot determine how well the underlying surveys captured children missed by their sampling frames.\n\nThe original numerical audit checked 1,344 claims and flagged 5. It compared written values with named facts, so a flag can identify a lost sign or an unreadable value even when the calculation is reproducible. In the female Internet series the last-year coverage count was 7 countries in 2025. The earlier claim used a number word and the checker could not read it. In the net official development assistance series the North America aggregate for 2015 was 0 constant US dollars. The same difficulty arose when that value was written out. The explicit zero matters here. An empty observation would leave the value unknown, while a recorded zero enters the calculation.\n\nThe other audit cases show why a sentence about a fall needs a signed value in its claim. For world net official development assistance received, the change ending in 2023 was -734,843,750 constant 2023 US dollars. Calling the movement a fall conveyed its direction to a reader, but the positive magnitude entered as the claim failed comparison with the signed result. For the world extreme-poverty headcount rate, the annual changes ending from 2001 through 2013 averaged -1.59231 percentage points. For the world maternal mortality ratio, the changes ending from 2008 through 2019 averaged -5.16667 maternal deaths per 100,000 live births per year. Both earlier claims lost the minus sign. A percentage point of population and a death per stated number of live births retain their respective meanings when a sign is restored.\n\nThe archive also indicates which kinds of inference a repeat calculation can test. It contains 150 results on levels, 143 on trends and 52 on reporting coverage. It contains 35 convergence results, 32 on dispersion, 25 on associations and 22 on breaks in annual changes. Repeating a level comparison checks the aggregate and observation dates that entered it. A trend classification also depends on the target chosen by the analyst. A repeated association preserves the original matching rule, including its exclusion of countries without observations at the required dates. Reproducing a break locates the same change under the same rule and leaves its historical explanation open.\n\nOne practical test concerns the countries behind a distribution. For women aged 20 to 24 who had married before age 18, the spread calculation had 21 countries in 2012 and 20 in 2018. Recovering both counts allows a reader to see why the comparison needs a membership check before attributing movement in the distribution to changes within countries. Even equal counts could conceal substitutions. An analyst extending the exercise can identify the common reporters, recompute their distribution and compare it with the original available-country result. An analogous test for a target classification would vary the benchmark while preserving its units and the original annual observations.\n\nThe evidence supports a precise answer about reproducibility at the level the archive preserves. Another analyst can recover the dated estimates from the shared inputs, examine the specific claims the earlier audit flagged and identify a wording change without ascribing it to a change in the data. The substantive question then depends on the indicator. A claim about people missed by an Internet survey requires evidence on that survey's reach. A claim about the cause of an aid movement requires information on donors, recipients and disbursement timing. Retaining the original result beside the replay makes these further tests possible while keeping the evidence for each conclusion identifiable.",
+ "proposals": [
+  "Retain the exact tool parameters, dated series identifiers and figure data with each published numerical comparison so another analyst can replay the calculation after an editorial change.",
+  "Require a signed numerical claim whenever a sentence describes an increase or decrease, and check its unit against the indicator definition before adoption.",
+  "Invite an analyst using an independent source to examine the results most sensitive to modelling, reporting-country membership or the choice of a policy threshold."
+ ],
+ "gaps": [
+  "The archive provides attribution for the original replication work and a frozen set of results. Replaying it cannot establish independent collection of the underlying observations or the accuracy of the published indicator definitions.",
+  "The retained outputs can expose changed numerical fields and summary wording. They cannot reveal the full reasoning of an earlier reviewer or establish a causal explanation for an observed association."
+ ],
+ "series": [
+  "IT.NET.USER.FE.ZS",
+  "IT.NET.USER.MA.ZS",
+  "DT.ODA.ODAT.KD",
+  "SI.POV.DDAY",
+  "SH.STA.MMRT",
+  "SH.STA.STNT.ME.ZS",
+  "SP.M18.2024.FE.ZS",
+  "SP.POP.TOTL"
+ ],
+ "figures": [
+  "c28-7.k6",
+  "c28-7.k9"
+ ],
+ "claims": [
+  {
+   "fact": "record: results kept",
+   "value": "459"
+  },
+  {
+   "fact": "record: results replicated by an analyst of another origin",
+   "value": "333"
+  },
+  {
+   "fact": "c28-7.k6: countries",
+   "value": "54"
+  },
+  {
+   "fact": "c28-7.k6: spearman_change",
+   "value": "0.958"
+  },
+  {
+   "fact": "c28-7.k6: spearman_level",
+   "value": "0.9481"
+  },
+  {
+   "fact": "c28-7.k8: countries",
+   "value": "162"
+  },
+  {
+   "fact": "c28-7.k8: beta",
+   "value": "-0.002442"
+  },
+  {
+   "fact": "c28-7.k8: beta p-value",
+   "value": "0.2275"
+  },
+  {
+   "fact": "c28-7.k8: cv 2015",
+   "value": "0.7234"
+  },
+  {
+   "fact": "c28-7.k8: cv 2024",
+   "value": "0.79"
+  },
+  {
+   "fact": "record: numbers audited",
+   "value": "1,344"
+  },
+  {
+   "fact": "record: numbers found wrong by the audit",
+   "value": "5"
+  },
+  {
+   "fact": "c28-7.k1: countries reporting 2025",
+   "value": "7"
+  },
+  {
+   "fact": "c28-7.k5: North America 2015",
+   "value": "0"
+  },
+  {
+   "fact": "c28-7.k2: mean annual change 2023-2023",
+   "value": "-734,843,750"
+  },
+  {
+   "fact": "c28-7.k3: mean annual change 2001-2013",
+   "value": "-1.59231"
+  },
+  {
+   "fact": "c28-7.k4: mean annual change 2008-2019",
+   "value": "-5.16667"
+  },
+  {
+   "fact": "record: results by tool levels",
+   "value": "150"
+  },
+  {
+   "fact": "record: results by tool trend",
+   "value": "143"
+  },
+  {
+   "fact": "record: results by tool coverage",
+   "value": "52"
+  },
+  {
+   "fact": "record: results by tool convergence",
+   "value": "35"
+  },
+  {
+   "fact": "record: results by tool spread",
+   "value": "32"
+  },
+  {
+   "fact": "record: results by tool links",
+   "value": "25"
+  },
+  {
+   "fact": "record: results by tool breaks",
+   "value": "22"
+  },
+  {
+   "fact": "c28-7.k9: countries 2012",
+   "value": "21"
+  },
+  {
+   "fact": "c28-7.k9: countries 2018",
+   "value": "20"
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

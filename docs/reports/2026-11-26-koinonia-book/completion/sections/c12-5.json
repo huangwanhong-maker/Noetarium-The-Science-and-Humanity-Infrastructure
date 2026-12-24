@@ -1,0 +1,81 @@
+{
+ "text": "In 2017, 91.4% of the population in the World aggregate was exposed to fine particulate matter above the World Health Organization guideline used for this series. The historical series uses the World Health Organization's earlier guideline of ten micrograms per cubic metre for the annual mean. The World Health Organization subsequently lowered the guideline; applying a lower threshold to the same exposure distribution would produce at least as high a share. The corresponding observation in 2015 was 92.7%. A lower percentage is the favourable direction for this measure, and the published share declined across those observations. The latest date is essential to the answer. The shelf contains later estimates of average concentration, while the series that directly answers the threshold question ends early in the period of the goals. Its historical threshold and definition should accompany any use of the figure.\n\nThe denominator is the total population represented in the series. Although the target concerns the environmental impact of cities, the statistic includes exposure beyond city boundaries. Neither observation is a count of monitoring stations with a reading above the guideline. A monitor represents conditions in a particular place, whereas a population exposure statistic depends on how concentration is distributed across the places where people live. A municipal monitoring network can help test whether estimates match conditions at important sites. The national exposure share alone cannot show whether roadside neighbourhoods or places far from a monitor are adequately represented.\n\nThe geographical range illustrates the dependence on threshold as well as concentration. In 2017, the estimated share above the series guideline was 3.0% in North America and 99.2% in South Asia. Sub-Saharan Africa, Middle East, North Africa, Afghanistan & Pakistan, and Low income each had a reported 100.0% above the threshold in both comparison years. In High income the final figure was 60.1%. These values address the same threshold question within their respective regions. They give no information about how far above the guideline an exposed resident lived. Two areas in which almost everyone exceeds the threshold can have quite different average concentrations and different distributions at the highest exposures. Conversely, a modest improvement near the boundary can move a considerable population from one category to the other.\n\nThe mean exposure series offers a complementary observation. World annual mean exposure was 36.5 micrograms per cubic metre in 2015 and 32.9 in 2023. A mean incorporates the magnitude of exposure and can respond to an improvement even where the exposed population remains entirely above a threshold. Yet the same mean can be produced by a fairly even distribution across residents or by much higher exposure for some and lower exposure for others. Extending the earlier threshold percentage to the later year by scaling it in proportion to the mean would therefore lack a statistical basis.\n\nThe population-weighted world decline was uneven. East Asia & Pacific went from 39.0 to 27.3 micrograms per cubic metre. Upper middle income also declined, while South Asia rose from 52.5 and Lower middle income edged upwards. South Asia recorded 55.2 micrograms per cubic metre in 2023, while Europe & Central Asia recorded 14.4. The figures do not attribute exposure to a source or an intervention. Identifying the contribution of transport, industry, combustion in homes, dust or pollution transported into a city would require information on emissions, atmospheric conditions and local observations for the period. An urban authority can use exposure patterns to decide where more detailed investigation is needed, while reserving source-specific investment decisions for an assessment capable of distinguishing those contributions.\n\nCoverage of the guideline measure reached 194 countries in its final year. This is the country reach of a modelled exposure series; it does not count countries with complete direct monitoring. Broad national coverage at that date coexists with a gap in more recent comparable threshold estimates. The interim threshold series also ends in the same year and supplies no world aggregate in the levels result. An agency updating these accounts should state the averaging period, the guideline edition, the reference population and the years represented. Recalculating a share against a revised guideline can change the percentage even when exposure itself stays fixed. Separating such a recalculation from a change in concentrations preserves the meaning of the time series.\n\nThe target asks for a reduction in adverse environmental impacts and supplies no single numerical endpoint for this national series. Monitoring a decline in exposure is a reasonable operational reading of its air-quality component. A city could augment the national evidence by publishing a distribution of residential exposure, the local population represented, and the location and operating periods of monitors. Reporting the mean together with shares above explicitly named thresholds would allow residents to see whether improvements extend to high-exposure neighbourhoods and whether the data cover the areas where they live.",
+ "claims": [
+  {
+   "fact": "c12-5.k1: World 2017",
+   "value": "91.4"
+  },
+  {
+   "fact": "c12-5.k1: World 2015",
+   "value": "92.7"
+  },
+  {
+   "fact": "c12-5.k1: North America 2017",
+   "value": "3.0"
+  },
+  {
+   "fact": "c12-5.k1: South Asia 2017",
+   "value": "99.2"
+  },
+  {
+   "fact": "c12-5.k2: World 2015",
+   "value": "36.5"
+  },
+  {
+   "fact": "c12-5.k2: World 2023",
+   "value": "32.9"
+  },
+  {
+   "fact": "c12-5.k2: South Asia 2023",
+   "value": "55.2"
+  },
+  {
+   "fact": "c12-5.k2: Europe & Central Asia 2023",
+   "value": "14.4"
+  },
+  {
+   "fact": "c12-5.k4: countries reporting 2017",
+   "value": "194"
+  },
+  {
+   "fact": "c12-5.k1: Sub-Saharan Africa 2017",
+   "value": "100.0"
+  },
+  {
+   "fact": "c12-5.k1: High income 2017",
+   "value": "60.1"
+  },
+  {
+   "fact": "c12-5.k2: East Asia & Pacific 2015",
+   "value": "39.0"
+  },
+  {
+   "fact": "c12-5.k2: East Asia & Pacific 2023",
+   "value": "27.3"
+  },
+  {
+   "fact": "c12-5.k2: South Asia 2015",
+   "value": "52.5"
+  }
+ ],
+ "figures": [
+  "c12-5.k1",
+  "c12-5.k2"
+ ],
+ "gaps": "The threshold series ends in 2017 and covers the total population. It does not isolate cities, identify the sources of pollution or establish exposure inequality within neighbourhoods. The later average concentration series cannot reconstruct the missing threshold shares.",
+ "series": [
+  "EN.ATM.PM25.MC.ZS",
+  "EN.ATM.PM25.MC.M3",
+  "EN.ATM.PM25.MC.T1.ZS"
+ ],
+ "proposals": [
+  "Custodian agencies should publish updated population shares above explicitly identified guideline editions, together with comparable historical estimates, because the available threshold series ends well before the concentration series.",
+  "Municipal environmental authorities should publish the distribution of exposure, coverage of residential areas and monitor operating periods alongside mean concentrations, since a mean cannot establish the fraction above a threshold."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

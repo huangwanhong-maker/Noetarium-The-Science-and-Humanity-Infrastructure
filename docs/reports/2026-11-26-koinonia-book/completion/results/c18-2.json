@@ -1,0 +1,534 @@
+{
+ "c18-2.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "DC.ODA.TOTL.GN.ZS"
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TOTL.GN.ZS",
+    "sha256": "0f8b81a50fba2d78b20d65d8f8b323d46ead35e517863ab394aa8a84652e776c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2017": 32
+  },
+  "summary": "Net ODA provided, total (% of GNI)\n\ncountries reporting in 2017: 32",
+  "figure": {
+   "kind": "lines",
+   "title": "Net ODA provided, total (% of GNI)",
+   "series": {}
+  },
+  "digest": "051acd5a37e013fe",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k2": {
+  "tool": "levels",
+  "params": {
+   "series": "DC.ODA.TLDC.GN.ZS"
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TLDC.GN.ZS",
+    "sha256": "8d86a6ca70021c80cd037db12fee394ab22bce29401404c27cccaed43b18d6eb",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2023": 32
+  },
+  "summary": "Net ODA provided to the least developed countries (% of GNI)\n\ncountries reporting in 2023: 32",
+  "figure": {
+   "kind": "lines",
+   "title": "Net ODA provided to the least developed countries (% of GNI)",
+   "series": {}
+  },
+  "digest": "f5fea2e3ba87c63d",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k3": {
+  "tool": "coverage",
+  "params": {
+   "series": "DC.ODA.TOTL.GN.ZS"
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TOTL.GN.ZS",
+    "sha256": "0f8b81a50fba2d78b20d65d8f8b323d46ead35e517863ab394aa8a84652e776c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 27,
+   "countries reporting 2001": 27,
+   "countries reporting 2002": 26,
+   "countries reporting 2003": 30,
+   "countries reporting 2004": 31,
+   "countries reporting 2005": 31,
+   "countries reporting 2006": 32,
+   "countries reporting 2007": 32,
+   "countries reporting 2008": 32,
+   "countries reporting 2009": 32,
+   "countries reporting 2010": 32,
+   "countries reporting 2011": 32,
+   "countries reporting 2012": 32,
+   "countries reporting 2013": 32,
+   "countries reporting 2014": 32,
+   "countries reporting 2015": 32,
+   "countries reporting 2016": 32,
+   "countries reporting 2017": 32,
+   "countries reporting in any year": 32
+  },
+  "summary": "Net ODA provided, total (% of GNI): countries reporting by year 2000: 27, 2001: 27, 2002: 26, 2003: 30, 2004: 31, 2005: 31, 2006: 32, 2007: 32, 2008: 32, 2009: 32, 2010: 32, 2011: 32, 2012: 32, 2013: 32, 2014: 32, 2015: 32, 2016: 32, 2017: 32; aggregates: none",
+  "figure": null,
+  "digest": "55d15f4901b76e57",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k4": {
+  "tool": "trend",
+  "params": {
+   "series": "DC.ODA.TOTL.GN.ZS",
+   "desired": "increase",
+   "target": 0.7,
+   "target_reading": "Commitment for many developed countries in target 17.2",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TOTL.GN.ZS",
+    "sha256": "0f8b81a50fba2d78b20d65d8f8b323d46ead35e517863ab394aa8a84652e776c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 14,
+   "population share on track or target met": 0.3275,
+   "countries moderate progress, but acceleration needed": 2,
+   "population share moderate progress, but acceleration needed": 0.1143,
+   "countries marginal progress, and significant acceleration needed": 5,
+   "population share marginal progress, and significant acceleration needed": 0.3276,
+   "countries stagnation": 1,
+   "population share stagnation": 0.0472,
+   "countries regression": 10,
+   "population share regression": 0.1835,
+   "countries assessed": 32
+  },
+  "summary": "Trend to target of Net ODA provided, total (% of GNI) (target 0.7 by 2030, increase):\ncountries by class: on track or target met: 14 (32.7% of their population); moderate progress, but acceleration needed: 2 (11.4% of their population); marginal progress, and significant acceleration needed: 5 (32.8% of their population); stagnation: 1 (4.7% of their population); regression: 10 (18.4% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Net ODA provided, total (% of GNI)",
+   "series": {},
+   "target": 0.7
+  },
+  "digest": "90719fb36ef083ce",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k5": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TOTL.GN.ZS",
+   "unit": "SWE",
+   "target": 0.7
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TOTL.GN.ZS",
+    "sha256": "0f8b81a50fba2d78b20d65d8f8b323d46ead35e517863ab394aa8a84652e776c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2017.0,
+   "latest_value": 1.019,
+   "base_year_used": 2015.0,
+   "base_value": 1.405,
+   "target": 0.7,
+   "required_change_per_year": -0.0245,
+   "observed_change_per_year": -0.1928,
+   "ratio_required_to_observed": 0.127
+  },
+  "summary": "DC.ODA.TOTL.GN.ZS stood at 1.02 (SWE) in 2017. Reaching 0.7 by 2030 needs a change of -0.025 per year; the observed change from 2015 was -0.193 per year. The required pace is 0.13 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "62a5bf961d9c62a4",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k6": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TOTL.GN.ZS",
+   "unit": "JPN",
+   "target": 0.7
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TOTL.GN.ZS",
+    "sha256": "0f8b81a50fba2d78b20d65d8f8b323d46ead35e517863ab394aa8a84652e776c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2017.0,
+   "latest_value": 0.228,
+   "base_year_used": 2015.0,
+   "base_value": 0.202,
+   "target": 0.7,
+   "required_change_per_year": 0.0363,
+   "observed_change_per_year": 0.0128,
+   "ratio_required_to_observed": 2.839
+  },
+  "summary": "DC.ODA.TOTL.GN.ZS stood at 0.23 (JPN) in 2017. Reaching 0.7 by 2030 needs a change of 0.036 per year; the observed change from 2015 was 0.013 per year. The required pace is 2.84 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "79134cd7b75cd16e",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k7": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TOTL.GN.ZS",
+   "unit": "DEU",
+   "target": 0.7
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TOTL.GN.ZS",
+    "sha256": "0f8b81a50fba2d78b20d65d8f8b323d46ead35e517863ab394aa8a84652e776c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2017.0,
+   "latest_value": 0.667,
+   "base_year_used": 2015.0,
+   "base_value": 0.523,
+   "target": 0.7,
+   "required_change_per_year": 0.0025,
+   "observed_change_per_year": 0.0721,
+   "ratio_required_to_observed": 0.035
+  },
+  "summary": "DC.ODA.TOTL.GN.ZS stood at 0.67 (DEU) in 2017. Reaching 0.7 by 2030 needs a change of 0.003 per year; the observed change from 2015 was 0.072 per year. The required pace is 0.03 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "8af24099d937be25",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k8": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TOTL.GN.ZS",
+   "unit": "GBR",
+   "target": 0.7
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TOTL.GN.ZS",
+    "sha256": "0f8b81a50fba2d78b20d65d8f8b323d46ead35e517863ab394aa8a84652e776c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2017.0,
+   "latest_value": 0.698,
+   "base_year_used": 2015.0,
+   "base_value": 0.705,
+   "target": 0.7,
+   "required_change_per_year": 0.0001,
+   "observed_change_per_year": -0.0031,
+   "ratio_required_to_observed": -0.037
+  },
+  "summary": "DC.ODA.TOTL.GN.ZS stood at 0.7 (GBR) in 2017. Reaching 0.7 by 2030 needs a change of 0.0 per year; the observed change from 2015 was -0.003 per year. The required pace is -0.04 times the observed pace and in the opposite direction to it. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "4973f2bde4776778",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k9": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TOTL.GN.ZS",
+   "unit": "USA",
+   "target": 0.7
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TOTL.GN.ZS",
+    "sha256": "0f8b81a50fba2d78b20d65d8f8b323d46ead35e517863ab394aa8a84652e776c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2017.0,
+   "latest_value": 0.177,
+   "base_year_used": 2015.0,
+   "base_value": 0.168,
+   "target": 0.7,
+   "required_change_per_year": 0.0402,
+   "observed_change_per_year": 0.0046,
+   "ratio_required_to_observed": 8.676
+  },
+  "summary": "DC.ODA.TOTL.GN.ZS stood at 0.18 (USA) in 2017. Reaching 0.7 by 2030 needs a change of 0.04 per year; the observed change from 2015 was 0.005 per year. The required pace is 8.68 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "f1db1cb3e2bbbc01",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k10": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TLDC.GN.ZS",
+   "unit": "SWE",
+   "target": 0.2
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TLDC.GN.ZS",
+    "sha256": "8d86a6ca70021c80cd037db12fee394ab22bce29401404c27cccaed43b18d6eb",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2023.0,
+   "latest_value": 0.166,
+   "base_year_used": 2015.0,
+   "base_value": 0.168,
+   "target": 0.2,
+   "required_change_per_year": 0.0049,
+   "observed_change_per_year": -0.0002,
+   "ratio_required_to_observed": -21.369
+  },
+  "summary": "DC.ODA.TLDC.GN.ZS stood at 0.17 (SWE) in 2023. Reaching 0.2 by 2030 needs a change of 0.005 per year; the observed change from 2015 was -0.0 per year. The required pace is -21.37 times the observed pace and in the opposite direction to it. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "8d28dca5dab25b50",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k11": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TLDC.GN.ZS",
+   "unit": "JPN",
+   "target": 0.2
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TLDC.GN.ZS",
+    "sha256": "8d86a6ca70021c80cd037db12fee394ab22bce29401404c27cccaed43b18d6eb",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2023.0,
+   "latest_value": 0.089,
+   "base_year_used": 2015.0,
+   "base_value": 0.054,
+   "target": 0.2,
+   "required_change_per_year": 0.0159,
+   "observed_change_per_year": 0.0044,
+   "ratio_required_to_observed": 3.641
+  },
+  "summary": "DC.ODA.TLDC.GN.ZS stood at 0.09 (JPN) in 2023. Reaching 0.2 by 2030 needs a change of 0.016 per year; the observed change from 2015 was 0.004 per year. The required pace is 3.64 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "c712f1cc227514a6",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k12": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TLDC.GN.ZS",
+   "unit": "DEU",
+   "target": 0.2
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TLDC.GN.ZS",
+    "sha256": "8d86a6ca70021c80cd037db12fee394ab22bce29401404c27cccaed43b18d6eb",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2023.0,
+   "latest_value": 0.063,
+   "base_year_used": 2015.0,
+   "base_value": 0.047,
+   "target": 0.2,
+   "required_change_per_year": 0.0195,
+   "observed_change_per_year": 0.0021,
+   "ratio_required_to_observed": 9.369
+  },
+  "summary": "DC.ODA.TLDC.GN.ZS stood at 0.06 (DEU) in 2023. Reaching 0.2 by 2030 needs a change of 0.02 per year; the observed change from 2015 was 0.002 per year. The required pace is 9.37 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "6d1fe7afd5cd0a8f",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k13": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TLDC.GN.ZS",
+   "unit": "GBR",
+   "target": 0.2
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TLDC.GN.ZS",
+    "sha256": "8d86a6ca70021c80cd037db12fee394ab22bce29401404c27cccaed43b18d6eb",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2023.0,
+   "latest_value": 0.036,
+   "base_year_used": 2015.0,
+   "base_value": 0.145,
+   "target": 0.2,
+   "required_change_per_year": 0.0234,
+   "observed_change_per_year": -0.0136,
+   "ratio_required_to_observed": -1.724
+  },
+  "summary": "DC.ODA.TLDC.GN.ZS stood at 0.04 (GBR) in 2023. Reaching 0.2 by 2030 needs a change of 0.023 per year; the observed change from 2015 was -0.014 per year. The required pace is -1.72 times the observed pace and in the opposite direction to it. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "fef8c5ec788c3753",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c18-2.k14": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "DC.ODA.TLDC.GN.ZS",
+   "unit": "USA",
+   "target": 0.2
+  },
+  "inputs": [
+   {
+    "code": "DC.ODA.TLDC.GN.ZS",
+    "sha256": "8d86a6ca70021c80cd037db12fee394ab22bce29401404c27cccaed43b18d6eb",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2023.0,
+   "latest_value": 0.05,
+   "base_year_used": 2015.0,
+   "base_value": 0.049,
+   "target": 0.2,
+   "required_change_per_year": 0.0214,
+   "observed_change_per_year": 0.0001,
+   "ratio_required_to_observed": 257.528
+  },
+  "summary": "DC.ODA.TLDC.GN.ZS stood at 0.05 (USA) in 2023. Reaching 0.2 by 2030 needs a change of 0.021 per year; the observed change from 2015 was 0.0 per year. The required pace is 257.53 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "27adbef16940a1ae",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

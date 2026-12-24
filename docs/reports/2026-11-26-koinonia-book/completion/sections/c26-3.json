@@ -1,0 +1,116 @@
+{
+ "text": "The available mortality series gives the World Health Organization's estimate of the rate attributed jointly to unsafe water, unsafe sanitation and lack of hygiene. In 2019 the world rate was 18.5 deaths per hundred thousand people. That figure addresses a different question from the proportion of all diarrhoeal deaths explained by water and sanitation. The shelf supplies no matching count of all deaths from diarrhoeal disease. The attributed rate also combines several risks and does not isolate deaths from that disease alone. It provides evidence of the burden assigned to harmful exposures in a model. Dividing it by a service coverage percentage, or adding separate counts for people without water and without sanitation, would have no mortality interpretation.\n\nThe geographical differences were substantial. For Sub-Saharan Africa the attributed rate was 48.0 deaths per hundred thousand, for South Asia 33.8, and for East Asia & Pacific 6.1. The rate for North America was 2.3. These are rates in the named populations; the ordering of their total numbers of deaths would also depend on their populations. The WHO estimates cover 183 countries in 2019. All available country observations in this mortality series are for the same year. There is no earlier or later mortality measurement with which to pair a change in use of services.\n\nDifferences among the country rates can be described for that year. The Gini coefficient of the national rates, with each country weighted by its population, was 0.535. In the corresponding Theil decomposition, 75.15% of the inequality measure lay between the regional means. This percentage can easily be given a meaning it does not have. It partitions the dispersion of the modelled national rates geographically. It is neither the fraction of deaths caused by unsafe water nor a percentage of mortality explained by measured service coverage. Countries in the same region also differed. A regional estimate can help decide where more detailed investigation is warranted, while providing little guidance about which water systems or communities within that region require attention first.\n\nThe service records give a longer view. At least basic drinking water use rose from 88.1% of the world population in 2015 to 91.5% in 2024. At least basic sanitation use rose from 72.6% to 82.2% over the same interval. For the two service goals, universal access provides the benchmark. The basic tier helps to describe progress towards it, but the target for water also asks that water be safe and affordable and the sanitation target asks for adequate services and hygiene. A service classified at the basic tier can leave unanswered questions about continuity, the quality of drinking water at use or the management of waste after collection. Each of these matters to an enquiry into exposure.\n\nIn Sub-Saharan Africa the corresponding drinking water share rose from 59.2% to 67.5%; basic sanitation rose from 30.8% to 37.1%. South Asia started the same interval with 90.5% using basic drinking water and 56.8% using basic sanitation. By the end of the interval its respective values were 95.9% and 82.0%. The middle of each service record includes the year of the WHO mortality estimate. The two endpoint values themselves are not same-year exposure measures for those deaths. They establish what changed in services around the mortality observation; they cannot establish how deaths changed along with it.\n\nConsider a municipality that brings drinking water closer to households while basic sanitation remains limited. Its measured water access may rise immediately. Disease exposure could still vary across neighbourhoods depending on safe storage, drainage, the handling of waste and interruptions in supply. Conversely, two settlements using the same class of facility may differ in whether contamination reaches people's homes. The national service shares do not measure these local conditions. Water, sanitation and hygiene can also affect the same exposure pathway. An investigation that estimates the effects of separate interventions must allow for their overlap. In particular, the number of people using basic water and the number using basic sanitation do not identify the number with both.\n\nThere is a separate step between having a diarrhoeal episode and dying from it. The available treatment series covers children under five who had diarrhoea and received oral rehydration and continued feeding. South Asia's recorded share was 46.4% in 2018. The available aggregate for Sub-Saharan Africa was 37.6% in 2010, outside the period in which the goals were being implemented. Those figures cannot support a contemporaneous ranking of treatment across the two regions. They illustrate why a mortality comparison needs attention to treatment as well as to exposure. The treatment denominator consists of children who were ill, while the attributed mortality rate uses the whole population. Joining the two percentages would neither yield the risk of dying after an episode nor separate treatment from prevention.\n\nFor the health target, ?substantially reduce? specifies a direction without a numerical reduction. Evidence of a reduction would require at least comparable observations at different times. The geographic dispersion recorded here cannot substitute for them. Nor could an association between water coverage and attributed mortality across countries, even if measured on the same date, identify how many deaths a particular infrastructure investment prevented. Exposure estimates enter the construction of the attributed burden itself. A change in a series generated partly from exposure assumptions is different evidence from a change in an independently ascertained cause-specific death rate. Both could be reported, with the methods and the exposed population clearly described.\n\nThe distinction suggests a practicable reporting sequence. A water utility can document when an improved supply began operating and how often it met quality standards. A sanitation authority can record the service area, use and waste management arrangements. A health authority can give the dates, age groups and geographical coverage of its cause-of-death observations and explain how it handled incomplete registration. When those records cover the same communities on both sides of a service change, an evaluator can examine changes in disease alongside changes in other services and treatment. That design still requires a credible comparison to attribute an effect. For the present record, the supported conclusions are narrower and concrete. The WHO recorded marked regional differences in attributed mortality, basic service coverage rose over the goal period, and the share of diarrhoeal mortality explained by those gains remains unmeasured.",
+ "proposals": [
+  "The WHO and national health statistics offices should publish comparable years of cause-specific diarrhoeal mortality alongside the modelled joint water, sanitation and hygiene burden, with age groups and registration coverage. The single mortality year prevents a comparison of changes.",
+  "Water and sanitation authorities in areas with high attributed mortality should report service quality, interruptions and safe waste management together with use of basic facilities, so that the recorded service corresponds more closely to the exposure being investigated.",
+  "Health and water ministries should align the dates and geographic units of service and health records before evaluating investments. The published treatment and service series currently refer to different populations and, in several regions, different years."
+ ],
+ "gaps": "There is no repeated attributed mortality observation or compatible denominator for all diarrhoeal deaths. The combined burden cannot isolate water from sanitation or hygiene, and regional averages conceal local exposure. Basic-service use and childhood treatment coverage do not establish which households experienced disease, which deaths followed, or what an intervention prevented.",
+ "series": [
+  "SH.STA.WASH.P5",
+  "SH.H2O.BASW.ZS",
+  "SH.STA.BASS.ZS",
+  "SH.STA.ORCF.ZS"
+ ],
+ "figures": [
+  "c26-3.k1",
+  "c26-3.k2",
+  "c26-3.k3"
+ ],
+ "claims": [
+  {
+   "fact": "c26-3.k1: World 2019",
+   "value": "18.5"
+  },
+  {
+   "fact": "c26-3.k1: Sub-Saharan Africa 2019",
+   "value": "48.0"
+  },
+  {
+   "fact": "c26-3.k1: South Asia 2019",
+   "value": "33.8"
+  },
+  {
+   "fact": "c26-3.k1: East Asia & Pacific 2019",
+   "value": "6.1"
+  },
+  {
+   "fact": "c26-3.k1: North America 2019",
+   "value": "2.3"
+  },
+  {
+   "fact": "c26-3.k5: countries reporting 2019",
+   "value": "183"
+  },
+  {
+   "fact": "c26-3.k6: gini 2019",
+   "value": "0.535"
+  },
+  {
+   "fact": "c26-3.k6: between-region share of Theil 2019",
+   "value": "75.15"
+  },
+  {
+   "fact": "c26-3.k2: World 2015",
+   "value": "88.1"
+  },
+  {
+   "fact": "c26-3.k2: World 2024",
+   "value": "91.5"
+  },
+  {
+   "fact": "c26-3.k3: World 2015",
+   "value": "72.6"
+  },
+  {
+   "fact": "c26-3.k3: World 2024",
+   "value": "82.2"
+  },
+  {
+   "fact": "c26-3.k2: Sub-Saharan Africa 2015",
+   "value": "59.2"
+  },
+  {
+   "fact": "c26-3.k2: Sub-Saharan Africa 2024",
+   "value": "67.5"
+  },
+  {
+   "fact": "c26-3.k3: Sub-Saharan Africa 2015",
+   "value": "30.8"
+  },
+  {
+   "fact": "c26-3.k3: Sub-Saharan Africa 2024",
+   "value": "37.1"
+  },
+  {
+   "fact": "c26-3.k2: South Asia 2015",
+   "value": "90.5"
+  },
+  {
+   "fact": "c26-3.k3: South Asia 2015",
+   "value": "56.8"
+  },
+  {
+   "fact": "c26-3.k2: South Asia 2024",
+   "value": "95.9"
+  },
+  {
+   "fact": "c26-3.k3: South Asia 2024",
+   "value": "82.0"
+  },
+  {
+   "fact": "c26-3.k4: South Asia 2018",
+   "value": "46.4"
+  },
+  {
+   "fact": "c26-3.k4: Sub-Saharan Africa 2010",
+   "value": "37.6"
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

@@ -1,0 +1,411 @@
+{
+ "digest": "f55876f79a320d7e",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**The world withdrew almost exactly as much freshwater in 2022 as in 2015, and produced more with each cubic metre.** Target 6.4 joins two aims: a substantial increase in water-use efficiency across all sectors, and withdrawals that are sustainable against the freshwater available. The shelf measures the first by water productivity, gross domestic product in constant 2015 dollars per cubic metre of freshwater withdrawn, and the second by the level of water stress, withdrawals as a share of the freshwater resources available after environmental flows, beside withdrawals as a share of internal renewable resources. Both come from the Food and Agriculture Organization's AQUASTAT, reported for 175 to 179 countries in 2022. On these measures, efficiency rose for the world and in most countries, while the pressure on freshwater did not ease: total withdrawals were 3,851 billion cubic metres in 2015 and 3,853 billion in 2022, and most countries' water stress stagnated or rose.\n\n**Reading of the target.** Target 6.4 sets no number for either aim. Following the communities' readings, a rising water productivity is read as the efficiency the target asks for, and a falling level of water stress as progress towards sustainable withdrawals; both are classed by their compound annual rate alone, without a value for 2030. A threshold of water stress, such as withdrawals equal to all available resources, is a convention of the literature and not the target's wording, and the section uses none. The classes therefore say whether a series moved in the desired direction at a pace the method counts as fast, moderate or marginal; they do not say whether the level reached is sustainable.\n\n**Water productivity rose for the world at a pace classed as on track.** The world's productivity rose from 19.4775 dollars per cubic metre in 2015 to 23.4032 in 2022, a compound rate of 0.02658 a year. South Asia rose fastest, from 3.4192 to 4.8536 at 0.05132 a year, and East Asia & Pacific from 17.6816 to 23.5489 at 0.04179; upper-middle-income economies rose from 12.6988 to 16.7748 at 0.04057, and lower-middle-income economies from 3.9792 to 5.208 at 0.03919. North America, from 41.3556 to 48.4381, and Europe & Central Asia, from 42.4045 to 49.3982, also rose at a pace classed as on track. High-income economies, from 51.3786 to 58.7652 at 0.01937 a year, and low-income economies, from 3.7158 to 4.1634 at 0.01638, made moderate progress. Sub-Saharan Africa, from 13.4541 to 14.5668 at 0.01142, the Middle East, North Africa, Afghanistan & Pakistan, from 7.3501 to 7.7943 at 0.00842, and Latin America & Caribbean, from 15.1771 to 15.7821 at 0.0056, made only marginal progress. Among countries, 101 of the 178 assessed are classed as on track, holding 72.4% of the population of the countries assessed; 14 made moderate progress (2.7%), 21 marginal progress (9.2%), 7 stagnated (5.4%) and 35 regressed (10.2%).\n\n**Productivity measures output per unit of water, and output grew while withdrawals held.** Because water productivity divides output by withdrawals, it rises whenever an economy grows faster than its water use, whether or not any sector uses water more efficiently. With world withdrawals nearly flat, the world's gain in productivity is almost wholly the growth of output. The same holds for most regions: withdrawals in East Asia & Pacific fell slightly, from 1,222 to 1,212 billion cubic metres, and in Europe & Central Asia from 486 to 476 billion, while they rose in Sub-Saharan Africa, from 126 to 133 billion, in Latin America & Caribbean, from 347 to 354 billion, and in the Middle East, North Africa, Afghanistan & Pakistan, from 485 to 492 billion. The measure therefore says that each cubic metre supported more output; it cannot separate efficiency within farms and factories from a shift of output towards sectors that use less water, which is the larger part of what a growing economy does.\n\n**Agriculture still takes most of the water, and its share hardly moved.** Agriculture accounted for 71.4846% of the world's withdrawals in 2015 and 71.0155% in 2022. The share is highest in low-income economies, at 90.867% in 2022, in South Asia, at 90.3251%, and in the Middle East, North Africa, Afghanistan & Pakistan, where it fell from 90.0542% to 87.3127%, and lowest in North America, at 37.4806%, and in high-income economies, at 42.7197%. Where agriculture takes nine tenths of the water, efficiency across all sectors depends on irrigation above all, and productivity measured on gross domestic product weighs agriculture by its value, which is low per cubic metre. This is one reason productivity is lowest where agriculture's share is highest.\n\n**The pressure on freshwater did not ease, and in one region withdrawals exceed renewable resources.** Withdrawals as a share of internal renewable resources were 9.0027% for the world in 2015 and 9.0058% in 2022. In the Middle East, North Africa, Afghanistan & Pakistan they were 145.4732% in 2015 and 148.2891% in 2022: the region withdraws more than its internal resources renew, drawing on rivers that enter from elsewhere, on fossil groundwater and on desalination. South Asia stood at 37.5609% in both years and East Asia & Pacific at 12.1602% and then 12.0611%. On the level of water stress, which has no aggregate on the shelf, 94 of 178 countries stagnated, holding 48.8% of their population, and 55 regressed, holding 23.2%; 14 are classed as on track, holding 5.5%, 6 made moderate progress (4.7%) and 9 marginal progress (17.7%). Water stress rose in nearly a third of countries and fell at a pace the method recognises in about one in six.\n\n**Water stress is very unequal among countries, and the inequality did not narrow.** Weighted by population, the Gini coefficient of the level of water stress among countries was 0.5279 in 2015 and 0.5296 in 2022; Theil's T rose from 0.7283 to 0.7397 and the coefficient of variation from 2.4941 to 2.5853. Of Theil's T, 46.65% in 2015 and 46.83% in 2022 was due to differences between the regions' means, the rest to differences among countries within regions. Scarcity is therefore both regional and national: a region's average hides countries under extreme stress beside others with abundant water.\n\n**A caution on the latest values.** Several aggregates on the shelf are identical in 2015 and 2022, among them South Asia's withdrawals, agricultural share and ratio to resources. AQUASTAT fills years without new national data by carrying the last estimate forward, so part of the apparent stability of withdrawals reflects the absence of new measurement. The flat world total is consistent with that, and the efficiency gains, which are computed on output that is measured every year, may in part be gains of the denominator alone.",
+  "claims": [
+   {
+    "fact": "c07-3.r6: countries reporting 2022",
+    "value": "175"
+   },
+   {
+    "fact": "c07-3.k2: countries reporting 2022",
+    "value": "179"
+   },
+   {
+    "fact": "c07-3.k2: World 2015",
+    "value": "3,851"
+   },
+   {
+    "fact": "c07-3.k2: World 2022",
+    "value": "3,853"
+   },
+   {
+    "fact": "c07-3.r6: World 2015",
+    "value": "19.4775"
+   },
+   {
+    "fact": "c07-3.r6: World 2022",
+    "value": "23.4032"
+   },
+   {
+    "fact": "c07-3.r4: World rate",
+    "value": "0.02658"
+   },
+   {
+    "fact": "c07-3.r6: South Asia 2015",
+    "value": "3.4192"
+   },
+   {
+    "fact": "c07-3.r6: South Asia 2022",
+    "value": "4.8536"
+   },
+   {
+    "fact": "c07-3.r4: South Asia rate",
+    "value": "0.05132"
+   },
+   {
+    "fact": "c07-3.r6: East Asia & Pacific 2015",
+    "value": "17.6816"
+   },
+   {
+    "fact": "c07-3.r6: East Asia & Pacific 2022",
+    "value": "23.5489"
+   },
+   {
+    "fact": "c07-3.r4: East Asia & Pacific rate",
+    "value": "0.04179"
+   },
+   {
+    "fact": "c07-3.r6: Upper middle income 2015",
+    "value": "12.6988"
+   },
+   {
+    "fact": "c07-3.r6: Upper middle income 2022",
+    "value": "16.7748"
+   },
+   {
+    "fact": "c07-3.r4: Upper middle income rate",
+    "value": "0.04057"
+   },
+   {
+    "fact": "c07-3.r6: Lower middle income 2015",
+    "value": "3.9792"
+   },
+   {
+    "fact": "c07-3.r6: Lower middle income 2022",
+    "value": "5.208"
+   },
+   {
+    "fact": "c07-3.r4: Lower middle income rate",
+    "value": "0.03919"
+   },
+   {
+    "fact": "c07-3.r6: North America 2015",
+    "value": "41.3556"
+   },
+   {
+    "fact": "c07-3.r6: North America 2022",
+    "value": "48.4381"
+   },
+   {
+    "fact": "c07-3.r6: Europe & Central Asia 2015",
+    "value": "42.4045"
+   },
+   {
+    "fact": "c07-3.r6: Europe & Central Asia 2022",
+    "value": "49.3982"
+   },
+   {
+    "fact": "c07-3.r6: High income 2015",
+    "value": "51.3786"
+   },
+   {
+    "fact": "c07-3.r6: High income 2022",
+    "value": "58.7652"
+   },
+   {
+    "fact": "c07-3.r4: High income rate",
+    "value": "0.01937"
+   },
+   {
+    "fact": "c07-3.r6: Low income 2015",
+    "value": "3.7158"
+   },
+   {
+    "fact": "c07-3.r6: Low income 2022",
+    "value": "4.1634"
+   },
+   {
+    "fact": "c07-3.r4: Low income rate",
+    "value": "0.01638"
+   },
+   {
+    "fact": "c07-3.r6: Sub-Saharan Africa 2015",
+    "value": "13.4541"
+   },
+   {
+    "fact": "c07-3.r6: Sub-Saharan Africa 2022",
+    "value": "14.5668"
+   },
+   {
+    "fact": "c07-3.r4: Sub-Saharan Africa rate",
+    "value": "0.01142"
+   },
+   {
+    "fact": "c07-3.r6: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "7.3501"
+   },
+   {
+    "fact": "c07-3.r6: Middle East, North Africa, Afghanistan & Pakistan 2022",
+    "value": "7.7943"
+   },
+   {
+    "fact": "c07-3.r4: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "0.00842"
+   },
+   {
+    "fact": "c07-3.r6: Latin America & Caribbean 2015",
+    "value": "15.1771"
+   },
+   {
+    "fact": "c07-3.r6: Latin America & Caribbean 2022",
+    "value": "15.7821"
+   },
+   {
+    "fact": "c07-3.r4: Latin America & Caribbean rate",
+    "value": "0.0056"
+   },
+   {
+    "fact": "c07-3.r5: countries on track or target met",
+    "value": "101"
+   },
+   {
+    "fact": "c07-3.r5: countries assessed",
+    "value": "178"
+   },
+   {
+    "fact": "c07-3.r5: population share on track or target met",
+    "value": "72.4%"
+   },
+   {
+    "fact": "c07-3.r5: countries moderate progress, but acceleration needed",
+    "value": "14"
+   },
+   {
+    "fact": "c07-3.r5: population share moderate progress, but acceleration needed",
+    "value": "2.7%"
+   },
+   {
+    "fact": "c07-3.r5: countries marginal progress, and significant acceleration needed",
+    "value": "21"
+   },
+   {
+    "fact": "c07-3.r5: population share marginal progress, and significant acceleration needed",
+    "value": "9.2%"
+   },
+   {
+    "fact": "c07-3.r5: countries stagnation",
+    "value": "7"
+   },
+   {
+    "fact": "c07-3.r5: population share stagnation",
+    "value": "5.4%"
+   },
+   {
+    "fact": "c07-3.r5: countries regression",
+    "value": "35"
+   },
+   {
+    "fact": "c07-3.r5: population share regression",
+    "value": "10.2%"
+   },
+   {
+    "fact": "c07-3.k2: East Asia & Pacific 2015",
+    "value": "1,222"
+   },
+   {
+    "fact": "c07-3.k2: East Asia & Pacific 2022",
+    "value": "1,212"
+   },
+   {
+    "fact": "c07-3.k2: Europe & Central Asia 2015",
+    "value": "486"
+   },
+   {
+    "fact": "c07-3.k2: Europe & Central Asia 2022",
+    "value": "476"
+   },
+   {
+    "fact": "c07-3.k2: Sub-Saharan Africa 2015",
+    "value": "126"
+   },
+   {
+    "fact": "c07-3.k2: Sub-Saharan Africa 2022",
+    "value": "133"
+   },
+   {
+    "fact": "c07-3.k2: Latin America & Caribbean 2015",
+    "value": "347"
+   },
+   {
+    "fact": "c07-3.k2: Latin America & Caribbean 2022",
+    "value": "354"
+   },
+   {
+    "fact": "c07-3.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "485"
+   },
+   {
+    "fact": "c07-3.k2: Middle East, North Africa, Afghanistan & Pakistan 2022",
+    "value": "492"
+   },
+   {
+    "fact": "c07-3.k1: World 2015",
+    "value": "71.4846%"
+   },
+   {
+    "fact": "c07-3.k1: World 2022",
+    "value": "71.0155%"
+   },
+   {
+    "fact": "c07-3.k1: Low income 2022",
+    "value": "90.867%"
+   },
+   {
+    "fact": "c07-3.k1: South Asia 2022",
+    "value": "90.3251%"
+   },
+   {
+    "fact": "c07-3.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "90.0542%"
+   },
+   {
+    "fact": "c07-3.k1: Middle East, North Africa, Afghanistan & Pakistan 2022",
+    "value": "87.3127%"
+   },
+   {
+    "fact": "c07-3.k1: North America 2022",
+    "value": "37.4806%"
+   },
+   {
+    "fact": "c07-3.k1: High income 2022",
+    "value": "42.7197%"
+   },
+   {
+    "fact": "c07-3.r7: World 2015",
+    "value": "9.0027%"
+   },
+   {
+    "fact": "c07-3.r7: World 2022",
+    "value": "9.0058%"
+   },
+   {
+    "fact": "c07-3.r7: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "145.4732%"
+   },
+   {
+    "fact": "c07-3.r7: Middle East, North Africa, Afghanistan & Pakistan 2022",
+    "value": "148.2891%"
+   },
+   {
+    "fact": "c07-3.r7: South Asia 2022",
+    "value": "37.5609%"
+   },
+   {
+    "fact": "c07-3.r7: East Asia & Pacific 2015",
+    "value": "12.1602%"
+   },
+   {
+    "fact": "c07-3.r7: East Asia & Pacific 2022",
+    "value": "12.0611%"
+   },
+   {
+    "fact": "c07-3.r3: countries stagnation",
+    "value": "94"
+   },
+   {
+    "fact": "c07-3.r3: countries assessed",
+    "value": "178"
+   },
+   {
+    "fact": "c07-3.r3: population share stagnation",
+    "value": "48.8%"
+   },
+   {
+    "fact": "c07-3.r3: countries regression",
+    "value": "55"
+   },
+   {
+    "fact": "c07-3.r3: population share regression",
+    "value": "23.2%"
+   },
+   {
+    "fact": "c07-3.r3: countries on track or target met",
+    "value": "14"
+   },
+   {
+    "fact": "c07-3.r3: population share on track or target met",
+    "value": "5.5%"
+   },
+   {
+    "fact": "c07-3.r3: countries moderate progress, but acceleration needed",
+    "value": "6"
+   },
+   {
+    "fact": "c07-3.r3: population share moderate progress, but acceleration needed",
+    "value": "4.7%"
+   },
+   {
+    "fact": "c07-3.r3: countries marginal progress, and significant acceleration needed",
+    "value": "9"
+   },
+   {
+    "fact": "c07-3.r3: population share marginal progress, and significant acceleration needed",
+    "value": "17.7%"
+   },
+   {
+    "fact": "c07-3.k3: gini 2015",
+    "value": "0.5279"
+   },
+   {
+    "fact": "c07-3.k3: gini 2022",
+    "value": "0.5296"
+   },
+   {
+    "fact": "c07-3.k3: theil_t 2015",
+    "value": "0.7283"
+   },
+   {
+    "fact": "c07-3.k3: theil_t 2022",
+    "value": "0.7397"
+   },
+   {
+    "fact": "c07-3.k3: cv 2015",
+    "value": "2.4941"
+   },
+   {
+    "fact": "c07-3.k3: cv 2022",
+    "value": "2.5853"
+   },
+   {
+    "fact": "c07-3.k3: between-region share of Theil 2015",
+    "value": "46.65%"
+   },
+   {
+    "fact": "c07-3.k3: between-region share of Theil 2022",
+    "value": "46.83%"
+   }
+  ],
+  "figures": [
+   "c07-3.r6",
+   "c07-3.k1",
+   "c07-3.k3"
+  ],
+  "proposals": [
+   "National statistical offices and ministries of water, with the Food and Agriculture Organization as custodian, should report withdrawals by sector from measured abstraction at least every three years, since several aggregates on the shelf, South Asia's among them, are identical in 2015 and 2022, which suggests estimates carried forward.",
+   "Governments in the Middle East, North Africa, Afghanistan & Pakistan, where withdrawals reached 148.2891% of internal renewable resources in 2022 and agriculture took 87.3127% of them, should set caps on abstraction from aquifers and transboundary rivers within basin plans, since the region's water productivity rose only at a marginal pace.",
+   "Development partners financing irrigation in low-income economies, where agriculture takes 90.867% of withdrawals, should make measured water use per hectare a condition of support, because productivity measured on output cannot show whether irrigation itself became more efficient.",
+   "The custodian agencies should publish, beside water productivity, a sectoral decomposition that separates gains within sectors from shifts of output between them, since with world withdrawals flat at about 3,853 billion cubic metres the measured gain is almost wholly the growth of output."
+  ],
+  "gaps": "The level of water stress has no regional or world aggregate on the shelf, so its classes rest on countries alone, and it is computed against resources that are themselves long-term estimates. AQUASTAT's latest values are partly modelled or carried forward from earlier years, so stability in withdrawals may reflect missing measurement. Water productivity divides output by withdrawals and cannot separate efficiency within sectors from changes in the structure of output; the target's own indicator, change in water-use efficiency over time, is computed by sector from value added, which the shelf does not carry. No series counts the people suffering from water scarcity, which the target asks to reduce, nor withdrawals by basin or season, where scarcity is felt, nor the share of withdrawals from non-renewable groundwater or desalination.",
+  "series": [
+   "ER.GDP.FWTL.M3.KD",
+   "ER.H2O.FWST.ZS",
+   "ER.H2O.FWTL.ZS",
+   "ER.H2O.FWTL.K3",
+   "ER.H2O.FWAG.ZS"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1095,
+  "claims": 93
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "digest": "60add305baf49e5d",
+ "body": {
+  "text": "North America's partnership commitments concern transfers of resources, access to markets and international climate action. The international shelf supplies national records of net assistance provided and applied merchandise tariffs, together with a regional series for greenhouse gas emissions per person. The dates differ materially. Aid ends earlier than tariffs, while emissions continue later than either. Only aid relative to national income directly addresses the total assistance ratio in the target. Import duties describe one condition of market access, and emissions describe part of the climate context for a financial commitment whose actual flows are absent here.\n\nCanada's net official development assistance moved from 0.28% of gross national income in 2015 to 0.26% in 2017. For the United States it moved from 0.17% to 0.18% over the same years. The goal names a benchmark of seven tenths of one per cent for many developed countries. Both national values fall below that benchmark at the last recorded endpoint. This is a comparison with the figure in the goal text. It does not establish the precise scope of each country's own undertaking or later performance. The series for total assistance also cannot show whether flows reached the least developed countries or met the separate benchmark for those recipients.\n\nThe age of the donor evidence is consequential. The shelf has values for 32 donors worldwide in 2017, which is also the final year of the two national comparisons. A recent-looking assessment that simply reuses those figures would assign an old observation to a new decision period. Aid can be reported under different accounting conventions, and allocations, commitments and actual disbursements describe different stages. A current assessment would need to state the accounting basis and compare national income and disbursed assistance for the same year. The historical figures retain their value as dated benchmarks.\n\nFor merchandise access, the trade-weighted applied tariff on all products in the United States moved from 1.7% in 2015 to 1.5% in 2022. Canada's corresponding measure moved from 1.6% to 1.4% between 2015 and 2022. The applied rate depends on the duties faced and the import weights assigned to products and trading partners. A product that faces a high tariff may have little weight precisely because little is imported. A low overall rate can therefore coexist with significant barriers on particular goods. These estimates do not establish the treatment of the least developed countries, the use of preferences or the effects of product rules and other conditions of entry.\n\nRegional greenhouse gas emissions excluding land use, land-use change and forestry declined from 19.9 to 17.5 tonnes of carbon dioxide equivalent per person between 2015 and 2024. The world figure in the latter year was 6.4. North America's territorial rate remained above that level. The climate finance commitment, however, concerns the joint mobilisation of resources for developing countries. A tonne of emissions and a dollar of support answer different questions. Even a continuing decline in emissions per resident would leave unresolved the amount, recipient, financial instrument and additionality of climate finance.\n\nThe three sources also have different reporting populations. Applied tariffs are recorded for 143 countries worldwide in 2022, and emissions per resident for 203 in 2024. The shelf provides no pooled North American donor share or tariff in these series. Pooling donor figures would require compatible flows and gross national income, while pooling tariffs would require the underlying tariff lines and trade weights. Taking a simple average of the national ratios would substitute a different weighting scheme without explaining why it belongs to the partnership commitments.\n\nA usable partnership account would report assistance by recipient group and instrument, access by product and origin, and climate finance by source and destination. Climate-related assistance recorded in more than one system would need reconciliation before totals were added. The national and regional observations here give an anchored historical account of donor effort, tariff exposure and emissions. They identify the additional records required for a defensible answer on distribution, market access for particular partners and the delivery of collective financial promises.",
+  "claims": [
+   {
+    "fact": "c23-4.k4: base_value",
+    "value": "0.28"
+   },
+   {
+    "fact": "c23-4.k4: latest_value",
+    "value": "0.26"
+   },
+   {
+    "fact": "c23-4.k5: base_value",
+    "value": "0.17"
+   },
+   {
+    "fact": "c23-4.k5: latest_value",
+    "value": "0.18"
+   },
+   {
+    "fact": "c23-4.k1: countries reporting 2017",
+    "value": "32"
+   },
+   {
+    "fact": "c23-4.k6: base_value",
+    "value": "1.7"
+   },
+   {
+    "fact": "c23-4.k6: latest_value",
+    "value": "1.5"
+   },
+   {
+    "fact": "c23-4.k7: base_value",
+    "value": "1.6"
+   },
+   {
+    "fact": "c23-4.k7: latest_value",
+    "value": "1.4"
+   },
+   {
+    "fact": "c23-4.k3: North America 2015",
+    "value": "19.9"
+   },
+   {
+    "fact": "c23-4.k3: North America 2024",
+    "value": "17.5"
+   },
+   {
+    "fact": "c23-4.k3: World 2024",
+    "value": "6.4"
+   },
+   {
+    "fact": "c23-4.k2: countries reporting 2022",
+    "value": "143"
+   },
+   {
+    "fact": "c23-4.k3: countries reporting 2024",
+    "value": "203"
+   }
+  ],
+  "figures": [
+   "c23-4.k3"
+  ],
+  "proposals": [
+   "Donor agencies should publish current assistance and climate finance by recipient and instrument, reconcile overlapping flows and show the income denominator behind each donor ratio.",
+   "Trade agencies should publish tariff lines, preference eligibility and trade weights by partner alongside the aggregate applied rate."
+  ],
+  "gaps": "The donor and trade series lack regional estimates and stop earlier than emissions. Actual climate finance and assistance to least developed countries are unmeasured by these selected totals.",
+  "series": [
+   "DC.ODA.TOTL.GN.ZS",
+   "TM.TAX.MRCH.WM.AR.ZS",
+   "EN.GHG.ALL.PC.CE.AR5"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 666,
+  "claims": 14
+ }
+}

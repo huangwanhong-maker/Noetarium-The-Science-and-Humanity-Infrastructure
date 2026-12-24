@@ -1,0 +1,2821 @@
+{
+ "c26-1.k1": {
+  "tool": "links",
+  "params": {
+   "series": "SI.POV.DDAY",
+   "other": "SH.STA.STNT.ME.ZS",
+   "from": 2015,
+   "to": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.DDAY",
+    "sha256": "8ca9d3b1409067424f078d70f0d339ed0bb73b87e780bece93ca481dddcd0a47",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SH.STA.STNT.ME.ZS",
+    "sha256": "ff7c6b9b88188d4fff8138490d370f2b6dd885253df2dd7f7c5ce1a5311b822c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "spearman_change": 0.3206,
+   "kendall_change": 0.241,
+   "spearman_level": 0.6874,
+   "kendall_level": 0.5046,
+   "countries": 40
+  },
+  "summary": "Links between Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population) and Prevalence of stunting, height for age (modeled estimate, % of children under 5) across 40 countries, 2015-2022: Spearman of changes 0.321, of 2022 levels 0.687. How to read it: rank correlations from -1 to 1 of the two series' changes and of their later levels across the same countries; an association, not a cause.",
+  "figure": null,
+  "digest": "df8173bedeeef8ca",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ },
+ "c26-1.k2": {
+  "tool": "links",
+  "params": {
+   "series": "SI.POV.DDAY",
+   "other": "SH.DYN.MORT",
+   "from": 2015,
+   "to": 2022
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.DDAY",
+    "sha256": "8ca9d3b1409067424f078d70f0d339ed0bb73b87e780bece93ca481dddcd0a47",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SH.DYN.MORT",
+    "sha256": "ddeed77927949323f7b8d0357794b9575f4e45d9f9bf55a89207769d066a456c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "spearman_change": 0.3674,
+   "kendall_change": 0.2726,
+   "spearman_level": 0.6383,
+   "kendall_level": 0.4633,
+   "countries": 57
+  },
+  "summary": "Links between Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population) and Mortality rate, under-5 (per 1,000 live births) across 57 countries, 2015-2022: Spearman of changes 0.367, of 2022 levels 0.638. How to read it: rank correlations from -1 to 1 of the two series' changes and of their later levels across the same countries; an association, not a cause.",
+  "figure": null,
+  "digest": "9ed08e6e81b7a52e",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ },
+ "c26-1.k3": {
+  "tool": "links",
+  "params": {
+   "series": "SH.STA.STNT.ME.ZS",
+   "other": "SH.DYN.MORT",
+   "from": 2015,
+   "to": 2022
+  },
+  "inputs": [
+   {
+    "code": "SH.STA.STNT.ME.ZS",
+    "sha256": "ff7c6b9b88188d4fff8138490d370f2b6dd885253df2dd7f7c5ce1a5311b822c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SH.DYN.MORT",
+    "sha256": "ddeed77927949323f7b8d0357794b9575f4e45d9f9bf55a89207769d066a456c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "spearman_change": 0.4927,
+   "kendall_change": 0.3426,
+   "spearman_level": 0.8227,
+   "kendall_level": 0.621,
+   "countries": 162
+  },
+  "summary": "Links between Prevalence of stunting, height for age (modeled estimate, % of children under 5) and Mortality rate, under-5 (per 1,000 live births) across 162 countries, 2015-2022: Spearman of changes 0.493, of 2022 levels 0.823. How to read it: rank correlations from -1 to 1 of the two series' changes and of their later levels across the same countries; an association, not a cause.",
+  "figure": null,
+  "digest": "256fa0aed6261269",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ },
+ "c26-1.k4": {
+  "tool": "links",
+  "params": {
+   "series": "SI.POV.DDAY",
+   "other": "SH.STA.STNT.ME.ZS",
+   "from": 2015,
+   "to": 2019
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.DDAY",
+    "sha256": "8ca9d3b1409067424f078d70f0d339ed0bb73b87e780bece93ca481dddcd0a47",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SH.STA.STNT.ME.ZS",
+    "sha256": "ff7c6b9b88188d4fff8138490d370f2b6dd885253df2dd7f7c5ce1a5311b822c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "spearman_change": 0.3798,
+   "kendall_change": 0.2652,
+   "spearman_level": 0.6033,
+   "kendall_level": 0.4362,
+   "countries": 47
+  },
+  "summary": "Links between Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population) and Prevalence of stunting, height for age (modeled estimate, % of children under 5) across 47 countries, 2015-2019: Spearman of changes 0.380, of 2019 levels 0.603. How to read it: rank correlations from -1 to 1 of the two series' changes and of their later levels across the same countries; an association, not a cause.",
+  "figure": null,
+  "digest": "13e7ebc274d7cca7",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ },
+ "c26-1.k5": {
+  "tool": "links",
+  "params": {
+   "series": "SI.POV.DDAY",
+   "other": "SH.DYN.MORT",
+   "from": 2015,
+   "to": 2019
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.DDAY",
+    "sha256": "8ca9d3b1409067424f078d70f0d339ed0bb73b87e780bece93ca481dddcd0a47",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SH.DYN.MORT",
+    "sha256": "ddeed77927949323f7b8d0357794b9575f4e45d9f9bf55a89207769d066a456c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "spearman_change": 0.3676,
+   "kendall_change": 0.2726,
+   "spearman_level": 0.5723,
+   "kendall_level": 0.4036,
+   "countries": 65
+  },
+  "summary": "Links between Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population) and Mortality rate, under-5 (per 1,000 live births) across 65 countries, 2015-2019: Spearman of changes 0.368, of 2019 levels 0.572. How to read it: rank correlations from -1 to 1 of the two series' changes and of their later levels across the same countries; an association, not a cause.",
+  "figure": null,
+  "digest": "5170678df994a168",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ },
+ "c26-1.k6": {
+  "tool": "links",
+  "params": {
+   "series": "SH.STA.STNT.ME.ZS",
+   "other": "SH.DYN.MORT",
+   "from": 2015,
+   "to": 2019
+  },
+  "inputs": [
+   {
+    "code": "SH.STA.STNT.ME.ZS",
+    "sha256": "ff7c6b9b88188d4fff8138490d370f2b6dd885253df2dd7f7c5ce1a5311b822c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SH.DYN.MORT",
+    "sha256": "ddeed77927949323f7b8d0357794b9575f4e45d9f9bf55a89207769d066a456c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "spearman_change": 0.5619,
+   "kendall_change": 0.3861,
+   "spearman_level": 0.8322,
+   "kendall_level": 0.6304,
+   "countries": 162
+  },
+  "summary": "Links between Prevalence of stunting, height for age (modeled estimate, % of children under 5) and Mortality rate, under-5 (per 1,000 live births) across 162 countries, 2015-2019: Spearman of changes 0.562, of 2019 levels 0.832. How to read it: rank correlations from -1 to 1 of the two series' changes and of their later levels across the same countries; an association, not a cause.",
+  "figure": null,
+  "digest": "21edf9c35ad80c7a",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ },
+ "c26-1.k7": {
+  "tool": "levels",
+  "params": {
+   "series": "SI.POV.DDAY"
+  },
+  "inputs": [
+   {
+    "code": "SI.POV.DDAY",
+    "sha256": "8ca9d3b1409067424f078d70f0d339ed0bb73b87e780bece93ca481dddcd0a47",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 13.4,
+   "World 2024": 10.1,
+   "East Asia & Pacific 2015": 6.1,
+   "East Asia & Pacific 2024": 2.0,
+   "Europe & Central Asia 2015": 1.2,
+   "Europe & Central Asia 2024": 0.6,
+   "Latin America & Caribbean 2015": 6.0,
+   "Latin America & Caribbean 2024": 4.3,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 11.3,
+   "Middle East, North Africa, Afghanistan & Pakistan 2024": 14.3,
+   "North America 2015": 1.1,
+   "North America 2024": 0.9,
+   "South Asia 2020": 9.4,
+   "South Asia 2024": 2.6,
+   "Sub-Saharan Africa 2015": 45.4,
+   "Sub-Saharan Africa 2024": 45.0,
+   "Low income 2015": 50.1,
+   "Low income 2024": 52.5,
+   "Lower middle income 2020": 16.0,
+   "Lower middle income 2024": 12.4,
+   "Upper middle income 2015": 5.8,
+   "Upper middle income 2024": 2.1,
+   "High income 2015": 0.7,
+   "High income 2024": 0.6,
+   "countries reporting 2025": 4
+  },
+  "summary": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)\nWorld: 13.4 (2015) -> 10.1 (2024)\nEast Asia & Pacific: 6.1 (2015) -> 2.0 (2024)\nEurope & Central Asia: 1.2 (2015) -> 0.6 (2024)\nLatin America & Caribbean: 6.0 (2015) -> 4.3 (2024)\nMiddle East, North Africa, Afghanistan & Pakistan: 11.3 (2015) -> 14.3 (2024)\nNorth America: 1.1 (2015) -> 0.9 (2024)\nSouth Asia: 9.4 (2020) -> 2.6 (2024)\nSub-Saharan Africa: 45.4 (2015) -> 45.0 (2024)\nLow income: 50.1 (2015) -> 52.5 (2024)\nLower middle income: 16.0 (2020) -> 12.4 (2024)\nUpper middle income: 5.8 (2015) -> 2.1 (2024)\nHigh income: 0.7 (2015) -> 0.6 (2024)\ncountries reporting in 2025: 4",
+  "figure": {
+   "kind": "lines",
+   "title": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      46.6
+     ],
+     [
+      2001,
+      44.1
+     ],
+     [
+      2002,
+      40.0
+     ],
+     [
+      2003,
+      36.2
+     ],
+     [
+      2004,
+      32.9
+     ],
+     [
+      2005,
+      28.9
+     ],
+     [
+      2006,
+      27.7
+     ],
+     [
+      2007,
+      25.0
+     ],
+     [
+      2008,
+      23.4
+     ],
+     [
+      2009,
+      21.4
+     ],
+     [
+      2010,
+      18.9
+     ],
+     [
+      2011,
+      15.3
+     ],
+     [
+      2012,
+      13.2
+     ],
+     [
+      2013,
+      9.0
+     ],
+     [
+      2014,
+      7.8
+     ],
+     [
+      2015,
+      6.1
+     ],
+     [
+      2016,
+      5.0
+     ],
+     [
+      2017,
+      4.1
+     ],
+     [
+      2018,
+      3.3
+     ],
+     [
+      2019,
+      2.6
+     ],
+     [
+      2020,
+      2.7
+     ],
+     [
+      2021,
+      2.6
+     ],
+     [
+      2022,
+      2.4
+     ],
+     [
+      2023,
+      2.2
+     ],
+     [
+      2024,
+      2.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      7.6
+     ],
+     [
+      2001,
+      6.9
+     ],
+     [
+      2002,
+      6.2
+     ],
+     [
+      2003,
+      6.0
+     ],
+     [
+      2004,
+      5.1
+     ],
+     [
+      2005,
+      5.0
+     ],
+     [
+      2006,
+      4.4
+     ],
+     [
+      2007,
+      4.0
+     ],
+     [
+      2008,
+      3.7
+     ],
+     [
+      2009,
+      3.7
+     ],
+     [
+      2010,
+      3.8
+     ],
+     [
+      2011,
+      3.6
+     ],
+     [
+      2012,
+      3.6
+     ],
+     [
+      2013,
+      1.1
+     ],
+     [
+      2014,
+      1.2
+     ],
+     [
+      2015,
+      1.2
+     ],
+     [
+      2016,
+      1.0
+     ],
+     [
+      2017,
+      1.0
+     ],
+     [
+      2018,
+      0.8
+     ],
+     [
+      2019,
+      0.8
+     ],
+     [
+      2020,
+      0.8
+     ],
+     [
+      2021,
+      0.8
+     ],
+     [
+      2022,
+      0.8
+     ],
+     [
+      2023,
+      0.7
+     ],
+     [
+      2024,
+      0.6
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2000,
+      18.1
+     ],
+     [
+      2001,
+      17.9
+     ],
+     [
+      2002,
+      17.1
+     ],
+     [
+      2003,
+      16.6
+     ],
+     [
+      2004,
+      15.3
+     ],
+     [
+      2005,
+      14.2
+     ],
+     [
+      2006,
+      12.0
+     ],
+     [
+      2007,
+      10.8
+     ],
+     [
+      2008,
+      9.9
+     ],
+     [
+      2009,
+      9.5
+     ],
+     [
+      2010,
+      8.5
+     ],
+     [
+      2011,
+      7.7
+     ],
+     [
+      2012,
+      7.5
+     ],
+     [
+      2013,
+      6.8
+     ],
+     [
+      2014,
+      6.5
+     ],
+     [
+      2015,
+      6.0
+     ],
+     [
+      2016,
+      6.2
+     ],
+     [
+      2017,
+      6.2
+     ],
+     [
+      2018,
+      6.1
+     ],
+     [
+      2019,
+      6.2
+     ],
+     [
+      2020,
+      5.8
+     ],
+     [
+      2021,
+      6.2
+     ],
+     [
+      2022,
+      5.0
+     ],
+     [
+      2023,
+      4.6
+     ],
+     [
+      2024,
+      4.3
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2000,
+      23.8
+     ],
+     [
+      2001,
+      24.6
+     ],
+     [
+      2002,
+      24.2
+     ],
+     [
+      2003,
+      22.2
+     ],
+     [
+      2004,
+      19.9
+     ],
+     [
+      2005,
+      18.8
+     ],
+     [
+      2006,
+      17.6
+     ],
+     [
+      2007,
+      16.7
+     ],
+     [
+      2008,
+      14.7
+     ],
+     [
+      2009,
+      15.2
+     ],
+     [
+      2010,
+      13.4
+     ],
+     [
+      2011,
+      13.0
+     ],
+     [
+      2012,
+      12.3
+     ],
+     [
+      2013,
+      11.6
+     ],
+     [
+      2014,
+      11.5
+     ],
+     [
+      2015,
+      11.3
+     ],
+     [
+      2016,
+      11.3
+     ],
+     [
+      2017,
+      11.1
+     ],
+     [
+      2018,
+      11.1
+     ],
+     [
+      2019,
+      11.6
+     ],
+     [
+      2022,
+      13.5
+     ],
+     [
+      2023,
+      13.9
+     ],
+     [
+      2024,
+      14.3
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      0.7
+     ],
+     [
+      2001,
+      0.8
+     ],
+     [
+      2002,
+      0.8
+     ],
+     [
+      2003,
+      0.9
+     ],
+     [
+      2004,
+      0.9
+     ],
+     [
+      2005,
+      0.9
+     ],
+     [
+      2006,
+      0.9
+     ],
+     [
+      2007,
+      0.9
+     ],
+     [
+      2008,
+      1.0
+     ],
+     [
+      2009,
+      0.9
+     ],
+     [
+      2010,
+      1.0
+     ],
+     [
+      2011,
+      1.0
+     ],
+     [
+      2012,
+      1.0
+     ],
+     [
+      2013,
+      1.0
+     ],
+     [
+      2014,
+      1.2
+     ],
+     [
+      2015,
+      1.1
+     ],
+     [
+      2016,
+      1.0
+     ],
+     [
+      2017,
+      1.1
+     ],
+     [
+      2018,
+      1.0
+     ],
+     [
+      2019,
+      0.9
+     ],
+     [
+      2020,
+      0.3
+     ],
+     [
+      2021,
+      0.3
+     ],
+     [
+      2022,
+      1.2
+     ],
+     [
+      2023,
+      1.1
+     ],
+     [
+      2024,
+      0.9
+     ]
+    ],
+    "South Asia": [
+     [
+      2002,
+      46.0
+     ],
+     [
+      2003,
+      45.6
+     ],
+     [
+      2004,
+      45.0
+     ],
+     [
+      2005,
+      43.3
+     ],
+     [
+      2006,
+      40.7
+     ],
+     [
+      2007,
+      38.1
+     ],
+     [
+      2008,
+      36.8
+     ],
+     [
+      2009,
+      34.6
+     ],
+     [
+      2010,
+      30.4
+     ],
+     [
+      2011,
+      27.6
+     ],
+     [
+      2012,
+      25.2
+     ],
+     [
+      2013,
+      22.8
+     ],
+     [
+      2014,
+      20.0
+     ],
+     [
+      2020,
+      9.4
+     ],
+     [
+      2021,
+      7.9
+     ],
+     [
+      2022,
+      6.1
+     ],
+     [
+      2023,
+      4.1
+     ],
+     [
+      2024,
+      2.6
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      62.4
+     ],
+     [
+      2001,
+      61.2
+     ],
+     [
+      2002,
+      60.8
+     ],
+     [
+      2003,
+      59.9
+     ],
+     [
+      2004,
+      56.9
+     ],
+     [
+      2005,
+      55.4
+     ],
+     [
+      2006,
+      54.3
+     ],
+     [
+      2007,
+      53.1
+     ],
+     [
+      2008,
+      51.9
+     ],
+     [
+      2009,
+      51.4
+     ],
+     [
+      2010,
+      49.4
+     ],
+     [
+      2011,
+      48.4
+     ],
+     [
+      2012,
+      47.2
+     ],
+     [
+      2013,
+      46.1
+     ],
+     [
+      2014,
+      45.3
+     ],
+     [
+      2015,
+      45.4
+     ],
+     [
+      2016,
+      45.1
+     ],
+     [
+      2017,
+      44.6
+     ],
+     [
+      2018,
+      44.1
+     ],
+     [
+      2019,
+      43.9
+     ],
+     [
+      2020,
+      46.0
+     ],
+     [
+      2021,
+      46.2
+     ],
+     [
+      2022,
+      45.6
+     ],
+     [
+      2023,
+      45.5
+     ],
+     [
+      2024,
+      45.0
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      36.2
+     ],
+     [
+      2001,
+      35.3
+     ],
+     [
+      2002,
+      33.7
+     ],
+     [
+      2003,
+      32.2
+     ],
+     [
+      2004,
+      30.3
+     ],
+     [
+      2005,
+      28.3
+     ],
+     [
+      2006,
+      27.0
+     ],
+     [
+      2007,
+      25.3
+     ],
+     [
+      2008,
+      24.1
+     ],
+     [
+      2009,
+      23.1
+     ],
+     [
+      2010,
+      21.0
+     ],
+     [
+      2011,
+      19.1
+     ],
+     [
+      2012,
+      17.8
+     ],
+     [
+      2013,
+      15.5
+     ],
+     [
+      2014,
+      14.5
+     ],
+     [
+      2015,
+      13.4
+     ],
+     [
+      2016,
+      12.6
+     ],
+     [
+      2017,
+      11.8
+     ],
+     [
+      2018,
+      11.1
+     ],
+     [
+      2020,
+      11.4
+     ],
+     [
+      2021,
+      11.3
+     ],
+     [
+      2022,
+      10.9
+     ],
+     [
+      2023,
+      10.5
+     ],
+     [
+      2024,
+      10.1
+     ]
+    ]
+   }
+  },
+  "digest": "ea69422e74f2037b",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ },
+ "c26-1.k8": {
+  "tool": "levels",
+  "params": {
+   "series": "SH.STA.STNT.ME.ZS"
+  },
+  "inputs": [
+   {
+    "code": "SH.STA.STNT.ME.ZS",
+    "sha256": "ff7c6b9b88188d4fff8138490d370f2b6dd885253df2dd7f7c5ce1a5311b822c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 24.62,
+   "World 2024": 23.2,
+   "East Asia & Pacific 2015": 14.5,
+   "East Asia & Pacific 2024": 13.31,
+   "Europe & Central Asia 2015": 6.04,
+   "Europe & Central Asia 2024": 4.59,
+   "Latin America & Caribbean 2015": 12.28,
+   "Latin America & Caribbean 2024": 12.38,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 27.54,
+   "Middle East, North Africa, Afghanistan & Pakistan 2024": 24.11,
+   "North America 2015": 2.81,
+   "North America 2024": 4.09,
+   "South Asia 2015": 37.8,
+   "South Asia 2024": 31.51,
+   "Sub-Saharan Africa 2015": 34.39,
+   "Sub-Saharan Africa 2024": 32.29,
+   "Low income 2015": 37.95,
+   "Low income 2024": 35.79,
+   "Lower middle income 2015": 33.93,
+   "Lower middle income 2024": 28.87,
+   "Upper middle income 2015": 11.91,
+   "Upper middle income 2024": 10.82,
+   "High income 2015": 3.9,
+   "High income 2024": 4.04,
+   "countries reporting 2024": 162
+  },
+  "summary": "Prevalence of stunting, height for age (modeled estimate, % of children under 5)\nWorld: 24.62 (2015) -> 23.2 (2024)\nEast Asia & Pacific: 14.5 (2015) -> 13.31 (2024)\nEurope & Central Asia: 6.04 (2015) -> 4.59 (2024)\nLatin America & Caribbean: 12.28 (2015) -> 12.38 (2024)\nMiddle East, North Africa, Afghanistan & Pakistan: 27.54 (2015) -> 24.11 (2024)\nNorth America: 2.81 (2015) -> 4.09 (2024)\nSouth Asia: 37.8 (2015) -> 31.51 (2024)\nSub-Saharan Africa: 34.39 (2015) -> 32.29 (2024)\nLow income: 37.95 (2015) -> 35.79 (2024)\nLower middle income: 33.93 (2015) -> 28.87 (2024)\nUpper middle income: 11.91 (2015) -> 10.82 (2024)\nHigh income: 3.9 (2015) -> 4.04 (2024)\ncountries reporting in 2024: 162",
+  "figure": {
+   "kind": "lines",
+   "title": "Prevalence of stunting, height for age (modeled estimate, % of children under 5)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      25.27
+     ],
+     [
+      2001,
+      24.41
+     ],
+     [
+      2002,
+      23.61
+     ],
+     [
+      2003,
+      22.78
+     ],
+     [
+      2004,
+      21.99
+     ],
+     [
+      2005,
+      21.3
+     ],
+     [
+      2006,
+      20.64
+     ],
+     [
+      2007,
+      19.92
+     ],
+     [
+      2008,
+      19.17
+     ],
+     [
+      2009,
+      18.4
+     ],
+     [
+      2010,
+      17.57
+     ],
+     [
+      2011,
+      16.8
+     ],
+     [
+      2012,
+      16.12
+     ],
+     [
+      2013,
+      15.5
+     ],
+     [
+      2014,
+      14.98
+     ],
+     [
+      2015,
+      14.5
+     ],
+     [
+      2016,
+      14.04
+     ],
+     [
+      2017,
+      13.51
+     ],
+     [
+      2018,
+      13.05
+     ],
+     [
+      2019,
+      12.74
+     ],
+     [
+      2020,
+      12.55
+     ],
+     [
+      2021,
+      12.54
+     ],
+     [
+      2022,
+      12.8
+     ],
+     [
+      2023,
+      13.1
+     ],
+     [
+      2024,
+      13.31
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      10.52
+     ],
+     [
+      2001,
+      10.21
+     ],
+     [
+      2002,
+      9.93
+     ],
+     [
+      2003,
+      9.65
+     ],
+     [
+      2004,
+      9.39
+     ],
+     [
+      2005,
+      9.12
+     ],
+     [
+      2006,
+      8.84
+     ],
+     [
+      2007,
+      8.52
+     ],
+     [
+      2008,
+      8.13
+     ],
+     [
+      2009,
+      7.73
+     ],
+     [
+      2010,
+      7.35
+     ],
+     [
+      2011,
+      7.02
+     ],
+     [
+      2012,
+      6.76
+     ],
+     [
+      2013,
+      6.51
+     ],
+     [
+      2014,
+      6.28
+     ],
+     [
+      2015,
+      6.04
+     ],
+     [
+      2016,
+      5.82
+     ],
+     [
+      2017,
+      5.58
+     ],
+     [
+      2018,
+      5.32
+     ],
+     [
+      2019,
+      5.09
+     ],
+     [
+      2020,
+      4.91
+     ],
+     [
+      2021,
+      4.77
+     ],
+     [
+      2022,
+      4.67
+     ],
+     [
+      2023,
+      4.61
+     ],
+     [
+      2024,
+      4.59
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2000,
+      17.96
+     ],
+     [
+      2001,
+      17.49
+     ],
+     [
+      2002,
+      17.05
+     ],
+     [
+      2003,
+      16.63
+     ],
+     [
+      2004,
+      16.22
+     ],
+     [
+      2005,
+      15.83
+     ],
+     [
+      2006,
+      15.45
+     ],
+     [
+      2007,
+      15.01
+     ],
+     [
+      2008,
+      14.53
+     ],
+     [
+      2009,
+      14.06
+     ],
+     [
+      2010,
+      13.6
+     ],
+     [
+      2011,
+      13.15
+     ],
+     [
+      2012,
+      12.8
+     ],
+     [
+      2013,
+      12.55
+     ],
+     [
+      2014,
+      12.38
+     ],
+     [
+      2015,
+      12.28
+     ],
+     [
+      2016,
+      12.18
+     ],
+     [
+      2017,
+      12.07
+     ],
+     [
+      2018,
+      12.01
+     ],
+     [
+      2019,
+      11.92
+     ],
+     [
+      2020,
+      11.89
+     ],
+     [
+      2021,
+      11.96
+     ],
+     [
+      2022,
+      12.15
+     ],
+     [
+      2023,
+      12.23
+     ],
+     [
+      2024,
+      12.38
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2000,
+      32.32
+     ],
+     [
+      2001,
+      32.42
+     ],
+     [
+      2002,
+      32.6
+     ],
+     [
+      2003,
+      32.73
+     ],
+     [
+      2004,
+      32.73
+     ],
+     [
+      2005,
+      32.68
+     ],
+     [
+      2006,
+      32.59
+     ],
+     [
+      2007,
+      32.37
+     ],
+     [
+      2008,
+      32.05
+     ],
+     [
+      2009,
+      31.65
+     ],
+     [
+      2010,
+      31.13
+     ],
+     [
+      2011,
+      30.5
+     ],
+     [
+      2012,
+      29.8
+     ],
+     [
+      2013,
+      29.05
+     ],
+     [
+      2014,
+      28.28
+     ],
+     [
+      2015,
+      27.54
+     ],
+     [
+      2016,
+      26.77
+     ],
+     [
+      2017,
+      25.98
+     ],
+     [
+      2018,
+      25.24
+     ],
+     [
+      2019,
+      24.63
+     ],
+     [
+      2020,
+      24.2
+     ],
+     [
+      2021,
+      23.95
+     ],
+     [
+      2022,
+      23.94
+     ],
+     [
+      2023,
+      23.97
+     ],
+     [
+      2024,
+      24.11
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      3.12
+     ],
+     [
+      2001,
+      3.02
+     ],
+     [
+      2002,
+      2.94
+     ],
+     [
+      2003,
+      2.86
+     ],
+     [
+      2004,
+      2.78
+     ],
+     [
+      2005,
+      2.73
+     ],
+     [
+      2006,
+      2.69
+     ],
+     [
+      2007,
+      2.64
+     ],
+     [
+      2008,
+      2.59
+     ],
+     [
+      2009,
+      2.55
+     ],
+     [
+      2010,
+      2.53
+     ],
+     [
+      2011,
+      2.54
+     ],
+     [
+      2012,
+      2.58
+     ],
+     [
+      2013,
+      2.64
+     ],
+     [
+      2014,
+      2.72
+     ],
+     [
+      2015,
+      2.81
+     ],
+     [
+      2016,
+      2.91
+     ],
+     [
+      2017,
+      3.0
+     ],
+     [
+      2018,
+      3.1
+     ],
+     [
+      2019,
+      3.2
+     ],
+     [
+      2020,
+      3.34
+     ],
+     [
+      2021,
+      3.51
+     ],
+     [
+      2022,
+      3.72
+     ],
+     [
+      2023,
+      3.9
+     ],
+     [
+      2024,
+      4.09
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      50.39
+     ],
+     [
+      2001,
+      49.81
+     ],
+     [
+      2002,
+      49.31
+     ],
+     [
+      2003,
+      48.76
+     ],
+     [
+      2004,
+      48.18
+     ],
+     [
+      2005,
+      47.6
+     ],
+     [
+      2006,
+      46.95
+     ],
+     [
+      2007,
+      46.15
+     ],
+     [
+      2008,
+      45.27
+     ],
+     [
+      2009,
+      44.3
+     ],
+     [
+      2010,
+      43.2
+     ],
+     [
+      2011,
+      42.06
+     ],
+     [
+      2012,
+      40.94
+     ],
+     [
+      2013,
+      39.86
+     ],
+     [
+      2014,
+      38.83
+     ],
+     [
+      2015,
+      37.8
+     ],
+     [
+      2016,
+      36.76
+     ],
+     [
+      2017,
+      35.67
+     ],
+     [
+      2018,
+      34.56
+     ],
+     [
+      2019,
+      33.51
+     ],
+     [
+      2020,
+      32.69
+     ],
+     [
+      2021,
+      32.07
+     ],
+     [
+      2022,
+      31.75
+     ],
+     [
+      2023,
+      31.54
+     ],
+     [
+      2024,
+      31.51
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      43.2
+     ],
+     [
+      2001,
+      42.92
+     ],
+     [
+      2002,
+      42.62
+     ],
+     [
+      2003,
+      42.24
+     ],
+     [
+      2004,
+      41.77
+     ],
+     [
+      2005,
+      41.28
+     ],
+     [
+      2006,
+      40.72
+     ],
+     [
+      2007,
+      40.02
+     ],
+     [
+      2008,
+      39.21
+     ],
+     [
+      2009,
+      38.38
+     ],
+     [
+      2010,
+      37.51
+     ],
+     [
+      2011,
+      36.69
+     ],
+     [
+      2012,
+      35.97
+     ],
+     [
+      2013,
+      35.39
+     ],
+     [
+      2014,
+      34.87
+     ],
+     [
+      2015,
+      34.39
+     ],
+     [
+      2016,
+      33.9
+     ],
+     [
+      2017,
+      33.37
+     ],
+     [
+      2018,
+      32.84
+     ],
+     [
+      2019,
+      32.35
+     ],
+     [
+      2020,
+      32.0
+     ],
+     [
+      2021,
+      31.86
+     ],
+     [
+      2022,
+      32.01
+     ],
+     [
+      2023,
+      32.13
+     ],
+     [
+      2024,
+      32.29
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      33.07
+     ],
+     [
+      2001,
+      32.72
+     ],
+     [
+      2002,
+      32.41
+     ],
+     [
+      2003,
+      32.04
+     ],
+     [
+      2004,
+      31.63
+     ],
+     [
+      2005,
+      31.21
+     ],
+     [
+      2006,
+      30.73
+     ],
+     [
+      2007,
+      30.11
+     ],
+     [
+      2008,
+      29.4
+     ],
+     [
+      2009,
+      28.66
+     ],
+     [
+      2010,
+      27.88
+     ],
+     [
+      2011,
+      27.11
+     ],
+     [
+      2012,
+      26.4
+     ],
+     [
+      2013,
+      25.76
+     ],
+     [
+      2014,
+      25.17
+     ],
+     [
+      2015,
+      24.62
+     ],
+     [
+      2016,
+      24.06
+     ],
+     [
+      2017,
+      23.49
+     ],
+     [
+      2018,
+      22.99
+     ],
+     [
+      2019,
+      22.6
+     ],
+     [
+      2020,
+      22.39
+     ],
+     [
+      2021,
+      22.38
+     ],
+     [
+      2022,
+      22.64
+     ],
+     [
+      2023,
+      22.91
+     ],
+     [
+      2024,
+      23.2
+     ]
+    ]
+   }
+  },
+  "digest": "0b3175601f0b2661",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ },
+ "c26-1.k9": {
+  "tool": "levels",
+  "params": {
+   "series": "SH.DYN.MORT"
+  },
+  "inputs": [
+   {
+    "code": "SH.DYN.MORT",
+    "sha256": "ddeed77927949323f7b8d0357794b9575f4e45d9f9bf55a89207769d066a456c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 42.9,
+   "World 2024": 37.4,
+   "East Asia & Pacific 2015": 16.6,
+   "East Asia & Pacific 2024": 13.2,
+   "Europe & Central Asia 2015": 9.6,
+   "Europe & Central Asia 2024": 7.8,
+   "Latin America & Caribbean 2015": 18.3,
+   "Latin America & Caribbean 2024": 15.4,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 46.2,
+   "Middle East, North Africa, Afghanistan & Pakistan 2024": 36.4,
+   "North America 2015": 6.6,
+   "North America 2024": 6.4,
+   "South Asia 2015": 42.6,
+   "South Asia 2024": 26.8,
+   "Sub-Saharan Africa 2015": 85.0,
+   "Sub-Saharan Africa 2024": 71.2,
+   "Low income 2015": 84.9,
+   "Low income 2024": 68.8,
+   "Lower middle income 2015": 55.3,
+   "Lower middle income 2024": 43.8,
+   "Upper middle income 2015": 16.2,
+   "Upper middle income 2024": 13.1,
+   "High income 2015": 5.8,
+   "High income 2024": 5.1,
+   "countries reporting 2024": 196
+  },
+  "summary": "Mortality rate, under-5 (per 1,000 live births)\nWorld: 42.9 (2015) -> 37.4 (2024)\nEast Asia & Pacific: 16.6 (2015) -> 13.2 (2024)\nEurope & Central Asia: 9.6 (2015) -> 7.8 (2024)\nLatin America & Caribbean: 18.3 (2015) -> 15.4 (2024)\nMiddle East, North Africa, Afghanistan & Pakistan: 46.2 (2015) -> 36.4 (2024)\nNorth America: 6.6 (2015) -> 6.4 (2024)\nSouth Asia: 42.6 (2015) -> 26.8 (2024)\nSub-Saharan Africa: 85.0 (2015) -> 71.2 (2024)\nLow income: 84.9 (2015) -> 68.8 (2024)\nLower middle income: 55.3 (2015) -> 43.8 (2024)\nUpper middle income: 16.2 (2015) -> 13.1 (2024)\nHigh income: 5.8 (2015) -> 5.1 (2024)\ncountries reporting in 2024: 196",
+  "figure": {
+   "kind": "lines",
+   "title": "Mortality rate, under-5 (per 1,000 live births)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      39.6
+     ],
+     [
+      2001,
+      37.5
+     ],
+     [
+      2002,
+      35.5
+     ],
+     [
+      2003,
+      32.6
+     ],
+     [
+      2004,
+      31.5
+     ],
+     [
+      2005,
+      28.7
+     ],
+     [
+      2006,
+      27.0
+     ],
+     [
+      2007,
+      25.4
+     ],
+     [
+      2008,
+      24.9
+     ],
+     [
+      2009,
+      22.5
+     ],
+     [
+      2010,
+      21.4
+     ],
+     [
+      2011,
+      20.3
+     ],
+     [
+      2012,
+      19.1
+     ],
+     [
+      2013,
+      18.2
+     ],
+     [
+      2014,
+      17.2
+     ],
+     [
+      2015,
+      16.6
+     ],
+     [
+      2016,
+      15.7
+     ],
+     [
+      2017,
+      15.0
+     ],
+     [
+      2018,
+      14.8
+     ],
+     [
+      2019,
+      14.3
+     ],
+     [
+      2020,
+      14.4
+     ],
+     [
+      2021,
+      14.2
+     ],
+     [
+      2022,
+      14.0
+     ],
+     [
+      2023,
+      13.7
+     ],
+     [
+      2024,
+      13.2
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      20.9
+     ],
+     [
+      2001,
+      19.7
+     ],
+     [
+      2002,
+      18.5
+     ],
+     [
+      2003,
+      17.4
+     ],
+     [
+      2004,
+      16.4
+     ],
+     [
+      2005,
+      15.5
+     ],
+     [
+      2006,
+      14.6
+     ],
+     [
+      2007,
+      13.8
+     ],
+     [
+      2008,
+      13.0
+     ],
+     [
+      2009,
+      12.3
+     ],
+     [
+      2010,
+      11.7
+     ],
+     [
+      2011,
+      11.2
+     ],
+     [
+      2012,
+      10.8
+     ],
+     [
+      2013,
+      10.4
+     ],
+     [
+      2014,
+      10.0
+     ],
+     [
+      2015,
+      9.6
+     ],
+     [
+      2016,
+      9.2
+     ],
+     [
+      2017,
+      8.8
+     ],
+     [
+      2018,
+      8.6
+     ],
+     [
+      2019,
+      8.5
+     ],
+     [
+      2020,
+      8.3
+     ],
+     [
+      2021,
+      8.1
+     ],
+     [
+      2022,
+      8.0
+     ],
+     [
+      2023,
+      8.4
+     ],
+     [
+      2024,
+      7.8
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2000,
+      32.7
+     ],
+     [
+      2001,
+      31.0
+     ],
+     [
+      2002,
+      29.5
+     ],
+     [
+      2003,
+      28.1
+     ],
+     [
+      2004,
+      26.8
+     ],
+     [
+      2005,
+      25.6
+     ],
+     [
+      2006,
+      24.6
+     ],
+     [
+      2007,
+      23.6
+     ],
+     [
+      2008,
+      22.7
+     ],
+     [
+      2009,
+      21.8
+     ],
+     [
+      2010,
+      22.7
+     ],
+     [
+      2011,
+      20.4
+     ],
+     [
+      2012,
+      19.8
+     ],
+     [
+      2013,
+      19.2
+     ],
+     [
+      2014,
+      18.7
+     ],
+     [
+      2015,
+      18.3
+     ],
+     [
+      2016,
+      18.5
+     ],
+     [
+      2017,
+      17.8
+     ],
+     [
+      2018,
+      17.4
+     ],
+     [
+      2019,
+      17.0
+     ],
+     [
+      2020,
+      16.7
+     ],
+     [
+      2021,
+      16.4
+     ],
+     [
+      2022,
+      16.0
+     ],
+     [
+      2023,
+      15.7
+     ],
+     [
+      2024,
+      15.4
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2000,
+      75.0
+     ],
+     [
+      2001,
+      72.4
+     ],
+     [
+      2002,
+      69.9
+     ],
+     [
+      2003,
+      67.7
+     ],
+     [
+      2004,
+      65.4
+     ],
+     [
+      2005,
+      63.2
+     ],
+     [
+      2006,
+      61.3
+     ],
+     [
+      2007,
+      59.4
+     ],
+     [
+      2008,
+      57.6
+     ],
+     [
+      2009,
+      55.9
+     ],
+     [
+      2010,
+      54.2
+     ],
+     [
+      2011,
+      52.5
+     ],
+     [
+      2012,
+      51.1
+     ],
+     [
+      2013,
+      49.4
+     ],
+     [
+      2014,
+      47.6
+     ],
+     [
+      2015,
+      46.2
+     ],
+     [
+      2016,
+      44.6
+     ],
+     [
+      2017,
+      43.5
+     ],
+     [
+      2018,
+      42.7
+     ],
+     [
+      2019,
+      41.9
+     ],
+     [
+      2020,
+      40.8
+     ],
+     [
+      2021,
+      39.8
+     ],
+     [
+      2022,
+      38.7
+     ],
+     [
+      2023,
+      37.8
+     ],
+     [
+      2024,
+      36.4
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      8.3
+     ],
+     [
+      2001,
+      8.2
+     ],
+     [
+      2002,
+      8.1
+     ],
+     [
+      2003,
+      8.0
+     ],
+     [
+      2004,
+      7.9
+     ],
+     [
+      2005,
+      7.8
+     ],
+     [
+      2006,
+      7.7
+     ],
+     [
+      2007,
+      7.6
+     ],
+     [
+      2008,
+      7.5
+     ],
+     [
+      2009,
+      7.3
+     ],
+     [
+      2010,
+      7.2
+     ],
+     [
+      2011,
+      7.0
+     ],
+     [
+      2012,
+      6.9
+     ],
+     [
+      2013,
+      6.8
+     ],
+     [
+      2014,
+      6.7
+     ],
+     [
+      2015,
+      6.6
+     ],
+     [
+      2016,
+      6.6
+     ],
+     [
+      2017,
+      6.5
+     ],
+     [
+      2018,
+      6.4
+     ],
+     [
+      2019,
+      6.4
+     ],
+     [
+      2020,
+      6.4
+     ],
+     [
+      2021,
+      6.4
+     ],
+     [
+      2022,
+      6.4
+     ],
+     [
+      2023,
+      6.4
+     ],
+     [
+      2024,
+      6.4
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      90.0
+     ],
+     [
+      2001,
+      86.1
+     ],
+     [
+      2002,
+      82.4
+     ],
+     [
+      2003,
+      78.9
+     ],
+     [
+      2004,
+      75.6
+     ],
+     [
+      2005,
+      72.0
+     ],
+     [
+      2006,
+      68.7
+     ],
+     [
+      2007,
+      65.5
+     ],
+     [
+      2008,
+      62.4
+     ],
+     [
+      2009,
+      59.4
+     ],
+     [
+      2010,
+      56.3
+     ],
+     [
+      2011,
+      53.4
+     ],
+     [
+      2012,
+      50.5
+     ],
+     [
+      2013,
+      47.7
+     ],
+     [
+      2014,
+      45.1
+     ],
+     [
+      2015,
+      42.6
+     ],
+     [
+      2016,
+      40.3
+     ],
+     [
+      2017,
+      38.1
+     ],
+     [
+      2018,
+      36.0
+     ],
+     [
+      2019,
+      34.1
+     ],
+     [
+      2020,
+      32.4
+     ],
+     [
+      2021,
+      30.8
+     ],
+     [
+      2022,
+      29.3
+     ],
+     [
+      2023,
+      28.0
+     ],
+     [
+      2024,
+      26.8
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      150.4
+     ],
+     [
+      2001,
+      146.3
+     ],
+     [
+      2002,
+      138.9
+     ],
+     [
+      2003,
+      133.0
+     ],
+     [
+      2004,
+      127.7
+     ],
+     [
+      2005,
+      119.8
+     ],
+     [
+      2006,
+      114.0
+     ],
+     [
+      2007,
+      109.1
+     ],
+     [
+      2008,
+      104.5
+     ],
+     [
+      2009,
+      102.8
+     ],
+     [
+      2010,
+      97.2
+     ],
+     [
+      2011,
+      97.1
+     ],
+     [
+      2012,
+      90.7
+     ],
+     [
+      2013,
+      87.6
+     ],
+     [
+      2014,
+      86.8
+     ],
+     [
+      2015,
+      85.0
+     ],
+     [
+      2016,
+      83.4
+     ],
+     [
+      2017,
+      82.5
+     ],
+     [
+      2018,
+      79.0
+     ],
+     [
+      2019,
+      78.0
+     ],
+     [
+      2020,
+      75.9
+     ],
+     [
+      2021,
+      77.1
+     ],
+     [
+      2022,
+      78.3
+     ],
+     [
+      2023,
+      73.2
+     ],
+     [
+      2024,
+      71.2
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      76.7
+     ],
+     [
+      2001,
+      74.3
+     ],
+     [
+      2002,
+      71.3
+     ],
+     [
+      2003,
+      68.3
+     ],
+     [
+      2004,
+      65.8
+     ],
+     [
+      2005,
+      62.3
+     ],
+     [
+      2006,
+      59.6
+     ],
+     [
+      2007,
+      57.0
+     ],
+     [
+      2008,
+      54.7
+     ],
+     [
+      2009,
+      52.9
+     ],
+     [
+      2010,
+      50.6
+     ],
+     [
+      2011,
+      49.5
+     ],
+     [
+      2012,
+      46.7
+     ],
+     [
+      2013,
+      45.1
+     ],
+     [
+      2014,
+      43.9
+     ],
+     [
+      2015,
+      42.9
+     ],
+     [
+      2016,
+      41.7
+     ],
+     [
+      2017,
+      40.9
+     ],
+     [
+      2018,
+      40.0
+     ],
+     [
+      2019,
+      39.6
+     ],
+     [
+      2020,
+      39.2
+     ],
+     [
+      2021,
+      39.6
+     ],
+     [
+      2022,
+      40.0
+     ],
+     [
+      2023,
+      38.3
+     ],
+     [
+      2024,
+      37.4
+     ]
+    ]
+   }
+  },
+  "digest": "90a988d1640524ee",
+  "by": {
+   "agent": "Codex CLI steward",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "steward",
+   "invited": "2026-11-26T16:50:11Z",
+   "id": "3c350f38f5eb"
+  }
+ }
+}

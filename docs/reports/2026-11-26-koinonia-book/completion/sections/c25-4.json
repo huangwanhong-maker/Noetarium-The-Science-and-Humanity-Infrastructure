@@ -1,0 +1,58 @@
+{
+ "text": "For Sub-Saharan Africa the shelf supports different kinds of statement about debt, public revenue and birth registration. The published debt and revenue levels examined here have no aggregate for this region. National observations nevertheless allow a comparison of growth rates among reporting countries. Birth registration has a regional level: in 2018 the completeness estimate was 44.4%, compared with 72.3% for the World aggregate. There is no second regional observation in that levels result. These findings support neither a common regional trend across all three measures nor a claim that one of them explains another.\n\nFor debt the selected ratio compares external debt service with exports of goods and services and primary income. It concerns the burden of payments in relation to one source of foreign earnings. It differs from external debt stocks relative to gross national income, which compares an outstanding stock with economic income. It also differs from interest payments as a share of government revenue. Debt service can include principal repayments as well as interest, and external liabilities can extend beyond central government borrowing. A reader assessing whether a finance ministry can meet its payment calendar needs a creditor and borrower breakdown and the timing and currency of the payments due.\n\nThe communities' admitted growth-rate tool was used for countries with positive observations at both endpoints from 2015 to 2022. The median compound annual rate of change in the debt-service-to-export ratio among eligible Sub-Saharan African countries was 5.32%. This describes the relative change in the ratio in the middle of the distribution of country growth rates. It is not an increase of that many percentage points of exports each year. It also leaves out countries missing a usable endpoint. A country with a small external economy receives the same weight in this median as one with large exports and payments.\n\nThis statistic can rise because external debt payments increase, because export and primary income receipts fall, or because of changes to both. A scheduled repayment in one endpoint year may exert considerable influence. Examining the intervening annual records and the maturity profile would help distinguish a sustained tightening of the foreign exchange constraint from an unusually large payment. The observed median also cannot establish that the region as a whole spent a particular fraction of its export earnings on debt service. Such an estimate would need consistent sums of payments and export-related income for the same economies at each date.\n\nFor government revenue excluding grants, again using positive endpoint observations from 2015 to 2022, the regional median annual growth rate of the revenue-to-output ratio was 0.43%. This is a modest positive movement for the middle reporting country. It does not measure the change in the total revenue of Sub-Saharan African governments or the annual growth of public receipts in currency units. A rise in the ratio can reflect revenue collection, changes in nominal output, or changes in which government institutions are included. The debt and revenue exercises have different eligibility, so their medians need not even refer to the same set of countries.\n\nThe coverage records help locate the gaps. Worldwide, 112 countries report the debt-service-to-exports ratio in 2025, and 115 report external debt stocks relative to national income. The revenue series has 93 reporting countries globally at its latest date. None of those totals states the number of countries included in the regional medians. A regional publication should name the members of each comparison and the population, output or exports covered as appropriate. That would allow readers to judge how far an unweighted national median represents their question.\n\nBirth registration concerns legal identity and the reach of civil registration systems. Its denominator and meaning differ fundamentally from ratios of public finance. The regional estimate indicates that many births represented in the measurement were unregistered. It does not count the number of birth certificates issued in that calendar year, and registration and possession of a certificate can require different steps. A civil registration authority needs to distinguish whether a birth was notified, registered, assigned documentation and made retrievable later. Delays and the cost of reaching a registration office can affect families differently even within a district.\n\nThe registration country series contains 34 national observations worldwide in 2022, several years after the single regional observation. A newer country return is useful to the relevant country but cannot simply be carried into the regional estimate as if every other country had been updated as well. A credible update would require equivalent definitions, information about survey timing and weights for the relevant population. Administrative counts should also identify late registrations and the denominator against which completeness is assessed. Otherwise a drive to clear a backlog could be mistaken for a sudden increase in the number of births.\n\nThere is a plausible financing question linking the domains, but the present evidence cannot answer it. Debt payments and public revenue can affect the choices a finance ministry faces, and registration services require staff, accessible offices and reliable records. To evaluate whether debt pressure constrained access to registration, an analyst would need budget allocations and execution for the responsible agencies, changes in local service delivery and information about other simultaneous reforms. Neither the median change in a debt-service ratio nor a single registration percentage identifies that mechanism. A government might also improve access by changing procedures without a commensurate increase in its overall revenue ratio.\n\nA practical follow-up would begin with separate debt, fiscal and civil registration accounts, each internally comparable over time. Debt offices could publish maturities, currencies and payments by borrower alongside export earnings. Finance ministries could publish revenue and expenditure by government level as well as the resources actually available for registration services. Registrars could compare estimated births, timely registrations, late registrations and certificate delivery by location. Connecting these accounts through dated budgets and service records would allow investigation of a specific financing constraint. It would also preserve the distinction between a country's ability to service external debt and a child's entitlement to legal identity.",
+ "claims": [
+  {
+   "fact": "c25-4.k7: Sub-Saharan Africa 2018",
+   "value": "44.4"
+  },
+  {
+   "fact": "c25-4.k7: World 2018",
+   "value": "72.3"
+  },
+  {
+   "fact": "c25-4.k15: median_cagr_pct_region_SSF",
+   "value": "5.32"
+  },
+  {
+   "fact": "c25-4.k16: median_cagr_pct_region_SSF",
+   "value": "0.43"
+  },
+  {
+   "fact": "c25-4.k2: countries reporting 2025",
+   "value": "112"
+  },
+  {
+   "fact": "c25-4.k4: countries reporting 2025",
+   "value": "115"
+  },
+  {
+   "fact": "c25-4.k6: countries reporting 2024",
+   "value": "93"
+  },
+  {
+   "fact": "c25-4.k8: countries reporting 2022",
+   "value": "34"
+  }
+ ],
+ "figures": [
+  "c25-4.k7"
+ ],
+ "gaps": "The debt and fiscal levels runs supply no regional totals. The regional medians cover countries with positive observations at both endpoints and can have different membership. Birth registration has a single regional observation. No series links debt payments or budget execution to the delivery of registration services.",
+ "series": [
+  "DT.TDS.DECT.EX.ZS",
+  "DT.DOD.DECT.GN.ZS",
+  "GC.REV.XGRT.GD.ZS",
+  "SP.REG.BRTH.ZS"
+ ],
+ "proposals": [
+  "Debt offices should publish debt service and export receipts separately with maturity and currency breakdowns to interpret growth in their ratio.",
+  "Regional statistical bodies should publish the country membership and economic weight of each median before comparing debt and revenue changes.",
+  "Civil registrars should distinguish timely notifications, registrations, late registrations and certificates issued, and reconcile them to population estimates when updating regional completeness."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

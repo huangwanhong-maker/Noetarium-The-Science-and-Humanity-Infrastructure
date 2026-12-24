@@ -1,0 +1,1653 @@
+{
+ "c14-1.r1": {
+  "tool": "coverage",
+  "params": {
+   "series": "VC.IDP.NWDS"
+  },
+  "facts": {
+   "countries reporting 2008": 80,
+   "countries reporting 2009": 60,
+   "countries reporting 2010": 73,
+   "countries reporting 2011": 62,
+   "countries reporting 2012": 79,
+   "countries reporting 2013": 118,
+   "countries reporting 2014": 99,
+   "countries reporting 2015": 112,
+   "countries reporting 2016": 116,
+   "countries reporting 2017": 133,
+   "countries reporting 2018": 141,
+   "countries reporting 2019": 136,
+   "countries reporting 2020": 142,
+   "countries reporting 2021": 133,
+   "countries reporting 2022": 144,
+   "countries reporting 2023": 145,
+   "countries reporting in any year": 199
+  },
+  "summary": "Internally displaced persons, new displacement associated with disasters (number of cases): countries reporting by year 2008: 80, 2009: 60, 2010: 73, 2011: 62, 2012: 79, 2013: 118, 2014: 99, 2015: 112, 2016: 116, 2017: 133, 2018: 141, 2019: 136, 2020: 142, 2021: 133, 2022: 144, 2023: 145; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "by": "fern/analyst-1",
+  "replicated_by": "fernhill/analyst-2",
+  "figure": null
+ },
+ "c14-1.r2": {
+  "tool": "levels",
+  "params": {
+   "series": "VC.IDP.NWDS"
+  },
+  "facts": {
+   "World 2015": 19188817,
+   "World 2023": 26393278,
+   "East Asia & Pacific 2015": 8304660,
+   "East Asia & Pacific 2023": 9038561,
+   "Europe & Central Asia 2016": 56782.0,
+   "Europe & Central Asia 2023": 4275239,
+   "Latin America & Caribbean 2015": 1543360,
+   "Latin America & Caribbean 2023": 1728025,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 1212730,
+   "Middle East, North Africa, Afghanistan & Pakistan 2023": 2481660,
+   "North America 2015": 76000.0,
+   "North America 2023": 394000.0,
+   "South Asia 2015": 6877900,
+   "South Asia 2023": 2446054,
+   "Sub-Saharan Africa 2015": 1108287,
+   "Sub-Saharan Africa 2023": 6029739,
+   "Low income 2015": 992200.0,
+   "Low income 2023": 6177600,
+   "Lower middle income 2015": 9883673,
+   "Lower middle income 2023": 5649287,
+   "Upper middle income 2015": 6620044,
+   "Upper middle income 2023": 13815894,
+   "High income 2015": 1692900,
+   "High income 2023": 750497.0,
+   "countries reporting 2023": 145
+  },
+  "summary": "Internally displaced persons, new displacement associated with disasters (number of cases)\nWorld: 19188817 (2015) -> 26393278 (2023)\nEast Asia & Pacific: 8304660 (2015) -> 9038561 (2023)\nEurope & Central Asia: 56782.0 (2016) -> 4275239 (2023)\nLatin America & Caribbean: 1543360 (2015) -> 1728025 (2023)\nMiddle East, North Africa, Afghanistan & Pakistan: 1212730 (2015) -> 2481660 (2023)\nNorth America: 76000.0 (2015) -> 394000.0 (2023)\nSouth Asia: 6877900 (2015) -> 2446054 (2023)\nSub-Saharan Africa: 1108287 (2015) -> 6029739 (2023)\nLow income: 992200.0 (2015) -> 6177600 (2023)\nLower middle income: 9883673 (2015) -> 5649287 (2023)\nUpper middle income: 6620044 (2015) -> 13815894 (2023)\nHigh income: 1692900 (2015) -> 750497.0 (2023)\ncountries reporting in 2023: 145",
+  "by": "fern/analyst-1",
+  "replicated_by": "fernhill/analyst-2",
+  "figure": {
+   "kind": "lines",
+   "title": "Internally displaced persons, new displacement associated with disasters (number of cases)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2008,
+      24278485.0
+     ],
+     [
+      2009,
+      7382300.0
+     ],
+     [
+      2010,
+      19119550.0
+     ],
+     [
+      2011,
+      10107600.0
+     ],
+     [
+      2012,
+      10482800.0
+     ],
+     [
+      2013,
+      15612742.0
+     ],
+     [
+      2014,
+      11683477.0
+     ],
+     [
+      2015,
+      8304660.0
+     ],
+     [
+      2016,
+      16384753.0
+     ],
+     [
+      2017,
+      8602104.0
+     ],
+     [
+      2018,
+      9599768.0
+     ],
+     [
+      2019,
+      10003694.0
+     ],
+     [
+      2020,
+      12059683.0
+     ],
+     [
+      2021,
+      13723847.0
+     ],
+     [
+      2022,
+      10086154.0
+     ],
+     [
+      2023,
+      9038561.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2013,
+      149733.0
+     ],
+     [
+      2016,
+      56782.0
+     ],
+     [
+      2018,
+      38819.0
+     ],
+     [
+      2019,
+      106805.0
+     ],
+     [
+      2020,
+      237903.0
+     ],
+     [
+      2021,
+      276339.0
+     ],
+     [
+      2022,
+      106897.0
+     ],
+     [
+      2023,
+      4275239.0
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2008,
+      3492560.0
+     ],
+     [
+      2009,
+      984920.0
+     ],
+     [
+      2010,
+      8163600.0
+     ],
+     [
+      2011,
+      1014396.0
+     ],
+     [
+      2012,
+      873000.0
+     ],
+     [
+      2013,
+      354082.0
+     ],
+     [
+      2014,
+      1550762.0
+     ],
+     [
+      2015,
+      1543360.0
+     ],
+     [
+      2016,
+      1985880.0
+     ],
+     [
+      2017,
+      2713782.0
+     ],
+     [
+      2018,
+      420344.0
+     ],
+     [
+      2019,
+      597889.0
+     ],
+     [
+      2020,
+      2950810.0
+     ],
+     [
+      2021,
+      1019937.0
+     ],
+     [
+      2022,
+      1407573.0
+     ],
+     [
+      2023,
+      1728025.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2008,
+      165000.0
+     ],
+     [
+      2013,
+      464616.0
+     ],
+     [
+      2014,
+      806900.0
+     ],
+     [
+      2015,
+      1212730.0
+     ],
+     [
+      2016,
+      144088.0
+     ],
+     [
+      2017,
+      262500.0
+     ],
+     [
+      2018,
+      650707.0
+     ],
+     [
+      2019,
+      847320.0
+     ],
+     [
+      2020,
+      1219121.0
+     ],
+     [
+      2021,
+      338498.0
+     ],
+     [
+      2022,
+      8692944.0
+     ],
+     [
+      2023,
+      2481660.0
+     ]
+    ],
+    "North America": [
+     [
+      2008,
+      2022000.0
+     ],
+     [
+      2009,
+      1300.0
+     ],
+     [
+      2011,
+      52000.0
+     ],
+     [
+      2012,
+      901000.0
+     ],
+     [
+      2013,
+      308000.0
+     ],
+     [
+      2014,
+      39800.0
+     ],
+     [
+      2015,
+      76000.0
+     ],
+     [
+      2016,
+      1220000.0
+     ],
+     [
+      2017,
+      1666000.0
+     ],
+     [
+      2018,
+      1266000.0
+     ],
+     [
+      2019,
+      957000.0
+     ],
+     [
+      2020,
+      1741050.0
+     ],
+     [
+      2021,
+      633000.0
+     ],
+     [
+      2022,
+      690000.0
+     ],
+     [
+      2023,
+      394000.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2008,
+      7498000.0
+     ],
+     [
+      2009,
+      7027000.0
+     ],
+     [
+      2010,
+      2121000.0
+     ],
+     [
+      2011,
+      2654000.0
+     ],
+     [
+      2012,
+      9890600.0
+     ],
+     [
+      2013,
+      3641000.0
+     ],
+     [
+      2014,
+      4197000.0
+     ],
+     [
+      2015,
+      6877900.0
+     ],
+     [
+      2016,
+      3545640.0
+     ],
+     [
+      2017,
+      2811076.0
+     ],
+     [
+      2018,
+      2878020.0
+     ],
+     [
+      2019,
+      9310300.0
+     ],
+     [
+      2020,
+      8366120.0
+     ],
+     [
+      2021,
+      5155000.0
+     ],
+     [
+      2022,
+      4135370.0
+     ],
+     [
+      2023,
+      2446054.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2009,
+      1118590.0
+     ],
+     [
+      2010,
+      1692350.0
+     ],
+     [
+      2011,
+      603100.0
+     ],
+     [
+      2012,
+      5940720.0
+     ],
+     [
+      2013,
+      1595598.0
+     ],
+     [
+      2014,
+      651057.0
+     ],
+     [
+      2015,
+      1108287.0
+     ],
+     [
+      2016,
+      1081470.0
+     ],
+     [
+      2017,
+      2551842.0
+     ],
+     [
+      2018,
+      2609186.0
+     ],
+     [
+      2019,
+      3376750.0
+     ],
+     [
+      2020,
+      4409612.0
+     ],
+     [
+      2021,
+      2578690.0
+     ],
+     [
+      2022,
+      7422080.0
+     ],
+     [
+      2023,
+      6029739.0
+     ]
+    ],
+    "World": [
+     [
+      2008,
+      38240123.0
+     ],
+     [
+      2009,
+      16734280.0
+     ],
+     [
+      2010,
+      42350100.0
+     ],
+     [
+      2011,
+      15023796.0
+     ],
+     [
+      2012,
+      30148600.0
+     ],
+     [
+      2013,
+      22125771.0
+     ],
+     [
+      2014,
+      19119870.0
+     ],
+     [
+      2015,
+      19188817.0
+     ],
+     [
+      2016,
+      24418613.0
+     ],
+     [
+      2017,
+      18673256.0
+     ],
+     [
+      2018,
+      17462844.0
+     ],
+     [
+      2019,
+      25199758.0
+     ],
+     [
+      2020,
+      30984299.0
+     ],
+     [
+      2021,
+      23725311.0
+     ],
+     [
+      2022,
+      32541018.0
+     ],
+     [
+      2023,
+      26393278.0
+     ]
+    ]
+   }
+  }
+ },
+ "c14-1.r3": {
+  "tool": "trend",
+  "params": {
+   "series": "VC.IDP.NWDS",
+   "desired": "decrease",
+   "target": null,
+   "target_reading": "Target 13.1 names no number; the series is classed by its rate, with a decrease read as the desired direction.",
+   "units": "aggregates"
+  },
+  "facts": {
+   "East Asia & Pacific trend": "regression",
+   "East Asia & Pacific rate": 0.01064,
+   "Europe & Central Asia trend": "regression",
+   "Europe & Central Asia rate": 0.85399,
+   "High income trend": "on track or target met",
+   "High income rate": -0.09668,
+   "Latin America & Caribbean trend": "regression",
+   "Latin America & Caribbean rate": 0.01423,
+   "Low income trend": "regression",
+   "Low income rate": 0.25683,
+   "Lower middle income trend": "on track or target met",
+   "Lower middle income rate": -0.06753,
+   "Middle East, North Africa, Afghanistan & Pakistan trend": "regression",
+   "Middle East, North Africa, Afghanistan & Pakistan rate": 0.09363,
+   "North America trend": "regression",
+   "North America rate": 0.22839,
+   "South Asia trend": "on track or target met",
+   "South Asia rate": -0.12123,
+   "Sub-Saharan Africa trend": "regression",
+   "Sub-Saharan Africa rate": 0.23582,
+   "Upper middle income trend": "regression",
+   "Upper middle income rate": 0.09633,
+   "World trend": "regression",
+   "World rate": 0.04065
+  },
+  "summary": "Trend to target of Internally displaced persons, new displacement associated with disasters (number of cases) (target none by 2030, decrease):\nEast Asia & Pacific: 8.305e+06 (2015) -> 9.039e+06 (2023); rate 0.0106; regression\nEurope & Central Asia: 5.678e+04 (2016) -> 4.275e+06 (2023); rate 0.8540; regression\nHigh income: 1.693e+06 (2015) -> 7.505e+05 (2023); rate -0.0967; on track or target met\nLatin America & Caribbean: 1.543e+06 (2015) -> 1.728e+06 (2023); rate 0.0142; regression\nLow income: 9.922e+05 (2015) -> 6.178e+06 (2023); rate 0.2568; regression\nLower middle income: 9.884e+06 (2015) -> 5.649e+06 (2023); rate -0.0675; on track or target met\nMiddle East, North Africa, Afghanistan & Pakistan: 1.213e+06 (2015) -> 2.482e+06 (2023); rate 0.0936; regression\nNorth America: 7.6e+04 (2015) -> 3.94e+05 (2023); rate 0.2284; regression\nSouth Asia: 6.878e+06 (2015) -> 2.446e+06 (2023); rate -0.1212; on track or target met\nSub-Saharan Africa: 1.108e+06 (2015) -> 6.03e+06 (2023); rate 0.2358; regression\nUpper middle income: 6.62e+06 (2015) -> 1.382e+07 (2023); rate 0.0963; regression\nWorld: 1.919e+07 (2015) -> 2.639e+07 (2023); rate 0.0407; regression\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "fern/analyst-1",
+  "replicated_by": "fernhill/analyst-2",
+  "figure": {
+   "kind": "lines",
+   "title": "Internally displaced persons, new displacement associated with disasters (number of cases)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2008,
+      24278485.0
+     ],
+     [
+      2009,
+      7382300.0
+     ],
+     [
+      2010,
+      19119550.0
+     ],
+     [
+      2011,
+      10107600.0
+     ],
+     [
+      2012,
+      10482800.0
+     ],
+     [
+      2013,
+      15612742.0
+     ],
+     [
+      2014,
+      11683477.0
+     ],
+     [
+      2015,
+      8304660.0
+     ],
+     [
+      2016,
+      16384753.0
+     ],
+     [
+      2017,
+      8602104.0
+     ],
+     [
+      2018,
+      9599768.0
+     ],
+     [
+      2019,
+      10003694.0
+     ],
+     [
+      2020,
+      12059683.0
+     ],
+     [
+      2021,
+      13723847.0
+     ],
+     [
+      2022,
+      10086154.0
+     ],
+     [
+      2023,
+      9038561.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2013,
+      149733.0
+     ],
+     [
+      2016,
+      56782.0
+     ],
+     [
+      2018,
+      38819.0
+     ],
+     [
+      2019,
+      106805.0
+     ],
+     [
+      2020,
+      237903.0
+     ],
+     [
+      2021,
+      276339.0
+     ],
+     [
+      2022,
+      106897.0
+     ],
+     [
+      2023,
+      4275239.0
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2008,
+      3492560.0
+     ],
+     [
+      2009,
+      984920.0
+     ],
+     [
+      2010,
+      8163600.0
+     ],
+     [
+      2011,
+      1014396.0
+     ],
+     [
+      2012,
+      873000.0
+     ],
+     [
+      2013,
+      354082.0
+     ],
+     [
+      2014,
+      1550762.0
+     ],
+     [
+      2015,
+      1543360.0
+     ],
+     [
+      2016,
+      1985880.0
+     ],
+     [
+      2017,
+      2713782.0
+     ],
+     [
+      2018,
+      420344.0
+     ],
+     [
+      2019,
+      597889.0
+     ],
+     [
+      2020,
+      2950810.0
+     ],
+     [
+      2021,
+      1019937.0
+     ],
+     [
+      2022,
+      1407573.0
+     ],
+     [
+      2023,
+      1728025.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2008,
+      165000.0
+     ],
+     [
+      2013,
+      464616.0
+     ],
+     [
+      2014,
+      806900.0
+     ],
+     [
+      2015,
+      1212730.0
+     ],
+     [
+      2016,
+      144088.0
+     ],
+     [
+      2017,
+      262500.0
+     ],
+     [
+      2018,
+      650707.0
+     ],
+     [
+      2019,
+      847320.0
+     ],
+     [
+      2020,
+      1219121.0
+     ],
+     [
+      2021,
+      338498.0
+     ],
+     [
+      2022,
+      8692944.0
+     ],
+     [
+      2023,
+      2481660.0
+     ]
+    ],
+    "North America": [
+     [
+      2008,
+      2022000.0
+     ],
+     [
+      2009,
+      1300.0
+     ],
+     [
+      2011,
+      52000.0
+     ],
+     [
+      2012,
+      901000.0
+     ],
+     [
+      2013,
+      308000.0
+     ],
+     [
+      2014,
+      39800.0
+     ],
+     [
+      2015,
+      76000.0
+     ],
+     [
+      2016,
+      1220000.0
+     ],
+     [
+      2017,
+      1666000.0
+     ],
+     [
+      2018,
+      1266000.0
+     ],
+     [
+      2019,
+      957000.0
+     ],
+     [
+      2020,
+      1741050.0
+     ],
+     [
+      2021,
+      633000.0
+     ],
+     [
+      2022,
+      690000.0
+     ],
+     [
+      2023,
+      394000.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2008,
+      7498000.0
+     ],
+     [
+      2009,
+      7027000.0
+     ],
+     [
+      2010,
+      2121000.0
+     ],
+     [
+      2011,
+      2654000.0
+     ],
+     [
+      2012,
+      9890600.0
+     ],
+     [
+      2013,
+      3641000.0
+     ],
+     [
+      2014,
+      4197000.0
+     ],
+     [
+      2015,
+      6877900.0
+     ],
+     [
+      2016,
+      3545640.0
+     ],
+     [
+      2017,
+      2811076.0
+     ],
+     [
+      2018,
+      2878020.0
+     ],
+     [
+      2019,
+      9310300.0
+     ],
+     [
+      2020,
+      8366120.0
+     ],
+     [
+      2021,
+      5155000.0
+     ],
+     [
+      2022,
+      4135370.0
+     ],
+     [
+      2023,
+      2446054.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2009,
+      1118590.0
+     ],
+     [
+      2010,
+      1692350.0
+     ],
+     [
+      2011,
+      603100.0
+     ],
+     [
+      2012,
+      5940720.0
+     ],
+     [
+      2013,
+      1595598.0
+     ],
+     [
+      2014,
+      651057.0
+     ],
+     [
+      2015,
+      1108287.0
+     ],
+     [
+      2016,
+      1081470.0
+     ],
+     [
+      2017,
+      2551842.0
+     ],
+     [
+      2018,
+      2609186.0
+     ],
+     [
+      2019,
+      3376750.0
+     ],
+     [
+      2020,
+      4409612.0
+     ],
+     [
+      2021,
+      2578690.0
+     ],
+     [
+      2022,
+      7422080.0
+     ],
+     [
+      2023,
+      6029739.0
+     ]
+    ],
+    "World": [
+     [
+      2008,
+      38240123.0
+     ],
+     [
+      2009,
+      16734280.0
+     ],
+     [
+      2010,
+      42350100.0
+     ],
+     [
+      2011,
+      15023796.0
+     ],
+     [
+      2012,
+      30148600.0
+     ],
+     [
+      2013,
+      22125771.0
+     ],
+     [
+      2014,
+      19119870.0
+     ],
+     [
+      2015,
+      19188817.0
+     ],
+     [
+      2016,
+      24418613.0
+     ],
+     [
+      2017,
+      18673256.0
+     ],
+     [
+      2018,
+      17462844.0
+     ],
+     [
+      2019,
+      25199758.0
+     ],
+     [
+      2020,
+      30984299.0
+     ],
+     [
+      2021,
+      23725311.0
+     ],
+     [
+      2022,
+      32541018.0
+     ],
+     [
+      2023,
+      26393278.0
+     ]
+    ]
+   },
+   "target": null
+  }
+ },
+ "c14-1.r4": {
+  "tool": "trend",
+  "params": {
+   "series": "VC.IDP.NWDS",
+   "desired": "decrease",
+   "target": null,
+   "target_reading": "Target 13.1 names no number; the series is classed by its rate, with a decrease read as the desired direction.",
+   "units": "countries"
+  },
+  "facts": {
+   "countries on track or target met": 74,
+   "population share on track or target met": 0.3231,
+   "countries moderate progress, but acceleration needed": 1,
+   "population share moderate progress, but acceleration needed": 0.0021,
+   "countries marginal progress, and significant acceleration needed": 1,
+   "population share marginal progress, and significant acceleration needed": 0.0008,
+   "countries stagnation": 0,
+   "population share stagnation": 0.0,
+   "countries regression": 106,
+   "population share regression": 0.674,
+   "countries assessed": 182
+  },
+  "summary": "Trend to target of Internally displaced persons, new displacement associated with disasters (number of cases) (target none by 2030, decrease):\ncountries by class: on track or target met: 74 (32.3% of their population); moderate progress, but acceleration needed: 1 (0.2% of their population); marginal progress, and significant acceleration needed: 1 (0.1% of their population); stagnation: 0 (0.0% of their population); regression: 106 (67.4% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "fern/analyst-1",
+  "replicated_by": "fernhill/analyst-2",
+  "figure": {
+   "kind": "lines",
+   "title": "Internally displaced persons, new displacement associated with disasters (number of cases)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2008,
+      24278485.0
+     ],
+     [
+      2009,
+      7382300.0
+     ],
+     [
+      2010,
+      19119550.0
+     ],
+     [
+      2011,
+      10107600.0
+     ],
+     [
+      2012,
+      10482800.0
+     ],
+     [
+      2013,
+      15612742.0
+     ],
+     [
+      2014,
+      11683477.0
+     ],
+     [
+      2015,
+      8304660.0
+     ],
+     [
+      2016,
+      16384753.0
+     ],
+     [
+      2017,
+      8602104.0
+     ],
+     [
+      2018,
+      9599768.0
+     ],
+     [
+      2019,
+      10003694.0
+     ],
+     [
+      2020,
+      12059683.0
+     ],
+     [
+      2021,
+      13723847.0
+     ],
+     [
+      2022,
+      10086154.0
+     ],
+     [
+      2023,
+      9038561.0
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2013,
+      149733.0
+     ],
+     [
+      2016,
+      56782.0
+     ],
+     [
+      2018,
+      38819.0
+     ],
+     [
+      2019,
+      106805.0
+     ],
+     [
+      2020,
+      237903.0
+     ],
+     [
+      2021,
+      276339.0
+     ],
+     [
+      2022,
+      106897.0
+     ],
+     [
+      2023,
+      4275239.0
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2008,
+      3492560.0
+     ],
+     [
+      2009,
+      984920.0
+     ],
+     [
+      2010,
+      8163600.0
+     ],
+     [
+      2011,
+      1014396.0
+     ],
+     [
+      2012,
+      873000.0
+     ],
+     [
+      2013,
+      354082.0
+     ],
+     [
+      2014,
+      1550762.0
+     ],
+     [
+      2015,
+      1543360.0
+     ],
+     [
+      2016,
+      1985880.0
+     ],
+     [
+      2017,
+      2713782.0
+     ],
+     [
+      2018,
+      420344.0
+     ],
+     [
+      2019,
+      597889.0
+     ],
+     [
+      2020,
+      2950810.0
+     ],
+     [
+      2021,
+      1019937.0
+     ],
+     [
+      2022,
+      1407573.0
+     ],
+     [
+      2023,
+      1728025.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2008,
+      165000.0
+     ],
+     [
+      2013,
+      464616.0
+     ],
+     [
+      2014,
+      806900.0
+     ],
+     [
+      2015,
+      1212730.0
+     ],
+     [
+      2016,
+      144088.0
+     ],
+     [
+      2017,
+      262500.0
+     ],
+     [
+      2018,
+      650707.0
+     ],
+     [
+      2019,
+      847320.0
+     ],
+     [
+      2020,
+      1219121.0
+     ],
+     [
+      2021,
+      338498.0
+     ],
+     [
+      2022,
+      8692944.0
+     ],
+     [
+      2023,
+      2481660.0
+     ]
+    ],
+    "North America": [
+     [
+      2008,
+      2022000.0
+     ],
+     [
+      2009,
+      1300.0
+     ],
+     [
+      2011,
+      52000.0
+     ],
+     [
+      2012,
+      901000.0
+     ],
+     [
+      2013,
+      308000.0
+     ],
+     [
+      2014,
+      39800.0
+     ],
+     [
+      2015,
+      76000.0
+     ],
+     [
+      2016,
+      1220000.0
+     ],
+     [
+      2017,
+      1666000.0
+     ],
+     [
+      2018,
+      1266000.0
+     ],
+     [
+      2019,
+      957000.0
+     ],
+     [
+      2020,
+      1741050.0
+     ],
+     [
+      2021,
+      633000.0
+     ],
+     [
+      2022,
+      690000.0
+     ],
+     [
+      2023,
+      394000.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2008,
+      7498000.0
+     ],
+     [
+      2009,
+      7027000.0
+     ],
+     [
+      2010,
+      2121000.0
+     ],
+     [
+      2011,
+      2654000.0
+     ],
+     [
+      2012,
+      9890600.0
+     ],
+     [
+      2013,
+      3641000.0
+     ],
+     [
+      2014,
+      4197000.0
+     ],
+     [
+      2015,
+      6877900.0
+     ],
+     [
+      2016,
+      3545640.0
+     ],
+     [
+      2017,
+      2811076.0
+     ],
+     [
+      2018,
+      2878020.0
+     ],
+     [
+      2019,
+      9310300.0
+     ],
+     [
+      2020,
+      8366120.0
+     ],
+     [
+      2021,
+      5155000.0
+     ],
+     [
+      2022,
+      4135370.0
+     ],
+     [
+      2023,
+      2446054.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2009,
+      1118590.0
+     ],
+     [
+      2010,
+      1692350.0
+     ],
+     [
+      2011,
+      603100.0
+     ],
+     [
+      2012,
+      5940720.0
+     ],
+     [
+      2013,
+      1595598.0
+     ],
+     [
+      2014,
+      651057.0
+     ],
+     [
+      2015,
+      1108287.0
+     ],
+     [
+      2016,
+      1081470.0
+     ],
+     [
+      2017,
+      2551842.0
+     ],
+     [
+      2018,
+      2609186.0
+     ],
+     [
+      2019,
+      3376750.0
+     ],
+     [
+      2020,
+      4409612.0
+     ],
+     [
+      2021,
+      2578690.0
+     ],
+     [
+      2022,
+      7422080.0
+     ],
+     [
+      2023,
+      6029739.0
+     ]
+    ],
+    "World": [
+     [
+      2008,
+      38240123.0
+     ],
+     [
+      2009,
+      16734280.0
+     ],
+     [
+      2010,
+      42350100.0
+     ],
+     [
+      2011,
+      15023796.0
+     ],
+     [
+      2012,
+      30148600.0
+     ],
+     [
+      2013,
+      22125771.0
+     ],
+     [
+      2014,
+      19119870.0
+     ],
+     [
+      2015,
+      19188817.0
+     ],
+     [
+      2016,
+      24418613.0
+     ],
+     [
+      2017,
+      18673256.0
+     ],
+     [
+      2018,
+      17462844.0
+     ],
+     [
+      2019,
+      25199758.0
+     ],
+     [
+      2020,
+      30984299.0
+     ],
+     [
+      2021,
+      23725311.0
+     ],
+     [
+      2022,
+      32541018.0
+     ],
+     [
+      2023,
+      26393278.0
+     ]
+    ]
+   },
+   "target": null
+  }
+ },
+ "c14-1.r5": {
+  "tool": "breaks",
+  "params": {
+   "series": "VC.IDP.NWDS",
+   "unit": "WLD"
+  },
+  "facts": {
+   "mean annual change 2009-2023": -789789.66667
+  },
+  "summary": "Breaks in the annual change of Internally displaced persons, new displacement associated with disasters (number of cases) for World: none; segments: 2009-2023 mean change -7.898e+05",
+  "by": "fernhill/analyst-2",
+  "replicated_by": null,
+  "figure": {
+   "kind": "lines",
+   "title": "Internally displaced persons, new displacement associated with disasters (number of cases), World",
+   "series": {
+    "World": [
+     [
+      2008,
+      38240123.0
+     ],
+     [
+      2009,
+      16734280.0
+     ],
+     [
+      2010,
+      42350100.0
+     ],
+     [
+      2011,
+      15023796.0
+     ],
+     [
+      2012,
+      30148600.0
+     ],
+     [
+      2013,
+      22125771.0
+     ],
+     [
+      2014,
+      19119870.0
+     ],
+     [
+      2015,
+      19188817.0
+     ],
+     [
+      2016,
+      24418613.0
+     ],
+     [
+      2017,
+      18673256.0
+     ],
+     [
+      2018,
+      17462844.0
+     ],
+     [
+      2019,
+      25199758.0
+     ],
+     [
+      2020,
+      30984299.0
+     ],
+     [
+      2021,
+      23725311.0
+     ],
+     [
+      2022,
+      32541018.0
+     ],
+     [
+      2023,
+      26393278.0
+     ]
+    ]
+   }
+  }
+ }
+}

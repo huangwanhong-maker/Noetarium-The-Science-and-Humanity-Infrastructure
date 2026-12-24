@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 1", "what": "The section asks for 'the aggregation rule' but the results already show it: the seven regional mammal counts of 2018 in c16-3.k1 sum to 3,422, close to the World entry of 3,434, so the aggregates are sums of national counts and a species found in several countries is counted in each. Say so plainly: the World figures are tallies of national listings, not counts of distinct species."},
+  {"severity": "minor", "where": "paragraph 3", "what": "East Asia & Pacific's threatened higher plants go from 3,799 to 7,598, exactly double. An exact doubling across a region is more likely a feature of compilation than of assessment; flag it as a figure to verify with the custodian before reading it as new listings or rising risk."},
+  {"severity": "minor", "where": "paragraph 7", "what": "Target 15.5 set 2020 as the date to protect and prevent the extinction of threatened species; the section should say that the date has passed and that the shelf holds no snapshot at 2020 (only 2017 for the world and 2018 and 2022 for countries)."}
+ ]}

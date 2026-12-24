@@ -1,0 +1,93 @@
+{
+ "digest": "0fe1f6c12ddc2c81",
+ "body": {
+  "text": "A common year gives a clearer comparison than simply taking the newest value in each series. In 2023 the World estimates were US$952,073,859,538 in net foreign direct investment inflows, US$803,994,673,017 in personal remittances received and US$259,484,140,625 in net official development assistance received. All are expressed in current United States dollars. This ordering concerns published global amounts, with different coverage and accounting rules. It does not mean that a government can substitute private investment or remittances dollar for dollar for a grant financing a public service.\n\nForeign direct investment represents a cross-border investor's lasting interest in an enterprise and can include equity, reinvested earnings and associated lending. A net inflow can reflect investment in new capacity, the purchase of an existing enterprise or changes in financial positions within a group. The annual total gives no general estimate of new public infrastructure, employment created or benefits retained in the recipient economy. Some investment generates future payments to the investor. Assessing its development contribution requires evidence on the project, productive activity, terms, taxation and impacts on workers and surrounding communities.\n\nPersonal remittances concern income and transfers associated with people and households. A recipient may use a payment for immediate needs, to maintain a home or business, or to meet education and health costs. These decisions are generally private. A remittance amount reported in a balance of payments is not a government revenue receipt or an allocation to a particular goal. Its economic significance also depends on how many households receive money, what it costs to send and receive, and whether exchange arrangements or payment delays reduce its purchasing power. A large national amount can coexist with concentrated access to the benefits.\n\nOfficial development assistance has a public development purpose and may include grants and concessional flows. The recipient series is net and does not represent all finance committed in a year. Recipients can be governments, organisations or projects, and the way resources can be spent depends on the instrument. This makes official assistance relevant to activities with low commercial returns or strong public benefits. It does not guarantee that every disbursement reached its intended population. Project and budget records are necessary to identify beneficiaries and results. Comparing the aggregate with private flows answers a scale question while leaving their uses and effectiveness distinct.\n\nThe pattern can differ across income groups. In 2015 the Low income group recorded US$13,596,941,859 in net direct investment, US$11,181,593,876 in remittances and US$30,956,185,287 in net official assistance. Assistance exceeded either private flow for this group at that common date, reversing its position in the later global comparison. The global amounts cover economies outside the principal assistance recipient population. They therefore make a poor guide to the mix available in a particular group. Comparing flows on the same dates and for the same group is essential before proposing an alternative source of finance.\n\nThe later private-flow figures give a further perspective. In 2025 the World direct investment series reported US$1,800,206,355,376, while remittances reached US$925,552,766,003. The official assistance series stops earlier, so a comparison for that later year lacks a matching aid observation. These are nominal flows and can change with exchange rates, price levels, business transactions and reporting revisions. Large movements in investment between years can be driven by particular transactions. A country planning public expenditure needs a view of stability and control over funds as well as their reported size.\n\nCoverage is another difference. The direct investment series reported 200 countries in 2025, against 132 for current-dollar remittances. In 2023 the assistance series covered 136 countries. These counts should accompany the amounts. They do not show whether the countries absent account for a substantial share of flows, and eligibility for assistance differs from the scope of direct investment reporting. A comparable-country analysis could focus on places with observations in all series, while preserving the published totals separately so readers can see how much the restriction changes the comparison.\n\nTransfer costs are an explicit part of the goals. The target seeks an average cost below three per cent and elimination of corridors with costs above five per cent. The shelf has average prices for sending money to particular recipient countries, with 93 country observations in 2023 and no World level in the result. Its reported receiving-country average was 7.65% for Bangladesh and 3.86% for Kenya in that year. These examples concern the sending routes and services represented in each destination's average. They cannot establish a global transaction-weighted mean or identify all corridors exceeding the upper threshold.\n\nA corridor is defined by a sending and receiving location, and its costs can differ by service provider, transfer amount, speed and collection method. An average for a recipient country can therefore conceal a high-cost route even where the mean is low. A meaningful monitoring table should state the transfer size, fee, exchange-rate margin and any mandatory recipient charge. It should distinguish advertised costs from those actually paid, and identify the weights used to combine providers or corridors. Otherwise a fall in the average could reflect a change in the mix of quoted services while the cost faced by a particular migrant remains unchanged.\n\nGovernments can bring the evidence together without treating private finance as a public budget. Investment agencies can identify the economic activities and terms associated with direct investment; central banks can publish remittance channels and transaction costs; and aid agencies can reconcile disbursements with recipient programmes. Reporting each on shared dates with clear coverage would identify where additional resources are genuinely available and who can decide how they are used. It would also help distinguish changes in flows from changes in the price paid to transfer them. Those distinctions matter both to a finance ministry assessing a programme and to a household deciding how to receive a payment.\n\nPublishing successive revisions to each series would also help users reconstruct the financing information available when a decision was made. An apparent new source of funds can sometimes be a changed estimate of a past transaction, with no additional cash available for a current project.",
+  "claims": [
+   {
+    "fact": "c27-3.k9: base_value",
+    "value": "952,073,859,538"
+   },
+   {
+    "fact": "c27-3.k10: base_value",
+    "value": "803,994,673,017"
+   },
+   {
+    "fact": "c27-3.k3: World 2023",
+    "value": "259,484,140,625"
+   },
+   {
+    "fact": "c27-3.k1: Low income 2015",
+    "value": "13,596,941,859"
+   },
+   {
+    "fact": "c27-3.k2: Low income 2015",
+    "value": "11,181,593,876"
+   },
+   {
+    "fact": "c27-3.k3: Low income 2015",
+    "value": "30,956,185,287"
+   },
+   {
+    "fact": "c27-3.k1: World 2025",
+    "value": "1,800,206,355,376"
+   },
+   {
+    "fact": "c27-3.k2: World 2025",
+    "value": "925,552,766,003"
+   },
+   {
+    "fact": "c27-3.k5: countries reporting 2025",
+    "value": "200"
+   },
+   {
+    "fact": "c27-3.k6: countries reporting 2025",
+    "value": "132"
+   },
+   {
+    "fact": "c27-3.k7: countries reporting 2023",
+    "value": "136"
+   },
+   {
+    "fact": "c27-3.k4: countries reporting 2023",
+    "value": "93"
+   },
+   {
+    "fact": "c27-3.k11: latest_value",
+    "value": "7.65"
+   },
+   {
+    "fact": "c27-3.k12: latest_value",
+    "value": "3.86"
+   }
+  ],
+  "figures": [
+   "c27-3.k1",
+   "c27-3.k2",
+   "c27-3.k3"
+  ],
+  "gaps": "World balances use different coverage and eligibility, and assistance stops before the newest private-flow series. Investment and remittance data do not identify purposes or beneficiaries. Recipient-country cost averages do not reveal every corridor or provide a global transaction-weighted mean.",
+  "series": [
+   "BX.KLT.DINV.CD.WD",
+   "BX.TRF.PWKR.CD.DT",
+   "DT.ODA.ODAT.CD",
+   "SI.RMT.COST.IB.ZS"
+  ],
+  "proposals": [
+   "Statistical offices should publish same-year comparisons for a common set of recipient countries alongside the full investment, remittance and assistance totals.",
+   "Central banks and transfer regulators should publish corridor and provider charges, exchange margins and transfer sizes to test the cost targets directly.",
+   "Finance ministries should identify who controls each flow and its use before treating private inflows as an alternative to assistance for public services."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1002,
+  "claims": 14
+ }
+}

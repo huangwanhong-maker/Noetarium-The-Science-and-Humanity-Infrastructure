@@ -1,0 +1,116 @@
+{
+ "text": "Protected areas covered 14.21% of the world's territorial waters in 2020, above the target threshold of one tenth by its deadline. The recorded share had risen from 9.01% in 2015 to 11.41% in 2016. Later gains were uneven. The share slipped to 13.47% in 2021 before reaching 17.46% in 2025. The guild's change-point analysis puts the final year's increase at 3.45 percentage points, compared with an average of 0.65 points a year over the preceding segment. Most of the net rise after the deadline occurred in that final year. East Asia & Pacific also experienced a marked jump, from 15.98% in 2024 to the regional endpoint reported below. A decomposition by territorial-water area would be needed to quantify each region's contribution to the world change.\n\nThe unit of account matters for that conclusion. The target calls for the conservation of coastal and marine areas in accordance with law and on the basis of the best available science. The indicator records the share of territorial waters classified as protected. A designation contributes area to the numerator. To judge how well the designation conserves a reef, a seagrass bed or an offshore ecosystem would require observations within its boundaries. A map of an extensive protected area could coexist with little protection for a particular habitat. The world observation answers the spatial coverage part of the target within the geographical domain the series measures.\n\nThe regional record shows how different the history behind that world result can be. Latin America & Caribbean moved from 2.97% to 22.24%. East Asia & Pacific began the period above the threshold and finished at 24.08%. North America began at 16.49% and ended at 14.63%. Its share fell across these endpoints while remaining above the benchmark at both. A fall in a reported share could accompany changes in the underlying boundaries or their treatment. Its cause would have to be established from the designation records and the area used as denominator.\n\nAt the other end of the regional distribution, South Asia reached 0.43% at the final observation. Sub-Saharan Africa finished at 7.08%. Regional figures express shares of the waters in their respective aggregates. A reader asking where additional designation would benefit a threatened species would need its range and the boundaries of existing sites. The same additional area could have different ecological value depending on location, habitat and continuity with areas already conserved.\n\nReporting was comparatively sustained. In the baseline year 168 countries reported, compared with 173 in the deadline year and 174 at the end. These counts establish the number of national observations available to the comparison. They give each reporter the same standing in a count, although countries have very different areas of territorial water. A world share therefore cannot serve as a tally of national successes, and the countries present can change between years.\n\nA separate guild result asks how far apart the national shares were when each country's value was weighted by its population. The Gini coefficient moved from 0.711 to 0.672. On this measure relative dispersion narrowed while considerable differences remained. Population weights attach greater influence to the shares of larger populations. They give no indication of the distribution of protected square kilometres among coastal states. The same countries can look more similar by this measure while their protected waters remain very different in extent.\n\nThe growth comparison to the deadline supplies another perspective. Among 132 countries with positive shares at both endpoints, the median compound annual growth rate was 0%. The comparison excludes 42 cases without the positive endpoint values needed for the calculation. In particular, a country making its first designation from a zero baseline cannot have a conventional compound growth rate from that baseline. Its contribution can still be visible in the level series. An unchanged median rate in this selected set and a rising world coverage share answer different and compatible questions. For the middle of the measured national growth distribution, the endpoint change was effectively zero. The countries excluded from that comparison and the weights implicit in the area aggregate preclude an attribution of the world increase to a particular minority.\n\nThe area threshold is thus a useful point at which to ask a further question about sites. Where an authority reports a new designation, the underlying record could identify the legal instrument, boundary, date of effect, protected features and management responsibilities. Where a share changes after the deadline, a dated series of boundaries would allow analysts to distinguish a newly protected site from a revised calculation. Publishing those records alongside the area totals would make the numerical record more informative for the conservation objective that gave rise to it.",
+ "claims": [
+  {
+   "fact": "c15-1.r1: World 2015",
+   "value": "9.01%"
+  },
+  {
+   "fact": "c15-1.r1: World 2025",
+   "value": "17.46%"
+  },
+  {
+   "fact": "c15-1.r1: Latin America & Caribbean 2015",
+   "value": "2.97%"
+  },
+  {
+   "fact": "c15-1.r1: Latin America & Caribbean 2025",
+   "value": "22.24%"
+  },
+  {
+   "fact": "c15-1.r1: East Asia & Pacific 2025",
+   "value": "24.08%"
+  },
+  {
+   "fact": "c15-1.r1: North America 2015",
+   "value": "16.49%"
+  },
+  {
+   "fact": "c15-1.r1: North America 2025",
+   "value": "14.63%"
+  },
+  {
+   "fact": "c15-1.r1: South Asia 2025",
+   "value": "0.43%"
+  },
+  {
+   "fact": "c15-1.r1: Sub-Saharan Africa 2025",
+   "value": "7.08%"
+  },
+  {
+   "fact": "c15-1.r2: countries reporting 2015",
+   "value": "168"
+  },
+  {
+   "fact": "c15-1.r2: countries reporting 2020",
+   "value": "173"
+  },
+  {
+   "fact": "c15-1.r2: countries reporting 2025",
+   "value": "174"
+  },
+  {
+   "fact": "c15-1.r3: gini 2015",
+   "value": "0.711"
+  },
+  {
+   "fact": "c15-1.r3: gini 2025",
+   "value": "0.672"
+  },
+  {
+   "fact": "c15-1.k2: countries_with_both_years",
+   "value": "132"
+  },
+  {
+   "fact": "c15-1.k2: median_cagr_pct",
+   "value": "0%"
+  },
+  {
+   "fact": "c15-1.k2: countries_skipped",
+   "value": "42"
+  },
+  {
+   "fact": "c15-1.k4: base_value",
+   "value": "14.21%"
+  },
+  {
+   "fact": "c15-1.k3: base_value",
+   "value": "11.41%"
+  },
+  {
+   "fact": "c15-1.k5: base_value",
+   "value": "13.47%"
+  },
+  {
+   "fact": "c15-1.r5: mean annual change 2025-2025",
+   "value": "3.45"
+  },
+  {
+   "fact": "c15-1.r5: mean annual change 2014-2024",
+   "value": "0.65"
+  },
+  {
+   "fact": "c15-1.k6: base_value",
+   "value": "15.98%"
+  }
+ ],
+ "series": [
+  "ER.MRN.PTMR.ZS"
+ ],
+ "figures": [
+  "c15-1.r1",
+  "c15-1.r3"
+ ],
+ "proposals": [
+  "Coastal authorities should publish dated site boundaries and the territorial-water denominator alongside reported shares, so readers can trace changes such as the decline between the North America endpoints.",
+  "Custodian agencies should report management and habitat observations alongside designation coverage, beginning with indicators whose geographical scope can be matched to the sites.",
+  "Statistical offices should present the distribution of national protection shares alongside the area aggregate, preserving countries with a zero baseline in level comparisons."
+ ],
+ "gaps": "The territorial-water series omits marine areas beyond its denominator. Designated area provides no direct measure of enforcement, biodiversity condition, habitat representation or effectiveness. Country coverage varies, and the endpoint growth comparison excludes zero or missing values.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

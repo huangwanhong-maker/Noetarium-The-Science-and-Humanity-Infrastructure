@@ -1,0 +1,72 @@
+{
+ "digest": "32a13d1120c9267d",
+ "body": {
+  "text": "In 2022, 23.2% of the world's urban population lived in slums. The denominator matters. The figure describes people within the urban population, so it cannot be read as the share of all residents of a country or as the proportion of urban land occupied by informal settlements. Nor does a fall in the share ensure that fewer people live in these conditions. The urban population itself may be growing. A housing ministry interested in the number of homes requiring investment needs an urban population estimate for the same reference period and geography, alongside information about the households those homes accommodate.\n\nThe world's earlier observation was 19.7% in 2018. The increase between the available observations deserves attention. Its interpretation depends partly on who was measured in each year. The coverage results replicated by the guild count 165 reporting countries at the earlier date and 181 at the later one. A composition change can alter a published aggregate even if conditions in some individual countries have improved. The difference between the two observations therefore describes the record as published. Estimating the change experienced within a constant set of countries would require matching their observations and population weights across the interval.\n\nSome geographical comparisons can be made for the same year. In 2022 the reported share was 53.7% in Sub-Saharan Africa and 18.9% in Latin America & Caribbean. These regional summaries indicate very different scales of housing need in relation to the urban populations of the two regions. Neither supplies a typical value for a city. A regional percentage gives much more weight to places with many urban residents than a simple count of cities above a threshold would give. It also pools communities with quite different housing markets, service provision and land arrangements. Selecting a particular neighbourhood for upgrading requires information at that scale.\n\nThe target calls for adequate, safe and affordable housing and basic services for all, alongside slum upgrading. The guild used a declining slum share as a directional reading of that commitment. It did not set a numerical destination for the series. Of the 152 countries with enough observations for the trend exercise, 46 fell in its fastest favourable class and 44 in its regression class. These labels describe the rate and direction of change in the observed share. Even the strongest classification leaves open whether housing is affordable, whether tenure is secure, and how many households still lack a particular service. The country tally gives each assessed country equal weight, whereas the world share describes residents.\n\nThe guild also compared the initial share with subsequent annual change among countries observed at both ends of an interval. Its convergence exercise covered 162 countries between 2016 and 2022. The estimated relationship suggested larger declines or smaller increases where initial shares were higher, although the estimate was too uncertain to distinguish the slope from zero at conventional levels. The spread relative to the mean was nearly unchanged. Neither result supports an expectation that high initial deprivation will resolve itself. A common direction for policy can coexist with a wide range of local trajectories, and a slope fitted across countries says little about any one settlement.\n\nAn upgrading programme can use the national series as an entry point for investigation. Where the fraction falls, officials still need to establish whether existing residents gained water, sanitation, secure accommodation or more living space. Changes in settlement boundaries or residential displacement can alter the population represented in a survey. A local record that follows households and reports the basis for classifying dwellings would help distinguish these cases. Where the fraction rises, service agencies can use settlement-level data to identify the most prevalent deficits and whether they occur together. The national observation alone cannot select between water connections, repairs to housing, or interventions on the cost of tenure.\n\nFor public reporting, the annual release should state the date of the underlying housing observation. The coverage series has both densely reported rounds and intervening years with very few returns. Treating an intervening blank as a continuation of the previous value would give a false impression of steady measurement. Showing each observed point, its population denominator and the date at which settlement definitions changed would let readers judge which comparisons are credible and where a fresh housing survey would make the greatest difference.",
+  "claims": [
+   {
+    "fact": "c12-1.k1: World 2022",
+    "value": "23.2"
+   },
+   {
+    "fact": "c12-1.k1: World 2018",
+    "value": "19.7"
+   },
+   {
+    "fact": "c12-1.r1: countries reporting 2018",
+    "value": "165"
+   },
+   {
+    "fact": "c12-1.r1: countries reporting 2022",
+    "value": "181"
+   },
+   {
+    "fact": "c12-1.k1: Sub-Saharan Africa 2022",
+    "value": "53.7"
+   },
+   {
+    "fact": "c12-1.k1: Latin America & Caribbean 2022",
+    "value": "18.9"
+   },
+   {
+    "fact": "c12-1.r2: countries assessed",
+    "value": "152"
+   },
+   {
+    "fact": "c12-1.r2: countries on track or target met",
+    "value": "46"
+   },
+   {
+    "fact": "c12-1.r2: countries regression",
+    "value": "44"
+   },
+   {
+    "fact": "c12-1.r3: countries",
+    "value": "162"
+   }
+  ],
+  "figures": [
+   "c12-1.k1",
+   "c12-1.r2"
+  ],
+  "gaps": "The aggregate covers reporting countries in irregular rounds. It gives no household history, rent burden, tenure status or breakdown of particular service failures. Different definitions of urban boundaries and changes in the set of reporting countries limit comparisons over time.",
+  "series": [
+   "EN.POP.SLUM.UR.ZS"
+  ],
+  "proposals": [
+   "National statistical offices should publish the urban population denominator and a comparable-country change alongside the slum share, since the two world observations draw on different reporting counts.",
+   "Municipal housing departments should link settlement surveys to upgrading records and track the housing conditions of original residents after relocation, since the national share cannot establish which households benefited."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 715,
+  "claims": 10
+ }
+}

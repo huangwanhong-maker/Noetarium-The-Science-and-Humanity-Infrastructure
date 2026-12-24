@@ -1,0 +1,112 @@
+{
+ "digest": "e31862fba1e49a3a",
+ "body": {
+  "text": "Sub-Saharan Africa's poverty rate changed little across the available endpoints, the proportion of people experiencing undernourishment rose, and the estimated mortality burden around childbirth and in early childhood declined. The international poverty headcount was 45.4% in 2015 and 45.0% in 2024. Undernourishment increased from 18.4% to 22.3% over the same dates. Neither series directly observes the families contributing to the mortality estimates. Their contrasting directions pose a question about different aspects of living conditions, without offering a single explanation for the pattern.\n\nThe international poverty line used by the shelf is three dollars per person per day in purchasing power parity terms, based on the twenty twenty-one price comparison. The original goal text uses an earlier dollar line. Changing the dollar amount and the purchasing power benchmark can change the classification of households even when no household's standard of living changes. A comparison over time must therefore keep the definition consistent, clarify the surveys and adjustments used and distinguish the international benchmark from a national poverty line. The figures quoted here come from the same shelf indicator at both dates.\n\nA headcount estimates the proportion of people with measured resources below the line. A small decline in the regional share does not establish a decline in the absolute number of poor residents. Population change can alter the count even with little change in the percentage. Nor does the headcount show how far below the benchmark the poorest families live. A transfer can materially increase consumption for a household that remains below the line without affecting the indicator at all. To assess programme reach and adequacy, governments need evidence on the distribution of resources, the shortfall relative to relevant costs and the number of people in each group.\n\nIn 2024 the World poverty share was 10.1%, far below the Sub-Saharan Africa estimate. The national reporting series worldwide shows 26 observations in that year and 4 in the following year. These global counts do not describe the share of the regional population interviewed in either year. A regional estimate can use surveys taken at differing dates and aligned to a common reference year. To assess whether a small movement across endpoints represents a robust change in living standards, the analyst needs survey vintages, information on revisions and uncertainty around the regional estimate.\n\nUndernourishment is estimated on a population basis and concerns habitual dietary energy intake. Its rise in this region contrasts with the near stability of the World estimate, which reached 8.1% at the closing date. The indicator identifies a persistent form of insufficient food energy. It does not identify the timing of an acute emergency, the micronutrient content of diets or the individual households who skipped meals. A local food security response requires information about recent access, prices, livelihoods and nutrition conditions in the areas affected. Regional evidence establishes the need for investigation and gives scale to the problem across reporting populations.\n\nFor maternal mortality the regional modelled ratio declined from 593 maternal deaths per hundred thousand live births in 2015 to 448 in 2023. The corresponding World estimate was 197 at the end of the regional series. Expressing maternal deaths relative to live births allows meaningful comparison across populations with different numbers of births. It does not give the lifetime probability of maternal death, which also depends on exposure to pregnancy across a woman's life. The change in the ratio similarly cannot establish the change in the absolute number of maternal deaths without the corresponding number of births.\n\nThe maternal mortality target specifies a global benchmark, while the regional ratio describes a particular geographical population. The decline moves in the intended direction yet leaves a sizeable burden. Interpreting differences across years requires attention to uncertainty around modelled estimates and changes in death registration. A new effort to identify deaths related to pregnancy can increase the recognised number even as services improve. An audit of the clinical and social circumstances of deaths would supply information about barriers to timely care, referrals and service quality. The regional ratio alone cannot attribute the decline to any one service or policy.\n\nChild mortality also declined. The under-five mortality rate fell from 85.0 per thousand live births in 2015 to 71.2 in 2024. The neonatal rate fell from 29.2 to 26.6 per thousand live births over the same interval. Neonatal deaths occur within the earliest part of the under-five age span. Adding the two rates would double count a period of risk. Their separate trajectories can instead inform different lines of enquiry, including care around birth and the conditions facing children during subsequent infancy and early childhood.\n\nThe World under-five rate reached 37.4 per thousand live births in 2024, and the World neonatal rate was 17.2. Both regional levels remained higher than those world figures. The targets for neonatal and under-five survival apply to individual countries, so a regional aggregate cannot determine how many countries have met their benchmarks. Nor does it distinguish deaths that a particular intervention could have prevented. Those questions require country trajectories, age-specific causes of death and information about coverage and quality of care. A country with a national decline may still include communities with persistently high mortality.\n\nThe population denominators explain why it would be misleading to arrange poverty, hunger and mortality in a single ranking of severity. Poverty and undernourishment are proportions of the general population under different definitions. Maternal mortality uses a live-birth denominator and an outcome affecting women during or after pregnancy. Child mortality concerns survival of children born alive. A family experiencing one deprivation can experience others, so adding the populations would count some people or households several times. Estimating overlapping need calls for representative observations linked at the household or geographic level, with protections appropriate to sensitive health and financial information.\n\nThere is also a timing distinction. Nutrition and poverty estimates have a regional observation for 2024, while the maternal mortality series stops in 2023. The national coverage of the modelled maternal series reaches 194 countries worldwide in its final year. That count does not imply complete civil registration in those countries. Modelled estimates can incorporate surveys and other evidence and can be revised when new records arrive. A statistical release should identify its uncertainty, major data inputs and the latest year with sufficiently complete registration. This would help readers distinguish change in estimated mortality from change in the ability to count deaths accurately.\n\nFor services, a joint regional reading is useful if it leads to better questions. Local health authorities could compare the geographic distribution of access to childbirth care with mortality estimates and investigate areas in which women cannot reach referrals promptly. Food and social protection agencies could examine whether programmes reach households facing prolonged dietary energy deficits even when those households sit above an income eligibility line. Such comparisons should use compatible population estimates, local knowledge and sufficiently detailed service records. A regional association alone would not show that the same families experienced a given service shortfall or that a particular programme altered mortality.\n\nThe next reporting cycle could improve the account by publishing recent household survey dates, the basis for aligning poverty observations, and the uncertainty of modelled mortality and undernourishment estimates. A public table could show the most recent common date alongside later observations available for only one outcome. National reporting could distinguish missing observations from measured zeroes and identify administrative areas where poor registration limits interpretation. These changes would make the observed divergence between poverty, hunger and survival easier to interrogate and support decisions about which statistical and service gaps require attention first.\n\nA further practical step is to preserve comparable older estimates when revised population or birth denominators are introduced. A change in the assumed number of births can move a mortality ratio independently of a new observation on deaths. Similarly, revised price comparisons can move a poverty estimate independently of a new household interview. Accompanying both revisions with a short reconciliation would allow readers to separate changes in the evidence base from changes in the conditions the goals seek to improve.",
+  "claims": [
+   {
+    "fact": "c25-1.k1: Sub-Saharan Africa 2015",
+    "value": "45.4"
+   },
+   {
+    "fact": "c25-1.k1: Sub-Saharan Africa 2024",
+    "value": "45.0"
+   },
+   {
+    "fact": "c25-1.k3: Sub-Saharan Africa 2015",
+    "value": "18.4"
+   },
+   {
+    "fact": "c25-1.k3: Sub-Saharan Africa 2024",
+    "value": "22.3"
+   },
+   {
+    "fact": "c25-1.k1: World 2024",
+    "value": "10.1"
+   },
+   {
+    "fact": "c25-1.k2: countries reporting 2024",
+    "value": "26"
+   },
+   {
+    "fact": "c25-1.k2: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c25-1.k3: World 2024",
+    "value": "8.1"
+   },
+   {
+    "fact": "c25-1.k5: Sub-Saharan Africa 2015",
+    "value": "593"
+   },
+   {
+    "fact": "c25-1.k5: Sub-Saharan Africa 2023",
+    "value": "448"
+   },
+   {
+    "fact": "c25-1.k5: World 2023",
+    "value": "197"
+   },
+   {
+    "fact": "c25-1.k7: Sub-Saharan Africa 2015",
+    "value": "85.0"
+   },
+   {
+    "fact": "c25-1.k7: Sub-Saharan Africa 2024",
+    "value": "71.2"
+   },
+   {
+    "fact": "c25-1.k9: Sub-Saharan Africa 2015",
+    "value": "29.2"
+   },
+   {
+    "fact": "c25-1.k9: Sub-Saharan Africa 2024",
+    "value": "26.6"
+   },
+   {
+    "fact": "c25-1.k7: World 2024",
+    "value": "37.4"
+   },
+   {
+    "fact": "c25-1.k9: World 2024",
+    "value": "17.2"
+   },
+   {
+    "fact": "c25-1.k6: countries reporting 2023",
+    "value": "194"
+   }
+  ],
+  "figures": [
+   "c25-1.k1",
+   "c25-1.k3",
+   "c25-1.k7"
+  ],
+  "gaps": "The series do not identify overlapping deprivation, causal relationships, individual-country attainment or deaths preventable by a particular programme. Survey years and denominators differ, and regional estimates can use modelled or aligned inputs where current direct observations are unavailable.",
+  "series": [
+   "SI.POV.DDAY",
+   "SN.ITK.DEFC.ZS",
+   "SH.STA.MMRT",
+   "SH.DYN.MORT",
+   "SH.DYN.NMRT"
+  ],
+  "proposals": [
+   "Statistical offices should publish survey vintages, harmonised poverty lines, uncertainty and population coverage to interpret the relatively small change in the regional headcount.",
+   "Health ministries should strengthen birth and death registration and review maternal and neonatal deaths with local service information while reporting the uncertainty of modelled ratios.",
+   "Food and social protection agencies should use household-level dietary and resource evidence to investigate the rise in undernourishment and identify people missed by income-based eligibility."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 1334 words where about 1800 were asked"
+  ],
+  "words": 1334,
+  "claims": 18
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "digest": "64f6f1e0a60dc53f",
+ "body": {
+  "text": "The available tariff series describe duties applied by an importing economy across products or trading partners. They do not identify the rate faced specifically by an exporter in a least developed country. The distinction is geographical as well as statistical. A row labelled with a least developed country in these series describes the tariff on goods entering that country. The target concerns the duty or quota applied when goods leave that country and enter a destination market. The appropriate observation must therefore identify the destination, the originating economy, the product and the treatment available to that origin.\n\nThe United States provides an example of what an importer-level figure can establish. In 2022 its simple mean applied tariff across all products was 2.72%, compared with an import-weighted mean of 1.49%. Its simple mean most-favoured-nation rate was 3.53%. Each describes a different feature of the same importing market. The simple mean gives equal weight to the products in its calculation, while the trade-weighted figure gives more influence to products with larger recorded import flows. The most-favoured-nation schedule supplies a generally applicable tariff reference. A shipment qualifying for a preference may face a different rate.\n\nThe weighted applied mean in the United States was 1.69% at the 2015 baseline. It ended somewhat lower. One explanation could be changes in the duties on the goods that entered. Another could be a change in the composition of imports towards goods or origins with lower rates. Both could operate at the same time. Disentangling them requires tariff lines with comparable product classifications and a consistent set of weights across years. A movement in the overall mean alone cannot establish that preferences for least developed exporters became more generous or easier to use.\n\nJapan's weighted applied mean likewise moved from 2.30% at the baseline to 1.64% in 2022. Bangladesh's moved from 11.82% to 10.56% over the same period. The latter figures describe duties on imports into Bangladesh. They provide no estimate of the tariff on a shipment of Bangladeshi goods arriving in Japan. That shipment's treatment depends on its tariff classification, origin status and the destination's applicable arrangements. A broad comparison across importing economies therefore offers context on tariff structures while leaving the target-specific export burden undetermined.\n\nThe difference between a simple and a weighted average matters particularly where the target is duty-free access. A high tariff on a product with little observed trade can contribute very little to a trade-weighted mean. The low trade may itself reflect barriers, although the mean cannot establish that relationship. A zero-trade product may have no positive import weight at all. A simple average gives that tariff line more influence but still may miss conditions that apply only to a particular origin. Neither average alone answers what fraction of potential exports can enter free of duty and quota.\n\nA direct schedule-based measure would start with all eligible product lines in a destination. For each least developed origin, it would record the legally available preferential rate, the general rate, the relevant dates and any quantitative restriction. It could then report how many lines receive duty-free treatment and identify which remain excluded. A trade-based measure would ask how much of the observed export basket actually enters duty free. These are related questions. A destination may cover many lines carrying little of a country's trade while leaving a small number of economically important products subject to a duty.\n\nEligibility and use of a preference must also be distinguished. A nominally available preference may require an exporter to establish origin, obtain documentation or satisfy processing conditions. A consignment that meets the rule may still enter under another treatment. Comparing claims for preferential entry with eligible trade would help measure take-up. The result should specify which shipments could be identified as eligible and how uncertain cases are handled. An unused preference cannot automatically be attributed to complex rules without evidence about the goods, the relevant conditions and the decisions of exporters and importers.\n\nThe coverage available here is broad for importing markets but sparse in the dimensions required by the target. The weighted applied series contains 158 national values in 2015, 157 in 2020 and 143 in the latest year. The bench publishes no world or regional aggregate for these series. A count of markets with an overall tariff figure supplies no information about the number of least developed origins for which bilateral preferences were observed. Filling the origin dimension by assuming every exporter paid the overall average would manufacture the information needed for the assessment.\n\nQuotas introduce a further limit. A duty-free tariff line can still involve a quantitative restriction, or preferential entry can apply only up to a specified amount. The size of an applicable quota, its allocation and whether it was filled affect the access a producer could actually obtain. The importer-level tariff averages contain no such information. Nor do they tell readers how durable the concession was. An exporter planning production for a future season needs the effective dates and rules in force when goods will enter the market. A single averaged observation cannot establish whether access continued on a lasting basis.\n\nFor reporting against the target, the clearest approach would retain multiple views of the same transactions. Customs statistics could distinguish formal eligibility, the treatment declared, the rate applied and the duty collected, subject to confidentiality protections. Published summaries by origin, product group and destination would allow analysts to compare access for least developed exporters with general tariff schedules. A stable reference basket could show changes in policy with less influence from shifting trade weights, while current trade weights would describe the experience of observed exports. Publishing both would illuminate products that disappear from an actual-flow comparison.\n\nSuch a record would still leave questions about whether a broader trading system is equitable or whether negotiations achieved their aims. Those require institutional and legal evidence beyond the rates reported here. The shelf establishes that the observed averages differ across importing economies, weighting conventions and schedules. It cannot give a single tariff faced by least developed exporters or certify duty-free and quota-free access. The missing bilateral and product dimensions identify precisely what an improved public account would need to supply.",
+  "claims": [
+   {
+    "fact": "c18-7.k6: latest_value",
+    "value": "2.72%"
+   },
+   {
+    "fact": "c18-7.k7: latest_value",
+    "value": "1.49%"
+   },
+   {
+    "fact": "c18-7.k8: latest_value",
+    "value": "3.53%"
+   },
+   {
+    "fact": "c18-7.k7: base_value",
+    "value": "1.69%"
+   },
+   {
+    "fact": "c18-7.k10: base_value",
+    "value": "2.30%"
+   },
+   {
+    "fact": "c18-7.k10: latest_value",
+    "value": "1.64%"
+   },
+   {
+    "fact": "c18-7.k9: base_value",
+    "value": "11.82%"
+   },
+   {
+    "fact": "c18-7.k9: latest_value",
+    "value": "10.56%"
+   },
+   {
+    "fact": "c18-7.k5: countries reporting 2015",
+    "value": "158"
+   },
+   {
+    "fact": "c18-7.k5: countries reporting 2020",
+    "value": "157"
+   },
+   {
+    "fact": "c18-7.k5: countries reporting 2022",
+    "value": "143"
+   }
+  ],
+  "series": [
+   "TM.TAX.MRCH.SM.AR.ZS",
+   "TM.TAX.MRCH.WM.AR.ZS",
+   "TM.TAX.MRCH.SM.FN.ZS",
+   "TM.TAX.MANF.WM.AR.ZS"
+  ],
+  "figures": [],
+  "proposals": [
+   "Customs administrations should publish origin-specific eligibility, applied treatment and duty-free coverage by tariff line for least developed exporters, with effective dates and quota conditions.",
+   "Trade custodians should distinguish tariff-line coverage, preferential utilisation and trade-weighted exposure, documenting the treatment of excluded products and zero-trade lines."
+  ],
+  "gaps": "The available averages concern imports into reporting economies. They do not identify preferential rates faced by particular least developed exporters, actual preference use, rules of origin, quota restrictions or the stability of arrangements.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1027,
+  "claims": 11
+ }
+}

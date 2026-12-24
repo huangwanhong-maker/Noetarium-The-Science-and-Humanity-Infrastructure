@@ -1,0 +1,34 @@
+{
+ "3c350f38f5eba899e2f9872e7a2d89d67b9f8bb17bc154b9cea42d792af7a7be": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang",
+  "role": "steward",
+  "invited": "2026-11-26T16:50:11Z"
+ },
+ "d776bb3b27291a17ab72d6c4a2a5739e9aa537117a33cca60cc50a2266d78985": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang",
+  "role": "writer",
+  "invited": "2026-11-26T16:50:12Z"
+ },
+ "cf5bc42225d2caf478799f5e901b032da3baa1b5f71901d8690b3725bbb05621": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang",
+  "role": "writer",
+  "invited": "2026-11-26T16:50:22Z"
+ },
+ "a3bccdb268d2f45b239fc89f329dac0b8b55ce96253a2f8d83f9748fdb1a6f81": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang",
+  "role": "writer",
+  "invited": "2026-11-26T16:50:29Z"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "c14-1.k1": {
+  "tool": "coverage",
+  "params": {
+   "series": "EN.CLC.MDAT.ZS"
+  },
+  "inputs": [
+   {
+    "code": "EN.CLC.MDAT.ZS",
+    "sha256": "622030fb40d3484e655dc034387f100d602c8c4d265de766a556612a96ac32b7",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2009": 168,
+   "countries reporting in any year": 168
+  },
+  "summary": "Droughts, floods, extreme temperatures (% of population, average 1990-2009): countries reporting by year 2009: 168; aggregates: none",
+  "figure": null,
+  "digest": "22db724c07f5805a",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ },
+ "c14-1.k2": {
+  "tool": "spread",
+  "params": {
+   "series": "EN.CLC.MDAT.ZS",
+   "years": [
+    2009
+   ]
+  },
+  "inputs": [
+   {
+    "code": "EN.CLC.MDAT.ZS",
+    "sha256": "622030fb40d3484e655dc034387f100d602c8c4d265de766a556612a96ac32b7",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "gini 2009": 0.5641,
+   "cv 2009": 1.0436,
+   "countries 2009": 168
+  },
+  "summary": "Spread of Droughts, floods, extreme temperatures (% of population, average 1990-2009) among countries, population-weighted:\n2009: n 168, Gini 0.564, Theil nan, between regions nan%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Droughts, floods, extreme temperatures (% of population, average 1990-2009)",
+   "series": {
+    "gini": [
+     [
+      2009,
+      0.564075890541282
+     ]
+    ],
+    "cv": [
+     [
+      2009,
+      1.0435783224985793
+     ]
+    ]
+   }
+  },
+  "digest": "89ad4d30307a890a",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ }
+}

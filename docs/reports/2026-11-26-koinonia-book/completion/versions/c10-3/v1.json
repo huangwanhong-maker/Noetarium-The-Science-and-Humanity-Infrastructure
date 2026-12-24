@@ -1,0 +1,367 @@
+{
+ "digest": "da39a2ee1aa2d687",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 9.3 asks that small industrial and other enterprises, in developing countries above all, gain access to financial services, affordable credit among them, and be integrated into value chains and markets.** Its second indicator is the share of small-scale industries with a loan or line of credit. The shelf holds a close relative of it from the World Bank's Enterprise Surveys: the share of firms with a bank loan or line of credit. The difference matters. The surveys sample formal private firms, those registered and with at least five employees, outside agriculture, and the shelf's series counts firms of every size within that universe, so it says nothing directly about the smallest and the informal enterprises the target has most in view. The surveys also visit each country only every few years, and the shelf gives aggregates for one year alone, 2025, compiled from the latest surveys available. What follows is therefore a snapshot of where formal firms stand, with no baseline at 2015 against which to measure a change.\n\n**Firms in poorer countries are far less likely to hold a bank loan.** In the 2025 aggregates, 36.0% of firms in the world held a bank loan or line of credit. The share rises step by step with income: 16.7% in the low-income group, 25.9% in the lower-middle-income group, 40.3% in the upper-middle-income group and 47.3% in the high-income group. Among the regions, Latin America & Caribbean stood highest at 49.3%, followed by North America at 45.1% and Europe & Central Asia at 45.0%; South Asia stood at 39.7% and East Asia & Pacific at 34.8%. The lowest shares were in the Middle East, North Africa, Afghanistan & Pakistan, at 24.5%, and in Sub-Saharan Africa, at 22.1%. In 2025, 62 countries reported the series.\n\n**The surveys' measures of credit constraint show the same gradient from the other side.** A firm is counted as fully credit constrained when it has no external finance because its applications were rejected or because it did not apply, discouraged by the terms, and as partially constrained when it obtained some external finance while being rejected or discouraged for the rest. In 2025, 14.2% of the world's firms were fully constrained and 16.9% partially. In the low-income group the shares were 25.4% and 31.3%, so that more than half of the group's firms met a constraint of one kind or the other; in the lower-middle-income group 17.7% and 21.4%; in the upper-middle-income group 13.9% and 15.2%; and in the high-income group 7.4% and 9.3%. Sub-Saharan Africa had the highest regional shares, 22.5% fully and 28.1% partially constrained, and the Middle East, North Africa, Afghanistan & Pakistan followed with 20.2% fully constrained. North America had the lowest, 5.7% and 5.7%. Latin America & Caribbean combines the highest share of firms with a loan with a low share fully constrained, 7.8%, though its share partially constrained, 16.9%, is close to the world's.\n\n**Bank finance for working capital and for investment follows income too.** In the world, 26.7% of firms used banks to finance working capital and 26.5% to finance investment. In the low-income group the shares were 17.1% and 19.1%, and in the high-income group 31.0% and 30.1%. Sub-Saharan Africa stood at 19.9% for working capital and 21.0% for investment. Latin America & Caribbean led on working capital at 36.4%, while South Asia's share for investment, 27.5%, exceeded the world's. These two measures describe how firms use the banking system once they reach it, and their gap between income groups is narrower than that of the loan share, which suggests that the larger difference lies in reaching a bank at all; the cross-section alone cannot establish this.\n\n**Integration into markets is the target's second concern, and the surveys measure one part of it.** In 2025, 10.6% of the world's firms exported directly at least a tenth of their sales. The share was 15.1% in the high-income group, 9.7% in the upper-middle-income group, 8.0% in the lower-middle-income group and 6.0% in the low-income group. South Asia had the lowest regional share, 5.9%, and Sub-Saharan Africa 6.9%; Europe & Central Asia the highest, 17.5%. Direct export measures only the most visible link to markets: a firm that supplies an exporter, the commonest way small firms join value chains, is not counted.\n\n**How credit to the private sector as a whole has moved since 2015 gives the context the snapshot lacks.** Domestic credit to the private sector, which covers households and firms of every size, rose in the world from 123.0% of GDP in 2015 to 140.3% in 2024, a compound rate of 1.47% a year, classed as moderate progress under the floors for a series without a numeric target. The rise was concentrated where credit was already deep: the upper-middle-income group went from 107.9% to 139.0% (2.85% a year, on track in the sense of pace) and East Asia & Pacific from 141.8% to 175.5% (2.40%). In the low-income group, credit stood at 11.6% of GDP in 2015 and 12.6% in 2020, the group's latest year on the shelf, a rate of 1.73% a year. Elsewhere it fell: in Sub-Saharan Africa from 41.1% to 31.7% by 2023, a rate of −3.20% a year; in South Asia from 50.8% to 43.5%, at −1.54%; in Europe & Central Asia from 93.3% to 82.1%, at −1.41%; and in the lower-middle-income group from 39.1% to 38.7%, at −0.11%. These falls are falls in a ratio, which drops whenever GDP grows faster than credit, so they need not mean that less credit was lent. In 2025, 100 countries reported the series.\n\n**What the evidence allows one to say.** Formal firms in low-income countries and in Sub-Saharan Africa are the least likely to hold a bank loan and the most likely to be refused or discouraged, and the same groups export least. Over the period, the depth of credit to the private sector grew mainly in upper-middle-income countries and in East Asia & Pacific, and fell relative to GDP in Sub-Saharan Africa and South Asia. These two findings are consistent with each other, but neither shows whether the access of small firms to credit has improved since 2015: the survey measure has no baseline in the shelf's aggregates, and the credit measure counts every borrower. A credit-to-GDP ratio and a share of firms with loans are different quantities, and the correlation of the one with the other across countries cannot be computed from surveys that rarely meet the same countries in two chosen years.\n\n**Reporting is the binding limit.** The number of countries with a survey in a given year swung widely: 49 in 2013, 9 in 2015, 39 in 2019, 6 in 2022, then 45, 50 and 62 in 2023, 2024 and 2025. A country's value in one year is therefore often its first and only observation in the period, and an aggregate built from the latest surveys mixes years. Any reading of change for target 9.3 must wait for the repeated rounds of the surveys to be compiled into comparable series by size of firm.",
+  "claims": [
+   {
+    "fact": "c10-3.r1: World 2025",
+    "value": "36.0%"
+   },
+   {
+    "fact": "c10-3.r1: Low income 2025",
+    "value": "16.7%"
+   },
+   {
+    "fact": "c10-3.r1: Lower middle income 2025",
+    "value": "25.9%"
+   },
+   {
+    "fact": "c10-3.r1: Upper middle income 2025",
+    "value": "40.3%"
+   },
+   {
+    "fact": "c10-3.r1: High income 2025",
+    "value": "47.3%"
+   },
+   {
+    "fact": "c10-3.r1: Latin America & Caribbean 2025",
+    "value": "49.3%"
+   },
+   {
+    "fact": "c10-3.r1: North America 2025",
+    "value": "45.1%"
+   },
+   {
+    "fact": "c10-3.r1: Europe & Central Asia 2025",
+    "value": "45.0%"
+   },
+   {
+    "fact": "c10-3.r1: South Asia 2025",
+    "value": "39.7%"
+   },
+   {
+    "fact": "c10-3.r1: East Asia & Pacific 2025",
+    "value": "34.8%"
+   },
+   {
+    "fact": "c10-3.r1: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "24.5%"
+   },
+   {
+    "fact": "c10-3.r1: Sub-Saharan Africa 2025",
+    "value": "22.1%"
+   },
+   {
+    "fact": "c10-3.r1: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c10-3.k1: World 2025",
+    "value": "14.2%"
+   },
+   {
+    "fact": "c10-3.k2: World 2025",
+    "value": "16.9%"
+   },
+   {
+    "fact": "c10-3.k1: Low income 2025",
+    "value": "25.4%"
+   },
+   {
+    "fact": "c10-3.k2: Low income 2025",
+    "value": "31.3%"
+   },
+   {
+    "fact": "c10-3.k1: Lower middle income 2025",
+    "value": "17.7%"
+   },
+   {
+    "fact": "c10-3.k2: Lower middle income 2025",
+    "value": "21.4%"
+   },
+   {
+    "fact": "c10-3.k1: Upper middle income 2025",
+    "value": "13.9%"
+   },
+   {
+    "fact": "c10-3.k2: Upper middle income 2025",
+    "value": "15.2%"
+   },
+   {
+    "fact": "c10-3.k1: High income 2025",
+    "value": "7.4%"
+   },
+   {
+    "fact": "c10-3.k2: High income 2025",
+    "value": "9.3%"
+   },
+   {
+    "fact": "c10-3.k1: Sub-Saharan Africa 2025",
+    "value": "22.5%"
+   },
+   {
+    "fact": "c10-3.k2: Sub-Saharan Africa 2025",
+    "value": "28.1%"
+   },
+   {
+    "fact": "c10-3.k1: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "20.2%"
+   },
+   {
+    "fact": "c10-3.k1: North America 2025",
+    "value": "5.7%"
+   },
+   {
+    "fact": "c10-3.k2: North America 2025",
+    "value": "5.7%"
+   },
+   {
+    "fact": "c10-3.k1: Latin America & Caribbean 2025",
+    "value": "7.8%"
+   },
+   {
+    "fact": "c10-3.k2: Latin America & Caribbean 2025",
+    "value": "16.9%"
+   },
+   {
+    "fact": "c10-3.k3: World 2025",
+    "value": "26.7%"
+   },
+   {
+    "fact": "c10-3.k4: World 2025",
+    "value": "26.5%"
+   },
+   {
+    "fact": "c10-3.k3: Low income 2025",
+    "value": "17.1%"
+   },
+   {
+    "fact": "c10-3.k4: Low income 2025",
+    "value": "19.1%"
+   },
+   {
+    "fact": "c10-3.k3: High income 2025",
+    "value": "31.0%"
+   },
+   {
+    "fact": "c10-3.k4: High income 2025",
+    "value": "30.1%"
+   },
+   {
+    "fact": "c10-3.k3: Sub-Saharan Africa 2025",
+    "value": "19.9%"
+   },
+   {
+    "fact": "c10-3.k4: Sub-Saharan Africa 2025",
+    "value": "21.0%"
+   },
+   {
+    "fact": "c10-3.k3: Latin America & Caribbean 2025",
+    "value": "36.4%"
+   },
+   {
+    "fact": "c10-3.k4: South Asia 2025",
+    "value": "27.5%"
+   },
+   {
+    "fact": "c10-3.k7: World 2025",
+    "value": "10.6%"
+   },
+   {
+    "fact": "c10-3.k7: High income 2025",
+    "value": "15.1%"
+   },
+   {
+    "fact": "c10-3.k7: Upper middle income 2025",
+    "value": "9.7%"
+   },
+   {
+    "fact": "c10-3.k7: Lower middle income 2025",
+    "value": "8.0%"
+   },
+   {
+    "fact": "c10-3.k7: Low income 2025",
+    "value": "6.0%"
+   },
+   {
+    "fact": "c10-3.k7: South Asia 2025",
+    "value": "5.9%"
+   },
+   {
+    "fact": "c10-3.k7: Sub-Saharan Africa 2025",
+    "value": "6.9%"
+   },
+   {
+    "fact": "c10-3.k7: Europe & Central Asia 2025",
+    "value": "17.5%"
+   },
+   {
+    "fact": "c10-3.k6: World 2015",
+    "value": "123.0%"
+   },
+   {
+    "fact": "c10-3.k6: World 2024",
+    "value": "140.3%"
+   },
+   {
+    "fact": "c10-3.k5: World rate",
+    "value": "1.47%"
+   },
+   {
+    "fact": "c10-3.k5: World trend",
+    "value": "moderate progress"
+   },
+   {
+    "fact": "c10-3.k6: Upper middle income 2015",
+    "value": "107.9%"
+   },
+   {
+    "fact": "c10-3.k6: Upper middle income 2024",
+    "value": "139.0%"
+   },
+   {
+    "fact": "c10-3.k5: Upper middle income rate",
+    "value": "2.85%"
+   },
+   {
+    "fact": "c10-3.k6: East Asia & Pacific 2015",
+    "value": "141.8%"
+   },
+   {
+    "fact": "c10-3.k6: East Asia & Pacific 2024",
+    "value": "175.5%"
+   },
+   {
+    "fact": "c10-3.k5: East Asia & Pacific rate",
+    "value": "2.40%"
+   },
+   {
+    "fact": "c10-3.k6: Low income 2015",
+    "value": "11.6%"
+   },
+   {
+    "fact": "c10-3.k6: Low income 2020",
+    "value": "12.6%"
+   },
+   {
+    "fact": "c10-3.k5: Low income rate",
+    "value": "1.73%"
+   },
+   {
+    "fact": "c10-3.k6: Sub-Saharan Africa 2015",
+    "value": "41.1%"
+   },
+   {
+    "fact": "c10-3.k6: Sub-Saharan Africa 2023",
+    "value": "31.7%"
+   },
+   {
+    "fact": "c10-3.k5: Sub-Saharan Africa rate",
+    "value": "-3.20%"
+   },
+   {
+    "fact": "c10-3.k6: South Asia 2015",
+    "value": "50.8%"
+   },
+   {
+    "fact": "c10-3.k6: South Asia 2025",
+    "value": "43.5%"
+   },
+   {
+    "fact": "c10-3.k5: South Asia rate",
+    "value": "-1.54%"
+   },
+   {
+    "fact": "c10-3.k6: Europe & Central Asia 2015",
+    "value": "93.3%"
+   },
+   {
+    "fact": "c10-3.k6: Europe & Central Asia 2024",
+    "value": "82.1%"
+   },
+   {
+    "fact": "c10-3.k5: Europe & Central Asia rate",
+    "value": "-1.41%"
+   },
+   {
+    "fact": "c10-3.k6: Lower middle income 2015",
+    "value": "39.1%"
+   },
+   {
+    "fact": "c10-3.k6: Lower middle income 2025",
+    "value": "38.7%"
+   },
+   {
+    "fact": "c10-3.k5: Lower middle income rate",
+    "value": "-0.11%"
+   },
+   {
+    "fact": "c10-3.k6: countries reporting 2025",
+    "value": "100"
+   },
+   {
+    "fact": "c10-3.r2: countries reporting 2013",
+    "value": "49"
+   },
+   {
+    "fact": "c10-3.r2: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c10-3.r2: countries reporting 2019",
+    "value": "39"
+   },
+   {
+    "fact": "c10-3.r2: countries reporting 2022",
+    "value": "6"
+   },
+   {
+    "fact": "c10-3.r2: countries reporting 2023",
+    "value": "45"
+   },
+   {
+    "fact": "c10-3.r2: countries reporting 2024",
+    "value": "50"
+   },
+   {
+    "fact": "c10-3.r2: countries reporting 2025",
+    "value": "62"
+   }
+  ],
+  "figures": [
+   "c10-3.r1",
+   "c10-3.k1",
+   "c10-3.k5"
+  ],
+  "proposals": [
+   "The United Nations Industrial Development Organization, as custodian of indicator 9.3.2, and the World Bank's Enterprise Surveys should publish the share of firms with a loan or line of credit by size of firm in the World Development Indicators, compiled across the surveys' repeated rounds, since the shelf's series counts formal firms of every size and its aggregates exist for 2025 alone, leaving no baseline for a trend since 2015.",
+   "National statistical offices should add questions on loans and lines of credit to their establishment censuses and surveys of informal enterprises, since the Enterprise Surveys leave out the informal and the smallest firms on which target 9.3 bears most, while even among formal firms only 16.7% held a bank loan in the low-income group.",
+   "Central banks in low-income countries and in Sub-Saharan Africa should publish lending to small and medium enterprises by size class from their credit registers each year, since the share of firms fully credit constrained is highest in the low-income group (25.4%) and in Sub-Saharan Africa (22.5%), and the region's credit to the private sector fell from 41.1% to 31.7% of GDP between 2015 and 2023.",
+   "Development partners that finance lines of credit for small enterprises should evaluate them against the Enterprise Surveys' measures of full and partial credit constraint in the countries they serve, with a repeat survey timed to the programme, since these measures show the access gap between income groups more sharply than the share of firms that use banks for working capital or investment."
+  ],
+  "gaps": "The shelf holds no series for small-scale industries: the Enterprise Surveys' share of firms with a bank loan counts formal firms with at least five employees of every size, and leaves out informal and micro enterprises. Its aggregates exist only for 2025, compiled from the latest surveys, which mix years; the countries surveyed in a year since 2015 range from 5 to 62, so no trend since 2015 can be measured. Indicator 9.3.1, small-scale industries' share of industrial value added, is absent. The cost of credit, which the target's word affordable names, is not measured for small firms. Domestic credit to the private sector covers all borrowers, and the low-income aggregate stops in 2020. Integration into value chains appears only through direct exports, which miss indirect suppliers.",
+  "series": [
+   "IC.FRM.BNKL.ZS",
+   "IC.FRM.CRDC.FL.ZS",
+   "IC.FRM.CRDC.PT.ZS",
+   "IC.FRM.BKWC.ZS",
+   "IC.FRM.BNKS.ZS",
+   "IC.FRM.EXS.ZS",
+   "FS.AST.PRVT.GD.ZS"
+  ]
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 1171 words where about 1900 were asked"
+  ],
+  "words": 1171,
+  "claims": 81
+ }
+}

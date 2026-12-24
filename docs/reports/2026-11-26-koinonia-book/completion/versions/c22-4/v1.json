@@ -1,0 +1,77 @@
+{
+ "digest": "575be55c9313c732",
+ "body": {
+  "text": "The published aggregate for Middle East, North Africa, Afghanistan & Pakistan hosted fewer refugees under the mandate covered by the series at the final observation than at the first. The region's fiscal position and statistical performance are less readily summarised. The shelf supplies national fiscal balances and statistical scores without a regional aggregate for either measure. Jordan offers an example of both. This combination of data can inform how a government reports obligations and services, while leaving open the question of any connection between refugee numbers and fiscal outcomes.\n\nThe regional stock of refugees under the mandate of the United Nations High Commissioner for Refugees, counted by country or territory of asylum, moved from 5481101 people in 2015 to 4303387 in 2025. The world stock moved from 16110276 to 28461306 over the same interval. These are people recorded in a host territory at the stated dates. They are distinct from people originating in the region and seeking protection elsewhere. Asylum seekers, internally displaced people and people covered by other protection arrangements also require separate series. The scope matters for interpreting a regional decline in a measure whose world total rose.\n\nA lower stock does not reveal whether people returned safely, moved onwards, acquired a different status or were represented differently in the source. The balance between arrivals and departures is also hidden in a pair of stock figures. For the migration target, the presence of refugees in host communities is an important context for public services. A regional count cannot establish the quality or safety of a migration policy. For planning school places or medical services, the age distribution and location of residents and the use of services would be more informative than a single regional stock.\n\nJordan's government net lending or borrowing balance moved from -3.1% of GDP in 2015 to -4.7% in 2023. A negative figure denotes net borrowing on the fiscal accounting basis used in the series. The balance was more negative at the final endpoint. These amounts describe an annual flow relative to national output, distinct from the accumulated stock of debt or the interest due in a later year. A change can reflect any combination of government revenue, spending, investment and the size of the economy. The result cannot isolate the cost of a particular public service, the budgetary contribution made by external partners or the fiscal effect of hosting refugees.\n\nJordan's overall statistical performance score rose from 54.8 points in 2017 to 78.8 in 2024. The score combines evidence across several functions of a national statistical system. An improvement offers a reason to examine the individual components and ask which statistical products became more timely, accessible or complete. It does not demonstrate that every vulnerable group appeared in a household survey or that the fiscal accounts cover all levels of government. For the target on disaggregated data, completeness and appropriate protection in the underlying records matter as much as a composite national score.\n\nThe time and geographic bases of the observations differ. The shelf has fiscal balance observations for 92 countries worldwide in 2024, statistical performance values for 188 in 2024 and refugee stock values for 176 in 2025. The regional stock covers the shelf's wider geographic grouping, including Afghanistan and Pakistan, while the fiscal and statistical examples concern Jordan alone. None of the worldwide reporting counts supplies the missing regional fiscal denominator. A regional balance would require comparable annual transactions and GDP for a common set of economies under consistent accounting coverage.\n\nThese distinctions suggest how a local policy question could be addressed. A municipality considering the resources needed for additional services would identify its resident population and actual service users, cost the provision, and reconcile government transfers and external support with its expenditure accounts. National statistical agencies could document which populations the sources reach and how confidential information is protected when records are compared. That exercise could establish where resources and service demand diverge. The measures presented here establish a change in a regional protection stock and two changes in a national fiscal and statistical context, each on its own terms.",
+  "claims": [
+   {
+    "fact": "c22-4.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "5481101"
+   },
+   {
+    "fact": "c22-4.k2: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "4303387"
+   },
+   {
+    "fact": "c22-4.k2: World 2015",
+    "value": "16110276"
+   },
+   {
+    "fact": "c22-4.k2: World 2025",
+    "value": "28461306"
+   },
+   {
+    "fact": "c22-4.k4: base_value",
+    "value": "-3.1"
+   },
+   {
+    "fact": "c22-4.k4: latest_value",
+    "value": "-4.7"
+   },
+   {
+    "fact": "c22-4.k5: base_value",
+    "value": "54.8"
+   },
+   {
+    "fact": "c22-4.k5: latest_value",
+    "value": "78.8"
+   },
+   {
+    "fact": "c22-4.k1: countries reporting 2024",
+    "value": "92"
+   },
+   {
+    "fact": "c22-4.k3: countries reporting 2024",
+    "value": "188"
+   },
+   {
+    "fact": "c22-4.k2: countries reporting 2025",
+    "value": "176"
+   }
+  ],
+  "figures": [
+   "c22-4.k2"
+  ],
+  "proposals": [
+   "Host-country statistical agencies should accompany refugee stocks with definitions, changes of status and local service-use measures where confidentiality permits.",
+   "Finance ministries should publish fiscal coverage and the expenditure and funding for specified services. Statistical offices should document which displaced and mobile populations the underlying sources include."
+  ],
+  "gaps": "The refugee series concerns a defined mandate and country of asylum. Regional fiscal and statistical aggregates are absent. Jordan's indicators do not identify either the costs or benefits associated with hosting refugees.",
+  "series": [
+   "GC.NLD.TOTL.GD.ZS",
+   "SM.POP.RHCR.EA",
+   "IQ.SPI.OVRL"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 679,
+  "claims": 11
+ }
+}

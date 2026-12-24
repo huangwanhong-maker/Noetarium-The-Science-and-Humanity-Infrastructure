@@ -1,0 +1,1164 @@
+{
+ "c04-6.k1": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "SH.STA.TRAF.P5",
+   "unit": "WLD",
+   "target": 8.5,
+   "target_year": 2020
+  },
+  "inputs": [
+   {
+    "code": "SH.STA.TRAF.P5",
+    "sha256": "a8ff26e4444dada35963ce040f7341de913686ba6130dfce91c5d3a9442279b8",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2019.0,
+   "latest_value": 16.749,
+   "base_year_used": 2015.0,
+   "base_value": 16.997,
+   "target": 8.5,
+   "required_change_per_year": -8.2489,
+   "observed_change_per_year": -0.062,
+   "ratio_required_to_observed": 133.045
+  },
+  "summary": "SH.STA.TRAF.P5 stood at 16.75 (WLD) in 2019. Reaching 8.5 by 2020 needs a change of -8.249 per year; the observed change from 2015 was -0.062 per year. The required pace is 133.05 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "684465ce57060f47",
+  "by": "Claude Code subagent / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c04-6.k2": {
+  "tool": "required-pace-comparison",
+  "params": {
+   "series": "SH.STA.TRAF.P5",
+   "unit": "WLD",
+   "target": 8.5,
+   "target_year": 2030
+  },
+  "inputs": [
+   {
+    "code": "SH.STA.TRAF.P5",
+    "sha256": "a8ff26e4444dada35963ce040f7341de913686ba6130dfce91c5d3a9442279b8",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "latest_year": 2019.0,
+   "latest_value": 16.749,
+   "base_year_used": 2015.0,
+   "base_value": 16.997,
+   "target": 8.5,
+   "required_change_per_year": -0.7499,
+   "observed_change_per_year": -0.062,
+   "ratio_required_to_observed": 12.095
+  },
+  "summary": "SH.STA.TRAF.P5 stood at 16.75 (WLD) in 2019. Reaching 8.5 by 2030 needs a change of -0.75 per year; the observed change from 2015 was -0.062 per year. The required pace is 12.1 times the observed pace. The target value is as supplied and may be read in more than one way.",
+  "figure": null,
+  "digest": "529e5c4e207a5fc1",
+  "by": "Claude Code subagent / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c04-6.k3": {
+  "tool": "trend",
+  "params": {
+   "series": "SH.STA.TRAF.P5",
+   "desired": "decrease",
+   "target": null,
+   "target_reading": "Halving is relative to each country own level; countries are classed by their rate alone",
+   "units": "countries"
+  },
+  "inputs": [
+   {
+    "code": "SH.STA.TRAF.P5",
+    "sha256": "a8ff26e4444dada35963ce040f7341de913686ba6130dfce91c5d3a9442279b8",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries on track or target met": 67,
+   "population share on track or target met": 0.2082,
+   "countries moderate progress, but acceleration needed": 7,
+   "population share moderate progress, but acceleration needed": 0.2074,
+   "countries marginal progress, and significant acceleration needed": 19,
+   "population share marginal progress, and significant acceleration needed": 0.1257,
+   "countries stagnation": 17,
+   "population share stagnation": 0.2295,
+   "countries regression": 72,
+   "population share regression": 0.2292,
+   "countries assessed": 182
+  },
+  "summary": "Trend to target of Mortality caused by road traffic injury (per 100,000 population) (target none by 2030, decrease):\ncountries by class: on track or target met: 67 (20.8% of their population); moderate progress, but acceleration needed: 7 (20.7% of their population); marginal progress, and significant acceleration needed: 19 (12.6% of their population); stagnation: 17 (23.0% of their population); regression: 72 (22.9% of their population)\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "figure": {
+   "kind": "lines",
+   "title": "Mortality caused by road traffic injury (per 100,000 population)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      20.23445181759211
+     ],
+     [
+      2001,
+      20.39020167698167
+     ],
+     [
+      2002,
+      20.44751094064225
+     ],
+     [
+      2003,
+      19.732516709674815
+     ],
+     [
+      2004,
+      19.273172101623395
+     ],
+     [
+      2005,
+      19.362650958566103
+     ],
+     [
+      2006,
+      19.20628807729964
+     ],
+     [
+      2007,
+      19.143106806938302
+     ],
+     [
+      2008,
+      18.81076944094156
+     ],
+     [
+      2009,
+      18.847504338788365
+     ],
+     [
+      2010,
+      18.730047531085965
+     ],
+     [
+      2011,
+      18.8693985359294
+     ],
+     [
+      2012,
+      18.471319462208715
+     ],
+     [
+      2013,
+      17.94545832744398
+     ],
+     [
+      2014,
+      17.288502925761843
+     ],
+     [
+      2015,
+      17.030762178356483
+     ],
+     [
+      2016,
+      16.866538381530976
+     ],
+     [
+      2017,
+      16.79519571927245
+     ],
+     [
+      2018,
+      16.602104906468096
+     ],
+     [
+      2019,
+      16.50891444779938
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      15.038017368132303
+     ],
+     [
+      2001,
+      15.111362382657955
+     ],
+     [
+      2002,
+      15.133882636983618
+     ],
+     [
+      2003,
+      15.087145955384747
+     ],
+     [
+      2004,
+      14.712077774428677
+     ],
+     [
+      2005,
+      14.582761219074511
+     ],
+     [
+      2006,
+      14.192425147093838
+     ],
+     [
+      2007,
+      14.499948848093835
+     ],
+     [
+      2008,
+      13.105670444252526
+     ],
+     [
+      2009,
+      11.373605695488402
+     ],
+     [
+      2010,
+      10.597123895795526
+     ],
+     [
+      2011,
+      10.882447158790423
+     ],
+     [
+      2012,
+      10.494865773449618
+     ],
+     [
+      2013,
+      10.058382670568918
+     ],
+     [
+      2014,
+      9.75804564139084
+     ],
+     [
+      2015,
+      9.241896072808403
+     ],
+     [
+      2016,
+      8.55293808168816
+     ],
+     [
+      2017,
+      8.116960838673384
+     ],
+     [
+      2018,
+      7.802764081390065
+     ],
+     [
+      2019,
+      7.447626707959895
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2000,
+      17.600739196540246
+     ],
+     [
+      2001,
+      17.826575126044425
+     ],
+     [
+      2002,
+      17.966272101271823
+     ],
+     [
+      2003,
+      17.82920225836419
+     ],
+     [
+      2004,
+      18.35318801906125
+     ],
+     [
+      2005,
+      18.433549749008076
+     ],
+     [
+      2006,
+      18.761431787756482
+     ],
+     [
+      2007,
+      19.146344011285493
+     ],
+     [
+      2008,
+      19.59765742394893
+     ],
+     [
+      2009,
+      19.189421176757172
+     ],
+     [
+      2010,
+      19.13004783331172
+     ],
+     [
+      2011,
+      19.21033131348202
+     ],
+     [
+      2012,
+      19.53930604408408
+     ],
+     [
+      2013,
+      19.029559359148053
+     ],
+     [
+      2014,
+      18.965541070985232
+     ],
+     [
+      2015,
+      18.30350131533025
+     ],
+     [
+      2016,
+      18.101945212352565
+     ],
+     [
+      2017,
+      17.91243433795737
+     ],
+     [
+      2018,
+      17.449958378251658
+     ],
+     [
+      2019,
+      17.295316882143446
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2000,
+      17.935003442087936
+     ],
+     [
+      2001,
+      18.35385136506347
+     ],
+     [
+      2002,
+      18.920644708553223
+     ],
+     [
+      2003,
+      19.79360695814264
+     ],
+     [
+      2004,
+      19.80099842106849
+     ],
+     [
+      2005,
+      20.070357998003637
+     ],
+     [
+      2006,
+      19.89808858821552
+     ],
+     [
+      2007,
+      19.259768448471046
+     ],
+     [
+      2008,
+      19.429761992417728
+     ],
+     [
+      2009,
+      19.253854865730737
+     ],
+     [
+      2010,
+      19.352911300017738
+     ],
+     [
+      2011,
+      18.61683250030712
+     ],
+     [
+      2012,
+      17.51945745843693
+     ],
+     [
+      2013,
+      17.19749094155855
+     ],
+     [
+      2014,
+      17.296331332909155
+     ],
+     [
+      2015,
+      17.286059298166794
+     ],
+     [
+      2016,
+      17.02222694216575
+     ],
+     [
+      2017,
+      16.761642468587247
+     ],
+     [
+      2018,
+      16.988923457013097
+     ],
+     [
+      2019,
+      16.979785778029907
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      15.121298121122605
+     ],
+     [
+      2001,
+      15.061892215764805
+     ],
+     [
+      2002,
+      15.560988190607143
+     ],
+     [
+      2003,
+      15.321421247739018
+     ],
+     [
+      2004,
+      15.12138023475438
+     ],
+     [
+      2005,
+      15.090086202000455
+     ],
+     [
+      2006,
+      14.960289930139378
+     ],
+     [
+      2007,
+      14.309394046828546
+     ],
+     [
+      2008,
+      12.867792919635232
+     ],
+     [
+      2009,
+      11.615903159479293
+     ],
+     [
+      2010,
+      11.264260674377294
+     ],
+     [
+      2011,
+      11.07426609215642
+     ],
+     [
+      2012,
+      11.382858145686248
+     ],
+     [
+      2013,
+      10.891445821555129
+     ],
+     [
+      2014,
+      10.750544222885036
+     ],
+     [
+      2015,
+      11.470836380870052
+     ],
+     [
+      2016,
+      12.188731746891117
+     ],
+     [
+      2017,
+      12.07544576416854
+     ],
+     [
+      2018,
+      11.8699090262852
+     ],
+     [
+      2019,
+      11.943221809772222
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      16.174825762383133
+     ],
+     [
+      2001,
+      16.048757039659286
+     ],
+     [
+      2002,
+      15.95307152034882
+     ],
+     [
+      2003,
+      15.677521083391419
+     ],
+     [
+      2004,
+      15.674061805969847
+     ],
+     [
+      2005,
+      16.065891141267933
+     ],
+     [
+      2006,
+      16.39856407258198
+     ],
+     [
+      2007,
+      16.669059535288504
+     ],
+     [
+      2008,
+      17.00864125074257
+     ],
+     [
+      2009,
+      16.920140458527896
+     ],
+     [
+      2010,
+      17.093266964136433
+     ],
+     [
+      2011,
+      17.26117603067208
+     ],
+     [
+      2012,
+      17.31461294806
+     ],
+     [
+      2013,
+      16.79486811389901
+     ],
+     [
+      2014,
+      16.015111319148026
+     ],
+     [
+      2015,
+      15.606353619886182
+     ],
+     [
+      2016,
+      15.371707724943445
+     ],
+     [
+      2017,
+      15.270409348329563
+     ],
+     [
+      2018,
+      15.541178185699382
+     ],
+     [
+      2019,
+      15.633286692686562
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      30.00382403516523
+     ],
+     [
+      2001,
+      29.595082102080926
+     ],
+     [
+      2002,
+      29.819239826093092
+     ],
+     [
+      2003,
+      29.742046721186437
+     ],
+     [
+      2004,
+      29.277539913868416
+     ],
+     [
+      2005,
+      28.89289551830896
+     ],
+     [
+      2006,
+      28.672391575780903
+     ],
+     [
+      2007,
+      27.87199800479388
+     ],
+     [
+      2008,
+      27.495064340029664
+     ],
+     [
+      2009,
+      27.63367056478468
+     ],
+     [
+      2010,
+      27.534250246087595
+     ],
+     [
+      2011,
+      26.918059448004254
+     ],
+     [
+      2012,
+      26.741756342521192
+     ],
+     [
+      2013,
+      26.470487481903508
+     ],
+     [
+      2014,
+      26.693083139498867
+     ],
+     [
+      2015,
+      26.80853711069329
+     ],
+     [
+      2016,
+      27.116878690840274
+     ],
+     [
+      2017,
+      27.092911436436403
+     ],
+     [
+      2018,
+      27.132059593415864
+     ],
+     [
+      2019,
+      27.422633395155202
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      19.099767089096222
+     ],
+     [
+      2001,
+      19.157713222339947
+     ],
+     [
+      2002,
+      19.287139384016744
+     ],
+     [
+      2003,
+      19.050205908443715
+     ],
+     [
+      2004,
+      18.851292591994696
+     ],
+     [
+      2005,
+      18.94812998689368
+     ],
+     [
+      2006,
+      18.9176325733759
+     ],
+     [
+      2007,
+      18.86410473553917
+     ],
+     [
+      2008,
+      18.603907208266225
+     ],
+     [
+      2009,
+      18.303689294959497
+     ],
+     [
+      2010,
+      18.2037198654611
+     ],
+     [
+      2011,
+      18.19809192160103
+     ],
+     [
+      2012,
+      17.981796718170706
+     ],
+     [
+      2013,
+      17.549924335149456
+     ],
+     [
+      2014,
+      17.201728971208265
+     ],
+     [
+      2015,
+      16.99688778975152
+     ],
+     [
+      2016,
+      16.878792587025977
+     ],
+     [
+      2017,
+      16.76442435262168
+     ],
+     [
+      2018,
+      16.735333585124643
+     ],
+     [
+      2019,
+      16.748885692740775
+     ]
+    ]
+   },
+   "target": null
+  },
+  "digest": "755e78e5c7742b4a",
+  "by": "Claude Code subagent / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c04-6.k4": {
+  "tool": "levels",
+  "params": {
+   "series": "SP.REG.DTHS.ZS"
+  },
+  "inputs": [
+   {
+    "code": "SP.REG.DTHS.ZS",
+    "sha256": "aeae886160b28f7d025423753589654154bac90d971bdc7dd6cd47deb4423ef0",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 66.8665,
+   "East Asia & Pacific 2015": 69.3603,
+   "Europe & Central Asia 2015": 98.117,
+   "Latin America & Caribbean 2015": 92.7965,
+   "North America 2015": 100.0,
+   "South Asia 2015": 10.012,
+   "Upper middle income 2015": 74.1197,
+   "High income 2015": 99.1808,
+   "countries reporting 2017": 13
+  },
+  "summary": "Completeness of death registration with cause-of-death information (%)\nWorld: 66.8665 (2015) -> 66.8665 (2015)\nEast Asia & Pacific: 69.3603 (2015) -> 69.3603 (2015)\nEurope & Central Asia: 98.117 (2015) -> 98.117 (2015)\nLatin America & Caribbean: 92.7965 (2015) -> 92.7965 (2015)\nNorth America: 100.0 (2015) -> 100.0 (2015)\nSouth Asia: 10.012 (2015) -> 10.012 (2015)\nUpper middle income: 74.1197 (2015) -> 74.1197 (2015)\nHigh income: 99.1808 (2015) -> 99.1808 (2015)\ncountries reporting in 2017: 13",
+  "figure": {
+   "kind": "lines",
+   "title": "Completeness of death registration with cause-of-death information (%)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      19.58941643611182
+     ],
+     [
+      2015,
+      69.36025370070377
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      95.81112815068433
+     ],
+     [
+      2015,
+      98.11701349279977
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2000,
+      85.45858305681935
+     ],
+     [
+      2015,
+      92.79651064984549
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      97.6185051006285
+     ],
+     [
+      2015,
+      99.99999999999999
+     ]
+    ],
+    "South Asia": [
+     [
+      2015,
+      10.011960201398795
+     ]
+    ],
+    "World": [
+     [
+      2015,
+      66.86649912819725
+     ]
+    ]
+   }
+  },
+  "digest": "cd4f40271e80f834",
+  "by": "Claude Code subagent / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c04-6.k5": {
+  "tool": "spread",
+  "params": {
+   "series": "SH.STA.TRAF.P5",
+   "years": [
+    2015,
+    2019
+   ]
+  },
+  "inputs": [
+   {
+    "code": "SH.STA.TRAF.P5",
+    "sha256": "a8ff26e4444dada35963ce040f7341de913686ba6130dfce91c5d3a9442279b8",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "gini 2015": 0.2092,
+   "cv 2015": 0.3841,
+   "countries 2015": 183,
+   "gini 2019": 0.2329,
+   "cv 2019": 0.4424,
+   "countries 2019": 183
+  },
+  "summary": "Spread of Mortality caused by road traffic injury (per 100,000 population) among countries, population-weighted:\n2015: n 183, Gini 0.209, Theil nan, between regions nan%\n2019: n 183, Gini 0.233, Theil nan, between regions nan%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Mortality caused by road traffic injury (per 100,000 population)",
+   "series": {
+    "gini": [
+     [
+      2015,
+      0.2092459450102964
+     ],
+     [
+      2019,
+      0.2328886404052543
+     ]
+    ],
+    "cv": [
+     [
+      2015,
+      0.38406543895169276
+     ],
+     [
+      2019,
+      0.4424068647116623
+     ]
+    ]
+   }
+  },
+  "digest": "3eba016144c7fad8",
+  "by": "Claude Code subagent / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c04-6.k6": {
+  "tool": "levels",
+  "params": {
+   "series": "SH.DTH.INJR.ZS"
+  },
+  "inputs": [
+   {
+    "code": "SH.DTH.INJR.ZS",
+    "sha256": "40fe5ce5b456900ea7109fc7814e6ede7b0fccd798f52fe2eb66483bda72b839",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 8.2891,
+   "World 2021": 6.5609,
+   "East Asia & Pacific 2015": 7.0577,
+   "East Asia & Pacific 2021": 5.8037,
+   "Europe & Central Asia 2015": 5.4913,
+   "Europe & Central Asia 2021": 4.0612,
+   "Latin America & Caribbean 2015": 11.6774,
+   "Latin America & Caribbean 2021": 8.0512,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 12.9415,
+   "Middle East, North Africa, Afghanistan & Pakistan 2021": 8.724,
+   "North America 2015": 6.3821,
+   "North America 2021": 6.017,
+   "South Asia 2015": 10.45,
+   "South Asia 2021": 7.0727,
+   "Sub-Saharan Africa 2015": 8.2497,
+   "Sub-Saharan Africa 2021": 8.6475,
+   "Low income 2015": 11.3269,
+   "Low income 2021": 10.4702,
+   "Lower middle income 2015": 9.4093,
+   "Lower middle income 2021": 7.2669,
+   "Upper middle income 2015": 8.0233,
+   "Upper middle income 2021": 6.1111,
+   "High income 2015": 5.9573,
+   "High income 2021": 4.8997,
+   "countries reporting 2021": 185
+  },
+  "summary": "Cause of death, by injury (% of total)\nWorld: 8.2891 (2015) -> 6.5609 (2021)\nEast Asia & Pacific: 7.0577 (2015) -> 5.8037 (2021)\nEurope & Central Asia: 5.4913 (2015) -> 4.0612 (2021)\nLatin America & Caribbean: 11.6774 (2015) -> 8.0512 (2021)\nMiddle East, North Africa, Afghanistan & Pakistan: 12.9415 (2015) -> 8.724 (2021)\nNorth America: 6.3821 (2015) -> 6.017 (2021)\nSouth Asia: 10.45 (2015) -> 7.0727 (2021)\nSub-Saharan Africa: 8.2497 (2015) -> 8.6475 (2021)\nLow income: 11.3269 (2015) -> 10.4702 (2021)\nLower middle income: 9.4093 (2015) -> 7.2669 (2021)\nUpper middle income: 8.0233 (2015) -> 6.1111 (2021)\nHigh income: 5.9573 (2015) -> 4.8997 (2021)\ncountries reporting in 2021: 185",
+  "figure": {
+   "kind": "lines",
+   "title": "Cause of death, by injury (% of total)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2000,
+      9.074289101910697
+     ],
+     [
+      2010,
+      7.779013577282548
+     ],
+     [
+      2015,
+      7.057735418809185
+     ],
+     [
+      2019,
+      6.511156233602809
+     ],
+     [
+      2020,
+      6.212129934973383
+     ],
+     [
+      2021,
+      5.803650907292285
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2000,
+      7.561426330332332
+     ],
+     [
+      2010,
+      6.037943497873387
+     ],
+     [
+      2015,
+      5.491337859109082
+     ],
+     [
+      2019,
+      5.127691815323433
+     ],
+     [
+      2020,
+      4.335052190582679
+     ],
+     [
+      2021,
+      4.06117518222925
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2000,
+      12.989908813691747
+     ],
+     [
+      2010,
+      16.62692790258156
+     ],
+     [
+      2015,
+      11.677419060630934
+     ],
+     [
+      2019,
+      11.264978243071718
+     ],
+     [
+      2020,
+      8.754464322585473
+     ],
+     [
+      2021,
+      8.051172862981712
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2000,
+      8.699052470229363
+     ],
+     [
+      2010,
+      9.76604140052718
+     ],
+     [
+      2015,
+      12.941507928939833
+     ],
+     [
+      2019,
+      11.237004807493474
+     ],
+     [
+      2020,
+      8.36980739452896
+     ],
+     [
+      2021,
+      8.72401679037755
+     ]
+    ],
+    "North America": [
+     [
+      2000,
+      5.830174510722414
+     ],
+     [
+      2010,
+      6.25704936147708
+     ],
+     [
+      2015,
+      6.3821303141688395
+     ],
+     [
+      2019,
+      6.5946117243895115
+     ],
+     [
+      2020,
+      5.7858192571780815
+     ],
+     [
+      2021,
+      6.017010920413992
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      8.9954325906164
+     ],
+     [
+      2010,
+      10.574585228984168
+     ],
+     [
+      2015,
+      10.44999339852622
+     ],
+     [
+      2019,
+      10.16790987283174
+     ],
+     [
+      2020,
+      8.934785054342514
+     ],
+     [
+      2021,
+      7.072676805761184
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2000,
+      6.433245104408863
+     ],
+     [
+      2010,
+      7.135087569719981
+     ],
+     [
+      2015,
+      8.249685018854942
+     ],
+     [
+      2019,
+      8.946622360965264
+     ],
+     [
+      2020,
+      8.652832034102055
+     ],
+     [
+      2021,
+      8.647462197662406
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      8.338559322563574
+     ],
+     [
+      2010,
+      8.515847775003836
+     ],
+     [
+      2015,
+      8.289115501664632
+     ],
+     [
+      2019,
+      7.98656056406488
+     ],
+     [
+      2020,
+      7.064576496858694
+     ],
+     [
+      2021,
+      6.560875763574001
+     ]
+    ]
+   }
+  },
+  "digest": "765547dd823cf7a9",
+  "by": "Claude Code subagent / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ }
+}

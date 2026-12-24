@@ -1,0 +1,610 @@
+{
+ "digest": "5427c29ab21f9d86",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Targets 4.a and 4.c concern the conditions of learning: the schools and the teachers.** Target 4.a asks that education facilities be built and upgraded to be child, disability and gender sensitive and to provide safe, inclusive and effective learning environments; target 4.c asks that by 2030 the supply of qualified teachers be substantially increased, including through international cooperation for teacher training in developing countries. The World Bank's shelf holds nothing on school facilities, so target 4.a cannot be assessed here, and the section is a reading of target 4.c. It uses the share of teachers who have received at least the minimum organised training their country requires, in primary (SE.PRM.TCAQ.ZS) and secondary (SE.SEC.TCAQ.ZS) education, and the pupil-teacher ratios in primary (SE.PRM.ENRL.TC.ZS) and secondary (SE.SEC.ENRL.TC.ZS) education. Target 4.c sets no number. The section reads \"substantially increase the supply of qualified teachers\" as a share of trained teachers rising towards 100%, and applies the trend to target with that value; it classes the pupil-teacher ratio by its pace alone, a fall being desired, since no ratio is named. Two features of the data shape every finding. \"Trained\" means trained to each country's own standard, so the share compares countries' compliance with their own rules more than a common qualification. And the shelf's regional aggregates of the pupil-teacher ratio end in 2018, with 4 countries reporting for 2019, so they describe the first years of the period alone.\n\n**The share of trained primary teachers rose slowly for the world, fast in South Asia, and fell in the richer regions.** In 2015, 80.4% of the world's primary teachers were trained to their national standard; in 2024, 82.2%. The compound rate is 0.243% a year, and on that trend the share would reach about 83.4% by 2030, a ratio of 0.152 of the distance to 100%: marginal progress. South Asia rose from 72.9% to 87.7%, a compound rate of 2.09% a year, and is classed as on track, with an expected 99.3% in 2030 and a ratio of 0.975. The lower-middle-income group rose from 76.35% to 83.3%, with an expected 88.2% and a ratio of 0.502, moderate progress at the floor of that class. Sub-Saharan Africa rose from 66.2% to 68.8% and the low-income group from 65.8% to 69.2%, both to 2022; on their trends they would reach about 72.0% and 73.2% by 2030, ratios of 0.171 and 0.216, marginal progress. In the richer regions the share fell. Europe and Central Asia moved from 94.1% to 91.6% in 2020, the high-income group from 95.9% to 92.1%, North America from 99.25% to 97.9%, the region of the Middle East, North Africa, Afghanistan and Pakistan from 83.9% to 80.5%, and Latin America and the Caribbean from 82.7% to 81.8%. All five are classed as regression, with expected values in 2030 of about 86.9%, 89.7%, 97.1%, 78.3% and 81.2%; the very negative ratios of the high-income aggregates (−1.54 for the high-income group, −2.922 for North America) reflect how close to 100% they began, so that a fall of a few points is a large multiple of the small remaining distance. The upper-middle-income group has a value only for 2022, 80.7%, and cannot be assessed.\n\n**The falls in the richer regions have more than one possible reading.** A falling share of trained teachers can mean that schools short of teachers have hired staff without the required training, that countries have raised their standard of training so that fewer teachers meet it, or that reporting has changed. The shelf cannot tell these apart. In a region where the trained share stood near 99% in 2015, a fall to 97.9% may be a matter of definition or of a few countries; in the region of the Middle East, North Africa, Afghanistan and Pakistan, where the share fell by more than three points from a lower level, a shortage of trained staff is a reading the data are consistent with and do not demonstrate. What the data do show is that the world's modest rise comes from South Asia and the lower-middle-income countries, while most other aggregates stood still or fell back.\n\n**Country by country, two thirds of the population assessed lives where the primary share is on track, and a quarter where it fell.** Of 129 countries assessed against 100%, 64 are classed as on track or as having met the target, holding 65.9% of the population of the countries assessed; 12 make moderate progress (4.2%), 13 marginal progress (2.45%), 4 stagnate (1.2%) and 36 regress (26.3%). The population shares weight countries by their total population, and the large share on track reflects a few populous countries in South Asia; more than a quarter of the countries assessed saw their trained share fall. As in every trend class of this kind, \"on track or target met\" joins countries already at 100% with those projected to reach it, and a member may end the period just short of it. Of the countries with values in both 2015 and 2024, those starting further behind gained faster: across 48 countries the slope of the annual change on the 2015 level is −0.0714, with a p-value that rounds to 0.0000 and an R² of 0.342, and the coefficient of variation fell from 0.165 to 0.155. This is the clearest convergence among the results of this section, with the starting level accounting for about a third of the differences in later change, though 48 countries are a small and possibly unrepresentative part of the 129 assessed.\n\n**In secondary education the trained share fell for the world and in the low-income countries.** In 2016, 82.5% of the world's secondary teachers were trained; in 2024, 81.5%. South Asia rose from 77.1% to 89.4% and the lower-middle-income group from 78.7% to 81.9%, and Europe and Central Asia moved from 85.4% in 2022 to 86.0% in 2024. Elsewhere the share fell: in the low-income group from 58.2% in 2015 to 55.6% in 2021, so that in the poorest countries fewer than three in five secondary teachers were trained and the share was falling; in the region of the Middle East, North Africa, Afghanistan and Pakistan from 87.9% to 77.2% in 2023, the largest fall of any aggregate; in the high-income group from 94.5% to 87.6%; in Latin America and the Caribbean from 78.8% to 75.5%; and in North America from 99.6% to 98.4%. Sub-Saharan Africa rose slightly, from 58.2% to 59.5% in 2021. Of 108 countries assessed against 100%, 41 are on track or have met the target, holding 61.5% of the population assessed; 10 make moderate progress (2.1%), 14 marginal progress (7.7%), 7 stagnate (1.0%) and 36 regress (27.6%). One country in three of those assessed saw its share of trained secondary teachers fall, and those countries hold more than a quarter of the population assessed.\n\n**The pupil-teacher ratio did not fall for the world in the years the shelf covers.** The primary pupil-teacher ratio was 23.1 pupils per teacher for the world in 2015 and 23.4 in 2018, a compound rate of 0.489% a year, which the method, classing the ratio by its pace with a fall desired, places in regression. It is highest in the low-income group (40.1 in 2015, 39.8 in 2018) and Sub-Saharan Africa (37.5 and 37.4), both classed as stagnation with rates of −0.253% and −0.128% a year, and in South Asia (32.7 and 33.2) and the lower-middle-income group (28.0 and 28.9), both classed as regression. It rose fastest in the region of the Middle East, North Africa, Afghanistan and Pakistan, from 19.9 to 21.3, at 2.26% a year, and rose more slowly in East Asia and Pacific (17.2 to 17.5), the upper-middle-income group (18.3 to 18.4) and Europe and Central Asia (14.75 to 14.87); it was unchanged in the high-income group (14.0) and fell in Latin America and the Caribbean (21.7 to 21.3) and North America (14.7 to 14.4), both classed as marginal progress. In secondary education the world's ratio fell from 17.4 to 17.0; South Asia's fell from 30.4 to 27.2 and the lower-middle-income group's from 23.5 to 22.3, while Sub-Saharan Africa's rose from 21.0 to 21.6, the low-income group's stayed at 22.1 and the high-income group's moved from 12.8 to 12.6. Three years of data on the ratio cannot show what has happened since 2018, and the classes for the ratio rest on that short span.\n\n**Where teachers are scarcest, trained teachers are scarcer still.** In the low-income group in 2015 there were about forty pupils for every primary teacher and about two thirds of teachers were trained, so that each trained teacher stood for some sixty pupils. Sub-Saharan Africa's figures were close to those. The two measures compound: a ratio that stood still while the trained share rose by a few points leaves the number of pupils per trained teacher falling only slowly. In South Asia, by contrast, the trained share rose fast while the ratio rose a little, so that the number of pupils per trained teacher fell. These are combinations of aggregates measured in different years (the ratios to 2018, the trained shares to 2022 and 2024), and they are offered as orders of magnitude; the shelf holds no series of pupils per trained teacher. The links tool finds only weak associations between a country's trained share and its number of primary teachers across 48 countries, a rank correlation of 0.168 for their levels in 2024 (Kendall's 0.121) and −0.095 for their changes (Kendall's −0.075); a raw count of teachers mostly measures a country's size, so these correlations say little about whether countries that hired more teachers trained fewer of them.\n\n**The spread among countries changed little, and the samples differ.** Weighted by population, the Gini coefficient of the trained primary share across countries was 0.094 in 2015 (85 countries), 0.073 in 2020 (93 countries) and 0.097 in 2024 (79 countries). The between-region share of Theil's index was 49.35% in 2015 and 53.3% in 2020. Because the countries reporting change from year to year, these values mix change with the entry and exit of countries and should not be read as a trend.\n\n**The answer to the question.** On the shelf's evidence there are not enough trained teachers where they are most needed: in the low-income countries and Sub-Saharan Africa about seven primary teachers in ten were trained in 2022, fewer than three in five secondary teachers in the low-income countries in 2021, and on present trends their primary shares would reach only about 73% by 2030. The supply of trained teachers rose fast in South Asia and the lower-middle-income countries and fell in several richer regions. Pupil-teacher ratios did not fall for the world between 2015 and 2018, the last year the shelf's aggregates cover, and stood near forty in the low-income countries. Target 4.c's substantial increase is under way in South Asia and stalled elsewhere; target 4.a cannot be assessed from the shelf.",
+  "claims": [
+   {
+    "fact": "c05-7.k1: countries reporting 2019",
+    "value": "4"
+   },
+   {
+    "fact": "c05-7.r1: World 2015",
+    "value": "80.4"
+   },
+   {
+    "fact": "c05-7.r1: World 2024",
+    "value": "82.2"
+   },
+   {
+    "fact": "c05-7.r2: World rate",
+    "value": "0.243"
+   },
+   {
+    "fact": "c05-7.r2: World expected 2030",
+    "value": "83.4"
+   },
+   {
+    "fact": "c05-7.r2: World ratio",
+    "value": "0.152"
+   },
+   {
+    "fact": "c05-7.r2: World trend",
+    "value": "marginal progress"
+   },
+   {
+    "fact": "c05-7.r1: South Asia 2015",
+    "value": "72.9"
+   },
+   {
+    "fact": "c05-7.r1: South Asia 2024",
+    "value": "87.7"
+   },
+   {
+    "fact": "c05-7.r2: South Asia rate",
+    "value": "2.09"
+   },
+   {
+    "fact": "c05-7.r2: South Asia expected 2030",
+    "value": "99.3"
+   },
+   {
+    "fact": "c05-7.r2: South Asia ratio",
+    "value": "0.975"
+   },
+   {
+    "fact": "c05-7.r1: Lower middle income 2015",
+    "value": "76.35"
+   },
+   {
+    "fact": "c05-7.r1: Lower middle income 2024",
+    "value": "83.3"
+   },
+   {
+    "fact": "c05-7.r2: Lower middle income expected 2030",
+    "value": "88.2"
+   },
+   {
+    "fact": "c05-7.r2: Lower middle income ratio",
+    "value": "0.502"
+   },
+   {
+    "fact": "c05-7.r1: Sub-Saharan Africa 2015",
+    "value": "66.2"
+   },
+   {
+    "fact": "c05-7.r1: Sub-Saharan Africa 2022",
+    "value": "68.8"
+   },
+   {
+    "fact": "c05-7.r1: Low income 2015",
+    "value": "65.8"
+   },
+   {
+    "fact": "c05-7.r1: Low income 2022",
+    "value": "69.2"
+   },
+   {
+    "fact": "c05-7.r2: Sub-Saharan Africa expected 2030",
+    "value": "72.0"
+   },
+   {
+    "fact": "c05-7.r2: Low income expected 2030",
+    "value": "73.2"
+   },
+   {
+    "fact": "c05-7.r2: Sub-Saharan Africa ratio",
+    "value": "0.171"
+   },
+   {
+    "fact": "c05-7.r2: Low income ratio",
+    "value": "0.216"
+   },
+   {
+    "fact": "c05-7.r1: Europe & Central Asia 2015",
+    "value": "94.1"
+   },
+   {
+    "fact": "c05-7.r1: Europe & Central Asia 2020",
+    "value": "91.6"
+   },
+   {
+    "fact": "c05-7.r1: High income 2015",
+    "value": "95.9"
+   },
+   {
+    "fact": "c05-7.r1: High income 2024",
+    "value": "92.1"
+   },
+   {
+    "fact": "c05-7.r1: North America 2015",
+    "value": "99.25"
+   },
+   {
+    "fact": "c05-7.r1: North America 2024",
+    "value": "97.9"
+   },
+   {
+    "fact": "c05-7.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "83.9"
+   },
+   {
+    "fact": "c05-7.r1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "80.5"
+   },
+   {
+    "fact": "c05-7.r1: Latin America & Caribbean 2015",
+    "value": "82.7"
+   },
+   {
+    "fact": "c05-7.r1: Latin America & Caribbean 2024",
+    "value": "81.8"
+   },
+   {
+    "fact": "c05-7.r2: Europe & Central Asia expected 2030",
+    "value": "86.9"
+   },
+   {
+    "fact": "c05-7.r2: High income expected 2030",
+    "value": "89.7"
+   },
+   {
+    "fact": "c05-7.r2: North America expected 2030",
+    "value": "97.1"
+   },
+   {
+    "fact": "c05-7.r2: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "78.3"
+   },
+   {
+    "fact": "c05-7.r2: Latin America & Caribbean expected 2030",
+    "value": "81.2"
+   },
+   {
+    "fact": "c05-7.r2: High income ratio",
+    "value": "−1.54"
+   },
+   {
+    "fact": "c05-7.r2: North America ratio",
+    "value": "−2.922"
+   },
+   {
+    "fact": "c05-7.r1: Upper middle income 2022",
+    "value": "80.7"
+   },
+   {
+    "fact": "c05-7.r3: countries assessed",
+    "value": "129"
+   },
+   {
+    "fact": "c05-7.r3: countries on track or target met",
+    "value": "64"
+   },
+   {
+    "fact": "c05-7.r3: population share on track or target met",
+    "value": "65.9"
+   },
+   {
+    "fact": "c05-7.r3: countries moderate progress, but acceleration needed",
+    "value": "12"
+   },
+   {
+    "fact": "c05-7.r3: population share moderate progress, but acceleration needed",
+    "value": "4.2"
+   },
+   {
+    "fact": "c05-7.r3: countries marginal progress, and significant acceleration needed",
+    "value": "13"
+   },
+   {
+    "fact": "c05-7.r3: population share marginal progress, and significant acceleration needed",
+    "value": "2.45"
+   },
+   {
+    "fact": "c05-7.r3: countries stagnation",
+    "value": "4"
+   },
+   {
+    "fact": "c05-7.r3: population share stagnation",
+    "value": "1.2"
+   },
+   {
+    "fact": "c05-7.r3: countries regression",
+    "value": "36"
+   },
+   {
+    "fact": "c05-7.r3: population share regression",
+    "value": "26.3"
+   },
+   {
+    "fact": "c05-7.r5: countries",
+    "value": "48"
+   },
+   {
+    "fact": "c05-7.r5: beta",
+    "value": "−0.0714"
+   },
+   {
+    "fact": "c05-7.r5: beta p-value",
+    "value": "0.0000"
+   },
+   {
+    "fact": "c05-7.r5: r squared",
+    "value": "0.342"
+   },
+   {
+    "fact": "c05-7.r5: cv 2015",
+    "value": "0.165"
+   },
+   {
+    "fact": "c05-7.r5: cv 2024",
+    "value": "0.155"
+   },
+   {
+    "fact": "c05-7.k3: World 2016",
+    "value": "82.5"
+   },
+   {
+    "fact": "c05-7.k3: World 2024",
+    "value": "81.5"
+   },
+   {
+    "fact": "c05-7.k3: South Asia 2016",
+    "value": "77.1"
+   },
+   {
+    "fact": "c05-7.k3: South Asia 2024",
+    "value": "89.4"
+   },
+   {
+    "fact": "c05-7.k3: Lower middle income 2016",
+    "value": "78.7"
+   },
+   {
+    "fact": "c05-7.k3: Lower middle income 2024",
+    "value": "81.9"
+   },
+   {
+    "fact": "c05-7.k3: Europe & Central Asia 2022",
+    "value": "85.4"
+   },
+   {
+    "fact": "c05-7.k3: Europe & Central Asia 2024",
+    "value": "86.0"
+   },
+   {
+    "fact": "c05-7.k3: Low income 2015",
+    "value": "58.2"
+   },
+   {
+    "fact": "c05-7.k3: Low income 2021",
+    "value": "55.6"
+   },
+   {
+    "fact": "c05-7.k3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "87.9"
+   },
+   {
+    "fact": "c05-7.k3: Middle East, North Africa, Afghanistan & Pakistan 2023",
+    "value": "77.2"
+   },
+   {
+    "fact": "c05-7.k3: High income 2015",
+    "value": "94.5"
+   },
+   {
+    "fact": "c05-7.k3: High income 2024",
+    "value": "87.6"
+   },
+   {
+    "fact": "c05-7.k3: Latin America & Caribbean 2015",
+    "value": "78.8"
+   },
+   {
+    "fact": "c05-7.k3: Latin America & Caribbean 2024",
+    "value": "75.5"
+   },
+   {
+    "fact": "c05-7.k3: North America 2015",
+    "value": "99.6"
+   },
+   {
+    "fact": "c05-7.k3: North America 2024",
+    "value": "98.4"
+   },
+   {
+    "fact": "c05-7.k3: Sub-Saharan Africa 2015",
+    "value": "58.2"
+   },
+   {
+    "fact": "c05-7.k3: Sub-Saharan Africa 2021",
+    "value": "59.5"
+   },
+   {
+    "fact": "c05-7.r4: countries assessed",
+    "value": "108"
+   },
+   {
+    "fact": "c05-7.r4: countries on track or target met",
+    "value": "41"
+   },
+   {
+    "fact": "c05-7.r4: population share on track or target met",
+    "value": "61.5"
+   },
+   {
+    "fact": "c05-7.r4: countries moderate progress, but acceleration needed",
+    "value": "10"
+   },
+   {
+    "fact": "c05-7.r4: population share moderate progress, but acceleration needed",
+    "value": "2.1"
+   },
+   {
+    "fact": "c05-7.r4: countries marginal progress, and significant acceleration needed",
+    "value": "14"
+   },
+   {
+    "fact": "c05-7.r4: population share marginal progress, and significant acceleration needed",
+    "value": "7.7"
+   },
+   {
+    "fact": "c05-7.r4: countries stagnation",
+    "value": "7"
+   },
+   {
+    "fact": "c05-7.r4: population share stagnation",
+    "value": "1.0"
+   },
+   {
+    "fact": "c05-7.r4: countries regression",
+    "value": "36"
+   },
+   {
+    "fact": "c05-7.r4: population share regression",
+    "value": "27.6"
+   },
+   {
+    "fact": "c05-7.k1: World 2015",
+    "value": "23.1"
+   },
+   {
+    "fact": "c05-7.k1: World 2018",
+    "value": "23.4"
+   },
+   {
+    "fact": "c05-7.k2: World rate",
+    "value": "0.489"
+   },
+   {
+    "fact": "c05-7.k2: World trend",
+    "value": "regression"
+   },
+   {
+    "fact": "c05-7.k1: Low income 2015",
+    "value": "40.1"
+   },
+   {
+    "fact": "c05-7.k1: Low income 2018",
+    "value": "39.8"
+   },
+   {
+    "fact": "c05-7.k1: Sub-Saharan Africa 2015",
+    "value": "37.5"
+   },
+   {
+    "fact": "c05-7.k1: Sub-Saharan Africa 2018",
+    "value": "37.4"
+   },
+   {
+    "fact": "c05-7.k2: Low income rate",
+    "value": "−0.253"
+   },
+   {
+    "fact": "c05-7.k2: Sub-Saharan Africa rate",
+    "value": "−0.128"
+   },
+   {
+    "fact": "c05-7.k1: South Asia 2015",
+    "value": "32.7"
+   },
+   {
+    "fact": "c05-7.k1: South Asia 2018",
+    "value": "33.2"
+   },
+   {
+    "fact": "c05-7.k1: Lower middle income 2015",
+    "value": "28.0"
+   },
+   {
+    "fact": "c05-7.k1: Lower middle income 2018",
+    "value": "28.9"
+   },
+   {
+    "fact": "c05-7.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "19.9"
+   },
+   {
+    "fact": "c05-7.k1: Middle East, North Africa, Afghanistan & Pakistan 2018",
+    "value": "21.3"
+   },
+   {
+    "fact": "c05-7.k2: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "2.26"
+   },
+   {
+    "fact": "c05-7.k1: East Asia & Pacific 2015",
+    "value": "17.2"
+   },
+   {
+    "fact": "c05-7.k1: East Asia & Pacific 2018",
+    "value": "17.5"
+   },
+   {
+    "fact": "c05-7.k1: Upper middle income 2015",
+    "value": "18.3"
+   },
+   {
+    "fact": "c05-7.k1: Upper middle income 2018",
+    "value": "18.4"
+   },
+   {
+    "fact": "c05-7.k1: Europe & Central Asia 2015",
+    "value": "14.75"
+   },
+   {
+    "fact": "c05-7.k1: Europe & Central Asia 2018",
+    "value": "14.87"
+   },
+   {
+    "fact": "c05-7.k1: High income 2018",
+    "value": "14.0"
+   },
+   {
+    "fact": "c05-7.k1: Latin America & Caribbean 2015",
+    "value": "21.7"
+   },
+   {
+    "fact": "c05-7.k1: Latin America & Caribbean 2018",
+    "value": "21.3"
+   },
+   {
+    "fact": "c05-7.k1: North America 2015",
+    "value": "14.7"
+   },
+   {
+    "fact": "c05-7.k1: North America 2018",
+    "value": "14.4"
+   },
+   {
+    "fact": "c05-7.k4: World 2015",
+    "value": "17.4"
+   },
+   {
+    "fact": "c05-7.k4: World 2018",
+    "value": "17.0"
+   },
+   {
+    "fact": "c05-7.k4: South Asia 2015",
+    "value": "30.4"
+   },
+   {
+    "fact": "c05-7.k4: South Asia 2018",
+    "value": "27.2"
+   },
+   {
+    "fact": "c05-7.k4: Lower middle income 2015",
+    "value": "23.5"
+   },
+   {
+    "fact": "c05-7.k4: Lower middle income 2018",
+    "value": "22.3"
+   },
+   {
+    "fact": "c05-7.k4: Sub-Saharan Africa 2015",
+    "value": "21.0"
+   },
+   {
+    "fact": "c05-7.k4: Sub-Saharan Africa 2018",
+    "value": "21.6"
+   },
+   {
+    "fact": "c05-7.k4: Low income 2018",
+    "value": "22.1"
+   },
+   {
+    "fact": "c05-7.k4: High income 2015",
+    "value": "12.8"
+   },
+   {
+    "fact": "c05-7.k4: High income 2018",
+    "value": "12.6"
+   },
+   {
+    "fact": "c05-7.r7: countries",
+    "value": "48"
+   },
+   {
+    "fact": "c05-7.r7: spearman_level",
+    "value": "0.168"
+   },
+   {
+    "fact": "c05-7.r7: kendall_level",
+    "value": "0.121"
+   },
+   {
+    "fact": "c05-7.r7: spearman_change",
+    "value": "−0.095"
+   },
+   {
+    "fact": "c05-7.r7: kendall_change",
+    "value": "−0.075"
+   },
+   {
+    "fact": "c05-7.r6: gini 2015",
+    "value": "0.094"
+   },
+   {
+    "fact": "c05-7.r6: countries 2015",
+    "value": "85"
+   },
+   {
+    "fact": "c05-7.r6: gini 2020",
+    "value": "0.073"
+   },
+   {
+    "fact": "c05-7.r6: countries 2020",
+    "value": "93"
+   },
+   {
+    "fact": "c05-7.r6: gini 2024",
+    "value": "0.097"
+   },
+   {
+    "fact": "c05-7.r6: countries 2024",
+    "value": "79"
+   },
+   {
+    "fact": "c05-7.r6: between-region share of Theil 2015",
+    "value": "49.35"
+   },
+   {
+    "fact": "c05-7.r6: between-region share of Theil 2020",
+    "value": "53.3"
+   }
+  ],
+  "figures": [
+   "c05-7.r1",
+   "c05-7.k3",
+   "c05-7.k1"
+  ],
+  "proposals": [
+   "Governments of Sub-Saharan Africa and the low-income countries, with development partners under the international cooperation target 4.c names, should expand pre-service and in-service teacher training, since about seven primary teachers in ten were trained there in 2022 and on present trends the shares would reach only about 72.0% and 73.2% by 2030.",
+   "Education ministries of the low-income countries should give secondary teacher training particular priority, since the share of trained secondary teachers there fell from 58.2% in 2015 to 55.6% in 2021 while pupil-teacher ratios stayed near 22.",
+   "Education ministries in the high-income countries, Europe and Central Asia, Latin America and the Caribbean and the Middle East, North Africa, Afghanistan and Pakistan region, where the trained share fell, should report whether the fall reflects untrained staff filling shortages, a raised national standard or changes in reporting, since each calls for a different response.",
+   "The UNESCO Institute for Statistics, as custodian, and national statistical offices should update the pupil-teacher ratios, whose regional aggregates on the shelf end in 2018, and report trained teachers against a common minimum standard beside the national one, so that shares can be compared across countries.",
+   "The UNESCO Institute for Statistics and the World Bank should bring the indicators of target 4.a (schools with electricity, drinking water, sanitation, internet and facilities adapted for students with disabilities) onto the shelf, since the target cannot be assessed without them."
+  ],
+  "gaps": "The shelf holds nothing on the school facilities of target 4.a, so that target is unassessed. \"Trained\" is measured against each country's own minimum standard, which differs between countries and can change over time, so falling shares in the richer regions may reflect definitions as well as staffing, and the shelf has no common measure of qualification. The regional aggregates of the pupil-teacher ratio end in 2018, with 4 countries reporting for 2019, so the ratio's classes rest on three years, and the trained shares for the low-income group and Sub-Saharan Africa end in 2021 or 2022. The shelf holds no series of pupils per trained teacher, no breakdown of teachers by subject, sex or location, and nothing on teacher pay, attrition or the international cooperation for teacher training that target 4.c names. The convergence result rests on 48 countries, and the spread is computed over different sets of countries each year.",
+  "series": [
+   "SE.PRM.TCAQ.ZS",
+   "SE.SEC.TCAQ.ZS",
+   "SE.PRM.ENRL.TC.ZS",
+   "SE.SEC.ENRL.TC.ZS",
+   "SE.PRM.TCHR"
+  ]
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 1807 words where about 2850 were asked"
+  ],
+  "words": 1807,
+  "claims": 142
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "text": "In South Asia the available series provide one recent regional estimate of child marriage, contrasting movements in girls' school completion indicators and an increase in women's employment relative to the female population. Among women aged twenty to twenty-four in 2022, 25.6% had first married by age eighteen. This estimate describes the earlier experiences of women in that cohort. It is neither the percentage of all girls married in the survey year nor an annual count of new marriages involving children. The regional levels result supplies no separate starting observation, so it cannot establish the pace or even the direction of a regional change in child marriage.\n\nThe comparable World observation was 19.5% in the same year. South Asia therefore had a higher observed share for this cohort than the world aggregate. This comparison gives an indication of the scale of the remaining challenge under a target that calls for eliminating child marriage. It cannot be carried down to an individual country, district or household. A place with a lower prevalence may still have a large number of girls affected if its population is large. Deciding where to extend confidential support or legal services requires evidence on the number at risk, existing access and the circumstances under which a girl can seek assistance safely.\n\nThe education measures describe a different population. Female primary completion in South Asia was 100.6% of the relevant age group in 2015 and 96.1% in 2024. A completion indicator on this basis can exceed the size of a single age cohort because students reaching the relevant grade need not all be of the official age. Late entry, repetition, demographic changes or differences between administrative enrolment and population estimates can affect the ratio. The value above one hundred is a reason to inspect the numerator and denominator. It cannot be interpreted as proof that every girl completed primary school.\n\nFemale lower-secondary completion moved from 85.9% in 2015 to 88.3% in 2024. Thus the lower-secondary indicator rose while the primary indicator declined over the same reference years. Successive education stages serve different groups of pupils in any given year, and the grade-specific population denominators differ. Subtracting one annual ratio from the other would not give the probability of dropping out between the stages. A cohort analysis would require the progression of a defined group as it moves through school, including how transfers, interruptions and re-entry are recorded.\n\nThese distinctions affect how school systems respond. A falling primary ratio might reflect reduced intake at the final grade or changes in the estimated population of the relevant age. A rising lower-secondary ratio might involve cohorts whose primary schooling took place years before the closing observation. A district attempting to identify an exclusion problem would need the underlying enrolment by age and grade, attendance, completion records and an estimate of children never enrolled. School registers alone tend to give a clearer account of children already enrolled than of children who did not enter. Household surveys can help establish the population omitted by a purely administrative account.\n\nEducation targets concern learning as well as participation and completion. Neither of these ratios records whether pupils attained proficiency in reading or mathematics, the quality of teaching, or whether students with disabilities had accessible learning materials. The same completion rate can coexist with different learning outcomes. A regional comparison of completion should therefore be accompanied by appropriate evidence on skills and the accessibility of schooling before it is used to assess educational quality. Disaggregating by sex is a useful start, while the selected female series alone cannot establish the gender gap without comparable male observations.\n\nThe employment-to-population ratio for women aged fifteen and over increased from 25.4% in 2015 to 31.6% in 2025 in the modelled International Labour Organization series. The denominator includes women outside the labour force as well as those looking for work. This differs from the unemployment rate, whose denominator is the labour force. A rise in the employment-to-population ratio indicates a higher share of the female population in employment under the series definition. It does not demonstrate that wages increased, that hours were adequate, that work was safe or that the jobs provided formal protection.\n\nThe World female employment-to-population estimate in 2025 was 46.5%, above the regional observation. A cross-regional comparison must allow for differences in age structures, survey instruments and the recognition of particular forms of work. Work performed for household use and unpaid care responsibilities can have a significant bearing on women's opportunities while appearing differently from employment for pay or profit in labour statistics. A national statistical office can make these boundaries visible by publishing labour survey questions, treatment of informal work and a complementary account of time use. These materials would help readers understand who is included in the regional measure.\n\nThe coverage records show why observation dates should travel with the figures. The child marriage country series had only 3 national returns worldwide in 2025. Female primary completion had 110 national returns globally in 2024, and the modelled employment series had 182 in 2025. These counts are global coverage of each indicator and cannot be read as the number of South Asian countries represented in its aggregate. Modelled estimates can be present in years without a new national survey. For comparisons of recent change, the underlying survey vintage is as relevant as the reference year attached to the published figure.\n\nIt is tempting to arrange the three indicators as successive stages in the same life. Child marriage can be relevant to continuing education, and education can be relevant to employment, but the data presented here follow no individual women between these states. The marriage statistic concerns the recollections of a specific young adult cohort. School ratios concern pupils of several ages around a particular stage. The labour ratio spans women across most of adult life. Their denominators overlap only partially and the dates differ. Inferring that an increase in regional employment arose because particular girls stayed in school or delayed marriage would require individual or cohort evidence with appropriate protections.\n\nA better account of transitions could begin with repeated, representative surveys that ask about school attendance, timing of marriage, paid work, hours and caring responsibilities. Confidential interviewing and a clear explanation of how identifying information is protected are essential when asking about early marriage. Results could be published for sufficiently large groups defined by age, residence and household resources. Small-area publication would require care where combinations of characteristics could identify participants. Where direct longitudinal follow-up is feasible and ethical, it could illuminate the timing of transitions and experiences absent from the regional indicators.\n\nAdministrative agencies also have different duties. Education authorities can examine when pupils leave and whether an interruption is followed by re-entry. Child protection and registration authorities can investigate gaps in safe disclosure and differences between marriage registration and reported experience. Labour agencies can examine job quality, earnings and the accessibility of services such as transport and care. A shared regional interpretation does not require a single administrative register containing all these private details. Aggregate tables with compatible age groups and survey dates can improve the public account, while targeted evaluations can address causal questions with narrower and more suitable designs.\n\nThe relevant targets call for ending child marriage, equitable completion with learning, and productive employment with decent conditions and equal pay. A lower child marriage prevalence and broader access to effective schooling and decent work are reasonable directions. Only the education and employment series here have separate regional endpoint observations. A future account should preserve that distinction, identify the next representative marriage survey, and publish age-specific measures alongside the broader employment ratio. This would allow a reader to distinguish an actual change in opportunities for a cohort of young women from a change in the population mix represented by a regional aggregate.\n\nA practical reporting improvement would be to show where a measure serves as a preliminary signal for follow-up. For example, a district with low secondary progression may prioritise a confidential survey of barriers to attending school. The result of that survey, together with evidence on attendance costs, safety and local service provision, would help explain the observed ratio. The ratio alone cannot tell an authority which barrier to address or establish that a particular intervention has succeeded.",
+ "claims": [
+  {
+   "fact": "c24-2.k1: South Asia 2022",
+   "value": "25.6"
+  },
+  {
+   "fact": "c24-2.k1: World 2022",
+   "value": "19.5"
+  },
+  {
+   "fact": "c24-2.k3: South Asia 2015",
+   "value": "100.6"
+  },
+  {
+   "fact": "c24-2.k3: South Asia 2024",
+   "value": "96.1"
+  },
+  {
+   "fact": "c24-2.k5: South Asia 2015",
+   "value": "85.9"
+  },
+  {
+   "fact": "c24-2.k5: South Asia 2024",
+   "value": "88.3"
+  },
+  {
+   "fact": "c24-2.k7: South Asia 2015",
+   "value": "25.4"
+  },
+  {
+   "fact": "c24-2.k7: South Asia 2025",
+   "value": "31.6"
+  },
+  {
+   "fact": "c24-2.k7: World 2025",
+   "value": "46.5"
+  },
+  {
+   "fact": "c24-2.k2: countries reporting 2025",
+   "value": "3"
+  },
+  {
+   "fact": "c24-2.k4: countries reporting 2024",
+   "value": "110"
+  },
+  {
+   "fact": "c24-2.k8: countries reporting 2025",
+   "value": "182"
+  }
+ ],
+ "figures": [
+  "c24-2.k1",
+  "c24-2.k5",
+  "c24-2.k7"
+ ],
+ "gaps": "The regional child marriage observation has no comparable baseline here. Completion ratios do not track a single school cohort or measure learning. The modelled employment ratio has no wage or job-quality component, and none of the series links individual women's experiences across marriage, education and work.",
+ "series": [
+  "SP.M18.2024.FE.ZS",
+  "SE.PRM.CMPT.FE.ZS",
+  "SE.SEC.CMPT.LO.FE.ZS",
+  "SL.EMP.TOTL.SP.FE.ZS"
+ ],
+ "proposals": [
+  "Education ministries should publish age-specific enrolment, completion and re-entry alongside learning outcomes to interpret the different primary and lower-secondary trajectories.",
+  "National statistical offices should publish comparable survey rounds for child marriage, with cohort definitions and confidentiality protections, since only one regional observation is available.",
+  "Labour agencies should report hours, earnings, job protection and care responsibilities alongside female employment ratios before assessing progress towards decent work and equal pay."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

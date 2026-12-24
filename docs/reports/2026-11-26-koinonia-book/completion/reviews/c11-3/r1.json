@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 10 and 13",
+   "what": "A fall in central-government revenue relative to GDP does not establish that fiscal policy became less redistributive. The surveys used before and after the pandemic also have different membership and time spans. Report each panel without inferring a change in pace."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "298da17fa0744d2e"
+}

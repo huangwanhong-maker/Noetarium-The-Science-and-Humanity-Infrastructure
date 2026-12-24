@@ -1,0 +1,163 @@
+{
+ "c06-2.r1": {
+  "tool": "coverage",
+  "params": {
+   "series": "SG.VAW.1549.ZS"
+  },
+  "facts": {
+   "countries reporting 2000": 1,
+   "countries reporting 2005": 2,
+   "countries reporting 2006": 4,
+   "countries reporting 2007": 3,
+   "countries reporting 2008": 4,
+   "countries reporting 2009": 4,
+   "countries reporting 2010": 2,
+   "countries reporting 2011": 3,
+   "countries reporting 2012": 35,
+   "countries reporting 2013": 7,
+   "countries reporting 2014": 12,
+   "countries reporting 2015": 8,
+   "countries reporting 2016": 14,
+   "countries reporting 2017": 7,
+   "countries reporting in any year": 106
+  },
+  "summary": "Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49): countries reporting by year 2000: 1, 2005: 2, 2006: 4, 2007: 3, 2008: 4, 2009: 4, 2010: 2, 2011: 3, 2012: 35, 2013: 7, 2014: 12, 2015: 8, 2016: 14, 2017: 7; aggregates: none",
+  "by": "elm/analyst-1",
+  "replicated_by": "goran/analyst-1",
+  "figure": null
+ },
+ "c06-2.r2": {
+  "tool": "trend",
+  "params": {
+   "series": "SG.VAW.1549.ZS",
+   "desired": "decrease",
+   "target": 0.0,
+   "target_reading": "Target 5.2 names no number; elimination is read as a value of zero, one reading among several, so the distance covered is indicative only",
+   "units": "aggregates"
+  },
+  "facts": {},
+  "summary": "Trend to target of Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49) (target 0.0 by 2030, decrease):\n\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "elm/analyst-1",
+  "replicated_by": "goran/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49)",
+   "series": {},
+   "target": 0.0
+  }
+ },
+ "c06-2.r3": {
+  "tool": "trend",
+  "params": {
+   "series": "SG.VAW.1549.ZS",
+   "desired": "decrease",
+   "target": 0.0,
+   "target_reading": "Target 5.2 names no number; elimination is read as zero, and few countries have repeated surveys",
+   "units": "countries"
+  },
+  "facts": {
+   "countries on track or target met": 0,
+   "countries moderate progress, but acceleration needed": 0,
+   "countries marginal progress, and significant acceleration needed": 0,
+   "countries stagnation": 0,
+   "countries regression": 0,
+   "countries assessed": 0
+  },
+  "summary": "Trend to target of Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49) (target 0.0 by 2030, decrease):\ncountries by class: on track or target met: 0; moderate progress, but acceleration needed: 0; marginal progress, and significant acceleration needed: 0; stagnation: 0; regression: 0\nHow to read it: the rate is the compound annual change from the baseline (2015, or the first year after); the expected value is where the series would be in 2030 at that rate; the ratio is the share of the distance from the baseline to the target that the trend would cover by 2030, classed by the United Nations Statistics Division's floors (0.95 on track, 0.5 moderate, 0.1 marginal, 0 stagnation, below 0 regression). Without a target the class follows the rate alone. Population shares are of the countries assessed.",
+  "by": "elm/analyst-1",
+  "replicated_by": "goran/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49)",
+   "series": {},
+   "target": 0.0
+  }
+ },
+ "c06-2.r4": {
+  "tool": "coverage",
+  "params": {
+   "series": "SG.VAW.REAS.ZS"
+  },
+  "facts": {
+   "countries reporting 2000": 6,
+   "countries reporting 2001": 5,
+   "countries reporting 2002": 4,
+   "countries reporting 2003": 9,
+   "countries reporting 2004": 5,
+   "countries reporting 2005": 10,
+   "countries reporting 2006": 11,
+   "countries reporting 2007": 10,
+   "countries reporting 2008": 8,
+   "countries reporting 2009": 8,
+   "countries reporting 2010": 10,
+   "countries reporting 2011": 9,
+   "countries reporting 2012": 14,
+   "countries reporting 2013": 12,
+   "countries reporting 2014": 10,
+   "countries reporting 2015": 8,
+   "countries reporting 2016": 12,
+   "countries reporting 2017": 7,
+   "countries reporting 2018": 12,
+   "countries reporting 2019": 2,
+   "countries reporting 2020": 3,
+   "countries reporting 2021": 6,
+   "countries reporting 2022": 7,
+   "countries reporting 2023": 4,
+   "countries reporting 2024": 7,
+   "countries reporting in any year": 72
+  },
+  "summary": "Women who believe a husband is justified in beating his wife (any of five reasons) (%): countries reporting by year 2000: 6, 2001: 5, 2002: 4, 2003: 9, 2004: 5, 2005: 10, 2006: 11, 2007: 10, 2008: 8, 2009: 8, 2010: 10, 2011: 9, 2012: 14, 2013: 12, 2014: 10, 2015: 8, 2016: 12, 2017: 7, 2018: 12, 2019: 2, 2020: 3, 2021: 6, 2022: 7, 2023: 4, 2024: 7; aggregates: none",
+  "by": "goran/analyst-1",
+  "replicated_by": null,
+  "figure": null
+ },
+ "c06-2.r5": {
+  "tool": "spread",
+  "params": {
+   "series": "SG.VAW.1549.ZS",
+   "years": [
+    2012
+   ]
+  },
+  "facts": {
+   "gini 2012": 0.2899,
+   "theil_t 2012": 0.1686,
+   "cv 2012": 0.6581,
+   "between-region share of Theil 2012": 0.6616,
+   "countries 2012": 35
+  },
+  "summary": "Spread of Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49) among countries, population-weighted:\n2012: n 35, Gini 0.290, Theil 0.169, between regions 66.2%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "by": "goran/analyst-1",
+  "replicated_by": null,
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49)",
+   "series": {
+    "gini": [
+     [
+      2012,
+      0.2899203283205829
+     ]
+    ],
+    "theil_t": [
+     [
+      2012,
+      0.16863187401535903
+     ]
+    ],
+    "cv": [
+     [
+      2012,
+      0.6581089852850087
+     ]
+    ],
+    "between share": [
+     [
+      2012,
+      0.6616130257034815
+     ]
+    ]
+   }
+  }
+ }
+}

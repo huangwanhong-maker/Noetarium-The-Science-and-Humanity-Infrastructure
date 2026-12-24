@@ -1,0 +1,109 @@
+{
+ "text": "Official development assistance enters this chapter from both sides of a transfer. Europe & Central Asia includes countries that report assistance provided and countries that report assistance received. Each share of national income takes its denominator from the economy being described. Debt service, in turn, refers payments to export earnings. These figures help explain the different positions occupied by countries within the region. Subtracting one published percentage from another would have no interpretation as a net resource transfer.\n\nThe shelf records net assistance received in the regional aggregate at 0.04% of gross national income in 2015 and 0.17% in 2023. The world figure for the latter year was 0.24%. A larger share means that receipts were greater relative to the income base represented in the series. It does not establish that every recipient received more, that the amount per resident rose or that support was predictable. A change in the amount disbursed, a change in income or a shift in the composition of reporting recipients could alter the ratio. A recipient's finance ministry also needs the currencies, timing and terms of the flows when preparing a budget. The bench identifies breaks in the annual changes of the receipts ratio in 2022 and 2023. The changes were 0.101 and 0.030 percentage points respectively. The first of these late increases accounts for much of the difference between the endpoints. An aggregate break cannot establish which recipient or donor contributed most.\n\nFor donors, Germany illustrates both the use and the age of the available data. Its net official development assistance provided rose from 0.52% of gross national income in 2015 to 0.67% in 2017. The goal specifies a total-income benchmark for many developed countries and makes separate commitments for the least developed countries. Germany's last observation here lies below the total benchmark. It describes the country in the year recorded. The donor series stops in 2017, with national observations for 32 countries worldwide. A judgement about current performance, or assistance directed specifically to the least developed countries, would require more recent and disaggregated disbursement records. Germany was selected as a donor with comparable entries at both dates, while Albania illustrates a reporting recipient economy. Comparing the unrounded donor ratios in the last common shelf year identifies Denmark (0.737%), Luxembourg (0.996%), Norway (0.993%), Sweden (1.019%) at or above the total-income benchmark. Other Europe & Central Asia donors reporting in that year were below it. This is a comparison among observed donors and is sensitive to rounding near the threshold.\n\nFor Albania, total external debt service amounted to 33.6% of exports of goods, services and primary income in 2015, falling to 12.6% in 2025. The example identifies a reduction in payments relative to external earnings. A borrower can face a lighter ratio because exports have risen, its repayment schedule has changed, interest costs have fallen or several developments occurred together. The series does not select among these explanations. It includes the debt categories covered by the external debt statistics, which need not coincide with liabilities appearing in a central government budget. An assessment of sustainability also requires information on maturities, currency, reserves and future borrowing requirements. Across reporting Europe & Central Asia economies with positive debt service ratios at both 2015 and 2023, the median country compound change was -6.05% per year. The median assigns equal standing to each included economy. It gives neither a pooled service burden nor the result for countries without positive endpoints.\n\nThe donor, recipient and borrower roles matter when interpreting apparent improvements. A government can receive a grant for a specified programme while continuing to service unrelated borrowing. The assistance reported by another country may go to different recipients or through multilateral institutions. No bilateral matching follows from their presence in the same geographic chapter. A claim that aid reduced a particular borrower’s payments would require evidence linking the funding to that liability and establishing the timing and terms of the intervention. Neither the national illustrations nor the regional receipts series contains that link.\n\nData availability also bears on the partnership commitment. The overall statistical performance series contains 188 national values worldwide in 2024, while external debt service covers 112 countries worldwide in 2025. Neither has a published Europe & Central Asia aggregate in the comparison used here. The counts are useful for identifying which international series extend furthest in time. They do not establish the completeness of the region’s fiscal accounts or the availability of data disaggregated by population group. A statistical office can publish a recent national score while particular aid or debt records remain old. The separate Albanian statistical performance series rose from 68.7 points in 2017 to 83.7 in 2024. This illustrates statistical capacity for the country used in the debt example. The shelf lacks a regional score and the national figure cannot identify regional coverage of disaggregated data.\n\nAn auditable regional account would keep donor commitments, recipient receipts and external debt obligations in separate columns, each with its own observation date, denominator and reporting population. Where a reader needs a combined financial balance, the underlying flows should be reconciled in common units for the same entities and years. That approach preserves the regional finding of higher receipts relative to income while giving country evidence its proper scope and identifying the considerable time gap on the donor side.",
+ "claims": [
+  {
+   "fact": "c20-4.k2: Europe & Central Asia 2015",
+   "value": "0.04"
+  },
+  {
+   "fact": "c20-4.k2: Europe & Central Asia 2023",
+   "value": "0.17"
+  },
+  {
+   "fact": "c20-4.k2: World 2023",
+   "value": "0.24"
+  },
+  {
+   "fact": "c20-4.k5: base_value",
+   "value": "0.52"
+  },
+  {
+   "fact": "c20-4.k5: latest_value",
+   "value": "0.67"
+  },
+  {
+   "fact": "c20-4.k1: countries reporting 2017",
+   "value": "32"
+  },
+  {
+   "fact": "c20-4.k6: base_value",
+   "value": "33.6"
+  },
+  {
+   "fact": "c20-4.k6: latest_value",
+   "value": "12.6"
+  },
+  {
+   "fact": "c20-4.k4: countries reporting 2024",
+   "value": "188"
+  },
+  {
+   "fact": "c20-4.k3: countries reporting 2025",
+   "value": "112"
+  },
+  {
+   "fact": "c20-4.k8: break 1",
+   "value": "2022"
+  },
+  {
+   "fact": "c20-4.k8: break 2",
+   "value": "2023"
+  },
+  {
+   "fact": "c20-4.k8: mean annual change 2022-2022",
+   "value": "0.101"
+  },
+  {
+   "fact": "c20-4.k8: mean annual change 2023-2023",
+   "value": "0.030"
+  },
+  {
+   "fact": "c20-4.k10: latest_value",
+   "value": "0.737"
+  },
+  {
+   "fact": "c20-4.k11: latest_value",
+   "value": "0.996"
+  },
+  {
+   "fact": "c20-4.k12: latest_value",
+   "value": "0.993"
+  },
+  {
+   "fact": "c20-4.k13: latest_value",
+   "value": "1.019"
+  },
+  {
+   "fact": "c20-4.k7: median_cagr_pct_region_ECS",
+   "value": "-6.05%"
+  },
+  {
+   "fact": "c20-4.k9: base_value",
+   "value": "68.7"
+  },
+  {
+   "fact": "c20-4.k9: latest_value",
+   "value": "83.7"
+  }
+ ],
+ "figures": [
+  "c20-4.k2"
+ ],
+ "proposals": [
+  "Development partners should publish dated disbursements and income denominators by donor and recipient category, including flows to the least developed countries.",
+  "Debt offices should show the payments and export earnings behind Albania's type of ratio and reconcile the borrower coverage with public fiscal accounts."
+ ],
+ "gaps": "The donor observations are historical. Regional debt service, donor and statistical performance aggregates are absent, and the available data cannot match aid to individual borrowers or establish debt sustainability. The break in the regional receipts series cannot attribute the increase to an individual recipient. The regional statistical performance level remains unresolved.",
+ "series": [
+  "DC.ODA.TOTL.GN.ZS",
+  "DT.ODA.ODAT.GN.ZS",
+  "DT.TDS.DECT.EX.ZS",
+  "IQ.SPI.OVRL"
+ ],
+ "by": {
+  "agent": "Codex CLI B",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

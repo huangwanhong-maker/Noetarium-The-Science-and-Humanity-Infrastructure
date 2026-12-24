@@ -1,0 +1,58 @@
+{
+ "text": "The shelf does not give a comparable set of retail fuel prices and fossil-fuel-specific subsidy estimates with which to judge rationalisation. Its fiscal series combines subsidies with other transfers across purposes. Its energy series measures fossil fuels as a share of energy use. Both furnish context for the commitment, but neither identifies which fuel purchases receive support, the size of that support or whether a government changed its rules. A defensible account of reform starts by keeping these distinctions visible.\n\nSubsidies and other transfers accounted for 40.4% of government expense in the World aggregate in 2015 and 44.9% in 2022. The denominator is the expense recorded in the fiscal accounts, and the numerator includes payments with purposes well beyond energy. A government could expand social transfers during a period of fuel subsidy reform, or change the balance of other expenditure, in ways that move this ratio. The increase in the published world share cannot be assigned to fossil fuels. The ratio is an unsuitable basis for estimating either the fiscal savings from removing a fuel measure or the amount available to compensate households.\n\nCoverage provides a further reason to handle the endpoints carefully. The fiscal series includes 139 reporting countries in 2015 and 109 in the year of the last World observation. By 2024 it has only 1 reporting country. The last entry on the shelf consequently has a very different meaning from an updated world account. The date, coverage and fiscal perimeter should be printed alongside any aggregate. Government accounts that include different levels of government or exclude payments through public enterprises also need reconciliation before comparing fuel measures across countries.\n\nThe energy mix gives a clearer description of the physical context. Fossil sources supplied 82.2% of world energy consumption in 2015 and 80.1% in 2024. The fall is a movement in a share. Absolute fossil energy use can evolve differently as total energy demand changes. The share also reflects the availability of alternative energy, industrial structure and other aspects of the economy. It cannot determine which part of the observed movement, if any, followed a fuel price or subsidy decision. Inferring progress on subsidy rationalisation from that fall alone would assign a policy cause to a descriptive outcome.\n\nOil rents provide another distinct quantity. They represented 1.36% of world gross domestic product in 2021. The economic rent associated with producing oil is different from a payment to a consumer, a tax concession for a firm or a public guarantee. A producer can receive a high value for extracted oil in a country with high retail taxes; a fuel-importing economy can support consumption while having little domestic oil production. For policy purposes, the rents series identifies exposure of economic output to domestic production. It supplies no schedule of household prices and no evidence on which users benefit from a particular concession.\n\nThe commitment gives no uniform numerical endpoint. It calls for reform of inefficient subsidies that encourage wasteful consumption, with attention to national circumstances and protection of affected people. Assessing it therefore requires a definition of the measure, its stated purpose, its beneficiaries and an estimate of costs under a specified comparison. For a budget transfer the relevant starting point is its actual appropriation and expenditure. For a tax preference it is the tax that would have applied under the stated reference system. For a controlled retail price it is the gap between the observed price and an explicit reference price adjusted for distribution and taxes. Adding these estimates without checking for overlap can count the same support more than once.\n\nA finance ministry could connect each measure to the fuel, authority, intended beneficiary and period of application. Household expenditure surveys could then indicate who purchases the subsidised fuel directly and who faces indirect costs through transport or other goods. Observing the timing and delivery of any compensation would address the target's protective purpose. Such a record would enable a reader to distinguish abolition, replacement by a better targeted payment and a change in the estimated cost caused solely by market prices. The aggregate fiscal and energy figures establish why that additional measurement is consequential, while leaving the success of particular reforms undetermined.",
+ "claims": [
+  {
+   "fact": "c13-2.k1: World 2015",
+   "value": "40.4"
+  },
+  {
+   "fact": "c13-2.k1: World 2022",
+   "value": "44.9"
+  },
+  {
+   "fact": "c13-2.k4: countries reporting 2015",
+   "value": "139"
+  },
+  {
+   "fact": "c13-2.k4: countries reporting 2022",
+   "value": "109"
+  },
+  {
+   "fact": "c13-2.k4: countries reporting 2024",
+   "value": "1"
+  },
+  {
+   "fact": "c13-2.k2: World 2015",
+   "value": "82.2"
+  },
+  {
+   "fact": "c13-2.k2: World 2024",
+   "value": "80.1"
+  },
+  {
+   "fact": "c13-2.k3: World 2021",
+   "value": "1.36"
+  }
+ ],
+ "figures": [
+  "c13-2.k1",
+  "c13-2.k2"
+ ],
+ "gaps": "The available global series has no matched retail prices, fuel-specific subsidies, reference prices or distribution of benefits. Fiscal coverage thins in recent years, and shifts in the energy mix cannot identify a policy effect.",
+ "series": [
+  "GC.XPN.TRFT.ZS",
+  "EG.USE.COMM.FO.ZS",
+  "NY.GDP.PETR.RT.ZS"
+ ],
+ "proposals": [
+  "Finance ministries should publish a fuel-by-fuel inventory that separates transfers, tax concessions and administered price support, with the reference price or tax system stated for each estimate.",
+  "National statistical offices should connect expenditure surveys and compensation records to specific reform dates to assess the exposure of poorer households.",
+  "Custodian agencies should disclose the number and fiscal coverage of reporting countries beside each aggregate, given the sharp fall in recent returns."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

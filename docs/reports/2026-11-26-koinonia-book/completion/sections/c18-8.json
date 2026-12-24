@@ -1,0 +1,104 @@
+{
+ "text": "Least developed countries increased their share of world exports between the goals baseline and the 2020 deadline, but the share remained well below twice its starting value. This conclusion holds for merchandise alone and for the broader national accounts measure of goods and services. Both comparisons use the shelf group defined by the United Nations classification of least developed countries. Neither substitutes an income group for the named beneficiaries. The test divides the group's exports by world exports in each reference year and compares the two fractions. Doubling the group's own dollar exports would be a different test because the world denominator also changes.\n\nFor merchandise, least developed countries exported US$151.4 billion in 2015, out of a world total of US$16.65 trillion. In the deadline year they exported US$187.8 billion, out of US$17.73 trillion worldwide. The earlier fraction was just under a hundredth of world merchandise exports and the later fraction just over a hundredth. The growth of the numerator exceeded that of the denominator, raising the share, but the rise was far short of a doubling. These are current-dollar export values, so the change concerns the value of trade and does not by itself measure physical volumes.\n\nThe threshold can also be expressed in dollars to make the calculation reproducible. Take twice the group's baseline fraction and multiply it by the actual world merchandise total in the deadline year. That gives a required export value of about US$322.6 billion for the least developed group in that year. This benchmark is derived from the target and the observed denominator. It is not an independently observed trade flow. Comparing it with the reported group exports at the deadline shows the shortfall without assuming that global trade remained at its baseline value.\n\nThe broader goods-and-services series leads to the same answer. The group starts at US$190.4 billion against world exports of US$21.27 trillion and reaches US$212.4 billion against a world total of US$22.49 trillion in 2020. On this definition its share remained slightly below a hundredth of world exports at both endpoints. At the actual world denominator it would have needed approximately US$402.5 billion to double its previous share. The inclusion of services affects the numbers, yet it does not change the judgement against the deadline.\n\nThe later record illustrates why the deadline must be kept separate from subsequent progress. Merchandise exports from least developed countries reached US$311.5 billion in 2025, while world merchandise exports reached US$26.39 trillion. For goods and services the group reached US$358.2 billion against a world figure of US$34.89 trillion. The group figures grew after the deadline. Their contemporaneous world denominators grew as well. Comparing a later group total to a threshold calculated at the earlier world denominator would mix years and could give a misleading impression of how much world share had been gained.\n\nThe target specifies a group of economies whose status is determined by a United Nations classification. It is distinct from Low income, whose merchandise exports at the baseline were US$45.4 billion. Substituting that figure for the least developed group's numerator would materially change the comparison from the outset. For work tracking the same countries over time a separate step is needed. Analysts would establish the membership underlying each published aggregate and identify any admissions or graduations over the period. The recorded group series gives the result under its published definition. A constant-membership analysis would answer a complementary question about a fixed set of exporters.\n\nThe measures also differ in their reporting coverage. Merchandise exports have 205 national observations in the baseline year and 206 at the deadline. The national accounts goods-and-services series has 185 and 184 respectively, falling to 138 at the later endpoint. These are worldwide counts of available country entries. They do not identify which least developed countries had direct observations or which components the aggregate custodian estimated. Publishing the membership and source coverage behind each group total would make that part of the account reproducible as well.\n\nMerchandise and goods-and-services exports should be compared as alternative scopes. A merchandise value may be recorded in customs statistics, while the wider national accounts series follows its own rules for transactions and valuation. Subtracting one from the other cannot automatically supply a reliable services export estimate. A consistent services series and reconciliations of the concepts would be needed. This is important for economies where tourism or other traded services have a substantial role and where a change in travel receipts could alter the broader export share independently of merchandise shipments.\n\nSeveral economic changes can produce a higher current-value share. Exporters may sell a larger physical quantity, receive a higher price, change their product mix or move into different markets. The world denominator may also change through movements elsewhere. A country specialising in a commodity with a sharply changing price may register a large change in export receipts even if shipments vary little. The aggregate evidence does not identify these mechanisms. Disaggregated trade values, quantities and price measures would be needed to distinguish changes in competitiveness or productive capacity from changes in market prices.\n\nFinally, the group's export share describes its position in global trade. It gives no direct evidence of the income retained by local producers, the distribution of gains among member economies, or employment and working conditions in export industries. Imported inputs and the ownership of the exporting enterprise can affect how much domestic value is generated per dollar of gross exports. A fuller assessment would therefore retain the calendar-year share as the measure specified by the target and add evidence on products, markets, local value added and participation. The dated numerator and denominator already show that the doubling objective was missed under both scope choices, while revealing a measurable gain in share over the same interval.\n\nFor a member government, the world-share comparison can also be complemented by an account of concentration. A larger share earned from a narrow group of products and buyers could coexist with greater exposure to a price change or a loss of demand in one destination. An increase spread across products and markets would present different opportunities and risks. Publishing the distribution of export growth within the least developed group would allow smaller members to see whether the aggregate gain was widely shared or largely attributable to a few large exporters.",
+ "claims": [
+  {
+   "fact": "c18-8.k7: base_value",
+   "value": "151.4 billion"
+  },
+  {
+   "fact": "c18-8.k1: World 2015",
+   "value": "16.65 trillion"
+  },
+  {
+   "fact": "c18-8.k8: base_value",
+   "value": "187.8 billion"
+  },
+  {
+   "fact": "c18-8.k9: base_value",
+   "value": "17.73 trillion"
+  },
+  {
+   "fact": "c18-8.k8: target",
+   "value": "322.6 billion"
+  },
+  {
+   "fact": "c18-8.k10: base_value",
+   "value": "190.4 billion"
+  },
+  {
+   "fact": "c18-8.k2: World 2015",
+   "value": "21.27 trillion"
+  },
+  {
+   "fact": "c18-8.k11: base_value",
+   "value": "212.4 billion"
+  },
+  {
+   "fact": "c18-8.k12: base_value",
+   "value": "22.49 trillion"
+  },
+  {
+   "fact": "c18-8.k11: target",
+   "value": "402.5 billion"
+  },
+  {
+   "fact": "c18-8.k8: latest_value",
+   "value": "311.5 billion"
+  },
+  {
+   "fact": "c18-8.k1: World 2025",
+   "value": "26.39 trillion"
+  },
+  {
+   "fact": "c18-8.k11: latest_value",
+   "value": "358.2 billion"
+  },
+  {
+   "fact": "c18-8.k2: World 2025",
+   "value": "34.89 trillion"
+  },
+  {
+   "fact": "c18-8.k1: Low income 2015",
+   "value": "45.4 billion"
+  },
+  {
+   "fact": "c18-8.k3: countries reporting 2015",
+   "value": "205"
+  },
+  {
+   "fact": "c18-8.k3: countries reporting 2020",
+   "value": "206"
+  },
+  {
+   "fact": "c18-8.k4: countries reporting 2015",
+   "value": "185"
+  },
+  {
+   "fact": "c18-8.k4: countries reporting 2020",
+   "value": "184"
+  },
+  {
+   "fact": "c18-8.k4: countries reporting 2025",
+   "value": "138"
+  }
+ ],
+ "series": [
+  "TX.VAL.MRCH.CD.WT",
+  "NE.EXP.GNFS.CD"
+ ],
+ "figures": [
+  "c18-8.k5",
+  "c18-8.k6"
+ ],
+ "proposals": [
+  "Trade custodians should publish least developed group and World export amounts, implied shares, exact reference years and group membership side by side, distinguishing merchandise from goods and services.",
+  "National statistical offices should document product and service coverage, quantities and prices so a change in current-dollar export share can be interpreted alongside domestic value added."
+ ],
+ "gaps": "The trade values are nominal and do not separate quantities, prices or local value retained. Country-level reporting coverage and group membership history are needed for a constant-membership reconstruction. The two export series follow different scopes.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

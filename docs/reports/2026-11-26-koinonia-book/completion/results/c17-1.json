@@ -1,0 +1,2015 @@
+{
+ "c17-1.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "VC.IHR.PSRC.P5"
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.P5",
+    "sha256": "f86d7a97d949283eca956ff92528015ad90d7166bb34d71cfaf574cb97852371",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 5.9,
+   "World 2023": 5.2,
+   "East Asia & Pacific 2015": 1.3,
+   "East Asia & Pacific 2023": 0.8,
+   "Europe & Central Asia 2015": 3.3,
+   "Europe & Central Asia 2023": 2.1,
+   "Latin America & Caribbean 2015": 22.7,
+   "Latin America & Caribbean 2023": 19.7,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 4.2,
+   "Middle East, North Africa, Afghanistan & Pakistan 2023": 3.9,
+   "North America 2015": 4.6,
+   "North America 2023": 5.4,
+   "South Asia 2015": 3.2,
+   "South Asia 2023": 2.8,
+   "Sub-Saharan Africa 2015": 14.3,
+   "Sub-Saharan Africa 2023": 12.2,
+   "Low income 2015": 12.4,
+   "Low income 2023": 10.4,
+   "Lower middle income 2015": 5.5,
+   "Lower middle income 2023": 4.4,
+   "Upper middle income 2015": 6.0,
+   "Upper middle income 2023": 5.7,
+   "High income 2015": 3.2,
+   "High income 2023": 2.9,
+   "countries reporting 2023": 83
+  },
+  "summary": "Intentional homicides (per 100,000 people)\nWorld: 5.9 (2015) -> 5.2 (2023)\nEast Asia & Pacific: 1.3 (2015) -> 0.8 (2023)\nEurope & Central Asia: 3.3 (2015) -> 2.1 (2023)\nLatin America & Caribbean: 22.7 (2015) -> 19.7 (2023)\nMiddle East, North Africa, Afghanistan & Pakistan: 4.2 (2015) -> 3.9 (2023)\nNorth America: 4.6 (2015) -> 5.4 (2023)\nSouth Asia: 3.2 (2015) -> 2.8 (2023)\nSub-Saharan Africa: 14.3 (2015) -> 12.2 (2023)\nLow income: 12.4 (2015) -> 10.4 (2023)\nLower middle income: 5.5 (2015) -> 4.4 (2023)\nUpper middle income: 6.0 (2015) -> 5.7 (2023)\nHigh income: 3.2 (2015) -> 2.9 (2023)\ncountries reporting in 2023: 83",
+  "figure": {
+   "kind": "lines",
+   "title": "Intentional homicides (per 100,000 people)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2010,
+      1.5
+     ],
+     [
+      2011,
+      1.4
+     ],
+     [
+      2012,
+      1.4
+     ],
+     [
+      2013,
+      1.4
+     ],
+     [
+      2014,
+      1.3
+     ],
+     [
+      2015,
+      1.3
+     ],
+     [
+      2016,
+      1.3
+     ],
+     [
+      2017,
+      1.1
+     ],
+     [
+      2018,
+      1.0
+     ],
+     [
+      2019,
+      0.9
+     ],
+     [
+      2020,
+      0.9
+     ],
+     [
+      2021,
+      1.4
+     ],
+     [
+      2022,
+      0.8
+     ],
+     [
+      2023,
+      0.8
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2010,
+      3.6
+     ],
+     [
+      2011,
+      3.5
+     ],
+     [
+      2012,
+      3.5
+     ],
+     [
+      2013,
+      3.3
+     ],
+     [
+      2014,
+      3.3
+     ],
+     [
+      2015,
+      3.3
+     ],
+     [
+      2016,
+      3.3
+     ],
+     [
+      2017,
+      2.9
+     ],
+     [
+      2018,
+      2.6
+     ],
+     [
+      2019,
+      2.4
+     ],
+     [
+      2020,
+      2.3
+     ],
+     [
+      2021,
+      2.2
+     ],
+     [
+      2022,
+      2.2
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      23.9
+     ],
+     [
+      2011,
+      24.3
+     ],
+     [
+      2012,
+      24.5
+     ],
+     [
+      2013,
+      23.8
+     ],
+     [
+      2014,
+      23.4
+     ],
+     [
+      2015,
+      22.7
+     ],
+     [
+      2016,
+      23.6
+     ],
+     [
+      2017,
+      24.1
+     ],
+     [
+      2018,
+      23.1
+     ],
+     [
+      2019,
+      21.1
+     ],
+     [
+      2020,
+      20.4
+     ],
+     [
+      2021,
+      20.3
+     ],
+     [
+      2022,
+      20.0
+     ],
+     [
+      2023,
+      19.7
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2010,
+      4.1
+     ],
+     [
+      2011,
+      4.8
+     ],
+     [
+      2012,
+      4.8
+     ],
+     [
+      2013,
+      5.0
+     ],
+     [
+      2014,
+      4.9
+     ],
+     [
+      2015,
+      4.2
+     ],
+     [
+      2016,
+      3.9
+     ],
+     [
+      2017,
+      4.0
+     ],
+     [
+      2018,
+      4.0
+     ],
+     [
+      2019,
+      3.9
+     ],
+     [
+      2020,
+      3.7
+     ],
+     [
+      2021,
+      3.6
+     ],
+     [
+      2022,
+      3.8
+     ],
+     [
+      2023,
+      3.9
+     ]
+    ],
+    "North America": [
+     [
+      2010,
+      4.4
+     ],
+     [
+      2011,
+      4.4
+     ],
+     [
+      2012,
+      4.4
+     ],
+     [
+      2013,
+      4.2
+     ],
+     [
+      2014,
+      4.1
+     ],
+     [
+      2015,
+      4.6
+     ],
+     [
+      2016,
+      4.9
+     ],
+     [
+      2017,
+      4.9
+     ],
+     [
+      2018,
+      4.6
+     ],
+     [
+      2019,
+      4.6
+     ],
+     [
+      2020,
+      5.9
+     ],
+     [
+      2021,
+      6.3
+     ],
+     [
+      2022,
+      6.1
+     ],
+     [
+      2023,
+      5.4
+     ]
+    ],
+    "South Asia": [
+     [
+      2010,
+      3.6
+     ],
+     [
+      2011,
+      3.6
+     ],
+     [
+      2012,
+      3.6
+     ],
+     [
+      2013,
+      3.4
+     ],
+     [
+      2014,
+      3.5
+     ],
+     [
+      2015,
+      3.2
+     ],
+     [
+      2016,
+      3.0
+     ],
+     [
+      2017,
+      3.0
+     ],
+     [
+      2018,
+      2.9
+     ],
+     [
+      2019,
+      2.9
+     ],
+     [
+      2020,
+      2.9
+     ],
+     [
+      2021,
+      2.8
+     ],
+     [
+      2022,
+      2.7
+     ],
+     [
+      2023,
+      2.8
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      14.2
+     ],
+     [
+      2011,
+      14.2
+     ],
+     [
+      2012,
+      14.3
+     ],
+     [
+      2013,
+      14.3
+     ],
+     [
+      2014,
+      14.4
+     ],
+     [
+      2015,
+      14.3
+     ],
+     [
+      2016,
+      14.3
+     ],
+     [
+      2017,
+      14.1
+     ],
+     [
+      2018,
+      13.5
+     ],
+     [
+      2019,
+      13.1
+     ],
+     [
+      2020,
+      12.5
+     ],
+     [
+      2021,
+      12.8
+     ],
+     [
+      2022,
+      12.6
+     ],
+     [
+      2023,
+      12.2
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      6.8542485823212
+     ],
+     [
+      2001,
+      6.94372341767155
+     ],
+     [
+      2002,
+      6.90600062311234
+     ],
+     [
+      2003,
+      6.72934177772262
+     ],
+     [
+      2004,
+      6.5042041506188
+     ],
+     [
+      2005,
+      6.29398148415796
+     ],
+     [
+      2006,
+      6.17818854587189
+     ],
+     [
+      2007,
+      6.01240602344251
+     ],
+     [
+      2008,
+      6.01009024538274
+     ],
+     [
+      2009,
+      6.06683641768258
+     ],
+     [
+      2010,
+      6.1
+     ],
+     [
+      2011,
+      6.2
+     ],
+     [
+      2012,
+      6.2
+     ],
+     [
+      2013,
+      6.1
+     ],
+     [
+      2014,
+      6.1
+     ],
+     [
+      2015,
+      5.9
+     ],
+     [
+      2016,
+      6.0
+     ],
+     [
+      2017,
+      5.9
+     ],
+     [
+      2018,
+      5.7
+     ],
+     [
+      2019,
+      5.4
+     ],
+     [
+      2020,
+      5.3
+     ],
+     [
+      2021,
+      5.5
+     ],
+     [
+      2022,
+      5.3
+     ],
+     [
+      2023,
+      5.2
+     ]
+    ]
+   }
+  },
+  "digest": "b2a3766d5cf602db",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-1.k2": {
+  "tool": "levels",
+  "params": {
+   "series": "VC.IHR.PSRC.FE.P5"
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.FE.P5",
+    "sha256": "7bf81225efd40080c59b74abe675470f7797e231692c0aaa055096a897613207",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 2.2,
+   "World 2023": 2.1,
+   "East Asia & Pacific 2015": 0.7,
+   "East Asia & Pacific 2023": 0.5,
+   "Europe & Central Asia 2015": 1.7,
+   "Europe & Central Asia 2023": 1.1,
+   "Latin America & Caribbean 2015": 4.1,
+   "Latin America & Caribbean 2023": 4.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 2.1,
+   "Middle East, North Africa, Afghanistan & Pakistan 2023": 2.1,
+   "North America 2015": 1.9,
+   "North America 2023": 2.4,
+   "South Asia 2015": 2.5,
+   "South Asia 2023": 2.3,
+   "Sub-Saharan Africa 2015": 4.8,
+   "Sub-Saharan Africa 2023": 4.6,
+   "Lower middle income 2015": 2.8,
+   "Lower middle income 2023": 2.6,
+   "Upper middle income 2015": 1.6,
+   "Upper middle income 2023": 1.5,
+   "High income 2015": 1.6,
+   "High income 2023": 1.3,
+   "countries reporting 2023": 81
+  },
+  "summary": "Intentional homicides, female (per 100,000 female)\nWorld: 2.2 (2015) -> 2.1 (2023)\nEast Asia & Pacific: 0.7 (2015) -> 0.5 (2023)\nEurope & Central Asia: 1.7 (2015) -> 1.1 (2023)\nLatin America & Caribbean: 4.1 (2015) -> 4.0 (2023)\nMiddle East, North Africa, Afghanistan & Pakistan: 2.1 (2015) -> 2.1 (2023)\nNorth America: 1.9 (2015) -> 2.4 (2023)\nSouth Asia: 2.5 (2015) -> 2.3 (2023)\nSub-Saharan Africa: 4.8 (2015) -> 4.6 (2023)\nLower middle income: 2.8 (2015) -> 2.6 (2023)\nUpper middle income: 1.6 (2015) -> 1.5 (2023)\nHigh income: 1.6 (2015) -> 1.3 (2023)\ncountries reporting in 2023: 81",
+  "figure": {
+   "kind": "lines",
+   "title": "Intentional homicides, female (per 100,000 female)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2010,
+      0.8
+     ],
+     [
+      2011,
+      0.7
+     ],
+     [
+      2012,
+      0.7
+     ],
+     [
+      2013,
+      0.7
+     ],
+     [
+      2014,
+      0.7
+     ],
+     [
+      2015,
+      0.7
+     ],
+     [
+      2016,
+      0.6
+     ],
+     [
+      2017,
+      0.6
+     ],
+     [
+      2018,
+      0.6
+     ],
+     [
+      2019,
+      0.5
+     ],
+     [
+      2020,
+      0.5
+     ],
+     [
+      2021,
+      0.6
+     ],
+     [
+      2022,
+      0.5
+     ],
+     [
+      2023,
+      0.5
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2010,
+      1.9
+     ],
+     [
+      2011,
+      1.8
+     ],
+     [
+      2012,
+      1.8
+     ],
+     [
+      2013,
+      1.7
+     ],
+     [
+      2014,
+      1.7
+     ],
+     [
+      2015,
+      1.7
+     ],
+     [
+      2016,
+      1.7
+     ],
+     [
+      2017,
+      1.5
+     ],
+     [
+      2018,
+      1.3
+     ],
+     [
+      2019,
+      1.2
+     ],
+     [
+      2020,
+      1.2
+     ],
+     [
+      2021,
+      1.1
+     ],
+     [
+      2022,
+      1.1
+     ],
+     [
+      2023,
+      1.1
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      4.3
+     ],
+     [
+      2011,
+      4.4
+     ],
+     [
+      2012,
+      4.4
+     ],
+     [
+      2013,
+      4.3
+     ],
+     [
+      2014,
+      4.2
+     ],
+     [
+      2015,
+      4.1
+     ],
+     [
+      2016,
+      4.2
+     ],
+     [
+      2017,
+      4.5
+     ],
+     [
+      2018,
+      4.3
+     ],
+     [
+      2019,
+      4.0
+     ],
+     [
+      2020,
+      3.8
+     ],
+     [
+      2021,
+      3.9
+     ],
+     [
+      2022,
+      3.9
+     ],
+     [
+      2023,
+      4.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2010,
+      2.1
+     ],
+     [
+      2011,
+      2.5
+     ],
+     [
+      2012,
+      2.5
+     ],
+     [
+      2013,
+      2.6
+     ],
+     [
+      2014,
+      2.6
+     ],
+     [
+      2015,
+      2.1
+     ],
+     [
+      2016,
+      2.0
+     ],
+     [
+      2017,
+      2.0
+     ],
+     [
+      2018,
+      1.9
+     ],
+     [
+      2019,
+      1.9
+     ],
+     [
+      2020,
+      2.0
+     ],
+     [
+      2021,
+      2.0
+     ],
+     [
+      2022,
+      2.1
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ],
+    "North America": [
+     [
+      2010,
+      2.0
+     ],
+     [
+      2011,
+      2.0
+     ],
+     [
+      2012,
+      2.0
+     ],
+     [
+      2013,
+      1.9
+     ],
+     [
+      2014,
+      1.9
+     ],
+     [
+      2015,
+      1.9
+     ],
+     [
+      2016,
+      2.1
+     ],
+     [
+      2017,
+      2.1
+     ],
+     [
+      2018,
+      2.1
+     ],
+     [
+      2019,
+      2.0
+     ],
+     [
+      2020,
+      2.4
+     ],
+     [
+      2021,
+      2.8
+     ],
+     [
+      2022,
+      2.6
+     ],
+     [
+      2023,
+      2.4
+     ]
+    ],
+    "South Asia": [
+     [
+      2010,
+      2.8
+     ],
+     [
+      2011,
+      2.9
+     ],
+     [
+      2012,
+      2.8
+     ],
+     [
+      2013,
+      2.7
+     ],
+     [
+      2014,
+      2.7
+     ],
+     [
+      2015,
+      2.5
+     ],
+     [
+      2016,
+      2.6
+     ],
+     [
+      2017,
+      2.5
+     ],
+     [
+      2018,
+      2.5
+     ],
+     [
+      2019,
+      2.5
+     ],
+     [
+      2020,
+      2.3
+     ],
+     [
+      2021,
+      2.3
+     ],
+     [
+      2022,
+      2.2
+     ],
+     [
+      2023,
+      2.3
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      4.9
+     ],
+     [
+      2011,
+      4.8
+     ],
+     [
+      2012,
+      4.8
+     ],
+     [
+      2013,
+      4.8
+     ],
+     [
+      2014,
+      4.8
+     ],
+     [
+      2015,
+      4.8
+     ],
+     [
+      2016,
+      4.8
+     ],
+     [
+      2017,
+      4.7
+     ],
+     [
+      2018,
+      4.5
+     ],
+     [
+      2019,
+      4.4
+     ],
+     [
+      2020,
+      4.4
+     ],
+     [
+      2021,
+      4.5
+     ],
+     [
+      2022,
+      4.7
+     ],
+     [
+      2023,
+      4.6
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      2.6386962960574
+     ],
+     [
+      2001,
+      2.67708828494756
+     ],
+     [
+      2002,
+      2.62661848141461
+     ],
+     [
+      2003,
+      2.55378811914471
+     ],
+     [
+      2004,
+      2.53257584204906
+     ],
+     [
+      2005,
+      2.41362974785202
+     ],
+     [
+      2006,
+      2.32651703556606
+     ],
+     [
+      2007,
+      2.30256472410456
+     ],
+     [
+      2008,
+      2.24158634863803
+     ],
+     [
+      2009,
+      2.40061279467747
+     ],
+     [
+      2010,
+      2.3
+     ],
+     [
+      2011,
+      2.4
+     ],
+     [
+      2012,
+      2.4
+     ],
+     [
+      2013,
+      2.3
+     ],
+     [
+      2014,
+      2.3
+     ],
+     [
+      2015,
+      2.2
+     ],
+     [
+      2016,
+      2.2
+     ],
+     [
+      2017,
+      2.2
+     ],
+     [
+      2018,
+      2.1
+     ],
+     [
+      2019,
+      2.1
+     ],
+     [
+      2020,
+      2.0
+     ],
+     [
+      2021,
+      2.1
+     ],
+     [
+      2022,
+      2.1
+     ],
+     [
+      2023,
+      2.1
+     ]
+    ]
+   }
+  },
+  "digest": "7d7dc6064365e237",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-1.k3": {
+  "tool": "levels",
+  "params": {
+   "series": "VC.IHR.PSRC.MA.P5"
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.MA.P5",
+    "sha256": "31642d51a029a3e6051d47939e3ecd401adbc733ec2c2a13e7d656cbbf9135b3",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 9.6,
+   "World 2023": 8.3,
+   "East Asia & Pacific 2015": 1.9,
+   "East Asia & Pacific 2023": 1.2,
+   "Europe & Central Asia 2015": 5.0,
+   "Europe & Central Asia 2023": 3.2,
+   "Latin America & Caribbean 2015": 41.8,
+   "Latin America & Caribbean 2023": 36.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 6.2,
+   "Middle East, North Africa, Afghanistan & Pakistan 2023": 5.5,
+   "North America 2015": 7.2,
+   "North America 2023": 8.3,
+   "South Asia 2015": 3.9,
+   "South Asia 2023": 3.2,
+   "Sub-Saharan Africa 2015": 23.9,
+   "Sub-Saharan Africa 2023": 19.9,
+   "Lower middle income 2015": 8.1,
+   "Lower middle income 2023": 6.2,
+   "Upper middle income 2015": 10.3,
+   "Upper middle income 2023": 9.9,
+   "High income 2015": 4.8,
+   "High income 2023": 4.4,
+   "countries reporting 2023": 82
+  },
+  "summary": "Intentional homicides, male (per 100,000 male)\nWorld: 9.6 (2015) -> 8.3 (2023)\nEast Asia & Pacific: 1.9 (2015) -> 1.2 (2023)\nEurope & Central Asia: 5.0 (2015) -> 3.2 (2023)\nLatin America & Caribbean: 41.8 (2015) -> 36.0 (2023)\nMiddle East, North Africa, Afghanistan & Pakistan: 6.2 (2015) -> 5.5 (2023)\nNorth America: 7.2 (2015) -> 8.3 (2023)\nSouth Asia: 3.9 (2015) -> 3.2 (2023)\nSub-Saharan Africa: 23.9 (2015) -> 19.9 (2023)\nLower middle income: 8.1 (2015) -> 6.2 (2023)\nUpper middle income: 10.3 (2015) -> 9.9 (2023)\nHigh income: 4.8 (2015) -> 4.4 (2023)\ncountries reporting in 2023: 82",
+  "figure": {
+   "kind": "lines",
+   "title": "Intentional homicides, male (per 100,000 male)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2010,
+      2.2
+     ],
+     [
+      2011,
+      2.1
+     ],
+     [
+      2012,
+      2.1
+     ],
+     [
+      2013,
+      2.0
+     ],
+     [
+      2014,
+      2.0
+     ],
+     [
+      2015,
+      1.9
+     ],
+     [
+      2016,
+      1.9
+     ],
+     [
+      2017,
+      1.6
+     ],
+     [
+      2018,
+      1.4
+     ],
+     [
+      2019,
+      1.3
+     ],
+     [
+      2020,
+      1.3
+     ],
+     [
+      2021,
+      2.2
+     ],
+     [
+      2022,
+      1.2
+     ],
+     [
+      2023,
+      1.2
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2010,
+      5.4
+     ],
+     [
+      2011,
+      5.3
+     ],
+     [
+      2012,
+      5.2
+     ],
+     [
+      2013,
+      5.0
+     ],
+     [
+      2014,
+      5.0
+     ],
+     [
+      2015,
+      5.0
+     ],
+     [
+      2016,
+      4.9
+     ],
+     [
+      2017,
+      4.4
+     ],
+     [
+      2018,
+      3.8
+     ],
+     [
+      2019,
+      3.6
+     ],
+     [
+      2020,
+      3.5
+     ],
+     [
+      2021,
+      3.3
+     ],
+     [
+      2022,
+      3.3
+     ],
+     [
+      2023,
+      3.2
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2010,
+      44.0
+     ],
+     [
+      2011,
+      44.6
+     ],
+     [
+      2012,
+      45.0
+     ],
+     [
+      2013,
+      43.7
+     ],
+     [
+      2014,
+      43.0
+     ],
+     [
+      2015,
+      41.8
+     ],
+     [
+      2016,
+      43.5
+     ],
+     [
+      2017,
+      44.2
+     ],
+     [
+      2018,
+      42.5
+     ],
+     [
+      2019,
+      38.7
+     ],
+     [
+      2020,
+      37.4
+     ],
+     [
+      2021,
+      37.3
+     ],
+     [
+      2022,
+      36.6
+     ],
+     [
+      2023,
+      36.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2010,
+      6.0
+     ],
+     [
+      2011,
+      7.0
+     ],
+     [
+      2012,
+      7.0
+     ],
+     [
+      2013,
+      7.2
+     ],
+     [
+      2014,
+      7.0
+     ],
+     [
+      2015,
+      6.2
+     ],
+     [
+      2016,
+      5.7
+     ],
+     [
+      2017,
+      5.9
+     ],
+     [
+      2018,
+      5.9
+     ],
+     [
+      2019,
+      5.8
+     ],
+     [
+      2020,
+      5.3
+     ],
+     [
+      2021,
+      5.2
+     ],
+     [
+      2022,
+      5.4
+     ],
+     [
+      2023,
+      5.5
+     ]
+    ],
+    "North America": [
+     [
+      2010,
+      6.9
+     ],
+     [
+      2011,
+      6.8
+     ],
+     [
+      2012,
+      6.8
+     ],
+     [
+      2013,
+      6.5
+     ],
+     [
+      2014,
+      6.3
+     ],
+     [
+      2015,
+      7.2
+     ],
+     [
+      2016,
+      7.7
+     ],
+     [
+      2017,
+      7.6
+     ],
+     [
+      2018,
+      7.1
+     ],
+     [
+      2019,
+      7.2
+     ],
+     [
+      2020,
+      9.4
+     ],
+     [
+      2021,
+      9.8
+     ],
+     [
+      2022,
+      9.5
+     ],
+     [
+      2023,
+      8.3
+     ]
+    ],
+    "South Asia": [
+     [
+      2010,
+      4.4
+     ],
+     [
+      2011,
+      4.3
+     ],
+     [
+      2012,
+      4.3
+     ],
+     [
+      2013,
+      4.1
+     ],
+     [
+      2014,
+      4.2
+     ],
+     [
+      2015,
+      3.9
+     ],
+     [
+      2016,
+      3.5
+     ],
+     [
+      2017,
+      3.4
+     ],
+     [
+      2018,
+      3.4
+     ],
+     [
+      2019,
+      3.3
+     ],
+     [
+      2020,
+      3.4
+     ],
+     [
+      2021,
+      3.3
+     ],
+     [
+      2022,
+      3.2
+     ],
+     [
+      2023,
+      3.2
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2010,
+      23.7
+     ],
+     [
+      2011,
+      23.8
+     ],
+     [
+      2012,
+      23.9
+     ],
+     [
+      2013,
+      23.9
+     ],
+     [
+      2014,
+      24.0
+     ],
+     [
+      2015,
+      23.9
+     ],
+     [
+      2016,
+      23.9
+     ],
+     [
+      2017,
+      23.6
+     ],
+     [
+      2018,
+      22.6
+     ],
+     [
+      2019,
+      21.9
+     ],
+     [
+      2020,
+      20.6
+     ],
+     [
+      2021,
+      21.1
+     ],
+     [
+      2022,
+      20.7
+     ],
+     [
+      2023,
+      19.9
+     ]
+    ],
+    "World": [
+     [
+      2000,
+      11.0110549839413
+     ],
+     [
+      2001,
+      11.1499515203785
+     ],
+     [
+      2002,
+      11.1233265099687
+     ],
+     [
+      2003,
+      10.8431164321744
+     ],
+     [
+      2004,
+      10.4153336593803
+     ],
+     [
+      2005,
+      10.1140954039187
+     ],
+     [
+      2006,
+      9.96870289189314
+     ],
+     [
+      2007,
+      9.66226994950126
+     ],
+     [
+      2008,
+      9.71630073232799
+     ],
+     [
+      2009,
+      9.67129533255953
+     ],
+     [
+      2010,
+      9.8
+     ],
+     [
+      2011,
+      9.9
+     ],
+     [
+      2012,
+      10.0
+     ],
+     [
+      2013,
+      9.8
+     ],
+     [
+      2014,
+      9.8
+     ],
+     [
+      2015,
+      9.6
+     ],
+     [
+      2016,
+      9.6
+     ],
+     [
+      2017,
+      9.5
+     ],
+     [
+      2018,
+      9.1
+     ],
+     [
+      2019,
+      8.7
+     ],
+     [
+      2020,
+      8.5
+     ],
+     [
+      2021,
+      8.9
+     ],
+     [
+      2022,
+      8.4
+     ],
+     [
+      2023,
+      8.3
+     ]
+    ]
+   }
+  },
+  "digest": "62572af19fac7db5",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-1.k4": {
+  "tool": "levels",
+  "params": {
+   "series": "VC.BTL.DETH"
+  },
+  "inputs": [
+   {
+    "code": "VC.BTL.DETH",
+    "sha256": "bc9cce64091e093d2e43eef087bf3d3cde84d481d8999d0529ac0cfcb11a7481",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "East Asia & Pacific 2015": 1263.0,
+   "East Asia & Pacific 2023": 2772.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 89743.0,
+   "Middle East, North Africa, Afghanistan & Pakistan 2023": 31093.0,
+   "North America 2001": 233.0,
+   "South Asia 2015": 504.0,
+   "South Asia 2024": 439.0,
+   "Sub-Saharan Africa 2020": 29616.0,
+   "Sub-Saharan Africa 2024": 17438.0,
+   "Low income 2015": 80340.0,
+   "Low income 2024": 19414.0,
+   "Lower middle income 2015": 9770.0,
+   "Lower middle income 2024": 10767.0,
+   "Upper middle income 2023": 76573.0,
+   "countries reporting 2024": 41
+  },
+  "summary": "Battle-related deaths (number of people)\nEast Asia & Pacific: 1263.0 (2015) -> 2772.0 (2023)\nMiddle East, North Africa, Afghanistan & Pakistan: 89743.0 (2015) -> 31093.0 (2023)\nNorth America: 233.0 (2001) -> 233.0 (2001)\nSouth Asia: 504.0 (2015) -> 439.0 (2024)\nSub-Saharan Africa: 29616.0 (2020) -> 17438.0 (2024)\nLow income: 80340.0 (2015) -> 19414.0 (2024)\nLower middle income: 9770.0 (2015) -> 10767.0 (2024)\nUpper middle income: 76573.0 (2023) -> 76573.0 (2023)\ncountries reporting in 2024: 41",
+  "figure": {
+   "kind": "lines",
+   "title": "Battle-related deaths (number of people)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2008,
+      711.0
+     ],
+     [
+      2009,
+      1227.0
+     ],
+     [
+      2015,
+      1263.0
+     ],
+     [
+      2023,
+      2772.0
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2011,
+      17981.0
+     ],
+     [
+      2014,
+      99631.0
+     ],
+     [
+      2015,
+      89743.0
+     ],
+     [
+      2016,
+      78777.0
+     ],
+     [
+      2017,
+      59250.0
+     ],
+     [
+      2018,
+      45964.0
+     ],
+     [
+      2019,
+      43549.0
+     ],
+     [
+      2020,
+      34339.0
+     ],
+     [
+      2021,
+      62363.0
+     ],
+     [
+      2023,
+      31093.0
+     ]
+    ],
+    "North America": [
+     [
+      2001,
+      233.0
+     ]
+    ],
+    "South Asia": [
+     [
+      2000,
+      5695.0
+     ],
+     [
+      2001,
+      2893.0
+     ],
+     [
+      2002,
+      5849.0
+     ],
+     [
+      2003,
+      3097.0
+     ],
+     [
+      2004,
+      3547.0
+     ],
+     [
+      2005,
+      2636.0
+     ],
+     [
+      2006,
+      3857.0
+     ],
+     [
+      2007,
+      3580.0
+     ],
+     [
+      2008,
+      9345.0
+     ],
+     [
+      2009,
+      11280.0
+     ],
+     [
+      2010,
+      1028.0
+     ],
+     [
+      2011,
+      439.0
+     ],
+     [
+      2012,
+      416.0
+     ],
+     [
+      2013,
+      405.0
+     ],
+     [
+      2014,
+      473.0
+     ],
+     [
+      2015,
+      504.0
+     ],
+     [
+      2016,
+      678.0
+     ],
+     [
+      2017,
+      712.0
+     ],
+     [
+      2018,
+      824.0
+     ],
+     [
+      2019,
+      594.0
+     ],
+     [
+      2020,
+      586.0
+     ],
+     [
+      2021,
+      430.0
+     ],
+     [
+      2022,
+      312.0
+     ],
+     [
+      2023,
+      217.0
+     ],
+     [
+      2024,
+      439.0
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2020,
+      29616.0
+     ],
+     [
+      2022,
+      175289.0
+     ],
+     [
+      2024,
+      17438.0
+     ]
+    ]
+   }
+  },
+  "digest": "5a61e388052216d1",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-1.k5": {
+  "tool": "coverage",
+  "params": {
+   "series": "VC.IHR.PSRC.P5"
+  },
+  "inputs": [
+   {
+    "code": "VC.IHR.PSRC.P5",
+    "sha256": "f86d7a97d949283eca956ff92528015ad90d7166bb34d71cfaf574cb97852371",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 117,
+   "countries reporting 2001": 128,
+   "countries reporting 2002": 130,
+   "countries reporting 2003": 111,
+   "countries reporting 2004": 127,
+   "countries reporting 2005": 123,
+   "countries reporting 2006": 131,
+   "countries reporting 2007": 142,
+   "countries reporting 2008": 152,
+   "countries reporting 2009": 149,
+   "countries reporting 2010": 157,
+   "countries reporting 2011": 147,
+   "countries reporting 2012": 147,
+   "countries reporting 2013": 128,
+   "countries reporting 2014": 127,
+   "countries reporting 2015": 130,
+   "countries reporting 2016": 128,
+   "countries reporting 2017": 131,
+   "countries reporting 2018": 129,
+   "countries reporting 2019": 133,
+   "countries reporting 2020": 129,
+   "countries reporting 2021": 116,
+   "countries reporting 2022": 105,
+   "countries reporting 2023": 83,
+   "countries reporting in any year": 195
+  },
+  "summary": "Intentional homicides (per 100,000 people): countries reporting by year 2000: 117, 2001: 128, 2002: 130, 2003: 111, 2004: 127, 2005: 123, 2006: 131, 2007: 142, 2008: 152, 2009: 149, 2010: 157, 2011: 147, 2012: 147, 2013: 128, 2014: 127, 2015: 130, 2016: 128, 2017: 131, 2018: 129, 2019: 133, 2020: 129, 2021: 116, 2022: 105, 2023: 83; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "figure": null,
+  "digest": "46b4e5e7c0020506",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-1.k6": {
+  "tool": "coverage",
+  "params": {
+   "series": "VC.BTL.DETH"
+  },
+  "inputs": [
+   {
+    "code": "VC.BTL.DETH",
+    "sha256": "bc9cce64091e093d2e43eef087bf3d3cde84d481d8999d0529ac0cfcb11a7481",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 34,
+   "countries reporting 2001": 34,
+   "countries reporting 2002": 28,
+   "countries reporting 2003": 25,
+   "countries reporting 2004": 30,
+   "countries reporting 2005": 27,
+   "countries reporting 2006": 26,
+   "countries reporting 2007": 27,
+   "countries reporting 2008": 29,
+   "countries reporting 2009": 26,
+   "countries reporting 2010": 24,
+   "countries reporting 2011": 28,
+   "countries reporting 2012": 26,
+   "countries reporting 2013": 29,
+   "countries reporting 2014": 31,
+   "countries reporting 2015": 37,
+   "countries reporting 2016": 38,
+   "countries reporting 2017": 35,
+   "countries reporting 2018": 37,
+   "countries reporting 2019": 39,
+   "countries reporting 2020": 41,
+   "countries reporting 2021": 36,
+   "countries reporting 2022": 43,
+   "countries reporting 2023": 37,
+   "countries reporting 2024": 41,
+   "countries reporting in any year": 81
+  },
+  "summary": "Battle-related deaths (number of people): countries reporting by year 2000: 34, 2001: 34, 2002: 28, 2003: 25, 2004: 30, 2005: 27, 2006: 26, 2007: 27, 2008: 29, 2009: 26, 2010: 24, 2011: 28, 2012: 26, 2013: 29, 2014: 31, 2015: 37, 2016: 38, 2017: 35, 2018: 37, 2019: 39, 2020: 41, 2021: 36, 2022: 43, 2023: 37, 2024: 41; aggregates: EAS, LIC, LMC, MEA, NAC, SAS, SSF, UMC",
+  "figure": null,
+  "digest": "2ed69668939f2b05",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

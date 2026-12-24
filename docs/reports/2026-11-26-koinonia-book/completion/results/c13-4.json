@@ -1,0 +1,55 @@
+{
+ "c13-4.k1": {
+  "tool": "coverage",
+  "params": {
+   "series": "EN.GHG.CH4.WA.MT.CE.AR5"
+  },
+  "inputs": [
+   {
+    "code": "EN.GHG.CH4.WA.MT.CE.AR5",
+    "sha256": "56992eadb4f94b01248b3f51d285db8089333e284a5eeabab890ef88e251542c",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 203,
+   "countries reporting 2001": 203,
+   "countries reporting 2002": 203,
+   "countries reporting 2003": 203,
+   "countries reporting 2004": 203,
+   "countries reporting 2005": 203,
+   "countries reporting 2006": 203,
+   "countries reporting 2007": 203,
+   "countries reporting 2008": 203,
+   "countries reporting 2009": 203,
+   "countries reporting 2010": 203,
+   "countries reporting 2011": 203,
+   "countries reporting 2012": 203,
+   "countries reporting 2013": 203,
+   "countries reporting 2014": 203,
+   "countries reporting 2015": 203,
+   "countries reporting 2016": 203,
+   "countries reporting 2017": 203,
+   "countries reporting 2018": 203,
+   "countries reporting 2019": 203,
+   "countries reporting 2020": 203,
+   "countries reporting 2021": 203,
+   "countries reporting 2022": 203,
+   "countries reporting 2023": 203,
+   "countries reporting 2024": 203,
+   "countries reporting in any year": 203
+  },
+  "summary": "Methane (CH4) emissions from Waste (Mt CO2e): countries reporting by year 2000: 203, 2001: 203, 2002: 203, 2003: 203, 2004: 203, 2005: 203, 2006: 203, 2007: 203, 2008: 203, 2009: 203, 2010: 203, 2011: 203, 2012: 203, 2013: 203, 2014: 203, 2015: 203, 2016: 203, 2017: 203, 2018: 203, 2019: 203, 2020: 203, 2021: 203, 2022: 203, 2023: 203, 2024: 203; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "figure": null,
+  "digest": "edd269d33d84dd91",
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:29Z",
+   "id": "a3bccdb268d2"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Paragraphs 6, 7, 10 and 11",
+   "what": "The result measures the share of electricity generated from non-hydro renewables. It cannot establish growth in installed capacity, absence of new wind or solar, or the impact of technology costs. Make the measured generation-share and consumption findings the conclusions and retain capacity and clean-finance gaps."
+  },
+  {
+   "severity": "minor",
+   "where": "Paragraphs 3 and 4",
+   "what": "Consumption per person does not identify efficiency, saturation, unmet need or supply constraints on its own. Treat these as possible explanations."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "85abaadedb8e63cc"
+}

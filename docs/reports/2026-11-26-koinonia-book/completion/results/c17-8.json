@@ -1,0 +1,854 @@
+{
+ "c17-8.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "IT.NET.USER.ZS"
+  },
+  "inputs": [
+   {
+    "code": "IT.NET.USER.ZS",
+    "sha256": "960a1254215fd91de9c2dbc9b1ab56622e802383beb140ffa3a4a0e20606060e",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 39.9,
+   "World 2025": 73.6,
+   "East Asia & Pacific 2015": 48.3,
+   "East Asia & Pacific 2025": 88.4,
+   "Europe & Central Asia 2015": 69.9,
+   "Europe & Central Asia 2025": 92.4,
+   "Latin America & Caribbean 2015": 54.4,
+   "Latin America & Caribbean 2025": 83.7,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 31.8,
+   "Middle East, North Africa, Afghanistan & Pakistan 2025": 63.7,
+   "North America 2015": 76.1,
+   "North America 2025": 95.6,
+   "South Asia 2015": 14.7,
+   "South Asia 2025": 67.8,
+   "Sub-Saharan Africa 2015": 16.2,
+   "Sub-Saharan Africa 2025": 35.7,
+   "Low income 2015": 7.9,
+   "Low income 2025": 23.4,
+   "Lower middle income 2015": 19.5,
+   "Lower middle income 2025": 62.9,
+   "Upper middle income 2015": 47.9,
+   "Upper middle income 2025": 88.8,
+   "High income 2015": 78.3,
+   "High income 2025": 94.2,
+   "countries reporting 2025": 10
+  },
+  "summary": "Individuals using the Internet (% of population)\nWorld: 39.9 (2015) -> 73.6 (2025)\nEast Asia & Pacific: 48.3 (2015) -> 88.4 (2025)\nEurope & Central Asia: 69.9 (2015) -> 92.4 (2025)\nLatin America & Caribbean: 54.4 (2015) -> 83.7 (2025)\nMiddle East, North Africa, Afghanistan & Pakistan: 31.8 (2015) -> 63.7 (2025)\nNorth America: 76.1 (2015) -> 95.6 (2025)\nSouth Asia: 14.7 (2015) -> 67.8 (2025)\nSub-Saharan Africa: 16.2 (2015) -> 35.7 (2025)\nLow income: 7.9 (2015) -> 23.4 (2025)\nLower middle income: 19.5 (2015) -> 62.9 (2025)\nUpper middle income: 47.9 (2015) -> 88.8 (2025)\nHigh income: 78.3 (2015) -> 94.2 (2025)\ncountries reporting in 2025: 10",
+  "figure": {
+   "kind": "lines",
+   "title": "Individuals using the Internet (% of population)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      14.7
+     ],
+     [
+      2006,
+      16.6
+     ],
+     [
+      2007,
+      20.8
+     ],
+     [
+      2008,
+      25.2
+     ],
+     [
+      2009,
+      29.5
+     ],
+     [
+      2010,
+      34.2
+     ],
+     [
+      2011,
+      37.3
+     ],
+     [
+      2012,
+      40.4
+     ],
+     [
+      2013,
+      43.2
+     ],
+     [
+      2014,
+      45.5
+     ],
+     [
+      2015,
+      48.3
+     ],
+     [
+      2016,
+      53.9
+     ],
+     [
+      2017,
+      57.8
+     ],
+     [
+      2018,
+      62.5
+     ],
+     [
+      2019,
+      67.1
+     ],
+     [
+      2020,
+      73.9
+     ],
+     [
+      2021,
+      78.8
+     ],
+     [
+      2022,
+      82.4
+     ],
+     [
+      2023,
+      84.9
+     ],
+     [
+      2024,
+      86.6
+     ],
+     [
+      2025,
+      88.4
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2005,
+      34.7
+     ],
+     [
+      2006,
+      38.0
+     ],
+     [
+      2007,
+      43.6
+     ],
+     [
+      2008,
+      48.1
+     ],
+     [
+      2009,
+      52.7
+     ],
+     [
+      2010,
+      57.0
+     ],
+     [
+      2011,
+      60.2
+     ],
+     [
+      2012,
+      63.8
+     ],
+     [
+      2013,
+      66.1
+     ],
+     [
+      2014,
+      68.9
+     ],
+     [
+      2015,
+      69.9
+     ],
+     [
+      2016,
+      72.3
+     ],
+     [
+      2017,
+      74.5
+     ],
+     [
+      2018,
+      78.1
+     ],
+     [
+      2019,
+      80.3
+     ],
+     [
+      2020,
+      83.4
+     ],
+     [
+      2021,
+      86.3
+     ],
+     [
+      2022,
+      87.9
+     ],
+     [
+      2023,
+      89.6
+     ],
+     [
+      2024,
+      90.9
+     ],
+     [
+      2025,
+      92.4
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2005,
+      16.6
+     ],
+     [
+      2006,
+      20.7
+     ],
+     [
+      2007,
+      23.7
+     ],
+     [
+      2008,
+      26.4
+     ],
+     [
+      2009,
+      31.0
+     ],
+     [
+      2010,
+      34.6
+     ],
+     [
+      2011,
+      39.3
+     ],
+     [
+      2012,
+      43.0
+     ],
+     [
+      2013,
+      46.1
+     ],
+     [
+      2014,
+      48.7
+     ],
+     [
+      2015,
+      54.4
+     ],
+     [
+      2016,
+      57.5
+     ],
+     [
+      2017,
+      60.2
+     ],
+     [
+      2018,
+      63.5
+     ],
+     [
+      2019,
+      67.8
+     ],
+     [
+      2020,
+      73.8
+     ],
+     [
+      2021,
+      75.8
+     ],
+     [
+      2022,
+      77.1
+     ],
+     [
+      2023,
+      80.0
+     ],
+     [
+      2024,
+      81.7
+     ],
+     [
+      2025,
+      83.7
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2005,
+      8.3
+     ],
+     [
+      2006,
+      9.6
+     ],
+     [
+      2007,
+      11.7
+     ],
+     [
+      2008,
+      14.1
+     ],
+     [
+      2009,
+      16.1
+     ],
+     [
+      2010,
+      18.3
+     ],
+     [
+      2011,
+      20.1
+     ],
+     [
+      2012,
+      22.4
+     ],
+     [
+      2013,
+      25.2
+     ],
+     [
+      2014,
+      28.7
+     ],
+     [
+      2015,
+      31.8
+     ],
+     [
+      2016,
+      35.0
+     ],
+     [
+      2017,
+      39.7
+     ],
+     [
+      2018,
+      42.3
+     ],
+     [
+      2019,
+      46.0
+     ],
+     [
+      2020,
+      50.6
+     ],
+     [
+      2021,
+      54.2
+     ],
+     [
+      2022,
+      57.8
+     ],
+     [
+      2023,
+      59.5
+     ],
+     [
+      2024,
+      61.5
+     ],
+     [
+      2025,
+      63.7
+     ]
+    ],
+    "North America": [
+     [
+      2005,
+      68.3
+     ],
+     [
+      2006,
+      69.3
+     ],
+     [
+      2007,
+      74.8
+     ],
+     [
+      2008,
+      74.3
+     ],
+     [
+      2009,
+      71.9
+     ],
+     [
+      2010,
+      72.5
+     ],
+     [
+      2011,
+      71.0
+     ],
+     [
+      2012,
+      75.5
+     ],
+     [
+      2013,
+      72.8
+     ],
+     [
+      2014,
+      74.4
+     ],
+     [
+      2015,
+      76.1
+     ],
+     [
+      2016,
+      86.1
+     ],
+     [
+      2017,
+      87.8
+     ],
+     [
+      2018,
+      89.1
+     ],
+     [
+      2019,
+      89.7
+     ],
+     [
+      2020,
+      90.5
+     ],
+     [
+      2021,
+      91.5
+     ],
+     [
+      2022,
+      92.6
+     ],
+     [
+      2023,
+      93.3
+     ],
+     [
+      2024,
+      94.4
+     ],
+     [
+      2025,
+      95.6
+     ]
+    ],
+    "South Asia": [
+     [
+      2005,
+      2.1
+     ],
+     [
+      2006,
+      2.6
+     ],
+     [
+      2007,
+      3.7
+     ],
+     [
+      2008,
+      4.1
+     ],
+     [
+      2009,
+      4.9
+     ],
+     [
+      2010,
+      7.1
+     ],
+     [
+      2011,
+      9.4
+     ],
+     [
+      2012,
+      10.4
+     ],
+     [
+      2013,
+      11.7
+     ],
+     [
+      2014,
+      13.0
+     ],
+     [
+      2015,
+      14.7
+     ],
+     [
+      2016,
+      16.7
+     ],
+     [
+      2017,
+      18.8
+     ],
+     [
+      2018,
+      20.9
+     ],
+     [
+      2019,
+      29.7
+     ],
+     [
+      2020,
+      42.5
+     ],
+     [
+      2021,
+      48.0
+     ],
+     [
+      2022,
+      54.2
+     ],
+     [
+      2023,
+      58.3
+     ],
+     [
+      2024,
+      62.8
+     ],
+     [
+      2025,
+      67.8
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2005,
+      2.0
+     ],
+     [
+      2006,
+      2.6
+     ],
+     [
+      2007,
+      3.1
+     ],
+     [
+      2008,
+      3.6
+     ],
+     [
+      2009,
+      4.3
+     ],
+     [
+      2010,
+      6.0
+     ],
+     [
+      2011,
+      7.5
+     ],
+     [
+      2012,
+      9.2
+     ],
+     [
+      2013,
+      11.2
+     ],
+     [
+      2014,
+      13.4
+     ],
+     [
+      2015,
+      16.2
+     ],
+     [
+      2016,
+      18.3
+     ],
+     [
+      2017,
+      20.0
+     ],
+     [
+      2018,
+      22.0
+     ],
+     [
+      2019,
+      24.4
+     ],
+     [
+      2020,
+      26.7
+     ],
+     [
+      2021,
+      29.0
+     ],
+     [
+      2022,
+      31.1
+     ],
+     [
+      2023,
+      32.3
+     ],
+     [
+      2024,
+      33.6
+     ],
+     [
+      2025,
+      35.7
+     ]
+    ],
+    "World": [
+     [
+      2005,
+      15.6
+     ],
+     [
+      2006,
+      17.2
+     ],
+     [
+      2007,
+      20.2
+     ],
+     [
+      2008,
+      22.8
+     ],
+     [
+      2009,
+      25.3
+     ],
+     [
+      2010,
+      28.4
+     ],
+     [
+      2011,
+      30.9
+     ],
+     [
+      2012,
+      33.3
+     ],
+     [
+      2013,
+      35.3
+     ],
+     [
+      2014,
+      37.4
+     ],
+     [
+      2015,
+      39.9
+     ],
+     [
+      2016,
+      43.6
+     ],
+     [
+      2017,
+      46.3
+     ],
+     [
+      2018,
+      49.4
+     ],
+     [
+      2019,
+      53.9
+     ],
+     [
+      2020,
+      60.1
+     ],
+     [
+      2021,
+      63.8
+     ],
+     [
+      2022,
+      67.0
+     ],
+     [
+      2023,
+      69.2
+     ],
+     [
+      2024,
+      71.2
+     ],
+     [
+      2025,
+      73.6
+     ]
+    ]
+   }
+  },
+  "digest": "0e0e19d9e4becf29",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-8.k2": {
+  "tool": "coverage",
+  "params": {
+   "series": "IT.NET.USER.ZS"
+  },
+  "inputs": [
+   {
+    "code": "IT.NET.USER.ZS",
+    "sha256": "960a1254215fd91de9c2dbc9b1ab56622e802383beb140ffa3a4a0e20606060e",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 196,
+   "countries reporting 2001": 199,
+   "countries reporting 2002": 202,
+   "countries reporting 2003": 195,
+   "countries reporting 2004": 198,
+   "countries reporting 2005": 199,
+   "countries reporting 2006": 200,
+   "countries reporting 2007": 203,
+   "countries reporting 2008": 202,
+   "countries reporting 2009": 202,
+   "countries reporting 2010": 201,
+   "countries reporting 2011": 204,
+   "countries reporting 2012": 203,
+   "countries reporting 2013": 201,
+   "countries reporting 2014": 201,
+   "countries reporting 2015": 201,
+   "countries reporting 2016": 203,
+   "countries reporting 2017": 200,
+   "countries reporting 2018": 182,
+   "countries reporting 2019": 189,
+   "countries reporting 2020": 184,
+   "countries reporting 2021": 180,
+   "countries reporting 2022": 182,
+   "countries reporting 2023": 181,
+   "countries reporting 2024": 182,
+   "countries reporting 2025": 10,
+   "countries reporting in any year": 210
+  },
+  "summary": "Individuals using the Internet (% of population): countries reporting by year 2000: 196, 2001: 199, 2002: 202, 2003: 195, 2004: 198, 2005: 199, 2006: 200, 2007: 203, 2008: 202, 2009: 202, 2010: 201, 2011: 204, 2012: 203, 2013: 201, 2014: 201, 2015: 201, 2016: 203, 2017: 200, 2018: 182, 2019: 189, 2020: 184, 2021: 180, 2022: 182, 2023: 181, 2024: 182, 2025: 10; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "figure": null,
+  "digest": "98b838d50e8ee761",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ },
+ "c17-8.k3": {
+  "tool": "coverage",
+  "params": {
+   "series": "GOV_WGI_VA_SC"
+  },
+  "inputs": [
+   {
+    "code": "GOV_WGI_VA_SC",
+    "sha256": "49dc65c0bd9dd06d0c40c2cb2cf14def2df821f45b9b14f9b0468ba7ffe460a8",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries reporting 2000": 199,
+   "countries reporting 2002": 199,
+   "countries reporting 2003": 199,
+   "countries reporting 2004": 203,
+   "countries reporting 2005": 203,
+   "countries reporting 2006": 203,
+   "countries reporting 2007": 203,
+   "countries reporting 2008": 203,
+   "countries reporting 2009": 204,
+   "countries reporting 2010": 204,
+   "countries reporting 2011": 205,
+   "countries reporting 2012": 205,
+   "countries reporting 2013": 205,
+   "countries reporting 2014": 205,
+   "countries reporting 2015": 205,
+   "countries reporting 2016": 205,
+   "countries reporting 2017": 205,
+   "countries reporting 2018": 203,
+   "countries reporting 2019": 205,
+   "countries reporting 2020": 205,
+   "countries reporting 2021": 205,
+   "countries reporting 2022": 205,
+   "countries reporting 2023": 205,
+   "countries reporting 2024": 205,
+   "countries reporting 2025": 203,
+   "countries reporting in any year": 207
+  },
+  "summary": "Voice and Accountability - Governance score (0-100): countries reporting by year 2000: 199, 2002: 199, 2003: 199, 2004: 203, 2005: 203, 2006: 203, 2007: 203, 2008: 203, 2009: 204, 2010: 204, 2011: 205, 2012: 205, 2013: 205, 2014: 205, 2015: 205, 2016: 205, 2017: 205, 2018: 203, 2019: 205, 2020: 205, 2021: 205, 2022: 205, 2023: 205, 2024: 205, 2025: 203; aggregates: none",
+  "figure": null,
+  "digest": "22928e6f02a58365",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang",
+   "role": "writer",
+   "invited": "2026-11-26T16:50:12Z",
+   "id": "d776bb3b2729"
+  }
+ }
+}

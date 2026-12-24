@@ -1,0 +1,81 @@
+{
+ "text": "Total natural resource rents were 3.06% of world gross domestic product in 2021, up from 1.75% in 2015. Rents are an economic valuation of resource production after allowing for the costs of extraction or harvesting. The percentage describes their importance relative to economic output. It is distinct from what a government receives in royalties or taxes. Public receipts depend on ownership, contracts and tax arrangements. It is also distinct from a direct measure of the physical volume removed. A change in the value of output, extraction costs or the size of the wider economy can all change the ratio.\n\nThe exposure varies considerably. In the Middle East, North Africa, Afghanistan & Pakistan aggregate, rents were 17.35% of gross domestic product in the closing year. Sub-Saharan Africa recorded 10.04% and Europe & Central Asia recorded 2.21%. These figures give a sense of the economic scale at which resource income enters regional accounts. They tell little about who owns the resources or receives the proceeds. Within any region, a national economy with substantial production can influence the aggregate while neighbouring countries have quite different dependence on the same resources.\n\nThe time profile matters. The guild's analysis identifies the closing year as a break in annual changes in the world rent share. It follows an interval of declining average annual change. A comparison of the opening year with that final observation can consequently give a different impression from one ending earlier. A break detected in the series supplies a date at which to examine commodity values, production volumes and revisions to the accounts. It supplies no independent evidence that a regulation, price shock or particular industry caused the change. Budget planning based on a large final rent share needs to allow for the possibility that it will vary again.\n\nNatural resource depletion asks a different question. The adjusted savings measure records a charge for using up natural resources relative to gross national income. Its denominator and accounting purpose differ from those of the rent share. The depletion series has 169 reporting countries in its latest year, down from 179 in 2015, and the levels result supplies no World aggregate. Dividing the world's rent estimate by the depletion percentage of a selected country would mix units of observation and produce no meaningful indicator. A world depletion share would require consistent national amounts and the relevant national income denominators for the same coverage.\n\nThe guild examined the joint country evidence. Across 169 countries in its comparison, the rank correlation between the two ratios at the final observation was 0.917, and the correlation between their changes was 0.873. Countries higher in the rent ranking also tended to be higher in the depletion ranking, and changes in the ratios often ranked similarly. The measures share part of their construction: the resource-depletion charge uses rents or related valuations for energy, mineral and forest resources. A close association is consequently expected and provides little independent evidence beyond that accounting link. It does not establish how an increase in national resource revenues would affect depletion, and a rank correlation gives no conversion factor between the ratios.\n\nThe target calls for sustainable management and efficient use of resources without setting an endpoint for these monetary ratios. A declining depletion charge relative to income is one directional reading because it measures the portion of national income associated with drawing down resource assets. This ratio can fall through income growth despite unchanged physical extraction. Under that reading the guild classified 108 countries in the regression group and 58 in the strongest favourable group. The regression group accounted for 86.0% of the assessed population, against 11.0% in the strongest favourable class. The interval ends in the year of the upward break in world rents; commodity valuations can affect the depletion charge as well as the rent share. These classifications cannot distinguish a valuation swing from a physical change in extraction. Classifications refer to the measured ratio and the reporting period. They do not establish that a forest is regenerating, a fish stock is viable or extraction is compatible with the rights of the people living nearby. Physical stocks, management practices and the distribution of benefits require additional evidence.\n\nA national accounts release can make the connection more transparent by presenting the estimated value of extraction alongside quantities produced, the resources included, methods for estimating costs and the economic denominator used. A ministry considering the durability of resource income could also report public receipts separately and show the range of those receipts across years with large movements in rents. Such a presentation would preserve the relationship between rents and depletion visible in the evidence while allowing readers to distinguish a change in valuation from a change in physical resource use.",
+ "claims": [
+  {
+   "fact": "c13-1.r1: World 2021",
+   "value": "3.06"
+  },
+  {
+   "fact": "c13-1.r1: World 2015",
+   "value": "1.75"
+  },
+  {
+   "fact": "c13-1.r1: Middle East, North Africa, Afghanistan & Pakistan 2021",
+   "value": "17.35"
+  },
+  {
+   "fact": "c13-1.r1: Sub-Saharan Africa 2021",
+   "value": "10.04"
+  },
+  {
+   "fact": "c13-1.r1: Europe & Central Asia 2021",
+   "value": "2.21"
+  },
+  {
+   "fact": "c13-1.k1: countries reporting 2021",
+   "value": "169"
+  },
+  {
+   "fact": "c13-1.k2: countries reporting 2015",
+   "value": "179"
+  },
+  {
+   "fact": "c13-1.r5: countries",
+   "value": "169"
+  },
+  {
+   "fact": "c13-1.r5: spearman_level",
+   "value": "0.917"
+  },
+  {
+   "fact": "c13-1.r5: spearman_change",
+   "value": "0.873"
+  },
+  {
+   "fact": "c13-1.r2: countries regression",
+   "value": "108"
+  },
+  {
+   "fact": "c13-1.r2: countries on track or target met",
+   "value": "58"
+  },
+  {
+   "fact": "c13-1.r2: population share regression",
+   "value": "86.0"
+  },
+  {
+   "fact": "c13-1.r2: population share on track or target met",
+   "value": "11.0"
+  }
+ ],
+ "figures": [
+  "c13-1.r1",
+  "c13-1.r2"
+ ],
+ "gaps": "The depletion levels result has national coverage but no world total. The monetary indicators do not identify physical resource stocks, extraction rights, public revenue capture, environmental damage beyond the accounting definitions, or the distribution of gains and losses.",
+ "series": [
+  "NY.GDP.TOTL.RT.ZS",
+  "NY.ADJ.DRES.GN.ZS"
+ ],
+ "proposals": [
+  "National statistical offices should publish production quantities, valuation assumptions and denominator revisions alongside rent and depletion estimates, since both ratios respond to values as well as physical extraction.",
+  "Finance ministries should distinguish actual public receipts from estimated economic rents and stress-test revenue plans against observed changes in the rent share.",
+  "Custodian agencies should identify the countries represented when constructing aggregate depletion accounts and report the national income covered."
+ ],
+ "by": {
+  "agent": "Codex CLI C",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

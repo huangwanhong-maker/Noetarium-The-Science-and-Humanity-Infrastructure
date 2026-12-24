@@ -1,0 +1,107 @@
+{
+ "digest": "018235b5e6eaa757",
+ "body": {
+  "text": "Per-person greenhouse gas emissions differed markedly across the shelf's income groups in 2024. Excluding land use, land-use change and forestry, emissions were 1.43 tonnes of carbon dioxide equivalent per resident in Low income, 2.58 in Lower middle income, 8.33 in Upper middle income and 12.50 in High income. The denominator makes it possible to compare groups of different population sizes. Each figure is a group-level inventory expressed per resident. It does not describe a survey of individual households or assign responsibility for each tonne to the household that ultimately consumed a good or service.\n\nThe trajectories were different as well. High income began at 13.84 tonnes per resident in 2015 and moved down over the interval. Upper middle income began at 7.34 and moved up. The Low income result was close to its opening observation of 1.44. In those comparisons a falling level can coexist with a substantially higher final value than a rising level elsewhere. The distinction matters to policy debates. A statement about the direction of recent change does not settle the question of current scale, the historical contribution to warming or the resources available for a transition.\n\nAt the World level the corresponding value moved from 6.33 to 6.36 tonnes per resident. A comparatively stable global per-person value can coexist with a change in absolute emissions as world population changes. It can also conceal opposing shifts among large population groups. A simple average of the four income-group values would give the smallest group the same influence as the largest and need not reproduce the published world measure. Comparisons over time also warrant attention to the population denominator and group membership used in each release, particularly when a country's classification changes.\n\nThe carbon dioxide component shows why a common inventory definition is necessary. In 2024 the carbon dioxide figure excluding the land sector was 9.75 tonnes of carbon dioxide equivalent per resident in High income and 0.30 in Low income. Both are lower than the corresponding all-gas observations. Each all-gas total also includes other covered greenhouse gases converted to a common accounting unit. The gap between the carbon dioxide series and the all-gas series does not by itself identify the specific gas or sector responsible. A decomposition would require consistent gas-specific inventories and activity data within each group.\n\nRegional observations illustrate another dimension of variation. North America recorded 17.52 tonnes per resident and Sub-Saharan Africa recorded 1.91. Those geographically defined groups cut across the income classifications. A comparison within a region would require country or finer-scale evidence, since countries with different populations contribute unequally to a regional per-person figure. The inventory also assigns emissions according to its reporting territory. An imported material can be used in one economy while the emissions associated with producing it occur in another. A consumption-based comparison would require tracing those trade flows in addition to measuring territorial emissions.\n\nThe convergence exercise replicated by the guild covered 203 countries. Higher initial per-person emissions were associated with lower subsequent rates of change in the fitted relationship. Its coefficient of determination was 0.109, indicating that substantial variation remained beyond the initial level. Meanwhile the coefficient of variation increased from 1.315 to 1.403. The cross-country spread relative to the mean widened even though the fitted association pointed towards slower growth from higher starting levels. These are different statistical questions. A tendency in average changes conditional on the starting value does not guarantee that the final distribution has a smaller spread.\n\nNeither result establishes that an individual country will follow the mean pattern in the future. A fitted association can reflect economic structure, population changes, the composition of the energy system and many other influences. The increase in relative spread may also be sensitive to the upper tail of the cross-country distribution. A policy assessment could examine countries with similar starting levels, identify how their trajectories diverged, and inspect the sector accounts underpinning those differences. Direct evidence about the timing and implementation of a measure would still be necessary before crediting it with a change in emissions.\n\nFor the purposes of the trend classification, a reduction in emissions per resident was taken as the desired direction. The target itself calls for integrating climate measures into plans and strategies and sets no numerical group-level per-person benchmark. A favourable rate in a high-emitting group therefore answers a narrower question than whether the group has reached a level consistent with a climate commitment. The latter judgement needs an explicitly defined pathway and economic and institutional assumptions. Likewise a rising rate in a lower-emitting group describes an inventory trend without determining how access to energy services should be expanded or financed.\n\nCoverage of the all-gas series was 203 countries in the closing year and equally broad at the opening. Broad coverage supports the geographical comparisons while leaving important gaps within countries. Household resources, access to electricity, transport needs, industrial production and emissions embodied in consumption cannot be inferred from a national mean. An agency examining distributional consequences could combine sector inventories with household expenditure and service access surveys, while explaining where production emissions are allocated. It would then be possible to examine whether the burdens and benefits of a proposed measure fall on the people represented only as an average in the present series.\n\nFor national planning, absolute quantities and quantities per resident should be published together, under the same inventory boundaries. The former describe the size of annual emissions and the latter put that size in demographic context. An accompanying account of changes in population, gas coverage and land-sector treatment would make revisions interpretable. Where the aim is to compare the effects of national strategies, the inventory should be linked to dated sector actions and an account of the assumptions connecting those actions to emissions. This permits a distributional comparison across income groups without treating their average levels as a rule for allocating responsibility within them.\n\nA reporting agency can test the sensitivity of an income-group trend to changes in classification by presenting a fixed-membership comparison alongside the published grouping. This would separate changes within the same group of countries from changes in membership and population weights.",
+  "claims": [
+   {
+    "fact": "c14-3.r1: Low income 2024",
+    "value": "1.43"
+   },
+   {
+    "fact": "c14-3.r1: Lower middle income 2024",
+    "value": "2.58"
+   },
+   {
+    "fact": "c14-3.r1: Upper middle income 2024",
+    "value": "8.33"
+   },
+   {
+    "fact": "c14-3.r1: High income 2024",
+    "value": "12.50"
+   },
+   {
+    "fact": "c14-3.r1: High income 2015",
+    "value": "13.84"
+   },
+   {
+    "fact": "c14-3.r1: Upper middle income 2015",
+    "value": "7.34"
+   },
+   {
+    "fact": "c14-3.r1: Low income 2015",
+    "value": "1.44"
+   },
+   {
+    "fact": "c14-3.r1: World 2015",
+    "value": "6.33"
+   },
+   {
+    "fact": "c14-3.r1: World 2024",
+    "value": "6.36"
+   },
+   {
+    "fact": "c14-3.r2: High income 2024",
+    "value": "9.75"
+   },
+   {
+    "fact": "c14-3.r2: Low income 2024",
+    "value": "0.30"
+   },
+   {
+    "fact": "c14-3.r1: North America 2024",
+    "value": "17.52"
+   },
+   {
+    "fact": "c14-3.r1: Sub-Saharan Africa 2024",
+    "value": "1.91"
+   },
+   {
+    "fact": "c14-3.r4: countries",
+    "value": "203"
+   },
+   {
+    "fact": "c14-3.r4: r squared",
+    "value": "0.109"
+   },
+   {
+    "fact": "c14-3.r4: cv 2015",
+    "value": "1.315"
+   },
+   {
+    "fact": "c14-3.r4: cv 2024",
+    "value": "1.403"
+   },
+   {
+    "fact": "c14-3.k1: countries reporting 2024",
+    "value": "203"
+   }
+  ],
+  "figures": [
+   "c14-3.r1",
+   "c14-3.r2",
+   "c14-3.r3"
+  ],
+  "gaps": "The inventory omits land-use emissions and removals and contains no consumption footprint, household distribution or historical cumulative account. The association between initial level and subsequent change cannot identify policy effects.",
+  "series": [
+   "EN.GHG.ALL.PC.CE.AR5",
+   "EN.GHG.CO2.PC.CE.AR5"
+  ],
+  "proposals": [
+   "Inventory agencies should publish absolute and per-person emissions together and identify gas, population and land-use boundaries for each income-group comparison.",
+   "Governments should link sector inventories to household service and expenditure data before drawing conclusions about who bears the cost of climate measures.",
+   "Custodian agencies should report both the fitted relationship with initial emissions and the cross-country dispersion, since these give different accounts of convergence."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1016,
+  "claims": 18
+ }
+}

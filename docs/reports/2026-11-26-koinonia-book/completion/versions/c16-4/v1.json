@@ -1,0 +1,87 @@
+{
+ "digest": "07a68e70dcd68ee6",
+ "body": {
+  "text": "A change of land use is visible in the shelf. A loss of land condition is harder to establish. Agricultural land occupied 36.82% of world land area in 2015 and 36.93% in 2023 according to the guild's replicated result. Over the same period the share classed as arable changed from 10.69% to 10.67%. Arable land is part of agricultural land. Its share should not be added to the broader figure. These near-stable world proportions provide a description of land use, leaving open how much of the land within either category had degraded.\n\nThe guild examined how changes in agricultural and forest shares were related across 208 countries. The Spearman rank correlation between their changes was -0.304. Countries with larger increases in one share tended to have smaller increases, or larger falls, in the other. The correlation ranks countries according to their respective changes. It identifies neither which parcels changed category nor whether a forest was cleared to create farmland. The shares also refer to the same national land base, so shifts in land classification can alter their relationship. A map of transitions is needed to locate any conversion. Evidence of soil, vegetation or hydrological change is needed to assess its consequences.\n\nForest cover is itself an incomplete measure of condition. The guild's directional reading counts 97 countries in the regression class and 87 in stagnation among 211 assessed for forest share. Those classes refer to movement of that particular share against an increase as the desired direction. A reduction in the forest share may warrant investigation. It cannot classify the whole territory as degraded. A natural grassland or dryland can remain healthy with little tree cover, and inappropriate tree planting could change an ecosystem without restoring its characteristic functions.\n\nCereal yield provides another indirect observation. The world value rose from 3,932 kilograms per hectare to 4,229. The measure concerns harvested cereal production and its associated area. It excludes the condition of pastoral lands and other uncropped ecosystems. It also responds to rainfall, irrigation, crop varieties, fertiliser use and the location of land used for cereals. Higher yields can accompany improvements in soil condition. They can also be maintained through additional inputs on land experiencing erosion or other stresses. The comparison establishes a change in recorded crop yield, with no assignment of the change to any one of those mechanisms.\n\nThe country geography limits the dryland interpretation. A national figure may combine a humid coastal zone, an irrigated valley and an extensive dry interior. National crop statistics will put their weight where cereals are harvested. An area-based assessment of drylands would start from a stated climatic definition and apply it to geographical observations of the land. Repeated measurements at a common location would help separate a persistently declining trajectory from a temporary response to drought. Local land users can help interpret an apparent change in vegetation cover that accompanies a seasonal grazing cycle or a change in management.\n\nCoverage of the cereal series reached 180 countries at the opening date and 179 at the final world observation. The number of available country returns does not reveal how much dryland was ever observed for soil or vegetation condition. Land condition monitoring would need a reference period, a map of the areas eligible for assessment and a rule for interpreting changes in different ecosystems. The land-cover history, vegetation productivity and soil observations would have to refer to comparable locations and dates.\n\nLand degradation neutrality asks whether losses of condition are balanced by gains. The agricultural share, forest share and crop yield series offer reasons to examine particular changes, but their units cannot be added to test that balance. An account of restored hectares should identify the original condition, the intervention date and the subsequent observations that support recovery. Showing losses and gains by ecosystem and livelihood use would preserve information about what was lost, what was restored and who depends on each landscape.",
+  "claims": [
+   {
+    "fact": "c16-4.r1: World 2015",
+    "value": "36.82%"
+   },
+   {
+    "fact": "c16-4.r1: World 2023",
+    "value": "36.93%"
+   },
+   {
+    "fact": "c16-4.k2: World 2015",
+    "value": "10.69%"
+   },
+   {
+    "fact": "c16-4.k2: World 2023",
+    "value": "10.67%"
+   },
+   {
+    "fact": "c16-4.r5: countries",
+    "value": "208"
+   },
+   {
+    "fact": "c16-4.r5: spearman_change",
+    "value": "-0.304"
+   },
+   {
+    "fact": "c16-4.r3: countries regression",
+    "value": "97"
+   },
+   {
+    "fact": "c16-4.r3: countries stagnation",
+    "value": "87"
+   },
+   {
+    "fact": "c16-4.r3: countries assessed",
+    "value": "211"
+   },
+   {
+    "fact": "c16-4.k3: World 2015",
+    "value": "3,932"
+   },
+   {
+    "fact": "c16-4.k3: World 2023",
+    "value": "4,229"
+   },
+   {
+    "fact": "c16-4.k4: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c16-4.k4: countries reporting 2023",
+    "value": "179"
+   }
+  ],
+  "series": [
+   "AG.LND.AGRI.ZS",
+   "AG.LND.ARBL.ZS",
+   "AG.LND.FRST.ZS",
+   "AG.YLD.CREL.KG"
+  ],
+  "figures": [
+   "c16-4.r1",
+   "c16-4.k3"
+  ],
+  "proposals": [
+   "Land agencies should map land-use transitions and match them to repeated observations of productivity and soils in the same locations, beginning with places where agricultural and forest shares moved in opposite directions.",
+   "Dryland authorities should publish a climatic boundary, a reference period and observations from uncropped rangelands alongside cereal statistics, with local land users involved in interpreting change."
+  ],
+  "gaps": "The bench lacks a direct measure of degraded area, a dryland mask or a common soil condition baseline. National shares and cereal yields do not locate areas of degradation or restoration.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 650,
+  "claims": 13
+ }
+}

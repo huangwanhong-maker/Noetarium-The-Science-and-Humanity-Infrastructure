@@ -1,0 +1,511 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 9.4 asks that infrastructure be upgraded and industries retrofitted by 2030, with greater efficiency in the use of resources and wider adoption of clean technologies, each country acting according to its capabilities.** Its indicator is the carbon dioxide emitted per unit of value added. The shelf holds the carbon intensity of GDP for whole economies, the carbon dioxide emitted by fuel burned in industry (industrial combustion) and by industrial processes such as the making of cement and chemicals, and manufacturing value added in constant 2015 dollars. It holds no series of carbon dioxide per unit of manufacturing value added, the measure the question names. This section reads that measure in the only way the series allow: by comparing the pace at which industry's emissions grew with the pace at which manufacturing output grew. Where emissions grew more slowly than output, emissions per unit of output fell. Because the target names no number, every trend is read by direction and pace under the United Nations Statistics Division's floors for a quantity meant to fall: a compound decline of 2% a year or more is classed as on track, 1.25% as moderate and 0.5% as marginal, and any rise as regression.\n\n**Across whole economies, carbon intensity fell almost everywhere, at a moderate pace for the world.** The world emitted 0.462 kilograms of carbon dioxide per constant 2015 dollar of GDP in 2015 and 0.395 in 2024, a compound rate of −1.72% a year, classed as moderate progress. The fastest declines were in North America, from 0.287 to 0.212 (−3.33% a year), in the high-income group, from 0.2995 to 0.231 (−2.84%), in Europe & Central Asia, from 0.3155 to 0.253 (−2.44%), and in the upper-middle-income group, from 0.784 to 0.650 (−2.06%), all on track in the sense of pace. The low-income group's intensity fell from 0.330 to 0.2615, at −2.55% a year, also on track. East Asia & Pacific fell from 0.669 to 0.559, at −1.97%, and South Asia, the most carbon-intensive region, from 0.991 to 0.850, at −1.70%; Sub-Saharan Africa from 0.498 to 0.440, at −1.37%; and Latin America & Caribbean from 0.353 to 0.302, at −1.7%, all moderate. The slowest declines were in the lower-middle-income group, from 0.780 to 0.703 (−1.14% a year), and in the Middle East, North Africa, Afghanistan & Pakistan, from 0.792 to 0.742 (−0.7%), both marginal. In 2024, 191 countries reported the series. Of 196 countries assessed, 78, with 38.9% of the assessed population, cut their intensity at 2% a year or more; 25 with 32.3% at a moderate pace; 14 with 3.5% at a marginal pace; 13 with 3.7% stagnated; and 66 with 21.6% saw their intensity rise.\n\n**Industry's combustion emissions have nearly stopped growing in the world since 2012, while rising fast in South Asia and the poorer income groups.** Carbon dioxide from fuel burned in industry was 6,273 million tonnes in 2015 and 6,457 million tonnes in 2024, a rate of 0.32% a year, which counts as regression because any rise in a quantity meant to fall is so classed. The breaks in the world's annual changes show how the path turned: the mean annual increase was 270 million tonnes from 2003 to 2011 and 12.4 million tonnes from 2012 to 2024. East Asia & Pacific, which emits more than half of the world's total, went from 3,568 to 3,521 million tonnes (−0.15% a year) and the high-income group from 1,771 to 1,710 million tonnes (−0.39%), both classed as stagnation; Latin America & Caribbean fell from 272 to 242 million tonnes, at −1.29% a year, moderate progress. Emissions rose in South Asia, from 534 to 718 million tonnes (3.34% a year), in the lower-middle-income group, from 686 to 901 million tonnes (3.1%), in the low-income group, from 29.9 to 56.7 million tonnes (7.38%), in the Middle East, North Africa, Afghanistan & Pakistan, from 450 to 522 million tonnes (1.66%), in Sub-Saharan Africa, from 89.0 to 100.3 million tonnes (1.3%), and in North America, from 497 to 510 million tonnes (0.29%). In 2024, 193 countries reported the series.\n\n**Measured against manufacturing output, combustion emissions per unit fell in most aggregates and rose in the low-income group.** Manufacturing value added in constant dollars grew at 6.06% a year in the lower-middle-income group and 6.20% in South Asia, nearly twice the pace of their combustion emissions, so emissions per unit of manufacturing output fell there although emissions themselves rose. The same holds, with smaller margins, in the Middle East, North Africa, Afghanistan & Pakistan (output 3.37% a year against emissions 1.66%), in Europe & Central Asia (output 2.34% against emissions −0.14%), in the high-income group (output 1.73% against emissions −0.39%) and in Latin America & Caribbean (output 0.54% against emissions −1.29%). In Sub-Saharan Africa output grew at 1.6% a year and emissions at 1.3%, so emissions per unit of output fell only slightly. In the low-income group, by contrast, combustion emissions grew at 7.38% a year and manufacturing output at 4.28%, so emissions per unit of manufacturing output rose. The trend for manufacturing output could not be computed for the world and for East Asia & Pacific, so the measure cannot be read for them in this way. Three cautions apply. Industrial combustion counts fuel burned in construction and mining as well as manufacturing; the emissions from the electricity industry buys are counted in the power sector and are absent here; and the emission rates run from 2015 to 2024 while some output rates run to 2025, so close comparisons such as Sub-Saharan Africa's are only indicative.\n\n**Process emissions rose in every aggregate.** Carbon dioxide from industrial processes, released by the chemistry of making cement, steel and chemicals apart from any fuel burned, grew in the world at 1.24% a year, faster than combustion emissions. It rose fastest in South Asia (5.01% a year), the lower-middle-income group (4.42%), Sub-Saharan Africa (4.2%) and the low-income group (3.19%), and also in the Middle East, North Africa, Afghanistan & Pakistan (2.38%), Latin America & Caribbean (1.88%) and the upper-middle-income group (1.04%). It barely moved in the high-income group (0.18%) and in Europe & Central Asia (0.05%), and grew at 0.7% in East Asia & Pacific and in North America. In Sub-Saharan Africa and in Latin America & Caribbean these emissions grew faster than manufacturing output, so process emissions per unit of output rose there. Process emissions follow cement more than manufacturing as a whole, and cement follows construction, so these comparisons describe how building and industry together drew on carbon-intensive materials; they do not isolate the efficiency of factories.\n\n**The adoption of cleaner practices by firms can be glimpsed only in one recent snapshot.** The target asks for greater adoption of clean and environmentally sound technologies and processes, and the World Bank's Enterprise Surveys began asking firms about it in their latest rounds. In the 2025 aggregates, 33.2% of the world's surveyed firms had adopted measures of energy management to reduce emissions: 41.5% in the high-income group, 30.1% in the lower-middle-income group, 29.9% in the upper-middle-income group and 24.0% in the low-income group. Among the regions the share was highest in Europe & Central Asia, at 43.3%, and in North America, at 40.9%, and lowest in Sub-Saharan Africa, at 25.4%, and in the Middle East, North Africa, Afghanistan & Pakistan, at 21.8%. Far fewer firms monitored their own emissions: 13.4% in the world, 12.5% in the low-income group and 14.4% in the high-income group. These are shares of formal firms in the 62 countries surveyed by 2025, with no earlier rounds to compare; they say who has begun, and nothing about how much each measure saves. The gradient by income, with the poorest group adopting least, matches the one aggregate in which combustion emissions per unit of manufacturing output rose, though a snapshot of firms cannot show that the two are linked.\n\n**The direction the target asks for holds in most places, and the totals still rise.** Per unit of GDP and, where it can be read, per unit of manufacturing output, emissions fell in most regions and income groups since 2015, and the world's industrial combustion emissions have grown little since 2012. Yet the totals rose in the world, in South Asia, in the lower-middle-income and low-income groups and in Sub-Saharan Africa, and process emissions rose everywhere. A falling intensity is what the indicator measures, and it is compatible with rising emissions whenever output grows faster than intensity falls. The series show these movements together; they cannot attribute them to retrofitting, to new technologies or to a shift in what industries produce, since a change in the mix of industries lowers an intensity as surely as a cleaner process does.",
+ "claims": [
+  {
+   "fact": "c10-4.k2: World 2015",
+   "value": "0.462"
+  },
+  {
+   "fact": "c10-4.k2: World 2024",
+   "value": "0.395"
+  },
+  {
+   "fact": "c10-4.k1: World rate",
+   "value": "-1.72%"
+  },
+  {
+   "fact": "c10-4.k1: World trend",
+   "value": "moderate progress"
+  },
+  {
+   "fact": "c10-4.k2: North America 2015",
+   "value": "0.287"
+  },
+  {
+   "fact": "c10-4.k2: North America 2024",
+   "value": "0.212"
+  },
+  {
+   "fact": "c10-4.k1: North America rate",
+   "value": "-3.33%"
+  },
+  {
+   "fact": "c10-4.k2: High income 2015",
+   "value": "0.2995"
+  },
+  {
+   "fact": "c10-4.k2: High income 2024",
+   "value": "0.231"
+  },
+  {
+   "fact": "c10-4.k1: High income rate",
+   "value": "-2.84%"
+  },
+  {
+   "fact": "c10-4.k2: Europe & Central Asia 2015",
+   "value": "0.3155"
+  },
+  {
+   "fact": "c10-4.k2: Europe & Central Asia 2024",
+   "value": "0.253"
+  },
+  {
+   "fact": "c10-4.k1: Europe & Central Asia rate",
+   "value": "-2.44%"
+  },
+  {
+   "fact": "c10-4.k2: Upper middle income 2015",
+   "value": "0.784"
+  },
+  {
+   "fact": "c10-4.k2: Upper middle income 2024",
+   "value": "0.650"
+  },
+  {
+   "fact": "c10-4.k1: Upper middle income rate",
+   "value": "-2.06%"
+  },
+  {
+   "fact": "c10-4.k2: Low income 2015",
+   "value": "0.330"
+  },
+  {
+   "fact": "c10-4.k2: Low income 2024",
+   "value": "0.2615"
+  },
+  {
+   "fact": "c10-4.k1: Low income rate",
+   "value": "-2.55%"
+  },
+  {
+   "fact": "c10-4.k2: East Asia & Pacific 2015",
+   "value": "0.669"
+  },
+  {
+   "fact": "c10-4.k2: East Asia & Pacific 2024",
+   "value": "0.559"
+  },
+  {
+   "fact": "c10-4.k1: East Asia & Pacific rate",
+   "value": "-1.97%"
+  },
+  {
+   "fact": "c10-4.k2: South Asia 2015",
+   "value": "0.991"
+  },
+  {
+   "fact": "c10-4.k2: South Asia 2024",
+   "value": "0.850"
+  },
+  {
+   "fact": "c10-4.k1: South Asia rate",
+   "value": "-1.70%"
+  },
+  {
+   "fact": "c10-4.k2: Sub-Saharan Africa 2015",
+   "value": "0.498"
+  },
+  {
+   "fact": "c10-4.k2: Sub-Saharan Africa 2024",
+   "value": "0.440"
+  },
+  {
+   "fact": "c10-4.k1: Sub-Saharan Africa rate",
+   "value": "-1.37%"
+  },
+  {
+   "fact": "c10-4.k2: Latin America & Caribbean 2015",
+   "value": "0.353"
+  },
+  {
+   "fact": "c10-4.k2: Latin America & Caribbean 2024",
+   "value": "0.302"
+  },
+  {
+   "fact": "c10-4.k1: Latin America & Caribbean rate",
+   "value": "-1.7%"
+  },
+  {
+   "fact": "c10-4.k2: Lower middle income 2015",
+   "value": "0.780"
+  },
+  {
+   "fact": "c10-4.k2: Lower middle income 2024",
+   "value": "0.703"
+  },
+  {
+   "fact": "c10-4.k1: Lower middle income rate",
+   "value": "-1.14%"
+  },
+  {
+   "fact": "c10-4.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "0.792"
+  },
+  {
+   "fact": "c10-4.k2: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "0.742"
+  },
+  {
+   "fact": "c10-4.k1: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "-0.7%"
+  },
+  {
+   "fact": "c10-4.k2: countries reporting 2024",
+   "value": "191"
+  },
+  {
+   "fact": "c10-4.k3: countries assessed",
+   "value": "196"
+  },
+  {
+   "fact": "c10-4.k3: countries on track or target met",
+   "value": "78"
+  },
+  {
+   "fact": "c10-4.k3: population share on track or target met",
+   "value": "38.9%"
+  },
+  {
+   "fact": "c10-4.k3: countries moderate progress, but acceleration needed",
+   "value": "25"
+  },
+  {
+   "fact": "c10-4.k3: population share moderate progress, but acceleration needed",
+   "value": "32.3%"
+  },
+  {
+   "fact": "c10-4.k3: countries marginal progress, and significant acceleration needed",
+   "value": "14"
+  },
+  {
+   "fact": "c10-4.k3: population share marginal progress, and significant acceleration needed",
+   "value": "3.5%"
+  },
+  {
+   "fact": "c10-4.k3: countries stagnation",
+   "value": "13"
+  },
+  {
+   "fact": "c10-4.k3: population share stagnation",
+   "value": "3.7%"
+  },
+  {
+   "fact": "c10-4.k3: countries regression",
+   "value": "66"
+  },
+  {
+   "fact": "c10-4.k3: population share regression",
+   "value": "21.6%"
+  },
+  {
+   "fact": "c10-4.r1: World 2015",
+   "value": "6,273"
+  },
+  {
+   "fact": "c10-4.r1: World 2024",
+   "value": "6,457"
+  },
+  {
+   "fact": "c10-4.r2: World rate",
+   "value": "0.32%"
+  },
+  {
+   "fact": "c10-4.r2: World trend",
+   "value": "regression"
+  },
+  {
+   "fact": "c10-4.r4: mean annual change 2003-2011",
+   "value": "270"
+  },
+  {
+   "fact": "c10-4.r4: mean annual change 2012-2024",
+   "value": "12.4"
+  },
+  {
+   "fact": "c10-4.r1: East Asia & Pacific 2015",
+   "value": "3,568"
+  },
+  {
+   "fact": "c10-4.r1: East Asia & Pacific 2024",
+   "value": "3,521"
+  },
+  {
+   "fact": "c10-4.r2: East Asia & Pacific rate",
+   "value": "-0.15%"
+  },
+  {
+   "fact": "c10-4.r1: High income 2015",
+   "value": "1,771"
+  },
+  {
+   "fact": "c10-4.r1: High income 2024",
+   "value": "1,710"
+  },
+  {
+   "fact": "c10-4.r2: High income rate",
+   "value": "-0.39%"
+  },
+  {
+   "fact": "c10-4.r2: East Asia & Pacific trend",
+   "value": "stagnation"
+  },
+  {
+   "fact": "c10-4.r1: Latin America & Caribbean 2015",
+   "value": "272"
+  },
+  {
+   "fact": "c10-4.r1: Latin America & Caribbean 2024",
+   "value": "242"
+  },
+  {
+   "fact": "c10-4.r2: Latin America & Caribbean rate",
+   "value": "-1.29%"
+  },
+  {
+   "fact": "c10-4.r2: Latin America & Caribbean trend",
+   "value": "moderate progress"
+  },
+  {
+   "fact": "c10-4.r1: South Asia 2015",
+   "value": "534"
+  },
+  {
+   "fact": "c10-4.r1: South Asia 2024",
+   "value": "718"
+  },
+  {
+   "fact": "c10-4.r2: South Asia rate",
+   "value": "3.34%"
+  },
+  {
+   "fact": "c10-4.r1: Lower middle income 2015",
+   "value": "686"
+  },
+  {
+   "fact": "c10-4.r1: Lower middle income 2024",
+   "value": "901"
+  },
+  {
+   "fact": "c10-4.r2: Lower middle income rate",
+   "value": "3.1%"
+  },
+  {
+   "fact": "c10-4.r1: Low income 2015",
+   "value": "29.9"
+  },
+  {
+   "fact": "c10-4.r1: Low income 2024",
+   "value": "56.7"
+  },
+  {
+   "fact": "c10-4.r2: Low income rate",
+   "value": "7.38%"
+  },
+  {
+   "fact": "c10-4.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "450"
+  },
+  {
+   "fact": "c10-4.r1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+   "value": "522"
+  },
+  {
+   "fact": "c10-4.r2: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "1.66%"
+  },
+  {
+   "fact": "c10-4.r1: Sub-Saharan Africa 2015",
+   "value": "89.0"
+  },
+  {
+   "fact": "c10-4.r1: Sub-Saharan Africa 2024",
+   "value": "100.3"
+  },
+  {
+   "fact": "c10-4.r2: Sub-Saharan Africa rate",
+   "value": "1.3%"
+  },
+  {
+   "fact": "c10-4.r1: North America 2015",
+   "value": "497"
+  },
+  {
+   "fact": "c10-4.r1: North America 2024",
+   "value": "510"
+  },
+  {
+   "fact": "c10-4.r2: North America rate",
+   "value": "0.29%"
+  },
+  {
+   "fact": "c10-4.r1: countries reporting 2024",
+   "value": "193"
+  },
+  {
+   "fact": "c10-4.r3: Lower middle income rate",
+   "value": "6.06%"
+  },
+  {
+   "fact": "c10-4.r3: South Asia rate",
+   "value": "6.20%"
+  },
+  {
+   "fact": "c10-4.r3: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "3.37%"
+  },
+  {
+   "fact": "c10-4.r2: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "1.66%"
+  },
+  {
+   "fact": "c10-4.r3: Europe & Central Asia rate",
+   "value": "2.34%"
+  },
+  {
+   "fact": "c10-4.r2: Europe & Central Asia rate",
+   "value": "-0.14%"
+  },
+  {
+   "fact": "c10-4.r3: High income rate",
+   "value": "1.73%"
+  },
+  {
+   "fact": "c10-4.r3: Latin America & Caribbean rate",
+   "value": "0.54%"
+  },
+  {
+   "fact": "c10-4.r3: Sub-Saharan Africa rate",
+   "value": "1.6%"
+  },
+  {
+   "fact": "c10-4.r3: Low income rate",
+   "value": "4.28%"
+  },
+  {
+   "fact": "c10-4.k4: World rate",
+   "value": "1.24%"
+  },
+  {
+   "fact": "c10-4.k4: South Asia rate",
+   "value": "5.01%"
+  },
+  {
+   "fact": "c10-4.k4: Lower middle income rate",
+   "value": "4.42%"
+  },
+  {
+   "fact": "c10-4.k4: Sub-Saharan Africa rate",
+   "value": "4.2%"
+  },
+  {
+   "fact": "c10-4.k4: Low income rate",
+   "value": "3.19%"
+  },
+  {
+   "fact": "c10-4.k4: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "2.38%"
+  },
+  {
+   "fact": "c10-4.k4: Latin America & Caribbean rate",
+   "value": "1.88%"
+  },
+  {
+   "fact": "c10-4.k4: Upper middle income rate",
+   "value": "1.04%"
+  },
+  {
+   "fact": "c10-4.k4: High income rate",
+   "value": "0.18%"
+  },
+  {
+   "fact": "c10-4.k4: Europe & Central Asia rate",
+   "value": "0.05%"
+  },
+  {
+   "fact": "c10-4.k4: East Asia & Pacific rate",
+   "value": "0.7%"
+  },
+  {
+   "fact": "c10-4.k4: North America rate",
+   "value": "0.7%"
+  },
+  {
+   "fact": "c10-4.k5: World 2025",
+   "value": "33.2%"
+  },
+  {
+   "fact": "c10-4.k5: High income 2025",
+   "value": "41.5%"
+  },
+  {
+   "fact": "c10-4.k5: Lower middle income 2025",
+   "value": "30.1%"
+  },
+  {
+   "fact": "c10-4.k5: Upper middle income 2025",
+   "value": "29.9%"
+  },
+  {
+   "fact": "c10-4.k5: Low income 2025",
+   "value": "24.0%"
+  },
+  {
+   "fact": "c10-4.k5: Europe & Central Asia 2025",
+   "value": "43.3%"
+  },
+  {
+   "fact": "c10-4.k5: North America 2025",
+   "value": "40.9%"
+  },
+  {
+   "fact": "c10-4.k5: Sub-Saharan Africa 2025",
+   "value": "25.4%"
+  },
+  {
+   "fact": "c10-4.k5: Middle East, North Africa, Afghanistan & Pakistan 2025",
+   "value": "21.8%"
+  },
+  {
+   "fact": "c10-4.k6: World 2025",
+   "value": "13.4%"
+  },
+  {
+   "fact": "c10-4.k6: Low income 2025",
+   "value": "12.5%"
+  },
+  {
+   "fact": "c10-4.k6: High income 2025",
+   "value": "14.4%"
+  },
+  {
+   "fact": "c10-4.k5: countries reporting 2025",
+   "value": "62"
+  }
+ ],
+ "figures": [
+  "c10-4.k1",
+  "c10-4.r1",
+  "c10-4.k4"
+ ],
+ "proposals": [
+  "The custodian agencies of indicator 9.4.1 and the World Bank should add carbon dioxide per unit of manufacturing value added to the World Development Indicators, with the emissions of the electricity that industry buys allocated to it, since this section could read the measure the question names only by comparing growth rates of separate series with different coverage.",
+  "Governments of low-income countries, and the development partners that finance industrial investment there, should attach energy and emissions standards to the approval of new industrial plants and report industrial fuel use each year, since the low-income group's industrial combustion emissions grew at 7.38% a year against 4.28% for its manufacturing output, the one aggregate in which emissions per unit of output rose.",
+  "Governments in South Asia and Sub-Saharan Africa should report industrial process emissions by product, cement, steel and chemicals, in their national inventories, since these emissions grew at 5.01% and 4.2% a year respectively from 2015 to 2024, faster than any other aggregate's, and the shelf cannot show which processes drove the rise.",
+  "National statistical offices should compile air emission accounts by industry consistent with their national accounts, under the System of Environmental-Economic Accounting, so that emissions per unit of value added can be computed for manufacturing itself and changes in the mix of industries told apart from changes in their processes."
+ ],
+ "gaps": "The shelf holds no series of carbon dioxide per unit of manufacturing value added; it is read here only by comparing the growth of separate series. Industrial combustion counts fuel burned in construction and mining beside manufacturing, and the emissions of purchased electricity are counted in the power sector. The emission series are modelled inventories whose latest years are provisional. Manufacturing value added in constant dollars could not be trended for the world or for East Asia & Pacific, and its latest year differs between aggregates. The series cannot separate a change in the mix of industries from retrofitting or cleaner technology, and the target's resource-use efficiency beyond carbon, energy, water and materials, is not read here.",
+ "series": [
+  "EN.GHG.CO2.RT.GDP.KD",
+  "EN.GHG.CO2.IC.MT.CE.AR5",
+  "EN.GHG.CO2.IP.MT.CE.AR5",
+  "NV.IND.MANF.KD",
+  "IC.FRM.ENGM.ZS",
+  "IC.FRM.CO2.ZS"
+ ]
+}

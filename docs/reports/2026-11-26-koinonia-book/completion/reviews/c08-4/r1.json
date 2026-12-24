@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Paragraphs 7, 9 and 11",
+   "what": "World energy intensity is total primary energy divided by total GDP; GDP provides the weights for country intensities in a ratio of sums. A difference from an unweighted median does not establish that large economies improved faster. The two periods also use different country sets. Separate those points from the firmly supported global trend."
+  },
+  {
+   "severity": "minor",
+   "where": "Paragraph 9",
+   "what": "The shift in Latin America & Caribbean from +0.08% to -0.04% is a small improvement for a decrease-desired indicator. Amend the claim that every region's median slowed."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "5694661c85009f0e"
+}

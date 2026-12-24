@@ -1,0 +1,467 @@
+{
+ "digest": "123e8be80b5abdf0",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 9.5 asks for stronger scientific research and technological capability in all countries, developing countries above all, and by 2030 a substantial increase in research and development workers per million people and in public and private spending on research and development.** Its two indicators, spending on research and development as a share of GDP and researchers per million inhabitants, are both on the shelf, compiled from national surveys of research and development. Neither indicator has a numeric target, so this section reads each by direction and pace: under the United Nations Statistics Division's floors for a series meant to rise and lacking a target, a compound rise of 2% a year or more is classed as on track, 1.25% as moderate and 0.5% as marginal. A substantial increase in the target's sense would at least require a pace in the upper classes. The answer the series give is clear for the world and for the richer and larger economies, and thin to the point of silence for the poorest.\n\n**The world spends a rising share of its output on research.** Spending on research and development was 2.10% of the world's GDP in 2015 and 2.60% in 2023, a compound rate of 2.67% a year, classed as on track in the sense of pace. The world aggregate weights each country by its GDP, so it follows the large spenders. North America rose from 2.69% to 3.33% of GDP (2.70% a year), East Asia & Pacific from 2.29% to 2.78% (2.43% a year) and the high-income group from 2.45% to 2.88% (2.03% a year). The upper-middle-income group rose fastest, from 1.47% to 2.01% of GDP, at 3.95% a year. Europe & Central Asia moved from 1.99% to 2.14%, at 0.93% a year, a marginal pace.\n\n**Where spending was lowest, it fell.** Latin America & Caribbean spent 0.729% of GDP on research in 2015 and 0.683% in 2023, a rate of −0.8% a year, classed as regression. South Asia went from 0.670% in 2015 to 0.629% in 2020, the region's latest year, at −1.25% a year. The lower-middle-income group has an aggregate only for 2017 to 2019, when it fell from 0.584% to 0.547%, at −3.16% a year. For Sub-Saharan Africa the shelf's latest aggregate is 0.4425% of GDP in 2007; for the Middle East, North Africa, Afghanistan & Pakistan a single value of 1.33% in 2021; and for the low-income group none at all. The groups the target names first are thus the least measured, and where they are measured the share of GDP spent on research declined. A falling share can follow from GDP growing faster than spending, so these declines need not mean that less was spent in money terms; they mean that research did not keep pace with the economy.\n\n**Country by country, spending rose and fell in nearly equal numbers.** Of 108 countries assessed, 42, holding 46.2% of the assessed population, raised their research spending as a share of GDP at 2% a year or more; 4 (1.9% of the population) at a moderate pace; 10 (5.2%) at a marginal pace; 7 (2.6%) stagnated; and 45, holding 44.1% of the population, saw the share fall. The aggregate's rise thus rests on fewer than half the countries, though they hold close to half of the people assessed.\n\n**The number of researchers grew in every region with data, and quickly.** The world counted 1,381 researchers per million people in 2015 and 1,652 in 2020, its latest aggregate year, a rate of 3.65% a year. East Asia & Pacific rose from 1,543 to 2,426 per million by 2023, at 5.82% a year; Europe & Central Asia from 2,993 to 3,715 (2.74%); North America from 4,009 to 5,009 by 2022 (3.23%); and the high-income group from 3,897 to 4,607 by 2022 (2.42%). From lower levels, the upper-middle-income group rose from 950 to 1,476 per million by 2021, at 7.61% a year, and the Middle East, North Africa, Afghanistan & Pakistan from 471 to 858 by 2021, at 10.5% a year. South Asia rose from 212.6 to 256.8 per million by 2020, at 3.85% a year, on track by pace while remaining far below every other region with data. Every one of these aggregates is classed as on track in the sense of pace. The lower-middle-income group has a single value, 255 per million in 2015; Latin America & Caribbean's aggregate stops in 2014, when it stood at 583 per million against 298 in 2000; and Sub-Saharan Africa and the low-income group have no aggregate.\n\n**Most of the people assessed live in countries where researchers multiplied.** Of 103 countries assessed, 67, holding 87.2% of the assessed population, raised researchers per million at 2% a year or more; 4 (0.4%) at a moderate pace; 5 (4.05%) at a marginal pace; 1 (0.08%) stagnated; and 26, holding 8.3% of the population, saw the number fall. The shares are of the countries that report, which leave out much of Africa, so they describe the reporting world and cannot stand for the world as a whole.\n\n**Inequality among people narrowed; among countries it did not.** Weighted by population, the Gini index of researchers per million across countries fell from 0.575 in 2015, with 90 countries reporting, to 0.398 in 2022, with 82; Theil's T fell from 0.582 to 0.283, and the share of Theil's T lying between the seven regions fell from 67.5% to 48.9%. The population-weighted measures give the most weight to the most populous countries, and a rise in researchers in a few very large countries is enough to move them. Across the 66 countries that reported in both 2015 and 2022, regressing each country's annual change in the logarithm of researchers on its 2015 level gives a slope of 0.0113, with a p-value of 0.164 and an R² of 0.080: a slope not distinguished from zero, and positive in sign, so that countries further behind did not move measurably faster. The unweighted coefficient of variation barely changed, from 0.8745 to 0.861. Two caveats bound this reading. The 2015 and 2022 sets of countries differ, so part of the change in the weighted measures may come from which countries reported; and the regression covers only countries that reported twice, which leaves out most of those furthest behind.\n\n**Countries that raised spending tended to raise researchers too.** Across 63 countries, the rank correlation between the change in research spending as a share of GDP and the change in researchers per million from 2015 to 2022 was 0.458 by Spearman's measure and 0.334 by Kendall's; between the two series' levels in 2022 it was 0.908. The two indicators of the target thus move together, moderately in their changes and closely in their levels. The correlation names no direction: more spending can pay more researchers, and more researchers can draw more spending, and both can follow a third influence such as growth in higher education.\n\n**Reporting is the binding limit on any answer for developing countries.** Research spending was reported by 102 countries for 2015, by 87 for 2020, by 84 for 2022 and 2023, and by 30 for 2024. Researchers were reported by 90 countries in 2015 and by 82 in 2022, falling to 28 in 2024. Technicians in research and development, the other part of the workforce the target counts, are reported more thinly still: 35 countries in 2018, with the aggregates ending by then. National surveys of research and development are costly and irregular, and they are rarest in the countries the target names first.\n\n**What the evidence allows.** Since 2015 the world has spent a larger share of its output on research and counted more researchers per person, both at paces the method classes as on track, and the gap among people in access to research workforces narrowed as populous countries rose. These gains are concentrated in East Asia & Pacific, North America, Europe & Central Asia and the upper-middle-income group. In Latin America & Caribbean, South Asia and the lower-middle-income group, research spending fell as a share of GDP, and for Sub-Saharan Africa and the low-income group the shelf holds no recent measure of either indicator. A substantial increase in developing countries, as the target asks, can be confirmed only for the upper-middle-income group.",
+  "claims": [
+   {
+    "fact": "c10-5.r1: World 2015",
+    "value": "2.10%"
+   },
+   {
+    "fact": "c10-5.r1: World 2023",
+    "value": "2.60%"
+   },
+   {
+    "fact": "c10-5.r4: World rate",
+    "value": "2.67%"
+   },
+   {
+    "fact": "c10-5.r4: World trend",
+    "value": "on track"
+   },
+   {
+    "fact": "c10-5.r1: North America 2015",
+    "value": "2.69%"
+   },
+   {
+    "fact": "c10-5.r1: North America 2023",
+    "value": "3.33%"
+   },
+   {
+    "fact": "c10-5.r4: North America rate",
+    "value": "2.70%"
+   },
+   {
+    "fact": "c10-5.r1: East Asia & Pacific 2015",
+    "value": "2.29%"
+   },
+   {
+    "fact": "c10-5.r1: East Asia & Pacific 2023",
+    "value": "2.78%"
+   },
+   {
+    "fact": "c10-5.r4: East Asia & Pacific rate",
+    "value": "2.43%"
+   },
+   {
+    "fact": "c10-5.r1: High income 2015",
+    "value": "2.45%"
+   },
+   {
+    "fact": "c10-5.r1: High income 2023",
+    "value": "2.88%"
+   },
+   {
+    "fact": "c10-5.r4: High income rate",
+    "value": "2.03%"
+   },
+   {
+    "fact": "c10-5.r1: Upper middle income 2015",
+    "value": "1.47%"
+   },
+   {
+    "fact": "c10-5.r1: Upper middle income 2023",
+    "value": "2.01%"
+   },
+   {
+    "fact": "c10-5.r4: Upper middle income rate",
+    "value": "3.95%"
+   },
+   {
+    "fact": "c10-5.r1: Europe & Central Asia 2015",
+    "value": "1.99%"
+   },
+   {
+    "fact": "c10-5.r1: Europe & Central Asia 2023",
+    "value": "2.14%"
+   },
+   {
+    "fact": "c10-5.r4: Europe & Central Asia rate",
+    "value": "0.93%"
+   },
+   {
+    "fact": "c10-5.r1: Latin America & Caribbean 2015",
+    "value": "0.729%"
+   },
+   {
+    "fact": "c10-5.r1: Latin America & Caribbean 2023",
+    "value": "0.683%"
+   },
+   {
+    "fact": "c10-5.r4: Latin America & Caribbean rate",
+    "value": "-0.8%"
+   },
+   {
+    "fact": "c10-5.r4: Latin America & Caribbean trend",
+    "value": "regression"
+   },
+   {
+    "fact": "c10-5.r1: South Asia 2015",
+    "value": "0.670%"
+   },
+   {
+    "fact": "c10-5.r1: South Asia 2020",
+    "value": "0.629%"
+   },
+   {
+    "fact": "c10-5.r4: South Asia rate",
+    "value": "-1.25%"
+   },
+   {
+    "fact": "c10-5.r1: Lower middle income 2017",
+    "value": "0.584%"
+   },
+   {
+    "fact": "c10-5.r1: Lower middle income 2019",
+    "value": "0.547%"
+   },
+   {
+    "fact": "c10-5.r4: Lower middle income rate",
+    "value": "-3.16%"
+   },
+   {
+    "fact": "c10-5.r1: Sub-Saharan Africa 2007",
+    "value": "0.4425%"
+   },
+   {
+    "fact": "c10-5.r1: Middle East, North Africa, Afghanistan & Pakistan 2021",
+    "value": "1.33%"
+   },
+   {
+    "fact": "c10-5.r7: countries assessed",
+    "value": "108"
+   },
+   {
+    "fact": "c10-5.r7: countries on track or target met",
+    "value": "42"
+   },
+   {
+    "fact": "c10-5.r7: population share on track or target met",
+    "value": "46.2%"
+   },
+   {
+    "fact": "c10-5.r7: countries moderate progress, but acceleration needed",
+    "value": "4"
+   },
+   {
+    "fact": "c10-5.r7: population share moderate progress, but acceleration needed",
+    "value": "1.9%"
+   },
+   {
+    "fact": "c10-5.r7: countries marginal progress, and significant acceleration needed",
+    "value": "10"
+   },
+   {
+    "fact": "c10-5.r7: population share marginal progress, and significant acceleration needed",
+    "value": "5.2%"
+   },
+   {
+    "fact": "c10-5.r7: countries stagnation",
+    "value": "7"
+   },
+   {
+    "fact": "c10-5.r7: population share stagnation",
+    "value": "2.6%"
+   },
+   {
+    "fact": "c10-5.r7: countries regression",
+    "value": "45"
+   },
+   {
+    "fact": "c10-5.r7: population share regression",
+    "value": "44.1%"
+   },
+   {
+    "fact": "c10-5.r2: World 2015",
+    "value": "1,381"
+   },
+   {
+    "fact": "c10-5.r2: World 2020",
+    "value": "1,652"
+   },
+   {
+    "fact": "c10-5.k1: World rate",
+    "value": "3.65%"
+   },
+   {
+    "fact": "c10-5.r2: East Asia & Pacific 2015",
+    "value": "1,543"
+   },
+   {
+    "fact": "c10-5.r2: East Asia & Pacific 2023",
+    "value": "2,426"
+   },
+   {
+    "fact": "c10-5.k1: East Asia & Pacific rate",
+    "value": "5.82%"
+   },
+   {
+    "fact": "c10-5.r2: Europe & Central Asia 2015",
+    "value": "2,993"
+   },
+   {
+    "fact": "c10-5.r2: Europe & Central Asia 2023",
+    "value": "3,715"
+   },
+   {
+    "fact": "c10-5.k1: Europe & Central Asia rate",
+    "value": "2.74%"
+   },
+   {
+    "fact": "c10-5.r2: North America 2015",
+    "value": "4,009"
+   },
+   {
+    "fact": "c10-5.r2: North America 2022",
+    "value": "5,009"
+   },
+   {
+    "fact": "c10-5.k1: North America rate",
+    "value": "3.23%"
+   },
+   {
+    "fact": "c10-5.r2: High income 2015",
+    "value": "3,897"
+   },
+   {
+    "fact": "c10-5.r2: High income 2022",
+    "value": "4,607"
+   },
+   {
+    "fact": "c10-5.k1: High income rate",
+    "value": "2.42%"
+   },
+   {
+    "fact": "c10-5.r2: Upper middle income 2015",
+    "value": "950"
+   },
+   {
+    "fact": "c10-5.r2: Upper middle income 2021",
+    "value": "1,476"
+   },
+   {
+    "fact": "c10-5.k1: Upper middle income rate",
+    "value": "7.61%"
+   },
+   {
+    "fact": "c10-5.r2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "471"
+   },
+   {
+    "fact": "c10-5.r2: Middle East, North Africa, Afghanistan & Pakistan 2021",
+    "value": "858"
+   },
+   {
+    "fact": "c10-5.k1: Middle East, North Africa, Afghanistan & Pakistan rate",
+    "value": "10.5%"
+   },
+   {
+    "fact": "c10-5.r2: South Asia 2015",
+    "value": "212.6"
+   },
+   {
+    "fact": "c10-5.r2: South Asia 2020",
+    "value": "256.8"
+   },
+   {
+    "fact": "c10-5.k1: South Asia rate",
+    "value": "3.85%"
+   },
+   {
+    "fact": "c10-5.r2: Lower middle income 2015",
+    "value": "255"
+   },
+   {
+    "fact": "c10-5.r2: Latin America & Caribbean 2014",
+    "value": "583"
+   },
+   {
+    "fact": "c10-5.r2: Latin America & Caribbean 2000",
+    "value": "298"
+   },
+   {
+    "fact": "c10-5.r3: countries assessed",
+    "value": "103"
+   },
+   {
+    "fact": "c10-5.r3: countries on track or target met",
+    "value": "67"
+   },
+   {
+    "fact": "c10-5.r3: population share on track or target met",
+    "value": "87.2%"
+   },
+   {
+    "fact": "c10-5.r3: countries moderate progress, but acceleration needed",
+    "value": "4"
+   },
+   {
+    "fact": "c10-5.r3: population share moderate progress, but acceleration needed",
+    "value": "0.4%"
+   },
+   {
+    "fact": "c10-5.r3: countries marginal progress, and significant acceleration needed",
+    "value": "5"
+   },
+   {
+    "fact": "c10-5.r3: population share marginal progress, and significant acceleration needed",
+    "value": "4.05%"
+   },
+   {
+    "fact": "c10-5.r3: countries stagnation",
+    "value": "1"
+   },
+   {
+    "fact": "c10-5.r3: population share stagnation",
+    "value": "0.08%"
+   },
+   {
+    "fact": "c10-5.r3: countries regression",
+    "value": "26"
+   },
+   {
+    "fact": "c10-5.r3: population share regression",
+    "value": "8.3%"
+   },
+   {
+    "fact": "c10-5.r5: gini 2015",
+    "value": "0.575"
+   },
+   {
+    "fact": "c10-5.r5: countries 2015",
+    "value": "90"
+   },
+   {
+    "fact": "c10-5.r5: gini 2022",
+    "value": "0.398"
+   },
+   {
+    "fact": "c10-5.r5: countries 2022",
+    "value": "82"
+   },
+   {
+    "fact": "c10-5.r5: theil_t 2015",
+    "value": "0.582"
+   },
+   {
+    "fact": "c10-5.r5: theil_t 2022",
+    "value": "0.283"
+   },
+   {
+    "fact": "c10-5.r5: between-region share of Theil 2015",
+    "value": "67.5%"
+   },
+   {
+    "fact": "c10-5.r5: between-region share of Theil 2022",
+    "value": "48.9%"
+   },
+   {
+    "fact": "c10-5.r6: countries",
+    "value": "66"
+   },
+   {
+    "fact": "c10-5.r6: beta",
+    "value": "0.0113"
+   },
+   {
+    "fact": "c10-5.r6: beta p-value",
+    "value": "0.164"
+   },
+   {
+    "fact": "c10-5.r6: r squared",
+    "value": "0.080"
+   },
+   {
+    "fact": "c10-5.r6: cv 2015",
+    "value": "0.8745"
+   },
+   {
+    "fact": "c10-5.r6: cv 2022",
+    "value": "0.861"
+   },
+   {
+    "fact": "c10-5.k3: countries",
+    "value": "63"
+   },
+   {
+    "fact": "c10-5.k3: spearman_change",
+    "value": "0.458"
+   },
+   {
+    "fact": "c10-5.k3: kendall_change",
+    "value": "0.334"
+   },
+   {
+    "fact": "c10-5.k3: spearman_level",
+    "value": "0.908"
+   },
+   {
+    "fact": "c10-5.k2: countries reporting 2015",
+    "value": "102"
+   },
+   {
+    "fact": "c10-5.k2: countries reporting 2020",
+    "value": "87"
+   },
+   {
+    "fact": "c10-5.k2: countries reporting 2022",
+    "value": "84"
+   },
+   {
+    "fact": "c10-5.k2: countries reporting 2023",
+    "value": "84"
+   },
+   {
+    "fact": "c10-5.k2: countries reporting 2024",
+    "value": "30"
+   },
+   {
+    "fact": "c10-5.r8: countries reporting 2015",
+    "value": "90"
+   },
+   {
+    "fact": "c10-5.r8: countries reporting 2022",
+    "value": "82"
+   },
+   {
+    "fact": "c10-5.r8: countries reporting 2024",
+    "value": "28"
+   },
+   {
+    "fact": "c10-5.k4: countries reporting 2018",
+    "value": "35"
+   }
+  ],
+  "figures": [
+   "c10-5.r1",
+   "c10-5.r2",
+   "c10-5.r5"
+  ],
+  "proposals": [
+   "The UNESCO Institute for Statistics, custodian of indicators 9.5.1 and 9.5.2, with the national statistical offices and science ministries of Sub-Saharan Africa and of low-income and lower-middle-income countries, should run research and development surveys at fixed intervals, since the shelf's latest aggregate for Sub-Saharan Africa dates from 2007, the lower-middle-income group's spans only 2017 to 2019, and the low-income group has none.",
+   "Governments in Latin America & Caribbean and South Asia should set national objectives for research spending as a share of GDP and report government, business and higher-education spending separately, since spending fell as a share of GDP in both regions after 2015 (−0.8% and −1.25% a year) while the target asks for both public and private spending to rise.",
+   "The UNESCO Institute for Statistics should publish researchers in full-time equivalents by sector of employment, and technicians beside them, in the series the World Bank compiles, since technicians were reported by only 35 countries in 2018 and the target's research workforce cannot be read as a whole.",
+   "Development partners that finance research capacity in developing countries should fund the national research and development survey as part of each programme, since the countries furthest behind are those that stop reporting, and the convergence across countries that the target implies could not be distinguished from zero among the 66 countries that reported twice."
+  ],
+  "gaps": "The shelf holds no recent aggregate of either indicator for Sub-Saharan Africa or the low-income group, the lower-middle-income group's spending spans only 2017 to 2019, and Latin America & Caribbean's researchers stop in 2014. Reporting falls to 30 countries for spending and 28 for researchers in 2024. Spending is not split between public and private sources, which the target names separately, and technicians are reported too thinly to read. The population-weighted spread compares different sets of countries in 2015 and 2022, and the convergence test covers only the 66 countries that reported in both years. Nothing on the shelf measures innovation itself, or the technological capability of industrial sectors that the target also names.",
+  "series": [
+   "GB.XPD.RSDV.GD.ZS",
+   "SP.POP.SCIE.RD.P6",
+   "SP.POP.TECH.RD.P6"
+  ]
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 1371 words where about 1900 were asked"
+  ],
+  "words": 1371,
+  "claims": 107
+ }
+}

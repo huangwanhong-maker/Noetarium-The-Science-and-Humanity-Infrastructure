@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 3 and 13",
+   "what": "Say the sum of the four published income-group estimates was roughly stable. The shelf supplies no world aggregate, and the narrow difference between the rounded totals rests on thin latest reporting. Avoid a categorical conclusion about the global number or language implying migration between income groups."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "c18d78a6006a699a"
+}

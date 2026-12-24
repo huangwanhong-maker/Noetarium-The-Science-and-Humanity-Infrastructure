@@ -1,0 +1,71 @@
+{
+ "digest": "4a100ca97bc56638",
+ "body": {
+  "text": "Europe & Central Asia used less primary energy per unit of economic output at the end of its recorded interval. The region also obtained a larger share of final energy from renewable sources. Greenhouse gas emissions per person were lower at the end of a longer interval, while remaining above the world figure. The question of what produced these changes is open. Energy efficiency inside a building, fuel substitution at a power station and an economy-wide contraction in energy-intensive industry affect different parts of the account.\n\nPrimary energy intensity fell from 4.0 megajoules per purchasing-power-adjusted dollar of output in 2015 to 2.6 in 2022. The unit matters when translating the result into a policy judgement. A lower ratio means that less energy was supplied per unit of measured economic output. Changes in the composition or measurement of that output can move the ratio even with no change in the efficiency of a given process. A comparison of steelworks would call for energy per tonne of steel, while a comparison of homes would need to account for heated area, weather and indoor comfort. Neither question can be settled by the regional intensity series.\n\nThe energy goal asks for faster improvement at the global level. Its reference to doubling a rate requires a historical rate against which the subsequent period can be compared. The difference between these regional endpoints supplies evidence of the direction of change. Assigning the global commitment as a numerical test for this region would additionally require agreement on the earlier reference period and a calculation of rates on a consistent reporting base. This is particularly important near the end of a series, when the mix of countries with recent data can change.\n\nRenewable sources supplied 12.9% of final energy in 2015 and 15.1% in 2020. At the same endpoint the world figure was 19.7%. Final energy is the energy delivered to end users across electricity, heat and transport. Its renewable share answers a different planning question from the proportion of electricity produced by renewable generators. The share can increase when renewable consumption grows, when other energy use contracts or when both move. Energy balances that show the quantities involved would disclose these contributions. They would also allow comparison of developments in transport and heating that an electricity-only account would miss.\n\nEmissions excluding land use, land-use change and forestry moved from 9.3 to 8.7 tonnes of carbon dioxide equivalent per person between 2015 and 2024. The world value was 6.4 tonnes in the latter year. This territorial measure uses a resident population denominator. A declining rate per person allows different paths for total emissions as populations change. It does not measure emissions embodied in goods imported into the region, and it leaves out the land-sector sources and sinks that inventories may report separately. For tracking integration of climate action into national policies, it records an outcome to investigate alongside policy coverage and implementation dates.\n\nThe timing of the source data limits even a descriptive comparison. The regional intensity endpoint is 2022, the final renewable consumption endpoint is 2020 and the per-person emissions series runs through 2024. The shelf has national final energy share values for 71 countries worldwide in 2022. Comparing all three as though they described the same final-year energy system would bring later emissions into a balance whose fuel inputs are older. The world intensity series also ends in 2021, before the regional endpoint. A matched-year account is especially important when a large change in a reported ratio falls near the edge of the available data.\n\nA regional energy review could reconcile primary supply, final consumption, GDP and territorial emissions at common dates before attributing the movement to any policy. National statistical agencies would show which countries supplied each component and whether recent estimates were revised. Sector agencies could then examine the industries, buildings and transport services most relevant to the change. The broader judgement supported here is that all three recorded movements align with the intended environmental direction, while their scales, dates and boundaries leave the distribution and causes of progress unresolved.",
+  "claims": [
+   {
+    "fact": "c20-3.k1: Europe & Central Asia 2015",
+    "value": "4.0"
+   },
+   {
+    "fact": "c20-3.k1: Europe & Central Asia 2022",
+    "value": "2.6"
+   },
+   {
+    "fact": "c20-3.k2: Europe & Central Asia 2015",
+    "value": "12.9"
+   },
+   {
+    "fact": "c20-3.k2: Europe & Central Asia 2020",
+    "value": "15.1"
+   },
+   {
+    "fact": "c20-3.k2: World 2020",
+    "value": "19.7"
+   },
+   {
+    "fact": "c20-3.k3: Europe & Central Asia 2015",
+    "value": "9.3"
+   },
+   {
+    "fact": "c20-3.k3: Europe & Central Asia 2024",
+    "value": "8.7"
+   },
+   {
+    "fact": "c20-3.k3: World 2024",
+    "value": "6.4"
+   },
+   {
+    "fact": "c20-3.k2: countries reporting 2022",
+    "value": "71"
+   }
+  ],
+  "figures": [
+   "c20-3.k1",
+   "c20-3.k2",
+   "c20-3.k3"
+  ],
+  "proposals": [
+   "Energy ministries should publish country composition, primary energy and GDP for matched years alongside the intensity series.",
+   "National inventory agencies should reconcile emissions by sector with final energy quantities, and document the treatment of land use and imported goods."
+  ],
+  "gaps": "No historical comparison period, sector decomposition or common final-year energy and emissions balance is available from these level comparisons. They leave changes in total territorial emissions and policy effects unresolved.",
+  "series": [
+   "EG.EGY.PRIM.PP.KD",
+   "EG.FEC.RNEW.ZS",
+   "EN.GHG.ALL.PC.CE.AR5"
+  ],
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 676,
+  "claims": 9
+ }
+}

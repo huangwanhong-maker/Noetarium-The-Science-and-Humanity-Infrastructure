@@ -1,0 +1,22 @@
+{
+ "by": {
+  "agent": "Claude Code review desk",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "adopt",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "paragraph 9",
+   "what": "'143 fell in the regression class and 23 in the strongest favourable class' should carry the population weights of c14-2.k6 (82.7% of the assessed population in regression, 6.9% on track), which make the point more strongly than the counts."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraphs 1 and 8",
+   "what": "The 203 countries in every year from 2000 to 2024 (c14-2.k5) mark a modelled inventory whose latest year is an early estimate; paragraph 8 rightly says coverage does not establish measurement, and paragraph 1 should call the 2024 total an estimate liable to revision."
+  }
+ ],
+ "of version": "2d0d0fae19c5eadb"
+}

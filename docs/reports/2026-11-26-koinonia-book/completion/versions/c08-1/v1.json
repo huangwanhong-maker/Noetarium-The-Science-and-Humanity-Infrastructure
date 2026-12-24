@@ -1,0 +1,547 @@
+{
+ "digest": "e16d1d513d6a4a9f",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**By 2024 nearly the whole world outside Sub-Saharan Africa had electricity, and the people who lack it live mostly in that region's countryside.** Target 7.1 asks for universal access to affordable, reliable and modern energy services by 2030. Its first indicator, the share of the population with access to electricity, is reported on the shelf for 215 countries in 2024, from household surveys and national utilities compiled by the World Bank. The world's share rose from 86.9274% in 2015 to 91.9265% in 2024. In every region except one, access in 2024 stood between 96.7737% and 100%; in Sub-Saharan Africa it stood at 55.1104%, and in low-income economies, most of which lie in that region, at 48.8006%. The shortfall is above all rural: in 2024 only 35.6988% of Sub-Saharan Africa's rural population had electricity, against 82.8747% of its urban population. The shelf gives shares and populations, and no direct count of people without electricity; the section therefore states where the shortfall lies in shares, and uses the populations to say how large the groups concerned are.\n\n**Reading of the target.** Universal access is read as 100% of the population with electricity by 2030, the reading the communities used, and each aggregate's trend is classed by the share of the distance from its 2015 level to 100% that it would cover by 2030 at its compound rate since 2015, under the United Nations Statistics Division's floors. Where the expected value exceeds 100%, the class says the target would be met on trend; the excess has no meaning beyond that. The target also asks that energy be affordable and reliable, and names modern energy services, which include clean fuels for cooking. The shelf measures neither affordability nor reliability, and the section treats clean cooking briefly at its end, since it is the target's second indicator and the larger shortfall.\n\n**The world is classed as making moderate progress, and two groups fall well short.** At its compound rate of 0.00623 a year since 2015, the world's share would reach 95.4179% by 2030, covering 0.649 of the distance to universal access, a class of moderate progress. The aggregates divide into three groups. Already at or near universal access, and on track, are North America, at 100% throughout; Europe & Central Asia, from 99.1678% to 99.9989%, with a ratio of 1.669; and high-income economies, from 99.4413% to 99.968%, with a ratio of 1.574. Close to it, with the last few points still to be won, are East Asia & Pacific, from 96.9501% to 98.5598%, ratio 0.885; the Middle East, North Africa, Afghanistan & Pakistan, from 93.4361% to 96.7737%, ratio 0.858, expected at 99.0647% in 2030; and upper-middle-income economies, from 98.6185% to 99.3153%, ratio 0.843; all three are classed as moderate progress. Latin America & Caribbean, from 97.2847% to 98.0459%, moved so slowly over its last few points, at 0.00087 a year, that it covers only 0.468 of the distance and is classed as marginal progress, with an expected 98.5567% in 2030.\n\n**South Asia closed most of its gap; Sub-Saharan Africa and low-income economies did not.** The largest change of the period is South Asia's: from 86.5328% in 2015 to 99.8246% in 2024, a compound rate of 0.016 a year and a ratio of 1.728, classed as on track. Lower-middle-income economies, which include most of South Asia's population, rose from 79.5898% to 91.3582%, at 0.01544 a year, with a ratio of 1.008 and an expected 100.1553% in 2030. Sub-Saharan Africa rose faster in proportion than any other region, at 0.03859 a year, from 39.1965% to 55.1104%; but starting so far behind, it covers only 0.493 of the distance by 2030, with an expected 69.1657%, and is classed as marginal progress. Low-income economies rose at 0.0473 a year, from 32.1945% to 48.8006%, and would reach 64.3953% in 2030, covering 0.475 of the distance, also marginal progress. On trend, about three in ten people in Sub-Saharan Africa and more than a third in low-income economies would still lack electricity in 2030.\n\n**Where the shortfall lies: in the countryside.** The world's rural access rose from 76.5936% in 2015 to 84.8934% in 2024, and its urban access from 96.439% to 97.7614%. Held against universal access, the world's rural trend covers 0.612 of the distance by 2030, at 0.0115 a year, with an expected 90.9205%, a class of moderate progress. In Sub-Saharan Africa rural access roughly doubled, from 18.4911% to 35.6988%, at 0.07583 a year, but would reach only 55.3497% by 2030, covering 0.452 of the distance; urban access in the region rose from 72.6815% to 82.8747%. In low-income economies rural access rose from 17.2386% to 37.0892%, at 0.08886 a year, the fastest rate of any aggregate, covering 0.539 of the distance with an expected 61.8129%, a class of moderate progress; urban access there rose from 65.9989% to 77.6258%. South Asia's rural access rose from 81.4025% to 99.8174%, which is why its whole population is close to universal access. Latin America & Caribbean's rural access, from 89.1221% to 91.026%, covers only 0.294 of the distance, at 0.00235 a year, and is expected at 92.3178% in 2030: the remaining rural households there are few in proportion and hard to reach. East Asia & Pacific's rural trend covers 0.787 of the distance, the Middle East, North Africa, Afghanistan & Pakistan's 0.881 and upper-middle-income economies' 0.662, all moderate progress.\n\n**The rural populations concerned are large and, where access is lowest, growing.** Sub-Saharan Africa's rural population grew from 616 million in 2015 to 731 million in 2025, and its urban population from 408 million to 590 million. The rural population of low-income economies grew from 402 million to 498 million. Rising shares of access therefore apply to rising numbers of people: where nearly two thirds of 731 million rural people still lacked electricity in 2024, a rise in the share of access reduces the number without it more slowly than the share suggests, and much of each year's new connections is absorbed by the growth of population. Elsewhere the rural population is stable or shrinking: the world's rural population barely changed, from 3.39 billion to 3.46 billion, and in East Asia & Pacific it fell from 973 million to 842 million as people moved to towns, where access is higher. A part of the rise in access in such regions comes from that movement itself, which the shares cannot separate from new connections.\n\n**Countries converged, mostly because those behind gained most.** Across the 215 countries, 154 are classed as on track, holding 74.6% of the population of the countries assessed; 33 make moderate progress, holding 15.6%; 21 make marginal progress, holding 8%; 2 stagnate, holding 0.4%; and 5 are in regression, holding 1.4%. Regressions are rare, and the few that occur concern small shares of the world's people. The annual change in access from 2015 to 2024 regressed on the 2015 level across the 215 countries gives a slope of -0.027642, distinguished from zero at any usual level, with an R² of 0.5571: countries that started lower gained more each year, and the coefficient of variation fell from 0.3244 to 0.2384. Part of this convergence is the bound of the scale, since a country already at 100% can gain nothing, and the result says only that levels drew together; it does not show that the countries behind are converging fast enough to arrive by 2030.\n\n**The inequality of access among people fell, and remains mostly a matter of region.** Weighted by population, the Gini coefficient of access among countries fell from 0.1251 in 2015 to 0.0759 in 2024, and Theil's T from 0.05 to 0.0261. The share of Theil's T due to differences between regions fell from 72.75% to 67.44%. Two thirds of the remaining inequality in access among the world's people is therefore the difference between regions, which is to say, chiefly between Sub-Saharan Africa and the rest; the remaining third lies among countries within regions, many of them countries of Sub-Saharan Africa itself, where access ranges from near universal in a few to a small minority in others.\n\n**Sub-Saharan Africa's pace quickened after 2015, though not by enough.** Breaks in the annual change of the region's access, found by penalised segmentation, fall in 2016 and 2017. From 2001 to 2015 access rose by 0.89941 percentage points a year on average; in 2016 alone it rose by 4.63184 points; and from 2017 to 2024 it rose by 1.41026 points a year. The single year of 2016 is unlike any other and may reflect new surveys entering the estimates more than a year of exceptional connection, so the safer reading is the comparison of the two long segments: the region's pace since 2017 is about half as fast again as before 2015. At a pace of about one and a half points a year, the region's share of access would still fall well short of universal access in 2030; the target would require more than five times that pace.\n\n**Clean cooking, the target's second measure, lags far behind electricity.** Access to clean fuels and technologies for cooking, reported for 192 countries in 2024, rose for the world from 63.9387% in 2015 to 75.4241% in 2024. South Asia rose from 45.2568% to 74.3414% and East Asia & Pacific from 70.6877% to 86.9748%. In Sub-Saharan Africa it rose only from 14.6731% to 22.9174%, and in low-income economies from 13.3007% to 15.6079%. In those two groups, therefore, more than three quarters of people cooked with solid fuels or kerosene in 2024, with the harm to health that the third goal records, and the change since 2015 was a few points. Electricity reached more people in Sub-Saharan Africa in a decade than clean cooking did, and universal modern energy services in the target's full sense are further from reach than the electricity figures alone suggest.\n\n**What the evidence supports, taken together.** The world is about nine tenths of the way to universal access to electricity, and the remaining shortfall has a clear geography: it lies overwhelmingly in Sub-Saharan Africa and in the low-income economies, and within them in rural areas, where little more than a third of people had electricity in 2024 among a rural population that is still growing. South Asia's near-universal access is the period's largest achievement on this target. Elsewhere the last few points move slowly, notably in rural Latin America & Caribbean. On present trends the world will reach about 95% by 2030, and Sub-Saharan Africa about seven tenths; universal access by 2030 would require the region's recent pace to rise more than fivefold. The classes and correlations describe pace and pattern; they do not show which policies, investments or technologies produced the gains, and they say nothing of whether the electricity reached is affordable or reliable.",
+  "claims": [
+   {
+    "fact": "c08-1.r1: countries reporting 2024",
+    "value": "215"
+   },
+   {
+    "fact": "c08-1.r1: World 2015",
+    "value": "86.9274%"
+   },
+   {
+    "fact": "c08-1.r1: World 2024",
+    "value": "91.9265%"
+   },
+   {
+    "fact": "c08-1.r1: Middle East, North Africa, Afghanistan & Pakistan 2024",
+    "value": "96.7737%"
+   },
+   {
+    "fact": "c08-1.r1: Sub-Saharan Africa 2024",
+    "value": "55.1104%"
+   },
+   {
+    "fact": "c08-1.r1: Low income 2024",
+    "value": "48.8006%"
+   },
+   {
+    "fact": "c08-1.r2: Sub-Saharan Africa 2024",
+    "value": "35.6988%"
+   },
+   {
+    "fact": "c08-1.r3: Sub-Saharan Africa 2024",
+    "value": "82.8747%"
+   },
+   {
+    "fact": "c08-1.r4: World rate",
+    "value": "0.00623"
+   },
+   {
+    "fact": "c08-1.r4: World expected 2030",
+    "value": "95.4179%"
+   },
+   {
+    "fact": "c08-1.r4: World ratio",
+    "value": "0.649"
+   },
+   {
+    "fact": "c08-1.r4: World trend",
+    "value": "moderate progress"
+   },
+   {
+    "fact": "c08-1.r1: North America 2024",
+    "value": "100%"
+   },
+   {
+    "fact": "c08-1.r1: Europe & Central Asia 2015",
+    "value": "99.1678%"
+   },
+   {
+    "fact": "c08-1.r1: Europe & Central Asia 2024",
+    "value": "99.9989%"
+   },
+   {
+    "fact": "c08-1.r4: Europe & Central Asia ratio",
+    "value": "1.669"
+   },
+   {
+    "fact": "c08-1.r1: High income 2015",
+    "value": "99.4413%"
+   },
+   {
+    "fact": "c08-1.r1: High income 2024",
+    "value": "99.968%"
+   },
+   {
+    "fact": "c08-1.r4: High income ratio",
+    "value": "1.574"
+   },
+   {
+    "fact": "c08-1.r1: East Asia & Pacific 2015",
+    "value": "96.9501%"
+   },
+   {
+    "fact": "c08-1.r1: East Asia & Pacific 2024",
+    "value": "98.5598%"
+   },
+   {
+    "fact": "c08-1.r4: East Asia & Pacific ratio",
+    "value": "0.885"
+   },
+   {
+    "fact": "c08-1.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "93.4361%"
+   },
+   {
+    "fact": "c08-1.r4: Middle East, North Africa, Afghanistan & Pakistan ratio",
+    "value": "0.858"
+   },
+   {
+    "fact": "c08-1.r4: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "99.0647%"
+   },
+   {
+    "fact": "c08-1.r1: Upper middle income 2015",
+    "value": "98.6185%"
+   },
+   {
+    "fact": "c08-1.r1: Upper middle income 2024",
+    "value": "99.3153%"
+   },
+   {
+    "fact": "c08-1.r4: Upper middle income ratio",
+    "value": "0.843"
+   },
+   {
+    "fact": "c08-1.r1: Latin America & Caribbean 2015",
+    "value": "97.2847%"
+   },
+   {
+    "fact": "c08-1.r1: Latin America & Caribbean 2024",
+    "value": "98.0459%"
+   },
+   {
+    "fact": "c08-1.r4: Latin America & Caribbean rate",
+    "value": "0.00087"
+   },
+   {
+    "fact": "c08-1.r4: Latin America & Caribbean ratio",
+    "value": "0.468"
+   },
+   {
+    "fact": "c08-1.r4: Latin America & Caribbean expected 2030",
+    "value": "98.5567%"
+   },
+   {
+    "fact": "c08-1.r1: South Asia 2015",
+    "value": "86.5328%"
+   },
+   {
+    "fact": "c08-1.r1: South Asia 2024",
+    "value": "99.8246%"
+   },
+   {
+    "fact": "c08-1.r4: South Asia rate",
+    "value": "0.016"
+   },
+   {
+    "fact": "c08-1.r4: South Asia ratio",
+    "value": "1.728"
+   },
+   {
+    "fact": "c08-1.r1: Lower middle income 2015",
+    "value": "79.5898%"
+   },
+   {
+    "fact": "c08-1.r1: Lower middle income 2024",
+    "value": "91.3582%"
+   },
+   {
+    "fact": "c08-1.r4: Lower middle income rate",
+    "value": "0.01544"
+   },
+   {
+    "fact": "c08-1.r4: Lower middle income ratio",
+    "value": "1.008"
+   },
+   {
+    "fact": "c08-1.r4: Lower middle income expected 2030",
+    "value": "100.1553%"
+   },
+   {
+    "fact": "c08-1.r4: Sub-Saharan Africa rate",
+    "value": "0.03859"
+   },
+   {
+    "fact": "c08-1.r1: Sub-Saharan Africa 2015",
+    "value": "39.1965%"
+   },
+   {
+    "fact": "c08-1.r4: Sub-Saharan Africa ratio",
+    "value": "0.493"
+   },
+   {
+    "fact": "c08-1.r4: Sub-Saharan Africa expected 2030",
+    "value": "69.1657%"
+   },
+   {
+    "fact": "c08-1.r4: Low income rate",
+    "value": "0.0473"
+   },
+   {
+    "fact": "c08-1.r1: Low income 2015",
+    "value": "32.1945%"
+   },
+   {
+    "fact": "c08-1.r4: Low income expected 2030",
+    "value": "64.3953%"
+   },
+   {
+    "fact": "c08-1.r4: Low income ratio",
+    "value": "0.475"
+   },
+   {
+    "fact": "c08-1.r2: World 2015",
+    "value": "76.5936%"
+   },
+   {
+    "fact": "c08-1.r2: World 2024",
+    "value": "84.8934%"
+   },
+   {
+    "fact": "c08-1.r3: World 2015",
+    "value": "96.439%"
+   },
+   {
+    "fact": "c08-1.r3: World 2024",
+    "value": "97.7614%"
+   },
+   {
+    "fact": "c08-1.k1: World ratio",
+    "value": "0.612"
+   },
+   {
+    "fact": "c08-1.k1: World rate",
+    "value": "0.0115"
+   },
+   {
+    "fact": "c08-1.k1: World expected 2030",
+    "value": "90.9205%"
+   },
+   {
+    "fact": "c08-1.r2: Sub-Saharan Africa 2015",
+    "value": "18.4911%"
+   },
+   {
+    "fact": "c08-1.k1: Sub-Saharan Africa rate",
+    "value": "0.07583"
+   },
+   {
+    "fact": "c08-1.k1: Sub-Saharan Africa expected 2030",
+    "value": "55.3497%"
+   },
+   {
+    "fact": "c08-1.k1: Sub-Saharan Africa ratio",
+    "value": "0.452"
+   },
+   {
+    "fact": "c08-1.r3: Sub-Saharan Africa 2015",
+    "value": "72.6815%"
+   },
+   {
+    "fact": "c08-1.r2: Low income 2015",
+    "value": "17.2386%"
+   },
+   {
+    "fact": "c08-1.r2: Low income 2024",
+    "value": "37.0892%"
+   },
+   {
+    "fact": "c08-1.k1: Low income rate",
+    "value": "0.08886"
+   },
+   {
+    "fact": "c08-1.k1: Low income ratio",
+    "value": "0.539"
+   },
+   {
+    "fact": "c08-1.k1: Low income expected 2030",
+    "value": "61.8129%"
+   },
+   {
+    "fact": "c08-1.r3: Low income 2015",
+    "value": "65.9989%"
+   },
+   {
+    "fact": "c08-1.r3: Low income 2024",
+    "value": "77.6258%"
+   },
+   {
+    "fact": "c08-1.r2: South Asia 2015",
+    "value": "81.4025%"
+   },
+   {
+    "fact": "c08-1.r2: South Asia 2024",
+    "value": "99.8174%"
+   },
+   {
+    "fact": "c08-1.r2: Latin America & Caribbean 2015",
+    "value": "89.1221%"
+   },
+   {
+    "fact": "c08-1.r2: Latin America & Caribbean 2024",
+    "value": "91.026%"
+   },
+   {
+    "fact": "c08-1.k1: Latin America & Caribbean ratio",
+    "value": "0.294"
+   },
+   {
+    "fact": "c08-1.k1: Latin America & Caribbean rate",
+    "value": "0.00235"
+   },
+   {
+    "fact": "c08-1.k1: Latin America & Caribbean expected 2030",
+    "value": "92.3178%"
+   },
+   {
+    "fact": "c08-1.k1: East Asia & Pacific ratio",
+    "value": "0.787"
+   },
+   {
+    "fact": "c08-1.k1: Middle East, North Africa, Afghanistan & Pakistan ratio",
+    "value": "0.881"
+   },
+   {
+    "fact": "c08-1.k1: Upper middle income ratio",
+    "value": "0.662"
+   },
+   {
+    "fact": "c08-1.r6: Sub-Saharan Africa 2015",
+    "value": "616 million"
+   },
+   {
+    "fact": "c08-1.r6: Sub-Saharan Africa 2025",
+    "value": "731 million"
+   },
+   {
+    "fact": "c08-1.r7: Sub-Saharan Africa 2015",
+    "value": "408 million"
+   },
+   {
+    "fact": "c08-1.r7: Sub-Saharan Africa 2025",
+    "value": "590 million"
+   },
+   {
+    "fact": "c08-1.r6: Low income 2015",
+    "value": "402 million"
+   },
+   {
+    "fact": "c08-1.r6: Low income 2025",
+    "value": "498 million"
+   },
+   {
+    "fact": "c08-1.r6: World 2015",
+    "value": "3.39 billion"
+   },
+   {
+    "fact": "c08-1.r6: World 2025",
+    "value": "3.46 billion"
+   },
+   {
+    "fact": "c08-1.r6: East Asia & Pacific 2015",
+    "value": "973 million"
+   },
+   {
+    "fact": "c08-1.r6: East Asia & Pacific 2025",
+    "value": "842 million"
+   },
+   {
+    "fact": "c08-1.r5: countries assessed",
+    "value": "215"
+   },
+   {
+    "fact": "c08-1.r5: countries on track or target met",
+    "value": "154"
+   },
+   {
+    "fact": "c08-1.r5: population share on track or target met",
+    "value": "74.6%"
+   },
+   {
+    "fact": "c08-1.r5: countries moderate progress, but acceleration needed",
+    "value": "33"
+   },
+   {
+    "fact": "c08-1.r5: population share moderate progress, but acceleration needed",
+    "value": "15.6%"
+   },
+   {
+    "fact": "c08-1.r5: countries marginal progress, and significant acceleration needed",
+    "value": "21"
+   },
+   {
+    "fact": "c08-1.r5: population share marginal progress, and significant acceleration needed",
+    "value": "8%"
+   },
+   {
+    "fact": "c08-1.r5: countries stagnation",
+    "value": "2"
+   },
+   {
+    "fact": "c08-1.r5: population share stagnation",
+    "value": "0.4%"
+   },
+   {
+    "fact": "c08-1.r5: countries regression",
+    "value": "5"
+   },
+   {
+    "fact": "c08-1.r5: population share regression",
+    "value": "1.4%"
+   },
+   {
+    "fact": "c08-1.k3: beta",
+    "value": "-0.027642"
+   },
+   {
+    "fact": "c08-1.k3: r squared",
+    "value": "0.5571"
+   },
+   {
+    "fact": "c08-1.k3: cv 2015",
+    "value": "0.3244"
+   },
+   {
+    "fact": "c08-1.k3: cv 2024",
+    "value": "0.2384"
+   },
+   {
+    "fact": "c08-1.k2: gini 2015",
+    "value": "0.1251"
+   },
+   {
+    "fact": "c08-1.k2: gini 2024",
+    "value": "0.0759"
+   },
+   {
+    "fact": "c08-1.k2: theil_t 2015",
+    "value": "0.05"
+   },
+   {
+    "fact": "c08-1.k2: theil_t 2024",
+    "value": "0.0261"
+   },
+   {
+    "fact": "c08-1.k2: between-region share of Theil 2015",
+    "value": "72.75%"
+   },
+   {
+    "fact": "c08-1.k2: between-region share of Theil 2024",
+    "value": "67.44%"
+   },
+   {
+    "fact": "c08-1.k4: break 1",
+    "value": "2016"
+   },
+   {
+    "fact": "c08-1.k4: break 2",
+    "value": "2017"
+   },
+   {
+    "fact": "c08-1.k4: mean annual change 2001-2015",
+    "value": "0.89941"
+   },
+   {
+    "fact": "c08-1.k4: mean annual change 2016-2016",
+    "value": "4.63184"
+   },
+   {
+    "fact": "c08-1.k4: mean annual change 2017-2024",
+    "value": "1.41026"
+   },
+   {
+    "fact": "c08-1.k5: countries reporting 2024",
+    "value": "192"
+   },
+   {
+    "fact": "c08-1.k5: World 2015",
+    "value": "63.9387%"
+   },
+   {
+    "fact": "c08-1.k5: World 2024",
+    "value": "75.4241%"
+   },
+   {
+    "fact": "c08-1.k5: South Asia 2015",
+    "value": "45.2568%"
+   },
+   {
+    "fact": "c08-1.k5: South Asia 2024",
+    "value": "74.3414%"
+   },
+   {
+    "fact": "c08-1.k5: East Asia & Pacific 2015",
+    "value": "70.6877%"
+   },
+   {
+    "fact": "c08-1.k5: East Asia & Pacific 2024",
+    "value": "86.9748%"
+   },
+   {
+    "fact": "c08-1.k5: Sub-Saharan Africa 2015",
+    "value": "14.6731%"
+   },
+   {
+    "fact": "c08-1.k5: Sub-Saharan Africa 2024",
+    "value": "22.9174%"
+   },
+   {
+    "fact": "c08-1.k5: Low income 2015",
+    "value": "13.3007%"
+   },
+   {
+    "fact": "c08-1.k5: Low income 2024",
+    "value": "15.6079%"
+   }
+  ],
+  "figures": [
+   "c08-1.r1",
+   "c08-1.k1",
+   "c08-1.k5"
+  ],
+  "proposals": [
+   "Governments of Sub-Saharan Africa, with the development banks that finance them, should plan rural electrification by least-cost combinations of grid extension, mini-grids and solar home systems at a scale set by the target, since the region's rural access of 35.6988% in 2024 is expected to reach only 55.3497% by 2030 on trend while its rural population grew to 731 million.",
+   "The custodian agencies of indicator 7.1.1 (the World Bank with the International Energy Agency and partners) should publish the number of people without electricity by country and by rural and urban area as a series on the shelf, together with the tiers of supply, reliability and affordability of their Multi-Tier Framework, since shares alone cannot show how many people lack access or whether access is usable.",
+   "Governments of Latin America & Caribbean should target the remaining rural households by name and place in last-mile programmes, since the region's rural access moved from 89.1221% to only 91.026% and covers 0.294 of the distance to universal access by 2030.",
+   "National statistical offices in Sub-Saharan Africa should field electricity questions in a regular household survey on a fixed schedule, since the region's series shows a one-year rise of 4.63184 points in 2016 that is more likely a change in sources than in connections.",
+   "Governments of low-income economies should bring clean cooking into the same programmes and budgets as electrification, since access to clean cooking there rose only from 13.3007% to 15.6079% between 2015 and 2024."
+  ],
+  "gaps": "The shelf gives shares and populations but no count of people without electricity, so numbers in this section are stated as shares of known populations; the rural and urban populations are given for 2025 and access for 2024. Access is a binary measure from surveys and utilities: it says nothing of hours of supply, voltage, outages, the cost of a connection or of electricity, or whether households can afford to use it, all of which Target 7.1 names as reliability and affordability. Several latest values for countries are modelled between surveys, and the one-year jump in Sub-Saharan Africa's series in 2016 suggests changes in sources. The shelf has no breakdown by sex of household head, income group within countries, or displacement, and access in health facilities and schools is absent.",
+  "series": [
+   "EG.ELC.ACCS.ZS",
+   "EG.ELC.ACCS.RU.ZS",
+   "EG.ELC.ACCS.UR.ZS",
+   "SP.RUR.TOTL",
+   "SP.URB.TOTL",
+   "EG.CFT.ACCS.ZS"
+  ]
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 1781 words where about 2850 were asked"
+  ],
+  "words": 1781,
+  "claims": 126
+ }
+}

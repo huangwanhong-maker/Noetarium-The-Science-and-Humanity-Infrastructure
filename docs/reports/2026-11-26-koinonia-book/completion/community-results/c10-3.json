@@ -1,0 +1,113 @@
+{
+ "c10-3.r1": {
+  "tool": "levels",
+  "params": {
+   "series": "IC.FRM.BNKL.ZS"
+  },
+  "facts": {
+   "World 2025": 36.0187,
+   "East Asia & Pacific 2025": 34.7962,
+   "Europe & Central Asia 2025": 45.0086,
+   "Latin America & Caribbean 2025": 49.2747,
+   "Middle East, North Africa, Afghanistan & Pakistan 2025": 24.4622,
+   "North America 2025": 45.144,
+   "South Asia 2025": 39.7356,
+   "Sub-Saharan Africa 2025": 22.1424,
+   "Low income 2025": 16.7269,
+   "Lower middle income 2025": 25.9031,
+   "Upper middle income 2025": 40.3166,
+   "High income 2025": 47.3111,
+   "countries reporting 2025": 62
+  },
+  "summary": "Firms with a bank loan/line of credit (% of firms)\nWorld: 36.0187 (2025) -> 36.0187 (2025)\nEast Asia & Pacific: 34.7962 (2025) -> 34.7962 (2025)\nEurope & Central Asia: 45.0086 (2025) -> 45.0086 (2025)\nLatin America & Caribbean: 49.2747 (2025) -> 49.2747 (2025)\nMiddle East, North Africa, Afghanistan & Pakistan: 24.4622 (2025) -> 24.4622 (2025)\nNorth America: 45.144 (2025) -> 45.144 (2025)\nSouth Asia: 39.7356 (2025) -> 39.7356 (2025)\nSub-Saharan Africa: 22.1424 (2025) -> 22.1424 (2025)\nLow income: 16.7269 (2025) -> 16.7269 (2025)\nLower middle income: 25.9031 (2025) -> 25.9031 (2025)\nUpper middle income: 40.3166 (2025) -> 40.3166 (2025)\nHigh income: 47.3111 (2025) -> 47.3111 (2025)\ncountries reporting in 2025: 62",
+  "by": "orchard/analyst-2",
+  "replicated_by": "hana/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Firms with a bank loan/line of credit (% of firms)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2025,
+      34.79617430573077
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2025,
+      45.00861018081632
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2025,
+      49.27472686774193
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2025,
+      24.462239040111115
+     ]
+    ],
+    "North America": [
+     [
+      2025,
+      45.143959045
+     ]
+    ],
+    "South Asia": [
+     [
+      2025,
+      39.735607783333336
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2025,
+      22.14243536370212
+     ]
+    ],
+    "World": [
+     [
+      2025,
+      36.01874465539106
+     ]
+    ]
+   }
+  }
+ },
+ "c10-3.r2": {
+  "tool": "coverage",
+  "params": {
+   "series": "IC.FRM.BNKL.ZS"
+  },
+  "facts": {
+   "countries reporting 2006": 28,
+   "countries reporting 2007": 12,
+   "countries reporting 2008": 7,
+   "countries reporting 2009": 52,
+   "countries reporting 2010": 35,
+   "countries reporting 2011": 6,
+   "countries reporting 2012": 3,
+   "countries reporting 2013": 49,
+   "countries reporting 2014": 12,
+   "countries reporting 2015": 9,
+   "countries reporting 2016": 18,
+   "countries reporting 2017": 11,
+   "countries reporting 2018": 8,
+   "countries reporting 2019": 39,
+   "countries reporting 2020": 11,
+   "countries reporting 2021": 5,
+   "countries reporting 2022": 6,
+   "countries reporting 2023": 45,
+   "countries reporting 2024": 50,
+   "countries reporting 2025": 62,
+   "countries reporting in any year": 179
+  },
+  "summary": "Firms with a bank loan/line of credit (% of firms): countries reporting by year 2006: 28, 2007: 12, 2008: 7, 2009: 52, 2010: 35, 2011: 6, 2012: 3, 2013: 49, 2014: 12, 2015: 9, 2016: 18, 2017: 11, 2018: 8, 2019: 39, 2020: 11, 2021: 5, 2022: 6, 2023: 45, 2024: 50, 2025: 62; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "by": "orchard/analyst-2",
+  "replicated_by": "hana/analyst-1",
+  "figure": null
+ }
+}

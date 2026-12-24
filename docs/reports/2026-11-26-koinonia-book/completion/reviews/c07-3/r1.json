@@ -1,0 +1,22 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 4 and 8",
+   "what": "Productivity is GDP divided by withdrawals. If withdrawals are carried forward and GDP rises, the observed gain comes from the numerator. Remove the unmeasured claim that sectoral shifts account for the larger part of growth."
+  },
+  {
+   "severity": "minor",
+   "where": "Second proposal",
+   "what": "Withdrawals above internal renewable resources do not distinguish imported river flows from aquifer depletion. Ground any abstraction caps in a basin water balance that includes external inflows and groundwater change."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "33124ce9f542554a"
+}

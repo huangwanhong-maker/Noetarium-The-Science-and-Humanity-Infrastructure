@@ -1,0 +1,511 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 9.c asks for a significant increase in access to information and communications technology, and for universal and affordable access to the Internet in the least developed countries by 2020.** Its indicator is the share of the population covered by a mobile network, by technology. The shelf does not hold it: no series measures how many people live within reach of a mobile broadband signal. What the shelf holds are measures of use and of subscription: the share of individuals using the Internet, by sex, mobile cellular subscriptions per 100 people and fixed broadband subscriptions per 100 people, all compiled by the International Telecommunication Union. Use is a stricter measure than coverage, since a person within reach of a network may still not use it, for want of a device, of money or of skills; the share using the Internet is therefore a lower bound on the share covered. This section reads universal access, with the commons, as 100% of the population using the Internet, and reads the low-income group as the nearest aggregate to the least developed countries, which the shelf does not compile. The deadline of 2020 has passed; the trend is read to 2030, the horizon of the other targets.\n\n**The share of the world's people using the Internet nearly doubled, and the world aggregate is on course for near-universal use by 2030.** In 2015, 39.9% of the world's population used the Internet; in 2025, 73.6%, a compound rate of 6.31% a year. At that pace the world would reach 99.96% in 2030, a ratio of 0.999 of the distance to universal use, which the United Nations Statistics Division's method classes as on track. Two cautions bound the reading. The 2025 values were reported by only 10 countries, against 201 in 2015 and 182 in 2024, so the latest aggregates rest largely on the custodian's estimates. And a compound rate applied to a share bounded by 100% overshoots as the share nears its ceiling, since growth slows as the last people to connect are the hardest to reach; the expected values are projections of pace, and the class says that the pace observed sufficed, making no forecast that it will hold.\n\n**The poorest groups are far from universal use.** In the low-income group, the share rose from 7.9% in 2015 to 23.4% in 2025, at 11.5% a year; at that pace it would reach 40.3% in 2030, a ratio of 0.351, classed as marginal progress. Sub-Saharan Africa rose from 16.2% to 35.7%; at its pace it would reach 53.0% in 2030, a ratio of 0.439, also marginal. The Middle East, North Africa, Afghanistan & Pakistan rose from 31.8% to 63.7% and would reach 90.2%, a ratio of 0.856, classed as moderate progress. For the least developed countries, then, the universal access the target asked by 2020 is not in sight by 2030 in the groups that stand nearest to them on the shelf.\n\n**South Asia and the lower-middle-income group rose fastest, from low bases.** South Asia's share went from 14.7% to 67.8%, at 16.5% a year, and the lower-middle-income group's from 19.5% to 62.9%, at 12.4% a year. Both are classed as on track, with ratios of 1.535 and 1.161, though their expected values for 2030, 145.6% and 113.0%, are impossible as shares and show the overshoot of compound extrapolation plainly. The richer aggregates were nearer saturation: the high-income group rose from 78.3% to 94.2%, North America from 76.1% to 95.6%, Europe & Central Asia from 69.9% to 92.4%, the upper-middle-income group from 47.9% to 88.8%, East Asia & Pacific from 48.3% to 88.4% and Latin America & Caribbean from 54.4% to 83.7%, all on track.\n\n**Country by country, most people live where the pace sufficed.** Of 206 countries assessed against universal use, 134, holding 78.6% of the assessed population, are on track; 45 (13.0% of the population) show moderate progress; 20 (5.3%) marginal progress; 4 (1.0%) stagnation; and 3 (2.0%) regression. The marginal and stagnant classes hold few people, and they gather many of the poorest countries. The ratio behind each class compares two quantities: how far a country would move by 2030 at the compound pace it showed between 2015 and its latest year, and how far it stood from universal use in 2015. A country that began near universal use needs to connect only the few still offline, and a modest pace suffices; a country that began with almost no one online must connect nearly everyone, and even a fast compound rate leaves it short, because a compound rate works on a small base. The classes therefore favour countries that began near the top, and the three countries in regression, whose share fell, hold 2.0% of the population assessed.\n\n**Countries drew together quickly, and what gap remains is increasingly a gap between regions.** Weighted by population, the Gini index of Internet use across countries fell from 0.367 in 2015, with 201 countries, to 0.232 in 2020, with 184, and to 0.167 in 2024, with 182; Theil's T fell from 0.224 to 0.095 and then 0.058. The share of Theil's T lying between the seven regions was 68.1% in 2015, 64.3% in 2020 and 71.1% in 2024: inequality shrank, and by 2024 more of what was left lay between regions than within them. Across 179 countries, regressing each country's annual change from 2015 to 2024 on its 2015 level gives a slope of −0.0283, with a p-value that rounds to zero at four decimals and an R² of 0.24, and the coefficient of variation fell from 0.598 to 0.347. Countries that began lower rose faster. Part of this convergence is built into a bounded share, since countries near 100% have little room left to rise; the narrowing is real all the same, and the remaining distance lies mostly in Sub-Saharan Africa and the low-income group.\n\n**Mobile subscriptions spread, and fixed broadband remained rare in the poorest groups.** Mobile cellular subscriptions per 100 people rose in the world from 96.1 in 2015 to 111.5 in 2025, in the high-income group from 122.7 to 141.6, in Sub-Saharan Africa from 73.3 to 90.4, in the lower-middle-income group from 81.8 to 89.9, in South Asia from 74.4 to 81.7 and in the low-income group from 52.7 to 69.3, with 151 countries reporting in 2024. Subscriptions count SIM cards, and many people hold more than one, so these figures overstate the share of people with a mobile phone and say nothing about whether a subscription carries data. Fixed broadband subscriptions per 100 people rose in the world from 11.3 to 20.11 and in the high-income group from 29.6 to 38.71, while in the low-income group they went from 0.3 to 0.57, in Sub-Saharan Africa from 0.4 to 1.12, in South Asia from 1.4 to 4.27 and in the lower-middle-income group from 1.7 to 5.05. With about one fixed subscription per 100 people in Sub-Saharan Africa and more than a third of its people online, most of the region's users must connect by other means, through mobile networks or shared connections; the shelf cannot separate the two, and it is exactly here that the missing indicator of mobile coverage would speak.\n\n**Women use the Internet less than men in the poorer groups, and the gap in points has not closed.** In 2025, 18.3% of women in the low-income group used the Internet against 28.6% of men, and in the lower-middle-income group 56.9% against 68.7%. In 2024, the shares were 56.3% against 69.1% in South Asia and 29.4% against 37.9% in Sub-Saharan Africa. In the high-income group the two were close, 93.6% and 94.9% in 2025. In 2019, the first year the shelf's aggregates by sex appear, the low-income group's shares were 12.6% for women and 20.3% for men, South Asia's 24.3% and 34.9%, and Sub-Saharan Africa's 20.2% and 28.6%. Both sexes gained, but the distance between them in percentage points was wider in the low-income group and in South Asia at the end of the period than in 2019, and about the same in Sub-Saharan Africa. The 2025 values by sex were reported by only 7 countries, so the latest aggregates rest on estimates.\n\n**More rural countries use the Internet less.** Across 179 countries, the rank correlation between the share of people using the Internet and the share living in rural areas was −0.686 in their 2024 levels, and −0.224 between their changes from 2015 to 2024. Countries with more of their people in the countryside had lower use, and countries that urbanised faster tended to gain somewhat more. The association names no cause; it is consistent with networks reaching towns first, which is what the indicator of coverage by technology would show directly.\n\n**What the evidence allows.** The world moved from two people in five using the Internet in 2015 to about three in four by 2025, and inequality among countries narrowed sharply. Universal use in the least developed countries, asked by 2020, is far off: the low-income group stood at 23.4% in 2025 and, at its pace, would reach about two in five by 2030, with women further behind than men. How many people are covered by mobile broadband networks, the question of this section, the shelf cannot say.",
+ "claims": [
+  {
+   "fact": "c10-7.r1: World 2015",
+   "value": "39.9%"
+  },
+  {
+   "fact": "c10-7.r1: World 2025",
+   "value": "73.6%"
+  },
+  {
+   "fact": "c10-7.r2: World rate",
+   "value": "6.31%"
+  },
+  {
+   "fact": "c10-7.r2: World expected 2030",
+   "value": "99.96%"
+  },
+  {
+   "fact": "c10-7.r2: World ratio",
+   "value": "0.999"
+  },
+  {
+   "fact": "c10-7.r2: World trend",
+   "value": "on track"
+  },
+  {
+   "fact": "c10-7.r6: countries reporting 2025",
+   "value": "10"
+  },
+  {
+   "fact": "c10-7.r6: countries reporting 2015",
+   "value": "201"
+  },
+  {
+   "fact": "c10-7.r6: countries reporting 2024",
+   "value": "182"
+  },
+  {
+   "fact": "c10-7.r1: Low income 2015",
+   "value": "7.9%"
+  },
+  {
+   "fact": "c10-7.r1: Low income 2025",
+   "value": "23.4%"
+  },
+  {
+   "fact": "c10-7.r2: Low income rate",
+   "value": "11.5%"
+  },
+  {
+   "fact": "c10-7.r2: Low income expected 2030",
+   "value": "40.3%"
+  },
+  {
+   "fact": "c10-7.r2: Low income ratio",
+   "value": "0.351"
+  },
+  {
+   "fact": "c10-7.r2: Low income trend",
+   "value": "marginal progress"
+  },
+  {
+   "fact": "c10-7.r1: Sub-Saharan Africa 2015",
+   "value": "16.2%"
+  },
+  {
+   "fact": "c10-7.r1: Sub-Saharan Africa 2025",
+   "value": "35.7%"
+  },
+  {
+   "fact": "c10-7.r2: Sub-Saharan Africa expected 2030",
+   "value": "53.0%"
+  },
+  {
+   "fact": "c10-7.r2: Sub-Saharan Africa ratio",
+   "value": "0.439"
+  },
+  {
+   "fact": "c10-7.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "31.8%"
+  },
+  {
+   "fact": "c10-7.r1: Middle East, North Africa, Afghanistan & Pakistan 2025",
+   "value": "63.7%"
+  },
+  {
+   "fact": "c10-7.r2: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+   "value": "90.2%"
+  },
+  {
+   "fact": "c10-7.r2: Middle East, North Africa, Afghanistan & Pakistan ratio",
+   "value": "0.856"
+  },
+  {
+   "fact": "c10-7.r2: Middle East, North Africa, Afghanistan & Pakistan trend",
+   "value": "moderate progress"
+  },
+  {
+   "fact": "c10-7.r1: South Asia 2015",
+   "value": "14.7%"
+  },
+  {
+   "fact": "c10-7.r1: South Asia 2025",
+   "value": "67.8%"
+  },
+  {
+   "fact": "c10-7.r2: South Asia rate",
+   "value": "16.5%"
+  },
+  {
+   "fact": "c10-7.r1: Lower middle income 2015",
+   "value": "19.5%"
+  },
+  {
+   "fact": "c10-7.r1: Lower middle income 2025",
+   "value": "62.9%"
+  },
+  {
+   "fact": "c10-7.r2: Lower middle income rate",
+   "value": "12.4%"
+  },
+  {
+   "fact": "c10-7.r2: South Asia ratio",
+   "value": "1.535"
+  },
+  {
+   "fact": "c10-7.r2: Lower middle income ratio",
+   "value": "1.161"
+  },
+  {
+   "fact": "c10-7.r2: South Asia expected 2030",
+   "value": "145.6%"
+  },
+  {
+   "fact": "c10-7.r2: Lower middle income expected 2030",
+   "value": "113.0%"
+  },
+  {
+   "fact": "c10-7.r1: High income 2015",
+   "value": "78.3%"
+  },
+  {
+   "fact": "c10-7.r1: High income 2025",
+   "value": "94.2%"
+  },
+  {
+   "fact": "c10-7.r1: North America 2015",
+   "value": "76.1%"
+  },
+  {
+   "fact": "c10-7.r1: North America 2025",
+   "value": "95.6%"
+  },
+  {
+   "fact": "c10-7.r1: Europe & Central Asia 2015",
+   "value": "69.9%"
+  },
+  {
+   "fact": "c10-7.r1: Europe & Central Asia 2025",
+   "value": "92.4%"
+  },
+  {
+   "fact": "c10-7.r1: Upper middle income 2015",
+   "value": "47.9%"
+  },
+  {
+   "fact": "c10-7.r1: Upper middle income 2025",
+   "value": "88.8%"
+  },
+  {
+   "fact": "c10-7.r1: East Asia & Pacific 2015",
+   "value": "48.3%"
+  },
+  {
+   "fact": "c10-7.r1: East Asia & Pacific 2025",
+   "value": "88.4%"
+  },
+  {
+   "fact": "c10-7.r1: Latin America & Caribbean 2015",
+   "value": "54.4%"
+  },
+  {
+   "fact": "c10-7.r1: Latin America & Caribbean 2025",
+   "value": "83.7%"
+  },
+  {
+   "fact": "c10-7.r3: countries assessed",
+   "value": "206"
+  },
+  {
+   "fact": "c10-7.r3: countries on track or target met",
+   "value": "134"
+  },
+  {
+   "fact": "c10-7.r3: population share on track or target met",
+   "value": "78.6%"
+  },
+  {
+   "fact": "c10-7.r3: countries moderate progress, but acceleration needed",
+   "value": "45"
+  },
+  {
+   "fact": "c10-7.r3: population share moderate progress, but acceleration needed",
+   "value": "13.0%"
+  },
+  {
+   "fact": "c10-7.r3: countries marginal progress, and significant acceleration needed",
+   "value": "20"
+  },
+  {
+   "fact": "c10-7.r3: population share marginal progress, and significant acceleration needed",
+   "value": "5.3%"
+  },
+  {
+   "fact": "c10-7.r3: countries stagnation",
+   "value": "4"
+  },
+  {
+   "fact": "c10-7.r3: population share stagnation",
+   "value": "1.0%"
+  },
+  {
+   "fact": "c10-7.r3: countries regression",
+   "value": "3"
+  },
+  {
+   "fact": "c10-7.r3: population share regression",
+   "value": "2.0%"
+  },
+  {
+   "fact": "c10-7.r4: gini 2015",
+   "value": "0.367"
+  },
+  {
+   "fact": "c10-7.r4: countries 2015",
+   "value": "201"
+  },
+  {
+   "fact": "c10-7.r4: gini 2020",
+   "value": "0.232"
+  },
+  {
+   "fact": "c10-7.r4: countries 2020",
+   "value": "184"
+  },
+  {
+   "fact": "c10-7.r4: gini 2024",
+   "value": "0.167"
+  },
+  {
+   "fact": "c10-7.r4: countries 2024",
+   "value": "182"
+  },
+  {
+   "fact": "c10-7.r4: theil_t 2015",
+   "value": "0.224"
+  },
+  {
+   "fact": "c10-7.r4: theil_t 2020",
+   "value": "0.095"
+  },
+  {
+   "fact": "c10-7.r4: theil_t 2024",
+   "value": "0.058"
+  },
+  {
+   "fact": "c10-7.r4: between-region share of Theil 2015",
+   "value": "68.1%"
+  },
+  {
+   "fact": "c10-7.r4: between-region share of Theil 2020",
+   "value": "64.3%"
+  },
+  {
+   "fact": "c10-7.r4: between-region share of Theil 2024",
+   "value": "71.1%"
+  },
+  {
+   "fact": "c10-7.r5: countries",
+   "value": "179"
+  },
+  {
+   "fact": "c10-7.r5: beta",
+   "value": "-0.0283"
+  },
+  {
+   "fact": "c10-7.r5: r squared",
+   "value": "0.24"
+  },
+  {
+   "fact": "c10-7.r5: cv 2015",
+   "value": "0.598"
+  },
+  {
+   "fact": "c10-7.r5: cv 2024",
+   "value": "0.347"
+  },
+  {
+   "fact": "c10-7.k1: World 2015",
+   "value": "96.1"
+  },
+  {
+   "fact": "c10-7.k1: World 2025",
+   "value": "111.5"
+  },
+  {
+   "fact": "c10-7.k1: High income 2015",
+   "value": "122.7"
+  },
+  {
+   "fact": "c10-7.k1: High income 2025",
+   "value": "141.6"
+  },
+  {
+   "fact": "c10-7.k1: Sub-Saharan Africa 2015",
+   "value": "73.3"
+  },
+  {
+   "fact": "c10-7.k1: Sub-Saharan Africa 2025",
+   "value": "90.4"
+  },
+  {
+   "fact": "c10-7.k1: Lower middle income 2015",
+   "value": "81.8"
+  },
+  {
+   "fact": "c10-7.k1: Lower middle income 2025",
+   "value": "89.9"
+  },
+  {
+   "fact": "c10-7.k1: South Asia 2015",
+   "value": "74.4"
+  },
+  {
+   "fact": "c10-7.k1: South Asia 2025",
+   "value": "81.7"
+  },
+  {
+   "fact": "c10-7.k1: Low income 2015",
+   "value": "52.7"
+  },
+  {
+   "fact": "c10-7.k1: Low income 2025",
+   "value": "69.3"
+  },
+  {
+   "fact": "c10-7.k1: countries reporting 2024",
+   "value": "151"
+  },
+  {
+   "fact": "c10-7.k2: World 2015",
+   "value": "11.3"
+  },
+  {
+   "fact": "c10-7.k2: World 2025",
+   "value": "20.11"
+  },
+  {
+   "fact": "c10-7.k2: High income 2015",
+   "value": "29.6"
+  },
+  {
+   "fact": "c10-7.k2: High income 2025",
+   "value": "38.71"
+  },
+  {
+   "fact": "c10-7.k2: Low income 2015",
+   "value": "0.3"
+  },
+  {
+   "fact": "c10-7.k2: Low income 2025",
+   "value": "0.57"
+  },
+  {
+   "fact": "c10-7.k2: Sub-Saharan Africa 2015",
+   "value": "0.4"
+  },
+  {
+   "fact": "c10-7.k2: Sub-Saharan Africa 2025",
+   "value": "1.12"
+  },
+  {
+   "fact": "c10-7.k2: South Asia 2015",
+   "value": "1.4"
+  },
+  {
+   "fact": "c10-7.k2: South Asia 2025",
+   "value": "4.27"
+  },
+  {
+   "fact": "c10-7.k2: Lower middle income 2015",
+   "value": "1.7"
+  },
+  {
+   "fact": "c10-7.k2: Lower middle income 2025",
+   "value": "5.05"
+  },
+  {
+   "fact": "c10-7.k3: Low income 2025",
+   "value": "18.3%"
+  },
+  {
+   "fact": "c10-7.k4: Low income 2025",
+   "value": "28.6%"
+  },
+  {
+   "fact": "c10-7.k3: Lower middle income 2025",
+   "value": "56.9%"
+  },
+  {
+   "fact": "c10-7.k4: Lower middle income 2025",
+   "value": "68.7%"
+  },
+  {
+   "fact": "c10-7.k3: South Asia 2024",
+   "value": "56.3%"
+  },
+  {
+   "fact": "c10-7.k4: South Asia 2024",
+   "value": "69.1%"
+  },
+  {
+   "fact": "c10-7.k3: Sub-Saharan Africa 2024",
+   "value": "29.4%"
+  },
+  {
+   "fact": "c10-7.k4: Sub-Saharan Africa 2024",
+   "value": "37.9%"
+  },
+  {
+   "fact": "c10-7.k3: High income 2025",
+   "value": "93.6%"
+  },
+  {
+   "fact": "c10-7.k4: High income 2025",
+   "value": "94.9%"
+  },
+  {
+   "fact": "c10-7.k3: Low income 2019",
+   "value": "12.6%"
+  },
+  {
+   "fact": "c10-7.k4: Low income 2019",
+   "value": "20.3%"
+  },
+  {
+   "fact": "c10-7.k3: South Asia 2019",
+   "value": "24.3%"
+  },
+  {
+   "fact": "c10-7.k4: South Asia 2019",
+   "value": "34.9%"
+  },
+  {
+   "fact": "c10-7.k3: Sub-Saharan Africa 2019",
+   "value": "20.2%"
+  },
+  {
+   "fact": "c10-7.k4: Sub-Saharan Africa 2019",
+   "value": "28.6%"
+  },
+  {
+   "fact": "c10-7.k3: countries reporting 2025",
+   "value": "7"
+  },
+  {
+   "fact": "c10-7.k5: countries",
+   "value": "179"
+  },
+  {
+   "fact": "c10-7.k5: spearman_level",
+   "value": "-0.686"
+  },
+  {
+   "fact": "c10-7.k5: spearman_change",
+   "value": "-0.224"
+  },
+  {
+   "fact": "c10-7.r1: Low income 2025",
+   "value": "23.4%"
+  }
+ ],
+ "figures": [
+  "c10-7.r1",
+  "c10-7.r4",
+  "c10-7.k2"
+ ],
+ "proposals": [
+  "The International Telecommunication Union, custodian of indicator 9.c.1, and the World Bank should carry the share of the population covered by a mobile network, by technology, into the World Development Indicators, since this section could answer its question only through use and subscriptions, which bound coverage from below and cannot show who lives within reach of a broadband signal.",
+  "National statistical offices in low-income countries and in Sub-Saharan Africa, with the International Telecommunication Union, should field household surveys of the use of information and communications technology at regular intervals, by sex and by urban and rural residence, since the 2025 aggregates of Internet use rest on 10 reporting countries and those by sex on 7.",
+  "Governments of low-income countries, with the development partners that finance digital infrastructure, should set national objectives for Internet use by 2030 with interim milestones and measures aimed at women's use, since the low-income group's use stood at 23.4% in 2025 and, at its pace, would reach 40.3% in 2030, while women's use there was 18.3% against men's 28.6%.",
+  "The International Telecommunication Union should publish the number of unique mobile subscribers, and the share of subscriptions carrying data, beside cellular subscriptions per 100 people, since subscriptions count SIM cards and overstate how many people hold a connection that reaches the Internet."
+ ],
+ "gaps": "The shelf holds no measure of mobile network coverage, the target's indicator, so the share of people within reach of mobile broadband cannot be stated; Internet use bounds it from below. The 2025 aggregates of use rest on 10 reporting countries and those by sex on 7, so the latest values are largely estimates, and the aggregates by sex begin only in 2019. Mobile subscriptions count SIM cards and say nothing of data service. The shelf has no aggregate for the least developed countries, whom the target names, and no measure of the affordability of access, which the target also asks. Use by urban and rural residence is absent, so the rural gap is read only through an association across countries.",
+ "series": [
+  "IT.NET.USER.ZS",
+  "IT.NET.USER.FE.ZS",
+  "IT.NET.USER.MA.ZS",
+  "IT.CEL.SETS.P2",
+  "IT.NET.BBND.P2",
+  "SP.RUR.TOTL.ZS"
+ ]
+}

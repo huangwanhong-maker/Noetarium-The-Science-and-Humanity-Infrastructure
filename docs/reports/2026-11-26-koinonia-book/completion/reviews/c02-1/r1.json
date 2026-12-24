@@ -1,0 +1,22 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Country trend paragraph and closing verdict",
+   "what": "The bench combines countries already at the threshold with countries projected to approach it. Separate those groups before claiming that most assessed countries have already met the threshold or attributing almost all of the change in counts to countries below 3%."
+  },
+  {
+   "severity": "major",
+   "where": "Higher poverty line and concluding paragraphs",
+   "what": "Two cross-sectional headcount series cannot identify the same people crossing both lines or establish where most of the world's remaining poor live. Report changes in shares and avoid assigning population counts or household transitions to them."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "2d578286e409503e"
+}

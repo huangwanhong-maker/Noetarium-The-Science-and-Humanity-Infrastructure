@@ -1,0 +1,2364 @@
+{
+ "c10-7.r1": {
+  "tool": "levels",
+  "params": {
+   "series": "IT.NET.USER.ZS"
+  },
+  "facts": {
+   "World 2015": 39.9,
+   "World 2025": 73.6,
+   "East Asia & Pacific 2015": 48.3,
+   "East Asia & Pacific 2025": 88.4,
+   "Europe & Central Asia 2015": 69.9,
+   "Europe & Central Asia 2025": 92.4,
+   "Latin America & Caribbean 2015": 54.4,
+   "Latin America & Caribbean 2025": 83.7,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 31.8,
+   "Middle East, North Africa, Afghanistan & Pakistan 2025": 63.7,
+   "North America 2015": 76.1,
+   "North America 2025": 95.6,
+   "South Asia 2015": 14.7,
+   "South Asia 2025": 67.8,
+   "Sub-Saharan Africa 2015": 16.2,
+   "Sub-Saharan Africa 2025": 35.7,
+   "Low income 2015": 7.9,
+   "Low income 2025": 23.4,
+   "Lower middle income 2015": 19.5,
+   "Lower middle income 2025": 62.9,
+   "Upper middle income 2015": 47.9,
+   "Upper middle income 2025": 88.8,
+   "High income 2015": 78.3,
+   "High income 2025": 94.2,
+   "countries reporting 2025": 10
+  },
+  "summary": "Individuals using the Internet (% of population)\nWorld: 39.9 (2015) -> 73.6 (2025)\nEast Asia & Pacific: 48.3 (2015) -> 88.4 (2025)\nEurope & Central Asia: 69.9 (2015) -> 92.4 (2025)\nLatin America & Caribbean: 54.4 (2015) -> 83.7 (2025)\nMiddle East, North Africa, Afghanistan & Pakistan: 31.8 (2015) -> 63.7 (2025)\nNorth America: 76.1 (2015) -> 95.6 (2025)\nSouth Asia: 14.7 (2015) -> 67.8 (2025)\nSub-Saharan Africa: 16.2 (2015) -> 35.7 (2025)\nLow income: 7.9 (2015) -> 23.4 (2025)\nLower middle income: 19.5 (2015) -> 62.9 (2025)\nUpper middle income: 47.9 (2015) -> 88.8 (2025)\nHigh income: 78.3 (2015) -> 94.2 (2025)\ncountries reporting in 2025: 10",
+  "by": "fern/analyst-1",
+  "replicated_by": "saltmarsh/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Individuals using the Internet (% of population)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      14.7
+     ],
+     [
+      2006,
+      16.6
+     ],
+     [
+      2007,
+      20.8
+     ],
+     [
+      2008,
+      25.2
+     ],
+     [
+      2009,
+      29.5
+     ],
+     [
+      2010,
+      34.2
+     ],
+     [
+      2011,
+      37.3
+     ],
+     [
+      2012,
+      40.4
+     ],
+     [
+      2013,
+      43.2
+     ],
+     [
+      2014,
+      45.5
+     ],
+     [
+      2015,
+      48.3
+     ],
+     [
+      2016,
+      53.9
+     ],
+     [
+      2017,
+      57.8
+     ],
+     [
+      2018,
+      62.5
+     ],
+     [
+      2019,
+      67.1
+     ],
+     [
+      2020,
+      73.9
+     ],
+     [
+      2021,
+      78.8
+     ],
+     [
+      2022,
+      82.4
+     ],
+     [
+      2023,
+      84.9
+     ],
+     [
+      2024,
+      86.6
+     ],
+     [
+      2025,
+      88.4
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2005,
+      34.7
+     ],
+     [
+      2006,
+      38.0
+     ],
+     [
+      2007,
+      43.6
+     ],
+     [
+      2008,
+      48.1
+     ],
+     [
+      2009,
+      52.7
+     ],
+     [
+      2010,
+      57.0
+     ],
+     [
+      2011,
+      60.2
+     ],
+     [
+      2012,
+      63.8
+     ],
+     [
+      2013,
+      66.1
+     ],
+     [
+      2014,
+      68.9
+     ],
+     [
+      2015,
+      69.9
+     ],
+     [
+      2016,
+      72.3
+     ],
+     [
+      2017,
+      74.5
+     ],
+     [
+      2018,
+      78.1
+     ],
+     [
+      2019,
+      80.3
+     ],
+     [
+      2020,
+      83.4
+     ],
+     [
+      2021,
+      86.3
+     ],
+     [
+      2022,
+      87.9
+     ],
+     [
+      2023,
+      89.6
+     ],
+     [
+      2024,
+      90.9
+     ],
+     [
+      2025,
+      92.4
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2005,
+      16.6
+     ],
+     [
+      2006,
+      20.7
+     ],
+     [
+      2007,
+      23.7
+     ],
+     [
+      2008,
+      26.4
+     ],
+     [
+      2009,
+      31.0
+     ],
+     [
+      2010,
+      34.6
+     ],
+     [
+      2011,
+      39.3
+     ],
+     [
+      2012,
+      43.0
+     ],
+     [
+      2013,
+      46.1
+     ],
+     [
+      2014,
+      48.7
+     ],
+     [
+      2015,
+      54.4
+     ],
+     [
+      2016,
+      57.5
+     ],
+     [
+      2017,
+      60.2
+     ],
+     [
+      2018,
+      63.5
+     ],
+     [
+      2019,
+      67.8
+     ],
+     [
+      2020,
+      73.8
+     ],
+     [
+      2021,
+      75.8
+     ],
+     [
+      2022,
+      77.1
+     ],
+     [
+      2023,
+      80.0
+     ],
+     [
+      2024,
+      81.7
+     ],
+     [
+      2025,
+      83.7
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2005,
+      8.3
+     ],
+     [
+      2006,
+      9.6
+     ],
+     [
+      2007,
+      11.7
+     ],
+     [
+      2008,
+      14.1
+     ],
+     [
+      2009,
+      16.1
+     ],
+     [
+      2010,
+      18.3
+     ],
+     [
+      2011,
+      20.1
+     ],
+     [
+      2012,
+      22.4
+     ],
+     [
+      2013,
+      25.2
+     ],
+     [
+      2014,
+      28.7
+     ],
+     [
+      2015,
+      31.8
+     ],
+     [
+      2016,
+      35.0
+     ],
+     [
+      2017,
+      39.7
+     ],
+     [
+      2018,
+      42.3
+     ],
+     [
+      2019,
+      46.0
+     ],
+     [
+      2020,
+      50.6
+     ],
+     [
+      2021,
+      54.2
+     ],
+     [
+      2022,
+      57.8
+     ],
+     [
+      2023,
+      59.5
+     ],
+     [
+      2024,
+      61.5
+     ],
+     [
+      2025,
+      63.7
+     ]
+    ],
+    "North America": [
+     [
+      2005,
+      68.3
+     ],
+     [
+      2006,
+      69.3
+     ],
+     [
+      2007,
+      74.8
+     ],
+     [
+      2008,
+      74.3
+     ],
+     [
+      2009,
+      71.9
+     ],
+     [
+      2010,
+      72.5
+     ],
+     [
+      2011,
+      71.0
+     ],
+     [
+      2012,
+      75.5
+     ],
+     [
+      2013,
+      72.8
+     ],
+     [
+      2014,
+      74.4
+     ],
+     [
+      2015,
+      76.1
+     ],
+     [
+      2016,
+      86.1
+     ],
+     [
+      2017,
+      87.8
+     ],
+     [
+      2018,
+      89.1
+     ],
+     [
+      2019,
+      89.7
+     ],
+     [
+      2020,
+      90.5
+     ],
+     [
+      2021,
+      91.5
+     ],
+     [
+      2022,
+      92.6
+     ],
+     [
+      2023,
+      93.3
+     ],
+     [
+      2024,
+      94.4
+     ],
+     [
+      2025,
+      95.6
+     ]
+    ],
+    "South Asia": [
+     [
+      2005,
+      2.1
+     ],
+     [
+      2006,
+      2.6
+     ],
+     [
+      2007,
+      3.7
+     ],
+     [
+      2008,
+      4.1
+     ],
+     [
+      2009,
+      4.9
+     ],
+     [
+      2010,
+      7.1
+     ],
+     [
+      2011,
+      9.4
+     ],
+     [
+      2012,
+      10.4
+     ],
+     [
+      2013,
+      11.7
+     ],
+     [
+      2014,
+      13.0
+     ],
+     [
+      2015,
+      14.7
+     ],
+     [
+      2016,
+      16.7
+     ],
+     [
+      2017,
+      18.8
+     ],
+     [
+      2018,
+      20.9
+     ],
+     [
+      2019,
+      29.7
+     ],
+     [
+      2020,
+      42.5
+     ],
+     [
+      2021,
+      48.0
+     ],
+     [
+      2022,
+      54.2
+     ],
+     [
+      2023,
+      58.3
+     ],
+     [
+      2024,
+      62.8
+     ],
+     [
+      2025,
+      67.8
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2005,
+      2.0
+     ],
+     [
+      2006,
+      2.6
+     ],
+     [
+      2007,
+      3.1
+     ],
+     [
+      2008,
+      3.6
+     ],
+     [
+      2009,
+      4.3
+     ],
+     [
+      2010,
+      6.0
+     ],
+     [
+      2011,
+      7.5
+     ],
+     [
+      2012,
+      9.2
+     ],
+     [
+      2013,
+      11.2
+     ],
+     [
+      2014,
+      13.4
+     ],
+     [
+      2015,
+      16.2
+     ],
+     [
+      2016,
+      18.3
+     ],
+     [
+      2017,
+      20.0
+     ],
+     [
+      2018,
+      22.0
+     ],
+     [
+      2019,
+      24.4
+     ],
+     [
+      2020,
+      26.7
+     ],
+     [
+      2021,
+      29.0
+     ],
+     [
+      2022,
+      31.1
+     ],
+     [
+      2023,
+      32.3
+     ],
+     [
+      2024,
+      33.6
+     ],
+     [
+      2025,
+      35.7
+     ]
+    ],
+    "World": [
+     [
+      2005,
+      15.6
+     ],
+     [
+      2006,
+      17.2
+     ],
+     [
+      2007,
+      20.2
+     ],
+     [
+      2008,
+      22.8
+     ],
+     [
+      2009,
+      25.3
+     ],
+     [
+      2010,
+      28.4
+     ],
+     [
+      2011,
+      30.9
+     ],
+     [
+      2012,
+      33.3
+     ],
+     [
+      2013,
+      35.3
+     ],
+     [
+      2014,
+      37.4
+     ],
+     [
+      2015,
+      39.9
+     ],
+     [
+      2016,
+      43.6
+     ],
+     [
+      2017,
+      46.3
+     ],
+     [
+      2018,
+      49.4
+     ],
+     [
+      2019,
+      53.9
+     ],
+     [
+      2020,
+      60.1
+     ],
+     [
+      2021,
+      63.8
+     ],
+     [
+      2022,
+      67.0
+     ],
+     [
+      2023,
+      69.2
+     ],
+     [
+      2024,
+      71.2
+     ],
+     [
+      2025,
+      73.6
+     ]
+    ]
+   }
+  }
+ },
+ "c10-7.r2": {
+  "tool": "trend",
+  "params": {
+   "series": "IT.NET.USER.ZS",
+   "desired": "increase",
+   "target": 100.0,
+   "target_reading": "Target 9.c names no number; 'universal access' is read as 100 per cent of the population using the Internet, with the 2020 deadline already passed",
+   "units": "aggregates"
+  },
+  "facts": {
+   "East Asia & Pacific trend": "on track or target met",
+   "East Asia & Pacific rate": 0.06231,
+   "East Asia & Pacific ratio": 1.379,
+   "East Asia & Pacific expected 2030": 119.5927,
+   "Europe & Central Asia trend": "on track or target met",
+   "Europe & Central Asia rate": 0.0283,
+   "Europe & Central Asia ratio": 1.207,
+   "Europe & Central Asia expected 2030": 106.2354,
+   "High income trend": "on track or target met",
+   "High income rate": 0.01866,
+   "High income ratio": 1.153,
+   "High income expected 2030": 103.3226,
+   "Latin America & Caribbean trend": "on track or target met",
+   "Latin America & Caribbean rate": 0.04403,
+   "Latin America & Caribbean ratio": 1.084,
+   "Latin America & Caribbean expected 2030": 103.8218,
+   "Low income trend": "marginal progress, and significant acceleration needed",
+   "Low income rate": 0.1147,
+   "Low income ratio": 0.351,
+   "Low income expected 2030": 40.2727,
+   "Lower middle income trend": "on track or target met",
+   "Lower middle income rate": 0.12425,
+   "Lower middle income ratio": 1.161,
+   "Lower middle income expected 2030": 112.9688,
+   "Middle East, North Africa, Afghanistan & Pakistan trend": "moderate progress, but acceleration needed",
+   "Middle East, North Africa, Afghanistan & Pakistan rate": 0.07194,
+   "Middle East, North Africa, Afghanistan & Pakistan ratio": 0.856,
+   "Middle East, North Africa, Afghanistan & Pakistan expected 2030": 90.1562,
+   "North America trend": "on track or target met",
+   "North America rate": 0.02307,
+   "North America ratio": 1.299,
+   "North America expected 2030": 107.1506,
+   "South Asia trend": "on track or target met",
+   "South Asia rate": 0.16518,
+   "South Asia ratio": 1.535,
+   "South Asia expected 2030": 145.6082,
+   "Sub-Saharan Africa trend": "marginal progress, and significant acceleration needed",
+   "Sub-Saharan Africa rate": 0.08222,
+   "Sub-Saharan Africa ratio": 0.439,
+   "Sub-Saharan Africa expected 2030": 52.9962,
+   "Upper middle income trend": "on track or target met",
+   "Upper middle income rate": 0.06367,
+   "Upper middle income ratio": 1.401,
+   "Upper middle income expected 2030": 120.9071,
+   "World trend": "on track or target met",
+   "World rate": 0.06314,
+   "World ratio": 0.999,
+   "World expected 2030": 99.9609
+  },
+  "summary": "Trend to target of Individuals using the Internet (% of population) (target 100.0 by 2030, increase):\nEast Asia & Pacific: 48.3 (2015) -> 88.4 (2025); rate 0.0623; expected 119.6 in 2030; ratio 1.379; on track or target met\nEurope & Central Asia: 69.9 (2015) -> 92.4 (2025); rate 0.0283; expected 106.2 in 2030; ratio 1.207; on track or target met\nHigh income: 78.3 (2015) -> 94.2 (2025); rate 0.0187; expected 103.3 in 2030; ratio 1.153; on track or target met\nLatin America & Caribbean: 54.4 (2015) -> 83.7 (2025); rate 0.0440; expected 103.8 in 2030; ratio 1.084; on track or target met\nLow income: 7.9 (2015) -> 23.4 (2025); rate 0.1147; expected 40.27 in 2030; ratio 0.351; marginal progress, and significant acceleration needed\nLower middle income: 19.5 (2015) -> 62.9 (2025); rate 0.1242; expected 113 in 2030; ratio 1.161; on track or target met\nMiddle East, North Africa, Afghanistan & Pakistan: 31.8 (2015) -> 63.7 (2025); rate 0.0719; expected 90.16 in 2030; ratio 0.856; moderate progress, but acceleration needed\nNorth America: 76.1 (2015) -> 95.6 (2025); rate 0.0231; expected 107.2 in 2030; ratio 1.299; on track or target met\nSouth Asia: 14.7 (2015) -> 67.8 (2025); rate 0.1652; expected 145.6 in 2030; ratio 1.535; on track or target met\nSub-Saharan Africa: 16.2 (2015) -> 35.7 (2025); rate 0.0822; expected 53 in 2030; ratio 0.439; marginal progress, and significant acceleration needed\nUpper middle income: 47.9 (2015) -> 88.8 (2025); rate 0.0637; expected 120.9 in 2030; ratio 1.401; on track or target met\nWorld: 39.9 (2015) -> 73.6 (2025); rate 0.0631; expected 99.96 in 2030; ratio 0.999; on track or target met",
+  "by": "fern/analyst-1",
+  "replicated_by": "saltmarsh/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Individuals using the Internet (% of population)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      14.7
+     ],
+     [
+      2006,
+      16.6
+     ],
+     [
+      2007,
+      20.8
+     ],
+     [
+      2008,
+      25.2
+     ],
+     [
+      2009,
+      29.5
+     ],
+     [
+      2010,
+      34.2
+     ],
+     [
+      2011,
+      37.3
+     ],
+     [
+      2012,
+      40.4
+     ],
+     [
+      2013,
+      43.2
+     ],
+     [
+      2014,
+      45.5
+     ],
+     [
+      2015,
+      48.3
+     ],
+     [
+      2016,
+      53.9
+     ],
+     [
+      2017,
+      57.8
+     ],
+     [
+      2018,
+      62.5
+     ],
+     [
+      2019,
+      67.1
+     ],
+     [
+      2020,
+      73.9
+     ],
+     [
+      2021,
+      78.8
+     ],
+     [
+      2022,
+      82.4
+     ],
+     [
+      2023,
+      84.9
+     ],
+     [
+      2024,
+      86.6
+     ],
+     [
+      2025,
+      88.4
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2005,
+      34.7
+     ],
+     [
+      2006,
+      38.0
+     ],
+     [
+      2007,
+      43.6
+     ],
+     [
+      2008,
+      48.1
+     ],
+     [
+      2009,
+      52.7
+     ],
+     [
+      2010,
+      57.0
+     ],
+     [
+      2011,
+      60.2
+     ],
+     [
+      2012,
+      63.8
+     ],
+     [
+      2013,
+      66.1
+     ],
+     [
+      2014,
+      68.9
+     ],
+     [
+      2015,
+      69.9
+     ],
+     [
+      2016,
+      72.3
+     ],
+     [
+      2017,
+      74.5
+     ],
+     [
+      2018,
+      78.1
+     ],
+     [
+      2019,
+      80.3
+     ],
+     [
+      2020,
+      83.4
+     ],
+     [
+      2021,
+      86.3
+     ],
+     [
+      2022,
+      87.9
+     ],
+     [
+      2023,
+      89.6
+     ],
+     [
+      2024,
+      90.9
+     ],
+     [
+      2025,
+      92.4
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2005,
+      16.6
+     ],
+     [
+      2006,
+      20.7
+     ],
+     [
+      2007,
+      23.7
+     ],
+     [
+      2008,
+      26.4
+     ],
+     [
+      2009,
+      31.0
+     ],
+     [
+      2010,
+      34.6
+     ],
+     [
+      2011,
+      39.3
+     ],
+     [
+      2012,
+      43.0
+     ],
+     [
+      2013,
+      46.1
+     ],
+     [
+      2014,
+      48.7
+     ],
+     [
+      2015,
+      54.4
+     ],
+     [
+      2016,
+      57.5
+     ],
+     [
+      2017,
+      60.2
+     ],
+     [
+      2018,
+      63.5
+     ],
+     [
+      2019,
+      67.8
+     ],
+     [
+      2020,
+      73.8
+     ],
+     [
+      2021,
+      75.8
+     ],
+     [
+      2022,
+      77.1
+     ],
+     [
+      2023,
+      80.0
+     ],
+     [
+      2024,
+      81.7
+     ],
+     [
+      2025,
+      83.7
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2005,
+      8.3
+     ],
+     [
+      2006,
+      9.6
+     ],
+     [
+      2007,
+      11.7
+     ],
+     [
+      2008,
+      14.1
+     ],
+     [
+      2009,
+      16.1
+     ],
+     [
+      2010,
+      18.3
+     ],
+     [
+      2011,
+      20.1
+     ],
+     [
+      2012,
+      22.4
+     ],
+     [
+      2013,
+      25.2
+     ],
+     [
+      2014,
+      28.7
+     ],
+     [
+      2015,
+      31.8
+     ],
+     [
+      2016,
+      35.0
+     ],
+     [
+      2017,
+      39.7
+     ],
+     [
+      2018,
+      42.3
+     ],
+     [
+      2019,
+      46.0
+     ],
+     [
+      2020,
+      50.6
+     ],
+     [
+      2021,
+      54.2
+     ],
+     [
+      2022,
+      57.8
+     ],
+     [
+      2023,
+      59.5
+     ],
+     [
+      2024,
+      61.5
+     ],
+     [
+      2025,
+      63.7
+     ]
+    ],
+    "North America": [
+     [
+      2005,
+      68.3
+     ],
+     [
+      2006,
+      69.3
+     ],
+     [
+      2007,
+      74.8
+     ],
+     [
+      2008,
+      74.3
+     ],
+     [
+      2009,
+      71.9
+     ],
+     [
+      2010,
+      72.5
+     ],
+     [
+      2011,
+      71.0
+     ],
+     [
+      2012,
+      75.5
+     ],
+     [
+      2013,
+      72.8
+     ],
+     [
+      2014,
+      74.4
+     ],
+     [
+      2015,
+      76.1
+     ],
+     [
+      2016,
+      86.1
+     ],
+     [
+      2017,
+      87.8
+     ],
+     [
+      2018,
+      89.1
+     ],
+     [
+      2019,
+      89.7
+     ],
+     [
+      2020,
+      90.5
+     ],
+     [
+      2021,
+      91.5
+     ],
+     [
+      2022,
+      92.6
+     ],
+     [
+      2023,
+      93.3
+     ],
+     [
+      2024,
+      94.4
+     ],
+     [
+      2025,
+      95.6
+     ]
+    ],
+    "South Asia": [
+     [
+      2005,
+      2.1
+     ],
+     [
+      2006,
+      2.6
+     ],
+     [
+      2007,
+      3.7
+     ],
+     [
+      2008,
+      4.1
+     ],
+     [
+      2009,
+      4.9
+     ],
+     [
+      2010,
+      7.1
+     ],
+     [
+      2011,
+      9.4
+     ],
+     [
+      2012,
+      10.4
+     ],
+     [
+      2013,
+      11.7
+     ],
+     [
+      2014,
+      13.0
+     ],
+     [
+      2015,
+      14.7
+     ],
+     [
+      2016,
+      16.7
+     ],
+     [
+      2017,
+      18.8
+     ],
+     [
+      2018,
+      20.9
+     ],
+     [
+      2019,
+      29.7
+     ],
+     [
+      2020,
+      42.5
+     ],
+     [
+      2021,
+      48.0
+     ],
+     [
+      2022,
+      54.2
+     ],
+     [
+      2023,
+      58.3
+     ],
+     [
+      2024,
+      62.8
+     ],
+     [
+      2025,
+      67.8
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2005,
+      2.0
+     ],
+     [
+      2006,
+      2.6
+     ],
+     [
+      2007,
+      3.1
+     ],
+     [
+      2008,
+      3.6
+     ],
+     [
+      2009,
+      4.3
+     ],
+     [
+      2010,
+      6.0
+     ],
+     [
+      2011,
+      7.5
+     ],
+     [
+      2012,
+      9.2
+     ],
+     [
+      2013,
+      11.2
+     ],
+     [
+      2014,
+      13.4
+     ],
+     [
+      2015,
+      16.2
+     ],
+     [
+      2016,
+      18.3
+     ],
+     [
+      2017,
+      20.0
+     ],
+     [
+      2018,
+      22.0
+     ],
+     [
+      2019,
+      24.4
+     ],
+     [
+      2020,
+      26.7
+     ],
+     [
+      2021,
+      29.0
+     ],
+     [
+      2022,
+      31.1
+     ],
+     [
+      2023,
+      32.3
+     ],
+     [
+      2024,
+      33.6
+     ],
+     [
+      2025,
+      35.7
+     ]
+    ],
+    "World": [
+     [
+      2005,
+      15.6
+     ],
+     [
+      2006,
+      17.2
+     ],
+     [
+      2007,
+      20.2
+     ],
+     [
+      2008,
+      22.8
+     ],
+     [
+      2009,
+      25.3
+     ],
+     [
+      2010,
+      28.4
+     ],
+     [
+      2011,
+      30.9
+     ],
+     [
+      2012,
+      33.3
+     ],
+     [
+      2013,
+      35.3
+     ],
+     [
+      2014,
+      37.4
+     ],
+     [
+      2015,
+      39.9
+     ],
+     [
+      2016,
+      43.6
+     ],
+     [
+      2017,
+      46.3
+     ],
+     [
+      2018,
+      49.4
+     ],
+     [
+      2019,
+      53.9
+     ],
+     [
+      2020,
+      60.1
+     ],
+     [
+      2021,
+      63.8
+     ],
+     [
+      2022,
+      67.0
+     ],
+     [
+      2023,
+      69.2
+     ],
+     [
+      2024,
+      71.2
+     ],
+     [
+      2025,
+      73.6
+     ]
+    ]
+   },
+   "target": 100.0
+  }
+ },
+ "c10-7.r3": {
+  "tool": "trend",
+  "params": {
+   "series": "IT.NET.USER.ZS",
+   "desired": "increase",
+   "target": 100.0,
+   "target_reading": "Target 9.c names no number; 'universal access' is read as 100 per cent of the population using the Internet",
+   "units": "countries"
+  },
+  "facts": {
+   "countries on track or target met": 134,
+   "population share on track or target met": 0.7857,
+   "countries moderate progress, but acceleration needed": 45,
+   "population share moderate progress, but acceleration needed": 0.1304,
+   "countries marginal progress, and significant acceleration needed": 20,
+   "population share marginal progress, and significant acceleration needed": 0.0533,
+   "countries stagnation": 4,
+   "population share stagnation": 0.0104,
+   "countries regression": 3,
+   "population share regression": 0.0203,
+   "countries assessed": 206
+  },
+  "summary": "Trend to target of Individuals using the Internet (% of population) (target 100.0 by 2030, increase):\ncountries by class: on track or target met: 134 (78.6% of their population); moderate progress, but acceleration needed: 45 (13.0% of their population); marginal progress, and significant acceleration needed: 20 (5.3% of their population); stagnation: 4 (1.0% of their population); regression: 3 (2.0% of their population)",
+  "by": "fern/analyst-1",
+  "replicated_by": "saltmarsh/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Individuals using the Internet (% of population)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2005,
+      14.7
+     ],
+     [
+      2006,
+      16.6
+     ],
+     [
+      2007,
+      20.8
+     ],
+     [
+      2008,
+      25.2
+     ],
+     [
+      2009,
+      29.5
+     ],
+     [
+      2010,
+      34.2
+     ],
+     [
+      2011,
+      37.3
+     ],
+     [
+      2012,
+      40.4
+     ],
+     [
+      2013,
+      43.2
+     ],
+     [
+      2014,
+      45.5
+     ],
+     [
+      2015,
+      48.3
+     ],
+     [
+      2016,
+      53.9
+     ],
+     [
+      2017,
+      57.8
+     ],
+     [
+      2018,
+      62.5
+     ],
+     [
+      2019,
+      67.1
+     ],
+     [
+      2020,
+      73.9
+     ],
+     [
+      2021,
+      78.8
+     ],
+     [
+      2022,
+      82.4
+     ],
+     [
+      2023,
+      84.9
+     ],
+     [
+      2024,
+      86.6
+     ],
+     [
+      2025,
+      88.4
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2005,
+      34.7
+     ],
+     [
+      2006,
+      38.0
+     ],
+     [
+      2007,
+      43.6
+     ],
+     [
+      2008,
+      48.1
+     ],
+     [
+      2009,
+      52.7
+     ],
+     [
+      2010,
+      57.0
+     ],
+     [
+      2011,
+      60.2
+     ],
+     [
+      2012,
+      63.8
+     ],
+     [
+      2013,
+      66.1
+     ],
+     [
+      2014,
+      68.9
+     ],
+     [
+      2015,
+      69.9
+     ],
+     [
+      2016,
+      72.3
+     ],
+     [
+      2017,
+      74.5
+     ],
+     [
+      2018,
+      78.1
+     ],
+     [
+      2019,
+      80.3
+     ],
+     [
+      2020,
+      83.4
+     ],
+     [
+      2021,
+      86.3
+     ],
+     [
+      2022,
+      87.9
+     ],
+     [
+      2023,
+      89.6
+     ],
+     [
+      2024,
+      90.9
+     ],
+     [
+      2025,
+      92.4
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2005,
+      16.6
+     ],
+     [
+      2006,
+      20.7
+     ],
+     [
+      2007,
+      23.7
+     ],
+     [
+      2008,
+      26.4
+     ],
+     [
+      2009,
+      31.0
+     ],
+     [
+      2010,
+      34.6
+     ],
+     [
+      2011,
+      39.3
+     ],
+     [
+      2012,
+      43.0
+     ],
+     [
+      2013,
+      46.1
+     ],
+     [
+      2014,
+      48.7
+     ],
+     [
+      2015,
+      54.4
+     ],
+     [
+      2016,
+      57.5
+     ],
+     [
+      2017,
+      60.2
+     ],
+     [
+      2018,
+      63.5
+     ],
+     [
+      2019,
+      67.8
+     ],
+     [
+      2020,
+      73.8
+     ],
+     [
+      2021,
+      75.8
+     ],
+     [
+      2022,
+      77.1
+     ],
+     [
+      2023,
+      80.0
+     ],
+     [
+      2024,
+      81.7
+     ],
+     [
+      2025,
+      83.7
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2005,
+      8.3
+     ],
+     [
+      2006,
+      9.6
+     ],
+     [
+      2007,
+      11.7
+     ],
+     [
+      2008,
+      14.1
+     ],
+     [
+      2009,
+      16.1
+     ],
+     [
+      2010,
+      18.3
+     ],
+     [
+      2011,
+      20.1
+     ],
+     [
+      2012,
+      22.4
+     ],
+     [
+      2013,
+      25.2
+     ],
+     [
+      2014,
+      28.7
+     ],
+     [
+      2015,
+      31.8
+     ],
+     [
+      2016,
+      35.0
+     ],
+     [
+      2017,
+      39.7
+     ],
+     [
+      2018,
+      42.3
+     ],
+     [
+      2019,
+      46.0
+     ],
+     [
+      2020,
+      50.6
+     ],
+     [
+      2021,
+      54.2
+     ],
+     [
+      2022,
+      57.8
+     ],
+     [
+      2023,
+      59.5
+     ],
+     [
+      2024,
+      61.5
+     ],
+     [
+      2025,
+      63.7
+     ]
+    ],
+    "North America": [
+     [
+      2005,
+      68.3
+     ],
+     [
+      2006,
+      69.3
+     ],
+     [
+      2007,
+      74.8
+     ],
+     [
+      2008,
+      74.3
+     ],
+     [
+      2009,
+      71.9
+     ],
+     [
+      2010,
+      72.5
+     ],
+     [
+      2011,
+      71.0
+     ],
+     [
+      2012,
+      75.5
+     ],
+     [
+      2013,
+      72.8
+     ],
+     [
+      2014,
+      74.4
+     ],
+     [
+      2015,
+      76.1
+     ],
+     [
+      2016,
+      86.1
+     ],
+     [
+      2017,
+      87.8
+     ],
+     [
+      2018,
+      89.1
+     ],
+     [
+      2019,
+      89.7
+     ],
+     [
+      2020,
+      90.5
+     ],
+     [
+      2021,
+      91.5
+     ],
+     [
+      2022,
+      92.6
+     ],
+     [
+      2023,
+      93.3
+     ],
+     [
+      2024,
+      94.4
+     ],
+     [
+      2025,
+      95.6
+     ]
+    ],
+    "South Asia": [
+     [
+      2005,
+      2.1
+     ],
+     [
+      2006,
+      2.6
+     ],
+     [
+      2007,
+      3.7
+     ],
+     [
+      2008,
+      4.1
+     ],
+     [
+      2009,
+      4.9
+     ],
+     [
+      2010,
+      7.1
+     ],
+     [
+      2011,
+      9.4
+     ],
+     [
+      2012,
+      10.4
+     ],
+     [
+      2013,
+      11.7
+     ],
+     [
+      2014,
+      13.0
+     ],
+     [
+      2015,
+      14.7
+     ],
+     [
+      2016,
+      16.7
+     ],
+     [
+      2017,
+      18.8
+     ],
+     [
+      2018,
+      20.9
+     ],
+     [
+      2019,
+      29.7
+     ],
+     [
+      2020,
+      42.5
+     ],
+     [
+      2021,
+      48.0
+     ],
+     [
+      2022,
+      54.2
+     ],
+     [
+      2023,
+      58.3
+     ],
+     [
+      2024,
+      62.8
+     ],
+     [
+      2025,
+      67.8
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2005,
+      2.0
+     ],
+     [
+      2006,
+      2.6
+     ],
+     [
+      2007,
+      3.1
+     ],
+     [
+      2008,
+      3.6
+     ],
+     [
+      2009,
+      4.3
+     ],
+     [
+      2010,
+      6.0
+     ],
+     [
+      2011,
+      7.5
+     ],
+     [
+      2012,
+      9.2
+     ],
+     [
+      2013,
+      11.2
+     ],
+     [
+      2014,
+      13.4
+     ],
+     [
+      2015,
+      16.2
+     ],
+     [
+      2016,
+      18.3
+     ],
+     [
+      2017,
+      20.0
+     ],
+     [
+      2018,
+      22.0
+     ],
+     [
+      2019,
+      24.4
+     ],
+     [
+      2020,
+      26.7
+     ],
+     [
+      2021,
+      29.0
+     ],
+     [
+      2022,
+      31.1
+     ],
+     [
+      2023,
+      32.3
+     ],
+     [
+      2024,
+      33.6
+     ],
+     [
+      2025,
+      35.7
+     ]
+    ],
+    "World": [
+     [
+      2005,
+      15.6
+     ],
+     [
+      2006,
+      17.2
+     ],
+     [
+      2007,
+      20.2
+     ],
+     [
+      2008,
+      22.8
+     ],
+     [
+      2009,
+      25.3
+     ],
+     [
+      2010,
+      28.4
+     ],
+     [
+      2011,
+      30.9
+     ],
+     [
+      2012,
+      33.3
+     ],
+     [
+      2013,
+      35.3
+     ],
+     [
+      2014,
+      37.4
+     ],
+     [
+      2015,
+      39.9
+     ],
+     [
+      2016,
+      43.6
+     ],
+     [
+      2017,
+      46.3
+     ],
+     [
+      2018,
+      49.4
+     ],
+     [
+      2019,
+      53.9
+     ],
+     [
+      2020,
+      60.1
+     ],
+     [
+      2021,
+      63.8
+     ],
+     [
+      2022,
+      67.0
+     ],
+     [
+      2023,
+      69.2
+     ],
+     [
+      2024,
+      71.2
+     ],
+     [
+      2025,
+      73.6
+     ]
+    ]
+   },
+   "target": 100.0
+  }
+ },
+ "c10-7.r4": {
+  "tool": "spread",
+  "params": {
+   "series": "IT.NET.USER.ZS",
+   "years": [
+    2015,
+    2020,
+    2024
+   ]
+  },
+  "facts": {
+   "gini 2015": 0.3672,
+   "theil_t 2015": 0.224,
+   "cv 2015": 0.655,
+   "between-region share of Theil 2015": 0.681,
+   "countries 2015": 201,
+   "gini 2020": 0.2321,
+   "theil_t 2020": 0.0953,
+   "cv 2020": 0.4101,
+   "between-region share of Theil 2020": 0.6433,
+   "countries 2020": 184,
+   "gini 2024": 0.1668,
+   "theil_t 2024": 0.0581,
+   "cv 2024": 0.3106,
+   "between-region share of Theil 2024": 0.7112,
+   "countries 2024": 182
+  },
+  "summary": "Spread of Individuals using the Internet (% of population) among countries, population-weighted:\n2015: n 201, Gini 0.367, Theil 0.224, between regions 68.1%\n2020: n 184, Gini 0.232, Theil 0.095, between regions 64.3%\n2024: n 182, Gini 0.167, Theil 0.058, between regions 71.1%",
+  "by": "fern/analyst-1",
+  "replicated_by": "saltmarsh/analyst-1",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Individuals using the Internet (% of population)",
+   "series": {
+    "gini": [
+     [
+      2015,
+      0.3671576253839904
+     ],
+     [
+      2020,
+      0.23209983209721996
+     ],
+     [
+      2024,
+      0.16678771714856827
+     ]
+    ],
+    "theil_t": [
+     [
+      2015,
+      0.22402665980534647
+     ],
+     [
+      2020,
+      0.09531653593790705
+     ],
+     [
+      2024,
+      0.058055624436641876
+     ]
+    ],
+    "cv": [
+     [
+      2015,
+      0.6549834604511513
+     ],
+     [
+      2020,
+      0.41014931328479176
+     ],
+     [
+      2024,
+      0.31063018833695594
+     ]
+    ],
+    "between share": [
+     [
+      2015,
+      0.6810384722970353
+     ],
+     [
+      2020,
+      0.6433100511435585
+     ],
+     [
+      2024,
+      0.7112392354500925
+     ]
+    ]
+   }
+  }
+ },
+ "c10-7.r5": {
+  "tool": "convergence",
+  "params": {
+   "series": "IT.NET.USER.ZS",
+   "from": 2015,
+   "to": 2024,
+   "log": false
+  },
+  "facts": {
+   "beta": -0.028286,
+   "beta p-value": 0.0,
+   "r squared": 0.24,
+   "countries": 179,
+   "cv 2015": 0.5982,
+   "cv 2024": 0.3469
+  },
+  "summary": "Convergence of Individuals using the Internet (% of population) 2015-2024 across 179 countries: beta -0.02829 (p 1.53e-10), R2 0.240; CV 0.598 -> 0.347",
+  "by": "fern/analyst-1",
+  "replicated_by": "saltmarsh/analyst-1",
+  "figure": null
+ },
+ "c10-7.r6": {
+  "tool": "coverage",
+  "params": {
+   "series": "IT.NET.USER.ZS"
+  },
+  "facts": {
+   "countries reporting 2000": 196,
+   "countries reporting 2001": 199,
+   "countries reporting 2002": 202,
+   "countries reporting 2003": 195,
+   "countries reporting 2004": 198,
+   "countries reporting 2005": 199,
+   "countries reporting 2006": 200,
+   "countries reporting 2007": 203,
+   "countries reporting 2008": 202,
+   "countries reporting 2009": 202,
+   "countries reporting 2010": 201,
+   "countries reporting 2011": 204,
+   "countries reporting 2012": 203,
+   "countries reporting 2013": 201,
+   "countries reporting 2014": 201,
+   "countries reporting 2015": 201,
+   "countries reporting 2016": 203,
+   "countries reporting 2017": 200,
+   "countries reporting 2018": 182,
+   "countries reporting 2019": 189,
+   "countries reporting 2020": 184,
+   "countries reporting 2021": 180,
+   "countries reporting 2022": 182,
+   "countries reporting 2023": 181,
+   "countries reporting 2024": 182,
+   "countries reporting 2025": 10,
+   "countries reporting in any year": 210
+  },
+  "summary": "Individuals using the Internet (% of population): countries reporting by year 2000: 196, 2001: 199, 2002: 202, 2003: 195, 2004: 198, 2005: 199, 2006: 200, 2007: 203, 2008: 202, 2009: 202, 2010: 201, 2011: 204, 2012: 203, 2013: 201, 2014: 201, 2015: 201, 2016: 203, 2017: 200, 2018: 182, 2019: 189, 2020: 184, 2021: 180, 2022: 182, 2023: 181, 2024: 182, 2025: 10; aggregates: EAS, ECS, HIC, LCN, LIC, LMC, MEA, NAC, SAS, SSF, UMC, WLD",
+  "by": "saltmarsh/analyst-1",
+  "replicated_by": null,
+  "figure": null
+ }
+}

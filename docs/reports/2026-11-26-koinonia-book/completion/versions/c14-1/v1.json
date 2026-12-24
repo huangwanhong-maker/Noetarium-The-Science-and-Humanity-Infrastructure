@@ -1,0 +1,72 @@
+{
+ "digest": "02deebd81a267dd9",
+ "body": {
+  "text": "The available evidence gives no contemporary world count of distinct people affected specifically by droughts, floods and extreme temperatures. The shelf's direct indicator for those hazards is a historical average population share. The more recent indicator counts new internal displacements associated with disasters of different kinds. Both contribute to an account of resilience, and their different definitions determine what can responsibly be concluded. Neither tracks everyone who experienced crop loss, injury, illness, water shortages, interrupted schooling or damage to a home during the period of the goals.\n\nThe historical series reports a national percentage averaged over the interval from 1990 to 2009. All 168 national entries are assigned to the closing reference year. Treating the entries as measurements of events in that year would confuse the date attached to the record with the period over which it was calculated. There is no subsequent comparable observation and no published World aggregate in the bench. The values cannot be carried forward by multiplying them by a recent population and describing the result as the number affected today. Exposure, settlement patterns, response capacity and the hazards experienced may all have changed.\n\nThe distribution of those historical national shares was uneven. The population-weighted Gini was 0.564 for the observed country values. This describes variation among the national percentages in the reference period. It is entirely possible for people with very high exposure and people with little exposure to live within the same national boundary. The index offers no estimate for that within-country distribution. Nor does it partition the historical burden between drought, flood and extreme temperature. For a national adaptation authority the old observation may identify an earlier source worth recovering, including its definition of an affected person and its constituent event records.\n\nNew internal displacement offers more recent evidence on a particular emergency consequence. The guild's World result records 19,188,817 cases in 2015 and 26,393,278 in 2023. A case represents a movement associated with a disaster. A person can move more than once, and people who remain at home despite serious disruption do not enter the count of movements. The series includes disasters beyond the selected climatic hazards. The rise between these observations is thus a change in reported displacement across all covered disasters. It does not supply an attribution to climate change or an estimate of the total people affected by particular types of event.\n\nThe geography of reporting is important. The coverage result counts 112 countries initially and 145 at the end. A country can record events only in some years, and the absence of a national observation can represent missing information. It should not automatically be interpreted as a year without displacement. Comparisons across years can combine changes in the countries represented with differences in where and when particular events occurred. A common-country comparison, with explicit treatment of missing event years, would help isolate part of that problem. It would still leave variation in the hazards themselves.\n\nThe adapted trend exercise selected a fall in displacement as a favourable direction, because the target calls for resilience and adaptive capacity without prescribing a numerical end value. Among 182 countries with sufficient observations over the evaluation interval, 106 were in regression and 74 in the strongest favourable class. A country can qualify for the exercise through observations during the interval without reporting in its final calendar year. That accounts for the distinction between the number assessed and the count with a closing-year observation. The classes describe the direction and pace in the movement series. They cannot audit a country's adaptation strategy.\n\nEvacuation illustrates a particular ambiguity. An effective warning and organised transport can produce a large recorded movement ahead of a hazard, precisely because people take protective action. A community with little capacity to leave might record fewer movements under severe exposure. Interpreting the fall in a displacement count as automatic evidence of greater safety would overlook that possibility. To investigate the response, an event record needs the timing of the warning, the hazard footprint, the number of residents able to act, the availability of a safe destination and the conditions under which people returned. These measures are more closely related to operational resilience.\n\nDrought, flood and heat also require different methods of detecting impacts. A flood can produce a geographically bounded evacuation and visible building damage. Drought can affect livelihoods over a wide area and a long period, making the date at which a household becomes affected sensitive to the threshold used. Heat can harm health among residents who remain in their homes. Emergency shelter records alone are therefore poorly suited to comparing the human impact of these hazards. A common event identifier can link sources while preserving the distinct criteria used in each, including health surveillance, agricultural loss assessments and household follow-up.\n\nA public report should give counts of movements, unique affected residents and the population exposed, each with its definition and reference interval. It should explain whether repeat movements can be recognised, how events crossing administrative boundaries are handled, and where local services did not supply information. Breakdowns by housing circumstances and access to warnings would help identify people missed by response systems. Publishing the duration of displacement and access to a safe return would extend the account beyond evacuation. This design follows from the limits of the existing evidence: the older series documents an historical burden, and the newer series describes emergency movements, while contemporary hazard-specific human consequences remain poorly identified.",
+  "claims": [
+   {
+    "fact": "c14-1.k1: countries reporting 2009",
+    "value": "168"
+   },
+   {
+    "fact": "c14-1.k2: gini 2009",
+    "value": "0.564"
+   },
+   {
+    "fact": "c14-1.r2: World 2015",
+    "value": "19,188,817"
+   },
+   {
+    "fact": "c14-1.r2: World 2023",
+    "value": "26,393,278"
+   },
+   {
+    "fact": "c14-1.r1: countries reporting 2015",
+    "value": "112"
+   },
+   {
+    "fact": "c14-1.r1: countries reporting 2023",
+    "value": "145"
+   },
+   {
+    "fact": "c14-1.r4: countries assessed",
+    "value": "182"
+   },
+   {
+    "fact": "c14-1.r4: countries regression",
+    "value": "106"
+   },
+   {
+    "fact": "c14-1.r4: countries on track or target met",
+    "value": "74"
+   }
+  ],
+  "figures": [
+   "c14-1.r2",
+   "c14-1.r4"
+  ],
+  "gaps": "The direct historical average has no comparable observation during the period of the goals. The newer national data cover movements associated with all disasters. They cannot disaggregate the selected hazards, count unique people, measure health or livelihood effects, or isolate the contribution of climate change.",
+  "series": [
+   "EN.CLC.MDAT.ZS",
+   "VC.IDP.NWDS"
+  ],
+  "proposals": [
+   "National disaster agencies should distinguish drought, flood, heat and other events in their records and publish unique people affected separately from repeated movements.",
+   "Emergency services should connect warning and evacuation records with injuries, safe return and length of displacement, since a high movement count can accompany successful protective action.",
+   "Custodian agencies should document source coverage by event and year and preserve the historical averaging interval when publishing the older hazard exposure series."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 903 words where about 1350 were asked"
+  ],
+  "words": 903,
+  "claims": 9
+ }
+}

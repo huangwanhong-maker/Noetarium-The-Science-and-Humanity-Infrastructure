@@ -1,0 +1,129 @@
+{
+ "text": "The world produced more economic output per unit of carbon dioxide emitted over the period, while emitting more carbon dioxide in total. That is relative decoupling. Absolute decoupling would require a growing economy and a fall in the total environmental pressure being measured. The distinction is especially important for carbon, where an improvement in output per tonne can coexist with an increase in the flow of emissions into the atmosphere. Resource use poses a further question. Water abstraction and energy intensity can be measured here, but neither is a full account of materials extracted to supply consumption.\n\nFor the carbon comparison the endpoints are 2015 and 2024. World GDP rose from 75.84 trillion to 96.83 trillion constant 2015 US dollars. Over the same years carbon dioxide emissions excluding land use, land-use change and forestry rose from 36,293 to 39,633 million tonnes. These are observations for aligned years. The later GDP observation available on the shelf is excluded from this comparison because the carbon series ends earlier. The shelf?s published carbon intensity fell from 0.462 to 0.395 kilograms of carbon dioxide equivalent per constant dollar of output. The intensity series and the comparison of the separate totals agree on the direction. Each uses its own published values and coverage, so these rounded levels should not be treated as an exact numerical reconciliation of the series.\n\nThe aggregate result does not hold uniformly. In the High income group, real GDP rose from 50.18 trillion to 59.59 trillion constant dollars between 2015 and 2024. Its carbon dioxide total fell from 14,858 to 13,597 million tonnes. On this territorial measure and for these years, the group's aggregate meets the definition of absolute decoupling. The finding says nothing about emissions embodied in goods purchased from producers abroad. If the location of production changed during the interval, a territorial inventory and one assigning emissions to consumers could give different results. The series do not establish how much of this group's reduction, if any, was associated with trade or relocation.\n\nThe Low income aggregate illustrates a different relationship. Its carbon intensity moved from 0.330 to 0.262 kilograms per constant dollar, while total carbon dioxide rose from 160 to 224 million tonnes. Thus efficiency in the limited sense of lower emissions per dollar did not amount to an absolute emissions cut. The starting amounts also differ substantially from those of the High income group. A percentage movement from a small base says relatively little about how many additional tonnes entered the global total. Conversely, a large economy can make a substantial difference to a global result even if its own percentage change looks modest. Reporting the levels as well as the direction of change makes those two features visible.\n\nThere is a related question about national experience. Across 191 countries with matched observations between 2015 and 2024, the Spearman rank correlation of GDP and total carbon dioxide at the later endpoint was 0.941. Larger economies tended to be larger emitters. The corresponding rank correlation between changes was 0.132. The ordering of countries by the size of their economies is therefore much more closely aligned with their emissions than the ordering by the absolute changes in the two series. These are ranks of changes in levels, not growth rates. A weak correlation does not count the countries that achieved absolute decoupling. That count would require recording, country by country, whether real output rose and whether emissions fell over the same interval.\n\nFreshwater withdrawals offer a physical resource measure in a different unit and over a shorter period. World withdrawals were 3,851 billion cubic metres in 2015 and 3,853 billion cubic metres in 2022. Over that interval world GDP rose from the same 2015 baseline to 91.49 trillion constant dollars. More recorded output was therefore produced relative to reported abstraction. In absolute terms the two withdrawal totals were very close, with the later value slightly higher. These are gross withdrawals: water returned to a river after use and water lost to evaporation have different hydrological consequences. A stable global volume is also compatible with rising pressure in a basin where demand is concentrated or the available flow is falling.\n\nThe country comparison supports caution about transferring the global result to particular locations. For 175 countries with the requisite observations, the rank correlation between GDP and freshwater withdrawals in 2022 was 0.747, while the correlation of their changes since 2015 was 0.077. That small coefficient supplies little evidence of a common national ordering of changes. An economy's change in total water withdrawal depends on what it produces, where production takes place and how water use is recorded. It cannot identify the water requirements of the additional output from a particular farm, plant or service. Even matching national observations to the same year leaves variation between seasons and river basins unresolved. This matters for the resource-use target, for which local availability can be as important as the total quantity used.\n\nThe energy series adds another dimension. World primary energy intensity declined from 4.86 megajoules per purchasing-power-adjusted dollar in 2015 to 4.54 in 2021. This measure uses a different price basis from the constant-dollar carbon series and stops earlier. Combining the two numeric intensities to infer emissions per unit of energy would require consistent GDP denominators and years. The observed decline establishes that primary energy used per measure of output fell. It leaves open whether total energy use increased, as rising output can more than offset an improvement in intensity. Nor can the change be attributed to more efficient equipment without separating technical improvements from shifts in the composition of output.\n\nFor the growth target, real output is used here to establish whether the economy expanded. The goal's separate commitment on per-person growth and its numerical target for the least developed countries are not being assessed by these aggregate totals. The resource commitments ask for more efficient use and for economic growth to become less dependent on environmental degradation. This section reads progress separately for each observed pressure and checks both its intensity and its total wherever both quantities can be supported. It supplies no combined environmental score. A reduction in territorial carbon does not compensate by definition for additional material extraction, nor does a nearly unchanged freshwater volume show that water ecosystems are being managed sustainably.\n\nThe evidence needed for a fuller judgement follows from those limits. A physical material account would distinguish extraction at home, direct imports and exports, and materials used abroad to supply final demand. An emissions account can likewise distinguish production from consumption. Bringing these alongside GDP for the same years would show which part of a domestic improvement persists when the boundary is widened. The available observations already answer the carbon question at world level: intensity declined and the total rose. Water abstraction changed little as output expanded, and energy use per unit of output fell in the shorter series. These are important, separate changes in the use of particular resources; their combination does not demonstrate an absolute reduction in the world's material demands.",
+ "proposals": [
+  "National statistical offices should publish real GDP, territorial emissions and consumption-based emissions on aligned annual dates and state the inventory boundary. The High income result establishes an absolute fall only within the territorial carbon series.",
+  "Water ministries and basin authorities should publish abstraction, consumption and seasonal availability together. The near-flat global withdrawal total cannot identify pressures on individual basins.",
+  "The agencies compiling material-flow accounts should publish material footprint and domestic material consumption alongside absolute totals and per-output values, so that claims about economy-wide resource use can be checked separately from energy and water indicators."
+ ],
+ "gaps": "The emissions inventory excludes land use, land-use change and forestry, and the analysis has no consumption-based emissions total. Gross withdrawals omit basin and seasonal scarcity. The energy intensity and water data end earlier than the carbon inventory and do not use a common GDP basis. The selected measures neither quantify economy-wide material footprints nor identify the cause of changing pressure.",
+ "series": [
+  "NY.GDP.MKTP.KD",
+  "EN.GHG.CO2.MT.CE.AR5",
+  "EN.GHG.CO2.RT.GDP.KD",
+  "ER.H2O.FWTL.K3",
+  "EG.EGY.PRIM.PP.KD"
+ ],
+ "figures": [
+  "c26-5.k2",
+  "c26-5.k3",
+  "c26-5.k4"
+ ],
+ "claims": [
+  {
+   "fact": "c26-5.k1: World 2015",
+   "value": "75.84 trillion"
+  },
+  {
+   "fact": "c26-5.k8: base_value",
+   "value": "96.83 trillion"
+  },
+  {
+   "fact": "c26-5.k2: World 2015",
+   "value": "36,293"
+  },
+  {
+   "fact": "c26-5.k2: World 2024",
+   "value": "39,633"
+  },
+  {
+   "fact": "c26-5.k3: World 2015",
+   "value": "0.462"
+  },
+  {
+   "fact": "c26-5.k3: World 2024",
+   "value": "0.395"
+  },
+  {
+   "fact": "c26-5.k1: High income 2015",
+   "value": "50.18 trillion"
+  },
+  {
+   "fact": "c26-5.k9: base_value",
+   "value": "59.59 trillion"
+  },
+  {
+   "fact": "c26-5.k2: High income 2015",
+   "value": "14,858"
+  },
+  {
+   "fact": "c26-5.k2: High income 2024",
+   "value": "13,597"
+  },
+  {
+   "fact": "c26-5.k3: Low income 2015",
+   "value": "0.330"
+  },
+  {
+   "fact": "c26-5.k3: Low income 2024",
+   "value": "0.262"
+  },
+  {
+   "fact": "c26-5.k2: Low income 2015",
+   "value": "160"
+  },
+  {
+   "fact": "c26-5.k2: Low income 2024",
+   "value": "224"
+  },
+  {
+   "fact": "c26-5.k6: countries",
+   "value": "191"
+  },
+  {
+   "fact": "c26-5.k6: spearman_level",
+   "value": "0.941"
+  },
+  {
+   "fact": "c26-5.k6: spearman_change",
+   "value": "0.132"
+  },
+  {
+   "fact": "c26-5.k4: World 2015",
+   "value": "3,851"
+  },
+  {
+   "fact": "c26-5.k4: World 2022",
+   "value": "3,853"
+  },
+  {
+   "fact": "c26-5.k10: base_value",
+   "value": "91.49 trillion"
+  },
+  {
+   "fact": "c26-5.k7: countries",
+   "value": "175"
+  },
+  {
+   "fact": "c26-5.k7: spearman_level",
+   "value": "0.747"
+  },
+  {
+   "fact": "c26-5.k7: spearman_change",
+   "value": "0.077"
+  },
+  {
+   "fact": "c26-5.k5: World 2015",
+   "value": "4.86"
+  },
+  {
+   "fact": "c26-5.k5: World 2021",
+   "value": "4.54"
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

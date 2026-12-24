@@ -1,0 +1,6171 @@
+{
+ "digest": "0f2d0eb1a5c8cae0",
+ "body": {
+  "text": "A country series can be widely represented over its lifetime and sparse in the year on which a headline rests. The difference is particularly visible for survey-based observations. For the international extreme poverty headcount there are 87 national values in 2015, 26 in 2024 and 4 in 2025. The last of these counts tells a reader how much material is at the newest edge. The earlier dates provide the appropriate comparisons when the estimate under discussion belongs to an earlier period. A published regional or world estimate can combine sources of different vintages and use extrapolation, so the count of national entries is not necessarily the number of direct inputs to that estimate.\n\nChild mortality has 196 national values in 2015 and 196 in 2024. The child mortality estimation programme uses available registration and survey evidence to estimate a comparable series. The appearance of an annual national estimate does not imply an independent survey or complete civil registration in that country in that year. The distinction matters particularly when comparing statistical coverage between the modelled mortality series and a household poverty series tied to survey rounds. Both counts accurately describe the observations in this edition of the shelf, while their implications for the underlying measurement systems are different.\n\nThe register below follows the distinct World Development Indicators codes listed by substantive sections that had passed their checks when the register was assembled, together with codes selected by the communities for their adopted substantive sections. Overview, methods and special-analysis chapters sit outside this sampling frame. Late additions or revisions elsewhere in the book can introduce a further code. The unit is a country or economy that the bench classifies as a country for coverage purposes. Regional and income-group aggregates are excluded. All counts come from the coverage procedure on the same shelf. Duplicate use of a code across sections produces a single entry. Different series codes remain separate even when their names look similar.\n\nEach line gives the number of countries with a value in any available year, the number in the common 2015 baseline, the highest annual count within the goal period and the count at the latest country observation. The year in parentheses is the date to which the preceding count belongs. Where the maximum occurs more than once the earliest year attaining it is shown. An unavailable baseline means that the shelf has no national observation for that year. An unavailable peak means that the national series stops before the goal period. The latest column may then display an older year that remains informative as historical context. The codes identify the source series and the final column describes its date, irrespective of the date at which the data were downloaded.\n\n- AG.CON.FERT.ZS. Any 200. Baseline 199. Peak 199 (2015). Latest 190 (2024).\n- AG.LND.AGRI.ZS. Any 210. Baseline 210. Peak 210 (2015). Latest 208 (2024).\n- AG.LND.ARBL.ZS. Any 206. Baseline 206. Peak 206 (2015). Latest 205 (2024).\n- AG.LND.CREL.HA. Any 181. Baseline 180. Peak 181 (2017). Latest 177 (2024).\n- AG.LND.FRST.K2. Any 214. Baseline 214. Peak 214 (2015). Latest 209 (2025).\n- AG.LND.FRST.ZS. Any 214. Baseline 214. Peak 214 (2015). Latest 209 (2024).\n- AG.LND.IRIG.AG.ZS. Any 123. Baseline 47. Peak 70 (2023). Latest 67 (2024).\n- AG.PRD.CREL.MT. Any 181. Baseline 180. Peak 181 (2017). Latest 177 (2024).\n- AG.PRD.FOOD.XD. Any 195. Baseline 195. Peak 195 (2015). Latest 192 (2024).\n- AG.YLD.CREL.KG. Any 180. Baseline 180. Peak 180 (2015). Latest 176 (2024).\n- BX.GSR.TRVL.ZS. Any 196. Baseline 184. Peak 184 (2015). Latest 136 (2025).\n- BX.KLT.DINV.CD.WD. Any 205. Baseline 199. Peak 202 (2021). Latest 200 (2025).\n- BX.KLT.DINV.WD.GD.ZS. Any 203. Baseline 196. Peak 196 (2015). Latest 184 (2025).\n- BX.TRF.PWKR.CD.DT. Any 193. Baseline 180. Peak 180 (2015). Latest 132 (2025).\n- BX.TRF.PWKR.DT.GD.ZS. Any 193. Baseline 180. Peak 180 (2015). Latest 131 (2025).\n- DC.ODA.TLDC.CD. Any 32. Baseline 32. Peak 32 (2015). Latest 32 (2023).\n- DC.ODA.TLDC.GN.ZS. Any 32. Baseline 32. Peak 32 (2015). Latest 32 (2023).\n- DC.ODA.TOTL.CD. Any 32. Baseline 32. Peak 32 (2015). Latest 32 (2024).\n- DC.ODA.TOTL.GN.ZS. Any 32. Baseline 32. Peak 32 (2015). Latest 32 (2017).\n- DT.DOD.DECT.GN.ZS. Any 122. Baseline 120. Peak 120 (2015). Latest 115 (2025).\n- DT.NFL.FAOG.CD. Any 139. Baseline unavailable. Peak 135 (2019). Latest 129 (2023).\n- DT.NFL.IFAD.CD. Any 123. Baseline 111. Peak 111 (2015). Latest 94 (2023).\n- DT.NFL.MIBR.CD. Any 110. Baseline 84. Peak 84 (2015). Latest 82 (2025).\n- DT.NFL.MIDA.CD. Any 119. Baseline 100. Peak 102 (2022). Latest 97 (2025).\n- DT.NFL.RDBC.CD. Any 97. Baseline 88. Peak 91 (2019). Latest 89 (2025).\n- DT.NFL.WITC.CD. Any 72. Baseline unavailable. Peak 44 (2021). Latest 39 (2022).\n- DT.ODA.ALLD.KD. Any 179. Baseline 140. Peak 140 (2015). Latest 136 (2023).\n- DT.ODA.ODAT.CD. Any 150. Baseline 140. Peak 140 (2015). Latest 136 (2023).\n- DT.ODA.ODAT.GN.ZS. Any 148. Baseline 138. Peak 138 (2015). Latest 130 (2023).\n- DT.ODA.ODAT.KD. Any 150. Baseline 140. Peak 140 (2015). Latest 136 (2023).\n- DT.ODA.ODAT.PC.ZS. Any 150. Baseline 140. Peak 140 (2015). Latest 136 (2023).\n- DT.TDS.DECT.CD. Any 122. Baseline 121. Peak 122 (2019). Latest 122 (2025).\n- DT.TDS.DECT.EX.ZS. Any 121. Baseline 117. Peak 118 (2019). Latest 112 (2025).\n- DT.TDS.DPPG.XP.ZS. Any 118. Baseline 114. Peak 114 (2015). Latest 101 (2024).\n- EG.CFT.ACCS.RU.ZS. Any 192. Baseline 192. Peak 192 (2015). Latest 192 (2024).\n- EG.CFT.ACCS.UR.ZS. Any 192. Baseline 192. Peak 192 (2015). Latest 192 (2024).\n- EG.CFT.ACCS.ZS. Any 192. Baseline 192. Peak 192 (2015). Latest 192 (2024).\n- EG.EGY.PRIM.PP.KD. Any 201. Baseline 201. Peak 201 (2015). Latest 116 (2022).\n- EG.ELC.ACCS.RU.ZS. Any 213. Baseline 209. Peak 210 (2024). Latest 210 (2024).\n- EG.ELC.ACCS.UR.ZS. Any 213. Baseline 212. Peak 213 (2020). Latest 213 (2024).\n- EG.ELC.ACCS.ZS. Any 215. Baseline 215. Peak 215 (2015). Latest 215 (2024).\n- EG.ELC.RNEW.ZS. Any 209. Baseline 205. Peak 205 (2015). Latest 204 (2021).\n- EG.ELC.RNWX.ZS. Any 209. Baseline 209. Peak 209 (2015). Latest 208 (2021).\n- EG.FEC.RNEW.ZS. Any 212. Baseline 212. Peak 212 (2015). Latest 71 (2022).\n- EG.USE.COMM.FO.ZS. Any 178. Baseline 149. Peak 149 (2015). Latest 149 (2024).\n- EG.USE.COMM.GD.PP.KD. Any 170. Baseline 142. Peak 142 (2015). Latest 141 (2024).\n- EG.USE.CRNW.ZS. Any 149. Baseline 148. Peak 148 (2015). Latest 143 (2024).\n- EG.USE.ELEC.KH.PC. Any 150. Baseline 149. Peak 149 (2015). Latest 40 (2025).\n- EG.USE.PCAP.KG.OE. Any 178. Baseline 149. Peak 149 (2015). Latest 149 (2024).\n- EN.ATM.PM25.MC.M3. Any 200. Baseline 200. Peak 200 (2015). Latest 200 (2023).\n- EN.ATM.PM25.MC.T1.ZS. Any 194. Baseline 194. Peak 194 (2015). Latest 194 (2017).\n- EN.ATM.PM25.MC.ZS. Any 194. Baseline 194. Peak 194 (2015). Latest 194 (2017).\n- EN.BIR.THRD.NO. Any 215. Baseline unavailable. Peak 215 (2018). Latest 215 (2022).\n- EN.CLC.DRSK.XQ. Any 83. Baseline unavailable. Peak unavailable. Latest 83 (2011).\n- EN.CLC.MDAT.ZS. Any 168. Baseline unavailable. Peak unavailable. Latest 168 (2009).\n- EN.FSH.THRD.NO. Any 215. Baseline unavailable. Peak 215 (2018). Latest 215 (2022).\n- EN.GHG.ALL.LU.MT.CE.AR5. Any 176. Baseline 176. Peak 176 (2015). Latest 176 (2023).\n- EN.GHG.ALL.MT.CE.AR5. Any 203. Baseline 203. Peak 203 (2015). Latest 203 (2024).\n- EN.GHG.ALL.PC.CE.AR5. Any 203. Baseline 203. Peak 203 (2015). Latest 203 (2024).\n- EN.GHG.CH4.MT.CE.AR5. Any 203. Baseline 203. Peak 203 (2015). Latest 203 (2024).\n- EN.GHG.CH4.WA.MT.CE.AR5. Any 203. Baseline 203. Peak 203 (2015). Latest 203 (2024).\n- EN.GHG.CO2.IC.MT.CE.AR5. Any 193. Baseline 193. Peak 193 (2015). Latest 193 (2024).\n- EN.GHG.CO2.IP.MT.CE.AR5. Any 203. Baseline 203. Peak 203 (2015). Latest 203 (2024).\n- EN.GHG.CO2.MT.CE.AR5. Any 203. Baseline 203. Peak 203 (2015). Latest 203 (2024).\n- EN.GHG.CO2.PC.CE.AR5. Any 203. Baseline 203. Peak 203 (2015). Latest 203 (2024).\n- EN.GHG.CO2.RT.GDP.KD. Any 200. Baseline 199. Peak 199 (2015). Latest 191 (2024).\n- EN.GHG.CO2.RT.GDP.PP.KD. Any 191. Baseline 191. Peak 191 (2015). Latest 188 (2024).\n- EN.GHG.CO2.WA.MT.CE.AR5. Any 100. Baseline 100. Peak 100 (2015). Latest 96 (2024).\n- EN.GHG.N2O.WA.MT.CE.AR5. Any 203. Baseline 203. Peak 203 (2015). Latest 203 (2024).\n- EN.HPT.THRD.NO. Any 215. Baseline unavailable. Peak 215 (2018). Latest 215 (2022).\n- EN.MAM.THRD.NO. Any 215. Baseline unavailable. Peak 215 (2018). Latest 215 (2022).\n- EN.POP.SLUM.UR.ZS. Any 196. Baseline unavailable. Peak 181 (2022). Latest 181 (2022).\n- EN.URB.MCTY.TL.ZS. Any 121. Baseline 121. Peak 121 (2015). Latest 121 (2025).\n- ER.FSH.AQUA.MT. Any 216. Baseline 216. Peak 216 (2015). Latest 215 (2024).\n- ER.FSH.CAPT.MT. Any 216. Baseline 216. Peak 216 (2015). Latest 215 (2024).\n- ER.FSH.PROD.MT. Any 216. Baseline 216. Peak 216 (2015). Latest 215 (2024).\n- ER.GDP.FWTL.M3.KD. Any 180. Baseline 179. Peak 179 (2015). Latest 175 (2022).\n- ER.H2O.FWAG.ZS. Any 180. Baseline 179. Peak 180 (2016). Latest 178 (2022).\n- ER.H2O.FWST.ZS. Any 178. Baseline 178. Peak 178 (2015). Latest 176 (2022).\n- ER.H2O.FWTL.K3. Any 181. Baseline 181. Peak 181 (2015). Latest 179 (2022).\n- ER.H2O.FWTL.ZS. Any 177. Baseline 177. Peak 177 (2015). Latest 175 (2022).\n- ER.LND.PTLD.ZS. Any 213. Baseline 209. Peak 213 (2021). Latest 213 (2025).\n- ER.MRN.PTMR.ZS. Any 174. Baseline 168. Peak 174 (2024). Latest 174 (2025).\n- FB.AST.NPER.ZS. Any 154. Baseline 136. Peak 148 (2018). Latest 90 (2025).\n- FB.ATM.TOTL.P5. Any 191. Baseline 184. Peak 184 (2015). Latest 151 (2024).\n- FB.BNK.CAPA.ZS. Any 152. Baseline 134. Peak 143 (2018). Latest 89 (2025).\n- FB.CBK.BRCH.P5. Any 187. Baseline 181. Peak 181 (2015). Latest 153 (2024).\n- FD.RES.LIQU.AS.ZS. Any 154. Baseline 147. Peak 149 (2018). Latest 111 (2025).\n- FP.CPI.TOTL. Any 192. Baseline 189. Peak 189 (2015). Latest 169 (2025).\n- FP.CPI.TOTL.ZG. Any 193. Baseline 189. Peak 189 (2015). Latest 169 (2025).\n- FS.AST.PRVT.GD.ZS. Any 186. Baseline 175. Peak 176 (2016). Latest 100 (2025).\n- FX.OWN.TOTL.40.ZS. Any 158. Baseline unavailable. Peak 142 (2017). Latest 138 (2024).\n- FX.OWN.TOTL.60.ZS. Any 158. Baseline unavailable. Peak 142 (2017). Latest 138 (2024).\n- FX.OWN.TOTL.FE.ZS. Any 159. Baseline unavailable. Peak 143 (2017). Latest 139 (2024).\n- FX.OWN.TOTL.MA.ZS. Any 159. Baseline unavailable. Peak 143 (2017). Latest 139 (2024).\n- FX.OWN.TOTL.ZS. Any 161. Baseline unavailable. Peak 144 (2017). Latest 139 (2024).\n- GB.XPD.RSDV.GD.ZS. Any 155. Baseline 102. Peak 102 (2015). Latest 30 (2024).\n- GC.NLD.TOTL.GD.ZS. Any 154. Baseline 141. Peak 141 (2015). Latest 92 (2024).\n- GC.REV.XGRT.GD.ZS. Any 155. Baseline 146. Peak 146 (2015). Latest 93 (2024).\n- GC.TAX.GSRV.RV.ZS. Any 155. Baseline 144. Peak 144 (2015). Latest 94 (2024).\n- GC.TAX.TOTL.GD.ZS. Any 155. Baseline 146. Peak 146 (2015). Latest 93 (2024).\n- GC.TAX.YPKG.RV.ZS. Any 153. Baseline 142. Peak 142 (2015). Latest 92 (2024).\n- GC.XPN.INTP.RV.ZS. Any 154. Baseline 142. Peak 142 (2015). Latest 91 (2024).\n- GC.XPN.TOTL.GD.ZS. Any 157. Baseline 146. Peak 146 (2015). Latest 2 (2024).\n- GC.XPN.TRFT.ZS. Any 152. Baseline 139. Peak 140 (2017). Latest 1 (2024).\n- GD_WBL_OVL_ENF. Any 177. Baseline unavailable. Peak 177 (2025). Latest 177 (2025).\n- GD_WBL_OVL_LAW. Any 189. Baseline unavailable. Peak 189 (2025). Latest 189 (2025).\n- GD_WBL_OVL_SFR. Any 189. Baseline unavailable. Peak 189 (2025). Latest 189 (2025).\n- GF.XPD.BUDG.ZS. Any 170. Baseline 154. Peak 155 (2016). Latest 29 (2024).\n- GOV_WGI_GE_SC. Any 205. Baseline 205. Peak 205 (2015). Latest 205 (2025).\n- GOV_WGI_RL_SC. Any 207. Baseline 205. Peak 207 (2019). Latest 207 (2025).\n- GOV_WGI_VA_SC. Any 207. Baseline 205. Peak 205 (2015). Latest 203 (2025).\n- IC.BRE.FS.OS. Any 100. Baseline unavailable. Peak 100 (2025). Latest 100 (2025).\n- IC.FRM.BKWC.ZS. Any 181. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.BNKL.ZS. Any 179. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.BNKS.ZS. Any 181. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.BRIB.ZS. Any 181. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.CMPU.ZS. Any 181. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.CO2.ZS. Any 160. Baseline unavailable. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.CRDC.FL.ZS. Any 171. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.CRDC.PT.ZS. Any 171. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.ENGM.ZS. Any 158. Baseline unavailable. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.EXS.ZS. Any 179. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IC.FRM.FEMO.ZS. Any 181. Baseline 9. Peak 62 (2025). Latest 62 (2025).\n- IE.PPI.ENGY.CD. Any 114. Baseline 31. Peak 53 (2023). Latest 46 (2024).\n- IQ.CPA.FINS.XQ. Any 91. Baseline 76. Peak 78 (2025). Latest 78 (2025).\n- IQ.CPA.GNDR.XQ. Any 91. Baseline 76. Peak 78 (2025). Latest 78 (2025).\n- IQ.SPI.OVRL. Any 188. Baseline unavailable. Peak 188 (2024). Latest 188 (2024).\n- IS.AIR.GOOD.MT.K1. Any 175. Baseline 141. Peak 161 (2019). Latest 161 (2023).\n- IS.AIR.PSGR. Any 177. Baseline 155. Peak 158 (2018). Latest 149 (2023).\n- IS.RRS.GOOD.MT.K6. Any 110. Baseline 70. Peak 70 (2015). Latest 50 (2021).\n- IT.CEL.SETS.P2. Any 214. Baseline 207. Peak 209 (2022). Latest 151 (2024).\n- IT.NET.BBND. Any 208. Baseline 202. Peak 206 (2022). Latest 151 (2024).\n- IT.NET.BBND.P2. Any 208. Baseline 202. Peak 206 (2022). Latest 151 (2024).\n- IT.NET.USER.FE.ZS. Any 137. Baseline 78. Peak 92 (2017). Latest 7 (2025).\n- IT.NET.USER.MA.ZS. Any 137. Baseline 78. Peak 92 (2017). Latest 7 (2025).\n- IT.NET.USER.ZS. Any 210. Baseline 201. Peak 203 (2016). Latest 10 (2025).\n- LP.LPI.INFR.XQ. Any 169. Baseline unavailable. Peak 159 (2016). Latest 138 (2022).\n- LP.LPI.OVRL.XQ. Any 169. Baseline unavailable. Peak 159 (2016). Latest 138 (2022).\n- MS.MIL.MPRT.KD. Any 181. Baseline 120. Peak 132 (2019). Latest 110 (2025).\n- MS.MIL.XPRT.KD. Any 99. Baseline 45. Peak 54 (2022). Latest 43 (2025).\n- NV.AGR.EMPL.KD. Any 179. Baseline 179. Peak 179 (2015). Latest 151 (2025).\n- NV.AGR.TOTL.ZS. Any 205. Baseline 200. Peak 200 (2015). Latest 158 (2025).\n- NV.IND.MANF.KD. Any 194. Baseline 194. Peak 194 (2015). Latest 136 (2025).\n- NV.IND.MANF.ZS. Any 203. Baseline 194. Peak 196 (2017). Latest 132 (2025).\n- NV.IND.TOTL.ZS. Any 207. Baseline 204. Peak 204 (2015). Latest 158 (2025).\n- NV.MNF.TECH.ZS.UN. Any 153. Baseline 153. Peak 153 (2015). Latest 152 (2024).\n- NY.ADJ.AEDU.GN.ZS. Any 200. Baseline 200. Peak 200 (2015). Latest 199 (2021).\n- NY.ADJ.DRES.GN.ZS. Any 184. Baseline 179. Peak 179 (2015). Latest 169 (2021).\n- NY.GDP.MKTP.CD. Any 214. Baseline 212. Peak 212 (2015). Latest 186 (2025).\n- NY.GDP.MKTP.KD. Any 213. Baseline 212. Peak 212 (2015). Latest 186 (2025).\n- NY.GDP.MKTP.KD.ZG. Any 214. Baseline 211. Peak 211 (2015). Latest 186 (2025).\n- NY.GDP.MKTP.PP.CD. Any 203. Baseline 199. Peak 199 (2015). Latest 185 (2025).\n- NY.GDP.PCAP.KD. Any 213. Baseline 212. Peak 212 (2015). Latest 186 (2025).\n- NY.GDP.PCAP.KD.ZG. Any 214. Baseline 211. Peak 211 (2015). Latest 186 (2025).\n- NY.GDP.PETR.RT.ZS. Any 200. Baseline 197. Peak 197 (2015). Latest 190 (2021).\n- NY.GDP.TOTL.RT.ZS. Any 214. Baseline 210. Peak 210 (2015). Latest 197 (2021).\n- SE.ADT.1524.LT.FM.ZS. Any 162. Baseline 48. Peak 61 (2019). Latest 29 (2024).\n- SE.ADT.1524.LT.ZS. Any 160. Baseline 48. Peak 62 (2019). Latest 29 (2024).\n- SE.ADT.LITR.FE.ZS. Any 159. Baseline 47. Peak 58 (2019). Latest 29 (2024).\n- SE.ADT.LITR.MA.ZS. Any 155. Baseline 47. Peak 58 (2019). Latest 29 (2024).\n- SE.ADT.LITR.ZS. Any 155. Baseline 47. Peak 56 (2019). Latest 29 (2024).\n- SE.ENR.PRIM.FM.ZS. Any 200. Baseline 170. Peak 170 (2015). Latest 4 (2022).\n- SE.ENR.SECO.FM.ZS. Any 198. Baseline 139. Peak 139 (2015). Latest 2 (2022).\n- SE.ENR.TERT.FM.ZS. Any 193. Baseline 145. Peak 145 (2015). Latest 10 (2025).\n- SE.LPV.PRIM.LD. Any 125. Baseline 7. Peak 53 (2021). Latest 1 (2023).\n- SE.PRE.ENRR. Any 199. Baseline 164. Peak 164 (2015). Latest 4 (2022).\n- SE.PRE.ENRR.FE. Any 196. Baseline 161. Peak 161 (2015). Latest 4 (2022).\n- SE.PRE.ENRR.MA. Any 196. Baseline 161. Peak 161 (2015). Latest 4 (2022).\n- SE.PRE.TCAQ.ZS. Any 144. Baseline 74. Peak 78 (2020). Latest 11 (2025).\n- SE.PRM.AGES. Any 210. Baseline 208. Peak 210 (2017). Latest 210 (2025).\n- SE.PRM.CMPT.FE.ZS. Any 192. Baseline 132. Peak 145 (2016). Latest 11 (2025).\n- SE.PRM.CMPT.MA.ZS. Any 192. Baseline 132. Peak 145 (2016). Latest 11 (2025).\n- SE.PRM.CMPT.ZS. Any 193. Baseline 133. Peak 145 (2016). Latest 11 (2025).\n- SE.PRM.ENRL.TC.ZS. Any 197. Baseline 142. Peak 142 (2015). Latest 4 (2019).\n- SE.PRM.NINT.ZS. Any 167. Baseline 85. Peak 89 (2017). Latest 2 (2019).\n- SE.PRM.TCAQ.ZS. Any 156. Baseline 85. Peak 97 (2021). Latest 13 (2025).\n- SE.PRM.TCHR. Any 200. Baseline 151. Peak 156 (2023). Latest 14 (2025).\n- SE.PRM.UNER. Any 198. Baseline 145. Peak 148 (2017). Latest 12 (2025).\n- SE.PRM.UNER.FE. Any 191. Baseline 107. Peak 113 (2016). Latest 8 (2025).\n- SE.PRM.UNER.MA. Any 191. Baseline 107. Peak 113 (2016). Latest 8 (2025).\n- SE.PRM.UNER.ZS. Any 197. Baseline 145. Peak 146 (2021). Latest 12 (2025).\n- SE.SEC.CMPT.LO.FE.ZS. Any 191. Baseline 125. Peak 137 (2019). Latest 11 (2025).\n- SE.SEC.CMPT.LO.MA.ZS. Any 191. Baseline 125. Peak 137 (2016). Latest 10 (2025).\n- SE.SEC.CMPT.LO.ZS. Any 192. Baseline 126. Peak 137 (2019). Latest 11 (2025).\n- SE.SEC.ENRL.TC.ZS. Any 186. Baseline 116. Peak 116 (2015). Latest 4 (2019).\n- SE.SEC.TCAQ.ZS. Any 150. Baseline 67. Peak 80 (2023). Latest 8 (2025).\n- SE.SEC.UNER.LO.FE.ZS. Any 183. Baseline 108. Peak 118 (2017). Latest 10 (2025).\n- SE.SEC.UNER.LO.MA.ZS. Any 183. Baseline 108. Peak 118 (2017). Latest 10 (2025).\n- SE.SEC.UNER.LO.ZS. Any 192. Baseline 135. Peak 146 (2021). Latest 12 (2025).\n- SE.TER.CUAT.ST.ZS. Any 184. Baseline 94. Peak 104 (2022). Latest 1 (2025).\n- SE.TER.ENRR. Any 195. Baseline 147. Peak 147 (2015). Latest 9 (2025).\n- SE.TER.ENRR.FE. Any 193. Baseline 145. Peak 145 (2015). Latest 9 (2025).\n- SE.TER.ENRR.MA. Any 193. Baseline 145. Peak 145 (2015). Latest 9 (2025).\n- SE.XPD.PRIM.ZS. Any 165. Baseline 82. Peak 82 (2015). Latest 1 (2019).\n- SE.XPD.SECO.ZS. Any 167. Baseline 84. Peak 84 (2015). Latest 1 (2019).\n- SE.XPD.TERT.ZS. Any 174. Baseline 88. Peak 88 (2015). Latest 1 (2019).\n- SE.XPD.TOTL.GB.ZS. Any 196. Baseline 159. Peak 166 (2017). Latest 60 (2025).\n- SE.XPD.TOTL.GD.ZS. Any 200. Baseline 164. Peak 171 (2017). Latest 2 (2025).\n- SG.DMK.ALLD.FN.ZS. Any 70. Baseline 8. Peak 12 (2016). Latest 2 (2023).\n- SG.DMK.SRCR.FN.ZS. Any 81. Baseline 5. Peak 15 (2018). Latest 5 (2024).\n- SG.GEN.PARL.ZS. Any 193. Baseline 189. Peak 192 (2016). Latest 184 (2025).\n- SG.VAW.1549.ZS. Any 106. Baseline 8. Peak 14 (2016). Latest 7 (2017).\n- SG.VAW.REAS.ZS. Any 72. Baseline 8. Peak 12 (2016). Latest 7 (2024).\n- SH.ALC.PCAP.FE.LI. Any 187. Baseline 187. Peak 187 (2015). Latest 185 (2020).\n- SH.ALC.PCAP.LI. Any 187. Baseline 187. Peak 187 (2015). Latest 185 (2020).\n- SH.ALC.PCAP.MA.LI. Any 187. Baseline 187. Peak 187 (2015). Latest 185 (2020).\n- SH.ANM.ALLW.ZS. Any 192. Baseline 192. Peak 192 (2015). Latest 192 (2023).\n- SH.DTH.INJR.ZS. Any 185. Baseline 185. Peak 185 (2015). Latest 185 (2021).\n- SH.DTH.MORT. Any 196. Baseline 196. Peak 196 (2015). Latest 196 (2024).\n- SH.DTH.NMRT. Any 196. Baseline 196. Peak 196 (2015). Latest 196 (2024).\n- SH.DYN.MORT. Any 196. Baseline 196. Peak 196 (2015). Latest 196 (2024).\n- SH.DYN.NCOM.FE.ZS. Any 185. Baseline 185. Peak 185 (2015). Latest 185 (2021).\n- SH.DYN.NCOM.MA.ZS. Any 185. Baseline 185. Peak 185 (2015). Latest 185 (2021).\n- SH.DYN.NCOM.ZS. Any 185. Baseline 185. Peak 185 (2015). Latest 185 (2021).\n- SH.DYN.NMRT. Any 196. Baseline 196. Peak 196 (2015). Latest 196 (2024).\n- SH.FPL.SATM.ZS. Any 73. Baseline 8. Peak 12 (2016). Latest 7 (2024).\n- SH.H2O.BASW.RU.ZS. Any 174. Baseline 173. Peak 174 (2016). Latest 168 (2024).\n- SH.H2O.BASW.UR.ZS. Any 184. Baseline 184. Peak 184 (2015). Latest 178 (2024).\n- SH.H2O.BASW.ZS. Any 214. Baseline 213. Peak 214 (2016). Latest 202 (2024).\n- SH.H2O.SMDW.RU.ZS. Any 85. Baseline 84. Peak 85 (2016). Latest 83 (2024).\n- SH.H2O.SMDW.UR.ZS. Any 104. Baseline 104. Peak 104 (2015). Latest 102 (2024).\n- SH.H2O.SMDW.ZS. Any 151. Baseline 150. Peak 151 (2016). Latest 148 (2024).\n- SH.HIV.INCD.TL.P3. Any 147. Baseline 145. Peak 146 (2016). Latest 139 (2024).\n- SH.HIV.INCD.YG.P3. Any 137. Baseline 137. Peak 137 (2015). Latest 131 (2024).\n- SH.MED.CMHW.P3. Any 64. Baseline 4. Peak 6 (2016). Latest 6 (2016).\n- SH.MLR.INCD.P3. Any 107. Baseline 107. Peak 107 (2015). Latest 105 (2024).\n- SH.MMR.DTHS. Any 194. Baseline 194. Peak 194 (2015). Latest 194 (2023).\n- SH.MMR.RISK.ZS. Any 194. Baseline 194. Peak 194 (2015). Latest 194 (2023).\n- SH.PRG.ANEM. Any 192. Baseline 192. Peak 192 (2015). Latest 192 (2023).\n- SH.PRV.SMOK. Any 166. Baseline 166. Peak 166 (2015). Latest 166 (2024).\n- SH.PRV.SMOK.FE. Any 166. Baseline 166. Peak 166 (2015). Latest 166 (2024).\n- SH.PRV.SMOK.MA. Any 166. Baseline 166. Peak 166 (2015). Latest 166 (2024).\n- SH.STA.AIRP.P5. Any 183. Baseline unavailable. Peak 183 (2019). Latest 183 (2019).\n- SH.STA.BASS.ZS. Any 214. Baseline 213. Peak 213 (2015). Latest 193 (2024).\n- SH.STA.BRTC.ZS. Any 202. Baseline 101. Peak 101 (2015). Latest 3 (2022).\n- SH.STA.FGMS.ZS. Any 30. Baseline 3. Peak 6 (2018). Latest 1 (2023).\n- SH.STA.HYGN.ZS. Any 120. Baseline 103. Peak 113 (2019). Latest 91 (2024).\n- SH.STA.MALN.ZS. Any 160. Baseline 31. Peak 47 (2018). Latest 6 (2024).\n- SH.STA.MMRT. Any 194. Baseline 194. Peak 194 (2015). Latest 194 (2023).\n- SH.STA.ODFC.RU.ZS. Any 171. Baseline 168. Peak 170 (2016). Latest 155 (2024).\n- SH.STA.ODFC.ZS. Any 214. Baseline 209. Peak 210 (2016). Latest 184 (2024).\n- SH.STA.ORCF.ZS. Any 125. Baseline 14. Peak 25 (2018). Latest 5 (2021).\n- SH.STA.OWGH.ME.ZS. Any 163. Baseline 163. Peak 163 (2015). Latest 163 (2024).\n- SH.STA.OWGH.ZS. Any 163. Baseline 32. Peak 47 (2018). Latest 5 (2024).\n- SH.STA.POIS.P5. Any 185. Baseline 185. Peak 185 (2015). Latest 185 (2021).\n- SH.STA.SMSS.ZS. Any 146. Baseline 145. Peak 146 (2016). Latest 141 (2024).\n- SH.STA.STNT.ME.ZS. Any 162. Baseline 162. Peak 162 (2015). Latest 162 (2024).\n- SH.STA.STNT.ZS. Any 161. Baseline 32. Peak 48 (2018). Latest 6 (2024).\n- SH.STA.SUIC.MA.P5. Any 185. Baseline 185. Peak 185 (2015). Latest 185 (2021).\n- SH.STA.SUIC.P5. Any 185. Baseline 185. Peak 185 (2015). Latest 185 (2021).\n- SH.STA.TRAF.P5. Any 190. Baseline 183. Peak 186 (2016). Latest 183 (2019).\n- SH.STA.WASH.P5. Any 183. Baseline unavailable. Peak 183 (2019). Latest 183 (2019).\n- SH.STA.WAST.ZS. Any 162. Baseline 32. Peak 48 (2018). Latest 6 (2024).\n- SH.TBS.INCD. Any 208. Baseline 208. Peak 208 (2015). Latest 208 (2024).\n- SH.XPD.CHEX.GD.ZS. Any 193. Baseline 191. Peak 193 (2018). Latest 22 (2024).\n- SH.XPD.CHEX.PP.CD. Any 193. Baseline 191. Peak 193 (2019). Latest 22 (2024).\n- SH.XPD.EHEX.PC.CD. Any 181. Baseline 168. Peak 174 (2020). Latest 3 (2024).\n- SH.XPD.GHED.CH.ZS. Any 193. Baseline 191. Peak 193 (2018). Latest 7 (2024).\n- SH.XPD.GHED.GE.ZS. Any 193. Baseline 191. Peak 193 (2018). Latest 7 (2024).\n- SH.XPD.GHED.PC.CD. Any 193. Baseline 191. Peak 193 (2018). Latest 7 (2024).\n- SH.XPD.OOPC.CH.ZS. Any 193. Baseline 191. Peak 193 (2018). Latest 22 (2024).\n- SH_UHC_FH40. Any 158. Baseline 54. Peak 55 (2016). Latest 3 (2024).\n- SH_UHC_FH40_IMPOV. Any 155. Baseline 53. Peak 53 (2015). Latest 2 (2024).\n- SH_UHC_SCI. Any 193. Baseline 193. Peak 193 (2015). Latest 193 (2023).\n- SH_UHC_SCI_NCD. Any 193. Baseline 193. Peak 193 (2015). Latest 193 (2023).\n- SH_UHC_SCI_RMNCH. Any 193. Baseline 193. Peak 193 (2015). Latest 193 (2023).\n- SI.DST.02ND.20. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.DST.05TH.20. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.DST.10TH.10. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.DST.50MD. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.DST.FRST.10. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.DST.FRST.20. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.POV.DDAY. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.POV.GAPS. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.POV.GINI. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.POV.LMIC. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.POV.MPWB. Any 158. Baseline 74. Peak 84 (2018). Latest 4 (2025).\n- SI.POV.NAHC. Any 161. Baseline 55. Peak 72 (2021). Latest 13 (2025).\n- SI.POV.SOPO. Any 168. Baseline 87. Peak 93 (2018). Latest 4 (2025).\n- SI.RMT.COST.IB.ZS. Any 104. Baseline unavailable. Peak 104 (2016). Latest 93 (2023).\n- SI.RMT.COST.OB.ZS. Any 47. Baseline unavailable. Peak 46 (2016). Latest 44 (2023).\n- SI.SPR.PC40.ZG. Any 123. Baseline 4. Peak 35 (2023). Latest 3 (2025).\n- SI.SPR.PCAP.ZG. Any 123. Baseline 4. Peak 35 (2023). Latest 3 (2025).\n- SL.AGR.EMPL.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.EMP.SMGT.FE.ZS. Any 154. Baseline 77. Peak 95 (2019). Latest 48 (2025).\n- SL.EMP.TOTL.SP.FE.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.EMP.TOTL.SP.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.EMP.VULN.FE.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.EMP.VULN.MA.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.EMP.VULN.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.EMP.WORK.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.FAM.WORK.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.GDP.PCAP.EM.KD. Any 177. Baseline 177. Peak 177 (2015). Latest 168 (2025).\n- SL.IND.EMPL.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.TLF.0714.FE.ZS. Any 97. Baseline 10. Peak 10 (2015). Latest 2 (2016).\n- SL.TLF.0714.MA.ZS. Any 97. Baseline 10. Peak 10 (2015). Latest 2 (2016).\n- SL.TLF.0714.SW.ZS. Any 97. Baseline 10. Peak 10 (2015). Latest 2 (2016).\n- SL.TLF.0714.WK.TM. Any 86. Baseline 10. Peak 10 (2015). Latest 2 (2016).\n- SL.TLF.0714.WK.ZS. Any 97. Baseline 10. Peak 10 (2015). Latest 2 (2016).\n- SL.TLF.0714.ZS. Any 97. Baseline 10. Peak 10 (2015). Latest 2 (2016).\n- SL.TLF.CACT.FE.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.TLF.CACT.FM.NE.ZS. Any 204. Baseline 119. Peak 133 (2019). Latest 86 (2025).\n- SL.TLF.CACT.FM.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.TLF.CACT.MA.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.TLF.TOTL.FE.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.UEM.1524.FE.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.UEM.1524.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.UEM.NEET.FE.ME.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.UEM.NEET.MA.ME.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.UEM.NEET.ME.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.UEM.TOTL.FE.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.UEM.TOTL.MA.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SL.UEM.TOTL.ZS. Any 187. Baseline 187. Peak 187 (2015). Latest 182 (2025).\n- SM.POP.ASYS.EA. Any 187. Baseline 171. Peak 178 (2024). Latest 175 (2025).\n- SM.POP.FDIP. Any 191. Baseline 174. Peak 181 (2024). Latest 178 (2025).\n- SM.POP.IDPC. Any 82. Baseline 51. Peak 59 (2024). Latest 52 (2025).\n- SM.POP.RHCR.EA. Any 187. Baseline 171. Peak 179 (2024). Latest 176 (2025).\n- SM.POP.RHCR.EO. Any 203. Baseline 191. Peak 198 (2025). Latest 198 (2025).\n- SM.POP.RRWA.EA. Any 4. Baseline 4. Peak 4 (2015). Latest 4 (2025).\n- SM.POP.TOTL. Any 215. Baseline 215. Peak 215 (2015). Latest 215 (2024).\n- SM.POP.TOTL.ZS. Any 216. Baseline 216. Peak 216 (2015). Latest 216 (2024).\n- SN.ITK.DEFC.ZS. Any 168. Baseline 167. Peak 167 (2015). Latest 165 (2024).\n- SN.ITK.MSFI.ZS. Any 157. Baseline 99. Peak 148 (2022). Latest 135 (2024).\n- SN.ITK.SVFI.ZS. Any 155. Baseline 97. Peak 146 (2022). Latest 133 (2024).\n- SP.ADO.TFRT. Any 217. Baseline 217. Peak 217 (2015). Latest 217 (2024).\n- SP.DYN.CONM.ZS. Any 161. Baseline 29. Peak 39 (2018). Latest 1 (2024).\n- SP.DYN.IMRT.IN. Any 196. Baseline 196. Peak 196 (2015). Latest 196 (2024).\n- SP.M15.2024.FE.ZS. Any 142. Baseline 11. Peak 20 (2018). Latest 3 (2025).\n- SP.M18.2024.FE.ZS. Any 145. Baseline 11. Peak 20 (2018). Latest 3 (2025).\n- SP.POP.GROW. Any 217. Baseline 217. Peak 217 (2015). Latest 217 (2025).\n- SP.POP.SCIE.RD.P6. Any 144. Baseline 90. Peak 90 (2015). Latest 28 (2024).\n- SP.POP.TECH.RD.P6. Any 121. Baseline 70. Peak 70 (2015). Latest 35 (2018).\n- SP.POP.TOTL. Any 217. Baseline 217. Peak 217 (2015). Latest 217 (2025).\n- SP.REG.BRTH.FE.ZS. Any 167. Baseline 11. Peak 38 (2020). Latest 4 (2021).\n- SP.REG.BRTH.MA.ZS. Any 167. Baseline 11. Peak 38 (2020). Latest 4 (2021).\n- SP.REG.BRTH.RU.ZS. Any 120. Baseline 17. Peak 25 (2018). Latest 4 (2021).\n- SP.REG.BRTH.UR.ZS. Any 120. Baseline 17. Peak 25 (2018). Latest 4 (2021).\n- SP.REG.BRTH.ZS. Any 180. Baseline 20. Peak 59 (2017). Latest 34 (2022).\n- SP.REG.DTHS.ZS. Any 121. Baseline 23. Peak 47 (2016). Latest 13 (2017).\n- SP.RUR.TOTL. Any 217. Baseline 217. Peak 217 (2015). Latest 217 (2025).\n- SP.RUR.TOTL.ZG. Any 208. Baseline 205. Peak 205 (2015). Latest 205 (2025).\n- SP.RUR.TOTL.ZS. Any 217. Baseline 217. Peak 217 (2015). Latest 217 (2025).\n- SP.URB.GROW. Any 217. Baseline 217. Peak 217 (2015). Latest 217 (2025).\n- SP.URB.TOTL. Any 217. Baseline 217. Peak 217 (2015). Latest 217 (2025).\n- SP.UWT.TFRT. Any 142. Baseline 24. Peak 35 (2018). Latest 1 (2024).\n- ST.INT.ARVL. Any 202. Baseline 194. Peak 194 (2015). Latest 132 (2020).\n- ST.INT.RCPT.CD. Any 196. Baseline 171. Peak 172 (2016). Latest 129 (2020).\n- ST.INT.RCPT.XP.ZS. Any 185. Baseline 164. Peak 165 (2016). Latest 125 (2020).\n- TM.TAX.MRCH.WM.AR.ZS. Any 188. Baseline 158. Peak 158 (2015). Latest 143 (2022).\n- TM.VAL.FOOD.ZS.UN. Any 194. Baseline 172. Peak 177 (2017). Latest 103 (2025).\n- TX.MNF.TECH.ZS.UN. Any 153. Baseline 153. Peak 153 (2015). Latest 152 (2024).\n- TX.VAL.FOOD.ZS.UN. Any 194. Baseline 172. Peak 177 (2017). Latest 103 (2025).\n- TX.VAL.MANF.ZS.UN. Any 194. Baseline 172. Peak 176 (2017). Latest 103 (2025).\n- TX.VAL.TECH.MF.ZS. Any 186. Baseline 163. Peak 169 (2017). Latest 125 (2024).\n- VC.BTL.DETH. Any 81. Baseline 37. Peak 43 (2022). Latest 41 (2024).\n- VC.IDP.NWCV. Any 71. Baseline 28. Peak 46 (2019). Latest 44 (2023).\n- VC.IDP.NWDS. Any 199. Baseline 112. Peak 145 (2023). Latest 145 (2023).\n- VC.IHR.PSRC.FE.P5. Any 151. Baseline 103. Peak 116 (2017). Latest 81 (2023).\n- VC.IHR.PSRC.MA.P5. Any 148. Baseline 107. Peak 116 (2017). Latest 82 (2023).\n- VC.IHR.PSRC.P5. Any 195. Baseline 130. Peak 133 (2019). Latest 83 (2023).\n- per_allsp.ben_q1_tot. Any 123. Baseline 37. Peak 46 (2018). Latest 1 (2023).\n- per_allsp.cov_pop_tot. Any 130. Baseline 38. Peak 48 (2018). Latest 1 (2023).\n- per_lm_alllm.cov_q1_tot. Any 68. Baseline 17. Peak 23 (2017). Latest 1 (2023).\n- per_sa_allsa.cov_pop_tot. Any 121. Baseline 38. Peak 47 (2018). Latest 1 (2023).\n- per_sa_allsa.cov_q1_tot. Any 121. Baseline 38. Peak 47 (2018). Latest 1 (2023).\n- per_si_allsi.cov_q1_tot. Any 118. Baseline 36. Peak 45 (2018). Latest 1 (2023).\n\nTwo series with large peak counts do not necessarily cover the same countries. To compare levels across time, an analyst would identify the intersection of countries reporting both endpoints and decide whether the estimand is a country average, a population-weighted average or an aggregate assembled from underlying numerators and denominators. Each answers a different question. The country count in the register cannot by itself establish the size of that intersection or the population represented. Comparing different indicators adds a further restriction because a country can provide one of the required variables and lack the other.\n\nRecency also has more than one meaning. A balance of payments estimate for a reference year, a survey fielded during part of that year and a probability estimated from several years of mortality data can all be labelled with the same year. Release date, date of underlying observations and revision history can differ. A ministry using the newest entry should publish those distinctions wherever the source allows. An international agency producing a regional estimate should identify the economies represented, the weighting and the handling of missing years. Otherwise a reader may mistake wide model coverage for recent local collection, or a small final-year count for evidence that every other country experienced no change.\n\nThe register therefore provides a starting point for choosing comparisons. A short-lived series with good coverage in an earlier year can support a well-qualified historical statement. A current but sparse series can describe the countries observed when those countries are named. A regional series extending past its national inputs calls for examination of the aggregation method. Each use retains the observation date that belongs to the data and gives the countries without observations their proper status as unknown.",
+  "claims": [
+   {
+    "fact": "c28-2.k1: countries reporting in any year",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k1: countries reporting 2015",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k1: countries reporting 2015",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k1: countries reporting 2024",
+    "value": "190"
+   },
+   {
+    "fact": "c28-2.k2: countries reporting in any year",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k2: countries reporting 2015",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k2: countries reporting 2015",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k2: countries reporting 2024",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k3: countries reporting in any year",
+    "value": "206"
+   },
+   {
+    "fact": "c28-2.k3: countries reporting 2015",
+    "value": "206"
+   },
+   {
+    "fact": "c28-2.k3: countries reporting 2015",
+    "value": "206"
+   },
+   {
+    "fact": "c28-2.k3: countries reporting 2024",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k4: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k4: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k4: countries reporting 2017",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k4: countries reporting 2024",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k5: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k5: countries reporting 2015",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k5: countries reporting 2015",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k5: countries reporting 2025",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k6: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k6: countries reporting 2015",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k6: countries reporting 2015",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k6: countries reporting 2024",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k7: countries reporting in any year",
+    "value": "123"
+   },
+   {
+    "fact": "c28-2.k7: countries reporting 2015",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k7: countries reporting 2023",
+    "value": "70"
+   },
+   {
+    "fact": "c28-2.k7: countries reporting 2024",
+    "value": "67"
+   },
+   {
+    "fact": "c28-2.k8: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k8: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k8: countries reporting 2017",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k8: countries reporting 2024",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k9: countries reporting in any year",
+    "value": "195"
+   },
+   {
+    "fact": "c28-2.k9: countries reporting 2015",
+    "value": "195"
+   },
+   {
+    "fact": "c28-2.k9: countries reporting 2015",
+    "value": "195"
+   },
+   {
+    "fact": "c28-2.k9: countries reporting 2024",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k10: countries reporting in any year",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k10: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k10: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k10: countries reporting 2024",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k11: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k11: countries reporting 2015",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k11: countries reporting 2015",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k11: countries reporting 2025",
+    "value": "136"
+   },
+   {
+    "fact": "c28-2.k12: countries reporting in any year",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k12: countries reporting 2015",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k12: countries reporting 2021",
+    "value": "202"
+   },
+   {
+    "fact": "c28-2.k12: countries reporting 2025",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k13: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k13: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k13: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k13: countries reporting 2025",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k14: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k14: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k14: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k14: countries reporting 2025",
+    "value": "132"
+   },
+   {
+    "fact": "c28-2.k15: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k15: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k15: countries reporting 2015",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k15: countries reporting 2025",
+    "value": "131"
+   },
+   {
+    "fact": "c28-2.k16: countries reporting in any year",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k16: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k16: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k16: countries reporting 2023",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k17: countries reporting in any year",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k17: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k17: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k17: countries reporting 2023",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k18: countries reporting in any year",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k18: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k18: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k18: countries reporting 2024",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k19: countries reporting in any year",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k19: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k19: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k19: countries reporting 2017",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k20: countries reporting in any year",
+    "value": "122"
+   },
+   {
+    "fact": "c28-2.k20: countries reporting 2015",
+    "value": "120"
+   },
+   {
+    "fact": "c28-2.k20: countries reporting 2015",
+    "value": "120"
+   },
+   {
+    "fact": "c28-2.k20: countries reporting 2025",
+    "value": "115"
+   },
+   {
+    "fact": "c28-2.k21: countries reporting in any year",
+    "value": "139"
+   },
+   {
+    "fact": "c28-2.k21: countries reporting 2019",
+    "value": "135"
+   },
+   {
+    "fact": "c28-2.k21: countries reporting 2023",
+    "value": "129"
+   },
+   {
+    "fact": "c28-2.k22: countries reporting in any year",
+    "value": "123"
+   },
+   {
+    "fact": "c28-2.k22: countries reporting 2015",
+    "value": "111"
+   },
+   {
+    "fact": "c28-2.k22: countries reporting 2015",
+    "value": "111"
+   },
+   {
+    "fact": "c28-2.k22: countries reporting 2023",
+    "value": "94"
+   },
+   {
+    "fact": "c28-2.k23: countries reporting in any year",
+    "value": "110"
+   },
+   {
+    "fact": "c28-2.k23: countries reporting 2015",
+    "value": "84"
+   },
+   {
+    "fact": "c28-2.k23: countries reporting 2015",
+    "value": "84"
+   },
+   {
+    "fact": "c28-2.k23: countries reporting 2025",
+    "value": "82"
+   },
+   {
+    "fact": "c28-2.k24: countries reporting in any year",
+    "value": "119"
+   },
+   {
+    "fact": "c28-2.k24: countries reporting 2015",
+    "value": "100"
+   },
+   {
+    "fact": "c28-2.k24: countries reporting 2022",
+    "value": "102"
+   },
+   {
+    "fact": "c28-2.k24: countries reporting 2025",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k25: countries reporting in any year",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k25: countries reporting 2015",
+    "value": "88"
+   },
+   {
+    "fact": "c28-2.k25: countries reporting 2019",
+    "value": "91"
+   },
+   {
+    "fact": "c28-2.k25: countries reporting 2025",
+    "value": "89"
+   },
+   {
+    "fact": "c28-2.k26: countries reporting in any year",
+    "value": "72"
+   },
+   {
+    "fact": "c28-2.k26: countries reporting 2021",
+    "value": "44"
+   },
+   {
+    "fact": "c28-2.k26: countries reporting 2022",
+    "value": "39"
+   },
+   {
+    "fact": "c28-2.k27: countries reporting in any year",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k27: countries reporting 2015",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k27: countries reporting 2015",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k27: countries reporting 2023",
+    "value": "136"
+   },
+   {
+    "fact": "c28-2.k28: countries reporting in any year",
+    "value": "150"
+   },
+   {
+    "fact": "c28-2.k28: countries reporting 2015",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k28: countries reporting 2015",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k28: countries reporting 2023",
+    "value": "136"
+   },
+   {
+    "fact": "c28-2.k29: countries reporting in any year",
+    "value": "148"
+   },
+   {
+    "fact": "c28-2.k29: countries reporting 2015",
+    "value": "138"
+   },
+   {
+    "fact": "c28-2.k29: countries reporting 2015",
+    "value": "138"
+   },
+   {
+    "fact": "c28-2.k29: countries reporting 2023",
+    "value": "130"
+   },
+   {
+    "fact": "c28-2.k30: countries reporting in any year",
+    "value": "150"
+   },
+   {
+    "fact": "c28-2.k30: countries reporting 2015",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k30: countries reporting 2015",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k30: countries reporting 2023",
+    "value": "136"
+   },
+   {
+    "fact": "c28-2.k31: countries reporting in any year",
+    "value": "150"
+   },
+   {
+    "fact": "c28-2.k31: countries reporting 2015",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k31: countries reporting 2015",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k31: countries reporting 2023",
+    "value": "136"
+   },
+   {
+    "fact": "c28-2.k32: countries reporting in any year",
+    "value": "122"
+   },
+   {
+    "fact": "c28-2.k32: countries reporting 2015",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k32: countries reporting 2019",
+    "value": "122"
+   },
+   {
+    "fact": "c28-2.k32: countries reporting 2025",
+    "value": "122"
+   },
+   {
+    "fact": "c28-2.k33: countries reporting in any year",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k33: countries reporting 2015",
+    "value": "117"
+   },
+   {
+    "fact": "c28-2.k33: countries reporting 2019",
+    "value": "118"
+   },
+   {
+    "fact": "c28-2.k33: countries reporting 2025",
+    "value": "112"
+   },
+   {
+    "fact": "c28-2.k34: countries reporting in any year",
+    "value": "118"
+   },
+   {
+    "fact": "c28-2.k34: countries reporting 2015",
+    "value": "114"
+   },
+   {
+    "fact": "c28-2.k34: countries reporting 2015",
+    "value": "114"
+   },
+   {
+    "fact": "c28-2.k34: countries reporting 2024",
+    "value": "101"
+   },
+   {
+    "fact": "c28-2.k35: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k35: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k35: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k35: countries reporting 2024",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k36: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k36: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k36: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k36: countries reporting 2024",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k37: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k37: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k37: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k37: countries reporting 2024",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k38: countries reporting in any year",
+    "value": "201"
+   },
+   {
+    "fact": "c28-2.k38: countries reporting 2015",
+    "value": "201"
+   },
+   {
+    "fact": "c28-2.k38: countries reporting 2015",
+    "value": "201"
+   },
+   {
+    "fact": "c28-2.k38: countries reporting 2022",
+    "value": "116"
+   },
+   {
+    "fact": "c28-2.k39: countries reporting in any year",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k39: countries reporting 2015",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k39: countries reporting 2024",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k39: countries reporting 2024",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k40: countries reporting in any year",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k40: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k40: countries reporting 2020",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k40: countries reporting 2024",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k41: countries reporting in any year",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k41: countries reporting 2015",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k41: countries reporting 2015",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k41: countries reporting 2024",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k42: countries reporting in any year",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k42: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k42: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k42: countries reporting 2021",
+    "value": "204"
+   },
+   {
+    "fact": "c28-2.k43: countries reporting in any year",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k43: countries reporting 2015",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k43: countries reporting 2015",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k43: countries reporting 2021",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k44: countries reporting in any year",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k44: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k44: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k44: countries reporting 2022",
+    "value": "71"
+   },
+   {
+    "fact": "c28-2.k45: countries reporting in any year",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k45: countries reporting 2015",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k45: countries reporting 2015",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k45: countries reporting 2024",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k46: countries reporting in any year",
+    "value": "170"
+   },
+   {
+    "fact": "c28-2.k46: countries reporting 2015",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k46: countries reporting 2015",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k46: countries reporting 2024",
+    "value": "141"
+   },
+   {
+    "fact": "c28-2.k47: countries reporting in any year",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k47: countries reporting 2015",
+    "value": "148"
+   },
+   {
+    "fact": "c28-2.k47: countries reporting 2015",
+    "value": "148"
+   },
+   {
+    "fact": "c28-2.k47: countries reporting 2024",
+    "value": "143"
+   },
+   {
+    "fact": "c28-2.k48: countries reporting in any year",
+    "value": "150"
+   },
+   {
+    "fact": "c28-2.k48: countries reporting 2015",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k48: countries reporting 2015",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k48: countries reporting 2025",
+    "value": "40"
+   },
+   {
+    "fact": "c28-2.k49: countries reporting in any year",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k49: countries reporting 2015",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k49: countries reporting 2015",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k49: countries reporting 2024",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k50: countries reporting in any year",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k50: countries reporting 2015",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k50: countries reporting 2015",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k50: countries reporting 2023",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k51: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k51: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k51: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k51: countries reporting 2017",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k52: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k52: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k52: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k52: countries reporting 2017",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k53: countries reporting in any year",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k53: countries reporting 2018",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k53: countries reporting 2022",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k54: countries reporting in any year",
+    "value": "83"
+   },
+   {
+    "fact": "c28-2.k54: countries reporting 2011",
+    "value": "83"
+   },
+   {
+    "fact": "c28-2.k55: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k55: countries reporting 2009",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k56: countries reporting in any year",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k56: countries reporting 2018",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k56: countries reporting 2022",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k57: countries reporting in any year",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k57: countries reporting 2015",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k57: countries reporting 2015",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k57: countries reporting 2023",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k58: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k58: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k58: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k58: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k59: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k59: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k59: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k59: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k60: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k60: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k60: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k60: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k61: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k61: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k61: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k61: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k62: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k62: countries reporting 2015",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k62: countries reporting 2015",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k62: countries reporting 2024",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k63: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k63: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k63: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k63: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k64: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k64: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k64: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k64: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k65: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k65: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k65: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k65: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k66: countries reporting in any year",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k66: countries reporting 2015",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k66: countries reporting 2015",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k66: countries reporting 2024",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k67: countries reporting in any year",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k67: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k67: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k67: countries reporting 2024",
+    "value": "188"
+   },
+   {
+    "fact": "c28-2.k68: countries reporting in any year",
+    "value": "100"
+   },
+   {
+    "fact": "c28-2.k68: countries reporting 2015",
+    "value": "100"
+   },
+   {
+    "fact": "c28-2.k68: countries reporting 2015",
+    "value": "100"
+   },
+   {
+    "fact": "c28-2.k68: countries reporting 2024",
+    "value": "96"
+   },
+   {
+    "fact": "c28-2.k69: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k69: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k69: countries reporting 2015",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k69: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k70: countries reporting in any year",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k70: countries reporting 2018",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k70: countries reporting 2022",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k71: countries reporting in any year",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k71: countries reporting 2018",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k71: countries reporting 2022",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k72: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k72: countries reporting 2022",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k72: countries reporting 2022",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k73: countries reporting in any year",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k73: countries reporting 2015",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k73: countries reporting 2015",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k73: countries reporting 2025",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k74: countries reporting in any year",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k74: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k74: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k74: countries reporting 2024",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k75: countries reporting in any year",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k75: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k75: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k75: countries reporting 2024",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k76: countries reporting in any year",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k76: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k76: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k76: countries reporting 2024",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k77: countries reporting in any year",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k77: countries reporting 2015",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k77: countries reporting 2015",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k77: countries reporting 2022",
+    "value": "175"
+   },
+   {
+    "fact": "c28-2.k78: countries reporting in any year",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k78: countries reporting 2015",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k78: countries reporting 2016",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k78: countries reporting 2022",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k79: countries reporting in any year",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k79: countries reporting 2015",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k79: countries reporting 2015",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k79: countries reporting 2022",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k80: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k80: countries reporting 2015",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k80: countries reporting 2015",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k80: countries reporting 2022",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k81: countries reporting in any year",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k81: countries reporting 2015",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k81: countries reporting 2015",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k81: countries reporting 2022",
+    "value": "175"
+   },
+   {
+    "fact": "c28-2.k82: countries reporting in any year",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k82: countries reporting 2015",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k82: countries reporting 2021",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k82: countries reporting 2025",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k83: countries reporting in any year",
+    "value": "174"
+   },
+   {
+    "fact": "c28-2.k83: countries reporting 2015",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k83: countries reporting 2024",
+    "value": "174"
+   },
+   {
+    "fact": "c28-2.k83: countries reporting 2025",
+    "value": "174"
+   },
+   {
+    "fact": "c28-2.k84: countries reporting in any year",
+    "value": "154"
+   },
+   {
+    "fact": "c28-2.k84: countries reporting 2015",
+    "value": "136"
+   },
+   {
+    "fact": "c28-2.k84: countries reporting 2018",
+    "value": "148"
+   },
+   {
+    "fact": "c28-2.k84: countries reporting 2025",
+    "value": "90"
+   },
+   {
+    "fact": "c28-2.k85: countries reporting in any year",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k85: countries reporting 2015",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k85: countries reporting 2015",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k85: countries reporting 2024",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k86: countries reporting in any year",
+    "value": "152"
+   },
+   {
+    "fact": "c28-2.k86: countries reporting 2015",
+    "value": "134"
+   },
+   {
+    "fact": "c28-2.k86: countries reporting 2018",
+    "value": "143"
+   },
+   {
+    "fact": "c28-2.k86: countries reporting 2025",
+    "value": "89"
+   },
+   {
+    "fact": "c28-2.k87: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k87: countries reporting 2015",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k87: countries reporting 2015",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k87: countries reporting 2024",
+    "value": "153"
+   },
+   {
+    "fact": "c28-2.k88: countries reporting in any year",
+    "value": "154"
+   },
+   {
+    "fact": "c28-2.k88: countries reporting 2015",
+    "value": "147"
+   },
+   {
+    "fact": "c28-2.k88: countries reporting 2018",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k88: countries reporting 2025",
+    "value": "111"
+   },
+   {
+    "fact": "c28-2.k89: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k89: countries reporting 2015",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k89: countries reporting 2015",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k89: countries reporting 2025",
+    "value": "169"
+   },
+   {
+    "fact": "c28-2.k90: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k90: countries reporting 2015",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k90: countries reporting 2015",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k90: countries reporting 2025",
+    "value": "169"
+   },
+   {
+    "fact": "c28-2.k91: countries reporting in any year",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k91: countries reporting 2015",
+    "value": "175"
+   },
+   {
+    "fact": "c28-2.k91: countries reporting 2016",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k91: countries reporting 2025",
+    "value": "100"
+   },
+   {
+    "fact": "c28-2.k92: countries reporting in any year",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k92: countries reporting 2017",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k92: countries reporting 2024",
+    "value": "138"
+   },
+   {
+    "fact": "c28-2.k93: countries reporting in any year",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k93: countries reporting 2017",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k93: countries reporting 2024",
+    "value": "138"
+   },
+   {
+    "fact": "c28-2.k94: countries reporting in any year",
+    "value": "159"
+   },
+   {
+    "fact": "c28-2.k94: countries reporting 2017",
+    "value": "143"
+   },
+   {
+    "fact": "c28-2.k94: countries reporting 2024",
+    "value": "139"
+   },
+   {
+    "fact": "c28-2.k95: countries reporting in any year",
+    "value": "159"
+   },
+   {
+    "fact": "c28-2.k95: countries reporting 2017",
+    "value": "143"
+   },
+   {
+    "fact": "c28-2.k95: countries reporting 2024",
+    "value": "139"
+   },
+   {
+    "fact": "c28-2.k96: countries reporting in any year",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k96: countries reporting 2017",
+    "value": "144"
+   },
+   {
+    "fact": "c28-2.k96: countries reporting 2024",
+    "value": "139"
+   },
+   {
+    "fact": "c28-2.k97: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k97: countries reporting 2015",
+    "value": "102"
+   },
+   {
+    "fact": "c28-2.k97: countries reporting 2015",
+    "value": "102"
+   },
+   {
+    "fact": "c28-2.k97: countries reporting 2024",
+    "value": "30"
+   },
+   {
+    "fact": "c28-2.k98: countries reporting in any year",
+    "value": "154"
+   },
+   {
+    "fact": "c28-2.k98: countries reporting 2015",
+    "value": "141"
+   },
+   {
+    "fact": "c28-2.k98: countries reporting 2015",
+    "value": "141"
+   },
+   {
+    "fact": "c28-2.k98: countries reporting 2024",
+    "value": "92"
+   },
+   {
+    "fact": "c28-2.k99: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k99: countries reporting 2015",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k99: countries reporting 2015",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k99: countries reporting 2024",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k100: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k100: countries reporting 2015",
+    "value": "144"
+   },
+   {
+    "fact": "c28-2.k100: countries reporting 2015",
+    "value": "144"
+   },
+   {
+    "fact": "c28-2.k100: countries reporting 2024",
+    "value": "94"
+   },
+   {
+    "fact": "c28-2.k101: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k101: countries reporting 2015",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k101: countries reporting 2015",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k101: countries reporting 2024",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k102: countries reporting in any year",
+    "value": "153"
+   },
+   {
+    "fact": "c28-2.k102: countries reporting 2015",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k102: countries reporting 2015",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k102: countries reporting 2024",
+    "value": "92"
+   },
+   {
+    "fact": "c28-2.k103: countries reporting in any year",
+    "value": "154"
+   },
+   {
+    "fact": "c28-2.k103: countries reporting 2015",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k103: countries reporting 2015",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k103: countries reporting 2024",
+    "value": "91"
+   },
+   {
+    "fact": "c28-2.k104: countries reporting in any year",
+    "value": "157"
+   },
+   {
+    "fact": "c28-2.k104: countries reporting 2015",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k104: countries reporting 2015",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k104: countries reporting 2024",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k105: countries reporting in any year",
+    "value": "152"
+   },
+   {
+    "fact": "c28-2.k105: countries reporting 2015",
+    "value": "139"
+   },
+   {
+    "fact": "c28-2.k105: countries reporting 2017",
+    "value": "140"
+   },
+   {
+    "fact": "c28-2.k105: countries reporting 2024",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k106: countries reporting in any year",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k106: countries reporting 2025",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k106: countries reporting 2025",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k107: countries reporting in any year",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k107: countries reporting 2025",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k107: countries reporting 2025",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k108: countries reporting in any year",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k108: countries reporting 2025",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k108: countries reporting 2025",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k109: countries reporting in any year",
+    "value": "170"
+   },
+   {
+    "fact": "c28-2.k109: countries reporting 2015",
+    "value": "154"
+   },
+   {
+    "fact": "c28-2.k109: countries reporting 2016",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k109: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c28-2.k110: countries reporting in any year",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k110: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k110: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k110: countries reporting 2025",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k111: countries reporting in any year",
+    "value": "207"
+   },
+   {
+    "fact": "c28-2.k111: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k111: countries reporting 2019",
+    "value": "207"
+   },
+   {
+    "fact": "c28-2.k111: countries reporting 2025",
+    "value": "207"
+   },
+   {
+    "fact": "c28-2.k112: countries reporting in any year",
+    "value": "207"
+   },
+   {
+    "fact": "c28-2.k112: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k112: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k112: countries reporting 2025",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k113: countries reporting in any year",
+    "value": "100"
+   },
+   {
+    "fact": "c28-2.k113: countries reporting 2025",
+    "value": "100"
+   },
+   {
+    "fact": "c28-2.k113: countries reporting 2025",
+    "value": "100"
+   },
+   {
+    "fact": "c28-2.k114: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k114: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k114: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k114: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k115: countries reporting in any year",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k115: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k115: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k115: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k116: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k116: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k116: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k116: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k117: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k117: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k117: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k117: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k118: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k118: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k118: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k118: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k119: countries reporting in any year",
+    "value": "160"
+   },
+   {
+    "fact": "c28-2.k119: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k119: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k120: countries reporting in any year",
+    "value": "171"
+   },
+   {
+    "fact": "c28-2.k120: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k120: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k120: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k121: countries reporting in any year",
+    "value": "171"
+   },
+   {
+    "fact": "c28-2.k121: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k121: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k121: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k122: countries reporting in any year",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k122: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k122: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k123: countries reporting in any year",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k123: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k123: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k123: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k124: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k124: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k124: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k124: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k125: countries reporting in any year",
+    "value": "114"
+   },
+   {
+    "fact": "c28-2.k125: countries reporting 2015",
+    "value": "31"
+   },
+   {
+    "fact": "c28-2.k125: countries reporting 2023",
+    "value": "53"
+   },
+   {
+    "fact": "c28-2.k125: countries reporting 2024",
+    "value": "46"
+   },
+   {
+    "fact": "c28-2.k126: countries reporting in any year",
+    "value": "91"
+   },
+   {
+    "fact": "c28-2.k126: countries reporting 2015",
+    "value": "76"
+   },
+   {
+    "fact": "c28-2.k126: countries reporting 2025",
+    "value": "78"
+   },
+   {
+    "fact": "c28-2.k126: countries reporting 2025",
+    "value": "78"
+   },
+   {
+    "fact": "c28-2.k127: countries reporting in any year",
+    "value": "91"
+   },
+   {
+    "fact": "c28-2.k127: countries reporting 2015",
+    "value": "76"
+   },
+   {
+    "fact": "c28-2.k127: countries reporting 2025",
+    "value": "78"
+   },
+   {
+    "fact": "c28-2.k127: countries reporting 2025",
+    "value": "78"
+   },
+   {
+    "fact": "c28-2.k128: countries reporting in any year",
+    "value": "188"
+   },
+   {
+    "fact": "c28-2.k128: countries reporting 2024",
+    "value": "188"
+   },
+   {
+    "fact": "c28-2.k128: countries reporting 2024",
+    "value": "188"
+   },
+   {
+    "fact": "c28-2.k129: countries reporting in any year",
+    "value": "175"
+   },
+   {
+    "fact": "c28-2.k129: countries reporting 2015",
+    "value": "141"
+   },
+   {
+    "fact": "c28-2.k129: countries reporting 2019",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k129: countries reporting 2023",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k130: countries reporting in any year",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k130: countries reporting 2015",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k130: countries reporting 2018",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k130: countries reporting 2023",
+    "value": "149"
+   },
+   {
+    "fact": "c28-2.k131: countries reporting in any year",
+    "value": "110"
+   },
+   {
+    "fact": "c28-2.k131: countries reporting 2015",
+    "value": "70"
+   },
+   {
+    "fact": "c28-2.k131: countries reporting 2015",
+    "value": "70"
+   },
+   {
+    "fact": "c28-2.k131: countries reporting 2021",
+    "value": "50"
+   },
+   {
+    "fact": "c28-2.k132: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k132: countries reporting 2015",
+    "value": "207"
+   },
+   {
+    "fact": "c28-2.k132: countries reporting 2022",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k132: countries reporting 2024",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k133: countries reporting in any year",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k133: countries reporting 2015",
+    "value": "202"
+   },
+   {
+    "fact": "c28-2.k133: countries reporting 2022",
+    "value": "206"
+   },
+   {
+    "fact": "c28-2.k133: countries reporting 2024",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k134: countries reporting in any year",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k134: countries reporting 2015",
+    "value": "202"
+   },
+   {
+    "fact": "c28-2.k134: countries reporting 2022",
+    "value": "206"
+   },
+   {
+    "fact": "c28-2.k134: countries reporting 2024",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k135: countries reporting in any year",
+    "value": "137"
+   },
+   {
+    "fact": "c28-2.k135: countries reporting 2015",
+    "value": "78"
+   },
+   {
+    "fact": "c28-2.k135: countries reporting 2017",
+    "value": "92"
+   },
+   {
+    "fact": "c28-2.k135: countries reporting 2025",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k136: countries reporting in any year",
+    "value": "137"
+   },
+   {
+    "fact": "c28-2.k136: countries reporting 2015",
+    "value": "78"
+   },
+   {
+    "fact": "c28-2.k136: countries reporting 2017",
+    "value": "92"
+   },
+   {
+    "fact": "c28-2.k136: countries reporting 2025",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k137: countries reporting in any year",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k137: countries reporting 2015",
+    "value": "201"
+   },
+   {
+    "fact": "c28-2.k137: countries reporting 2016",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k137: countries reporting 2025",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k138: countries reporting in any year",
+    "value": "169"
+   },
+   {
+    "fact": "c28-2.k138: countries reporting 2016",
+    "value": "159"
+   },
+   {
+    "fact": "c28-2.k138: countries reporting 2022",
+    "value": "138"
+   },
+   {
+    "fact": "c28-2.k139: countries reporting in any year",
+    "value": "169"
+   },
+   {
+    "fact": "c28-2.k139: countries reporting 2016",
+    "value": "159"
+   },
+   {
+    "fact": "c28-2.k139: countries reporting 2022",
+    "value": "138"
+   },
+   {
+    "fact": "c28-2.k140: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k140: countries reporting 2015",
+    "value": "120"
+   },
+   {
+    "fact": "c28-2.k140: countries reporting 2019",
+    "value": "132"
+   },
+   {
+    "fact": "c28-2.k140: countries reporting 2025",
+    "value": "110"
+   },
+   {
+    "fact": "c28-2.k141: countries reporting in any year",
+    "value": "99"
+   },
+   {
+    "fact": "c28-2.k141: countries reporting 2015",
+    "value": "45"
+   },
+   {
+    "fact": "c28-2.k141: countries reporting 2022",
+    "value": "54"
+   },
+   {
+    "fact": "c28-2.k141: countries reporting 2025",
+    "value": "43"
+   },
+   {
+    "fact": "c28-2.k142: countries reporting in any year",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k142: countries reporting 2015",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k142: countries reporting 2015",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k142: countries reporting 2025",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k143: countries reporting in any year",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k143: countries reporting 2015",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k143: countries reporting 2015",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k143: countries reporting 2025",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k144: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k144: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k144: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k144: countries reporting 2025",
+    "value": "136"
+   },
+   {
+    "fact": "c28-2.k145: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k145: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k145: countries reporting 2017",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k145: countries reporting 2025",
+    "value": "132"
+   },
+   {
+    "fact": "c28-2.k146: countries reporting in any year",
+    "value": "207"
+   },
+   {
+    "fact": "c28-2.k146: countries reporting 2015",
+    "value": "204"
+   },
+   {
+    "fact": "c28-2.k146: countries reporting 2015",
+    "value": "204"
+   },
+   {
+    "fact": "c28-2.k146: countries reporting 2025",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k147: countries reporting in any year",
+    "value": "153"
+   },
+   {
+    "fact": "c28-2.k147: countries reporting 2015",
+    "value": "153"
+   },
+   {
+    "fact": "c28-2.k147: countries reporting 2015",
+    "value": "153"
+   },
+   {
+    "fact": "c28-2.k147: countries reporting 2024",
+    "value": "152"
+   },
+   {
+    "fact": "c28-2.k148: countries reporting in any year",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k148: countries reporting 2015",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k148: countries reporting 2015",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k148: countries reporting 2021",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k149: countries reporting in any year",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k149: countries reporting 2015",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k149: countries reporting 2015",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k149: countries reporting 2021",
+    "value": "169"
+   },
+   {
+    "fact": "c28-2.k150: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k150: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k150: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k150: countries reporting 2025",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k151: countries reporting in any year",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k151: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k151: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k151: countries reporting 2025",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k152: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k152: countries reporting 2015",
+    "value": "211"
+   },
+   {
+    "fact": "c28-2.k152: countries reporting 2015",
+    "value": "211"
+   },
+   {
+    "fact": "c28-2.k152: countries reporting 2025",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k153: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k153: countries reporting 2015",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k153: countries reporting 2015",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k153: countries reporting 2025",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k154: countries reporting in any year",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k154: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k154: countries reporting 2015",
+    "value": "212"
+   },
+   {
+    "fact": "c28-2.k154: countries reporting 2025",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k155: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k155: countries reporting 2015",
+    "value": "211"
+   },
+   {
+    "fact": "c28-2.k155: countries reporting 2015",
+    "value": "211"
+   },
+   {
+    "fact": "c28-2.k155: countries reporting 2025",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k156: countries reporting in any year",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k156: countries reporting 2015",
+    "value": "197"
+   },
+   {
+    "fact": "c28-2.k156: countries reporting 2015",
+    "value": "197"
+   },
+   {
+    "fact": "c28-2.k156: countries reporting 2021",
+    "value": "190"
+   },
+   {
+    "fact": "c28-2.k157: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k157: countries reporting 2015",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k157: countries reporting 2015",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k157: countries reporting 2021",
+    "value": "197"
+   },
+   {
+    "fact": "c28-2.k158: countries reporting in any year",
+    "value": "162"
+   },
+   {
+    "fact": "c28-2.k158: countries reporting 2015",
+    "value": "48"
+   },
+   {
+    "fact": "c28-2.k158: countries reporting 2019",
+    "value": "61"
+   },
+   {
+    "fact": "c28-2.k158: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c28-2.k159: countries reporting in any year",
+    "value": "160"
+   },
+   {
+    "fact": "c28-2.k159: countries reporting 2015",
+    "value": "48"
+   },
+   {
+    "fact": "c28-2.k159: countries reporting 2019",
+    "value": "62"
+   },
+   {
+    "fact": "c28-2.k159: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c28-2.k160: countries reporting in any year",
+    "value": "159"
+   },
+   {
+    "fact": "c28-2.k160: countries reporting 2015",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k160: countries reporting 2019",
+    "value": "58"
+   },
+   {
+    "fact": "c28-2.k160: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c28-2.k161: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k161: countries reporting 2015",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k161: countries reporting 2019",
+    "value": "58"
+   },
+   {
+    "fact": "c28-2.k161: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c28-2.k162: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k162: countries reporting 2015",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k162: countries reporting 2019",
+    "value": "56"
+   },
+   {
+    "fact": "c28-2.k162: countries reporting 2024",
+    "value": "29"
+   },
+   {
+    "fact": "c28-2.k163: countries reporting in any year",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k163: countries reporting 2015",
+    "value": "170"
+   },
+   {
+    "fact": "c28-2.k163: countries reporting 2015",
+    "value": "170"
+   },
+   {
+    "fact": "c28-2.k163: countries reporting 2022",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k164: countries reporting in any year",
+    "value": "198"
+   },
+   {
+    "fact": "c28-2.k164: countries reporting 2015",
+    "value": "139"
+   },
+   {
+    "fact": "c28-2.k164: countries reporting 2015",
+    "value": "139"
+   },
+   {
+    "fact": "c28-2.k164: countries reporting 2022",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k165: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k165: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k165: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k165: countries reporting 2025",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k166: countries reporting in any year",
+    "value": "125"
+   },
+   {
+    "fact": "c28-2.k166: countries reporting 2015",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k166: countries reporting 2021",
+    "value": "53"
+   },
+   {
+    "fact": "c28-2.k166: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k167: countries reporting in any year",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k167: countries reporting 2015",
+    "value": "164"
+   },
+   {
+    "fact": "c28-2.k167: countries reporting 2015",
+    "value": "164"
+   },
+   {
+    "fact": "c28-2.k167: countries reporting 2022",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k168: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k168: countries reporting 2015",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k168: countries reporting 2015",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k168: countries reporting 2022",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k169: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k169: countries reporting 2015",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k169: countries reporting 2015",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k169: countries reporting 2022",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k170: countries reporting in any year",
+    "value": "144"
+   },
+   {
+    "fact": "c28-2.k170: countries reporting 2015",
+    "value": "74"
+   },
+   {
+    "fact": "c28-2.k170: countries reporting 2020",
+    "value": "78"
+   },
+   {
+    "fact": "c28-2.k170: countries reporting 2025",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k171: countries reporting in any year",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k171: countries reporting 2015",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k171: countries reporting 2017",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k171: countries reporting 2025",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k172: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k172: countries reporting 2015",
+    "value": "132"
+   },
+   {
+    "fact": "c28-2.k172: countries reporting 2016",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k172: countries reporting 2025",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k173: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k173: countries reporting 2015",
+    "value": "132"
+   },
+   {
+    "fact": "c28-2.k173: countries reporting 2016",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k173: countries reporting 2025",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k174: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k174: countries reporting 2015",
+    "value": "133"
+   },
+   {
+    "fact": "c28-2.k174: countries reporting 2016",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k174: countries reporting 2025",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k175: countries reporting in any year",
+    "value": "197"
+   },
+   {
+    "fact": "c28-2.k175: countries reporting 2015",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k175: countries reporting 2015",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k175: countries reporting 2019",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k176: countries reporting in any year",
+    "value": "167"
+   },
+   {
+    "fact": "c28-2.k176: countries reporting 2015",
+    "value": "85"
+   },
+   {
+    "fact": "c28-2.k176: countries reporting 2017",
+    "value": "89"
+   },
+   {
+    "fact": "c28-2.k176: countries reporting 2019",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k177: countries reporting in any year",
+    "value": "156"
+   },
+   {
+    "fact": "c28-2.k177: countries reporting 2015",
+    "value": "85"
+   },
+   {
+    "fact": "c28-2.k177: countries reporting 2021",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k177: countries reporting 2025",
+    "value": "13"
+   },
+   {
+    "fact": "c28-2.k178: countries reporting in any year",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k178: countries reporting 2015",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k178: countries reporting 2023",
+    "value": "156"
+   },
+   {
+    "fact": "c28-2.k178: countries reporting 2025",
+    "value": "14"
+   },
+   {
+    "fact": "c28-2.k179: countries reporting in any year",
+    "value": "198"
+   },
+   {
+    "fact": "c28-2.k179: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k179: countries reporting 2017",
+    "value": "148"
+   },
+   {
+    "fact": "c28-2.k179: countries reporting 2025",
+    "value": "12"
+   },
+   {
+    "fact": "c28-2.k180: countries reporting in any year",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k180: countries reporting 2015",
+    "value": "107"
+   },
+   {
+    "fact": "c28-2.k180: countries reporting 2016",
+    "value": "113"
+   },
+   {
+    "fact": "c28-2.k180: countries reporting 2025",
+    "value": "8"
+   },
+   {
+    "fact": "c28-2.k181: countries reporting in any year",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k181: countries reporting 2015",
+    "value": "107"
+   },
+   {
+    "fact": "c28-2.k181: countries reporting 2016",
+    "value": "113"
+   },
+   {
+    "fact": "c28-2.k181: countries reporting 2025",
+    "value": "8"
+   },
+   {
+    "fact": "c28-2.k182: countries reporting in any year",
+    "value": "197"
+   },
+   {
+    "fact": "c28-2.k182: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k182: countries reporting 2021",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k182: countries reporting 2025",
+    "value": "12"
+   },
+   {
+    "fact": "c28-2.k183: countries reporting in any year",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k183: countries reporting 2015",
+    "value": "125"
+   },
+   {
+    "fact": "c28-2.k183: countries reporting 2019",
+    "value": "137"
+   },
+   {
+    "fact": "c28-2.k183: countries reporting 2025",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k184: countries reporting in any year",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k184: countries reporting 2015",
+    "value": "125"
+   },
+   {
+    "fact": "c28-2.k184: countries reporting 2016",
+    "value": "137"
+   },
+   {
+    "fact": "c28-2.k184: countries reporting 2025",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k185: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k185: countries reporting 2015",
+    "value": "126"
+   },
+   {
+    "fact": "c28-2.k185: countries reporting 2019",
+    "value": "137"
+   },
+   {
+    "fact": "c28-2.k185: countries reporting 2025",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k186: countries reporting in any year",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k186: countries reporting 2015",
+    "value": "116"
+   },
+   {
+    "fact": "c28-2.k186: countries reporting 2015",
+    "value": "116"
+   },
+   {
+    "fact": "c28-2.k186: countries reporting 2019",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k187: countries reporting in any year",
+    "value": "150"
+   },
+   {
+    "fact": "c28-2.k187: countries reporting 2015",
+    "value": "67"
+   },
+   {
+    "fact": "c28-2.k187: countries reporting 2023",
+    "value": "80"
+   },
+   {
+    "fact": "c28-2.k187: countries reporting 2025",
+    "value": "8"
+   },
+   {
+    "fact": "c28-2.k188: countries reporting in any year",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k188: countries reporting 2015",
+    "value": "108"
+   },
+   {
+    "fact": "c28-2.k188: countries reporting 2017",
+    "value": "118"
+   },
+   {
+    "fact": "c28-2.k188: countries reporting 2025",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k189: countries reporting in any year",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k189: countries reporting 2015",
+    "value": "108"
+   },
+   {
+    "fact": "c28-2.k189: countries reporting 2017",
+    "value": "118"
+   },
+   {
+    "fact": "c28-2.k189: countries reporting 2025",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k190: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k190: countries reporting 2015",
+    "value": "135"
+   },
+   {
+    "fact": "c28-2.k190: countries reporting 2021",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k190: countries reporting 2025",
+    "value": "12"
+   },
+   {
+    "fact": "c28-2.k191: countries reporting in any year",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k191: countries reporting 2015",
+    "value": "94"
+   },
+   {
+    "fact": "c28-2.k191: countries reporting 2022",
+    "value": "104"
+   },
+   {
+    "fact": "c28-2.k191: countries reporting 2025",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k192: countries reporting in any year",
+    "value": "195"
+   },
+   {
+    "fact": "c28-2.k192: countries reporting 2015",
+    "value": "147"
+   },
+   {
+    "fact": "c28-2.k192: countries reporting 2015",
+    "value": "147"
+   },
+   {
+    "fact": "c28-2.k192: countries reporting 2025",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k193: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k193: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k193: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k193: countries reporting 2025",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k194: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k194: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k194: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k194: countries reporting 2025",
+    "value": "9"
+   },
+   {
+    "fact": "c28-2.k195: countries reporting in any year",
+    "value": "165"
+   },
+   {
+    "fact": "c28-2.k195: countries reporting 2015",
+    "value": "82"
+   },
+   {
+    "fact": "c28-2.k195: countries reporting 2015",
+    "value": "82"
+   },
+   {
+    "fact": "c28-2.k195: countries reporting 2019",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k196: countries reporting in any year",
+    "value": "167"
+   },
+   {
+    "fact": "c28-2.k196: countries reporting 2015",
+    "value": "84"
+   },
+   {
+    "fact": "c28-2.k196: countries reporting 2015",
+    "value": "84"
+   },
+   {
+    "fact": "c28-2.k196: countries reporting 2019",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k197: countries reporting in any year",
+    "value": "174"
+   },
+   {
+    "fact": "c28-2.k197: countries reporting 2015",
+    "value": "88"
+   },
+   {
+    "fact": "c28-2.k197: countries reporting 2015",
+    "value": "88"
+   },
+   {
+    "fact": "c28-2.k197: countries reporting 2019",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k198: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k198: countries reporting 2015",
+    "value": "159"
+   },
+   {
+    "fact": "c28-2.k198: countries reporting 2017",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k198: countries reporting 2025",
+    "value": "60"
+   },
+   {
+    "fact": "c28-2.k199: countries reporting in any year",
+    "value": "200"
+   },
+   {
+    "fact": "c28-2.k199: countries reporting 2015",
+    "value": "164"
+   },
+   {
+    "fact": "c28-2.k199: countries reporting 2017",
+    "value": "171"
+   },
+   {
+    "fact": "c28-2.k199: countries reporting 2025",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k200: countries reporting in any year",
+    "value": "70"
+   },
+   {
+    "fact": "c28-2.k200: countries reporting 2015",
+    "value": "8"
+   },
+   {
+    "fact": "c28-2.k200: countries reporting 2016",
+    "value": "12"
+   },
+   {
+    "fact": "c28-2.k200: countries reporting 2023",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k201: countries reporting in any year",
+    "value": "81"
+   },
+   {
+    "fact": "c28-2.k201: countries reporting 2015",
+    "value": "5"
+   },
+   {
+    "fact": "c28-2.k201: countries reporting 2018",
+    "value": "15"
+   },
+   {
+    "fact": "c28-2.k201: countries reporting 2024",
+    "value": "5"
+   },
+   {
+    "fact": "c28-2.k202: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k202: countries reporting 2015",
+    "value": "189"
+   },
+   {
+    "fact": "c28-2.k202: countries reporting 2016",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k202: countries reporting 2025",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k203: countries reporting in any year",
+    "value": "106"
+   },
+   {
+    "fact": "c28-2.k203: countries reporting 2015",
+    "value": "8"
+   },
+   {
+    "fact": "c28-2.k203: countries reporting 2016",
+    "value": "14"
+   },
+   {
+    "fact": "c28-2.k203: countries reporting 2017",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k204: countries reporting in any year",
+    "value": "72"
+   },
+   {
+    "fact": "c28-2.k204: countries reporting 2015",
+    "value": "8"
+   },
+   {
+    "fact": "c28-2.k204: countries reporting 2016",
+    "value": "12"
+   },
+   {
+    "fact": "c28-2.k204: countries reporting 2024",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k205: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k205: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k205: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k205: countries reporting 2020",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k206: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k206: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k206: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k206: countries reporting 2020",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k207: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k207: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k207: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k207: countries reporting 2020",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k208: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k208: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k208: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k208: countries reporting 2023",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k209: countries reporting in any year",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k209: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k209: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k209: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k210: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k210: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k210: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k210: countries reporting 2024",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k211: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k211: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k211: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k211: countries reporting 2024",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k212: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k212: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k212: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k212: countries reporting 2024",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k213: countries reporting in any year",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k213: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k213: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k213: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k214: countries reporting in any year",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k214: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k214: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k214: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k215: countries reporting in any year",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k215: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k215: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k215: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k216: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k216: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k216: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k216: countries reporting 2024",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k217: countries reporting in any year",
+    "value": "73"
+   },
+   {
+    "fact": "c28-2.k217: countries reporting 2015",
+    "value": "8"
+   },
+   {
+    "fact": "c28-2.k217: countries reporting 2016",
+    "value": "12"
+   },
+   {
+    "fact": "c28-2.k217: countries reporting 2024",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k218: countries reporting in any year",
+    "value": "174"
+   },
+   {
+    "fact": "c28-2.k218: countries reporting 2015",
+    "value": "173"
+   },
+   {
+    "fact": "c28-2.k218: countries reporting 2016",
+    "value": "174"
+   },
+   {
+    "fact": "c28-2.k218: countries reporting 2024",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k219: countries reporting in any year",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k219: countries reporting 2015",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k219: countries reporting 2015",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k219: countries reporting 2024",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k220: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k220: countries reporting 2015",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k220: countries reporting 2016",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k220: countries reporting 2024",
+    "value": "202"
+   },
+   {
+    "fact": "c28-2.k221: countries reporting in any year",
+    "value": "85"
+   },
+   {
+    "fact": "c28-2.k221: countries reporting 2015",
+    "value": "84"
+   },
+   {
+    "fact": "c28-2.k221: countries reporting 2016",
+    "value": "85"
+   },
+   {
+    "fact": "c28-2.k221: countries reporting 2024",
+    "value": "83"
+   },
+   {
+    "fact": "c28-2.k222: countries reporting in any year",
+    "value": "104"
+   },
+   {
+    "fact": "c28-2.k222: countries reporting 2015",
+    "value": "104"
+   },
+   {
+    "fact": "c28-2.k222: countries reporting 2015",
+    "value": "104"
+   },
+   {
+    "fact": "c28-2.k222: countries reporting 2024",
+    "value": "102"
+   },
+   {
+    "fact": "c28-2.k223: countries reporting in any year",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k223: countries reporting 2015",
+    "value": "150"
+   },
+   {
+    "fact": "c28-2.k223: countries reporting 2016",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k223: countries reporting 2024",
+    "value": "148"
+   },
+   {
+    "fact": "c28-2.k224: countries reporting in any year",
+    "value": "147"
+   },
+   {
+    "fact": "c28-2.k224: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k224: countries reporting 2016",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k224: countries reporting 2024",
+    "value": "139"
+   },
+   {
+    "fact": "c28-2.k225: countries reporting in any year",
+    "value": "137"
+   },
+   {
+    "fact": "c28-2.k225: countries reporting 2015",
+    "value": "137"
+   },
+   {
+    "fact": "c28-2.k225: countries reporting 2015",
+    "value": "137"
+   },
+   {
+    "fact": "c28-2.k225: countries reporting 2024",
+    "value": "131"
+   },
+   {
+    "fact": "c28-2.k226: countries reporting in any year",
+    "value": "64"
+   },
+   {
+    "fact": "c28-2.k226: countries reporting 2015",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k226: countries reporting 2016",
+    "value": "6"
+   },
+   {
+    "fact": "c28-2.k226: countries reporting 2016",
+    "value": "6"
+   },
+   {
+    "fact": "c28-2.k227: countries reporting in any year",
+    "value": "107"
+   },
+   {
+    "fact": "c28-2.k227: countries reporting 2015",
+    "value": "107"
+   },
+   {
+    "fact": "c28-2.k227: countries reporting 2015",
+    "value": "107"
+   },
+   {
+    "fact": "c28-2.k227: countries reporting 2024",
+    "value": "105"
+   },
+   {
+    "fact": "c28-2.k228: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k228: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k228: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k228: countries reporting 2023",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k229: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k229: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k229: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k229: countries reporting 2023",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k230: countries reporting in any year",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k230: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k230: countries reporting 2015",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k230: countries reporting 2023",
+    "value": "192"
+   },
+   {
+    "fact": "c28-2.k231: countries reporting in any year",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k231: countries reporting 2015",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k231: countries reporting 2015",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k231: countries reporting 2024",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k232: countries reporting in any year",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k232: countries reporting 2015",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k232: countries reporting 2015",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k232: countries reporting 2024",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k233: countries reporting in any year",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k233: countries reporting 2015",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k233: countries reporting 2015",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k233: countries reporting 2024",
+    "value": "166"
+   },
+   {
+    "fact": "c28-2.k234: countries reporting in any year",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k234: countries reporting 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k234: countries reporting 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k235: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k235: countries reporting 2015",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k235: countries reporting 2015",
+    "value": "213"
+   },
+   {
+    "fact": "c28-2.k235: countries reporting 2024",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k236: countries reporting in any year",
+    "value": "202"
+   },
+   {
+    "fact": "c28-2.k236: countries reporting 2015",
+    "value": "101"
+   },
+   {
+    "fact": "c28-2.k236: countries reporting 2015",
+    "value": "101"
+   },
+   {
+    "fact": "c28-2.k236: countries reporting 2022",
+    "value": "3"
+   },
+   {
+    "fact": "c28-2.k237: countries reporting in any year",
+    "value": "30"
+   },
+   {
+    "fact": "c28-2.k237: countries reporting 2015",
+    "value": "3"
+   },
+   {
+    "fact": "c28-2.k237: countries reporting 2018",
+    "value": "6"
+   },
+   {
+    "fact": "c28-2.k237: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k238: countries reporting in any year",
+    "value": "120"
+   },
+   {
+    "fact": "c28-2.k238: countries reporting 2015",
+    "value": "103"
+   },
+   {
+    "fact": "c28-2.k238: countries reporting 2019",
+    "value": "113"
+   },
+   {
+    "fact": "c28-2.k238: countries reporting 2024",
+    "value": "91"
+   },
+   {
+    "fact": "c28-2.k239: countries reporting in any year",
+    "value": "160"
+   },
+   {
+    "fact": "c28-2.k239: countries reporting 2015",
+    "value": "31"
+   },
+   {
+    "fact": "c28-2.k239: countries reporting 2018",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k239: countries reporting 2024",
+    "value": "6"
+   },
+   {
+    "fact": "c28-2.k240: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k240: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k240: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k240: countries reporting 2023",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k241: countries reporting in any year",
+    "value": "171"
+   },
+   {
+    "fact": "c28-2.k241: countries reporting 2015",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k241: countries reporting 2016",
+    "value": "170"
+   },
+   {
+    "fact": "c28-2.k241: countries reporting 2024",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k242: countries reporting in any year",
+    "value": "214"
+   },
+   {
+    "fact": "c28-2.k242: countries reporting 2015",
+    "value": "209"
+   },
+   {
+    "fact": "c28-2.k242: countries reporting 2016",
+    "value": "210"
+   },
+   {
+    "fact": "c28-2.k242: countries reporting 2024",
+    "value": "184"
+   },
+   {
+    "fact": "c28-2.k243: countries reporting in any year",
+    "value": "125"
+   },
+   {
+    "fact": "c28-2.k243: countries reporting 2015",
+    "value": "14"
+   },
+   {
+    "fact": "c28-2.k243: countries reporting 2018",
+    "value": "25"
+   },
+   {
+    "fact": "c28-2.k243: countries reporting 2021",
+    "value": "5"
+   },
+   {
+    "fact": "c28-2.k244: countries reporting in any year",
+    "value": "163"
+   },
+   {
+    "fact": "c28-2.k244: countries reporting 2015",
+    "value": "163"
+   },
+   {
+    "fact": "c28-2.k244: countries reporting 2015",
+    "value": "163"
+   },
+   {
+    "fact": "c28-2.k244: countries reporting 2024",
+    "value": "163"
+   },
+   {
+    "fact": "c28-2.k245: countries reporting in any year",
+    "value": "163"
+   },
+   {
+    "fact": "c28-2.k245: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k245: countries reporting 2018",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k245: countries reporting 2024",
+    "value": "5"
+   },
+   {
+    "fact": "c28-2.k246: countries reporting in any year",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k246: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k246: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k246: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k247: countries reporting in any year",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k247: countries reporting 2015",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k247: countries reporting 2016",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k247: countries reporting 2024",
+    "value": "141"
+   },
+   {
+    "fact": "c28-2.k248: countries reporting in any year",
+    "value": "162"
+   },
+   {
+    "fact": "c28-2.k248: countries reporting 2015",
+    "value": "162"
+   },
+   {
+    "fact": "c28-2.k248: countries reporting 2015",
+    "value": "162"
+   },
+   {
+    "fact": "c28-2.k248: countries reporting 2024",
+    "value": "162"
+   },
+   {
+    "fact": "c28-2.k249: countries reporting in any year",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k249: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k249: countries reporting 2018",
+    "value": "48"
+   },
+   {
+    "fact": "c28-2.k249: countries reporting 2024",
+    "value": "6"
+   },
+   {
+    "fact": "c28-2.k250: countries reporting in any year",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k250: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k250: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k250: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k251: countries reporting in any year",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k251: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k251: countries reporting 2015",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k251: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k252: countries reporting in any year",
+    "value": "190"
+   },
+   {
+    "fact": "c28-2.k252: countries reporting 2015",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k252: countries reporting 2016",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k252: countries reporting 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k253: countries reporting in any year",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k253: countries reporting 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k253: countries reporting 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c28-2.k254: countries reporting in any year",
+    "value": "162"
+   },
+   {
+    "fact": "c28-2.k254: countries reporting 2015",
+    "value": "32"
+   },
+   {
+    "fact": "c28-2.k254: countries reporting 2018",
+    "value": "48"
+   },
+   {
+    "fact": "c28-2.k254: countries reporting 2024",
+    "value": "6"
+   },
+   {
+    "fact": "c28-2.k255: countries reporting in any year",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k255: countries reporting 2015",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k255: countries reporting 2015",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k255: countries reporting 2024",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k256: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k256: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k256: countries reporting 2018",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k256: countries reporting 2024",
+    "value": "22"
+   },
+   {
+    "fact": "c28-2.k257: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k257: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k257: countries reporting 2019",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k257: countries reporting 2024",
+    "value": "22"
+   },
+   {
+    "fact": "c28-2.k258: countries reporting in any year",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k258: countries reporting 2015",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k258: countries reporting 2020",
+    "value": "174"
+   },
+   {
+    "fact": "c28-2.k258: countries reporting 2024",
+    "value": "3"
+   },
+   {
+    "fact": "c28-2.k259: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k259: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k259: countries reporting 2018",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k259: countries reporting 2024",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k260: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k260: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k260: countries reporting 2018",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k260: countries reporting 2024",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k261: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k261: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k261: countries reporting 2018",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k261: countries reporting 2024",
+    "value": "7"
+   },
+   {
+    "fact": "c28-2.k262: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k262: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k262: countries reporting 2018",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k262: countries reporting 2024",
+    "value": "22"
+   },
+   {
+    "fact": "c28-2.k263: countries reporting in any year",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k263: countries reporting 2015",
+    "value": "54"
+   },
+   {
+    "fact": "c28-2.k263: countries reporting 2016",
+    "value": "55"
+   },
+   {
+    "fact": "c28-2.k263: countries reporting 2024",
+    "value": "3"
+   },
+   {
+    "fact": "c28-2.k264: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k264: countries reporting 2015",
+    "value": "53"
+   },
+   {
+    "fact": "c28-2.k264: countries reporting 2015",
+    "value": "53"
+   },
+   {
+    "fact": "c28-2.k264: countries reporting 2024",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k265: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k265: countries reporting 2015",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k265: countries reporting 2015",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k265: countries reporting 2023",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k266: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k266: countries reporting 2015",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k266: countries reporting 2015",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k266: countries reporting 2023",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k267: countries reporting in any year",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k267: countries reporting 2015",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k267: countries reporting 2015",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k267: countries reporting 2023",
+    "value": "193"
+   },
+   {
+    "fact": "c28-2.k268: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k268: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k268: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k268: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k269: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k269: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k269: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k269: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k270: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k270: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k270: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k270: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k271: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k271: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k271: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k271: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k272: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k272: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k272: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k272: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k273: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k273: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k273: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k273: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k274: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k274: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k274: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k274: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k275: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k275: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k275: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k275: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k276: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k276: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k276: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k276: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k277: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k277: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k277: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k277: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k278: countries reporting in any year",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k278: countries reporting 2015",
+    "value": "74"
+   },
+   {
+    "fact": "c28-2.k278: countries reporting 2018",
+    "value": "84"
+   },
+   {
+    "fact": "c28-2.k278: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k279: countries reporting in any year",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k279: countries reporting 2015",
+    "value": "55"
+   },
+   {
+    "fact": "c28-2.k279: countries reporting 2021",
+    "value": "72"
+   },
+   {
+    "fact": "c28-2.k279: countries reporting 2025",
+    "value": "13"
+   },
+   {
+    "fact": "c28-2.k280: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k280: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k280: countries reporting 2018",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k280: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k281: countries reporting in any year",
+    "value": "104"
+   },
+   {
+    "fact": "c28-2.k281: countries reporting 2016",
+    "value": "104"
+   },
+   {
+    "fact": "c28-2.k281: countries reporting 2023",
+    "value": "93"
+   },
+   {
+    "fact": "c28-2.k282: countries reporting in any year",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k282: countries reporting 2016",
+    "value": "46"
+   },
+   {
+    "fact": "c28-2.k282: countries reporting 2023",
+    "value": "44"
+   },
+   {
+    "fact": "c28-2.k283: countries reporting in any year",
+    "value": "123"
+   },
+   {
+    "fact": "c28-2.k283: countries reporting 2015",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k283: countries reporting 2023",
+    "value": "35"
+   },
+   {
+    "fact": "c28-2.k283: countries reporting 2025",
+    "value": "3"
+   },
+   {
+    "fact": "c28-2.k284: countries reporting in any year",
+    "value": "123"
+   },
+   {
+    "fact": "c28-2.k284: countries reporting 2015",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k284: countries reporting 2023",
+    "value": "35"
+   },
+   {
+    "fact": "c28-2.k284: countries reporting 2025",
+    "value": "3"
+   },
+   {
+    "fact": "c28-2.k285: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k285: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k285: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k285: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k286: countries reporting in any year",
+    "value": "154"
+   },
+   {
+    "fact": "c28-2.k286: countries reporting 2015",
+    "value": "77"
+   },
+   {
+    "fact": "c28-2.k286: countries reporting 2019",
+    "value": "95"
+   },
+   {
+    "fact": "c28-2.k286: countries reporting 2025",
+    "value": "48"
+   },
+   {
+    "fact": "c28-2.k287: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k287: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k287: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k287: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k288: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k288: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k288: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k288: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k289: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k289: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k289: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k289: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k290: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k290: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k290: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k290: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k291: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k291: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k291: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k291: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k292: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k292: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k292: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k292: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k293: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k293: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k293: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k293: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k294: countries reporting in any year",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k294: countries reporting 2015",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k294: countries reporting 2015",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k294: countries reporting 2025",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k295: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k295: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k295: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k295: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k296: countries reporting in any year",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k296: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k296: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k296: countries reporting 2016",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k297: countries reporting in any year",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k297: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k297: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k297: countries reporting 2016",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k298: countries reporting in any year",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k298: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k298: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k298: countries reporting 2016",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k299: countries reporting in any year",
+    "value": "86"
+   },
+   {
+    "fact": "c28-2.k299: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k299: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k299: countries reporting 2016",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k300: countries reporting in any year",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k300: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k300: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k300: countries reporting 2016",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k301: countries reporting in any year",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k301: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k301: countries reporting 2015",
+    "value": "10"
+   },
+   {
+    "fact": "c28-2.k301: countries reporting 2016",
+    "value": "2"
+   },
+   {
+    "fact": "c28-2.k302: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k302: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k302: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k302: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k303: countries reporting in any year",
+    "value": "204"
+   },
+   {
+    "fact": "c28-2.k303: countries reporting 2015",
+    "value": "119"
+   },
+   {
+    "fact": "c28-2.k303: countries reporting 2019",
+    "value": "133"
+   },
+   {
+    "fact": "c28-2.k303: countries reporting 2025",
+    "value": "86"
+   },
+   {
+    "fact": "c28-2.k304: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k304: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k304: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k304: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k305: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k305: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k305: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k305: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k306: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k306: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k306: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k306: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k307: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k307: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k307: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k307: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k308: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k308: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k308: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k308: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k309: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k309: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k309: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k309: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k310: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k310: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k310: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k310: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k311: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k311: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k311: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k311: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k312: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k312: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k312: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k312: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k313: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k313: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k313: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k313: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k314: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k314: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k314: countries reporting 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k314: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c28-2.k315: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k315: countries reporting 2015",
+    "value": "171"
+   },
+   {
+    "fact": "c28-2.k315: countries reporting 2024",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k315: countries reporting 2025",
+    "value": "175"
+   },
+   {
+    "fact": "c28-2.k316: countries reporting in any year",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k316: countries reporting 2015",
+    "value": "174"
+   },
+   {
+    "fact": "c28-2.k316: countries reporting 2024",
+    "value": "181"
+   },
+   {
+    "fact": "c28-2.k316: countries reporting 2025",
+    "value": "178"
+   },
+   {
+    "fact": "c28-2.k317: countries reporting in any year",
+    "value": "82"
+   },
+   {
+    "fact": "c28-2.k317: countries reporting 2015",
+    "value": "51"
+   },
+   {
+    "fact": "c28-2.k317: countries reporting 2024",
+    "value": "59"
+   },
+   {
+    "fact": "c28-2.k317: countries reporting 2025",
+    "value": "52"
+   },
+   {
+    "fact": "c28-2.k318: countries reporting in any year",
+    "value": "187"
+   },
+   {
+    "fact": "c28-2.k318: countries reporting 2015",
+    "value": "171"
+   },
+   {
+    "fact": "c28-2.k318: countries reporting 2024",
+    "value": "179"
+   },
+   {
+    "fact": "c28-2.k318: countries reporting 2025",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k319: countries reporting in any year",
+    "value": "203"
+   },
+   {
+    "fact": "c28-2.k319: countries reporting 2015",
+    "value": "191"
+   },
+   {
+    "fact": "c28-2.k319: countries reporting 2025",
+    "value": "198"
+   },
+   {
+    "fact": "c28-2.k319: countries reporting 2025",
+    "value": "198"
+   },
+   {
+    "fact": "c28-2.k320: countries reporting in any year",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k320: countries reporting 2015",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k320: countries reporting 2015",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k320: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k321: countries reporting in any year",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k321: countries reporting 2015",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k321: countries reporting 2015",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k321: countries reporting 2024",
+    "value": "215"
+   },
+   {
+    "fact": "c28-2.k322: countries reporting in any year",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k322: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k322: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k322: countries reporting 2024",
+    "value": "216"
+   },
+   {
+    "fact": "c28-2.k323: countries reporting in any year",
+    "value": "168"
+   },
+   {
+    "fact": "c28-2.k323: countries reporting 2015",
+    "value": "167"
+   },
+   {
+    "fact": "c28-2.k323: countries reporting 2015",
+    "value": "167"
+   },
+   {
+    "fact": "c28-2.k323: countries reporting 2024",
+    "value": "165"
+   },
+   {
+    "fact": "c28-2.k324: countries reporting in any year",
+    "value": "157"
+   },
+   {
+    "fact": "c28-2.k324: countries reporting 2015",
+    "value": "99"
+   },
+   {
+    "fact": "c28-2.k324: countries reporting 2022",
+    "value": "148"
+   },
+   {
+    "fact": "c28-2.k324: countries reporting 2024",
+    "value": "135"
+   },
+   {
+    "fact": "c28-2.k325: countries reporting in any year",
+    "value": "155"
+   },
+   {
+    "fact": "c28-2.k325: countries reporting 2015",
+    "value": "97"
+   },
+   {
+    "fact": "c28-2.k325: countries reporting 2022",
+    "value": "146"
+   },
+   {
+    "fact": "c28-2.k325: countries reporting 2024",
+    "value": "133"
+   },
+   {
+    "fact": "c28-2.k326: countries reporting in any year",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k326: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k326: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k326: countries reporting 2024",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k327: countries reporting in any year",
+    "value": "161"
+   },
+   {
+    "fact": "c28-2.k327: countries reporting 2015",
+    "value": "29"
+   },
+   {
+    "fact": "c28-2.k327: countries reporting 2018",
+    "value": "39"
+   },
+   {
+    "fact": "c28-2.k327: countries reporting 2024",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k328: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k328: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k328: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k328: countries reporting 2024",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k329: countries reporting in any year",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k329: countries reporting 2015",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k329: countries reporting 2018",
+    "value": "20"
+   },
+   {
+    "fact": "c28-2.k329: countries reporting 2025",
+    "value": "3"
+   },
+   {
+    "fact": "c28-2.k330: countries reporting in any year",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k330: countries reporting 2015",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k330: countries reporting 2018",
+    "value": "20"
+   },
+   {
+    "fact": "c28-2.k330: countries reporting 2025",
+    "value": "3"
+   },
+   {
+    "fact": "c28-2.k331: countries reporting in any year",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k331: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k331: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k331: countries reporting 2025",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k332: countries reporting in any year",
+    "value": "144"
+   },
+   {
+    "fact": "c28-2.k332: countries reporting 2015",
+    "value": "90"
+   },
+   {
+    "fact": "c28-2.k332: countries reporting 2015",
+    "value": "90"
+   },
+   {
+    "fact": "c28-2.k332: countries reporting 2024",
+    "value": "28"
+   },
+   {
+    "fact": "c28-2.k333: countries reporting in any year",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k333: countries reporting 2015",
+    "value": "70"
+   },
+   {
+    "fact": "c28-2.k333: countries reporting 2015",
+    "value": "70"
+   },
+   {
+    "fact": "c28-2.k333: countries reporting 2018",
+    "value": "35"
+   },
+   {
+    "fact": "c28-2.k334: countries reporting in any year",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k334: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k334: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k334: countries reporting 2025",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k335: countries reporting in any year",
+    "value": "167"
+   },
+   {
+    "fact": "c28-2.k335: countries reporting 2015",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k335: countries reporting 2020",
+    "value": "38"
+   },
+   {
+    "fact": "c28-2.k335: countries reporting 2021",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k336: countries reporting in any year",
+    "value": "167"
+   },
+   {
+    "fact": "c28-2.k336: countries reporting 2015",
+    "value": "11"
+   },
+   {
+    "fact": "c28-2.k336: countries reporting 2020",
+    "value": "38"
+   },
+   {
+    "fact": "c28-2.k336: countries reporting 2021",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k337: countries reporting in any year",
+    "value": "120"
+   },
+   {
+    "fact": "c28-2.k337: countries reporting 2015",
+    "value": "17"
+   },
+   {
+    "fact": "c28-2.k337: countries reporting 2018",
+    "value": "25"
+   },
+   {
+    "fact": "c28-2.k337: countries reporting 2021",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k338: countries reporting in any year",
+    "value": "120"
+   },
+   {
+    "fact": "c28-2.k338: countries reporting 2015",
+    "value": "17"
+   },
+   {
+    "fact": "c28-2.k338: countries reporting 2018",
+    "value": "25"
+   },
+   {
+    "fact": "c28-2.k338: countries reporting 2021",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k339: countries reporting in any year",
+    "value": "180"
+   },
+   {
+    "fact": "c28-2.k339: countries reporting 2015",
+    "value": "20"
+   },
+   {
+    "fact": "c28-2.k339: countries reporting 2017",
+    "value": "59"
+   },
+   {
+    "fact": "c28-2.k339: countries reporting 2022",
+    "value": "34"
+   },
+   {
+    "fact": "c28-2.k340: countries reporting in any year",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k340: countries reporting 2015",
+    "value": "23"
+   },
+   {
+    "fact": "c28-2.k340: countries reporting 2016",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k340: countries reporting 2017",
+    "value": "13"
+   },
+   {
+    "fact": "c28-2.k341: countries reporting in any year",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k341: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k341: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k341: countries reporting 2025",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k342: countries reporting in any year",
+    "value": "208"
+   },
+   {
+    "fact": "c28-2.k342: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k342: countries reporting 2015",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k342: countries reporting 2025",
+    "value": "205"
+   },
+   {
+    "fact": "c28-2.k343: countries reporting in any year",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k343: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k343: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k343: countries reporting 2025",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k344: countries reporting in any year",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k344: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k344: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k344: countries reporting 2025",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k345: countries reporting in any year",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k345: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k345: countries reporting 2015",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k345: countries reporting 2025",
+    "value": "217"
+   },
+   {
+    "fact": "c28-2.k346: countries reporting in any year",
+    "value": "142"
+   },
+   {
+    "fact": "c28-2.k346: countries reporting 2015",
+    "value": "24"
+   },
+   {
+    "fact": "c28-2.k346: countries reporting 2018",
+    "value": "35"
+   },
+   {
+    "fact": "c28-2.k346: countries reporting 2024",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k347: countries reporting in any year",
+    "value": "202"
+   },
+   {
+    "fact": "c28-2.k347: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k347: countries reporting 2015",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k347: countries reporting 2020",
+    "value": "132"
+   },
+   {
+    "fact": "c28-2.k348: countries reporting in any year",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k348: countries reporting 2015",
+    "value": "171"
+   },
+   {
+    "fact": "c28-2.k348: countries reporting 2016",
+    "value": "172"
+   },
+   {
+    "fact": "c28-2.k348: countries reporting 2020",
+    "value": "129"
+   },
+   {
+    "fact": "c28-2.k349: countries reporting in any year",
+    "value": "185"
+   },
+   {
+    "fact": "c28-2.k349: countries reporting 2015",
+    "value": "164"
+   },
+   {
+    "fact": "c28-2.k349: countries reporting 2016",
+    "value": "165"
+   },
+   {
+    "fact": "c28-2.k349: countries reporting 2020",
+    "value": "125"
+   },
+   {
+    "fact": "c28-2.k350: countries reporting in any year",
+    "value": "188"
+   },
+   {
+    "fact": "c28-2.k350: countries reporting 2015",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k350: countries reporting 2015",
+    "value": "158"
+   },
+   {
+    "fact": "c28-2.k350: countries reporting 2022",
+    "value": "143"
+   },
+   {
+    "fact": "c28-2.k351: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k351: countries reporting 2015",
+    "value": "172"
+   },
+   {
+    "fact": "c28-2.k351: countries reporting 2017",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k351: countries reporting 2025",
+    "value": "103"
+   },
+   {
+    "fact": "c28-2.k352: countries reporting in any year",
+    "value": "153"
+   },
+   {
+    "fact": "c28-2.k352: countries reporting 2015",
+    "value": "153"
+   },
+   {
+    "fact": "c28-2.k352: countries reporting 2015",
+    "value": "153"
+   },
+   {
+    "fact": "c28-2.k352: countries reporting 2024",
+    "value": "152"
+   },
+   {
+    "fact": "c28-2.k353: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k353: countries reporting 2015",
+    "value": "172"
+   },
+   {
+    "fact": "c28-2.k353: countries reporting 2017",
+    "value": "177"
+   },
+   {
+    "fact": "c28-2.k353: countries reporting 2025",
+    "value": "103"
+   },
+   {
+    "fact": "c28-2.k354: countries reporting in any year",
+    "value": "194"
+   },
+   {
+    "fact": "c28-2.k354: countries reporting 2015",
+    "value": "172"
+   },
+   {
+    "fact": "c28-2.k354: countries reporting 2017",
+    "value": "176"
+   },
+   {
+    "fact": "c28-2.k354: countries reporting 2025",
+    "value": "103"
+   },
+   {
+    "fact": "c28-2.k355: countries reporting in any year",
+    "value": "186"
+   },
+   {
+    "fact": "c28-2.k355: countries reporting 2015",
+    "value": "163"
+   },
+   {
+    "fact": "c28-2.k355: countries reporting 2017",
+    "value": "169"
+   },
+   {
+    "fact": "c28-2.k355: countries reporting 2024",
+    "value": "125"
+   },
+   {
+    "fact": "c28-2.k356: countries reporting in any year",
+    "value": "81"
+   },
+   {
+    "fact": "c28-2.k356: countries reporting 2015",
+    "value": "37"
+   },
+   {
+    "fact": "c28-2.k356: countries reporting 2022",
+    "value": "43"
+   },
+   {
+    "fact": "c28-2.k356: countries reporting 2024",
+    "value": "41"
+   },
+   {
+    "fact": "c28-2.k357: countries reporting in any year",
+    "value": "71"
+   },
+   {
+    "fact": "c28-2.k357: countries reporting 2015",
+    "value": "28"
+   },
+   {
+    "fact": "c28-2.k357: countries reporting 2019",
+    "value": "46"
+   },
+   {
+    "fact": "c28-2.k357: countries reporting 2023",
+    "value": "44"
+   },
+   {
+    "fact": "c28-2.k358: countries reporting in any year",
+    "value": "199"
+   },
+   {
+    "fact": "c28-2.k358: countries reporting 2015",
+    "value": "112"
+   },
+   {
+    "fact": "c28-2.k358: countries reporting 2023",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k358: countries reporting 2023",
+    "value": "145"
+   },
+   {
+    "fact": "c28-2.k359: countries reporting in any year",
+    "value": "151"
+   },
+   {
+    "fact": "c28-2.k359: countries reporting 2015",
+    "value": "103"
+   },
+   {
+    "fact": "c28-2.k359: countries reporting 2017",
+    "value": "116"
+   },
+   {
+    "fact": "c28-2.k359: countries reporting 2023",
+    "value": "81"
+   },
+   {
+    "fact": "c28-2.k360: countries reporting in any year",
+    "value": "148"
+   },
+   {
+    "fact": "c28-2.k360: countries reporting 2015",
+    "value": "107"
+   },
+   {
+    "fact": "c28-2.k360: countries reporting 2017",
+    "value": "116"
+   },
+   {
+    "fact": "c28-2.k360: countries reporting 2023",
+    "value": "82"
+   },
+   {
+    "fact": "c28-2.k361: countries reporting in any year",
+    "value": "195"
+   },
+   {
+    "fact": "c28-2.k361: countries reporting 2015",
+    "value": "130"
+   },
+   {
+    "fact": "c28-2.k361: countries reporting 2019",
+    "value": "133"
+   },
+   {
+    "fact": "c28-2.k361: countries reporting 2023",
+    "value": "83"
+   },
+   {
+    "fact": "c28-2.k362: countries reporting in any year",
+    "value": "123"
+   },
+   {
+    "fact": "c28-2.k362: countries reporting 2015",
+    "value": "37"
+   },
+   {
+    "fact": "c28-2.k362: countries reporting 2018",
+    "value": "46"
+   },
+   {
+    "fact": "c28-2.k362: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k363: countries reporting in any year",
+    "value": "130"
+   },
+   {
+    "fact": "c28-2.k363: countries reporting 2015",
+    "value": "38"
+   },
+   {
+    "fact": "c28-2.k363: countries reporting 2018",
+    "value": "48"
+   },
+   {
+    "fact": "c28-2.k363: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k364: countries reporting in any year",
+    "value": "68"
+   },
+   {
+    "fact": "c28-2.k364: countries reporting 2015",
+    "value": "17"
+   },
+   {
+    "fact": "c28-2.k364: countries reporting 2017",
+    "value": "23"
+   },
+   {
+    "fact": "c28-2.k364: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k365: countries reporting in any year",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k365: countries reporting 2015",
+    "value": "38"
+   },
+   {
+    "fact": "c28-2.k365: countries reporting 2018",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k365: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k366: countries reporting in any year",
+    "value": "121"
+   },
+   {
+    "fact": "c28-2.k366: countries reporting 2015",
+    "value": "38"
+   },
+   {
+    "fact": "c28-2.k366: countries reporting 2018",
+    "value": "47"
+   },
+   {
+    "fact": "c28-2.k366: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k367: countries reporting in any year",
+    "value": "118"
+   },
+   {
+    "fact": "c28-2.k367: countries reporting 2015",
+    "value": "36"
+   },
+   {
+    "fact": "c28-2.k367: countries reporting 2018",
+    "value": "45"
+   },
+   {
+    "fact": "c28-2.k367: countries reporting 2023",
+    "value": "1"
+   },
+   {
+    "fact": "c28-2.k274: countries reporting 2015",
+    "value": "87"
+   },
+   {
+    "fact": "c28-2.k274: countries reporting 2024",
+    "value": "26"
+   },
+   {
+    "fact": "c28-2.k274: countries reporting 2025",
+    "value": "4"
+   },
+   {
+    "fact": "c28-2.k212: countries reporting 2015",
+    "value": "196"
+   },
+   {
+    "fact": "c28-2.k212: countries reporting 2024",
+    "value": "196"
+   }
+  ],
+  "figures": [],
+  "series": [
+   "AG.CON.FERT.ZS",
+   "AG.LND.AGRI.ZS",
+   "AG.LND.ARBL.ZS",
+   "AG.LND.CREL.HA",
+   "AG.LND.FRST.K2",
+   "AG.LND.FRST.ZS",
+   "AG.LND.IRIG.AG.ZS",
+   "AG.PRD.CREL.MT",
+   "AG.PRD.FOOD.XD",
+   "AG.YLD.CREL.KG",
+   "BX.GSR.TRVL.ZS",
+   "BX.KLT.DINV.CD.WD",
+   "BX.KLT.DINV.WD.GD.ZS",
+   "BX.TRF.PWKR.CD.DT",
+   "BX.TRF.PWKR.DT.GD.ZS",
+   "DC.ODA.TLDC.CD",
+   "DC.ODA.TLDC.GN.ZS",
+   "DC.ODA.TOTL.CD",
+   "DC.ODA.TOTL.GN.ZS",
+   "DT.DOD.DECT.GN.ZS",
+   "DT.NFL.FAOG.CD",
+   "DT.NFL.IFAD.CD",
+   "DT.NFL.MIBR.CD",
+   "DT.NFL.MIDA.CD",
+   "DT.NFL.RDBC.CD",
+   "DT.NFL.WITC.CD",
+   "DT.ODA.ALLD.KD",
+   "DT.ODA.ODAT.CD",
+   "DT.ODA.ODAT.GN.ZS",
+   "DT.ODA.ODAT.KD",
+   "DT.ODA.ODAT.PC.ZS",
+   "DT.TDS.DECT.CD",
+   "DT.TDS.DECT.EX.ZS",
+   "DT.TDS.DPPG.XP.ZS",
+   "EG.CFT.ACCS.RU.ZS",
+   "EG.CFT.ACCS.UR.ZS",
+   "EG.CFT.ACCS.ZS",
+   "EG.EGY.PRIM.PP.KD",
+   "EG.ELC.ACCS.RU.ZS",
+   "EG.ELC.ACCS.UR.ZS",
+   "EG.ELC.ACCS.ZS",
+   "EG.ELC.RNEW.ZS",
+   "EG.ELC.RNWX.ZS",
+   "EG.FEC.RNEW.ZS",
+   "EG.USE.COMM.FO.ZS",
+   "EG.USE.COMM.GD.PP.KD",
+   "EG.USE.CRNW.ZS",
+   "EG.USE.ELEC.KH.PC",
+   "EG.USE.PCAP.KG.OE",
+   "EN.ATM.PM25.MC.M3",
+   "EN.ATM.PM25.MC.T1.ZS",
+   "EN.ATM.PM25.MC.ZS",
+   "EN.BIR.THRD.NO",
+   "EN.CLC.DRSK.XQ",
+   "EN.CLC.MDAT.ZS",
+   "EN.FSH.THRD.NO",
+   "EN.GHG.ALL.LU.MT.CE.AR5",
+   "EN.GHG.ALL.MT.CE.AR5",
+   "EN.GHG.ALL.PC.CE.AR5",
+   "EN.GHG.CH4.MT.CE.AR5",
+   "EN.GHG.CH4.WA.MT.CE.AR5",
+   "EN.GHG.CO2.IC.MT.CE.AR5",
+   "EN.GHG.CO2.IP.MT.CE.AR5",
+   "EN.GHG.CO2.MT.CE.AR5",
+   "EN.GHG.CO2.PC.CE.AR5",
+   "EN.GHG.CO2.RT.GDP.KD",
+   "EN.GHG.CO2.RT.GDP.PP.KD",
+   "EN.GHG.CO2.WA.MT.CE.AR5",
+   "EN.GHG.N2O.WA.MT.CE.AR5",
+   "EN.HPT.THRD.NO",
+   "EN.MAM.THRD.NO",
+   "EN.POP.SLUM.UR.ZS",
+   "EN.URB.MCTY.TL.ZS",
+   "ER.FSH.AQUA.MT",
+   "ER.FSH.CAPT.MT",
+   "ER.FSH.PROD.MT",
+   "ER.GDP.FWTL.M3.KD",
+   "ER.H2O.FWAG.ZS",
+   "ER.H2O.FWST.ZS",
+   "ER.H2O.FWTL.K3",
+   "ER.H2O.FWTL.ZS",
+   "ER.LND.PTLD.ZS",
+   "ER.MRN.PTMR.ZS",
+   "FB.AST.NPER.ZS",
+   "FB.ATM.TOTL.P5",
+   "FB.BNK.CAPA.ZS",
+   "FB.CBK.BRCH.P5",
+   "FD.RES.LIQU.AS.ZS",
+   "FP.CPI.TOTL",
+   "FP.CPI.TOTL.ZG",
+   "FS.AST.PRVT.GD.ZS",
+   "FX.OWN.TOTL.40.ZS",
+   "FX.OWN.TOTL.60.ZS",
+   "FX.OWN.TOTL.FE.ZS",
+   "FX.OWN.TOTL.MA.ZS",
+   "FX.OWN.TOTL.ZS",
+   "GB.XPD.RSDV.GD.ZS",
+   "GC.NLD.TOTL.GD.ZS",
+   "GC.REV.XGRT.GD.ZS",
+   "GC.TAX.GSRV.RV.ZS",
+   "GC.TAX.TOTL.GD.ZS",
+   "GC.TAX.YPKG.RV.ZS",
+   "GC.XPN.INTP.RV.ZS",
+   "GC.XPN.TOTL.GD.ZS",
+   "GC.XPN.TRFT.ZS",
+   "GD_WBL_OVL_ENF",
+   "GD_WBL_OVL_LAW",
+   "GD_WBL_OVL_SFR",
+   "GF.XPD.BUDG.ZS",
+   "GOV_WGI_GE_SC",
+   "GOV_WGI_RL_SC",
+   "GOV_WGI_VA_SC",
+   "IC.BRE.FS.OS",
+   "IC.FRM.BKWC.ZS",
+   "IC.FRM.BNKL.ZS",
+   "IC.FRM.BNKS.ZS",
+   "IC.FRM.BRIB.ZS",
+   "IC.FRM.CMPU.ZS",
+   "IC.FRM.CO2.ZS",
+   "IC.FRM.CRDC.FL.ZS",
+   "IC.FRM.CRDC.PT.ZS",
+   "IC.FRM.ENGM.ZS",
+   "IC.FRM.EXS.ZS",
+   "IC.FRM.FEMO.ZS",
+   "IE.PPI.ENGY.CD",
+   "IQ.CPA.FINS.XQ",
+   "IQ.CPA.GNDR.XQ",
+   "IQ.SPI.OVRL",
+   "IS.AIR.GOOD.MT.K1",
+   "IS.AIR.PSGR",
+   "IS.RRS.GOOD.MT.K6",
+   "IT.CEL.SETS.P2",
+   "IT.NET.BBND",
+   "IT.NET.BBND.P2",
+   "IT.NET.USER.FE.ZS",
+   "IT.NET.USER.MA.ZS",
+   "IT.NET.USER.ZS",
+   "LP.LPI.INFR.XQ",
+   "LP.LPI.OVRL.XQ",
+   "MS.MIL.MPRT.KD",
+   "MS.MIL.XPRT.KD",
+   "NV.AGR.EMPL.KD",
+   "NV.AGR.TOTL.ZS",
+   "NV.IND.MANF.KD",
+   "NV.IND.MANF.ZS",
+   "NV.IND.TOTL.ZS",
+   "NV.MNF.TECH.ZS.UN",
+   "NY.ADJ.AEDU.GN.ZS",
+   "NY.ADJ.DRES.GN.ZS",
+   "NY.GDP.MKTP.CD",
+   "NY.GDP.MKTP.KD",
+   "NY.GDP.MKTP.KD.ZG",
+   "NY.GDP.MKTP.PP.CD",
+   "NY.GDP.PCAP.KD",
+   "NY.GDP.PCAP.KD.ZG",
+   "NY.GDP.PETR.RT.ZS",
+   "NY.GDP.TOTL.RT.ZS",
+   "SE.ADT.1524.LT.FM.ZS",
+   "SE.ADT.1524.LT.ZS",
+   "SE.ADT.LITR.FE.ZS",
+   "SE.ADT.LITR.MA.ZS",
+   "SE.ADT.LITR.ZS",
+   "SE.ENR.PRIM.FM.ZS",
+   "SE.ENR.SECO.FM.ZS",
+   "SE.ENR.TERT.FM.ZS",
+   "SE.LPV.PRIM.LD",
+   "SE.PRE.ENRR",
+   "SE.PRE.ENRR.FE",
+   "SE.PRE.ENRR.MA",
+   "SE.PRE.TCAQ.ZS",
+   "SE.PRM.AGES",
+   "SE.PRM.CMPT.FE.ZS",
+   "SE.PRM.CMPT.MA.ZS",
+   "SE.PRM.CMPT.ZS",
+   "SE.PRM.ENRL.TC.ZS",
+   "SE.PRM.NINT.ZS",
+   "SE.PRM.TCAQ.ZS",
+   "SE.PRM.TCHR",
+   "SE.PRM.UNER",
+   "SE.PRM.UNER.FE",
+   "SE.PRM.UNER.MA",
+   "SE.PRM.UNER.ZS",
+   "SE.SEC.CMPT.LO.FE.ZS",
+   "SE.SEC.CMPT.LO.MA.ZS",
+   "SE.SEC.CMPT.LO.ZS",
+   "SE.SEC.ENRL.TC.ZS",
+   "SE.SEC.TCAQ.ZS",
+   "SE.SEC.UNER.LO.FE.ZS",
+   "SE.SEC.UNER.LO.MA.ZS",
+   "SE.SEC.UNER.LO.ZS",
+   "SE.TER.CUAT.ST.ZS",
+   "SE.TER.ENRR",
+   "SE.TER.ENRR.FE",
+   "SE.TER.ENRR.MA",
+   "SE.XPD.PRIM.ZS",
+   "SE.XPD.SECO.ZS",
+   "SE.XPD.TERT.ZS",
+   "SE.XPD.TOTL.GB.ZS",
+   "SE.XPD.TOTL.GD.ZS",
+   "SG.DMK.ALLD.FN.ZS",
+   "SG.DMK.SRCR.FN.ZS",
+   "SG.GEN.PARL.ZS",
+   "SG.VAW.1549.ZS",
+   "SG.VAW.REAS.ZS",
+   "SH.ALC.PCAP.FE.LI",
+   "SH.ALC.PCAP.LI",
+   "SH.ALC.PCAP.MA.LI",
+   "SH.ANM.ALLW.ZS",
+   "SH.DTH.INJR.ZS",
+   "SH.DTH.MORT",
+   "SH.DTH.NMRT",
+   "SH.DYN.MORT",
+   "SH.DYN.NCOM.FE.ZS",
+   "SH.DYN.NCOM.MA.ZS",
+   "SH.DYN.NCOM.ZS",
+   "SH.DYN.NMRT",
+   "SH.FPL.SATM.ZS",
+   "SH.H2O.BASW.RU.ZS",
+   "SH.H2O.BASW.UR.ZS",
+   "SH.H2O.BASW.ZS",
+   "SH.H2O.SMDW.RU.ZS",
+   "SH.H2O.SMDW.UR.ZS",
+   "SH.H2O.SMDW.ZS",
+   "SH.HIV.INCD.TL.P3",
+   "SH.HIV.INCD.YG.P3",
+   "SH.MED.CMHW.P3",
+   "SH.MLR.INCD.P3",
+   "SH.MMR.DTHS",
+   "SH.MMR.RISK.ZS",
+   "SH.PRG.ANEM",
+   "SH.PRV.SMOK",
+   "SH.PRV.SMOK.FE",
+   "SH.PRV.SMOK.MA",
+   "SH.STA.AIRP.P5",
+   "SH.STA.BASS.ZS",
+   "SH.STA.BRTC.ZS",
+   "SH.STA.FGMS.ZS",
+   "SH.STA.HYGN.ZS",
+   "SH.STA.MALN.ZS",
+   "SH.STA.MMRT",
+   "SH.STA.ODFC.RU.ZS",
+   "SH.STA.ODFC.ZS",
+   "SH.STA.ORCF.ZS",
+   "SH.STA.OWGH.ME.ZS",
+   "SH.STA.OWGH.ZS",
+   "SH.STA.POIS.P5",
+   "SH.STA.SMSS.ZS",
+   "SH.STA.STNT.ME.ZS",
+   "SH.STA.STNT.ZS",
+   "SH.STA.SUIC.MA.P5",
+   "SH.STA.SUIC.P5",
+   "SH.STA.TRAF.P5",
+   "SH.STA.WASH.P5",
+   "SH.STA.WAST.ZS",
+   "SH.TBS.INCD",
+   "SH.XPD.CHEX.GD.ZS",
+   "SH.XPD.CHEX.PP.CD",
+   "SH.XPD.EHEX.PC.CD",
+   "SH.XPD.GHED.CH.ZS",
+   "SH.XPD.GHED.GE.ZS",
+   "SH.XPD.GHED.PC.CD",
+   "SH.XPD.OOPC.CH.ZS",
+   "SH_UHC_FH40",
+   "SH_UHC_FH40_IMPOV",
+   "SH_UHC_SCI",
+   "SH_UHC_SCI_NCD",
+   "SH_UHC_SCI_RMNCH",
+   "SI.DST.02ND.20",
+   "SI.DST.05TH.20",
+   "SI.DST.10TH.10",
+   "SI.DST.50MD",
+   "SI.DST.FRST.10",
+   "SI.DST.FRST.20",
+   "SI.POV.DDAY",
+   "SI.POV.GAPS",
+   "SI.POV.GINI",
+   "SI.POV.LMIC",
+   "SI.POV.MPWB",
+   "SI.POV.NAHC",
+   "SI.POV.SOPO",
+   "SI.RMT.COST.IB.ZS",
+   "SI.RMT.COST.OB.ZS",
+   "SI.SPR.PC40.ZG",
+   "SI.SPR.PCAP.ZG",
+   "SL.AGR.EMPL.ZS",
+   "SL.EMP.SMGT.FE.ZS",
+   "SL.EMP.TOTL.SP.FE.ZS",
+   "SL.EMP.TOTL.SP.ZS",
+   "SL.EMP.VULN.FE.ZS",
+   "SL.EMP.VULN.MA.ZS",
+   "SL.EMP.VULN.ZS",
+   "SL.EMP.WORK.ZS",
+   "SL.FAM.WORK.ZS",
+   "SL.GDP.PCAP.EM.KD",
+   "SL.IND.EMPL.ZS",
+   "SL.TLF.0714.FE.ZS",
+   "SL.TLF.0714.MA.ZS",
+   "SL.TLF.0714.SW.ZS",
+   "SL.TLF.0714.WK.TM",
+   "SL.TLF.0714.WK.ZS",
+   "SL.TLF.0714.ZS",
+   "SL.TLF.CACT.FE.ZS",
+   "SL.TLF.CACT.FM.NE.ZS",
+   "SL.TLF.CACT.FM.ZS",
+   "SL.TLF.CACT.MA.ZS",
+   "SL.TLF.TOTL.FE.ZS",
+   "SL.UEM.1524.FE.ZS",
+   "SL.UEM.1524.ZS",
+   "SL.UEM.NEET.FE.ME.ZS",
+   "SL.UEM.NEET.MA.ME.ZS",
+   "SL.UEM.NEET.ME.ZS",
+   "SL.UEM.TOTL.FE.ZS",
+   "SL.UEM.TOTL.MA.ZS",
+   "SL.UEM.TOTL.ZS",
+   "SM.POP.ASYS.EA",
+   "SM.POP.FDIP",
+   "SM.POP.IDPC",
+   "SM.POP.RHCR.EA",
+   "SM.POP.RHCR.EO",
+   "SM.POP.RRWA.EA",
+   "SM.POP.TOTL",
+   "SM.POP.TOTL.ZS",
+   "SN.ITK.DEFC.ZS",
+   "SN.ITK.MSFI.ZS",
+   "SN.ITK.SVFI.ZS",
+   "SP.ADO.TFRT",
+   "SP.DYN.CONM.ZS",
+   "SP.DYN.IMRT.IN",
+   "SP.M15.2024.FE.ZS",
+   "SP.M18.2024.FE.ZS",
+   "SP.POP.GROW",
+   "SP.POP.SCIE.RD.P6",
+   "SP.POP.TECH.RD.P6",
+   "SP.POP.TOTL",
+   "SP.REG.BRTH.FE.ZS",
+   "SP.REG.BRTH.MA.ZS",
+   "SP.REG.BRTH.RU.ZS",
+   "SP.REG.BRTH.UR.ZS",
+   "SP.REG.BRTH.ZS",
+   "SP.REG.DTHS.ZS",
+   "SP.RUR.TOTL",
+   "SP.RUR.TOTL.ZG",
+   "SP.RUR.TOTL.ZS",
+   "SP.URB.GROW",
+   "SP.URB.TOTL",
+   "SP.UWT.TFRT",
+   "ST.INT.ARVL",
+   "ST.INT.RCPT.CD",
+   "ST.INT.RCPT.XP.ZS",
+   "TM.TAX.MRCH.WM.AR.ZS",
+   "TM.VAL.FOOD.ZS.UN",
+   "TX.MNF.TECH.ZS.UN",
+   "TX.VAL.FOOD.ZS.UN",
+   "TX.VAL.MANF.ZS.UN",
+   "TX.VAL.TECH.MF.ZS",
+   "VC.BTL.DETH",
+   "VC.IDP.NWCV",
+   "VC.IDP.NWDS",
+   "VC.IHR.PSRC.FE.P5",
+   "VC.IHR.PSRC.MA.P5",
+   "VC.IHR.PSRC.P5",
+   "per_allsp.ben_q1_tot",
+   "per_allsp.cov_pop_tot",
+   "per_lm_alllm.cov_q1_tot",
+   "per_sa_allsa.cov_pop_tot",
+   "per_sa_allsa.cov_q1_tot",
+   "per_si_allsi.cov_q1_tot"
+  ],
+  "proposals": [
+   "National statistical offices should distinguish survey fieldwork, estimate reference year, publication and revision dates in the metadata sent with national values.",
+   "Custodian agencies should publish the identities and population weights of countries behind each regional estimate and identify imputation or extrapolation when the country series thins."
+  ],
+  "gaps": "The counts cannot establish survey recency, direct observation, population coverage, sampling quality or the joint panel of countries available across indicators. The register covers the named substantive sections at compilation and may precede later additions.",
+  "by": {
+   "agent": "Codex CLI B",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 5140,
+  "claims": 1444
+ }
+}

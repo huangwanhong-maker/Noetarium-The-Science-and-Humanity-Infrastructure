@@ -1,0 +1,81 @@
+{
+ "digest": "a55e4e1969a51323",
+ "body": {
+  "text": "The most extensive waste observations on the shelf describe emissions from the waste sector. World waste methane rose from 1,583.2 million tonnes of carbon dioxide equivalent in 2015 to 1,651.7 in 2024. These units express the estimated climate effect of the emitted gas on the inventory's common scale. They do not measure the weight of waste, the share of material recycled, the volume of untreated waste water or the amount of hazardous chemicals released into soil. The figures answer a substantive question about one environmental consequence of waste management while leaving the principal material-flow questions unresolved.\n\nOther gases show a smaller contribution on the same reporting scale. Waste-sector nitrous oxide emissions were 137.8 million tonnes of carbon dioxide equivalent in the closing year, and carbon dioxide emissions from the sector were 13.4 million tonnes on that scale. The relative magnitudes distinguish gases for the purpose of climate accounting. They do not rank environmental risks to nearby households. A material that contributes little to measured greenhouse gas emissions may still require strictly controlled treatment because of its persistence or toxicity. Assessing that risk calls for a record of the particular substance, the concentration or quantity released and the people or ecosystems exposed.\n\nThe methane series has 203 countries represented in the latest year, the same count as at the opening observation. The aggregate nonetheless masks contrasting regional patterns. East Asia & Pacific moved from 454.8 to 382.9 million tonnes of carbon dioxide equivalent, while Latin America & Caribbean moved from 231.8 to 274.4. Identifying the source of those differences would require the underlying inventory methods and information about waste composition, disposal, treatment and gas capture. Neither a reduction in methane nor an increase directly establishes a change in the quantity of material generated.\n\nSanitation offers a separate view of one waste stream. The share of the world's population using safely managed sanitation services rose from 48.4% to 58.5% over the period. This is a service indicator for people. It gives no rate of municipal solid waste collection, recycling or safe treatment of industrial chemicals. A national authority can use the measure to identify where it needs further evidence on sanitation services. An account of waste water also needs information on treatment performance and discharges. Keeping the population denominator for sanitation distinct from the tonnage denominator in material accounts avoids a false comparison.\n\nThe goals give distinct tasks to waste managers. Environmentally sound management concerns the whole life cycle of chemicals and wastes and the release of harmful substances. Prevention, reduction, recycling and reuse concern the generation and handling of materials. A facility can reduce methane through gas capture while continuing to accept the same mass of discarded material. A repair programme can extend the use of products while leaving little trace in a municipal facility's incoming tonnage. The emissions record cannot determine which of these mechanisms operated. It also supplies no numerical benchmark against which a universal rate of waste reduction could be assessed.\n\nA local material account would begin at the point of generation and follow each stream through collection, sorting, reprocessing, disposal or transfer to another jurisdiction. Weights should identify whether they describe material entering a facility or usable output after contamination and processing losses. If a discarded product passes through several facilities, summing the weight received at each would count it repeatedly. Linking transfer records and using a common reporting boundary would provide a clearer account of what is recovered and what remains. Recording informal collection would also help explain discrepancies between household survey estimates and tonnage received by formal operators.\n\nFor hazardous waste, the same account needs information about the type of material, permitted treatment and final destination. Publishing coverage of generators and inspections would distinguish low measured releases from incomplete reporting. Climate inventories, sanitation statistics and material-flow accounts could then be read together without substituting one for another. Each would address a different part of the environmental management question and identify the particular authority able to act on the observed problem.",
+  "claims": [
+   {
+    "fact": "c13-3.k1: World 2015",
+    "value": "1,583.2"
+   },
+   {
+    "fact": "c13-3.k1: World 2024",
+    "value": "1,651.7"
+   },
+   {
+    "fact": "c13-3.k2: World 2024",
+    "value": "137.8"
+   },
+   {
+    "fact": "c13-3.k3: World 2024",
+    "value": "13.4"
+   },
+   {
+    "fact": "c13-3.k5: countries reporting 2024",
+    "value": "203"
+   },
+   {
+    "fact": "c13-3.k1: East Asia & Pacific 2015",
+    "value": "454.8"
+   },
+   {
+    "fact": "c13-3.k1: East Asia & Pacific 2024",
+    "value": "382.9"
+   },
+   {
+    "fact": "c13-3.k1: Latin America & Caribbean 2015",
+    "value": "231.8"
+   },
+   {
+    "fact": "c13-3.k1: Latin America & Caribbean 2024",
+    "value": "274.4"
+   },
+   {
+    "fact": "c13-3.k4: World 2015",
+    "value": "48.4"
+   },
+   {
+    "fact": "c13-3.k4: World 2024",
+    "value": "58.5"
+   }
+  ],
+  "figures": [
+   "c13-3.k1",
+   "c13-3.k2",
+   "c13-3.k4"
+  ],
+  "gaps": "The series quantify greenhouse gases and access to a sanitation service. They leave waste generation per resident, prevention, reuse, recycling yields, hazardous releases and exposure around facilities unmeasured.",
+  "series": [
+   "EN.GHG.CH4.WA.MT.CE.AR5",
+   "EN.GHG.N2O.WA.MT.CE.AR5",
+   "EN.GHG.CO2.WA.MT.CE.AR5",
+   "SH.STA.SMSS.ZS"
+  ],
+  "proposals": [
+   "Municipal waste authorities should connect facility transfers and publish material entering treatment and recovered output separately, since the emissions inventory cannot establish recycling or generation rates.",
+   "Environmental regulators should record hazardous waste by material, treatment and destination and report coverage of generators and inspections.",
+   "Inventory agencies should document changes in waste composition, treatment and gas capture when interpreting regional changes in waste methane."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 665,
+  "claims": 11
+ }
+}

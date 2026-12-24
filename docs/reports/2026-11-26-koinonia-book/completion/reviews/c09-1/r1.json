@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 12 to 15 and final proposal",
+   "what": "Regional averages cannot identify which of the 55 stagnating or declining economies are in each region or whether they shared the low-income aggregate's latest rebound. Keep the description and recommendation matched to the group measured. The GDP identity does not establish causes of population growth or predict its future path."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "2c6a1af036a0b648"
+}

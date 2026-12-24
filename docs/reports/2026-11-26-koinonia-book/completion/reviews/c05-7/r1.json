@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Final paragraph",
+   "what": "The comparison measures the proportion of teachers who meet national training standards, not their absolute number or staffing sufficiency. Keep 'share' in the closing statement about South Asia and richer regions; the early pupil-to-teacher ratios alone cannot establish subsequent adequacy."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "6e6caa36ef3580fb"
+}

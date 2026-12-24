@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraphs 1 and 3", "what": "'The most extensive waste observations' and '203 countries represented in the latest year, the same count as at the opening observation' read the methane inventory as observed. c13-3.k5 gives exactly 203 countries in every year from 2000 to 2024, the mark of a modelled inventory with estimates to the latest year. Call the figures inventory estimates and read the constant count as the model's reach."},
+  {"severity": "minor", "where": "paragraph 2", "what": "Carbon dioxide from waste (13.4 Mt CO2e in 2024) rests on 96 reporting countries in c13-3.k3, against 203 for methane and nitrous oxide; the comparison of magnitudes across gases should say that the carbon dioxide aggregate covers fewer than half the countries."},
+  {"severity": "minor", "where": "paragraph 4", "what": "Safely managed sanitation (48.4% to 58.5%) is given without its coverage (141 countries in 2024, c13-3.k4) and without the regional range that the result holds (Sub-Saharan Africa 21.6% to 25.9%, South Asia 40.8% to 60.1%). Also, target 12.4 fell due in 2020; the section should say that its date has passed and that no series on the shelf tells whether it was met."}
+ ]}

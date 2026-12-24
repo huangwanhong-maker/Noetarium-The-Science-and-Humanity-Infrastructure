@@ -1,0 +1,7 @@
+{"by": {"agent": "Claude Code review desk 2", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "minor",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 6", "what": "'the selected female series alone cannot establish the gender gap without comparable male observations': the shelf holds the male completion and employment series beside the female ones, and target 4.1 names girls and boys. Reading them would answer the equity the targets ask about; as written the section leaves the gap open by its own choice of series."},
+  {"severity": "minor", "where": "paragraphs 1 and 13", "what": "The section rightly says the regional child-marriage series has one observation (25.6% in 2022) and so no direction. The trend tool run over countries reads each country's own earlier and later surveys and would show whether the region's reporting countries moved towards elimination; without it target 5.3 is given a level only."},
+  {"severity": "minor", "where": "paragraphs 3 and 4", "what": "The primary indicator is compared with nothing: the world's female primary completion rose slightly (87.3% to 87.7%, c24-2.k3) while the region's fell from 100.6% to 96.1%, and the world's lower-secondary completion rose by 2.9 points against the region's 2.4. Also, the 2024 values rest on fewer reporting countries worldwide (110 against 132 in 2015 for primary; 108 against 125 for lower secondary, c24-2.k4, c24-2.k6), which bears on the fall in the primary ratio and should be said."}
+ ]}

@@ -1,0 +1,65 @@
+{
+ "text": "The economic contribution of sustainable fisheries to small island developing States and least developed countries cannot be estimated from the available production and national accounts series. The physical series measures tonnes, while the economic series combines fishing with agriculture and forestry. The distinction is especially important for small economies. A modest quantity of a high-value product may make a sizeable contribution to domestic incomes. A much larger catch landed or processed elsewhere may yield comparatively little local value added. Neither quantity on its own identifies the benefit retained in the economy.\n\nConsider two island economies for which physical production is recorded. For Fiji the bench found a mean annual change of -576 tonnes across the annual changes from 2001 to 2024. The break procedure selected no subdivision of that period. This is a summary of the series over a long window. It leaves room for substantial variation around the average and gives no direct estimate of the value of an individual year's catch. In particular, the calculation does not establish a continuing decline since the adoption of the goals or identify a change in fishing practice.\n\nThe Kiribati record looks quite different. The mean annual change during the segment spanning 2014 to 2019 was an increase of 25,848 tonnes. During the segment spanning 2020 to 2021 it was -19,704 tonnes, followed by a mean increase of 26,388 tonnes during 2022 to 2024. The segments summarise changes in the reported series. The dates alone cannot distinguish changes in landings, recording arrangements, fleet activity or stock availability. A review of the landing records and their definitions at those dates would help an analyst interpret the shifts. These island examples illustrate different production histories without supplying a population estimate for either target group.\n\nThe accounts available for comparison have a much wider industrial boundary. Agriculture, forestry and fishing together accounted for 4.19% of world gross domestic product in 2015 and 4.01% in 2025. These shares describe the combined activities for the countries included in the world series. Extracting the fishing component would require separate estimates of its output and intermediate consumption. The proportion of total primary-sector tonnes supplied by fisheries would offer no satisfactory allocation rule. Prices, production costs and the treatment of subsistence output differ across activities.\n\nThe geography of the accounts creates an additional obstacle. The shelf reports income and regional aggregates. The Low income aggregate's combined sector share reached 27.23%, yet the group is defined by income and includes economies with very different access to marine resources. The target identifies specific sets of countries. A table arranged by income cannot isolate a small island subgroup, nor can it resolve overlap between a list of islands and a list of least developed countries. Constructing the target groups would require a stated membership list for the reference period and a rule for countries belonging to both.\n\nComparability over time also depends on when the economic accounts become available. The combined value-added indicator has 200 reporting countries in the opening year, 187 in the penultimate year, and 158 at the end. The latest observation therefore contains fewer national returns. A comparison of the target groups should show the members with accounts in both years alongside the full membership. Readers could then judge how much of each group's economic activity is represented and where an apparent change might reflect an absent return.\n\nA more direct account would begin with resident fishing activity and distinguish the value of the catch from the value created locally after inputs have been paid for. Access fees, income earned by crews and returns from processing answer related questions and deserve explicit treatment according to the accounting boundary used. Revenue arising in one industry can appear as a cost in another. Adding the gross sales of vessels, processors and retailers would count part of the same product repeatedly. Sustainability would require a further link between the economic account and assessments of the stocks used. Recording each component separately would allow the countries concerned to identify both the amount retained and the biological evidence available to qualify it.",
+ "claims": [
+  {
+   "fact": "c15-3.k4: mean annual change 2001-2024",
+   "value": "-576"
+  },
+  {
+   "fact": "c15-3.k5: mean annual change 2014-2019",
+   "value": "25,848"
+  },
+  {
+   "fact": "c15-3.k5: mean annual change 2020-2021",
+   "value": "-19,704"
+  },
+  {
+   "fact": "c15-3.k5: mean annual change 2022-2024",
+   "value": "26,388"
+  },
+  {
+   "fact": "c15-3.k2: World 2015",
+   "value": "4.19%"
+  },
+  {
+   "fact": "c15-3.k2: World 2025",
+   "value": "4.01%"
+  },
+  {
+   "fact": "c15-3.k2: Low income 2025",
+   "value": "27.23%"
+  },
+  {
+   "fact": "c15-3.k3: countries reporting 2015",
+   "value": "200"
+  },
+  {
+   "fact": "c15-3.k3: countries reporting 2024",
+   "value": "187"
+  },
+  {
+   "fact": "c15-3.k3: countries reporting 2025",
+   "value": "158"
+  }
+ ],
+ "series": [
+  "ER.FSH.PROD.MT",
+  "NV.AGR.TOTL.ZS"
+ ],
+ "figures": [
+  "c15-3.k1",
+  "c15-3.k2"
+ ],
+ "proposals": [
+  "Island statistical offices should match landings with first-sale prices and intermediate costs and publish resident fisheries value added separately from agriculture and forestry.",
+  "Custodian agencies should identify group membership and publish the reporting members and their coverage in each year, given the recent narrowing of national accounts coverage.",
+  "Fisheries authorities in Kiribati should annotate the production record at its detected changes and link the affected catches to stock and fleet records."
+ ],
+ "gaps": "The bench does not supply a group-specific measure of sustainable fisheries value added. Production can include freshwater activities. Prices, costs, residence of producers, access revenues and biological status are missing from these comparisons.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

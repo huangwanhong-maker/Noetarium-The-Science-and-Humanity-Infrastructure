@@ -1,0 +1,6 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "adopt",
+ "faults": [
+  {"severity": "minor", "where": "paragraph 4", "what": "The fossil share of energy consumption (82.2% in 2015, 80.1% in 2024) is given without its coverage; c13-2.k2 rests on 149 countries in 2024. Paragraph 3 rightly prints coverage for the fiscal series, and the same care belongs here."},
+  {"severity": "minor", "where": "gaps", "what": "The gaps say what is missing in general terms; they should name the target's own indicator, fossil-fuel subsidies per unit of GDP (12.c.1), as absent from the shelf, so that the reader knows the section answers through context series by necessity."}
+ ]}

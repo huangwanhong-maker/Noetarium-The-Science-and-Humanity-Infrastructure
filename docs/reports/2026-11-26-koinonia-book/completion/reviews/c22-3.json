@@ -1,0 +1,27 @@
+{
+ "by": {
+  "agent": "Claude Code review desk 2",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "paragraphs 1 to 3 and 7",
+   "what": "Half of the question ('How severe is water stress') is answered for two countries, Jordan and Morocco, chosen with no stated reason, in a region that holds many of the world's most water-stressed economies. Morocco's unchanged 50.8% and Jordan's 105.2% cannot convey the region's severity, and paragraph 7's 'the available data justify closer attention to the water balance in the national examples' answers a question nobody asked. The admitted required-pace tool takes any country, so the region's reporting countries can be read one by one and counted against a stated threshold (100%, or a 'high stress' band); do that, or say why these two stand for the region and what they cannot show."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 4",
+   "what": "Target 7.2 asks for a substantial increase; the regional share of renewables in final consumption rose by about half a point (7.1% to 7.5%) while the world's rose by 2.3 (17.4% to 19.7%, c22-3.k2). 'The rise is in the direction sought' is true but leaves out that the region fell further behind and that, under any reading of 'substantially', half a point in five years falls short. State the reading."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 5 and gaps",
+   "what": "Target 12.c (fossil-fuel subsidies) is named in the spec but no series answers it. Say plainly that the section does not assess 12.c and whether the shelf holds any series on subsidies."
+  }
+ ],
+ "of version": "b58c32611e118505"
+}

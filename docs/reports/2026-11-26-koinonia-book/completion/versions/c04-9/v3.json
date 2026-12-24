@@ -1,0 +1,503 @@
+{
+ "digest": "4130bbbaa9ff24f4",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**Target 3.9 asks for a substantial reduction in deaths and illness from pollution, and the shelf measures those deaths in one year.** The target reads: by 2030, substantially reduce the number of deaths and illnesses from hazardous chemicals and air, water and soil pollution and contamination. Its three indicators are the mortality rate attributed to household and ambient air pollution (SH.STA.AIRP.P5), the mortality rate attributed to unsafe water, unsafe sanitation and lack of hygiene (SH.STA.WASH.P5), and the mortality rate from unintentional poisoning (SH.STA.POIS.P5), all per 100,000 people and estimated by the WHO. On the shelf, the first two exist for a single year, 2019, for 183 countries; only poisoning has a series, from 2015 to 2021. The question of how many deaths are attributed to pollution can therefore be answered as a rate for 2019, and the question of whether they are falling cannot be answered for air or water at all. The section adds the one series that tracks a cause of these deaths over time, mean annual exposure to fine particulate matter (EN.ATM.PM25.MC.M3), and tests it against the WHO's air quality guideline of 2021, 5 micrograms per cubic metre, a benchmark external to the target, which names no number. \"Substantially\" is read as a direction, a fall, since the target gives no size for it.\n\n**Air pollution is attributed more than five times as many deaths per person as unsafe water and sanitation.** In 2019 the age-standardised mortality rate attributed to household and ambient air pollution was 104.3 per 100,000 people for the world. The attributed rate is a modelled estimate: it combines exposure to fine particles, in the air outdoors and from cooking with solid fuels indoors, with the increased risks of heart disease, stroke, lung cancer, chronic respiratory disease and respiratory infection that epidemiological studies associate with that exposure. It is highest in the low-income group (186.1) and Sub-Saharan Africa (168.3), followed by the lower-middle-income group (147.25), South Asia (139.8) and the region of the Middle East, North Africa, Afghanistan and Pakistan (127.5). East Asia and Pacific stood at 96.3 and the upper-middle-income group at 83.6. Europe and Central Asia (44.7) and Latin America and the Caribbean (41.1) are far lower, and the high-income group (24.4) and North America (13.6) lowest. A person in the low-income group thus faced an attributed rate more than thirteen times that of a person in North America. Because the rate is age-standardised, these differences are not an artefact of younger or older populations.\n\n**Unsafe water, sanitation and hygiene are attributed deaths mainly in Sub-Saharan Africa and South Asia.** The mortality rate attributed to unsafe water, unsafe sanitation and lack of hygiene was 18.5 per 100,000 people for the world in 2019. It was 48.0 in Sub-Saharan Africa, 41.1 in the low-income group, 34.4 in the lower-middle-income group and 33.75 in South Asia, and 16.0 in the region of the Middle East, North Africa, Afghanistan and Pakistan. Elsewhere it was low: 6.50 in Latin America and the Caribbean, 6.1 in East Asia and Pacific, 5.9 in the upper-middle-income group, 3.75 in the high-income group, 3.61 in Europe and Central Asia and 2.3 in North America. By the indicator's definition these are deaths from diseases such as diarrhoea that the WHO attributes to the three risks; the shelf does not give them by age. The rate in Sub-Saharan Africa was about twenty times that of North America, a wider ratio than for air pollution.\n\n**The deaths attributed to unsafe water are the more unequal of the two, and both are mostly a matter of region.** The spread tool, which weights countries by population, gives a Gini coefficient across countries of 0.535 for the mortality attributed to unsafe water and sanitation in 2019, against 0.317 for air pollution; Theil's index is 0.502 against 0.181, and the coefficient of variation 1.03 against 0.562, for 183 countries. The share of Theil's index lying between the seven regions is 75.15% for water and sanitation and 60.1% for air pollution. Deaths attributed to unsafe water are thus concentrated in a few regions, where the levels of access to basic services are lowest; deaths attributed to air pollution are spread more widely, with large differences within regions as well as between them.\n\n**Exposure to fine particles fell in the world and rose in South Asia.** Mean annual exposure to PM2.5 was 36.5 micrograms per cubic metre for the world in 2015 and 32.9 in 2023, for 200 countries, more than six times the guideline in both years. Its compound rate is −1.31% a year, and on that trend it would reach about 30.0 by 2030, a ratio of 0.208 of the distance to the guideline: marginal progress. The fastest fall was in East Asia and Pacific, from 39.0 to 27.3, a compound rate of −4.35% a year, with an expected 20.0 in 2030 and a ratio of 0.559, moderate progress; the upper-middle-income group fell from 35.8 to 26.7, at −3.6% a year, a ratio of 0.492, marginal progress just below moderate, with an expected 20.6. North America, already near the guideline, fell from 7.99 to 6.92, with an expected 6.11 and a ratio of 0.628, moderate progress. Europe and Central Asia (16.5 to 14.4, ratio 0.325, expected 12.8) and the high-income group (14.9 to 13.0, ratio 0.342, expected 11.5) make marginal progress, as do Sub-Saharan Africa (39.8 to 35.4, ratio 0.225, expected 32.0) and the low-income group (34.6 to 31.35, ratio 0.199, expected 28.7). Latin America and the Caribbean (17.5 to 17.4, ratio 0.024, expected 17.2) and the region of the Middle East, North Africa, Afghanistan and Pakistan (46.0 to 45.4, ratio 0.03, expected 44.8) stagnate. South Asia, with the highest exposure, rose from 52.5 to 55.2, a compound rate of 0.62% a year, the class of regression, with an expected 57.6 in 2030, and the lower-middle-income group rose from 49.3 to 49.6, also regression, with an expected 49.8.\n\n**The differences in exposure between regions widened.** Weighted by population, the Gini coefficient of PM2.5 exposure across 200 countries rose from 0.279 in 2015 to 0.307 in 2023, and Theil's index from 0.135 to 0.152. The share of Theil's index lying between the regions rose from 56.9% to 69.4%. As East Asia and Pacific reduced exposure and South Asia's rose, the inequality in the air people breathe became more a matter of region. On the evidence of exposure alone, the aggregates with the highest attributed death rates in 2019 made little or no progress in reducing their exposure to fine particles, and South Asia moved away from the guideline. The shelf does not allow the attributed death rates themselves to be followed, so this is a statement about exposure; it does not show that deaths rose or fell, since mortality also depends on household fuels, which the exposure series does not separate, and on the health of the people exposed.\n\n**Deaths from unintentional poisoning are few and falling, except in North America.** The mortality rate from unintentional poisoning was 0.864 per 100,000 people for the world in 2015 and 0.746 in 2021, for 185 countries. It is highest in the low-income group (1.51 to 1.39) and Sub-Saharan Africa (1.32 to 1.27), and it fell in East Asia and Pacific (1.265 to 1.05), Europe and Central Asia (1.20 to 0.945), the upper-middle-income group (1.15 to 0.951), the high-income group (0.77 to 0.659), Latin America and the Caribbean (0.362 to 0.32) and South Asia (0.212 to 0.171). North America is the exception: its rate rose from 0.413 to 0.506. The poisoning series counts deaths from accidental exposure to chemicals and other noxious substances, which is the target's \"hazardous chemicals\" in its narrowest sense; it is less than a hundredth of the rate attributed to air pollution, and it says little about the illness and long-term harm that chemical contamination of water and soil can cause.\n\n**Attributed deaths are a counterfactual, and the three rates cannot simply be added.** A death attributed to a risk is one that would not have occurred, in the model's estimate, had the population been exposed at a reference level instead; it is computed from population attributable fractions applied to deaths from the diseases the risk raises. Several risks act on the same deaths: a child who dies of diarrhoea may also have breathed smoke from a cooking fire and been undernourished, and a person who dies of a stroke may have been exposed to fine particles, tobacco and high blood pressure at once. The fractions attributed to each risk can therefore overlap, and the sum of the air pollution and water rates is no count of distinct deaths. The rates also depend on the reference level chosen and on the exposure–response relationships assumed, which the WHO revises as evidence accumulates, so a rate estimated for 2019 under one set of assumptions may not be comparable with one estimated for a later year under another. For a target that asks for a reduction, those properties argue for a consistent series of estimates, revised backwards whenever the method changes, which is what the shelf lacks.\n\n**The answer is a rate for one year, and the target's reduction cannot be measured.** In 2019 the WHO attributed to air pollution a mortality rate of 104.3 per 100,000 people worldwide, and to unsafe water, sanitation and hygiene 18.5, with the heaviest burdens in the low-income countries, Sub-Saharan Africa and South Asia. Without a second year for either series, the shelf cannot say whether those deaths have been substantially reduced. The one trend it does hold, exposure to fine particles, fell in the world at a pace that would cover about a fifth of the distance to the WHO guideline by 2030 and rose in South Asia, where exposure and attributed mortality are both among the highest. Deaths from poisoning fell almost everywhere, and in North America they rose.",
+  "claims": [
+   {
+    "fact": "c04-9.k1: countries reporting 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c04-9.k1: World 2019",
+    "value": "104.3"
+   },
+   {
+    "fact": "c04-9.k1: Low income 2019",
+    "value": "186.1"
+   },
+   {
+    "fact": "c04-9.k1: Sub-Saharan Africa 2019",
+    "value": "168.3"
+   },
+   {
+    "fact": "c04-9.k1: Lower middle income 2019",
+    "value": "147.25"
+   },
+   {
+    "fact": "c04-9.k1: South Asia 2019",
+    "value": "139.8"
+   },
+   {
+    "fact": "c04-9.k1: Middle East, North Africa, Afghanistan & Pakistan 2019",
+    "value": "127.5"
+   },
+   {
+    "fact": "c04-9.k1: East Asia & Pacific 2019",
+    "value": "96.3"
+   },
+   {
+    "fact": "c04-9.k1: Upper middle income 2019",
+    "value": "83.6"
+   },
+   {
+    "fact": "c04-9.k1: Europe & Central Asia 2019",
+    "value": "44.7"
+   },
+   {
+    "fact": "c04-9.k1: Latin America & Caribbean 2019",
+    "value": "41.1"
+   },
+   {
+    "fact": "c04-9.k1: High income 2019",
+    "value": "24.4"
+   },
+   {
+    "fact": "c04-9.k1: North America 2019",
+    "value": "13.6"
+   },
+   {
+    "fact": "c04-9.k2: World 2019",
+    "value": "18.5"
+   },
+   {
+    "fact": "c04-9.k2: Sub-Saharan Africa 2019",
+    "value": "48.0"
+   },
+   {
+    "fact": "c04-9.k2: Low income 2019",
+    "value": "41.1"
+   },
+   {
+    "fact": "c04-9.k2: Lower middle income 2019",
+    "value": "34.4"
+   },
+   {
+    "fact": "c04-9.k2: South Asia 2019",
+    "value": "33.75"
+   },
+   {
+    "fact": "c04-9.k2: Middle East, North Africa, Afghanistan & Pakistan 2019",
+    "value": "16.0"
+   },
+   {
+    "fact": "c04-9.k2: Latin America & Caribbean 2019",
+    "value": "6.50"
+   },
+   {
+    "fact": "c04-9.k2: East Asia & Pacific 2019",
+    "value": "6.1"
+   },
+   {
+    "fact": "c04-9.k2: Upper middle income 2019",
+    "value": "5.9"
+   },
+   {
+    "fact": "c04-9.k2: High income 2019",
+    "value": "3.75"
+   },
+   {
+    "fact": "c04-9.k2: Europe & Central Asia 2019",
+    "value": "3.61"
+   },
+   {
+    "fact": "c04-9.k2: North America 2019",
+    "value": "2.3"
+   },
+   {
+    "fact": "c04-9.r1: gini 2019",
+    "value": "0.535"
+   },
+   {
+    "fact": "c04-9.k6: gini 2019",
+    "value": "0.317"
+   },
+   {
+    "fact": "c04-9.r1: theil_t 2019",
+    "value": "0.502"
+   },
+   {
+    "fact": "c04-9.k6: theil_t 2019",
+    "value": "0.181"
+   },
+   {
+    "fact": "c04-9.r1: cv 2019",
+    "value": "1.03"
+   },
+   {
+    "fact": "c04-9.k6: cv 2019",
+    "value": "0.562"
+   },
+   {
+    "fact": "c04-9.r1: countries 2019",
+    "value": "183"
+   },
+   {
+    "fact": "c04-9.r1: between-region share of Theil 2019",
+    "value": "75.15"
+   },
+   {
+    "fact": "c04-9.k6: between-region share of Theil 2019",
+    "value": "60.1"
+   },
+   {
+    "fact": "c04-9.k4: World 2015",
+    "value": "36.5"
+   },
+   {
+    "fact": "c04-9.k4: World 2023",
+    "value": "32.9"
+   },
+   {
+    "fact": "c04-9.k4: countries reporting 2023",
+    "value": "200"
+   },
+   {
+    "fact": "c04-9.k5: World rate",
+    "value": "−1.31"
+   },
+   {
+    "fact": "c04-9.k5: World expected 2030",
+    "value": "30.0"
+   },
+   {
+    "fact": "c04-9.k5: World ratio",
+    "value": "0.208"
+   },
+   {
+    "fact": "c04-9.k5: World trend",
+    "value": "marginal progress"
+   },
+   {
+    "fact": "c04-9.k4: East Asia & Pacific 2015",
+    "value": "39.0"
+   },
+   {
+    "fact": "c04-9.k4: East Asia & Pacific 2023",
+    "value": "27.3"
+   },
+   {
+    "fact": "c04-9.k5: East Asia & Pacific rate",
+    "value": "−4.35"
+   },
+   {
+    "fact": "c04-9.k5: East Asia & Pacific expected 2030",
+    "value": "20.0"
+   },
+   {
+    "fact": "c04-9.k5: East Asia & Pacific ratio",
+    "value": "0.559"
+   },
+   {
+    "fact": "c04-9.k4: Upper middle income 2015",
+    "value": "35.8"
+   },
+   {
+    "fact": "c04-9.k4: Upper middle income 2023",
+    "value": "26.7"
+   },
+   {
+    "fact": "c04-9.k5: Upper middle income rate",
+    "value": "−3.6"
+   },
+   {
+    "fact": "c04-9.k5: Upper middle income ratio",
+    "value": "0.492"
+   },
+   {
+    "fact": "c04-9.k5: Upper middle income expected 2030",
+    "value": "20.6"
+   },
+   {
+    "fact": "c04-9.k4: North America 2015",
+    "value": "7.99"
+   },
+   {
+    "fact": "c04-9.k4: North America 2023",
+    "value": "6.92"
+   },
+   {
+    "fact": "c04-9.k5: North America expected 2030",
+    "value": "6.11"
+   },
+   {
+    "fact": "c04-9.k5: North America ratio",
+    "value": "0.628"
+   },
+   {
+    "fact": "c04-9.k4: Europe & Central Asia 2015",
+    "value": "16.5"
+   },
+   {
+    "fact": "c04-9.k4: Europe & Central Asia 2023",
+    "value": "14.4"
+   },
+   {
+    "fact": "c04-9.k5: Europe & Central Asia ratio",
+    "value": "0.325"
+   },
+   {
+    "fact": "c04-9.k5: Europe & Central Asia expected 2030",
+    "value": "12.8"
+   },
+   {
+    "fact": "c04-9.k4: High income 2015",
+    "value": "14.9"
+   },
+   {
+    "fact": "c04-9.k4: High income 2023",
+    "value": "13.0"
+   },
+   {
+    "fact": "c04-9.k5: High income ratio",
+    "value": "0.342"
+   },
+   {
+    "fact": "c04-9.k5: High income expected 2030",
+    "value": "11.5"
+   },
+   {
+    "fact": "c04-9.k4: Sub-Saharan Africa 2015",
+    "value": "39.8"
+   },
+   {
+    "fact": "c04-9.k4: Sub-Saharan Africa 2023",
+    "value": "35.4"
+   },
+   {
+    "fact": "c04-9.k5: Sub-Saharan Africa ratio",
+    "value": "0.225"
+   },
+   {
+    "fact": "c04-9.k5: Sub-Saharan Africa expected 2030",
+    "value": "32.0"
+   },
+   {
+    "fact": "c04-9.k4: Low income 2015",
+    "value": "34.6"
+   },
+   {
+    "fact": "c04-9.k4: Low income 2023",
+    "value": "31.35"
+   },
+   {
+    "fact": "c04-9.k5: Low income ratio",
+    "value": "0.199"
+   },
+   {
+    "fact": "c04-9.k5: Low income expected 2030",
+    "value": "28.7"
+   },
+   {
+    "fact": "c04-9.k4: Latin America & Caribbean 2015",
+    "value": "17.5"
+   },
+   {
+    "fact": "c04-9.k4: Latin America & Caribbean 2023",
+    "value": "17.4"
+   },
+   {
+    "fact": "c04-9.k5: Latin America & Caribbean ratio",
+    "value": "0.024"
+   },
+   {
+    "fact": "c04-9.k5: Latin America & Caribbean expected 2030",
+    "value": "17.2"
+   },
+   {
+    "fact": "c04-9.k4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "46.0"
+   },
+   {
+    "fact": "c04-9.k4: Middle East, North Africa, Afghanistan & Pakistan 2023",
+    "value": "45.4"
+   },
+   {
+    "fact": "c04-9.k5: Middle East, North Africa, Afghanistan & Pakistan ratio",
+    "value": "0.03"
+   },
+   {
+    "fact": "c04-9.k5: Middle East, North Africa, Afghanistan & Pakistan expected 2030",
+    "value": "44.8"
+   },
+   {
+    "fact": "c04-9.k4: South Asia 2015",
+    "value": "52.5"
+   },
+   {
+    "fact": "c04-9.k4: South Asia 2023",
+    "value": "55.2"
+   },
+   {
+    "fact": "c04-9.k5: South Asia rate",
+    "value": "0.62"
+   },
+   {
+    "fact": "c04-9.k5: South Asia trend",
+    "value": "regression"
+   },
+   {
+    "fact": "c04-9.k5: South Asia expected 2030",
+    "value": "57.6"
+   },
+   {
+    "fact": "c04-9.k4: Lower middle income 2015",
+    "value": "49.3"
+   },
+   {
+    "fact": "c04-9.k4: Lower middle income 2023",
+    "value": "49.6"
+   },
+   {
+    "fact": "c04-9.k5: Lower middle income trend",
+    "value": "regression"
+   },
+   {
+    "fact": "c04-9.k5: Lower middle income expected 2030",
+    "value": "49.8"
+   },
+   {
+    "fact": "c04-9.k7: countries 2023",
+    "value": "200"
+   },
+   {
+    "fact": "c04-9.k7: gini 2015",
+    "value": "0.279"
+   },
+   {
+    "fact": "c04-9.k7: gini 2023",
+    "value": "0.307"
+   },
+   {
+    "fact": "c04-9.k7: theil_t 2015",
+    "value": "0.135"
+   },
+   {
+    "fact": "c04-9.k7: theil_t 2023",
+    "value": "0.152"
+   },
+   {
+    "fact": "c04-9.k7: between-region share of Theil 2015",
+    "value": "56.9"
+   },
+   {
+    "fact": "c04-9.k7: between-region share of Theil 2023",
+    "value": "69.4"
+   },
+   {
+    "fact": "c04-9.k3: World 2015",
+    "value": "0.864"
+   },
+   {
+    "fact": "c04-9.k3: World 2021",
+    "value": "0.746"
+   },
+   {
+    "fact": "c04-9.k3: countries reporting 2021",
+    "value": "185"
+   },
+   {
+    "fact": "c04-9.k3: Low income 2015",
+    "value": "1.51"
+   },
+   {
+    "fact": "c04-9.k3: Low income 2021",
+    "value": "1.39"
+   },
+   {
+    "fact": "c04-9.k3: Sub-Saharan Africa 2015",
+    "value": "1.32"
+   },
+   {
+    "fact": "c04-9.k3: Sub-Saharan Africa 2021",
+    "value": "1.27"
+   },
+   {
+    "fact": "c04-9.k3: East Asia & Pacific 2015",
+    "value": "1.265"
+   },
+   {
+    "fact": "c04-9.k3: East Asia & Pacific 2021",
+    "value": "1.05"
+   },
+   {
+    "fact": "c04-9.k3: Europe & Central Asia 2015",
+    "value": "1.20"
+   },
+   {
+    "fact": "c04-9.k3: Europe & Central Asia 2021",
+    "value": "0.945"
+   },
+   {
+    "fact": "c04-9.k3: Upper middle income 2015",
+    "value": "1.15"
+   },
+   {
+    "fact": "c04-9.k3: Upper middle income 2021",
+    "value": "0.951"
+   },
+   {
+    "fact": "c04-9.k3: High income 2015",
+    "value": "0.77"
+   },
+   {
+    "fact": "c04-9.k3: High income 2021",
+    "value": "0.659"
+   },
+   {
+    "fact": "c04-9.k3: Latin America & Caribbean 2015",
+    "value": "0.362"
+   },
+   {
+    "fact": "c04-9.k3: Latin America & Caribbean 2021",
+    "value": "0.32"
+   },
+   {
+    "fact": "c04-9.k3: South Asia 2015",
+    "value": "0.212"
+   },
+   {
+    "fact": "c04-9.k3: South Asia 2021",
+    "value": "0.171"
+   },
+   {
+    "fact": "c04-9.k3: North America 2015",
+    "value": "0.413"
+   },
+   {
+    "fact": "c04-9.k3: North America 2021",
+    "value": "0.506"
+   }
+  ],
+  "figures": [
+   "c04-9.k1",
+   "c04-9.k2",
+   "c04-9.k5"
+  ],
+  "proposals": [
+   "The WHO, as custodian of indicators 3.9.1 and 3.9.2, should publish the mortality attributed to air pollution and to unsafe water, sanitation and hygiene as annual series with numbers of deaths, since the shelf holds a single year (2019) of each and the target's reduction cannot be measured without a second.",
+   "Governments of South Asia and the lower-middle-income countries should adopt air quality management with milestones towards the WHO guideline, since exposure to fine particles there rose from 2015 to 2023 (to 55.2 micrograms per cubic metre in South Asia) and South Asia's attributed death rate of 139.8 per 100,000 is among the highest.",
+   "Governments of Sub-Saharan Africa and the low-income countries, with development partners, should treat water, sanitation and hygiene as a mortality priority under target 3.9, since the deaths attributed to them were 48.0 and 41.1 per 100,000 in 2019, about twenty times the rate in North America.",
+   "Governments of the Middle East, North Africa, Afghanistan and Pakistan region and of Latin America and the Caribbean should set targets for reducing fine particle exposure, since both aggregates stagnated between 2015 and 2023, the first at 45.4 micrograms per cubic metre, nine times the guideline.",
+   "Health authorities in North America should investigate the rise in deaths from unintentional poisoning from 0.413 to 0.506 per 100,000 between 2015 and 2021, the only rise among the aggregates."
+  ],
+  "gaps": "The two principal indicators of target 3.9, the mortality attributed to air pollution and to unsafe water, sanitation and hygiene, exist on the shelf for 2019 alone, so no trend can be measured, and they are rates per 100,000 people where the target speaks of numbers of deaths. Both are modelled attributions that depend on exposure estimates and on exposure–response relationships, and they do not count illnesses, which the target also names. The shelf separates neither household from ambient air pollution in the mortality series nor indoor exposure from outdoor in the PM2.5 series, and it holds nothing on soil pollution or on hazardous chemicals beyond accidental poisoning. The WHO guideline of 5 micrograms per cubic metre is a benchmark external to the target, and with single-year mortality series the bench could not link deaths to exposure or to access to services across countries.",
+  "series": [
+   "SH.STA.AIRP.P5",
+   "SH.STA.WASH.P5",
+   "SH.STA.POIS.P5",
+   "EN.ATM.PM25.MC.M3"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1637,
+  "claims": 116
+ }
+}

@@ -1,0 +1,6 @@
+{"by": {"agent": "Claude Code review desk", "model": "claude-opus-5-5", "provider": "Anthropic", "run by": "Wanhong Huang"},
+ "verdict": "adopt",
+ "faults": [
+  {"severity": "minor", "where": "figures", "what": "c15-3.k1 (total fisheries production by region) is drawn as a figure, but the text cites none of its values and never refers to it. Either discuss what it shows (the world total from 198,306,249 to 235,811,491 tonnes, and why regional tonnage cannot stand for the target groups) or draw a result the text uses."},
+  {"severity": "minor", "where": "paragraphs 2 and 3", "what": "Fiji and Kiribati are offered as 'two island economies' without saying why these two were chosen; a sentence on the choice (for instance, two Pacific States with contrasting records) would keep the reader from taking them as representative of small island developing States."}
+ ]}

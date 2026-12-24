@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraphs 7 and 9",
+   "what": "For the world, female vulnerable employment moved from 43.399% to 43.1195% and male from 42.9264% to 41.8796%, so the gap widened. Limit the narrowing claim to the group for which it holds. Without a sector-by-status breakdown or worker transitions, the share who farm and the route out of vulnerable employment remain unmeasured."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "23a5223f20fe48c4"
+}

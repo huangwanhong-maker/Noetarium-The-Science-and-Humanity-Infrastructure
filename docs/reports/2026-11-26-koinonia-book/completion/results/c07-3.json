@@ -1,0 +1,791 @@
+{
+ "c07-3.k1": {
+  "tool": "levels",
+  "params": {
+   "series": "ER.H2O.FWAG.ZS"
+  },
+  "inputs": [
+   {
+    "code": "ER.H2O.FWAG.ZS",
+    "sha256": "60fa18c7b0d0fbac9784321c4f922b992de3e060089d04c41f82538a7547e005",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 71.4846,
+   "World 2022": 71.0155,
+   "East Asia & Pacific 2015": 73.15,
+   "East Asia & Pacific 2022": 72.1309,
+   "Europe & Central Asia 2015": 51.9894,
+   "Europe & Central Asia 2022": 51.7956,
+   "Latin America & Caribbean 2015": 73.3957,
+   "Latin America & Caribbean 2022": 74.3927,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 90.0542,
+   "Middle East, North Africa, Afghanistan & Pakistan 2022": 87.3127,
+   "North America 2015": 37.2655,
+   "North America 2022": 37.4806,
+   "South Asia 2015": 90.3251,
+   "South Asia 2022": 90.3251,
+   "Sub-Saharan Africa 2015": 78.5516,
+   "Sub-Saharan Africa 2022": 78.9881,
+   "Low income 2015": 90.843,
+   "Low income 2022": 90.867,
+   "Lower middle income 2015": 89.3742,
+   "Lower middle income 2022": 88.7992,
+   "Upper middle income 2015": 74.6932,
+   "Upper middle income 2022": 73.6467,
+   "High income 2015": 42.1867,
+   "High income 2022": 42.7197,
+   "countries reporting 2022": 178
+  },
+  "summary": "Annual freshwater withdrawals, agriculture (% of total freshwater withdrawal)\nWorld: 71.4846 (2015) -> 71.0155 (2022)\nEast Asia & Pacific: 73.15 (2015) -> 72.1309 (2022)\nEurope & Central Asia: 51.9894 (2015) -> 51.7956 (2022)\nLatin America & Caribbean: 73.3957 (2015) -> 74.3927 (2022)\nMiddle East, North Africa, Afghanistan & Pakistan: 90.0542 (2015) -> 87.3127 (2022)\nNorth America: 37.2655 (2015) -> 37.4806 (2022)\nSouth Asia: 90.3251 (2015) -> 90.3251 (2022)\nSub-Saharan Africa: 78.5516 (2015) -> 78.9881 (2022)\nLow income: 90.843 (2015) -> 90.867 (2022)\nLower middle income: 89.3742 (2015) -> 88.7992 (2022)\nUpper middle income: 74.6932 (2015) -> 73.6467 (2022)\nHigh income: 42.1867 (2015) -> 42.7197 (2022)\ncountries reporting in 2022: 178",
+  "figure": {
+   "kind": "lines",
+   "title": "Annual freshwater withdrawals, agriculture (% of total freshwater withdrawal)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2014,
+      73.18550314626496
+     ],
+     [
+      2015,
+      73.14997111602291
+     ],
+     [
+      2016,
+      72.20394361701048
+     ],
+     [
+      2017,
+      72.03564733303963
+     ],
+     [
+      2018,
+      71.60073209946606
+     ],
+     [
+      2019,
+      71.83360693153256
+     ],
+     [
+      2020,
+      72.30700793159217
+     ],
+     [
+      2021,
+      72.2317217484568
+     ],
+     [
+      2022,
+      72.13092342880125
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2014,
+      50.16298883912603
+     ],
+     [
+      2015,
+      51.98941535825568
+     ],
+     [
+      2016,
+      52.57235922792636
+     ],
+     [
+      2017,
+      52.4048965554015
+     ],
+     [
+      2018,
+      52.568664908949195
+     ],
+     [
+      2019,
+      50.934203684523474
+     ],
+     [
+      2020,
+      50.822064470558296
+     ],
+     [
+      2021,
+      52.904225708106594
+     ],
+     [
+      2022,
+      51.795634966777556
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2014,
+      73.1604730789287
+     ],
+     [
+      2015,
+      73.39567591319364
+     ],
+     [
+      2016,
+      74.5000154756253
+     ],
+     [
+      2017,
+      74.50451346466514
+     ],
+     [
+      2018,
+      74.07707802619873
+     ],
+     [
+      2019,
+      74.82723034463459
+     ],
+     [
+      2020,
+      75.370114242443
+     ],
+     [
+      2021,
+      74.61922231914413
+     ],
+     [
+      2022,
+      74.39270072221308
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2014,
+      90.1411990301727
+     ],
+     [
+      2015,
+      90.05416755425847
+     ],
+     [
+      2016,
+      89.97631256125929
+     ],
+     [
+      2017,
+      88.59865709273001
+     ],
+     [
+      2018,
+      88.78310408197058
+     ],
+     [
+      2019,
+      87.23354530955683
+     ],
+     [
+      2020,
+      87.09624414600931
+     ],
+     [
+      2021,
+      87.21399529209484
+     ],
+     [
+      2022,
+      87.31266741017633
+     ]
+    ],
+    "North America": [
+     [
+      2014,
+      36.55128768295943
+     ],
+     [
+      2015,
+      37.265485279468685
+     ],
+     [
+      2016,
+      37.36869579374994
+     ],
+     [
+      2017,
+      37.46990384144838
+     ],
+     [
+      2018,
+      37.472095397586855
+     ],
+     [
+      2019,
+      37.47429894820755
+     ],
+     [
+      2020,
+      37.47623322160847
+     ],
+     [
+      2021,
+      37.47965313866237
+     ],
+     [
+      2022,
+      37.480610326340766
+     ]
+    ],
+    "South Asia": [
+     [
+      2014,
+      90.32506460736414
+     ],
+     [
+      2015,
+      90.32506551590356
+     ],
+     [
+      2016,
+      90.32506642444295
+     ],
+     [
+      2017,
+      90.32506733298236
+     ],
+     [
+      2018,
+      90.32506824152176
+     ],
+     [
+      2019,
+      90.32506915006117
+     ],
+     [
+      2020,
+      90.32507928051653
+     ],
+     [
+      2021,
+      90.32508941097194
+     ],
+     [
+      2022,
+      90.32508941097193
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2014,
+      78.97084739772413
+     ],
+     [
+      2015,
+      78.55155195236372
+     ],
+     [
+      2016,
+      78.90304581597923
+     ],
+     [
+      2017,
+      78.77651966318281
+     ],
+     [
+      2018,
+      78.74584282246056
+     ],
+     [
+      2019,
+      79.2957666484466
+     ],
+     [
+      2020,
+      79.6611847323774
+     ],
+     [
+      2021,
+      79.40982534110626
+     ],
+     [
+      2022,
+      78.98812626598699
+     ]
+    ],
+    "World": [
+     [
+      2014,
+      71.179391007449
+     ],
+     [
+      2015,
+      71.48464695501762
+     ],
+     [
+      2016,
+      71.41653612253644
+     ],
+     [
+      2017,
+      71.2400733609845
+     ],
+     [
+      2018,
+      71.0476661942099
+     ],
+     [
+      2019,
+      70.8524727179842
+     ],
+     [
+      2020,
+      71.07449841810737
+     ],
+     [
+      2021,
+      71.25189236355016
+     ],
+     [
+      2022,
+      71.01546113162165
+     ]
+    ]
+   }
+  },
+  "digest": "57773ff24132f8bc",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c07-3.k2": {
+  "tool": "levels",
+  "params": {
+   "series": "ER.H2O.FWTL.K3"
+  },
+  "inputs": [
+   {
+    "code": "ER.H2O.FWTL.K3",
+    "sha256": "5e6496c6b1cbc32b16b382600bd67fec0a1edea78914fc4a60c6e25ed7daa60e",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "World 2015": 3851.043,
+   "World 2022": 3853.1036,
+   "East Asia & Pacific 2015": 1222.202,
+   "East Asia & Pacific 2022": 1212.2456,
+   "Europe & Central Asia 2015": 485.8059,
+   "Europe & Central Asia 2022": 476.0096,
+   "Latin America & Caribbean 2015": 346.5044,
+   "Latin America & Caribbean 2022": 354.0324,
+   "Middle East, North Africa, Afghanistan & Pakistan 2015": 484.5652,
+   "Middle East, North Africa, Afghanistan & Pakistan 2022": 491.7057,
+   "North America 2015": 480.02,
+   "North America 2022": 480.418,
+   "South Asia 2015": 706.1557,
+   "South Asia 2022": 706.1557,
+   "Sub-Saharan Africa 2015": 125.7897,
+   "Sub-Saharan Africa 2022": 132.5365,
+   "Low income 2015": 115.9468,
+   "Low income 2022": 117.1624,
+   "Lower middle income 2015": 1151.2204,
+   "Lower middle income 2022": 1138.6611,
+   "Upper middle income 2015": 1626.2911,
+   "Upper middle income 2022": 1646.3722,
+   "High income 2015": 957.5847,
+   "High income 2022": 950.9079,
+   "countries reporting 2022": 179
+  },
+  "summary": "Annual freshwater withdrawals, total (billion cubic meters)\nWorld: 3851.043 (2015) -> 3853.1036 (2022)\nEast Asia & Pacific: 1222.202 (2015) -> 1212.2456 (2022)\nEurope & Central Asia: 485.8059 (2015) -> 476.0096 (2022)\nLatin America & Caribbean: 346.5044 (2015) -> 354.0324 (2022)\nMiddle East, North Africa, Afghanistan & Pakistan: 484.5652 (2015) -> 491.7057 (2022)\nNorth America: 480.02 (2015) -> 480.418 (2022)\nSouth Asia: 706.1557 (2015) -> 706.1557 (2022)\nSub-Saharan Africa: 125.7897 (2015) -> 132.5365 (2022)\nLow income: 115.9468 (2015) -> 117.1624 (2022)\nLower middle income: 1151.2204 (2015) -> 1138.6611 (2022)\nUpper middle income: 1626.2911 (2015) -> 1646.3722 (2022)\nHigh income: 957.5847 (2015) -> 950.9079 (2022)\ncountries reporting in 2022: 179",
+  "figure": {
+   "kind": "lines",
+   "title": "Annual freshwater withdrawals, total (billion cubic meters)",
+   "series": {
+    "East Asia & Pacific": [
+     [
+      2014,
+      1224.306846341
+     ],
+     [
+      2015,
+      1222.20201607
+     ],
+     [
+      2016,
+      1243.332
+     ],
+     [
+      2017,
+      1241.04842137
+     ],
+     [
+      2018,
+      1238.1653107900001
+     ],
+     [
+      2019,
+      1228.32671398
+     ],
+     [
+      2020,
+      1205.7451691800002
+     ],
+     [
+      2021,
+      1209.7986791980002
+     ],
+     [
+      2022,
+      1212.2456238060001
+     ]
+    ],
+    "Europe & Central Asia": [
+     [
+      2014,
+      493.02023005099994
+     ],
+     [
+      2015,
+      485.805878894
+     ],
+     [
+      2016,
+      484.85684374699997
+     ],
+     [
+      2017,
+      492.674149105
+     ],
+     [
+      2018,
+      491.76318568199997
+     ],
+     [
+      2019,
+      489.683732101
+     ],
+     [
+      2020,
+      481.486490899
+     ],
+     [
+      2021,
+      471.38707176199983
+     ],
+     [
+      2022,
+      476.009577153
+     ]
+    ],
+    "Latin America & Caribbean": [
+     [
+      2014,
+      344.074204962
+     ],
+     [
+      2015,
+      346.50444565800007
+     ],
+     [
+      2016,
+      352.76982035300006
+     ],
+     [
+      2017,
+      356.3029798420001
+     ],
+     [
+      2018,
+      361.44116933000015
+     ],
+     [
+      2019,
+      364.6469388180001
+     ],
+     [
+      2020,
+      363.3624560640001
+     ],
+     [
+      2021,
+      351.3910932180001
+     ],
+     [
+      2022,
+      354.03244430300003
+     ]
+    ],
+    "Middle East, North Africa, Afghanistan & Pakistan": [
+     [
+      2014,
+      485.699555011
+     ],
+     [
+      2015,
+      484.56524545499997
+     ],
+     [
+      2016,
+      490.78040000000004
+     ],
+     [
+      2017,
+      513.3855000000001
+     ],
+     [
+      2018,
+      497.615421287
+     ],
+     [
+      2019,
+      505.36810711700014
+     ],
+     [
+      2020,
+      506.70581746400006
+     ],
+     [
+      2021,
+      498.144345943
+     ],
+     [
+      2022,
+      491.705733004
+     ]
+    ],
+    "North America": [
+     [
+      2014,
+      475.697
+     ],
+     [
+      2015,
+      480.02000000000004
+     ],
+     [
+      2016,
+      480.28150000000005
+     ],
+     [
+      2017,
+      480.543
+     ],
+     [
+      2018,
+      480.543
+     ],
+     [
+      2019,
+      480.543
+     ],
+     [
+      2020,
+      480.543
+     ],
+     [
+      2021,
+      480.418
+     ],
+     [
+      2022,
+      480.418
+     ]
+    ],
+    "South Asia": [
+     [
+      2014,
+      706.1557
+     ],
+     [
+      2015,
+      706.1557
+     ],
+     [
+      2016,
+      706.1557
+     ],
+     [
+      2017,
+      706.1557
+     ],
+     [
+      2018,
+      706.1557
+     ],
+     [
+      2019,
+      706.1557
+     ],
+     [
+      2020,
+      706.1557
+     ],
+     [
+      2021,
+      706.1557
+     ],
+     [
+      2022,
+      706.1557
+     ]
+    ],
+    "Sub-Saharan Africa": [
+     [
+      2014,
+      122.99632609399998
+     ],
+     [
+      2015,
+      125.789738625
+     ],
+     [
+      2016,
+      127.35715723699998
+     ],
+     [
+      2017,
+      127.51026036399998
+     ],
+     [
+      2018,
+      129.643258507
+     ],
+     [
+      2019,
+      130.698027924
+     ],
+     [
+      2020,
+      131.762793298
+     ],
+     [
+      2021,
+      132.301394703
+     ],
+     [
+      2022,
+      132.536547641
+     ]
+    ],
+    "World": [
+     [
+      2014,
+      3851.949862458999
+     ],
+     [
+      2015,
+      3851.0430247019995
+     ],
+     [
+      2016,
+      3885.5334213369997
+     ],
+     [
+      2017,
+      3917.6200106809993
+     ],
+     [
+      2018,
+      3905.3270455959982
+     ],
+     [
+      2019,
+      3905.4222199399996
+     ],
+     [
+      2020,
+      3875.761426904998
+     ],
+     [
+      2021,
+      3849.5962848239988
+     ],
+     [
+      2022,
+      3853.103625906998
+     ]
+    ]
+   }
+  },
+  "digest": "747796fbe94f1ee5",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ },
+ "c07-3.k3": {
+  "tool": "spread",
+  "params": {
+   "series": "ER.H2O.FWST.ZS",
+   "years": [
+    2015,
+    2022
+   ]
+  },
+  "inputs": [
+   {
+    "code": "ER.H2O.FWST.ZS",
+    "sha256": "131f78230093e19360de7dad4c37f506d2344ca210562f6b3006b4c22070dad4",
+    "retrieved": "2026-11-26T10:35:34Z"
+   },
+   {
+    "code": "SP.POP.TOTL",
+    "sha256": "545fe20834fb334b701fd2ab26062c75bd26e0c2fc6c4d32b63d7570737b0bb9",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "gini 2015": 0.5279,
+   "theil_t 2015": 0.7283,
+   "cv 2015": 2.4941,
+   "between-region share of Theil 2015": 0.4665,
+   "countries 2015": 178,
+   "gini 2022": 0.5296,
+   "theil_t 2022": 0.7397,
+   "cv 2022": 2.5853,
+   "between-region share of Theil 2022": 0.4683,
+   "countries 2022": 176
+  },
+  "summary": "Spread of Level of water stress: freshwater withdrawal as a proportion of available freshwater resources among countries, population-weighted:\n2015: n 178, Gini 0.528, Theil 0.728, between regions 46.7%\n2022: n 176, Gini 0.530, Theil 0.740, between regions 46.8%\nHow to read it: Gini and Theil's T measure inequality of the indicator's values among countries, weighted by population (0 is equality); the between-region share is the part of Theil's T due to differences between the regions' means, the rest lying within regions. They say nothing about how many countries hold most of a total.",
+  "figure": {
+   "kind": "lines",
+   "title": "Spread of Level of water stress: freshwater withdrawal as a proportion of available freshwater resources",
+   "series": {
+    "gini": [
+     [
+      2015,
+      0.5279400808795843
+     ],
+     [
+      2022,
+      0.5295753148927623
+     ]
+    ],
+    "theil_t": [
+     [
+      2015,
+      0.7283314148054376
+     ],
+     [
+      2022,
+      0.739742760478928
+     ]
+    ],
+    "cv": [
+     [
+      2015,
+      2.4941285028676323
+     ],
+     [
+      2022,
+      2.5852610967574083
+     ]
+    ],
+    "between share": [
+     [
+      2015,
+      0.4665490825857541
+     ],
+     [
+      2022,
+      0.46833444680193187
+     ]
+    ]
+   }
+  },
+  "digest": "1dd7fec7b1e71b75",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "text": "Forests occupied 31.10% of the world's land area in 2023, while terrestrial protected areas covered 16.51% in 2025. The series start from different concepts and end in different years. Forest area classifies land according to its use or cover under the forest definition. Protected area identifies a geographical designation. A forest reserve can enter both series, an unprotected forest only the former, and a protected grassland only the latter. Their sum has no interpretation as the share of land conserved, and their difference gives no estimate of the forest awaiting protection.\n\nAt the baseline in 2015 the forest share stood at 31.37%, and the terrestrial protected share at 15.00%. The subsequent decline in forest share was small at the world scale. Over approximately the same period the share of land designated for protection rose. These movements are compatible. Designation may concern habitats other than forest, and clearing outside designated areas can occur at the same time as protection elsewhere. Testing whether protected forests retained cover more successfully would require comparable observations inside and outside their boundaries, with attention to prior differences between the sites.\n\nLatin America & Caribbean illustrates the distinction. Its forest share moved from 47.18% to 46.11%. Its protected land share rose from 23.45% to 24.43%. These regional aggregates tell us how extensive each category was across all contributing land. They do not locate the changes on the same parcels, establish when a protected boundary took effect, or show whether protection covered the most vulnerable forest. The dates attached to the boundaries and to the forest observations would be indispensable in a site comparison.\n\nSub-Saharan Africa recorded a reduction in forest share from 27.08% to 25.74%. Its protected share ended at 17.26%. In East Asia & Pacific forest share was somewhat higher at the end than at the beginning, and protected land accounted for 17.63% at its latest observation. Similar levels of designation can therefore accompany different regional movements in forest area. To answer whether ecosystems improved in either region would require information on forest composition, fragmentation, connectivity and condition. An increase dominated by planted stands, for example, would raise a different conservation question from the recovery of a native forest.\n\nThe country counts are sufficiently broad to support comparison of the published aggregates, subject to their dates. Forest area had 214 reporting countries at the baseline and 213 in the year of the last world figure. Further national returns exist for the following year. The protected land series had 209 at the baseline and 213 at its latest endpoint. Each return contributes information about one country. A return from a state with an extensive land area may influence an area aggregate much more than a return from a smaller state. Counts of reporters help trace completeness, while the areas they represent matter for the aggregate itself.\n\nThe target calls for conservation, restoration and sustainable use of several ecosystems. Reading it as a requirement to increase the area recorded in either series would miss much of the obligation. Wetland drainage can alter water regulation while leaving a national forest percentage almost unchanged. A reserve can hold its legal boundary throughout a period in which its ecological condition improves or declines. Restoration can also improve existing forest without changing its classified area. For that reason these figures describe the land base and the administrative extent of protection. A fuller account would ask which habitats are represented, how they are managed, and whether repeated observations show recovery in the functions the target seeks to preserve.\n\nA practical starting point is a map for a common reference year. Overlaying forest inventory and protected boundaries would produce the protected share of forest and the forested share of protected land, two quantities with different denominators. Repeating the overlay with consistent definitions would show where areas entered or left either category. Linking field or remotely observed condition to those places would then connect changes in the headline shares to the target's ecological aims.",
+ "claims": [
+  {
+   "fact": "c16-1.k1: World 2023",
+   "value": "31.10%"
+  },
+  {
+   "fact": "c16-1.k2: World 2025",
+   "value": "16.51%"
+  },
+  {
+   "fact": "c16-1.k1: World 2015",
+   "value": "31.37%"
+  },
+  {
+   "fact": "c16-1.k2: World 2015",
+   "value": "15.00%"
+  },
+  {
+   "fact": "c16-1.k1: Latin America & Caribbean 2015",
+   "value": "47.18%"
+  },
+  {
+   "fact": "c16-1.k1: Latin America & Caribbean 2023",
+   "value": "46.11%"
+  },
+  {
+   "fact": "c16-1.k2: Latin America & Caribbean 2015",
+   "value": "23.45%"
+  },
+  {
+   "fact": "c16-1.k2: Latin America & Caribbean 2025",
+   "value": "24.43%"
+  },
+  {
+   "fact": "c16-1.k1: Sub-Saharan Africa 2015",
+   "value": "27.08%"
+  },
+  {
+   "fact": "c16-1.k1: Sub-Saharan Africa 2023",
+   "value": "25.74%"
+  },
+  {
+   "fact": "c16-1.k2: Sub-Saharan Africa 2025",
+   "value": "17.26%"
+  },
+  {
+   "fact": "c16-1.k2: East Asia & Pacific 2025",
+   "value": "17.63%"
+  },
+  {
+   "fact": "c16-1.k3: countries reporting 2015",
+   "value": "214"
+  },
+  {
+   "fact": "c16-1.k3: countries reporting 2023",
+   "value": "213"
+  },
+  {
+   "fact": "c16-1.k4: countries reporting 2015",
+   "value": "209"
+  },
+  {
+   "fact": "c16-1.k4: countries reporting 2025",
+   "value": "213"
+  }
+ ],
+ "series": [
+  "AG.LND.FRST.ZS",
+  "ER.LND.PTLD.ZS"
+ ],
+ "figures": [
+  "c16-1.k1",
+  "c16-1.k2"
+ ],
+ "proposals": [
+  "National forest and protected-area agencies should publish dated, compatible boundary layers and calculate the intersection for common reference years.",
+  "Ecosystem custodians should report condition and habitat representation within and outside protected boundaries alongside changes in total area."
+ ],
+ "gaps": "The series measure extent and designation on different dates. They do not identify the spatial intersection, habitat condition, quality of management or conservation outcomes for wetlands, mountains, drylands and inland waters.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

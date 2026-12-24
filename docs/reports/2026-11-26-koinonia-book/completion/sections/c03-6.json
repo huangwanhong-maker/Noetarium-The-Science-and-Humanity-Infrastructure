@@ -1,0 +1,514 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 2.a asks for more investment in agricultural productive capacity, and the shelf does not measure public spending on agriculture.** The target names rural infrastructure, agricultural research and extension, technology development and gene banks, to be financed in part through international cooperation, with the least developed countries in particular in view. Its first indicator, the agriculture orientation index, compares the share of government expenditure going to agriculture with the sector's share of gross domestic product, which is exactly the comparison this section's question asks for. That index is not on the World Bank's shelf, and neither is government expenditure on agriculture by function. The section therefore cannot answer the question directly. What it can do is measure the two sides of the comparison that the shelf holds: the sector's weight in output and employment (NV.AGR.TOTL.ZS, SL.AGR.EMPL.ZS), the productive capacity that investment is meant to raise, read as value added per worker in agriculture, forestry and fishing in constant 2015 dollars (NV.AGR.EMPL.KD), and two channels of international cooperation, the net official flows of the International Fund for Agricultural Development (DT.NFL.IFAD.CD) and of the Food and Agriculture Organization (DT.NFL.FAOG.CD). The target sets no number, so productivity is classed by its rate alone, with an increase as the desired direction.\n\n**Agriculture weighs most where countries are poorest, and its weight in output is rising there.** Agriculture, forestry and fishing produced 4.19% of the world's value added in 2015 and 4.01% in 2025, for 158 countries reporting in 2025. In the low-income group the sector's share rose from 25.6% to 27.2%, and in Sub-Saharan Africa from 16.3% to 17.9%; in Latin America and the Caribbean it rose from 5.46% to 6.80%. In South Asia it held near 16% (15.9% to 15.6%) and in the lower-middle-income group near 18% (17.6% to 17.8%). Elsewhere it fell: in the upper-middle-income group from 7.59% to 6.875%, in East Asia and Pacific from 5.95% to 5.53%, in the region of the Middle East, North Africa, Afghanistan and Pakistan from 6.90% to 6.77%, in Europe and Central Asia from 2.09% to 2.00%, and in the high-income group from 1.38% to 1.25% in 2024. North America's share was 1.09% in 2015 and 0.99% in 2021, its latest year. The share is measured in current prices, so a rise can reflect agricultural prices rising relative to other prices as well as agricultural output growing faster than the rest of the economy; the shelf's share does not separate the two, and the section draws no conclusion about real growth from it. A rising share in the poorest countries runs against the structural transformation usually seen as countries grow richer, whichever of the two drives it.\n\n**Agriculture's weight in employment is far larger than its weight in output.** The share of the world's employed people working in agriculture fell from 28.5% in 2015 to 25.8% in 2025, for 182 countries reporting in 2025. In the low-income group it was 61.5% in 2015 and 59.4% in 2025, more than twice the sector's share of output; in Sub-Saharan Africa 53.3% and 49.3%; in South Asia 43.7% and 41.5%; in the lower-middle-income group 42.9% and 39.8%. The share fell faster in the upper-middle-income group (25.6% to 19.8%) and in East Asia and Pacific (27.9% to 21.7%), and it fell in the region of the Middle East, North Africa, Afghanistan and Pakistan (25.3% to 21.7%), Latin America and the Caribbean (14.0% to 12.7%), Europe and Central Asia (8.9% to 6.7%), the high-income group (3.8% to 2.9%) and North America (1.9% to 1.5%). Where the share of employment greatly exceeds the share of output, each agricultural worker produces less value than the average worker in the rest of the economy, and it is there that the target's investments in infrastructure, research and extension would be expected to matter most. A public budget that matched agriculture's share of output would understate its share of livelihoods by a wide margin in those countries, which is one reason the orientation index alone cannot settle whether spending is adequate.\n\n**Output per worker rose almost everywhere and fell in the low-income countries.** Value added per worker in agriculture was 3,491 dollars (constant 2015) in the world in 2015 and 4,264 dollars in 2025, for 151 countries reporting in 2025, a compound rate of 2.02% a year, which the method classes as on track for a series without a target. The fastest rises were in East Asia and Pacific (4,087 to 6,991 dollars, 5.51% a year) and the upper-middle-income group (4,378 to 7,474 dollars, 5.5% a year). Europe and Central Asia (12,217 to 17,325 dollars, 3.6% a year), the region of the Middle East, North Africa, Afghanistan and Pakistan (4,805 to 6,181 dollars, 2.55% a year), Latin America and the Caribbean (6,294 to 8,031 dollars, 2.47% a year), South Asia (1,631 to 2,082 dollars, 2.47% a year) and the lower-middle-income group (1,915 to 2,336 dollars, 2.01% a year) are also classed as on track. Sub-Saharan Africa rose from 1,339 to 1,496 dollars, 1.12% a year, marginal progress; the high-income group from 28,219 to 30,775 dollars, 0.87% a year, also marginal, from a much higher level. In the low-income group value added per worker fell from 875 to 778 dollars, a compound rate of −1.16% a year, the class of regression. The low-income countries are therefore the one aggregate where the sector's share of value added rose, in current prices, while value added per worker fell, in constant prices. The two series are measured on different price bases, and the shelf holds neither the sector's real output nor the number of agricultural workers in this section's results, so the section does not say whether output rose or employment rose faster; it reports that each worker produced less.\n\n**Output per worker is a reading of productive capacity, and an imperfect one.** Target 2.a speaks of enhancing agricultural productive capacity, and value added per worker is the closest measure of it on the shelf, but it moves for reasons other than investment. A good or bad harvest moves the numerator from year to year; the denominator comes from employment estimates that the International Labour Organization models for most countries in the latest years; and value added in constant prices depends on the relative prices of the base year. Workers who leave agriculture for other sectors raise output per remaining worker even if no investment is made, and workers who enter it lower that measure even if investment rises. A compound rate over ten years smooths the harvests and reflects the movement of labour as much as the accumulation of capital, research and skills. The classes reported here therefore describe whether each agricultural workforce has become more productive; they do not show that public or international investment caused the change, and the shelf holds no series of investment against which the two could be compared.\n\n**Productivity did not draw together across countries.** Across 169 countries with values in 2015 and 2023, the slope of the annual change in the logarithm of value added per worker on its 2015 level is −0.0010, with a p-value of 0.654 and an R² of 0.0013: the starting level explains almost none of the later growth, and the data show no catch-up by the countries furthest behind that can be distinguished from zero; a slope that is not significant leaves open a weak catch-up or a weak divergence that eight years of data cannot detect. The coefficient of variation of the logarithms was 1.505 in 2015 and 1.502 in 2023, so the dispersion relative to the mean barely changed; the coefficient does not measure the range between the most and least productive countries, which may have moved differently. Between the aggregates, value added per worker in the high-income group was roughly forty times that in the low-income group in 2025.\n\n**IFAD's net flows rose and moved towards Sub-Saharan Africa.** Net official flows from IFAD, disbursements less repayments in current dollars, were 399.0 million dollars for the world in 2015 and 508.7 million dollars in 2023, for 94 countries reporting in 2023. Sub-Saharan Africa's net flows rose from 179.7 million to 405.0 million dollars, so that the region received less than half of the world's net flow in 2015 and about four fifths in 2023. The low-income group's rose from 109.2 million to 247.0 million dollars and the lower-middle-income group's from 200.6 million to 240.4 million dollars. Elsewhere net flows fell: in East Asia and Pacific from 99.9 million to 9.2 million dollars, in South Asia from 50.3 million to 43.1 million, in the region of the Middle East, North Africa, Afghanistan and Pakistan from 29.2 million to 24.0 million, in Europe and Central Asia from 20.3 million to 15.5 million, and in Latin America and the Caribbean from 19.9 million to 9.0 million dollars. The upper-middle-income group's net flow turned from 67.2 million dollars to −12.6 million, meaning that its repayments exceeded new disbursements. The figures are nominal, so part of the world's rise is inflation, and they are net, so a falling value can mean maturing loans as well as less lending. The FAO's net flows reached 504.8 million dollars for the world in 2023, 90.2 million of them to Sub-Saharan Africa, for 129 countries reporting; but the shelf records zero for every aggregate in 2015, which reads as an absence of reporting for that year and leaves no baseline for a trend.\n\n**IFAD's flows go where agriculture weighs more.** Across the 89 countries with both series, the rank correlation between IFAD's net flows and agriculture's share of value added in 2023 is 0.575 (Spearman; Kendall's 0.390): countries where agriculture is a larger part of the economy received larger net flows. The correlation of their changes from 2015 to 2023 is 0.141 (Kendall's 0.101), weak. The flows are not scaled by the size of the economy or of the agricultural workforce, so the correlation of levels mixes the allocation of IFAD's lending with the size of the countries that receive it. It is consistent with flows being directed to agricultural economies, as the target asks, and it says nothing about whether they are large enough.\n\n**What can be said about the question is partial.** The sector's weight in employment in the low-income countries is near three fifths and its weight in output above a quarter and rising, while output per worker there fell at −1.16% a year. International cooperation through IFAD moved towards Sub-Saharan Africa and the low-income countries. Whether public spending matches agriculture's weight cannot be measured from the shelf. The falling value added per worker in the low-income countries shows that the productive capacity the target seeks to raise did not rise there by this measure; the shelf holds no series of investment, so it cannot say whether investment fell short or other forces, such as harvests, prices or the movement of labour, account for the fall.",
+ "claims": [
+  {
+   "fact": "c03-6.r1: World 2015",
+   "value": "4.19"
+  },
+  {
+   "fact": "c03-6.r1: World 2025",
+   "value": "4.01"
+  },
+  {
+   "fact": "c03-6.r1: countries reporting 2025",
+   "value": "158"
+  },
+  {
+   "fact": "c03-6.r1: Low income 2015",
+   "value": "25.6"
+  },
+  {
+   "fact": "c03-6.r1: Low income 2025",
+   "value": "27.2"
+  },
+  {
+   "fact": "c03-6.r1: Sub-Saharan Africa 2015",
+   "value": "16.3"
+  },
+  {
+   "fact": "c03-6.r1: Sub-Saharan Africa 2025",
+   "value": "17.9"
+  },
+  {
+   "fact": "c03-6.r1: Latin America & Caribbean 2015",
+   "value": "5.46"
+  },
+  {
+   "fact": "c03-6.r1: Latin America & Caribbean 2025",
+   "value": "6.80"
+  },
+  {
+   "fact": "c03-6.r1: South Asia 2015",
+   "value": "15.9"
+  },
+  {
+   "fact": "c03-6.r1: South Asia 2025",
+   "value": "15.6"
+  },
+  {
+   "fact": "c03-6.r1: Lower middle income 2015",
+   "value": "17.6"
+  },
+  {
+   "fact": "c03-6.r1: Lower middle income 2025",
+   "value": "17.8"
+  },
+  {
+   "fact": "c03-6.r1: Upper middle income 2015",
+   "value": "7.59"
+  },
+  {
+   "fact": "c03-6.r1: Upper middle income 2025",
+   "value": "6.875"
+  },
+  {
+   "fact": "c03-6.r1: East Asia & Pacific 2015",
+   "value": "5.95"
+  },
+  {
+   "fact": "c03-6.r1: East Asia & Pacific 2025",
+   "value": "5.53"
+  },
+  {
+   "fact": "c03-6.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "6.90"
+  },
+  {
+   "fact": "c03-6.r1: Middle East, North Africa, Afghanistan & Pakistan 2025",
+   "value": "6.77"
+  },
+  {
+   "fact": "c03-6.r1: Europe & Central Asia 2015",
+   "value": "2.09"
+  },
+  {
+   "fact": "c03-6.r1: Europe & Central Asia 2025",
+   "value": "2.00"
+  },
+  {
+   "fact": "c03-6.r1: High income 2015",
+   "value": "1.38"
+  },
+  {
+   "fact": "c03-6.r1: High income 2024",
+   "value": "1.25"
+  },
+  {
+   "fact": "c03-6.r1: North America 2015",
+   "value": "1.09"
+  },
+  {
+   "fact": "c03-6.r1: North America 2021",
+   "value": "0.99"
+  },
+  {
+   "fact": "c03-6.r2: World 2015",
+   "value": "28.5"
+  },
+  {
+   "fact": "c03-6.r2: World 2025",
+   "value": "25.8"
+  },
+  {
+   "fact": "c03-6.r2: countries reporting 2025",
+   "value": "182"
+  },
+  {
+   "fact": "c03-6.r2: Low income 2015",
+   "value": "61.5"
+  },
+  {
+   "fact": "c03-6.r2: Low income 2025",
+   "value": "59.4"
+  },
+  {
+   "fact": "c03-6.r2: Sub-Saharan Africa 2015",
+   "value": "53.3"
+  },
+  {
+   "fact": "c03-6.r2: Sub-Saharan Africa 2025",
+   "value": "49.3"
+  },
+  {
+   "fact": "c03-6.r2: South Asia 2015",
+   "value": "43.7"
+  },
+  {
+   "fact": "c03-6.r2: South Asia 2025",
+   "value": "41.5"
+  },
+  {
+   "fact": "c03-6.r2: Lower middle income 2015",
+   "value": "42.9"
+  },
+  {
+   "fact": "c03-6.r2: Lower middle income 2025",
+   "value": "39.8"
+  },
+  {
+   "fact": "c03-6.r2: Upper middle income 2015",
+   "value": "25.6"
+  },
+  {
+   "fact": "c03-6.r2: Upper middle income 2025",
+   "value": "19.8"
+  },
+  {
+   "fact": "c03-6.r2: East Asia & Pacific 2015",
+   "value": "27.9"
+  },
+  {
+   "fact": "c03-6.r2: East Asia & Pacific 2025",
+   "value": "21.7"
+  },
+  {
+   "fact": "c03-6.r2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "25.3"
+  },
+  {
+   "fact": "c03-6.r2: Middle East, North Africa, Afghanistan & Pakistan 2025",
+   "value": "21.7"
+  },
+  {
+   "fact": "c03-6.r2: Latin America & Caribbean 2015",
+   "value": "14.0"
+  },
+  {
+   "fact": "c03-6.r2: Latin America & Caribbean 2025",
+   "value": "12.7"
+  },
+  {
+   "fact": "c03-6.r2: Europe & Central Asia 2015",
+   "value": "8.9"
+  },
+  {
+   "fact": "c03-6.r2: Europe & Central Asia 2025",
+   "value": "6.7"
+  },
+  {
+   "fact": "c03-6.r2: High income 2015",
+   "value": "3.8"
+  },
+  {
+   "fact": "c03-6.r2: High income 2025",
+   "value": "2.9"
+  },
+  {
+   "fact": "c03-6.r2: North America 2015",
+   "value": "1.9"
+  },
+  {
+   "fact": "c03-6.r2: North America 2025",
+   "value": "1.5"
+  },
+  {
+   "fact": "c03-6.k2: World 2015",
+   "value": "3,491"
+  },
+  {
+   "fact": "c03-6.k2: World 2025",
+   "value": "4,264"
+  },
+  {
+   "fact": "c03-6.k2: countries reporting 2025",
+   "value": "151"
+  },
+  {
+   "fact": "c03-6.k3: World rate",
+   "value": "2.02"
+  },
+  {
+   "fact": "c03-6.k3: World trend",
+   "value": "on track"
+  },
+  {
+   "fact": "c03-6.k2: East Asia & Pacific 2015",
+   "value": "4,087"
+  },
+  {
+   "fact": "c03-6.k2: East Asia & Pacific 2025",
+   "value": "6,991"
+  },
+  {
+   "fact": "c03-6.k3: East Asia & Pacific rate",
+   "value": "5.51"
+  },
+  {
+   "fact": "c03-6.k2: Upper middle income 2015",
+   "value": "4,378"
+  },
+  {
+   "fact": "c03-6.k2: Upper middle income 2025",
+   "value": "7,474"
+  },
+  {
+   "fact": "c03-6.k3: Upper middle income rate",
+   "value": "5.5"
+  },
+  {
+   "fact": "c03-6.k2: Europe & Central Asia 2015",
+   "value": "12,217"
+  },
+  {
+   "fact": "c03-6.k2: Europe & Central Asia 2025",
+   "value": "17,325"
+  },
+  {
+   "fact": "c03-6.k3: Europe & Central Asia rate",
+   "value": "3.6"
+  },
+  {
+   "fact": "c03-6.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "4,805"
+  },
+  {
+   "fact": "c03-6.k2: Middle East, North Africa, Afghanistan & Pakistan 2025",
+   "value": "6,181"
+  },
+  {
+   "fact": "c03-6.k3: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "2.55"
+  },
+  {
+   "fact": "c03-6.k2: Latin America & Caribbean 2015",
+   "value": "6,294"
+  },
+  {
+   "fact": "c03-6.k2: Latin America & Caribbean 2025",
+   "value": "8,031"
+  },
+  {
+   "fact": "c03-6.k3: Latin America & Caribbean rate",
+   "value": "2.47"
+  },
+  {
+   "fact": "c03-6.k2: South Asia 2015",
+   "value": "1,631"
+  },
+  {
+   "fact": "c03-6.k2: South Asia 2025",
+   "value": "2,082"
+  },
+  {
+   "fact": "c03-6.k3: South Asia rate",
+   "value": "2.47"
+  },
+  {
+   "fact": "c03-6.k2: Lower middle income 2015",
+   "value": "1,915"
+  },
+  {
+   "fact": "c03-6.k2: Lower middle income 2025",
+   "value": "2,336"
+  },
+  {
+   "fact": "c03-6.k3: Lower middle income rate",
+   "value": "2.01"
+  },
+  {
+   "fact": "c03-6.k2: Sub-Saharan Africa 2015",
+   "value": "1,339"
+  },
+  {
+   "fact": "c03-6.k2: Sub-Saharan Africa 2025",
+   "value": "1,496"
+  },
+  {
+   "fact": "c03-6.k3: Sub-Saharan Africa rate",
+   "value": "1.12"
+  },
+  {
+   "fact": "c03-6.k2: High income 2015",
+   "value": "28,219"
+  },
+  {
+   "fact": "c03-6.k2: High income 2025",
+   "value": "30,775"
+  },
+  {
+   "fact": "c03-6.k3: High income rate",
+   "value": "0.87"
+  },
+  {
+   "fact": "c03-6.k2: Low income 2015",
+   "value": "875"
+  },
+  {
+   "fact": "c03-6.k2: Low income 2025",
+   "value": "778"
+  },
+  {
+   "fact": "c03-6.k3: Low income rate",
+   "value": "−1.16"
+  },
+  {
+   "fact": "c03-6.k3: Low income trend",
+   "value": "regression"
+  },
+  {
+   "fact": "c03-6.k4: countries",
+   "value": "169"
+  },
+  {
+   "fact": "c03-6.k4: beta",
+   "value": "−0.0010"
+  },
+  {
+   "fact": "c03-6.k4: beta p-value",
+   "value": "0.654"
+  },
+  {
+   "fact": "c03-6.k4: r squared",
+   "value": "0.0013"
+  },
+  {
+   "fact": "c03-6.k4: cv 2015",
+   "value": "1.505"
+  },
+  {
+   "fact": "c03-6.k4: cv 2023",
+   "value": "1.502"
+  },
+  {
+   "fact": "c03-6.r3: World 2015",
+   "value": "399.0 million"
+  },
+  {
+   "fact": "c03-6.r3: World 2023",
+   "value": "508.7 million"
+  },
+  {
+   "fact": "c03-6.r3: countries reporting 2023",
+   "value": "94"
+  },
+  {
+   "fact": "c03-6.r3: Sub-Saharan Africa 2015",
+   "value": "179.7 million"
+  },
+  {
+   "fact": "c03-6.r3: Sub-Saharan Africa 2023",
+   "value": "405.0 million"
+  },
+  {
+   "fact": "c03-6.r3: Low income 2015",
+   "value": "109.2 million"
+  },
+  {
+   "fact": "c03-6.r3: Low income 2023",
+   "value": "247.0 million"
+  },
+  {
+   "fact": "c03-6.r3: Lower middle income 2015",
+   "value": "200.6 million"
+  },
+  {
+   "fact": "c03-6.r3: Lower middle income 2023",
+   "value": "240.4 million"
+  },
+  {
+   "fact": "c03-6.r3: East Asia & Pacific 2015",
+   "value": "99.9 million"
+  },
+  {
+   "fact": "c03-6.r3: East Asia & Pacific 2023",
+   "value": "9.2 million"
+  },
+  {
+   "fact": "c03-6.r3: South Asia 2015",
+   "value": "50.3 million"
+  },
+  {
+   "fact": "c03-6.r3: South Asia 2023",
+   "value": "43.1 million"
+  },
+  {
+   "fact": "c03-6.r3: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "29.2 million"
+  },
+  {
+   "fact": "c03-6.r3: Middle East, North Africa, Afghanistan & Pakistan 2023",
+   "value": "24.0 million"
+  },
+  {
+   "fact": "c03-6.r3: Europe & Central Asia 2015",
+   "value": "20.3 million"
+  },
+  {
+   "fact": "c03-6.r3: Europe & Central Asia 2023",
+   "value": "15.5 million"
+  },
+  {
+   "fact": "c03-6.r3: Latin America & Caribbean 2015",
+   "value": "19.9 million"
+  },
+  {
+   "fact": "c03-6.r3: Latin America & Caribbean 2023",
+   "value": "9.0 million"
+  },
+  {
+   "fact": "c03-6.r3: Upper middle income 2015",
+   "value": "67.2 million"
+  },
+  {
+   "fact": "c03-6.r3: Upper middle income 2023",
+   "value": "−12.6 million"
+  },
+  {
+   "fact": "c03-6.k1: World 2023",
+   "value": "504.8 million"
+  },
+  {
+   "fact": "c03-6.k1: Sub-Saharan Africa 2023",
+   "value": "90.2 million"
+  },
+  {
+   "fact": "c03-6.k1: countries reporting 2023",
+   "value": "129"
+  },
+  {
+   "fact": "c03-6.r5: countries",
+   "value": "89"
+  },
+  {
+   "fact": "c03-6.r5: spearman_level",
+   "value": "0.575"
+  },
+  {
+   "fact": "c03-6.r5: kendall_level",
+   "value": "0.390"
+  },
+  {
+   "fact": "c03-6.r5: spearman_change",
+   "value": "0.141"
+  },
+  {
+   "fact": "c03-6.r5: kendall_change",
+   "value": "0.101"
+  }
+ ],
+ "figures": [
+  "c03-6.k2",
+  "c03-6.r1",
+  "c03-6.r3"
+ ],
+ "proposals": [
+  "The FAO, as custodian of indicator 2.a.1, and the World Bank should bring the agriculture orientation index and government expenditure on agriculture by function onto the shelf, and national finance ministries should report that expenditure under the classification of the functions of government, since without it the question whether public spending matches agriculture's weight cannot be answered from these data.",
+  "Governments of the low-income countries, with their development partners, should raise investment in agricultural research, extension and rural infrastructure, since agriculture there employs 59.4% of workers and its share of value added rose to 27.2% in current prices while value added per worker fell at −1.16% a year from 2015 to 2025.",
+  "IFAD and the other development partners should keep the concentration of their net flows on Sub-Saharan Africa and the low-income countries, where the gap in agricultural productivity is widest and has not narrowed, and should report their flows by the purposes target 2.a lists (infrastructure, research and extension, technology, gene banks).",
+  "The custodian agencies should publish official flows to agriculture in constant prices and per agricultural worker, since the net flows on the shelf are nominal and unscaled, so that a rise cannot be told apart from inflation and a correlation with agriculture's weight mixes allocation with country size."
+ ],
+ "gaps": "The shelf holds neither the agriculture orientation index (indicator 2.a.1) nor government expenditure on agriculture, so public spending cannot be compared with the sector's weight; it holds no total official flows to agriculture from all donors (indicator 2.a.2), only the net flows of two UN agencies in current dollars, unscaled by the size of the recipient. The FAO's series records zero for every aggregate in 2015 and has no baseline. Nothing on the shelf measures agricultural research, extension services, technology development or plant and livestock gene banks, which the target names. The values for 2025 are recent and in part modelled, value added per worker for North America is available only for 2015, and the bench does not decompose the low-income group's fall in productivity between growth in output and growth in the agricultural workforce.",
+ "series": [
+  "NV.AGR.TOTL.ZS",
+  "SL.AGR.EMPL.ZS",
+  "NV.AGR.EMPL.KD",
+  "DT.NFL.IFAD.CD",
+  "DT.NFL.FAOG.CD"
+ ]
+}

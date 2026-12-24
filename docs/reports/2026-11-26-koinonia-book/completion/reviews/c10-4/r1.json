@@ -1,0 +1,17 @@
+{
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "Paragraphs 4 and 7 and second proposal",
+   "what": "The growth rates use industrial-combustion emissions and manufacturing value added, with some different final years. They cannot establish the direction of manufacturing's own emissions intensity. Align years for any constructed proxy, label both components, and confine the verdict and proposal to that proxy."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "ed6013918b17d778"
+}

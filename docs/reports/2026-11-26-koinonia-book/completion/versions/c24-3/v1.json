@@ -1,0 +1,91 @@
+{
+ "digest": "51fed8280e5bc3a8",
+ "body": {
+  "text": "South Asia expanded access to safely managed sanitation and clean cooking across the period measured here, while estimated average exposure to outdoor fine particulate matter increased. These findings concern different services and environments. They need not move together. The share of residents using a sanitation service, the proportion with access to clean cooking and the mean concentration of particles in the air are not mutually exclusive categories. A resident can be included in both service-access measures and still live in an area with high outdoor pollution.\n\nUse of safely managed sanitation services rose from 40.8% of the regional population in 2015 to 60.1% in 2024. The indicator identifies a service chain extending beyond the presence of a toilet. Its interpretation depends on how excreta are managed in place or transported and treated, and on the facility being appropriate for household use. A household may have an improved facility without meeting all of the conditions for safely managed service. The increase therefore addresses a demanding element of sanitation access while leaving a significant population outside the recorded service category.\n\nThe World value reached 58.5% in the closing year. South Asia thus moved to a reported level above the world aggregate on this measure. This comparison has practical limits. The regional percentage cannot identify neighbourhoods in which pit emptying is unsafe, treatment facilities are overloaded or households share an otherwise improved facility. Nor does it directly measure access to handwashing or the end of open defecation. To plan investment, a sanitation agency needs to locate the failing stage and the population affected. Extending collection, improving treatment and assisting households with the cost of a facility address different bottlenecks.\n\nAccess to clean fuels and technologies for cooking rose from 45.3% to 74.3%. The World closing figure was 75.4%. The population shares refer to access as defined by the series. They cannot show how frequently households use the reported technology, whether they continue using a polluting stove for some meals, how much fuel costs or what happens during an interruption to supply. A household may acquire equipment before it has dependable access to the fuel or electricity needed to use it. Service reliability and actual use are essential to judging how a connection changes daily exposure.\n\nOutdoor air quality followed a different path. South Asia's estimated mean exposure to fine particles increased from 52.5 micrograms per cubic metre in 2015 to 55.2 in 2023. The World mean was 32.9 in the same closing year. The regional result concerns outdoor exposure across the population. It cannot be read as a direct measurement of smoke in the kitchen of a household that changed stoves. Outdoor concentrations can reflect multiple sources and the movement of pollution between places. Determining which sources contributed to the regional change would require emissions, weather, monitoring and source-attribution evidence.\n\nThe older threshold series adds a different piece of information. It records 99.2% of residents exposed above the guideline used by that series in 2017. A threshold share close to its upper bound can change little even if concentration changes substantially among people already above it. Conversely, a relatively small change near the guideline can move a group across the boundary. The series supplies no regional threshold percentage for the later year used by the mean concentration series. Applying the observed change in the mean to the older percentage would produce a result without a known distribution of exposure or a consistent threshold basis.\n\nThe coverage and timing differ markedly. Worldwide, 141 countries appear in the latest safely managed sanitation return and 192 in clean cooking. The mean air-quality indicator has 200 country entries in 2023. These are global counts, and they measure availability of national estimates. They do not give the number of South Asian households interviewed, the number of operating monitors or the population covered by directly verified treatment records. A regional release should identify those underlying sources and the dates from which the estimates were constructed.\n\nConsider the practical question of whether a programme reached households with multiple deprivations. The regional estimates cannot establish the overlap between inadequate sanitation, polluting cooking and high outdoor exposure. Even if the separate population shares are known exactly, their joint distribution requires information for the same households or sufficiently detailed places. A representative household survey can link sanitation and cooking practices. Carefully located exposure estimates could then be associated with survey areas under appropriate privacy protections. Oversampling underserved places and documenting the weights would improve the ability to study concentrated need without distorting a regional average.\n\nThe targets point in complementary directions. Universal access to adequate sanitation and modern energy requires increasing the covered population, while reducing the adverse environmental impact of cities requires attention to exposure levels. A national outdoor exposure mean includes urban and rural residents and cannot isolate a city's performance. Municipal authorities can contribute monitoring observations, information about sources and population maps. National agencies can document rural exposure and cross-boundary transport of pollutants. Results can be published for the relevant population and area, preserving the distinction between a service delivered by an authority and the environmental outcome experienced by residents.\n\nFinally, reporting service continuity alongside access would make the observed improvements more interpretable. Repeated household visits could check whether fuel is affordable throughout the year and whether a sanitation facility remains safely managed after flooding or interruption to collection. A pollution network could publish periods of missing observations and show whether high-exposure neighbourhoods have sufficient monitoring. Such evidence would support decisions about maintenance, affordability and the location of monitoring sites. The changes already visible in the regional account justify examining these questions, while leaving causal claims about the effect of either service on ambient air quality to a design capable of testing them.",
+  "claims": [
+   {
+    "fact": "c24-3.k1: South Asia 2015",
+    "value": "40.8"
+   },
+   {
+    "fact": "c24-3.k1: South Asia 2024",
+    "value": "60.1"
+   },
+   {
+    "fact": "c24-3.k1: World 2024",
+    "value": "58.5"
+   },
+   {
+    "fact": "c24-3.k3: South Asia 2015",
+    "value": "45.3"
+   },
+   {
+    "fact": "c24-3.k3: South Asia 2024",
+    "value": "74.3"
+   },
+   {
+    "fact": "c24-3.k3: World 2024",
+    "value": "75.4"
+   },
+   {
+    "fact": "c24-3.k5: South Asia 2015",
+    "value": "52.5"
+   },
+   {
+    "fact": "c24-3.k5: South Asia 2023",
+    "value": "55.2"
+   },
+   {
+    "fact": "c24-3.k5: World 2023",
+    "value": "32.9"
+   },
+   {
+    "fact": "c24-3.k7: South Asia 2017",
+    "value": "99.2"
+   },
+   {
+    "fact": "c24-3.k2: countries reporting 2024",
+    "value": "141"
+   },
+   {
+    "fact": "c24-3.k4: countries reporting 2024",
+    "value": "192"
+   },
+   {
+    "fact": "c24-3.k6: countries reporting 2023",
+    "value": "200"
+   }
+  ],
+  "figures": [
+   "c24-3.k1",
+   "c24-3.k3",
+   "c24-3.k5"
+  ],
+  "gaps": "The access indicators omit reliability, sustained use and within-household burdens. The ambient exposure estimates do not identify sources or indoor conditions, and the guideline-exceedance series ends much earlier. The indicators do not reveal which households experience multiple deprivations.",
+  "series": [
+   "SH.STA.SMSS.ZS",
+   "EG.CFT.ACCS.ZS",
+   "EN.ATM.PM25.MC.M3",
+   "EN.ATM.PM25.MC.ZS"
+  ],
+  "proposals": [
+   "Sanitation agencies should publish coverage for containment, collection and safe treatment separately to identify the service stage behind persistent gaps.",
+   "Energy agencies should track actual stove use, fuel affordability and supply interruptions alongside clean-cooking access.",
+   "Air-quality authorities should update guideline-exceedance distributions, name the threshold edition and report spatial monitoring coverage to complement the later regional mean."
+  ],
+  "by": {
+   "agent": "Codex CLI C",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 953 words where about 1350 were asked"
+  ],
+  "words": 953,
+  "claims": 13
+ }
+}

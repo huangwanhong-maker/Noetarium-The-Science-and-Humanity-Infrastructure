@@ -1,0 +1,526 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**The renewable share of the world's final energy rose modestly between 2015 and 2020, and the headline figure hides two opposite movements.** Target 7.2 asks for a substantial increase in the share of renewable energy in the global energy mix by 2030. Its indicator, the renewable share of total final energy consumption, rose for the world from 17.4035% in 2015 to 19.7356% in 2020, the latest year for which the shelf gives aggregates. Beneath that rise lie two movements that pull against each other. Modern renewables, above all wind and solar power, grew fast nearly everywhere: electricity from renewable sources other than hydropower nearly doubled its share of world output, from 6.6312% in 2015 to 12.4234% in 2021. At the same time the renewable share fell in low-income economies, from 77.0015% to 74.5622%, because much of their renewable energy is wood, charcoal and crop waste burnt in homes, and as households move to gas, kerosene or electricity the share of renewables falls even as energy services improve. Whether the increase is substantial therefore depends on which renewables are counted, and the section reads the evidence with that distinction throughout.\n\n**Reading of the target.** Target 7.2 states no number, and the word substantially is not quantified. Following the communities' reading, the share of renewables in final energy is classed by its compound annual rate since 2015 alone, with no value for 2030; the classes say whether the share rose at a pace the method counts as fast, moderate or marginal, or stagnated or fell. The same reading is applied to the shares of renewable electricity. A rate classed as on track here means a fast rise in proportion to the starting share; for a region starting from a low share, a fast proportional rise can still leave renewables a small part of its energy.\n\n**What the indicator counts.** The renewable share of total final energy consumption adds up the energy that end users take from renewable sources (hydropower, wind, solar, geothermal and bioenergy, the last including both modern fuels such as bioethanol and pellets and the traditional fuelwood, charcoal and dung burnt in open fires and simple stoves) and divides it by all the energy end users consume, in electricity, heat and fuels. Renewable electricity enters at its share of the electricity consumed, so a country's indicator rises when its power system adds wind or solar, when its industry burns more biomass, or when its fossil energy use falls; it falls when demand for fossil fuels grows faster than renewables, or when households leave fuelwood. Because the numerator mixes the oldest energy source with the newest, the indicator can rise or fall for reasons that point in opposite directions for welfare and for climate, and a reader has to look beneath it to know which.\n\n**Who reports, and until when.** The final energy series is reported for 212 countries every year from 2012 to 2021, then for only 71 in 2022, and the shelf's aggregates stop in 2020. The section therefore measures change over five years, 2015 to 2020, for the aggregates, and from 2015 to the latest year for countries. The year 2020 was unusual: the pandemic cut the use of oil for transport sharply while renewable generation continued, so part of that year's rise in the renewable share reflects a fall in fossil energy use more than a rise in renewables, and the aggregates end on that year.\n\n**For the world and most regions, the share rose at a pace classed as on track.** At its compound rate of 0.02547 a year since 2015, the world's renewable share is classed as on track under the reading by rate. Latin America & Caribbean, which already drew the most from renewables among the regions outside Africa, rose from 28.2447% to 34.1965%, at 0.039 a year. North America rose from 10.3924% to 12.4629%, at 0.037 a year, and high-income economies from 10.6051% to 12.7832%, at 0.0381. Europe & Central Asia rose from 12.8744% to 15.1064%, at 0.0325 a year; East Asia & Pacific from 12.982% to 14.8081%, at 0.0267; and upper-middle-income economies from 14.9421% to 16.8249%, at 0.02402. All are classed as on track. The Middle East, North Africa, Afghanistan & Pakistan, with the lowest share of any region, rose from 7.0801% to 7.5468%, at 0.0128 a year, and is classed as moderate progress.\n\n**Where traditional biomass dominates, the share barely rose or fell.** Sub-Saharan Africa, whose renewable share is by far the highest of any region, rose from 68.0256% to 70.2701%, at 0.0065 a year, and South Asia from 34.8834% to 36.8865%, at 0.0112; both are classed as marginal progress, as are lower-middle-income economies, from 41.6751% to 43.3396% at 0.0079 a year. Low-income economies fell from 77.0015% to 74.5622%, a rate of -0.0064 a year, and are classed as regression. These are the economies where combustible renewables and waste, mostly fuelwood and charcoal, make up most of the energy used: they were 73.948% of total energy in low-income economies in 2015 and 71.7675% in 2024, and in Sub-Saharan Africa 54.7885% and then 56.5689%. In South Asia their share fell from 22.0107% to 20.1045%, and in lower-middle-income economies from 25.9864% to 24.0166%. A high renewable share in these economies records reliance on traditional fuels; it is not a sign of an energy transition, and a fall in it can accompany an improvement in the energy people use.\n\n**What renewables are differs by region.** The regional levels reflect different energy systems more than different efforts. In Latin America & Caribbean the high share rests on long-established hydropower and on bioethanol and bagasse in industry and transport. In Sub-Saharan Africa and low-income economies it rests on household biomass. In Europe & Central Asia and North America the share was low in 2015 and its rise since then comes largely from wind, solar and modern bioenergy displacing coal in electricity and heat. In East Asia & Pacific a fast build-out of solar and wind came on top of a power system dominated by coal and a rapidly growing demand, so the share rose steadily from a low base. The Middle East, North Africa, Afghanistan & Pakistan, rich in oil and gas and in sunshine, had the lowest share of any region in both years, and its fast proportional rise in non-hydro power started from almost nothing. A single global target therefore asks very different things of these systems: replacing coal in power and heat in some, building renewable supply for transport and industry in others, and in the poorest, providing modern energy whose renewable content is a choice still open.\n\n**Countries divided almost evenly between rising and falling shares.** Of the 202 countries classed by their rate since 2015, 73 are on track, holding 37.5% of the population of the countries assessed; 11 make moderate progress, holding 3.8%; 14 make marginal progress, holding 22.2%; 19 stagnate, holding 4.8%; and 85 are in regression, holding 31.8%. Regression is the largest class by count. The countries that regressed hold nearly a third of the population assessed, and they include, on the evidence of the aggregates, many economies where the move away from traditional biomass lowered the renewable share; the bench's classes cannot separate those from countries where fossil energy grew faster than renewables in the modern sense, and both occur.\n\n**The population shares point to large countries on both sides.** The countries classed as on track hold 37.5% of the population assessed, and those in regression 31.8%, so populous countries sit in both classes. Within the regression class, the aggregates suggest two kinds of country: those where households left fuelwood, raising welfare and lowering the renewable share, and those where demand for fossil energy, in industry, transport or power, grew faster than renewable supply. The marginal class, with 22.2% of the population, covers countries where the share rose slowly. A reader wishing to know which countries fall where, and why, needs the country rows and the energy balances behind them; the classes alone establish only that the world's modest aggregate rise conceals a wide spread of national paths, with almost as many countries moving away from a higher renewable share as towards it.\n\n**Renewable shares and clean cooking moved in opposite directions across countries.** Across 190 countries, the Spearman rank correlation between the change in the renewable share of final energy and the change in access to clean cooking from 2015 to 2021 was -0.34, and Kendall's coefficient -0.2447; between the levels of 2021 the Spearman correlation was -0.6729. Countries where more people gained clean fuels for cooking tended to see their renewable share fall, and countries with high renewable shares tend strongly to have low access to clean cooking. The correlation names no cause, but it is what the composition of the indicator would lead one to expect: where wood and charcoal are replaced by liquefied petroleum gas or electricity from fossil plants, the renewable share falls while the health and time burdens of cooking fall too. Target 7.2 and the clean cooking indicator of Target 7.1 can therefore pull against each other in the poorest countries, unless the replacement for traditional biomass is itself renewable.\n\n**Renewable electricity shows the transition more clearly.** The renewable share of world electricity output rose from 22.9907% in 2015 to 27.8381% in 2021, reported for 204 countries. It rose in every region: in East Asia & Pacific from 20.4344% to 25.9004%, in Europe & Central Asia from 28.5741% to 34.37%, in North America from 20.3139% to 26.2981%, in South Asia from 15.3408% to 19.3193%, in Sub-Saharan Africa from 26.0155% to 32.5604%, and in the Middle East, North Africa, Afghanistan & Pakistan from 4.9931% to 6.2889%. Latin America & Caribbean, long reliant on hydropower, had the highest share, rising from 50.9921% to 56.6581%. In low-income economies the share rose only from 57.6163% to 59.0623%, much of it hydropower from a few large plants.\n\n**Non-hydro renewables grew fastest, and nearly everywhere.** Electricity from renewable sources other than hydropower, which on the shelf means mostly wind and solar with some geothermal and bioenergy, rose for the world from 6.6312% of output in 2015 to 12.4234% in 2021, a compound rate of 0.1103 a year, classed as on track. The rise was fastest in proportion in the Middle East, North Africa, Afghanistan & Pakistan, from 0.6414% to 2.8579% at 0.2828 a year, though from the smallest base. Upper-middle-income economies rose from 4.6097% to 11.9086% at 0.1714 a year, and East Asia & Pacific from 4.8007% to 11.974% at 0.1645. Latin America & Caribbean rose from 6.9059% to 15.1273% at 0.1396, Sub-Saharan Africa from 2.0592% to 4.2924% at 0.1302, North America from 7.1817% to 13.2236% at 0.1071, South Asia from 4.6424% to 8.546% at 0.1071, lower-middle-income economies from 4.0676% to 7.3395% at 0.1034, high-income economies from 8.6353% to 14.0937% at 0.0851 and Europe & Central Asia from 11.8428% to 17.1604% at 0.0638. Every aggregate but one is classed as on track. The exception is the low-income group, where the share fell from 0.7203% to 0.5104%, a rate of -0.0558 a year, classed as regression: the wind and solar power that transformed electricity elsewhere had barely reached the poorest economies by 2021.\n\n**The distribution among countries did not narrow.** Across the 71 countries reporting the renewable share in both 2015 and 2022, the annual change regressed on the 2015 level gives a slope of -0.010147, distinguished from zero with a p-value of 0.0006 and an R² of 0.1902: countries with higher shares in 2015 tended to gain less or lose more. The coefficient of variation was 1.04 in 2015 and 1.0387 in 2022, essentially unchanged. The slope reflects mainly the countries with high shares of traditional biomass losing share and those with low shares gaining a little; it does not show a general convergence of countries towards a common renewable future, and it rests on the 71 countries that report in 2022, fewer than half of those that report in earlier years.\n\n**Why the share of final energy moves slowly even as renewable power grows fast.** Electricity is about a fifth of final energy use in the world; the rest is heat for buildings and industry and fuel for transport, where renewables other than traditional biomass are still small. A doubling of the wind and solar share of electricity therefore lifts the renewable share of final energy by a few points, and growth in total energy demand absorbs part of each addition. The final energy share rose by a little over two points for the world between 2015 and 2020; renewable electricity's share rose by nearly five points by 2021, and non-hydro renewables' by nearly six. Substantial progress on Target 7.2 depends on renewables reaching heat and transport, through electrification of both and through modern bioenergy, as well as on further growth in power.\n\n**What the evidence supports, taken together.** The renewable share of the world's final energy rose at a pace the method classes as on track between 2015 and 2020, from about 17% to about 20%, and the rise was carried by the high-income and middle-income economies, where wind and solar power grew fastest. In the poorest economies the share stagnated or fell, largely because households moved away from traditional biomass, which raises the welfare the clean cooking indicator measures while lowering the renewable share; and the new renewables that drove the transition elsewhere had barely arrived there. Whether the world's increase counts as substantial is a matter of reading: in proportion to the 2015 share, the rise of modern renewables in electricity is large; in the share of all final energy, the increase is a few points, and on the latest data the aggregates end in an unusual year. The correlations and classes describe pattern and pace; they do not attribute the changes to any policy or price.",
+ "claims": [
+  {
+   "fact": "c08-3.r1: World 2015",
+   "value": "17.4035%"
+  },
+  {
+   "fact": "c08-3.r1: World 2020",
+   "value": "19.7356%"
+  },
+  {
+   "fact": "c08-3.k2: World 2015",
+   "value": "6.6312%"
+  },
+  {
+   "fact": "c08-3.k2: World 2021",
+   "value": "12.4234%"
+  },
+  {
+   "fact": "c08-3.r1: Low income 2015",
+   "value": "77.0015%"
+  },
+  {
+   "fact": "c08-3.r1: Low income 2020",
+   "value": "74.5622%"
+  },
+  {
+   "fact": "c08-3.r5: countries reporting 2015",
+   "value": "212"
+  },
+  {
+   "fact": "c08-3.r5: countries reporting 2022",
+   "value": "71"
+  },
+  {
+   "fact": "c08-3.r2: World rate",
+   "value": "0.02547"
+  },
+  {
+   "fact": "c08-3.r2: World trend",
+   "value": "on track"
+  },
+  {
+   "fact": "c08-3.r1: Latin America & Caribbean 2015",
+   "value": "28.2447%"
+  },
+  {
+   "fact": "c08-3.r1: Latin America & Caribbean 2020",
+   "value": "34.1965%"
+  },
+  {
+   "fact": "c08-3.r2: Latin America & Caribbean rate",
+   "value": "0.039"
+  },
+  {
+   "fact": "c08-3.r1: North America 2015",
+   "value": "10.3924%"
+  },
+  {
+   "fact": "c08-3.r1: North America 2020",
+   "value": "12.4629%"
+  },
+  {
+   "fact": "c08-3.r2: North America rate",
+   "value": "0.037"
+  },
+  {
+   "fact": "c08-3.r1: High income 2015",
+   "value": "10.6051%"
+  },
+  {
+   "fact": "c08-3.r1: High income 2020",
+   "value": "12.7832%"
+  },
+  {
+   "fact": "c08-3.r2: High income rate",
+   "value": "0.0381"
+  },
+  {
+   "fact": "c08-3.r1: Europe & Central Asia 2015",
+   "value": "12.8744%"
+  },
+  {
+   "fact": "c08-3.r1: Europe & Central Asia 2020",
+   "value": "15.1064%"
+  },
+  {
+   "fact": "c08-3.r2: Europe & Central Asia rate",
+   "value": "0.0325"
+  },
+  {
+   "fact": "c08-3.r1: East Asia & Pacific 2015",
+   "value": "12.982%"
+  },
+  {
+   "fact": "c08-3.r1: East Asia & Pacific 2020",
+   "value": "14.8081%"
+  },
+  {
+   "fact": "c08-3.r2: East Asia & Pacific rate",
+   "value": "0.0267"
+  },
+  {
+   "fact": "c08-3.r1: Upper middle income 2015",
+   "value": "14.9421%"
+  },
+  {
+   "fact": "c08-3.r1: Upper middle income 2020",
+   "value": "16.8249%"
+  },
+  {
+   "fact": "c08-3.r2: Upper middle income rate",
+   "value": "0.02402"
+  },
+  {
+   "fact": "c08-3.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "7.0801%"
+  },
+  {
+   "fact": "c08-3.r1: Middle East, North Africa, Afghanistan & Pakistan 2020",
+   "value": "7.5468%"
+  },
+  {
+   "fact": "c08-3.r2: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "0.0128"
+  },
+  {
+   "fact": "c08-3.r1: Sub-Saharan Africa 2015",
+   "value": "68.0256%"
+  },
+  {
+   "fact": "c08-3.r1: Sub-Saharan Africa 2020",
+   "value": "70.2701%"
+  },
+  {
+   "fact": "c08-3.r2: Sub-Saharan Africa rate",
+   "value": "0.0065"
+  },
+  {
+   "fact": "c08-3.r1: South Asia 2015",
+   "value": "34.8834%"
+  },
+  {
+   "fact": "c08-3.r1: South Asia 2020",
+   "value": "36.8865%"
+  },
+  {
+   "fact": "c08-3.r2: South Asia rate",
+   "value": "0.0112"
+  },
+  {
+   "fact": "c08-3.r1: Lower middle income 2015",
+   "value": "41.6751%"
+  },
+  {
+   "fact": "c08-3.r1: Lower middle income 2020",
+   "value": "43.3396%"
+  },
+  {
+   "fact": "c08-3.r2: Lower middle income rate",
+   "value": "0.0079"
+  },
+  {
+   "fact": "c08-3.r2: Low income rate",
+   "value": "-0.0064"
+  },
+  {
+   "fact": "c08-3.r2: Low income trend",
+   "value": "regression"
+  },
+  {
+   "fact": "c08-3.k3: Low income 2015",
+   "value": "73.948%"
+  },
+  {
+   "fact": "c08-3.k3: Low income 2024",
+   "value": "71.7675%"
+  },
+  {
+   "fact": "c08-3.k3: Sub-Saharan Africa 2015",
+   "value": "54.7885%"
+  },
+  {
+   "fact": "c08-3.k3: Sub-Saharan Africa 2024",
+   "value": "56.5689%"
+  },
+  {
+   "fact": "c08-3.k3: South Asia 2015",
+   "value": "22.0107%"
+  },
+  {
+   "fact": "c08-3.k3: South Asia 2024",
+   "value": "20.1045%"
+  },
+  {
+   "fact": "c08-3.k3: Lower middle income 2015",
+   "value": "25.9864%"
+  },
+  {
+   "fact": "c08-3.k3: Lower middle income 2024",
+   "value": "24.0166%"
+  },
+  {
+   "fact": "c08-3.r3: countries assessed",
+   "value": "202"
+  },
+  {
+   "fact": "c08-3.r3: countries on track or target met",
+   "value": "73"
+  },
+  {
+   "fact": "c08-3.r3: population share on track or target met",
+   "value": "37.5%"
+  },
+  {
+   "fact": "c08-3.r3: countries moderate progress, but acceleration needed",
+   "value": "11"
+  },
+  {
+   "fact": "c08-3.r3: population share moderate progress, but acceleration needed",
+   "value": "3.8%"
+  },
+  {
+   "fact": "c08-3.r3: countries marginal progress, and significant acceleration needed",
+   "value": "14"
+  },
+  {
+   "fact": "c08-3.r3: population share marginal progress, and significant acceleration needed",
+   "value": "22.2%"
+  },
+  {
+   "fact": "c08-3.r3: countries stagnation",
+   "value": "19"
+  },
+  {
+   "fact": "c08-3.r3: population share stagnation",
+   "value": "4.8%"
+  },
+  {
+   "fact": "c08-3.r3: countries regression",
+   "value": "85"
+  },
+  {
+   "fact": "c08-3.r3: population share regression",
+   "value": "31.8%"
+  },
+  {
+   "fact": "c08-3.k5: countries",
+   "value": "190"
+  },
+  {
+   "fact": "c08-3.k5: spearman_change",
+   "value": "-0.34"
+  },
+  {
+   "fact": "c08-3.k5: kendall_change",
+   "value": "-0.2447"
+  },
+  {
+   "fact": "c08-3.k5: spearman_level",
+   "value": "-0.6729"
+  },
+  {
+   "fact": "c08-3.k1: World 2015",
+   "value": "22.9907%"
+  },
+  {
+   "fact": "c08-3.k1: World 2021",
+   "value": "27.8381%"
+  },
+  {
+   "fact": "c08-3.k1: countries reporting 2021",
+   "value": "204"
+  },
+  {
+   "fact": "c08-3.k1: East Asia & Pacific 2015",
+   "value": "20.4344%"
+  },
+  {
+   "fact": "c08-3.k1: East Asia & Pacific 2021",
+   "value": "25.9004%"
+  },
+  {
+   "fact": "c08-3.k1: Europe & Central Asia 2015",
+   "value": "28.5741%"
+  },
+  {
+   "fact": "c08-3.k1: Europe & Central Asia 2021",
+   "value": "34.37%"
+  },
+  {
+   "fact": "c08-3.k1: North America 2015",
+   "value": "20.3139%"
+  },
+  {
+   "fact": "c08-3.k1: North America 2021",
+   "value": "26.2981%"
+  },
+  {
+   "fact": "c08-3.k1: South Asia 2015",
+   "value": "15.3408%"
+  },
+  {
+   "fact": "c08-3.k1: South Asia 2021",
+   "value": "19.3193%"
+  },
+  {
+   "fact": "c08-3.k1: Sub-Saharan Africa 2015",
+   "value": "26.0155%"
+  },
+  {
+   "fact": "c08-3.k1: Sub-Saharan Africa 2021",
+   "value": "32.5604%"
+  },
+  {
+   "fact": "c08-3.k1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "4.9931%"
+  },
+  {
+   "fact": "c08-3.k1: Middle East, North Africa, Afghanistan & Pakistan 2021",
+   "value": "6.2889%"
+  },
+  {
+   "fact": "c08-3.k1: Latin America & Caribbean 2015",
+   "value": "50.9921%"
+  },
+  {
+   "fact": "c08-3.k1: Latin America & Caribbean 2021",
+   "value": "56.6581%"
+  },
+  {
+   "fact": "c08-3.k1: Low income 2015",
+   "value": "57.6163%"
+  },
+  {
+   "fact": "c08-3.k1: Low income 2021",
+   "value": "59.0623%"
+  },
+  {
+   "fact": "c08-3.k4: World rate",
+   "value": "0.1103"
+  },
+  {
+   "fact": "c08-3.k4: Middle East, North Africa, Afghanistan & Pakistan rate",
+   "value": "0.2828"
+  },
+  {
+   "fact": "c08-3.k2: Middle East, North Africa, Afghanistan & Pakistan 2015",
+   "value": "0.6414%"
+  },
+  {
+   "fact": "c08-3.k2: Middle East, North Africa, Afghanistan & Pakistan 2021",
+   "value": "2.8579%"
+  },
+  {
+   "fact": "c08-3.k2: Upper middle income 2015",
+   "value": "4.6097%"
+  },
+  {
+   "fact": "c08-3.k2: Upper middle income 2021",
+   "value": "11.9086%"
+  },
+  {
+   "fact": "c08-3.k4: Upper middle income rate",
+   "value": "0.1714"
+  },
+  {
+   "fact": "c08-3.k2: East Asia & Pacific 2015",
+   "value": "4.8007%"
+  },
+  {
+   "fact": "c08-3.k2: East Asia & Pacific 2021",
+   "value": "11.974%"
+  },
+  {
+   "fact": "c08-3.k4: East Asia & Pacific rate",
+   "value": "0.1645"
+  },
+  {
+   "fact": "c08-3.k2: Latin America & Caribbean 2015",
+   "value": "6.9059%"
+  },
+  {
+   "fact": "c08-3.k2: Latin America & Caribbean 2021",
+   "value": "15.1273%"
+  },
+  {
+   "fact": "c08-3.k4: Latin America & Caribbean rate",
+   "value": "0.1396"
+  },
+  {
+   "fact": "c08-3.k2: Sub-Saharan Africa 2015",
+   "value": "2.0592%"
+  },
+  {
+   "fact": "c08-3.k2: Sub-Saharan Africa 2021",
+   "value": "4.2924%"
+  },
+  {
+   "fact": "c08-3.k4: Sub-Saharan Africa rate",
+   "value": "0.1302"
+  },
+  {
+   "fact": "c08-3.k2: North America 2015",
+   "value": "7.1817%"
+  },
+  {
+   "fact": "c08-3.k2: North America 2021",
+   "value": "13.2236%"
+  },
+  {
+   "fact": "c08-3.k4: North America rate",
+   "value": "0.1071"
+  },
+  {
+   "fact": "c08-3.k2: South Asia 2015",
+   "value": "4.6424%"
+  },
+  {
+   "fact": "c08-3.k2: South Asia 2021",
+   "value": "8.546%"
+  },
+  {
+   "fact": "c08-3.k4: South Asia rate",
+   "value": "0.1071"
+  },
+  {
+   "fact": "c08-3.k2: Lower middle income 2015",
+   "value": "4.0676%"
+  },
+  {
+   "fact": "c08-3.k2: Lower middle income 2021",
+   "value": "7.3395%"
+  },
+  {
+   "fact": "c08-3.k4: Lower middle income rate",
+   "value": "0.1034"
+  },
+  {
+   "fact": "c08-3.k2: High income 2015",
+   "value": "8.6353%"
+  },
+  {
+   "fact": "c08-3.k2: High income 2021",
+   "value": "14.0937%"
+  },
+  {
+   "fact": "c08-3.k4: High income rate",
+   "value": "0.0851"
+  },
+  {
+   "fact": "c08-3.k2: Europe & Central Asia 2015",
+   "value": "11.8428%"
+  },
+  {
+   "fact": "c08-3.k2: Europe & Central Asia 2021",
+   "value": "17.1604%"
+  },
+  {
+   "fact": "c08-3.k4: Europe & Central Asia rate",
+   "value": "0.0638"
+  },
+  {
+   "fact": "c08-3.k2: Low income 2015",
+   "value": "0.7203%"
+  },
+  {
+   "fact": "c08-3.k2: Low income 2021",
+   "value": "0.5104%"
+  },
+  {
+   "fact": "c08-3.k4: Low income rate",
+   "value": "-0.0558"
+  },
+  {
+   "fact": "c08-3.r4: countries",
+   "value": "71"
+  },
+  {
+   "fact": "c08-3.r4: beta",
+   "value": "-0.010147"
+  },
+  {
+   "fact": "c08-3.r4: beta p-value",
+   "value": "0.0006"
+  },
+  {
+   "fact": "c08-3.r4: r squared",
+   "value": "0.1902"
+  },
+  {
+   "fact": "c08-3.r4: cv 2015",
+   "value": "1.04"
+  },
+  {
+   "fact": "c08-3.r4: cv 2022",
+   "value": "1.0387"
+  }
+ ],
+ "figures": [
+  "c08-3.r1",
+  "c08-3.k2",
+  "c08-3.k3"
+ ],
+ "proposals": [
+  "The International Energy Agency, the International Renewable Energy Agency and the United Nations Statistics Division, as custodians of indicator 7.2.1, should publish on the shelf the share of modern renewables in final energy beside the total, separating traditional biomass, since the total share fell in low-income economies from 77.0015% to 74.5622% while the energy people use improved, and the headline cannot show it.",
+  "Governments of low-income economies, with development partners, should make the replacement of traditional biomass renewable where they can (electric cooking on renewable power, improved biomass and biogas), since across 190 countries gains in clean cooking went with falls in the renewable share (a rank correlation of -0.34) and the two indicators of Goal 7 otherwise pull apart.",
+  "Development finance for power in low-income economies should give priority to wind and solar generation, since their share of electricity in those economies fell from 0.7203% to 0.5104% between 2015 and 2021 while it nearly doubled for the world.",
+  "National energy statistics offices should report final energy balances within two years, since only 71 countries report the renewable share for 2022 against 212 for 2021, and the shelf's aggregates end in the unusual year 2020."
+ ],
+ "gaps": "The shelf's aggregates of the renewable share of final energy end in 2020, a year distorted by the pandemic, and only 71 countries report for 2022, so the latest trend rests on a short period and a thin last year. The indicator counts traditional biomass as renewable whether or not it is harvested sustainably, and the shelf gives no series of modern renewables in final energy, so the movements of the energy transition and of the move away from fuelwood cannot be separated within the indicator. Renewable electricity shares are given to 2021, and nothing on the shelf measures renewables in heat or transport, installed capacity, curtailment, or investment, which the target's progress depends on. Population-weighted classes are dominated by a few populous countries.",
+ "series": [
+  "EG.FEC.RNEW.ZS",
+  "EG.ELC.RNEW.ZS",
+  "EG.ELC.RNWX.ZS",
+  "EG.USE.CRNW.ZS",
+  "EG.CFT.ACCS.ZS"
+ ]
+}

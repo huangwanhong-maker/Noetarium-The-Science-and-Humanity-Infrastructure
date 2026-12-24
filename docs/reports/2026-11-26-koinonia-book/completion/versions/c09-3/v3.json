@@ -1,0 +1,422 @@
+{
+ "digest": "23a5223f20fe48c4",
+ "body": {
+  "by": {
+   "agent": "Claude Code subagent",
+   "model": "claude-opus-5-5",
+   "provider": "Anthropic",
+   "run by": "Wanhong Huang"
+  },
+  "text": "**About four workers in ten worldwide were in vulnerable employment in 2025, almost as many as in 2015, and in low-income economies three in four.** Target 8.3 asks for policies that support productive activities, decent job creation and entrepreneurship, and that encourage the formalisation and growth of micro, small and medium-sized enterprises. Its indicator is the share of informal employment in total employment, which is absent from the shelf. The nearest series the shelf holds is vulnerable employment: the share of the employed who work on their own account or as contributing family workers, the two statuses least likely to have formal contracts, social protection or a regular wage. Modelled by the International Labour Organization and reported for 182 countries in 2025, it stood for the world at 43.1126% of employment in 2015 and 42.3766% in 2025. The share fell slowly in Asia, hardly moved in Latin America & Caribbean and Sub-Saharan Africa, and did not fall at all in low-income economies, where it stood at 76.0532% in 2015 and 76.0756% in 2025.\n\n**Reading of the target.** Target 8.3 sets no number, and its indicator, informal employment, differs from vulnerable employment: an own-account worker may be registered and insured, and an employee may work informally without a contract, so the two shares overlap without coinciding. Vulnerable employment is read here as a proxy for the informality the target addresses, and a falling share as progress towards formalisation, classed by its compound annual rate since 2015, following the communities' reading; no value for 2030 is set. The proxy probably understates informality where informal wage work is common, which is in most developing economies.\n\n**Why employment status matters for the target.** An own-account worker or a contributing family worker usually has no employer to register them, pay contributions for them or give them a contract, and their income rises and falls with the harvest or the day's trade. They are therefore the workers least likely to have the protection that formalisation brings: sick pay, a pension, maternity leave, or recourse when they are not paid. Many own-account workers run the micro-enterprises that Target 8.3 wishes to see grow and formalise, so the share of vulnerable employment is also a rough measure of how many livelihoods rest on enterprises too small to employ anyone. A falling share can mean that such enterprises grow into employers, that workers move into wage jobs, or that farming gives way to other work; it cannot tell these apart.\n\n**Who reports.** The shares are modelled for 187 countries in 2015 and 182 in 2025 from labour force and household surveys, which many developing countries field only every few years; between surveys the International Labour Organization's models carry the shares forward using information on output and population. The aggregates are therefore smoother than the underlying surveys, and a slow change in a region's share may partly reflect how slowly the models move without new surveys. The decade's classes should be read with that caution, and especially the latest years, which include the years of the pandemic, when surveys were interrupted.\n\n**The world's share is classed as stagnation.** At a compound rate of -0.00172 a year, the world's share of vulnerable employment barely fell, and its trend is classed as stagnation. Europe & Central Asia, from 14.769% to 12.8709% at -0.01366 a year, and high-income economies, from 9.1443% to 8.049% at -0.01268, made moderate progress. East Asia & Pacific fell from 37.9869% to 35.2548% at -0.00744 a year, South Asia from 75.1182% to 69.7369% at -0.00741, upper-middle-income economies from 37.0705% to 34.7828% at -0.00635, and North America, from a very low level, from 4.7084% to 4.4572%; all four made marginal progress. Latin America & Caribbean, at 31.5109% and then 31.4765%, the Middle East, North Africa, Afghanistan & Pakistan, from 37.7945% to 36.0671%, Sub-Saharan Africa, from 71.4893% to 71.0033%, and lower-middle-income economies, from 68.7267% to 65.456%, are classed as stagnation. Low-income economies, at a rate of 3e-05 a year, are classed as regression: their share did not fall at all.\n\n**Where vulnerable work is the norm.** In South Asia, Sub-Saharan Africa and the low-income and lower-middle-income economies, vulnerable employment is the majority of all employment: about seven workers in ten in South Asia and Sub-Saharan Africa in 2025, and three in four in low-income economies. In high-income economies it is about one worker in twelve, and in North America about one in twenty-two. The difference is that between economies where most people work for themselves or their families, typically in farming and petty trade, and economies where most work for an employer for a wage. Contributing family workers, the most precarious of the vulnerable statuses since they receive no direct pay, made up 23.7298% of employment in low-income economies in 2015 and 21.4221% in 2025, and 19.0131% and then 17.0725% in Sub-Saharan Africa, against 0.9879% and then 0.6452% in high-income economies; for the world their share fell from 10.9816% to 9.4278%, and in South Asia from 16.8577% to 14.7718%. The fall in family work is one of the few clear movements in the decade's record of employment status in the poorest economies.\n\n**Women are more often in vulnerable work, and the gap narrowed only slightly.** For the world, 43.399% of employed women were in vulnerable employment in 2015 and 43.1195% in 2025, against 42.9264% and then 41.8796% of employed men. The gap is far wider in the poorest regions. In Sub-Saharan Africa 80.7691% of employed women were in vulnerable work in 2015 and 79.1708% in 2025, against 63.492% and then 63.8823% of men; in low-income economies 84.2633% and then 82.892% of women, against 69.7193% and then 70.9091% of men; in South Asia 80.6323% and then 76.2023% of women against 73.26% and then 67.0845% of men. In the Middle East, North Africa, Afghanistan & Pakistan women's share fell from 45.8907% to 41.6123% and men's from 35.8131% to 34.7481%. In high-income economies the pattern reverses, with 7.7015% and then 6.902% of women against 10.288% and then 8.9855% of men, since self-employment there is more common among men. In low-income economies men's share of vulnerable work rose while women's fell slightly, so the gap narrowed by a worsening for men.\n\n**Latin America & Caribbean stagnated at a middling share, and informality there runs deeper than the proxy.** The region's share of vulnerable employment, about three workers in ten, did not change between 2015 and 2025, a trend classed as stagnation, with women's and men's shares each nearly unchanged. In this region much informality takes the form of wage work without a contract or social insurance, which the vulnerable share does not count, so the share understates how many workers lack the protections the target concerns. The stagnation of the proxy is consistent with the region's stagnant productivity recorded in the previous section, though the two series do not show a common cause.\n\n**The poorest economies' shares are bound up with farming.** In low-income economies and Sub-Saharan Africa, most vulnerable workers are smallholder farmers and their families, and the share of vulnerable employment falls mainly as workers leave agriculture for wage work in towns, construction, manufacturing and services. That shift was slow in the decade, and in low-income economies the share of vulnerable work ended the decade where it began. Formalising micro-enterprises in such economies concerns a minority of the vulnerable; for the majority, the path to decent work runs through the productivity of farming and the creation of wage jobs, which the targets of productivity and employment address.\n\n**Countries mostly stood still.** Of the 187 countries classed by their rate since 2015, 24 are on track, holding 3.7% of the population of the countries assessed; 19 made moderate progress, holding 6.1%; 48 made marginal progress, holding 51.7%; 59 stagnated, holding 25%; and 37 regressed, holding 13.5%. In 96 countries, about half of those assessed, the share of vulnerable work stagnated or rose. The half of the population assessed that lives in countries making marginal progress reflects the most populous countries of Asia, whose shares fell slowly from high levels.\n\n**The countries with the most vulnerable work drew slightly apart from the rest.** Weighted by population, the Gini coefficient of the share of vulnerable employment among countries was 0.3172 in 2015, across 187 countries, and 0.3195 in 2025, across 182; Theil's T rose from 0.1784 to 0.1818. Between 70.84% and 71.88% of Theil's T was due to differences between regions. The annual change from 2015 to 2025 regressed on the 2015 level across 182 countries gives a slope of -0.002807, with a p-value of 0.0001 and an R² of 0.0655: countries with higher shares in 2015 reduced them slightly faster, but the relation explains little, and the coefficient of variation rose from 0.7165 to 0.7349, so the shares did not draw together. The regional gap in employment status is large, it is the main part of the inequality, and it did not narrow.\n\n**Vulnerable work and wage work are two sides of one coin.** Across 182 countries, the Spearman rank correlation between the change in the share of vulnerable employment and the change in the share of wage and salaried workers from 2015 to 2025 was -0.9201, and between the levels of 2025 -0.9937. This is close to an identity: employment is divided among wage workers, employers, own-account workers and family workers, and employers are few, so a fall in the vulnerable share is almost the same thing as a rise in wage employment. The correlation confirms that the proxy measures the absence of wage work; it does not show that the wage work gained was formal or decent, which the target asks.\n\n**What the evidence supports, taken together.** The share of the world's workers in vulnerable employment, about 42% in 2025, barely changed over the decade, a trend classed as stagnation. Where vulnerable work is the norm, in Sub-Saharan Africa and the low-income economies, its share did not fall, and women remained far more often in it than men, though family work declined. Asia's shares fell slowly, and the high-income economies' modestly from low levels. On this proxy, the formalisation that Target 8.3 seeks made little headway in the economies that most need it. The proxy is not the target's indicator, and the classes describe pace without showing which policies, firms or sectors lay behind the changes.",
+  "claims": [
+   {
+    "fact": "c09-3.r1: countries reporting 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c09-3.r1: World 2015",
+    "value": "43.1126%"
+   },
+   {
+    "fact": "c09-3.r1: World 2025",
+    "value": "42.3766%"
+   },
+   {
+    "fact": "c09-3.r1: Low income 2015",
+    "value": "76.0532%"
+   },
+   {
+    "fact": "c09-3.r1: Low income 2025",
+    "value": "76.0756%"
+   },
+   {
+    "fact": "c09-3.r2: World rate",
+    "value": "-0.00172"
+   },
+   {
+    "fact": "c09-3.r2: World trend",
+    "value": "stagnation"
+   },
+   {
+    "fact": "c09-3.r1: Europe & Central Asia 2015",
+    "value": "14.769%"
+   },
+   {
+    "fact": "c09-3.r1: Europe & Central Asia 2025",
+    "value": "12.8709%"
+   },
+   {
+    "fact": "c09-3.r2: Europe & Central Asia rate",
+    "value": "-0.01366"
+   },
+   {
+    "fact": "c09-3.r1: High income 2015",
+    "value": "9.1443%"
+   },
+   {
+    "fact": "c09-3.r1: High income 2025",
+    "value": "8.049%"
+   },
+   {
+    "fact": "c09-3.r2: High income rate",
+    "value": "-0.01268"
+   },
+   {
+    "fact": "c09-3.r1: East Asia & Pacific 2015",
+    "value": "37.9869%"
+   },
+   {
+    "fact": "c09-3.r1: East Asia & Pacific 2025",
+    "value": "35.2548%"
+   },
+   {
+    "fact": "c09-3.r2: East Asia & Pacific rate",
+    "value": "-0.00744"
+   },
+   {
+    "fact": "c09-3.r1: South Asia 2015",
+    "value": "75.1182%"
+   },
+   {
+    "fact": "c09-3.r1: South Asia 2025",
+    "value": "69.7369%"
+   },
+   {
+    "fact": "c09-3.r2: South Asia rate",
+    "value": "-0.00741"
+   },
+   {
+    "fact": "c09-3.r1: Upper middle income 2015",
+    "value": "37.0705%"
+   },
+   {
+    "fact": "c09-3.r1: Upper middle income 2025",
+    "value": "34.7828%"
+   },
+   {
+    "fact": "c09-3.r2: Upper middle income rate",
+    "value": "-0.00635"
+   },
+   {
+    "fact": "c09-3.r1: North America 2015",
+    "value": "4.7084%"
+   },
+   {
+    "fact": "c09-3.r1: North America 2025",
+    "value": "4.4572%"
+   },
+   {
+    "fact": "c09-3.r1: Latin America & Caribbean 2015",
+    "value": "31.5109%"
+   },
+   {
+    "fact": "c09-3.r1: Latin America & Caribbean 2025",
+    "value": "31.4765%"
+   },
+   {
+    "fact": "c09-3.r1: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "37.7945%"
+   },
+   {
+    "fact": "c09-3.r1: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "36.0671%"
+   },
+   {
+    "fact": "c09-3.r1: Sub-Saharan Africa 2015",
+    "value": "71.4893%"
+   },
+   {
+    "fact": "c09-3.r1: Sub-Saharan Africa 2025",
+    "value": "71.0033%"
+   },
+   {
+    "fact": "c09-3.r1: Lower middle income 2015",
+    "value": "68.7267%"
+   },
+   {
+    "fact": "c09-3.r1: Lower middle income 2025",
+    "value": "65.456%"
+   },
+   {
+    "fact": "c09-3.r2: Low income rate",
+    "value": "3e-05"
+   },
+   {
+    "fact": "c09-3.r2: Low income trend",
+    "value": "regression"
+   },
+   {
+    "fact": "c09-3.k1: Low income 2015",
+    "value": "23.7298%"
+   },
+   {
+    "fact": "c09-3.k1: Low income 2025",
+    "value": "21.4221%"
+   },
+   {
+    "fact": "c09-3.k1: Sub-Saharan Africa 2015",
+    "value": "19.0131%"
+   },
+   {
+    "fact": "c09-3.k1: Sub-Saharan Africa 2025",
+    "value": "17.0725%"
+   },
+   {
+    "fact": "c09-3.k1: High income 2015",
+    "value": "0.9879%"
+   },
+   {
+    "fact": "c09-3.k1: High income 2025",
+    "value": "0.6452%"
+   },
+   {
+    "fact": "c09-3.k1: World 2015",
+    "value": "10.9816%"
+   },
+   {
+    "fact": "c09-3.k1: World 2025",
+    "value": "9.4278%"
+   },
+   {
+    "fact": "c09-3.k1: South Asia 2015",
+    "value": "16.8577%"
+   },
+   {
+    "fact": "c09-3.k1: South Asia 2025",
+    "value": "14.7718%"
+   },
+   {
+    "fact": "c09-3.r4: World 2015",
+    "value": "43.399%"
+   },
+   {
+    "fact": "c09-3.r4: World 2025",
+    "value": "43.1195%"
+   },
+   {
+    "fact": "c09-3.r5: World 2015",
+    "value": "42.9264%"
+   },
+   {
+    "fact": "c09-3.r5: World 2025",
+    "value": "41.8796%"
+   },
+   {
+    "fact": "c09-3.r4: Sub-Saharan Africa 2015",
+    "value": "80.7691%"
+   },
+   {
+    "fact": "c09-3.r4: Sub-Saharan Africa 2025",
+    "value": "79.1708%"
+   },
+   {
+    "fact": "c09-3.r5: Sub-Saharan Africa 2015",
+    "value": "63.492%"
+   },
+   {
+    "fact": "c09-3.r5: Sub-Saharan Africa 2025",
+    "value": "63.8823%"
+   },
+   {
+    "fact": "c09-3.r4: Low income 2015",
+    "value": "84.2633%"
+   },
+   {
+    "fact": "c09-3.r4: Low income 2025",
+    "value": "82.892%"
+   },
+   {
+    "fact": "c09-3.r5: Low income 2015",
+    "value": "69.7193%"
+   },
+   {
+    "fact": "c09-3.r5: Low income 2025",
+    "value": "70.9091%"
+   },
+   {
+    "fact": "c09-3.r4: South Asia 2015",
+    "value": "80.6323%"
+   },
+   {
+    "fact": "c09-3.r4: South Asia 2025",
+    "value": "76.2023%"
+   },
+   {
+    "fact": "c09-3.r5: South Asia 2015",
+    "value": "73.26%"
+   },
+   {
+    "fact": "c09-3.r5: South Asia 2025",
+    "value": "67.0845%"
+   },
+   {
+    "fact": "c09-3.r4: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "45.8907%"
+   },
+   {
+    "fact": "c09-3.r4: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "41.6123%"
+   },
+   {
+    "fact": "c09-3.r5: Middle East, North Africa, Afghanistan & Pakistan 2015",
+    "value": "35.8131%"
+   },
+   {
+    "fact": "c09-3.r5: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "34.7481%"
+   },
+   {
+    "fact": "c09-3.r4: High income 2015",
+    "value": "7.7015%"
+   },
+   {
+    "fact": "c09-3.r4: High income 2025",
+    "value": "6.902%"
+   },
+   {
+    "fact": "c09-3.r5: High income 2015",
+    "value": "10.288%"
+   },
+   {
+    "fact": "c09-3.r5: High income 2025",
+    "value": "8.9855%"
+   },
+   {
+    "fact": "c09-3.r3: countries assessed",
+    "value": "187"
+   },
+   {
+    "fact": "c09-3.r3: countries on track or target met",
+    "value": "24"
+   },
+   {
+    "fact": "c09-3.r3: population share on track or target met",
+    "value": "3.7%"
+   },
+   {
+    "fact": "c09-3.r3: countries moderate progress, but acceleration needed",
+    "value": "19"
+   },
+   {
+    "fact": "c09-3.r3: population share moderate progress, but acceleration needed",
+    "value": "6.1%"
+   },
+   {
+    "fact": "c09-3.r3: countries marginal progress, and significant acceleration needed",
+    "value": "48"
+   },
+   {
+    "fact": "c09-3.r3: population share marginal progress, and significant acceleration needed",
+    "value": "51.7%"
+   },
+   {
+    "fact": "c09-3.r3: countries stagnation",
+    "value": "59"
+   },
+   {
+    "fact": "c09-3.r3: population share stagnation",
+    "value": "25%"
+   },
+   {
+    "fact": "c09-3.r3: countries regression",
+    "value": "37"
+   },
+   {
+    "fact": "c09-3.r3: population share regression",
+    "value": "13.5%"
+   },
+   {
+    "fact": "c09-3.r6: gini 2015",
+    "value": "0.3172"
+   },
+   {
+    "fact": "c09-3.r6: countries 2015",
+    "value": "187"
+   },
+   {
+    "fact": "c09-3.r6: gini 2025",
+    "value": "0.3195"
+   },
+   {
+    "fact": "c09-3.r6: countries 2025",
+    "value": "182"
+   },
+   {
+    "fact": "c09-3.r6: theil_t 2015",
+    "value": "0.1784"
+   },
+   {
+    "fact": "c09-3.r6: theil_t 2025",
+    "value": "0.1818"
+   },
+   {
+    "fact": "c09-3.r6: between-region share of Theil 2015",
+    "value": "70.84%"
+   },
+   {
+    "fact": "c09-3.r6: between-region share of Theil 2025",
+    "value": "71.88%"
+   },
+   {
+    "fact": "c09-3.r7: countries",
+    "value": "182"
+   },
+   {
+    "fact": "c09-3.r7: beta",
+    "value": "-0.002807"
+   },
+   {
+    "fact": "c09-3.r7: beta p-value",
+    "value": "0.0001"
+   },
+   {
+    "fact": "c09-3.r7: r squared",
+    "value": "0.0655"
+   },
+   {
+    "fact": "c09-3.r7: cv 2015",
+    "value": "0.7165"
+   },
+   {
+    "fact": "c09-3.r7: cv 2025",
+    "value": "0.7349"
+   },
+   {
+    "fact": "c09-3.r8: countries",
+    "value": "182"
+   },
+   {
+    "fact": "c09-3.r8: spearman_change",
+    "value": "-0.9201"
+   },
+   {
+    "fact": "c09-3.r8: spearman_level",
+    "value": "-0.9937"
+   }
+  ],
+  "figures": [
+   "c09-3.r1",
+   "c09-3.r4"
+  ],
+  "proposals": [
+   "The International Labour Organization and national statistical offices should add the proportion of informal employment, the indicator Target 8.3 names, to the shelf by country, sex and sector, since vulnerable employment is only a proxy and misses informal wage work.",
+   "Governments of low-income economies, where vulnerable employment stood at 76.0756% in 2025 with no fall since 2015, should link registration of small enterprises to tangible gains for their owners (access to credit, public procurement and simplified social insurance), so that formalisation is worth its cost to own-account workers.",
+   "Governments of Sub-Saharan Africa and South Asia should extend contributory and non-contributory social protection to own-account and family workers directly, since about four in five employed women there were in vulnerable work in 2025 and the share fell only slowly.",
+   "Development partners should support labour force surveys that record contracts, social insurance and registration for every worker, so that the decade's apparent stagnation (a world rate of -0.00172 a year) can be checked against the informality the target concerns."
+  ],
+  "gaps": "The target's indicator, the share of informal employment, is absent from the shelf, and vulnerable employment is a proxy that counts own-account and family workers whether or not they are formal and omits informal employees, who are numerous in developing economies. The series is modelled by the International Labour Organization for most countries between surveys, so its smooth paths partly reflect the models, and its 2025 values are estimates. Nothing on the shelf measures access to finance for micro and small enterprises, the number of such enterprises, or the policies the target asks for, and the shelf gives no breakdown by sector or by age.",
+  "series": [
+   "SL.EMP.VULN.ZS",
+   "SL.EMP.VULN.FE.ZS",
+   "SL.EMP.VULN.MA.ZS",
+   "SL.FAM.WORK.ZS",
+   "SL.EMP.WORK.ZS"
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 1713,
+  "claims": 96
+ }
+}

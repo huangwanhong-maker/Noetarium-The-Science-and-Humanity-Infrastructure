@@ -1,0 +1,81 @@
+{
+ "digest": "6f879a69d7240b29",
+ "body": {
+  "text": "The World observation for 2025 puts bribery incidence at 11.35% of firms in the survey measure. The question concerns firms experiencing at least one request for a bribe in the transactions covered. A firm receiving several such requests still contributes once to the numerator. The result is therefore a share of firms reporting an experience. Separate measures would be needed for the number of requests, their financial value, the officials involved and the proportion of firms making a payment. These distinctions determine what a change in the indicator would mean.\n\nThe World observation returned by the bench occurs at a single date. The baseline and latest columns consequently contain the same value for the same year. That is a snapshot, with no measured change between distinct world endpoints. The target asks for a substantial reduction across forms of corruption and bribery. Reporting one year of experience among surveyed firms helps establish the scale of this particular problem. It does not identify the direction or pace of a worldwide change over the goals period.\n\nThe regional aggregates show considerable differences within that snapshot. The series records 16.96% in Middle East, North Africa, Afghanistan & Pakistan and 16.80% in Sub-Saharan Africa. The figures for Europe & Central Asia and North America are 5.40% and 4.31% respectively. The range matters to firms comparing the reported experience in different business environments. It does not rank the conduct of all officials or establish that differences in a particular law account for the differences in reported incidence.\n\nThe same caution applies to the income group comparison. The published incidence was 20.80% in Low income and 4.49% in High income. A firm dealing frequently with public authorities has more opportunities to encounter a request than a firm undertaking few covered transactions. The distribution of firm sizes, industries and types of administrative contact can therefore affect a group comparison. Disclosure may also depend on the respondent's understanding of the question and confidence that an answer will be treated confidentially. A lower rate of reporting could have more than one explanation.\n\nNational survey years vary widely. The shelf records 9 countries in 2015, 45 in 2023, 50 in 2024 and 62 in 2025. This pattern is consistent with country surveys being available in different years. Comparing the national values observed in successive calendar years would combine changes in the countries surveyed with any changes in the experiences of their firms. The number of available country records is itself no guide to the number of firms interviewed or the share of the world's enterprise population represented.\n\nPopulation-weighted dispersion of the observed country rates illustrates the sensitivity of such a comparison. The Gini coefficient was 0.327 for the earlier of the two recent samples examined and 0.772 for the later one. The country sample changed. In addition, country population weights do not represent the national population of eligible firms. These coefficients describe dispersion among the national rates in each weighted sample. They cannot establish that exposure among otherwise comparable firms became more unequal over that interval.\n\nA stronger time comparison would use repeated, comparable rounds within the same countries. Analysts could retain the types of transactions asked about, the eligibility criteria, the sample weights and the survey dates. Publishing uncertainty intervals and the share of eligible respondents who answered the question would help distinguish change from sampling variation or response differences. Anonymised summaries by transaction type could show which administrative contacts account for reported requests without exposing individual firms. This would connect the observed experience to a specific setting for evaluating reforms. A separate household or public service user survey would still be needed to describe bribery outside the business population.\n\nFor a public office reviewing its procedures, incidence and repeated exposure would answer different operational questions. A procedure used by many firms could affect a large number even if requests were comparatively infrequent. An interaction involving few firms could generate repeated demands on the same respondents. A survey able to distinguish these patterns would support a more precise evaluation of a procedural change. The firm's answer must remain confidential if comparison across survey rounds is to preserve a credible basis for disclosure.",
+  "claims": [
+   {
+    "fact": "c17-4.k1: World 2025",
+    "value": "11.35%"
+   },
+   {
+    "fact": "c17-4.k1: Middle East, North Africa, Afghanistan & Pakistan 2025",
+    "value": "16.96%"
+   },
+   {
+    "fact": "c17-4.k1: Sub-Saharan Africa 2025",
+    "value": "16.80%"
+   },
+   {
+    "fact": "c17-4.k1: Europe & Central Asia 2025",
+    "value": "5.40%"
+   },
+   {
+    "fact": "c17-4.k1: North America 2025",
+    "value": "4.31%"
+   },
+   {
+    "fact": "c17-4.k1: Low income 2025",
+    "value": "20.80%"
+   },
+   {
+    "fact": "c17-4.k1: High income 2025",
+    "value": "4.49%"
+   },
+   {
+    "fact": "c17-4.k2: countries reporting 2015",
+    "value": "9"
+   },
+   {
+    "fact": "c17-4.k2: countries reporting 2023",
+    "value": "45"
+   },
+   {
+    "fact": "c17-4.k2: countries reporting 2024",
+    "value": "50"
+   },
+   {
+    "fact": "c17-4.k2: countries reporting 2025",
+    "value": "62"
+   },
+   {
+    "fact": "c17-4.k3: gini 2023",
+    "value": "0.327"
+   },
+   {
+    "fact": "c17-4.k3: gini 2024",
+    "value": "0.772"
+   }
+  ],
+  "series": [
+   "IC.FRM.BRIB.ZS"
+  ],
+  "figures": [],
+  "proposals": [
+   "Enterprise survey custodians should publish reference periods, covered transactions, eligible sample sizes, non-response and uncertainty beside the incidence share.",
+   "National statistical offices should prioritise comparable repeat survey rounds and report within-country changes separately from changes in which countries supplied a survey."
+  ],
+  "gaps": "Only one World observation is available. National surveys occur in different years, cannot establish the size of payments or the experience of households, and may be sensitive to reporting and exposure differences.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 692,
+  "claims": 13
+ }
+}

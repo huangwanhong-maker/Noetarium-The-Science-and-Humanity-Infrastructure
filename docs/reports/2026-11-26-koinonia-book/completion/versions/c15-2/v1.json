@@ -1,0 +1,100 @@
+{
+ "digest": "e4ac14566ee94b6c",
+ "body": {
+  "text": "Fish production expanded over the observation period, with the main increase coming from aquaculture. The guild found world capture fisheries output of 94,357,557 metric tonnes in 2015 and 94,403,126 in 2024. Aquaculture production reached 141,408,365 tonnes, up from 103,948,692. Capture production was therefore almost unchanged between the endpoints even as total fisheries production rose. The comparison describes harvested weight. It says little by itself about the abundance of fish left in the water, the income retained by fishing households or the amount reaching consumers.\n\nThe total production series provides a check on that reading. It puts the combined world output at 198,306,249 tonnes in the opening year and 235,811,491 in the closing year. In both cases, the world estimates for capture and aquaculture together account for the total displayed at the precision of the shelf. These series are therefore complementary descriptions of the same production system. The total cannot count as a third, independent observation of an improvement in sustainability. Nor can a tonne of farmed output be assumed to displace a tonne of wild catch. Substitution would require evidence on species, markets and the uses to which each product is put.\n\nMuch of the increase in aquaculture took place in East Asia & Pacific, where recorded output rose from 87,515,548 to 113,161,030 tonnes. Capture in that region moved in the opposite direction. South Asia followed a different pattern, with aquaculture rising from 7,488,601 to 15,231,433 tonnes and capture increasing as well. Regional totals make these contributions visible because they retain the scale of production. A percentage increase from a small base and an increase of the same percentage in a major producing region have different implications for the world tonnage.\n\nThe near stability of the world capture figure consequently conceals substantial changes in the location of harvests. North America's output moved from 6,328,327 to 4,895,851 tonnes, while Latin America & Caribbean rose from 12,439,042 to 14,236,634. Offsetting changes across regions can leave the world endpoint close to its earlier value. Within each region, catches of different species and in different fishing grounds can also change in opposite directions. Management is commonly concerned with a particular stock or fishery, a much finer unit than the regional totals.\n\nCoverage is comparatively broad. The capture shelf lists 216 reporting countries at the opening date and 215 at the latest date. The aquaculture shelf gives the same counts. Having a national entry tells the reader that a value was recorded. It gives no independent test of completeness for dispersed small-scale production, and similar counts can occur even where the reporters change. Inland capture and freshwater aquaculture also enter these production concepts. Treating the entire increase as a change in marine production would require a separation of environments which the totals do not supply.\n\nThe biological objective concerns recovery to levels capable of sustaining a catch over time. A stable harvest can be consistent with a stable stock under effective management. A similar harvest can also be taken from a shrinking stock if more effort is applied or if fishers concentrate on the remaining aggregations. Conversely, lower catches can occur when managers deliberately reduce fishing pressure to aid rebuilding. Evidence about effort, abundance, recruitment and management limits would distinguish those cases. The production data supply the scale and geographical context for that investigation. They support a description of the rise of aquaculture and the redistribution of capture output, while leaving a stock-by-stock judgement of recovery open.",
+  "claims": [
+   {
+    "fact": "c15-2.r1: World 2015",
+    "value": "94,357,557"
+   },
+   {
+    "fact": "c15-2.r1: World 2024",
+    "value": "94,403,126"
+   },
+   {
+    "fact": "c15-2.r2: World 2024",
+    "value": "141,408,365"
+   },
+   {
+    "fact": "c15-2.r2: World 2015",
+    "value": "103,948,692"
+   },
+   {
+    "fact": "c15-2.k3: World 2015",
+    "value": "198,306,249"
+   },
+   {
+    "fact": "c15-2.k3: World 2024",
+    "value": "235,811,491"
+   },
+   {
+    "fact": "c15-2.r2: East Asia & Pacific 2015",
+    "value": "87,515,548"
+   },
+   {
+    "fact": "c15-2.r2: East Asia & Pacific 2024",
+    "value": "113,161,030"
+   },
+   {
+    "fact": "c15-2.r2: South Asia 2015",
+    "value": "7,488,601"
+   },
+   {
+    "fact": "c15-2.r2: South Asia 2024",
+    "value": "15,231,433"
+   },
+   {
+    "fact": "c15-2.r1: North America 2015",
+    "value": "6,328,327"
+   },
+   {
+    "fact": "c15-2.r1: North America 2024",
+    "value": "4,895,851"
+   },
+   {
+    "fact": "c15-2.r1: Latin America & Caribbean 2015",
+    "value": "12,439,042"
+   },
+   {
+    "fact": "c15-2.r1: Latin America & Caribbean 2024",
+    "value": "14,236,634"
+   },
+   {
+    "fact": "c15-2.k1: countries reporting 2015",
+    "value": "216"
+   },
+   {
+    "fact": "c15-2.k1: countries reporting 2024",
+    "value": "215"
+   }
+  ],
+  "series": [
+   "ER.FSH.CAPT.MT",
+   "ER.FSH.AQUA.MT",
+   "ER.FSH.PROD.MT"
+  ],
+  "figures": [
+   "c15-2.r1",
+   "c15-2.r2"
+  ],
+  "proposals": [
+   "Fisheries agencies should publish capture and aquaculture output separately by species and environment, preserving the distinction behind the growth in total production.",
+   "Regional fisheries bodies should match capture records to stock assessments and fishing effort so that the biological meaning of a stable catch can be investigated."
+  ],
+  "gaps": "Production weights combine inland and marine environments and do not measure fishing effort, unreported harvest, stock status, product value or distribution of income. The two endpoints do not reveal all intervening fluctuations.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": false,
+  "faults": [
+   "the text has 572 words where about 900 were asked"
+  ],
+  "words": 572,
+  "claims": 16
+ }
+}

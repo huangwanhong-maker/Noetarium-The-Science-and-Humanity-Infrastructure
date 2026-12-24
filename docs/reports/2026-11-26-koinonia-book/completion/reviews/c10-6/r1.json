@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraph 4 and final proposal on survey frequency",
+   "what": "A non-significant slope supports an absence of detectable catch-up, not equal rates for leaders and laggards. Stable reporting counts are compatible with estimation and also with continued measurement; they do not prove imputation."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "fdd7f7c5a226daf4"
+}

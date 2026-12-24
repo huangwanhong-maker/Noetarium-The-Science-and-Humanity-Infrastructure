@@ -1,0 +1,120 @@
+{
+ "digest": "743ca43556cc15a0",
+ "body": {
+  "text": "The published World estimate puts internet use at 73.6% of the population in 2025, up from 39.9% in 2015. Among least developed countries the corresponding estimate rose from 10.7% to 33.7%. The latter group is directly relevant to the target's concern with the use of enabling technologies in least developed countries. Its rise is substantial, although use remained much less widespread than in the World aggregate. An internet user is a person and the measure can include use on different devices or through a shared connection. Counting subscriptions would give a different result.\n\nRegional paths varied. South Asia moved from 14.7% to 67.8%, while Sub-Saharan Africa moved from 16.2% to 35.7%. The regional values began relatively close together and ended much further apart. East Asia & Pacific moved from 48.3% to 88.4%. The observations describe adoption across populations. They cannot distinguish the contribution of network deployment from that of device prices, skills, demand or other changes affecting access during the same period.\n\nThe income groups record a persistent difference in use. High income had 94.2% at the final observation and Low income had 23.4%. Low income and least developed countries are distinct classifications. Their averages cannot be interchanged in an assessment of a target directed explicitly at the latter group. Within any group, the aggregate can also conceal substantial national variation. Malawi, for example, recorded 6.0% in 2015 and 18.96% at its latest observation in 2024. Those dates and the national denominator should accompany any comparison with the later group value.\n\nNational rates drew closer on several measures over the years with substantial reporting. In 179 countries with observations in both 2015 and 2024, the coefficient of variation fell from 0.598 to 0.347. The regression slope relating subsequent annual percentage-point change to starting level was -0.0283. Countries beginning with higher use generally experienced smaller absolute annual increases in that sample. The indicator has a natural upper limit, so a country starting close to universal use has less room for further gains. The result describes the observed pattern without establishing why adoption accelerated or slowed in any particular population.\n\nA population-weighted comparison across all countries available in each year also shows narrowing relative dispersion. Its Gini coefficient fell from 0.367 at the baseline to 0.167 in 2024. Giving larger countries more weight changes which national experiences contribute most. Even a pronounced narrowing among national means does not reveal whether people living in rural areas, those with disabilities or households on low incomes shared equally in the increase. Those questions require household or individual observations with appropriate coverage and protections.\n\nReporting dates qualify the final observations. There were 182 national returns in the penultimate year and 10 in the last. The World and group estimates for the last year are available on the shelf, but that small set of national rows cannot be used to reconstruct them. A publication should identify the reference date of the estimate, the national input years and the method used for countries awaiting new returns. This is why the national dispersion comparisons end earlier than the headline World series.\n\nThe target asks for greater use of enabling technologies and for an institutional mechanism to support science and technology. An internet use percentage can answer the adoption question without establishing the operation or effects of the technology bank. Effective use also varies among people classified as users. Occasional access on a shared device during a visit to a connected town is different from affordable, reliable access for daily work or learning. Surveys that retain frequency, cost, device and purpose alongside the basic use question could make that distinction visible. Programme records would be needed to connect specific training, collaboration or technology transfer to the people and institutions reached.",
+  "claims": [
+   {
+    "fact": "c18-6.k1: World 2025",
+    "value": "73.6%"
+   },
+   {
+    "fact": "c18-6.k1: World 2015",
+    "value": "39.9%"
+   },
+   {
+    "fact": "c18-6.k5: base_value",
+    "value": "10.7%"
+   },
+   {
+    "fact": "c18-6.k5: latest_value",
+    "value": "33.7%"
+   },
+   {
+    "fact": "c18-6.k1: South Asia 2015",
+    "value": "14.7%"
+   },
+   {
+    "fact": "c18-6.k1: South Asia 2025",
+    "value": "67.8%"
+   },
+   {
+    "fact": "c18-6.k1: Sub-Saharan Africa 2015",
+    "value": "16.2%"
+   },
+   {
+    "fact": "c18-6.k1: Sub-Saharan Africa 2025",
+    "value": "35.7%"
+   },
+   {
+    "fact": "c18-6.k1: East Asia & Pacific 2015",
+    "value": "48.3%"
+   },
+   {
+    "fact": "c18-6.k1: East Asia & Pacific 2025",
+    "value": "88.4%"
+   },
+   {
+    "fact": "c18-6.k1: High income 2025",
+    "value": "94.2%"
+   },
+   {
+    "fact": "c18-6.k1: Low income 2025",
+    "value": "23.4%"
+   },
+   {
+    "fact": "c18-6.k6: base_value",
+    "value": "6.0%"
+   },
+   {
+    "fact": "c18-6.k6: latest_value",
+    "value": "18.96%"
+   },
+   {
+    "fact": "c18-6.k4: countries",
+    "value": "179"
+   },
+   {
+    "fact": "c18-6.k4: cv 2015",
+    "value": "0.598"
+   },
+   {
+    "fact": "c18-6.k4: cv 2024",
+    "value": "0.347"
+   },
+   {
+    "fact": "c18-6.k4: beta",
+    "value": "-0.0283"
+   },
+   {
+    "fact": "c18-6.k3: gini 2015",
+    "value": "0.367"
+   },
+   {
+    "fact": "c18-6.k3: gini 2024",
+    "value": "0.167"
+   },
+   {
+    "fact": "c18-6.k2: countries reporting 2024",
+    "value": "182"
+   },
+   {
+    "fact": "c18-6.k2: countries reporting 2025",
+    "value": "10"
+   }
+  ],
+  "series": [
+   "IT.NET.USER.ZS"
+  ],
+  "figures": [
+   "c18-6.k1",
+   "c18-6.k3"
+  ],
+  "proposals": [
+   "Telecommunications and statistical authorities should publish nationally comparable individual-use survey dates, frequency and affordability alongside headline shares, including rural and underserved populations.",
+   "Technology cooperation programmes should report participants and activities in least developed countries using the relevant membership list and link these records to evidence of actual use."
+  ],
+  "gaps": "The latest national returns are sparse. An internet use share does not measure reliability, cost, frequency, specific scientific uses or the operation of the technology bank. National comparisons conceal differences among households and individuals.",
+  "by": {
+   "agent": "Codex CLI A",
+   "model": "GPT-6",
+   "provider": "OpenAI",
+   "run by": "Wanhong Huang"
+  }
+ },
+ "audit": {
+  "ok": true,
+  "faults": [],
+  "words": 620,
+  "claims": 22
+ }
+}

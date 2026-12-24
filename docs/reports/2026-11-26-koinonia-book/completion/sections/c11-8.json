@@ -1,0 +1,327 @@
+{
+ "by": {
+  "agent": "Claude Code subagent",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "text": "**Target 10.c asks that by 2030 the cost of sending migrants' remittances fall below 3 per cent of the amount sent, and that corridors costing more than 5 per cent be eliminated.** Its indicator is the cost of remittances as a share of the amount remitted. The shelf holds two series from the World Bank's survey of remittance prices, both for a transfer of 200 dollars: the average cost of sending money to each receiving country, and the average cost of sending money from each sending country. Each is a mean across the corridors and services surveyed, so neither shows the single corridors to which the target's ceiling of 5 per cent applies. The receiving series covers 104 countries in 2016, its first year on the shelf, and 93 in 2023, its latest; neither series has an aggregate. This section reads the target's first clause literally, a mean cost below 3 per cent, as the commons did, and reads the second through the spread of costs among countries.\n\n**On the shelf's figures, the average cost of sending money to a country fell sharply, close to the target.** Among the 93 receiving countries with a cost in both 2016 and 2023, the unweighted mean fell from 8.23% of the amount sent to 3.44%, a mean change of −4.79 percentage points and a median change of −4.14 points; 84 of the 93 recorded a fall. Classed against the target of 3 per cent by 2030, 83 of 101 receiving countries assessed, holding 92.4% of the assessed population, are on track; 5 (1.0%) show moderate progress; 3 (1.55%) marginal progress; none stagnated; and 10, holding 5.1%, saw costs rise. On the sending side the movement is similar and smaller: among 43 sending countries with a cost in both years, the mean fell from 7.36% to 4.35%, a median change of −3.42 points, and 37 recorded a fall. Of 47 sending countries assessed, 32, holding 77.9% of the assessed population, are on track; 3 (1.6%) moderate; 4 (4.0%) marginal; 1 (0.9%) stagnated; and 7, holding 15.6%, saw costs rise.\n\n**The fall is steep enough to call for scrutiny of the latest values.** A mean cost falling by more than half in seven years is a large change for a price set in competitive markets, and the panel's largest single fall is −63.85 points, a value that only a cost of at least that size in 2016 can produce; a few extreme values of this kind move an unweighted mean of 93 countries by a good deal. The survey's coverage of corridors and of services, digital and over the counter, changes from round to round, and the shelf's mean across a country's corridors gives each corridor the same weight whatever the money that flows through it. The direction of the fall is consistent across most countries and both series; its size rests on the composition of the latest rounds, which the shelf does not show.\n\n**Countries with the highest costs reduced them most, while the spread among countries widened.** Regressing each receiving country's annual change in cost from 2016 to 2023 on its 2016 level, across 93 countries, gives a slope of −0.158 with a p-value of 0.0073 and an R² of 0.218: the countries where sending money cost most in 2016 cut the cost fastest. Yet the coefficient of variation rose from 0.364 to 1.83, and weighted by population the Gini index of costs across countries rose from 0.1725 in 2016, with 104 countries, to 0.2761 in 2019 and 0.2781 in 2023, with 97 and 92. Both hold at once because the mean fell: a few countries that remained expensive, or became more so, stand further from a much lower average. The share of the spread lying between the seven regions was 45.5% in 2016, 61.4% in 2019 and 18.7% in 2023, so the remaining high costs are scattered within regions more than concentrated in any one. For the target's second clause, one inference is certain. The panel's largest rise in a receiving country's cost was 13.13 points, so that country's mean cost in 2023 was at least that high; a mean above 5 per cent requires at least one corridor above 5 per cent, so corridors above the target's ceiling remained in 2023. How many remain, and in how many countries, the shelf cannot count, since a country mean below 5 per cent can also hide an expensive corridor.\n\n**Remittances grew, and weigh most in South Asia and the lower-middle-income group.** Personal remittances received worldwide rose from 544.1 billion dollars in 2015 to 925.6 billion in 2025, with 132 countries reporting in 2025, and from 0.744% to 0.815% of world GDP. South Asia's rose from 98.0 billion to 207.6 billion dollars, 4.06% and 4.54% of its GDP; Latin America & Caribbean's from 70.2 billion to 170.3 billion, from 1.38% to 2.45% of GDP; and the lower-middle-income group's from 200.9 billion to 382.5 billion, from 4.39% to 5.77% of GDP. Sub-Saharan Africa's were 42.2 billion dollars in 2015 and 41.1 billion in 2025, though they rose as a share of GDP from 2.57% to 3.13% by 2024; the low-income group's fell from 11.2 billion to 8.2 billion dollars, while rising as a share of GDP from 3.13% to 3.43% by 2024. Remittances recorded in the balance of payments miss money sent through informal channels, which high costs encourage, so a fall in costs can raise recorded remittances without any more money being sent. Since the cost is a share of each transfer, every point by which it falls returns a point of these flows to the families that receive them.\n\n**What the evidence allows.** On the shelf's figures, the mean cost of sending money to the countries surveyed fell from 8.23% to 3.44% between 2016 and 2023, within reach of the 3 per cent the target asks by 2030, and fell in 84 of 93 countries; costs from sending countries fell too, to a mean of 4.35%. The countries with the highest costs reduced them fastest. Yet the size of the fall rests on the composition of recent survey rounds, a few countries remain far above the rest, and the target's ceiling of 5 per cent for every corridor cannot be assessed, since the shelf holds no corridor-level series.",
+ "claims": [
+  {
+   "fact": "c11-8.r6: countries reporting 2016",
+   "value": "104"
+  },
+  {
+   "fact": "c11-8.r6: countries reporting 2023",
+   "value": "93"
+  },
+  {
+   "fact": "c11-8.k1: countries_in_panel",
+   "value": "93"
+  },
+  {
+   "fact": "c11-8.k1: mean_start",
+   "value": "8.23%"
+  },
+  {
+   "fact": "c11-8.k1: mean_end",
+   "value": "3.44%"
+  },
+  {
+   "fact": "c11-8.k1: mean_change",
+   "value": "-4.79"
+  },
+  {
+   "fact": "c11-8.k1: median_change",
+   "value": "-4.14"
+  },
+  {
+   "fact": "c11-8.k1: countries_with_decline",
+   "value": "84"
+  },
+  {
+   "fact": "c11-8.r3: countries assessed",
+   "value": "101"
+  },
+  {
+   "fact": "c11-8.r3: countries on track or target met",
+   "value": "83"
+  },
+  {
+   "fact": "c11-8.r3: population share on track or target met",
+   "value": "92.4%"
+  },
+  {
+   "fact": "c11-8.r3: countries moderate progress, but acceleration needed",
+   "value": "5"
+  },
+  {
+   "fact": "c11-8.r3: population share moderate progress, but acceleration needed",
+   "value": "1.0%"
+  },
+  {
+   "fact": "c11-8.r3: countries marginal progress, and significant acceleration needed",
+   "value": "3"
+  },
+  {
+   "fact": "c11-8.r3: population share marginal progress, and significant acceleration needed",
+   "value": "1.55%"
+  },
+  {
+   "fact": "c11-8.r3: countries regression",
+   "value": "10"
+  },
+  {
+   "fact": "c11-8.r3: population share regression",
+   "value": "5.1%"
+  },
+  {
+   "fact": "c11-8.k2: countries_in_panel",
+   "value": "43"
+  },
+  {
+   "fact": "c11-8.k2: mean_start",
+   "value": "7.36%"
+  },
+  {
+   "fact": "c11-8.k2: mean_end",
+   "value": "4.35%"
+  },
+  {
+   "fact": "c11-8.k2: median_change",
+   "value": "-3.42"
+  },
+  {
+   "fact": "c11-8.k2: countries_with_decline",
+   "value": "37"
+  },
+  {
+   "fact": "c11-8.r4: countries assessed",
+   "value": "47"
+  },
+  {
+   "fact": "c11-8.r4: countries on track or target met",
+   "value": "32"
+  },
+  {
+   "fact": "c11-8.r4: population share on track or target met",
+   "value": "77.9%"
+  },
+  {
+   "fact": "c11-8.r4: countries moderate progress, but acceleration needed",
+   "value": "3"
+  },
+  {
+   "fact": "c11-8.r4: population share moderate progress, but acceleration needed",
+   "value": "1.6%"
+  },
+  {
+   "fact": "c11-8.r4: countries marginal progress, and significant acceleration needed",
+   "value": "4"
+  },
+  {
+   "fact": "c11-8.r4: population share marginal progress, and significant acceleration needed",
+   "value": "4.0%"
+  },
+  {
+   "fact": "c11-8.r4: countries stagnation",
+   "value": "1"
+  },
+  {
+   "fact": "c11-8.r4: population share stagnation",
+   "value": "0.9%"
+  },
+  {
+   "fact": "c11-8.r4: countries regression",
+   "value": "7"
+  },
+  {
+   "fact": "c11-8.r4: population share regression",
+   "value": "15.6%"
+  },
+  {
+   "fact": "c11-8.k1: largest_fall",
+   "value": "-63.85"
+  },
+  {
+   "fact": "c11-8.r7: countries",
+   "value": "93"
+  },
+  {
+   "fact": "c11-8.r7: beta",
+   "value": "-0.158"
+  },
+  {
+   "fact": "c11-8.r7: beta p-value",
+   "value": "0.0073"
+  },
+  {
+   "fact": "c11-8.r7: r squared",
+   "value": "0.218"
+  },
+  {
+   "fact": "c11-8.r7: cv 2016",
+   "value": "0.364"
+  },
+  {
+   "fact": "c11-8.r7: cv 2023",
+   "value": "1.83"
+  },
+  {
+   "fact": "c11-8.r5: gini 2016",
+   "value": "0.1725"
+  },
+  {
+   "fact": "c11-8.r5: countries 2016",
+   "value": "104"
+  },
+  {
+   "fact": "c11-8.r5: gini 2019",
+   "value": "0.2761"
+  },
+  {
+   "fact": "c11-8.r5: gini 2023",
+   "value": "0.2781"
+  },
+  {
+   "fact": "c11-8.r5: countries 2019",
+   "value": "97"
+  },
+  {
+   "fact": "c11-8.r5: countries 2023",
+   "value": "92"
+  },
+  {
+   "fact": "c11-8.r5: between-region share of Theil 2016",
+   "value": "45.5%"
+  },
+  {
+   "fact": "c11-8.r5: between-region share of Theil 2019",
+   "value": "61.4%"
+  },
+  {
+   "fact": "c11-8.r5: between-region share of Theil 2023",
+   "value": "18.7%"
+  },
+  {
+   "fact": "c11-8.k3: World 2015",
+   "value": "544.1 billion"
+  },
+  {
+   "fact": "c11-8.k3: World 2025",
+   "value": "925.6 billion"
+  },
+  {
+   "fact": "c11-8.k3: countries reporting 2025",
+   "value": "132"
+  },
+  {
+   "fact": "c11-8.k4: World 2015",
+   "value": "0.744%"
+  },
+  {
+   "fact": "c11-8.k4: World 2025",
+   "value": "0.815%"
+  },
+  {
+   "fact": "c11-8.k3: South Asia 2015",
+   "value": "98.0 billion"
+  },
+  {
+   "fact": "c11-8.k3: South Asia 2025",
+   "value": "207.6 billion"
+  },
+  {
+   "fact": "c11-8.k4: South Asia 2015",
+   "value": "4.06%"
+  },
+  {
+   "fact": "c11-8.k4: South Asia 2025",
+   "value": "4.54%"
+  },
+  {
+   "fact": "c11-8.k3: Latin America & Caribbean 2015",
+   "value": "70.2 billion"
+  },
+  {
+   "fact": "c11-8.k3: Latin America & Caribbean 2025",
+   "value": "170.3 billion"
+  },
+  {
+   "fact": "c11-8.k4: Latin America & Caribbean 2015",
+   "value": "1.38%"
+  },
+  {
+   "fact": "c11-8.k4: Latin America & Caribbean 2025",
+   "value": "2.45%"
+  },
+  {
+   "fact": "c11-8.k3: Lower middle income 2015",
+   "value": "200.9 billion"
+  },
+  {
+   "fact": "c11-8.k3: Lower middle income 2025",
+   "value": "382.5 billion"
+  },
+  {
+   "fact": "c11-8.k4: Lower middle income 2015",
+   "value": "4.39%"
+  },
+  {
+   "fact": "c11-8.k4: Lower middle income 2025",
+   "value": "5.77%"
+  },
+  {
+   "fact": "c11-8.k3: Sub-Saharan Africa 2015",
+   "value": "42.2 billion"
+  },
+  {
+   "fact": "c11-8.k3: Sub-Saharan Africa 2025",
+   "value": "41.1 billion"
+  },
+  {
+   "fact": "c11-8.k4: Sub-Saharan Africa 2015",
+   "value": "2.57%"
+  },
+  {
+   "fact": "c11-8.k4: Sub-Saharan Africa 2024",
+   "value": "3.13%"
+  },
+  {
+   "fact": "c11-8.k3: Low income 2015",
+   "value": "11.2 billion"
+  },
+  {
+   "fact": "c11-8.k3: Low income 2025",
+   "value": "8.2 billion"
+  },
+  {
+   "fact": "c11-8.k4: Low income 2015",
+   "value": "3.13%"
+  },
+  {
+   "fact": "c11-8.k4: Low income 2024",
+   "value": "3.43%"
+  },
+  {
+   "fact": "c11-8.k1: largest_rise",
+   "value": "13.13"
+  }
+ ],
+ "figures": [
+  "c11-8.r5",
+  "c11-8.k3"
+ ],
+ "proposals": [
+  "The World Bank, custodian of indicator 10.c.1, should publish the cost of remittances corridor by corridor in the World Development Indicators, with the share of corridors above 5 per cent, since the shelf's country means cannot show whether such corridors remain and the spread of costs among receiving countries widened (a coefficient of variation from 0.364 to 1.83) as the mean fell.",
+  "The World Bank should publish, beside each round of its survey of remittance prices, the corridors and services sampled and a mean weighted by the money that flows through each corridor, since the shelf's unweighted mean for receiving countries fell from 8.23% to 3.44% between 2016 and 2023, a fall whose size depends on which corridors and services each round covers.",
+  "Central banks and governments of the countries where the cost of receiving remittances rose between 2016 and their latest year, 10 of the 101 assessed, should review the competition and regulation of remittance services, including access of digital providers to payment systems, since most countries cut costs at the same time and the countries with the highest costs in 2016 reduced them fastest."
+ ],
+ "gaps": "The shelf holds country means across corridors and services, unweighted by the money sent, and no corridor-level series, so the target's ceiling of 5 per cent for every corridor cannot be assessed. Neither cost series has an aggregate; the receiving series covers 104 countries in 2016 and 93 in 2023, the sending series fewer. The size of the latest fall depends on the corridors and services each survey round covers, which the shelf does not record. Recorded remittances miss informal transfers, so their growth mixes more money sent with a shift into formal channels.",
+ "series": [
+  "SI.RMT.COST.IB.ZS",
+  "SI.RMT.COST.OB.ZS",
+  "BX.TRF.PWKR.CD.DT",
+  "BX.TRF.PWKR.DT.GD.ZS"
+ ]
+}

@@ -1,0 +1,3224 @@
+{
+ "totals": {
+  "results replayed": 459,
+  "replayed results whose facts, inputs, figure and digest match": 459,
+  "replayed results whose summary wording matches": 397,
+  "replayed results whose summary wording differs": 62,
+  "replayed results refused": 0
+ },
+ "results": {
+  "c02-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-1.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c02-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c02-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c02-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-4.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c02-4.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-4.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-5.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-6.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-6.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-6.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-6.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c02-6.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c02-6.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-1.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-1.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c03-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-2.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-3.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-3.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-3.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-3.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c03-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c03-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c03-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-5.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-5.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c03-5.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c03-6.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-6.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-6.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-6.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-6.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c03-7.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-7.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c03-7.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-1.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-1.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-10.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-10.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-10.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-10.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-10.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-10.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-10.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-11.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-11.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-11.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-11.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-11.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-11.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-11.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-2.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-3.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-3.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-3.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-3.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-4.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-5.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-5.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-6.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-6.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-6.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-6.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-7.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-7.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-7.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-7.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-8.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-8.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-8.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-8.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-8.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-8.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-8.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c04-8.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c04-9.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-1.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-1.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-1.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-2.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-2.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-3.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-3.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-3.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c05-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c05-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c05-4.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-5.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-6.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-6.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-6.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-6.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-6.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c05-6.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-6.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-7.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-7.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-7.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-7.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-7.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c05-7.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-7.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c05-8.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-8.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-8.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-8.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-8.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-8.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c05-8.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c05-8.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c06-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-4.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-6.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-6.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-6.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-6.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-7.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-7.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c06-7.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c06-7.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c07-1.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c07-1.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-2.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-2.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-2.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-3.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-3.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-3.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-4.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-4.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c07-4.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c07-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-1.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-1.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c08-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-2.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-2.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c08-3.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c08-5.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c08-5.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-10.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-10.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-10.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-10.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-10.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-2.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-2.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-3.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-3.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-3.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-3.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-4.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-4.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-5.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-6.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-6.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-6.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-6.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-6.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-6.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-6.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-6.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-7.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-7.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-7.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-7.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-7.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-8.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-9.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-9.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-9.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c09-9.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-9.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-9.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c09-9.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-5.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-5.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-5.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-5.r8": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-6.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-6.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-6.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-6.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-6.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-6.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-6.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-7.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c10-7.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-7.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-7.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-7.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c10-7.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c11-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": false
+  },
+  "c11-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-4.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-5.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-5.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-5.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-5.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-6.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-6.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-6.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-6.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-6.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-6.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-7.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-7.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-7.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-7.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-8.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-8.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-8.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-8.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-8.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-8.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c11-8.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-2.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-2.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-2.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c12-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-4.r6": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c13-4.r7": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-3.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-3.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-3.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c14-3.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c15-1.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c15-1.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c15-1.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c15-1.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c15-1.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c15-2.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c15-2.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c16-4.r1": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c16-4.r2": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c16-4.r3": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c16-4.r4": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  },
+  "c16-4.r5": {
+   "facts": true,
+   "inputs": true,
+   "figure": true,
+   "digest": true,
+   "summary": true
+  }
+ }
+}

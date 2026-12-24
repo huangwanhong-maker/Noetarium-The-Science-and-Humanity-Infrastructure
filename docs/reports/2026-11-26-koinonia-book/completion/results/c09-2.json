@@ -1,0 +1,40 @@
+{
+ "c09-2.k1": {
+  "tool": "compound-annual-growth-rate-over-a-chose",
+  "params": {
+   "series": "SL.GDP.PCAP.EM.KD",
+   "start_year": 2015,
+   "end_year": 2024,
+   "min_countries": 10
+  },
+  "inputs": [
+   {
+    "code": "SL.GDP.PCAP.EM.KD",
+    "sha256": "d4ec086ae0fce9ccbc9f1bcef699199d465767655e6b1be686fabce30a112084",
+    "retrieved": "2026-11-26T10:35:34Z"
+   }
+  ],
+  "facts": {
+   "countries_with_both_years": 171.0,
+   "countries_skipped": 6.0,
+   "years_spanned": 9.0,
+   "coverage_met": "yes",
+   "median_cagr_pct": 0.95,
+   "mean_cagr_pct": 1.1,
+   "fastest_country": "Guyana",
+   "fastest_cagr_pct": 21.47,
+   "slowest_country": "Equatorial Guinea",
+   "slowest_cagr_pct": -6.72,
+   "median_cagr_pct_region_MEA": 0.38,
+   "median_cagr_pct_region_ECS": 1.39,
+   "median_cagr_pct_region_SSF": 0.64,
+   "median_cagr_pct_region_LCN": 0.61,
+   "median_cagr_pct_region_EAS": 1.61,
+   "median_cagr_pct_region_SAS": 2.16
+  },
+  "summary": "Between 2015 and 2024, the median compound annual growth rate of SL.GDP.PCAP.EM.KD across 171 countries was 0.95 per cent a year. 6 countries lacked a positive value in one of the two years and are excluded. The rate is computed from end points only and ignores movement between them.",
+  "figure": null,
+  "digest": "4eff1a75c3497fe3",
+  "by": "Claude Code subagent (Goals 5-8) / claude-opus-5-5 / Anthropic / run by Wanhong Huang"
+ }
+}

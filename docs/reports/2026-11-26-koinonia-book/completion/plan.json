@@ -1,0 +1,3232 @@
+{
+ "c01-1": {
+  "chapter": "c01",
+  "chapter title": "Overview",
+  "chapter kind": "overview",
+  "chapter question": "How far has the world come towards the seventeen goals since 2015, and how much can the World Development Indicators tell?",
+  "title": "The world measured against its 2030 commitments",
+  "question": "How far has each goal moved between 2015 and the latest year with data, measured against a stated reading of its 2030 target, and where do missing data or ambiguous targets prevent a judgement?",
+  "targets": [],
+  "words": 2250,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 5,
+   "reviews": 20
+  }
+ },
+ "c02-1": {
+  "chapter": "c02",
+  "chapter title": "Goal 1: End poverty in all its forms everywhere",
+  "chapter kind": "goal",
+  "chapter question": "How much has poverty fallen since 2015, and who remains poor?",
+  "title": "Extreme poverty at the international line",
+  "question": "What share of people live below the international poverty line, and is the 2030 target within reach?",
+  "targets": [
+   "1.1"
+  ],
+  "words": 3800,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SI.POV.DDAY",
+    "SI.POV.GAPS",
+    "SI.POV.LMIC",
+    "SI.POV.MPWB",
+    "SI.POV.LMIC.GP"
+   ],
+   "results replicated by the guild": [
+    "c02-1.r1",
+    "c02-1.r2",
+    "c02-1.r3",
+    "c02-1.r4",
+    "c02-1.r5",
+    "c02-1.r6"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 13
+  }
+ },
+ "c02-4": {
+  "chapter": "c02",
+  "chapter title": "Goal 1: End poverty in all its forms everywhere",
+  "chapter kind": "goal",
+  "chapter question": "How much has poverty fallen since 2015, and who remains poor?",
+  "title": "Access to basic services and financial accounts",
+  "question": "How far do the poor have access to water, sanitation, electricity and accounts?",
+  "targets": [
+   "1.4"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SH.H2O.BASW.ZS",
+    "SH.STA.BASS.ZS",
+    "EG.ELC.ACCS.ZS",
+    "FX.OWN.TOTL.40.ZS",
+    "EG.ELC.ACCS.RU.ZS",
+    "SH.H2O.BASW.RU.ZS"
+   ],
+   "results replicated by the guild": [
+    "c02-4.r1",
+    "c02-4.r2",
+    "c02-4.r3",
+    "c02-4.r4",
+    "c02-4.r5",
+    "c02-4.r6",
+    "c02-4.r7",
+    "c02-4.r8"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 17
+  }
+ },
+ "c03-3": {
+  "chapter": "c03",
+  "chapter title": "Goal 2: End hunger, achieve food security and improved nutrition and promote sustainable agriculture",
+  "chapter kind": "goal",
+  "chapter question": "Has hunger fallen and has agriculture become more productive and sustainable since 2015?",
+  "title": "Overweight and anaemia",
+  "question": "How prevalent are child overweight and anaemia in women?",
+  "targets": [
+   "2.2"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SH.STA.OWGH.ME.ZS",
+    "SH.STA.OWGH.ZS",
+    "SH.ANM.ALLW.ZS",
+    "SH.ANM.NPRG.ZS"
+   ],
+   "results replicated by the guild": [
+    "c03-3.r1",
+    "c03-3.r2",
+    "c03-3.r3",
+    "c03-3.r4",
+    "c03-3.r5",
+    "c03-3.r6",
+    "c03-3.r7",
+    "c03-3.r8"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 14
+  }
+ },
+ "c03-6": {
+  "chapter": "c03",
+  "chapter title": "Goal 2: End hunger, achieve food security and improved nutrition and promote sustainable agriculture",
+  "chapter kind": "goal",
+  "chapter question": "Has hunger fallen and has agriculture become more productive and sustainable since 2015?",
+  "title": "Investment in agriculture",
+  "question": "Does public spending on agriculture match the sector's weight in the economy?",
+  "targets": [
+   "2.a"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "NV.AGR.TOTL.ZS",
+    "DT.NFL.IFAD.CD",
+    "DT.NFL.FAOG.CD",
+    "SL.AGR.EMPL.ZS",
+    "DT.ODA.ODAT.KD"
+   ],
+   "results replicated by the guild": [
+    "c03-6.r1",
+    "c03-6.r2",
+    "c03-6.r3",
+    "c03-6.r4",
+    "c03-6.r5"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 15
+  }
+ },
+ "c04-2": {
+  "chapter": "c04",
+  "chapter title": "Goal 3: Ensure healthy lives and promote well-being for all at all ages",
+  "chapter kind": "goal",
+  "chapter question": "How much have mortality and disease fallen since 2015, and how far does health coverage reach?",
+  "title": "Newborn and under-five mortality",
+  "question": "How many countries have reached the neonatal and under-five thresholds?",
+  "targets": [
+   "3.2"
+  ],
+  "words": 3800,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SH.DYN.NMRT",
+    "SH.DYN.MORT",
+    "SH.DTH.MORT",
+    "SH.DTH.NMRT",
+    "SP.DYN.IMRT.IN",
+    "SH_UHC_SCI_RMNCH"
+   ],
+   "results replicated by the guild": [
+    "c04-2.r1",
+    "c04-2.r2",
+    "c04-2.r3",
+    "c04-2.r4",
+    "c04-2.r5",
+    "c04-2.r6"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 14
+  }
+ },
+ "c04-4": {
+  "chapter": "c04",
+  "chapter title": "Goal 3: Ensure healthy lives and promote well-being for all at all ages",
+  "chapter kind": "goal",
+  "chapter question": "How much have mortality and disease fallen since 2015, and how far does health coverage reach?",
+  "title": "Non-communicable diseases and suicide",
+  "question": "Is premature mortality from non-communicable diseases falling by a third?",
+  "targets": [
+   "3.4"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SH.DYN.NCOM.ZS",
+    "SH.DYN.NCOM.FE.ZS",
+    "SH.DYN.NCOM.MA.ZS",
+    "SH.STA.SUIC.P5",
+    "SH_UHC_SCI_NCD",
+    "SH.STA.SUIC.MA.P5"
+   ],
+   "results replicated by the guild": [
+    "c04-4.r1",
+    "c04-4.r2",
+    "c04-4.r3",
+    "c04-4.r4",
+    "c04-4.r5",
+    "c04-4.r6"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 15
+  }
+ },
+ "c04-6": {
+  "chapter": "c04",
+  "chapter title": "Goal 3: Ensure healthy lives and promote well-being for all at all ages",
+  "chapter kind": "goal",
+  "chapter question": "How much have mortality and disease fallen since 2015, and how far does health coverage reach?",
+  "title": "Road traffic deaths",
+  "question": "Was the 2020 target to halve road deaths met?",
+  "targets": [
+   "3.6"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SH.STA.TRAF.P5",
+    "SH.DTH.INJR.ZS",
+    "SP.REG.DTHS.ZS"
+   ],
+   "results replicated by the guild": [
+    "c04-6.r1",
+    "c04-6.r2",
+    "c04-6.r3",
+    "c04-6.r4"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 17
+  }
+ },
+ "c04-9": {
+  "chapter": "c04",
+  "chapter title": "Goal 3: Ensure healthy lives and promote well-being for all at all ages",
+  "chapter kind": "goal",
+  "chapter question": "How much have mortality and disease fallen since 2015, and how far does health coverage reach?",
+  "title": "Mortality from pollution and unsafe water",
+  "question": "How many deaths are attributed to air pollution and unsafe water and sanitation?",
+  "targets": [
+   "3.9"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SH.STA.AIRP.P5",
+    "SH.STA.WASH.P5",
+    "SH.STA.POIS.P5",
+    "EN.ATM.PM25.MC.M3",
+    "SH.STA.AIRP.MA.P5",
+    "SH.H2O.SMDW.ZS"
+   ],
+   "results replicated by the guild": [
+    "c04-9.r1"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 20
+  }
+ },
+ "c05-2": {
+  "chapter": "c05",
+  "chapter title": "Goal 4: Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all",
+  "chapter kind": "goal",
+  "chapter question": "Are more children in school, finishing school and learning since 2015?",
+  "title": "Children and adolescents out of school",
+  "question": "How many children of school age are out of school?",
+  "targets": [
+   "4.1"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SE.PRM.UNER",
+    "SE.PRM.UNER.ZS",
+    "SE.SEC.UNER.LO.ZS",
+    "SE.PRM.UNER.FE",
+    "SE.PRM.UNER.MA",
+    "SE.SEC.UNER.LO.FE.ZS"
+   ],
+   "results replicated by the guild": [
+    "c05-2.r1",
+    "c05-2.r2",
+    "c05-2.r3",
+    "c05-2.r4",
+    "c05-2.r5",
+    "c05-2.r6",
+    "c05-2.r7"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 14
+  }
+ },
+ "c05-5": {
+  "chapter": "c05",
+  "chapter title": "Goal 4: Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all",
+  "chapter kind": "goal",
+  "chapter question": "Are more children in school, finishing school and learning since 2015?",
+  "title": "Gender parity in education",
+  "question": "Where do gender disparities in enrolment and completion remain?",
+  "targets": [
+   "4.5"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SE.ENR.PRIM.FM.ZS",
+    "SE.ENR.SECO.FM.ZS",
+    "SE.ENR.TERT.FM.ZS",
+    "SE.PRM.CMPT.FE.ZS",
+    "SE.PRM.CMPT.MA.ZS",
+    "SE.SEC.CMPT.LO.FE.ZS"
+   ],
+   "results replicated by the guild": [
+    "c05-5.r1",
+    "c05-5.r2",
+    "c05-5.r3",
+    "c05-5.r4",
+    "c05-5.r5"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 14
+  }
+ },
+ "c05-6": {
+  "chapter": "c05",
+  "chapter title": "Goal 4: Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all",
+  "chapter kind": "goal",
+  "chapter question": "Are more children in school, finishing school and learning since 2015?",
+  "title": "Youth and adult literacy",
+  "question": "What share of youth and adults are literate, and how current are the data?",
+  "targets": [
+   "4.6"
+  ],
+  "words": 1700,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SE.ADT.1524.LT.ZS",
+    "SE.ADT.LITR.ZS",
+    "SE.ADT.1524.LT.FM.ZS",
+    "SE.ADT.LITR.FE.ZS",
+    "SE.ADT.LITR.MA.ZS",
+    "SE.ADT.1524.LT.FE.ZS"
+   ],
+   "results replicated by the guild": [
+    "c05-6.r1",
+    "c05-6.r2",
+    "c05-6.r3",
+    "c05-6.r4",
+    "c05-6.r5",
+    "c05-6.r6",
+    "c05-6.r7"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 20
+  }
+ },
+ "c05-7": {
+  "chapter": "c05",
+  "chapter title": "Goal 4: Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all",
+  "chapter kind": "goal",
+  "chapter question": "Are more children in school, finishing school and learning since 2015?",
+  "title": "Teachers and schools",
+  "question": "Are there enough trained teachers, and are pupil-teacher ratios falling?",
+  "targets": [
+   "4.a",
+   "4.c"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SE.PRM.TCAQ.ZS",
+    "SE.SEC.TCAQ.ZS",
+    "SE.PRE.TCAQ.ZS",
+    "SE.PRM.TCHR",
+    "SE.SEC.TCHR"
+   ],
+   "results replicated by the guild": [
+    "c05-7.r1",
+    "c05-7.r2",
+    "c05-7.r3",
+    "c05-7.r4",
+    "c05-7.r5",
+    "c05-7.r6",
+    "c05-7.r7"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 15
+  }
+ },
+ "c06-1": {
+  "chapter": "c06",
+  "chapter title": "Goal 5: Achieve gender equality and empower all women and girls",
+  "chapter kind": "goal",
+  "chapter question": "How far have laws, outcomes and power become more equal between women and men since 2015?",
+  "title": "Legal frameworks for equality",
+  "question": "How have laws affecting women's economic opportunity changed?",
+  "targets": [
+   "5.1"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "GD_WBL_OVL_LAW",
+    "GD_WBL_OVL_SFR",
+    "GD_WBL_OVL_ENF",
+    "SG.VAW.1549.ZS",
+    "SL.UEM.NEET.FE.ZS"
+   ],
+   "results replicated by the guild": [
+    "c06-1.r1"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 18
+  }
+ },
+ "c06-2": {
+  "chapter": "c06",
+  "chapter title": "Goal 5: Achieve gender equality and empower all women and girls",
+  "chapter kind": "goal",
+  "chapter question": "How far have laws, outcomes and power become more equal between women and men since 2015?",
+  "title": "Violence against women",
+  "question": "What do the available data show about intimate partner violence, and how sparse are they?",
+  "targets": [
+   "5.2"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SG.VAW.1549.ZS",
+    "SG.VAW.REAS.ZS",
+    "SP.M18.2024.FE.ZS"
+   ],
+   "results replicated by the guild": [
+    "c06-2.r1",
+    "c06-2.r2",
+    "c06-2.r3",
+    "c06-2.r4",
+    "c06-2.r5"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 18
+  }
+ },
+ "c06-5": {
+  "chapter": "c06",
+  "chapter title": "Goal 5: Achieve gender equality and empower all women and girls",
+  "chapter kind": "goal",
+  "chapter question": "How far have laws, outcomes and power become more equal between women and men since 2015?",
+  "title": "Decisions on sexual and reproductive health",
+  "question": "What share of women make their own decisions on health care and contraception?",
+  "targets": [
+   "5.6"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SG.DMK.SRCR.FN.ZS",
+    "SG.DMK.ALLD.FN.ZS",
+    "SH.FPL.SATM.ZS",
+    "SP.UWT.TFRT",
+    "SG.VAW.REFU.ZS",
+    "SH.STA.ANVC.ZS"
+   ],
+   "results replicated by the guild": [
+    "c06-5.r1",
+    "c06-5.r2"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 20
+  }
+ },
+ "c07-3": {
+  "chapter": "c07",
+  "chapter title": "Goal 6: Ensure availability and sustainable management of water and sanitation for all",
+  "chapter kind": "goal",
+  "chapter question": "How close is the world to universal safe water and sanitation, and how stressed are its freshwater resources?",
+  "title": "Water withdrawals and efficiency",
+  "question": "How large are freshwater withdrawals relative to resources, and is water productivity rising?",
+  "targets": [
+   "6.4"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "ER.H2O.FWST.ZS",
+    "ER.GDP.FWTL.M3.KD",
+    "ER.H2O.FWTL.ZS",
+    "ER.H2O.FWTL.K3",
+    "ER.H2O.FWAG.ZS",
+    "ER.H2O.FWIN.ZS"
+   ],
+   "results replicated by the guild": [
+    "c07-3.r1",
+    "c07-3.r2",
+    "c07-3.r3",
+    "c07-3.r4",
+    "c07-3.r5",
+    "c07-3.r6",
+    "c07-3.r7"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c08-1": {
+  "chapter": "c08",
+  "chapter title": "Goal 7: Ensure access to affordable, reliable, sustainable and modern energy for all",
+  "chapter kind": "goal",
+  "chapter question": "Is universal modern energy within reach, and is the energy mix becoming cleaner and more efficient?",
+  "title": "Access to electricity",
+  "question": "How many people lack electricity, and where?",
+  "targets": [
+   "7.1"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EG.ELC.ACCS.ZS",
+    "EG.ELC.ACCS.RU.ZS",
+    "EG.ELC.ACCS.UR.ZS",
+    "SP.RUR.TOTL",
+    "SP.URB.TOTL",
+    "EG.CFT.ACCS.ZS"
+   ],
+   "results replicated by the guild": [
+    "c08-1.r1",
+    "c08-1.r2",
+    "c08-1.r3",
+    "c08-1.r4",
+    "c08-1.r5",
+    "c08-1.r6",
+    "c08-1.r7"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 17
+  }
+ },
+ "c08-3": {
+  "chapter": "c08",
+  "chapter title": "Goal 7: Ensure access to affordable, reliable, sustainable and modern energy for all",
+  "chapter kind": "goal",
+  "chapter question": "Is universal modern energy within reach, and is the energy mix becoming cleaner and more efficient?",
+  "title": "Renewable energy",
+  "question": "Has the renewable share of final energy consumption increased substantially?",
+  "targets": [
+   "7.2"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EG.FEC.RNEW.ZS",
+    "EG.ELC.RNEW.ZS",
+    "EG.ELC.RNWX.ZS",
+    "EG.USE.CRNW.ZS",
+    "EG.USE.COMM.CL.ZS"
+   ],
+   "results replicated by the guild": [
+    "c08-3.r1",
+    "c08-3.r2",
+    "c08-3.r3",
+    "c08-3.r4",
+    "c08-3.r5"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 14
+  }
+ },
+ "c08-4": {
+  "chapter": "c08",
+  "chapter title": "Goal 7: Ensure access to affordable, reliable, sustainable and modern energy for all",
+  "chapter kind": "goal",
+  "chapter question": "Is universal modern energy within reach, and is the energy mix becoming cleaner and more efficient?",
+  "title": "Energy intensity",
+  "question": "Is energy intensity improving at twice the earlier rate?",
+  "targets": [
+   "7.3"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EG.EGY.PRIM.PP.KD",
+    "EG.USE.COMM.GD.PP.KD",
+    "EG.USE.PCAP.KG.OE",
+    "EG.USE.COMM.FO.ZS"
+   ],
+   "results replicated by the guild": [
+    "c08-4.r1",
+    "c08-4.r2",
+    "c08-4.r3"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 20
+  }
+ },
+ "c08-5": {
+  "chapter": "c08",
+  "chapter title": "Goal 7: Ensure access to affordable, reliable, sustainable and modern energy for all",
+  "chapter kind": "goal",
+  "chapter question": "Is universal modern energy within reach, and is the energy mix becoming cleaner and more efficient?",
+  "title": "Energy infrastructure in developing countries",
+  "question": "How much has generating capacity and support for clean energy grown in developing countries?",
+  "targets": [
+   "7.a",
+   "7.b"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "IE.PPI.ENGY.CD",
+    "EG.ELC.RNWX.ZS",
+    "EG.FEC.RNEW.ZS",
+    "DC.ODA.TLDC.CD",
+    "EG.CFT.ACCS.ZS",
+    "EG.USE.PCAP.KG.OE"
+   ],
+   "results replicated by the guild": [
+    "c08-5.r1",
+    "c08-5.r2",
+    "c08-5.r3",
+    "c08-5.r4",
+    "c08-5.r5",
+    "c08-5.r6"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 17
+  }
+ },
+ "c09-1": {
+  "chapter": "c09",
+  "chapter title": "Goal 8: Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all",
+  "chapter kind": "goal",
+  "chapter question": "Has growth been sustained and has work become fuller and more decent since 2015?",
+  "title": "Growth of income per person",
+  "question": "How fast has GDP per capita grown, and have least developed countries reached 7 per cent?",
+  "targets": [
+   "8.1"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "NY.GDP.PCAP.KD.ZG",
+    "NY.GDP.MKTP.KD.ZG",
+    "NY.GDP.PCAP.PP.KD",
+    "NY.GNP.PCAP.KD.ZG",
+    "SP.POP.GROW",
+    "NY.GDP.PCAP.KD"
+   ],
+   "results replicated by the guild": [
+    "c09-1.r1",
+    "c09-1.r2",
+    "c09-1.r3",
+    "c09-1.r4",
+    "c09-1.r5"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 17
+  }
+ },
+ "c09-2": {
+  "chapter": "c09",
+  "chapter title": "Goal 8: Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all",
+  "chapter kind": "goal",
+  "chapter question": "Has growth been sustained and has work become fuller and more decent since 2015?",
+  "title": "Labour productivity",
+  "question": "How fast has output per worker grown?",
+  "targets": [
+   "8.2"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SL.GDP.PCAP.EM.KD",
+    "NY.GDP.MKTP.KD.ZG",
+    "NY.GDP.MKTP.PP.KD",
+    "SP.POP.GROW"
+   ],
+   "results replicated by the guild": [
+    "c09-2.r1",
+    "c09-2.r2",
+    "c09-2.r3",
+    "c09-2.r4",
+    "c09-2.r5",
+    "c09-2.r6",
+    "c09-2.r7"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 17
+  }
+ },
+ "c09-3": {
+  "chapter": "c09",
+  "chapter title": "Goal 8: Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all",
+  "chapter kind": "goal",
+  "chapter question": "Has growth been sustained and has work become fuller and more decent since 2015?",
+  "title": "Informal and vulnerable employment",
+  "question": "What share of workers are in vulnerable or informal employment?",
+  "targets": [
+   "8.3"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SL.EMP.VULN.ZS",
+    "SL.EMP.VULN.FE.ZS",
+    "SL.EMP.VULN.MA.ZS",
+    "SL.FAM.WORK.ZS",
+    "SL.EMP.WORK.ZS",
+    "SL.EMP.SELF.ZS"
+   ],
+   "results replicated by the guild": [
+    "c09-3.r1",
+    "c09-3.r2",
+    "c09-3.r3",
+    "c09-3.r4",
+    "c09-3.r5",
+    "c09-3.r6",
+    "c09-3.r7",
+    "c09-3.r8"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 17
+  }
+ },
+ "c09-5": {
+  "chapter": "c09",
+  "chapter title": "Goal 8: Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all",
+  "chapter kind": "goal",
+  "chapter question": "Has growth been sustained and has work become fuller and more decent since 2015?",
+  "title": "Unemployment and pay",
+  "question": "How have unemployment and gender gaps in labour force participation changed?",
+  "targets": [
+   "8.5"
+  ],
+  "words": 2850,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SL.UEM.TOTL.FE.NE.ZS",
+    "SL.UEM.TOTL.MA.NE.ZS",
+    "SL.TLF.CACT.FM.NE.ZS",
+    "SL.UEM.1524.ZS",
+    "SL.TLF.CACT.FE.ZS",
+    "SL.UEM.1524.FE.ZS"
+   ],
+   "results replicated by the guild": [
+    "c09-5.r1",
+    "c09-5.r2",
+    "c09-5.r3",
+    "c09-5.r4",
+    "c09-5.r5"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 17
+  }
+ },
+ "c09-6": {
+  "chapter": "c09",
+  "chapter title": "Goal 8: Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all",
+  "chapter kind": "goal",
+  "chapter question": "Has growth been sustained and has work become fuller and more decent since 2015?",
+  "title": "Youth not in employment, education or training",
+  "question": "Was the share of youth not in employment, education or training reduced substantially by 2020?",
+  "targets": [
+   "8.6"
+  ],
+  "words": 1700,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SL.UEM.NEET.ME.ZS",
+    "SL.UEM.NEET.FE.ME.ZS",
+    "SL.UEM.NEET.MA.ME.ZS",
+    "SL.UEM.1524.ZS",
+    "SL.UEM.NEET.ZS",
+    "SL.UEM.1524.FE.ZS"
+   ],
+   "results replicated by the guild": [
+    "c09-6.r1",
+    "c09-6.r2",
+    "c09-6.r3",
+    "c09-6.r4",
+    "c09-6.r5",
+    "c09-6.r6",
+    "c09-6.r7",
+    "c09-6.r8"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 20
+  }
+ },
+ "c09-8": {
+  "chapter": "c09",
+  "chapter title": "Goal 8: Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all",
+  "chapter kind": "goal",
+  "chapter question": "Has growth been sustained and has work become fuller and more decent since 2015?",
+  "title": "Tourism",
+  "question": "How large are tourism receipts and arrivals, and how did they recover after 2020?",
+  "targets": [
+   "8.9"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "ST.INT.RCPT.CD",
+    "ST.INT.ARVL",
+    "ST.INT.RCPT.XP.ZS",
+    "ST.INT.TRNR.CD",
+    "NY.GDP.DEFL.KD.ZG"
+   ],
+   "results replicated by the guild": [
+    "c09-8.r1"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 20
+  }
+ },
+ "c09-10": {
+  "chapter": "c09",
+  "chapter title": "Goal 8: Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all",
+  "chapter kind": "goal",
+  "chapter question": "Has growth been sustained and has work become fuller and more decent since 2015?",
+  "title": "Aid for trade",
+  "question": "How much official assistance supports trade capacity?",
+  "targets": [
+   "8.a"
+  ],
+  "words": 1900,
+  "status": "withdrawn",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "DT.ODA.ODAT.CD",
+    "DT.ODA.ODAT.KD",
+    "DT.NFL.WITC.CD",
+    "DT.NFL.UNIDO.CD",
+    "IC.BRE.IT.P2"
+   ],
+   "results replicated by the guild": [
+    "c09-10.r1",
+    "c09-10.r2",
+    "c09-10.r3",
+    "c09-10.r4",
+    "c09-10.r5"
+   ],
+   "versions written by the cooperative": 5,
+   "reviews": 20
+  }
+ },
+ "c10-1": {
+  "chapter": "c10",
+  "chapter title": "Goal 9: Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation",
+  "chapter kind": "goal",
+  "chapter question": "Have infrastructure, industry and innovation grown in developing countries since 2015?",
+  "title": "Transport infrastructure",
+  "question": "How have air passengers, freight and logistics performance developed?",
+  "targets": [
+   "9.1"
+  ],
+  "words": 1900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "IS.AIR.PSGR",
+    "IS.AIR.GOOD.MT.K1",
+    "LP.LPI.OVRL.XQ",
+    "LP.LPI.INFR.XQ",
+    "IS.AIR.DPRT",
+    "IS.RRS.GOOD.MT.K6"
+   ],
+   "results replicated by the guild": [
+    "c10-1.r1",
+    "c10-1.r2",
+    "c10-1.r3",
+    "c10-1.r4",
+    "c10-1.r5"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c10-2": {
+  "chapter": "c10",
+  "chapter title": "Goal 9: Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation",
+  "chapter kind": "goal",
+  "chapter question": "Have infrastructure, industry and innovation grown in developing countries since 2015?",
+  "title": "Manufacturing value added and employment",
+  "question": "Has industry's share of GDP and employment risen in least developed countries?",
+  "targets": [
+   "9.2"
+  ],
+  "words": 1700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "NV.IND.MANF.ZS",
+    "SL.IND.EMPL.ZS",
+    "NV.IND.TOTL.ZS",
+    "NV.IND.MANF.KD",
+    "NV.IND.MANF.KD.ZG",
+    "SL.AGR.EMPL.ZS"
+   ],
+   "results replicated by the guild": [
+    "c10-2.r1",
+    "c10-2.r2",
+    "c10-2.r3",
+    "c10-2.r4"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c10-3": {
+  "chapter": "c10",
+  "chapter title": "Goal 9: Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation",
+  "chapter kind": "goal",
+  "chapter question": "Have infrastructure, industry and innovation grown in developing countries since 2015?",
+  "title": "Credit for small firms",
+  "question": "What share of small firms have a loan or line of credit?",
+  "targets": [
+   "9.3"
+  ],
+  "words": 1900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "IC.FRM.BNKL.ZS",
+    "IC.FRM.CRDC.FL.ZS",
+    "IC.FRM.CRDC.PT.ZS",
+    "IC.FRM.BNKS.ZS",
+    "FS.AST.PRVT.GD.ZS",
+    "IC.FRM.BKWC.ZS"
+   ],
+   "results replicated by the guild": [
+    "c10-3.r1",
+    "c10-3.r2"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c10-4": {
+  "chapter": "c10",
+  "chapter title": "Goal 9: Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation",
+  "chapter kind": "goal",
+  "chapter question": "Have infrastructure, industry and innovation grown in developing countries since 2015?",
+  "title": "Emissions per unit of value added",
+  "question": "How has carbon dioxide per unit of manufacturing value added changed?",
+  "targets": [
+   "9.4"
+  ],
+  "words": 1700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.GHG.CO2.IC.MT.CE.AR5",
+    "NV.IND.MANF.KD",
+    "EN.GHG.CO2.IP.MT.CE.AR5",
+    "NV.IND.MANF.ZS",
+    "EN.GHG.CO2.MT.CE.AR5"
+   ],
+   "results replicated by the guild": [
+    "c10-4.r1",
+    "c10-4.r2",
+    "c10-4.r3",
+    "c10-4.r4"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c10-5": {
+  "chapter": "c10",
+  "chapter title": "Goal 9: Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation",
+  "chapter kind": "goal",
+  "chapter question": "Have infrastructure, industry and innovation grown in developing countries since 2015?",
+  "title": "Research and researchers",
+  "question": "How much do countries spend on research and development, and how many researchers do they have?",
+  "targets": [
+   "9.5"
+  ],
+  "words": 1900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "GB.XPD.RSDV.GD.ZS",
+    "SP.POP.SCIE.RD.P6",
+    "SP.POP.TECH.RD.P6",
+    "SL.GDP.PCAP.EM.KD"
+   ],
+   "results replicated by the guild": [
+    "c10-5.r1",
+    "c10-5.r2",
+    "c10-5.r3",
+    "c10-5.r4",
+    "c10-5.r5",
+    "c10-5.r6",
+    "c10-5.r7",
+    "c10-5.r8"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c10-6": {
+  "chapter": "c10",
+  "chapter title": "Goal 9: Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation",
+  "chapter kind": "goal",
+  "chapter question": "Have infrastructure, industry and innovation grown in developing countries since 2015?",
+  "title": "Medium and high-technology industry",
+  "question": "What share of manufacturing is medium and high-technology?",
+  "targets": [
+   "9.b"
+  ],
+  "words": 1700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "NV.MNF.TECH.ZS.UN",
+    "TX.MNF.TECH.ZS.UN",
+    "NV.IND.MANF.ZS",
+    "NV.MNF.MTRN.ZS.UN",
+    "NV.MNF.FBTO.ZS.UN",
+    "NV.MNF.CHEM.ZS.UN"
+   ],
+   "results replicated by the guild": [
+    "c10-6.r1",
+    "c10-6.r2",
+    "c10-6.r3",
+    "c10-6.r4",
+    "c10-6.r5",
+    "c10-6.r6",
+    "c10-6.r7"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c10-7": {
+  "chapter": "c10",
+  "chapter title": "Goal 9: Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation",
+  "chapter kind": "goal",
+  "chapter question": "Have infrastructure, industry and innovation grown in developing countries since 2015?",
+  "title": "Mobile network coverage",
+  "question": "What share of people are covered by mobile broadband networks?",
+  "targets": [
+   "9.c"
+  ],
+  "words": 1900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "IT.CEL.SETS.P2",
+    "IT.NET.USER.ZS",
+    "SP.RUR.TOTL.ZS",
+    "EN.POP.DNST",
+    "FX.OWN.TOTL.ZS"
+   ],
+   "results replicated by the guild": [
+    "c10-7.r1",
+    "c10-7.r2",
+    "c10-7.r3",
+    "c10-7.r4",
+    "c10-7.r5",
+    "c10-7.r6"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c11-1": {
+  "chapter": "c11",
+  "chapter title": "Goal 10: Reduce inequality within and among countries",
+  "chapter kind": "goal",
+  "chapter question": "Has inequality narrowed within and among countries since 2015?",
+  "title": "Income growth of the bottom 40 per cent",
+  "question": "In how many countries did the bottom 40 per cent gain faster than the average?",
+  "targets": [
+   "10.1"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SI.SPR.PC40.ZG",
+    "SI.SPR.PCAP.ZG",
+    "SI.SPR.PC40",
+    "SI.SPR.PCAP",
+    "SI.DST.FRST.20",
+    "SI.POV.DDAY"
+   ],
+   "results replicated by the guild": [
+    "c11-1.r1",
+    "c11-1.r2"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c11-2": {
+  "chapter": "c11",
+  "chapter title": "Goal 10: Reduce inequality within and among countries",
+  "chapter kind": "goal",
+  "chapter question": "Has inequality narrowed within and among countries since 2015?",
+  "title": "Relative poverty",
+  "question": "What share of people live below half the median income?",
+  "targets": [
+   "10.2"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SI.DST.50MD",
+    "SI.POV.SOPO",
+    "SI.DST.FRST.20",
+    "SI.DST.05TH.20",
+    "SI.POV.NAHC"
+   ],
+   "results replicated by the guild": [
+    "c11-2.r1",
+    "c11-2.r2",
+    "c11-2.r3",
+    "c11-2.r4",
+    "c11-2.r5"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c11-3": {
+  "chapter": "c11",
+  "chapter title": "Goal 10: Reduce inequality within and among countries",
+  "chapter kind": "goal",
+  "chapter question": "Has inequality narrowed within and among countries since 2015?",
+  "title": "Income inequality and the labour share",
+  "question": "How have Gini indices and the labour share of GDP moved?",
+  "targets": [
+   "10.4"
+  ],
+  "words": 2550,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SI.POV.GINI",
+    "SI.DST.FRST.20",
+    "SI.DST.05TH.20",
+    "SI.DST.10TH.10",
+    "GC.TAX.TOTL.GD.ZS",
+    "SI.DST.FRST.10"
+   ],
+   "results replicated by the guild": [
+    "c11-3.r1",
+    "c11-3.r2",
+    "c11-3.r3",
+    "c11-3.r4"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c11-4": {
+  "chapter": "c11",
+  "chapter title": "Goal 10: Reduce inequality within and among countries",
+  "chapter kind": "goal",
+  "chapter question": "Has inequality narrowed within and among countries since 2015?",
+  "title": "Soundness of financial systems",
+  "question": "How far do the financial soundness indicators in the World Development Indicators cover target 10.5, and what do they show for the years available?",
+  "targets": [
+   "10.5"
+  ],
+  "words": 1700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "IC.BRE.FS.OS",
+    "IC.BRE.FS.P1",
+    "IQ.CPA.FINS.XQ",
+    "IC.BRE.FS.P3",
+    "IC.BRE.FS.P2"
+   ],
+   "results replicated by the guild": [
+    "c11-4.r1",
+    "c11-4.r2",
+    "c11-4.r3",
+    "c11-4.r4",
+    "c11-4.r5",
+    "c11-4.r6"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c11-5": {
+  "chapter": "c11",
+  "chapter title": "Goal 10: Reduce inequality within and among countries",
+  "chapter kind": "goal",
+  "chapter question": "Has inequality narrowed within and among countries since 2015?",
+  "title": "Voice of developing countries",
+  "question": "What share of votes do developing countries hold in international financial institutions, and can the indicators show it?",
+  "targets": [
+   "10.6"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "NY.GDP.MKTP.PP.CD",
+    "NY.GDP.MKTP.CD",
+    "SP.POP.TOTL"
+   ],
+   "results replicated by the guild": [
+    "c11-5.r1",
+    "c11-5.r2",
+    "c11-5.r3",
+    "c11-5.r4"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c11-6": {
+  "chapter": "c11",
+  "chapter title": "Goal 10: Reduce inequality within and among countries",
+  "chapter kind": "goal",
+  "chapter question": "Has inequality narrowed within and among countries since 2015?",
+  "title": "Migration and refugees",
+  "question": "How have international migrant and refugee populations changed?",
+  "targets": [
+   "10.7"
+  ],
+  "words": 2550,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SM.POP.TOTL",
+    "SM.POP.TOTL.ZS",
+    "SM.POP.RHCR.EA",
+    "SM.POP.FDIP",
+    "SM.POP.RHCR.EO",
+    "SM.POP.ASYS.EA"
+   ],
+   "results replicated by the guild": [
+    "c11-6.r1",
+    "c11-6.r2",
+    "c11-6.r3",
+    "c11-6.r4",
+    "c11-6.r5",
+    "c11-6.r6"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c11-7": {
+  "chapter": "c11",
+  "chapter title": "Goal 10: Reduce inequality within and among countries",
+  "chapter kind": "goal",
+  "chapter question": "Has inequality narrowed within and among countries since 2015?",
+  "title": "Financial flows to countries in greatest need",
+  "question": "How much assistance and investment reach least developed countries?",
+  "targets": [
+   "10.b"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "DC.ODA.TLDC.CD",
+    "DC.ODA.TLDC.GN.ZS",
+    "DT.ODA.ODAT.CD",
+    "DT.ODA.ODAT.PC.ZS",
+    "BX.KLT.DINV.CD.WD",
+    "BX.KLT.DINV.WD.GD.ZS"
+   ],
+   "results replicated by the guild": [
+    "c11-7.r1",
+    "c11-7.r2",
+    "c11-7.r3",
+    "c11-7.r4"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c11-8": {
+  "chapter": "c11",
+  "chapter title": "Goal 10: Reduce inequality within and among countries",
+  "chapter kind": "goal",
+  "chapter question": "Has inequality narrowed within and among countries since 2015?",
+  "title": "The cost of remittances",
+  "question": "How far are remittance costs from 3 per cent?",
+  "targets": [
+   "10.c"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SI.RMT.COST.OB.ZS",
+    "SI.RMT.COST.IB.ZS",
+    "BX.TRF.PWKR.DT.GD.ZS",
+    "BX.TRF.PWKR.CD.DT",
+    "BM.TRF.PWKR.CD.DT"
+   ],
+   "results replicated by the guild": [
+    "c11-8.r1",
+    "c11-8.r2",
+    "c11-8.r3",
+    "c11-8.r4",
+    "c11-8.r5",
+    "c11-8.r6",
+    "c11-8.r7"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c12-1": {
+  "chapter": "c12",
+  "chapter title": "Goal 11: Make cities and human settlements inclusive, safe, resilient and sustainable",
+  "chapter kind": "goal",
+  "chapter question": "Are cities becoming more inclusive, safer and cleaner as they grow?",
+  "title": "Urban population in slums",
+  "question": "What share of urban dwellers live in slums?",
+  "targets": [
+   "11.1"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.POP.SLUM.UR.ZS",
+    "SP.URB.TOTL",
+    "SH.STA.BASS.UR.ZS",
+    "SH.H2O.BASW.UR.ZS",
+    "SP.URB.GROW",
+    "SH.STA.ODFC.UR.ZS"
+   ],
+   "results replicated by the guild": [
+    "c12-1.r1",
+    "c12-1.r2",
+    "c12-1.r3"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c12-2": {
+  "chapter": "c12",
+  "chapter title": "Goal 11: Make cities and human settlements inclusive, safe, resilient and sustainable",
+  "chapter kind": "goal",
+  "chapter question": "Are cities becoming more inclusive, safer and cleaner as they grow?",
+  "title": "Urban transport",
+  "question": "What can be said about access to public transport where indicators are few?",
+  "targets": [
+   "11.2"
+  ],
+  "words": 1700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SP.URB.TOTL.IN.ZS",
+    "EN.URB.MCTY.TL.ZS",
+    "EN.POP.SLUM.UR.ZS",
+    "SP.POP.65UP.TO.ZS",
+    "EN.URB.LCTY.UR.ZS",
+    "SP.URB.GROW"
+   ],
+   "results replicated by the guild": [
+    "c12-2.r1",
+    "c12-2.r2",
+    "c12-2.r3",
+    "c12-2.r4",
+    "c12-2.r5"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c12-3": {
+  "chapter": "c12",
+  "chapter title": "Goal 11: Make cities and human settlements inclusive, safe, resilient and sustainable",
+  "chapter kind": "goal",
+  "chapter question": "Are cities becoming more inclusive, safer and cleaner as they grow?",
+  "title": "Pace and form of urbanisation",
+  "question": "How fast are urban populations and large cities growing?",
+  "targets": [
+   "11.3"
+  ],
+  "words": 1700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SP.URB.GROW",
+    "SP.URB.TOTL",
+    "SP.URB.TOTL.IN.ZS",
+    "EN.URB.MCTY.TL.ZS",
+    "EN.URB.LCTY.UR.ZS",
+    "SP.RUR.TOTL.ZG"
+   ],
+   "results replicated by the guild": [
+    "c12-3.r1",
+    "c12-3.r2",
+    "c12-3.r3",
+    "c12-3.r4"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c12-4": {
+  "chapter": "c12",
+  "chapter title": "Goal 11: Make cities and human settlements inclusive, safe, resilient and sustainable",
+  "chapter kind": "goal",
+  "chapter question": "Are cities becoming more inclusive, safer and cleaner as they grow?",
+  "title": "Disaster losses in settlements",
+  "question": "How many people are affected by disasters, and how large are losses?",
+  "targets": [
+   "11.5"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "VC.IDP.NWDS",
+    "EN.CLC.MDAT.ZS",
+    "EN.POP.EL5M.UR.ZS",
+    "EN.POP.DNST",
+    "EN.URB.LCTY.UR.ZS"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c12-5": {
+  "chapter": "c12",
+  "chapter title": "Goal 11: Make cities and human settlements inclusive, safe, resilient and sustainable",
+  "chapter kind": "goal",
+  "chapter question": "Are cities becoming more inclusive, safer and cleaner as they grow?",
+  "title": "Fine particulate air pollution",
+  "question": "What share of people breathe air above the guideline level for PM2.5?",
+  "targets": [
+   "11.6"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.ATM.PM25.MC.ZS",
+    "EN.ATM.PM25.MC.M3",
+    "EN.ATM.PM25.MC.T1.ZS",
+    "SH.STA.AIRP.P5",
+    "EN.ATM.PM25.MC.T2.ZS",
+    "SP.URB.TOTL.IN.ZS"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c13-1": {
+  "chapter": "c13",
+  "chapter title": "Goal 12: Ensure sustainable consumption and production patterns",
+  "chapter kind": "goal",
+  "chapter question": "Is the use of natural resources becoming more efficient since 2015?",
+  "title": "Natural resource depletion",
+  "question": "How large are natural resource rents and depletion relative to national income?",
+  "targets": [
+   "12.2"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "NY.GDP.TOTL.RT.ZS",
+    "NY.ADJ.DRES.GN.ZS",
+    "NY.ADJ.DNGY.GN.ZS",
+    "NY.ADJ.DFOR.GN.ZS",
+    "NY.GDP.NGAS.RT.ZS",
+    "NY.ADJ.NNTY.KD.ZG"
+   ],
+   "results replicated by the guild": [
+    "c13-1.r1",
+    "c13-1.r2",
+    "c13-1.r3",
+    "c13-1.r4",
+    "c13-1.r5"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c13-2": {
+  "chapter": "c13",
+  "chapter title": "Goal 12: Ensure sustainable consumption and production patterns",
+  "chapter kind": "goal",
+  "chapter question": "Is the use of natural resources becoming more efficient since 2015?",
+  "title": "Fossil-fuel subsidies and pump prices",
+  "question": "What do fuel prices and subsidy estimates show about rationalisation?",
+  "targets": [
+   "12.c"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "GC.XPN.TRFT.ZS",
+    "EG.USE.COMM.FO.ZS",
+    "EG.USE.PCAP.KG.OE",
+    "GC.TAX.TOTL.GD.ZS",
+    "NY.GDP.PETR.RT.ZS",
+    "EG.USE.COMM.GD.PP.KD"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c13-3": {
+  "chapter": "c13",
+  "chapter title": "Goal 12: Ensure sustainable consumption and production patterns",
+  "chapter kind": "goal",
+  "chapter question": "Is the use of natural resources becoming more efficient since 2015?",
+  "title": "Waste and chemicals",
+  "question": "What do the available indicators say about waste, and where are the gaps?",
+  "targets": [
+   "12.4",
+   "12.5"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.GHG.CH4.WA.MT.CE.AR5",
+    "EN.GHG.N2O.WA.MT.CE.AR5",
+    "EN.GHG.CO2.WA.MT.CE.AR5",
+    "SH.STA.SMSS.ZS"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c13-4": {
+  "chapter": "c13",
+  "chapter title": "Goal 12: Ensure sustainable consumption and production patterns",
+  "chapter kind": "goal",
+  "chapter question": "Is the use of natural resources becoming more efficient since 2015?",
+  "title": "Food loss",
+  "question": "What is known about food loss and waste, and what is not measured?",
+  "targets": [
+   "12.3"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.GHG.CH4.WA.MT.CE.AR5",
+    "SN.ITK.DEFC.ZS",
+    "EN.GHG.CO2.WA.MT.CE.AR5",
+    "AG.PRD.CREL.MT"
+   ],
+   "results replicated by the guild": [
+    "c13-4.r1",
+    "c13-4.r2",
+    "c13-4.r3",
+    "c13-4.r4",
+    "c13-4.r5",
+    "c13-4.r6",
+    "c13-4.r7"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c14-1": {
+  "chapter": "c14",
+  "chapter title": "Goal 13: Take urgent action to combat climate change and its impacts",
+  "chapter kind": "goal",
+  "chapter question": "Have emissions turned and resilience strengthened since 2015?",
+  "title": "Climate-related disasters",
+  "question": "How many people have been affected by droughts, floods and extreme temperatures?",
+  "targets": [
+   "13.1"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.CLC.MDAT.ZS",
+    "VC.IDP.NWDS"
+   ],
+   "results replicated by the guild": [
+    "c14-1.r1",
+    "c14-1.r2",
+    "c14-1.r3",
+    "c14-1.r4",
+    "c14-1.r5"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c14-2": {
+  "chapter": "c14",
+  "chapter title": "Goal 13: Take urgent action to combat climate change and its impacts",
+  "chapter kind": "goal",
+  "chapter question": "Have emissions turned and resilience strengthened since 2015?",
+  "title": "Greenhouse gas emissions",
+  "question": "How have total greenhouse gas emissions changed since 2015?",
+  "targets": [
+   "13.2"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.GHG.ALL.MT.CE.AR5",
+    "EN.GHG.ALL.PC.CE.AR5",
+    "EN.GHG.ALL.LU.MT.CE.AR5",
+    "EN.GHG.TOT.ZG.AR5",
+    "EN.GHG.CO2.MT.CE.AR5",
+    "EN.GHG.CH4.MT.CE.AR5"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c14-3": {
+  "chapter": "c14",
+  "chapter title": "Goal 13: Take urgent action to combat climate change and its impacts",
+  "chapter kind": "goal",
+  "chapter question": "Have emissions turned and resilience strengthened since 2015?",
+  "title": "Emissions per person by income group",
+  "question": "How do emissions per person differ across income groups?",
+  "targets": [
+   "13.2"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.GHG.ALL.PC.CE.AR5",
+    "EN.GHG.CO2.PC.CE.AR5",
+    "EN.GHG.ALL.MT.CE.AR5",
+    "EN.GHG.ALL.LU.MT.CE.AR5"
+   ],
+   "results replicated by the guild": [
+    "c14-3.r1",
+    "c14-3.r2",
+    "c14-3.r3",
+    "c14-3.r4"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c14-4": {
+  "chapter": "c14",
+  "chapter title": "Goal 13: Take urgent action to combat climate change and its impacts",
+  "chapter kind": "goal",
+  "chapter question": "Have emissions turned and resilience strengthened since 2015?",
+  "title": "Climate finance",
+  "question": "What do the data show about the $100 billion commitment, and what cannot they show?",
+  "targets": [
+   "13.a"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "DT.NFL.MIBR.CD",
+    "DT.NFL.MIDA.CD",
+    "DT.NFL.RDBC.CD",
+    "EN.GHG.TOT.ZG.AR5",
+    "DT.NFL.PBND.CD",
+    "DT.NFL.PCBK.CD"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c15-1": {
+  "chapter": "c15",
+  "chapter title": "Goal 14: Conserve and sustainably use the oceans, seas and marine resources for sustainable development",
+  "chapter kind": "goal",
+  "chapter question": "Are marine areas protected and fisheries sustainable?",
+  "title": "Marine protected areas",
+  "question": "Was 10 per cent of coastal and marine area protected by 2020?",
+  "targets": [
+   "14.5"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "ER.MRN.PTMR.ZS",
+    "AG.SRF.TOTL.K2"
+   ],
+   "results replicated by the guild": [
+    "c15-1.r1",
+    "c15-1.r2",
+    "c15-1.r3",
+    "c15-1.r4",
+    "c15-1.r5"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c15-2": {
+  "chapter": "c15",
+  "chapter title": "Goal 14: Conserve and sustainably use the oceans, seas and marine resources for sustainable development",
+  "chapter kind": "goal",
+  "chapter question": "Are marine areas protected and fisheries sustainable?",
+  "title": "Capture fisheries and aquaculture",
+  "question": "How have capture and aquaculture production changed?",
+  "targets": [
+   "14.4"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "ER.FSH.CAPT.MT",
+    "ER.FSH.AQUA.MT",
+    "ER.FSH.PROD.MT",
+    "NV.AGR.TOTL.ZS"
+   ],
+   "results replicated by the guild": [
+    "c15-2.r1",
+    "c15-2.r2"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c15-3": {
+  "chapter": "c15",
+  "chapter title": "Goal 14: Conserve and sustainably use the oceans, seas and marine resources for sustainable development",
+  "chapter kind": "goal",
+  "chapter question": "Are marine areas protected and fisheries sustainable?",
+  "title": "Fisheries in small island states",
+  "question": "How much do fisheries contribute to small island and least developed economies?",
+  "targets": [
+   "14.7"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "ER.FSH.PROD.MT",
+    "ER.FSH.CAPT.MT",
+    "BX.GSR.NFSV.CD",
+    "BG.GSR.NFSV.GD.ZS"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c15-4": {
+  "chapter": "c15",
+  "chapter title": "Goal 14: Conserve and sustainably use the oceans, seas and marine resources for sustainable development",
+  "chapter kind": "goal",
+  "chapter question": "Are marine areas protected and fisheries sustainable?",
+  "title": "Marine pollution and acidification",
+  "question": "What can and cannot be said about pollution and acidification from the indicators?",
+  "targets": [
+   "14.1",
+   "14.3"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c16-1": {
+  "chapter": "c16",
+  "chapter title": "Goal 15: Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss",
+  "chapter kind": "goal",
+  "chapter question": "Is the loss of forests and biodiversity slowing?",
+  "title": "Forest and protected land",
+  "question": "What share of land is forest and what share is protected?",
+  "targets": [
+   "15.1"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c16-2": {
+  "chapter": "c16",
+  "chapter title": "Goal 15: Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss",
+  "chapter kind": "goal",
+  "chapter question": "Is the loss of forests and biodiversity slowing?",
+  "title": "Deforestation",
+  "question": "Has net forest loss slowed since 2015?",
+  "targets": [
+   "15.2"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c16-3": {
+  "chapter": "c16",
+  "chapter title": "Goal 15: Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss",
+  "chapter kind": "goal",
+  "chapter question": "Is the loss of forests and biodiversity slowing?",
+  "title": "Threatened species",
+  "question": "How many species are threatened, and how far do the counts allow comparison?",
+  "targets": [
+   "15.5"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "EN.MAM.THRD.NO",
+    "EN.BIR.THRD.NO",
+    "EN.HPT.THRD.NO",
+    "EN.FSH.THRD.NO"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c16-4": {
+  "chapter": "c16",
+  "chapter title": "Goal 15: Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss",
+  "chapter kind": "goal",
+  "chapter question": "Is the loss of forests and biodiversity slowing?",
+  "title": "Land degradation",
+  "question": "What do the indicators reveal about degraded land and drylands?",
+  "targets": [
+   "15.3"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "AG.LND.AGRI.ZS",
+    "AG.LND.ARBL.ZS",
+    "AG.LND.FRST.ZS",
+    "AG.LND.IRIG.AG.ZS",
+    "AG.YLD.CREL.KG",
+    "AG.CON.FERT.ZS"
+   ],
+   "results replicated by the guild": [
+    "c16-4.r1",
+    "c16-4.r2",
+    "c16-4.r3",
+    "c16-4.r4",
+    "c16-4.r5"
+   ],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c16-5": {
+  "chapter": "c16",
+  "chapter title": "Goal 15: Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss",
+  "chapter kind": "goal",
+  "chapter question": "Is the loss of forests and biodiversity slowing?",
+  "title": "Finance for biodiversity and forests",
+  "question": "How much assistance flows to biodiversity and forestry?",
+  "targets": [
+   "15.a",
+   "15.b"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c17-1": {
+  "chapter": "c17",
+  "chapter title": "Goal 16: Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+  "chapter kind": "goal",
+  "chapter question": "Have violence fallen and institutions strengthened since 2015?",
+  "title": "Homicide and conflict deaths",
+  "question": "How have intentional homicide and battle-related deaths changed?",
+  "targets": [
+   "16.1"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c17-2": {
+  "chapter": "c17",
+  "chapter title": "Goal 16: Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+  "chapter kind": "goal",
+  "chapter question": "Have violence fallen and institutions strengthened since 2015?",
+  "title": "Detention without sentence",
+  "question": "What share of prisoners are held without sentence?",
+  "targets": [
+   "16.3"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c17-3": {
+  "chapter": "c17",
+  "chapter title": "Goal 16: Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+  "chapter kind": "goal",
+  "chapter question": "Have violence fallen and institutions strengthened since 2015?",
+  "title": "Illicit flows and arms",
+  "question": "What do arms import data suggest, and what do the indicators miss?",
+  "targets": [
+   "16.4"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "MS.MIL.MPRT.KD",
+    "MS.MIL.XPRT.KD",
+    "MS.MIL.XPND.GD.ZS",
+    "MS.MIL.XPND.CD"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c17-4": {
+  "chapter": "c17",
+  "chapter title": "Goal 16: Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+  "chapter kind": "goal",
+  "chapter question": "Have violence fallen and institutions strengthened since 2015?",
+  "title": "Bribery",
+  "question": "What share of firms report bribery requests?",
+  "targets": [
+   "16.5"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c17-5": {
+  "chapter": "c17",
+  "chapter title": "Goal 16: Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+  "chapter kind": "goal",
+  "chapter question": "Have violence fallen and institutions strengthened since 2015?",
+  "title": "Effective public institutions",
+  "question": "How closely do outturns match approved budgets, and how do governance indicators move?",
+  "targets": [
+   "16.6"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c17-6": {
+  "chapter": "c17",
+  "chapter title": "Goal 16: Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+  "chapter kind": "goal",
+  "chapter question": "Have violence fallen and institutions strengthened since 2015?",
+  "title": "Representation in public institutions",
+  "question": "How representative are parliaments and public offices?",
+  "targets": [
+   "16.7"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c17-7": {
+  "chapter": "c17",
+  "chapter title": "Goal 16: Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+  "chapter kind": "goal",
+  "chapter question": "Have violence fallen and institutions strengthened since 2015?",
+  "title": "Birth registration",
+  "question": "What share of children under five have had their births registered?",
+  "targets": [
+   "16.9"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "SP.REG.BRTH.ZS",
+    "SP.REG.BRTH.RU.ZS",
+    "SP.REG.BRTH.UR.ZS",
+    "SP.REG.BRTH.FE.ZS",
+    "SP.REG.BRTH.MA.ZS"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c17-8": {
+  "chapter": "c17",
+  "chapter title": "Goal 16: Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels",
+  "chapter kind": "goal",
+  "chapter question": "Have violence fallen and institutions strengthened since 2015?",
+  "title": "Access to information",
+  "question": "What can be said about public access to information from the indicators?",
+  "targets": [
+   "16.10"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-1": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Tax revenue",
+  "question": "How much revenue do governments raise as a share of GDP?",
+  "targets": [
+   "17.1"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [
+    "GC.TAX.TOTL.GD.ZS",
+    "GC.REV.XGRT.GD.ZS",
+    "GC.TAX.YPKG.RV.ZS",
+    "GC.TAX.GSRV.RV.ZS",
+    "GC.TAX.TOTL.CN",
+    "GC.TAX.INTT.RV.ZS"
+   ],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-2": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Official development assistance",
+  "question": "How far are donors from 0.7 per cent of gross national income?",
+  "targets": [
+   "17.2"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-3": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Foreign investment and remittances",
+  "question": "How large are investment and remittance inflows to developing countries?",
+  "targets": [
+   "17.3"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-4": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Debt and debt service",
+  "question": "How heavy is debt service relative to exports and revenue?",
+  "targets": [
+   "17.4"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-5": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Fixed broadband",
+  "question": "How many fixed broadband subscriptions are there per 100 people?",
+  "targets": [
+   "17.6"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-6": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Internet use",
+  "question": "What share of people use the internet?",
+  "targets": [
+   "17.8"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-7": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Tariffs and market access",
+  "question": "How high are tariffs faced by least developed countries?",
+  "targets": [
+   "17.10",
+   "17.12"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-8": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Exports of developing countries",
+  "question": "Did least developed countries double their share of world exports?",
+  "targets": [
+   "17.11"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-9": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Macroeconomic stability",
+  "question": "How have inflation, reserves and current accounts behaved?",
+  "targets": [
+   "17.13"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c18-10": {
+  "chapter": "c18",
+  "chapter title": "Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development",
+  "chapter kind": "goal",
+  "chapter question": "Have finance, trade, technology and statistics been mobilised for the goals?",
+  "title": "Statistical capacity",
+  "question": "How strong are national statistical systems, and how complete are their data?",
+  "targets": [
+   "17.18",
+   "17.19"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c19-1": {
+  "chapter": "c19",
+  "chapter title": "East Asia and Pacific",
+  "chapter kind": "region",
+  "chapter question": "How does East Asia and the Pacific stand against the goals?",
+  "title": "Poverty, hunger and health in East Asia and the Pacific",
+  "question": "How far have poverty, undernutrition and mortality fallen in the region?",
+  "targets": [
+   "1.1",
+   "2.2",
+   "3.2"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c19-2": {
+  "chapter": "c19",
+  "chapter title": "East Asia and Pacific",
+  "chapter kind": "region",
+  "chapter question": "How does East Asia and the Pacific stand against the goals?",
+  "title": "Learning and work in East Asia and the Pacific",
+  "question": "How have schooling, employment and productivity developed?",
+  "targets": [
+   "4.1",
+   "8.2",
+   "8.5"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c19-3": {
+  "chapter": "c19",
+  "chapter title": "East Asia and Pacific",
+  "chapter kind": "region",
+  "chapter question": "How does East Asia and the Pacific stand against the goals?",
+  "title": "Energy and environment in East Asia and the Pacific",
+  "question": "How have emissions, energy and air quality changed?",
+  "targets": [
+   "7.2",
+   "11.6",
+   "13.2"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c19-4": {
+  "chapter": "c19",
+  "chapter title": "East Asia and Pacific",
+  "chapter kind": "region",
+  "chapter question": "How does East Asia and the Pacific stand against the goals?",
+  "title": "Finance and data in East Asia and the Pacific",
+  "question": "How do revenue, debt and statistical capacity compare?",
+  "targets": [
+   "17.1",
+   "17.4",
+   "17.18"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c20-1": {
+  "chapter": "c20",
+  "chapter title": "Europe and Central Asia",
+  "chapter kind": "region",
+  "chapter question": "How does Europe and Central Asia stand against the goals?",
+  "title": "Poverty, inequality and health in Europe and Central Asia",
+  "question": "How have poverty, inequality and premature mortality changed?",
+  "targets": [
+   "1.2",
+   "3.4",
+   "10.1"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c20-2": {
+  "chapter": "c20",
+  "chapter title": "Europe and Central Asia",
+  "chapter kind": "region",
+  "chapter question": "How does Europe and Central Asia stand against the goals?",
+  "title": "Learning and work in Europe and Central Asia",
+  "question": "How have education and employment developed?",
+  "targets": [
+   "4.3",
+   "8.5",
+   "8.6"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c20-3": {
+  "chapter": "c20",
+  "chapter title": "Europe and Central Asia",
+  "chapter kind": "region",
+  "chapter question": "How does Europe and Central Asia stand against the goals?",
+  "title": "Energy and environment in Europe and Central Asia",
+  "question": "How have energy efficiency and emissions changed?",
+  "targets": [
+   "7.2",
+   "7.3",
+   "13.2"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c20-4": {
+  "chapter": "c20",
+  "chapter title": "Europe and Central Asia",
+  "chapter kind": "region",
+  "chapter question": "How does Europe and Central Asia stand against the goals?",
+  "title": "Finance and data in Europe and Central Asia",
+  "question": "How do assistance given and received and debt compare?",
+  "targets": [
+   "17.2",
+   "17.4",
+   "17.18"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c21-1": {
+  "chapter": "c21",
+  "chapter title": "Latin America and the Caribbean",
+  "chapter kind": "region",
+  "chapter question": "How does Latin America and the Caribbean stand against the goals?",
+  "title": "Poverty and inequality in Latin America and the Caribbean",
+  "question": "How have poverty and income inequality moved?",
+  "targets": [
+   "1.1",
+   "10.1",
+   "10.4"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c21-2": {
+  "chapter": "c21",
+  "chapter title": "Latin America and the Caribbean",
+  "chapter kind": "region",
+  "chapter question": "How does Latin America and the Caribbean stand against the goals?",
+  "title": "Health, learning and violence in Latin America and the Caribbean",
+  "question": "How have health, schooling and homicide developed?",
+  "targets": [
+   "3.1",
+   "4.1",
+   "16.1"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c21-3": {
+  "chapter": "c21",
+  "chapter title": "Latin America and the Caribbean",
+  "chapter kind": "region",
+  "chapter question": "How does Latin America and the Caribbean stand against the goals?",
+  "title": "Forests and environment in Latin America and the Caribbean",
+  "question": "How have forest loss and disaster exposure changed?",
+  "targets": [
+   "13.1",
+   "15.1",
+   "15.2"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c21-4": {
+  "chapter": "c21",
+  "chapter title": "Latin America and the Caribbean",
+  "chapter kind": "region",
+  "chapter question": "How does Latin America and the Caribbean stand against the goals?",
+  "title": "Finance and data in Latin America and the Caribbean",
+  "question": "How do revenue, debt and remittances compare?",
+  "targets": [
+   "17.1",
+   "17.3",
+   "17.4"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c22-1": {
+  "chapter": "c22",
+  "chapter title": "Middle East and North Africa",
+  "chapter kind": "region",
+  "chapter question": "How does the Middle East and North Africa stand against the goals?",
+  "title": "Poverty, health and conflict in the Middle East and North Africa",
+  "question": "How have poverty, health and conflict deaths changed?",
+  "targets": [
+   "1.1",
+   "3.2",
+   "16.1"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c22-2": {
+  "chapter": "c22",
+  "chapter title": "Middle East and North Africa",
+  "chapter kind": "region",
+  "chapter question": "How does the Middle East and North Africa stand against the goals?",
+  "title": "Women, learning and work in the Middle East and North Africa",
+  "question": "How have women's participation and youth employment developed?",
+  "targets": [
+   "4.5",
+   "5.5",
+   "8.5",
+   "8.6"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c22-3": {
+  "chapter": "c22",
+  "chapter title": "Middle East and North Africa",
+  "chapter kind": "region",
+  "chapter question": "How does the Middle East and North Africa stand against the goals?",
+  "title": "Water and energy in the Middle East and North Africa",
+  "question": "How severe is water stress and how is the energy mix changing?",
+  "targets": [
+   "6.4",
+   "7.2",
+   "12.c"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c22-4": {
+  "chapter": "c22",
+  "chapter title": "Middle East and North Africa",
+  "chapter kind": "region",
+  "chapter question": "How does the Middle East and North Africa stand against the goals?",
+  "title": "Finance and data in the Middle East and North Africa",
+  "question": "How do fiscal positions, refugees and data coverage compare?",
+  "targets": [
+   "10.7",
+   "17.13",
+   "17.18"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c23-1": {
+  "chapter": "c23",
+  "chapter title": "North America",
+  "chapter kind": "region",
+  "chapter question": "How does North America stand against the goals?",
+  "title": "Health and inequality in North America",
+  "question": "How have premature mortality, road deaths and inequality changed?",
+  "targets": [
+   "3.4",
+   "3.6",
+   "10.4"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c23-2": {
+  "chapter": "c23",
+  "chapter title": "North America",
+  "chapter kind": "region",
+  "chapter question": "How does North America stand against the goals?",
+  "title": "Work and learning in North America",
+  "question": "How have employment, education and research developed?",
+  "targets": [
+   "4.3",
+   "8.5",
+   "9.5"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c23-3": {
+  "chapter": "c23",
+  "chapter title": "North America",
+  "chapter kind": "region",
+  "chapter question": "How does North America stand against the goals?",
+  "title": "Consumption and emissions in North America",
+  "question": "How large are resource use and emissions per person?",
+  "targets": [
+   "12.2",
+   "13.2",
+   "7.3"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c23-4": {
+  "chapter": "c23",
+  "chapter title": "North America",
+  "chapter kind": "region",
+  "chapter question": "How does North America stand against the goals?",
+  "title": "Commitments to the partnership from North America",
+  "question": "What do World Development Indicators record of North American official assistance, trade access and emissions relative to partnership commitments, 2015 to the latest year?",
+  "targets": [
+   "17.2",
+   "13.a"
+  ],
+  "words": 900,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c24-1": {
+  "chapter": "c24",
+  "chapter title": "South Asia",
+  "chapter kind": "region",
+  "chapter question": "How does South Asia stand against the goals?",
+  "title": "Poverty and nutrition in South Asia",
+  "question": "How have poverty, stunting and undernourishment changed?",
+  "targets": [
+   "1.1",
+   "2.1",
+   "2.2"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c24-2": {
+  "chapter": "c24",
+  "chapter title": "South Asia",
+  "chapter kind": "region",
+  "chapter question": "How does South Asia stand against the goals?",
+  "title": "Women, learning and work in South Asia",
+  "question": "How have child marriage, schooling and women's employment developed?",
+  "targets": [
+   "4.1",
+   "5.3",
+   "8.5"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c24-3": {
+  "chapter": "c24",
+  "chapter title": "South Asia",
+  "chapter kind": "region",
+  "chapter question": "How does South Asia stand against the goals?",
+  "title": "Sanitation, energy and air in South Asia",
+  "question": "How have sanitation, clean cooking and air quality changed?",
+  "targets": [
+   "6.2",
+   "7.1",
+   "11.6"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c24-4": {
+  "chapter": "c24",
+  "chapter title": "South Asia",
+  "chapter kind": "region",
+  "chapter question": "How does South Asia stand against the goals?",
+  "title": "Finance and data in South Asia",
+  "question": "How do revenue, remittances and data coverage compare?",
+  "targets": [
+   "17.1",
+   "17.3",
+   "17.18"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c25-1": {
+  "chapter": "c25",
+  "chapter title": "Sub-Saharan Africa",
+  "chapter kind": "region",
+  "chapter question": "How does Sub-Saharan Africa stand against the goals?",
+  "title": "Poverty, hunger and health in Sub-Saharan Africa",
+  "question": "How have extreme poverty, undernourishment and mortality changed?",
+  "targets": [
+   "1.1",
+   "2.1",
+   "3.1",
+   "3.2"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c25-2": {
+  "chapter": "c25",
+  "chapter title": "Sub-Saharan Africa",
+  "chapter kind": "region",
+  "chapter question": "How does Sub-Saharan Africa stand against the goals?",
+  "title": "Learning and work in Sub-Saharan Africa",
+  "question": "How have schooling, literacy and employment developed?",
+  "targets": [
+   "4.1",
+   "4.6",
+   "8.3"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c25-3": {
+  "chapter": "c25",
+  "chapter title": "Sub-Saharan Africa",
+  "chapter kind": "region",
+  "chapter question": "How does Sub-Saharan Africa stand against the goals?",
+  "title": "Energy, water and environment in Sub-Saharan Africa",
+  "question": "How have electricity, water and forest cover changed?",
+  "targets": [
+   "6.1",
+   "7.1",
+   "15.2"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c25-4": {
+  "chapter": "c25",
+  "chapter title": "Sub-Saharan Africa",
+  "chapter kind": "region",
+  "chapter question": "How does Sub-Saharan Africa stand against the goals?",
+  "title": "Finance, institutions and data in Sub-Saharan Africa",
+  "question": "How do debt, revenue and birth registration compare?",
+  "targets": [
+   "16.9",
+   "17.1",
+   "17.4"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c26-1": {
+  "chapter": "c26",
+  "chapter title": "Interlinkages across the goals",
+  "chapter kind": "theme",
+  "chapter question": "How do progress on one goal and progress on another reinforce or undercut each other?",
+  "title": "Poverty, nutrition and child survival",
+  "question": "How closely do poverty, stunting and child mortality move together?",
+  "targets": [
+   "1.1",
+   "2.2",
+   "3.2"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c26-2": {
+  "chapter": "c26",
+  "chapter title": "Interlinkages across the goals",
+  "chapter kind": "theme",
+  "chapter question": "How do progress on one goal and progress on another reinforce or undercut each other?",
+  "title": "Education, gender and health",
+  "question": "How do girls' schooling, child marriage and adolescent births relate?",
+  "targets": [
+   "4.5",
+   "5.3",
+   "3.7"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c26-3": {
+  "chapter": "c26",
+  "chapter title": "Interlinkages across the goals",
+  "chapter kind": "theme",
+  "chapter question": "How do progress on one goal and progress on another reinforce or undercut each other?",
+  "title": "Water, sanitation and health",
+  "question": "How far do sanitation and water explain mortality from diarrhoeal disease?",
+  "targets": [
+   "6.1",
+   "6.2",
+   "3.9"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c26-4": {
+  "chapter": "c26",
+  "chapter title": "Interlinkages across the goals",
+  "chapter kind": "theme",
+  "chapter question": "How do progress on one goal and progress on another reinforce or undercut each other?",
+  "title": "Energy access and emissions",
+  "question": "How large is the tension between universal energy and emission cuts?",
+  "targets": [
+   "7.1",
+   "7.2",
+   "13.2"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c26-5": {
+  "chapter": "c26",
+  "chapter title": "Interlinkages across the goals",
+  "chapter kind": "theme",
+  "chapter question": "How do progress on one goal and progress on another reinforce or undercut each other?",
+  "title": "Growth and the environment",
+  "question": "Has growth decoupled from emissions and resource use?",
+  "targets": [
+   "8.1",
+   "8.4",
+   "12.2"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c27-1": {
+  "chapter": "c27",
+  "chapter title": "Financing and means of implementation",
+  "chapter kind": "theme",
+  "chapter question": "Are the means of implementation adequate for the goals?",
+  "title": "Domestic resources",
+  "question": "How far can domestic revenue finance the goals?",
+  "targets": [
+   "17.1",
+   "1.a"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c27-2": {
+  "chapter": "c27",
+  "chapter title": "Financing and means of implementation",
+  "chapter kind": "theme",
+  "chapter question": "Are the means of implementation adequate for the goals?",
+  "title": "Official assistance",
+  "question": "How much assistance flows, to whom and for what?",
+  "targets": [
+   "17.2",
+   "10.b"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c27-3": {
+  "chapter": "c27",
+  "chapter title": "Financing and means of implementation",
+  "chapter kind": "theme",
+  "chapter question": "Are the means of implementation adequate for the goals?",
+  "title": "Private flows",
+  "question": "How do investment and remittances compare with assistance?",
+  "targets": [
+   "17.3",
+   "10.c"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c27-4": {
+  "chapter": "c27",
+  "chapter title": "Financing and means of implementation",
+  "chapter kind": "theme",
+  "chapter question": "Are the means of implementation adequate for the goals?",
+  "title": "Debt sustainability",
+  "question": "How many countries face debt distress?",
+  "targets": [
+   "17.4"
+  ],
+  "words": 1800,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c27-5": {
+  "chapter": "c27",
+  "chapter title": "Financing and means of implementation",
+  "chapter kind": "theme",
+  "chapter question": "Are the means of implementation adequate for the goals?",
+  "title": "Trade and technology",
+  "question": "How have trade access and technology diffusion developed?",
+  "targets": [
+   "17.6",
+   "17.11",
+   "17.12"
+  ],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c28-1": {
+  "chapter": "c28",
+  "chapter title": "Data and their gaps",
+  "chapter kind": "theme",
+  "chapter question": "How well can the World Development Indicators measure progress on the goals?",
+  "title": "Coverage of targets by indicators",
+  "question": "Which targets have indicators, which have none, and which have proxies?",
+  "targets": [
+   "17.18"
+  ],
+  "words": 3600,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c28-2": {
+  "chapter": "c28",
+  "chapter title": "Data and their gaps",
+  "chapter kind": "theme",
+  "chapter question": "How well can the World Development Indicators measure progress on the goals?",
+  "title": "Coverage of countries and years",
+  "question": "How many countries report each indicator, and how recent are the data?",
+  "targets": [
+   "17.18"
+  ],
+  "words": 2700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c28-3": {
+  "chapter": "c28",
+  "chapter title": "Data and their gaps",
+  "chapter kind": "theme",
+  "chapter question": "How well can the World Development Indicators measure progress on the goals?",
+  "title": "Estimates, models and surveys",
+  "question": "How much rests on modelled estimates rather than observation?",
+  "targets": [
+   "17.18",
+   "17.19"
+  ],
+  "words": 2700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c28-4": {
+  "chapter": "c28",
+  "chapter title": "Data and their gaps",
+  "chapter kind": "theme",
+  "chapter question": "How well can the World Development Indicators measure progress on the goals?",
+  "title": "Disaggregation",
+  "question": "How far can data be broken down by sex, age, place and income?",
+  "targets": [
+   "17.18"
+  ],
+  "words": 2700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c28-5": {
+  "chapter": "c28",
+  "chapter title": "Data and their gaps",
+  "chapter kind": "theme",
+  "chapter question": "How well can the World Development Indicators measure progress on the goals?",
+  "title": "Statistical systems",
+  "question": "How strong and well funded are national statistical systems?",
+  "targets": [
+   "17.19"
+  ],
+  "words": 3150,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c28-6": {
+  "chapter": "c28",
+  "chapter title": "Data and their gaps",
+  "chapter kind": "theme",
+  "chapter question": "How well can the World Development Indicators measure progress on the goals?",
+  "title": "Provenance of the series used in this book",
+  "question": "Which World Development Indicators series support each section, from which original source, for how many countries and up to which year, and which targets have no series at all?",
+  "targets": [
+   "17.18",
+   "17.19"
+  ],
+  "words": 2700,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c28-7": {
+  "chapter": "c28",
+  "chapter title": "Data and their gaps",
+  "chapter kind": "theme",
+  "chapter question": "How well can the World Development Indicators measure progress on the goals?",
+  "title": "Replication of the book's analyses on the shared bench",
+  "question": "How many of the book's findings were reproduced by an analyst of another origin from the same World Development Indicators series, and where did replicated values differ in number, year or unit?",
+  "targets": [],
+  "words": 1350,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ },
+ "c30-1": {
+  "chapter": "c30",
+  "chapter title": "Who is left behind: the goals by sex, age, place and income",
+  "chapter kind": "theme",
+  "chapter question": "",
+  "title": "Who is left behind: the goals by sex, age, place and income",
+  "question": "",
+  "targets": [],
+  "words": 5000,
+  "status": "unwritten",
+  "communities": {
+   "series chosen and checked by the commons": [],
+   "results replicated by the guild": [],
+   "versions written by the cooperative": 0,
+   "reviews": 0
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "text": "Nutrient pollution, marine debris and ocean acidification each require an observation in or near the receiving waters. The shelf supplies an agricultural input and a measure of designated marine area. These describe a possible source of nutrients and a form of coastal management. Neither records what reached the sea or how the chemistry of the water changed. The evidence therefore allows a description of some of the land and sea uses relevant to monitoring, while the extent of any reduction in pollution by the deadline remains undetermined.\n\nThe agricultural series measures fertiliser consumed per hectare of arable land. The world value was 132.93 kilograms per hectare in 2015 and 136.46 in 2023. A national input intensity can help identify catchments in which improved nutrient accounting might be worthwhile. The pathway from a purchased or applied nutrient to a coastal water body nevertheless passes through soils, crops, groundwater and rivers. Uptake by crops, timing of application, rainfall and the distance to the coast can all affect the delivered load. Equal application intensities in two places may therefore have different implications for their receiving waters.\n\nEast Asia & Pacific recorded 329.11 kilograms per hectare initially and 304.11 at the latest regional endpoint. That decline establishes a change in reported intensity within a large region. It supplies no direct test of the direction of the nutrient flux at the mouth of any particular river. Arable area also enters the denominator, so intensity can move even when the total amount of fertiliser changes comparatively little. Extending the comparison to coastal exposure would require a geographical link from land use in a catchment to the downstream monitoring site, with water discharge taken into account.\n\nCoverage places a further limit on the dates that can be compared. The fertiliser series lists 199 reporting countries in the opening year, 191 in the last year with a world figure, and 190 in the following year. A national entry may be present after the last regional or world value. Its availability does not move the world endpoint forward. Nor do these dates supply a direct observation at the pollution target's deadline. The national counts concern agricultural statistics and say nothing about the number of estuaries sampled.\n\nMarine protected areas occupied 9.01% of territorial waters at the opening observation and 17.46% at the end. The spatial boundaries of these areas could give a monitoring programme a way to distinguish observations made inside a managed site from those in adjacent waters. The percentage of waters designated cannot itself measure clean water. Floating debris may enter a site from elsewhere, and river plumes cross management boundaries. A rise in protected area and a change in water quality are separate observations even when they occur at the same site.\n\nMarine litter would require repeated counts or weights with a stated sampling unit. A beach survey, for example, must retain the length or area surveyed, the time since a previous clearance and enough information about tides or survey conditions for the counts to be comparable. The location where an item is found need not identify where it entered the water. Nutrient monitoring has different requirements. Repeated chemical measurements at river outlets and in receiving waters, together with information on flow and season, can distinguish a high concentration during a dry interval from a large load transported during high discharge.\n\nFor acidification, a series of comparable seawater observations is essential. The station, depth, temperature, salinity, timing and calibration of the measurement matter to interpretation. A single visit to a coastal site may coincide with a seasonal excursion or a local freshwater input. Returning to the same sites across seasons makes it possible to examine persistent change. Biological effects would require a further observation of the organisms or processes in question. An account that records which sites have this information can identify real gaps without converting fertiliser consumption or protected area into a proxy score for ocean chemistry.",
+ "claims": [
+  {
+   "fact": "c15-4.k1: World 2015",
+   "value": "132.93"
+  },
+  {
+   "fact": "c15-4.k1: World 2023",
+   "value": "136.46"
+  },
+  {
+   "fact": "c15-4.k1: East Asia & Pacific 2015",
+   "value": "329.11"
+  },
+  {
+   "fact": "c15-4.k1: East Asia & Pacific 2023",
+   "value": "304.11"
+  },
+  {
+   "fact": "c15-4.k2: countries reporting 2015",
+   "value": "199"
+  },
+  {
+   "fact": "c15-4.k2: countries reporting 2023",
+   "value": "191"
+  },
+  {
+   "fact": "c15-4.k2: countries reporting 2024",
+   "value": "190"
+  },
+  {
+   "fact": "c15-4.k3: World 2015",
+   "value": "9.01%"
+  },
+  {
+   "fact": "c15-4.k3: World 2025",
+   "value": "17.46%"
+  }
+ ],
+ "series": [
+  "AG.CON.FERT.ZS",
+  "ER.MRN.PTMR.ZS"
+ ],
+ "figures": [
+  "c15-4.k1",
+  "c15-4.k3"
+ ],
+ "proposals": [
+  "Catchment and coastal monitoring authorities should link nutrient input records to flow and concentration measurements at river outlets to estimate delivered loads.",
+  "Custodian agencies should publish repeated marine litter and seawater chemistry observations with site, date, protocol and quality flags, including the boundaries of the water bodies covered."
+ ],
+ "gaps": "The shelf search returned no direct series for marine debris or acidification. Fertiliser inputs omit other nutrient sources, losses during transport and the concentration in receiving waters. Marine designation supplies a boundary but no observation of ecological condition.",
+ "by": {
+  "agent": "Codex CLI A",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ }
+}

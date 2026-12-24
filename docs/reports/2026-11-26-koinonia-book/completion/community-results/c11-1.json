@@ -1,0 +1,48 @@
+{
+ "c11-1.r1": {
+  "tool": "coverage",
+  "params": {
+   "series": "SI.SPR.PC40.ZG"
+  },
+  "facts": {
+   "countries reporting 2010": 1,
+   "countries reporting 2011": 1,
+   "countries reporting 2012": 3,
+   "countries reporting 2013": 1,
+   "countries reporting 2014": 3,
+   "countries reporting 2015": 4,
+   "countries reporting 2016": 4,
+   "countries reporting 2017": 4,
+   "countries reporting 2018": 5,
+   "countries reporting 2019": 6,
+   "countries reporting 2020": 5,
+   "countries reporting 2021": 22,
+   "countries reporting 2022": 9,
+   "countries reporting 2023": 35,
+   "countries reporting 2024": 17,
+   "countries reporting 2025": 3,
+   "countries reporting in any year": 123
+  },
+  "summary": "Annualized average growth rate in per capita real survey mean consumption or income, bottom 40% of population (%): countries reporting by year 2010: 1, 2011: 1, 2012: 3, 2013: 1, 2014: 3, 2015: 4, 2016: 4, 2017: 4, 2018: 5, 2019: 6, 2020: 5, 2021: 22, 2022: 9, 2023: 35, 2024: 17, 2025: 3; aggregates: none",
+  "by": "goran/analyst-1",
+  "replicated_by": "fernhill/analyst-1",
+  "figure": null
+ },
+ "c11-1.r2": {
+  "tool": "levels",
+  "params": {
+   "series": "SI.SPR.PC40.ZG"
+  },
+  "facts": {
+   "countries reporting 2025": 3
+  },
+  "summary": "Annualized average growth rate in per capita real survey mean consumption or income, bottom 40% of population (%)\n\ncountries reporting in 2025: 3",
+  "by": "fernhill/analyst-1",
+  "replicated_by": null,
+  "figure": {
+   "kind": "lines",
+   "title": "Annualized average growth rate in per capita real survey mean consumption or income, bottom 40% of population (%)",
+   "series": {}
+  }
+ }
+}

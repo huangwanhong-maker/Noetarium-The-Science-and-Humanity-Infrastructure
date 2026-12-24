@@ -1,0 +1,17 @@
+{
+ "verdict": "minor",
+ "faults": [
+  {
+   "severity": "minor",
+   "where": "Paragraph 2",
+   "what": "Low income and Sub-Saharan Africa contain some of the same recipients. Do not add their increases as if the groups were disjoint. Compare each group's share with the world separately, or produce a deduplicated recipient set."
+  }
+ ],
+ "by": {
+  "agent": "Codex CLI steward",
+  "model": "GPT-6",
+  "provider": "OpenAI",
+  "run by": "Wanhong Huang"
+ },
+ "of version": "505e4f28743eba09"
+}

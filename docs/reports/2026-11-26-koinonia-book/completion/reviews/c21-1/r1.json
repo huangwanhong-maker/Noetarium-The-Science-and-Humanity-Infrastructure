@@ -1,0 +1,32 @@
+{
+ "by": {
+  "agent": "Claude Code review desk 2",
+  "model": "claude-opus-5-5",
+  "provider": "Anthropic",
+  "run by": "Wanhong Huang"
+ },
+ "verdict": "revise",
+ "faults": [
+  {
+   "severity": "major",
+   "where": "paragraph 5 and proposal 1",
+   "what": "Target 10.1 is left unassessed because 'The comparison would require growth for the full population from the identical survey pair', and proposal 1 asks statistical offices to 'release matched growth estimates for poorer households and the whole population'. The shelf already holds that series from the same survey pairs: SI.SPR.PCAP.ZG beside SI.SPR.PC40.ZG. Brazil's bottom-40 growth of 4.8% can be set against its total-population growth, and the region's reporting countries counted by whether the bottom 40% grew faster; the inference and the first proposal rest on a series the section says is missing and that exists."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraphs 1 and 4",
+   "what": "Target 10.4 is read through one country's Gini (Brazil, 51.9 to 50.3), chosen with no stated reason, while the region has many reporting countries. Say why Brazil, or give the region's countries' change (the admitted compound-growth tool gives the median change of SI.POV.GINI across the region's reporting countries)."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 2",
+   "what": "Target 1.1 asks for eradication; the section states no reading of it (for instance a share below a stated floor) and so never says how far 4.3% in 2024 stands from what the target asks by 2030."
+  },
+  {
+   "severity": "minor",
+   "where": "paragraph 6",
+   "what": "The coverage counts given are for 2025 worldwide (4 Gini values; 3 growth values), while the regional headcount discussed is for 2024; the count of the region's countries behind the 2024 headcount is not given. Run coverage on SI.POV.DDAY and state it."
+  }
+ ],
+ "of version": "877ac3413c569431"
+}
