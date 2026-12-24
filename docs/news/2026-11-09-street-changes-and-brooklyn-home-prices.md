@@ -1,0 +1,47 @@
+# Noetarium adds street-change studies and spatial analysis of Brooklyn home prices
+
+9 November 2026 · Research News
+
+**Summary:** Noetarium now evaluates street interventions in Melbourne and New York, models how nearby amenities relate to Brooklyn home prices, and designs surveys about proposed streets. The first studies reveal how missing baseline observations and neighbourhood dependence limit conclusions, offering practical lessons for collecting evidence before urban changes take place.
+
+Noetarium has added tools for investigating what urban changes accomplish and how people value the places around them. Two new commits bring studies of Melbourne developments and New York protected cycle lanes into its Urban Science Workbench, alongside spatial models of Brooklyn house sales and a tool for designing street-preference surveys.
+
+The first results show why those questions need careful comparisons. The street studies encounter too few suitable before-and-after observations to establish reliable effects. In Brooklyn, accounting for relationships between neighbouring prices changes how the model distributes the association between protected lanes and higher sale prices. Both studies are documented as draft research. [Development records: street changes](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/887e4b2295b39e876b453c8a8d17ef8b139b636b/development/decisions/0087-what-a-change-did-and-around-it.md), [housing and surveys](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/887e4b2295b39e876b453c8a8d17ef8b139b636b/development/decisions/0088-what-people-pay-for.md)
+
+![The workbench displaying Brooklyn home sales, coloured by differences between observed and model-predicted prices.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/887e4b2295b39e876b453c8a8d17ef8b139b636b/assets/gallery/demand-04-brooklyn.jpg)
+
+*The Brooklyn housing layer compares observed prices with model predictions. This screenshot uses 1,200 homes; the research results below use samples of 2,000. The view is labelled Lower Manhattan, while the selected sales record is Brooklyn. Image: Noetarium; geographic credits appear in the screenshot.*
+
+The street-change tool addresses a familiar difficulty in evaluating urban policy: an intervention can affect places beyond its immediate site. A new cycle lane may attract riders from parallel streets; a development may alter pedestrian traffic several blocks away. Nearby counters can therefore become unsuitable comparisons, even when the construction itself is elsewhere. This problem, known as spatial spillover, is addressed in established methods including Kyle Butts’s work on difference-in-differences estimation. [Methodological background](https://arxiv.org/abs/2105.03737)
+
+Noetarium measures distance along the street network and groups sensors into bands around completed developments or installed lanes. It compares changes in counts using two approaches, including one that uses sensors not yet reached by an intervention as the comparison group. The map displays intervention timing and individual counter histories; its accompanying panel reports estimates, uncertainty and how many counters were operating before the change.
+
+The Melbourne case combines 35 pedestrian counters with records of 87 major developments completed between 2010 and 2019. Under the study’s main distance bands, only one counter first enters the closest band, within 200 metres. Most are first reached by a development farther away. The regression estimates a 13% decline within 200 metres, but its 95% interval ranges from a 36% decline to a 17% increase. Narrowing the band changes the sign of the estimate, which still rests on very few counters. [Street-change study](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/887e4b2295b39e876b453c8a8d17ef8b139b636b/research/experiments/2026-11-09-street-changes/README.md)
+
+New York presents another obstacle. Its case includes 56 bicycle counters and protected-route installation records spanning 2013–2026. Under the main exposure bands, all but one counter eventually falls within 1.5 kilometres of an intervention. Many counters also began operating after nearby lanes were installed, leaving little evidence of conditions beforehand.
+
+The regression’s estimate within 100 metres is approximately a doubling of counts, but the 95% interval extends from a 5% decline to a 320% increase. Comparisons against sensors not yet reached are unavailable for the inner bands under the main specification and unstable under alternatives. The study therefore cannot establish that the lanes doubled cycling, nor that developments had no effect on walking.
+
+![Charts showing how many counters entered each distance band and how many were already operating before entry.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/887e4b2295b39e876b453c8a8d17ef8b139b636b/assets/gallery/changes-01-identification.jpg)
+
+*Purple bars identify counters recording before their first entry into a distance band. The main specifications leave only one counter never reached in New York, and only one entering Melbourne’s closest band. Image: Noetarium; sources: City of Melbourne, NYC DOT and Overture Maps.*
+
+For future evaluations, that limitation has a practical implication: monitoring needs to begin before construction, with comparison locations selected to account for possible spillovers. The software makes those gaps visible beside the estimates. Its shared analysis serves both cities through separate data recipes, creating a basis for additional cases such as station openings or environmental interventions, once suitable records are available.
+
+The housing study approaches urban value through transactions. It uses 2025 Brooklyn sales of one-, two- and three-family homes from New York City’s Department of Finance, retaining 5,473 records after filtering. Models fitted to samples of 2,000 homes relate prices to building characteristics and proximity to subway stations, parks, protected lanes and Grand Central Terminal. The city publishes annual sales records containing building type, area and other property information. [City sales source](https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page), [study methods](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/887e4b2295b39e876b453c8a8d17ef8b139b636b/research/experiments/2026-11-09-what-homes-pay-for/README.md)
+
+In the first sample, ordinary least squares associates a protected lane within 300 metres with prices about 21% higher, after accounting for the included characteristics. A spatial lag model, which incorporates relationships between neighbouring prices, gives a direct association of about 7%, with a 95% interval of roughly 2% to 13%. A spatial error model gives about 5%, with an interval that includes zero.
+
+The distinction between direct and total estimates matters. Including the lag model’s modelled feedback through neighbouring prices brings its total association back to approximately 21%. The result is therefore more complicated than saying that spatial modelling simply removes two-thirds of a lane’s value. Different models allocate the observed pattern differently; none establishes how much building a lane would cause a particular home’s price to rise.
+
+Across three samples and alternative definitions of neighbours, the direct lag-model estimate remains around 7–11%, compared with 21–25% under ordinary least squares. The study uses one year of sales and straight-line distances. Unmeasured neighbourhood advantages may still explain part of the association, so these estimates cannot be read as residents’ measured willingness to pay.
+
+To investigate preferences more directly, a second layer designs surveys in which people choose among proposed streets with different combinations of protected lanes, trees, additional travel time and a levy. Users can generate and download choice cards, and calculate model-based respondent requirements for a chosen level of precision. The current demonstration uses assumed preferences; it contains no collected public responses. Its monetary values and sample-size calculations are conditional on those assumptions. [Survey tool](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/887e4b2295b39e876b453c8a8d17ef8b139b636b/applications/urban-science-workbench/plugins/demand/README.md)
+
+These capabilities extend three reusable libraries: peira handles interference and survey design, tyche supplies spatial regression, and nomos adds models of choices among alternatives. The work could support a fuller research cycle: plan measurements before a change, compare outcomes afterwards, and ask residents about alternatives that have not yet been built.
+
+For communities and planners, the value is a clearer account of what the evidence supports. A busy cycle lane does not reveal its own before-and-after effect, and an expensive neighbourhood does not isolate the value of one amenity. Making those distinctions visible can help cities decide what to measure next—and make public claims about urban investment easier to examine.
+
+**Author:** Wanhong Huang  
+**Editor:** Wanhong Huang  
+**Contact:** [huangwanhong@serendip.ngo](mailto:huangwanhong@serendip.ngo)

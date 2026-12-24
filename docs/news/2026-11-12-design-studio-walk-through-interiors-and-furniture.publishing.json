@@ -1,0 +1,16 @@
+{
+  "title": "Design Studio lets users furnish rooms, walk through them and check clearances",
+  "slug": "design-studio-walk-through-interiors-and-furniture",
+  "date": "2026-11-12",
+  "summary": "Noetarium’s Design Studio combines editable furniture, an eye-level walk-through and calculations of the space needed to use a room. Users can move and resize pieces, change upholstery and import models while inspecting clearance conflicts and routes from doors. The interior tools connect visual design with explicit, adjustable assumptions about movement and use.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ac0f7c344486b97fa61645c41b3dc4afef8e52cb/assets/gallery/design-studio-07-the-living-room.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure, MIT licence. Rendered example interior with the project's own furniture models and procedural textures; not a photograph or a measured lighting study.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "16783b81eda9a60964ef04d2128f425bd62843db",
+  "reviewed_commit": "ac0f7c344486b97fa61645c41b3dc4afef8e52cb",
+  "coverage_type": "Companion feature on the same Design Studio release",
+  "related_article_slug": "design-studio-floor-plans-furniture-and-street-sunlight"
+}

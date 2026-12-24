@@ -1,0 +1,63 @@
+{
+  "title": "Noetarium Examines Employment and the Allocation of Training Opportunities",
+  "slug": "noetarium-examines-employment-and-the-allocation-of-training-opportunities",
+  "date": "2026-12-19",
+  "summary": "New analyses of American employment experiments examine how access to training affects earnings estimates and how limited training places might be distributed among eligible applicants.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-earnings-bounds.png",
+  "cover_image_local_path": "assets/2026-12-19-matter-earnings-bounds.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Employment selection in the National Job Corps Study and allocation of scarce training places in the National Supported Work demonstration.",
+  "source_branch": "chemistry-waves",
+  "previous_reviewed_commit": "6417ddcb5b94553e4d5ecef5cf23d3a5014058b8",
+  "reviewed_commit": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+  "covered_commits": [
+    "e61818c3bf12385d5117fc1e13a52ba1065913e6",
+    "dc10eb9a0070710855943fc9202a324c287c3aa5",
+    "796b25213894a49b7943988ff43bf44dcba048d3",
+    "4926511f793b28725629059949bd49cccd005810"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "assets/gallery/matter-earnings-bounds.png",
+      "source_revision": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+      "sha256": "240412799d31fe02d6d3a6f1dc2f8bd156281d4b4648268b5973655c761f94ad",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-earnings-bounds.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 131739,
+      "url_verified_on": "2026-12-19",
+      "width": 1800,
+      "height": 990,
+      "local_path": "assets/2026-12-19-matter-earnings-bounds.png",
+      "alt": "Estimated earnings effects under different assumptions about employment and programme assignment",
+      "caption": "National Job Corps Study records from the causalweight data collection. The comparison uses an illustrative weighting scheme and earnings cap.",
+      "placement": "Article",
+      "gallery_section": "68.57"
+    },
+    {
+      "source_path": "assets/gallery/matter-training-rule.png",
+      "source_revision": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+      "sha256": "a39d58caef53fba26abc63681fdc32300c17bc2e7f3ccc4e2ab56b54649962ba",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-training-rule.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 156357,
+      "url_verified_on": "2026-12-19",
+      "width": 1800,
+      "height": 990,
+      "local_path": "assets/2026-12-19-matter-training-rule.png",
+      "alt": "Estimated earnings under alternative allocation rules for limited training opportunities",
+      "caption": "Experimental records from Rajeev Dehejia’s National Supported Work collection. Earnings are expressed in 1982 dollars.",
+      "placement": "Article",
+      "gallery_section": "68.51"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-19-noetarium-examines-employment-and-the-allocation-of-training-opportunities.html",
+  "notes": "The Job Corps comparison uses weekly earnings capped at $500. The independent allocation exercise uses annual earnings in 1982 dollars and a $20,000 cap."
+}

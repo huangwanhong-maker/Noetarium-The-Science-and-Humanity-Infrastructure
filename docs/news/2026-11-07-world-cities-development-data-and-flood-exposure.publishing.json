@@ -1,0 +1,14 @@
+{
+  "title": "Noetarium adds global 3D city mapping, flood exposure and travel-time analysis",
+  "slug": "world-cities-development-data-and-flood-exposure",
+  "date": "2026-11-07",
+  "summary": "Noetarium’s Urban Science Workbench now connects a globe-scale map with on-demand city buildings, development indicators and tools for studying flood exposure and travel times. Examples in Kathmandu, Freetown and Melbourne show how open data can support urban research, while distinguishing recorded information from estimated heights, simplified journeys and modelled risk.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/79b945633b81e4c59624c21b4f6abf59554322d7/assets/gallery/urban-world-01-kathmandu.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure. Kathmandu workbench rendering; recorded and estimated heights distinguished. Underlying map sources: Overture Maps Foundation; OpenStreetMap contributors; Google Open Buildings; Microsoft; JRC GHS-BUILT-H; Mapzen; ETOPO 2022; EOX Sentinel-2 cloudless; NASA Black Marble.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "3e9f46349ee19ef93afcf326a9a52b1437330d7d",
+  "reviewed_commit": "79b945633b81e4c59624c21b4f6abf59554322d7"
+}

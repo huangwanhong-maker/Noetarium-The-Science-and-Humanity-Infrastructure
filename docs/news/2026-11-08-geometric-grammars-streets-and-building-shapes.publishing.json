@@ -1,0 +1,18 @@
+{
+  "title": "Noetarium learns street patterns, generates layouts and analyses building shapes",
+  "slug": "geometric-grammars-streets-and-building-shapes",
+  "date": "2026-11-08",
+  "summary": "Noetarium’s new Geometric syntax tool identifies repeated street patterns, reconstructs their organisation and generates alternative networks. It also analyses blocks and building footprints as arrangements of triangles. Powered by the new syntaxis library, the update makes learned rules and parsing steps visible, while documenting limits in geometric matching, data coverage and interpretation.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/7a23ac45a6af170617eaa286a0186874bd8caa68/assets/gallery/syntax-01-derivation.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure. Melbourne street-grammar demonstration; coloured columns mark rule instances, not proposed buildings. Geographic sources: Overture Maps Foundation, OpenStreetMap contributors, Google Open Buildings, Microsoft, JRC GHS-BUILT-H, EOX Sentinel-2 cloudless, NASA Black Marble, Mapzen terrain and ETOPO 2022.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "4702b286d40bc536dcfeaad276d70a79f6b1cb1f",
+  "reviewed_commit": "7a23ac45a6af170617eaa286a0186874bd8caa68",
+  "reviewed_submodules": {
+    "syntaxis": "5cb14015f294ab654314a1bff9fda2e888cc2685",
+    "physis": "e967d58261ed8982617805277907dbfe4bde5c57"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Noetarium Adds Urban Resilience Tools and Groups at Every Scale",
+  "slug": "noetarium-adds-urban-resilience-tools-and-groups-at-every-scale",
+  "date": "2026-12-03",
+  "summary": "Noetarium has added research tools for studying urban network growth, water resilience and warning signals across coupled systems. The update connects reusable mathematical foundations with tools for comparing infrastructure choices, tracing different kinds of value and testing competing explanations. Koinonia also gains nested groups, charter amendments and a redesigned civic interface, extending how people and agents can organise shared work.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Urban graph grammars and context-sensitive network growth; hydroclimatic diagnostics and water intervention portfolios; multivariate warning-marker discovery; value circulation; nested groups, charter amendments and local Koinonia startup",
+  "previous_reviewed_commit": "7ebff169ae33d5090f1cf4da334d2fd88dcba419",
+  "reviewed_commit": "fb45d8e6173e43435d1fba5f459d56c4bc336a91",
+  "covered_commits": [
+    "0c5b8f005b8d9187b85e47696bc1afeb18d60de9",
+    "15450833ae20c335a44a78aa42a78a4323f2eb30",
+    "d405a058a1339e19a6b39067426770cdd69b1a51",
+    "95dd4924f57e95e9f34f9387d39bd1796b0a1cfb",
+    "99cff67a644a301b46d4c9552535df9b988a20f6",
+    "9c9fcb2ca6ed0f445f42f2e3a312fb330df7a263",
+    "927292e01e8f9025eeda0c03068dd901e5b5b095",
+    "fb45d8e6173e43435d1fba5f459d56c4bc336a91"
+  ],
+  "publication_status": "prepared_unpublished",
+  "notes": "Selected capabilities from the eight committed updates on 3 December in Japan. The previous infrastructure article explicitly excluded the then-uncommitted PSR, groups and Koinonia changes. Local proposed ADR 0205 and unrelated worktree changes are excluded. Simulations, research machinery and the rule-driven single-node group demonstration are described within their scope. No empirical municipal improvement, completed full-cohort discovery result or live deployment is asserted."
+}

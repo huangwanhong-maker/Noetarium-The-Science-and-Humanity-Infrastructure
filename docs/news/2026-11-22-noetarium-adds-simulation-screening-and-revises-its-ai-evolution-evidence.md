@@ -1,0 +1,56 @@
+# Noetarium adds simulation screening and revises its AI evolution evidence
+
+22 November 2026
+
+**Summary:** Noetarium has added a screen that reduced full economic-simulator calls from 488 to 420 or 337 in a constructed eight-place allocation task, with the same best score reported. Urban Studio now presents individual preferences beside pooled comparisons, and new forecast tests examine different kinds of predictive evidence. Alongside these tools, reviews of two draft papers prompted 13 corrections to the committed AI project-evolution record, including a misleading measure of textual change. The updates extend the research tools while clarifying what their evidence establishes.
+
+Noetarium's latest updates address two demands of computational research: exploring alternatives at an affordable cost and establishing what the results mean. A new allocation-search mechanism learns which costly economic simulations to omit. Revisions to the project's proposed AI evolution framework, meanwhile, correct interpretations that earlier numerical checks and readings had passed.
+
+The allocation example reports approximately 14% or 31% fewer full simulator calls while finding the same best score. The release also adds individual summaries of people's preferences in Urban Studio and statistical tests for comparing forecasts. Together, these changes make more of the evaluation process available for inspection. [Allocation release notes](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/1325f99d486341dcf498b41fb4796b9b8533580e/development/release-notes/2026-11-21.md)
+
+An allocation may specify both how much each place receives and the order of grants. To assess it, Noetarium's agent economy follows money through households, firms and trade. Repeating that calculation for every candidate can become the main expense of exploring alternatives.
+
+The new screening wrapper operates during the search. After an initial set of full simulations, it fits a Gaussian-process predictor to part of its recent history and calibrates prediction intervals on the rest. It updates the predictor as further evaluated candidates arrive. For a metric being minimised, a candidate is screened out when its entire predicted interval lies above the threshold set by the best observed values in that recent history. Other candidates receive a full evaluation, and every retained allocation carries a result from the economic simulator. [Screening design](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/1325f99d486341dcf498b41fb4796b9b8533580e/development/decisions/0142-the-stand-in-inside-the-search.md)
+
+The demonstration uses eight fictional places whose households spend according to their cash position. Claims can be met fully or partly, depending on the remaining fund and grant order. With the same search configuration and seed, the committed record reports:
+
+| Evaluation setup | Full economic-simulator calls | Fewer calls than the unscreened run | Observed interval coverage on evaluated candidates |
+|---|---:|---:|---:|
+| Unscreened | 488 | — | — |
+| Screening with a nominal 90% interval target | 420 | 68, about 14% | 91% |
+| Screening with a nominal 70% interval target | 337 | 151, about 31% | 83% |
+
+All three reported runs found the same best score. The screened runs begin with 48 full evaluations and refit after each 16 further successful evaluations. Predictor fitting also consumes computation, so fewer simulator calls do not establish an equivalent reduction in total runtime. [Constructed example and checks](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/1325f99d486341dcf498b41fb4796b9b8533580e/domains/allocation/evaluators/tests/check_screened.cpp)
+
+The interval targets also require care. Standard conformal-prediction guarantees rely on exchangeability: broadly, calibration and new examples must be comparable in their sampling conditions. An evolutionary search changes the candidates it proposes as it learns, so this release reports observed coverage rather than claiming the standard guarantee. Coverage is measured only where a prediction was followed by a full simulation; it cannot establish that no valuable screened-out alternative was missed. [Coverage assumptions](https://arxiv.org/abs/2202.13415)
+
+Screening currently concerns one selecting metric. A candidate that looks unpromising on it could still matter under another objective. Melbourne's existing care-fund case, which presents economic re-spending and a separate need-based value formula, therefore remains unscreened. Screening several objectives together is further work.
+
+Urban Studio's preference changes address a different loss of information: disagreement hidden by a pooled summary. The page now groups recorded choices by participant and fits individual preference strengths alongside the pooled result. It also counts repeated comparisons of the same pair and records whether a person favoured the same allocation, accounting for its left or right position. [Individual-comparison design](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/1325f99d486341dcf498b41fb4796b9b8533580e/development/decisions/0143-comparisons-read-person-by-person.md)
+
+A constructed software check illustrates the distinction: “Ada” chooses the same allocation when a pair is reversed, while “Ben” changes his choice. The display exposes that difference without weighting people by their consistency or deciding whose judgement should prevail. Pooled and individual fits remain separate from the allocation search's ranking. In a planning discussion, this could preserve competing priorities about local circulation, unmet need or distribution without turning those preferences into an automatic optimisation rule.
+
+Two forecast tests extend the statistical tools available for evaluating models. A Clark–West adjustment addresses comparisons in which a larger forecasting model contains a simpler one as a special case. Estimating extra parameters can add forecast noise even when they have no predictive value; the adjustment accounts for that effect in the comparison. [Clark and West's study](https://users.ssc.wisc.edu/~kdwest/publications/2000/Approximately%20Normal%20Tests%20for%20Equal%20Predictive%20Accuracy%20in%20Nested%20Models.pdf)
+
+A Giacomini–White test examines whether relative forecast losses can be predicted from information available when forecasts are made. This extends the question beyond average accuracy: one method may have an advantage under some circumstances and lose it under others. The release adds both routines to its statistical foundation, with constructed checks of their calculations and behaviour. [Giacomini and White's study](https://economia.uc3m.es/jgonzalo/teaching/PhdTimeSeries/GiacominiWhite.pdf)
+
+The separate revisions to Noetarium's AI project-evolution design show why scrutiny must extend beyond numerical reproduction. Two draft papers—one on the framework and another on the proposed “debt of generativity”—were each examined in a further session of the same model, with the underlying records available and the drafting session's conclusions withheld. The project reports 18 confirmed errors from each reading, three overlapping, giving 33 distinct errors. Thirteen also occurred in the committed design documents. These were internal model-assisted reviews, rather than external peer review. [Design revision record](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/1325f99d486341dcf498b41fb4796b9b8533580e/development/release-notes/2026-11-22.md)
+
+One correction changes the interpretation of an inheritance experiment. A language model copied structured instructions across generations under either a conservative copying rule or an instruction to rewrite every section and change two or three policies. The original account used a text-similarity ratio to describe how far descendants had moved from their founder.
+
+The revised analysis examines words retained in sequence and changes to numerals separately. In three six-generation lines produced by the lower-cost model under the rewriting instruction, descendants retained 61–82% of the founder's words while seven to nine of its ten numerals differed. Much of the wording persisted while numerical policies changed substantially: the rewriting instruction had been followed only partly. The new measures have limits too—moving a sentence affects the ordered-word measure, and counting numerals misses a policy written in words. [Prototype evidence and revised measures](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/1325f99d486341dcf498b41fb4796b9b8533580e/development/ideas/2026-11-20-a-generative-ecology-of-projects/prototypes/README.md)
+
+Saved instructions made that remeasurement possible without generating new agents. Other records were less complete. Chains in which code was repeatedly regenerated retained counts of words, lines and passed checks, but not the intermediate instructions or code. Claims about what those missing instructions explicitly contained are now described as inferences from the surviving checks.
+
+The formal and experimental accounts were narrowed as well. One proposition now concerns the joint law of observations and states a required hypothesis about earlier observations retaining their laws. Other claims about coordinated variation, research interests and repeated regeneration were restricted to what their arguments support. The record also discloses that climate classification was added after the first two software modules had been evaluated, and that headline results use a contract corrected in one tolerance. Two faulty classification functions are distinguished: one differed in its rule and the other returned a wrong name. [Detailed correction account](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/1325f99d486341dcf498b41fb4796b9b8533580e/development/ideas/2026-11-20-a-generative-ecology-of-projects/case-studies/README.md)
+
+The saved document-checking report matches all 131 quantitative sentences bound to results, and neither paper's reviewers found a number simply miscopied. The errors concerned what a measure represented, what a result established and which conditions applied. Numerical provenance remained useful, but it answered a narrower question than the reviews.
+
+For future scientific infrastructure, these updates suggest complementary tasks: reduce the cost of exploring alternatives, keep differing judgements visible, and preserve enough underlying material to question an interpretation later. Urban development and risk-management research could benefit from more affordable scenario comparisons and clearer accounts of uncertainty. Broader problem families, total computation costs, local behavioural records and outcome evidence will determine practical use. The AI evolution framework remains a preliminary design supported by small experiments.
+
+**Author:** Wanhong Huang
+
+**Editor:** Wanhong Huang
+
+**Contact:** [huangwanhong@serendip.ngo](mailto:huangwanhong@serendip.ngo)
+

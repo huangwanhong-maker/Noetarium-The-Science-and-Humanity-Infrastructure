@@ -1,0 +1,19 @@
+{
+  "title": "Noetarium adds street-change studies and spatial analysis of Brooklyn home prices",
+  "slug": "street-changes-and-brooklyn-home-prices",
+  "date": "2026-11-09",
+  "summary": "Noetarium now evaluates street interventions in Melbourne and New York, models how nearby amenities relate to Brooklyn home prices, and designs surveys about proposed streets. The first studies reveal how missing baseline observations and neighbourhood dependence limit conclusions, offering practical lessons for collecting evidence before urban changes take place.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/887e4b2295b39e876b453c8a8d17ef8b139b636b/assets/gallery/demand-04-brooklyn.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure. Brooklyn housing-model demonstration using 1,200 sampled sales. Sales: NYC Department of Finance; subway stations: MTA; parks: NYC Parks; protected routes: NYC DOT. Geographic sources credited in the screenshot include OpenStreetMap contributors, Overture Maps Foundation, Google Open Buildings, Microsoft, JRC GHS-BUILT-H, EOX Sentinel-2 cloudless, NASA Black Marble, Mapzen and ETOPO 2022.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "e7dc11f9c52e8185accc7dd235cf8d0389698f71",
+  "reviewed_commit": "887e4b2295b39e876b453c8a8d17ef8b139b636b",
+  "reviewed_submodules": {
+    "peira": "813c4a48fd61beb4f596a9812bf741b433a3e19a",
+    "tyche": "930563699c55e5b865af05db957a708e24cea4c9",
+    "nomos": "678e98a41525e2bc359c85409026b80a958a026e"
+  }
+}

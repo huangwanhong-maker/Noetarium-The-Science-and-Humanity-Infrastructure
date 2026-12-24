@@ -1,0 +1,22 @@
+{
+  "title": "Noetarium Adds Emerging Computing Workbench for Physical Computing Research",
+  "slug": "noetarium-adds-emerging-computing-workbench-for-physical-computing-research",
+  "date": "2026-12-11",
+  "summary": "Noetarium has added the Emerging Computing Workbench, bringing 134 experiments across 18 families of physical computing into one interface. Researchers can test model claims and trace the estimated energy of a result through converters, controllers, cooling and other supporting systems. Hardware models describe devices in their thermal environments, with editable assumptions, uncertainty ranges and explicit records of missing costs.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Physical-computing simulator expansion under proposed ADR 0218; the Emerging Computing Workbench, introduced as Energeia under ADR 0223 and renamed under ADR 0224; eleven-stage energy accounts, model checks, declared digital comparisons, hardware systems, component presets and parameter sweeps",
+  "previous_reviewed_commit": "db6e24fe3d6348968efe463a4859ca402d049d6d",
+  "reviewed_commit": "7547ec7dcbd123276fb29cbc4f358e12fcf4462d",
+  "covered_commits": [
+    "c506960eb68859f21d7fd3fc88a593f438d222d7",
+    "8964569ce683e651188a6eb694f442222c2891a2",
+    "7547ec7dcbd123276fb29cbc4f358e12fcf4462d"
+  ],
+  "publication_status": "prepared_unpublished",
+  "notes": "Covers three new commits since the 6 December news. Claims use committed sources and the application's current name. The 134 experiments span different tasks, without establishing a common-task ranking. Energy figures are model estimates or declared inputs, with missing stages retained; verification and repetitions are accounted from declared parameters. Exactness concerns bounds within a stated model, with enclosures for competing parameter effects. Component catalogues supply 125 presets, not 125 locally measured devices; detailed hardware examples cover three systems. Existing manuscripts are inputs to the simulations, not new publication announcements. No software run, hardware measurement, external publication, code edit, commit or push accompanies this news package."
+}

@@ -1,0 +1,49 @@
+# Noetarium Expands Astronomy Tools and Molecular Research
+
+**Summary:** Noetarium has added tools for searching stellar brightness records, modelling compact stars and designing orbits. New molecular studies examine how geometric grammars represent and generate molecular structures, while a committed physical-computing study traces how supporting equipment and accuracy requirements affect energy comparisons. The update also records the first foundations of a proposed climate-computing platform.
+
+**17 December 2026**
+
+Noetarium has expanded its astronomy and navigation libraries, connecting searches for planets in telescope records with models of stars, black holes and motion through the Solar System. The additions, committed between 15 and 17 December, accompany molecular-grammar studies and the computational record behind the project's earlier work on physical-computing energy.
+
+The planet-search tools work with NASA Kepler light curves: records of how a star's measured brightness changes over time. A planet passing in front of its star can produce a small, repeated dip. The new pipeline reads the archive's FITS files, removes slow brightness trends while preserving short dips, searches for periodic events and subjects each signal to nine diagnostic tests. Each test retains its reason for accepting, rejecting or leaving a signal undecided.
+
+![Kepler-10's observed brightness, its flattened light curve and two recovered periodic transit signals.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/assets/gallery/planets-01-kepler-10.jpg)
+
+*Kepler-10's observed brightness, the flattened series and two periodic dips recovered by the search. Kepler-10 was used while the method was developed; this illustrates recovery of known planets. Source: NASA Kepler/MAST data; Noetarium analysis.*
+
+The study records successive trials, with changes prompted by one trial assessed on fresh stars in the next. In the third trial, the updated method recovered all 14 catalogue-confirmed planets within the searched range of 0.5 to 60 days on ten previously unused planet-host stars. It missed one unconfirmed candidate. Two eclipsing binary systems also passed in the companion sample of ten binaries, showing that the tests still admit false positives. A passing signal remains a candidate requiring further evidence. Brightness alone cannot reliably distinguish a planet from some eclipses involving a nearby, fainter star; pixel-position diagnostics remain further work. [Transit study and trial record](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/research/experiments/2026-12-15-planets-crossing-their-stars/README.md).
+
+Artificial transits added to an observed light curve provide a separate test of what the search misses. The Kepler-10 experiment varies the injected planet's radius, orbital period and path across the star. Recovery falls for smaller planets, longer periods and grazing passages. These results describe the selected star and search settings: Kepler-10 is bright and quiet, making its light a relatively favourable test case.
+
+![Recovery rates for artificial transits added to Kepler-10's light curve, arranged by orbital period and planet radius.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/assets/gallery/planets-04-missed.jpg)
+
+*Artificial transits added to Kepler-10's observed light show the share found in each period and radius cell, with 50 injections per cell and Wilson uncertainty intervals. The results describe this star and the declared search settings. Source: Noetarium analysis of NASA Kepler/MAST data.*
+
+The astronomy expansion also introduces models of white dwarfs and neutron stars in equilibrium under specified descriptions of matter. A grey-atmosphere calculation models how a star's brightness changes towards its visible edge, providing a connection to transit modelling. Black-hole routines calculate shadow geometry and compare its scale with published ring measurements for M87* and Sagittarius A*. These are calculations using established models and existing observations. The shadow calculation does not reconstruct the emission that produces an observed ring. [Astrophysics design and limitations](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/development/decisions/0251-astrophysics-begun-stars-black-holes-and-the-grey-surface.md).
+
+The latest navigation additions move beyond locating an existing satellite. Researchers can design satellite orbits, calculate visibility from the ground, examine close approaches and fit an orbit to tracking measurements. Other routines evaluate transfers between planets, search tours using planetary flybys and calculate trajectories near the Earth and Moon. Shared numerical, mechanics and statistical methods sit beneath these applications, allowing trajectory calculations and their sensitivities to use the same underlying models.
+
+The orbit tools remain research libraries. Atmospheric density omits changes associated with solar activity, tides are absent, and comparisons with an operational flight-dynamics system remain outstanding. Numerical agreement between connected trajectory segments measures the solver's consistency within its model; it does not establish the accuracy of a physical flight prediction. [Astrodynamics scope and checks](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/development/decisions/0254-astrodynamics.md).
+
+In molecular science, new code reads and writes molecular structures and expresses them as words built by joining edges, triangles and tetrahedra. A grammar can then learn which additions tend to follow others. The study uses QM9, ZINC250k and MOSES to examine how much information the grammar needs when it knows the preceding construction, ring spans, remaining valence and molecule size.
+
+For molecules reserved for evaluation in MOSES, adding this context reduced the average coding cost from 82.1 to 42.9 bits per molecule. The accompanying plot presents the same progression in bits per atom across all three collections. Shorter codes indicate that the fitted grammar assigns greater probability to the structures in the evaluation set.
+
+![Coding cost on held-out molecular structures falls as the grammar gains parent, span, valence and size context, with separate curves for QM9, ZINC250k and MOSES.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/research/experiments/2026-12-03-grammar-of-molecules/figures/ladder.png)
+
+*Average coding cost in bits per atom on held-out molecules as structural context is added. “Room” denotes remaining valence, and “size” records how many atoms have already been written. Source: Noetarium's molecular-grammar study.*
+
+Valence constraints also improved generation: every completed constrained draw passed RDKit's validity check, although some attempts remained unfinished. The representation has limits, including some cage structures and molecules beyond its current graph-width coverage. An additional oriented reading distinguishes stereochemical configurations that the structural word alone merges. [Molecular study and stored results](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/research/experiments/2026-12-03-grammar-of-molecules/README.md).
+
+The project has also committed the scripts and stored results behind *From the Primitive to the Wall Plug*, extending the evidence available for the Emerging Computing Workbench announced on 11 December. Its model accounts show how controllers, standby power, accuracy requirements and the chosen digital reference can change an apparent energy advantage. The comparisons depend on declared parameter ranges, predominantly assumptions, and reference processors at 45 nm. They provide conditional model comparisons rather than measurements of physical devices. [Physical-computing study record](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/research/experiments/2026-12-11-from-the-primitive-to-the-wall-plug/README.md).
+
+A proposed climate-computing programme builds on those findings. It would place an emerging computing substrate inside a climate model, assess the coupled model's accuracy and long-run statistics, and compare environmental costs at matched performance. Initial supporting methods include emulation of lower-precision arithmetic, comparisons between sampled distributions and Lorenz-96 models. The coupled platform and its measurement programme remain under development. [Climate-computing design](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/development/ideas/2026-12-12-emerging-computing-for-the-climate.md).
+
+Further additions preserve the data sources behind language-in-place analyses, record earlier ideas and prototypes for evolving project grammars and the persistence of generativity, and update the neuroscience reference used by a quantum spiking model. The new scientific modules and studies remain drafts awaiting the author's review. Their immediate contribution is a set of inspectable methods and research records that others can examine, reproduce and challenge.
+
+**Author:** Wanhong Huang
+
+**Editor:** Wanhong Huang
+
+**Contact:** [huangwanhong@serendip.ngo](mailto:huangwanhong@serendip.ngo)

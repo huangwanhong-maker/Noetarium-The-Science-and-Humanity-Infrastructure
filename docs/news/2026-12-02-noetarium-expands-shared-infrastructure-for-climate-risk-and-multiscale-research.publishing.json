@@ -1,0 +1,21 @@
+{
+  "title": "Noetarium Expands Shared Infrastructure for Climate Risk and Multiscale Research",
+  "slug": "noetarium-expands-shared-infrastructure-for-climate-risk-and-multiscale-research",
+  "date": "2026-12-02",
+  "summary": "Noetarium has expanded its reusable scientific infrastructure with tools for studying change across scales, reinforcing feedback loops, climate tipping and adaptation delays. New mathematical foundations connect with climate and humanitarian research modules through C++ and Python interfaces. The update also strengthens tests of criticality and competing explanations, supporting research that makes model assumptions, uncertainty and the consequences of interventions easier to examine.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Shared infrastructure: Klimax multiscale, norm-inference, memory and feedback-cycle methods; Ploke criticality and multilayer-network extensions; climate and humanitarian research composition; C++ implementations and Python interfaces",
+  "previous_reviewed_commit": "3c904d49d1cbacd430765b5678acdd32c6f1a6b4",
+  "reviewed_commit": "7ebff169ae33d5090f1cf4da334d2fd88dcba419",
+  "covered_commits": [
+    "bc4411d6cd5637692d3952b8c7278afd01660792",
+    "7ebff169ae33d5090f1cf4da334d2fd88dcba419"
+  ],
+  "publication_status": "prepared_unpublished",
+  "notes": "Infrastructure coverage within the two commits, not an exhaustive account of every changed file. The November 30 Phainein/Ploke working-tree article supplies prior coverage context. Uncommitted PSR, groups, Koinonia and community work is outside this commit-grounded article. No live deployment, empirical policy benefit, operational forecast improvement, legal validity or guarantee against misuse is asserted."
+}

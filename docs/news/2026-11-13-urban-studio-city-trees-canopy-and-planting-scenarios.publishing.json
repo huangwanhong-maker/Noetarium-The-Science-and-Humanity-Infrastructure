@@ -1,0 +1,19 @@
+{
+  "title": "Urban Studio links city tree inventories with canopy maps and planting scenarios",
+  "slug": "urban-studio-city-trees-canopy-and-planting-scenarios",
+  "date": "2026-11-13",
+  "summary": "Noetarium’s new Urban Studio brings tree diversity, canopy cover, carbon estimates and planting scenarios into one project workspace. Its Melbourne example combines public records with explicit modelling assumptions, showing how canopy varies around homes and how the survival of young trees affects a simulated forest’s future.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ea03ce3b879716d5f7113352f6c200154d258071/assets/gallery/urban-studio-01-the-forest.jpg",
+  "cover_image_credit": "Screenshot: Noetarium, MIT licence. Underlying Urban Forest and CLUE data: City of Melbourne, CC BY 4.0.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "45ca08d1fde953a59c4be85103ea4da4384f7dd2",
+  "reviewed_commit": "ea03ce3b879716d5f7113352f6c200154d258071",
+  "covered_commits": [
+    "5cf639fcbe859109a38afa3d16f6f03b3e318322",
+    "ea03ce3b879716d5f7113352f6c200154d258071"
+  ]
+}
+

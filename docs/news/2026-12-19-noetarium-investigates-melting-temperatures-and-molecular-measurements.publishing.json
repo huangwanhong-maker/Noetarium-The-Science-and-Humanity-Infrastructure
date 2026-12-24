@@ -1,0 +1,63 @@
+{
+  "title": "Noetarium Investigates Melting Temperatures and Molecular Measurements",
+  "slug": "noetarium-investigates-melting-temperatures-and-molecular-measurements",
+  "date": "2026-12-19",
+  "summary": "A thermochemical calculation reproduced the melting temperature of vanillin to within a tenth of a kelvin. The same adjustment increased uncertainty in the energy required to melt the compound.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-melting-fit.png",
+  "cover_image_local_path": "assets/2026-12-19-matter-melting-fit.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Thermochemical inference for vanillin and phase equilibrium in bismuth–tin alloys.",
+  "source_branch": "chemistry-waves",
+  "previous_reviewed_commit": "6417ddcb5b94553e4d5ecef5cf23d3a5014058b8",
+  "reviewed_commit": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+  "covered_commits": [
+    "b161f64c9b489f3e6ff1e838e1f991ac84b3c952",
+    "a798e93cd965131cb105bfaea11d7872fe3048b5",
+    "53436878223ee648e6aa31fa779d310a9b5536c6",
+    "dc10eb9a0070710855943fc9202a324c287c3aa5"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "assets/gallery/matter-melting-fit.png",
+      "source_revision": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+      "sha256": "3a4f5868b6a0bf9509850de6b3bacc353e0b577c6b05225a6689d1aa2938a581",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-melting-fit.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 119306,
+      "url_verified_on": "2026-12-19",
+      "width": 1800,
+      "height": 990,
+      "local_path": "assets/2026-12-19-matter-melting-fit.png",
+      "alt": "Thermochemical estimates of the melting temperature and enthalpy of fusion of vanillin",
+      "caption": "Experimental measurements from Almeida and colleagues through NIST ThermoML. The dashed lines indicate measurements withheld from the fit.",
+      "placement": "Article",
+      "gallery_section": "64.13"
+    },
+    {
+      "source_path": "assets/gallery/matter-alloy-heat.png",
+      "source_revision": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+      "sha256": "1786b11e574907ebb6d522c3da467187b8e9733a2d290428b7b0dd6519e4738d",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-alloy-heat.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 197056,
+      "url_verified_on": "2026-12-19",
+      "width": 1800,
+      "height": 990,
+      "local_path": "assets/2026-12-19-matter-alloy-heat.png",
+      "alt": "Measured and calculated thermal responses of tin and bismuth mixtures",
+      "caption": "Experimental data from Božinović and colleagues and the NIST assessment of bismuth and tin.",
+      "placement": "Article",
+      "gallery_section": "64.12"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-19-noetarium-investigates-melting-temperatures-and-molecular-measurements.html",
+  "notes": "The two withheld vanillin measurements and the alloy heating data provide separate checks on the fitted models."
+}

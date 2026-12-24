@@ -1,0 +1,20 @@
+{
+  "title": "Koinonia Adds Personal Keys Shared Value and a Visual History",
+  "slug": "koinonia-adds-personal-keys-shared-value-and-a-visual-history",
+  "date": "2026-12-03",
+  "summary": "Noetarium has extended Koinonia so several people can participate from their own devices, start agents from their households and inspect relations between groups. A new tool calculates how jointly created value would be shared under each group's charter. The Record view connects admitted actions, refused requests and observations in a visual history, with access determined by the reader.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Koinonia personal access keys, household agent controls and group relations; charter-governed calculations of jointly created value; a shared event record and symbolic spin spacetime with reader-specific views",
+  "previous_reviewed_commit": "fb45d8e6173e43435d1fba5f459d56c4bc336a91",
+  "reviewed_commit": "a4375d71cfc1b20923ebc59d4fe5f9371fd826f2",
+  "covered_commits": [
+    "a4375d71cfc1b20923ebc59d4fe5f9371fd826f2"
+  ],
+  "publication_status": "prepared_unpublished",
+  "notes": "Covers the new 3 December Koinonia commit following the earlier urban-resilience and nested-groups article. Claims use committed source files, excluding unrelated worktree changes. The hall's equal/proportional division options are distinguished from additional domain/API methods. Allocations are calculations, not payments. The bakery is an invented automated example. The model pathway uses stand-in tests; no successful live model run is asserted. Record coverage is one node, with symbolic event/relation labels and access determined by the reader."
+}

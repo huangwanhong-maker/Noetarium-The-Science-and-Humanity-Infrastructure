@@ -1,0 +1,18 @@
+{
+  "title": "A stalled AI research run exposes gaps in authority and review",
+  "slug": "a-stalled-ai-research-run-exposes-gaps-in-authority-and-review",
+  "date": "2026-11-28",
+  "summary": "A recorded Koinonia completion run with 200 AI agents delivered sections but produced no reviews at its documented checkpoint. Missing operational stewardship, an unmet rule requiring a reviewer from another provider, and unanswered questions prevented the workflow from advancing. The incident separates model activity from accepted research and identifies the authority, access and monitoring conditions that recovery needs to demonstrate.",
+  "cover_image_url": "",
+  "cover_image_credit": "",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "8bdd29a0628617c8cfd4e65ce00add6105129449",
+  "reviewed_commit": "d15dc350aae062d81c1121ff9e88e6874f19c0ef",
+  "included_commits": ["308755d4f22ffb2c7b405e482ed57f257048cd7e", "d15dc350aae062d81c1121ff9e88e6874f19c0ef"],
+  "series_order": 4,
+  "publication_status": "prepared_unpublished",
+  "incident_checkpoint": "2026-11-28T11:49:00+09:00"
+}

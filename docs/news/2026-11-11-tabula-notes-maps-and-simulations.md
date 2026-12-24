@@ -1,0 +1,47 @@
+# Noetarium introduces Tabula, a research board linking notes, maps and simulations
+
+11 November 2026 · Research News
+
+**Summary:** Noetarium has introduced Tabula, a visual workspace that connects notes and assumptions with calculations, maps and simulations. Its first plug-ins support market analysis, research planning, historical timelines and models of adoption. The aim is to keep the reasoning behind a result visible, alongside the data and methods used to produce it.
+
+Noetarium has added a new application for organising the reasoning around scientific and practical questions. Called Tabula, it places notes, evidence, formulas, maps and model outputs on a shared visual canvas. A number written as an assumption can feed a calculation; a Python module can read that assumption and return a table, figure or explanatory note beside it.
+
+Committed on 11 November, Tabula began with a request for market-analysis tools. Its design developed into a general-purpose board, with market analysis supplied as one plug-in alongside research, three-dimensional geography, agent-based simulation and history. The application is separate from the Urban Science Workbench, while reusing Noetarium’s data and visualisation infrastructure. [Development record](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/b1d099724944705b52bb434048e5a9f4a077fdc7/development/decisions/0090-a-board-for-thought.md)
+
+The central idea is to keep analytical decisions close to the results they shape. Notes can identify an observation and its source, an assumption, a question, a decision or a risk. Links describe relationships such as “supports” and “contradicts”. Researchers can place competing hypotheses beside the observations relevant to them, then add a method for distinguishing between the alternatives. Those relationships record the user’s judgement; the board does not establish whether a claim is true.
+
+The canvas also supports images, regions, freehand sketches and layers that can be hidden, locked or faded. Notes can be arranged as trees or grids. Plans written as short lines become Gantt charts with task dependencies and a critical path, while dated events become timelines. Boards can be saved locally and exported as JSON files or PNG images. [Application documentation](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/b1d099724944705b52bb434048e5a9f4a077fdc7/applications/tabula/README.md)
+
+![Tabula’s market-size board, with assumptions on coloured notes and three calculated figures beside them.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/b1d099724944705b52bb434048e5a9f4a077fdc7/assets/gallery/board-01-market-size.jpg)
+
+*The market-size template connects quantities on notes to formulas and displays the assumptions behind each result. Every input in this example is a placeholder, including the values producing the displayed 8.64 million annual total. The drawing around that figure is a freehand annotation. Image: Noetarium.*
+
+One distinctive feature is the connection between prose and calculation. Writing `share = 3% [2%, 5%]` defines a central value and a range. A formula can then refer to `share` by name. Changing the note updates the board’s formula results, and each calculated figure lists the underlying quantities on which it depends.
+
+The ranges are propagated using interval arithmetic. They describe what the entered bounds allow, rather than statistical confidence levels or measured probabilities. The implementation can produce conservative ranges when the same uncertain quantity appears more than once, and units are currently labels rather than checked dimensions. This makes the feature useful for exploring assumptions while leaving their justification with the analyst. [Calculation implementation](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/b1d099724944705b52bb434048e5a9f4a077fdc7/visualization/js/board/quantities.js)
+
+Market analysis supplies the first substantial example. Its twelve templates include market sizing, competitor analysis, positioning, a buyer’s journey and planning a market entry. Four Python modules bring in economic indicators, estimate market potential under stated assumptions, group similar records using k-means clustering, and locate businesses in Melbourne.
+
+The economic demonstration uses the project’s World Bank data for 204 economies in 2023. Its market-potential calculation combines population with an assumed adoption share, GDP per person and an assumed spending share. The result is a scenario built on those inputs. GDP per person is an economy-wide measure, not observed household spending, so the resulting totals cannot establish demand for a particular product. [Market-potential module](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/b1d099724944705b52bb434048e5a9f4a077fdc7/applications/tabula/plugins/market-analysis/modules/potential.py)
+
+The geographic examples work at a different scale. A demonstration maps 1,677 cafés and restaurants recorded in the City of Melbourne’s 2024 Census of Land Use and Employment. A separate 3D card places records over the city’s buildings, with column height and colour controlled by table fields. This allows an analyst to place questions about location beside the mapped establishments, although their distribution alone does not show unmet demand or explain business performance. [Gallery and data descriptions](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/b1d099724944705b52bb434048e5a9f4a077fdc7/docs/gallery.md)
+
+The simulation plug-in adds a way to examine how assumed behaviour changes a result. Its first model places potential adopters on a lattice. At each step, a simulated individual may adopt independently or through the influence of earlier adopters. Users can choose whether that influence comes from eight neighbours or the whole population, then replay a run beside a chart of adoption over time.
+
+The demonstration draws on Frank Bass’s established model of product adoption, introduced in 1969. Tabula compares its simulations with a discrete-time Bass reference curve, while keeping the parameters on editable notes. Repeated runs show variation arising from chance; additional reference curves show what happens at the low and high ends of the entered assumptions. This is a model experiment, not a forecast fitted to observed customers. [Original Bass research](https://pubsonline.informs.org/doi/10.1287/mnsc.15.5.215), [simulation implementation](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/b1d099724944705b52bb434048e5a9f4a077fdc7/applications/tabula/plugins/agents/modules/diffusion.py)
+
+![A Tabula board showing adoption assumptions, a lattice of simulated buyers and curves describing adoption over time.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/b1d099724944705b52bb434048e5a9f4a077fdc7/assets/gallery/board-05-how-fast-it-would-spread.jpg)
+
+*The adoption example uses 1,600 simulated buyers and parameters written on the board. Its playback and chart show consequences of those assumptions. The reference curves and simulated buyers do not represent measured consumer behaviour. Image: Noetarium.*
+
+The plug-in structure is designed to let other subjects use the same workspace. A module declares the inputs it needs—such as a table, selected columns, a quantity or a file—and the application builds the corresponding controls. Users run modules explicitly; unlike the board’s formula calculations, Python analyses are rerun through their controls after inputs change. Their outputs become named tables that charts and maps can reuse.
+
+The research plug-in contributes templates for hypotheses and evidence, reading maps and study plans. The history plug-in can display events from six existing project collections. Those collections are language-model-drafted starting points whose references have not yet been checked; the documentation also identifies calendar-conversion limitations. The timeline capability therefore supports organising and examining records, without turning the supplied examples into verified historical evidence.
+
+Tabula remains a draft application. Simultaneous editing by several people is not implemented, its analysis-module contract currently supports Python, and the dedicated computational markets domain remains future work. Mouse drawing has been exercised, but physical stylus behaviour has not yet been tested. These limits sit alongside the working notes, calculations, maps and simulations already present in the committed version.
+
+For research and public-facing analysis, Tabula’s potential lies in making an argument easier to inspect. A reader can see which quantities were assumed, where a dataset came from, which observations support a hypothesis and what changes when a premise is revised. That could help researchers plan measurements, teachers explain models and analysts discuss decisions with others. The software provides a place to expose those choices; the quality of the conclusions still depends on the evidence and judgement brought to it.
+
+**Author:** Wanhong Huang  
+**Editor:** Wanhong Huang  
+**Contact:** [huangwanhong@serendip.ngo](mailto:huangwanhong@serendip.ngo)

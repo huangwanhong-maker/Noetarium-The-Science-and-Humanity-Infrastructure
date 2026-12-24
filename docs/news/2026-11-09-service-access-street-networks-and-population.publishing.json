@@ -1,0 +1,21 @@
+{
+  "title": "Noetarium maps service access and tests what street networks explain",
+  "slug": "service-access-street-networks-and-population",
+  "date": "2026-11-09",
+  "summary": "Noetarium’s latest update maps potential access to health services, schools and shops, while a Melbourne study finds limited predictive power in the street-network measures it tested. New tools for causal analysis and demography extend the project’s research foundations, supporting future investigations of how services, transport and population change interact.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/e7dc11f9c52e8185accc7dd235cf8d0389698f71/assets/gallery/access-01-melbourne-care-foot.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure. Modelled reach to mapped health-service buildings in the Melbourne demonstration. Geographic sources credited in the screenshot include OpenStreetMap contributors, Overture Maps Foundation, Google Open Buildings, Microsoft, JRC GHS-BUILT-H, EOX Sentinel-2 cloudless, NASA Black Marble, Mapzen terrain and ETOPO 2022. Population estimates: JRC GHS-POP.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "7a23ac45a6af170617eaa286a0186874bd8caa68",
+  "reviewed_commit": "e7dc11f9c52e8185accc7dd235cf8d0389698f71",
+  "reviewed_submodules": {
+    "morphe": "c8b4fc715af6fb4d375205d3a2cc3da60e3f7a3e",
+    "peira": "b2e6cc2771e88a81ccb22575acb382e565ef326d",
+    "tyche": "0dd2e833fa48b02379a156dd5951b0465f35fca6",
+    "nomos": "ba218ce959ef31c6c2f7292406fa7374e7f851d3",
+    "heuresis": "d267ccdb9c7b3f18a0f08c5777f16e7c87ada277"
+  }
+}

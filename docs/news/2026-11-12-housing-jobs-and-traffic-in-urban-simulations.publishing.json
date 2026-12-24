@@ -1,0 +1,14 @@
+{
+  "title": "Noetarium connects housing, jobs and traffic in simulations of urban change",
+  "slug": "housing-jobs-and-traffic-in-urban-simulations",
+  "date": "2026-11-12",
+  "summary": "Noetarium can now simulate how housing, jobs and congested roads affect one another over ten or twenty years. A companion study examines New York employment records and exposes an important limitation: fitting total growth does not reproduce its neighbourhood distribution. The update makes both scenarios and their empirical tests available for further research.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/16783b81eda9a60964ef04d2128f425bd62843db/assets/gallery/luti-01-fishermans-bend.jpg",
+  "cover_image_credit": "Noetarium visualization, MIT. Underlying map and population sources include JRC GHS-POP and GHS-BUILT-H (CC BY 4.0), Overture Maps and OpenStreetMap contributors (ODbL), Sentinel-2 cloudless by EOX (CC BY 4.0, modified Copernicus Sentinel data), NASA Black Marble, Mapzen terrain and NOAA ETOPO. Source-specific terms and the credits displayed in the image apply. Household changes and road loads are simulated.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "eee5efe1f001d3302494ddeb65db0d7fce298aff",
+  "reviewed_commit": "16783b81eda9a60964ef04d2128f425bd62843db"
+}

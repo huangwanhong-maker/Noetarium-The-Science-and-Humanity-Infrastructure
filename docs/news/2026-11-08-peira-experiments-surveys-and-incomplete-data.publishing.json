@@ -1,0 +1,20 @@
+{
+  "title": "Noetarium adds peira for experiments, surveys and incomplete data",
+  "slug": "peira-experiments-surveys-and-incomplete-data",
+  "date": "2026-11-08",
+  "summary": "Noetarium’s new peira library brings together methods for designing experiments, analysing surveys, studying time to an event and handling missing values. Its first release includes six statistical modules and a project-reported suite of 89 checks, with a common focus on how assignment, sampling and incomplete observation shape the conclusions researchers can draw.",
+  "cover_image_url": "",
+  "cover_image_file": "assets/2026-11-08-peira-observation-mechanisms.png",
+  "cover_image_vector_file": "assets/2026-11-08-peira-observation-mechanisms.svg",
+  "cover_image_credit": "Original editorial illustration prepared for Noetarium news. Synthetic schematic examples of assignment, sampling, censoring and missing measurements; not empirical results or an application screenshot.",
+  "cover_image_note": "Upload the supplied PNG to the publication's image hosting and enter its URL. No hosted URL is asserted.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "d121463696c40b701c219dfde6dbf31527cf5fd8",
+  "reviewed_commit": "4702b286d40bc536dcfeaad276d70a79f6b1cb1f",
+  "reviewed_submodules": {
+    "peira": "f22f90fa521ae3d4c35c1e31388a9efec40ef4a8"
+  }
+}

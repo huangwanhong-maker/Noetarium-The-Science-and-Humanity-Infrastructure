@@ -1,0 +1,14 @@
+{
+  "title": "Urban Studio adds regional employment and industrial diversification analysis",
+  "slug": "urban-studio-adds-regional-employment-and-industrial-diversification-analysis",
+  "date": "2026-11-23",
+  "summary": "Urban Studio's new regional-economy tool examines employment change, industrial variety and possible directions for diversification using Eurostat records for 188 European regions. Its 2011–2019 demonstration finds that earlier industrial relatedness scores distinguish later gains in specialisation with an AUC of 0.659. The release also explains economic complexity as a pattern of specialisation and makes missing-data handling explicit, providing a basis for investigating regional development while keeping descriptive results separate from claims about policy effects.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/869fe38afac257cd9b5d51ad5b498a8ff6b8e443/assets/gallery/city-economy-01-shift-share.jpg",
+  "cover_image_credit": "Noetarium/Urban Studio screenshot, MIT licence; employment records: Eurostat (sbs_r_nuts06_r2), reused with acknowledgement. Czechia's regional employment change, 2011–2019, in selected business activities and comparable cells. National growth, industry mix and regional residual are descriptive shift-share components; the competitive residual is not a causal policy effect.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "d2d4f659a2716ada20b8deb5a342bd9788dd61f1",
+  "reviewed_commit": "869fe38afac257cd9b5d51ad5b498a8ff6b8e443"
+}

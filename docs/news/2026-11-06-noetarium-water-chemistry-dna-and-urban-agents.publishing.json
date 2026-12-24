@@ -1,0 +1,14 @@
+{
+  "title": "Noetarium adds simulators for computing with water, chemistry and DNA",
+  "slug": "noetarium-water-chemistry-dna-and-urban-agents",
+  "date": "2026-11-06",
+  "summary": "Newly renamed Noetarium has introduced 16 simulators exploring computation through fluids, chemical reactions and DNA, with a framework for checking answers and accounting for energy and materials. The update also adds models of Melbourne’s walkers, households and building occupancy, connecting simulated behaviour with public records while documenting where the models fall short.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/3e9f46349ee19ef93afcf326a9a52b1437330d7d/assets/gallery/physcomp-06-a-maze-solved-by-flow.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure. Numerical simulation of flow through a capillary maze; not an experimental device photograph.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "c4adfdfde631066623d9be38fe4f126549024a94",
+  "reviewed_commit": "3e9f46349ee19ef93afcf326a9a52b1437330d7d"
+}

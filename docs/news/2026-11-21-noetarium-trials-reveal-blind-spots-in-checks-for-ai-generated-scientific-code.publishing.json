@@ -1,0 +1,14 @@
+{
+  "title": "Noetarium trials reveal blind spots in checks for AI-generated scientific code",
+  "slug": "noetarium-trials-reveal-blind-spots-in-checks-for-ai-generated-scientific-code",
+  "date": "2026-11-21",
+  "summary": "Noetarium's new case studies examine AI regeneration of scientific software, numerical reporting and a fragment of economic theory. Across 63 regenerated code modules, existing tests rejected 22 of the 23 modules containing faulty functions, while tool-assisted challengers found the fault that passed. The studies also linked 113 quantitative statements to saved results and distinguished bounded theory checks from author acceptance. Their findings point to complementary roles for executable evidence, critical reading and human judgement in AI-assisted research.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/94889840f48ea9b50090da6335f1b2103b7f082b/development/ideas/2026-11-20-a-generative-ecology-of-projects/publication/fig-9-case-studies.png",
+  "cover_image_credit": "Noetarium case-study results figure, MIT licence. Results concern three small scientific code modules and two models of one family. Agreement is measured against the accepted implementation on hidden inputs; the challenge budget is an experimental accounting resource.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "2a977ad5f192b0efb186b04c244d9cf899be3fbd",
+  "reviewed_commit": "94889840f48ea9b50090da6335f1b2103b7f082b"
+}

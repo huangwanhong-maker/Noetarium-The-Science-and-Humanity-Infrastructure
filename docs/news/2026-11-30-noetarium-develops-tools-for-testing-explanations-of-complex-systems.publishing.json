@@ -1,0 +1,25 @@
+{
+  "title": "Noetarium develops tools for testing explanations of complex systems",
+  "slug": "noetarium-develops-tools-for-testing-explanations-of-complex-systems",
+  "date": "2026-11-30",
+  "summary": "Noetarium is developing mathematical infrastructure for comparing representations of complex systems, retaining competing explanations and identifying observations that could distinguish them. The draft Phainein and Ploke components connect evidence records, dynamical models, topology and finite-dimensional quantum calculations. Their potential applications include simulation research, studies of AI behaviour and the examination of policy models, with explicit records of what an analysis preserves, omits and assumes.",
+  "cover_image_url": "",
+  "cover_image_credit": "",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "publication_status": "prepared_unpublished",
+  "source_type": "workspace_infrastructure_development_news",
+  "coverage_scope": "The Science Infra: Phainein, Ploke, representation loss, dynamical reconstruction, topology and related Python interfaces",
+  "baseline_commit": "3c904d49d1cbacd430765b5678acdd32c6f1a6b4",
+  "reviewed_commit": null,
+  "covered_commits": [],
+  "source_snapshot_observed": "2026-11-29T21:51:35.123957+00:00",
+  "source_snapshot_manifest": "data/cache/news-2026-11-30-infra-snapshot/manifest.json",
+  "source_status": "Local root and remote HEAD/main still match the law-story baseline. This story covers newer draft infrastructure files in the working tree, not a new pushed commit or a finished release. It does not advance the commit-news baseline.",
+  "components": [
+    {"name": "phainein", "path": "foundations/phainein", "status": "draft"},
+    {"name": "ploke", "path": "foundations/ploke", "status": "draft"}
+  ]
+}

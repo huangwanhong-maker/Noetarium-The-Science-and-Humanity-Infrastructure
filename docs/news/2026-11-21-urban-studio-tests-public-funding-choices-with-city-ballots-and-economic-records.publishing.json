@@ -1,0 +1,14 @@
+{
+  "title": "Urban Studio tests public funding choices with city ballots and economic records",
+  "slug": "urban-studio-tests-public-funding-choices-with-city-ballots-and-economic-records",
+  "date": "2026-11-21",
+  "summary": "Noetarium's Urban Studio now searches project funding orders on Warsaw's participatory-budget ballots and simulates a hypothetical Melbourne care fund using European economic aggregates. The Warsaw reanalysis finds a selection leaving 3.8% of voters without a funded choice, compared with 7.9% in the recorded result. Melbourne's example exposes competing rankings for local re-spending and a separate care-value formula. New APIs, learned rules and benchmark readers support further research, while proportionality and local calibration remain open questions.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/26d308ff89b15c87992ecf21c6f0c2ba41a97a9f/assets/gallery/allocation-economy-01-field-and-allocation.jpg",
+  "cover_image_credit": "Noetarium screenshot, MIT licence. Area records: ABS, 2021 Census, CC BY 4.0. Economic inputs: Eurostat and ECB, with sources acknowledged. The care fund, claims, grant timing, behavioural settings and care-value formula are illustrative; European aggregates stand in for local economic records.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "94889840f48ea9b50090da6335f1b2103b7f082b",
+  "reviewed_commit": "26d308ff89b15c87992ecf21c6f0c2ba41a97a9f"
+}

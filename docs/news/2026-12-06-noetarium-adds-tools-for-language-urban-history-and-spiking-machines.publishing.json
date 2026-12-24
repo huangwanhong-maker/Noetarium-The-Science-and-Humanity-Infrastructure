@@ -1,0 +1,25 @@
+{
+  "title": "Noetarium Adds Tools for Language Urban History and Spiking Machines",
+  "slug": "noetarium-adds-tools-for-language-urban-history-and-spiking-machines",
+  "date": "2026-12-06",
+  "summary": "Noetarium has added Glossotheca for studying language in place, Chronotope Studio for organising urban historical materials, and tools for simulating computers that process neural spikes. The update also extends models of water, air, climate and ecological systems. Accompanying research papers, experiments and source packages examine how records support interpretations, how institutions form and how computing designs trade speed against estimated energy use.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Glossotheca, linguistics and the Melbourne demonstration with its draft paper; Chronotope Studio and event-centred historical corpora; natural-system models and canonical reconstruction; spiking-machine description, deployment, simulation and energy estimates; newly added discussion-paper packages, the judgment-paper revision and source materials for the previously announced global urban report",
+  "previous_reviewed_commit": "bf2d2e2f3e0b7aa354cf3d6e57d9f59f57dab5b2",
+  "reviewed_commit": "db6e24fe3d6348968efe463a4859ca402d049d6d",
+  "covered_commits": [
+    "5b825d4af1e2247d4e036677f374bc16adfc5aac",
+    "57a184b00851a133e2b029f54800a49aba4ea7f1",
+    "d58a2ec9a1de356d2cfc9e216b030435cabeb7e0",
+    "653c14af888789bc3e2c445f3ed825bbb57fb4c2",
+    "7436952f91e406f27532268a1786fced7885334a",
+    "db6e24fe3d6348968efe463a4859ca402d049d6d"
+  ],
+  "publication_status": "prepared_unpublished",
+  "notes": "Covers the six new commits since the endpoint of the 4 December article. Claims use committed sources, excluding unrelated worktree changes. The Melbourne demonstration combines public records with invented material; reader protocols are computed views and export rules. Chronotope's starter metadata and mathematical visualisations are demonstrations, without independent historical authentication. Natural models are research components checked with analytical and constructed examples. Spiking-machine timing describes simulated hardware, and all experiment energy coefficients are assumptions with intervals. Discussion-paper packages are newly committed, without asserting first publication today; the global urban report was already announced and only its repository source package is new here. No external publication, code change, model call, commit or push accompanies this news draft."
+}

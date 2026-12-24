@@ -1,0 +1,14 @@
+{
+  "title": "Urban Studio uses evolutionary search to investigate care, income and carer-support needs",
+  "slug": "urban-studio-evolutionary-search-for-social-needs",
+  "date": "2026-11-18",
+  "summary": "Noetarium has added a workspace that generates, varies and tests statements about social needs. Its first example searches Melbourne census data for patterns in assistance needs, low personal income and unpaid caring. Separate discovery, validation and confirmation stages help distinguish promising patterns from statements that pass further testing, with the evidence and search history available for inspection.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/541d45c1e1136c46f8218096c50096a09d67ce13/assets/gallery/urban-needs-03-field.jpg",
+  "cover_image_credit": "Screenshot: Noetarium, MIT licence. Underlying data: ABS, 2021 Census of Population and Housing, General Community Profile; ABS data used with permission from the Australian Bureau of Statistics. CLUE: City of Melbourne. Both data sources CC BY 4.0. Analysis and classifications are the project's.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "25326cb3d4043734a8277feb193d2edac07673ad",
+  "reviewed_commit": "541d45c1e1136c46f8218096c50096a09d67ce13"
+}

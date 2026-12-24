@@ -1,0 +1,16 @@
+{
+  "title": "New robot simulations test lunar hopping, underwater swimming and walking on ice",
+  "slug": "robot-simulations-and-earth-interior",
+  "date": "2026-10-31",
+  "summary": "The Science Infrastructures has added simulations of a lunar hopper, a swimming robot and a quadruped that estimates ground friction from its feet. Cosmopoiesis also gains views of Earth's interior, while the Genome Workbench expands its analysis tools. The updates expose model assumptions, numerical choices and design problems for researchers and students to examine.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/The-Science-Infrastructures/e7e810baa608bd75b1c3342eb8292f87f1f68bb4/assets/gallery/cosmo-23-rabbit-world.jpg",
+  "cover_image_credit": "The Science Infrastructures / Cosmopoiesis. Lunar imagery: LRO WAC, NASA/GSFC/ASU, via NASA Trek; terrain: NASA LRO LOLA. The robot and ground strip are simulated.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "ec472b240c1be9f4a84879e8528bd88a34c4c3f9",
+  "reviewed_commit": "e7e810baa608bd75b1c3342eb8292f87f1f68bb4",
+  "companion_repository": "https://github.com/huangwanhong-maker/Cosmopoiesis-Lab",
+  "companion_reviewed_commit": "a35386db596cb248269ef48faf9243fa4d2126cd"
+}

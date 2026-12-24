@@ -1,0 +1,24 @@
+{
+  "title": "Noetarium Expands Tools for Legal Scrutiny and Dynamic Systems Research",
+  "slug": "noetarium-adds-community-payments-and-research-on-norms-and-judgment",
+  "date": "2026-12-04",
+  "summary": "Noetarium has added tools for examining laws under competing interpretations and behavioural responses, and for searching records of changing systems for predictive relationships. The update extends work on community payments, norms inferred from conduct and the allocation of judgment among humans and artificial agents. A companion survey reviews models of nature and the methods used to study their interactions.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Koinonia venture realisation, whole-unit payments and ledgers under ADR 0209; norms inferred from community records under proposed ADR 0210; the open working paper on judgment across human-AI communities; legal scrutiny across readings, conduct regimes and declared evaluation spaces under proposed ADR 0211; searches for predictive relationships between dynamic structures and a six-part survey of models of nature under proposed ADR 0212",
+  "previous_reviewed_commit": "a4375d71cfc1b20923ebc59d4fe5f9371fd826f2",
+  "reviewed_commit": "bf2d2e2f3e0b7aa354cf3d6e57d9f59f57dab5b2",
+  "covered_commits": [
+    "12e3bf0bffcd59fa6e629e768e1ba9c19408bf50",
+    "4b6e5ff7105c758ad267cb0de1d5d91177aca9ee",
+    "e872a69c4acb05c82d28ac4af36d447791f36fce",
+    "c1eb7d4830b0558dc3bb0e6d8c13c0841bc5544a",
+    "bf2d2e2f3e0b7aa354cf3d6e57d9f59f57dab5b2"
+  ],
+  "publication_status": "prepared_unpublished",
+  "notes": "Revised at the user's request to integrate c1eb7d48 and bf2d2e2f with the three commits covered previously. The headline and summary reflect the expanded scope; the established filename and slug are retained. Sources use the reviewed committed tree and its pinned kinesis revision, excluding unrelated worktree changes. Scrutiny evaluates declared models: the gratuities act is invented, no real-world legal effect is asserted, and automated amendment search and application views remain unbuilt. Dynamical influence means predictive information, with final confirmation on data untouched by search, approximate power and no causal-identification guarantee; six search methods are offered. The nature publication is a survey, not an implemented integrated ecosystem model. Earlier payment, norms and paper caveats remain: institutional fund records, API-only norms analysis, one-seed rule-driven regimes and an open philosophical working draft whose 17 checks concern six constructed examples. All designs remain provisional."
+}

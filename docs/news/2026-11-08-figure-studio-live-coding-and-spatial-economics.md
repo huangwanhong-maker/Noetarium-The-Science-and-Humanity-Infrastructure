@@ -1,0 +1,53 @@
+# Noetarium adds a figure studio, live coding and spatial economics tools
+
+8 November 2026 · Research News
+
+**Summary:** Noetarium has added a Studio for composing scientific figures with maps, charts and live JavaScript, Python or C++ code. Companion updates bring records that change over time and economic analysis onto its 3D map, including Melbourne business patterns and pedestrian activity. The initial release connects data exploration with figure-making while documenting statistical and technical limits.
+
+Noetarium has introduced a Studio that lets users assemble maps, charts and custom calculations into a single scientific figure. Released on 8 November, it accompanies new tools for analysing geographic records through time and displaying economic results directly on the Urban Science Workbench’s three-dimensional map.
+
+Together, the three latest updates extend the open-source project’s role beyond displaying places and datasets. Users can now write their own analysis, watch its output change, and arrange the resulting visual elements in a saved project. The Studio is an initial implementation for feedback, with further work planned on reproducible exports and publication preparation. [Release notes](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/d121463696c40b701c219dfde6dbf31527cf5fd8/development/release-notes/2026-11-08.md)
+
+![The Studio combines a map, charts, an inset map and a code editor in one project.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/d121463696c40b701c219dfde6dbf31527cf5fd8/assets/gallery/studio-01-canvas.jpg)
+
+*The Studio’s demonstration project combines four scripts written in three languages. Its crowd is simulated with random movements; the columns and charts do not represent observed pedestrian behaviour. Image: Noetarium.*
+
+A Studio project is a canvas containing movable, resizable frames. One frame holds the 3D world; others can contain a linked two-dimensional map, statistical charts, drawings, titles or captions. Users can position these elements by hand and export the composition as one PNG image at twice the canvas’s pixel dimensions. Charts are built from vector graphics and rendered into that final raster image.
+
+This arrangement addresses a practical part of scientific communication: a map often needs an inset, a scale bar, a chart and an explanation before it becomes a useful figure. The Studio brings those elements together with the calculations that generate them. Scripts can read the current view’s geographic extent, orientation, time and frame dimensions, allowing an annotation such as a scale bar to respond to the view.
+
+The supplied demonstration shows how the languages can work together. A JavaScript program moves a synthetic crowd. Python counts the simulated walkers in geographic cells and plots how the largest concentration changes. C++ produces a histogram of their distances from the crowd’s centre. Another JavaScript program draws the north arrow and scale bar. These are demonstrations of the workflow, rather than a validated model of human movement.
+
+Users can edit scripts while the project runs. A successful revision joins a subsequent update; if a new C++ version fails to compile, the previous version continues running and the editor identifies the error. The Studio also determines execution order from what each script reads and writes. A program that produces the crowd’s positions runs before programs that analyse them. Conflicting writes and circular dependencies without an explicit delay are refused with an explanation. [Studio design and implementation record](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/d121463696c40b701c219dfde6dbf31527cf5fd8/development/decisions/0081-the-studio.md)
+
+Alongside the new editor, the workbench now accepts users’ geographic tables, GeoJSON and other supported records. It represents events, tracks, geographic cells, raster grids and flows through time. Imported rows that cannot be placed are counted and reported, while ambiguous dates are rejected. These details matter because a missing coordinate mistakenly treated as zero can place a record on the equator and distort an entire analysis.
+
+![Earthquake counts aggregated into hexagonal columns around the western Pacific.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/d121463696c40b701c219dfde6dbf31527cf5fd8/assets/gallery/spacetime-03-hexagons.jpg)
+
+*A C++ example aggregates earthquake records into geographic cells and time intervals. Column heights follow the square root of the event count; they do not show earthquake magnitude or predicted danger. Image: Noetarium; earthquake data: Global CMT.*
+
+The project’s gallery demonstrates the approach with 70,451 records drawn from Global CMT, whose catalogue covers moderate to large earthquakes from 1976 onward. One script counts events in hexagonal cells through time; another estimates a smoothed event density. Other library examples include tropical cyclone tracks and Melbourne pedestrian counts. These offer different ways to explore recorded patterns, rather than new earthquake or cyclone forecasts. [Project gallery](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/d121463696c40b701c219dfde6dbf31527cf5fd8/docs/gallery.md); [Global CMT catalogue](https://www.globalcmt.org/CMTsearch.html)
+
+The economics update gives the workbench a complementary analytical role. An Economy view offers questions about business locations, pedestrian activity, flood losses and regional development, alongside tools for regression, inequality, time series and spatial clustering. Results associated with places—such as the difference between an observed value and a model’s prediction—can be returned to the map. The underlying toolbox is shared with Noetarium’s Economy Atlas, reducing the need to maintain separate implementations.
+
+One demonstration compares business establishments with floor space across 519 Melbourne census blocks in 2024. The project reports an estimated elasticity of 0.78: in that fitted relationship, 1% more floor space is associated with approximately 0.78% more establishments. Coloured blocks show where establishment counts lie above or below the model’s prediction. The source is Melbourne’s Census of Land Use and Employment; its establishment counts describe locations of economic activity, rather than necessarily distinct companies. [Economics implementation record](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/d121463696c40b701c219dfde6dbf31527cf5fd8/development/decisions/0080-quantitative-economics-in-the-urban-workbench.md); [City of Melbourne data definition](https://data.melbourne.vic.gov.au/explore/dataset/business-establishments-per-block-by-anzsic/)
+
+![Melbourne blocks coloured by regression residuals beside the model’s statistical output.](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/d121463696c40b701c219dfde6dbf31527cf5fd8/assets/gallery/econ-02-residuals.jpg)
+
+*Melbourne’s business establishments and floor space, analysed across 519 blocks. The colours show departures from a fitted relationship, rather than an assessment of whether a neighbourhood is economically successful. Image: Noetarium; census data: City of Melbourne, CC BY 4.0.*
+
+The same example illustrates why putting statistics on a map requires more than adding colour. Neighbouring blocks have similar unexplained differences: the project reports a residual Moran’s I of 0.44. This statistic tests spatial association, and the workbench flags the dependence as a reason to question the regression’s uncertainty estimates. A fitted association alone does not establish what causes businesses to locate where they do.
+
+The tools can also identify local clusters, such as concentrations of food and drink establishments. These remain exploratory results: local significance tests are not yet adjusted for the number of places tested, and the workbench does not yet fit dedicated spatial lag or spatial error regression models. Testing many locations can produce apparently notable clusters by chance. [Project limitations](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/d121463696c40b701c219dfde6dbf31527cf5fd8/applications/urban-science-workbench/plugins/economics/README.md); [PySAL guidance on local spatial analysis](https://pysal.org/esda/stable/user-guide/local_spatial_autocorrelation.html)
+
+Other demonstrations compare pedestrian activity at 45 counters between 2019 and 2025 and trace changes in the distribution of businesses across census blocks. Such comparisons could help identify areas for closer investigation, but they do not by themselves establish the effects of lockdowns, planning policies or investment. The assembled pedestrian series also contains a gap between November 2022 and October 2024, which the workbench leaves unfilled.
+
+For researchers, the potential value is a shorter path between inspecting evidence, testing a calculation and explaining its output. In teaching, the same environment could expose how an assumption changes both a chart and its geographic interpretation. For public discussion, showing a model’s unexplained differences alongside its headline result could encourage more searching questions about what the evidence supports.
+
+The new Studio does not yet complete that workflow. Captured layers from the existing Explore view currently enter as images rather than fully editable reconstructions. An offline export loop that waits for every computation, export queues and automatic source credits remain planned. These limits make the release a foundation for further work: a place where scientific figures can develop alongside their code, with the assumptions and remaining uncertainties still available for inspection.
+
+*Image credits: Noetarium: The Science and Humanity Infrastructure. Underlying sources include Global CMT, the City of Melbourne’s Census of Land Use and Employment, Natural Earth, EOX Sentinel-2 cloudless, NASA Black Marble, Mapzen terrain, ETOPO 2022, Overture Maps Foundation, OpenStreetMap contributors, Google Open Buildings, Microsoft and JRC GHS-BUILT-H, as applicable. Source data retain their respective licences.*
+
+**Author:** Wanhong Huang  
+**Editor:** Wanhong Huang  
+**Contact:** [huangwanhong@serendip.ngo](mailto:huangwanhong@serendip.ngo)

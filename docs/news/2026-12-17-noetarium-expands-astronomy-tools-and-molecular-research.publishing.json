@@ -1,0 +1,71 @@
+{
+  "title": "Noetarium Expands Astronomy Tools and Molecular Research",
+  "slug": "noetarium-expands-astronomy-tools-and-molecular-research",
+  "date": "2026-12-17",
+  "summary": "Noetarium has added tools for searching stellar brightness records, modelling compact stars and designing orbits. New molecular studies examine how geometric grammars represent and generate molecular structures, while a committed physical-computing study traces how supporting equipment and accuracy requirements affect energy comparisons. The update also records the first foundations of a proposed climate-computing platform.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/assets/gallery/planets-01-kepler-10.jpg",
+  "cover_image_local_path": "assets/2026-12-17-kepler-10-transits.jpg",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Nine commits after the 11 December workbench news: Kepler transit search and trials, compact-star/grey-atmosphere/black-hole models, astrodynamics, molecular grammar implementation and study, physical-computing research records, initial climate-computing foundations, language-source provenance, older idea/prototype records and neuroscience reference update.",
+  "previous_reviewed_commit": "7547ec7dcbd123276fb29cbc4f358e12fcf4462d",
+  "reviewed_commit": "12e013f3c85d3d0abfd5753f12eacc6f5d4a5641",
+  "covered_commits": [
+    "4ae60e336a377272523dd2f4fe49c678bb9a435f",
+    "70ab609e4b72271e25eade6edcabcc013f268ea8",
+    "e2d78f9d01c9631b085776cc48957553194cdd5d",
+    "448ca5ab00488512e2e1f292b7b01f001a0fbafd",
+    "0b2cf81d17ae20206c6f17539ae5dbf6e95904f0",
+    "f2f08e2bf81c13a79ba1cf8017b909e48f4129bc",
+    "b62a256b749d369ef769d1bcc68c0c55f0353c96",
+    "826cac498a6151b0e69f58eccbe263f6efcf7703",
+    "12e013f3c85d3d0abfd5753f12eacc6f5d4a5641"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "local_path": "assets/2026-12-17-kepler-10-transits.jpg",
+      "source_path": "assets/gallery/planets-01-kepler-10.jpg",
+      "source_revision": "12e013f3c85d3d0abfd5753f12eacc6f5d4a5641",
+      "sha256": "0e7ca93af8d80d2bf6a62b9ecc47442984b2c1832bd34ebd8e877366d1806510",
+      "alt": "Kepler-10's observed brightness, its flattened light curve and two recovered periodic transit signals.",
+      "caption": "Kepler-10's observed brightness, the flattened series and two periodic dips recovered by the search. Kepler-10 was used while the method was developed; this illustrates recovery of known planets. Source: NASA Kepler/MAST data; Noetarium analysis.",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/assets/gallery/planets-01-kepler-10.jpg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "bytes": 201371,
+      "url_verified_on": "2026-12-17"
+    },
+    {
+      "local_path": "assets/2026-12-17-kepler-10-injection-recovery.jpg",
+      "source_path": "assets/gallery/planets-04-missed.jpg",
+      "source_revision": "12e013f3c85d3d0abfd5753f12eacc6f5d4a5641",
+      "sha256": "f1be7dbff2eb5873ce02ec5b3f78aa1a55a12af1af275adcffff69ae431a56a0",
+      "alt": "Recovery rates for artificial transits added to Kepler-10's light curve, arranged by orbital period and planet radius.",
+      "caption": "Artificial transits added to Kepler-10's observed light show the share found in each period and radius cell, with 50 injections per cell and Wilson uncertainty intervals. The results describe this star and the declared search settings. Source: Noetarium analysis of NASA Kepler/MAST data.",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/assets/gallery/planets-04-missed.jpg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "bytes": 133037,
+      "url_verified_on": "2026-12-17"
+    },
+    {
+      "local_path": "assets/2026-12-17-molecular-grammar-context.png",
+      "source_path": "research/experiments/2026-12-03-grammar-of-molecules/figures/ladder.png",
+      "source_revision": "12e013f3c85d3d0abfd5753f12eacc6f5d4a5641",
+      "sha256": "67826ad90874f2ec3f9df812fc6610beec5225a1389a5cfc049304e027de6dfc",
+      "alt": "Coding cost on held-out molecular structures falls as the grammar gains parent, span, valence and size context, with separate curves for QM9, ZINC250k and MOSES.",
+      "caption": "Average coding cost in bits per atom on held-out molecules as structural context is added. “Room” denotes remaining valence, and “size” records how many atoms have already been written. Source: Noetarium's molecular-grammar study.",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/12e013f3c85d3d0abfd5753f12eacc6f5d4a5641/research/experiments/2026-12-03-grammar-of-molecules/figures/ladder.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 75363,
+      "url_verified_on": "2026-12-17"
+    }
+  ],
+  "notes": "Three existing project figures are embedded using public, commit-pinned HTTPS URLs to their original GitHub paths, with source captions. The byte-identical local image copies remain available for offline use. Kepler-10 is a development star and its injection study describes only that star/settings. Third-trial planet recovery retains false positives and the distinction between known planets and candidates. Molecular coding cost is distinct from generation validity, and unfinished draws remain explicit. The physical-computing addition is the committed study record; the 104-page report remains an untracked draft. Scientific modules and design decisions await author review. Reported research outcomes were read from stored records; no scientific simulation, software suite, publication, commit or push was performed for this news task.",
+  "image_delivery": "public_commit_pinned_https_urls"
+}

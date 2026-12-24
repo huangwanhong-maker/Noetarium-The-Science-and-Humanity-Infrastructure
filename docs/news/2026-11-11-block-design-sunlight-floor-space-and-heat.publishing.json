@@ -1,0 +1,20 @@
+{
+  "title": "Noetarium generates city-block designs and compares sunlight, floor space and heating demand",
+  "slug": "block-design-sunlight-floor-space-and-heat",
+  "date": "2026-11-11",
+  "summary": "Noetarium’s new architecture tool generates alternative building forms and compares six measures, including floor space, winter sunlight and modelled heating demand. A study of three Melbourne blocks reveals trade-offs between density, setbacks and exposed walls. The update brings design search, environmental calculations and comparison charts into one research workflow.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/82506ded3b1045e3adc4abf5e5182cda8d344e2f/assets/gallery/design-01-balanced.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure. Illustrative Melbourne block design under declared research rules, not a planning proposal. Geographic sources credited in the screenshot: OpenStreetMap contributors, Overture Maps Foundation, Google Open Buildings, Microsoft, JRC GHS-BUILT-H, EOX Sentinel-2 cloudless, NASA Black Marble, Mapzen and ETOPO 2022.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "887e4b2295b39e876b453c8a8d17ef8b139b636b",
+  "reviewed_commit": "82506ded3b1045e3adc4abf5e5182cda8d344e2f",
+  "reviewed_submodules": {
+    "physis": "f69c3f3cae3c9cc88b79c2a8057dab13bc4e836a",
+    "heuresis": "d267ccdb9c7b3f18a0f08c5777f16e7c87ada277",
+    "calx": "90aa71044d2199f5da84ec21a89ba7c2a3eeb441",
+    "morphe": "c8b4fc715af6fb4d375205d3a2cc3da60e3f7a3e"
+  }
+}

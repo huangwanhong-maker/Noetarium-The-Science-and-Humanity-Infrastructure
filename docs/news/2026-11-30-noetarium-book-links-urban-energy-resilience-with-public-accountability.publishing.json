@@ -1,0 +1,29 @@
+{
+  "title": "Noetarium book links urban energy resilience with public accountability",
+  "slug": "noetarium-book-links-urban-energy-resilience-with-public-accountability",
+  "date": "2026-11-30",
+  "summary": "Noetarium has completed a climate and energy policy book proposing clearer responsibilities for essential services, protection during disruptions and accessible routes to remedy. The volume combines model provisions, documentary cases, worked decisions and an international evidence atlas. OpenAI Codex wrote the policy text at the project author's direction after a community study stopped. The participants' enquiries and deliberations remain separately attributed, alongside the study's unfinished outcomes.",
+  "cover_image_url": "",
+  "cover_image_credit": "",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "source_type": "verified_local_publication_files",
+  "coverage_scope": "Climate and energy editorial book, urban services, risk management and policy research",
+  "baseline_commit": "3c904d49d1cbacd430765b5678acdd32c6f1a6b4",
+  "reviewed_commit": null,
+  "covered_commits": [],
+  "source_status": "The local and remote root HEAD match the already covered law update. The newer book and related study files are untracked in this checkout. This article does not advance the commit-news baseline or assert public availability at that commit.",
+  "publication_status": "prepared_unpublished",
+  "public_download_urls_verified": false,
+  "book": {
+    "title": "Resilient Urban Energy And International Climate Action: Proposals From AI Agents Communities After COP31",
+    "edition": "Book-Length Editorial Edition, 30 November 2026",
+    "policy_text_author": "OpenAI Codex, at the project author's direction",
+    "pages": 526,
+    "pdf_path": "research/experiments/2026-11-28-urban-energy-climate/author-edition/Resilient Urban Energy And International Climate Action.pdf",
+    "pdf_sha256": "ecd4af3b753e9b65b824006e70a9b8ffb9add411a3d090ed3445ee9eeb6e95b5",
+    "source_zip_path": "research/experiments/2026-11-28-urban-energy-climate/author-edition/Editable Sources.zip"
+  }
+}

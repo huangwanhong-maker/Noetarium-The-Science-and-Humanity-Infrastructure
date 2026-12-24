@@ -1,0 +1,63 @@
+{
+  "title": "Noetarium Studies Missed Connections in Utrecht and Bicycle Shortages in Dublin",
+  "slug": "noetarium-studies-missed-connections-in-utrecht-and-bicycle-shortages-in-dublin",
+  "date": "2026-12-19",
+  "summary": "A one-minute train hold could have saved passengers almost 63 hours on a single February morning. In Dublin, the redistribution of eight bicycles substantially changed the reliability of local bicycle hire services.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-holding-cost.png",
+  "cover_image_local_path": "assets/2026-12-19-matter-holding-cost.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Rail transfer policies in Utrecht and the redistribution of shared bicycles in Dublin.",
+  "source_branch": "chemistry-waves",
+  "previous_reviewed_commit": "6417ddcb5b94553e4d5ecef5cf23d3a5014058b8",
+  "reviewed_commit": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+  "covered_commits": [
+    "707bf81545044a15a965ca7adbaa824ab35d4fc6",
+    "a798e93cd965131cb105bfaea11d7872fe3048b5",
+    "70560d210eae1c7b5cbf8268f97cef291262cff6",
+    "67842a178b93d0af5f0396438343e04064e8edea"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "assets/gallery/matter-holding-cost.png",
+      "source_revision": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+      "sha256": "aafe79128cbd8e9a53f2bf8a7fb29f1429c8c030084eba8021332a00c4ff4caa",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-holding-cost.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 162391,
+      "url_verified_on": "2026-12-19",
+      "width": 1800,
+      "height": 990,
+      "local_path": "assets/2026-12-19-matter-holding-cost.png",
+      "alt": "Passenger waiting time and the cost of holding connecting trains at Utrecht Centraal",
+      "caption": "The benefit of waiting depends on passenger capacity and transfer times. Recorded services from Rijden de Treinen, CC BY 4.0.",
+      "placement": "Article",
+      "gallery_section": "68.53"
+    },
+    {
+      "source_path": "assets/gallery/matter-bikes-peak.png",
+      "source_revision": "ec20525b5d8abb223cc0a217eb22560e41432d01",
+      "sha256": "c555f341dc3997d73dc86497c1a4ba46f60f7dfb097740e3677c5b048c3cf758",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/ec20525b5d8abb223cc0a217eb22560e41432d01/assets/gallery/matter-bikes-peak.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 168448,
+      "url_verified_on": "2026-12-19",
+      "width": 1800,
+      "height": 990,
+      "local_path": "assets/2026-12-19-matter-bikes-peak.png",
+      "alt": "Bicycle availability and redistribution policies during Dublin’s morning peak",
+      "caption": "The redistribution plans use station reports from Dublin City Council via Smart Dublin, Creative Commons Attribution.",
+      "placement": "Article",
+      "gallery_section": "68.45"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-19-noetarium-studies-missed-connections-in-utrecht-and-bicycle-shortages-in-dublin.html",
+  "notes": "The departure holds, passenger loads, redistribution plans and unmet requests are simulated. The train and bicycle records provide the observed times and inventories."
+}

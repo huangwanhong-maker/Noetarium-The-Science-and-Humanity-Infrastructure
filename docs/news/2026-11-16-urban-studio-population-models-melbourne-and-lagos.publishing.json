@@ -1,0 +1,14 @@
+{
+  "title": "Urban Studio adds population modelling with tests on Melbourne and Lagos",
+  "slug": "urban-studio-population-models-melbourne-and-lagos",
+  "date": "2026-11-16",
+  "summary": "Noetarium's Urban Studio can now compare models of population growth and spatial change, using historical population grids and years withheld from fitting. The first examples, Melbourne and Lagos, show sharply different model performance. Interactive maps expose errors and let users explore future scenarios, while distinguishing population estimates, published projections and the models' own extrapolations.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/25326cb3d4043734a8277feb193d2edac07673ad/assets/gallery/urban-population-01-recorded.jpg",
+  "cover_image_credit": "Screenshot: Noetarium, MIT licence. Population data: GHS-POP R2023A (Schiavina, Freire, Carioli and MacManus), European Commission Joint Research Centre, CC BY 4.0; resampled onto a local one-kilometre grid by the project. Historical values are estimates; 2025 and 2030 are dataset projections.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "46454a0d196d5befafda716f74e8e7daf4fbf702",
+  "reviewed_commit": "25326cb3d4043734a8277feb193d2edac07673ad"
+}

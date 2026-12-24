@@ -1,0 +1,15 @@
+{
+  "title": "Market Studio traces exchange histories, money flows and the effects of payment order",
+  "slug": "market-foam-exchange-histories-money-and-payment-rules",
+  "date": "2026-11-12",
+  "summary": "Noetarium’s new Market Foam tools examine how exchanges unfold, money circulates and payment rules divide scarce resources. Synthetic examples show that changing payment order can change allocations, while identical outcomes can conceal different procedures. The implementation also records revisions to the underlying draft theory.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/603433ddcccac19cabda0915450a1819c6c4e166/assets/gallery/market-foam-01-the-record-as-a-complex.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure, MIT licence. Screenshot of a synthetic exchange record; not observations of a real economy.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "ac0f7c344486b97fa61645c41b3dc4afef8e52cb",
+  "reviewed_commit": "603433ddcccac19cabda0915450a1819c6c4e166"
+}
+

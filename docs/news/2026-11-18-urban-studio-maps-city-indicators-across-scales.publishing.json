@@ -1,0 +1,14 @@
+{
+  "title": "Urban Studio maps city indicators across scales",
+  "slug": "urban-studio-maps-city-indicators-across-scales",
+  "date": "2026-11-18",
+  "summary": "Noetarium has added a Cities across scales workspace to Urban Studio. It calculates selected measures for blocks, areas and the whole city using stated aggregation rules, distinguishes recorded values from estimates and declarations, and displays the data requirements of multi-scale models. A Melbourne example shows why citywide measures and neighbourhood averages cannot always be treated as interchangeable.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/6f264c5dd1f662ad404afaf4ba5958646c8ba74e/assets/gallery/urban-scales-01-blocks.jpg",
+  "cover_image_credit": "Screenshot: Noetarium, MIT licence. Underlying data: City of Melbourne, Census of Land Use and Employment (CLUE), CC BY 4.0. Project estimates, models and classifications are the project's.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "f5ab1a61af809f4f5f5ef1b8cafe4fa0084ec80f",
+  "reviewed_commit": "6f264c5dd1f662ad404afaf4ba5958646c8ba74e"
+}

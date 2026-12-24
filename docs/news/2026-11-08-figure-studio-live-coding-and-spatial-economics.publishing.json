@@ -1,0 +1,14 @@
+{
+  "title": "Noetarium adds a figure studio, live coding and spatial economics tools",
+  "slug": "figure-studio-live-coding-and-spatial-economics",
+  "date": "2026-11-08",
+  "summary": "Noetarium has added a Studio for composing scientific figures with maps, charts and live JavaScript, Python or C++ code. Companion updates bring records that change over time and economic analysis onto its 3D map, including Melbourne business patterns and pedestrian activity. The initial release connects data exploration with figure-making while documenting statistical and technical limits.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/d121463696c40b701c219dfde6dbf31527cf5fd8/assets/gallery/studio-01-canvas.jpg",
+  "cover_image_credit": "Noetarium: The Science and Humanity Infrastructure. Studio screenshot showing a synthetic random-walk demonstration, not observed pedestrian behaviour. Geographic background sources include Natural Earth, EOX Sentinel-2 cloudless, NASA Black Marble, Mapzen terrain and ETOPO 2022; underlying data retain their respective licences.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "79b945633b81e4c59624c21b4f6abf59554322d7",
+  "reviewed_commit": "d121463696c40b701c219dfde6dbf31527cf5fd8"
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Noetarium adds formal checks for treaty interpretation and legislative drafting",
+  "slug": "noetarium-adds-formal-checks-for-treaty-interpretation-and-legislative-drafting",
+  "date": "2026-11-29",
+  "summary": "Noetarium has activated a draft legislation research module that compares treaty interpretations and candidate amendments while recording assumptions, evidence and procedural paths. A Law of the Sea case study links formal proofs with checks on multilingual readings, archival sufficiency and stakeholder consultation. Local AI models supply provisional proposals, while mathematical certificates apply to the specified model. The work provides a basis for research on transparent legal reasoning and the design of future legislation.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/3c904d49d1cbacd430765b5678acdd32c6f1a6b4/assets/gallery/legislation-04-drafting-impact.jpg",
+  "cover_image_credit": "Noetarium, MIT licence. A case-study visualisation of three developer-specified UNCLOS amendment protocols. Displayed checks concern finite legal encodings, supplied evidence assumptions and modelled stakeholder channels; the protocols are not enacted amendments and the display is not an empirical policy-impact study.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Law, formal semantics and legislation",
+  "previous_reviewed_commit": "d15dc350aae062d81c1121ff9e88e6874f19c0ef",
+  "reviewed_commit": "3c904d49d1cbacd430765b5678acdd32c6f1a6b4",
+  "included_commits": [
+    "ad04cb8c85c97c7253a2f5c7a6ee3cac03e2c945",
+    "989dbdf88376863a118a991f3cc1e4bf685ea55a",
+    "856ea84e3405314e6883a7ab7781ce0908ac9f00",
+    "a90593efa1e1806c66a69e9def373d3f67d10897",
+    "3c904d49d1cbacd430765b5678acdd32c6f1a6b4"
+  ],
+  "covered_commits": [
+    "989dbdf88376863a118a991f3cc1e4bf685ea55a",
+    "856ea84e3405314e6883a7ab7781ce0908ac9f00",
+    "a90593efa1e1806c66a69e9def373d3f67d10897",
+    "3c904d49d1cbacd430765b5678acdd32c6f1a6b4"
+  ],
+  "uncovered_commits": [
+    {
+      "commit": "ad04cb8c85c97c7253a2f5c7a6ee3cac03e2c945",
+      "topic": "Koinonia Observatory",
+      "reason": "Outside the user's law-only scope; requires separate coverage if requested."
+    }
+  ],
+  "publication_status": "prepared_unpublished"
+}

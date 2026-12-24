@@ -1,0 +1,15 @@
+{
+  "title": "Dynamics Lab fits equations to data and simulates interacting systems",
+  "slug": "dynamics-lab-equations-from-data-and-interacting-systems",
+  "date": "2026-11-13",
+  "summary": "Noetarium’s new Dynamics Lab brings simulation, equation fitting and the study of interacting systems into one workspace. Examples recover a known chaotic model from data, examine what sampled trajectories can establish, and connect convection, nutrients, plankton and fish. The release makes model assumptions and the limits of each result visible.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/2628b64b45fe992414571ea0355adfc0c3d7d8ab/assets/gallery/dynamics-lab-16-from-a-record-to-a-model.jpg",
+  "cover_image_credit": "Screenshot: Noetarium, MIT licence. Known Lorenz equations recovered from a simulated record; not an empirical discovery from field measurements.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "133ed24dc007809943bad8acd60ef3f6081ca245",
+  "reviewed_commit": "2628b64b45fe992414571ea0355adfc0c3d7d8ab"
+}
+

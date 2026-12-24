@@ -1,0 +1,14 @@
+{
+  "title": "New urban workbench maps Melbourne's pedestrian flows and models street changes and building heat",
+  "slug": "melbourne-streets-and-building-heat",
+  "date": "2026-11-01",
+  "summary": "The Science Infrastructures has added an Urban Building Workbench that maps Melbourne's pedestrian counts and daily rhythms in three dimensions. Users can explore crowd models, edit streets and passages, and simulate heat through connected buildings. The software distinguishes public records from declared assumptions, creating an open setting for urban research, teaching and testing alternative layouts.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/The-Science-Infrastructures/8b494cd5326091e4ec747bceda12f93e5a67e540/assets/gallery/urban-01-tide.jpg",
+  "cover_image_credit": "The Science Infrastructures. Pedestrian counts: City of Melbourne. Map data: © OpenStreetMap contributors, Open Database License (ODbL), https://www.openstreetmap.org/copyright. The water-like heights encode pedestrian activity; they do not depict flooding.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "e7e810baa608bd75b1c3342eb8292f87f1f68bb4",
+  "reviewed_commit": "8b494cd5326091e4ec747bceda12f93e5a67e540"
+}

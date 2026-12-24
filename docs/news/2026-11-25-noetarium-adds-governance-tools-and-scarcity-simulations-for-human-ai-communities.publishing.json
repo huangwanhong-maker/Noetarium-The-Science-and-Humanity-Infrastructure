@@ -1,0 +1,14 @@
+{
+  "title": "Noetarium adds governance tools and scarcity simulations for human–AI communities",
+  "slug": "noetarium-adds-governance-tools-and-scarcity-simulations-for-human-ai-communities",
+  "date": "2026-11-25",
+  "summary": "Noetarium has added a design and first software components for communities in which people and AI agents cooperate under declared rules. The release introduces bounded delegation, recorded commitments, constitutions written as data and simulations comparing resource allocation under scarcity. A scripted contribution demonstrates allowance limits and handover, while an artificial economy explores how verification changes the performance of token exchange and provision by need. Live communities, cross-community operation and empirical tests of cooperation remain future stages.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/9c28ada4f53e6c2ffaa2fe36cbcd49481d4a7512/development/ideas/2026-11-25-a-society-of-human-and-ai-communities/figures/fig-2-parties.png",
+  "cover_image_credit": "Noetarium, MIT licence. Architectural diagram of parties, positions, mandates and declared controlling origins. The example shows six program identities grouped under two origins; it does not depict a deployed community or independently verified identities.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "869fe38afac257cd9b5d51ad5b498a8ff6b8e443",
+  "reviewed_commit": "9c28ada4f53e6c2ffaa2fe36cbcd49481d4a7512"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Genome Workbench adds chromosome analysis and gene-expression models",
+  "slug": "genome-analysis-expression-models-and-new-york",
+  "date": "2026-11-01",
+  "summary": "The Science Infrastructures has added five Genome Workbench views for interpreting genetic variants, reconstructing chromosome changes, analysing simulated tumours, modelling gene expression and exploring genetic associations. A yeast-data experiment compares a simple sequence model with a neural network. A separate update brings Lower Manhattan into the Urban Building Workbench, extending open experiments with streets and building heat while distinguishing observations from model assumptions.",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/The-Science-Infrastructures/2eee15b64e11414f5f9ae2eea4b2bebe2f6e2d25/assets/gallery/genome-01-ecoli-origin.jpg",
+  "cover_image_credit": "The Science Infrastructures; reference genome: NCBI RefSeq. This is an earlier Genome Workbench view of Escherichia coli. The new analysis views are not pictured.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "previous_reviewed_commit": "8b494cd5326091e4ec747bceda12f93e5a67e540",
+  "reviewed_commit": "2eee15b64e11414f5f9ae2eea4b2bebe2f6e2d25"
+}
