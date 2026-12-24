@@ -63,6 +63,7 @@ set(MEDICAL_IMAGING_CHECKS ${SCIENCE_CHECKS})
 set(PHYSICAL_COMPUTING_CHECKS ${SCIENCE_CHECKS})
 set(COMPUTER_ENGINEERING_CHECKS ${SCIENCE_CHECKS})
 set(NEUROMORPHIC_COMPUTING_CHECKS ${SCIENCE_CHECKS})
+set(OPTIMIZATION_CHECKS ${SCIENCE_CHECKS})
 if(SCIENCE_CHECKS)
   enable_testing()
 endif()
@@ -186,6 +187,10 @@ if(TARGET neuroscience::snn)
   add_subdirectory(domains/neuromorphic-computing)
 endif()
 add_subdirectory(domains/geodesy)
+# optimization (ADR 0270): structured multi-objective optimization problems, event-scheduling subdomain (dual centered +
+# event-distributed cost/proposal/pruning triad, EventSchedule, exact Pareto DP, open-system evolutionary GA), and
+# travel-route sub-subdomain associated with geodesy & GIS SpaceTime (ADR 0079).
+add_subdirectory(domains/optimization)
 add_subdirectory(domains/geography)
 add_subdirectory(domains/evolution)
 # ecology (ADR 0101): taxonomy, biodiversity, populations, the forest and connectivity, on the foundations.

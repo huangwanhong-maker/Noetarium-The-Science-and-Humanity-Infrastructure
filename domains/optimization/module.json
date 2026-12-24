@@ -1,0 +1,15 @@
+{
+  "name": "optimization",
+  "kind": "field",
+  "status": "draft",
+  "depends": [
+    "geodesy"
+  ],
+  "foundations": [
+    "calx",
+    "morphe",
+    "physis",
+    "tyche",
+    "heuresis"
+  ]
+}
