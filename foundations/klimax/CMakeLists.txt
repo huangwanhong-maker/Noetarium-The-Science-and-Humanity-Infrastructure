@@ -143,3 +143,6 @@ klimax_module(cycles)
 
 klimax_module(psr
   LIBRARIES kinesis::reconstruction klimax::cycles)
+
+klimax_module(probing
+  LIBRARIES calx::linalg)

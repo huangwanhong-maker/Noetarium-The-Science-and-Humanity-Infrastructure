@@ -98,3 +98,33 @@ ploke_module(criticality)
 
 ploke_module(multilayer
   LIBRARIES calx::linalg)
+
+ploke_module(lean_field
+  LIBRARIES calx::linalg morphe::topology)
+
+if(PLOKE_CHECKS AND TARGET ploke::lean_field AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/lean_field/tests/check_bv_dirac_invariants.cpp)
+  calx_add_check(check_ploke_bv_dirac_invariants
+    SOURCES lean_field/tests/check_bv_dirac_invariants.cpp
+    LIBRARIES ploke::lean_field)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(check_ploke_bv_dirac_invariants PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  endif()
+endif()
+
+if(PLOKE_CHECKS AND TARGET ploke::lean_field AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/lean_field/tests/check_physical_proof_engines.cpp)
+  calx_add_check(check_ploke_physical_proof_engines
+    SOURCES lean_field/tests/check_physical_proof_engines.cpp
+    LIBRARIES ploke::lean_field)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(check_ploke_physical_proof_engines PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  endif()
+endif()
+
+if(PLOKE_CHECKS AND TARGET ploke::lean_field AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/lean_field/tests/check_bv_deformation_moduli.cpp)
+  calx_add_check(check_ploke_bv_deformation_moduli
+    SOURCES lean_field/tests/check_bv_deformation_moduli.cpp
+    LIBRARIES ploke::lean_field)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(check_ploke_bv_deformation_moduli PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  endif()
+endif()
