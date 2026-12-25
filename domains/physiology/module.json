@@ -1,7 +1,7 @@
 {
   "name": "physiology",
   "kind": "field",
-  "status": "planned",
+  "status": "draft",
   "depends": [
     "anatomy",
     "cell-biology",

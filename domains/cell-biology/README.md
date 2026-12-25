@@ -1,6 +1,6 @@
 # cell-biology
 
-*Status: planned. Field, height 1, on genomics and molecular science.* The cell as a system: its genes expressed and regulated, the pathways that carry its signals and its metabolism, its membranes and compartments, its cycle of growth and division, and the states it can be in. Systems biology and synthetic biology are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is tier 3.3 of the [README's order](../../README.md#46-the-order-of-implementation).
+*Status: draft (founded 2026-12-25, [ADR 0284](../../development/decisions/0284-cell-biology-microbiology-physiology-air-sea-and-biosphere-earth-workbench.md)). Field, height 1, on genomics and molecular science.* The cell as a system: its genes expressed and regulated, the pathways that carry its signals and its metabolism, its membranes and compartments, its cycle of growth and division, and the states it can be in. Systems biology and synthetic biology are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is tier 3.3 of the [README's order](../../README.md#46-the-order-of-implementation).
 
 ## 1. Purpose
 
@@ -12,13 +12,13 @@
 
 | Module | Scope | Status |
 |---|---|---|
-| `regulation` | Gene regulatory networks: transcription factors bound at genomics's motifs; Hill functions; switches and oscillators (the toggle, the repressilator); Boolean networks and their attractors; stochastic expression (the telegraph model, bursts) on physis's master equations; Thomas's circuit rules checked on each network | planned |
-| `signalling` | Signalling pathways as reaction networks: receptors and ligands, cascades and their ultrasensitivity (Huang and Ferrell 1996), robust adaptation (Barkai and Leibler 1997), network motifs (Milo et al. 2002) | planned |
-| `metabolism` | Metabolic networks: stoichiometric matrices read from SBML, conservation laws, flux balance analysis, elementary flux modes, enzyme kinetics from molecular science | planned |
-| `membranes` | Membranes and compartments: diffusion and transport between compartments; the Nernst and Goldman–Hodgkin–Katz potentials; osmosis and the cell's volume | planned |
-| `cycle` | Growth and division: the cell cycle as a sequence of switches (Tyson and Novák), checkpoints, the control of size (sizer, timer, adder) | planned |
+| `regulation` | Gene regulatory networks: signed circuit graphs & Thomas's rules, Gardner toggle switch, Elowitz repressilator, exact telegraph bursting + Gillespie SSA, Kauffman Boolean attractors | draft (C++: `cell_biology::regulation`) |
+| `signalling` | Goldbeter–Koshland zero-order ultrasensitivity, Huang–Ferrell 3-tier MAPK cascade amplification, Barkai–Leibler integral feedback perfect adaptation, Milo FFL motif census | draft (C++: `cell_biology::signalling`) |
+| `metabolism` | Stoichiometric conservation laws $\ker(S^T)$, exact two-phase Simplex Flux Balance Analysis (32/17/2 ATP/Glc), and live bridge into `genomics::regulation::five_prime_expansion` (ADR 0279) | draft (C++: `cell_biology::metabolism`) |
+| `membranes` | Exact CODATA Nernst & Goldman–Hodgkin–Katz potentials, Boyle–van 't Hoff osmosis, and Hodgkin–Huxley (1952) biophysical action potential | draft (C++: `cell_biology::membranes`) |
+| `cycle` | Tyson–Novák (2001) eukaryotic CDK1–APC/C mitotic oscillator with DNA-damage checkpoint arrest, and Sizer / Adder / Timer cell-size homeostasis | draft (C++: `cell_biology::cycle`) |
 | `states` | Cells as points of expression space: types by clustering, trajectories and pseudotime, RNA velocity, Waddington's landscape where a potential exists | planned |
-| `mechanics` | The cytoskeleton, molecular motors as ratchets, the shape and motility of cells (later) | planned |
+| `mechanics` | Marko–Siggia (1995) Worm-Like Chain polymer elasticity, cytoskeletal Euler buckling (F-actin, microtubules), and Brownian ratchet / molecular motor load–velocity thermodynamics (`mechanics/include/cell_biology/mechanics/mechanics.hpp`) | draft (C++: `cell_biology::mechanics`) |
 
 ## 3. Dependencies
 
@@ -33,7 +33,9 @@
 
 ## 4. Used By
 
-Microbiology, physiology and developmental biology stand on it. No work uses it yet.
+`microbiology::phages` (phage $\lambda$ CI–Cro decision switch on `cell_biology::regulation`), `physiology`, `developmental-biology`, the unified `api/cpp/science/multiscale_life_earth.hpp` API, and the Multiscale Earth–Life Workbench (`applications/biosphere-earth-lab/`).
+
+Theory note: [`theory/cellular-systems-dynamics.md`](theory/cellular-systems-dynamics.md). Formal proofs: [`formal/lean/Noetarium/Biophysics/LivingAndPlanetaryLaws.lean`](../../formal/lean/Noetarium/Biophysics/LivingAndPlanetaryLaws.lean) (`B01`–`B12`).
 
 ## 5. Open Questions
 

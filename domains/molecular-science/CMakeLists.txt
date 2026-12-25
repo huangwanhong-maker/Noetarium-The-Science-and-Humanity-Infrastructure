@@ -145,3 +145,4 @@ if(MOLECULAR_SCIENCE_CHECKS)
 endif()
 molecular_science_module(reactions LIBRARIES molecular_science::graphs molecular_science::thermochemistry
   physis::chemistry calx::integrators)
+molecular_science_module(biopolymers)

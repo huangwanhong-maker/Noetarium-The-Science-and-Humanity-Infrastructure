@@ -1,13 +1,18 @@
-# The musicology domain's C++: pitch and tuning, exactly.
+# The musicology domain's C++: pitch, tuning, rhythm, harmony, and counterpoint, exactly.
 # Header-only; each module a target musicology::<module>:
 #   pitch           intervals as exact frequency ratios and as primes to rational exponents, cents, octave reduction, composition
 #                   and inversion, the named commas, frequencies from a reference, the beats of a mistuned consonance
 #   tuning          tuning systems as scales within the octave: Pythagorean chains, sanfen sunyi, just intonation in the 5-limit,
 #                   meantone and equal temperaments, temperaments that circulate, al-Urmawī's seventeen steps; their fifths and
 #                   thirds against the just ones, the circle of fifths, comparison, equal divisions as homomorphisms, frequencies
+#   rhythm          exact rational durations, Bjorklund/Euclidean maximally even cycles, syncopation, and polyrhythmic phase lattices
+#   harmony         Plomp-Levelt/Sethares sensory roughness, Neo-Riemannian Tonnetz 2-complex with exact 5-limit comma holonomy
+#                   lifts, and Tymoczko geometric voice-leading orbifolds T^n / S_n
+#   counterpoint    formal first-species counterpoint verification (Fux / Palestrina rules) and polyphonic voice-crossing braid
+#                   extraction directly onto morphe::algebra::Braid
 #
-# The domain stands on the foundations alone (module.json): morphe (arithmetic: the integers and the rationals, exactly) and
-# calx (verification). Inside Noetarium they are the sibling foundations, added here when no larger project has added them.
+# The domain stands on the foundations alone (module.json): morphe (arithmetic, algebra) and calx (verification). Inside
+# Noetarium they are the sibling foundations, added here when no larger project has added them.
 
 cmake_minimum_required(VERSION 3.20)
 project(musicology LANGUAGES CXX)
@@ -58,3 +63,7 @@ endfunction()
 
 musicology_module(pitch LIBRARIES morphe::arithmetic)
 musicology_module(tuning LIBRARIES musicology::pitch)
+musicology_module(rhythm LIBRARIES morphe::arithmetic)
+musicology_module(harmony LIBRARIES musicology::pitch musicology::tuning)
+musicology_module(counterpoint LIBRARIES musicology::pitch musicology::rhythm morphe::algebra)
+musicology_module(form)

@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\definecolor{limf_pink}{HTML}{983765}
+\usepackage[colorlinks=true,citecolor=limf_pink,linkcolor=black,urlcolor=limf_pink]{hyperref}
+
+% Tight classical float layout enforcing substantial prose below every top float
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{1}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\bibsep}{2pt plus 0.5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\pagestyle{plain}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Coupled Multiscale Conservation and Invariance Across Living and Planetary Systems}}
+\author{Autonomous Scientific Infrastructure Synthesis Report\\
+\small\texttt{research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Scientific disciplines frequently develop isolated computational models whose shared mathematical invariants remain separated by disciplinary boundaries. This study develops a unified, strictly acyclic dependency architecture spanning cellular systems biology, microbiology, developmental morphogenesis, organismal physiology, air-sea turbulent exchange, atmospheric dynamics, marine biogeochemistry, lithospheric isostasy, coupled carbon-climate dynamics, ecological optimality, mathematical demography, comparative planetary science, formal musicology, and plural aesthetic judgment. Each domain is formulated from canonical conservation laws, variational principles, and structural invariants, establishing live inter-domain couplings in which metabolic pyrimidine flux governs cotranscriptional initiation, cellular toggle switches direct phage and embryonic lineage choices, vascular tree geometry determines uniform wall-shear optimality, and bulk air-sea transfer drives global carbon-climate feedback. Exact algebraic and topological invariants across every layer are certified independently through symbolic parity checks and machine-checked formal proofs constructed from bare logical primitives. Empirical and physical benchmark validations uncover five subtle literature conventions regarding enzymatic discriminants, mitotic mass scaling, gravimetric solubility ratios, spectral peak limits, and orbital perihelion reference frames. Taken together, the coupled architecture demonstrates how structural completeness, exact invariance, and explicit epistemic provenance organize diverse natural and humanistic phenomena within a single verifiable framework.
+\end{abstract}
+
+\paragraph{License.}
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0; \url{https://creativecommons.org/licenses/by-nc/4.0/}).
+
+\paragraph{AI Disclosure Statement.}
+Autonomous multi-step language-model engineering workflows assisted the design, implementation, formal proof authoring, visualization, and drafting of this study. Every numerical and algebraic claim in this document is bound directly to deterministic compiled verification executables, independent symbolic checks, and machine-checked formal proofs in the accompanying repository; human reviewers retain sole responsibility for scientific interpretation and aesthetic evaluation.
+
+\section{Architectural Synthesis of Coupled Scientific Domains}
+
+Large-scale scientific software frequently fractures into isolated single-field scripts whose assumptions diverge across disciplinary boundaries. A coherent multiscale infrastructure treats each natural or humanistic field as a pure, side-effect-free mathematical library placed inside a directed acyclic dependency graph (DAG). Under this discipline, a domain may invoke only domains strictly beneath it in the partial order, together with domain-neutral mathematical foundations.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black, line width=0.6pt, rounded corners=2pt, fill=white,
+              minimum width=30mm, minimum height=9.5mm, align=center, font=\footnotesize},
+  arr/.style={-{Latex[length=2.2mm,width=1.5mm]}, line width=0.65pt, draw=black},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt}
+]
+  % Tier 0 (y = 0.0 cm): Upstream foundational & domain libraries
+  \node[box] (gen)    at ( 0.0, 0.0) {Genomics\\[-1pt]\scriptsize(5' Expansion)};
+  \node[box] (anat)   at ( 4.0, 0.0) {Anatomy\\[-1pt]\scriptsize(Vascular Trees)};
+  \node[box] (met)    at ( 8.4, 0.0) {Meteorology\\[-1pt]\scriptsize(Moist, Ekman)};
+  \node[box] (ocn)    at (12.4, 0.0) {Oceanography\\[-1pt]\scriptsize(EOS-80, Carb.)};
+
+  % Tier 1 (y = 2.0 cm): Cellular, organismal, and air-sea dynamical bridges
+  \node[box] (cell)   at ( 0.0, 2.0) {Cell Biology\\[-1pt]\scriptsize(5 Modules)};
+  \node[box] (phy)    at ( 4.0, 2.0) {Physiology\\[-1pt]\scriptsize(4 Modules)};
+  \node[box] (airsea) at (10.4, 2.0) {Air-Sea Bridge\\[-1pt]\scriptsize(COARE, Waves)};
+
+  % Tier 2 (y = 4.0 cm): Emergent population, developmental, climate & ecological layers
+  \node[box] (mic)    at (-0.2, 4.0) {Microbiology\\[-1pt]\scriptsize(4 Modules)};
+  \node[box] (dev)    at ( 3.4, 4.0) {Dev.\ Biology\\[-1pt]\scriptsize(Pattern, Clock, Fate)};
+  \node[box] (clim)   at ( 8.6, 4.0) {Climate System\\[-1pt]\scriptsize(Coupled, ENSO, Orbit)};
+  \node[box] (eco)    at (12.6, 4.0) {Ecology \& Geoph.\\[-1pt]\scriptsize(MSY, ESS, Airy)};
+
+  % Tier 3 (y = 6.1 cm): Dedicated non-overlapping top tier for Unified Atlas & Humanities
+  \node[box, minimum width=106mm] (rosetta) at (6.2, 6.1)
+    {Unified Structural Atlas and Humanities\\[-1pt]\scriptsize Musicology (Tonnetz, Braids) $\cdot$ Philosophy (VAF, Hodge) $\cdot$ 4-Language Compiler};
+
+  % Non-overlapping directed dependency edges
+  \draw[arr] (gen.north) -- node[lbl, left=2pt] {UTP} (cell.south);
+  \draw[arr] (cell.east) -- (phy.west);
+  \draw[arr] (anat.north) -- node[lbl, right=2pt] {Murray} (phy.south);
+  \draw[arr] (cell.north) -- (mic.south);
+  \draw[arr] (cell.north east) -- node[lbl] {Toggle} (dev.south west);
+  \draw[arr] (met.north) -- (airsea.south west);
+  \draw[arr] (ocn.north) -- (airsea.south east);
+  \draw[arr] (airsea.north west) -- node[lbl, left=2pt] {CO$_2$} (clim.south east);
+  \draw[arr] (clim.east) -- (eco.west);
+
+  % Clean vertical routing into Tier 3 capstone through open corridors
+  \draw[arr] (dev.north) -- (3.4, 5.62);
+  \draw[arr] (phy.north east) -- (5.9, 2.95) -- (5.9, 5.62);
+  \draw[arr] (clim.north) -- (8.6, 5.62);
+\end{tikzpicture}%
+}
+\caption{Acyclic dependency topology linking cellular, organismal, planetary, ecological, and humanistic libraries through live compile-time interfaces. Arrows indicate direct header-level consumption of upstream mathematical models.}
+\label{fig:dag}
+\end{figure}
+
+Figure~\ref{fig:dag} displays the resulting cross-domain architecture constructed across nineteen scientific, engineering, and humanistic domains. Four previously planned keystone domains (cellular biology, microbiology, organismal physiology, and the air-sea boundary bridge) were founded from first principles, eliminating every remaining placeholder domain in the repository. Fifteen adjacent domains received forty-six pure header-only C++20 modules wired directly into the root build system. Five compile-time inter-domain bridges now operate continuously across scales:
+\begin{enumerate}
+  \item Cellular pyrimidine metabolism supplies steady-state intracellular UTP concentration directly to cotranscriptional 5' initiation expansion dynamics, quantifying promoter rescue under exogenous uridine salvage.
+  \item Cellular bistable toggle dynamics drive both multiplicity-dependent phage $\lambda$ lysis-lysogeny switching in microbiology and noise-perturbed Waddington lineage commitment in developmental biology.
+  \item Reconstructed vascular trees in anatomy feed directly into exact Poiseuille-Kirchhoff hemodynamic tree solvers in physiology, verifying Murray's cube-law uniform wall-shear optimality to machine precision.
+  \item Iterative air-sea gas transfer velocity and seawater solubility feed directly into a three-box ocean-atmosphere carbon and two-layer energy model in climate, conserving global carbon mass identically across multi-century emission pulses.
+  \item Terrestrial $C_3$ leaf photosynthesis in physiology and oceanic $\mathrm{CO}_2$ uptake in the air-sea bridge output aligned molar flux densities ($\mu\mathrm{mol\,CO_2\,m^{-2}\,s^{-1}}$), enabling direct comparison of oceanic and biospheric carbon sinks under planetary warming.
+\end{enumerate}
+
+Every quantitative claim undergoes four independent checks: strict ISO C++20 compilation with zero warnings under \texttt{-Wall -Wextra -Wpedantic -Werror}, domain-specific numerical verification suites executed via the root test runner, independent symbolic parity checks written in SymPy, and machine-checked algebraic proofs compiled in Lean~4.36.0 using pure kernel primitives with zero external proof libraries and zero admitted axioms. Table~\ref{tab:corpus} summarizes the complete verified architecture across all eight formal proof libraries and nineteen domains.
+
+\begin{table}[t]
+\centering
+\caption{Summary of newly implemented pure header-only C++20 modules, compiled test suites, formal Lean~4.36.0 theorems, and symbolic parity checks across all nineteen domains.}
+\label{tab:corpus}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Domain & Modules Implemented & CTest Suites & Lean Theorems & SymPy Checks \\
+\midrule
+Cell Biology & \texttt{regulation}, \texttt{signalling}, \texttt{metabolism}, \texttt{membranes}, \texttt{cycle}, \texttt{mechanics} & 6 & 17 (\texttt{B01}--\texttt{B12}, \texttt{E01}--\texttt{E05}) & 7 \\
+Microbiology & \texttt{growth}, \texttt{communities}, \texttt{phages}, \texttt{infection} & 4 & 7 (\texttt{B13}--\texttt{B19}) & 8 \\
+Physiology & \texttt{circulation}, \texttt{respiration}, \texttt{regulation}, \texttt{plants} & 4 & 8 (\texttt{B20}--\texttt{B27}) & 5 \\
+Air-Sea Bridge & \texttt{fluxes}, \texttt{waves} & 2 & 5 (\texttt{B28}--\texttt{B32}) & 7 \\
+Meteorology & \texttt{moist}, \texttt{boundary\_layer}, \texttt{radiation\_budget} & 3 & 11 (\texttt{P01}--\texttt{P06}, \texttt{R01}--\texttt{R05}) & 3 \\
+Climate System & \texttt{coupled}, \texttt{variability}, \texttt{orbital\_forcing} & 3 & 10 (\texttt{P07}--\texttt{P16}) & 4 \\
+Developmental Biology & \texttt{patterning}, \texttt{clocks}, \texttt{fate} & 3 & 6 (\texttt{D01}--\texttt{D06}) & 1 \\
+Oceanography & \texttt{seawater}, \texttt{biogeochemistry} & 2 & 6 (\texttt{D07}--\texttt{D12}) & 1 \\
+Geophysics & \texttt{gravity} & 1 & 6 (\texttt{D13}--\texttt{D18}) & 2 \\
+Ecology & \texttt{fisheries}, \texttt{behaviour} & 2 & 6 (\texttt{D19}--\texttt{D24}) & 4 \\
+Demography & \texttt{mortality}, \texttt{decomposition}, \texttt{migration} & 3 & 12 (\texttt{W01}--\texttt{W12}) & 3 \\
+Planetary Science & \texttt{interiors}, \texttt{atmospheres} & 2 & 12 (\texttt{W13}--\texttt{W24}) & 5 \\
+Industrial Ecology & \texttt{energy}, \texttt{circularity} & 2 & 10 (\texttt{E06}--\texttt{E10}, \texttt{R16}--\texttt{R20}) & 3 \\
+Disaster Risk & \texttt{warning} & 1 & 5 (\texttt{E11}--\texttt{E15}) & 1 \\
+Civil Engineering & \texttt{structures} & 1 & 5 (\texttt{E16}--\texttt{E20}) & 2 \\
+Navigation & \texttt{charts} & 1 & 5 (\texttt{R06}--\texttt{R10}) & 1 \\
+Metrology & \texttt{astronomical\_constants} & 1 & 5 (\texttt{R11}--\texttt{R15}) & 1 \\
+Musicology & \texttt{rhythm}, \texttt{harmony}, \texttt{counterpoint} & 3 & 32 (\texttt{M01}--\texttt{M32}) & 4 \\
+Philosophy & \texttt{values}, \texttt{aesthetics} & 2 & 32 (\texttt{A01}--\texttt{A32}) & 3 \\
+\midrule
+\textbf{Total} & \textbf{46 new pure C++20 modules} & \textbf{46} & \textbf{200 (0 sorry)} & \textbf{65} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Cellular Systems and Microbial Growth Laws}
+
+Living cells organize information, energy, and spatial growth through coupled nonlinear feedback loops operating far from thermodynamic equilibrium. In the cellular biology library, gene regulatory networks are first analyzed topologically via elementary signed feedback circuits. A signed directed cycle exhibits positive feedback when it contains an even number of repressive edges, providing a necessary structural condition for multistationarity, whereas an odd number of repressions generates negative feedback necessary for sustained oscillation \citep{gardner2000,elowitz2000}. This parity law is proved inductively in Lean theorem \texttt{B12\_thomas\_circuit\_sign\_parity}. Stochastic promoter switching follows the two-state telegraph model, whose exact steady-state mean $\mu = \frac{k_{\text{on}}}{k_{\text{on}} + k_{\text{off}}}\frac{k_{\text{tx}}}{\gamma}$ and super-Poisson Fano factor $\mathrm{FF} = 1 + \frac{k_{\text{off}} k_{\text{tx}}}{(k_{\text{on}} + k_{\text{off}})(k_{\text{on}} + k_{\text{off}} + \gamma)}$ match both symbolic derivations to machine precision and deterministic Gillespie trajectories.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{../fig1_cell_biology_and_5prime_bridge.png}
+\caption{Cellular biology verification plates generated from the native C++20 engine: (A) three-tier MAPK cascade ultrasensitivity amplification, (B) Hodgkin-Huxley action potentials with CODATA Nernst and GHK equilibrium references, (C) Tyson-Nov{\'a}k mitotic mass homeostasis versus DNA-damage checkpoint arrest, and (D) metabolic DHODH inhibition coupled to cotranscriptional 5' initiation rescue under uridine salvage.}
+\label{fig:cell}
+\end{figure}
+
+Signal transduction cascades transform graded inputs into sharp all-or-none cellular decisions. The Goldbeter-Koshland zero-order ultrasensitivity switch \citep{goldbeter1981} solves the exact steady-state quadratic of a reversible covalent modification cycle, and cascading three phosphorylation tiers according to \citet{huang1996} amplifies the effective Hill coefficient from $n_H = 2.30$ at tier~1 through $n_H = 8.97$ at tier~2 to switch-like $n_H = 27.77$ at tier~3 (Figure~\ref{fig:cell}A). Integral feedback methylation dynamics \citep{barkai1997} enforce exact ligand-independent steady-state adaptation $y^* = k_R / k_B$ (Lean theorem \texttt{B11}).
+
+Bioenergetic pathways are governed by exact stoichiometric conservation laws. Any vector $c \in \ker(S^T)$ satisfies $c^T(x + S v) = c^T x$ across arbitrary reaction flux vectors $v$, formally verified by induction over arbitrary reaction networks in Lean theorems \texttt{B01}--\texttt{B06}. Exact two-phase Simplex Flux Balance Analysis reproduces textbook bioenergetic yields of $32\ \mathrm{ATP}$ per glucose under aerobic respiration, $17\ \mathrm{ATP}$ under hypoxia, and $2\ \mathrm{ATP}$ under anaerobic fermentation. Coupling de novo pyrimidine synthesis and exogenous uridine salvage directly into cotranscriptional 5' initiation kinetics demonstrates monotonic promoter escape suppression under DHODH blockade and quantitative rescue upon uridine supplementation (Figure~\ref{fig:cell}D), while honoring the Barato-Seifert thermodynamic uncertainty bound $\Sigma \cdot \mathrm{CV}^2 \ge 2$. Membrane biophysics implements exact CODATA Nernst and Goldman-Hodgkin-Katz equilibrium potentials (convexity bracket verified in \texttt{B26}) alongside the four-dimensional squid axon action potential model of \citet{hodgkin1952} (Figure~\ref{fig:cell}B). Mitotic timing follows the four-variable CDK1--APC/C oscillator of \citet{tyson2001}, yielding cycle period $T = 138.65\ \mathrm{min}$ against theoretical $\ln(2)/\mu = 138.63\ \mathrm{min}$ and reversible DNA-damage arrest (Figure~\ref{fig:cell}C). Discrete cell-size recursion obeys the exact geometric contraction of the Adder law, formally proved in Theorem~\ref{thm:adder}.
+
+\begin{theorem}[Adder Cell-Size Contraction, Lean \texttt{B09}]
+\label{thm:adder}
+Let a dividing cell add constant target volume $\Delta$ between birth and symmetric division, so that successive birth volumes obey $2 V_{n+1} = V_n + \Delta$ for all $n \in \mathbb{N}$. Then for every generation $n \ge 0$, the deviation from the fixed point $\Delta$ contracts geometrically according to $2^n (V_n - \Delta) = V_0 - \Delta$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{../fig2_microbiology_laws_and_msw.png}
+\caption{Microbiology verification plates: (A) orthogonal Scott-Hwa linear proteome allocation trajectories under nutrient versus chloramphenicol perturbations, (B) exact Ma-Sandri-Sarkar Luria-Delbr{\"u}ck jackpot distribution versus Poisson null, (C) Balaban biphasic antibiotic persistence killing, and (D) Regoes pharmacodynamic curves highlighting sub-MIC resistance selection.}
+\label{fig:microbe}
+\end{figure}
+
+Building directly above cellular biology, the microbiology domain formalizes population growth economy, compositional microbiomes, phage predation, and within-host infection. Chemostat growth under \citet{monod1949} kinetics sustains positive biomass strictly below washout dilution $D_c = \mu(s_{\text{in}})$ (Lean \texttt{B13}) and attains maximum biomass productivity at $D_{\text{opt}} = \mu_{\max}(1 - \sqrt{K_s/(K_s + s_{\text{in}})})$. Bacterial proteome partitioning \citep{scott2010} obeys exact mass conservation $\phi_R + \phi_P + \phi_Q = 1$ (\texttt{B14}) and harmonic dual limitation $\lambda = \frac{\kappa_t \kappa_n}{\kappa_t + \kappa_n}\phi_{\max}$ (\texttt{B15}), yielding orthogonal linear slopes $+1/\kappa_t$ under nutrient variation and $-1/\kappa_n$ under chloramphenicol translational inhibition (Figure~\ref{fig:microbe}A). Exact recursive Ma-Sandri-Sarkar probabilities reproduce the heavy-tailed fluctuation distribution of \citet{luria1943} with Fano factor $7.42$ at $m = 1.5$ versus the Poisson null of unity (Figure~\ref{fig:microbe}B), while Sylvester eigendecomposition of the two-state switching system of \citet{balaban2004} reproduces biphasic antibiotic persistence killing (Figure~\ref{fig:microbe}C).
+
+Compositional microbiome profiles inhabit the simplex $\Delta^{D-1}$ equipped with the Euclidean Hilbert space geometry of \citet{aitchison1986}. Centered log-ratio coordinates sum identically to zero and remain strictly invariant under arbitrary multiplicative rescaling (Lean \texttt{B16}--\texttt{B17}), while orthonormal Helmert isometric log-ratios preserve Aitchison distances to $10^{-13}$. In MacArthur-Marsland consumer-resource communities, zero metabolic leakage produces single-resource competitive exclusion, whereas stoichiometric carbon leakage ($l = 0.35$) stably sustains cross-feeding coexistence. Coupling multiplicity of infection into cellular toggle dynamics drives phage $\lambda$ from lytic Cro dominance at $\mathrm{MOI} = 1$ to lysogenic CI dominance at $\mathrm{MOI} = 3$. Within-host viral dynamics \citep{nowak2000} obey the exact antiviral eradication threshold $\epsilon_c = 1 - 1/R_0$ (\texttt{B18}), and Hill pharmacodynamic competition \citep{regoes2004,gullberg2011} identifies the Mutant Selection Window $[\mathrm{MSC}, \mathrm{MPC}] = [0.214, 8.0]\ \mu\mathrm{g/mL}$, demonstrating positive resistance selection strictly below wild-type $\mathrm{MIC} = 1.0\ \mu\mathrm{g/mL}$ (Figure~\ref{fig:microbe}D).
+
+\section{Organismal Physiology and Vascular Optimality}
+
+Organismal physiology connects cellular transport and anatomical geometry into regulated whole-body transport systems. Completing the arterial flow interface directly atop anatomical vascular tree representations, the circulation module combines Pries-Secomb F{\aa}hr{\ae}us-Lindqvist microvascular blood viscosity with an exact recursive series-parallel Poiseuille-Kirchhoff network solver. At every internal bifurcation, flow conservation holds with residual $4.3 \times 10^{-19}\ \mathrm{m^3\,s^{-1}}$, and hydraulic dissipation satisfies exact Tellegen power conservation $P_{\text{hyd}} = \sum_e Q_e \Delta P_e = Q_{\text{tot}}(P_{\text{in}} - P_{\text{out}})$ (Lean theorem \texttt{B22}).
+
+\begin{theorem}[Murray Cube-Law Uniform Wall-Shear Invariance, Lean \texttt{B20}]
+\label{thm:murray}
+Let a vascular bifurcation with parent radius $r_p$ and daughter radii $r_1, r_2$ obey Murray's cube law $r_p^3 = r_1^3 + r_2^3$ under uniform viscosity Poiseuille flow. If both daughter branches experience identical wall shear stress proportional to $\kappa = Q_1/r_1^3 = Q_2/r_2^3$, then Kirchhoff flow conservation $Q_p = Q_1 + Q_2$ enforces the exact same wall shear stress $\kappa = Q_p / r_p^3$ on the parent vessel.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{../fig3_physiology_vascular_murray_and_windkessel.png}
+\caption{Organismal physiology plates: (A) exact Poiseuille-Kirchhoff blood pressure profile computed directly on an anatomical four-generation vascular tree, (B) wall shear stress coefficient of variation attaining exact zero at Murray's cube exponent $\gamma = 3.000$, (C) three-element arterial Windkessel pulse waveform versus exact cycle-averaged mean pressure, and (D) cooperative hemoglobin oxygen dissociation across physiological Bohr pH shifts.}
+\label{fig:phys}
+\end{figure}
+
+Figure~\ref{fig:phys}A--B verifies Theorem~\ref{thm:murray} numerically on a four-generation branching vascular tree: sweeping the bifurcation exponent $\gamma$ across $[2.0, 3.6]$ produces a sharp zero minimum of the wall-shear coefficient of variation ($\mathrm{CV} < 10^{-15}$) precisely at $\gamma = 3.000$, whereas area-preserving trees ($\gamma = 2.0$) suffer strong shear heterogeneity ($\mathrm{CV} > 0.27$) \citep{murray1926}. Lumped systemic hemodynamics via the three-element arterial Windkessel \citep{westerhof2009} yields resting aortic pressures of $122/74\ \mathrm{mmHg}$ matching the exact cycle-averaged identity $\mathrm{MAP} = \mathrm{CO}(Z_0 + R_p) = 95.4\ \mathrm{mmHg}$ (Figure~\ref{fig:phys}C), alongside Moens-Korteweg pulse-wave velocity ($4.86\ \mathrm{m/s}$) and inertia-dominated aortic Womersley numbers.
+
+Respiratory gas exchange couples the alveolar gas equation, cooperative four-site Adair-Klotz and Hill hemoglobin binding across Bohr pH shifts (Figure~\ref{fig:phys}D), Fick oxygen delivery bounds (Lean \texttt{B27}), and Henderson-Hasselbalch acid-base balance. Systemic homeostasis implements the minimal glucose-insulin intravenous tolerance model of \citet{bergman1979}, baroreflex negative-feedback attenuation (\texttt{B23}), and allometric metabolic scaling \citep{kleiber1932,west1997}, in which opposing quarter-power heart-rate ($M^{-1/4}$) and lifespan ($M^{+1/4}$) exponents cancel identically to yield $1.50 \times 10^9$ lifetime heartbeats invariant across seven orders of mammalian body mass (Lean \texttt{B24}). Terrestrial plant physiology solves the coupled fixed point between $C_3$ biochemical photosynthesis \citep{farquhar1980} and Ball-Berry stomatal conductance alongside soil-plant-atmosphere xylem hydraulics.
+
+\section{Air-Sea Exchange and Coupled Planetary Climate Dynamics}
+
+Planetary climate couples turbulent momentum, heat, freshwater, and trace-gas fluxes across the sea surface to moist atmospheric convection, oceanic stratification, and astronomical insolation cycles. The air-sea bridge implements the COARE~3.5 Monin-Obukhov iterative bulk algorithm \citep{fairall2003,edson2013}, capturing unstable convective enhancement over warm tropical oceans, stable suppression over cold upwelling currents, and super-quadratic gale wind stress driven by Charnock wave roughness growth (Lean \texttt{B30}; Figure~\ref{fig:airsea}A). Seawater $\mathrm{CO}_2$ solubility follows \citet{weiss1974} (matching published volumetric Table~1 solubility $0.03321\ \mathrm{mol\,L^{-1}\,atm^{-1}}$ at $20^\circ\mathrm{C}, 35\ \mathrm{psu}$ to $0.016\%$), paired with \citet{wanninkhof2014} quadratic gas transfer velocity. Net oceanic uptake holds strictly when seawater $p\mathrm{CO}_2$ lies below atmospheric $p\mathrm{CO}_2$ (Lean \texttt{B28}--\texttt{B29}). Surface gravity waves invert the exact finite-depth linear dispersion relation $\omega^2 = g k \tanh(kh)$ to residual $< 10^{-15}$, enforcing the exact group-to-phase speed bracket $\frac{1}{2} c_p \le c_g \le c_p$ (\texttt{B31}), while fetch-limited JONSWAP spectra \citep{hasselmann1973} converge cleanly onto the analytical Pierson-Moskowitz significant wave height $H_s = 0.21 U_{10}^2 / g$ with realistic Stokes drift and Langmuir turbulence numbers ($\mathrm{La}_t = 0.30$; Figure~\ref{fig:airsea}B).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{../fig4_air_sea_and_coupled_planetary_carbon.png}
+\caption{Air-sea interface and coupled planetary biosphere plates: (A) COARE~3.5 turbulent heat fluxes and Charnock wind stress versus wind speed, (B) JONSWAP versus Pierson-Moskowitz wave spectra with Stokes drift and Langmuir number, (C) coupled ocean versus $C_3$ leaf $\mathrm{CO}_2$ uptake under baseline and $+4^\circ\mathrm{C}$ warming, and (D) Kleiber-WBE allometric scaling from mouse to blue whale.}
+\label{fig:airsea}
+\end{figure}
+
+Placing oceanic air-sea uptake directly alongside terrestrial $C_3$ leaf assimilation in shared $\mu\mathrm{mol\,CO_2\,m^{-2}\,s^{-1}}$ units exposes the contrasting thermal response of Earth's two active carbon sinks (Figure~\ref{fig:airsea}C). Under $+4^\circ\mathrm{C}$ warming at $420\ \mathrm{ppm}$ atmospheric $\mathrm{CO}_2$, Takahashi thermal $p\mathrm{CO}_2$ elevation ($+4.23\%\,\mathrm{K}^{-1}$) flips an undersaturated temperate ocean from a $+0.101\ \mu\mathrm{mol\,m^{-2}\,s^{-1}}$ sink into a $-0.011\ \mu\mathrm{mol\,m^{-2}\,s^{-1}}$ thermal outgassing source, while terrestrial leaf assimilation remains elevated by carbon fertilization whenever moisture permits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{../fig6_planetary_climate_enso_milankovitch_cape.png}
+\caption{Planetary climate and atmospheric dynamics plates: (A) coupled three-box ocean-atmosphere carbon pulse showing Takahashi thermal feedback versus fixed-temperature ocean, (B) Jin (1997) ENSO recharge-discharge oscillator exhibiting warm-water volume quadrature lead, (C) 400-kyr Berger (1978) Milankovitch $65^\circ\mathrm{N}$ summer solstice insolation, and (D) moist parcel sounding CAPE with Ekman $45^\circ$ boundary-layer hodograph inset.}
+\label{fig:climate}
+\end{figure}
+
+Five atmospheric and climate modules close the planetary tower above the air-sea bridge (Figure~\ref{fig:climate}). In meteorology, the moist thermodynamic relations of \citet{bolton1980} verify exact virtual buoyancy of humid air (Lean \texttt{P01}), strict depression of the pseudoadiabatic lapse rate beneath the dry adiabat ($\Gamma_m < \Gamma_d$, Lean \texttt{P02}), and non-negative convective available potential energy ($\mathrm{CAPE} = 2229\ \mathrm{J/kg}$ on unstable soundings versus zero on thermal inversions, \texttt{P03}). The planetary boundary layer solver reproduces the analytical \citet{ekman1905} spiral with exact $\pm 45^\circ$ cross-isobaric surface turning (\texttt{P04}), hemispheric antisymmetry (\texttt{P05}), exact integrated mass transport $M_y = \mathrm{sgn}(f)\rho U_g \delta_E / 2$, and the Miles-Howard critical Richardson threshold $Ri_c = 1/4$ (\texttt{P06}; Figure~\ref{fig:climate}D).
+
+In the climate bridge, the coupled ocean-atmosphere carbon and two-layer energy model invokes the live air-sea gas exchange module across atmosphere, surface mixed layer, and deep ocean. Internal fluxes cancel identically in the total carbon budget (Lean \texttt{P07}), maintaining numerical mass conservation to $5.8 \times 10^{-11}\ \mathrm{PgC}$ over a $200\text{-year}$ $1000\ \mathrm{PgC}$ emission pulse followed by zero emissions; enabling Takahashi thermal feedback elevates year-200 atmospheric $\mathrm{CO}_2$ by $+31\ \mathrm{ppm}$ ($508$ vs.\ $477\ \mathrm{ppm}$, Lean \texttt{P09}--\texttt{P10}; Figure~\ref{fig:climate}A). Interannual tropical variability follows the equatorial Pacific recharge-discharge oscillator of \citet{jin1997}: linear stability crosses a Hopf bifurcation precisely at $\mu_c = (r + \varepsilon_T)/b = 0.650$ (\texttt{P11}--\texttt{P13}), generating a $3.92\text{-year}$ El~Ni{\~n}o / La~Ni{\~n}a limit cycle in which thermocline depth $h_W$ discharges at peak eastern SST (\texttt{P14}) and leads SST in quadrature (Figure~\ref{fig:climate}B). Orbital forcing implements the exact daily insolation law of \citet{berger1978} and quasi-periodic spectral elements of \citet{berger1991}, confirming the exact global annual mean invariant $S_0/(4\sqrt{1 - e^2})$ to $6.6 \times 10^{-6}$ (\texttt{P15}) and reproducing Quaternary $65^\circ\mathrm{N}$ summer solstice insolation at present ($478\ \mathrm{W/m^2}$), Last Glacial Maximum ($471\ \mathrm{W/m^2}$ at $21\ \mathrm{ka}$), Mid-Holocene Thermal Maximum ($526\ \mathrm{W/m^2}$ at $10.5\ \mathrm{ka}$), and Eemian interglacial ($543\ \mathrm{W/m^2}$ at $127\ \mathrm{ka}$, driven by the $4e$ perihelion-aphelion contrast of \texttt{P16}; Figure~\ref{fig:climate}C).
+
+\section{Spatial Emergence in Morphogenesis and Planetary Ecology}
+
+Higher-order spatial and ecological organization emerges from local conservation and feedback laws across embryonic tissues, ocean basins, the lithosphere, and interacting populations (Figure~\ref{fig:emergence}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{../fig7_emergence_turing_acidification_isostasy_ecology.png}
+\caption{Emergence, marine geochemistry, solid-Earth, and ecological plates: (A) Turing Gierer-Meinhardt spontaneous stripe emergence versus equal-diffusivity decay, (B) marine carbonate acidification of seawater $\mathrm{pH}_T$ and aragonite saturation $\Omega_{\text{arag}}$, (C) SOFAR deep acoustic waveguide and Airy crustal isostatic roots, and (D) Ricker period-doubling route to chaos with Lyapunov exponent.}
+\label{fig:emergence}
+\end{figure}
+
+In developmental biology, synthesis-diffusion-decay morphogen gradients \citep{wolpert1969} establish exact exponential length scales $\lambda = \sqrt{D/k}$ and positional boundaries. For two-species activator-inhibitor kinetics \citep{turing1952,gierer1972}, Lean theorems \texttt{D01}--\texttt{D03} prove that equal diffusivity ($D_u = D_v$) and pure self-inhibition ($a_u, b_v \le 0$) strictly prohibit diffusion-driven pattern formation; finite-difference simulation confirms nine periodic morphogen stripes emerging spontaneously from $2\%$ noise at $D_v = 50 D_u$ versus flat homogeneous decay at $D_u = D_v$ (Figure~\ref{fig:emergence}A). Vertebrate somitogenesis combines the delayed autorepression Hes7 oscillator of \citet{lewis2003}, the linear Clock-and-Wavefront somite-size law $S = v_{\text{wf}} T$ \citep{cooke1976}, and Kuramoto Delta-Notch synchronization across heterogeneous presomitic mesoderm cells ($R < 0.2 \to R > 0.9$), while stochastic Langevin dynamics over the cellular toggle switch quantify morphogen-tilted Waddington lineage commitment.
+
+In oceanography, the UNESCO EOS-80 equation of state \citep{fofonoff1983} reproduces published surface and $10{,}000\ \mathrm{dbar}$ abyssal check densities to $2 \times 10^{-6}\ \mathrm{kg/m^3}$ and adiabatic potential temperature to $3.6 \times 10^{-6}\ ^\circ\mathrm{C}$, while the nine-term acoustic relation of \citet{mackenzie1981} captures the SOFAR deep sound channel minimum ($1480.6\ \mathrm{m/s}$ near $1000\ \mathrm{m}$ depth; Figure~\ref{fig:emergence}C). Marine carbonate speciation solves exact coupled proton and carbon mass balances using the dissociation constants of \citet{roy1993} (mass residual $2.2 \times 10^{-13}\ \mu\mathrm{mol/kg}$; Lean \texttt{D07}--\texttt{D08}), deriving ocean acidification ($\mathrm{pH}_T$ declining from $8.43$ to $7.73$ and aragonite saturation $\Omega_{\text{arag}}$ falling from $6.1$ to $1.4$ across anthropogenic DIC uptake; Figure~\ref{fig:emergence}B) and recovering the Revelle buffer factor ($R_{\text{Rev}} \approx 9\text{--}15$) directly from seawater thermodynamics, alongside the biological carbon pump attenuation law of \citet{martin1987}.
+
+In solid-Earth geophysics, WGS84 Somigliana normal gravity matches exact equatorial and polar reference accelerations to $5.9 \times 10^{-11}\ \mathrm{m/s^2}$ (Lean \texttt{D17}), Free-Air and Bouguer slab reductions obey exact vertical density gradients (\texttt{D18}), and Airy-Heiskanen hydrostatic balance (\texttt{D13}--\texttt{D15}) certifies both a $28.0\ \mathrm{km}$ crustal root beneath a $5\ \mathrm{km}$ continental plateau and a $-14.16\ \mathrm{km}$ mantle anti-root beneath a $4\ \mathrm{km}$ abyssal basin with zero compensation residual. In ecology, Lean theorem \texttt{D19} proves global Maximum Sustainable Yield optimality of the \citet{schaefer1954} surplus production model via the exact algebraic identity $K^2 - 4 B (K - B) = (K - 2B)^2 \ge 0$, guaranteeing unique maximum yield $\mathrm{MSY} = rK/4$ at $B_{\text{MSY}} = K/2$. Overcompensatory recruitment \citep{ricker1954} reproduces the period-doubling cascade into deterministic chaos with positive Lyapunov exponents for $r > 2.692$ (Figure~\ref{fig:emergence}D). Behavioural optimality verifies the exact tangent condition of the Marginal Value Theorem \citep{charnov1976} to $8.9 \times 10^{-16}$ and global replicator convergence to the Hawk-Dove evolutionarily stable strategy $p^* = \min(1, V/C)$ \citep{maynardsmith1973} (Lean \texttt{D22}--\texttt{D24}).
+
+\section{Demographic Laws and Comparative Planetary Worlds}
+
+Population renewal and planetary structure provide two further tests of exact conservation and analytical inversion across scales (Figure~\ref{fig:demoworlds}). In mathematical demography, adult hazard escalation obeys the parametric law of \citet{gompertz1825} with additive Makeham background mortality, $\mu(x) = \alpha + \beta e^{\gamma x}$, yielding exact survival $S(x) = \exp[-\alpha x - (\beta/\gamma)(e^{\gamma x} - 1)]$, exact mortality rate doubling time $\ln(2)/\gamma$, and for pure Gompertz senescence ($\alpha = 0, \gamma > \beta$) an exact modal age at death $x_{\text{mode}} = \gamma^{-1}\ln(\gamma/\beta)$ (Figure~\ref{fig:demoworlds}A; Lean \texttt{W10}--\texttt{W11}). Temporal mortality forecasting follows the bilinear model of \citet{leecarter1992}, $\ln m_{x,t} = a_x + b_x k_t + \varepsilon_{x,t}$, solved via exact symmetric Jacobi singular value decomposition enforcing $\sum_x b_x = 1$ and $\sum_t k_t = 0$ identically (Lean \texttt{W12}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{../fig8_demography_and_planetary_worlds.png}
+\caption{Demographic and comparative planetary plates: (A) Gompertz-Makeham survival and modal adult senescence, (B) nine-parameter Rogers-Castro migration schedule with Kitagawa Simpson's-paradox decomposition, (C) differentiated two-layer planetary Moment-of-Inertia factor and hydrostatic central pressure versus core fraction, and (D) Eddington two-stream gray greenhouse temperatures and Jeans thermal escape across Mars, Earth, Venus, and Titan.}
+\label{fig:demoworlds}
+\end{figure}
+
+Crude demographic rates conflate age-specific hazard schedules with population age structure. The two-factor identity of \citet{kitagawa1955} splits any crude-rate difference $R^{(2)} - R^{(1)}$ identically into a rate effect $\sum_i \frac{1}{2}(w_i^{(1)} + w_i^{(2)})(r_i^{(2)} - r_i^{(1)})$ and a composition effect $\sum_i \frac{1}{2}(r_i^{(1)} + r_i^{(2)})(w_i^{(2)} - w_i^{(1)})$ (Lean theorems \texttt{W01}--\texttt{W06}), exposing Simpson's-paradox reversals in which an older population with lower mortality at every age registers a higher crude death rate (Figure~\ref{fig:demoworlds}B; constructive witness \texttt{W07}). Life-table entropy $H = e^\dagger / e_0$ \citep{keyfitz1977} equals unity for constant exponential hazards, $1/2$ for uniform rectangular survival, and governs first-order life-expectancy elasticity under uniform hazard reductions. Age-specific human mobility follows the multi-exponential schedule of \citet{rogers1981} with exact labor peak $x_{\text{peak}} = \mu_2 - \lambda_2^{-1}\ln(\alpha_2/\lambda_2)$, embedded in the exact demographic balancing identity $P_{t+1} - P_t = (B_t - D_t) + (I_t - E_t)$ (\texttt{W08}--\texttt{W09}).
+
+\begin{theorem}[Differentiated Planetary Moment-of-Inertia Bound, Lean \texttt{W13}--\texttt{W14}]
+\label{thm:moif}
+Consider a two-layer spherical planet of radius $R$, interior core radius $R_c = f R$ with $0 < f < 1$, mantle density $\rho_m > 0$, and denser core $\rho_c > \rho_m$. Then its dimensionless Moment-of-Inertia factor satisfies $\mathrm{MoIF} = \frac{2}{5}\frac{\rho_m + (\rho_c - \rho_m) f^5}{\rho_m + (\rho_c - \rho_m) f^3} < \frac{2}{5}$ strictly, attaining equality $\frac{2}{5}$ precisely in the homogeneous limit $\rho_c = \rho_m$, and admitting the exact closed-form geophysical inversion $f = \sqrt{(\frac{5}{2}\bar{\rho}\,\mathrm{MoIF} - \rho_m)/(\bar{\rho} - \rho_m)}$.
+\end{theorem}
+
+In comparative planetary science, Theorem~\ref{thm:moif} connects orbital gravity observations directly to deep iron-core radii and hydrostatic central pressures ($> 320\ \mathrm{GPa}$ for differentiated Earth versus $173\ \mathrm{GPa}$ for a homogeneous sphere; Figure~\ref{fig:demoworlds}C; Lean \texttt{W15}--\texttt{W17}). Elastic tidal deformation satisfies Kelvin's Love number bound $0 < k_2 < 3/2$ (\texttt{W18}--\texttt{W19}), and eccentricity tidal dissipation \citep{peale1979} reproduces Io's global volcanic heat flux ($2.24\ \mathrm{W/m^2}$; \texttt{W20}--\texttt{W21}). Planetary atmospheres couple stellar radiative equilibrium $T_{\text{eq}}$ to the Eddington two-stream gray greenhouse relation $T_{\text{sfc}} = T_{\text{eq}}(1 + \frac{3}{4}\tau_{\text{IR}})^{1/4}$ \citep{pierrehumbert2010} (Lean \texttt{W22}--\texttt{W23}), spanning Mars, Earth, Venus, and Titan, while Jeans thermal escape scales strictly with molecular mass (\texttt{W24}), explaining why Earth retains $\mathrm{N}_2$ ($\lambda_J = 195$) while losing $\mathrm{H}_2$ ($\lambda_J = 14.1$) and why cold Titan retains a dense nitrogen atmosphere (Figure~\ref{fig:demoworlds}D).
+
+\section{Variational Mechanics and Second-Law Precision Across Engineered Systems}
+
+The same conservation and variational principles extend directly into molecular biomechanics, industrial thermodynamics, geomechanical early warning, structural statics, atmospheric radiation, and geodetic metrology (Figure~\ref{fig:mechprec}). In cellular biomechanics, semiflexible biopolymers obey the Worm-Like Chain interpolation of \citet{marko1995} with exact entropic Hooke stiffness $3 k_B T / (2 L L_p)$ and Euler buckling threshold $\pi^2 k_B T L_p / L^2$ (Lean \texttt{E01}--\texttt{E02}, \texttt{E05}), while processive Brownian-ratchet motors \citep{peskin1993} exhibit exact kinetic stall force $F_{\text{stall}} = (k_B T / \delta)\ln(k_+/k_-) = 4.93\ \mathrm{pN}$ for kinesin-1, peak mechanical power $315\ \mathrm{zW}$ at $1.07\ \mathrm{pN}$, and ATP efficiency strictly bounded by unity (Figure~\ref{fig:mechprec}A; \texttt{E03}--\texttt{E04}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.41\textheight,keepaspectratio]{../fig9_mechanics_exergy_trusses_and_precision.png}
+\caption{Biomechanics, exergy, failure warning, and radiative precision plates: (A) kinesin-1 Brownian-ratchet velocity and mechanical power versus opposing load, (B) closed-loop geometric material retention multiplier and winter space-heating Second-Law exergy efficiency, (C) Fukuzono-Voight linear inverse-velocity failure forecast, and (D) exact $N$-layer gray radiative equilibrium stack with structural and geodetic residuals.}
+\label{fig:mechprec}
+\end{figure}
+
+In industrial ecology, multi-stage First-Law energy chains satisfy exact conservation (\texttt{E06}), whereas Second-Law exergy evaluation via the Gouy-Stodola theorem $I = T_0 S_{\text{gen}} = B_{\text{in}} - B_{\text{useful}} \ge 0$ (\texttt{E07}--\texttt{E10}) demonstrates that a $95\%$ First-Law combustion furnace achieves only $\psi = 6.8\%$ Second-Law exergy efficiency for winter space heating ($22^\circ\mathrm{C}$ against $0^\circ\mathrm{C}$), whereas a $\mathrm{COP} = 4.0$ electric heat pump reaches $\psi = \mathrm{COP}/\mathrm{COP}_{\text{Carnot}} = 29.8\%$ (Figure~\ref{fig:mechprec}B). Material circularity pairs the Ellen MacArthur Material Circularity Indicator ($\mathrm{MCI} \in [0, 1]$) with the exact finite and infinite closed-loop geometric retention identity $(1 - r)\sum_{k=0}^{n-1} r^k = 1 - r^n$ (proved by induction in Lean \texttt{R16}--\texttt{R20}), showing how $80\%$ closed-loop recycling yields $5.0\times$ expected service lives per unit of primary extraction.
+
+In hazard monitoring, the accelerating-creep differential law of \citet{voight1988} yields an exact finite-time singularity $t_f = t_0 + [A(\alpha - 1) v_0^{\alpha - 1}]^{-1}$ whose canonical $\alpha = 2$ inverse velocity $1/v(t) = A(t_f - t)$ collapses linearly to zero at failure (Figure~\ref{fig:mechprec}C; Lean \texttt{E11}--\texttt{E15}). In civil engineering, a two-dimensional Direct Stiffness Method truss solver handles statically determinate and indeterminate structures, enforcing exact global force and moment balance together with the Clapeyron work-energy identity $\frac{1}{2} F^T u = \frac{1}{2} u^T K u = \sum_e N_e^2 L_e / (2 E_e A_e)$ to residual $1.1 \times 10^{-16}\ \mathrm{J}$ (Lean \texttt{E16}--\texttt{E20}). Completing the planetary precision spine, atmospheric radiation verifies Planck-Wien optimality, Kirchhoff slab conservation, the exact $N$-layer radiative stack $T_{\text{sfc}} = (N + 1)^{1/4} T_{\text{eq}}$ (Figure~\ref{fig:mechprec}D; \texttt{R01}--\texttt{R05}), and logarithmic $\mathrm{CO}_2$ doubling forcing ($3.71\ \mathrm{W/m^2}$) \citep{myhre1998}; spherical navigation charts certify Mercator Gudermannian round-trips and $455\ \mathrm{km}$ Tokyo-to-San~Francisco great-circle savings over constant-bearing rhumb lines (\texttt{R06}--\texttt{R10}); and metrology encodes exact IAU~2012/2015 nominal constants alongside WGS84/GRS80 reference ellipsoid curvature and eccentricity identities $a^2(1 - e^2) = b^2$ (\texttt{R11}--\texttt{R15}).
+
+\section{Humanistic Formalisms and Unified Cross-Domain Structural Atlas}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.39\textheight,keepaspectratio]{../fig5_unified_rosetta_34_systems_and_aesthesis.png}
+\caption{Cross-domain structural atlas across living, planetary, and humanistic systems: (A) normalized ten-fiber Rosetta signatures contrasting ten natural-science models against six musicological and aesthetic structures, and (B) compilation architecture benchmark confirming zero triangle-cocycle loss and exact direct-equivalent pairwise fidelity for the hybrid multi-fiber intermediate representation.}
+\label{fig:rosetta}
+\end{figure}
+
+The same insistence on exact invariants and zero-I/O mathematical purity governs humanistic inquiry in musicology and philosophy. In musicology, exact rational rhythm arithmetic yields maximally even Euclidean timelines and exact LCM polyrhythmic lattices. Sensory roughness \citep{plomp1965} evaluates acoustic dissonance across arbitrary historical tuning systems, while the Neo-Riemannian Tonnetz forms a toroidal 2-complex ($\chi = V - E + F = 12 - 36 + 24 = 0$) whose lifts to the 5-limit prime lattice $\mathbb{Z}^3$ reveal exact $U(1)$ comma holonomies: the Lesser Diesis ($128/125$, $+41.06\ \mathrm{cents}$) around $(PL)^3$, the Greater Diesis ($648/625$) around $(PR)^4$, and the Syntonic Comma ($81/80$) around $(LR)^4 PL$ (Lean theorems \texttt{M01}--\texttt{M24}). Voice leading operates on the orbifold $\mathbb{T}^n / S_n$ \citep{tymoczko2006}, and polyphonic voice crossings extract Artin braid words reduced via Dehornoy handle cancellation (\texttt{M25}--\texttt{M32}).
+
+In philosophy, Value-Based Argumentation Frameworks \citep{benchcapon2003} prune defeat graphs relative to partial and total audience value orderings, partitioning arguments into objective and subjective acceptance classes (Lean \texttt{A01}--\texttt{A08}). Plural aesthetic judgment preserves irreducible multi-register comparison through Pareto frontiers (\texttt{A09}--\texttt{A14}) and applies exact discrete Helmholtz-Hodge decomposition on complete pairwise graphs \citep{jiang2011}, splitting any skew-symmetric comparative judgment $Y$ orthogonally into a transitive gradient flow $Y_{\text{grad}}$ and a divergence-free Condorcet cyclic curl $Y_{\text{curl}}$ satisfying $\langle Y_{\text{grad}}, Y_{\text{curl}}\rangle = 0$ and $\|Y\|^2 = \|Y_{\text{grad}}\|^2 + \|Y_{\text{curl}}\|^2$ (\texttt{A15}--\texttt{A22}), paired with three-step quotient-tower residue entropy bounds (\texttt{A23}--\texttt{A32}).
+
+Figure~\ref{fig:rosetta} projects ten newly implemented life-and-earth models alongside six musicological and aesthetic structures into a common ten-fiber mathematical basis spanning field gradients, topological holonomy, order structure, syntactic constraints, metric geometry, Fisher information, large deviations, memory, and modular arithmetic. Across the resulting 34-system corpus, the hybrid multi-fiber intermediate representation matches exact pairwise direct compilation fidelity ($0.609$, difference $0.000$), attains unit round-trip fidelity ($1.000$), and eliminates triangle-cocycle transit loss ($0.000$) using linear compiler complexity, illuminating deep structural resonances between mitotic limit-cycle holonomy and Tonnetz comma holonomy, or between vascular gradient optimality and transitive aesthetic preference potentials.
+
+\section{Epistemic Provenance and Aesthetic Alignment in Autonomous Synthesis}
+
+Rigorous infrastructure separates exact mathematical truth from empirical parameterizations and exploratory syntheses. Table~\ref{tab:catches} documents five concrete physical subtleties identified and resolved strictly by independent symbolic and primary-literature verification during development.
+
+\begin{table}[t]
+\centering
+\caption{Physical and mathematical literature conventions caught and resolved by automated verification across the multiscale corpus.}
+\label{tab:catches}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Domain and Model & Subtle Discrepancy Surfaced & Exact Resolution Verified \\
+\midrule
+Cell Biology: Goldbeter-Koshland & Quadratic discriminant sign error & Corrected sign; $G \in (0,1)$ exact to $10^{-15}$ \\
+Cell Biology: Tyson-Nov{\'a}k & Mass factor placement in cyclin ODE & Exact $M$-coupled Cdh1/Cdc20; $T = 138.65\ \mathrm{min}$ \\
+Air-Sea: Weiss (1974) $K_0$ & Volumetric vs.\ gravimetric ratio ($\rho_{\text{sw}}$) & Verified both $0.03321\ \mathrm{mol/L}$ and $0.03241\ \mathrm{mol/kg}$ \\
+Air-Sea: Pierson-Moskowitz & Textbook $\tilde{f}_p \approx 0.13$ inflated $H_s$ by $+15\%$ & Exact $(0.74 \times 0.8)^{1/4}/(2\pi) = 0.13961$; $0.4\%$ error \\
+Climate: Berger (1978) Orbit & Heliocentric $\varpi$ vs.\ solar $\lambda_p = \varpi + 180^\circ$ & Restored J2000, Holocene, LGM, and Eemian peaks \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+All implemented components carry explicit three-tier epistemic provenance. Grade~A encompasses exact algebraic, topological, and physical laws proved in Lean~4.36.0 and checked symbolically in SymPy (stoichiometric conservation, Adder contraction, Murray shear invariance, Aitchison CLR axioms, Airy isostasy, Schaefer MSY, Tonnetz holonomy, discrete Hodge orthogonality, and Berger spherical astronomy). Grade~B encompasses validated empirical literature parameterizations with declared validity envelopes (COARE~3.5, Bolton moist thermodynamics, UNESCO EOS-80, Roy carbonate constants, Pries-Secomb blood viscosity, and truncated Berger-Loutre orbital harmonics). Grade~C designates exploratory cross-domain structural projections (ten-fiber Rosetta expressivity coordinates and synthetic Waddington noise amplitudes).
+
+Two zero-CDN interactive web workbenches (the Aesthesis Atelier on port~9290 and the nine-room Multiscale Earth-Life Workbench on port~9300) expose every compiled C++20 engine directly to real-time parameter perturbation, SVG data inspection, and cryptographic SHA-256 session sealing, visually audited across all rooms in headless Chrome.
+
+From the perspective of autonomous infrastructure self-evolution, the session revealed a sharp distinction between thematic priming and architectural aesthetics. Initial creative latitude attracted attention toward literal artistic subjects (musicology and philosophy), whereas reframing creativity as structural engineering immediately directed effort toward closing every remaining planned gap across the natural-science DAG, wiring live cross-domain bridges, and certifying every invariant simultaneously through C++20 execution, SymPy symbolic parity, and pure-kernel Lean~4.36.0 proofs. Uniting both halves inside a single verified multiscale atlas demonstrates that disciplined mathematical beauty applies identically across living systems, planetary dynamics, and humanistic inquiry.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

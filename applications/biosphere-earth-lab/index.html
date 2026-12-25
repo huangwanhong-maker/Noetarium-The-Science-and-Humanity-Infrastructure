@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noetarium · Multiscale Earth–Life Workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <div class="eyebrow">NOETARIUM · MULTISCALE SCIENTIFIC INSTRUMENT</div>
+      <h1>Earth–Life Multiscale Workbench</h1>
+      <p class="subtitle">Native C++20 simulation spanning 20 domains (45 scientific, anatomical, geodetic &amp; formal-logic modules): cellular systems, microbiology, physiology, air-sea, meteorology, climate, developmental biology, oceanography, geophysics, ecology, demography, planetary science, industrial ecology, disaster risk, civil engineering, navigation, metrology, geodesy, anatomy, and philosophy.</p>
+    </div>
+    <div class="masthead-actions">
+      <button id="btn-theme" class="btn-ghost" title="Toggle porcelain day / velvet night">Night Mode</button>
+      <button id="btn-seal" class="btn-primary" title="SHA-256 seal active workbench state">Seal State (SHA-256)</button>
+    </div>
+  </header>
+
+  <nav class="room-tabs" role="tablist">
+    <button class="tab active" data-room="cell">1. Cell</button>
+    <button class="tab" data-room="microbe">2. Microbe</button>
+    <button class="tab" data-room="physiology">3. Physiology</button>
+    <button class="tab" data-room="airsea">4. Air–Sea</button>
+    <button class="tab" data-room="biosphere">5. Carbon &amp; Atlas</button>
+    <button class="tab" data-room="planetary">6. Climate</button>
+    <button class="tab" data-room="emergence">7. Emergence</button>
+    <button class="tab" data-room="demography">8. Demography</button>
+    <button class="tab" data-room="mechanics">9. Mechanics</button>
+    <button class="tab" data-room="wave7">10. Rotation &amp; Logic</button>
+  </nav>
+
+  <div id="seal-banner" class="seal-banner hidden"></div>
+
+  <main class="workspace">
+    <aside class="control-deck" id="control-deck"></aside>
+    <section class="stage">
+      <div class="kpi-strip" id="kpi-strip"></div>
+      <div class="plot-grid" id="plot-grid"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Zero external CDNs · Pure header-only C++20 engine (10 rooms, 20 domains) · Verified by 220 Lean 4.36.0 theorems &amp; 75 SymPy exact parity checks</span>
+    <span id="status-line">Ready</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

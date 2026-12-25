@@ -12,7 +12,7 @@ A musical interval is a ratio of two frequencies, and intervals compose by multi
 
 Every identity among intervals is decided in exact arithmetic, on morphe's integers and rationals: that quarter-comma meantone's major third is 5/4, that Werckmeister's circle closes, that the twelve lü of 三分损益 are the Pythagorean ratios. Only sizes in cents and frequencies in hertz are floating-point numbers.
 
-Its theory note, [theory/tuning-and-temperament.md](theory/tuning-and-temperament.md), states and proves what the code relies on: the group of intervals and its quotient by octaves, the Pythagorean comma as the obstruction to closing the circle of fifths, and temperaments as homomorphisms from the free abelian group on the primes 2, 3 and 5, with the commas in their kernels.
+Its theory notes, [theory/tuning-and-temperament.md](theory/tuning-and-temperament.md) and [theory/harmony-rhythm-counterpoint.md](theory/harmony-rhythm-counterpoint.md), state and prove what the code relies on, reinforced by 32 machine-checked Lean 4.36.0 theorems in [`formal/lean/Noetarium/Musicology/HarmonyCounterpoint.lean`](../../formal/lean/Noetarium/Musicology/HarmonyCounterpoint.lean) (`M01`–`M32`).
 
 ## 2. Modules
 
@@ -20,9 +20,10 @@ Its theory note, [theory/tuning-and-temperament.md](theory/tuning-and-temperamen
 |---|---|---|
 | `pitch` | Intervals as exact frequency ratios, and as primes to rational exponents; cents; octave reduction; composition, the inverse and inversion; the named consonances, commas and small intervals (Pythagorean and syntonic commas, schisma, diaschisma, the two dieses, limma, apotome); the frequency of a tone from a reference; the beats of a mistuned consonance | draft: 53 checks |
 | `tuning` | Tuning systems as scales within the octave. Built: chains of pure fifths (Pythagorean tuning, of any length, begun anywhere); 三分损益 and the twelve lü; just intonation in the 5-limit (Ptolemy's intense diatonic, a lattice of fifths and thirds, a just scale of twelve notes); meantone temperaments by any fraction of the syntonic comma; equal divisions of the octave; temperaments that circulate, stated by the tempering of each fifth (Werckmeister III, Vallotti); al-Urmawī's seventeen steps. Measured: the interval on every degree against a just one, fifths and thirds, the circle of fifths and the wolf, two tunings degree by degree, equal divisions against the just intervals and as homomorphisms of the 5-limit, the frequencies of a tuning's degrees | draft: 92 checks |
-| `rhythm` | Durations as exact rationals, metre, cycles and their subdivisions | planned |
-| `harmony` | Chords and their roots, measures of consonance and roughness, voice leading | planned |
-| `form` | The parts of a piece and their relations | planned |
+| `rhythm` | Exact `morphe::arithmetic::Rational` durations, Bjorklund/Euclidean maximally even cycles $E(k,n)$, chord-distance evenness, LHL syncopation, IOI entropy, and polyrhythmic LCM lattices | draft (C++: `musicology::rhythm`, [ADR 0283](../../development/decisions/0283-musicology-harmony-rhythm-counterpoint-philosophy-aesthetics-and-aesthesis.md)) |
+| `harmony` | Plomp–Levelt/Sethares psychoacoustic roughness on arbitrary tunings, Neo-Riemannian Tonnetz 2-complex torus ($\chi=0$), exact 5-limit comma holonomy lifts, and Tymoczko voice-leading orbifold $\mathbb{T}^n/S_n$ | draft (C++: `musicology::harmony`, [ADR 0283](../../development/decisions/0283-musicology-harmony-rhythm-counterpoint-philosophy-aesthetics-and-aesthesis.md)) |
+| `counterpoint` | Formal Fux/Palestrina first-species counterpoint verification and polyphonic voice-crossing Artin braid extraction directly onto `morphe::algebra::Braid` with Dehornoy reduction | draft (C++: `musicology::counterpoint`, [ADR 0283](../../development/decisions/0283-musicology-harmony-rhythm-counterpoint-philosophy-aesthetics-and-aesthesis.md)) |
+| `form` | Formal section grammar classification (Strophic, Binary, Ternary, Rondo, Arch, Through-Composed), palindromic symmetry, Shannon structural entropy, symmetric cosine SSM, Foote (2000) checkerboard novelty curve, and golden-section climax diagnostics | draft (C++: `musicology::form`, [ADR 0292](../../development/decisions/0292-musical-form-households-pangenomes-and-biopolymers-wave9.md)) |
 | `notation` | Names of notes and systems of notation, read and written | planned |
 | `instruments` | Strings and pipes as sources of pitch: divisions of a string, frets, the correction of a pipe's length, inharmonic partials | planned |
 

@@ -11,10 +11,10 @@
 | `prediction` | Weather analysis and prediction: tropical cyclones found and tracked in sea-level pressure (after TempestExtremes); the wind | draft (JavaScript: `cyclones.js`, `wind.js`) |
 | `hazards` | Hazards read from forecasts: fire weather by the Canadian Fire Weather Index System; heat stress (Stull's wet-bulb temperature, the NWS heat index); daily weather from a forecast's samples (local noon, local days, amounts from rates) | draft (JavaScript: `fireweather.js`, `heat.js`) |
 | `transport` | Particles in the air: the ICAO standard atmosphere, settling by Stokes' law, the paths of falling parcels in the wind (volcanic ash) | draft (JavaScript: `settling.js`) |
-| `moist` | Moist thermodynamics, clouds and precipitation | planned |
-| `radiation_budget` | The radiation budget of the atmosphere | planned |
-| `boundary_layer` | The atmospheric boundary layer | planned |
-| `chemistry` | Atmospheric chemistry | planned |
+| `moist` | Bolton (1980) saturation vapor pressure & exact dewpoint inverse, virtual & equivalent potential temperature $\theta_e$, LCL, pseudoadiabatic moist lapse rate ($\Gamma_m < \Gamma_d$), and vertical parcel ascent computing LFC, EL, CAPE, and CIN | draft (C++: `meteorology::moist`, [ADR 0285](../../development/decisions/0285-meteorology-moist-ekman-and-climate-coupled-enso-milankovitch.md)) |
+| `radiation_budget` | Exact Planck spectral radiance $B_\lambda(T)$ & $B_\nu(T)$, Wien displacement law, Stefan–Boltzmann exitance, Schwarzschild isothermal slab Kirchhoff transfer, exact $N$-layer radiative equilibrium $T_{\text{sfc}} = (N+1)^{1/4} T_{\text{eq}}$, Earth TOA budget, Planck feedback, and Myhre et al. (1998) $\mathrm{CO}_2$ forcing | draft (C++: `meteorology::radiation_budget`, [ADR 0289](../../development/decisions/0289-radiation-charts-constants-and-circularity-wave6.md)) |
+| `boundary_layer` | Exact Ekman (1905) planetary boundary layer spiral ($\pm 45^\circ$ surface turning, cross-isobaric mass transport, Ekman pumping), neutral logarithmic wind profile, and bulk Richardson number with Miles–Howard $Ri_c = 1/4$ | draft (C++: `meteorology::boundary_layer`, [ADR 0285](../../development/decisions/0285-meteorology-moist-ekman-and-climate-coupled-enso-milankovitch.md)) |
+| `chemistry` | Atmospheric photochemistry & trace-gas lifetimes: Chapman (1930) stratospheric ozone steady state, Leighton (1961) $\mathrm{NO}_x\text{--}\mathrm{O}_3$ photostationary state (exact $\mathrm{NO}_x$/$\mathrm{O}_x$ conservation, $\Phi \equiv 1$), and JPL-19 Arrhenius $\mathrm{CH}_4\text{--}\mathrm{OH}$ lifetime | draft (C++: `meteorology::chemistry`, [ADR 0291](../../development/decisions/0291-prices-itrf-cryosphere-and-atmospheric-chemistry-wave8.md)) |
 
 ## 2. Dependencies
 
@@ -36,6 +36,8 @@ The C++ (header-only, target `meteorology::atmosphere`, the domain's first) runs
 ## 4. Notes
 
 - [The U.S. Standard Atmosphere 1976 to 86 km](theory/standard-atmosphere.md)
+- [Moist thermodynamics & the Ekman planetary boundary layer](theory/moist-thermodynamics-and-ekman-boundary-layer.md)
+- [Atmospheric photochemistry: Chapman ozone, Leighton PSS, and methane–OH lifetimes](theory/atmospheric-photochemistry.md)
 
 - [The barotropic vorticity model](theory/barotropic-vorticity-model.md)
 - [The shallow-water model](theory/shallow-water-model.md)

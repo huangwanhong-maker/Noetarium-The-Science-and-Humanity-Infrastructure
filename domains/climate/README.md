@@ -27,10 +27,10 @@
 | [`footprints`](footprints/) | Regional hot and dry events, spatial patches and their evolution, dependence in simultaneous extent, analogue outlooks and verification on later years | draft (C++) |
 | [`moisture`](moisture/) | Atmospheric water vapor and its transport from vertical profiles, convergence across spherical boundaries and moving surveys, prediction checks on [two Arctic research flights](moisture/arctic.md) | draft (C++) |
 | [`humid_heat`](humid_heat/) | Pressure-dependent wet bulb, instrument uncertainty and joint frequency under alternative temperature–moisture dependence, with [paired observations in Ghent](humid_heat/ghent.md) | draft (C++) |
-| `coupled` | The coupled ocean–atmosphere system | planned |
-| `variability` | Variability such as ENSO and the monsoons | planned |
-| `orbital_forcing` | Insolation and Milankovitch cycles | planned |
-| later | The cryosphere and the land surface | planned |
+| `coupled` | Coupled 3-box ocean–atmosphere carbon & 2-layer energy model standing directly on `air_sea::fluxes`, Revelle carbonate buffer, Takahashi thermal feedback, exact carbon conservation (`< 1e-10 PgC`) | draft (C++: `climate::coupled`, [ADR 0285](../../development/decisions/0285-meteorology-moist-ekman-and-climate-coupled-enso-milankovitch.md)) |
+| `variability` | Jin (1997) ENSO recharge–discharge oscillator: exact Bjerknes Hopf bifurcation threshold $\mu_c$, 3.5–4.5 yr limit cycle, and Wyrtki warm-water volume quadrature lead | draft (C++: `climate::variability`, [ADR 0285](../../development/decisions/0285-meteorology-moist-ekman-and-climate-coupled-enso-milankovitch.md)) |
+| `orbital_forcing` | Exact Berger (1978) daily insolation & global mean invariant $S_0/(4\sqrt{1-e^2})$, plus 800-kyr Berger–Loutre (1991) Milankovitch 65°N reconstruction (Mid-Holocene, LGM, Eemian) | draft (C++: `climate::orbital_forcing`, [ADR 0285](../../development/decisions/0285-meteorology-moist-ekman-and-climate-coupled-enso-milankovitch.md)) |
+| `cryosphere` | Ice-sheet & sea-ice mechanics: Nye parabolic profile ($\tau_b \equiv \tau_0$), Vialov (1958) exact isothermal Glen's-law ($n=3$) shallow-ice steady-state profile ($q(x) \equiv a x$), Stefan (1891) conductive sea-ice freezing law, and eustatic Sea-Level Equivalent | draft (C++: `climate::cryosphere`, [ADR 0291](../../development/decisions/0291-prices-itrf-cryosphere-and-atmospheric-chemistry-wave8.md)) |
 
 ## 2. Dependencies
 
@@ -83,6 +83,8 @@ All nine test programs run offline. Each module guide links to its independent r
 ## 4. Notes
 
 - [The Köppen–Geiger classification of climates, and the climate diagram](theory/koppen-geiger-classification.md)
+- [Coupled carbon–climate dynamics, ENSO recharge–discharge & Milankovitch orbital forcing](theory/coupled-carbon-enso-and-milankovitch.md)
+- [Cryosphere ice-sheet mechanics, Stefan sea-ice growth, and eustatic sea-level equivalent](theory/cryosphere-ice-sheets-and-sea-ice.md)
 
 ## 5. Used By
 

@@ -14,7 +14,7 @@
 | `cislunar` | Motion among the Earth, the Moon, the Sun and the planets as they are; halo and other periodic orbits of the restricted problem carried into it by multiple shooting; a flight aimed at a place and [impulsive station-keeping](theory/astrodynamics.md#41-impulsive-station-keeping) ([ADR 0254](../../development/decisions/0254-astrodynamics.md), proposed) | draft (C++) |
 | `celestial` | Celestial navigation and sight reduction | planned |
 | `dead_reckoning` | Dead reckoning | planned |
-| `charts` | Charts and routes: great circles and rhumb lines (the geodesic itself is geodesy's) | planned |
+| `charts` | Spherical great-circle (orthodrome) exact distance, initial/final bearings & slerp waypoints, Mercator Gudermannian isometric latitude, and constant-bearing rhumb lines (loxodromes) verifying $d_{\text{GC}} \le d_{\text{rhumb}}$ | draft (C++: `navigation::charts`, [ADR 0289](../../development/decisions/0289-radiation-charts-constants-and-circularity-wave6.md)) |
 | later | GNSS: satellites' broadcast orbits, pseudoranges and positioning | planned |
 
 The [short-arc example](satellites/short_arc.md) holds out later measurements, the [encounter calculation](interplanetary/encounter.md) transfers a trajectory between centres, and [constrained station-keeping](cislunar/constrained.md) includes missed corrections and total impulse limits.

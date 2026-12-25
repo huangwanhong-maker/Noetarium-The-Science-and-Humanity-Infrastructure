@@ -45,7 +45,7 @@ The [chemistry domain](../chemistry/) builds on this library for bulk properties
 | [`pathways`](pathways/) | Climbing-image nudged elastic band, saddle verification and basin connectivity checks | draft |
 | [`thermochemistry`](thermochemistry/) | Molecular partition functions, [rotors and rovibration](thermochemistry/nuclear.md), NASA7 fits, transition-state rates, Gibbs equilibrium and [thermodynamic response](thermochemistry/sensitivity.md) | draft |
 | [`reactions`](reactions/) | Graph-balanced reversible gas mechanisms, detailed balance and stiff isothermal kinetics | draft |
-| `biopolymers` | Proteins and nucleic acids in space: residues and chains; PDB and mmCIF; backbone dihedrals and Ramachandran's map; secondary structure from hydrogen bonds (DSSP); contact maps; structural alignment and the TM-score; lattice models of folding | planned |
+| `biopolymers` | Exact $SE(3)$-invariant 3D backbone dihedral angles $(\phi, \psi, \omega)$ with chirality reflection flip, Ramachandran steric basin classifier, Plaxco (1998) Relative Contact Order, and Zhang–Skolnick (2004) length-normalized TM-score ([ADR 0292](../../development/decisions/0292-musical-form-households-pangenomes-and-biopolymers-wave9.md)) | draft |
 
 
 ## 3. Dependencies

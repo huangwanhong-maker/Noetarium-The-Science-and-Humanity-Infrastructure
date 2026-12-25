@@ -45,10 +45,10 @@ For exchange between land and atmosphere, use [tower carbon fluxes](flux/) to di
 | [`occupancy`](occupancy/) | Repeated surveys, transitions between seasons, detection, coefficient uncertainty and conditional site counts | draft (72 checks) |
 | [`conservation`](conservation/) | Budgeted portfolio search with required and excluded sites, coverage targets and alternative scenarios | draft (70 checks) |
 | [`accounts`](accounts/) | Spatial extent, condition on paired cells, changes in known carbon stocks and physical service delivery to users | draft (74 checks) |
-| `behaviour` | Behavioural ecology: optimal foraging and the marginal value theorem (Charnov 1976), movement as random walks read from tracks, evolutionary games of behaviour | planned |
+| `behaviour` | Charnov (1976) Marginal Value Theorem optimal patch foraging tangent rule and Maynard Smith & Price (1973) Hawk–Dove ESS with replicator dynamics | draft (C++: `ecology::behaviour`, 6 checks, [ADR 0286](../../development/decisions/0286-developmental-biology-oceanography-geophysics-and-ecology-emergence-modules.md)) |
 | [`distributions`](distributions/) | Joint counts, presence and relative intensity, campaign offsets, block uncertainty, buffered validation and inhomogeneous clustering | draft (393 checks) |
 | `ecosystems` | Ecosystem services on a grid of land cover, InVEST's four closed-form models (ADR 0109): carbon stored in four pools; habitat quality under threats decaying linearly or exponentially, with the half-saturation curve; the annual water yield by Budyko's curve in Fu's form; soil loss by RUSLE with McCool's L and S. Every coefficient declared by the caller. Planned: primary production from NDVI, nutrient cycles | draft (17 checks) |
-| `fisheries` | Stock assessment: surplus production (Schaefer), stock and recruitment (Beverton–Holt, Ricker), yield per recruit, maximum sustainable yield | planned |
+| `fisheries` | Schaefer (1954) surplus production ($B_{\text{MSY}} = K/2$, $\mathrm{MSY} = rK/4$, collapse threshold), Beverton–Holt (1957) saturating recruitment, and Ricker (1954) period-doubling route to chaos with Lyapunov exponents | draft (C++: `ecology::fisheries`, 7 checks, [ADR 0286](../../development/decisions/0286-developmental-biology-oceanography-geophysics-and-ecology-emergence-modules.md)) |
 
 ### Run the checks
 

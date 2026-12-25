@@ -29,7 +29,7 @@ A market for goods and services is $M = (B, \mu, q;\ O, o_0;\ K)$: buyers as a f
 | `money` | Velocity; Fisher's loop; an injection of money at one site followed in full and to first order ([`money/`](money/include/markets/money/)) | draft |
 | `procedure` | Order sensitivity; the division of a short estate by every rule; procedures as laws on histories; the hearing condition on a history ([`procedure/`](procedure/include/markets/procedure/)) | draft |
 | `demand` | Choice from stated and revealed data: part-worths, willingness to pay, elasticities, a simulator of shares; the parameters of Huff's model fitted (on nomos's `econometrics`, peira's `design` and `surveys`) | planned |
-| `competition` | The diversion graph and its nearly closed sets; market definition (the hypothetical monopolist, Elzinga and Hogarty's flows); positioning maps; entry as a game (on nomos's `games`, morphe's graphs) | planned |
+| `competition` | HHI & exact merger $\Delta\mathrm{HHI} = 20{,}000 s_1 s_2$, Elzinga–Hogarty (1973) LIFO/LOFI geographic market definition, SSNIP Critical Loss, Farrell–Shapiro Upward Pricing Pressure (UPP), and symmetric $n$-firm Cournot oligopoly Nash equilibrium ([`competition/`](competition/include/markets/competition/); [ADR 0293](../../development/decisions/0293-market-competition-and-acoustic-phonetics-wave10.md)) | draft |
 | `dynamics` | Diffusion, the life cycle, cohorts, retention and churn, lifetime value (on peira's `survival` and `cohorts`, tyche's `processes`) | planned |
 
 ## 3. Conventions

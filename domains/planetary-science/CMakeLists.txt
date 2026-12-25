@@ -63,9 +63,23 @@ target_include_directories(planetary_science_surfaces INTERFACE ${CMAKE_CURRENT_
 target_compile_features(planetary_science_surfaces INTERFACE cxx_std_20)
 target_link_libraries(planetary_science_surfaces INTERFACE physis::analysis physis::fields)
 
+# interiors: exact two-layer differentiated Moment-of-Inertia, hydrostatic pressure, Kelvin-Love k2 & tidal heating.
+add_library(planetary_science_interiors INTERFACE)
+add_library(planetary_science::interiors ALIAS planetary_science_interiors)
+target_include_directories(planetary_science_interiors INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/interiors/include)
+target_compile_features(planetary_science_interiors INTERFACE cxx_std_20)
+
+# atmospheres: radiative equilibrium, Eddington two-stream gray greenhouse, scale height & Jeans escape.
+add_library(planetary_science_atmospheres INTERFACE)
+add_library(planetary_science::atmospheres ALIAS planetary_science_atmospheres)
+target_include_directories(planetary_science_atmospheres INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/atmospheres/include)
+target_compile_features(planetary_science_atmospheres INTERFACE cxx_std_20)
+
 if(PLANETARY_SCIENCE_CHECKS)
   calx_add_check(check_planetary_science_magnetism SOURCES magnetism/tests/check_magnetism.cpp LIBRARIES planetary_science::magnetism)
   target_compile_definitions(check_planetary_science_magnetism PRIVATE PLANETARY_SCIENCE_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures"
                              PLANETARY_SCIENCE_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
   calx_add_check(check_planetary_science_surfaces SOURCES surfaces/tests/check_surfaces.cpp LIBRARIES planetary_science::surfaces)
+  calx_add_check(check_planetary_science_interiors SOURCES interiors/tests/check_interiors.cpp LIBRARIES planetary_science::interiors)
+  calx_add_check(check_planetary_science_atmospheres SOURCES atmospheres/tests/check_atmospheres.cpp LIBRARIES planetary_science::atmospheres)
 endif()

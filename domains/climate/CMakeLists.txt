@@ -92,6 +92,18 @@ climate_add_module(footprints LIBRARIES tyche::descriptive calx::random)
 climate_add_module(reconstruction LIBRARIES tyche::assimilation)
 climate_add_module(moisture LIBRARIES calx::linalg)
 climate_add_module(humid_heat)
+
+# Coupled ocean-atmosphere carbon/energy (standing on air_sea::fluxes), Jin (1997) ENSO recharge-discharge
+# variability, and Berger (1978) / Berger-Loutre (1991) 800-kyr Milankovitch orbital forcing (ADR 0285).
+if(NOT TARGET air_sea::fluxes)
+  add_library(air_sea_fluxes_ext INTERFACE)
+  target_include_directories(air_sea_fluxes_ext INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/../air-sea/fluxes/include)
+  add_library(air_sea::fluxes ALIAS air_sea_fluxes_ext)
+endif()
+climate_add_module(coupled LIBRARIES air_sea::fluxes)
+climate_add_module(variability)
+climate_add_module(orbital_forcing)
+climate_add_module(cryosphere)
 if(CLIMATE_CHECKS)
   add_executable(example_climate_ghent EXCLUDE_FROM_ALL humid_heat/examples/ghent.cpp)
   target_link_libraries(example_climate_ghent PRIVATE climate::humid_heat)

@@ -24,10 +24,10 @@ Its theory note, [theory/demography.md](theory/demography.md), states and proves
 | `fertility` | The total, gross and net reproduction rates; the mean ages at childbearing | draft: 4 checks |
 | `projection` | The Leslie matrix (Keyfitz's first row), projection, the stable population (λ, r, its structure, R₀), Lotka's intrinsic rate | draft: 9 checks |
 | `health` | Years lived in health and in dependency ([ADR 0105](../../development/decisions/0105-social-provision.md)): Sullivan's health expectancy from a life table and a prevalence by age bands, with its sampling error; the life course of an age-classified absorbing Markov chain of health, dependency and death, its expected years in each state by calx's fundamental matrix, which equals Sullivan's in a stationary population (checked exactly). On Eurostat's tables it reproduces the published healthy life years at 65 to a median of 0.10 years | draft (13 checks) |
-| `mortality` | Laws of mortality fitted (Gompertz–Makeham), Lee and Carter's model, mortality over time | planned |
-| `migration` | Migration in cohort-component projections, its schedules (Rogers and Castro) | planned |
-| `decomposition` | Kitagawa's decomposition of rates, and others beside Arriaga's | planned |
-| `households` | Households and their formation | planned |
+| `mortality` | Parametric Gompertz–Makeham hazard, survival, exact modal age at death, doubling time, profiled parameter fitting, and Lee–Carter (1992) bilinear SVD log-mortality decomposition & random-walk-with-drift forecasting (`mortality/include/demography/mortality/mortality.hpp`) | draft (15 checks) |
+| `migration` | Rogers–Castro (1981) 7/9-parameter multi-exponential migration age schedules (exact labor peak age, Gross Migraproduction Rate), exact demographic balancing equation, and open-population cohort-component step (`migration/include/demography/migration/migration.hpp`) | draft (10 checks) |
+| `decomposition` | Kitagawa (1955) exact crude-rate rate/composition decomposition with Simpson's-paradox detection, Keyfitz (1977) life-table entropy $H$, and Vaupel–Canudas-Romo (2003) lifespan disparity $e^\dagger$ (`decomposition/include/demography/decomposition/decomposition.hpp`) | draft (11 checks) |
+| `households` | UN (1973) headship-rate household projection ($\bar{s} H \equiv P$), square-root and OECD-modified equivalence scales, equivalized income, and exact subadditive pooling surplus (`households/include/demography/households/households.hpp`; [ADR 0292](../../development/decisions/0292-musical-form-households-pangenomes-and-biopolymers-wave9.md)) | draft (9 checks) |
 
 ## 3. Checks
 

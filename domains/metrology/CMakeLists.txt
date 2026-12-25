@@ -61,10 +61,17 @@ add_library(metrology::frames ALIAS metrology_frames)
 target_include_directories(metrology_frames INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/frames/include)
 target_link_libraries(metrology_frames INTERFACE metrology::time physis::geometry)
 
+# astronomical_constants: versioned IAU 2012/2015 nominal constants and WGS84 / GRS80 reference ellipsoids (ADR 0289).
+add_library(metrology_astronomical_constants INTERFACE)
+add_library(metrology::astronomical_constants ALIAS metrology_astronomical_constants)
+target_include_directories(metrology_astronomical_constants INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/astronomical_constants/include)
+target_compile_features(metrology_astronomical_constants INTERFACE cxx_std_20)
+
 if(METROLOGY_CHECKS)
   set(METROLOGY_FIXTURES ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures)
   calx_add_check(check_metrology_time SOURCES time/tests/check_time.cpp LIBRARIES metrology::time)
   target_compile_definitions(check_metrology_time PRIVATE METROLOGY_FIXTURES="${METROLOGY_FIXTURES}")
   calx_add_check(check_metrology_frames SOURCES frames/tests/check_frames.cpp LIBRARIES metrology::frames)
   target_compile_definitions(check_metrology_frames PRIVATE METROLOGY_FIXTURES="${METROLOGY_FIXTURES}")
+  calx_add_check(check_metrology_astronomical_constants SOURCES astronomical_constants/tests/check_astronomical_constants.cpp LIBRARIES metrology::astronomical_constants)
 endif()

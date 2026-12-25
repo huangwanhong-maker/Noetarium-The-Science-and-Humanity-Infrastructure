@@ -87,9 +87,23 @@ target_include_directories(geodesy_gravity INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}
 target_compile_features(geodesy_gravity INTERFACE cxx_std_20)
 target_link_libraries(geodesy_gravity INTERFACE geodesy::figure physis::fields calx::quadrature)
 
+# rotation: Euler free precession, elastic Chandler wobble, exact angular-momentum LOD, lunisolar precession (ADR 0290).
+add_library(geodesy_rotation INTERFACE)
+add_library(geodesy::rotation ALIAS geodesy_rotation)
+target_include_directories(geodesy_rotation INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/rotation/include)
+target_compile_features(geodesy_rotation INTERFACE cxx_std_20)
+
+# reference_systems: 7/14-parameter Helmert ITRF transformations & exact algebraic inverse (ADR 0291).
+add_library(geodesy_reference_systems INTERFACE)
+add_library(geodesy::reference_systems ALIAS geodesy_reference_systems)
+target_include_directories(geodesy_reference_systems INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/reference_systems/include)
+target_compile_features(geodesy_reference_systems INTERFACE cxx_std_20)
+
 if(GEODESY_CHECKS)
   calx_add_check(check_geodesy_gravity SOURCES gravity/tests/check_gravity.cpp LIBRARIES geodesy::gravity calx::random)
   target_compile_definitions(check_geodesy_gravity PRIVATE GEODESY_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+  calx_add_check(check_geodesy_rotation SOURCES rotation/tests/check_rotation.cpp LIBRARIES geodesy::rotation)
+  calx_add_check(check_geodesy_reference_systems SOURCES reference_systems/tests/check_reference_systems.cpp LIBRARIES geodesy::reference_systems)
   calx_add_check(check_geodesy_geodesic SOURCES geodesic/tests/check_geodesic.cpp LIBRARIES geodesy::geodesic)
   target_compile_definitions(check_geodesy_geodesic PRIVATE GEODESY_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
   calx_add_check(check_geodesy_projection SOURCES projection/tests/check_projection.cpp LIBRARIES geodesy::projection)

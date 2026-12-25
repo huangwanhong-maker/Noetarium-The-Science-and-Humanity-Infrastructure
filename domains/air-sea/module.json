@@ -1,7 +1,7 @@
 {
   "name": "air-sea",
   "kind": "bridge",
-  "status": "planned",
+  "status": "draft",
   "depends": [
     "meteorology",
     "oceanography"

@@ -19,9 +19,9 @@ external data. See [decision 0258](../../development/decisions/0258-tissue-mecha
 
 | Module | Scope | Status |
 |---|---|---|
-| `patterning` | Morphogen gradients by synthesis, diffusion and decay, their scaling and precision; positional information; Turing patterns of named systems (Gierer–Meinhardt) on physis's reaction–diffusion | planned |
-| `clocks` | The segmentation clock: oscillators with delayed autorepression, their coupling and synchrony, the clock and wavefront, and the size of segments | planned |
-| `fate` | Fates as attractors of regulatory networks from cell biology, the landscape, decisions under noise; lineage trees from recorded barcodes | planned |
+| `patterning` | Synthesis–diffusion–decay morphogen gradients ($\lambda = \sqrt{D/k}$), Wolpert French Flag positional boundaries, Gregor positional error, exact Turing / Gierer–Meinhardt dispersion & 1D periodic PDE pattern emergence | draft (C++: `developmental_biology::patterning`, [ADR 0286](../../development/decisions/0286-developmental-biology-oceanography-geophysics-and-ecology-emergence-modules.md)) |
+| `clocks` | Lewis (2003) delayed autorepression Hes7 segmentation clock DDE, Cooke–Zeeman Clock-and-Wavefront somite-size law ($S = v_{\text{wf}} T$), and presomitic mesoderm Kuramoto Delta–Notch synchronization | draft (C++: `developmental_biology::clocks`, [ADR 0286](../../development/decisions/0286-developmental-biology-oceanography-geophysics-and-ecology-emergence-modules.md)) |
+| `fate` | Waddington epigenetic landscape Euler–Maruyama SDE directly bridged onto `cell_biology::regulation::ToggleParams`, lineage commitment fractions and polarization | draft (C++: `developmental_biology::fate`, [ADR 0286](../../development/decisions/0286-developmental-biology-oceanography-geophysics-and-ecology-emergence-modules.md)) |
 | [`tissues`](tissues/) | Cell sheet energy, forces, directional stiffness, relaxation, T1 exchange and cell division | draft |
 | [`growth`](growth/) | Kendall shape geometry, tangent PCA, allometry, local strain and elliptic Fourier contours | draft |
 | [`botany`](botany/) | L-systems, branching architecture, gap insertion, phyllotaxis and packing on curved surfaces | draft |

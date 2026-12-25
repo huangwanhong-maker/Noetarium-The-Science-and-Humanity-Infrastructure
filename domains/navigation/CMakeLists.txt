@@ -144,3 +144,13 @@ if(NAVIGATION_CHECKS)
   calx_add_check(check_navigation_cislunar SOURCES cislunar/tests/check_cislunar.cpp LIBRARIES navigation::cislunar navigation::interplanetary metrology::time)
   target_compile_definitions(check_navigation_cislunar PRIVATE NAVIGATION_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
+
+# charts: great-circle orthodromes, Mercator Gudermannian latitude, and constant-bearing rhumb lines (ADR 0289).
+add_library(navigation_charts INTERFACE)
+add_library(navigation::charts ALIAS navigation_charts)
+target_include_directories(navigation_charts INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/charts/include)
+target_compile_features(navigation_charts INTERFACE cxx_std_20)
+
+if(NAVIGATION_CHECKS)
+  calx_add_check(check_navigation_charts SOURCES charts/tests/check_charts.cpp LIBRARIES navigation::charts)
+endif()

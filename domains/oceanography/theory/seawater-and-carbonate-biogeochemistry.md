@@ -1,0 +1,11 @@
+# Seawater Thermodynamics, Acoustics & Marine Carbonate Biogeochemistry
+
+*Theory note for [`domains/oceanography`](../README.md) (`seawater`, `biogeochemistry`). Verified numerically by two C++20 suites and algebraically in [`formal/lean/Noetarium/Emergence/PatternIsostasyAndEcologyLaws.lean`](../../../formal/lean/Noetarium/Emergence/PatternIsostasyAndEcologyLaws.lean) (`D07`–`D12`).*
+
+## 1. UNESCO EOS-80 Seawater Thermodynamics & Acoustics (`seawater`)
+
+The Millero–Poisson one-atmosphere polynomial paired with the UNESCO (1983) secant bulk modulus $K(S, T, p)$ evaluates in-situ density $\rho(S, T, p)$ to $< 5 \times 10^{-6}\ \mathrm{kg/m^3}$ against published surface and $10{,}000\ \mathrm{dbar}$ abyssal check tables. Fourth-order Runge–Kutta integration of Bryden's (1973) adiabatic lapse rate recovers potential temperature $\theta(S, T, p)$ to $3.6 \times 10^{-6}\ ^\circ\mathrm{C}$. Vertical density stratification determines Brunt–Väisälä static stability $N^2 = -\frac{g}{\rho_0}\frac{\partial \rho}{\partial z}$ (`D09`), Millero's freezing point captures saline depression (`D10`), and Mackenzie's (1981) nine-term acoustic formula reproduces the SOFAR deep sound channel minimum near $1000\ \mathrm{m}$.
+
+## 2. Marine Carbonate Speciation, Acidification & Revelle Buffering (`biogeochemistry`)
+
+Given Dissolved Inorganic Carbon ($\mathrm{DIC} = [\mathrm{CO}_2^*] + [\mathrm{HCO}_3^-] + [\mathrm{CO}_3^{2-}]$, `D07`) and Total Alkalinity ($\mathrm{TA} = [\mathrm{HCO}_3^-] + 2[\mathrm{CO}_3^{2-}] + [\mathrm{OH}^-] - [\mathrm{H}^+]$), monotone bracketed bisection on $\mathrm{pH}_T$ using Roy et al. (1993) $K_1, K_2$, Millero $K_W$, Weiss $K_0$, and Mucci (1983) aragonite solubility $K_{\text{sp}}^{\text{arag}}$ closes both conservation balances to $< 2 \times 10^{-12}\ \mu\mathrm{mol/kg}$. Increasing $\mathrm{DIC}$ at fixed alkalinity protonates carbonate ions (`D08`), reducing $\mathrm{pH}_T$ and $\Omega_{\text{arag}}$ while raising the first-principles Revelle factor $R_{\text{Rev}} = (\partial \ln p\mathrm{CO}_2 / \partial \ln \mathrm{DIC})_{\mathrm{TA}}$. Sinking particulate organic carbon attenuates monotonically with depth under the Martin (1987) power law (`D11`) following Redfield 106:16:1 stoichiometry (`D12`).

@@ -55,3 +55,15 @@ if(METEOROLOGY_CHECKS)
   calx_add_check(check_meteorology_atmosphere SOURCES atmosphere/tests/check_standard.cpp LIBRARIES meteorology::atmosphere)
   target_compile_definitions(check_meteorology_atmosphere PRIVATE METEOROLOGY_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
 endif()
+
+# moist, boundary_layer & radiation_budget (ADR 0007, ADR 0285, ADR 0289): Bolton moist thermodynamics,
+# exact Ekman (1905) spiral & Miles-Howard Richardson number, and Planck/Schwarzschild/Myhre radiation budget.
+foreach(mod moist boundary_layer radiation_budget chemistry)
+  add_library(meteorology_${mod} INTERFACE)
+  add_library(meteorology::${mod} ALIAS meteorology_${mod})
+  target_include_directories(meteorology_${mod} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/${mod}/include)
+  target_compile_features(meteorology_${mod} INTERFACE cxx_std_20)
+  if(METEOROLOGY_CHECKS)
+    calx_add_check(check_meteorology_${mod} SOURCES ${mod}/tests/check_${mod}.cpp LIBRARIES meteorology::${mod})
+  endif()
+endforeach()

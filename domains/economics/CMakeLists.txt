@@ -232,6 +232,12 @@ target_include_directories(economics_cutoffs INTERFACE ${CMAKE_CURRENT_SOURCE_DI
 target_compile_features(economics_cutoffs INTERFACE cxx_std_20)
 target_link_libraries(economics_cutoffs INTERFACE peira::quasi calx::linalg calx::random tyche::probability)
 
+# prices: Afriat revealed preference (WARP/GARP/CCEI), exact Cobb-Douglas duality & Slutsky matrix, Walras' Law (ADR 0291).
+add_library(economics_prices INTERFACE)
+add_library(economics::prices ALIAS economics_prices)
+target_include_directories(economics_prices INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/prices/include)
+target_compile_features(economics_prices INTERFACE cxx_std_20)
+
 add_subdirectory(targeting)
 add_subdirectory(principal)
 add_subdirectory(railchoice)
@@ -287,4 +293,5 @@ if(ECONOMICS_CHECKS)
   calx_add_check(check_economics_trade SOURCES trade/tests/check_trade.cpp LIBRARIES economics::trade economics::circulation calx::random)
   calx_add_check(check_economics_gravity SOURCES trade/tests/check_gravity.cpp LIBRARIES economics::trade calx::random)
   calx_add_check(check_economics_spacetime SOURCES spacetime/tests/check_spacetime.cpp LIBRARIES economics::spacetime economics::circulation calx::random)
+  calx_add_check(check_economics_prices SOURCES prices/tests/check_prices.cpp LIBRARIES economics::prices)
 endif()

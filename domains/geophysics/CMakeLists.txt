@@ -93,3 +93,12 @@ if(GEOPHYSICS_CHECKS)
   target_compile_definitions(check_geophysics_wmm PRIVATE GEOPHYSICS_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures"
                              GEOPHYSICS_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
+
+# gravity (ADR 0286): WGS84 Somigliana normal gravity, Free-Air & Bouguer slab anomalies, Airy & Pratt isostasy.
+add_library(geophysics_gravity INTERFACE)
+add_library(geophysics::gravity ALIAS geophysics_gravity)
+target_include_directories(geophysics_gravity INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/gravity/include)
+target_compile_features(geophysics_gravity INTERFACE cxx_std_20)
+if(GEOPHYSICS_CHECKS)
+  calx_add_check(check_geophysics_gravity SOURCES gravity/tests/check_gravity.cpp LIBRARIES geophysics::gravity)
+endif()

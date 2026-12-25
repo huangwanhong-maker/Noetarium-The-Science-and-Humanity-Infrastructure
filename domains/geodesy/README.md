@@ -12,8 +12,8 @@
 | `geoid` | The geoid's undulation and heights above mean sea level | draft (C++: EGM96's 15′ grid, bilinear or cubic; bilinear held to PROJ's grid to its 3 mm quantum) |
 | `directions` | Azimuths in the local horizon, the points of the compass, and their means | draft (JavaScript: `compass.js`) |
 | `gravity` | The normal gravity field: the level ellipsoid of WGS 84 and GRS 80 (or any four defining constants, with f or J₂) and its derived constants (b, E, m, q₀, U₀, γₑ, γₚ, k, f*, J₂ to J₈, mean gravity); Somigliana's formula; the exact closed field at any height in ellipsoidal-harmonic coordinates, with its vector in Earth-fixed axes and the local frame; the second-order series in height; normal gravity as one of physis's fields (`NormalGravityField`, `gravity/field.hpp`: on the ITRS axes, its continuation to 11 km below the ellipsoid noted, its divergence $2\omega^2$; [ADR 0053](../../development/decisions/0053-fields-and-their-visual-expression.md)) | draft (C++: `gravity/normal.hpp`, `gravity/field.hpp`, target `geodesy::gravity`; every derived constant NGA and Moritz print, to their last digit; boule's field to 100 km) |
-| `rotation` | The rotation of the Earth | planned |
-| `reference_systems` | Coordinate reference systems, ITRF and its realisations | planned |
+| `rotation` | Earth rotation dynamics: rigid-body Euler free precession ($A/(C-A) \approx 304.45$ sidereal days), elastic Chandler wobble lengthening ($T_C = T_E/(1-k_2/k_s) \approx 447$ d), exact axial angular-momentum LOD coupling ($\Delta\mathrm{LOD}/\mathrm{LOD}_0$), and lunisolar axial precession ($\approx 50.3''/\mathrm{yr}$) | draft (C++: `rotation/include/geodesy/rotation/rotation.hpp`, target `geodesy::rotation`, [ADR 0290](../../development/decisions/0290-geodesy-rotation-seafloor-histology-and-aspic-logic-wave7.md)) |
+| `reference_systems` | IERS 7/14-parameter Helmert terrestrial frame transformations, exact algebraic $3\times 3$ inverse (nanometer round-trip), official ITRF2020 $\to$ ITRF2014 parameters (Altamimi et al. 2023), and secular station epoch propagation | draft (C++: `reference_systems/include/geodesy/reference_systems/reference_systems.hpp`, target `geodesy::reference_systems`, [ADR 0291](../../development/decisions/0291-prices-itrf-cryosphere-and-atmospheric-chemistry-wave8.md)) |
 
 ## 2. Dependencies
 
@@ -33,6 +33,8 @@ The C++ (header-only, targets `geodesy::figure`, `geodesy::geodesic`, `geodesy::
 ## 4. Notes
 
 - [The normal gravity of a level ellipsoid](theory/normal-gravity.md)
+- [Earth rotation, Chandler wobble, LOD coupling, and lunisolar precession](theory/earth-rotation.md)
+- [ITRF 14-parameter Helmert transformations and exact algebraic inversion](theory/reference-systems-itrf.md)
 
 ## 5. Open Questions
 

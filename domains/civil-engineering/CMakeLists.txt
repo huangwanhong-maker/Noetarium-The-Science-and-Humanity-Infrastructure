@@ -56,4 +56,5 @@ function(civil_engineering_module name)
 endfunction()
 
 civil_engineering_module(water LIBRARIES physis::discretisation)
+civil_engineering_module(structures LIBRARIES physis::units)
 add_subdirectory(overflow)

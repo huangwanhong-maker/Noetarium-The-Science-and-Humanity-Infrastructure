@@ -56,3 +56,14 @@ target_link_libraries(oceanography_water INTERFACE physis::analysis physis::fiel
 if(OCEANOGRAPHY_CHECKS)
   calx_add_check(check_oceanography_water SOURCES water/tests/check_water.cpp LIBRARIES oceanography::water)
 endif()
+
+# seawater, biogeochemistry & seafloor (ADR 0059, ADR 0286, ADR 0290): UNESCO EOS-80, carbonate chemistry & lithospheric subsidence.
+foreach(mod seawater biogeochemistry seafloor)
+  add_library(oceanography_${mod} INTERFACE)
+  add_library(oceanography::${mod} ALIAS oceanography_${mod})
+  target_include_directories(oceanography_${mod} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/${mod}/include)
+  target_compile_features(oceanography_${mod} INTERFACE cxx_std_20)
+  if(OCEANOGRAPHY_CHECKS)
+    calx_add_check(check_oceanography_${mod} SOURCES ${mod}/tests/check_${mod}.cpp LIBRARIES oceanography::${mod})
+  endif()
+endforeach()

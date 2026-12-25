@@ -1,6 +1,6 @@
 # microbiology
 
-*Status: planned. Field, height 2, on genomics, evolution and cell biology.* Bacteria, archaea, viruses and microbial eukaryotes: how they grow, what their genomes share and exchange, how they are classified, how they live together, how phages and their hosts contend, and how microbes infect. Bacteriology, virology, the microbiome and the systematics of microbes are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is in tier 4 of the [README's order](../../README.md#46-the-order-of-implementation).
+*Status: draft (founded 2026-12-25, [ADR 0284](../../development/decisions/0284-cell-biology-microbiology-physiology-air-sea-and-biosphere-earth-workbench.md)). Field, height 2, on genomics, evolution and cell biology.* Bacteria, archaea, viruses and microbial eukaryotes: how they grow, what their genomes share and exchange, how they are classified, how they live together, how phages and their hosts contend, and how microbes infect. Bacteriology, virology, the microbiome and the systematics of microbes are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is in tier 4 of the [README's order](../../README.md#46-the-order-of-implementation).
 
 ## 1. Purpose
 
@@ -14,12 +14,12 @@
 
 | Module | Scope | Status |
 |---|---|---|
-| `growth` | Growth curves and their phases, Monod kinetics, the chemostat and washout, the growth laws of bacteria, persistence, the Luria–Delbrück distribution | planned |
-| `genomes` | Pangenomes (core and accessory genes, Heaps' law), horizontal transfer, plasmids and prophages, 16S rRNA; on genomics's annotation and sketches | planned |
+| `growth` | Monod kinetics, chemostat washout & optimal productivity, Scott–Hwa (2010) dual linear proteome growth laws, Balaban (2004) exact biphasic persistence, and exact Ma–Sandri–Sarkar Luria–Delbrück fluctuation distribution | draft (C++: `microbiology::growth`) |
+| `genomes` | Heaps' Law open vs. closed pangenomes & marginal discovery rate, Tettelin (2005) core-genome exponential decay, exact Jaccard / Sørensen-Dice gene-repertoire similarity, and 95% ANI species delineation | draft (C++: `microbiology::genomes`, [ADR 0292](../../development/decisions/0292-musical-form-households-pangenomes-and-biopolymers-wave9.md)) |
 | `systematics` | The classification of bacteria, archaea and viruses: species by ANI, trees of marker genes on evolution's phylogeny, the taxonomies of GTDB and ICTV | planned |
-| `communities` | Microbiomes: composition from reads (genomics's `classify`), compositional data in Aitchison's geometry, diversity, consumer–resource models and cross-feeding | planned |
-| `phages` | The dynamics of phages and their hosts, lysis and lysogeny in λ, CRISPR immunity | planned |
-| `infection` | Infection within a host: target-cell-limited models of viral infection (Nowak and May 2000), bacterial growth under antibiotics, the rise of resistance | planned |
+| `communities` | Compositional microbiomes in Aitchison's simplex geometry (closure, perturbation, powering, CLR, orthonormal Helmert ILR), Hill diversity, Bray–Curtis, and MacArthur–Marsland cross-feeding syntrophy | draft (C++: `microbiology::communities`) |
+| `phages` | Levin–Stewart–Chao (1977) chemostat bacteria–phage dynamics, MOI-dependent phage $\lambda$ CI–Cro switch coupled to `cell_biology::regulation`, and CRISPR herd-immunity threshold | draft (C++: `microbiology::phages`) |
+| `infection` | Nowak & May (2000) within-host viral $T$–$I$–$V$ dynamics & antiviral eradication threshold, plus Regoes (2004) Hill antibiotic pharmacodynamics & Mutant Selection Window `[MSC, MPC]` | draft (C++: `microbiology::infection`) |
 
 ## 3. Dependencies
 
@@ -35,7 +35,9 @@
 
 ## 4. Used By
 
-No work uses it yet. The Genome Workbench already holds *Escherichia coli* and phage λ among its genomes, and classifies reads by Kraken's method (genomics's `classify`).
+The unified `api/cpp/science/multiscale_life_earth.hpp` API and the Multiscale Earth–Life Workbench (`applications/biosphere-earth-lab/`). The Genome Workbench already holds *Escherichia coli* and phage $\lambda$ among its genomes, and classifies reads by Kraken's method (`genomics::classify`).
+
+Theory note: [`theory/growth-microbiome-phages-and-infection.md`](theory/growth-microbiome-phages-and-infection.md). Formal proofs: [`formal/lean/Noetarium/Biophysics/LivingAndPlanetaryLaws.lean`](../../formal/lean/Noetarium/Biophysics/LivingAndPlanetaryLaws.lean) (`B13`–`B19`).
 
 ## 5. Open Questions
 

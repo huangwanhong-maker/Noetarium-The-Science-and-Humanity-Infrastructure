@@ -1,7 +1,11 @@
-# The philosophy domain's C++: questions, the positions taken on them and the arguments for and against.
+# The philosophy domain's C++: questions, positions, arguments, value-based frameworks, and reflective aesthetic judgment.
 # Header-only; each module a target philosophy::<module>:
 #   arguments       argument maps after IBIS (questions, positions, arguments; their faults, the framework a map induces, each
 #                   position's standing, the open questions, a written form), on apodeixis's abstract argumentation
+#   values          Bench-Capon (2003) Value-Based Argumentation Frameworks (VAF) on apodeixis: audience-specific defeat
+#                   pruning, partial value orders, objective and subjective acceptance, and audience agreement
+#   aesthetics      non-scalar plural aesthetic evaluation, Pareto frontiers, exact discrete Helmholtz-Hodge decomposition of
+#                   pairwise aesthetic judgments, Three-Step Aesthetic Quotient Tower residue, and cross-judge alignment
 #
 # The domain stands on the foundations alone (module.json): apodeixis (argumentation: Dung's frameworks and their semantics),
 # morphe (combinatorics: directed graphs, shortest paths) and calx (verification). Inside Noetarium they are the sibling
@@ -58,3 +62,6 @@ function(philosophy_module name)
 endfunction()
 
 philosophy_module(arguments LIBRARIES apodeixis::argumentation morphe::combinatorics)
+philosophy_module(values LIBRARIES apodeixis::argumentation)
+philosophy_module(aesthetics LIBRARIES philosophy::values)
+philosophy_module(logic LIBRARIES apodeixis::argumentation)

@@ -1,6 +1,6 @@
 # physiology
 
-*Status: planned. Field, height 2, on anatomy, cell biology and neuroscience.* Organisms as regulated systems: excitable tissues and muscle, the heart and the circulation, breath and the exchange of gases, the feedback that holds the body's variables in range, immunity, the energetics of the whole body, and the physiology of plants. Immunology, endocrinology, nutrition and plant physiology are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is in tier 4 of the [README's order](../../README.md#46-the-order-of-implementation).
+*Status: draft (founded 2026-12-25, [ADR 0284](../../development/decisions/0284-cell-biology-microbiology-physiology-air-sea-and-biosphere-earth-workbench.md)). Field, height 2, on anatomy, cell biology and neuroscience.* Organisms as regulated systems: excitable tissues and muscle, the heart and the circulation, breath and the exchange of gases, the feedback that holds the body's variables in range, immunity, the energetics of the whole body, and the physiology of plants. Immunology, endocrinology, nutrition and plant physiology are its modules. Placed in the order with the other domains of life at the user's request (2026-10-31, [ADR 0061](../../development/decisions/0061-the-domains-of-life.md)); its work is in tier 4 of the [README's order](../../README.md#46-the-order-of-implementation).
 
 ## 1. Purpose
 
@@ -15,12 +15,12 @@
 | Module | Scope | Status |
 |---|---|---|
 | `excitable` | Cardiac and smooth-muscle cells: Noble's model and its successors, pacemaking, the monodomain equation on tissue, conduction and its block; muscle contraction by Huxley's cross-bridges | planned |
-| `circulation` | The heart as a pump (time-varying elastance), Windkessel models of the arteries, vascular networks as conductances, Murray's law, the delivery of oxygen; first, flow and transport in veins reconstructed from images, on physis's `fluids` (the next stage of [ADR 0070](../../development/decisions/0070-structures-reconstructed-from-images.md); the order of its work in the survey's §8, `research/literature/reports/Vessel reconstruction and blood flow.md`) | planned, next |
-| `respiration` | Ventilation and gas exchange: the alveolar gas equation, oxygen–haemoglobin binding (Hill, Adair), diffusion across the membrane | planned |
-| `regulation` | Homeostasis as control: glucose and insulin (Bergman's minimal model), endocrine axes with their delays, thermoregulation, the baroreflex | planned |
+| `circulation` | Pries–Secomb Fåhræus–Lindqvist blood rheology, exact Poiseuille–Kirchhoff flow/pressure/shear solver directly on `anatomy::vessels::Tree` (completing [ADR 0070](../../development/decisions/0070-structures-reconstructed-from-images.md)'s next stage), Murray's Law constant-shear optimality, 3-element arterial Windkessel, Moens–Korteweg PWV & Womersley number | draft (C++: `physiology::circulation`) |
+| `respiration` | Alveolar gas equation, Hill & 4-site Adair–Klotz cooperative $\mathrm{Hb}\text{--}\mathrm{O}_2$ binding with Bohr shift, Fick $D\mathrm{O}_2/V\mathrm{O}_2$ budget, Henderson–Hasselbalch acid–base equilibrium | draft (C++: `physiology::respiration`) |
+| `regulation` | Bergman (1979) glucose–insulin minimal model (IVGTT healthy vs. insulin-resistant), baroreflex negative-feedback gain, and Kleiber–WBE $M^{3/4}$/$M^0$ allometric scaling | draft (C++: `physiology::regulation`) |
 | `immunity` | The immune response as dynamics: clonal expansion and contraction, affinity maturation; the host's side of an infection, whose pathogen is microbiology's | planned |
 | `energetics` | Metabolic rate and its scaling, energy balance and nutrition, body temperature | planned |
-| `plants` | Photosynthesis (Farquhar–von Caemmerer–Berry), stomatal conductance, transpiration, water transport along the soil–plant–atmosphere continuum | planned |
+| `plants` | Farquhar–von Caemmerer–Berry (1980) $C_3$ photosynthesis with Bernacchi (2001) Arrhenius kinetics, coupled Ball–Berry stomatal conductance, and SPAC xylem hydraulics / Weibull cavitation PLC | draft (C++: `physiology::plants`) |
 
 ## 3. Dependencies
 
@@ -35,7 +35,9 @@
 
 ## 4. Used By
 
-No work uses it yet. Ecology will declare it when its `ecosystems` module needs photosynthesis, or the metabolic theory of ecology.
+The unified `api/cpp/science/multiscale_life_earth.hpp` API and the Multiscale Earth–Life Workbench (`applications/biosphere-earth-lab/`), coupling `physiology::plants` alongside `air_sea::fluxes` in unified $\mu\mathrm{mol\,CO_2\,m^{-2}\,s^{-1}}$ units.
+
+Theory note: [`theory/hemodynamics-gas-exchange-and-homeostasis.md`](theory/hemodynamics-gas-exchange-and-homeostasis.md). Formal proofs: [`formal/lean/Noetarium/Biophysics/LivingAndPlanetaryLaws.lean`](../../formal/lean/Noetarium/Biophysics/LivingAndPlanetaryLaws.lean) (`B20`–`B27`).
 
 ## 5. Open Questions
 

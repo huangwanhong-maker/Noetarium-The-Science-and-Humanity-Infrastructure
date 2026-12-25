@@ -1,0 +1,98 @@
+{
+  "cell_biology": {
+    "mapk_hill_tiers": [
+      2.295159763830288,
+      8.974395799652047,
+      27.769783470484757
+    ],
+    "hh_spikes": 3,
+    "cell_cycle_period_min": 138.65000000002019,
+    "fba_atp_aerobic": 32,
+    "dhodh_utp_mM": 0.06,
+    "dhodh_p_escape": 0.5201232032854209
+  },
+  "microbiology": {
+    "chemostat_D_opt": 0.8438262381113939,
+    "scott_hwa_lambda": 0.8712,
+    "luria_delbruck_fano": 7.42216012787866,
+    "msw_range_ug_mL": [
+      0.21351324279134953,
+      8
+    ]
+  },
+  "physiology": {
+    "murray_gamma_fit": 3.0000000227012387,
+    "murray_shear_cv": 0,
+    "windkessel_sys_dia_map": [
+      122.11446609073556,
+      74.34726026404931,
+      95.46435901910999
+    ],
+    "kleiber_lifetime_heartbeats": 1495725048.0000002
+  },
+  "air_sea_and_biosphere": {
+    "coare_tau_N_m2": 0.27438375350347993,
+    "coare_evap_mm_day": 6.268565582549154,
+    "weiss_K0_20C": 0.03321523153845949,
+    "jonswap_Hs_m": 2.964426293561442,
+    "leaf_A_420ppm_0C": 16.985416008103506,
+    "ocean_uptake_420ppm_0C": 0.10147030996431597,
+    "ocean_uptake_420ppm_4C": -0.010621397310701006
+  },
+  "planetary_climate": {
+    "coupled_200y_pco2_ppm": 507.6874018581666,
+    "coupled_200y_dT_K": 2.3546614526975325,
+    "carbon_mass_error_PgC": 5.820766091346741e-11,
+    "enso_period_yr": 3.9166666666666665,
+    "enso_hw_lead_months": 15,
+    "milankovitch_65N_now_hol_lgm_eem": [
+      477.93239217228756,
+      525.6456834873344,
+      470.5061028237259,
+      542.5313468347741
+    ],
+    "moist_cape_J_kg": 2229.201833150484,
+    "ekman_depth_m": 978.2855061314276
+  },
+  "emergence_earth": {
+    "turing_peaks": 9,
+    "seg_clock_period_min": 46.49999999999999,
+    "ocean_pH_preind_to_acid": [
+      8.3474901228609,
+      7.98504793497626
+    ],
+    "ocean_revelle_preind_to_acid": [
+      9.92541699579617,
+      14.097782882806891
+    ],
+    "himalaya_airy_root_m": 28000,
+    "schaefer_msy": 150,
+    "hawk_dove_ess_p": 0.4
+  },
+  "demography_and_planetary_worlds": {
+    "gompertz_e0_yr": 77.78678650396378,
+    "gompertz_modal_age": 85.76317216887185,
+    "keyfitz_H": 0.1571636697148709,
+    "kitagawa_simpsons_paradox": true,
+    "rogers_castro_labor_peak": 23.465735902799725,
+    "earth_two_layer_moif": 0.3465363882098535,
+    "io_tidal_flux_W_m2": 2.238174386580374,
+    "earth_eddington_Tsfc_K": 287.98272475693756,
+    "earth_jeans_H2_vs_N2": [
+      14.066189404507574,
+      195.4614236001365
+    ]
+  },
+  "mechanics_and_precision": {
+    "kinesin_stall_pN": 4.929930095743104,
+    "furnace_vs_hp_psi": [
+      0.06808793442708401,
+      0.29815348128070474
+    ],
+    "circularity_80_multiplier": 5.000000000000001,
+    "fukuzono_predicted_tf": 99.99999999999999,
+    "truss_clapeyron_residual_J": 1.1102230246251565e-16,
+    "tokyo_sf_gc_savings_km": 455.3888244334552,
+    "myhre_2xco2_W_m2": 3.708337415995707
+  }
+}

@@ -21,14 +21,16 @@ A map induces a framework, and the standing of a position is the label the frame
 
 *Remark.* The verdict is therefore relative to the map. "Accepted" means: defended, within what has been written down, from what nothing written down attacks. A map of a doctrine drawn by its opponents and one drawn by its adherents give different standings, and each is a true statement about its map.
 
-Its theory note, [theory/arguments.md](theory/arguments.md), states and proves what the code relies on.
+Its theory notes, [theory/arguments.md](theory/arguments.md), [theory/aesthetic-judgment-and-values.md](theory/aesthetic-judgment-and-values.md), and [theory/propositional-and-aspic-logic.md](theory/propositional-and-aspic-logic.md), state and prove what the code relies on, reinforced by 32 machine-checked Lean 4.36.0 theorems in [`formal/lean/Noetarium/Philosophy/AestheticJudgment.lean`](../../formal/lean/Noetarium/Philosophy/AestheticJudgment.lean) (`A01`–`A32`) and formal logic/ASPIC+ theorems (`G15`–`G20`) in [`formal/lean/Noetarium/GeodesyHistologyLogic/RotationSeafloorKroghAndLogicLaws.lean`](../../formal/lean/Noetarium/GeodesyHistologyLogic/RotationSeafloorKroghAndLogicLaws.lean).
 
 ## 2. Modules
 
 | Module | Holds | Status |
 |---|---|---|
 | `arguments` | **Maps** (`maps.hpp`): argument maps after IBIS. Questions, positions, arguments and what raises a question; every fault of a map with where it is and why; the framework a map induces; each position's and argument's standing with the nodes that decide it; the open questions; a written form of lines, read and written. The frameworks beneath, and their semantics, are apodeixis's (its `argumentation`), whose names `maps.hpp` brings into this namespace | draft: 37 checks |
-| `logic` | The formal validity of arguments: an argument's premises and conclusion as formulas, entailment and consistency, the attacks that follow from the logic (rebuttal and undercutting, after ASPIC+). On apodeixis's `syntax`, `sat` and `argumentation` | planned |
+| `values` | Bench-Capon (2003) Value-Based Argumentation Frameworks on `apodeixis::argumentation`: audience-specific defeat pruning, partial value orders, exhaustive $|V|!$ objective/subjective acceptance, and cross-audience agreement | draft (C++: `philosophy::values`, [ADR 0283](../../development/decisions/0283-musicology-harmony-rhythm-counterpoint-philosophy-aesthetics-and-aesthesis.md)) |
+| `aesthetics` | Non-scalar plural aesthetic evaluation, Pareto frontiers, exact discrete Helmholtz–Hodge decomposition on $K_n$, Condorcet cyclic curl, Three-Step Aesthetic Quotient Tower residue entropies, and cross-judge orthogonal alignment | draft (C++: `philosophy::aesthetics`, [ADR 0283](../../development/decisions/0283-musicology-harmony-rhythm-counterpoint-philosophy-aesthetics-and-aesthesis.md)) |
+| `logic` | Propositional formula AST, exact finite-signature semantic valuation, satisfiability, tautology, semantic entailment ($\Gamma \models \varphi$), Minimal Inconsistent Subset (MUS) extraction, and ASPIC+ structured attack induction (Rebuttal, Undercutting, Undermining) directly onto `apodeixis::argumentation::Framework` | draft (C++: `philosophy::logic`, [ADR 0290](../../development/decisions/0290-geodesy-rotation-seafloor-histology-and-aspic-logic-wave7.md)) |
 | `concepts` | Concepts and their relations: definition, subsumption, opposition, the senses of a term across texts | planned |
 | `positions` | Doctrines and the questions they answer across texts: a position held by several authors, its versions, the questions a tradition inherits | planned |
 | `ethics` | Normative questions: values, their orderings by audience, and arguments that promote them | planned |

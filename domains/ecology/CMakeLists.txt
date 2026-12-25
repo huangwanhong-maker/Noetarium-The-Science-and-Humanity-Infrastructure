@@ -108,6 +108,8 @@ ecology_module(occupancy LIBRARIES peira::detection calx::optimisation calx::lin
 ecology_module(conservation)
 ecology_module(accounts LIBRARIES ecology::ecosystems)
 ecology_module(agroecology LIBRARIES klimax::probing ecology::soils calx::linalg)
+ecology_module(fisheries)
+ecology_module(behaviour)
 
 add_library(ecology_foodweb INTERFACE)
 add_library(ecology::foodweb ALIAS ecology_foodweb)

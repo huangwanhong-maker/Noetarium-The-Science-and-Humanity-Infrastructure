@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aesthesis — Noetarium Atelier of Form, Harmony &amp; Reflective Judgment</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.3"/>
+        <polygon points="18,5 29.2,24.5 6.8,24.5" stroke="#983765" stroke-width="1.35" fill="none"/>
+        <polygon points="18,31 29.2,11.5 6.8,11.5" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2" fill="none"/>
+        <circle cx="18" cy="18" r="2.6" fill="#983765"/>
+      </svg>
+      <div>
+        <div class="brand-name">Aesthesis <span class="brand-greek">αἴσθησις</span></div>
+        <div class="brand-sub">Noetarium · Musicology · Philosophy of Aesthetic Judgment · Four-Language Rosetta Loom (ADR 0282–0283)</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="engine-pill" class="pill ok">C++20 Engine · Ready</span>
+      <button id="btn-audio-stop" class="btn small" title="Silence Web Audio synthesizer">Silence Audio</button>
+      <button id="btn-theme" class="btn small" title="Toggle porcelain day / velvet night">Night Mode</button>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist">
+    <button class="tab active" data-tab="tonnetz" role="tab">1. Tonnetz &amp; Comma Holonomy</button>
+    <button class="tab" data-tab="roughness" role="tab">2. Roughness &amp; Tunings</button>
+    <button class="tab" data-tab="rhythm" role="tab">3. Euclidean Polyrhythm</button>
+    <button class="tab" data-tab="counterpoint" role="tab">4. Counterpoint &amp; Braids</button>
+    <button class="tab" data-tab="rosetta" role="tab">5. Four-Language Rosetta Loom</button>
+    <button class="tab" data-tab="judgment" role="tab">6. Reflective Judgment &amp; Alignment</button>
+  </nav>
+
+  <main class="stage">
+    <!-- ==================== 1. TONNETZ & COMMA HOLONOMY ==================== -->
+    <section id="pane-tonnetz" class="pane active">
+      <aside class="sidebar">
+        <div class="panel-head"><span>Tonnetz 2-Complex Torus</span><span class="pill">χ = 0</span></div>
+        <div class="controls">
+          <label>Curated Harmonic Cycle
+            <select id="tn-preset">
+              <option value="PLPLPL|0|major">Coltrane Hexatonic Cycle (PL)³ — Lesser Diesis</option>
+              <option value="LRLRLRLRPL|0|major">Syntonic Comma Pump (LR)⁴PL — 81/80 Drift</option>
+              <option value="PRPRPRPR|0|major">Octatonic Cycle (PR)⁴ — Greater Diesis</option>
+              <option value="LRLRLRLRLRLRLRLRLRLRLRLR|0|major">Circle of Fifths (LR)¹² — Pythagorean Comma</option>
+              <option value="LPL|0|major">Schubert Hexatonic Pole (H = LPL)</option>
+              <option value="RLPRL|0|major">Classical Diatonic Cadence (RLPRL)</option>
+            </select>
+          </label>
+          <div class="row-2">
+            <label>Start Root
+              <select id="tn-root">
+                <option value="0" selected>C</option><option value="1">D♭</option><option value="2">D</option>
+                <option value="3">E♭</option><option value="4">E</option><option value="5">F</option>
+                <option value="6">F♯</option><option value="7">G</option><option value="8">A♭</option>
+                <option value="9">A</option><option value="10">B♭</option><option value="11">B</option>
+              </select>
+            </label>
+            <label>Mode
+              <select id="tn-mode">
+                <option value="major" selected>Major</option>
+                <option value="minor">Minor</option>
+              </select>
+            </label>
+          </div>
+          <label>PLR Word (Click P/L/R/S/N/H or edit)
+            <input id="tn-word" type="text" value="PLPLPL">
+          </label>
+          <div class="op-grid">
+            <button class="btn small op-btn" data-op="P">P</button>
+            <button class="btn small op-btn" data-op="L">L</button>
+            <button class="btn small op-btn" data-op="R">R</button>
+            <button class="btn small op-btn" data-op="S">S</button>
+            <button class="btn small op-btn" data-op="N">N</button>
+            <button class="btn small op-btn" data-op="H">H</button>
+            <button id="tn-clear" class="btn small">Clear</button>
+            <button id="tn-run" class="btn small primary">Compute</button>
+          </div>
+          <label>Comparison Tuning System
+            <select id="tn-tuning"></select>
+          </label>
+        </div>
+
+        <div class="panel-head"><span>Audition in Exact Ratios</span></div>
+        <div class="row-2">
+          <button id="tn-play-ji" class="btn primary full">Play 5-Limit Lift</button>
+          <button id="tn-play-tun" class="btn full">Play Selected Tuning</button>
+        </div>
+        <p class="note">Listen to the <strong>5-Limit Lift</strong> on <code>PLPLPL</code> or <code>(LR)⁴PL</code>: every chord is acoustically pure, yet returning to C major drifts sharply by an exact comma!</p>
+
+        <div class="panel-head"><span>Exact Holonomy Verdict</span></div>
+        <div id="tn-stats" class="stats-grid"></div>
+        <div id="tn-comma-box" class="callout"></div>
+      </aside>
+
+      <div class="canvas-col">
+        <div class="viz-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Neo-Riemannian Tonnetz 2-Complex (V = 12, E = 36, F = 24)</h3>
+              <span class="hint">Click any highlighted step in the table to sound that triad</span>
+            </div>
+            <svg id="svg-tonnetz" viewBox="0 0 680 390" class="viz-svg"></svg>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>5-Limit Universal-Cover Comma Spiral &amp; U(1) Holonomy</h3>
+              <span class="hint">Exact lift (e₂, e₃, e₅) ∈ ℤ³</span>
+            </div>
+            <svg id="svg-holonomy" viewBox="0 0 420 390" class="viz-svg"></svg>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-head">
+            <h3>Step-by-Step Universal Cover Trajectory &amp; Tymoczko Orbifold Voice Leading</h3>
+            <span class="hint">Exact L₁ / L₂ minimal voice leading on T³ / S₃</span>
+          </div>
+          <div class="table-wrap"><table id="tn-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ROUGHNESS & TUNINGS ==================== -->
+    <section id="pane-roughness" class="pane">
+      <aside class="sidebar">
+        <div class="panel-head"><span>Psychoacoustic Observatory</span></div>
+        <div class="controls">
+          <label>Primary Historical Tuning
+            <select id="rg-sys-a"></select>
+          </label>
+          <label>Comparison Overlay Tuning
+            <select id="rg-sys-b"></select>
+          </label>
+          <label>Reference Tonic Frequency (Hz)
+            <input id="rg-ref" type="number" value="261.63" step="0.5" min="80" max="880">
+          </label>
+          <label>Harmonic Partials: <span id="rg-partials-val">6</span>
+            <input id="rg-partials" type="range" min="1" max="10" value="6">
+          </label>
+          <button id="rg-compute" class="btn primary full">Recompute Roughness Spectrum</button>
+        </div>
+        <div class="panel-head"><span>Tuning Summary</span></div>
+        <div id="rg-stats" class="stats-grid"></div>
+        <p class="note">Plomp–Levelt / Sethares sensory dissonance computed directly from exact algebraic degrees in <code>musicology::tuning</code>. Click any scale degree below to hear the dyad against the tonic.</p>
+      </aside>
+      <div class="canvas-col">
+        <div class="card">
+          <div class="card-head">
+            <h3>Plomp–Levelt Sensory Roughness Curve across the Octave (0 – 1200¢)</h3>
+            <span class="hint">Plum pins = Primary Tuning · Indigo pins = Comparison Tuning · Click any pin to hear</span>
+          </div>
+          <svg id="svg-roughness" viewBox="0 0 980 340" class="viz-svg"></svg>
+        </div>
+        <div class="card table-card">
+          <div class="card-head">
+            <h3>Exact Algebraic Degrees, Cents, Frequencies &amp; Dyad Roughness</h3>
+            <span class="hint">Zero floating-point drift in interval exponents</span>
+          </div>
+          <div class="table-wrap"><table id="rg-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. EUCLIDEAN POLYRHYTHM ==================== -->
+    <section id="pane-rhythm" class="pane">
+      <aside class="sidebar">
+        <div class="panel-head"><span>Cross-Cultural Cyclic Timelines</span></div>
+        <div class="controls">
+          <label>World Polyrhythm Preset
+            <select id="rh-preset">
+              <option value="7,12,0,1,1|4,9,0,1,1">West African Bembé E(7,12) × Balkan Aksak E(4,9)</option>
+              <option value="3,8,0,1,1|5,8,0,1,1">Afro-Cuban Tresillo E(3,8) × Cinquillo E(5,8)</option>
+              <option value="5,16,0,1,1|3,7,0,3,4">Bossa-Nova E(5,16) × Ruchenitsa E(3,7) [ratio 1 : 3/4]</option>
+              <option value="3,3,0,1,1|4,4,0,1,1">Classical Hemiola 3 : 4</option>
+              <option value="5,12,0,1,1|7,12,2,1,1">Rotated Euclidean Phase Study E(5,12) × E(7,12)+2</option>
+            </select>
+          </label>
+          <div class="subhead">Outer Ring (Voice A — Plum)</div>
+          <div class="row-3">
+            <label>k₁ <input id="rh-k1" type="number" value="7" min="1" max="24"></label>
+            <label>n₁ <input id="rh-n1" type="number" value="12" min="2" max="24"></label>
+            <label>rot₁ <input id="rh-r1" type="number" value="0" min="0" max="23"></label>
+          </div>
+          <div class="subhead">Inner Ring (Voice B — Indigo)</div>
+          <div class="row-3">
+            <label>k₂ <input id="rh-k2" type="number" value="4" min="1" max="24"></label>
+            <label>n₂ <input id="rh-n2" type="number" value="9" min="2" max="24"></label>
+            <label>rot₂ <input id="rh-r2" type="number" value="0" min="0" max="23"></label>
+          </div>
+          <div class="row-2">
+            <label>Voice B Ratio Num <input id="rh-dn2" type="number" value="1" min="1" max="12"></label>
+            <label>Den <input id="rh-dd2" type="number" value="1" min="1" max="12"></label>
+          </div>
+          <button id="rh-compute" class="btn primary full">Analyze Phase Lattice</button>
+          <div class="row-2">
+            <button id="rh-play" class="btn full">Play Polyrhythm</button>
+            <button id="rh-stop" class="btn full">Stop</button>
+          </div>
+        </div>
+        <div class="panel-head"><span>Exact Rational Metrics</span></div>
+        <div id="rh-stats" class="stats-grid"></div>
+      </aside>
+      <div class="canvas-col">
+        <div class="viz-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Concentric Euclidean Cyclic Geometry on S¹</h3>
+              <span class="hint">Maximally even chord polygons (Clough–Douthett / Toussaint)</span>
+            </div>
+            <svg id="svg-rhythm" viewBox="0 0 460 400" class="viz-svg"></svg>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Exact Rational LCM Phase Coincidence Timeline</h3>
+              <span class="hint">Gold bars = exact simultaneous strikes</span>
+            </div>
+            <svg id="svg-polylattice" viewBox="0 0 540 400" class="viz-svg"></svg>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-head"><h3>Cycle Diagnostics &amp; Exact Inter-Onset Intervals</h3></div>
+          <div class="table-wrap"><table id="rh-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. COUNTERPOINT & BRAIDS ==================== -->
+    <section id="pane-counterpoint" class="pane">
+      <aside class="sidebar">
+        <div class="panel-head"><span>Formal Counterpoint &amp; Braids</span></div>
+        <div class="controls">
+          <label>Curated Polyphonic Study
+            <select id="cp-preset">
+              <option value="fux">Fux Dorian Strict First Species (0 Violations)</option>
+              <option value="faults">Parallel Fifths &amp; Hidden Octave Fault Study</option>
+              <option value="delta3">3-Voice Full Inversion Braid Δ₃ = σ₁ σ₂ σ₁</option>
+              <option value="cancel">Opposite-Chirality Crossing Cancellation σ₁ σ₁⁻¹ = 1</option>
+              <option value="weave4">4-Voice Chromatic Contrapuntal Weave</option>
+            </select>
+          </label>
+          <label>Cantus Firmus / Voice 0 (MIDI integers)
+            <input id="cp-cf" type="text" value="62,65,64,62,67,65,69,67,65,64,62">
+          </label>
+          <label>Counterpoint / Voice 1 (MIDI integers)
+            <input id="cp-cp" type="text" value="69,69,67,69,71,72,72,71,74,73,74">
+          </label>
+          <label>Additional Voices (optional, one CSV line per voice)
+            <textarea id="cp-extra" rows="3" placeholder="e.g. 67,68,66,64"></textarea>
+          </label>
+          <div class="row-2">
+            <button id="cp-compute" class="btn primary full">Verify &amp; Extract Braid</button>
+            <button id="cp-play" class="btn full">Play Polyphony</button>
+          </div>
+        </div>
+        <div class="panel-head"><span>Formal Verdict</span></div>
+        <div id="cp-stats" class="stats-grid"></div>
+        <div id="cp-violations" class="callout"></div>
+      </aside>
+      <div class="canvas-col">
+        <div class="viz-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Polyphonic Pitch-Time Trajectories &amp; Rule Audit</h3>
+              <span class="hint">Red rings mark formal first-species rule violations</span>
+            </div>
+            <svg id="svg-score" viewBox="0 0 600 360" class="viz-svg"></svg>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Extracted Artin Braid in Bₙ (morphe::algebra::Braid)</h3>
+              <span class="hint">Dehornoy handle reduction, writhe &amp; permutation</span>
+            </div>
+            <svg id="svg-braid" viewBox="0 0 440 360" class="viz-svg"></svg>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-head"><h3>Stepwise Motion &amp; Vertical Consonance Audit</h3></div>
+          <div class="table-wrap"><table id="cp-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FOUR-LANGUAGE ROSETTA LOOM ==================== -->
+    <section id="pane-rosetta" class="pane">
+      <aside class="sidebar">
+        <div class="panel-head"><span>Four-Language Rosetta (ADR 0282)</span><span class="pill">MCF-IR</span></div>
+        <div class="controls">
+          <label>Cross-Domain System (8 Humanities + 24 Science)
+            <select id="rs-system"></select>
+          </label>
+          <div class="row-3">
+            <label>Source L
+              <select id="rs-src">
+                <option value="0" selected>L₁ Field</option>
+                <option value="1">L₂ Lang</option>
+                <option value="2">L₃ Info</option>
+                <option value="3">L₄ Spec</option>
+              </select>
+            </label>
+            <label>Star Hub
+              <select id="rs-hub">
+                <option value="0">L₁ Field</option>
+                <option value="1">L₂ Lang</option>
+                <option value="2" selected>L₃ Info</option>
+                <option value="3">L₄ Spec</option>
+              </select>
+            </label>
+            <label>Target L
+              <select id="rs-dst">
+                <option value="0">L₁ Field</option>
+                <option value="1">L₂ Lang</option>
+                <option value="2">L₃ Info</option>
+                <option value="3" selected>L₄ Spec</option>
+              </select>
+            </label>
+          </div>
+          <button id="rs-compute" class="btn primary full">Compile Across 4 Languages</button>
+        </div>
+        <div class="panel-head"><span>Compilation Fidelity &amp; Loss</span></div>
+        <div id="rs-stats" class="stats-grid"></div>
+        <div id="rs-crt" class="callout"></div>
+      </aside>
+      <div class="canvas-col">
+        <div class="viz-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Canonical 10-Fiber Orthogonal Rosetta Loom</h3>
+              <span class="hint">Plum = Full MCF-IR · Sage = Direct · Amber = Star Hub (Transit Loss)</span>
+            </div>
+            <svg id="svg-rosetta" viewBox="0 0 560 370" class="viz-svg"></svg>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Single-Language Native Expressivity Profile</h3>
+              <span class="hint">Every pure language drops ≥ 5 of 10 fibers (Theorem A29)</span>
+            </div>
+            <svg id="svg-langbars" viewBox="0 0 460 370" class="viz-svg"></svg>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-head">
+            <h3>All 6 Compiler Architectures Audited over 32 Humanities + Science Systems</h3>
+            <span class="hint">Exact zero transit amplification &amp; zero 2-cocycle uniquely under MCF-IR</span>
+          </div>
+          <div class="table-wrap"><table id="rs-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. REFLECTIVE JUDGMENT & ALIGNMENT ==================== -->
+    <section id="pane-judgment" class="pane">
+      <aside class="sidebar">
+        <div class="panel-head"><span>Reflective Aesthetic Judgment</span><span class="pill">Non-Scalar</span></div>
+        <div class="controls">
+          <label>Your Pairwise Judgment Preset (or click cells right)
+            <select id="aj-preset">
+              <option value="exploratory">Balanced Exploratory Steward (Mixed Potential + Curl)</option>
+              <option value="formalist">Strict Formalist Utility (100% Transitive Gradient)</option>
+              <option value="condorcet">Poetic Contextualist (High Condorcet Cyclic Curl)</option>
+              <option value="antigravity">Match Antigravity Grade-C Profile Exactly</option>
+            </select>
+          </label>
+          <div class="row-2">
+            <label>Pareto Axis X
+              <select id="aj-axis-x">
+                <option value="0" selected>Formal Parsimony</option>
+                <option value="1">Cyclic Holonomy Depth</option>
+                <option value="2">Sensory Balance</option>
+                <option value="3">Beiju / Rupture Salience</option>
+                <option value="4">Epistemic Openness</option>
+              </select>
+            </label>
+            <label>Pareto Axis Y
+              <select id="aj-axis-y">
+                <option value="0">Formal Parsimony</option>
+                <option value="1" selected>Cyclic Holonomy Depth</option>
+                <option value="2">Sensory Balance</option>
+                <option value="3">Beiju / Rupture Salience</option>
+                <option value="4">Epistemic Openness</option>
+              </select>
+            </label>
+          </div>
+          <button id="aj-seal" class="btn primary full">Seal &amp; Download Alignment JSON (SHA-256)</button>
+        </div>
+
+        <div class="panel-head"><span>Human vs. Antigravity (Grade C)</span></div>
+        <div id="aj-align-stats" class="stats-grid"></div>
+        <div id="aj-seal-box" class="callout"></div>
+
+        <div class="panel-head"><span>Bench-Capon Value Audiences</span></div>
+        <div id="aj-vaf-list" class="vaf-list"></div>
+      </aside>
+
+      <div class="canvas-col">
+        <div class="viz-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Non-Scalar Plural Aesthetic Pareto Frontier (5 Registers)</h3>
+              <span class="hint">Double ring = Pareto-undominated · Dashed = Grade C unendorsed</span>
+            </div>
+            <svg id="svg-pareto" viewBox="0 0 500 330" class="viz-svg"></svg>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Helmholtz–Hodge Decomposition &amp; Three-Step Quotient Residue</h3>
+              <span class="hint">Orthogonal Gradient Potential vs. Irreducible Contextual Curl</span>
+            </div>
+            <svg id="svg-hodge" viewBox="0 0 520 330" class="viz-svg"></svg>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-head">
+            <h3>Interactive Pairwise Aesthetic Tasting Matrix (Click any pair to toggle ≻ / ≈ / ≺)</h3>
+            <span class="hint">No scalar ratings forced — pure relational comparisons decomposed live by C++20 Hodge solver</span>
+          </div>
+          <div id="aj-matrix-wrap" class="matrix-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@ The first body is BodyParts3D's adult man, 2,234 meshes named by FMA ([data regi
 | `sections` | The body cut by a cardinal plane in the display's coordinates, each part's pieces with their areas. The vertebral level of a transverse plane, read from the body's own vertebrae | draft |
 | `knowledge` | What is known of the parts: Latin names (TA2), function, blood supply, venous drainage, nerves and clinical notes, with references; a seed of fifty entries (`knowledge/structures.json`), inherited along is-a | seed |
 | `vessels` | Vascular trees: segments between junctions and ends with their centrelines and radii, rooted (generations, Strahler orders), measured (length, tortuosity, radius away from the junctions, bifurcation angles), Murray's exponent fitted, named by an atlas ([ADR 0070](../../development/decisions/0070-structures-reconstructed-from-images.md)); filled from images by the medical-imaging domain | draft |
-| `histology` | Tissues and their cells (README §4.5) | planned |
+| `histology` | Quantitative tissue stereology & microcirculation: Delesse–Weibel unbiased volume/surface density ($V_V = P_P$, $S_V = 2I_L$, $\bar{L} = 4V_V/S_V$), Krogh (1919) tissue-cylinder exact radial $\mathrm{O}_2$ diffusion PDE & zero-flux outer boundary, and Weibel (1970) pulmonary morphometric barrier diffusing capacity ([theory](theory/histology-stereology-krogh.md)) | draft (C++: `anatomy::histology`, [ADR 0290](../../development/decisions/0290-geodesy-rotation-seafloor-histology-and-aspic-logic-wave7.md)) |
 
 ## 3. Dependencies
 
