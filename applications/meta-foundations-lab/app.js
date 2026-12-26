@@ -2718,6 +2718,124 @@ const ROOMS = {
       { key: "assembly_half_m", label: "Half Jury m (n=2m+1)", min: 1, max: 15, step: 1 },
     ],
   },
+  similitude: {
+    title: "181. Buckingham Pi Similitude & 1g Compression Wall",
+    note: "Quantifies the exact Froude-Reynolds similitude clash under 1g laboratory scaling (Re_lab/Re_field = lambda_L^(3/2)*sqrt(lambda_g)/lambda_nu) and the cubic centrifuge gravity lambda_L^(-3) required to defeat the compression wall.",
+    endpoint: "/api/landscape-similitude-wall",
+    defaults: { basin_scale_ratio: 0.01, centrifuge_g_ratio: 1.0, fluid_viscosity_ratio: 1.0 },
+    presets: [
+      { label: "1:100 Lab Flume at 1g (10^3 Re Loss)", values: { basin_scale_ratio: 0.01, centrifuge_g_ratio: 1.0, fluid_viscosity_ratio: 1.0 } },
+      { label: "50g Geotechnical Centrifuge Flume", values: { basin_scale_ratio: 0.05, centrifuge_g_ratio: 50.0, fluid_viscosity_ratio: 1.0 } },
+    ],
+    controls: [
+      { key: "basin_scale_ratio", label: "Scale Ratio lambda_L", min: 0.005, max: 0.50, step: 0.005 },
+      { key: "centrifuge_g_ratio", label: "Centrifuge Gravity g_lab/g", min: 1.0, max: 100.0, step: 1.0 },
+      { key: "fluid_viscosity_ratio", label: "Viscosity Ratio nu_lab/nu", min: 0.1, max: 2.0, step: 0.1 },
+    ],
+  },
+  expandermix: {
+    title: "182. Alon-Boppana Ramanujan Expander & Transit Mixing",
+    note: "Certifies whether a d-regular metropolitan hub graph meets the optimal Ramanujan spectral bound |lambda_2| <= 2*sqrt(d-1), computing Cheeger expansion bounds, random-walk mixing time, and Expander Mixing Lemma edge discrepancy.",
+    endpoint: "/api/expander-transit-mixing",
+    defaults: { hub_degree_d: 6, second_eig_lam: 4.2, stations_n: 1000 },
+    presets: [
+      { label: "Optimal Ramanujan 6-Regular Hub", values: { hub_degree_d: 6, second_eig_lam: 4.2, stations_n: 1000 } },
+      { label: "Bottlenecked Sub-Expander (lam=5.4)", values: { hub_degree_d: 6, second_eig_lam: 5.4, stations_n: 1000 } },
+    ],
+    controls: [
+      { key: "second_eig_lam", label: "Second Eigenvalue |lam_2|", min: 1.0, max: 5.8, step: 0.1 },
+      { key: "hub_degree_d", label: "Hub Degree d", min: 3, max: 12, step: 1 },
+    ],
+  },
+  vickreyrev: {
+    title: "183. Myerson Revenue Equivalence Across Standard Auctions",
+    note: "Verifies exact equality of expected seller revenue V_max*(n-1)/(n+1) across first-price sealed-bid, second-price Vickrey, and all-pay auctions while contrasting equilibrium bid shading schedules.",
+    endpoint: "/api/auction-revenue-equivalence",
+    defaults: { bidders_n: 5, license_max_val: 100.0, bidder_type_frac: 0.70 },
+    presets: [
+      { label: "5-Bidder Spectrum Auction (E[R]=66.7)", values: { bidders_n: 5, license_max_val: 100.0, bidder_type_frac: 0.70 } },
+      { label: "10-Bidder Competitive Market", values: { bidders_n: 10, license_max_val: 100.0, bidder_type_frac: 0.80 } },
+    ],
+    controls: [
+      { key: "bidders_n", label: "Number of Bidders n", min: 2, max: 15, step: 1 },
+      { key: "bidder_type_frac", label: "Probe Valuation v/V_max", min: 0.10, max: 1.00, step: 0.05 },
+      { key: "license_max_val", label: "Max Valuation V_max", min: 50.0, max: 200.0, step: 10.0 },
+    ],
+  },
+  ramseysaddle: {
+    title: "184. Ramsey-Cass-Koopmans Optimal Growth & Saddle Path",
+    note: "Computes exact Modified Golden Rule capital k* < k_GR, certifies dynamic efficiency, Jacobian trace rho > 0, det < 0, unique saddle eigenvalues lambda_s < 0 < lambda_u, and convergence half-life.",
+    endpoint: "/api/ramsey-saddle-path-capital",
+    defaults: { capital_share_alpha: 0.35, depreciation_delta: 0.06, patience_rho: 0.04, risk_aversion_theta: 2.0 },
+    presets: [
+      { label: "Canonical Balanced Growth (alpha=0.35)", values: { capital_share_alpha: 0.35, depreciation_delta: 0.06, patience_rho: 0.04, risk_aversion_theta: 2.0 } },
+      { label: "Patient High-Capital Economy (rho=0.015)", values: { capital_share_alpha: 0.40, depreciation_delta: 0.05, patience_rho: 0.015, risk_aversion_theta: 1.5 } },
+    ],
+    controls: [
+      { key: "capital_share_alpha", label: "Capital Share alpha", min: 0.20, max: 0.60, step: 0.05 },
+      { key: "patience_rho", label: "Discount Rate rho", min: 0.01, max: 0.12, step: 0.005 },
+      { key: "risk_aversion_theta", label: "CRRA Elasticity theta", min: 0.5, max: 4.0, step: 0.25 },
+    ],
+  },
+  fishercrlb: {
+    title: "185. Fisher-Rao Poincare Geodesic & Cramer-Rao Lower Bound",
+    note: "Computes exact Gaussian Fisher information, Cramer-Rao variance lower bound vs sample median efficiency 2/pi, and exact hyperbolic Poincare half-plane Fisher-Rao geodesic distance between macro regimes.",
+    endpoint: "/api/fisher-efficiency-macro-est",
+    defaults: { base_vol: 1.0, regime_mean: 1.2, regime_vol: 1.6, quarters_n: 25 },
+    presets: [
+      { label: "Mean + Volatility Regime Shift", values: { base_vol: 1.0, regime_mean: 1.2, regime_vol: 1.6, quarters_n: 25 } },
+      { label: "Pure Volatility Shift (mu=0, exact sqrt(2)|ln r|)", values: { base_vol: 1.0, regime_mean: 0.0, regime_vol: 2.0, quarters_n: 25 } },
+    ],
+    controls: [
+      { key: "regime_mean", label: "Regime Mean Shift mu2", min: 0.0, max: 3.5, step: 0.1 },
+      { key: "regime_vol", label: "Regime Volatility sigma2", min: 0.4, max: 3.0, step: 0.1 },
+      { key: "quarters_n", label: "Sample Size n", min: 5, max: 100, step: 5 },
+    ],
+  },
+  councilpower: {
+    title: "186. Shapley-Shubik & Banzhaf Metropolitan Council Power",
+    note: "Enumerates all 24 permutations and 16 coalitions on a 4-district metropolitan council, exposing dummy voters (0 swings despite positive seats) and exact Shapley-Shubik vs Banzhaf power index divergence.",
+    endpoint: "/api/metropolitan-council-power",
+    defaults: { seat_core: 4, seat_north: 3, seat_south: 2, seat_port: 1, quota: 6 },
+    presets: [
+      { label: "Asymmetric Metro Council [4,3,2,1], q=6", values: { seat_core: 4, seat_north: 3, seat_south: 2, seat_port: 1, quota: 6 } },
+      { label: "Classic EEC Dummy-Voter Paradox [4,4,4,1], q=7", values: { seat_core: 4, seat_north: 4, seat_south: 4, seat_port: 1, quota: 7 } },
+    ],
+    controls: [
+      { key: "quota", label: "Decision Quota q", min: 4, max: 12, step: 1 },
+      { key: "seat_core", label: "Core District Seats", min: 1, max: 6, step: 1 },
+      { key: "seat_port", label: "Port District Seats", min: 1, max: 4, step: 1 },
+    ],
+  },
+  landauphase: {
+    title: "187. Landau-Ginzburg Urban Segregation Phase Order",
+    note: "Solves the exact quartic Landau free energy F(phi) = (1/2)r*phi^2 + (1/4)u*phi^4 - h*phi, certifying spontaneous Z2 symmetry breaking for r < 0, barrier height r^2/(4u), and universal factor-of-2 susceptibility ratio chi(-|r|)/chi(+|r|) = 1/2.",
+    endpoint: "/api/landau-urban-segregation-phase",
+    defaults: { mixing_temp_r: -0.8, congestion_u: 1.0, zoning_bias_h: 0.0 },
+    presets: [
+      { label: "Broken-Symmetry Segregated Phase (r=-0.8)", values: { mixing_temp_r: -0.8, congestion_u: 1.0, zoning_bias_h: 0.0 } },
+      { label: "Symmetric Mixed City (r=+0.8)", values: { mixing_temp_r: 0.8, congestion_u: 1.0, zoning_bias_h: 0.0 } },
+    ],
+    controls: [
+      { key: "mixing_temp_r", label: "Reduced Temp r = a(T-Tc)", min: -2.0, max: 2.0, step: 0.1 },
+      { key: "zoning_bias_h", label: "External Zoning Field h", min: -0.6, max: 0.6, step: 0.05 },
+      { key: "congestion_u", label: "Quartic Stiffness u", min: 0.4, max: 3.0, step: 0.2 },
+    ],
+  },
+  waterfillrd: {
+    title: "188. Shannon Gaussian Rate-Distortion Water-Filling (3,500-Thm Seal)",
+    note: "Seals 3,500 pure-Init Lean theorems across 103 libraries: computes exact reverse water-filling across 4 economic factor modes solving sum min(sigma_i^2, theta) = D with zero KKT error and optimal information bit rate R(D).",
+    endpoint: "/api/gaussian-rate-distortion-pricing",
+    defaults: { var_macro: 4.0, var_sector: 2.0, var_credit: 1.0, var_idiosyncratic: 0.4, target_tracking_mse: 2.8 },
+    presets: [
+      { label: "3 Active Modes Exact theta=0.8 (D=2.8)", values: { var_macro: 4.0, var_sector: 2.0, var_credit: 1.0, var_idiosyncratic: 0.4, target_tracking_mse: 2.8 } },
+      { label: "High-Precision All 4 Modes (D=1.0)", values: { var_macro: 4.0, var_sector: 2.0, var_credit: 1.0, var_idiosyncratic: 0.4, target_tracking_mse: 1.0 } },
+    ],
+    controls: [
+      { key: "target_tracking_mse", label: "Target Distortion D", min: 0.4, max: 7.0, step: 0.2 },
+      { key: "var_macro", label: "Macro Mode Variance s1^2", min: 1.0, max: 8.0, step: 0.5 },
+    ],
+  },
 };
 
 const FIBER_LABELS = ["grad","hol","ord","syn","pad","deg","fish","dev","mem","mod","prob","coh","ent","ep","alg","cont","coind"];
@@ -6469,7 +6587,7 @@ function renderRoomResult(room, data) {
           { ys: data.chi2_sweep, color: "--accent-rose" },
           { ys: data.kl_sweep, color: "--accent-warm" },
           { ys: data.tv_sweep, color: "--accent-forest" },
-          { ys: data.h2_sweep, color: "--accent-ink" },
+          { ys: data.h2_sweep, color: "--ink" },
         ], { ymin: 0, xLabel: "Stress Mixture alpha (Rose=Chi2, Warm=KL, Green=TV, Ink=Hellinger^2)" }),
         `<span class="badge ok">Zero Legendre Dual Gap: ${fmtSci(data.max_duality_gap)}</span>`),
       cardHTML("Universal Divergence Bounds Comparison", "economics::f_divergence_ambiguity_pricing",
@@ -6577,6 +6695,157 @@ function renderRoomResult(room, data) {
           [data.indep_majority_accuracy, data.correlated_accuracy, data.correlation_ceiling, 1.0 - data.complement_accuracy, Math.abs(data.correlation_accuracy_loss)],
           null, "--accent-forest"),
         `<span>Common-shock media correlation caps asymptotic collective accuracy strictly below 1.</span>`),
+    ].join("");
+  } else if (room === "similitude") {
+    kpi.innerHTML = [
+      kpiHTML("Reynolds Loss (log10)", `${fmt(data.log10_reynolds_loss, 2)} decades`, `Re_lab/Re_field = ${fmtSci(data.reynolds_compression_ratio)}`),
+      kpiHTML("1g Compression Wall", data.hits_1g_compression_wall ? "WALL HIT" : "RESOLVED", `Pi groups = ${fmt(data.pi_group_count, 0)} (Fr, Re)`),
+      kpiHTML("Centrifuge Needed", `${fmt(data.exact_similitude_gravity, 0)} g`, `lambda_L^(-3) scaling`),
+      kpiHTML("Froude Vel / Time Scale", `${fmt(data.froude_velocity_scale, 3)} / ${fmt(data.froude_time_scale, 3)}`, `Viscosity match = ${fmtSci(data.exact_similitude_viscosity)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Reynolds Compression log10(Re_lab/Re_field) vs Scale log10(lambda_L)", "klimax::buckingham_pi_similitude",
+        renderLineSVG(data.log_l_sweep, [
+          { ys: data.log_re_sweep, color: "--accent-rose" },
+        ], { vline: data.log10_scale, xLabel: "log10(Scale Ratio lambda_L) (Slope +3/2 Forces 1g Reynolds Collapse)" }),
+        `<span class="badge ok">1g Wall Flag: ${data.hits_1g_compression_wall}</span>`),
+      cardHTML("Required Centrifuge Gravity log10(g_lab/g) for Exact (Fr, Re)", "urban::landscape_similitude_wall",
+        renderLineSVG(data.log_l_sweep, [
+          { ys: data.log_g_sweep, color: "--accent-forest" },
+        ], { vline: data.log10_scale, xLabel: "log10(Scale Ratio lambda_L) (Cubic Explosion lambda_L^-3)" }),
+        `<span>Exact simultaneous Froude and Reynolds match requires cubic centrifuge gravity at 1:100 scale.</span>`),
+    ].join("");
+  } else if (room === "expandermix") {
+    kpi.innerHTML = [
+      kpiHTML("Ramanujan Status", data.is_ramanujan ? "RAMANUJAN OPT" : "SUB-OPTIMAL", `Bound 2*sqrt(d-1) = ${fmt(data.alon_boppana_ramanujan, 3)}`),
+      kpiHTML("Spectral Gap 1 - lam/d", fmt(data.spectral_gap_norm, 3), `Margin = ${fmt(data.ramanujan_margin, 3)}`),
+      kpiHTML("Mixing Time Bound", `${fmt(data.mixing_time_bound, 2)} steps`, `Cheeger [${fmt(data.cheeger_lower, 2)}, ${fmt(data.cheeger_upper, 2)}]`),
+      kpiHTML("EML Relative Discrepancy", fmt(data.relative_discrepancy, 3), `Expected edges = ${fmt(data.expected_edges_st, 1)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Random-Walk Mixing Steps vs Spectral Ratio |lambda_2|/d", "ploke::spectral_cheeger_expander",
+        renderLineSVG(data.lr_sweep, [
+          { ys: data.mix_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: data.lam_ratio_active, xLabel: "Spectral Ratio |lam_2|/d (Smaller Ratio => Faster Metropolitan Mixing)" }),
+        `<span class="badge ok">Ramanujan Certified: ${data.is_ramanujan}</span>`),
+      cardHTML("Expander Mixing Lemma Discrepancy Across Spectral Ratio", "urban::expander_transit_mixing",
+        renderLineSVG(data.lr_sweep, [
+          { ys: data.disc_sweep, color: "--accent-warm" },
+        ], { ymin: 0, vline: data.lam_ratio_active, xLabel: "Spectral Ratio |lam_2|/d (Relative Edge-Density Discrepancy)" }),
+        `<span>Ramanujan hub graphs achieve asymptotically optimal mixing and edge uniformity.</span>`),
+    ].join("");
+  } else if (room === "vickreyrev") {
+    kpi.innerHTML = [
+      kpiHTML("Equivalent E[Revenue]", fmt(data.expected_rev_first_price, 2), `Discrepancy = ${fmtSci(data.max_revenue_discrepancy)}`),
+      kpiHTML("Seller Capture / Surplus", `${fmt(data.seller_capture_pct, 1)}%`, `Bidder surplus = ${fmt(data.expected_bidder_surplus, 2)}`),
+      kpiHTML("1st / 2nd / All-Pay Bid", `${fmt(data.probe_bid_1st, 1)} / ${fmt(data.probe_bid_2nd, 1)} / ${fmt(data.probe_bid_allpay, 1)}`, `Shading = ${fmt(data.shading_factor, 3)}`),
+      kpiHTML("Expected Max Value", fmt(data.expected_max_val, 2), `Rev + Surplus = E[max v]`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Equilibrium Bidding Curves (2nd-Price, 1st-Price, All-Pay)", "hermeneia::vickrey_revenue_equivalence",
+        renderLineSVG(data.v_sweep, [
+          { ys: data.b2_sweep, color: "--accent-forest" },
+          { ys: data.b1_sweep, color: "--accent-warm" },
+          { ys: data.bap_sweep, color: "--accent-rose" },
+        ], { ymin: 0, vline: data.bidder_type_frac, xLabel: "Valuation v/V_max (Green=Vickrey 2nd, Warm=1st-Price, Rose=All-Pay)" }),
+        `<span class="badge ok">Revenue Equivalence Gap = ${fmtSci(data.max_revenue_discrepancy)}</span>`),
+      cardHTML("Expected Revenue & Surplus Across 3 Formats", "economics::auction_revenue_equivalence",
+        renderBarSVG(["1st-Price", "Vickrey 2nd", "All-Pay", "Surplus", "E[max v]"],
+          [data.expected_rev_first_price, data.expected_rev_second_price, data.expected_rev_all_pay, data.expected_bidder_surplus, data.expected_max_val],
+          null, "--accent-forest"),
+        `<span>Distinct equilibrium bid functions generate identical expected seller revenue V(n-1)/(n+1).</span>`),
+    ].join("");
+  } else if (room === "ramseysaddle") {
+    kpi.innerHTML = [
+      kpiHTML("Modified vs Golden Rule k", `${fmt(data.k_star, 2)} < ${fmt(data.k_golden_rule, 2)}`, `Dynamic efficient: ${data.dynamic_efficient}`),
+      kpiHTML("Saddle Roots (lam_s, lam_u)", `${fmt(data.lambda_stable, 3)} / +${fmt(data.lambda_unstable, 3)}`, `Half-life = ${fmt(data.convergence_half_life, 1)} yrs`),
+      kpiHTML("Jacobian Trace / Det", `${fmt(data.jacobian_trace, 3)} / ${fmt(data.jacobian_det, 4)}`, `Saddle certified: ${data.saddle_certified}`),
+      kpiHTML("Steady Output / Cons", `${fmt(data.y_star, 2)} / ${fmt(data.c_star, 2)}`, `Saddle slope dc/dk = ${fmt(data.saddle_slope_dc_dk, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Ramsey Phase Diagram: k_dot=0 Locus & Stable Saddle Arm", "klimax::ramsey_cass_koopmans_saddle",
+        renderLineSVG(data.k_sweep, [
+          { ys: data.c_locus_sweep, color: "--accent-forest" },
+          { ys: data.c_saddle_sweep, color: "--accent-rose" },
+        ], { ymin: 0, vline: data.k_star, xLabel: "Capital k (Green=Steady Locus A*k^a - d*k, Rose=Stable Saddle Arm)" }),
+        `<span class="badge ok">Unique Saddle Path Certified: ${data.saddle_certified}</span>`),
+      cardHTML("Modified Golden Rule vs Golden Rule Benchmarks", "economics::ramsey_saddle_path_capital",
+        renderBarSVG(["k*", "k_GR", "y*", "c*", "c_GR"],
+          [data.k_star, data.k_golden_rule, data.y_star, data.c_star, data.c_golden_rule],
+          null, "--accent-warm"),
+        `<span>Positive impatience rho > 0 holds steady capital k* strictly below Golden Rule k_GR.</span>`),
+    ].join("");
+  } else if (room === "fishercrlb") {
+    kpi.innerHTML = [
+      kpiHTML("Fisher-Rao Geodesic d_FR", fmt(data.fisher_rao_geodesic, 4), `Pure scale = ${fmt(data.pure_scale_geodesic, 4)}`),
+      kpiHTML("CRLB Mean Variance", fmt(data.crlb_mean_var, 4), `Std err = ${fmt(data.crlb_std_error, 4)}`),
+      kpiHTML("Median Var & Efficiency", fmt(data.sample_median_var, 4), `Asymp eff = 2/pi = ${fmt(data.asymptotic_eff_median, 3)}`),
+      kpiHTML("Fisher Info (I_mu, I_sig)", `${fmt(data.fisher_info_mu, 2)} / ${fmt(data.fisher_info_sigma, 2)}`, `KL forward = ${fmt(data.kl_forward, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Poincare Fisher-Rao Geodesic vs Symmetrized sqrt(KL)", "phainein::fisher_rao_cramer_rao_bound",
+        renderLineSVG(data.mu_sweep, [
+          { ys: data.fr_sweep, color: "--accent-forest" },
+          { ys: data.kl_root_sweep, color: "--accent-rose" },
+        ], { ymin: 0, vline: data.mean_gap, xLabel: "Mean Separation |mu2 - mu1| (Green=Fisher-Rao Geodesic, Rose=sqrt(Sym KL))" }),
+        `<span class="badge ok">CRLB Dominates Sample Median (2/pi)</span>`),
+      cardHTML("Variance Lower Bounds & Fisher Information Components", "economics::fisher_efficiency_macro_est",
+        renderBarSVG(["CRLB mu", "CRLB sig", "Median Var", "d_FR", "KL"],
+          [data.crlb_mean_var, data.crlb_sigma_var, data.sample_median_var, data.fisher_rao_geodesic, data.kl_forward],
+          null, "--accent-forest"),
+        `<span>Gaussian distributions form a constant-curvature hyperbolic Poincare half-plane.</span>`),
+    ].join("");
+  } else if (room === "councilpower") {
+    kpi.innerHTML = [
+      kpiHTML("Dummy Voters / Swings", `${data.dummy_count} dummy / ${data.total_swings} swings`, `Quota q=${data.quota} of ${data.total_weight}`),
+      kpiHTML("Shapley-Shubik Index", `[${data.shapley_shubik.map((x) => fmt(x, 2)).join(", ")}]`, `Sum = ${fmt(data.shapley_sum, 3)}`),
+      kpiHTML("Banzhaf Power Index", `[${data.banzhaf.map((x) => fmt(x, 2)).join(", ")}]`, `Sum = ${fmt(data.banzhaf_sum, 3)}`),
+      kpiHTML("L1 Index Divergence", fmt(data.l1_index_divergence, 4), `Core bias = ${data.core_overrepresentation >= 0 ? "+" : ""}${fmt(data.core_overrepresentation, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Shapley-Shubik Power Across 4 Metropolitan Districts", "hermeneia::banzhaf_shapley_power_index",
+        renderBarSVG(["Core", "North", "South", "Port"], data.shapley_shubik, null, "--accent-forest"),
+        `<span class="badge ok">Exact 24-Perm & 16-Coalition Audit</span>`),
+      cardHTML("Banzhaf Voting Power vs Raw Seat Shares", "urban::metropolitan_council_power",
+        renderBarSVG(["Bz Core", "Bz North", "Bz South", "Bz Port"], data.banzhaf, null, "--accent-warm"),
+        `<span>Under [4,4,4,1] with q=7, Port holds seats yet exercises exact zero voting power (dummy).</span>`),
+    ].join("");
+  } else if (room === "landauphase") {
+    kpi.innerHTML = [
+      kpiHTML("Phase & Order |phi*|", data.symmetry_broken ? `BROKEN (${fmt(data.segregation_index, 3)})` : `MIXED (${fmt(data.segregation_index, 3)})`, `r = ${fmt(data.mixing_temp_r, 2)} · beta = 1/2`),
+      kpiHTML("Susceptibility chi", fmt(data.susceptibility_active, 3), `Universal chi(-r)/chi(+r) = 1/2`),
+      kpiHTML("Free Energy F(phi*)", fmt(data.free_energy_eq, 4), `Barrier height = ${fmt(data.barrier_height, 4)}`),
+      kpiHTML("Critical Exponent beta", fmt(data.critical_beta, 2), `Landau mean-field universality`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Spontaneous Order Parameter |phi*(r)| Across Temperature r", "klimax::landau_ginzburg_phase_order",
+        renderLineSVG(data.r_sweep, [
+          { ys: data.order_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: data.mixing_temp_r, xLabel: "Reduced Temp r (Breaks Z2 Symmetry Continuously at r = 0)" }),
+        `<span class="badge ok">Symmetry Broken: ${data.symmetry_broken}</span>`),
+      cardHTML("Susceptibility Divergence chi(r) with Universal Factor-of-2 Asymmetry", "urban::landau_urban_segregation_phase",
+        renderLineSVG(data.r_sweep, [
+          { ys: data.chi_sweep, color: "--accent-rose" },
+        ], { ymin: 0, vline: data.mixing_temp_r, xLabel: "Reduced Temp r (chi(-|r|) = (1/2)*chi(+|r|) Strictly Below Tc)" }),
+        `<span>Susceptibility diverges as 1/|r| with exact universal factor-of-2 suppression in the ordered phase.</span>`),
+    ].join("");
+  } else if (room === "waterfillrd") {
+    kpi.innerHTML = [
+      kpiHTML("Optimal Rate R(D)", `${fmt(data.rate_bits, 3)} bits`, `${fmt(data.rate_nats, 3)} nats · ${data.active_encoded_modes}/4 modes`),
+      kpiHTML("Water Level theta*", fmt(data.water_level_theta, 4), `KKT err = ${fmtSci(data.distortion_kkt_error)}`),
+      kpiHTML("Variance Explained", `${fmt(data.variance_explained_pct, 1)}%`, `D = ${fmt(data.achieved_distortion, 2)} / ${fmt(data.total_variance, 2)}`),
+      kpiHTML("Mode Distortions", `[${data.mode_distortions.map((x) => fmt(x, 2)).join(", ")}]`, `min(sigma_i^2, theta*)`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Shannon Gaussian Rate-Distortion Curve R(D) & Water Level theta(D)", "phainein::rate_distortion_gaussian_waterfill",
+        renderLineSVG(data.d_sweep, [
+          { ys: data.rate_sweep, color: "--accent-forest" },
+          { ys: data.theta_sweep, color: "--accent-warm" },
+        ], { ymin: 0, vline: data.target_distortion, xLabel: "Target Distortion D (Green=Rate R(D) nats, Warm=Water Level theta)" }),
+        `<span class="badge ok">3,500-Theorem Seal (103 Lean Libs / 376 Modules)</span>`),
+      cardHTML("Reverse Water-Filling Distortion Allocation Across 4 Factor Modes", "economics::gaussian_rate_distortion_pricing",
+        renderBarSVG(["Macro", "Sector", "Credit", "Idio"], data.mode_distortions, null, "--accent-forest"),
+        `<span>Small-variance modes below theta* receive zero bits while large modes cap distortion at theta*.</span>`),
     ].join("");
   }
 }
@@ -6717,7 +6986,7 @@ function applyRoomFilter() {
     t.style.display = match ? "" : "none";
     if (match) shown += 1;
   });
-  if (filterCountEl) filterCountEl.textContent = `${shown} / 180`;
+  if (filterCountEl) filterCountEl.textContent = `${shown} / 188`;
 }
 
 if (searchInput) {

@@ -36,7 +36,7 @@ def check_true(label: str, cond: bool) -> None:
 
 
 def main() -> int:
-    print("=== Meta-Foundations C++20 <-> SymPy 1,785-Check Exact Parity Suite ===")
+    print("=== Meta-Foundations C++20 <-> SymPy 1,865-Check Exact Parity Suite ===")
 
     # ------------------------------------------------------------------
     # Room 1: Four Universal Formalisms for Generativity & Extended Chomsky
@@ -3239,6 +3239,139 @@ def main() -> int:
     check_close("Correlation accuracy loss P_5 - P_5^corr matches SymPy", cj_pos["correlation_accuracy_loss"], float(p5_ex - corr5_ex), 1e-13)
     check_true("Anti-wisdom reversal for p=0.40 < 0.50 (step increment < 0)", cj_neg["wisdom_of_crowds_active"] is False and cj_neg["next_step_increment"] < 0.0)
     check_true("Independent accuracy climbs monotonically while correlated stays below ceiling", cj_pos["indep_sweep"][-1] > cj_pos["indep_sweep"][0] and cj_pos["corr_sweep"][-1] < cj_pos["correlation_ceiling"])
+
+
+    # ------------------------------------------------------------------
+    # Room 181 (Wave CL): Buckingham Pi Similitude & 1g Wall (10 checks)
+    # ------------------------------------------------------------------
+    sm_res = feu.landscape_similitude_wall(basin_scale_ratio=0.01, centrifuge_g_ratio=1.0, fluid_viscosity_ratio=1.0, river_froude=0.65, river_reynolds=1.0e5)
+    check_close("Buckingham Pi group count k-r == 5-3 == 2", sm_res["pi_group_count"], 2.0, 1e-14)
+    check_close("Froude velocity ratio sqrt(0.01) == 0.1 matches SymPy", sm_res["froude_velocity_scale"], 0.1, 1e-13)
+    check_close("Froude time ratio sqrt(0.01) == 0.1 matches SymPy", sm_res["froude_time_scale"], 0.1, 1e-13)
+    check_close("Reynolds compression ratio 0.01^(3/2) == 0.001 matches SymPy", sm_res["reynolds_compression_ratio"], 1e-3, 1e-14)
+    check_close("Lab Reynolds under Froude scaling == 100.0 matches SymPy", sm_res["lab_reynolds_under_froude"], 100.0, 1e-11)
+    check_close("Log10 Reynolds loss == 3.0 decades at 1:100 scale", sm_res["log10_reynolds_loss"], 3.0, 1e-12)
+    check_close("Exact simultaneous centrifuge gravity 0.01^(-3) == 1e6 g", sm_res["exact_similitude_gravity"], 1.0e6, 1e-6)
+    check_close("Exact 1g viscosity ratio 0.01^(3/2) == 1e-3 matches SymPy", sm_res["exact_similitude_viscosity"], 1e-3, 1e-14)
+    check_true("1g compression wall strictly triggered at 1:100 scale", sm_res["hits_1g_compression_wall"] is True)
+    check_true("Scale sweep spans 25 log-spaced ratios cleanly", len(sm_res["log_l_sweep"]) == 25)
+
+    # ------------------------------------------------------------------
+    # Room 182 (Wave CL): Alon-Boppana Ramanujan Expander Mixing (10 checks)
+    # ------------------------------------------------------------------
+    ex_res = feu.expander_transit_mixing(hub_degree_d=6, second_eig_lam=4.2, stations_n=1000, origin_share=0.25, dest_share=0.25)
+    ab_ex = 2 * sp.sqrt(5)
+    mix_ex = sp.log(1000) / sp.log(sp.Rational(6) / sp.Rational(21, 5))
+    check_close("Alon-Boppana Ramanujan bound 2*sqrt(5) matches SymPy", ex_res["alon_boppana_ramanujan"], float(ab_ex), 1e-12)
+    check_true("lam=4.2 <= 2*sqrt(5) certified Ramanujan optimal", ex_res["is_ramanujan"] is True and ex_res["ramanujan_margin"] > 0.0)
+    check_close("Normalized spectral gap 1 - 4.2/6 == 0.3 matches SymPy", ex_res["spectral_gap_norm"], 0.3, 1e-13)
+    check_close("Cheeger lower bound (6 - 4.2)/2 == 0.9 matches SymPy", ex_res["cheeger_lower"], 0.9, 1e-13)
+    check_close("Cheeger upper bound sqrt(2*6*1.8) matches SymPy", ex_res["cheeger_upper"], float(sp.sqrt(sp.Rational(108, 5))), 1e-12)
+    check_true("Cheeger lower bound strictly < upper bound", ex_res["cheeger_lower"] < ex_res["cheeger_upper"])
+    check_close("Random-walk mixing time bound ln(1000)/ln(6/4.2) matches SymPy", ex_res["mixing_time_bound"], float(mix_ex), 1e-11)
+    check_close("Expected edges (6/1000)*250*250 == 375.0 matches SymPy", ex_res["expected_edges_st"], 375.0, 1e-11)
+    check_close("EML discrepancy bound 4.2*250 == 1050.0 matches SymPy", ex_res["eml_discrepancy_bound"], 1050.0, 1e-11)
+    check_close("Relative discrepancy 1050/375 == 2.8 matches SymPy", ex_res["relative_discrepancy"], 2.8, 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 183 (Wave CM): Myerson Revenue Equivalence Theorem (10 checks)
+    # ------------------------------------------------------------------
+    rv_res = feu.auction_revenue_equivalence(bidders_n=5, license_max_val=100.0, bidder_type_frac=0.80)
+    check_close("1st-price expected revenue 100*(4/6) == 200/3 matches SymPy", rv_res["expected_rev_first_price"], float(sp.Rational(200, 3)), 1e-11)
+    check_close("2nd-price Vickrey revenue matches exact 200/3", rv_res["expected_rev_second_price"], float(sp.Rational(200, 3)), 1e-11)
+    check_close("All-pay auction revenue matches exact 200/3", rv_res["expected_rev_all_pay"], float(sp.Rational(200, 3)), 1e-11)
+    check_close("Max revenue discrepancy across all 3 formats == 0.0", rv_res["max_revenue_discrepancy"], 0.0, 1e-13)
+    check_close("Expected max valuation 100*(5/6) == 250/3 matches SymPy", rv_res["expected_max_val"], float(sp.Rational(250, 3)), 1e-11)
+    check_close("Expected bidder surplus 100/6 == 50/3 matches SymPy", rv_res["expected_bidder_surplus"], float(sp.Rational(50, 3)), 1e-11)
+    check_close("Seller capture pct equals exact 80.0%", rv_res["seller_capture_pct"], 80.0, 1e-11)
+    check_close("1st-price bid at v=80 equals 64.0 (shading 4/5)", rv_res["probe_bid_1st"], 64.0, 1e-12)
+    check_close("All-pay bid at v=80 equals 80*(0.8)^5 matches SymPy", rv_res["probe_bid_allpay"], float(80 * sp.Rational(4, 5)**5), 1e-11)
+    check_true("Strict bid ordering b_allpay < b_1st < b_2nd at interior v=0.8", rv_res["probe_bid_allpay"] < rv_res["probe_bid_1st"] < rv_res["probe_bid_2nd"])
+
+    # ------------------------------------------------------------------
+    # Room 184 (Wave CM): Ramsey-Cass-Koopmans Saddle Path (10 checks)
+    # ------------------------------------------------------------------
+    rk_res = feu.ramsey_saddle_path_capital(capital_share_alpha=1.0 / 3.0, productivity_a=1.0, depreciation_delta=0.06, patience_rho=0.04, risk_aversion_theta=2.0)
+    ks_ex = (sp.Rational(1, 3) / sp.Rational(1, 10))**sp.Rational(3, 2)
+    kgr_ex = (sp.Rational(1, 3) / sp.Rational(3, 50))**sp.Rational(3, 2)
+    ls_ex = (sp.Rational(1, 25) - sp.sqrt(sp.Rational(1, 25)**2 + 4 * sp.Rational(1, 125))) / 2
+    lu_ex = (sp.Rational(1, 25) + sp.sqrt(sp.Rational(1, 25)**2 + 4 * sp.Rational(1, 125))) / 2
+    check_close("Modified Golden Rule k* matches exact SymPy (10/3)^(3/2)", rk_res["k_star"], float(ks_ex), 1e-11)
+    check_close("Golden Rule capital k_GR matches exact SymPy (50/9)^(3/2)", rk_res["k_golden_rule"], float(kgr_ex), 1e-11)
+    check_true("Dynamic efficiency k* < k_GR certified", rk_res["dynamic_efficient"] is True and rk_res["k_star"] < rk_res["k_golden_rule"])
+    check_close("Jacobian trace equals exact rho == 0.04", rk_res["jacobian_trace"], 0.04, 1e-13)
+    check_close("Jacobian determinant equals exact -1/125 == -0.008", rk_res["jacobian_det"], -0.008, 1e-12)
+    check_close("Stable saddle eigenvalue lambda_s matches exact SymPy", rk_res["lambda_stable"], float(ls_ex), 1e-12)
+    check_close("Unstable eigenvalue lambda_u matches exact SymPy", rk_res["lambda_unstable"], float(lu_ex), 1e-12)
+    check_close("Vieta trace & determinant exact identities hold", abs(rk_res["lambda_stable"] + rk_res["lambda_unstable"] - 0.04) + abs(rk_res["lambda_stable"] * rk_res["lambda_unstable"] + 0.008), 0.0, 1e-12)
+    check_close("Positive saddle arm slope dc/dk = rho - lambda_s matches SymPy", rk_res["saddle_slope_dc_dk"], float(sp.Rational(1, 25) - ls_ex), 1e-12)
+    check_true("Unique saddle-path stability certified (lam_s < 0 < lam_u)", rk_res["saddle_certified"] is True and rk_res["convergence_half_life"] > 0.0)
+
+    # ------------------------------------------------------------------
+    # Room 185 (Wave CN): Fisher-Rao Poincare Geodesic & CRLB (10 checks)
+    # ------------------------------------------------------------------
+    fr_sc = feu.fisher_efficiency_macro_est(base_mean=0.0, base_vol=1.0, regime_mean=0.0, regime_vol=2.0, quarters_n=25)
+    fr_gn = feu.fisher_efficiency_macro_est(base_mean=0.0, base_vol=1.0, regime_mean=1.2, regime_vol=1.6, quarters_n=25)
+    dfr_gn_ex = sp.sqrt(2) * sp.acosh(1 + (sp.Rational(6, 5)**2 + 2 * sp.Rational(3, 5)**2) / (4 * sp.Rational(8, 5)))
+    check_close("Gaussian Fisher info I_mu = 1/sigma^2 == 1.0", fr_sc["fisher_info_mu"], 1.0, 1e-13)
+    check_close("Gaussian Fisher info I_sigma = 2/sigma^2 == 2.0", fr_sc["fisher_info_sigma"], 2.0, 1e-13)
+    check_close("CRLB mean variance 1/25 == 0.04 matches SymPy", fr_sc["crlb_mean_var"], 0.04, 1e-13)
+    check_close("CRLB std error 1/5 == 0.2 matches SymPy", fr_sc["crlb_std_error"], 0.2, 1e-13)
+    check_close("CRLB sigma variance 1/50 == 0.02 matches SymPy", fr_sc["crlb_sigma_var"], 0.02, 1e-13)
+    check_close("Sample median asymptotic efficiency 2/pi matches SymPy", fr_sc["asymptotic_eff_median"], float(2 / sp.pi), 1e-13)
+    check_close("Pure scale Fisher-Rao geodesic equals exact sqrt(2)*ln(2)", fr_sc["fisher_rao_geodesic"], float(sp.sqrt(2) * sp.log(2)), 1e-12)
+    check_close("Pure scale geodesic matches analytical pure_scale_geodesic", fr_sc["fisher_rao_geodesic"], fr_sc["pure_scale_geodesic"], 1e-12)
+    check_close("General Poincare geodesic d_FR((0,1),(1.2,1.6)) matches SymPy", fr_gn["fisher_rao_geodesic"], float(dfr_gn_ex), 1e-12)
+    check_true("Mean shift strictly increases Poincare distance above pure scale", fr_gn["fisher_rao_geodesic"] > fr_gn["pure_scale_geodesic"])
+
+    # ------------------------------------------------------------------
+    # Room 186 (Wave CN): Shapley-Shubik & Banzhaf Council Power (10 checks)
+    # ------------------------------------------------------------------
+    pw_eec = feu.metropolitan_council_power(seat_core=4, seat_north=4, seat_south=4, seat_port=1, quota=7)
+    pw_met = feu.metropolitan_council_power(seat_core=4, seat_north=3, seat_south=2, seat_port=1, quota=7)
+    check_close("EEC Shapley-Shubik sum == 1.0 exactly", pw_eec["shapley_sum"], 1.0, 1e-13)
+    check_close("EEC Banzhaf sum == 1.0 exactly", pw_eec["banzhaf_sum"], 1.0, 1e-13)
+    check_true("EEC Port voter (seat=1, q=7) is a pure dummy (0 swings, dummy_count=1)", pw_eec["dummy_count"] == 1 and pw_eec["banzhaf_swings"][3] == 0)
+    check_close("EEC symmetric big districts each hold exact 1/3 Shapley power", pw_eec["shapley_shubik"][0], float(sp.Rational(1, 3)), 1e-13)
+    check_close("EEC symmetric big districts each hold exact 1/3 Banzhaf power", pw_eec["banzhaf"][0], float(sp.Rational(1, 3)), 1e-13)
+    check_close("EEC Shapley vs Banzhaf L1 divergence == 0.0 by symmetry", pw_eec["l1_index_divergence"], 0.0, 1e-13)
+    check_close("Metro [4,3,2,1] q=7 Shapley sum == 1.0", pw_met["shapley_sum"], 1.0, 1e-13)
+    check_close("Metro [4,3,2,1] q=7 Banzhaf sum == 1.0", pw_met["banzhaf_sum"], 1.0, 1e-13)
+    check_true("Metro [4,3,2,1] q=7 has 0 dummy voters and strict monotone power", pw_met["dummy_count"] == 0 and pw_met["shapley_shubik"][0] > pw_met["shapley_shubik"][3])
+    check_close("Metro [4,3,2,1] q=7 Shapley-Banzhaf L1 divergence == 1/6 exact", pw_met["l1_index_divergence"], float(sp.Rational(1, 6)), 1e-13)
+
+    # ------------------------------------------------------------------
+    # Room 187 (Wave CO): Landau-Ginzburg Phase Order (10 checks)
+    # ------------------------------------------------------------------
+    lg_lo = feu.landau_urban_segregation_phase(mixing_temp_r=-1.0, congestion_u=1.0, zoning_bias_h=0.0)
+    lg_hi = feu.landau_urban_segregation_phase(mixing_temp_r=+1.0, congestion_u=1.0, zoning_bias_h=0.0)
+    check_true("Z2 symmetry broken strictly for r = -1 < 0", lg_lo["symmetry_broken"] is True and lg_hi["symmetry_broken"] is False)
+    check_close("Ordered equilibrium phi* = sqrt(-r/u) == 1.0 matches SymPy", lg_lo["order_param_eq"], 1.0, 1e-13)
+    check_close("Disordered equilibrium phi* == 0.0 for r > 0, h = 0", lg_hi["order_param_eq"], 0.0, 1e-13)
+    check_close("Ordered free energy -r^2/(4u) == -0.25 matches SymPy", lg_lo["free_energy_eq"], -0.25, 1e-13)
+    check_close("Double-well barrier height r^2/(4u) == +0.25 matches SymPy", lg_lo["barrier_height"], 0.25, 1e-13)
+    check_close("Susceptibility below Tc chi(-1) == 1/2 matches SymPy", lg_lo["susceptibility_active"], 0.5, 1e-13)
+    check_close("Susceptibility above Tc chi(+1) == 1.0 matches SymPy", lg_hi["susceptibility_active"], 1.0, 1e-13)
+    check_close("Universal Landau susceptibility ratio chi(-|r|)/chi(+|r|) == 1/2", lg_lo["susceptibility_active"] / lg_hi["susceptibility_active"], 0.5, 1e-12)
+    check_close("Mean-field critical exponent beta == 1/2", lg_lo["critical_beta"], 0.5, 1e-14)
+    check_true("Temperature sweep spans 33 points with unbroken/broken regimes", len(lg_lo["r_sweep"]) == 33)
+
+    # ------------------------------------------------------------------
+    # Room 188 (Wave CO — 3,500-THEOREM SEAL!): Gaussian Rate-Distortion (10 checks)
+    # ------------------------------------------------------------------
+    rd_res = feu.gaussian_rate_distortion_pricing(var_macro=4.0, var_sector=2.0, var_credit=1.0, var_idiosyncratic=0.4, target_tracking_mse=2.8)
+    rd_full = feu.gaussian_rate_distortion_pricing(var_macro=4.0, var_sector=2.0, var_credit=1.0, var_idiosyncratic=0.4, target_tracking_mse=7.4)
+    rn_ex = sp.Rational(1, 2) * sp.log(sp.Rational(4 * 2 * 1, 1) / sp.Rational(4, 5)**3)
+    check_close("Total 4-mode variance 4 + 2 + 1 + 0.4 == 7.4 matches SymPy", rd_res["total_variance"], 7.4, 1e-13)
+    check_close("Exact reverse water-filling level theta* == 4/5 == 0.8 matches SymPy", rd_res["water_level_theta"], 0.8, 1e-11)
+    check_true("Exactly 3 active encoded modes (idiosyncratic 0.4 < 0.8 gets 0 bits)", rd_res["active_encoded_modes"] == 3 and rd_res["mode_rates_nats"][3] == 0.0)
+    check_close("Exact Shannon Gaussian rate R(2.8) nats matches SymPy", rd_res["rate_nats"], float(rn_ex), 1e-11)
+    check_close("Exact Shannon rate in bits R(2.8)/ln(2) matches SymPy", rd_res["rate_bits"], float(rn_ex / sp.log(2)), 1e-11)
+    check_close("KKT distortion sum constraint error vanishes (<1e-11)", rd_res["distortion_kkt_error"], 0.0, 1e-11)
+    check_close("Mode distortions equal [0.8, 0.8, 0.8, 0.4] exactly", sum(abs(rd_res["mode_distortions"][i] - x) for i, x in enumerate([0.8, 0.8, 0.8, 0.4])), 0.0, 1e-10)
+    check_close("Variance explained pct equals exact (7.4-2.8)/7.4*100", rd_res["variance_explained_pct"], float(100 * sp.Rational(46, 74)), 1e-10)
+    check_close("Zero-rate limit at D = sum(vars) = 7.4 achieves exact R = 0", rd_full["rate_nats"], 0.0, 1e-12)
+    check_true("Rate-distortion curve R(D) decreases monotonically with D", rd_res["rate_sweep"][0] > rd_res["rate_sweep"][-1] and rd_res["rate_sweep"][-1] <= 1e-9)
 
     print(f"\nALL {COUNT} SYMPY EXACT SYMBOLIC PARITY CHECKS PASSED!")
     return 0

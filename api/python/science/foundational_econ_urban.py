@@ -755,3 +755,34 @@ def james_stein_portfolio_shrinkage(**kwargs: Any) -> dict[str, Any]:
 
 def civic_jury_aggregation_bounds(**kwargs: Any) -> dict[str, Any]:
     return invoke({"op": "civic-jury-aggregation-bounds", **kwargs})
+
+def landscape_similitude_wall(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "landscape-similitude-wall", **kwargs})
+
+
+def expander_transit_mixing(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "expander-transit-mixing", **kwargs})
+
+
+def auction_revenue_equivalence(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "auction-revenue-equivalence", **kwargs})
+
+
+def ramsey_saddle_path_capital(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "ramsey-saddle-path-capital", **kwargs})
+
+
+def fisher_efficiency_macro_est(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "fisher-efficiency-macro-est", **kwargs})
+
+
+def metropolitan_council_power(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "metropolitan-council-power", **kwargs})
+
+
+def landau_urban_segregation_phase(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "landau-urban-segregation-phase", **kwargs})
+
+
+def gaussian_rate_distortion_pricing(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "gaussian-rate-distortion-pricing", **kwargs})

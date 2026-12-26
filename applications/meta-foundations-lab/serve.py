@@ -208,6 +208,14 @@ API_OPS = {
     "/api/tullock-rent-seeking-dissipation": "tullock-rent-seeking-dissipation",
     "/api/james-stein-portfolio-shrinkage": "james-stein-portfolio-shrinkage",
     "/api/civic-jury-aggregation-bounds": "civic-jury-aggregation-bounds",
+    "/api/landscape-similitude-wall": "landscape-similitude-wall",
+    "/api/expander-transit-mixing": "expander-transit-mixing",
+    "/api/auction-revenue-equivalence": "auction-revenue-equivalence",
+    "/api/ramsey-saddle-path-capital": "ramsey-saddle-path-capital",
+    "/api/fisher-efficiency-macro-est": "fisher-efficiency-macro-est",
+    "/api/metropolitan-council-power": "metropolitan-council-power",
+    "/api/landau-urban-segregation-phase": "landau-urban-segregation-phase",
+    "/api/gaussian-rate-distortion-pricing": "gaussian-rate-distortion-pricing",
 }
 
 

@@ -224,6 +224,14 @@
 #include <economics/tullock_rent_seeking_dissipation.hpp>
 #include <economics/james_stein_portfolio_shrinkage.hpp>
 #include <urban/civic_jury_aggregation_bounds.hpp>
+#include <urban/landscape_similitude_wall.hpp>
+#include <urban/expander_transit_mixing.hpp>
+#include <economics/auction_revenue_equivalence.hpp>
+#include <economics/ramsey_saddle_path_capital.hpp>
+#include <economics/fisher_efficiency_macro_est.hpp>
+#include <urban/metropolitan_council_power.hpp>
+#include <urban/landau_urban_segregation_phase.hpp>
+#include <economics/gaussian_rate_distortion_pricing.hpp>
 #include <urban/cascading_grid_percolation.hpp>
 #include <urban/dec_urban_heat_island_flux.hpp>
 #include <ploke/topological_dirac_sync.hpp>
@@ -8188,6 +8196,283 @@ inline Json op_civic_jury_aggregation_bounds(const Json& req) {
   });
 }
 
+// ============================================================================
+// Phase VII Pentacontad 3,500-Theorem Milestone (Ops 181–188)
+// ============================================================================
+
+inline Json op_landscape_similitude_wall(const Json& req) {
+  urban::landscape_similitude_wall::FlumeSimilitudeConfig p{};
+  p.basin_scale_ratio = detail::num_or(req, "basin_scale_ratio", 0.01);
+  p.centrifuge_g_ratio = detail::num_or(req, "centrifuge_g_ratio", 1.0);
+  p.fluid_viscosity_ratio = detail::num_or(req, "fluid_viscosity_ratio", 1.0);
+  p.river_froude = detail::num_or(req, "river_froude", 0.65);
+  p.river_reynolds = detail::num_or(req, "river_reynolds", 1.0e5);
+  const auto rep = urban::landscape_similitude_wall::evaluate(p);
+  const auto& s = rep.sim;
+  Json::Array lx, vel, rr, cg;
+  for (const auto& pt : s.scale_sweep) {
+    lx.emplace_back(std::log10(pt.lambda_l));
+    vel.emplace_back(pt.froude_vel_ratio);
+    rr.emplace_back(std::log10(std::max(1e-12, pt.reynolds_mismatch)));
+    cg.emplace_back(std::log10(std::max(1.0, pt.required_centrifuge_g)));
+  }
+  return Json::object({
+      {"op", "landscape-similitude-wall"},
+      {"log10_scale", std::log10(std::max(1e-4, p.basin_scale_ratio))},
+      {"log10_reynolds_loss", rep.log10_reynolds_loss},
+      {"froude_velocity_scale", s.froude_velocity_scale},
+      {"froude_time_scale", s.froude_time_scale},
+      {"lab_reynolds_under_froude", s.lab_reynolds_under_froude},
+      {"reynolds_compression_ratio", s.reynolds_compression_ratio},
+      {"exact_similitude_gravity", s.exact_similitude_gravity},
+      {"exact_similitude_viscosity", s.exact_similitude_viscosity},
+      {"pi_group_count", s.pi_group_count},
+      {"hits_1g_compression_wall", s.hits_1g_compression_wall},
+      {"log_l_sweep", Json(std::move(lx))},
+      {"vel_sweep", Json(std::move(vel))},
+      {"log_re_sweep", Json(std::move(rr))},
+      {"log_g_sweep", Json(std::move(cg))},
+  });
+}
+
+inline Json op_expander_transit_mixing(const Json& req) {
+  urban::expander_transit_mixing::TransitExpanderConfig p{};
+  p.hub_degree_d = static_cast<std::size_t>(std::max(3.0, detail::num_or(req, "hub_degree_d", 6.0)));
+  p.second_eig_lam = detail::num_or(req, "second_eig_lam", 4.2);
+  p.stations_n = static_cast<std::size_t>(std::max(16.0, detail::num_or(req, "stations_n", 1000.0)));
+  p.origin_share = detail::num_or(req, "origin_share", 0.25);
+  p.dest_share = detail::num_or(req, "dest_share", 0.25);
+  const auto rep = urban::expander_transit_mixing::evaluate(p);
+  const auto& e = rep.exp;
+  Json::Array lr, tm, dc;
+  for (const auto& pt : e.spectral_sweep) {
+    lr.emplace_back(pt.lam_ratio);
+    tm.emplace_back(pt.mixing_steps);
+    dc.emplace_back(pt.edge_discrepancy);
+  }
+  return Json::object({
+      {"op", "expander-transit-mixing"},
+      {"lam_ratio_active", p.second_eig_lam / static_cast<double>(p.hub_degree_d)},
+      {"ramanujan_margin", rep.ramanujan_margin},
+      {"alon_boppana_ramanujan", e.alon_boppana_ramanujan},
+      {"is_ramanujan", e.is_ramanujan},
+      {"spectral_gap_norm", e.spectral_gap_norm},
+      {"cheeger_lower", e.cheeger_lower},
+      {"cheeger_upper", e.cheeger_upper},
+      {"mixing_time_bound", e.mixing_time_bound},
+      {"expected_edges_st", e.expected_edges_st},
+      {"eml_discrepancy_bound", e.eml_discrepancy_bound},
+      {"relative_discrepancy", e.relative_discrepancy},
+      {"lr_sweep", Json(std::move(lr))},
+      {"mix_sweep", Json(std::move(tm))},
+      {"disc_sweep", Json(std::move(dc))},
+  });
+}
+
+inline Json op_auction_revenue_equivalence(const Json& req) {
+  economics::auction_revenue_equivalence::SpectrumAuctionConfig p{};
+  p.bidders_n = static_cast<std::size_t>(std::max(2.0, detail::num_or(req, "bidders_n", 5.0)));
+  p.license_max_val = detail::num_or(req, "license_max_val", 100.0);
+  p.bidder_type_frac = detail::num_or(req, "bidder_type_frac", 0.70);
+  const auto rep = economics::auction_revenue_equivalence::evaluate(p);
+  const auto& r = rep.rev;
+  Json::Array vf, b2, b1, bap;
+  for (const auto& pt : r.bid_curves) {
+    vf.emplace_back(pt.v_frac);
+    b2.emplace_back(pt.bid_second_price);
+    b1.emplace_back(pt.bid_first_price);
+    bap.emplace_back(pt.bid_all_pay);
+  }
+  return Json::object({
+      {"op", "auction-revenue-equivalence"},
+      {"bidder_type_frac", p.bidder_type_frac},
+      {"seller_capture_pct", rep.seller_capture_pct},
+      {"expected_rev_first_price", r.expected_rev_first_price},
+      {"expected_rev_second_price", r.expected_rev_second_price},
+      {"expected_rev_all_pay", r.expected_rev_all_pay},
+      {"max_revenue_discrepancy", r.max_revenue_discrepancy},
+      {"expected_max_val", r.expected_max_val},
+      {"expected_bidder_surplus", r.expected_bidder_surplus},
+      {"probe_bid_1st", r.probe_bid_1st},
+      {"probe_bid_2nd", r.probe_bid_2nd},
+      {"probe_bid_allpay", r.probe_bid_allpay},
+      {"shading_factor", r.shading_factor},
+      {"v_sweep", Json(std::move(vf))},
+      {"b2_sweep", Json(std::move(b2))},
+      {"b1_sweep", Json(std::move(b1))},
+      {"bap_sweep", Json(std::move(bap))},
+  });
+}
+
+inline Json op_ramsey_saddle_path_capital(const Json& req) {
+  economics::ramsey_saddle_path_capital::MacroGrowthConfig p{};
+  p.capital_share_alpha = detail::num_or(req, "capital_share_alpha", 0.35);
+  p.productivity_a = detail::num_or(req, "productivity_a", 1.0);
+  p.depreciation_delta = detail::num_or(req, "depreciation_delta", 0.06);
+  p.patience_rho = detail::num_or(req, "patience_rho", 0.04);
+  p.risk_aversion_theta = detail::num_or(req, "risk_aversion_theta", 2.0);
+  const auto rep = economics::ramsey_saddle_path_capital::evaluate(p);
+  const auto& r = rep.rck;
+  Json::Array kx, cl, cs;
+  for (const auto& pt : r.phase_sweep) {
+    kx.emplace_back(pt.k);
+    cl.emplace_back(pt.c_locus);
+    cs.emplace_back(pt.c_saddle);
+  }
+  return Json::object({
+      {"op", "ramsey-saddle-path-capital"},
+      {"convergence_half_life", rep.convergence_half_life},
+      {"k_star", r.k_star},
+      {"c_star", r.c_star},
+      {"y_star", r.y_star},
+      {"k_golden_rule", r.k_golden_rule},
+      {"c_golden_rule", r.c_golden_rule},
+      {"jacobian_trace", r.jacobian_trace},
+      {"jacobian_det", r.jacobian_det},
+      {"lambda_stable", r.lambda_stable},
+      {"lambda_unstable", r.lambda_unstable},
+      {"saddle_slope_dc_dk", r.saddle_slope_dc_dk},
+      {"dynamic_efficient", r.dynamic_efficient},
+      {"saddle_certified", r.saddle_certified},
+      {"k_sweep", Json(std::move(kx))},
+      {"c_locus_sweep", Json(std::move(cl))},
+      {"c_saddle_sweep", Json(std::move(cs))},
+  });
+}
+
+inline Json op_fisher_efficiency_macro_est(const Json& req) {
+  economics::fisher_efficiency_macro_est::MacroEstimatorConfig p{};
+  p.base_mean = detail::num_or(req, "base_mean", 0.0);
+  p.base_vol = detail::num_or(req, "base_vol", 1.0);
+  p.regime_mean = detail::num_or(req, "regime_mean", 1.2);
+  p.regime_vol = detail::num_or(req, "regime_vol", 1.6);
+  p.quarters_n = static_cast<std::size_t>(std::max(2.0, detail::num_or(req, "quarters_n", 25.0)));
+  const auto rep = economics::fisher_efficiency_macro_est::evaluate(p);
+  const auto& f = rep.fr;
+  Json::Array mx, dfr, dkl;
+  for (const auto& pt : f.geodesic_sweep) {
+    mx.emplace_back(pt.mu_shift);
+    dfr.emplace_back(pt.fisher_rao_dist);
+    dkl.emplace_back(pt.kl_sym_root);
+  }
+  return Json::object({
+      {"op", "fisher-efficiency-macro-est"},
+      {"mean_gap", std::abs(p.regime_mean - p.base_mean)},
+      {"crlb_std_error", rep.crlb_std_error},
+      {"fisher_info_mu", f.fisher_info_mu},
+      {"fisher_info_sigma", f.fisher_info_sigma},
+      {"crlb_mean_var", f.crlb_mean_var},
+      {"crlb_sigma_var", f.crlb_sigma_var},
+      {"sample_median_var", f.sample_median_var},
+      {"asymptotic_eff_median", f.asymptotic_eff_median},
+      {"fisher_rao_geodesic", f.fisher_rao_geodesic},
+      {"pure_scale_geodesic", f.pure_scale_geodesic},
+      {"kl_forward", f.kl_forward},
+      {"mu_sweep", Json(std::move(mx))},
+      {"fr_sweep", Json(std::move(dfr))},
+      {"kl_root_sweep", Json(std::move(dkl))},
+  });
+}
+
+inline Json op_metropolitan_council_power(const Json& req) {
+  urban::metropolitan_council_power::CouncilConfig p{};
+  p.seat_core = static_cast<int>(std::max(1.0, detail::num_or(req, "seat_core", 4.0)));
+  p.seat_north = static_cast<int>(std::max(1.0, detail::num_or(req, "seat_north", 3.0)));
+  p.seat_south = static_cast<int>(std::max(1.0, detail::num_or(req, "seat_south", 2.0)));
+  p.seat_port = static_cast<int>(std::max(1.0, detail::num_or(req, "seat_port", 1.0)));
+  p.quota = static_cast<int>(std::max(1.0, detail::num_or(req, "quota", 6.0)));
+  const auto rep = urban::metropolitan_council_power::evaluate(p);
+  const auto& pw = rep.power;
+  Json::Array ws, ss, bz, sw;
+  for (std::size_t i = 0; i < 4; ++i) {
+    ws.emplace_back(pw.weight_shares[i]);
+    ss.emplace_back(pw.shapley_shubik[i]);
+    bz.emplace_back(pw.banzhaf[i]);
+    sw.emplace_back(static_cast<double>(pw.banzhaf_swings[i]));
+  }
+  return Json::object({
+      {"op", "metropolitan-council-power"},
+      {"core_overrepresentation", rep.core_overrepresentation},
+      {"total_weight", pw.total_weight},
+      {"quota", pw.quota},
+      {"total_swings", pw.total_swings},
+      {"dummy_count", pw.dummy_count},
+      {"shapley_sum", pw.shapley_sum},
+      {"banzhaf_sum", pw.banzhaf_sum},
+      {"l1_index_divergence", pw.l1_index_divergence},
+      {"weight_shares", Json(std::move(ws))},
+      {"shapley_shubik", Json(std::move(ss))},
+      {"banzhaf", Json(std::move(bz))},
+      {"banzhaf_swings", Json(std::move(sw))},
+  });
+}
+
+inline Json op_landau_urban_segregation_phase(const Json& req) {
+  urban::landau_urban_segregation_phase::SegregationPhaseConfig p{};
+  p.mixing_temp_r = detail::num_or(req, "mixing_temp_r", -0.8);
+  p.congestion_u = detail::num_or(req, "congestion_u", 1.0);
+  p.zoning_bias_h = detail::num_or(req, "zoning_bias_h", 0.0);
+  const auto rep = urban::landau_urban_segregation_phase::evaluate(p);
+  const auto& l = rep.lg;
+  Json::Array rx, ox, cx;
+  for (const auto& pt : l.temp_sweep) {
+    rx.emplace_back(pt.r);
+    ox.emplace_back(pt.order_param);
+    cx.emplace_back(std::min(6.0, pt.susceptibility));
+  }
+  return Json::object({
+      {"op", "landau-urban-segregation-phase"},
+      {"mixing_temp_r", p.mixing_temp_r},
+      {"segregation_index", rep.segregation_index},
+      {"symmetry_broken", l.symmetry_broken},
+      {"order_param_eq", l.order_param_eq},
+      {"free_energy_eq", l.free_energy_eq},
+      {"barrier_height", l.barrier_height},
+      {"susceptibility_active", l.susceptibility_active},
+      {"universal_chi_ratio", l.universal_chi_ratio},
+      {"critical_beta", l.critical_beta},
+      {"r_sweep", Json(std::move(rx))},
+      {"order_sweep", Json(std::move(ox))},
+      {"chi_sweep", Json(std::move(cx))},
+  });
+}
+
+inline Json op_gaussian_rate_distortion_pricing(const Json& req) {
+  economics::gaussian_rate_distortion_pricing::FactorAttentionConfig p{};
+  p.var_macro = detail::num_or(req, "var_macro", 4.0);
+  p.var_sector = detail::num_or(req, "var_sector", 2.0);
+  p.var_credit = detail::num_or(req, "var_credit", 1.0);
+  p.var_idiosyncratic = detail::num_or(req, "var_idiosyncratic", 0.4);
+  p.target_tracking_mse = detail::num_or(req, "target_tracking_mse", 2.8);
+  const auto rep = economics::gaussian_rate_distortion_pricing::evaluate(p);
+  const auto& rd = rep.rd;
+  Json::Array md, mr, dx, rx, tx;
+  for (double x : rd.mode_distortions) md.emplace_back(x);
+  for (double x : rd.mode_rates_nats) mr.emplace_back(x);
+  for (const auto& pt : rd.rd_curve) {
+    dx.emplace_back(pt.distortion_d);
+    rx.emplace_back(pt.rate_nats);
+    tx.emplace_back(pt.water_level_theta);
+  }
+  return Json::object({
+      {"op", "gaussian-rate-distortion-pricing"},
+      {"variance_explained_pct", rep.variance_explained_pct},
+      {"total_variance", rd.total_variance},
+      {"target_distortion", rd.target_distortion},
+      {"water_level_theta", rd.water_level_theta},
+      {"rate_nats", rd.rate_nats},
+      {"rate_bits", rd.rate_bits},
+      {"achieved_distortion", rd.achieved_distortion},
+      {"distortion_kkt_error", rd.distortion_kkt_error},
+      {"active_encoded_modes", rd.active_encoded_modes},
+      {"mode_distortions", Json(std::move(md))},
+      {"mode_rates_nats", Json(std::move(mr))},
+      {"d_sweep", Json(std::move(dx))},
+      {"rate_sweep", Json(std::move(rx))},
+      {"theta_sweep", Json(std::move(tx))},
+  });
+}
+
 inline Json answer(const Json& req) {
   const std::string op = detail::str_or(req, "op", "");
   if (op == "rosetta-generativity") return op_rosetta_generativity(req);
@@ -8370,6 +8655,14 @@ inline Json answer(const Json& req) {
   if (op == "tullock-rent-seeking-dissipation") return op_tullock_rent_seeking_dissipation(req);
   if (op == "james-stein-portfolio-shrinkage") return op_james_stein_portfolio_shrinkage(req);
   if (op == "civic-jury-aggregation-bounds") return op_civic_jury_aggregation_bounds(req);
+  if (op == "landscape-similitude-wall") return op_landscape_similitude_wall(req);
+  if (op == "expander-transit-mixing") return op_expander_transit_mixing(req);
+  if (op == "auction-revenue-equivalence") return op_auction_revenue_equivalence(req);
+  if (op == "ramsey-saddle-path-capital") return op_ramsey_saddle_path_capital(req);
+  if (op == "fisher-efficiency-macro-est") return op_fisher_efficiency_macro_est(req);
+  if (op == "metropolitan-council-power") return op_metropolitan_council_power(req);
+  if (op == "landau-urban-segregation-phase") return op_landau_urban_segregation_phase(req);
+  if (op == "gaussian-rate-distortion-pricing") return op_gaussian_rate_distortion_pricing(req);
   throw std::invalid_argument("science::meta_foundations: unknown op '" + op + "'");
 }
 

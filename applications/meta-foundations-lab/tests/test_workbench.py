@@ -211,6 +211,14 @@ def main() -> int:
             ("/api/tullock-rent-seeking-dissipation", {"lobby_firms": 5, "license_rent": 100.0, "lobbying_sensitivity_r": 1.0}),
             ("/api/james-stein-portfolio-shrinkage", {"num_assets_p": 10, "estimation_sigma": 1.0, "true_alpha_norm": 2.0}),
             ("/api/civic-jury-aggregation-bounds", {"assembly_half_m": 6, "citizen_signal_p": 0.62, "media_correlation_rho": 0.18}),
+            ("/api/landscape-similitude-wall", {"basin_scale_ratio": 0.01, "centrifuge_g_ratio": 1.0}),
+            ("/api/expander-transit-mixing", {"hub_degree_d": 6, "second_eig_lam": 4.2, "stations_n": 1000}),
+            ("/api/auction-revenue-equivalence", {"bidders_n": 5, "license_max_val": 100.0, "bidder_type_frac": 0.70}),
+            ("/api/ramsey-saddle-path-capital", {"capital_share_alpha": 0.35, "depreciation_delta": 0.06, "patience_rho": 0.04}),
+            ("/api/fisher-efficiency-macro-est", {"base_vol": 1.0, "regime_mean": 1.2, "regime_vol": 1.6, "quarters_n": 25}),
+            ("/api/metropolitan-council-power", {"seat_core": 4, "seat_north": 3, "seat_south": 2, "seat_port": 1, "quota": 6}),
+            ("/api/landau-urban-segregation-phase", {"mixing_temp_r": -0.8, "congestion_u": 1.0, "zoning_bias_h": 0.0}),
+            ("/api/gaussian-rate-distortion-pricing", {"var_macro": 4.0, "var_sector": 2.0, "var_credit": 1.0, "var_idiosyncratic": 0.4, "target_tracking_mse": 2.8}),
         ]:
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}{ep}",
@@ -229,7 +237,7 @@ def main() -> int:
         )
         seal = json.loads(urllib.request.urlopen(seal_req).read())
         assert seal["ok"] is True and len(seal["sha256"]) == 64
-        print("Meta-Foundations Workbench E2E verification PASSED (180 endpoints + zero-CDN + SHA-256 seal).")
+        print("Meta-Foundations Workbench E2E verification PASSED (188 endpoints + zero-CDN + SHA-256 seal).")
         return 0
     finally:
         srv.terminate()

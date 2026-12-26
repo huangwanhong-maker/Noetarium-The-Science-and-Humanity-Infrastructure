@@ -235,3 +235,9 @@ klimax_module(schmiedl_seifert_jump_ot)
 klimax_module(turing_reaction_diffusion)
 
 klimax_module(krugman_core_periphery)
+
+klimax_module(buckingham_pi_similitude)
+
+klimax_module(ramsey_cass_koopmans_saddle)
+
+klimax_module(landau_ginzburg_phase_order)
