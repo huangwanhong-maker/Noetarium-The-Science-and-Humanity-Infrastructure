@@ -11,6 +11,8 @@
   --accent-plum: #6d28d9;
   --accent-ochre: #b45309;
   --accent-teal: #0f766e;
+  --accent-rose: #be123c;
+  --accent-slate: #475569;
   --grid: #e5ddd0;
   --shadow: 0 2px 10px rgba(30, 41, 59, 0.06);
 }
@@ -28,6 +30,8 @@
   --accent-plum: #c084fc;
   --accent-ochre: #fbbf24;
   --accent-teal: #2dd4bf;
+  --accent-rose: #fb7185;
+  --accent-slate: #94a3b8;
   --grid: #273549;
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }

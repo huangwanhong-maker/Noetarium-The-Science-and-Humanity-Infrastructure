@@ -1,0 +1,58 @@
+{
+  "title": "Noetarium Compares Ageing Populations, Planetary Interiors and Energy Waste",
+  "slug": "noetarium-compares-aging-populations-planetary-interiors-and-energy-waste",
+  "date": "2026-12-26",
+  "summary": "One population can record a higher overall death rate than another even when its mortality is lower at every single age. Across demography, planetary science and engineering, Noetarium’s new modules separate headline averages from underlying physical and statistical laws.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/19a4ade1cba2bbd7854a1241d06b6c237ee086c0/research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis/fig8_demography_and_planetary_worlds.png",
+  "cover_image_local_path": "assets/2026-12-26-demography-and-planetary-worlds.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Demography laws, comparative planetary interiors and atmospheres, cellular biomechanics, Second-Law exergy, circularity, failure warning, 2D truss stiffness, radiation, charts and metrology.",
+  "source_branch": "main",
+  "previous_reviewed_commit": "41176e7d6f15446d5ab8bc279e24071d1937c124",
+  "reviewed_commit": "19a4ade1cba2bbd7854a1241d06b6c237ee086c0",
+  "covered_commits": [
+    "19a4ade1cba2bbd7854a1241d06b6c237ee086c0"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis/fig8_demography_and_planetary_worlds.png",
+      "source_revision": "19a4ade1cba2bbd7854a1241d06b6c237ee086c0",
+      "sha256": "9ee957867186127e7c61c2170bac7dd5c222552ce83ebb65f534005591b0401b",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/19a4ade1cba2bbd7854a1241d06b6c237ee086c0/research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis/fig8_demography_and_planetary_worlds.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 491479,
+      "url_verified_on": "2026-12-26",
+      "width": 2772,
+      "height": 1892,
+      "local_path": "assets/2026-12-26-demography-and-planetary-worlds.png",
+      "alt": "Gompertz-Makeham mortality and Rogers-Castro migration schedules alongside planetary moment-of-inertia factors and Eddington grey atmospheres",
+      "caption": "Parametric human mortality and migration curves paired with differentiated two-layer planetary interiors and radiative-convective atmospheres. Noetarium calculation.",
+      "placement": "Article"
+    },
+    {
+      "source_path": "research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis/fig9_mechanics_exergy_trusses_and_precision.png",
+      "source_revision": "19a4ade1cba2bbd7854a1241d06b6c237ee086c0",
+      "sha256": "c81b3f148f79effc4df8578d0ed1faf22f1136d28aab09149e4b538d3362983c",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/19a4ade1cba2bbd7854a1241d06b6c237ee086c0/research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis/fig9_mechanics_exergy_trusses_and_precision.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 435108,
+      "url_verified_on": "2026-12-26",
+      "width": 2772,
+      "height": 1892,
+      "local_path": "assets/2026-12-26-mechanics-exergy-trusses-and-precision.png",
+      "alt": "Kinesin Brownian-ratchet motor curves, closed-loop circularity multiplier, Fukuzono failure warning and N-layer atmospheric greenhouse stack",
+      "caption": "Molecular motor load-velocity curve, recycling service multiplier, inverse-velocity slope warning and multi-layer radiative balance. Noetarium calculation.",
+      "placement": "Article"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-26-noetarium-compares-aging-populations-planetary-interiors-and-energy-waste.html",
+  "notes": "Both public PNGs returned HTTP 200 on 26 December 2026 and match local copies byte for byte. All numbers come from verified C++20 calculations."
+}

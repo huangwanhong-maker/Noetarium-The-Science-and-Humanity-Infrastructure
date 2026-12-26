@@ -1,0 +1,42 @@
+{
+  "title": "Noetarium Analyses Topological Transit Modes, TASEP Corridors and Spectral Districts",
+  "slug": "noetarium-analyzes-topological-transit-modes-tasep-corridors-and-spectral-districts",
+  "date": "2026-12-26",
+  "summary": "When commuters stream along a bounded transit line, entry and exit bottlenecks lock the entire corridor into three sharp flow regimes capped at an exact universal current of one quarter. Noetarium’s new urban-physics modules unite TASEP traffic phase diagrams, Su–Schrieffer–Heeger topological edge modes, discrete Helmholtz–Hodge wind decomposition and Cheeger spectral districting.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/a46d98af802e121e1f25602b8a84d8aa17f4059d/docs/news/assets/2026-12-26-tasep-ssh-helmholtz-cheeger-urban-physics.png",
+  "cover_image_local_path": "assets/2026-12-26-tasep-ssh-helmholtz-cheeger-urban-physics.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "TASEP non-equilibrium corridor phases, Su-Schrieffer-Heeger topological edge transit modes, discrete Helmholtz-Hodge wind decomposition, Fiedler-Cheeger district partitioning, spectral SIS transit hubs, min-plus PBOO network calculus, Fisher-KPP sprawl fronts, zigzag corridor persistence, spectral sparsification, contact thermodynamics and strategyproof facility siting.",
+  "source_branch": "main",
+  "previous_reviewed_commit": "19a4ade1cba2bbd7854a1241d06b6c237ee086c0",
+  "reviewed_commit": "a46d98af802e121e1f25602b8a84d8aa17f4059d",
+  "covered_commits": [
+    "a46d98af802e121e1f25602b8a84d8aa17f4059d"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "docs/news/assets/2026-12-26-tasep-ssh-helmholtz-cheeger-urban-physics.png",
+      "source_revision": "a46d98af802e121e1f25602b8a84d8aa17f4059d",
+      "sha256": "0f11a6737325eb5bac2902b3d5fd63eaea1e16bcf8fb11226d1ac0def19a0179",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/a46d98af802e121e1f25602b8a84d8aa17f4059d/docs/news/assets/2026-12-26-tasep-ssh-helmholtz-cheeger-urban-physics.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 455406,
+      "url_verified_on": "2026-12-26",
+      "width": 2970,
+      "height": 1803,
+      "local_path": "assets/2026-12-26-tasep-ssh-helmholtz-cheeger-urban-physics.png",
+      "alt": "Urban physics and spatial topology showing TASEP corridor phase transitions, Su-Schrieffer-Heeger topological band gaps, discrete Helmholtz-Hodge wind energy orthogonal splitting and Fiedler-Cheeger spectral district partitioning",
+      "caption": "Live native C++20 outputs across four urban-physics instruments: TASEP non-equilibrium corridor phase diagram and shock line, SSH topological bulk gap and edge-mode localization, discrete Helmholtz–Hodge orthogonal energy splitting on a toroidal grid, and Fiedler–Cheeger conductance bounds across inter-district bridges. Noetarium calculation.",
+      "placement": "Article"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-26-noetarium-analyzes-topological-transit-modes-tasep-corridors-and-spectral-districts.html",
+  "notes": "Public PNG returned HTTP 200 on 26 December 2026 and matches local archived asset byte for byte."
+}

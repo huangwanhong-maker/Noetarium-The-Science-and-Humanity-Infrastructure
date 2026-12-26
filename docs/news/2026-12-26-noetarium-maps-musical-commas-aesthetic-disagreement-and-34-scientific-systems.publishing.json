@@ -1,0 +1,42 @@
+{
+  "title": "Noetarium Maps Musical Commas, Aesthetic Disagreement and 34 Scientific Systems",
+  "slug": "noetarium-maps-musical-commas-aesthetic-disagreement-and-34-scientific-systems",
+  "date": "2026-12-26",
+  "summary": "Stepping through six acoustically pure triads returns to C major sharp by nearly half a semitone. Noetarium’s new humanities and structural-atlas tools examine harmonic drift, cyclic disagreement among judges and a shared ten-feature map connecting music, cells and climate.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/19a4ade1cba2bbd7854a1241d06b6c237ee086c0/research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis/fig5_unified_rosetta_34_systems_and_aesthesis.png",
+  "cover_image_local_path": "assets/2026-12-26-unified-rosetta-34-systems-and-aesthesis.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Musicology (rhythm, harmony, counterpoint, form), philosophy (values, aesthetics, logic), acoustic phonetics, 34-system Rosetta atlas, Aesthesis Atelier, Multiscale Workbench and synthesis paper.",
+  "source_branch": "main",
+  "previous_reviewed_commit": "41176e7d6f15446d5ab8bc279e24071d1937c124",
+  "reviewed_commit": "19a4ade1cba2bbd7854a1241d06b6c237ee086c0",
+  "covered_commits": [
+    "19a4ade1cba2bbd7854a1241d06b6c237ee086c0"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis/fig5_unified_rosetta_34_systems_and_aesthesis.png",
+      "source_revision": "19a4ade1cba2bbd7854a1241d06b6c237ee086c0",
+      "sha256": "55df7c487926e56d0c3d01c88648830fc44d466561a70ac5380f0d3ce0b3ce33",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/19a4ade1cba2bbd7854a1241d06b6c237ee086c0/research/experiments/2026-12-25-multiscale-life-earth-and-aesthesis/fig5_unified_rosetta_34_systems_and_aesthesis.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 305455,
+      "url_verified_on": "2026-12-26",
+      "width": 2992,
+      "height": 1276,
+      "local_path": "assets/2026-12-26-unified-rosetta-34-systems-and-aesthesis.png",
+      "alt": "Ten-fiber Rosetta structural atlas across 34 scientific and humanities systems alongside Tonnetz comma holonomy and Hodge aesthetic decomposition",
+      "caption": "Ten-coordinate structural fingerprints comparing 34 systems across biology, Earth sciences, musicology and philosophy, with exact round-trip compiler fidelity. Noetarium calculation.",
+      "placement": "Article"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-26-noetarium-maps-musical-commas-aesthetic-disagreement-and-34-scientific-systems.html",
+  "notes": "The public PNG returned HTTP 200 on 26 December 2026 and matches the local copy byte for byte. Tonnetz comma values come directly from AesthesisEngine."
+}

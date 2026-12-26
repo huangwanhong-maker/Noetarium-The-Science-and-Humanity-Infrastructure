@@ -1,0 +1,42 @@
+{
+  "title": "Noetarium Maps Non-Ergodic Wealth, Interbank Cascades and Bilateral Trade Limits",
+  "slug": "noetarium-maps-non-ergodic-wealth-interbank-cascades-and-bilateral-trade-limits",
+  "date": "2026-12-26",
+  "summary": "A coin toss that pays +50% on heads and loses 40% on tails grows in expected value yet drives almost every individual player to ruin. Noetarium’s new algebraic-economics modules quantify non-ergodic leverage, complete-lattice interbank defaults, Divisia price-index curvature and exact mechanism-design limits.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/a46d98af802e121e1f25602b8a84d8aa17f4059d/docs/news/assets/2026-12-26-ergodicity-eisenberg-divisia-myerson-satterthwaite.png",
+  "cover_image_local_path": "assets/2026-12-26-ergodicity-eisenberg-divisia-myerson-satterthwaite.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Ergodicity economics & Kelly leverage, Eisenberg-Noe clearing lattices, Malaney-Weinstein Divisia gauge curvature, algorithmic contracts, Ausubel budget clinching, Singh-Vives oligopoly duality, rough Heston Volterra skew, Walrasian index theory and Myerson-Satterthwaite bilateral trade impossibility.",
+  "source_branch": "main",
+  "previous_reviewed_commit": "19a4ade1cba2bbd7854a1241d06b6c237ee086c0",
+  "reviewed_commit": "a46d98af802e121e1f25602b8a84d8aa17f4059d",
+  "covered_commits": [
+    "a46d98af802e121e1f25602b8a84d8aa17f4059d"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "docs/news/assets/2026-12-26-ergodicity-eisenberg-divisia-myerson-satterthwaite.png",
+      "source_revision": "a46d98af802e121e1f25602b8a84d8aa17f4059d",
+      "sha256": "4a5e6abb8c04e751c863024ad6d11799939ae1c139d5716ceb18c6fc2289ae0b",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/a46d98af802e121e1f25602b8a84d8aa17f4059d/docs/news/assets/2026-12-26-ergodicity-eisenberg-divisia-myerson-satterthwaite.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 516189,
+      "url_verified_on": "2026-12-26",
+      "width": 2970,
+      "height": 1803,
+      "local_path": "assets/2026-12-26-ergodicity-eisenberg-divisia-myerson-satterthwaite.png",
+      "alt": "Algebraic economics and mechanism limits showing non-ergodic Kelly leverage, Eisenberg-Noe interbank cascades, Singh-Vives Cournot-Bertrand profit reversal and Myerson-Satterthwaite bilateral trade bounds",
+      "caption": "Live native C++20 outputs across four algebraic-economics instruments: non-ergodic time-average vs ensemble growth, Eisenberg–Noe complete-lattice interbank shortfall, Singh–Vives oligopoly profit reversal across substitutes and complements, and Myerson–Satterthwaite virtual-surplus budget feasibility. Noetarium calculation.",
+      "placement": "Article"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-26-noetarium-maps-non-ergodic-wealth-interbank-cascades-and-bilateral-trade-limits.html",
+  "notes": "Public PNG returned HTTP 200 on 26 December 2026 and matches local archived asset byte for byte."
+}

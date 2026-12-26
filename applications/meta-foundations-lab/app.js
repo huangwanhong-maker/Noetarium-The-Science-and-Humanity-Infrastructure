@@ -1982,27 +1982,40 @@ function cssVar(name) {
 
 function renderBarSVG(labels, values, maxVal, colorVar, opts = {}) {
   const W = opts.width || 460, H = opts.height || 205;
-  const padL = 38, padR = 14, padT = 14, padB = 34;
+  const padL = 42, padR = 14, padT = 14, padB = 34;
   const pw = W - padL - padR, ph = H - padT - padB;
-  const ymax = maxVal || Math.max(1e-6, ...values.map(Math.abs)) * 1.15;
+  const minRaw = Math.min(0, ...values);
+  const maxRaw = Math.max(0, ...values);
+  const hasNeg = minRaw < -1e-12;
+  const ymax = hasNeg ? Math.max(1e-6, maxRaw * 1.15, (maxVal || 0) * 0.5) : (maxVal || Math.max(1e-6, maxRaw) * 1.15);
+  const ymin = hasNeg ? Math.min(-1e-6, minRaw * 1.15) : 0;
+  const span = Math.max(1e-9, ymax - ymin);
+  const mapY = (v) => padT + ph - ((v - ymin) / span) * ph;
+  const y0 = mapY(0);
   const barW = pw / Math.max(1, labels.length);
   const col = cssVar(colorVar || "--accent");
   const grid = cssVar("--grid");
   const muted = cssVar("--muted");
+  const yDec = span < 0.25 ? 3 : (Math.max(Math.abs(ymax), Math.abs(ymin)) >= 10 ? 0 : 2);
   let s = `<svg viewBox="0 0 ${W} ${H}">`;
   for (let g = 0; g <= 4; g++) {
     const y = padT + (ph * g) / 4;
-    const v = ymax * (1 - g / 4);
+    const v = ymax - (span * g) / 4;
     s += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${grid}" stroke-width="1"/>`;
-    s += `<text x="${padL - 5}" y="${y + 3}" text-anchor="end" fill="${muted}" font-size="9">${fmtTick(v, ymax >= 10 ? 0 : 2)}</text>`;
+    s += `<text x="${padL - 5}" y="${y + 3}" text-anchor="end" fill="${muted}" font-size="9">${fmtTick(v, yDec)}</text>`;
+  }
+  if (hasNeg) {
+    s += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="${muted}" stroke-dasharray="3 2" stroke-width="1.1"/>`;
   }
   values.forEach((v, i) => {
-    const h = Math.max(0, (Math.min(ymax, Math.max(0, v)) / ymax) * ph);
+    const clamped = Math.max(ymin, Math.min(ymax, v));
+    const yv = mapY(clamped);
+    const y = Math.min(y0, yv);
+    const h = Math.max(0, Math.abs(yv - y0));
     const x = padL + i * barW + barW * 0.16;
     const w = Math.max(4, barW * 0.68);
-    const y = padT + ph - h;
     const fill = opts.colors ? cssVar(opts.colors[i % opts.colors.length]) : col;
-    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" opacity="0.88"/>`;
+    s += `<rect x="${x}" y="${y.toFixed(1)}" width="${w}" height="${h.toFixed(1)}" rx="3" fill="${fill}" opacity="0.88"/>`;
     const lbl = labels[i];
     const fs = labels.length > 10 ? 8 : 9.5;
     s += `<text x="${x + w / 2}" y="${H - 12}" text-anchor="middle" fill="${muted}" font-size="${fs}">${lbl}</text>`;
@@ -2013,7 +2026,7 @@ function renderBarSVG(labels, values, maxVal, colorVar, opts = {}) {
 
 function renderLineSVG(xs, series, opts = {}) {
   const W = opts.width || 460, H = opts.height || 205;
-  const padL = 44, padR = 16, padT = 14, padB = 30;
+  const padL = 44, padR = 16, padT = 14, padB = opts.xLabel ? 42 : 28;
   const pw = W - padL - padR, ph = H - padT - padB;
   const allY = series.flatMap((s) => s.ys);
   let ymin = opts.ymin !== undefined ? opts.ymin : Math.min(...allY);
@@ -2045,9 +2058,10 @@ function renderLineSVG(xs, series, opts = {}) {
       });
     }
   });
-  s += `<text x="${padL}" y="${H - 8}" fill="${muted}" font-size="9">${opts.xMinLabel ?? fmtTick(xmin, 2)}</text>`;
-  s += `<text x="${W - padR}" y="${H - 8}" text-anchor="end" fill="${muted}" font-size="9">${opts.xMaxLabel ?? fmtTick(xmax, 2)}</text>`;
-  if (opts.xLabel) s += `<text x="${padL + pw / 2}" y="${H - 8}" text-anchor="middle" fill="${muted}" font-size="9">${opts.xLabel}</text>`;
+  const tickY = padT + ph + 13;
+  s += `<text x="${padL}" y="${tickY}" fill="${muted}" font-size="9">${opts.xMinLabel ?? fmtTick(xmin, 2)}</text>`;
+  s += `<text x="${W - padR}" y="${tickY}" text-anchor="end" fill="${muted}" font-size="9">${opts.xMaxLabel ?? fmtTick(xmax, 2)}</text>`;
+  if (opts.xLabel) s += `<text x="${padL + pw / 2}" y="${H - 5}" text-anchor="middle" fill="${muted}" font-size="9">${opts.xLabel}</text>`;
   s += `</svg>`;
   return s;
 }
@@ -2081,13 +2095,18 @@ function escHtml(v) {
   return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+function kpiHTML(label, value, sub = "") {
+  return `<div class="kpi"><div class="kpi-label">${escHtml(label)}</div><div class="kpi-value">${escHtml(value)}</div><div class="kpi-sub">${escHtml(sub)}</div></div>`;
+}
+
 function renderKPIs(items) {
   document.getElementById("kpi-strip").innerHTML = items.map(
-    (k) => `<div class="kpi"><div class="kpi-label">${escHtml(k.label)}</div><div class="kpi-value">${escHtml(k.value)}</div><div class="kpi-sub">${escHtml(k.sub)}</div></div>`
+    (k) => kpiHTML(k.label, k.value, k.sub)
   ).join("");
 }
 
 function renderRoomResult(room, data) {
+  const kpi = document.getElementById("kpi-strip");
   const grid = document.getElementById("plot-grid");
   if (room === "rosetta") {
     const mcf = data.indpro_mcf, op = data.open_language, rg = data.trans_cardinality_rg, ch = data.extended_chomsky;
@@ -3780,7 +3799,7 @@ function renderRoomResult(room, data) {
         ], { xLabel: "Endowment Confound gamma (Rose=Cross OLS, Green=True FE)" }),
         `<span class="badge ok">Scaling Audit Certified: ${data.temporal_scaling_certified}</span>`),
       cardHTML("Scaling Exponent Decomposition", "urban::temporal_vs_cross_sectional_scaling",
-        renderBarSVG(["True FE", "Cross OLS", "Bias (10x)"],
+        renderBarSVG(["True FE", "Cross OLS", "Bias (5x)"],
           [s.beta_long_fe, s.beta_cross_ols, Math.abs(s.ergodicity_bias) * 5.0],
           1.5, "--accent-rose"),
         `<span>Spurious superlinearity paradox = ${s.spurious_superlinear_paradox} (beta_long vs beta_cross).</span>`),

@@ -1,0 +1,42 @@
+{
+  "title": "Noetarium Unifies Alignment Markets, Quantum Transport and Rational Inattention",
+  "slug": "noetarium-unifies-alignment-markets-quantum-transport-and-rational-inattention",
+  "date": "2026-12-26",
+  "summary": "How much information rent must a principal pay to stop a capable agent from sandbagging, and how closely can a non-commutative quantum risk state be distinguished from a reference benchmark? Noetarium’s frontier modules connect one-sided alignment mechanisms, quantum Wasserstein transport, Blahut–Arimoto rational inattention, Curie–Weiss herding and Fomin–Zelevinsky cluster positivity.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/a46d98af802e121e1f25602b8a84d8aa17f4059d/docs/news/assets/2026-12-26-quantum-ot-inattention-curieweiss-cluster-frontier.png",
+  "cover_image_local_path": "assets/2026-12-26-quantum-ot-inattention-curieweiss-cluster-frontier.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "AI alignment one-sided incentive markets, Blahut-Arimoto rational inattention capacity, noncommutative quantum Wasserstein OT, Curie-Weiss collective herding, Fomin-Zelevinsky A2 cluster positivity, Cover universal portfolios, Shapley-Scarf barter housing TTC, Hawkes order-book bursts and Sato-Noether growth invariants.",
+  "source_branch": "main",
+  "previous_reviewed_commit": "19a4ade1cba2bbd7854a1241d06b6c237ee086c0",
+  "reviewed_commit": "a46d98af802e121e1f25602b8a84d8aa17f4059d",
+  "covered_commits": [
+    "a46d98af802e121e1f25602b8a84d8aa17f4059d"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "docs/news/assets/2026-12-26-quantum-ot-inattention-curieweiss-cluster-frontier.png",
+      "source_revision": "a46d98af802e121e1f25602b8a84d8aa17f4059d",
+      "sha256": "a166f48cd97059d51178711a5577074e2e5dc4aa33ea39e2481dd7be25480eff",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/a46d98af802e121e1f25602b8a84d8aa17f4059d/docs/news/assets/2026-12-26-quantum-ot-inattention-curieweiss-cluster-frontier.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 436258,
+      "url_verified_on": "2026-12-26",
+      "width": 2970,
+      "height": 1803,
+      "local_path": "assets/2026-12-26-quantum-ot-inattention-curieweiss-cluster-frontier.png",
+      "alt": "Frontier algebraic physics and information markets showing noncommutative quantum Wasserstein risk bounds, Blahut-Arimoto rational inattention capacity, Curie-Weiss collective herding magnetization and Fomin-Zelevinsky A2 cluster positivity",
+      "caption": "Live native C++20 outputs across four frontier instruments: noncommutative quantum Wasserstein Fuchs–van de Graaf bounds, Blahut–Arimoto rational-inattention channel capacity, Curie–Weiss pitchfork herding bifurcation, and Fomin–Zelevinsky A2 pentagon cluster positivity. Noetarium calculation.",
+      "placement": "Article"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-26-noetarium-unifies-alignment-markets-quantum-transport-and-rational-inattention.html",
+  "notes": "Public PNG returned HTTP 200 on 26 December 2026 and matches local archived asset byte for byte."
+}

@@ -1,0 +1,25 @@
+# Noetarium Maps Non-Ergodic Wealth, Interbank Cascades and Bilateral Trade Limits
+
+**Summary:** A coin toss that pays +50% on heads and loses 40% on tails grows in expected value yet drives almost every individual player to ruin. Noetarium’s new algebraic-economics modules quantify non-ergodic leverage, complete-lattice interbank defaults, Divisia price-index curvature and exact mechanism-design limits.
+
+**26 December 2026**
+
+Flip a fair coin repeatedly: heads multiplies your wealth by 1.5, tails multiplies it by 0.6. Averaged across a huge ensemble of parallel players, wealth grows by 5% every round (`ln(1.05) > 0`). Track any single trajectory through time, however, and a head followed by a tail leaves `1.5 × 0.6 = 0.90` — a negative time-average growth rate (`(1/2) ln(0.90) < 0`) that drives almost every player to ruin.
+
+In [Noetarium’s ergodicity-economics module](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/a46d98af802e121e1f25602b8a84d8aa17f4059d/foundations/klimax/ergodicity_time_average/include/klimax/ergodicity_time_average.hpp), staking the exact Kelly optimal fraction `f* = (r_up - r_dn) / (2 r_up r_dn) = 1/4` converts full-stake decay into positive multiplicative compounding `(9/8)(9/10) = 81/80 > 1`, certified by 35 Lean theorems in `ErgodicityAndContractLaws.lean`.
+
+Networked balance sheets exhibit a similarly sharp amplification when liquidity tightens. In `ploke::eisenberg_noe_lattice` and `economics::interbank_clearing_lattice`, four banks linked in a 50%-interbank cycle with nominal liabilities of 10 each suffer a single cash shock at Bank 0 (`e0 = 1`, initial shortfall `4`). Knaster–Tarski greatest and least fixed-point iteration converges to the exact unique rational clearing vector `(86/15, 118/15, 134/15, 142/15)`, pulling all four banks into default and doubling aggregate shortfall to exactly `8.0` — an exact `2.0x` contagion multiplier.
+
+![Algebraic economics and mechanism limits showing non-ergodic Kelly leverage, Eisenberg-Noe interbank cascades, Singh-Vives Cournot-Bertrand profit reversal and Myerson-Satterthwaite bilateral trade bounds](https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/a46d98af802e121e1f25602b8a84d8aa17f4059d/docs/news/assets/2026-12-26-ergodicity-eisenberg-divisia-myerson-satterthwaite.png)
+
+*Live native C++20 outputs across four algebraic-economics instruments: non-ergodic time-average vs ensemble growth, Eisenberg–Noe complete-lattice interbank shortfall, Singh–Vives oligopoly profit reversal across substitutes and complements, and Myerson–Satterthwaite virtual-surplus budget feasibility. Noetarium calculation.*
+
+Price indices also carry hidden geometry. [Noetarium’s Divisia gauge module](https://github.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/blob/a46d98af802e121e1f25602b8a84d8aa17f4059d/foundations/phainein/divisia_gauge_curvature/include/phainein/divisia_gauge_curvature.hpp) formalizes Malaney–Weinstein inflation holonomy: whenever expenditure shares co-vary with relative log-prices around a closed cycle, the line integral of the Divisia connection `A = w dx1 + (1-w) dx2` fails to return to zero and equals the exact Stokes 2-form curvature flux `dw dx` (`0.20` at `dw = 0.25, dx = 0.80`), remaining invariant under arbitrary numeraire inflation shifts while vanishing identically in the flat Cobb–Douglas constant-share limit.
+
+Companion modules map exact boundaries in strategic trade and market competition. In `hermeneia::cournot_bertrand_duality`, Singh–Vives duopoly competition yields lower prices and higher output under Bertrand price competition for all nonzero differentiation `gamma`, yet equilibrium profit differences obey the exact cubic identity `2 M^2 gamma^3 / ((1+gamma)(4-gamma^2)^2)` — reversing sign for complements (`gamma < 0`), where Bertrand competition Pareto-dominates Cournot for both firms and consumers (`69.12 > 64.0` at `gamma = -0.5`).
+
+In `hermeneia::myerson_satterthwaite_trade`, independent `Uniform[0,1]` bilateral trade proves that first-best Vickrey–Clarke–Groves efficiency runs an exact `-1/6` budget deficit, while virtual-surplus budget balance factorizes cleanly as `(4 delta - 1)(1 - delta)^2 / 6`. Budget feasibility first turns nonnegative at the Chatterjee–Samuelson threshold `delta* = 1/4`, achieving `9/64` expected surplus (`27/32 = 84.375%` of first-best) with an unavoidable `5/32` deadweight cost of private information. Additional modules extend these exact bounds to algorithmic limited-liability contracts (`18/13` nonlinear-over-linear gain), Ausubel budget-clinching auctions (`4(1 + ln(3/2))` revenue curing VCG budget violations), rough Heston fractional Volterra skew (`tau^(H-1/2)`), and Debreu–Dierker Walrasian cusp bifurcations preserving universal index sum `+1`.
+
+**Author:** Wanhong Huang  
+**Editor:** Wanhong Huang  
+**Contact:** [huangwanhong@serendip.ngo](mailto:huangwanhong@serendip.ngo)
