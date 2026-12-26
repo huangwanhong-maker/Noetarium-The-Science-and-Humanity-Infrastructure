@@ -1,8 +1,8 @@
 # Noetarium Meta-Foundations Workbench (Port 9310)
 
-Zero-CDN interactive scientific instrument powered directly by the compiled native C++20 Meta-Foundations engine (`build/meta-foundations-lab/meta_engine`), spanning **288 (`2 × 12^2`) pure header-only C++20 modules** across `phainein`, `ploke`, `klimax`, `hermeneia`, `economics`, `markets`, and `urban-science`, certified by **2,600 pure-Init Lean 4.36.0 theorems** (77 standalone proof libraries) and **1,425 SymPy exact symbolic parity checks**.
+Zero-CDN interactive scientific instrument powered directly by the compiled native C++20 Meta-Foundations engine (`build/meta-foundations-lab/meta_engine`), spanning **320 (`10 × 32`) pure header-only C++20 modules** across `phainein`, `ploke`, `klimax`, `hermeneia`, `economics`, `markets`, and `urban-science`, certified by **2,900 pure-Init Lean 4.36.0 theorems** (86 standalone proof libraries) and **1,585 SymPy exact symbolic parity checks**.
 
-## One Hundred Forty-Four (`12^2`) Interactive Rooms
+## One Hundred Sixty (`160`) Interactive Rooms
 
 ### Waves A–C (Rooms 1–8): Four Universal Formalisms, Value Gauge & Urban Field Physics
 1. **Four Formalisms & Chomsky (`/api/rosetta-generativity`)**: 17-fiber `IndProMCFState`, 4×4 direct compilation matrix, star-hub amplification & triangle 2-cocycles, `L2^open` non-Abelian parse commutators & clock-reparametrization invariance, UV$\to$IR RG energy-export conservation, CRT mod-30030, and strict 8-tier Extended Chomsky classification.
@@ -184,6 +184,24 @@ Zero-CDN interactive scientific instrument powered directly by the compiled nati
 143. **Compressed Sensing L1 (`/api/sparse-urban-sensor-l1-recovery`)**: Mercedes-Benz Equiangular Tight Frame achieving Welch coherence $\mu = 1/2$, Nullspace Property, and zero-error $\ell_1$ Basis Pursuit vs $\ell_2$ leakage.
 144. **Hotelling Linear City (`/api/hotelling-linear-city-pricing`)**: d'Aspremont–Gabszewicz–Thisse quadratic-transport maximal differentiation SPE ($a^*=0$) with exact $4.0\times$ consumer transport Price of Anarchy over $a_{\mathrm{soc}} = 1/4$.
 
+### Phase IV Waves BT–CA (Rooms 145–160, 320-Module / 2,900-Theorem Milestone): Vasicek OU, Kirchhoff Matrix-Tree, Kalman Riccati, Akerlof Lemons, PageRank, Goodwin Cycle, Blackwell Garbling, Tiebout KL, Laguerre OT, Kaldor-Brusselator Hopf, Kelly-Shannon, Airport Shapley, Menger Cuts, Swift-Hohenberg, Markowitz Two-Fund & Coase Bargaining
+145. **Vasicek OU Yield Curve (`/api/vasicek-yield-curve-spectral`)**: Ornstein–Uhlenbeck Fokker–Planck spectrum $\lambda_n = n\theta$ and exact Vasicek affine zero-coupon bond pricing certifying Riccati ODE residuals and convexity discount $R_\infty = \bar{r} - \sigma^2/(2\theta^2)$.
+146. **Kirchhoff Matrix-Tree (`/api/spanning-tree-grid-redundancy`)**: Exact Kirchhoff Matrix-Tree determinant $\det(L_{\mathrm{red}}) = 4(1+w)(1+c)$ verified against all 16 spanning trees of $K_4$ (Cayley 16), chord criticality $w/(1+w)$, and Foster sum $n-1=3$.
+147. **Kalman Riccati Nowcast (`/api/kalman-macro-nowcasting-riccati`)**: Exact unique positive scalar DARE root $P^*$, optimal steady-state Kalman gain $K^*$, noise filtering percentage, and guaranteed closed-loop contraction $|a(1-K^*)|<1$.
+148. **Akerlof Lemons Market (`/api/adverse-selection-lemons-collapse`)**: Exact adverse-selection unraveling fixed point $p^* = \min(1, \alpha q_0/(2-\alpha))$, critical full-trade threshold $\alpha_c = 2/(1+q_0)$, and total collapse at $q_0=0, \alpha<2$.
+149. **PageRank Transit Hub (`/api/pagerank-transit-hub-centrality`)**: Closed-form Perron–Frobenius teleported PageRank centrality on a 4-station urban hub matching power iteration, Dobrushin contraction $1-\alpha$, and hub concentration to $4/9$.
+150. **Goodwin Cycle Invariant (`/api/goodwin-growth-cycle-invariant`)**: Canonical log-coordinate symplectic Störmer–Verlet integration of Goodwin–Lotka–Volterra employment/wage-share cycles conserving non-quadratic Hamiltonian $H(u,v)$.
+151. **Blackwell Garbling Order (`/api/blackwell-information-dominance`)**: Exact binary-symmetric Blackwell statistical experiment garbling $Q = GP$, zonoid determinant contraction $(1-2\epsilon)$, Bayes value dominance, and mutual-information DPI.
+152. **Tiebout Fiscal Sorting (`/api/tiebout-jurisdiction-sorting`)**: Strict Pareto dominance of Tiebout foot-voting jurisdictions over unified Samuelson pooling for both taste groups with exact aggregate dividend $\bar{\theta}\,D_{\mathrm{KL}}(p_\theta\|\mathrm{Unif})$.
+153. **Laguerre Power Cells (`/api/laguerre-service-catchment`)**: Exact 1D Kantorovich–Laguerre dual potentials $w^* = 8(q-4)$ hitting 3-hub service capacity quotas with zero radical-axis error and exact quadratic commute excess over unweighted Voronoi.
+154. **Kaldor–Brusselator Hopf (`/api/kaldor-hopf-business-cycle`)**: Exact Brusselator supercritical Hopf onset $b_c = 1 + a^2$, Jacobian trace/determinant audit, and live RK4 emergence of self-sustaining Kaldor business cycles.
+155. **Kelly–Shannon Side Info (`/api/value-of-side-information-kelly`)**: Exact 1-for-1 equality $\Delta g^* = g^*(X\mid Y) - g^*(X) = I(X;Y)$ turning every Shannon bit of forecast mutual information into log2-wealth growth rate.
+156. **Airport Runway Shapley (`/api/airport-runway-cost-sharing`)**: Littlechild–Owen $O(n)$ nested Shapley charges matching all $4!=24$ marginal permutations, exact budget efficiency, and zero blocking coalitions across all 15 coalitions.
+157. **Menger Corridor Cuts (`/api/k-disjoint-corridor-redundancy`)**: Exact 6-node Edmonds–Karp edge-disjoint path and residual min-cut duality (gap $=0$) quantifying lateral cross-tie rerouting gains across staggered corridor faults.
+158. **Swift–Hohenberg City (`/api/urban-polycentric-pattern-scale`)**: Exact dispersion $\sigma(k) = r - (k^2 - k_0^2)^2$, polycentric subcenter spacing $\lambda^* = 2\pi/k_0$, universal $1/\sqrt{3}$ Eckhaus stability band, and Lyapunov drop $-r^2/6$.
+159. **Markowitz Two-Fund (`/api/markowitz-two-fund-separation`)**: Exact 2-asset Merton hyperbola $(A,B,C,\Delta)$, GMV asset dominance, Max-Sharpe Tangency KKT solution, Two-Fund Separation, and Capital Market Line risk reduction.
+160. **Coase Property Rights (`/api/coase-externality-property-rights`)**: Exact Coase Theorem output invariance ($q_P=q_V=q^*=q_{\mathrm{Pigou}}$ at $\kappa=0$), 50/50 Nash transfers, and exact transaction-cost invariance wedge $2\kappa/b$.
+
 ## Quick Start & Full Verification
 
 ```bash
@@ -191,12 +209,12 @@ Zero-CDN interactive scientific instrument powered directly by the compiled nati
 python3 applications/meta-foundations-lab/serve.py --port 9310
 # Open http://127.0.0.1:9310
 
-# Run full Dodeca-144 verification gate (77 Lean libs / 2,600 thms + header purity + 1,425 SymPy + 144 E2E)
-python3 api/tests/verify_dodeca144.py
+# Run full Phase IV 320-module verification gate (86 Lean libs / 2,900 thms + header purity + 1,585 SymPy + 160 E2E)
+python3 api/tests/verify_phase4_320.py
 
-# Run full 1,425-check SymPy exact symbolic parity suite
+# Run full 1,585-check SymPy exact symbolic parity suite
 python3 api/tests/check_foundational_econ_urban.py
 
-# Run 144-room end-to-end HTTP + zero-CDN + SHA-256 seal test
+# Run 160-room end-to-end HTTP + zero-CDN + SHA-256 seal test
 python3 applications/meta-foundations-lab/tests/test_workbench.py
 ```

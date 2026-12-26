@@ -184,6 +184,10 @@ ploke_module(tropical_eigen_maxplus_sync)
 ploke_module(graph_cut_maxflow_mincut)
 
 ploke_module(cellular_automata_conservation)
+ploke_module(laplacian_kirchhoff_spanning)
+ploke_module(pagerank_perron_frobenius)
+ploke_module(voronoi_power_laguerre)
+ploke_module(menger_connectivity_paths)
 
 if(PLOKE_CHECKS AND TARGET ploke::lean_field AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/lean_field/tests/check_bv_dirac_invariants.cpp)
   calx_add_check(check_ploke_bv_dirac_invariants

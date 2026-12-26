@@ -1,0 +1,42 @@
+{
+  "title": "Noetarium Reaches 288 Pure C++20 Modules, 2,600 Lean Theorems and 144 Live Instruments",
+  "slug": "noetarium-reaches-288-modules-2600-lean-theorems-and-144-live-instruments",
+  "date": "2026-12-26",
+  "summary": "When two retail stores compete along a linear city under quadratic travel costs, strategic pricing drives them to opposite endpoints and quadruples commuter travel distance. Noetarium’s Dodeca-144 release adds 32 pure C++20 modules and 300 machine-checked Lean theorems spanning first-passage default barriers, Forman Morse watersheds, 2-Wasserstein barycenters, stochastic resonance and cellular-automata traffic.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/f8c53512ebb2fe27fbe75da1efaa2e3af1f1de37/docs/news/assets/2026-12-26-dodeca144-fpt-barycenter-maxflow-hotelling.png",
+  "cover_image_local_path": "assets/2026-12-26-dodeca144-fpt-barycenter-maxflow-hotelling.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Phase III Dodeca-144 expansion (288 modules, 144 rooms, 77 Lean libraries = 2,600 theorems, 1,425 SymPy checks): inverse Gaussian first-passage default barriers, Forman discrete Morse watersheds, Renyi tail divergence, Gale-Shapley vs Boston school choice, max-plus rail sync, Boltzmann kinetic wealth H-theorem, 2-Wasserstein multimodal barycenters, Rubinstein bargaining, Edmonds-Karp evacuation max-flow/min-cut, stochastic resonance, Hedge minimax Nash, Spence-Cho-Kreps signaling, Nagel-Schreckenberg traffic CA, Jarzynski thermodynamic length, compressed sensing L1 and Hotelling linear-city competition.",
+  "source_branch": "main",
+  "previous_reviewed_commit": "d74d3efa08adc8b0d80cbd5a45b580dbe917b27b",
+  "reviewed_commit": "f8c53512ebb2fe27fbe75da1efaa2e3af1f1de37",
+  "covered_commits": [
+    "f8c53512ebb2fe27fbe75da1efaa2e3af1f1de37"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "docs/news/assets/2026-12-26-dodeca144-fpt-barycenter-maxflow-hotelling.png",
+      "source_revision": "f8c53512ebb2fe27fbe75da1efaa2e3af1f1de37",
+      "sha256": "64109ec71ccc5469fa6a7cf2a75e20c785a92553f4cff5d24b2167e0a1caee20",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/f8c53512ebb2fe27fbe75da1efaa2e3af1f1de37/docs/news/assets/2026-12-26-dodeca144-fpt-barycenter-maxflow-hotelling.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 522341,
+      "url_verified_on": "2026-12-26",
+      "width": 2970,
+      "height": 1803,
+      "local_path": "assets/2026-12-26-dodeca144-fpt-barycenter-maxflow-hotelling.png",
+      "alt": "Noetarium Dodeca-144 live native C++20 outputs showing stochastic resonance bell curves, 2-Wasserstein barycenters vs mixture blurring, Nagel-Schreckenberg traffic fundamental diagrams and Hotelling linear-city 4x Price of Anarchy",
+      "caption": "Live native C++20 outputs across four Dodeca-144 instruments: Benzi–McNamara–Wiesenfeld stochastic resonance peaking at D* = dV/2, Agueh–Carlier 2-Wasserstein barycenter dispersion vs blurred linear mixtures, Nagel–Schreckenberg cellular-automaton triangular flux, and d’Aspremont–Gabszewicz–Thisse Hotelling linear-city differentiation. Noetarium calculation.",
+      "placement": "Article"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-26-noetarium-reaches-288-modules-2600-lean-theorems-and-144-live-instruments.html",
+  "notes": "Public PNG returned HTTP 200 on 26 December 2026 and matches local archived asset byte for byte."
+}

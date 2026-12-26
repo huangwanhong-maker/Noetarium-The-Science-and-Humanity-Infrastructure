@@ -217,3 +217,11 @@ klimax_module(boltzmann_kinetic_h_theorem)
 klimax_module(stochastic_resonance_kramers)
 
 klimax_module(jarzynski_crooks_work_bounds)
+
+klimax_module(ornstein_uhlenbeck_spectral)
+
+klimax_module(lotka_volterra_hamiltonian)
+
+klimax_module(brusselator_hopf_bifurcation)
+
+klimax_module(swift_hohenberg_pattern)

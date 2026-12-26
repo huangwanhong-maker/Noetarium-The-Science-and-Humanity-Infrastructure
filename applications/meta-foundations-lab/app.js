@@ -2193,6 +2193,237 @@ const ROOMS = {
       { key: "quadratic_transport_t", label: "Transport Coefficient t", min: 4.0, max: 36.0, step: 4.0 },
     ],
   },
+  vasicek: {
+    title: "145. Vasicek Affine Yield Curve & OU Spectral Gap",
+    note: "Solves the Ornstein-Uhlenbeck Fokker-Planck spectrum lambda_n = n*theta and exact Vasicek zero-coupon affine bond pricing P(0,T) = A(T)exp(-B(T)r0), certifying Riccati ODE residuals and long-end convexity asymptote R_inf = r_bar - sigma^2/(2*theta^2).",
+    endpoint: "/api/vasicek-yield-curve-spectral",
+    defaults: { short_rate_r0: 0.03, mean_rate_rbar: 0.06, reversion_theta: 0.5, rate_vol_sigma: 0.04, maturity_T: 10.0 },
+    presets: [
+      { label: "Upward Normal Curve (r0=3%, rbar=6%)", values: { short_rate_r0: 0.03, mean_rate_rbar: 0.06, reversion_theta: 0.5, rate_vol_sigma: 0.04, maturity_T: 10.0 } },
+      { label: "Inverted Curve (r0=9%, rbar=4%)", values: { short_rate_r0: 0.09, mean_rate_rbar: 0.04, reversion_theta: 0.5, rate_vol_sigma: 0.04, maturity_T: 10.0 } },
+    ],
+    controls: [
+      { key: "short_rate_r0", label: "Short Rate r0", min: 0.01, max: 0.12, step: 0.01 },
+      { key: "mean_rate_rbar", label: "Long-Run Mean r_bar", min: 0.02, max: 0.10, step: 0.01 },
+      { key: "reversion_theta", label: "Mean Reversion theta", min: 0.2, max: 1.5, step: 0.1 },
+      { key: "rate_vol_sigma", label: "Rate Volatility sigma", min: 0.01, max: 0.10, step: 0.01 },
+    ],
+  },
+  kirchtree: {
+    title: "146. Kirchhoff Matrix-Tree Spanning-Tree Grid Redundancy",
+    note: "Certifies Kirchhoff's exact Matrix-Tree Theorem det(L_red) = 4(1+w)(1+c) by exhaustive 16-tree enumeration on K4 (Cayley 16 at w=c=1), exact chord criticality p_w = w/(1+w), and Foster's n-1=3 inclusion-probability conservation.",
+    endpoint: "/api/spanning-tree-grid-redundancy",
+    defaults: { main_chord_conductance: 1.0, cross_chord_conductance: 1.0 },
+    presets: [
+      { label: "Complete K4 Grid (Cayley tau=16)", values: { main_chord_conductance: 1.0, cross_chord_conductance: 1.0 } },
+      { label: "Single-Chord Diamond (tau=8)", values: { main_chord_conductance: 1.0, cross_chord_conductance: 0.0 } },
+    ],
+    controls: [
+      { key: "main_chord_conductance", label: "Main Chord Weight w", min: 0.0, max: 4.0, step: 0.25 },
+      { key: "cross_chord_conductance", label: "Cross Chord Weight c", min: 0.0, max: 4.0, step: 0.25 },
+    ],
+  },
+  kalmanric: {
+    title: "147. Steady-State Kalman Filter & Discrete Riccati Nowcasting",
+    note: "Computes the exact unique stabilizing positive root P* of the scalar Discrete Algebraic Riccati Equation, steady-state Kalman weight K* = P*/(P*+R), optimal noise filtering percentage, and guaranteed closed-loop contraction |a(1-K*)| < 1.",
+    endpoint: "/api/kalman-macro-nowcasting-riccati",
+    defaults: { gdp_persistence_a: 0.8, shock_variance_Q: 1.0, survey_noise_R: 2.0 },
+    presets: [
+      { label: "Canonical Macro AR(1) (a=0.8, Q=1, R=2)", values: { gdp_persistence_a: 0.8, shock_variance_Q: 1.0, survey_noise_R: 2.0 } },
+      { label: "Random-Walk GDP (a=1.0, High Noise R=5)", values: { gdp_persistence_a: 1.0, shock_variance_Q: 1.0, survey_noise_R: 5.0 } },
+    ],
+    controls: [
+      { key: "gdp_persistence_a", label: "GDP Persistence a", min: 0.2, max: 1.1, step: 0.1 },
+      { key: "shock_variance_Q", label: "Process Shock Q", min: 0.25, max: 4.0, step: 0.25 },
+      { key: "survey_noise_R", label: "Survey Noise R", min: 0.25, max: 6.0, step: 0.25 },
+    ],
+  },
+  lemons: {
+    title: "148. Akerlof Lemons Market Unraveling & Quality Floors",
+    note: "Solves the exact adverse-selection fixed point p* = min(1, alpha*q0/(2-alpha)) and full-trade threshold alpha_c = 2/(1+q0), demonstrating total market collapse at q0=0, alpha<2 vs partial survival rescued by minimum quality certification.",
+    endpoint: "/api/adverse-selection-lemons-collapse",
+    defaults: { buyer_valuation_alpha: 1.5, minimum_quality_floor: 0.2 },
+    presets: [
+      { label: "Partial Survival (alpha=1.5, floor=0.2)", values: { buyer_valuation_alpha: 1.5, minimum_quality_floor: 0.2 } },
+      { label: "Total Akerlof Collapse (alpha=1.5, floor=0)", values: { buyer_valuation_alpha: 1.5, minimum_quality_floor: 0.0 } },
+    ],
+    controls: [
+      { key: "buyer_valuation_alpha", label: "Buyer Valuation Ratio alpha", min: 1.1, max: 2.4, step: 0.05 },
+      { key: "minimum_quality_floor", label: "Minimum Quality Floor q0", min: 0.0, max: 0.45, step: 0.05 },
+    ],
+  },
+  pagerank: {
+    title: "149. Perron-Frobenius PageRank Urban Transit Hub Centrality",
+    note: "Computes exact closed-form teleported stationary centrality pi = G^T pi on a 4-station directed urban hub network, certifying exact agreement with power iteration, Dobrushin ergodicity contraction 1-alpha, and hub dominance growth to 4/9.",
+    endpoint: "/api/pagerank-transit-hub-centrality",
+    defaults: { transfer_damping_alpha: 0.8 },
+    presets: [
+      { label: "Standard Damping (alpha=0.80)", values: { transfer_damping_alpha: 0.8 } },
+      { label: "Strong Hub Concentration (alpha=0.95)", values: { transfer_damping_alpha: 0.95 } },
+    ],
+    controls: [
+      { key: "transfer_damping_alpha", label: "Transfer Damping alpha", min: 0.1, max: 0.95, step: 0.05 },
+    ],
+  },
+  goodwinlv: {
+    title: "150. Goodwin Class-Struggle Growth Cycle & Lotka-Volterra Invariant",
+    note: "Integrates the conservative Goodwin-Lotka-Volterra employment/wage-share oscillator in canonical log-coordinates via symplectic Stormer-Verlet, conserving the exact non-quadratic Hamiltonian H(u,v) = delta*u - gamma*ln(u) + beta*v - alpha*ln(v).",
+    endpoint: "/api/goodwin-growth-cycle-invariant",
+    defaults: { profit_growth_alpha: 1.0, wage_drag_beta: 1.0, wage_decay_gamma: 1.0, phillips_slope_delta: 1.0, initial_boom_amp: 0.4 },
+    presets: [
+      { label: "Canonical Symmetric Cycle (amp=0.4)", values: { profit_growth_alpha: 1.0, wage_drag_beta: 1.0, wage_decay_gamma: 1.0, phillips_slope_delta: 1.0, initial_boom_amp: 0.4 } },
+      { label: "Large-Amplitude Boom-Bust (amp=0.75)", values: { profit_growth_alpha: 1.2, wage_drag_beta: 1.0, wage_decay_gamma: 0.9, phillips_slope_delta: 1.0, initial_boom_amp: 0.75 } },
+    ],
+    controls: [
+      { key: "initial_boom_amp", label: "Initial Boom Amplitude", min: 0.1, max: 0.8, step: 0.05 },
+      { key: "profit_growth_alpha", label: "Profit Growth alpha", min: 0.5, max: 2.0, step: 0.1 },
+      { key: "wage_decay_gamma", label: "Wage Decay gamma", min: 0.5, max: 2.0, step: 0.1 },
+    ],
+  },
+  blackwell: {
+    title: "151. Blackwell Garbling Informativeness & Decision-Value Dominance",
+    note: "Certifies Blackwell's 1953 statistical experiment order Q = G(eps)*P(p): exact matrix garbling factorization, zonoid determinant contraction (1-2*eps), Bayes decision-value monotonicity, and Shannon mutual-information Data Processing Inequality.",
+    endpoint: "/api/blackwell-information-dominance",
+    defaults: { signal_error_p: 0.10, disclosure_noise_eps: 0.20 },
+    presets: [
+      { label: "Partial Disclosure Garbling (p=0.1, eps=0.2)", values: { signal_error_p: 0.10, disclosure_noise_eps: 0.20 } },
+      { label: "Near-Uninformative Noise (eps=0.45)", values: { signal_error_p: 0.10, disclosure_noise_eps: 0.45 } },
+    ],
+    controls: [
+      { key: "signal_error_p", label: "Base Signal Error p", min: 0.05, max: 0.40, step: 0.05 },
+      { key: "disclosure_noise_eps", label: "Garbling Noise eps", min: 0.00, max: 0.50, step: 0.05 },
+    ],
+  },
+  tiebout: {
+    title: "152. Tiebout Foot-Voting Fiscal Sorting & KL Welfare Dividend",
+    note: "Proves Tiebout residential sorting into specialized public-good jurisdictions strictly Pareto-dominates a unified Samuelson city for BOTH high- and low-demand groups, with exact aggregate gain equal to theta_bar * D_KL(p_theta || Uniform).",
+    endpoint: "/api/tiebout-jurisdiction-sorting",
+    defaults: { high_demand_taste: 12.0, low_demand_taste: 4.0, public_good_cost: 1.0 },
+    presets: [
+      { label: "3:1 Preference Divergence (12 vs 4)", values: { high_demand_taste: 12.0, low_demand_taste: 4.0, public_good_cost: 1.0 } },
+      { label: "Extreme Polarized Tastes (24 vs 4)", values: { high_demand_taste: 24.0, low_demand_taste: 4.0, public_good_cost: 1.0 } },
+    ],
+    controls: [
+      { key: "high_demand_taste", label: "High-Demand Taste tH", min: 4.0, max: 28.0, step: 2.0 },
+      { key: "low_demand_taste", label: "Low-Demand Taste tL", min: 2.0, max: 10.0, step: 1.0 },
+    ],
+  },
+  laguerre: {
+    title: "153. Semi-Discrete Optimal Transport Laguerre Service Catchment",
+    note: "Computes exact Kantorovich-Laguerre dual potentials w* = 8(q - 4) balancing 3 urban service hubs to exact capacity quotas on [0,12], verifying zero radical-axis power-distance tie error and exact quadratic commute cost excess over unweighted Voronoi.",
+    endpoint: "/api/laguerre-service-catchment",
+    defaults: { west_hub_quota: 5.0, east_hub_quota: 3.0 },
+    presets: [
+      { label: "Capacity-Shifted Quotas (5, 4, 3)", values: { west_hub_quota: 5.0, east_hub_quota: 3.0 } },
+      { label: "Unweighted Voronoi Min (4, 4, 4)", values: { west_hub_quota: 4.0, east_hub_quota: 4.0 } },
+    ],
+    controls: [
+      { key: "west_hub_quota", label: "West Hub Quota q0", min: 1.5, max: 6.5, step: 0.5 },
+      { key: "east_hub_quota", label: "East Hub Quota q2", min: 1.5, max: 6.5, step: 0.5 },
+    ],
+  },
+  brusselhopf: {
+    title: "154. Kaldor-Brusselator Supercritical Hopf Business Cycle",
+    note: "Audits the exact nonlinear Brusselator / Kaldor accelerator Hopf threshold b_c = 1 + a^2, Jacobian trace b - 1 - a^2, determinant a^2, onset frequency omega_0 = a, and live RK4 emergence of self-sustaining endogenous economic limit cycles.",
+    endpoint: "/api/kaldor-hopf-business-cycle",
+    defaults: { baseline_output_a: 1.0, accelerator_b: 2.5 },
+    presets: [
+      { label: "Supercritical Limit Cycle (a=1, b=2.5 > 2)", values: { baseline_output_a: 1.0, accelerator_b: 2.5 } },
+      { label: "Damped Subcritical Focus (a=1, b=1.4 < 2)", values: { baseline_output_a: 1.0, accelerator_b: 1.4 } },
+    ],
+    controls: [
+      { key: "baseline_output_a", label: "Baseline Drive a", min: 0.6, max: 1.8, step: 0.1 },
+      { key: "accelerator_b", label: "Accelerator Drive b", min: 0.8, max: 4.5, step: 0.1 },
+    ],
+  },
+  kellymi: {
+    title: "155. Kelly-Shannon Exact Mutual Information Value of Side Info",
+    note: "Certifies Kelly's (1956) and Cover-Thomas's exact 1-for-1 identity Delta g* = g*(X|Y) - g*(X) == I(X;Y) bits/round: every Shannon bit of forecast mutual information converts without loss into exponential log2-wealth compounding speed.",
+    endpoint: "/api/value-of-side-information-kelly",
+    defaults: { event_prior_p: 0.5, forecast_error_q: 0.1 },
+    presets: [
+      { label: "Sharp Forecast (p=0.5, q=0.10)", values: { event_prior_p: 0.5, forecast_error_q: 0.1 } },
+      { label: "Noisy Forecast (p=0.5, q=0.35)", values: { event_prior_p: 0.5, forecast_error_q: 0.35 } },
+    ],
+    controls: [
+      { key: "event_prior_p", label: "Event Prior p", min: 0.1, max: 0.9, step: 0.05 },
+      { key: "forecast_error_q", label: "Forecast Error q", min: 0.02, max: 0.50, step: 0.02 },
+    ],
+  },
+  airportshap: {
+    title: "156. Littlechild-Owen Airport Runway Shapley Cost Sharing",
+    note: "Computes exact O(n) nested-cost Shapley charges for 4 aircraft classes, verifying 0.0000 discrepancy against all 4!=24 marginal-contribution permutations, exact budget balance sum phi_i = c3, and Core stability across all 15 coalitions.",
+    endpoint: "/api/airport-runway-cost-sharing",
+    defaults: { commuter_cost: 12.0, regional_cost: 24.0, narrowbody_cost: 36.0, widebody_cost: 60.0 },
+    presets: [
+      { label: "Canonical 4-Class Hub (12, 24, 36, 60)", values: { commuter_cost: 12.0, regional_cost: 24.0, narrowbody_cost: 36.0, widebody_cost: 60.0 } },
+      { label: "Heavy Widebody Extension (12, 24, 36, 96)", values: { commuter_cost: 12.0, regional_cost: 24.0, narrowbody_cost: 36.0, widebody_cost: 96.0 } },
+    ],
+    controls: [
+      { key: "commuter_cost", label: "Commuter Cost c0", min: 4.0, max: 20.0, step: 2.0 },
+      { key: "narrowbody_cost", label: "Narrowbody Cost c2", min: 24.0, max: 48.0, step: 4.0 },
+      { key: "widebody_cost", label: "Widebody Cost c3", min: 48.0, max: 108.0, step: 6.0 },
+    ],
+  },
+  mengerpath: {
+    title: "157. Menger k-Disjoint Corridor Redundancy & Cross-Tie Rerouting",
+    note: "Executes exact 6-node Edmonds-Karp unit-capacity max-flow & residual min-cut duality (gap == 0), proving lateral cross-ties rescue staggered opposite-side corridor faults to maintain N-1 and N-2 metropolitan throughput resilience.",
+    endpoint: "/api/k-disjoint-corridor-redundancy",
+    defaults: { trunks: 4, cross_ties: 2, staggered_faults: 2, capacity_per_corridor_kph: 12.0 },
+    presets: [
+      { label: "Cross-Tie Rescue (4 Trunks, 2 Ties, 2 Faults)", values: { trunks: 4, cross_ties: 2, staggered_faults: 2, capacity_per_corridor_kph: 12.0 } },
+      { label: "Isolated Trunks (0 Ties, 2 Faults -> 2 Left)", values: { trunks: 4, cross_ties: 0, staggered_faults: 2, capacity_per_corridor_kph: 12.0 } },
+    ],
+    controls: [
+      { key: "trunks", label: "Parallel Trunks k", min: 2, max: 4, step: 1 },
+      { key: "cross_ties", label: "Lateral Cross-Ties", min: 0, max: 3, step: 1 },
+      { key: "staggered_faults", label: "Staggered Faults f", min: 0, max: 3, step: 1 },
+    ],
+  },
+  swifthoh: {
+    title: "158. Swift-Hohenberg Polycentric Urban Pattern Morphogenesis",
+    note: "Computes exact Swift-Hohenberg dispersion sigma(k) = r - (k^2 - k0^2)^2, preferred metropolitan subcenter spacing lambda* = 2*pi/k0, universal 1/sqrt(3) Eckhaus secondary stability band, and Lyapunov free-energy drop -r^2/6.",
+    endpoint: "/api/urban-polycentric-pattern-scale",
+    defaults: { agglomeration_drive_r: 0.36, preferred_wavenumber_k0: 1.5, corridor_length_km: 30.0, probe_wavenumber_k: 1.6 },
+    presets: [
+      { label: "Eckhaus-Stable Polycentric (r=0.36, k=1.6)", values: { agglomeration_drive_r: 0.36, preferred_wavenumber_k0: 1.5, corridor_length_km: 30.0, probe_wavenumber_k: 1.6 } },
+      { label: "Subcritical Monocentric (r=-0.10)", values: { agglomeration_drive_r: -0.10, preferred_wavenumber_k0: 1.5, corridor_length_km: 30.0, probe_wavenumber_k: 1.6 } },
+    ],
+    controls: [
+      { key: "agglomeration_drive_r", label: "Agglomeration Drive r", min: -0.20, max: 0.90, step: 0.04 },
+      { key: "preferred_wavenumber_k0", label: "Preferred Wavenumber k0", min: 0.8, max: 2.4, step: 0.1 },
+      { key: "probe_wavenumber_k", label: "Probe Wavenumber k", min: 0.8, max: 2.4, step: 0.1 },
+    ],
+  },
+  markowitz: {
+    title: "159. Markowitz Efficient Frontier & Two-Fund Separation",
+    note: "Computes exact analytical Merton hyperbola scalars (A, B, C, Delta), Global Minimum Variance portfolio (strictly dominating both assets), Max-Sharpe Tangency KKT solution, Two-Fund Separation weights, and Capital Market Line risk reduction.",
+    endpoint: "/api/markowitz-two-fund-separation",
+    defaults: { mu1: 0.08, mu2: 0.14, sigma1: 0.12, sigma2: 0.24, rho: 0.20, risk_free_rate: 0.03, target_return: 0.11 },
+    presets: [
+      { label: "Diversified Frontier (rho=0.20, w_GMV=6/7)", values: { mu1: 0.08, mu2: 0.14, sigma1: 0.12, sigma2: 0.24, rho: 0.20, risk_free_rate: 0.03, target_return: 0.11 } },
+      { label: "Hedged Negative Corr (rho=-0.40)", values: { mu1: 0.08, mu2: 0.14, sigma1: 0.12, sigma2: 0.24, rho: -0.40, risk_free_rate: 0.03, target_return: 0.11 } },
+    ],
+    controls: [
+      { key: "rho", label: "Asset Correlation rho", min: -0.80, max: 0.80, step: 0.10 },
+      { key: "target_return", label: "Target Return mu*", min: 0.06, max: 0.16, step: 0.01 },
+      { key: "risk_free_rate", label: "Risk-Free Rate rf", min: 0.01, max: 0.06, step: 0.01 },
+    ],
+  },
+  coasebar: {
+    title: "160. Coase Theorem Bargaining, Pigouvian Tax & Friction Wedge",
+    note: "Certifies Coase Theorem output invariance q_P == q_V == q* == q_Pigou at zero transaction cost (kappa=0), exact 50/50 Nash distributional transfer shift, and the exact friction wedge q_P - q_V = 2*kappa/b breaking property-rights invariance.",
+    endpoint: "/api/coase-externality-property-rights",
+    defaults: { benefit_intercept_a: 100.0, benefit_slope_b: 2.0, private_cost_c: 20.0, marginal_damage_d: 30.0, transaction_cost_kappa: 6.0 },
+    presets: [
+      { label: "Coasean Friction Wedge (kappa=6 -> Wedge=6)", values: { benefit_intercept_a: 100.0, benefit_slope_b: 2.0, private_cost_c: 20.0, marginal_damage_d: 30.0, transaction_cost_kappa: 6.0 } },
+      { label: "Zero-Friction Coase Invariance (kappa=0)", values: { benefit_intercept_a: 100.0, benefit_slope_b: 2.0, private_cost_c: 20.0, marginal_damage_d: 30.0, transaction_cost_kappa: 0.0 } },
+    ],
+    controls: [
+      { key: "transaction_cost_kappa", label: "Transaction Cost kappa", min: 0.0, max: 24.0, step: 2.0 },
+      { key: "marginal_damage_d", label: "Marginal Damage d", min: 10.0, max: 50.0, step: 5.0 },
+    ],
+  },
 };
 
 const FIBER_LABELS = ["grad","hol","ord","syn","pad","deg","fish","dev","mem","mod","prob","coh","ent","ep","alg","cont","coind"];
@@ -5325,6 +5556,336 @@ function renderRoomResult(room, data) {
           null, "--accent-warm"),
         `<span>Quadratic transport drives stores to endpoints (0, 1), quadrupling social travel costs.</span>`),
     ].join("");
+  } else if (room === "vasicek") {
+    const ou = data.ou;
+    kpi.innerHTML = [
+      kpiHTML("Spot Yield Y(T) / R_inf", `${fmt(ou.spot_yield_Y * 100, 2)}% / ${fmt(ou.long_rate_R_inf * 100, 2)}%`, `Spread = ${fmt(data.term_spread_bps, 1)} bps`),
+      kpiHTML("Bond Price P(0, T)", fmt(ou.bond_price_P, 4), `Duration B(T) = ${fmt(ou.B_T, 3)}`),
+      kpiHTML("Convexity Bias", `${fmt(data.convexity_bias_bps, 1)} bps`, `OU gap lam_1 = ${fmt(ou.spectral_gap_lam1, 2)}`),
+      kpiHTML("Riccati ODE Residual", fmtSci(ou.riccati_B_ode_err + ou.riccati_A_ode_err), `Stat var = ${fmtSci(ou.stationary_var)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Vasicek Spot Yield Curve Y(T) vs Conditional Mean E[r_T]", "klimax::ornstein_uhlenbeck_spectral",
+        renderLineSVG(ou.T_sweep, [
+          { ys: ou.yield_sweep, color: "--accent-forest" },
+          { ys: ou.trans_mean_sweep, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "Maturity T (Green=Vasicek Yield Y(T), Warm=OU Mean E[r_T])" }),
+        `<span class="badge ok">Vasicek Affine Certified: ${data.vasicek_curve_certified}</span>`),
+      cardHTML("Yield Curve Components (Percent Rates & Convexity Scale)", "economics::vasicek_yield_curve_spectral",
+        renderBarSVG(["r0 (%)", "Y(T) (%)", "R_inf (%)", "r_bar (%)", "Conv (bps/10)"],
+          [ou.r0 * 100, ou.spot_yield_Y * 100, ou.long_rate_R_inf * 100, ou.r_bar * 100, data.convexity_bias_bps / 10],
+          null, "--accent-forest"),
+        `<span>Affine Riccati ODEs certify exact convexity discount below long-run mean r_bar.</span>`),
+    ].join("");
+  } else if (room === "kirchtree") {
+    const k = data.kirchhoff;
+    kpi.innerHTML = [
+      kpiHTML("Spanning Trees tau(G)", fmt(k.det_reduced_L, 2), `16-Tree Err = ${fmtSci(k.matrix_tree_err)}`),
+      kpiHTML("Redundancy vs Ring", `${fmt(data.redundancy_over_ring, 2)}x`, `ln(tau) = ${fmt(k.tree_entropy_log, 3)}`),
+      kpiHTML("Chord Criticality p_w", fmt(k.prob_chord_w, 4), `R_eff(0,2) = ${fmt(k.reff_chord_w, 4)}`),
+      kpiHTML("Foster Sum sum(p_e)", fmt(k.foster_prob_sum, 4), `Err = ${fmtSci(k.foster_sum_err)} (Exact n-1=3)`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Kirchhoff Spanning-Tree Redundancy tau(w) Across Chord Conductance w", "ploke::laplacian_kirchhoff_spanning",
+        renderLineSVG(k.w_sweep, [
+          { ys: k.tau_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: k.chord_w, xLabel: "Main Chord Conductance w (Linear Matrix-Tree Growth 4(1+w)(1+c))" }),
+        `<span class="badge ok">Kirchhoff Matrix-Tree Certified: ${data.grid_redundancy_certified}</span>`),
+      cardHTML("Kirchhoff Edge Inclusion Probabilities (Foster Sum = 3.0)", "urban::spanning_tree_grid_redundancy",
+        renderBarSVG(["p_cycle", "p_chord w", "p_cross c", "R_eff(w)", "Foster/3"],
+          [k.prob_cycle_edge, k.prob_chord_w, k.prob_cross_c, k.reff_chord_w, k.foster_prob_sum / 3.0],
+          1.15, "--accent"),
+        `<span>Exact determinant det(L_red) matches all 16 spanning trees of K4 identically.</span>`),
+    ].join("");
+  } else if (room === "kalmanric") {
+    const kl = data.kalman;
+    kpi.innerHTML = [
+      kpiHTML("Steady Kalman Gain K*", fmt(kl.kalman_gain_K, 4), `Prior P* = ${fmt(kl.prior_var_P, 3)}`),
+      kpiHTML("Posterior MSE P_post", fmt(kl.posterior_var, 4), `Filtered ${fmt(data.noise_filtering_pct, 1)}% of R`),
+      kpiHTML("Closed-Loop Eig |a(1-K*)|", fmt(Math.abs(kl.closed_loop_eig), 4), `STRICT < 1 (Stable)`),
+      kpiHTML("DARE & Iter Conv Err", fmtSci(kl.dare_residual + kl.iter_conv_err), `Innov S = ${fmt(kl.innovation_var_S, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Kalman Gain K*(R) & Posterior Nowcast MSE across Noise R", "phainein::kalman_riccati_steady",
+        renderLineSVG(kl.R_sweep, [
+          { ys: kl.post_var_sweep, color: "--accent-warm" },
+          { ys: kl.gain_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: kl.obs_noise_R, xLabel: "Survey Noise R (Warm=Posterior MSE, Green=Kalman Weight K*)" }),
+        `<span class="badge ok">Kalman DARE Certified: ${data.nowcasting_certified}</span>`),
+      cardHTML("Variance Decomposition: Shock Q, Noise R, Prior P* & Post MSE", "economics::kalman_macro_nowcasting_riccati",
+        renderBarSVG(["Shock Q", "Noise R", "Prior P*", "Post MSE", "Gain K*"],
+          [kl.process_Q, kl.obs_noise_R, kl.prior_var_P, kl.posterior_var, kl.kalman_gain_K],
+          null, "--accent-forest"),
+        `<span>Steady-state Riccati filtering beats raw observations R by ${fmt(data.noise_filtering_pct, 1)}%.</span>`),
+    ].join("");
+  } else if (room === "lemons") {
+    const lm = data.lemons;
+    kpi.innerHTML = [
+      kpiHTML("Equilibrium Cutoff p*", fmt(lm.eq_cutoff_p, 4), `Full-trade alpha_c = ${fmt(lm.full_trade_alpha_c, 3)}`),
+      kpiHTML("Market Volume Traded", `${fmt(data.market_volume_pct, 1)}%`, lm.complete_collapse ? "TOTAL COLLAPSE" : (lm.full_trade_achieved ? "FULL TRADE" : "PARTIAL UNRAVEL")),
+      kpiHTML("Welfare Retained", `${fmt(data.welfare_retained_pct, 1)}%`, `DWL = ${fmt(data.deadweight_loss, 4)}`),
+      kpiHTML("Fixed-Point & Iter Err", fmtSci(lm.fixed_point_err + lm.iter_conv_err), `q0 floor = ${fmt(lm.quality_floor_q0, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Traded Volume & Welfare Efficiency across Buyer Multiplier alpha", "hermeneia::akerlof_lemons_unraveling",
+        renderLineSVG(lm.alpha_sweep, [
+          { ys: lm.traded_frac_sweep, color: "--accent-forest" },
+          { ys: lm.efficiency_sweep, color: "--accent-warm" },
+        ], { ymin: 0, ymax: 1.05, vline: lm.full_trade_alpha_c, xLabel: "Buyer Ratio alpha (Green=Volume, Warm=Efficiency, Dashed=alpha_c)" }),
+        `<span class="badge ok">Akerlof Unraveling Certified: ${data.lemons_certified}</span>`),
+      cardHTML("First-Best Surplus vs Equilibrium Welfare & Adverse-Selection DWL", "economics::adverse_selection_lemons_collapse",
+        renderBarSVG(["First-Best", "Eq Welfare", "DWL Loss", "Cutoff p*", "Vol Frac"],
+          [lm.first_best_welfare, lm.eq_welfare, lm.adverse_sel_dwl, lm.eq_cutoff_p, lm.traded_fraction],
+          null, "--accent-rose"),
+        `<span>Quality floor q0 = ${fmt(lm.quality_floor_q0, 2)} lowers full-trade threshold from 2.00 to ${fmt(lm.full_trade_alpha_c, 3)}.</span>`),
+    ].join("");
+  } else if (room === "pagerank") {
+    const pr = data.pr;
+    kpi.innerHTML = [
+      kpiHTML("Central Hub Share pi_0", `${fmt(pr.pi_exact[0] * 100, 2)}%`, `Feeder pi_3 = ${fmt(pr.pi_exact[3] * 100, 2)}%`),
+      kpiHTML("Hub Dominance pi_0/pi_3", `${fmt(pr.hub_to_feeder_ratio, 3)}x`, `Damping alpha = ${fmt(pr.damping_alpha, 2)}`),
+      kpiHTML("Dobrushin Gap 1-alpha", fmt(pr.spectral_gap_bound, 3), `Entropy H = ${fmt(pr.shannon_entropy, 3)} nats`),
+      kpiHTML("Eigen & Power Err", fmtSci(pr.eigen_residual_l1 + pr.power_conv_err), `Sum err = ${fmtSci(pr.prob_sum_err)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Central Hub pi_0 vs Peripheral Feeder pi_3 across Damping alpha", "ploke::pagerank_perron_frobenius",
+        renderLineSVG(pr.alpha_sweep, [
+          { ys: pr.hub_pi0_sweep, color: "--accent-forest" },
+          { ys: pr.feeder_pi3_sweep, color: "--accent-warm" },
+        ], { ymin: 0, ymax: 0.5, vline: pr.damping_alpha, xLabel: "Damping alpha (Green=Central Hub -> 4/9, Warm=Feeder -> 1/9)" }),
+        `<span class="badge ok">Perron-Frobenius Certified: ${data.hub_centrality_certified}</span>`),
+      cardHTML("Exact Stationary PageRank Centrality Across 4 Urban Stations", "urban::pagerank_transit_hub_centrality",
+        renderBarSVG(["Hub 0", "Ring 1", "Branch 2", "Feeder 3"],
+          pr.pi_exact, 0.5, "--accent"),
+        `<span>Exact rational formula matches power iteration to ${fmtSci(pr.power_conv_err)}.</span>`),
+    ].join("");
+  } else if (room === "goodwinlv") {
+    const lv = data.lv;
+    kpi.innerHTML = [
+      kpiHTML("Center (u*, v*)", `(${fmt(lv.u_star, 2)}, ${fmt(lv.v_star, 2)})`, `Orbit avg = (${fmt(lv.orbit_avg_u, 2)}, ${fmt(lv.orbit_avg_v, 2)})`),
+      kpiHTML("Cycle Energy H - H_min", fmt(lv.H_excess, 4), `H_init = ${fmt(lv.H_init, 3)}`),
+      kpiHTML("Symplectic H Drift", fmtSci(lv.max_H_drift), `dH/dt err = ${fmtSci(lv.dH_dt_analytic_err)}`),
+      kpiHTML("Linear Period T0", fmt(lv.linear_period_T0, 3), `Peaks: u=${fmt(lv.u_max_orbit, 2)}, v=${fmt(lv.v_max_orbit, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Symplectic Goodwin Cycle: Employment u(t) & Wage Share v(t)", "klimax::lotka_volterra_hamiltonian",
+        renderLineSVG(lv.t_sweep, [
+          { ys: lv.u_sweep, color: "--accent-forest" },
+          { ys: lv.v_sweep, color: "--accent-rose" },
+        ], { ymin: 0, xLabel: "Time t (Green=Employment u(t), Rose=Wage Share v(t))" }),
+        `<span class="badge ok">Goodwin Hamiltonian Certified: ${data.goodwin_cycle_certified}</span>`),
+      cardHTML("Equilibrium Center vs Symplectic Orbit Averages & Peaks", "economics::goodwin_growth_cycle_invariant",
+        renderBarSVG(["u*", "avg u", "max u", "v*", "avg v", "max v"],
+          [lv.u_star, lv.orbit_avg_u, lv.u_max_orbit, lv.v_star, lv.orbit_avg_v, lv.v_max_orbit],
+          null, "--accent-forest"),
+        `<span>Canonical Verlet integration preserves non-quadratic H(u,v) across the full closed orbit.</span>`),
+    ].join("");
+  } else if (room === "blackwell") {
+    const bw = data.bw;
+    kpi.innerHTML = [
+      kpiHTML("Bayes Value V(P) -> V(Q)", `${fmt(bw.bayes_value_P, 3)} -> ${fmt(bw.bayes_value_Q, 3)}`, `Retained ${fmt(data.decision_value_retained * 100, 1)}%`),
+      kpiHTML("Mutual Info I(P) -> I(Q)", `${fmt(bw.mi_bits_P, 3)} -> ${fmt(bw.mi_bits_Q, 3)} b`, `Destroyed = ${fmt(bw.mi_loss_bits, 4)} b`),
+      kpiHTML("Zonoid Det Contraction", fmt(data.zonoid_contraction_factor, 3), `det(Q)=${fmt(bw.det_zonoid_Q, 3)} <= ${fmt(bw.det_zonoid_P, 3)}`),
+      kpiHTML("Garbling Factor Err", fmtSci(bw.factorization_err), `Dominates = ${bw.blackwell_dominates}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Blackwell Decision Value V(Q) & Mutual Info I(Q) across Garbling eps", "phainein::blackwell_garbling_order",
+        renderLineSVG(bw.eps_sweep, [
+          { ys: bw.bayes_val_sweep, color: "--accent-forest" },
+          { ys: bw.mi_sweep, color: "--accent-warm" },
+        ], { ymin: 0, ymax: 1.0, vline: bw.garbling_eps, xLabel: "Garbling Noise eps (Green=Bayes Value, Warm=Mutual Info Bits)" }),
+        `<span class="badge ok">Blackwell Order Certified: ${data.blackwell_certified}</span>`),
+      cardHTML("Direct Comparison: Informative Experiment P vs Garbled Q = G*P", "economics::blackwell_information_dominance",
+        renderBarSVG(["V(P)", "V(Q)", "I(P)", "I(Q)", "det(P)", "det(Q)"],
+          [bw.bayes_value_P, bw.bayes_value_Q, bw.mi_bits_P, bw.mi_bits_Q, bw.det_zonoid_P, bw.det_zonoid_Q],
+          1.05, "--accent"),
+        `<span>Every stochastic garbling strictly contracts Bayes value, zonoid volume, and mutual info.</span>`),
+    ].join("");
+  } else if (room === "tiebout") {
+    const tb = data.tiebout;
+    kpi.innerHTML = [
+      kpiHTML("Sorting Dividend dW", `+${fmt(tb.avg_sorting_gain, 4)}`, `KL Err = ${fmtSci(tb.kl_identity_err)}`),
+      kpiHTML("Pareto Gains (H / L)", `+${fmt(tb.gain_high_type, 3)} / +${fmt(tb.gain_low_type, 3)}`, `Strict Pareto: ${tb.strict_pareto_gain}`),
+      kpiHTML("Fiscal Divergence G_H/G_L", `${fmt(data.fiscal_divergence_ratio, 2)}x`, `Mix=${fmt(tb.G_mixed, 1)}, H=${fmt(tb.G_sorted_H, 1)}, L=${fmt(tb.G_sorted_L, 1)}`),
+      kpiHTML("Taste KL Heterogeneity", fmt(data.taste_heterogeneity_kl, 4), `Samuelson err = ${fmtSci(tb.samuelson_mixed_err)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Tiebout Pareto Gains (High, Low, Mean) across High-Type Taste tH", "hermeneia::tiebout_fiscal_sorting",
+        renderLineSVG(tb.tH_sweep, [
+          { ys: tb.gain_H_sweep, color: "--accent-forest" },
+          { ys: tb.gain_L_sweep, color: "--accent-warm" },
+          { ys: tb.avg_gain_sweep, color: "--accent" },
+        ], { ymin: 0, vline: tb.taste_high, xLabel: "High Taste tH (Green=High Gain, Warm=Low Gain, Blue=KL Mean Gain)" }),
+        `<span class="badge ok">Tiebout KL Certified: ${data.tiebout_certified}</span>`),
+      cardHTML("Public-Good Levels & Exact Per-Capita Sorting Dividends", "urban::tiebout_jurisdiction_sorting",
+        renderBarSVG(["G_sorted L", "G_mixed", "G_sorted H", "Gain H", "Gain L"],
+          [tb.G_sorted_L, tb.G_mixed, tb.G_sorted_H, tb.gain_high_type, tb.gain_low_type],
+          null, "--accent-forest"),
+        `<span>Aggregate foot-voting gain equals exact KL divergence theta_bar * D_KL(p || Uniform).</span>`),
+    ].join("");
+  } else if (room === "laguerre") {
+    const lg = data.laguerre;
+    kpi.innerHTML = [
+      kpiHTML("Hub Quotas (q0,q1,q2)", `(${fmt(lg.target_q[0], 1)}, ${fmt(lg.target_q[1], 1)}, ${fmt(lg.target_q[2], 1)})`, `Match err = ${fmtSci(lg.quota_match_err)}`),
+      kpiHTML("Kantorovich Duals w*", `(${fmt(lg.dual_weights_w[0], 1)}, 0, ${fmt(lg.dual_weights_w[2], 1)})`, `Radical err = ${fmtSci(lg.radical_axis_err)}`),
+      kpiHTML("Total Commute Cost", fmt(lg.total_transport_cost, 3), `Voronoi min = ${fmt(lg.voronoi_min_cost, 1)}`),
+      kpiHTML("Rebalance Excess Cost", `+${fmt(lg.capacity_cost_excess, 3)}`, `Boundaries: ${fmt(lg.b01, 2)}, ${fmt(lg.b12, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Semi-Discrete Quadratic Commute Cost across West Quota q0", "ploke::voronoi_power_laguerre",
+        renderLineSVG(lg.q0_sweep, [
+          { ys: lg.cost_sweep, color: "--accent-forest" },
+        ], { ymin: 14, vline: lg.target_q[0], xLabel: "West Hub Quota q0 (Parabolic Minimum at Unweighted Voronoi q0=4)" }),
+        `<span class="badge ok">Laguerre OT Certified: ${data.catchment_certified}</span>`),
+      cardHTML("Service Hub Catchments & Kantorovich Dual Weight Shifts", "urban::laguerre_service_catchment",
+        renderBarSVG(["Cell 0", "Cell 1", "Cell 2", "w0 / 4", "w2 / 4"],
+          [lg.cell_len[0], lg.cell_len[1], lg.cell_len[2], lg.dual_weights_w[0] / 4.0, lg.dual_weights_w[2] / 4.0],
+          null, "--accent"),
+        `<span>Power-diagram radical axes b01=${fmt(lg.b01, 2)}, b12=${fmt(lg.b12, 2)} hit every capacity quota exactly.</span>`),
+    ].join("");
+  } else if (room === "brusselhopf") {
+    const hp = data.hopf;
+    kpi.innerHTML = [
+      kpiHTML("Hopf Onset b_c = 1+a^2", fmt(hp.hopf_threshold_bc, 3), hp.in_limit_cycle_regime ? "LIMIT CYCLE ACTIVE" : "DAMPED FOCUS"),
+      kpiHTML("Eigenvalue Re(lam)", fmt(hp.eig_real_part, 3), `tr(J)=${fmt(hp.jac_trace, 2)}, det=${fmt(hp.jac_det, 2)}`),
+      kpiHTML("Cycle Amplitude (x)", fmt(hp.limit_cycle_amp_x, 3), `Period T_H = ${fmt(hp.hopf_period_TH, 2)}`),
+      kpiHTML("Fixed Point (a, b/a)", `(${fmt(hp.x_star, 2)}, ${fmt(hp.y_star, 2)})`, `Residual = ${fmtSci(hp.fixed_point_err)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("RK4 Endogenous Business Cycle: Output x(t) & Capital Stock y(t)", "klimax::brusselator_hopf_bifurcation",
+        renderLineSVG(hp.t_sweep, [
+          { ys: hp.x_sweep, color: "--accent-forest" },
+          { ys: hp.y_sweep, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "Time t (Green=Output x(t), Warm=Capital/Inventory y(t))" }),
+        `<span class="badge ok">Brusselator Hopf Certified: ${data.kaldor_hopf_certified}</span>`),
+      cardHTML("Bifurcation Stability Metrics & Sustained Cycle Amplitude", "economics::kaldor_hopf_business_cycle",
+        renderBarSVG(["Drive b", "Onset bc", "tr(J)", "det(J)", "Amp x"],
+          [hp.param_b, hp.hopf_threshold_bc, hp.jac_trace, hp.jac_det, hp.limit_cycle_amp_x],
+          null, "--accent-rose"),
+        `<span>Crossing b > 1 + a^2 flips tr(J) positive, spawning self-sustaining Kaldor business cycles.</span>`),
+    ].join("");
+  } else if (room === "kellymi") {
+    const ks = data.ks;
+    kpi.innerHTML = [
+      kpiHTML("Kelly Gain Delta g*", `${fmt(ks.kelly_growth_gain, 4)} b`, `Exact I(X;Y) = ${fmt(ks.mutual_info_bits, 4)} b`),
+      kpiHTML("Kelly-Shannon Err", fmtSci(ks.kelly_mi_err), `1-for-1 bit conversion`),
+      kpiHTML("Growth (No / With Info)", `${fmt(ks.kelly_no_info_bits, 3)} / ${fmt(ks.kelly_with_info_bits, 3)}`, `H(X|Y) = ${fmt(ks.cond_entropy_bits, 3)} b`),
+      kpiHTML("10-Round Wealth Mult", `${fmt(ks.doubling_factor_10, 2)}x`, `2^(10 * g*(X|Y))`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Kelly Growth Gain Delta g*(q) == Mutual Info I(X;Y) across Error q", "phainein::kelly_shannon_side_info",
+        renderLineSVG(ks.q_sweep, [
+          { ys: ks.kelly_gain_sweep, color: "--accent-forest" },
+          { ys: ks.mi_sweep, color: "--accent-warm" },
+        ], { ymin: 0, ymax: 1.05, vline: ks.signal_error_q, xLabel: "Forecast Error q (Coincident Kelly Gain & Shannon Mutual Info)" }),
+        `<span class="badge ok">Kelly-Shannon Certified: ${data.kelly_shannon_certified}</span>`),
+      cardHTML("Entropy & Log2-Compounding Rate Decomposition (Bits)", "economics::value_of_side_information_kelly",
+        renderBarSVG(["H(X)", "H(X|Y)", "I(X;Y)", "g*(X)", "g*(X|Y)"],
+          [ks.entropy_X_bits, ks.cond_entropy_bits, ks.mutual_info_bits, ks.kelly_no_info_bits, ks.kelly_with_info_bits],
+          1.05, "--accent-forest"),
+        `<span>Posterior Kelly betting extracts 100.0% of side-information mutual information into growth.</span>`),
+    ].join("");
+  } else if (room === "airportshap") {
+    const gm = data.game;
+    kpi.innerHTML = [
+      kpiHTML("Total Runway Budget", fmt(gm.total_cost_c3, 1), `Sum phi = ${fmt(gm.sum_shapley, 1)} (Err=${fmtSci(gm.efficiency_err)})`),
+      kpiHTML("Commuter / Widebody", `${fmt(gm.shapley_phi[0], 2)} / ${fmt(gm.shapley_phi[3], 2)}`, `Jumbo share = ${fmt(gm.jumbo_share_frac * 100, 1)}%`),
+      kpiHTML("24-Perm Shapley Err", fmtSci(gm.perm_shapley_err), `Exact O(n) == 4! permutations`),
+      kpiHTML("Core Stability (15 Coal.)", gm.in_core ? "0 BLOCKS (IN CORE)" : "BLOCKED", `Min slack = ${fmt(gm.min_core_slack, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Standalone Runway Requirement vs Fair Shapley Charge by Class", "hermeneia::shapley_airport_cost_game",
+        renderLineSVG(gm.class_axis, [
+          { ys: gm.req_curve, color: "--accent-warm" },
+          { ys: gm.shapley_curve, color: "--accent-forest" },
+        ], { ymin: 0, xLabel: "Aircraft Class 1..4 (Warm=Standalone Cost c_i, Green=Shapley Charge phi_i)" }),
+        `<span class="badge ok">Airport Core Certified: ${data.runway_sharing_certified}</span>`),
+      cardHTML("Exact Littlechild-Owen Shapley Charges by Aircraft Tier", "urban::airport_runway_cost_sharing",
+        renderBarSVG(["Commuter", "Regional", "Narrow", "Widebody"],
+          gm.shapley_phi, null, "--accent-forest"),
+        `<span>Every one of the 15 non-empty aircraft coalitions strictly saves vs building solo.</span>`),
+    ].join("");
+  } else if (room === "mengerpath") {
+    const mg = data.menger;
+    kpi.innerHTML = [
+      kpiHTML("Disjoint Paths == Cut", `${mg.surviving_corridors} == ${mg.min_cut_bottleneck}`, `Menger gap = ${mg.menger_duality_gap} (Whitney OK)`),
+      kpiHTML("Cross-Tie Reroute Gain", `+${mg.rerouting_gain_corridors} corridor`, `No-tie baseline = ${mg.baseline_no_tie_corridors} / ${mg.trunks}`),
+      kpiHTML("Surviving Throughput", `${fmt(mg.surviving_throughput_kph, 1)} kph`, `vs ${fmt(mg.baseline_throughput_kph, 1)} kph isolated`),
+      kpiHTML("Resilience Ratio", `${fmt(mg.resilience_ratio * 100, 1)}%`, mg.n_minus_2_secure ? "N-2 SECURE" : (mg.n_minus_1_secure ? "N-1 SECURE" : "CRITICAL")),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Corridor Connectivity Degradation: Cross-Ties vs Isolated Trunks", "ploke::menger_connectivity_paths",
+        renderLineSVG(mg.fault_axis, [
+          { ys: mg.degradation_with_ties, color: "--accent-forest" },
+          { ys: mg.degradation_no_ties, color: "--accent-rose" },
+        ], { ymin: 0, ymax: mg.trunks + 0.5, vline: mg.staggered_faults, xLabel: "Staggered Faults f (Green=With Cross-Ties, Rose=Isolated Trunks)" }),
+        `<span class="badge ok">Menger Duality Certified: ${data.menger_certified}</span>`),
+      cardHTML("Active Fault Resilience & Rerouting Gain Comparison", "urban::k_disjoint_corridor_redundancy",
+        renderBarSVG(["Trunks k", "With Ties", "Min Cut", "No Ties", "Gain"],
+          [mg.trunks, mg.surviving_corridors, mg.min_cut_bottleneck, mg.baseline_no_tie_corridors, mg.rerouting_gain_corridors],
+          null, "--accent-forest"),
+        `<span>Lateral cross-ties unlock edge-disjoint detours across staggered opposite-side faults.</span>`),
+    ].join("");
+  } else if (room === "swifthoh") {
+    const pt = data.pattern;
+    kpi.innerHTML = [
+      kpiHTML("Subcenter Spacing lam*", `${fmt(pt.subcenter_spacing_km, 2)} km`, `${fmt(pt.predicted_subcenters, 1)} centers along corridor`),
+      kpiHTML("Roll Amplitude / Energy", `${fmt(pt.density_contrast_amplitude, 3)} / -${fmt(pt.morphogenetic_energy_drop, 4)}`, pt.is_polycentric ? "POLYCENTRIC ACTIVE" : "MONOCENTRIC"),
+      kpiHTML("Eckhaus Band Ratio", fmt(pt.eckhaus_band_ratio, 4), `Universal 1/sqrt(3) = 0.5774`),
+      kpiHTML("Probe Growth sigma(k)", fmt(pt.probe_growth_rate, 4), pt.probe_eckhaus_stable ? "ECKHAUS STABLE" : (pt.probe_in_neutral_band ? "ECKHAUS UNSTABLE" : "DAMPED")),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Swift-Hohenberg Linear Dispersion Spectrum sigma(k) = r - (k^2-k0^2)^2", "klimax::swift_hohenberg_pattern",
+        renderLineSVG(pt.k_grid, [
+          { ys: pt.growth_rate_grid, color: "--accent-forest" },
+        ], { vline: roomState.swifthoh.preferred_wavenumber_k0, xLabel: "Spatial Wavenumber k (Peak Growth at Preferred k0)" }),
+        `<span class="badge ok">Swift-Hohenberg Certified: ${data.pattern_certified}</span>`),
+      cardHTML("Neutral Band vs Secondary Eckhaus Stability Boundaries", "urban::urban_polycentric_pattern_scale",
+        renderBarSVG(["k_neut lo", "k_eck lo", "k_eck hi", "k_neut hi", "Amp A*"],
+          [pt.k_neutral_lo, pt.k_eckhaus_lo, pt.k_eckhaus_hi, pt.k_neutral_hi, pt.density_contrast_amplitude],
+          null, "--accent"),
+        `<span>Eckhaus secondary instability carves a 1/sqrt(3) core inside the neutral Busse balloon.</span>`),
+    ].join("");
+  } else if (room === "markowitz") {
+    const mk = data.mk;
+    kpi.innerHTML = [
+      kpiHTML("GMV Risk / Weight w1", `${fmt(mk.sigma_gmv * 100, 2)}% / ${fmt(mk.w_gmv_1, 3)}`, `Dominates both assets: ${mk.gmv_dominates_assets}`),
+      kpiHTML("Max Sharpe Tangency", fmt(mk.max_sharpe_ratio, 4), `mu=${fmt(mk.mu_tan * 100, 1)}%, sig=${fmt(mk.sigma_tan * 100, 1)}%`),
+      kpiHTML("CML Risk Saved", `-${fmt(mk.cml_risk_reduction * 100, 2)}%`, `Risky=${fmt(mk.target_sigma * 100, 2)}% -> CML=${fmt(mk.cml_sigma_at_target * 100, 2)}%`),
+      kpiHTML("Hyperbola & KKT Err", fmtSci(mk.hyperbola_residual + mk.kkt_residual), `Two-fund alpha = ${fmt(mk.two_fund_alpha, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Markowitz Risk-Return Efficient Frontier Hyperbola", "phainein::markowitz_efficient_frontier",
+        renderLineSVG(mk.frontier_sigma, [
+          { ys: mk.frontier_mu, color: "--accent-forest" },
+        ], { vline: mk.sigma_tan, xLabel: "Portfolio Volatility sigma (Dashed = Tangency Max-Sharpe sigma)" }),
+        `<span class="badge ok">Two-Fund Separation Certified: ${data.markowitz_certified}</span>`),
+      cardHTML("Portfolio Volatilities (Percent) & Optimal Weights Comparison", "economics::markowitz_two_fund_separation",
+        renderBarSVG(["GMV sig%", "Target%", "CML sig%", "Tan sig%", "Sharpe*10"],
+          [mk.sigma_gmv * 100, mk.target_sigma * 100, mk.cml_sigma_at_target * 100, mk.sigma_tan * 100, mk.max_sharpe_ratio * 10],
+          null, "--accent-forest"),
+        `<span>Every efficient risky portfolio spans linearly from GMV and Tangency with 0.0000 KKT residual.</span>`),
+    ].join("");
+  } else if (room === "coasebar") {
+    const cs = data.coase;
+    kpi.innerHTML = [
+      kpiHTML("Coase Quantities (P / V)", `${fmt(cs.q_polluter_rights, 2)} / ${fmt(cs.q_victim_rights, 2)}`, `First-Best q* = ${fmt(cs.q_first_best, 2)} (LF=${fmt(cs.q_laissez_faire, 1)})`),
+      kpiHTML("Invariance Wedge qP-qV", fmt(cs.invariance_wedge, 3), cs.coase_invariance_holds ? "EXACT COASE INVARIANCE" : "FRICTION WEDGE"),
+      kpiHTML("Pigouvian Equivalence", `tau* = ${fmt(cs.pigouvian_tax_rate, 1)}`, `q_Pigou = ${fmt(cs.q_pigouvian_tax, 2)} == q*`),
+      kpiHTML("Deadweight Loss (LF / P)", `${fmt(cs.dwl_laissez_faire, 1)} / ${fmt(cs.dwl_polluter_rights, 1)}`, `Nash T_P=${fmt(cs.nash_transfer_polluter_rights, 1)}, T_V=${fmt(cs.nash_transfer_victim_rights, 1)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Property-Rights Invariance Wedge q_P - q_V across Friction kappa", "hermeneia::coase_theorem_bargaining",
+        renderLineSVG(cs.kappa_grid, [
+          { ys: cs.wedge_grid, color: "--accent-rose" },
+        ], { ymin: 0, vline: roomState.coasebar.transaction_cost_kappa, xLabel: "Transaction Cost kappa (Zero Wedge at kappa=0 => Exact Coase Theorem)" }),
+        `<span class="badge ok">Coase Theorem Certified: ${data.coase_certified}</span>`),
+      cardHTML("Equilibrium Output Across Property-Rights & Pigouvian Regimes", "urban::coase_externality_property_rights",
+        renderBarSVG(["Laissez-F", "Polluter P", "First-Best", "Pigou Tax", "Victim V"],
+          [cs.q_laissez_faire, cs.q_polluter_rights, cs.q_first_best, cs.q_pigouvian_tax, cs.q_victim_rights],
+          null, "--accent-warm"),
+        `<span>Zero transaction costs collapse Polluter and Victim regimes onto first-best q* = ${fmt(cs.q_first_best, 1)}.</span>`),
+    ].join("");
   }
 }
 
@@ -5424,11 +5985,23 @@ const urlParams = new URLSearchParams(window.location.search);
 const initRoom = urlParams.get("room");
 if (initRoom && ROOMS[initRoom]) {
   activeRoom = initRoom;
+  let activeTabEl = null;
   document.querySelectorAll(".tab").forEach((x) => {
     const isAct = x.dataset.room === activeRoom;
     x.classList.toggle("active", isAct);
-    if (isAct && x.scrollIntoView) x.scrollIntoView({ block: "nearest" });
+    if (isAct) activeTabEl = x;
   });
+  const scrollActiveTab = () => {
+    if (!activeTabEl) return;
+    const nav = activeTabEl.parentElement;
+    if (nav) {
+      nav.scrollTop = Math.max(0, activeTabEl.offsetTop - nav.offsetTop - (nav.clientHeight - activeTabEl.clientHeight) / 2);
+    }
+  };
+  requestAnimationFrame(scrollActiveTab);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(scrollActiveTab));
+  }
 }
 if (urlParams.get("theme") === "night") {
   document.documentElement.setAttribute("data-theme", "night");

@@ -175,6 +175,22 @@ def main() -> int:
             ("/api/irreversible-transition-cost-bounds", {"init_tax_stiffness": 1.0, "target_tax_stiffness": 4.0, "transition_years_tau": 2.0}),
             ("/api/sparse-urban-sensor-l1-recovery", {"frame_coherence_c": 0.5, "leak_magnitude_s": 6.0}),
             ("/api/hotelling-linear-city-pricing", {"quadratic_transport_t": 12.0, "retail_cost_c": 2.0, "store_inward_a": 0.0}),
+            ("/api/vasicek-yield-curve-spectral", {"short_rate_r0": 0.03, "mean_rate_rbar": 0.06, "reversion_theta": 0.5, "rate_vol_sigma": 0.04, "maturity_T": 10.0}),
+            ("/api/spanning-tree-grid-redundancy", {"main_chord_conductance": 1.0, "cross_chord_conductance": 1.0}),
+            ("/api/kalman-macro-nowcasting-riccati", {"gdp_persistence_a": 0.8, "shock_variance_Q": 1.0, "survey_noise_R": 2.0}),
+            ("/api/adverse-selection-lemons-collapse", {"buyer_valuation_alpha": 1.5, "minimum_quality_floor": 0.2}),
+            ("/api/pagerank-transit-hub-centrality", {"transfer_damping_alpha": 0.8}),
+            ("/api/goodwin-growth-cycle-invariant", {"profit_growth_alpha": 1.0, "wage_drag_beta": 1.0, "wage_decay_gamma": 1.0, "phillips_slope_delta": 1.0, "initial_boom_amp": 0.4}),
+            ("/api/blackwell-information-dominance", {"signal_error_p": 0.10, "disclosure_noise_eps": 0.20}),
+            ("/api/tiebout-jurisdiction-sorting", {"high_demand_taste": 12.0, "low_demand_taste": 4.0, "public_good_cost": 1.0}),
+            ("/api/laguerre-service-catchment", {"west_hub_quota": 5.0, "east_hub_quota": 3.0}),
+            ("/api/kaldor-hopf-business-cycle", {"baseline_output_a": 1.0, "accelerator_b": 2.5}),
+            ("/api/value-of-side-information-kelly", {"event_prior_p": 0.5, "forecast_error_q": 0.1}),
+            ("/api/airport-runway-cost-sharing", {"commuter_cost": 12.0, "regional_cost": 24.0, "narrowbody_cost": 36.0, "widebody_cost": 60.0}),
+            ("/api/k-disjoint-corridor-redundancy", {"trunks": 4, "cross_ties": 2, "staggered_faults": 2, "capacity_per_corridor_kph": 12.0}),
+            ("/api/urban-polycentric-pattern-scale", {"agglomeration_drive_r": 0.36, "preferred_wavenumber_k0": 1.5, "corridor_length_km": 30.0, "probe_wavenumber_k": 1.6}),
+            ("/api/markowitz-two-fund-separation", {"mu1": 0.08, "mu2": 0.14, "sigma1": 0.12, "sigma2": 0.24, "rho": 0.20, "risk_free_rate": 0.03, "target_return": 0.11}),
+            ("/api/coase-externality-property-rights", {"benefit_intercept_a": 100.0, "benefit_slope_b": 2.0, "private_cost_c": 20.0, "marginal_damage_d": 30.0, "transaction_cost_kappa": 6.0}),
         ]:
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}{ep}",
@@ -193,7 +209,7 @@ def main() -> int:
         )
         seal = json.loads(urllib.request.urlopen(seal_req).read())
         assert seal["ok"] is True and len(seal["sha256"]) == 64
-        print("Meta-Foundations Workbench E2E verification PASSED (144 endpoints + zero-CDN + SHA-256 seal).")
+        print("Meta-Foundations Workbench E2E verification PASSED (160 endpoints + zero-CDN + SHA-256 seal).")
         return 0
     finally:
         srv.terminate()

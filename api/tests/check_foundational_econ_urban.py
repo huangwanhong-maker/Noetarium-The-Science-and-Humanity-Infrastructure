@@ -36,7 +36,7 @@ def check_true(label: str, cond: bool) -> None:
 
 
 def main() -> int:
-    print("=== Meta-Foundations C++20 <-> SymPy 1,425-Check Exact Parity Suite ===")
+    print("=== Meta-Foundations C++20 <-> SymPy 1,585-Check Exact Parity Suite ===")
 
     # ------------------------------------------------------------------
     # Room 1: Four Universal Formalisms for Generativity & Extended Chomsky
@@ -2565,6 +2565,296 @@ def main() -> int:
     check_close("Stage-1 strategic derivative at social opt a=1/4 matches exact SymPy -4.0 < 0", ht_soc["strategic_loc_deriv"], -4.0, 1e-14)
     check_close("Exact quadratic transport completion residual vanishes (<1e-12)", ht["transport_quad_err"] + ht_soc["transport_quad_err"], 0.0, 1e-12)
     check_close("Social optimum a=0.25 halves firm profit to exact 3.0 while hitting exact T_min=0.25", abs(ht_soc["active_profit"] - 3.0) + abs(ht_soc["active_transport_cost"] - 0.25), 0.0, 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 145 (Wave BT): Vasicek Affine Yield Curve & OU Spectral Gap (10 checks)
+    # ------------------------------------------------------------------
+    va_res = feu.vasicek_yield_curve_spectral(short_rate_r0=0.03, mean_rate_rbar=0.06, reversion_theta=0.5, rate_vol_sigma=0.04, maturity_T=10.0)
+    ou = va_res["ou"]
+    check_true("Vasicek affine yield curve & OU spectral gap certified", va_res["vasicek_curve_certified"] is True)
+    check_close("OU stationary variance sigma^2/(2*theta) matches SymPy 1/625", ou["stationary_var"], float(sp.Rational(1, 625)), 1e-14)
+    check_close("OU Fokker-Planck spectral gap lambda_1 matches theta = 1/2", ou["spectral_gap_lam1"], 0.5, 1e-14)
+    check_close("Vasicek bond duration B(10) matches exact SymPy 2*(1 - exp(-5))", ou["B_T"], float(2 * (1 - sp.exp(-5))), 1e-14)
+    check_close("Vasicek convexity discount sigma^2/(2*theta^2) matches SymPy 2/625", ou["convexity_adj"], float(sp.Rational(2, 625)), 1e-14)
+    check_close("Vasicek long-end asymptote R_inf matches SymPy 71/1250", ou["long_rate_R_inf"], float(sp.Rational(71, 1250)), 1e-14)
+    check_close("OU conditional mean E[r_10] matches SymPy 3/50 - (3/100)*exp(-5)", ou["trans_mean_T"], float(sp.Rational(3, 50) - sp.Rational(3, 100) * sp.exp(-5)), 1e-14)
+    check_close("OU conditional variance Var(r_10) matches SymPy (1/625)*(1 - exp(-10))", ou["trans_var_T"], float(sp.Rational(1, 625) * (1 - sp.exp(-10))), 1e-14)
+    check_close("Exact Vasicek Riccati A(T) & B(T) ODE residuals vanish (<1e-12)", ou["riccati_B_ode_err"] + ou["riccati_A_ode_err"], 0.0, 1e-12)
+    check_close("Zero-coupon bond price P(0,10) matches exp(-10*Y(10)) identically", ou["bond_price_P"], math.exp(-10.0 * ou["spot_yield_Y"]), 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 146 (Wave BT): Kirchhoff Matrix-Tree Grid Redundancy (10 checks)
+    # ------------------------------------------------------------------
+    kt_res = feu.spanning_tree_grid_redundancy(main_chord_conductance=1.0, cross_chord_conductance=1.0)
+    kt = kt_res["kirchhoff"]
+    kt_d = feu.spanning_tree_grid_redundancy(main_chord_conductance=1.0, cross_chord_conductance=0.0)["kirchhoff"]
+    check_true("Kirchhoff Matrix-Tree grid redundancy certified", kt_res["grid_redundancy_certified"] is True)
+    check_close("Complete K4 reduced Laplacian determinant matches Cayley 4^2 = 16", kt["det_reduced_L"], 16.0, 1e-13)
+    check_close("Explicit 16-tree enumeration matches det(L_red) identically", kt["matrix_tree_err"], 0.0, 1e-13)
+    check_close("K4 chord inclusion probability w/(1+w) matches exact SymPy 1/2", kt["prob_chord_w"], 0.5, 1e-14)
+    check_close("K4 cycle-edge inclusion probability matches exact SymPy 1/2", kt["prob_cycle_edge"], 0.5, 1e-14)
+    check_close("Foster theorem sum_e p_e matches exact n - 1 = 3.0", kt["foster_prob_sum"], 3.0, 1e-14)
+    check_close("Effective resistance across K4 chord matches exact SymPy 1/2", kt["reff_chord_w"], 0.5, 1e-14)
+    check_close("Spanning-tree log entropy matches exact SymPy ln(16)", kt["tree_entropy_log"], float(sp.log(16)), 1e-14)
+    check_close("Single-chord diamond (w=1, c=0) has exact 8 spanning trees", kt_d["det_reduced_L"], 8.0, 1e-13)
+    check_close("Diamond cycle-edge inclusion probability matches SymPy 5/8", kt_d["prob_cycle_edge"], float(sp.Rational(5, 8)), 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 147 (Wave BU): Steady-State Kalman Riccati Macro Nowcasting (10 checks)
+    # ------------------------------------------------------------------
+    km_res = feu.kalman_macro_nowcasting_riccati(gdp_persistence_a=0.8, shock_variance_Q=1.0, survey_noise_R=2.0)
+    km = km_res["kalman"]
+    a_km, Q_km, R_km = sp.Rational(4, 5), sp.Integer(1), sp.Integer(2)
+    b_km = R_km * (1 - a_km**2) - Q_km
+    P_km_ex = (-b_km + sp.sqrt(b_km**2 + 4 * Q_km * R_km)) / 2
+    K_km_ex = P_km_ex / (P_km_ex + R_km)
+    Ppost_km_ex = (1 - K_km_ex) * P_km_ex
+    check_true("Steady-state Kalman Riccati macro nowcasting certified", km_res["nowcasting_certified"] is True)
+    check_close("Unique positive DARE root P* matches exact SymPy quadratic root", km["prior_var_P"], float(P_km_ex), 1e-13)
+    check_close("Steady-state Kalman gain K* = P*/(P*+R) matches exact SymPy", km["kalman_gain_K"], float(K_km_ex), 1e-13)
+    check_close("Steady-state posterior MSE P_post = (1-K*)*P* matches SymPy", km["posterior_var"], float(Ppost_km_ex), 1e-13)
+    check_close("Innovation variance S = P* + R matches exact SymPy", km["innovation_var_S"], float(P_km_ex + R_km), 1e-13)
+    check_close("Closed-loop eigenvalue a*(1-K*) matches exact SymPy and < 1", km["closed_loop_eig"], float(a_km * (1 - K_km_ex)), 1e-13)
+    check_close("Exact DARE fixed-point residual vanishes (<1e-13)", km["dare_residual"], 0.0, 1e-13)
+    check_close("40-step Riccati iteration converges to exact analytic root (<1e-11)", km["iter_conv_err"], 0.0, 1e-11)
+    check_close("Noise filtering reduction (R - P_post)/R matches exact 1 - K*", km["raw_obs_gain_frac"], float(1 - K_km_ex), 1e-13)
+    check_true("Posterior MSE strictly beats both prior P* and raw survey noise R", km["posterior_var"] < km["prior_var_P"] and km["posterior_var"] < km["obs_noise_R"])
+
+    # ------------------------------------------------------------------
+    # Room 148 (Wave BU): Akerlof Lemons Adverse-Selection Collapse (10 checks)
+    # ------------------------------------------------------------------
+    lm_res = feu.adverse_selection_lemons_collapse(buyer_valuation_alpha=1.5, minimum_quality_floor=0.2)
+    lm = lm_res["lemons"]
+    lm0 = feu.adverse_selection_lemons_collapse(buyer_valuation_alpha=1.5, minimum_quality_floor=0.0)["lemons"]
+    check_true("Akerlof lemons adverse-selection unraveling certified", lm_res["lemons_certified"] is True)
+    check_close("Full-trade critical threshold 2/(1+q0) matches exact SymPy 5/3", lm["full_trade_alpha_c"], float(sp.Rational(5, 3)), 1e-14)
+    check_close("Equilibrium quality cutoff p* = alpha*q0/(2-alpha) matches SymPy 3/5", lm["eq_cutoff_p"], float(sp.Rational(3, 5)), 1e-14)
+    check_close("Traded volume fraction (p*-q0)/(1-q0) matches exact SymPy 1/2", lm["traded_fraction"], 0.5, 1e-14)
+    check_close("First-best welfare (alpha-1)*(1+q0)/2 matches exact SymPy 3/10", lm["first_best_welfare"], float(sp.Rational(3, 10)), 1e-14)
+    check_close("Equilibrium welfare matches exact SymPy 1/10", lm["eq_welfare"], float(sp.Rational(1, 10)), 1e-14)
+    check_close("Adverse-selection deadweight loss matches exact SymPy 1/5", lm["adverse_sel_dwl"], float(sp.Rational(1, 5)), 1e-14)
+    check_close("Welfare retention ratio matches exact SymPy 1/3", lm["welfare_efficiency"], float(sp.Rational(1, 3)), 1e-14)
+    check_close("Fixed-point & iterated unraveling residuals vanish (<1e-11)", lm["fixed_point_err"] + lm["iter_conv_err"], 0.0, 1e-11)
+    check_true("Zero quality floor (q0=0, alpha=1.5) suffers exact 100% Akerlof collapse", lm0["complete_collapse"] is True and lm0["traded_fraction"] == 0.0)
+
+    # ------------------------------------------------------------------
+    # Room 149 (Wave BV): PageRank Perron-Frobenius Transit Centrality (10 checks)
+    # ------------------------------------------------------------------
+    pr_res = feu.pagerank_transit_hub_centrality(transfer_damping_alpha=0.8)
+    pr = pr_res["pr"]
+    a_pr = sp.Rational(4, 5)
+    p0_ex = (2 + 5 * a_pr + a_pr**2) / (2 * (2 + a_pr)**2)
+    p1_ex = (a_pr / 2) * p0_ex + (1 - a_pr) / 4
+    p3_ex = (a_pr / 2) * p1_ex + (1 - a_pr) / 4
+    check_true("PageRank Perron-Frobenius transit centrality certified", pr_res["hub_centrality_certified"] is True)
+    check_close("Central hub pi_0(0.8) matches exact SymPy 83/196", pr["pi_exact"][0], float(p0_ex), 1e-14)
+    check_close("Ring & branch stations pi_1 == pi_2 match exact SymPy", abs(pr["pi_exact"][1] - float(p1_ex)) + abs(pr["pi_exact"][2] - float(p1_ex)), 0.0, 1e-14)
+    check_close("Peripheral feeder pi_3(0.8) matches exact SymPy", pr["pi_exact"][3], float(p3_ex), 1e-14)
+    check_close("Hub-to-feeder dominance ratio pi_0/pi_3 matches exact SymPy", pr["hub_to_feeder_ratio"], float(p0_ex / p3_ex), 1e-13)
+    check_close("Exact Perron-Frobenius eigenvector residual ||G^T pi - pi||_1 vanishes", pr["eigen_residual_l1"], 0.0, 1e-13)
+    check_close("Power iteration converges to exact rational vector (<1e-11)", pr["power_conv_err"], 0.0, 1e-11)
+    check_close("Probability conservation |sum pi_i - 1| vanishes", pr["prob_sum_err"], 0.0, 1e-14)
+    check_close("Dobrushin ergodicity contraction bound 1 - alpha matches SymPy 1/5", pr["spectral_gap_bound"], 0.2, 1e-14)
+    check_true("Hub centrality pi_0 rises monotonically across damping sweep toward 4/9", pr["hub_pi0_sweep"][0] < pr["hub_pi0_sweep"][5] < pr["hub_pi0_sweep"][-1] < 4.0 / 9.0 + 1e-9)
+
+    # ------------------------------------------------------------------
+    # Room 150 (Wave BV): Goodwin Growth Cycle & Lotka-Volterra H (10 checks)
+    # ------------------------------------------------------------------
+    gv_res = feu.goodwin_growth_cycle_invariant(profit_growth_alpha=1.0, wage_drag_beta=1.0, wage_decay_gamma=1.0, phillips_slope_delta=1.0, initial_boom_amp=0.4)
+    lv = gv_res["lv"]
+    check_true("Goodwin growth cycle & Lotka-Volterra Hamiltonian certified", gv_res["goodwin_cycle_certified"] is True)
+    check_close("Long-run center employment u* = gamma/delta matches exact 1.0", lv["u_star"], 1.0, 1e-14)
+    check_close("Long-run center wage share v* = alpha/beta matches exact 1.0", lv["v_star"], 1.0, 1e-14)
+    check_close("Minimum Hamiltonian H(u*, v*) matches exact SymPy 2.0", lv["H_min"], 2.0, 1e-14)
+    check_close("Initial orbit Hamiltonian H(1.4, 1) matches SymPy 12/5 - ln(7/5)", lv["H_init"], float(sp.Rational(12, 5) - sp.log(sp.Rational(7, 5))), 1e-14)
+    check_close("Positive orbit energy excess matches SymPy 2/5 - ln(7/5)", lv["H_excess"], float(sp.Rational(2, 5) - sp.log(sp.Rational(7, 5))), 1e-14)
+    check_close("Analytic Poisson bracket dH/dt residual vanishes identically", lv["dH_dt_analytic_err"], 0.0, 1e-14)
+    check_true("Symplectic Stormer-Verlet preserves H(u,v) with drift < 1e-4", lv["max_H_drift"] < 1e-4)
+    check_close("Small-amplitude linear period 2*pi/sqrt(alpha*gamma) matches 2*pi", lv["linear_period_T0"], float(2 * sp.pi), 1e-14)
+    check_true("Closed-orbit time averages match (u*, v*) = (1, 1) within 0.05", abs(lv["orbit_avg_u"] - 1.0) < 0.05 and abs(lv["orbit_avg_v"] - 1.0) < 0.05)
+
+    # ------------------------------------------------------------------
+    # Room 151 (Wave BW): Blackwell Garbling Information Dominance (10 checks)
+    # ------------------------------------------------------------------
+    bw_res = feu.blackwell_information_dominance(signal_error_p=0.10, disclosure_noise_eps=0.20)
+    bw = bw_res["bw"]
+    h2 = lambda x: float(-(x * sp.log(x, 2) + (1 - x) * sp.log(1 - x, 2)))
+    check_true("Blackwell statistical garbling dominance certified", bw_res["blackwell_certified"] is True)
+    check_close("Effective garbled error q = p + eps*(1-2p) matches SymPy 13/50", bw["garbled_error_q"], float(sp.Rational(13, 50)), 1e-14)
+    check_close("Informative zonoid det(P) = 1 - 2p matches SymPy 4/5", bw["det_zonoid_P"], float(sp.Rational(4, 5)), 1e-14)
+    check_close("Garbled zonoid det(Q) = (1-2p)*(1-2eps) matches SymPy 12/25", bw["det_zonoid_Q"], float(sp.Rational(12, 25)), 1e-14)
+    check_close("Zonoid contraction factor det(Q)/det(P) matches SymPy 3/5", bw_res["zonoid_contraction_factor"], float(sp.Rational(3, 5)), 1e-14)
+    check_close("Bayes decision values V(P)=9/10 and V(Q)=37/50 match SymPy", abs(bw["bayes_value_P"] - 0.9) + abs(bw["bayes_value_Q"] - 0.74), 0.0, 1e-14)
+    check_close("Garbling decision value loss V(P)-V(Q) matches SymPy 4/25", bw["value_loss_garbling"], float(sp.Rational(4, 25)), 1e-14)
+    check_close("Mutual info I(P) = 1 - H2(1/10) matches exact SymPy", bw["mi_bits_P"], 1.0 - h2(sp.Rational(1, 10)), 1e-13)
+    check_close("Mutual info I(Q) = 1 - H2(13/50) matches exact SymPy", bw["mi_bits_Q"], 1.0 - h2(sp.Rational(13, 50)), 1e-13)
+    check_close("Matrix garbling factorization ||Q - G*P||_max vanishes identically", bw["factorization_err"], 0.0, 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 152 (Wave BW): Tiebout Fiscal Sorting & KL Welfare Gain (10 checks)
+    # ------------------------------------------------------------------
+    tb_res = feu.tiebout_jurisdiction_sorting(high_demand_taste=12.0, low_demand_taste=4.0, public_good_cost=1.0)
+    tb = tb_res["tiebout"]
+    gH_ex = float(12 * sp.log(sp.Rational(3, 2)) - 4)
+    gL_ex = float(4 * sp.log(sp.Rational(1, 2)) + 4)
+    avg_ex = 0.5 * (gH_ex + gL_ex)
+    check_true("Tiebout foot-voting fiscal sorting certified", tb_res["tiebout_certified"] is True)
+    check_close("Unified Samuelson public good G_mixed matches exact SymPy 8.0", tb["G_mixed"], 8.0, 1e-14)
+    check_close("Sorted jurisdiction public goods (G_H, G_L) match exact (12, 4)", abs(tb["G_sorted_H"] - 12.0) + abs(tb["G_sorted_L"] - 4.0), 0.0, 1e-14)
+    check_close("High-demand sorting Pareto gain matches SymPy 12*ln(3/2) - 4", tb["gain_high_type"], gH_ex, 1e-13)
+    check_close("Low-demand sorting Pareto gain matches SymPy 4 - 4*ln(2)", tb["gain_low_type"], gL_ex, 1e-13)
+    check_true("Strict Pareto improvement holds for BOTH taste groups", tb["strict_pareto_gain"] is True and tb["gain_high_type"] > 0.0 and tb["gain_low_type"] > 0.0)
+    check_close("Per-capita Tiebout sorting dividend equals exact KL formula", tb["avg_sorting_gain"], avg_ex, 1e-13)
+    check_close("Exact Tiebout-KL divergence identity error vanishes (<1e-13)", tb["kl_identity_err"], 0.0, 1e-13)
+    check_close("Samuelson unified city optimality residual vanishes", tb["samuelson_mixed_err"], 0.0, 1e-14)
+    check_close("Fiscal divergence ratio G_H/G_L matches exact SymPy 3.0", tb_res["fiscal_divergence_ratio"], 3.0, 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 153 (Wave BX): Laguerre Power-Diagram Service Catchment (10 checks)
+    # ------------------------------------------------------------------
+    lg_res = feu.laguerre_service_catchment(west_hub_quota=5.0, east_hub_quota=3.0)
+    lg = lg_res["laguerre"]
+    check_true("Semi-discrete Laguerre service catchment certified", lg_res["catchment_certified"] is True)
+    check_close("Central hub residual quota q1 = 12 - q0 - q2 matches exact 4.0", lg_res["central_hub_quota"], 4.0, 1e-14)
+    check_close("Exact Kantorovich dual potentials w* match [8, 0, -8]", abs(lg["dual_weights_w"][0] - 8.0) + abs(lg["dual_weights_w"][1]) + abs(lg["dual_weights_w"][2] + 8.0), 0.0, 1e-14)
+    check_close("Exact radical axes b01=5 and b12=9 match SymPy", abs(lg["b01"] - 5.0) + abs(lg["b12"] - 9.0), 0.0, 1e-14)
+    check_close("Capacity quota matching error vanishes identically", lg["quota_match_err"], 0.0, 1e-14)
+    check_close("Power-distance radical-axis tie error vanishes identically", lg["radical_axis_err"], 0.0, 1e-14)
+    check_close("Total quadratic transport cost matches exact SymPy 24.0", lg["total_transport_cost"], 24.0, 1e-13)
+    check_close("Unweighted Voronoi minimum transport cost matches exact 16.0", lg["voronoi_min_cost"], 16.0, 1e-14)
+    check_close("Capacity rebalancing excess cost matches exact SymPy 8.0", lg["capacity_cost_excess"], 8.0, 1e-13)
+    check_true("Unweighted Voronoi (4,4,4) achieves exact zero excess cost", abs(feu.laguerre_service_catchment(west_hub_quota=4.0, east_hub_quota=4.0)["capacity_rebalance_cost"]) < 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 154 (Wave BX): Kaldor-Brusselator Supercritical Hopf Cycle (10 checks)
+    # ------------------------------------------------------------------
+    hp_res = feu.kaldor_hopf_business_cycle(baseline_output_a=1.0, accelerator_b=2.5)
+    hp = hp_res["hopf"]
+    hp_sub = feu.kaldor_hopf_business_cycle(baseline_output_a=1.0, accelerator_b=1.4)["hopf"]
+    check_true("Kaldor-Brusselator supercritical Hopf cycle certified", hp_res["kaldor_hopf_certified"] is True)
+    check_close("Unique fixed point (x*, y*) = (a, b/a) matches exact (1, 2.5)", abs(hp["x_star"] - 1.0) + abs(hp["y_star"] - 2.5), 0.0, 1e-14)
+    check_close("Steady-state vector-field residual vanishes identically", hp["fixed_point_err"], 0.0, 1e-14)
+    check_close("Exact Hopf bifurcation threshold b_c = 1 + a^2 matches SymPy 2.0", hp["hopf_threshold_bc"], 2.0, 1e-14)
+    check_close("Jacobian trace b - 1 - a^2 matches exact SymPy 1/2 > 0", hp["jac_trace"], 0.5, 1e-14)
+    check_close("Jacobian determinant a^2 matches exact SymPy 1.0 > 0", hp["jac_det"], 1.0, 1e-14)
+    check_close("Eigenvalue real part (b - b_c)/2 matches exact SymPy 1/4", hp["eig_real_part"], 0.25, 1e-14)
+    check_close("Onset Hopf period 2*pi/a matches exact SymPy 2*pi", hp["hopf_period_TH"], float(2 * sp.pi), 1e-14)
+    check_true("Supercritical drive b=2.5 sustains non-trivial RK4 limit cycle", hp["in_limit_cycle_regime"] is True and hp["limit_cycle_amp_x"] > 0.5)
+    check_true("Subcritical drive b=1.4 < 2.0 damps to stable focus (tr(J) = -0.6)", hp_sub["in_limit_cycle_regime"] is False and abs(hp_sub["jac_trace"] + 0.6) < 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 155 (Wave BY): Kelly-Shannon Value of Side Information (10 checks)
+    # ------------------------------------------------------------------
+    ks_res = feu.value_of_side_information_kelly(event_prior_p=0.5, forecast_error_q=0.1)
+    ks = ks_res["ks"]
+    ks_asym = feu.value_of_side_information_kelly(event_prior_p=0.7, forecast_error_q=0.1)["ks"]
+    mi_ks_ex = 1.0 - h2(sp.Rational(1, 10))
+    check_true("Kelly-Shannon value of side information certified", ks_res["kelly_shannon_certified"] is True)
+    check_close("Prior entropy H2(1/2) matches exact SymPy 1.0 bit", ks["entropy_X_bits"], 1.0, 1e-14)
+    check_close("Conditional entropy H(X|Y) matches exact SymPy H2(1/10)", ks["cond_entropy_bits"], h2(sp.Rational(1, 10)), 1e-13)
+    check_close("Shannon mutual information I(X;Y) matches exact 1 - H2(1/10)", ks["mutual_info_bits"], mi_ks_ex, 1e-13)
+    check_close("No-info fair-odds Kelly growth rate g*(X) matches exact 0.0", ks["kelly_no_info_bits"], 0.0, 1e-14)
+    check_close("Posterior Kelly growth rate g*(X|Y) matches exact 1 - H2(1/10)", ks["kelly_with_info_bits"], mi_ks_ex, 1e-13)
+    check_close("Exact Kelly-Shannon 1-for-1 growth gain equals I(X;Y) (<1e-13)", ks["kelly_mi_err"], 0.0, 1e-13)
+    check_close("10-round compounding multiplier matches 2^(10*g*(X|Y))", ks["doubling_factor_10"], 2.0 ** (10.0 * mi_ks_ex), 1e-11)
+    check_close("Asymmetric prior (p=0.7, q=0.1) also certifies exact Delta g* == I(X;Y)", ks_asym["kelly_mi_err"], 0.0, 1e-13)
+    check_true("Kelly growth gain decays monotonically from 1 bit (q=0) to 0 (q=0.5)", ks["kelly_gain_sweep"][0] > 0.99 and ks["kelly_gain_sweep"][-1] < 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 156 (Wave BY): Littlechild-Owen Airport Runway Shapley (10 checks)
+    # ------------------------------------------------------------------
+    ap_res = feu.airport_runway_cost_sharing(commuter_cost=12.0, regional_cost=24.0, narrowbody_cost=36.0, widebody_cost=60.0)
+    ap = ap_res["game"]
+    check_true("Littlechild-Owen airport runway Shapley core certified", ap_res["runway_sharing_certified"] is True)
+    check_close("Commuter jet Shapley charge c0/4 matches exact SymPy 3.0", ap["shapley_phi"][0], 3.0, 1e-14)
+    check_close("Regional turboprop Shapley charge matches exact SymPy 7.0", ap["shapley_phi"][1], 7.0, 1e-14)
+    check_close("Narrowbody airliner Shapley charge matches exact SymPy 13.0", ap["shapley_phi"][2], 13.0, 1e-14)
+    check_close("Widebody jumbo Shapley charge matches exact SymPy 37.0", ap["shapley_phi"][3], 37.0, 1e-14)
+    check_close("Exact budget efficiency |sum phi_i - c3| vanishes identically", ap["efficiency_err"], 0.0, 1e-14)
+    check_close("O(n) nested formula matches exhaustive 4!=24 permutation Shapley identically", ap["perm_shapley_err"], 0.0, 1e-13)
+    check_true("Exact Core stability: 0 blocking coalitions across all 15 coalitions", ap["in_core"] is True and ap["core_blocking_coalitions"] == 0)
+    check_close("Minimum proper-coalition Core slack matches exact SymPy 3.0", ap["min_core_slack"], 3.0, 1e-13)
+    check_close("Widebody share fraction phi_3/c3 matches exact SymPy 37/60", ap["jumbo_share_frac"], float(sp.Rational(37, 60)), 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 157 (Wave BZ): Menger k-Disjoint Corridor Redundancy (10 checks)
+    # ------------------------------------------------------------------
+    mg_res = feu.k_disjoint_corridor_redundancy(trunks=4, cross_ties=2, staggered_faults=2, capacity_per_corridor_kph=12.0)
+    mg = mg_res["menger"]
+    check_true("Menger k-disjoint corridor redundancy certified", mg_res["menger_certified"] is True)
+    check_true("Active 4-trunk 2-tie 2-fault network sustains exact 3 edge-disjoint paths", mg["surviving_corridors"] == 3)
+    check_true("Exact Menger strong duality: max disjoint paths == min edge cut (gap 0)", mg["min_cut_bottleneck"] == 3 and mg["menger_duality_gap"] == 0)
+    check_true("Without cross-ties, 2 staggered faults leave only 2 corridors (rerouting gain +1)", mg["baseline_no_tie_corridors"] == 2 and mg["rerouting_gain_corridors"] == 1)
+    check_close("Surviving throughput 3 * 12 matches exact SymPy 36.0 kph", mg["surviving_throughput_kph"], 36.0, 1e-14)
+    check_close("Baseline isolated throughput 2 * 12 matches exact SymPy 24.0 kph", mg["baseline_throughput_kph"], 24.0, 1e-14)
+    check_close("Resilience ratio 3/4 matches exact SymPy 0.75", mg["resilience_ratio"], 0.75, 1e-14)
+    check_true("Whitney endpoint-degree bound & N-1/N-2 security certified", mg["whitney_bound_holds"] is True and mg["n_minus_1_secure"] is True and mg["n_minus_2_secure"] is True)
+    check_true("Isolated-trunk fault curve equals exact [4, 3, 2, 1]", mg["degradation_no_ties"] == [4.0, 3.0, 2.0, 1.0])
+    check_true("Cross-tied fault curve equals exact [4, 3, 3, 2]", mg["degradation_with_ties"] == [4.0, 3.0, 3.0, 2.0])
+
+    # ------------------------------------------------------------------
+    # Room 158 (Wave BZ): Swift-Hohenberg Urban Polycentric Pattern (10 checks)
+    # ------------------------------------------------------------------
+    sh_res = feu.urban_polycentric_pattern_scale(agglomeration_drive_r=0.36, preferred_wavenumber_k0=1.5, corridor_length_km=30.0, probe_wavenumber_k=1.6)
+    pt = sh_res["pattern"]
+    check_true("Swift-Hohenberg polycentric urban pattern certified", sh_res["pattern_certified"] is True)
+    check_close("Preferred subcenter spacing 2*pi/k0 matches exact SymPy 4*pi/3", pt["subcenter_spacing_km"], float(4 * sp.pi / 3), 1e-13)
+    check_close("Predicted corridor subcenter count L/lam* matches exact SymPy 45/(2*pi)", pt["predicted_subcenters"], float(45 / (2 * sp.pi)), 1e-13)
+    check_close("Galerkin roll density amplitude sqrt(4r/3) matches exact SymPy 2*sqrt(3)/5", pt["density_contrast_amplitude"], float(2 * sp.sqrt(3) / 5), 1e-14)
+    check_close("Probe dispersion sigma(1.6) = 0.36 - 0.31^2 matches exact SymPy 2639/10000", pt["probe_growth_rate"], float(sp.Rational(2639, 10000)), 1e-14)
+    check_close("Morphogenetic Lyapunov energy drop r^2/6 matches exact SymPy 27/1250", pt["morphogenetic_energy_drop"], float(sp.Rational(27, 1250)), 1e-14)
+    check_close("Universal Eckhaus-to-neutral squared ratio matches SymPy 1/sqrt(3)", pt["eckhaus_band_ratio"], float(1 / sp.sqrt(3)), 1e-14)
+    check_close("Neutral stability bounds match exact SymPy sqrt(33/20) and sqrt(57/20)", abs(pt["k_neutral_lo"] - float(sp.sqrt(sp.Rational(33, 20)))) + abs(pt["k_neutral_hi"] - float(sp.sqrt(sp.Rational(57, 20)))), 0.0, 1e-14)
+    check_true("Probe k=1.6 lies inside both neutral and secondary Eckhaus stability bands", pt["is_polycentric"] is True and pt["probe_in_neutral_band"] is True and pt["probe_eckhaus_stable"] is True)
+    check_true("Subcritical r=-0.10 suppresses polycentric pattern formation cleanly", feu.urban_polycentric_pattern_scale(agglomeration_drive_r=-0.10)["pattern"]["is_polycentric"] is False)
+
+    # ------------------------------------------------------------------
+    # Room 159 (Wave CA): Markowitz Efficient Frontier & Two-Fund (10 checks)
+    # ------------------------------------------------------------------
+    mk_res = feu.markowitz_two_fund_separation(mu1=0.08, mu2=0.14, sigma1=0.12, sigma2=0.24, rho=0.20, risk_free_rate=0.03, target_return=0.11)
+    mk = mk_res["mk"]
+    S_mk = sp.Matrix([[sp.Rational(12, 100)**2, sp.Rational(1, 5) * sp.Rational(12, 100) * sp.Rational(24, 100)],
+                      [sp.Rational(1, 5) * sp.Rational(12, 100) * sp.Rational(24, 100), sp.Rational(24, 100)**2]])
+    Sinv_mk = S_mk.inv()
+    ones2 = sp.Matrix([1, 1])
+    mu_vec = sp.Matrix([sp.Rational(8, 100), sp.Rational(14, 100)])
+    rf_mk = sp.Rational(3, 100)
+    A_mk = (ones2.T * Sinv_mk * ones2)[0]
+    B_mk = (ones2.T * Sinv_mk * mu_vec)[0]
+    C_mk = (mu_vec.T * Sinv_mk * mu_vec)[0]
+    wg_mk = Sinv_mk * ones2 / A_mk
+    z_mk = Sinv_mk * (mu_vec - rf_mk * ones2)
+    wt_mk = z_mk / (ones2.T * z_mk)[0]
+    mu_tan_ex = (wt_mk.T * mu_vec)[0]
+    sig_tan_ex = sp.sqrt((wt_mk.T * S_mk * wt_mk)[0])
+    sharpe_ex = (mu_tan_ex - rf_mk) / sig_tan_ex
+    check_true("Markowitz two-fund separation & efficient frontier certified", mk_res["markowitz_certified"] is True)
+    check_close("GMV asset-1 weight matches exact SymPy 6/7", mk["w_gmv_1"], float(sp.Rational(6, 7)), 1e-14)
+    check_close("GMV expected return B/A matches exact SymPy 31/350", mk["mu_gmv"], float(B_mk / A_mk), 1e-14)
+    check_close("GMV volatility 1/sqrt(A) matches exact SymPy & dominates both assets", mk["sigma_gmv"], float(1 / sp.sqrt(A_mk)), 1e-14)
+    check_close("Tangency max-Sharpe asset-1 weight matches exact SymPy", mk["w_tan_1"], float(wt_mk[0]), 1e-13)
+    check_close("Tangency expected return matches exact SymPy", mk["mu_tan"], float(mu_tan_ex), 1e-13)
+    check_close("Tangency volatility matches exact SymPy", mk["sigma_tan"], float(sig_tan_ex), 1e-13)
+    check_close("Maximum Sharpe ratio matches exact SymPy", mk["max_sharpe_ratio"], float(sharpe_ex), 1e-13)
+    check_close("Merton hyperbola variance & Tangency KKT residuals vanish (<1e-12)", mk["hyperbola_residual"] + mk["kkt_residual"], 0.0, 1e-12)
+    check_true("Capital Market Line strictly weakly dominates risky-only target volatility", mk["cml_risk_reduction"] >= -1e-12 and mk["gmv_dominates_assets"] is True)
+
+    # ------------------------------------------------------------------
+    # Room 160 (PHASE IV 320 FINALE!): Coase Theorem Bargaining (10 checks)
+    # ------------------------------------------------------------------
+    co_res = feu.coase_externality_property_rights(benefit_intercept_a=100.0, benefit_slope_b=2.0, private_cost_c=20.0, marginal_damage_d=30.0, transaction_cost_kappa=6.0)
+    co = co_res["coase"]
+    co0 = feu.coase_externality_property_rights(benefit_intercept_a=100.0, benefit_slope_b=2.0, private_cost_c=20.0, marginal_damage_d=30.0, transaction_cost_kappa=0.0)["coase"]
+    check_true("Coase theorem bargaining & Pigouvian equivalence certified", co_res["coase_certified"] is True)
+    check_close("Laissez-faire output (a-c)/b matches exact SymPy 40.0", co["q_laissez_faire"], 40.0, 1e-14)
+    check_close("First-best & Pigouvian-tax output (a-c-d)/b match exact SymPy 25.0", abs(co["q_first_best"] - 25.0) + abs(co["q_pigouvian_tax"] - 25.0), 0.0, 1e-14)
+    check_close("Polluter-rights output at kappa=6 matches exact SymPy 28.0", co["q_polluter_rights"], 28.0, 1e-14)
+    check_close("Victim-rights output at kappa=6 matches exact SymPy 22.0", co["q_victim_rights"], 22.0, 1e-14)
+    check_close("Transaction-cost Coase invariance wedge 2*kappa/b matches SymPy 6.0", co["invariance_wedge"], 6.0, 1e-14)
+    check_close("Laissez-faire deadweight loss d^2/(2b) matches exact SymPy 225.0", co["dwl_laissez_faire"], 225.0, 1e-14)
+    check_true("Zero transaction cost (kappa=0) certifies EXACT Coase invariance (qP==qV==25)", co0["coase_invariance_holds"] is True and abs(co0["invariance_wedge"]) < 1e-14)
+    check_close("Zero-friction Nash 50/50 polluter-rights transfer matches exact SymPy 675/2", co0["nash_transfer_polluter_rights"], 337.5, 1e-14)
+    check_close("Zero-friction Nash 50/50 victim-rights transfer matches exact SymPy 2125/2", co0["nash_transfer_victim_rights"], 1062.5, 1e-14)
 
     print(f"\nALL {COUNT} SYMPY EXACT SYMBOLIC PARITY CHECKS PASSED!")
     return 0

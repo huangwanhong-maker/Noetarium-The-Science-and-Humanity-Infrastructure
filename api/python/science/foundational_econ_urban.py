@@ -612,3 +612,67 @@ def sparse_urban_sensor_l1_recovery(**kwargs: Any) -> dict[str, Any]:
 
 def hotelling_linear_city_pricing(**kwargs: Any) -> dict[str, Any]:
     return invoke({"op": "hotelling-linear-city-pricing", **kwargs})
+
+
+def vasicek_yield_curve_spectral(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "vasicek-yield-curve-spectral", **kwargs})
+
+
+def spanning_tree_grid_redundancy(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "spanning-tree-grid-redundancy", **kwargs})
+
+
+def kalman_macro_nowcasting_riccati(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "kalman-macro-nowcasting-riccati", **kwargs})
+
+
+def adverse_selection_lemons_collapse(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "adverse-selection-lemons-collapse", **kwargs})
+
+
+def pagerank_transit_hub_centrality(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "pagerank-transit-hub-centrality", **kwargs})
+
+
+def goodwin_growth_cycle_invariant(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "goodwin-growth-cycle-invariant", **kwargs})
+
+
+def blackwell_information_dominance(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "blackwell-information-dominance", **kwargs})
+
+
+def tiebout_jurisdiction_sorting(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "tiebout-jurisdiction-sorting", **kwargs})
+
+
+def laguerre_service_catchment(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "laguerre-service-catchment", **kwargs})
+
+
+def kaldor_hopf_business_cycle(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "kaldor-hopf-business-cycle", **kwargs})
+
+
+def value_of_side_information_kelly(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "value-of-side-information-kelly", **kwargs})
+
+
+def airport_runway_cost_sharing(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "airport-runway-cost-sharing", **kwargs})
+
+
+def k_disjoint_corridor_redundancy(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "k-disjoint-corridor-redundancy", **kwargs})
+
+
+def urban_polycentric_pattern_scale(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "urban-polycentric-pattern-scale", **kwargs})
+
+
+def markowitz_two_fund_separation(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "markowitz-two-fund-separation", **kwargs})
+
+
+def coase_externality_property_rights(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "coase-externality-property-rights", **kwargs})

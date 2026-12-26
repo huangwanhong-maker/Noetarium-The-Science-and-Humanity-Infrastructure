@@ -172,6 +172,22 @@ API_OPS = {
     "/api/irreversible-transition-cost-bounds": "irreversible-transition-cost-bounds",
     "/api/sparse-urban-sensor-l1-recovery": "sparse-urban-sensor-l1-recovery",
     "/api/hotelling-linear-city-pricing": "hotelling-linear-city-pricing",
+    "/api/vasicek-yield-curve-spectral": "vasicek-yield-curve-spectral",
+    "/api/spanning-tree-grid-redundancy": "spanning-tree-grid-redundancy",
+    "/api/kalman-macro-nowcasting-riccati": "kalman-macro-nowcasting-riccati",
+    "/api/adverse-selection-lemons-collapse": "adverse-selection-lemons-collapse",
+    "/api/pagerank-transit-hub-centrality": "pagerank-transit-hub-centrality",
+    "/api/goodwin-growth-cycle-invariant": "goodwin-growth-cycle-invariant",
+    "/api/blackwell-information-dominance": "blackwell-information-dominance",
+    "/api/tiebout-jurisdiction-sorting": "tiebout-jurisdiction-sorting",
+    "/api/laguerre-service-catchment": "laguerre-service-catchment",
+    "/api/kaldor-hopf-business-cycle": "kaldor-hopf-business-cycle",
+    "/api/value-of-side-information-kelly": "value-of-side-information-kelly",
+    "/api/airport-runway-cost-sharing": "airport-runway-cost-sharing",
+    "/api/k-disjoint-corridor-redundancy": "k-disjoint-corridor-redundancy",
+    "/api/urban-polycentric-pattern-scale": "urban-polycentric-pattern-scale",
+    "/api/markowitz-two-fund-separation": "markowitz-two-fund-separation",
+    "/api/coase-externality-property-rights": "coase-externality-property-rights",
 }
 
 

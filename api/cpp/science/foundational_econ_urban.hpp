@@ -188,6 +188,22 @@
 #include <economics/irreversible_transition_cost_bounds.hpp>
 #include <urban/sparse_urban_sensor_l1_recovery.hpp>
 #include <urban/hotelling_linear_city_pricing.hpp>
+#include <economics/vasicek_yield_curve_spectral.hpp>
+#include <urban/spanning_tree_grid_redundancy.hpp>
+#include <economics/kalman_macro_nowcasting_riccati.hpp>
+#include <economics/adverse_selection_lemons_collapse.hpp>
+#include <urban/pagerank_transit_hub_centrality.hpp>
+#include <economics/goodwin_growth_cycle_invariant.hpp>
+#include <economics/blackwell_information_dominance.hpp>
+#include <urban/tiebout_jurisdiction_sorting.hpp>
+#include <urban/laguerre_service_catchment.hpp>
+#include <economics/kaldor_hopf_business_cycle.hpp>
+#include <economics/value_of_side_information_kelly.hpp>
+#include <urban/airport_runway_cost_sharing.hpp>
+#include <urban/k_disjoint_corridor_redundancy.hpp>
+#include <urban/urban_polycentric_pattern_scale.hpp>
+#include <economics/markowitz_two_fund_separation.hpp>
+#include <urban/coase_externality_property_rights.hpp>
 #include <urban/cascading_grid_percolation.hpp>
 #include <urban/dec_urban_heat_island_flux.hpp>
 #include <ploke/topological_dirac_sync.hpp>
@@ -6729,6 +6745,677 @@ inline Json op_hotelling_linear_city_pricing(const Json& req) {
   });
 }
 
+// ============================================================================
+// 145. Vasicek Affine Yield Curve & OU Spectral Gap (Wave BT)
+// ============================================================================
+inline Json op_vasicek_yield_curve_spectral(const Json& req) {
+  economics::vasicek_yield_curve_spectral::VasicekCurveParams p{};
+  p.short_rate_r0 = detail::num_or(req, "short_rate_r0", 0.03);
+  p.mean_rate_rbar = detail::num_or(req, "mean_rate_rbar", 0.06);
+  p.reversion_theta = detail::num_or(req, "reversion_theta", 0.5);
+  p.rate_vol_sigma = detail::num_or(req, "rate_vol_sigma", 0.04);
+  p.maturity_T = detail::num_or(req, "maturity_T", 10.0);
+  const auto rep = economics::vasicek_yield_curve_spectral::analyze_vasicek_curve(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& ou = rep.ou;
+  return Json::object({
+      {"op", "vasicek-yield-curve-spectral"},
+      {"vasicek_curve_certified", rep.vasicek_curve_certified},
+      {"term_spread_bps", rep.term_spread_bps},
+      {"convexity_bias_bps", rep.convexity_bias_bps},
+      {"bond_duration_B", rep.bond_duration_B},
+      {"ou", Json::object({
+          {"r0", ou.r0},
+          {"r_bar", ou.r_bar},
+          {"theta", ou.theta},
+          {"sigma", ou.sigma},
+          {"horizon_T", ou.horizon_T},
+          {"stationary_var", ou.stationary_var},
+          {"trans_mean_T", ou.trans_mean_T},
+          {"trans_var_T", ou.trans_var_T},
+          {"spectral_gap_lam1", ou.spectral_gap_lam1},
+          {"B_T", ou.B_T},
+          {"bond_price_P", ou.bond_price_P},
+          {"spot_yield_Y", ou.spot_yield_Y},
+          {"long_rate_R_inf", ou.long_rate_R_inf},
+          {"convexity_adj", ou.convexity_adj},
+          {"riccati_B_ode_err", ou.riccati_B_ode_err},
+          {"riccati_A_ode_err", ou.riccati_A_ode_err},
+          {"T_sweep", to_arr(ou.T_sweep)},
+          {"yield_sweep", to_arr(ou.yield_sweep)},
+          {"trans_mean_sweep", to_arr(ou.trans_mean_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 146. Kirchhoff Matrix-Tree Spanning-Tree Grid Redundancy (Wave BT)
+// ============================================================================
+inline Json op_spanning_tree_grid_redundancy(const Json& req) {
+  urban::spanning_tree_grid_redundancy::GridRedundancyParams p{};
+  p.main_chord_conductance = detail::num_or(req, "main_chord_conductance", 1.0);
+  p.cross_chord_conductance = detail::num_or(req, "cross_chord_conductance", 1.0);
+  const auto rep = urban::spanning_tree_grid_redundancy::analyze_grid_redundancy(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& k = rep.kirchhoff;
+  return Json::object({
+      {"op", "spanning-tree-grid-redundancy"},
+      {"grid_redundancy_certified", rep.grid_redundancy_certified},
+      {"weighted_spanning_trees", rep.weighted_spanning_trees},
+      {"redundancy_over_ring", rep.redundancy_over_ring},
+      {"chord_criticality", rep.chord_criticality},
+      {"kirchhoff", Json::object({
+          {"chord_w", k.chord_w},
+          {"cross_c", k.cross_c},
+          {"det_reduced_L", k.det_reduced_L},
+          {"enumerated_tree_sum", k.enumerated_tree_sum},
+          {"matrix_tree_err", k.matrix_tree_err},
+          {"prob_chord_w", k.prob_chord_w},
+          {"prob_cross_c", k.prob_cross_c},
+          {"prob_cycle_edge", k.prob_cycle_edge},
+          {"foster_prob_sum", k.foster_prob_sum},
+          {"foster_sum_err", k.foster_sum_err},
+          {"reff_chord_w", k.reff_chord_w},
+          {"tree_entropy_log", k.tree_entropy_log},
+          {"w_sweep", to_arr(k.w_sweep)},
+          {"tau_sweep", to_arr(k.tau_sweep)},
+          {"prob_w_sweep", to_arr(k.prob_w_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 147. Steady-State Kalman Riccati Macro Nowcasting (Wave BU)
+// ============================================================================
+inline Json op_kalman_macro_nowcasting_riccati(const Json& req) {
+  economics::kalman_macro_nowcasting_riccati::MacroNowcastParams p{};
+  p.gdp_persistence_a = detail::num_or(req, "gdp_persistence_a", 0.8);
+  p.shock_variance_Q = detail::num_or(req, "shock_variance_Q", 1.0);
+  p.survey_noise_R = detail::num_or(req, "survey_noise_R", 2.0);
+  const auto rep = economics::kalman_macro_nowcasting_riccati::analyze_macro_nowcast(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& kl = rep.kalman;
+  return Json::object({
+      {"op", "kalman-macro-nowcasting-riccati"},
+      {"nowcasting_certified", rep.nowcasting_certified},
+      {"optimal_nowcast_weight", rep.optimal_nowcast_weight},
+      {"steady_nowcast_mse", rep.steady_nowcast_mse},
+      {"noise_filtering_pct", rep.noise_filtering_pct},
+      {"kalman", Json::object({
+          {"persist_a", kl.persist_a},
+          {"process_Q", kl.process_Q},
+          {"obs_noise_R", kl.obs_noise_R},
+          {"prior_var_P", kl.prior_var_P},
+          {"posterior_var", kl.posterior_var},
+          {"kalman_gain_K", kl.kalman_gain_K},
+          {"innovation_var_S", kl.innovation_var_S},
+          {"closed_loop_eig", kl.closed_loop_eig},
+          {"dare_residual", kl.dare_residual},
+          {"iter_conv_err", kl.iter_conv_err},
+          {"raw_obs_gain_frac", kl.raw_obs_gain_frac},
+          {"R_sweep", to_arr(kl.R_sweep)},
+          {"gain_sweep", to_arr(kl.gain_sweep)},
+          {"post_var_sweep", to_arr(kl.post_var_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 148. Akerlof Lemons Adverse-Selection Collapse (Wave BU)
+// ============================================================================
+inline Json op_adverse_selection_lemons_collapse(const Json& req) {
+  economics::adverse_selection_lemons_collapse::LemonsMarketParams p{};
+  p.buyer_valuation_alpha = detail::num_or(req, "buyer_valuation_alpha", 1.5);
+  p.minimum_quality_floor = detail::num_or(req, "minimum_quality_floor", 0.2);
+  const auto rep = economics::adverse_selection_lemons_collapse::analyze_lemons_collapse(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& lm = rep.lemons;
+  return Json::object({
+      {"op", "adverse-selection-lemons-collapse"},
+      {"lemons_certified", rep.lemons_certified},
+      {"market_volume_pct", rep.market_volume_pct},
+      {"welfare_retained_pct", rep.welfare_retained_pct},
+      {"deadweight_loss", rep.deadweight_loss},
+      {"lemons", Json::object({
+          {"buyer_mult_alpha", lm.buyer_mult_alpha},
+          {"quality_floor_q0", lm.quality_floor_q0},
+          {"full_trade_alpha_c", lm.full_trade_alpha_c},
+          {"eq_cutoff_p", lm.eq_cutoff_p},
+          {"traded_fraction", lm.traded_fraction},
+          {"first_best_welfare", lm.first_best_welfare},
+          {"eq_welfare", lm.eq_welfare},
+          {"adverse_sel_dwl", lm.adverse_sel_dwl},
+          {"welfare_efficiency", lm.welfare_efficiency},
+          {"fixed_point_err", lm.fixed_point_err},
+          {"iter_conv_err", lm.iter_conv_err},
+          {"complete_collapse", lm.complete_collapse},
+          {"full_trade_achieved", lm.full_trade_achieved},
+          {"alpha_sweep", to_arr(lm.alpha_sweep)},
+          {"traded_frac_sweep", to_arr(lm.traded_frac_sweep)},
+          {"efficiency_sweep", to_arr(lm.efficiency_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 149. PageRank Perron-Frobenius Transit Hub Centrality (Wave BV)
+// ============================================================================
+inline Json op_pagerank_transit_hub_centrality(const Json& req) {
+  urban::pagerank_transit_hub_centrality::HubCentralityParams p{};
+  p.transfer_damping_alpha = detail::num_or(req, "transfer_damping_alpha", 0.8);
+  const auto rep = urban::pagerank_transit_hub_centrality::analyze_hub_centrality(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  auto to_arr4 = [](const std::array<double, 4>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& pr = rep.pr;
+  return Json::object({
+      {"op", "pagerank-transit-hub-centrality"},
+      {"hub_centrality_certified", rep.hub_centrality_certified},
+      {"central_hub_share", rep.central_hub_share},
+      {"peripheral_feeder_share", rep.peripheral_feeder_share},
+      {"hub_dominance_ratio", rep.hub_dominance_ratio},
+      {"pr", Json::object({
+          {"damping_alpha", pr.damping_alpha},
+          {"pi_exact", to_arr4(pr.pi_exact)},
+          {"pi_power", to_arr4(pr.pi_power)},
+          {"eigen_residual_l1", pr.eigen_residual_l1},
+          {"power_conv_err", pr.power_conv_err},
+          {"prob_sum_err", pr.prob_sum_err},
+          {"hub_to_feeder_ratio", pr.hub_to_feeder_ratio},
+          {"spectral_gap_bound", pr.spectral_gap_bound},
+          {"shannon_entropy", pr.shannon_entropy},
+          {"alpha_sweep", to_arr(pr.alpha_sweep)},
+          {"hub_pi0_sweep", to_arr(pr.hub_pi0_sweep)},
+          {"feeder_pi3_sweep", to_arr(pr.feeder_pi3_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 150. Goodwin Growth Cycle & Lotka-Volterra Hamiltonian Invariant (Wave BV)
+// ============================================================================
+inline Json op_goodwin_growth_cycle_invariant(const Json& req) {
+  economics::goodwin_growth_cycle_invariant::GoodwinCycleParams p{};
+  p.profit_growth_alpha = detail::num_or(req, "profit_growth_alpha", 1.0);
+  p.wage_drag_beta = detail::num_or(req, "wage_drag_beta", 1.0);
+  p.wage_decay_gamma = detail::num_or(req, "wage_decay_gamma", 1.0);
+  p.phillips_slope_delta = detail::num_or(req, "phillips_slope_delta", 1.0);
+  p.initial_boom_amp = detail::num_or(req, "initial_boom_amp", 0.4);
+  const auto rep = economics::goodwin_growth_cycle_invariant::analyze_goodwin_cycle(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& lv = rep.lv;
+  return Json::object({
+      {"op", "goodwin-growth-cycle-invariant"},
+      {"goodwin_cycle_certified", rep.goodwin_cycle_certified},
+      {"long_run_employment", rep.long_run_employment},
+      {"long_run_wage_share", rep.long_run_wage_share},
+      {"cycle_energy_invariant", rep.cycle_energy_invariant},
+      {"lv", Json::object({
+          {"u_star", lv.u_star},
+          {"v_star", lv.v_star},
+          {"H_min", lv.H_min},
+          {"H_init", lv.H_init},
+          {"H_excess", lv.H_excess},
+          {"max_H_drift", lv.max_H_drift},
+          {"dH_dt_analytic_err", lv.dH_dt_analytic_err},
+          {"linear_period_T0", lv.linear_period_T0},
+          {"orbit_avg_u", lv.orbit_avg_u},
+          {"orbit_avg_v", lv.orbit_avg_v},
+          {"u_max_orbit", lv.u_max_orbit},
+          {"v_max_orbit", lv.v_max_orbit},
+          {"t_sweep", to_arr(lv.t_sweep)},
+          {"u_sweep", to_arr(lv.u_sweep)},
+          {"v_sweep", to_arr(lv.v_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 151. Blackwell Garbling Information Dominance (Wave BW)
+// ============================================================================
+inline Json op_blackwell_information_dominance(const Json& req) {
+  economics::blackwell_information_dominance::InfoDominanceParams p{};
+  p.signal_error_p = detail::num_or(req, "signal_error_p", 0.10);
+  p.disclosure_noise_eps = detail::num_or(req, "disclosure_noise_eps", 0.20);
+  const auto rep = economics::blackwell_information_dominance::analyze_info_dominance(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& bw = rep.bw;
+  return Json::object({
+      {"op", "blackwell-information-dominance"},
+      {"blackwell_certified", rep.blackwell_certified},
+      {"decision_value_retained", rep.decision_value_retained},
+      {"info_bits_destroyed", rep.info_bits_destroyed},
+      {"zonoid_contraction_factor", rep.zonoid_contraction_factor},
+      {"bw", Json::object({
+          {"base_error_p", bw.base_error_p},
+          {"garbling_eps", bw.garbling_eps},
+          {"garbled_error_q", bw.garbled_error_q},
+          {"det_zonoid_P", bw.det_zonoid_P},
+          {"det_zonoid_Q", bw.det_zonoid_Q},
+          {"bayes_value_P", bw.bayes_value_P},
+          {"bayes_value_Q", bw.bayes_value_Q},
+          {"value_loss_garbling", bw.value_loss_garbling},
+          {"mi_bits_P", bw.mi_bits_P},
+          {"mi_bits_Q", bw.mi_bits_Q},
+          {"mi_loss_bits", bw.mi_loss_bits},
+          {"factorization_err", bw.factorization_err},
+          {"blackwell_dominates", bw.blackwell_dominates},
+          {"eps_sweep", to_arr(bw.eps_sweep)},
+          {"bayes_val_sweep", to_arr(bw.bayes_val_sweep)},
+          {"mi_sweep", to_arr(bw.mi_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 152. Tiebout Fiscal Sorting & KL Welfare Gain (Wave BW)
+// ============================================================================
+inline Json op_tiebout_jurisdiction_sorting(const Json& req) {
+  urban::tiebout_jurisdiction_sorting::JurisdictionParams p{};
+  p.high_demand_taste = detail::num_or(req, "high_demand_taste", 12.0);
+  p.low_demand_taste = detail::num_or(req, "low_demand_taste", 4.0);
+  p.public_good_cost = detail::num_or(req, "public_good_cost", 1.0);
+  const auto rep = urban::tiebout_jurisdiction_sorting::analyze_jurisdiction_sorting(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& tb = rep.tiebout;
+  return Json::object({
+      {"op", "tiebout-jurisdiction-sorting"},
+      {"tiebout_certified", rep.tiebout_certified},
+      {"per_capita_sorting_dividend", rep.per_capita_sorting_dividend},
+      {"taste_heterogeneity_kl", rep.taste_heterogeneity_kl},
+      {"fiscal_divergence_ratio", rep.fiscal_divergence_ratio},
+      {"tiebout", Json::object({
+          {"taste_high", tb.taste_high},
+          {"taste_low", tb.taste_low},
+          {"unit_cost_c", tb.unit_cost_c},
+          {"G_mixed", tb.G_mixed},
+          {"G_sorted_H", tb.G_sorted_H},
+          {"G_sorted_L", tb.G_sorted_L},
+          {"gain_high_type", tb.gain_high_type},
+          {"gain_low_type", tb.gain_low_type},
+          {"avg_sorting_gain", tb.avg_sorting_gain},
+          {"kl_formula_gain", tb.kl_formula_gain},
+          {"kl_identity_err", tb.kl_identity_err},
+          {"samuelson_mixed_err", tb.samuelson_mixed_err},
+          {"strict_pareto_gain", tb.strict_pareto_gain},
+          {"tH_sweep", to_arr(tb.tH_sweep)},
+          {"gain_H_sweep", to_arr(tb.gain_H_sweep)},
+          {"gain_L_sweep", to_arr(tb.gain_L_sweep)},
+          {"avg_gain_sweep", to_arr(tb.avg_gain_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 153. Laguerre Power-Diagram Urban Service Catchment (Wave BX)
+// ============================================================================
+inline Json op_laguerre_service_catchment(const Json& req) {
+  urban::laguerre_service_catchment::ServiceCatchmentParams p{};
+  p.west_hub_quota = detail::num_or(req, "west_hub_quota", 5.0);
+  p.east_hub_quota = detail::num_or(req, "east_hub_quota", 3.0);
+  const auto rep = urban::laguerre_service_catchment::analyze_service_catchment(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  auto to_arr3 = [](const std::array<double, 3>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& lg = rep.laguerre;
+  return Json::object({
+      {"op", "laguerre-service-catchment"},
+      {"catchment_certified", rep.catchment_certified},
+      {"central_hub_quota", rep.central_hub_quota},
+      {"total_commute_cost", rep.total_commute_cost},
+      {"capacity_rebalance_cost", rep.capacity_rebalance_cost},
+      {"laguerre", Json::object({
+          {"hub_x", to_arr3(lg.hub_x)},
+          {"target_q", to_arr3(lg.target_q)},
+          {"dual_weights_w", to_arr3(lg.dual_weights_w)},
+          {"b01", lg.b01},
+          {"b12", lg.b12},
+          {"cell_len", to_arr3(lg.cell_len)},
+          {"quota_match_err", lg.quota_match_err},
+          {"radical_axis_err", lg.radical_axis_err},
+          {"total_transport_cost", lg.total_transport_cost},
+          {"voronoi_min_cost", lg.voronoi_min_cost},
+          {"capacity_cost_excess", lg.capacity_cost_excess},
+          {"q0_sweep", to_arr(lg.q0_sweep)},
+          {"cost_sweep", to_arr(lg.cost_sweep)},
+          {"w0_sweep", to_arr(lg.w0_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 154. Kaldor-Brusselator Endogenous Hopf Business Cycle (Wave BX)
+// ============================================================================
+inline Json op_kaldor_hopf_business_cycle(const Json& req) {
+  economics::kaldor_hopf_business_cycle::KaldorHopfParams p{};
+  p.baseline_output_a = detail::num_or(req, "baseline_output_a", 1.0);
+  p.accelerator_b = detail::num_or(req, "accelerator_b", 2.5);
+  const auto rep = economics::kaldor_hopf_business_cycle::analyze_kaldor_hopf(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& hp = rep.hopf;
+  return Json::object({
+      {"op", "kaldor-hopf-business-cycle"},
+      {"kaldor_hopf_certified", rep.kaldor_hopf_certified},
+      {"critical_accelerator_bc", rep.critical_accelerator_bc},
+      {"cycle_amplitude", rep.cycle_amplitude},
+      {"self_sustaining_cycle", rep.self_sustaining_cycle},
+      {"hopf", Json::object({
+          {"param_a", hp.param_a},
+          {"param_b", hp.param_b},
+          {"x_star", hp.x_star},
+          {"y_star", hp.y_star},
+          {"fixed_point_err", hp.fixed_point_err},
+          {"jac_trace", hp.jac_trace},
+          {"jac_det", hp.jac_det},
+          {"hopf_threshold_bc", hp.hopf_threshold_bc},
+          {"eig_real_part", hp.eig_real_part},
+          {"hopf_omega0", hp.hopf_omega0},
+          {"hopf_period_TH", hp.hopf_period_TH},
+          {"limit_cycle_amp_x", hp.limit_cycle_amp_x},
+          {"in_limit_cycle_regime", hp.in_limit_cycle_regime},
+          {"t_sweep", to_arr(hp.t_sweep)},
+          {"x_sweep", to_arr(hp.x_sweep)},
+          {"y_sweep", to_arr(hp.y_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 155. Kelly-Shannon Value of Side Information (Wave BY)
+// ============================================================================
+inline Json op_value_of_side_information_kelly(const Json& req) {
+  economics::value_of_side_information_kelly::SideInfoValueParams p{};
+  p.event_prior_p = detail::num_or(req, "event_prior_p", 0.5);
+  p.forecast_error_q = detail::num_or(req, "forecast_error_q", 0.1);
+  const auto rep = economics::value_of_side_information_kelly::analyze_side_info_value(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& ks = rep.ks;
+  return Json::object({
+      {"op", "value-of-side-information-kelly"},
+      {"kelly_shannon_certified", rep.kelly_shannon_certified},
+      {"growth_rate_gain_bits", rep.growth_rate_gain_bits},
+      {"mutual_info_bits", rep.mutual_info_bits},
+      {"ten_round_wealth_mult", rep.ten_round_wealth_mult},
+      {"ks", Json::object({
+          {"prior_p", ks.prior_p},
+          {"signal_error_q", ks.signal_error_q},
+          {"entropy_X_bits", ks.entropy_X_bits},
+          {"entropy_Y_bits", ks.entropy_Y_bits},
+          {"cond_entropy_bits", ks.cond_entropy_bits},
+          {"mutual_info_bits", ks.mutual_info_bits},
+          {"kelly_no_info_bits", ks.kelly_no_info_bits},
+          {"kelly_with_info_bits", ks.kelly_with_info_bits},
+          {"kelly_growth_gain", ks.kelly_growth_gain},
+          {"kelly_mi_err", ks.kelly_mi_err},
+          {"doubling_factor_10", ks.doubling_factor_10},
+          {"q_sweep", to_arr(ks.q_sweep)},
+          {"kelly_gain_sweep", to_arr(ks.kelly_gain_sweep)},
+          {"mi_sweep", to_arr(ks.mi_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 156. Airport Runway Shapley Cost Sharing (Wave BY)
+// ============================================================================
+inline Json op_airport_runway_cost_sharing(const Json& req) {
+  urban::airport_runway_cost_sharing::RunwaySharingParams p{};
+  p.commuter_cost = detail::num_or(req, "commuter_cost", 12.0);
+  p.regional_cost = detail::num_or(req, "regional_cost", 24.0);
+  p.narrowbody_cost = detail::num_or(req, "narrowbody_cost", 36.0);
+  p.widebody_cost = detail::num_or(req, "widebody_cost", 60.0);
+  const auto rep = urban::airport_runway_cost_sharing::analyze_runway_sharing(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  auto to_arr4 = [](const std::array<double, 4>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& gm = rep.game;
+  return Json::object({
+      {"op", "airport-runway-cost-sharing"},
+      {"runway_sharing_certified", rep.runway_sharing_certified},
+      {"total_runway_budget", rep.total_runway_budget},
+      {"widebody_fair_charge", rep.widebody_fair_charge},
+      {"commuter_fair_charge", rep.commuter_fair_charge},
+      {"game", Json::object({
+          {"req_costs", to_arr4(gm.req_costs)},
+          {"shapley_phi", to_arr4(gm.shapley_phi)},
+          {"perm_shapley", to_arr4(gm.perm_shapley)},
+          {"total_cost_c3", gm.total_cost_c3},
+          {"sum_shapley", gm.sum_shapley},
+          {"efficiency_err", gm.efficiency_err},
+          {"perm_shapley_err", gm.perm_shapley_err},
+          {"core_blocking_coalitions", gm.core_blocking_coalitions},
+          {"min_core_slack", gm.min_core_slack},
+          {"jumbo_share_frac", gm.jumbo_share_frac},
+          {"in_core", gm.in_core},
+          {"class_axis", to_arr(gm.class_axis)},
+          {"req_curve", to_arr(gm.req_curve)},
+          {"shapley_curve", to_arr(gm.shapley_curve)},
+      })},
+  });
+}
+
+// ============================================================================
+// 157. Menger k-Disjoint Corridor Redundancy (Wave BZ)
+// ============================================================================
+inline Json op_k_disjoint_corridor_redundancy(const Json& req) {
+  urban::CorridorRedundancyInput in{};
+  in.trunks = static_cast<int>(std::lround(detail::num_or(req, "trunks", 4.0)));
+  in.cross_ties = static_cast<int>(std::lround(detail::num_or(req, "cross_ties", 2.0)));
+  in.staggered_faults = static_cast<int>(std::lround(detail::num_or(req, "staggered_faults", 2.0)));
+  in.capacity_per_corridor_kph = detail::num_or(req, "capacity_per_corridor_kph", 12.0);
+  const auto r = urban::evaluate_corridor_redundancy(in);
+  Json::Array fault_axis, no_ties, with_ties;
+  for (std::size_t i = 0; i < 4; ++i) {
+    fault_axis.emplace_back(static_cast<double>(i));
+    no_ties.emplace_back(static_cast<double>(r.degradation_no_ties[i]));
+    with_ties.emplace_back(static_cast<double>(r.degradation_with_ties[i]));
+  }
+  return Json::object({
+      {"op", "k-disjoint-corridor-redundancy"},
+      {"menger_certified", r.menger_duality_gap == 0 && r.whitney_bound_holds},
+      {"menger", Json::object({
+          {"trunks", r.trunks},
+          {"cross_ties", r.cross_ties},
+          {"staggered_faults", r.staggered_faults},
+          {"surviving_corridors", r.surviving_corridors},
+          {"min_cut_bottleneck", r.min_cut_bottleneck},
+          {"menger_duality_gap", r.menger_duality_gap},
+          {"baseline_no_tie_corridors", r.baseline_no_tie_corridors},
+          {"rerouting_gain_corridors", r.rerouting_gain_corridors},
+          {"surviving_throughput_kph", r.surviving_throughput_kph},
+          {"baseline_throughput_kph", r.baseline_throughput_kph},
+          {"resilience_ratio", r.resilience_ratio},
+          {"whitney_bound_holds", r.whitney_bound_holds},
+          {"n_minus_1_secure", r.n_minus_1_secure},
+          {"n_minus_2_secure", r.n_minus_2_secure},
+          {"fault_axis", Json(std::move(fault_axis))},
+          {"degradation_no_ties", Json(std::move(no_ties))},
+          {"degradation_with_ties", Json(std::move(with_ties))},
+      })},
+  });
+}
+
+// ============================================================================
+// 158. Swift-Hohenberg Urban Polycentric Pattern Scale (Wave BZ)
+// ============================================================================
+inline Json op_urban_polycentric_pattern_scale(const Json& req) {
+  urban::PolycentricPatternInput in{};
+  in.agglomeration_drive_r = detail::num_or(req, "agglomeration_drive_r", 0.36);
+  in.preferred_wavenumber_k0 = detail::num_or(req, "preferred_wavenumber_k0", 1.5);
+  in.corridor_length_km = detail::num_or(req, "corridor_length_km", 30.0);
+  in.probe_wavenumber_k = detail::num_or(req, "probe_wavenumber_k", 1.6);
+  const auto r = urban::evaluate_urban_polycentric_pattern(in);
+  auto to_arr9 = [](const std::array<double, 9>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  return Json::object({
+      {"op", "urban-polycentric-pattern-scale"},
+      {"pattern_certified", r.subcenter_spacing_km > 0.0 && r.eckhaus_band_ratio > 0.57},
+      {"pattern", Json::object({
+          {"subcenter_spacing_km", r.subcenter_spacing_km},
+          {"predicted_subcenters", r.predicted_subcenters},
+          {"density_contrast_amplitude", r.density_contrast_amplitude},
+          {"probe_growth_rate", r.probe_growth_rate},
+          {"morphogenetic_energy_drop", r.morphogenetic_energy_drop},
+          {"k_neutral_lo", r.k_neutral_lo},
+          {"k_neutral_hi", r.k_neutral_hi},
+          {"k_eckhaus_lo", r.k_eckhaus_lo},
+          {"k_eckhaus_hi", r.k_eckhaus_hi},
+          {"eckhaus_band_ratio", r.eckhaus_band_ratio},
+          {"is_polycentric", r.is_polycentric},
+          {"probe_in_neutral_band", r.probe_in_neutral_band},
+          {"probe_eckhaus_stable", r.probe_eckhaus_stable},
+          {"k_grid", to_arr9(r.k_grid)},
+          {"growth_rate_grid", to_arr9(r.growth_rate_grid)},
+      })},
+  });
+}
+
+// ============================================================================
+// 159. Markowitz Efficient Frontier & Two-Fund Separation (Wave CA)
+// ============================================================================
+inline Json op_markowitz_two_fund_separation(const Json& req) {
+  economics::MarkowitzTwoFundInput in{};
+  in.mu1 = detail::num_or(req, "mu1", 0.08);
+  in.mu2 = detail::num_or(req, "mu2", 0.14);
+  in.sigma1 = detail::num_or(req, "sigma1", 0.12);
+  in.sigma2 = detail::num_or(req, "sigma2", 0.24);
+  in.rho = detail::num_or(req, "rho", 0.20);
+  in.risk_free_rate = detail::num_or(req, "risk_free_rate", 0.03);
+  in.target_return = detail::num_or(req, "target_return", 0.11);
+  const auto r = economics::evaluate_markowitz_two_fund(in);
+  auto to_arr9 = [](const std::array<double, 9>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  return Json::object({
+      {"op", "markowitz-two-fund-separation"},
+      {"markowitz_certified", r.hyperbola_residual < 1e-10 && r.kkt_residual < 1e-10 && r.gmv_dominates_assets},
+      {"mk", Json::object({
+          {"w_gmv_1", r.w_gmv_1},
+          {"mu_gmv", r.mu_gmv},
+          {"sigma_gmv", r.sigma_gmv},
+          {"w_tan_1", r.w_tan_1},
+          {"mu_tan", r.mu_tan},
+          {"sigma_tan", r.sigma_tan},
+          {"max_sharpe_ratio", r.max_sharpe_ratio},
+          {"target_w1", r.target_w1},
+          {"target_sigma", r.target_sigma},
+          {"cml_sigma_at_target", r.cml_sigma_at_target},
+          {"cml_risk_reduction", r.cml_risk_reduction},
+          {"cml_risky_weight", r.cml_risky_weight},
+          {"two_fund_alpha", r.two_fund_alpha},
+          {"hyperbola_residual", r.hyperbola_residual},
+          {"kkt_residual", r.kkt_residual},
+          {"gmv_dominates_assets", r.gmv_dominates_assets},
+          {"frontier_sigma", to_arr9(r.frontier_sigma)},
+          {"frontier_mu", to_arr9(r.frontier_mu)},
+      })},
+  });
+}
+
+// ============================================================================
+// 160. Coase Theorem Bargaining & Property-Rights Wedge (PHASE IV 320!)
+// ============================================================================
+inline Json op_coase_externality_property_rights(const Json& req) {
+  urban::UrbanCoaseInput in{};
+  in.benefit_intercept_a = detail::num_or(req, "benefit_intercept_a", 100.0);
+  in.benefit_slope_b = detail::num_or(req, "benefit_slope_b", 2.0);
+  in.private_cost_c = detail::num_or(req, "private_cost_c", 20.0);
+  in.marginal_damage_d = detail::num_or(req, "marginal_damage_d", 30.0);
+  in.transaction_cost_kappa = detail::num_or(req, "transaction_cost_kappa", 6.0);
+  const auto r = urban::evaluate_urban_coase_property_rights(in);
+  auto to_arr9 = [](const std::array<double, 9>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  return Json::object({
+      {"op", "coase-externality-property-rights"},
+      {"coase_certified", std::abs(r.q_pigouvian_tax - r.q_first_best) < 1e-12 && r.dwl_laissez_faire >= 0.0},
+      {"coase", Json::object({
+          {"q_laissez_faire", r.q_laissez_faire},
+          {"q_first_best", r.q_first_best},
+          {"q_pigouvian_tax", r.q_pigouvian_tax},
+          {"q_polluter_rights", r.q_polluter_rights},
+          {"q_victim_rights", r.q_victim_rights},
+          {"invariance_wedge", r.invariance_wedge},
+          {"pigouvian_tax_rate", r.pigouvian_tax_rate},
+          {"welfare_first_best", r.welfare_first_best},
+          {"welfare_polluter_rights", r.welfare_polluter_rights},
+          {"welfare_victim_rights", r.welfare_victim_rights},
+          {"dwl_laissez_faire", r.dwl_laissez_faire},
+          {"dwl_polluter_rights", r.dwl_polluter_rights},
+          {"dwl_victim_rights", r.dwl_victim_rights},
+          {"nash_transfer_polluter_rights", r.nash_transfer_polluter_rights},
+          {"nash_transfer_victim_rights", r.nash_transfer_victim_rights},
+          {"coase_invariance_holds", r.coase_invariance_holds},
+          {"kappa_grid", to_arr9(r.kappa_grid)},
+          {"wedge_grid", to_arr9(r.wedge_grid)},
+      })},
+  });
+}
+
 inline Json answer(const Json& req) {
   const std::string op = detail::str_or(req, "op", "");
   if (op == "rosetta-generativity") return op_rosetta_generativity(req);
@@ -6875,6 +7562,22 @@ inline Json answer(const Json& req) {
   if (op == "irreversible-transition-cost-bounds") return op_irreversible_transition_cost_bounds(req);
   if (op == "sparse-urban-sensor-l1-recovery") return op_sparse_urban_sensor_l1_recovery(req);
   if (op == "hotelling-linear-city-pricing") return op_hotelling_linear_city_pricing(req);
+  if (op == "vasicek-yield-curve-spectral") return op_vasicek_yield_curve_spectral(req);
+  if (op == "spanning-tree-grid-redundancy") return op_spanning_tree_grid_redundancy(req);
+  if (op == "kalman-macro-nowcasting-riccati") return op_kalman_macro_nowcasting_riccati(req);
+  if (op == "adverse-selection-lemons-collapse") return op_adverse_selection_lemons_collapse(req);
+  if (op == "pagerank-transit-hub-centrality") return op_pagerank_transit_hub_centrality(req);
+  if (op == "goodwin-growth-cycle-invariant") return op_goodwin_growth_cycle_invariant(req);
+  if (op == "blackwell-information-dominance") return op_blackwell_information_dominance(req);
+  if (op == "tiebout-jurisdiction-sorting") return op_tiebout_jurisdiction_sorting(req);
+  if (op == "laguerre-service-catchment") return op_laguerre_service_catchment(req);
+  if (op == "kaldor-hopf-business-cycle") return op_kaldor_hopf_business_cycle(req);
+  if (op == "value-of-side-information-kelly") return op_value_of_side_information_kelly(req);
+  if (op == "airport-runway-cost-sharing") return op_airport_runway_cost_sharing(req);
+  if (op == "k-disjoint-corridor-redundancy") return op_k_disjoint_corridor_redundancy(req);
+  if (op == "urban-polycentric-pattern-scale") return op_urban_polycentric_pattern_scale(req);
+  if (op == "markowitz-two-fund-separation") return op_markowitz_two_fund_separation(req);
+  if (op == "coase-externality-property-rights") return op_coase_externality_property_rights(req);
   throw std::invalid_argument("science::meta_foundations: unknown op '" + op + "'");
 }
 
