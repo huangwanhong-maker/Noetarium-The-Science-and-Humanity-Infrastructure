@@ -1,0 +1,39 @@
+\section{Bethe-Kikuchi Loop Series and Active Fluctuation Theorems}
+\label{sec:kikuchi_fluct}
+
+We begin by formalizing exact loop-series corrections on interbank factor graphs alongside exact fluctuation relations for urban policy shocks and active pedestrian crowds (Figure~\ref{fig:mech_loop_fluct}).
+
+\subsection{Bethe-Peierls Tree Exactness and Chertkov-Chernyak Loop Series}
+
+\input{../figures/fig_tikz02}
+
+For an Ising interaction graph $G = (V, E)$ with couplings $\{J_e\}$ and local fields $\{h_i\}$, the exact Helmholtz free energy $F_{\mathrm{exact}} = -\ln \sum_{\sigma \in \{\pm 1\}^{|V|}} \exp\bigl(\sum_e J_e \sigma_{u_e}\sigma_{v_e} + \sum_i h_i \sigma_i\bigr)$ is approximated variationally by the Bethe-Peierls free energy $F_{\mathrm{Bethe}}$ evaluated at fixed-point belief-propagation messages \citep{yedidia2005constructing}. On any acyclic tree graph, message passing terminates exactly with $F_{\mathrm{Bethe}} = F_{\mathrm{exact}}$ and zero marginal discrepancy. On a zero-field cycle $C_n$ ($h_i = 0$), exact expansion yields a single closed-loop Chertkov-Chernyak correction \citep{chertkov2006loop}:
+
+\begin{theorem}[Chertkov-Chernyak Exact Cycle Factorization and Frustration Sign]
+\label{thm:loop_series}
+Let $C_n$ ($n \in \{3, 4\}$) carry edge couplings $J_1, \dots, J_n \in \mathbb{R}$, with positive Boltzmann weights $p_k = e^{J_k}$ and $m_k = e^{-J_k}$. Then the exact partition function obeys
+\begin{equation}
+Z_{\mathrm{exact}}(C_n) = \prod_{k=1}^{n} (p_k + m_k) + \prod_{k=1}^{n} (p_k - m_k) = Z_{\mathrm{Bethe}}(C_n)\Bigl(1 + \prod_{k=1}^{n} \tanh J_k\Bigr).
+\end{equation}
+Consequently, ferromagnetic cycles (all $J_k > 0$) satisfy $r_{\mathrm{loop}} = \prod_k \tanh J_k > 0$ and $F_{\mathrm{exact}} < F_{\mathrm{Bethe}}$, whereas odd-negative frustrated cycles satisfy $r_{\mathrm{loop}} < 0$ and $F_{\mathrm{exact}} > F_{\mathrm{Bethe}}$.
+\end{theorem}
+\begin{proof}
+Expanding $\prod_{k=1}^{n}(p_k + m_k) + \prod_{k=1}^{n}(p_k - m_k)$ doubles every monomial containing an even number of unsatisfied bonds ($m_k$) and cancels every odd-parity term identically, reproducing the exact spin sum over all $2^n$ configurations (mechanized universally over $\mathbb{Z}$ as Theorems~\texttt{K04}--\texttt{K17} in the companion loop-series proof library). Factoring out $Z_{\mathrm{Bethe}} = \prod_k (p_k + m_k) = 2^n \prod_k \cosh J_k$ yields $1 + \prod_k \tanh J_k$, immediately fixing the sign of $F_{\mathrm{exact}} - F_{\mathrm{Bethe}} = -\ln(1 + r_{\mathrm{loop}})$.
+\end{proof}
+
+\subsection{Discrete Jarzynski-Crooks Protocols and Harada-Sasa Active Dissipation}
+
+Consider a finite-state urban regime switching protocol across energy landscapes $E_0 \to E_1 \to E_2$ at inverse temperature $\beta > 0$, relaxing through a detailed-balance Glauber transition matrix $T_1(i \to j)$ obeying $e^{-\beta E_1(i)} T_1(i,j) = e^{-\beta E_1(j)} T_1(j,i)$ \citep{jarzynski1997nonequilibrium,crooks1999entropy}. For every trajectory $(x_0, x_1)$ with protocol work $W(x_0, x_1) = (E_1(x_0) - E_0(x_0)) + (E_2(x_1) - E_1(x_1))$, detailed balance implies the exact Crooks ratio $P_F(x_0, x_1)/P_R(x_1, x_0) = \exp\bigl(\beta(W(x_0, x_1) - \Delta F)\bigr)$, summing identically to the Jarzynski equality $\mathbb{E}_F[e^{-\beta W}] = e^{-\beta \Delta F}$ and the Kawai-Parrondo-Van den Broeck dissipation identity $\beta(\langle W \rangle_F - \Delta F) = D_{\mathrm{KL}}(P_F \| P_R^\dagger) \ge 0$ (Theorems~\texttt{K18}--\texttt{K24}) \citep{kawai2007dissipation}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig01_kikuchi_fluctuations.pdf}
+\caption{Empirical verification of variational loop-series contagion and non-equilibrium fluctuation laws on the 120-module engine. Panel~(a) charts ferromagnetic Bethe free-energy discrepancy and frustrated loop magnitudes across interaction strength $J$. Panel~(b) compares log-partition values $\ln Z$ across tree, ferromagnetic, and frustrated graphs. Panel~(c) displays the Harada-Sasa FDT-violation spectrum $\Delta(\omega)$ for active crowds. Panel~(d) traces exact active dissipation $J_{\mathrm{HS}}(\tau)$ across persistence time $\tau$.}
+\label{fig:plate_kikuchi_fluct}
+\end{figure}
+
+For an active Ornstein-Uhlenbeck urban agent with friction $\gamma > 0$, confining stiffness $k \ge 0$, active temperature $T_a > 0$, and persistence time $\tau > 0$, the frequency-domain fluctuation-dissipation violation $\Delta(\omega) = 2\gamma T_a \omega^2 / \bigl((\gamma^2\omega^2 + k^2)(1 + \tau^2\omega^2)\bigr)$ integrates via Harada-Sasa contour residues \citep{harada2005equality} to the exact steady dissipation rate
+\begin{equation}
+J_{\mathrm{HS}} = \gamma \int_{-\infty}^{\infty} \frac{d\omega}{2\pi}\,\Delta(\omega) = \frac{\gamma T_a}{\tau(\gamma + k\tau)}
+\end{equation}
+(Theorems~\texttt{K25}--\texttt{K35}). Figure~\ref{fig:plate_kikuchi_fluct} confirms every identity numerically: hierarchical tree belief propagation matches exact free energy and marginals to $8.88\times 10^{-16}$, Chertkov-Chernyak loop correction closes both ferromagnetic ($r = +0.1108$) and frustrated ($r = -0.2208$) credit cycles with zero floating-point residual, Jarzynski, Crooks, and path-KL identities hold to $\le 4.44\times 10^{-16}$ (detecting positive shock dissipation $W_{\mathrm{diss}} = 1.2945$ and path KL $1.5534$), and tangent-mapped Simpson quadrature of the Harada-Sasa spectrum matches exact $8/3$ with zero floating-point residual.

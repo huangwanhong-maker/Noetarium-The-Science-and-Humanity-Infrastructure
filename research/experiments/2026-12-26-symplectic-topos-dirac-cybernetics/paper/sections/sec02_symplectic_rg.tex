@@ -1,0 +1,43 @@
+\section{Symplectic Conservation and Nonlinear Scaling in Markets and Cities}
+\label{sec:symplectic_rg}
+
+Conservative oscillatory dynamics and abrupt structural regime transitions represent two canonical poles of nonlinear socio-spatial mechanics. Integrating \texttt{ploke::\allowbreak symplectic\_\allowbreak integrators} with \texttt{klimax::\allowbreak nonlinear\_\allowbreak rg\_\allowbreak criticality} inside \texttt{economics::\allowbreak symplectic\_\allowbreak cycles} and \texttt{urban::\allowbreak critical\_\allowbreak scaling\_\allowbreak cities} certifies exact geometric invariants in cyclical economies and exact fold-bifurcation thresholds in bistable credit and transit systems.
+
+\subsection{Darboux-Log Symplectic Goodwin Cycles and Discrete Noether Laws}
+
+In \citet{goodwin1967growth}, wage share $u > 0$ and employment rate $v > 0$ satisfy the nonlinear Lotka-Volterra growth cycle $\dot{v} = v(\alpha - \beta u)$ and $\dot{u} = u(-\gamma + \delta v)$ for positive structural parameters $\alpha, \beta, \gamma, \delta > 0$. Introducing canonical Darboux log-coordinates $q = \ln u$ and $p = \ln v$ converts the growth cycle into an exact separable Hamiltonian system $H(q, p) = T(p) + V(q)$ with kinetic potential $T(p) = \delta e^p - \gamma p$ and configuration potential $V(q) = \beta e^q - \alpha q$, attaining its unique minimum at equilibrium $(u^*, v^*) = (\alpha/\beta, \gamma/\delta)$.
+
+\begin{theorem}[Canonical Symplecticity and Discrete Noether Conservation]
+\label{thm:symplectic_noether}
+A linear map $M \in \mathbb{R}^{2 \times 2}$ preserves the canonical two-form $M^\top J M = J$ with $J = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ if and only if $\det(M) = 1$. Every separable kick shear, drift shear, St\"ormer-Verlet step, and fourth-order Yoshida composition with weights $w_1 = (2 - 2^{1/3})^{-1}$ and $w_0 = -2^{1/3}(2 - 2^{1/3})^{-1}$ satisfies $\det(DF) = 1$ identically and preserves discrete central-force angular momentum $L = q_1 p_2 - q_2 p_1$ exactly, whereas explicit Euler violates area preservation with $\det(M_{\mathrm{Euler}}) = 1 + h^2 > 1$ for every non-zero step $h$.
+\end{theorem}
+
+\begin{proof}
+Direct expansion of $M^\top J M$ yields $\det(M) J$, establishing equivalence with $\det(M) = 1$ and multiplicative group closure across kick-drift compositions (theorems \texttt{Y01}--\texttt{Y08} of \texttt{SymplecticRG}). Under a central kick $p' = p - f q$, the wedge product satisfies $q_1(p_2 - f q_2) - q_2(p_1 - f q_1) = q_1 p_2 - q_2 p_1$, and under drift $q' = q + h p$ the cross term $h(p_1 p_2 - p_2 p_1)$ vanishes identically (\texttt{Y09}--\texttt{Y11}). For explicit Euler on the unit harmonic oscillator, $M_{\mathrm{Euler}} = \bigl(\begin{smallmatrix} 1 & h \\ -h & 1 \end{smallmatrix}\bigr)$ has determinant $1 + h^2 > 1$, forcing monotonic secular phase-space expansion (\texttt{Y08}).
+\end{proof}
+
+\input{../figures/fig_tikz02}
+
+On the benchmark Goodwin economy $(\alpha, \beta, \gamma, \delta) = (1.0, 1.5, 0.8, 1.2)$ integrated over 400 steps at $dt = 0.06$, fourth-order Yoshida \citep{yoshida1990construction} maintains bounded shadow-Hamiltonian error below $10^{-6}$ (symplectic form residual $< 10^{-8}$, zero secular drift), outperforming explicit Euler by more than five orders of magnitude, while preserving 2D Kepler discrete Noether angular momentum to $10^{-14}$ (Figure~\ref{fig:plate1_goodwin}(a)--(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig01_symplectic_goodwin_rg.pdf}
+\caption{Empirical evaluation of symplectic Goodwin mechanics and nonlinear macro-criticality: (a) fourth-order Yoshida maintains periodic wage-share and employment orbits with zero secular drift; (b) Hamiltonian error stays below $10^{-6}$ under Yoshida-4 while explicit Euler blows up monotonically; (c) credit-leverage cusp catastrophe produces sharp forward collapse and delayed backward rescue; (d) Wilson-Fisher RG fixed point $u^*(d)$ and correlation exponent $\nu(d)$ vary smoothly across dimension $d$.}
+\label{fig:plate1_goodwin}
+\end{figure}
+
+\subsection{Wilson-Kadanoff Renormalization and Allometric Urban Catastrophe Hysteresis}
+
+In one-loop Wilson-Fisher renormalization \citep{wilson1974renormalization} with $\epsilon = 4 - d \in (0, 2)$, the nonlinear beta-function $\beta(u) = \epsilon u - 3 u^2$ connects the infrared-unstable Gaussian point $u = 0$ ($\beta'(0) = +\epsilon$) to the infrared-stable fixed point $u^* = \epsilon / 3$ ($\beta'(u^*) = -\epsilon$, theorems \texttt{Y15}--\texttt{Y18}). Expressing critical exponents through $(d, \nu, \eta)$ enforces exact Rushbrooke ($\alpha + 2\beta + \gamma = 2$), Widom ($\gamma = \beta(\delta - 1)$), Fisher ($\gamma = (2-\eta)\nu$), and Josephson ($d\nu = 2 - \alpha$) identities to residual $0.00 \times 10^0$ (theorems \texttt{Y19}--\texttt{Y23}, Figure~\ref{fig:plate1_goodwin}(d)).
+
+Across metropolitan networks of spatial dimension $d$ and fractal street-access dimension $H$, \citet{bettencourt2013origins} derives the scaling exponent $\delta = H / (d(d + H))$, yielding $\delta = 1/6$ for planar urban street fabrics ($d = 2, H = 1$). Socioeconomic innovation scales superlinearly as $Y_{\mathrm{soc}} \propto N^{1 + \delta} = N^{7/6}$ (a $14.68\times$ gain for a $10\times$ larger city), while physical infrastructure scales sublinearly as $Y_{\mathrm{inf}} \propto N^{1 - \delta} = N^{5/6}$ ($6.81\times$), satisfying exact allometric conservation $\beta_{\mathrm{sup}} + \beta_{\mathrm{sub}} = 2$ identically across all $H$ (theorems \texttt{Y24}, \texttt{Y34}, Figure~\ref{fig:plate2_urban}(a)--(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig02_urban_scaling_hysteresis.pdf}
+\caption{Empirical evaluation of urban allometric scaling and transit lock-in hysteresis: (a) planar urban innovation ($7/6$) and infrastructure ($5/6$) diverge symmetrically around linear scaling; (b) allometric conservation $\beta_{\mathrm{sup}} + \beta_{\mathrm{sub}} = 2$ holds across all fractal access dimensions $H$; (c) car-dependency cusp hysteresis prevents symmetric transit recovery; (d) quasi-static numerical loop widths match exact fold width $\frac{4}{3\sqrt{3}}|a|^{3/2}$.}
+\label{fig:plate2_urban}
+\end{figure}
+
+For bistable credit leverage or metropolitan transit mode-share governed by the canonical cusp potential $V(x; a, b) = \frac{1}{4} x^4 + \frac{a}{2} x^2 + b x$ with splitting parameter $a < 0$ \citep{thom1975structural}, equilibria obey $x^3 + ax + b = 0$ with discriminant $\Delta(a, b) = 4a^3 + 27b^2$. On the fold curve $(a, b) = (-3k^2, \pm 2k^3)$, the discriminant vanishes identically ($\Delta = 0$) and the cubic factors as $(x \mp k)^2(x \pm 2k)$ (theorems \texttt{Y25}--\texttt{Y33}), creating exact irreversible hysteresis width $W_{\mathrm{hyst}} = 2 b_{\mathrm{fold}} = \frac{4}{3\sqrt{3}}(-a)^{3/2}$ (Figure~\ref{fig:plate1_goodwin}(c) and Figure~\ref{fig:plate2_urban}(c)--(d)). Once a city tips across $+b_{\mathrm{fold}}$ into car-dependent sprawl, reversing fare bias back to $b = 0$ leaves the city trapped on the lower car branch $-\sqrt{|a|}$ until interventions overshoot $-b_{\mathrm{fold}}$.

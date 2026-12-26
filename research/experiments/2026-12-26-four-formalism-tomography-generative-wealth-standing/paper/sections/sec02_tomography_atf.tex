@@ -1,0 +1,59 @@
+\section{Constructive Four-Formalism Tomography and Dual-Place Arithmetic Probes}
+\label{sec:tomography_atf}
+
+\input{../figures/fig_tikz02}
+
+Recovering structural interaction laws from empirical observations requires explicit constructive inverse maps across combinatorial, gauge-theoretic, spectral, and arithmetic representations (Figure~\ref{fig:mech_tomo_atf}). We establish exact algebraic theorems for each inverse decoder and report deterministic empirical residuals measured directly on the compiled native engine.
+
+\subsection{Single-Instance Boolean Mobius Inversion and Four-Quadrature Gauge Lifting}
+
+Consider an exponential family over the eight Boolean configurations $S \subseteq \{0,1,2\}$ of a three-asset clearing triangle or three-district civic simplex, with Boltzmann distribution $P(S) = Z^{-1}\exp(E(S))$ and canonical interaction potential
+\begin{equation}
+E(S) = \sum_{i \in S} h_i + \sum_{\{i,j\} \subseteq S} J_{ij} + K_{012}\mathbf{1}_{S=\{0,1,2\}}.
+\end{equation}
+Because the partition function $Z$ enters additively in log-probability space, taking vacuum-referenced log-ratios $\ell(S) = \ln(P(S)/P(\emptyset))$ eliminates $Z$ identically. Applying the exact combinatorial Mobius inverse on the Boolean lattice $(\mathcal{P}(\{0,1,2\}), \subseteq)$ \citep{rota1964foundations} recovers every cell coupling without iterative optimization:
+\begin{equation}
+c(T) = \sum_{S \subseteq T} (-1)^{|T \setminus S|}\,\ell(S), \qquad T \subseteq \{0,1,2\},\; T \neq \emptyset.
+\end{equation}
+In particular, the irreducible three-way systemic coupling $K_{012}$ equals the alternating eight-subset sum over all vertices, edges, and the filled triangle.
+
+\begin{theorem}[Exact Four-Quadrature Classical Reconstruction of Complex Gauge Links]
+\label{thm:quad4}
+Let $\psi = a + ib \in \mathbb{C}$ denote an arbitrary complex gauge amplitude on a directed clearing or transit edge, and define the four vacuum-referenced classical intensities
+\begin{equation}
+I_k(\psi) = \bigl|1 + e^{-i k \pi / 2}\psi\bigr|^2, \qquad k \in \{0, 1, 2, 3\}.
+\end{equation}
+Then every intensity satisfies $I_k(\psi) \ge 0$, their sum obeys the exact energy law $\sum_{k=0}^{3} I_k(\psi) = 4(1 + |\psi|^2)$, and the real and imaginary components of $\psi$ are recovered identically by
+\begin{equation}
+a = \frac{I_0(\psi) - I_2(\psi)}{4}, \qquad b = \frac{I_1(\psi) - I_3(\psi)}{4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expanding each squared modulus yields $I_0 = (1+a)^2 + b^2$, $I_2 = (1-a)^2 + b^2$, $I_1 = (1+b)^2 + a^2$, and $I_3 = (1-b)^2 + a^2$. Each term is a sum of two real squares and hence non-negative. Subtracting $I_0 - I_2 = (1 + 2a + a^2 + b^2) - (1 - 2a + a^2 + b^2) = 4a$ and $I_1 - I_3 = (1 + 2b + b^2 + a^2) - (1 - 2b + b^2 + a^2) = 4b$ establishes exact linear inversion. Summing all four expressions eliminates cross terms and gives $4(1 + a^2 + b^2) = 4(1 + |\psi|^2)$. These identities are formally verified as Theorems \texttt{W11}--\texttt{W17} in \texttt{Noetarium.UniversalityTomography}.
+\end{proof}
+
+Applying Theorem~\ref{thm:quad4} around any three-currency foreign-exchange loop $(0\to 1\to 2\to 0)$ recovers the complex product $\psi_{01}\psi_{12}\psi_{20}$ and hence the exact $U(1)$ arbitrage loop holonomy $\Phi_{\mathrm{FX}} = \arg(\psi_{01}\psi_{12}\psi_{20})$ purely from strictly non-negative classical measurements.
+
+\subsection{Eigenvalue-Only Rank-One Spectral Probes and Dual-Place Arithmetic Fields}
+
+To lift spectral-only invariants to full covariant operator reconstruction \citep{huang2026generativity}, let $H = K + iA \in \mathbb{C}^{n\times n}$ be a Hermitian clearing operator ($K^\top = K$, $A^\top = -A$). For any probe vector $v \in \mathbb{C}^n$ with rank-one projector $P_v = v v^\dagger$, the linear trace functional $\tau(v) = \mathrm{Tr}(H P_v) = v^\dagger H v$ equals the spectral shift $\mathrm{Tr}(H + P_v) - \mathrm{Tr}(H)$, which depends exclusively on eigenvalues. Evaluating $\tau$ on $n$ basis vectors $e_j$, $\binom{n}{2}$ symmetric pair probes $e_j + e_k$, and $\binom{n}{2}$ skew-Hermitian probes $e_j + i e_k$ ($n^2$ total probes, equaling $16$ probes for $n=4$) yields the exact closed-form inverse formulas
+\begin{equation}
+K_{jj} = \tau(e_j), \qquad K_{jk} = \tfrac{1}{2}\bigl(\tau(e_j + e_k) - K_{jj} - K_{kk}\bigr), \qquad A_{jk} = \tfrac{1}{2}\bigl(K_{jj} + K_{kk} - \tau(e_j + i e_k)\bigr).
+\end{equation}
+Moreover, the plaquette gauge flux $\Phi = \arg\bigl(\prod_{j=0}^{3} H_{j,(j+1)\bmod 4}\bigr)$ remains strictly invariant under arbitrary vertex $U(1)$ gauge transformations (Theorem~\texttt{W26}), while a single diagonal rank-one probe separates the canonical $V=6, E=7$ cospectral graph pair via $\mathrm{Tr}((L_A+P)^3) - \mathrm{Tr}((L_B+P)^3) = 59 - 57 = 2$ (Theorem~\texttt{W23}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig01_tomography_atf.pdf}
+\caption{Empirical verification of constructive four-formalism tomography and dual-place arithmetic tensor probes generated from the compiled 88-module engine. Panel~(a) reports matching precision digits across Boolean Mobius, four-quadrature, and rank-one spectral decoders. Panel~(b) contrasts simultaneous Archimedean growth and two-adic contraction along $n=2^k$. Panel~(c) displays the exact lifting-the-exponent valuation tower $v_2(7^n - 1) = 3 + v_2(n)$. Panel~(d) confirms exact finite-field clearing rank separation across six primes.}
+\label{fig:plate_tomo_atf}
+\end{figure}
+
+Complementing real and complex tomography, dual-place arithmetic tensor fields audit exact integer clearing invariants across both Archimedean and ultrametric places \citep{koblitz1984padic}.
+
+\begin{proposition}[Two-Adic Lifting-The-Exponent Tower and Mod-210 CRT Bijection]
+\label{prop:atf}
+For any odd base $q \equiv 3 \pmod{4}$ and any positive even integer $n$, the two-adic valuation obeys $v_2(q^n - 1) = v_2(q^2 - 1) + v_2(n) - 1$; specifically, $v_2(7^n - 1) = 3 + v_2(n)$ and $v_2(3^n - 1) = 2 + v_2(n)$. Consequently, along the dyadic subsequence $n = 2^k$, the Archimedean norm diverges ($|7^{2^k} - 1|_\infty \to +\infty$) while the two-adic ultrametric norm contracts geometrically ($|7^{2^k} - 1|_2 = 2^{-(k+3)} \to 0$). Simultaneously, the four orthogonal idempotents $(e_2, e_3, e_5, e_7) = (105, 70, 126, 120)$ establish an exact ring bijection $\mathbb{Z}/210\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z} \times \mathbb{Z}/5\mathbb{Z} \times \mathbb{Z}/7\mathbb{Z}$ via $x \equiv (105 r_2 + 70 r_3 + 126 r_5 + 120 r_7) \pmod{210}$.
+\end{proposition}
+
+Figure~\ref{fig:plate_tomo_atf} summarizes the live empirical outputs of the market tomography module (\texttt{economics::\allowbreak four\_formalism\_\allowbreak market\_tomography}). Boolean Mobius two-simplex inversion recovers all seven couplings $(h_i, J_{ij}, K_{012})$ with maximum error $1.67\times 10^{-16}$; four-quadrature classical tomography recovers triangular FX amplitudes and loop holonomy ($\Phi_{\mathrm{FX}} = 1.65\,\mathrm{rad}$) with error $6.66\times 10^{-16}$; sixteen rank-one spectral trace probes reconstruct all sixteen complex entries of the $4\times 4$ Hermitian clearing operator and gauge flux ($\Phi = 1.75\,\mathrm{rad}$) to $2.48\times 10^{-16}$; the exact LTE tower matches $v_2(7^8-1) = 6$ ($|7^8-1|_2 = 1/64$) and $v_2(7^{16}-1) = 7$; mod-210 CRT passes all $210/210$ residues identically; and unimodular versus corrupted clearing matrices separate cleanly (rank $3$ versus rank $2$) over every prime $p \in \{2,3,5,7,11,13\}$.

@@ -1,0 +1,46 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  gate/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+               minimum width=1.45cm, minimum height=0.82cm, inner sep=3pt, font=\scriptsize},
+  cnode/.style={draw=black!80, circle, fill=white, minimum size=0.82cm, inner sep=1pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left: EWL Quantum Game Circuit (extended output arrow >= 10mm)
+  \node[font=\footnotesize\bfseries] at (4.4, 3.25) {(A) EWL Quantum Entanglement Circuit};
+  \node[font=\scriptsize] (q0) at (0.3, 2.25) {$|0\rangle_A$};
+  \node[font=\scriptsize] (q1) at (0.3, 1.05) {$|0\rangle_B$};
+  \node[gate, minimum height=1.85cm] (jg) at (2.05, 1.65) {$\hat{J}(\gamma)$\\Entangle};
+  \node[gate] (ua) at (4.25, 2.25) {$\hat{U}_A(\theta_A,\phi_A)$};
+  \node[gate] (ub) at (4.25, 1.05) {$\hat{U}_B(\theta_B,\phi_B)$};
+  \node[gate, minimum height=1.85cm] (jd) at (6.45, 1.65) {$\hat{J}(\gamma)^\dagger$\\Disent.};
+  \node[font=\scriptsize, align=center] (meas) at (8.55, 1.65) {Payoff\\$(u_A, u_B)$};
+
+  \draw[arr] (q0) -- (jg.west |- q0);
+  \draw[arr] (q1) -- (jg.west |- q1);
+  \draw[arr] (jg.east |- ua) -- (ua.west);
+  \draw[arr] (jg.east |- ub) -- (ub.west);
+  \draw[arr] (ua.east) -- (jd.west |- ua);
+  \draw[arr] (ub.east) -- (jd.west |- ub);
+  \draw[arr] (jd.east) -- (meas.west);
+  \node[font=\scriptsize] at (4.4, 0.05) {At $\gamma = \pi/2$, $(Q, Q)$ achieves Pareto Nash $(3, 3) > (1, 1)$};
+
+  % Divider
+  \draw[black!25, dashed] (9.55, -0.25) -- (9.55, 3.45);
+
+  % Right: Pearl Backdoor Graph Surgery (wide X-Y span + clean non-overlapping ACE label)
+  \node[font=\footnotesize\bfseries] at (13.45, 3.25) {(B) Pearl $\mathrm{do}(X=x)$ Graph Surgery};
+  \node[cnode] (z) at (13.45, 2.55) {$Z$};
+  \node[cnode] (x) at (10.75, 1.15) {$X$};
+  \node[cnode] (y) at (16.15, 1.15) {$Y$};
+
+  \draw[arr, dashed, black!50] (z) -- node[above left=1pt, font=\scriptsize]{severed} (x);
+  \draw[arr] (z) -- node[above right=1pt, font=\scriptsize]{stratum} (y);
+  \draw[arr, line width=1.1pt] (x) -- node[below=4pt, font=\scriptsize, align=center]{exact causal lift\\$\mathrm{ACE} = +0.10$} (y);
+  \node[font=\scriptsize] at (13.45, -0.05) {$P(Y \mid \mathrm{do}(X)) = \sum_z P(Y \mid X, Z=z) P(Z=z)$};
+\end{tikzpicture}%
+}
+\caption{Strategic and interventional primitives in \texttt{hermeneia::causal\_quantum\_games}: (A) Eisert-Wilkens-Lewenstein quantum protocol escaping classical defection; (B) Pearl backdoor graph surgery severing confounder link $Z \to X$ to eliminate Simpson's Paradox bias.}
+\label{fig:ewl_pearl_mech}
+\end{figure}

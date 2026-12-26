@@ -1,0 +1,40 @@
+\section{Coherent Tail-Risk Duality and Stable Matching Lattices}
+\label{sec:cvar_matching}
+
+\subsection{Artzner Coherence and Rockafellar--Uryasev Primal--Dual CVaR}
+
+A monetary risk measure $\rho$ satisfies the four Artzner--Delbaen--Eber--Heath coherence axioms when it is monotone, translation equivariant, positively homogeneous, and subadditive: $\rho(L_1 + L_2) \le \rho(L_1) + \rho(L_2)$ \citep{artzner1999coherent}. Quantile Value-at-Risk $\mathrm{VaR}_\alpha(L) = \inf\{z \in \mathbb{R} : \mathbb{P}(L \le z) \ge \alpha\}$ fails subadditivity catastrophically on discrete credit portfolios. Consider two independent corporate bonds $L_1, L_2 \in \{0, 100\}$ each defaulting with probability $p = 0.04$ at confidence level $\alpha = 0.95$. Because $\mathbb{P}(L_i \le 0) = 0.96 \ge 0.95$, each standalone bond carries $\mathrm{VaR}_{0.95}(L_i) = 0$. For the diversified portfolio $L_1 + L_2$, the joint zero-loss probability drops to $(0.96)^2 = 0.9216 < 0.95$, while $\mathbb{P}(L_1 + L_2 \le 100) = 0.9984 \ge 0.95$, causing portfolio Value-at-Risk to jump discontinuously to $100$:
+\begin{equation}
+\mathrm{VaR}_{0.95}(L_1 + L_2) = 100 > 0 = \mathrm{VaR}_{0.95}(L_1) + \mathrm{VaR}_{0.95}(L_2).
+\label{eq:var_failure}
+\end{equation}
+
+\input{figures/fig_tikz03}
+
+Replacing quantile thresholds with Conditional Value-at-Risk restores exact convexity and subadditivity via the Rockafellar--Uryasev primal convex variational program and its dual worst-case probability distortion \citep{rockafellar2000optimization}:
+\begin{equation}
+\mathrm{CVaR}_\alpha(L) = \min_{z \in \mathbb{R}} \left\{ z + \frac{1}{1-\alpha}\,\mathbb{E}\bigl[(L - z)_+\bigr] \right\} = \max_{\substack{0 \le q_i \le p_i/(1-\alpha) \\ \sum_i q_i = 1}} \sum_i q_i L_i.
+\label{eq:ru_duality}
+\end{equation}
+
+\begin{theorem}[Exact Rockafellar--Uryasev Coherence and Diversification Gain]
+\label{thm:cvar_coherence}
+The Rockafellar--Uryasev variational functional satisfies subadditivity, translation equivariance, positive homogeneity, monotonicity, and expectation dominance ($\mathrm{CVaR}_\alpha(L) \ge \mathbb{E}[L]$) identically across every finite loss distribution. On the canonical two-bond credit portfolio ($p = 0.04, \alpha = 0.95$, face value $100$), standalone capital equals $\mathrm{CVaR}_{0.95}(L_i) = 80.0$ per bond, while diversified portfolio capital drops to $\mathrm{CVaR}_{0.95}(L_1 + L_2) = 516/5 = 103.2$, realizing an exact diversification saving of $284/5 = 56.8$ ($71/200 = 35.5\%$).
+\end{theorem}
+
+\begin{proof}
+Subadditivity follows pointwise from sublinearity of the positive-part hinge $(x+y)_+ \le x_+ + y_+$ applied to $L_1 + L_2 - (z_1 + z_2)$ before taking the infimum over $(z_1, z_2)$. For the two-bond portfolio, the tail budget $1 - \alpha = 0.05$ absorbs the entire double-default mass $p^2 = 0.0016$ at loss $200$ plus the remaining $0.05 - 0.0016 = 0.0484$ mass from the single-default state at loss $100$, yielding $(0.0016 \times 200 + 0.0484 \times 100)/0.05 = 5.16/0.05 = 103.2$. All seventeen risk-coherence identities are mechanized in \texttt{CoherentRiskAndMatchingLaws.lean} (\texttt{C01}--\texttt{C17}), matching the native engine primal--dual gap to $1.42 \times 10^{-14}$.
+\end{proof}
+
+\subsection{Knuth--Conway Distributive Lattice Polarization and Rural Hospitals Invariance}
+
+In a two-sided clearinghouse pairing proposers $P$ and receivers $R$ with strict preference orders, a matching $\mu$ is stable when no unmatched pair $(p, r)$ mutually prefers each other over their assigned partners. The Gale--Shapley deferred-acceptance algorithm ($\mathrm{DA}_P$ with proposers proposing, $\mathrm{DA}_R$ with receivers proposing) always terminates in a stable matching \citep{gale1962college}. Defining pointwise proposer-preferred join $(\mu \vee_P \nu)(p) = \max_{\succ_p}(\mu(p), \nu(p))$ and meet $(\mu \wedge_P \nu)(p) = \min_{\succ_p}(\mu(p), \nu(p))$ endows the finite set of all stable matchings $\mathcal{S}$ with the algebraic structure of a complete distributive lattice whose top element $\mu_P = \mathrm{DA}_P$ is simultaneously proposer-optimal and receiver-pessimal, and whose bottom element $\mu_R = \mathrm{DA}_R$ reverses both poles identically.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig02_cvar_matching.pdf}
+\caption{Engine-certified Wave~AD--AE coherent risk and matching-lattice plates. Panel~(a) contrasts the discontinuous portfolio VaR step jump against smooth coherent CVaR across confidence level $\alpha$. Panel~(b) compares standalone sums against diversified portfolio capital at $\alpha=0.95$, exposing $+100$ VaR subadditivity violation versus $-56.8$ ($35.5\%$) CVaR savings. Panel~(c) charts the full $3.0$-rank Gale--Shapley polarization reversal between $\mathrm{DA}_P$ and $\mathrm{DA}_R$ on the $4\times 4$ Knuth--Conway instance. Panel~(d) reports exact combinatorial lattice counts and Rural Hospitals unmatched-applicant invariance.}
+\label{fig:plate_cvar_matching}
+\end{figure}
+
+Exhaustive permutation search across all $4! = 24$ bijections on the classic $4 \times 4$ Knuth--Conway cyclic preference market certifies exactly $10$ distinct stable matchings. Checking all $100$ ordered pairs confirms exact closure of both join $\vee_P$ and meet $\wedge_P$ inside $\mathcal{S}$, and checking all 1,000 ordered triples verifies exact lattice distributivity $(a \vee_P b) \wedge_P c = (a \wedge_P c) \vee_P (b \wedge_P c)$. Moving from $\mathrm{DA}_P$ to $\mathrm{DA}_R$ swings proposer mean partner rank from $1.0$ to $4.0$ while shifting receiver mean rank symmetrically from $4.0$ to $1.0$ (polarization swing $3.0$ ranks). Extending the market to $5$ applicants competing for $4$ slots and exhaustively evaluating all $5! = 120$ partial assignments uncovers $10$ stable matchings, every single one of which leaves the exact same applicant ($\#4$) unmatched, certifying the Rural Hospitals Theorem \citep{roth1986allocation} (mechanized in \texttt{C18}--\texttt{C35}, Figure~\ref{fig:mech_cvar_matching} and Figure~\ref{fig:plate_cvar_matching}).

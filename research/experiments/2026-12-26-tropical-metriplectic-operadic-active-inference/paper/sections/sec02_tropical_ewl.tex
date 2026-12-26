@@ -1,0 +1,42 @@
+\section{Tropical Semirings and Quantum Strategic Cooperation}
+\label{sec:tropical_ewl}
+
+Discrete optimization problems involving synchronization precedence in urban rail corridors and multi-item competitive equilibrium with indivisible goods linearize naturally over the tropical max-plus semiring $(\mathbb{R}_{\max}, \oplus, \odot)$ where $\mathbb{R}_{\max} = \mathbb{R} \cup \{-\infty\}$, tropical addition is $a \oplus b = \max(a, b)$, and tropical multiplication is $a \odot b = a + b$ with additive identity $-\infty$ and multiplicative unit $0$ \citep{baccelli1992synchronization}. Theorems \texttt{T01}--\texttt{T08} of \texttt{Noetarium.\allowbreak Tropical\allowbreak Metriplectic} formally certify commutativity, associativity, idempotence, unit laws, and two-sided distributivity of this semiring.
+
+\subsection{Karp Tropical Eigenvalues and Max-Plus Metro Synchronization}
+
+Consider an $n$-station metropolitan rail network whose periodic departure vector $x(k) \in \mathbb{R}^n$ obeys the max-plus linear recurrence $x_i(k + 1) = \max_j (A_{ij} + x_j(k)) = (A \otimes x(k))_i$, where $A_{ij}$ encodes travel plus dwell time from hub $j$ to hub $i$. The minimum feasible network-wide cycle headway equals the tropical eigenvalue $\lambda_{\mathrm{trop}}(A)$, characterized exactly by Karp's maximum cycle mean formula \citep{karp1978characterization}:
+\begin{equation}
+  \lambda_{\mathrm{trop}}(A) = \max_{1 \le i \le n} \min_{0 \le k \le n - 1} \frac{F_n(i) - F_k(i)}{n - k},
+  \label{eq:karp}
+\end{equation}
+where $F_k(i) = \max_j (A_{ij} + F_{k-1}(j))$ denotes the maximum weight of a $k$-step walk ending at station $i$. Shifting $A_\lambda = A - \lambda_{\mathrm{trop}}(A)$ reduces the maximum cycle mean to zero so that the Kleene star $A_\lambda^* = I_{\mathrm{trop}} \oplus A_\lambda \oplus \dots \oplus A_\lambda^{\otimes (n-1)}$ exists finitely, and every critical column $c$ satisfying $(A_\lambda \otimes A_\lambda^*)_{cc} = 0$ defines an exact synchronized timetable eigenvector obeying $A \otimes v = \lambda_{\mathrm{trop}}(A) \odot v$ (projective shift invariance certified in theorem \texttt{T31}).
+
+On the three-hub metro transfer ring with leg times $(t_{01}, t_{12}, t_{20}) = (3.0, 5.0, 4.0)$ minutes paired with a parallel two-station feeder shuttle $(3.0, 2.0)$ minutes, \texttt{urban::\allowbreak tropical\_\allowbreak transit\_\allowbreak phs} computes the exact Karp eigenvalue $\lambda_{\mathrm{trop}} = (3 + 5 + 4)/3 = 4.0$ minutes (strictly dominating the feeder cycle mean $2.5$ minutes, theorem \texttt{T09}), identifies all three hubs as critical, and extracts exact synchronized station offsets $v = (1.0, 0.0, 1.0)$ with eigenvector residual $0.00 \times 10^0$ (theorem \texttt{T32}). Upgrading bottleneck leg $1 \to 2$ by $1.5$ minutes reduces network headway exactly from $4.0$ to $3.5$ minutes (Figure~\ref{fig:plate1_tropical}(c)--(d)) until further cuts hit the feeder floor at $2.5$ minutes.
+
+\subsection{Baldwin-Klemperer Product-Mix Auctions and EWL Entanglement}
+
+In multi-item auctions with indivisible bundles $b \in \mathbb{Z}_{\ge 0}^d$ and gross valuations $v_k(b)$, bidder $k$'s indirect utility defines a tropical polynomial $U_k(p) = \bigoplus_b (v_k(b) - p \cdot b) = \max_b (v_k(b) - p \cdot b)$ whose indifference loci form a tropical hypersurface \citep{baldwin2019understanding}. Equilibrium existence across arbitrary valuations of a fixed demand type is governed by unimodularity of edge-direction vectors ($|\det| \le 1$, verified for two-good gross substitutes in theorem \texttt{T11} and violated by $\{(2, 0), (0, 1)\}$ with $|\det| = 2$ in theorem \texttt{T12}). Minimizing the convex dual Lyapunov potential $L(p) = \sum_k U_k(p) + p \cdot S$ (weak duality proved in theorem \texttt{T14}) yields exact Walrasian clearing prices. For two bidders with supplies $S = (1, 1)$ and peak single-item valuations $10$ and $9$, \texttt{economics::\allowbreak tropical\_\allowbreak auctions} attains exact zero-excess clearing at optimal welfare $19.0$ (theorems \texttt{T13} and \texttt{T16}, Figure~\ref{fig:plate1_tropical}(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig01_tropical_ewl.pdf}
+\caption{Empirical evaluation of \texttt{ploke::tropical\_geometry}, \texttt{economics::tropical\_auctions}, and \texttt{urban::tropical\_transit\_phs}: (a) EWL entanglement resolves the Prisoner's Dilemma into Pareto-optimal $(Q, Q)$ with zero regret at $\gamma = \pi/2$; (b) Baldwin-Klemperer product-mix clearing attains exact welfare $19.0$; (c) bottleneck leg upgrades reduce Karp metro headway down to the $2.5$-minute feeder floor; (d) exact synchronized hub offsets $v = (1, 0, 1)$ at $\lambda = 4.0$.}
+\label{fig:plate1_tropical}
+\end{figure}
+
+Complementing market clearing, \texttt{hermeneia::\allowbreak causal\_\allowbreak quantum\_\allowbreak games} implements the Eisert-Wilkens-Lewenstein (EWL) quantum protocol \citep{eisert1999quantum}, mapping $|00\rangle$ through entangling gate $\hat{J}(\gamma) = \exp(i\tfrac{\gamma}{2}\hat{D}\otimes \hat{D})$, local $SU(2)$ strategies $\hat{U}_A(\theta_A, \phi_A) \otimes \hat{U}_B(\theta_B, \phi_B)$, and disentangling gate $\hat{J}(\gamma)^\dagger$ (Figure~\ref{fig:ewl_pearl_mech}(A)).
+
+\begin{theorem}[Universal Quantum Nash Resolution of the Prisoner's Dilemma]
+\label{thm:ewl_nash}
+In the EWL Prisoner's Dilemma with payoffs $(R, S, T, P) = (3, 0, 5, 1)$ at maximal entanglement $\gamma = \pi/2$, the quantum miracle strategy $\hat{Q} = \hat{U}(0, \pi/2) = \operatorname{diag}(i, -i)$ achieves Pareto-optimal payoff $u_A(\hat{Q}, \hat{Q}) = 3$. Against $\hat{Q}$, any local unitary deviation $\hat{U}(\theta, \phi)$ yields expected payoff
+\begin{equation}
+  u_A(\hat{U}(\theta, \phi), \hat{Q}) = 3 \cos^2\!\left(\tfrac{\theta}{2}\right)\sin^2\phi
+    + 1 \cos^2\!\left(\tfrac{\theta}{2}\right)\cos^2\phi + 0 \sin^2\!\left(\tfrac{\theta}{2}\right) \le 3,
+\end{equation}
+establishing $(\hat{Q}, \hat{Q})$ as a Pareto-optimal Quantum Nash Equilibrium strictly dominating classical mutual defection $(D, D) = (1, 1)$.
+\end{theorem}
+
+\begin{proof}
+Writing $c = \cos(\theta/2), s = \sin(\theta/2)$ with $c^2 + s^2 = 1$ and $a = \sin\phi, b = \cos\phi$ with $a^2 + b^2 = 1$, outcome probabilities satisfy $p_{CC} = c^2 a^2$, $p_{DD} = c^2 b^2$, $p_{CD} = s^2$, and $p_{DC} = 0$, summing identically to $c^2(a^2+b^2) + s^2 = 1$. Hence $3 c^2 a^2 + c^2 b^2 \le 3(c^2 a^2 + c^2 b^2 + s^2) = 3$. Machine-checked proof across the full continuous parameter family appears in theorems \texttt{P17}--\texttt{P18} of \texttt{Noetarium.\allowbreak Persistent\allowbreak Causal\allowbreak Quantum}.
+\end{proof}

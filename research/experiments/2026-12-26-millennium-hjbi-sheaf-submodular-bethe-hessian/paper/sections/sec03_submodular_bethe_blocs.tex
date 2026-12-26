@@ -1,0 +1,48 @@
+\section{Submodular Curvature Duality and Bethe-Hessian Community Thresholds}
+\label{sec:submod_bethe}
+
+We turn next to discrete convexity in metropolitan facility siting and spectral phase transitions in sparse trade-bloc recovery (Figure~\ref{fig:mech_submod_bethe}).
+
+\subsection{Submodular Curvature Sharpening and Lov\'asz Envelope Duality}
+
+\input{../figures/fig_tikz03}
+
+Let $f : 2^N \to \mathbb{R}_{\ge 0}$ be a normalized ($f(\emptyset) = 0$) monotone set function representing weighted metropolitan access across candidate transit hubs or civic parks $N = \{0, \dots, n-1\}$, such as weighted facility coverage $f(S) = \sum_{u} w_u \max_{i \in S} a_{u,i}$. Diminishing marginal returns $f(S \cup \{i\}) - f(S) \ge f(T \cup \{i\}) - f(T)$ for all $S \subseteq T \subseteq N \setminus \{i\}$ holds universally for nonnegative combinations of max-coverage objectives (Theorems~\texttt{S01}--\texttt{S04}). Defining Conforti-Cornu\'ejols total curvature \citep{conforti1984submodular}
+\begin{equation}
+c = 1 - \min_{j \in N : f(\{j\}) > 0} \frac{f(N) - f(N \setminus \{j\})}{f(\{j\})} \in [0, 1],
+\end{equation}
+the greedy algorithm under cardinality constraint $|S| \le k$ improves the worst-case Nemhauser-Wolsey factor $1 - 1/e \approx 0.6321$ \citep{nemhauser1978analysis} smoothly to the sharpened guarantee $\alpha(c) = (1 - e^{-c})/c \in [1 - 1/e, 1]$, recovering exact optimality ($\alpha(0) = 1$) in the additive modular limit.
+
+On the unit hypercube $[0,1]^n$, ordering coordinates $x_{\pi(1)} \ge \dots \ge x_{\pi(n)}$ with nested prefix sets $S_k = \{\pi(1), \dots, \pi(k)\}$ defines the piecewise-linear Lov\'asz (Choquet) extension $\hat{f}(x) = \sum_{k=1}^n x_{\pi(k)} (f(S_k) - f(S_{k-1}))$ \citep{lovasz1983submodular}. Alongside the multilinear extension $F(x) = \sum_{S \subseteq N} f(S)\prod_{i \in S} x_i \prod_{j \notin S}(1 - x_j)$, submodularity certifies exact vertex agreement $\hat{f}(\mathbf{1}_S) = f(S)$, positive homogeneity, subadditive convexity $\hat{f}(x + y) \le \hat{f}(x) + \hat{f}(y)$, and the universal convex lower-envelope inequality $\hat{f}(x) \le F(x)$ (mechanized over $\mathbb{Z}$ in Theorems~\texttt{S05}--\texttt{S17} of \texttt{Noetarium.\allowbreak SubmodularBetheHessian}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig02_submodular_bethe_blocs.pdf}
+\caption{Empirical verification of submodular facility siting and Bethe-Hessian trade-bloc recovery on the compiled engine. Panel~(a) charts Conforti-Cornu\'ejols curvature $c(\alpha)$ and sharpened guarantee $(1-e^{-c})/c$ across concavity exponent $\alpha$. Panel~(b) compares Nemhauser-Wolsey, curvature-sharpened, greedy, Lov\'asz, and multilinear ratios to exact OPT. Panel~(c) traces the Bethe-Hessian community eigenvalue $h_1(\mu)$ crossing zero at the exact Kesten-Stigum limit $2\sqrt{6} \approx 4.90$. Panel~(d) confirms $100\%$ hub-robust entrep\^ot bloc recovery versus $87.5\%$ naive adjacency accuracy.}
+\label{fig:plate_submod_bethe}
+\end{figure}
+
+\subsection{Bethe-Hessian Spectral Phase Transitions and Hub Robustness}
+
+Given an undirected weighted or binary trade network $G = (V, E)$ with adjacency matrix $A$ and diagonal degree matrix $D$, the Hermitian Bethe-Hessian operator at scale parameter $r \in \mathbb{R}$ is defined by \citep{saade2014spectral,stephan2024spectral}
+\begin{equation}
+H(r) = (r^2 - 1) I - r A + D.
+\end{equation}
+
+\begin{theorem}[Laplacian Specializations and Exact Kesten-Stigum Spectral Threshold]
+\label{thm:bethe}
+Let $G$ be any finite simple graph and let $H(r) = (r^2 - 1)I - rA + D$.
+\begin{enumerate}
+\item At $r = 1$ and $r = -1$, the Bethe-Hessian reduces identically to the positive-semidefinite combinatorial Laplacian $H(1) = D - A \succeq 0$ and signless Laplacian $H(-1) = D + A \succeq 0$.
+\item On any $d$-regular graph ($d \ge 2$), each adjacency eigenvalue $\lambda$ maps to $h(r; \lambda) = r^2 + d - 1 - r\lambda$, satisfying the exact identity $4 h(r; \lambda) = (2r - \lambda)^2 + (4(d - 1) - \lambda^2)$. Consequently, every Ramanujan bulk mode ($|\lambda| \le 2\sqrt{d-1}$) satisfies $h(r; \lambda) \ge 0$ for all $r \in \mathbb{R}$, while evaluating at the non-backtracking radius $r_{\mathrm{KS}} = \sqrt{d - 1}$ maps any community contrast mode $\mu = d_{\mathrm{in}} - d_{\mathrm{out}}$ to
+\begin{equation}
+h(\sqrt{d - 1}; \mu) = \sqrt{d - 1}\bigl(2\sqrt{d - 1} - \mu\bigr),
+\end{equation}
+which becomes strictly negative if and only if the regular Kesten-Stigum threshold $\mu^2 > 4(d - 1)$ holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Direct edge-by-edge quadratic expansion yields $x^\top H(r) x = (r^2 - 1)\|x\|_2^2 + \sum_{(u,v) \in E}(x_u^2 + x_v^2 - 2 r x_u x_v)$, specializing to $\sum_e (x_u - x_v)^2 \ge 0$ at $r = 1$ and $\sum_e (x_u + x_v)^2 \ge 0$ at $r = -1$ (Theorems~\texttt{S18}--\texttt{S22}). On a $d$-regular graph, $D = dI$ gives $h(r; \lambda) = r^2 + d - 1 - r\lambda$; completing the square in $2r - \lambda$ establishes both non-negativity across the Ramanujan bulk and the sharp sign flip at $r = \sqrt{d-1}$ precisely when $\mu^2 > 4(d-1)$ (Theorems~\texttt{S23}--\texttt{S35}).
+\end{proof}
+
+Figure~\ref{fig:plate_submod_bethe} confirms both domain realizations across the metropolitan facility siting and international trade-bloc recovery modules. On the six-district metropolitan facility problem ($k = 3, s = 0.45$), Conforti-Cornu\'ejols curvature equals $c = 0.7873$, sharpening the approximation certificate from $0.6321$ to $0.6921$, while greedy siting attains $0.9851$ of exact brute-force OPT; Lov\'asz vertex error vanishes identically ($0.0$) with strict Jensen convexity gap $0.9082$ and positive envelope separation $F(x) - \hat{f}(x) = 1.4973$. On the sixteen-node symmetric trade graph ($d = 7$), supercritical blocs ($d_{\mathrm{in}} = 6, d_{\mathrm{out}} = 1, \mu = 5 > 2\sqrt{6} \approx 4.899, \mathrm{SNR}_{\mathrm{KS}} = 25/24$) produce exact community eigenvalue $h_1 = -0.247449$ (formula error $1.64\times 10^{-15}$), exactly two negative eigenvalues, and $100\%$ recovery, whereas subcritical blocs ($d_{\mathrm{in}} = 4, d_{\mathrm{out}} = 3, \mathrm{SNR}_{\mathrm{KS}} = 1/24$) push $h_1 = +9.55051$ cleanly into the positive bulk with only one negative consensus mode. Finally, on a sixteen-node degree-heterogeneous entrep\^ot hub network, the non-backtracking Bethe-Hessian at $r_{\mathrm{nb}} = \sqrt{\langle d^2\rangle/\langle d\rangle - 1} = 2.1602$ achieves $100\%$ exact bloc recovery with two negative outliers, overcoming degree distortion that degrades naive adjacency clustering to $87.5\%$ ($14/16$).

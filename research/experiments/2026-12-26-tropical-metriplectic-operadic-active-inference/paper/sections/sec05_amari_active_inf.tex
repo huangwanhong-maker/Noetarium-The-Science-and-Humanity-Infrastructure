@@ -1,0 +1,42 @@
+\section{Amari Information Geometry and Active Inference Control}
+\label{sec:amari_ai}
+
+Agents navigating uncertain macroeconomic regimes and cities adapting to thermal and congestion shocks continually update probability beliefs over latent states while selecting actions that balance pragmatic utility against epistemic information gain. Standard expected-utility formulations treat belief spaces as flat Euclidean vectors and omit epistemic exploration value. Composing \texttt{phainein::\allowbreak information\_\allowbreak geometry} with \texttt{klimax::\allowbreak stochastic\_\allowbreak control} inside \texttt{economics::\allowbreak active\_\allowbreak inference\_\allowbreak markets} and \texttt{urban::\allowbreak active\_\allowbreak inference\_\allowbreak city} grounds adaptive decision dynamics in Amari dually flat statistical manifolds \citep{amari2016information}, active inference \citep{friston2010free}, and infinite-horizon Discrete Algebraic Riccati (DARE) optimal control \citep{bertsekas2012dynamic}.
+
+\subsection{Dually Flat Manifolds and Variational Free Energy}
+
+On the open probability simplex $\Delta_n$, natural exponential-family coordinates $\theta_i = \ln(q_i / q_0)$ ($i = 1, \dots, n - 1$) pair Legendre-dually with expectation coordinates $\eta_i = p_i$ via convex potentials $\psi(\theta) = -\ln q_0$ and $\phi(\eta) = \sum_{i=0}^{n-1} p_i \ln p_i$. The canonical Bregman divergence recovers Kullback-Leibler divergence identically:
+\begin{equation}
+  D_{\mathrm{KL}}(p \| q) = \psi(\theta_q) + \phi(\eta_p) - \theta_q \cdot \eta_p,
+  \label{eq:amari_bregman}
+\end{equation}
+while the intrinsic Riemannian length between beliefs $p, q \in \Delta_n$ is given by the exact Fisher-Rao geodesic distance $d_{\mathrm{FR}}(p, q) = 2 \arccos\bigl(\sum_{i=0}^{n-1} \sqrt{p_i q_i}\bigr) \in [0, \pi]$ (theorems \texttt{I01}--\texttt{I07} of \texttt{Noetarium.\allowbreak InfoGeomTensor}). Projecting a data belief $p$ orthogonally along an $m$-geodesic onto a one-parameter $e$-flat exponential model $\mathcal{M}_e$ through prior $q$ yields the Generalized Pythagorean Theorem $D_{\mathrm{KL}}(p \| q) = D_{\mathrm{KL}}(p \| q^*) + D_{\mathrm{KL}}(q^* \| q)$ (Figure~\ref{fig:amari_operad_mech}(A), theorem \texttt{I08}), verified numerically to residual $8.33 \times 10^{-17}$.
+
+\input{../figures/fig_tikz04}
+
+Under a generative model with prior $p(s)$ and observation likelihood $p(o \mid s)$, the Variational Free Energy (VFE) of an approximate belief $q(s)$ decomposes identically into Complexity minus Accuracy and into posterior KL divergence plus exact Bayesian surprisal:
+\begin{equation}
+  F[q] = D_{\mathrm{KL}}(q(s) \| p(s)) - \mathbb{E}_q[\ln p(o \mid s)]
+       = D_{\mathrm{KL}}(q(s) \| p(s \mid o)) - \ln p(o) \ge -\ln p(o).
+  \label{eq:vfe}
+\end{equation}
+For future policies $\pi$ inducing predictive state distribution $q(s \mid \pi)$ and observation model $A_{os} = P(o \mid s)$, Active Inference evaluates Expected Free Energy $G(\pi) = D_{\mathrm{KL}}(q(o \mid \pi) \| p_{\mathrm{pref}}(o)) + \mathbb{E}_{q(s \mid \pi)}[H(P(o \mid s))]$, uniting pragmatic Risk with sensory Ambiguity (theorems \texttt{I09}--\texttt{I15}). Lowering ambiguity increases epistemic mutual information $I(S; O \mid \pi) = H(q(o \mid \pi)) - \mathrm{Ambiguity} \ge 0$ and strictly reduces $G(\pi)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig04_amari_active_inf.pdf}
+\caption{Empirical evaluation of information geometry, active-inference markets, and adaptive urban control: (a) increasing sensor precision lowers Expected Free Energy $G(\pi)$ while elevating epistemic information gain $I(S; O)$; (b) DARE LQR stabilizes unstable urban heat-congestion anomalies to norm below $10^{-5}$; (c) exact Fisher-Rao geodesic belief shift across signal likelihoods; (d) VFE drops strictly to exact Bayesian surprisal at the posterior.}
+\label{fig:plate4_amari}
+\end{figure}
+
+\subsection{Discrete Algebraic Riccati Stabilization of Adaptive Cities}
+
+To stabilize open-loop unstable economic leverage cycles or coupled urban congestion and heat-island anomalies $x_{t+1} = A x_t + B u_t$ minimizing infinite-horizon quadratic cost $\sum_{t=0}^\infty (x_t^\top Q x_t + u_t^\top R u_t)$, \texttt{klimax::\allowbreak stochastic\_\allowbreak control} solves the Discrete Algebraic Riccati Equation
+\begin{equation}
+  P = Q + A^\top P A - A^\top P B (R + B^\top P B)^{-1} B^\top P A,
+  \qquad K = (R + B^\top P B)^{-1} B^\top P A,
+  \label{eq:dare}
+\end{equation}
+certifying Schur closed-loop contraction $\rho(A - BK) < 1$ and exact Bellman optimality $V(x_0) = x_0^\top P x_0$ (theorems \texttt{I27}--\texttt{I35}). On the canonical scalar unit plant ($A = B = Q = R = 1$), Equation~\eqref{eq:dare} reduces to $P^2 - P - 1 = 0$, matching the exact golden ratio $P^* = \phi = (1 + \sqrt{5})/2$ and gain $K^* = 1/\phi$ to $5.33 \times 10^{-15}$.
+
+Figure~\ref{fig:plate4_amari} displays the coupled active-inference and optimal-control diagnostics. For market regime prior $(0.60, 0.40)$ observing signal likelihood $(0.20, 0.80)$, the posterior $(3/11, 8/11)$ reduces VFE to exact Bayesian surprisal $-\ln(11/25) = 0.8210$ (residual $2.22 \times 10^{-16}$) along a Fisher-Rao geodesic of length $0.6732$ rad, while a $92\%$-precision research sensor lowers Expected Free Energy from $\ln 2 = 0.6931$ to $0.2788$ nats by delivering $0.4144$ nats of epistemic information gain. In \texttt{urban::\allowbreak active\_\allowbreak inference\_\allowbreak city}, coupling smart civic sensing ($90\%$ precision) with two-dimensional DARE stabilization of an unstable urban thermal-growth plant ($1.04 > 1$) achieves closed-loop contraction strictly below $0.95$, drives congestion-heat anomalies below $10^{-5}$, and satisfies exact Bellman optimality to $9.18 \times 10^{-13}$.

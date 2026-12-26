@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\definecolor{limf_pink}{HTML}{983765}
+\usepackage[colorlinks=true,citecolor=limf_pink,linkcolor=black,urlcolor=limf_pink]{hyperref}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{1}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\bibsep}{0pt plus 0.2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\pagestyle{plain}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Discrete Ricci Curvature and Compositional Transport Physics for Economic Networks and Urban Dynamics}}
+\author{Wanhong Huang\\
+\small\texttt{huangwanhong@serendip.ngo}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Socio-spatial networks across finance, industrial organization, urban mobility, and civic governance exhibit geometric bottlenecks, topological winding obstructions, compositional strategic feedback, and persistent departures from thermodynamic equilibrium. Standard equilibrium models frequently flatten these phenomena into unstructured adjacency matrices, static utility sums, or memoryless transition kernels, obscuring structural crash signatures, spatial rent duality, supply-chain efficiency losses, and institutional fixation traps. This monograph establishes an integrated geometric, categorical, and non-equilibrium field foundation uniting four mathematical formalisms: discrete Ollivier-Ricci and two-complex Forman-Ricci curvature with soft-matter topological defect conservation, entropic optimal transport with discrete Wasserstein gradient flows and potential mean-field games, compositional open games paired with open Petri nets and bitemporal event complexes, and two-reservoir Keldysh contour Green's functions paired with exact Uhlmann-Jozsa quantum fidelity and plural attracting-basin escape dynamics. Applying these meta-foundational structures directly to economic and urban systems yields exact diagnostic signatures for interbank bridge fragility, spatial land-rent compression under transit expansion, vertical double marginalization under bounded regulatory perturbation, agglomeration-to-congestion urban phase transitions, nematic street-grid disclinations, non-equilibrium speculative market heat flux, token-conserving civic permit pipelines, and trajectory-fair multi-group turn-taking schedules. Every conservation law, duality inequality, perturbation bound, and phase-transition ordering is proved analytically and certified across independent symbolic computation and machine-checked formal verification, delivering a rigorous mathematical grammar for compositional socio-spatial physics.
+\end{abstract}
+
+\paragraph{License.}
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0; \url{https://creativecommons.org/licenses/by-nc/4.0/}).
+
+\paragraph{AI Disclosure Statement.}
+Autonomous multi-agent language-model engineering and formalization workflows assisted the software implementation, proof mechanization, empirical plate preparation, and editorial drafting of this manuscript. Every theorem, conservation check, and numerical entry is bound directly to deterministic compiled verification executables, independent symbolic parity scripts, and machine-checked formal proof files in the companion archive; sole scholarly and interpretive responsibility rests with the human author.
+
+\input{sections/sec01_introduction}
+\input{sections/sec02_ricci_defects}
+\input{sections/sec03_optimal_transport_games}
+\input{sections/sec04_urban_mfg_curvature}
+\input{sections/sec05_keldysh_bitemporal_civic}
+\input{sections/sec06_verification_ledger}
+\input{sections/sec07_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

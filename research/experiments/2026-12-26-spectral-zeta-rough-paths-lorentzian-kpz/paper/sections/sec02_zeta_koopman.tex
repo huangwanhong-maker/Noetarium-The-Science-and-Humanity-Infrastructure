@@ -1,0 +1,47 @@
+\section{Spectral Graph Zeta Functions and Exact Koopman Lifting}
+\label{sec:zeta_koopman}
+
+Propagation of financial liquidity shocks through interbank clearing cores and circulation of commuters across metropolitan basins depend on non-backtracking spectral expansion and long-lived operator eigenmodes. Composing \texttt{ploke::\allowbreak quantum\_\allowbreak walks\_\allowbreak spectral\_\allowbreak zeta} with \texttt{klimax::\allowbreak koopman\_\allowbreak edmd} inside \texttt{economics::\allowbreak ramanujan\_\allowbreak financial\_\allowbreak expanders}, \texttt{economics::\allowbreak aumann\_\allowbreak sheaf\_\allowbreak markets}, and \texttt{urban::\allowbreak koopman\_\allowbreak urban\_\allowbreak dynamics} certifies optimal shock mixing, unitary quantum transport, and exact finite-dimensional linear evolution.
+
+\subsection{Bass-Hashimoto Ihara Zeta Functions and Ramanujan Clearing Cores}
+
+For a finite undirected graph $G = (V, E)$ with adjacency matrix $A$, diagonal degree matrix $D$, and $Q = D - I$, the Hashimoto non-backtracking edge operator $B \in \{0, 1\}^{2|E| \times 2|E|}$ tracks directed walks prohibiting immediate backtracking. The Ihara graph zeta function $\zeta_G(u) = \prod_{[C]} (1 - u^{|C|})^{-1}$ over primitive tailless cycles admits the exact Bass determinant identity \citep{bass1992ihara}:
+\begin{equation}
+  \zeta_G(u)^{-1} = \det(I_{2|E|} - u B) = (1 - u^2)^{|E| - |V|} \det(I_{|V|} - u A + u^2 Q).
+  \label{eq:ihara_bass}
+\end{equation}
+A $k$-regular graph is a \emph{Ramanujan expander} if every nontrivial adjacency eigenvalue satisfies $|\lambda_i| \le 2\sqrt{k - 1}$, placing all nontrivial poles of $\zeta_G(u)$ on the critical circle $|u| = (k - 1)^{-1/2}$ in direct analogy with the Riemann Hypothesis \citep{lubotzky1988ramanujan}.
+
+\begin{theorem}[Complete-Core Ramanujan Optimality and Bass-Hashimoto Equivalence]
+\label{thm:ramanujan_zeta}
+For every $n \ge 3$, the complete clearing core $K_n$ is $(n - 1)$-regular with nontrivial adjacency eigenvalue $\lambda = -1$ of multiplicity $n - 1$, strictly satisfying the Ramanujan inequality $|\lambda| = 1 < 2\sqrt{n - 2}$ with spectral gap $k - \lambda = n$. On $K_4$ ($k = 3, |V| = 4, |E| = 6$), the exact $12 \times 12$ Hashimoto determinant coincides identically with the factored Bass polynomial
+\begin{equation}
+  \zeta_{K_4}(u)^{-1} = (1 - u^2)^2 (1 - 3u + 2u^2)(1 + u + 2u^2)^3,
+\end{equation}
+and the continuous-time quantum walk $U(t) = e^{-itA}$ preserves exact unitarity $\|U(t)^\dagger U(t) - I\| = 0$ while achieving perfect state revival $P_0(\pi/2) = 1$ and periodic target probability $P_j(t) = \frac{1}{4}\sin^2(2t)$.
+\end{theorem}
+
+\begin{proof}
+For every $n \ge 3$, $(2\sqrt{n - 2})^2 = 4(n - 2) \ge 4 > 1 = (-1)^2$, establishing strict Ramanujan expansion universally (theorems \texttt{Q01}--\texttt{Q12} of \texttt{QuantumZetaKoopman}). On $K_4$, eigenvalues $\{3, -1, -1, -1\}$ of $A$ with $Q = 2I_4$ yield $\det(I - uA + u^2 Q) = (1 - 3u + 2u^2)(1 + u + 2u^2)^3$ multiplied by $(1 - u^2)^{6 - 4} = (1 - u^2)^2$, matching the explicit $12 \times 12$ non-backtracking determinant to machine precision $0.00 \times 10^0$ (Figure~\ref{fig:plate1_zeta_koopman}(b)). Spectral decomposition of $A_{K_4} = 4 P_{\mathbf{1}} - I$ gives $U(t) = e^{it}(I + (e^{-4it} - 1) P_{\mathbf{1}})$, whence $|U_{00}(t)|^2 = \frac{1}{16}|3 + e^{-4it}|^2$ attains exact unity at $t = \pi/2$ while off-diagonal entries satisfy $|U_{j0}(t)|^2 = \frac{1}{4}\sin^2(2t)$ (\texttt{Q28}--\texttt{Q35}, Figure~\ref{fig:plate1_zeta_koopman}(a)).
+\end{proof}
+
+\input{../figures/fig_tikz02}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig01_quantum_zeta_koopman.pdf}
+\caption{Empirical evaluation of spectral zeta expansion and operator-theoretic dynamics: (a) continuous-time quantum walk on urban $K_4$ achieves exact periodic revival at $t = \pi/2$ while classical diffusion decays monotonically to $1/4$; (b) Bass determinant inverse Ihara zeta $\zeta_{K_4}(u)^{-1}$ matches the explicit $12 \times 12$ Hashimoto operator identically; (c) lifted 3D linear Koopman EDMD reproduces nonlinear macroeconomic trajectories to machine precision; (d) Perron-Frobenius metastable basin coherence $\rho = 1 - \epsilon$ and subdominant eigenvalue $\lambda_2 = 1 - 2\epsilon$ across inter-basin bridge leakage.}
+\label{fig:plate1_zeta_koopman}
+\end{figure}
+
+\subsection{Exact Finite-Dimensional Koopman Lifting and Metastable Urban Basins}
+
+Consider the canonical discrete-time nonlinear economic or urban-growth system $x_1(t+1) = \alpha x_1(t)$ and $x_2(t+1) = \beta x_2(t) + \gamma x_1(t)^2$ \citep{brunton2016koopman}. Choosing the lifted observable dictionary $\psi(x) = (x_1, x_2, x_1^2)^\top$ closes the Koopman operator exactly inside a three-dimensional invariant subspace:
+\begin{equation}
+  \psi(x(t+1)) = K \psi(x(t)), \qquad
+  K = \begin{pmatrix} \alpha & 0 & 0 \\ 0 & \beta & \gamma \\ 0 & 0 & \alpha^2 \end{pmatrix},
+  \label{eq:koopman_exact}
+\end{equation}
+converting nonlinear quadratic feedback into exact global linear evolution without Taylor truncation error (theorems \texttt{Q13}--\texttt{Q20}). Estimating $K$ purely from trajectory snapshots via Extended Dynamic Mode Decomposition (EDMD) recovers the exact operator to residual $< 10^{-14}$ and predicts multi-step trajectories to error $< 10^{-14}$ (Figure~\ref{fig:plate1_zeta_koopman}(c)).
+
+In metropolitan mobility networks partitioned into weakly bridged urban basins separated by inter-basin leakage probability $\epsilon \in (0, 1/2)$, the row-stochastic Markov transition operator $P(\epsilon)$ possesses an exact Perron-Frobenius metastable eigenmode $v_2 = (+1, +1, -1, -1)^\top$ with subdominant eigenvalue $\lambda_2 = 1 - 2\epsilon$, basin coherence $\rho = 1 - \epsilon$, and implied relaxation timescale $\tau(\epsilon) = -1/\ln(1 - 2\epsilon)$ (theorems \texttt{Q21}--\texttt{Q27}, Figure~\ref{fig:plate1_zeta_koopman}(d)). At benchmark leakage $\epsilon = 0.05$, $\lambda_2 = 0.90$, $\rho = 0.95$, and $\tau = 9.491$ commute periods, quantifying structural metropolitan fragmentation directly from spectral persistence.

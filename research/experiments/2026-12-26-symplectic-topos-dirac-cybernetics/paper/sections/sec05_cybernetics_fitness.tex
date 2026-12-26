@@ -1,0 +1,42 @@
+\section{Categorical Cybernetics and Nonlinear Capability Fitness}
+\label{sec:cyber_fit}
+
+Modern autonomous pricing agents, dynamic municipal congestion tolling, and multiscale metropolitan economic hierarchies combine bidirectional optimization feedback with strongly nonlinear capability aggregation. Composing categorical cybernetics and nonlinear capability fitness inside \texttt{economics::\allowbreak cybernetic\_\allowbreak pricing} and \texttt{urban::\allowbreak urban\_\allowbreak fitness\_\allowbreak optics} expresses dynamic programming and market learning as exact categorical optics paired with nested capability complexity.
+
+\subsection{Parameterized Actegory Optics for Dynamic Programming and Pricing}
+
+In categorical cybernetics \citep{capucci2022towards,hedges2024value}, a parameterized differentiable lens (actegory optic) couples a forward state-update map $\mathrm{fwd}(p, x)$ with a backward cotangent pullback $\mathrm{bwd}(p, x, \partial y) = (\partial p, \partial x)$. Sequential composition $(L_2 \circ L_1)$ evaluates $\mathrm{fwd}_2(p_2, \mathrm{fwd}_1(p_1, x))$ forward and pulls cotangents backward through the exact reverse-mode chain rule (Figure~\ref{fig:mech_dirac_optics}(B)). Theorems \texttt{O01}--\texttt{O12} of \texttt{CyberneticOpticsFitness} certify left and right identity laws, strict forward and backward associativity across three lenses, and exact differential linearity, matching finite-difference gradients in \texttt{hermeneia::\allowbreak categorical\_\allowbreak cybernetics} to below $10^{-10}$ with associativity residual $0.00 \times 10^0$.
+
+Viewing each Bellman backup $\mathcal{T}(V)(s) = \max_a \{R(s, a) + \gamma \sum_{s'} P(s' \mid s, a) V(s')\}$ as an iterated optic pullback certifies strict $\gamma$-contraction $\|V_{k+1} - V_k\|_\infty \le \gamma \|V_k - V_{k-1}\|_\infty$ (theorems \texttt{O13}--\texttt{O16}). On the two-state inventory-pricing MDP ($\gamma = 0.80$), Bellman optic iteration converges to exact fixed point $V^*(0) = 12, V^*(1) = 15$; on the dynamic urban congestion-tolling MDP ($\gamma = 0.85$, free-flow reward $4$, congested reward $1$, toll cost $0.5$), it converges geometrically to exact free-flow value $V^*(1) = 80/3 \approx 26.67$ and congested value $V^*(0) = 139/6 \approx 23.17$ (Figure~\ref{fig:plate5_cyber}(b)).
+
+\begin{theorem}[Universal Bertrand Algorithmic Collusion Price Gap]
+\label{thm:bertrand_collusion}
+Consider differentiated symmetric duopolists with demand $q_i(p_1, p_2) = a - p_i + d p_j$, constant marginal cost $c \ge 0$, positive demand intercept $a > c$, and substitution parameter $0 < d < 1$. The competitive Bertrand Nash price $p_N = (a + c)/(2 - d)$ strictly exceeds marginal cost $c$ and sits strictly below the collusive monopoly price $p_M = (a + c(1 - d))/(2(1 - d))$ identically across all admissible parameters:
+\begin{equation}
+  p_M - p_N = \frac{d(a - c) + d^2 c}{2(1 - d)(2 - d)} > 0.
+  \label{eq:collusion_gap}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Clearing positive denominators $2(1 - d)(2 - d) > 0$ via rational scaling $d = k/m$ ($0 < k < m$) reduces the numerator to $k m (a - c) + k^2 c$, which is strictly positive because $k > 0$, $m > 0$, $a - c > 0$, and $c \ge 0$ (theorems \texttt{O17}--\texttt{O24}).
+\end{proof}
+
+Across collusion weight $\lambda \in [0, 1]$ inside \texttt{economics::\allowbreak cybernetic\_\allowbreak pricing} ($a = 12, c = 2, d = 0.5$), realized optic pricing moves smoothly from exact Bertrand Nash $p_N = 28/3 \approx 9.33$ ($\Delta_{\mathrm{coll}} = 0$) to full cartel monopoly $p_M = 13.00$ ($\Delta_{\mathrm{coll}} = 1$, Figure~\ref{fig:plate5_cyber}(a)), quantifying algorithmic tacit collusion continuously \citep{calvano2020artificial}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig05_cybernetics_fitness.pdf}
+\caption{Empirical evaluation of categorical cybernetic optics and nonlinear economic fitness: (a) parameterized pricing optics sweep smoothly from exact Bertrand Nash ($28/3$) to monopoly ($13$) across collusion weight $\lambda$; (b) Bellman optic iteration contracts geometrically at exact rate $\gamma = 0.85$ for dynamic urban tolling; (c) nonlinear Tacchella fitness cleanly ranks four metropolitan tiers; (d) harmonic complexity sharply isolates rare deep-tech urban sectors.}
+\label{fig:plate5_cyber}
+\end{figure}
+
+\subsection{Nonlinear Economic Fitness-Complexity and Metropolitan Nestedness}
+
+Linear eigenvector complexity indices conflate diversified industrial hubs with specialized peripheral economies when bipartite capability matrices $M \in \{0, 1\}^{C \times P}$ exhibit strong triangular nestedness. Following \citet{tacchella2012new}, \texttt{phainein::\allowbreak fitness\_\allowbreak complexity} iterates the nonlinear fixed-point map
+\begin{equation}
+  \tilde{F}_c^{(t+1)} = \sum_{p=1}^{P} M_{cp} Q_p^{(t)}, \qquad
+  \tilde{Q}_p^{(t+1)} = \left(\sum_{c=1}^{C} \frac{M_{cp}}{F_c^{(t)}}\right)^{-1},
+  \label{eq:fitness_map}
+\end{equation}
+normalizing both vectors to unit mean at every step alongside the exact Almeida-Neto NODF nestedness index \citep{almeidaneto2008consistent}. Because $\tilde{Q}_p$ depends harmonically on the least-fit producer of capability $p$, adding a low-fitness producer strictly lowers complexity while holding an exclusive rare capability strictly elevates entity fitness (theorems \texttt{O25}--\texttt{O34}). On a strictly triangular $4 \times 4$ matrix, NODF equals $1.000$ identically; on our four-tier, five-sector metropolitan capability matrix (Megacity through Peripheral Town across Retail, Logistics, Finance, Biotech, and Deep Tech), NODF equals exact $15/16 = 0.9375$, Megacity fitness exceeds Peripheral Town fitness by more than $2.5\times$, and Deep-Tech complexity exceeds Retail complexity by more than $4.0\times$ (Figure~\ref{fig:plate5_cyber}(c)--(d)).

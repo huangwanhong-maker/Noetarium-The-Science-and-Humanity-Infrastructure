@@ -1,0 +1,49 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  game/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+               minimum width=3.1cm, minimum height=1.45cm, inner sep=4pt, font=\footnotesize},
+  place/.style={draw=black!80, circle, fill=white, minimum size=0.92cm, align=center, font=\scriptsize},
+  trans/.style={draw=black!80, fill=black!12, minimum width=0.35cm, minimum height=0.88cm},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Top panel: Sequential Open-Game Lens Composition with wide 3.8 cm open corridors
+  \node[font=\footnotesize\bfseries] at (7.4, 3.85) {(A) Sequential Open-Game Lens Composition $G_1 \,;\, G_2$ with Backward Coplay};
+  \node[game] (g1) at (3.6, 2.45) {\textbf{Upstream $G_1$}\\Wholesale Price $w$\\Play $P_1$, Coplay $K_1$};
+  \node[game] (g2) at (10.6, 2.45) {\textbf{Downstream $G_2$}\\Retail Markup $m$\\Play $P_2$, Coplay $K_2$};
+
+  % Forward play shafts (upper corridor)
+  \draw[arr] (0.0, 2.82) -- node[above=3pt, font=\scriptsize]{$X$} (g1.west |- 0,2.82);
+  \draw[arr] (g1.east |- 0,2.82) -- node[above=3pt, font=\scriptsize]{$Y$ (wholesale $w$)} (g2.west |- 0,2.82);
+  \draw[arr] (g2.east |- 0,2.82) -- node[above=3pt, font=\scriptsize]{$Z$ ($p = w + m$)} (15.0, 2.82);
+
+  % Backward coplay shafts (lower corridor)
+  \draw[arr] (15.0, 2.08) -- node[below=3pt, font=\scriptsize]{$Q$ (demand $Q(p)$)} (g2.east |- 0,2.08);
+  \draw[arr] (g2.west |- 0,2.08) -- node[below=3pt, font=\scriptsize]{$R$ (upstream profit)} (g1.east |- 0,2.08);
+  \draw[arr] (g1.west |- 0,2.08) -- node[below=3pt, font=\scriptsize]{$S$} (0.0, 2.08);
+
+  % Divider
+  \draw[black!25, dashed] (0.0, 1.25) -- (15.0, 1.25);
+
+  % Bottom panel: Glued Open Petri-Net Civic Permit Pipeline
+  \node[font=\footnotesize\bfseries] at (7.4, 0.80) {(B) Glued Open Petri-Net Civic Permit Pipeline ($P$-Semiflow $m_0 + m_1 + m_2 = \mathrm{const}$)};
+  \node[place] (p0) at (2.0, -0.35) {$p_0$\\Submit};
+  \node[trans] (t0) at (4.7, -0.35) {};
+  \node[place, double] (p1) at (7.4, -0.35) {$p_1$\\Review};
+  \node[trans] (t1) at (10.1, -0.35) {};
+  \node[place] (p2) at (12.8, -0.35) {$p_2$\\Approve};
+
+  \node[font=\scriptsize] at (4.7, -1.10) {$t_0$: Screen};
+  \node[font=\scriptsize] at (7.4, -1.10) {Glued Interface};
+  \node[font=\scriptsize] at (10.1, -1.10) {$t_1$: Grant};
+
+  \draw[arr] (p0) -- node[above=2pt, font=\scriptsize]{$-1$} (t0);
+  \draw[arr] (t0) -- node[above=2pt, font=\scriptsize]{$+1$} (p1);
+  \draw[arr] (p1) -- node[above=2pt, font=\scriptsize]{$-1$} (t1);
+  \draw[arr] (t1) -- node[above=2pt, font=\scriptsize]{$+1$} (p2);
+\end{tikzpicture}%
+}
+\caption{Categorical compositional primitives in \texttt{hermeneia::open\_games}: (A) forward play and contravariant backward coplay lenses supporting exact Nash and metric $2\delta$ perturbation bounds; (B) horizontal gluing of open Petri nets along shared interface place $p_1$ preserving linear $P$-semiflow token invariants.}
+\label{fig:opengame_petri_mech}
+\end{figure}

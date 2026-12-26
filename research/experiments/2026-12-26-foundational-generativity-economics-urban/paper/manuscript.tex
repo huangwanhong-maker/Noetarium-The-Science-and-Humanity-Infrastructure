@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\definecolor{limf_pink}{HTML}{983765}
+\usepackage[colorlinks=true,citecolor=limf_pink,linkcolor=black,urlcolor=limf_pink]{hyperref}
+
+% Tight classical float layout enforcing dense scholarly prose beneath every top float
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{1}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\bibsep}{1pt plus 0.3pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\pagestyle{plain}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Algebraic and Physical Foundations for Generativity in Value Circulation and Urban Dynamics}}
+\author{Wanhong Huang\\
+\small\texttt{huangwanhong@serendip.ngo}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Contemporary theories of economic exchange, market organization, and urban spatial dynamics frequently rely on scalar potentials, equilibrium assumptions, and single-scale aggregations that discard structural obstructions, order-dependent transformations, and thermodynamic dissipation. This monograph develops an integrated algebraic and physical foundation linking four universal formalisms for generativity with non-Abelian gauge economics, cellular sheaf market theory, and multiscale urban physics. At the meta-foundational level, a multi-chart intermediate representation reconciles field-theoretic connections, open background-independent formal languages, information-entropic measures, and dual-place spectral operators while eliminating the compilation amplification and triangle cocycle defects intrinsic to single-language star hubs. Across economic and market structures, lifting scalar exchange connections to matrix-valued lattice gauge fields, discrete crossed-module higher connections, and cellular observer sheaves distinguishes non-Abelian commodity redistribution, cohomological valuation frustration, constitutional survival firewalls, embedded-verifier capture regimes, and unweighed care-labor omissions from equilibrium projections. Across urban space and time, coupling discrete Regge-Euler event curvature, Hodge-Schnakenberg pedestrian circulation, Laplacian renormalization group mesoscales, exact discrete front pinning, open-quantum Lindblad use catalysis, Artin braid multicultural mixing, and multilayer ecological-infrastructure supra-Laplacians reveals unified structural phase transitions governing urban resilience. Every core theorem, conservation identity, and obstruction witness is established analytically and certified through independent symbolic algebra and machine-checked formal proofs, furnishing a rigorous blueprint for cross-scale socio-physical science.
+\end{abstract}
+
+\paragraph{License.}
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0; \url{https://creativecommons.org/licenses/by-nc/4.0/}).
+
+\paragraph{AI Disclosure Statement.}
+Autonomous multi-agent language-model engineering and formalization workflows assisted the software realization, proof mechanization, empirical plate generation, and editorial preparation of this manuscript. Every mathematical statement, conservation check, and numerical entry is bound directly to deterministic verification binaries, independent symbolic parity scripts, and machine-checked proof files in the companion archive; sole scholarly and interpretive responsibility rests with the human author.
+
+\input{sections/sec01_introduction}
+\input{sections/sec02_four_formalisms}
+\input{sections/sec03_sheaf_gauge_thermo}
+\input{sections/sec04_economics_markets}
+\input{sections/sec05_urban_spinfoam_rg}
+\input{sections/sec06_quantum_dowker_metabolism}
+\input{sections/sec07_verification_synthesis}
+\input{sections/sec08_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

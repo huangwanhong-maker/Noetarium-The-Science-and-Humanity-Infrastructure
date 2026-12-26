@@ -1,0 +1,42 @@
+\section{Financial Second Law and Hyperbolic Intercity Geometry}
+\label{sec:impact_hyperbolic}
+
+\subsection{Bochner Positive-Definite Price Impact and Almgren--Chriss Execution}
+
+Let $v = (v_0, \dots, v_{n-1}) \in \mathbb{R}^n$ denote discrete trading velocities across a horizon of $n$ steps. Under linear permanent price impact with coefficient $\gamma > 0$, cumulative execution cost obeys the exact quadratic conservation identity
+\begin{equation}
+W_{\mathrm{perm}}(v) = \sum_{i=0}^{n-1} v_i \left(\frac{1}{2}\gamma v_i + \gamma \sum_{j<i} v_j\right) = \frac{1}{2}\gamma \left(\sum_{i=0}^{n-1} v_i\right)^2,
+\label{eq:perm_conservation}
+\end{equation}
+which vanishes identically on every closed round-trip cycle ($\sum_i v_i = 0$). Under causal transient impact with symmetric decay kernel $G(|t_i - t_j|)$, total round-trip execution cost reduces to the quadratic form $W_{\mathrm{trans}}(v) = \frac{1}{2} v^\top G v$ \citep{gatheral2010no,jha2025financial}.
+
+\begin{theorem}[Financial Second Law and Variational Liquidation Dominance]
+\label{thm:second_law}
+For every exponential decay rate $\rho > 0$, the Toeplitz propagator $G_{ij} = e^{-\rho |i-j|}$ is strictly positive definite by Bochner's theorem (with exact Cholesky determinant $\det G_n = (1 - e^{-2\rho})^{n-1} > 0$), enforcing strictly positive dissipated work $W_{\mathrm{trans}}(v) > 0$ on every nonzero closed round-trip cycle. Conversely, any delayed-peak non-positive-definite kernel ($G(1) > G(0)$) admits strictly negative round-trip execution cost, witnessing price manipulation. For liquidating $X_0$ shares over horizon $T$ with temporary impact $\eta$ and variance aversion $\lambda \sigma^2$, the Euler--Lagrange trajectory $x^*(t) = X_0 \sinh(\kappa(T-t))/\sinh(\kappa T)$ with $\kappa = \sqrt{\lambda \sigma^2 / \eta}$ achieves exact minimum cost $J^* = X_0^2 \eta \kappa \coth(\kappa T)$, strictly beating linear TWAP cost $J_{\mathrm{TWAP}} = X_0^2 (\eta/T + \lambda\sigma^2 T/3)$ \citep{almgren2001optimal}.
+\end{theorem}
+
+\begin{proof}
+Linear permanent conservation \eqref{eq:perm_conservation} and Toeplitz positive definiteness follow by completing the square on the tri-diagonal inverse $G^{-1}$. For the canonical non-positive-definite delayed-peak kernel $g_{\mathrm{bad}} = (1.0, 1.35, 0.40, 0.0)$ and alternating closed cycle $v_{\mathrm{alt}} = (1, -1, 1, -1)$, direct evaluation yields $W = -5/4 = -1.25 < 0$. For canonical Almgren--Chriss parameters $(X_0, T, \eta, \lambda, \sigma) = (10, 1, 1, 4, 1/2)$, $\kappa = 1$, $J_{\mathrm{TWAP}} = 400/3 \approx 133.33$, and $J^* = 100\coth(1) \approx 131.30$, saving $2.0298$ because $e^2 > 7$ implies $3(e^2 + 1) < 4(e^2 - 1)$. All eighteen identities are mechanized in \texttt{FinancialSecondLaw\allowbreak AndHyperbolicLaws.lean} (\texttt{P01}--\texttt{P18}).
+\end{proof}
+
+\input{figures/fig_tikz02}
+
+At canonical decay $\rho = 0.60$, the 4-step symmetric cycle $v = (1, 1, -1, -1)$ incurs exact dissipated work $W_{\mathrm{exp}} = 1.7811$ with Bochner minimum eigenvalue $0.2951 > 0$ and permanent-impact residual $0.0$, sharply separated from the non-PD manipulation arbitrage $W = -1.25$ (minimum eigenvalue $-0.8753 < 0$).
+
+\subsection{Hyperbolic \texorpdfstring{$\mathbb{H}^2$}{H2} Intercity Geometry and Sarkar Tree Embeddings}
+
+Empirical nationwide intercity mobility networks reflect nested capital-to-regional-to-local hierarchies whose combinatorial volume expands exponentially with hop distance \citep{gong2026intercity}. On the Poincar\'e disk $\mathbb{D} = \{z \in \mathbb{C} : |z| < 1\}$ with constant Gaussian curvature $K = -1$, geodesic distance satisfies exact equivalence with the polar hyperboloid law of cosines:
+\begin{equation}
+d_{\mathbb{H}}(z_1, z_2) = \operatorname{arcosh}\!\left(1 + \frac{2|z_1 - z_2|^2}{(1 - |z_1|^2)(1 - |z_2|^2)}\right) = \operatorname{arcosh}\bigl(\cosh r_1 \cosh r_2 - \sinh r_1 \sinh r_2 \cos(\theta_1 - \theta_2)\bigr).
+\label{eq:hyperbolic_metric}
+\end{equation}
+Every $SU(1, 1)$ M\"obius disk automorphism $M(z) = e^{i\phi}(z - a)/(1 - \bar{a}z)$ ($|a| < 1$) preserves $d_{\mathbb{H}}$ identically because $|1 - \bar{a}z|^2 - |z - a|^2 = (1 - |a|^2)(1 - |z|^2)$, and every equilateral hyperbolic geodesic triangle of side $s > 0$ satisfies $\cos A = \cosh(s)/(\cosh(s) + 1) > 1/2$, forcing strict angle defect $\mathrm{Area} = \pi - 3A > 0$ via Gauss--Bonnet (at $s = 1.5$, $\mathrm{Area} = 0.7626$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig01_impact_hyperbolic.pdf}
+\caption{Engine-certified Wave~AF--AG financial execution and hyperbolic urban-geometry plates. Panel~(a) compares front-loaded Almgren--Chriss hyperbolic-sine liquidation against linear TWAP. Panel~(b) separates positive Bochner round-trip dissipation $W_{\mathrm{diss}}(\rho) > 0$ from non-PD price-manipulation arbitrage ($W = -1.25$). Panel~(c) tracks Sarkar hyperbolic $\mathbb{H}^2$ tree embedding distortion approaching the ideal isometry limit $1.0$ as radial shell scale $r$ grows. Panel~(d) juxtaposes $\mathbb{H}^2$ distortion ($1.09$) against flat Euclidean $\mathbb{R}^2$ crowding ($3.46$, $3.17\times$ gain) alongside the positive Gauss--Bonnet curvature area ($0.76$).}
+\label{fig:plate_impact_hyper}
+\end{figure}
+
+Embedding a 7-city complete binary urban hierarchy (capital, two regional hubs, four peripheral districts) into $\mathbb{H}^2$ at radial shells $r_d = d \cdot r$ with exact Sarkar sibling cone angle $\sin \alpha = 1/(2\cosh r)$ \citep{sarkar2011low} equates sibling hyperbolic separation identically to $2r$, achieving distortion $1.0926$ at $r = 2.4$ versus flat Euclidean crowding distortion $2\sqrt{3} = 3.4641$ (a $68.5\%$ distortion reduction, or $3.17\times$ improvement; mechanized in \texttt{P19}--\texttt{P35}, Figures~\ref{fig:mech_impact_hyper} and~\ref{fig:plate_impact_hyper}).

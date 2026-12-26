@@ -1,0 +1,37 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, fill=white, line width=0.6pt, inner sep=4pt, minimum height=9.5mm},
+  pillar/.style={box, minimum width=30mm, fill=black!3},
+  domnode/.style={box, minimum width=30mm},
+  cert/.style={box, minimum width=42mm, fill=black!2},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!80}
+]
+\node[pillar] (p1) at (0.0, 2.35) {\textbf{\texttt{klimax}}\\Price Impact 2nd Law\\Almgren--Chriss};
+\node[pillar] (p2) at (4.0, 2.35) {\textbf{\texttt{ploke}}\\Hyperbolic $\mathbb{H}^2$\\Sarkar City Trees};
+\node[pillar] (p3) at (8.0, 2.35) {\textbf{\texttt{phainein}}\\Hypergraph Spectra\\BoP Stability Margin};
+\node[pillar] (p4) at (12.0, 2.35) {\textbf{\texttt{hermeneia}}\\Rochet Cyclical\\Tropical Potentials};
+
+\node[domnode] (d1) at (0.0, 0.55) {\textbf{Financial}\\Second Law\\Room 65};
+\node[domnode] (d2) at (4.0, 0.55) {\textbf{Intercity}\\Hyperbolic $\mathbb{H}^2$\\Room 66};
+\node[domnode] (d3) at (8.0, 0.55) {\textbf{BoP \& Bank}\\Hypergraphs\\Room 67};
+\node[domnode] (d4) at (12.0, 0.55) {\textbf{Multidim.}\\Zoning DSIC\\Room 68};
+
+\node[cert, minimum width=38mm] (c1) at (1.1, -1.25) {\textbf{Lean 4.36.0 Pure \texttt{Init}}\\35 Libs $\cdot$ 1,210 Theorems};
+\node[cert, minimum width=38mm] (c2) at (6.0, -1.25) {\textbf{SymPy Exact Parity}\\665 Independent Checks};
+\node[cert, minimum width=38mm] (c3) at (10.9, -1.25) {\textbf{Zero-CDN Workbench}\\68 Rooms $\cdot$ 136 Modules};
+
+\draw[arr] (p1) -- (d1);
+\draw[arr] (p2) -- (d2);
+\draw[arr] (p3) -- (d3);
+\draw[arr] (p4) -- (d4);
+
+\draw[arr] (d1.south) -- ++(0,-0.28) -| (c1.north);
+\draw[arr] (d2.south) -- ++(0,-0.28) -| (c2.north);
+\draw[arr] (d3.south) -- ++(0,-0.28) -| (c2.north);
+\draw[arr] (d4.south) -- ++(0,-0.28) -| (c3.north);
+\end{tikzpicture}
+\caption{Compositional 136-module frontier architecture uniting four 2025--2026 literature-grounded meta-foundations (top row), four coupled economic and urban realizations (middle row), and deterministic triple verification across 35 standalone pure-\texttt{Init} Lean~4.36.0 libraries, 665 SymPy symbolic parity assertions, and 68 live zero-CDN browser rooms (bottom row).}
+\label{fig:arch_frontier136}
+\end{figure}

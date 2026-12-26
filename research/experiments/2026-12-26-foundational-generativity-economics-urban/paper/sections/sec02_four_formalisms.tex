@@ -1,0 +1,64 @@
+\section{Four Universal Formalisms for Generativity and the Extended Chomsky Hierarchy}
+
+Complex generative systems admit description through four orthogonal universal mathematical languages: field and gauge geometry ($\mathcal{L}_1$), open formal rewriting languages ($\mathcal{L}_2^{\mathrm{open}}$), information-entropic probability channels ($\mathcal{L}_3$), and spectral arithmetic tensor operators ($\mathcal{L}_4$) \citep{huang2026rosetta}. Each formalism captures indispensable structural invariants while remaining structurally blind to orthogonal coordinates owned by its peers. Quantifying translation fidelity across these four languages requires an explicit orthogonal coordinate basis spanning classical, stochastic-quantum, and trans-finite regimes.
+
+\input{figures/fig_tikz01}
+
+\begin{definition}[Seventeen-Fiber Ind/Pro Multi-Chart Representation]
+Let $\mathcal{F} = \{0, 1, \dots, 16\}$ index seventeen orthogonal structural fibers partitioned into three regimes:
+\begin{enumerate}
+  \item Classical fibers ($0$--$9$): conservative gradient barrier $f_{\mathrm{grad}}$, gauge loop holonomy $f_{\mathrm{hol}}$, non-commutative braid or action order $f_{\mathrm{ord}}$, nonlinear multivariate synergy $f_{\mathrm{syn}}$, non-Archimedean prime-place valuation $f_{\mathrm{pad}}$, local vertex incidence dispersion $f_{\mathrm{deg}}$, continuous Fisher spectral precision $f_{\mathrm{fish}}$, traceless deviatoric tensor shear $f_{\mathrm{dev}}$, discrete causal $\varepsilon$-machine memory $f_{\mathrm{mem}}$, and integral modular lattice count $f_{\mathrm{mod}}$.
+  \item Stochastic and open-quantum fibers ($10$--$13$): Kolmogorov path measure $f_{\mathrm{prob}}$, off-diagonal quantum phase coherence $f_{\mathrm{coh}}$, multi-register entanglement $f_{\mathrm{ent}}$, and non-Hermitian Liouvillian exceptional-point defect $f_{\mathrm{ep}}$.
+  \item Trans-finite asymptotic fibers ($14$--$16$): $C^*/W^*$ Type-III operator-algebra sector $f_{\mathrm{alg}}$, unbounded continuous spectrum $f_{\mathrm{cont}}$, and coinductive $\omega$-tail or profinite $\widehat{\mathbb{Z}}$ tower $f_{\mathrm{coind}}$.
+\end{enumerate}
+An Ind/Pro Multi-Chart Fiber state (\texttt{IndProMCFState}) pairs a real fiber vector $s \in \mathbb{R}^{17}$ with an exact Chinese Remainder Theorem modular signature $(x \bmod p)_{p \in \{2,3,5,7,11,13\}} \in \mathbb{Z}/30030\mathbb{Z}$. Each universal language $\mathcal{L}_i$ defines a binary expressivity mask $m_i \in \{0,1\}^{17}$ and diagonal chart projection $\Pi_i(s)_k = m_{i,k} s_k$.
+\end{definition}
+
+Figure~\ref{fig:tikz_rosetta} illustrates the multi-chart hub architecture implemented in \texttt{phainein::rosetta}. Every directed pairwise compiler $C_{i \to j} = \Pi_j \circ \Pi_i$ attaches an explicit \texttt{LossManifest} naming every preserved fiber, every discarded fiber, and exact relative squared distortion $\|s_i - C_{i\to j}(s_i)\|_2^2 / \|s_i\|_2^2$. Routing compilation through any single universal language $\mathcal{L}_h$ as a pure star hub creates strict structural distortion whenever $\mathcal{L}_i$ and $\mathcal{L}_j$ share a fiber absent from $\mathcal{L}_h$.
+
+\begin{theorem}[Star-Hub Triangle Cocycle Obstruction and Ind/Pro Losslessness]
+\label{thm:star_hub}
+For any triple of distinct universal languages $(i, h, k)$, define the triangle $2$-cocycle holonomy
+\begin{equation}
+  \omega_{ihk}(s) = \frac{\|\Pi_k(\Pi_h(\Pi_i(s))) - \Pi_k(\Pi_i(s))\|_2^2}{\|s\|_2^2}.
+\end{equation}
+Then: (a) every pure single-language star hub $\mathcal{L}_h$ ($h \in \{1,2,3,4\}$) admits triples $(i, h, k)$ with strictly positive cocycle defect $\omega_{ihk}(s) > 0$ on generic multi-fiber states, because each language omits fibers shared by two other languages (specifically $f_{\mathrm{fish}}$ on $1\to 2\to 4$, $f_{\mathrm{deg}}$ on $1\to 3\to 2$, $f_{\mathrm{mod}}$ on $2\to 1\to 4$, and $f_{\mathrm{mem}}$ on $2\to 4\to 3$) as well as at least one asymptotic fiber in $\{14, 15, 16\}$; and (b) the seventeen-fiber Ind/Pro multi-chart hub with full mask $m_{\mathrm{MCF}} = \mathbf{1}_{17}$ achieves $\omega_{i,\mathrm{MCF},k}(s) = 0$ and exact round-trip identity $\Pi_i(\Pi_{\mathrm{MCF}}(\Pi_i(s))) = \Pi_i(s)$ across all four languages.
+\end{theorem}
+
+\begin{proof}
+Projection composition satisfies $(\Pi_k \circ \Pi_h \circ \Pi_i)(s)_f = m_{k,f} m_{h,f} m_{i,f} s_f$, whereas direct compilation yields $m_{k,f} m_{i,f} s_f$. Their squared discrepancy equals $\sum_{f: m_{i,f}=m_{k,f}=1,\, m_{h,f}=0} s_f^2$, which is strictly positive whenever the indicated omitted fiber carries nonzero amplitude. Setting $m_{\mathrm{MCF},f} = 1$ for every $f \in \mathcal{F}$ renders the omitted index set empty identically. Machine-checked proofs appear as Theorems G01 through G12 in \texttt{GenerativityMetaLaws.lean}.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig01_rosetta_chomsky.pdf}
+\caption{Live computational verification of the seventeen-fiber Ind/Pro multi-chart compiler architecture. (a) Coordinate magnitudes across classical, stochastic-quantum, and trans-finite regimes. (b) Four-by-four direct pairwise compilation fidelity matrix. (c) Non-hub loss amplification and triangle two-cocycle distortion across all four pure star hubs contrasted against exact zero distortion under Ind/Pro MCF-IR. (d) Exact total energy conservation during trans-cardinality ultraviolet-to-infrared renormalization flow.}
+\label{fig:rosetta_chomsky}
+\end{figure}
+
+Figure~\ref{fig:rosetta_chomsky} presents live empirical outputs from the compiled engine. On a full seventeen-fiber generative state, direct cross-language fidelities span $55.0\%$ ($\mathcal{L}_2 \to \mathcal{L}_4$) to $81.9\%$ ($\mathcal{L}_3 \to \mathcal{L}_2$). Routing non-hub pairs through any single-language star hub induces substantial excess distortion: $\mathcal{L}_4$ as a pure star hub adds $25.73\%$ mean non-hub amplification and $16.52\%$ mean triangle two-cocycle error while remaining dynamically sound on only $10$ of $17$ cross-fiber back-reaction drivers; $\mathcal{L}_1$ and $\mathcal{L}_2$ remain sound on $11$ of $17$ drivers; and Ind/Pro MCF-IR achieves exact $0.00\%$ amplification, $0.00\%$ cocycle error, and $17/17$ dynamic soundness.
+
+\subsection{Open Background-Independent Formal Languages and Dynamic Naturality}
+
+Classical formal grammars operate on closed alphabets with static production rules and external step indices. An open background-independent multi-freedom language $\mathcal{L}_2^{\mathrm{open}} = (V, \widehat{\Sigma}, R, S, E, \Upsilon)$ treats every parse event $(\rho, \eta_{\mathrm{ext}})$ as a coupled state transition mutating vocabulary rank $V$, freedom dimension $\widehat{\Sigma}$, rewrite weight $R$, relational seed $S$, coupled environment register $E$, and boundary channel $\Upsilon$ while advancing an internal relational tick counter $\tau_{\mathrm{rel}}$:
+\begin{equation}
+  E' = E + \rho R + \eta_{\mathrm{ext}}, \qquad R' = R + E' \rho, \qquad S' = S + \Upsilon, \qquad \Upsilon' = \Upsilon + \rho.
+\end{equation}
+Two structural theorems immediately follow (machine-checked as Theorems G13--G21). First, because the six relational components depend purely on prior relational components and parse actions without explicit reference to $\tau_{\mathrm{rel}}$, every relational observable is strictly invariant under arbitrary strictly monotone reparametrizations of the internal clock ($\tau_{\mathrm{rel}} \mapsto \phi(\tau_{\mathrm{rel}})$). Second, sequential parse actions fail to commute: executing $(\rho_1 = 1, \rho_2 = 2)$ versus $(\rho_2 = 2, \rho_1 = 1)$ from canonical initial state $(1, 2, 1, 0, 1, 1)$ at $\eta_{\mathrm{ext}} = 0.25$ yields exact commutator norm $\|[\rho_1, \rho_2]\|_2 = \sqrt{12.5625} \approx 3.5444$.
+
+Under dynamical cross-fiber back-reaction $\mathcal{D}_k(s)$ coupling fiber $k$ back into the gradient channel $s_0 \mapsto s_0 + \beta s_k$, dynamic naturality $\Pi_m \circ \mathcal{D}_k = \mathcal{D}_k \circ \Pi_m$ holds across all seventeen drivers if and only if the hub mask $m$ retains every coupled foreign fiber (Environment-Capacity Conservation Law, Theorems G13--G15). Any pure closed syntactic hub dropping an active environmental fiber breaks dynamic naturality with strictly positive commutator squared norm.
+
+\subsection{Trans-Cardinality Energy Conservation and the Eight-Tier Extended Chomsky Hierarchy}
+
+Bridging finite discrete computations and infinite continuum or operator-algebraic regimes exposes a fundamental trans-cardinality asymmetry. While group-field-theoretic condensates expand smoothly from finite seeds to unbounded mode counts ($N(\chi) = N_0 e^{\alpha \chi}$), contracting an infinite or high-dimensional ultraviolet spectrum to a finite infrared effective theory requires explicit energy export to an open environment. Tracking $N_{\mathrm{UV}}$ irrelevant modes contracting at rate $\gamma \in (0,1)$ per renormalization step alongside $N_{\mathrm{IR}}$ relevant modes yields exact conservation
+\begin{equation}
+  E_{\mathrm{IR}} + E_{\mathrm{UV}}(t) + E_{\mathrm{env}}(t) = E_{\mathrm{tot}}, \qquad
+  E_{\mathrm{env}}(t+1) = E_{\mathrm{env}}(t) + (1 - \gamma^2) E_{\mathrm{UV}}(t),
+\end{equation}
+verified inductively in Theorem G24 and numerically to $< 10^{-15}$ in Figure~\ref{fig:rosetta_chomsky}(d). Closed truncation discarding $E_{\mathrm{env}}$ violates energy conservation strictly (Theorem G23).
+
+Combining classical Chomsky tiers with closed infinite, open finite-horizon, and open trans-finite multi-chart regimes yields a strict eight-tier Extended Chomsky Hierarchy (Theorems G27--G35):
+\begin{equation}
+  \mathrm{Type\ 3} \subsetneq \mathrm{Type\ 2} \subsetneq \mathrm{Type\ 2.5} \subsetneq \mathrm{Type\ 1} \subsetneq \mathrm{Type\ 0} \subsetneq E_1 \subsetneq E_2(E) \subsetneq E_3(E).
+\end{equation}
+Here $E_1$ encompasses closed infinite dynamics (B\"uchi $\omega$-automata, continuous spectra, and Type-III operator sectors), $E_2(E)$ introduces non-silent environmental coupling with non-Abelian parse commutators over finite horizons, and $E_3(E)$ separates from $E_2(E)$ via post-$\omega$ B\"uchi liveness (invisible to every finite horizon $H$, Theorem G31), profinite CRT prime separation ($0 \equiv 210 \pmod{2,3,5,7}$ yet $0 \not\equiv 210 \pmod{11}$, Theorem G32), and lossless seventeen-fiber multi-chart invariance.

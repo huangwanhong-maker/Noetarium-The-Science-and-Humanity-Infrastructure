@@ -1,0 +1,30 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black, line width=0.65pt, rounded corners=2pt, fill=white,
+              minimum width=34mm, minimum height=11.5mm, align=center, font=\footnotesize},
+  arr/.style={-{Latex[length=2.2mm,width=1.5mm]}, line width=0.65pt, draw=black},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.4pt}
+]
+  \node[box] (micro) at ( 0.0, 2.2) {Holding \& Parcel Graph\\[-1pt]\scriptsize Micro Adjacency $A$, Uses $N_{ic}$};
+  \node[box] (lrg)   at ( 6.4, 3.9) {Laplacian RG Flow\\[-1pt]\scriptsize $S(\tau)$, Specific Heat $C(\tau)$};
+  \node[box] (fluid) at ( 6.4, 0.5) {LWR Fluid \& McKean\\[-1pt]\scriptsize $d_{\mathrm{crit}}(a)=\frac{a(1-a)}{(1-2a)^2}$};
+  \node[box] (mpx)   at (12.4, 3.9) {3-Layer Multiplex\\[-1pt]\scriptsize Built--Green--Blue $\lambda_2(D_x)$};
+  \node[box] (mem)   at (12.4, 0.5) {Entrenchment \& SOC\\[-1pt]\scriptsize Mori--Zwanzig, WHO Floor};
+
+  % Wide horizontal stubs (2.2 cm) after compact trunk split so labels clear all box borders generously
+  \draw[arr] (micro.east) -- ++(0.50,0) |- node[lbl, pos=0.75, above=2pt] {Heat Kernel} (lrg.west);
+  \draw[arr] (micro.east) -- ++(0.50,0) |- node[lbl, pos=0.75, below=2pt] {Corridor} (fluid.west);
+
+  % Wide horizontal arrows with labels strictly above shafts
+  \draw[arr] (lrg.east)   -- node[lbl, above=2pt] {Theil Split} (mpx.west);
+  \draw[arr] (fluid.east) -- node[lbl, above=2pt] {Horizons} (mem.west);
+
+  % Clean vertical arrow in open corridor
+  \draw[arr] (mpx.south) -- node[lbl] {Resilience} (mem.north);
+\end{tikzpicture}%
+}
+\caption{Multiscale urban renormalization and metabolic resilience workflow linking Laplacian heat-kernel coarse-graining, exact multiscale Theil mixing conservation, discrete McKean front pinning, three-layer ecological-infrastructure multiplex transitions, and horizon-stratified entrenchment.}
+\label{fig:tikz_urban_rg}
+\end{figure}

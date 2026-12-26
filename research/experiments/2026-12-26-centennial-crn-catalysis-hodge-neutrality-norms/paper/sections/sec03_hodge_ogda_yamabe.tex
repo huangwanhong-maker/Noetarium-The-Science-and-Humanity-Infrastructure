@@ -1,0 +1,45 @@
+\section{Strategic Game Hodge Dynamics and Conformal Discrete Yamabe Flows}
+\label{sec:hodge_yamabe}
+
+Multi-agent market games and urban traffic corridors frequently exhibit non-convergent cycling and severe center-periphery structural imbalances (Figure~\ref{fig:mech_crn_hodge}, Panel~B). We unite exact Candogan orthogonal game decomposition \citep{candogan2011flows}, symplectic versus optimistic saddle learning dynamics \citep{daskalakis2018training}, combinatorial Bochner-Weitzenb\"ock spectral vanishing \citep{forman2003bochner}, and convex discrete Yamabe conformal equalization \citep{luo2004combinatorial}.
+
+\subsection{Orthogonal Game Decomposition and Symplectic Versus Optimistic Saddle Dynamics}
+
+For any two-player $2\times 2$ bimatrix game $(A, B)$, let $d = (d_0, d_1, d_2, d_3) \in \mathbb{R}^4$ collect the unilateral payoff deviations around the four-cycle of strategy profiles $(0,0) \to (1,0) \to (1,1) \to (0,1) \to (0,0)$. Defining the mean harmonic circulation $c_h = \tfrac{1}{4}\sum_{k=0}^{3} d_k$, the decomposition $d_{\mathrm{harm}} = (c_h, c_h, c_h, c_h)$ and $d_{\mathrm{pot}} = d - d_{\mathrm{harm}}$ satisfies exact zero potential curl ($\sum_k d_{\mathrm{pot},k} = 0$), exact orthogonality ($\langle d_{\mathrm{pot}}, d_{\mathrm{harm}} \rangle = 0$), and the exact Pythagorean norm law $\|d\|^2 = \|d_{\mathrm{pot}}\|^2 + \|d_{\mathrm{harm}}\|^2$ universally across all payoff matrices (Theorems~\texttt{B01}--\texttt{B12}).
+
+In continuous zero-sum bilinear saddle games $\min_x \max_y a x y$ driven purely by harmonic curl, discretization geometry determines long-run stability completely.
+
+\begin{theorem}[Divergent GDA, Exact Symplectic Invariance, and OGDA Spectral Contraction]
+\label{thm:saddle}
+Let $\eta > 0$ and $a > 0$ satisfy $0 < \eta a < 1/2$, and denote $\epsilon = \eta a$. Starting from any non-zero state $(x_0, y_0) \in \mathbb{R}^2$:
+\begin{enumerate}
+\item Explicit simultaneous Gradient Descent-Ascent (GDA), $(x_{t+1}, y_{t+1}) = (x_t - \epsilon y_t, y_t + \epsilon x_t)$, expands squared radius identically at every step via $x_{t+1}^2 + y_{t+1}^2 = (1 + \epsilon^2)(x_t^2 + y_t^2)$.
+\item Symplectic alternating GDA, $x_{t+1} = x_t - \epsilon y_t$ followed by $y_{t+1} = y_t + \epsilon x_{t+1}$, preserves unit phase-space Jacobian ($\det DF = 1$) and conserves the positive-definite modified Hamiltonian $H_{\mathrm{mod}}(x, y) = x^2 + y^2 - \epsilon x y$ identically at every iterate.
+\item Optimistic GDA (OGDA), $x_{t+1} = x_t - 2\epsilon y_t + \epsilon y_{t-1}$ and $y_{t+1} = y_t + 2\epsilon x_t - \epsilon x_{t-1}$, contracts geometrically to the exact Nash equilibrium $(0, 0)$ with dominant spectral radius
+\begin{equation}
+\rho_{\mathrm{OGDA}}(\epsilon) = \sqrt{\frac{1 + \sqrt{1 - 4\epsilon^2}}{2}} < 1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Direct expansion yields $(x - \epsilon y)^2 + (y + \epsilon x)^2 = (1 + \epsilon^2)(x^2 + y^2)$. Substituting $x' = x - \epsilon y$ and $y' = y + \epsilon x'$ into $x'^2 + y'^2 - \epsilon x' y'$ cancels every higher-order $\epsilon$ term identically to $x^2 + y^2 - \epsilon x y$, while $4 H_{\mathrm{mod}} = (2x - \epsilon y)^2 + (4 - \epsilon^2) y^2 \ge 0$ guarantees bounded orbits for $|\epsilon| < 2$ (mechanized universally over $\mathbb{Z}$ as Theorems~\texttt{B13}--\texttt{B22} in \texttt{Noetarium.\allowbreak GameHodgeYamabe}). Writing $z_t = x_t + i y_t$ transforms OGDA into $z_{t+1} = (1 + 2i\epsilon) z_t - i\epsilon z_{t-1}$ with characteristic roots $\lambda_{\pm} = \tfrac{1}{2}\bigl(1 + 2i\epsilon \pm \sqrt{1 - 4\epsilon^2}\bigr)$, giving $|\lambda_+|^2 = \tfrac{1}{4}\bigl((1 + \sqrt{1 - 4\epsilon^2})^2 + 4\epsilon^2\bigr) = \tfrac{1}{2}(1 + \sqrt{1 - 4\epsilon^2}) < 1$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig02_hodge_ogda_yamabe.pdf}
+\caption{Empirical verification of Candogan game Hodge decomposition, symplectic versus optimistic saddle learning, Bochner simplicial gaps, and discrete Yamabe urban equalization. Panel~(a) contrasts bounded symplectic alternating orbits against geometric OGDA Nash convergence ($\eta = 0.25$). Panel~(b) displays Bochner one-Laplacian spectral gaps ($K_3 = 3, K_4 = 4$) versus hollow $C_4$ ($\beta_1 = 1$) alongside the $+56\%$ Yamabe Fiedler connectivity boost. Panel~(c) tracks convex Yamabe variance collapse. Panel~(d) charts the harmonic curl share across mixed games.}
+\label{fig:plate_hodge_yamabe}
+\end{figure}
+
+\subsection{Bochner-Weitzenb\"ock Spectral Gaps and Combinatorial Yamabe Equalization}
+
+On simplicial clearing and street complexes, the Hodge one-Laplacian $\Delta_1 = B_1^\top B_1 + B_2 B_2^\top$ splits by Forman's combinatorial Bochner-Weitzenb\"ock formula into a rough connection Laplacian plus nodal/edge curvature \citep{forman2003bochner}. On the filled triangle $K_3$ and filled tetrahedron $K_4$, all off-diagonal coupling cancels identically, giving $\Delta_1(K_3) = 3 I_3$ and $\Delta_1(K_4) = 4 I_6$ with trivial first homology ($\beta_1 = 0$, Theorems~\texttt{B24}--\texttt{B33}), whereas the hollow cycle $C_4$ lacks two-cells and exhibits a zero harmonic mode ($\beta_1 = 1, \lambda_{\min} = 0$).
+
+To equalize spatial accessibility across an asymmetric core-periphery urban graph $G = (V, E, w^0)$, endow each vertex $i \in V$ with conformal scale $u_i \in \mathbb{R}$, conformal edge weights $w_{ij}(u) = w_{ij}^0 e^{(u_i + u_j)/2}$, and nodal accessibility curvature $K_i(u) = \sum_{j \sim i} w_{ij}(u)$. The combinatorial Yamabe functional
+\begin{equation}
+\mathcal{E}(u) = \sum_{(i,j) \in E} 2 w_{ij}^0 e^{(u_i + u_j)/2} - K_{\mathrm{target}} \sum_{i \in V} u_i
+\end{equation}
+has exact gradient $\partial \mathcal{E}/\partial u_i = K_i(u) - K_{\mathrm{target}}$ and positive-semidefinite Hessian quadratic form $v^\top (\nabla^2 \mathcal{E}) v = \tfrac{1}{2}\sum_{(i,j)} w_{ij}(u)(v_i + v_j)^2 \ge 0$ (strictly positive definite on every connected non-bipartite graph, Theorems~\texttt{B34}--\texttt{B35}). Gradient flow $\dot{u}_i = -(K_i(u) - K_{\mathrm{target}})$ therefore drives every node globally to exact uniform curvature $K_i = K_{\mathrm{target}}$.
+
+Figure~\ref{fig:plate_hodge_yamabe} confirms every geometric and strategic prediction on \texttt{economics::\allowbreak hodge\_optimistic\_\allowbreak markets} and \texttt{urban::\allowbreak yamabe\_accessibility\_\allowbreak routing}. At $\eta = 0.25$ over 120 steps, explicit GDA expands to radius $37.9959$ (matching $(1 + 1/16)^{60}$ identically), symplectic alternating GDA conserves $H_{\mathrm{mod}}$ to $1.55\times 10^{-15}$, and OGDA contracts to $0.0168$ with exact spectral radius $\rho = 0.965926$. On the asymmetric core-periphery urban graph, discrete Yamabe flow reduces nodal curvature variance from $5.125$ to $1.58\times 10^{-30}$ (maximum nodal deviation $1.78\times 10^{-15}$) while widening the combinatorial Fiedler algebraic connectivity by $+55.9\%$ (from $0.5737$ to $0.8945$).

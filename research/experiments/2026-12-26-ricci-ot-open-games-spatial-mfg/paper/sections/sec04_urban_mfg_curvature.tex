@@ -1,0 +1,65 @@
+\section{Urban Spatial Mean-Field Games and Street Disclinations}
+\label{sec:urban_mfg}
+
+Metropolitan spatial form emerges from a continuous tug-of-war between positive agglomeration economies that pull activities toward a dense core and negative congestion externalities that disperse households across polycentric subcenters. Simultaneously, the underlying physical street network channels flows through geometric bridges and carries discrete orientation singularities at plazas and irregular intersections. The module \texttt{urban::\allowbreak spatial\_mfg} unifies these macroeconomic and geometric mechanisms by composing \texttt{klimax::\allowbreak optimal\_transport} with \texttt{ploke::\allowbreak discrete\_ricci}.
+
+\subsection{Potential Mean-Field Games on Multi-District Urban Corridors}
+
+Following the mean-field game paradigm of \citet{lasry2007mean} and the fictitious-play relaxation of \citet{cardaliaguet2017learning}, consider a city partitioned into $N$ spatial districts over discrete planning horizon $t \in \{0, \dots, T\}$, equipped with baseline locational cost potential $V \in \mathbb{R}^N$, inter-district relocation cost matrix $c(i, j) \ge 0$, entropic choice temperature $\tau > 0$, and mean-field coupling strength $\gamma \in \mathbb{R}$. Negative coupling ($\gamma < 0$) encodes agglomeration economies where high local density reduces effective operating cost; positive coupling ($\gamma > 0$) encodes congestion aversion where high local density penalizes crowding.
+
+At equilibrium, the value function $U_t(i)$ satisfies the backward entropic Hamilton-Jacobi-Bellman (HJB) recursion
+\begin{equation}
+  U_T(i) = V_i + \gamma m_T(i), \qquad
+  U_t(i) = V_i + \gamma m_t(i) - \tau \ln \sum_{j=1}^N \exp\!\left(-\frac{c(i, j) + U_{t+1}(j)}{\tau}\right),
+  \label{eq:hjb}
+\end{equation}
+generating the optimal logit Markov transition kernel
+\begin{equation}
+  P_t(i \to j) = \frac{\exp\bigl(-(c(i, j) + U_{t+1}(j))/\tau\bigr)}{\sum_{k=1}^N \exp\bigl(-(c(i, k) + U_{t+1}(k))/\tau\bigr)}.
+  \label{eq:mfg_policy}
+\end{equation}
+In the forward direction, the population density trajectory evolves under the Fokker-Planck-Kolmogorov (FPK) pushforward
+\begin{equation}
+  m_{t+1}(j) = \sum_{i=1}^N m_t(i) P_t(i \to j), \qquad m_0 \in \Delta_N.
+  \label{eq:fpk}
+\end{equation}
+Because every row of $P_t$ sums identically to unity, the FPK operator conserves total metropolitan population mass $\sum_j m_t(j) = 1$ at every epoch (machine-checked in theorem \texttt{S24}). Adaptive contraction damping scaled by $(1 + 1.2 |\gamma|/\tau)^{-1}$ ensures stable fixed-point convergence across both strong agglomeration and strong congestion regimes.
+
+\subsection{Maas Discrete Wasserstein-2 Free-Energy Relaxation}
+
+Static spatial equilibria correspond to minimizers of the discrete McCann free-energy functional
+\begin{equation}
+  \mathcal{F}[\rho] = \sum_{i=1}^N \rho_i V_i + \tau \sum_{i=1}^N \rho_i \ln \rho_i + \frac{1}{2} \sum_{i,j=1}^N K_{ij} \rho_i \rho_j,
+  \label{eq:free_energy}
+\end{equation}
+with chemical potential $\mu_i = \partial \mathcal{F}/\partial \rho_i = V_i + \tau(1 + \ln \rho_i) + (K\rho)_i$. On a symmetric spatial mobility graph with edge conductances $W_{ij} = W_{ji} \ge 0$, \citet{maas2011gradient} constructs an exact discrete Wasserstein-2 gradient flow using the logarithmic mean $\bar{\rho}_{ij} = (\rho_i - \rho_j)/(\ln \rho_i - \ln \rho_j)$:
+\begin{equation}
+  \frac{d\rho_i}{dt} = \sum_{j=1}^N W_{ij} \bar{\rho}_{ij} (\mu_j - \mu_i).
+  \label{eq:maas_flow}
+\end{equation}
+
+\begin{theorem}[Mass Conservation and Strict Lyapunov Descent of Maas $W_2$ Flow]
+\label{thm:maas_lyapunov}
+Along every solution of Equation~\eqref{eq:maas_flow} on a symmetric mobility graph $W_{ij} = W_{ji} \ge 0$ with positive densities $\rho_i > 0$, total urban mass is conserved identically ($\sum_i \dot{\rho}_i = 0$) and free energy decreases monotonically:
+\begin{equation}
+  \frac{d\mathcal{F}[\rho(t)]}{dt} = -\frac{1}{2} \sum_{i,j=1}^N W_{ij} \bar{\rho}_{ij} (\mu_i - \mu_j)^2 \le 0.
+\end{equation}
+For zero interaction ($K = 0$), the unique stationary point is the exact Gibbs-Boltzmann spatial equilibrium $\rho_i^* = Z^{-1} \exp(-V_i/\tau)$.
+\end{theorem}
+
+\begin{proof}
+Skew-symmetry of every pairwise flux $J_{ij} = W_{ij}\bar{\rho}_{ij}(\mu_j - \mu_i) = -J_{ji}$ implies exact conservation $\sum_i \dot{\rho}_i = \sum_{i < j}(J_{ij} + J_{ji}) = 0$ (theorem \texttt{R25}). Applying the chain rule gives $\dot{\mathcal{F}} = \sum_i \mu_i \dot{\rho}_i = -\sum_{i < j} W_{ij} \bar{\rho}_{ij} (\mu_i - \mu_j)^2 \le 0$ because $W_{ij}, \bar{\rho}_{ij} \ge 0$ (theorem \texttt{R26}). At stationarity on a connected graph, $\mu_i$ takes a common value across all vertices, yielding $\ln \rho_i + V_i/\tau = \mathrm{const}$ when $K = 0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig03_urban_mfg_w2_disclinations.pdf}
+\caption{Empirical outputs of \texttt{urban::spatial\_mfg}: (a) equilibrium spatial densities across five corridor districts contrast sharp CBD concentration under agglomeration ($\gamma = -0.35$) against flat dispersion under congestion ($\gamma = +1.80$); (b) sweeping $\gamma$ traces a smooth monocentric-to-polycentric phase transition in Herfindahl concentration (HHI) and Shannon entropy; (c) Maas discrete $W_2$ flow exhibits strictly monotone free-energy descent with mass drift $6.66 \times 10^{-16}$; (d) periodic $12 \times 12$ street directors exhibit balanced $+1/2$ radial plaza and $-1/2$ triskelion disclinations ($\sum q = 0$).}
+\label{fig:plate3_urban_mfg}
+\end{figure}
+
+\subsection{Monocentric-to-Polycentric Transition and Street Disclinations}
+
+Figure~\ref{fig:plate3_urban_mfg} summarizes the live empirical phase diagram computed on a five-district symmetric metropolitan corridor (West, Inner-West, CBD, Inner-East, East) with initial uniform population $m_0 = (0.2, \dots, 0.2)$ and central accessibility advantage $V = (0.35, 0.15, 0.0, 0.15, 0.35)$. Under agglomeration ($\gamma = -0.35, \tau = 0.22$), population condenses sharply into the CBD, raising Herfindahl concentration to $\mathrm{HHI} = 0.7158$ and reducing Shannon entropy to $H = 0.6135$ nats. Reversing the coupling to congestion aversion ($\gamma = +1.80$) drives a clean polycentric flattening where $\mathrm{HHI}$ drops to $0.2185$ (approaching the exact Cauchy-Schwarz uniform lower bound $1/5 = 0.2000$ established in theorems \texttt{S21}--\texttt{S22}) and spatial entropy expands to $H = 1.5625$ nats. Across 200 steps of Maas discrete Wasserstein-2 relaxation, free energy descends monotonically by $\Delta \mathcal{F} = 0.01551$ with maximum probability mass drift $6.66 \times 10^{-16}$.
+
+Complementing macroscopic land-use equilibration, \texttt{urban::\allowbreak spatial\_mfg} applies Ollivier-Ricci surgery to dual-district street grids separated by a single river crossing (isolating the river bridge at $\kappa_{\mathrm{OR}} = -1.000$) and diagnoses street-orientation geometry through nematic half-integer disclinations. Because street axes are undirected lines invariant under $\pi$ rotations, their local orientation forms a nematic director field $\phi_{x,y} \in [-\pi/2, \pi/2)$. Panel~(d) of Figure~\ref{fig:plate3_urban_mfg} displays a radial plaza ($q = +1/2$) paired with a triskelion junction ($q = -1/2$) on a $12 \times 12$ district torus, conserving net topological charge at exactly zero in accordance with Theorem~\ref{thm:poincare_hopf}.

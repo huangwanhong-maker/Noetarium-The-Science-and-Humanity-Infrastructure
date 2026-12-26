@@ -1,0 +1,36 @@
+{
+  "hjbi_sheaf": {
+    "balanced_final_energy": 1.628462301456645e-16,
+    "balanced_final_var": 0.814232287992565,
+    "c3_formula_err": 1.1102230246251565e-16,
+    "c3_lambda_min": 0.46791111376204386,
+    "closed_loop_drift": -1.1666666666666667,
+    "diversity_preservation_ratio": 0.9793639280899525,
+    "dv_duality_err": 8.881784197001252e-16,
+    "frustrated_lambda_min": 0.2087121525220803,
+    "gamma_crit": 1,
+    "hopf_bellman_err": 8.881784197001252e-16,
+    "p_lqr": 2,
+    "p_riccati": 3,
+    "riccati_residual": 0,
+    "savings_s0": 3.411473017835502,
+    "trivial_final_var": 1.711936712946218e-16
+  },
+  "submodular_bethe": {
+    "bethe_formula_err": 1.6375789613221059e-15,
+    "curvature_bound": 0.6921389314175319,
+    "envelope_gap": 1.4973278529588754,
+    "greedy_opt_ratio": 0.9851469935466247,
+    "hub_adj_acc": 0.875,
+    "hub_bethe_acc": 1,
+    "hub_r_nb": 2.160246899469287,
+    "lovasz_jensen_gap": 0.9082125000000012,
+    "lovasz_vertex_err": 0,
+    "nw_bound": 0.6321205588285577,
+    "sub_h1": 9.550510257216818,
+    "sub_ks_snr": 0.041666666666666664,
+    "super_h1": -0.2474487139158899,
+    "super_ks_snr": 1.0416666666666667,
+    "total_curvature_c": 0.7873303167420814
+  }
+}

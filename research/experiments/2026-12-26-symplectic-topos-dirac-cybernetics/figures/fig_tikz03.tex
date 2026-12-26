@@ -1,0 +1,32 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=2.85cm, minimum height=0.88cm, inner sep=4pt, font=\scriptsize},
+  cir/.style={draw=black!80, circle, fill=white, minimum size=0.72cm, inner sep=1pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): 7-Open Heyting Topos -> Lawvere-Tierney Boolean Sheafification
+  \node[font=\footnotesize\bfseries] at (4.50, 3.55) {(A) Heyting Topos \& Lawvere-Tierney Modality};
+  \node[box, minimum width=3.20cm] (om) at (1.70, 2.05) {\textbf{Non-Boolean $\Omega_7$}\\7 Open Jurisdictions\\5/7 Violate LEM\\$U=\{0,1,2\},\; \neg U=\emptyset$};
+  \node[box, fill=white, minimum width=3.20cm] (sh) at (7.30, 2.05) {\textbf{Boolean Sheaf $\Omega_{j}$}\\4 Classical Truth Values\\$p = \neg\neg p$ Fixed Points\\Treaty $j_W(U) = X$};
+
+  \draw[arr] (om.east) -- node[above=3pt, font=\scriptsize]{$j_{\neg\neg}, j_W$} node[below=3pt, font=\scriptsize]{LT sheafify} (sh.west);
+  \node[font=\scriptsize, text width=8.2cm, align=center] at (4.50, 0.35) {Residuation $(a \wedge b \subseteq c) \iff (a \subseteq b \Rightarrow c)$ exact ($0$ violations);\\Glivenko $\neg\neg(U \vee \neg U) = X$ universally};
+
+  % Divider
+  \draw[black!25, dashed] (9.45, -0.15) -- (9.45, 3.78);
+
+  % Right Panel (B): Coalgebraic Bisimulation & RP10 Hankel Inf->Fin Compression
+  \node[font=\footnotesize\bfseries] at (14.40, 3.55) {(B) Coalgebra Bisimulation \& RP10 Quotient};
+  \node[box, minimum width=3.20cm] (raw) at (11.60, 2.05) {\textbf{6-State Coalgebra}\\$S \to \mathcal{D}(A \times S)$\\Redundant Tracks\\\& Diurnal Stream};
+  \node[box, fill=white, minimum width=3.20cm] (quo) at (17.20, 2.05) {\textbf{Minimal Quotient}\\3 Exact Classes ($2\times$)\\Kantorovich $d_{\mathrm{beh}}$\\Hankel Rank $4$ ($5\times$)};
+
+  \draw[arr] (raw.east) -- node[above=3pt, font=\scriptsize]{Larsen-Skou} node[below=3pt, font=\scriptsize]{$q: S \twoheadrightarrow S/\!\sim$} (quo.west);
+  \node[font=\scriptsize, text width=8.2cm, align=center] at (14.40, 0.35) {$d_{\mathrm{beh}}(s, t) = 0 \iff s \sim t$; exact lumpability\\residual $0.00 \times 10^0$ across all state pairs};
+\end{tikzpicture}%
+}
+\caption{Categorical logic and coinductive equivalence mechanisms: (A) overlapping regulatory or zoning jurisdictions form a non-Boolean Heyting algebra $\Omega_7$ repaired into a classical Boolean subalgebra by Lawvere-Tierney modalities; (B) Larsen-Skou bisimulation and coinductive Hankel reduction compress institutional and street-grammar coalgebras without behavioral loss.}
+\label{fig:mech_topos_coalgebra}
+\end{figure}

@@ -1,0 +1,45 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbox/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+               text width=2.85cm, minimum height=0.92cm, inner sep=4pt, font=\scriptsize},
+  rbox/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+               text width=3.55cm, minimum height=0.84cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Submodular Welfare, Curvature & Lovasz Duality
+  \node[font=\footnotesize\bfseries] at (4.15, 4.35) {(A) Submodular Curvature \& Lov\'asz Envelope};
+
+  \node[lbox] (sm) at (1.40, 2.45) {\textbf{Coverage Set Fn}\\Diminishing Returns};
+  \node[rbox] (cv) at (6.45, 3.25) {\textbf{Curvature Bound}\\$\alpha(c) = (1-e^{-c})/c$};
+  \node[rbox] (lv) at (6.45, 1.65) {\textbf{Lov\'asz Extension}\\Convex $\hat{f}(x) \le F(x)$};
+
+  \draw[arr] (sm.east) -- ++(0.60,0) |- (cv.west);
+  \draw[arr] (sm.east) -- ++(0.60,0) |- (lv.west);
+
+  \node[align=center, font=\scriptsize] at (4.15, 0.25)
+    {Total curvature $c \in [0,1]$ sharpens Nemhauser-Wolsey $1-1/e$;\\[3pt]
+     $\hat{f}$ matches $f$ on all $2^n$ vertices and lower-bounds $F(x)$.};
+
+  % Vertical separator with generous symmetric clearance
+  \draw[black!35, dashed, line width=0.7pt] (9.15, -0.35) -- (9.15, 4.55);
+
+  % Right Panel (B): Bethe-Hessian Operator & Kesten-Stigum Threshold
+  \node[font=\footnotesize\bfseries] at (14.15, 4.35) {(B) Bethe-Hessian \& Kesten-Stigum Limit};
+
+  \node[lbox] (bh) at (11.45, 2.45) {\textbf{Bethe Operator}\\$(r^2-1)I - rA + D$};
+  \node[rbox] (ks) at (16.45, 3.25) {\textbf{Supercritical KS}\\$\mu^2 > 4(d-1) \Rightarrow h_1 < 0$};
+  \node[rbox] (hb) at (16.45, 1.65) {\textbf{Entrep\^ot Hubs}\\100\% vs.\ 87.5\% Adj.};
+
+  \draw[arr] (bh.east) -- ++(0.60,0) |- (ks.west);
+  \draw[arr] (bh.east) -- ++(0.60,0) |- (hb.west);
+
+  \node[align=center, font=\scriptsize] at (14.15, 0.25)
+    {$H(1)=D-A$ and $H(-1)=D+A$ are positive semidefinite;\\[3pt]
+     at $r=\sqrt{d-1}$, negative outliers count latent blocs exactly.};
+\end{tikzpicture}%
+}
+\caption{Mechanism diagram for submodular facility siting and Bethe-Hessian community detection. Panel~(A) connects diminishing marginal returns to Conforti-Cornu\'ejols curvature-sharpened greedy guarantees and Lov\'asz-multilinear convex envelope duality. Panel~(B) depicts the Bethe-Hessian spectral operator crossing zero cleanly at the Kesten-Stigum detectability threshold while cancelling degree-heterogeneous hub bias.}
+\label{fig:mech_submod_bethe}
+\end{figure}

@@ -1,0 +1,61 @@
+{
+  "tropical_ewl": {
+    "walrasian_welfare": 19,
+    "clearing_prices": [
+      2.380469624349483,
+      2.380469624349483
+    ],
+    "ewl_dd": 1,
+    "ewl_qq": 3,
+    "ewl_regret": 0,
+    "metro_base_headway": 4,
+    "metro_upg_headway": 3.5,
+    "metro_eigen_residual": 0,
+    "metro_offsets": [
+      1,
+      0,
+      1
+    ]
+  },
+  "generic_phs": {
+    "max_energy_drift": 1.1102230246251565e-15,
+    "total_entropy_produced": 1.3535428561552463,
+    "macro_phs_res": 1.3877787807814457e-16,
+    "urban_phs_res": 1.4765966227514582e-14,
+    "urban_phs_losses": 2.024194058956645,
+    "calm_h1": 0.41421356237309515,
+    "panic_h1": 0.18639610306789284
+  },
+  "persistent_pearl": {
+    "intact_h1": 0.41421356237309515,
+    "damaged_h1": 0,
+    "filled_fiedler": 2,
+    "pearl_ace": 0.09999999999999998,
+    "naive_obs": -0.1399999999999998,
+    "confounding_bias": -0.23999999999999977,
+    "te_fwd": 0.8601109906701854,
+    "te_bwd": 0.17203576625349104
+  },
+  "amari_active_inf": {
+    "amari_duality_res": 2.7755575615628914e-16,
+    "amari_pyth_res": 8.326672684688674e-17,
+    "fisher_rao_dist": 0.6732197580699733,
+    "vfe_prior": 1.054920167986144,
+    "vfe_posterior": 0.8209805520698301,
+    "info_gain_p92": 0.414377808791358,
+    "city_fr_shift": 0.5812270637974503,
+    "city_lqr_contract": 0.6176591969108307,
+    "city_lqr_bellman_gap": 9.183764859699295e-13
+  },
+  "tensor_operadic": {
+    "ghz_entropy": 0.6931471805599453,
+    "ising_xi_j085": 2.70625063346127,
+    "scalar_golden_P": 1.6180339887498896,
+    "macro_bellman_gap": 1.2718714970105793e-12,
+    "vcg_funded": 2,
+    "vcg_surplus": 8,
+    "vcg_clarke_rev": 7,
+    "paradox_curl": 1,
+    "single_peaked_curl": 0.1111111111111111
+  }
+}

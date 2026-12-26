@@ -1,0 +1,44 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=2.8cm, minimum height=0.88cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Symplectic Phase-Space Invariance vs Explicit Euler Blowup
+  \node[font=\footnotesize\bfseries] at (3.75, 3.72) {(A) Symplectic Phase-Space Preservation};
+  \draw[arr] (0.70, 0.55) -- (6.20, 0.55) node[right=2pt, font=\scriptsize]{$q = \ln u$};
+  \draw[arr] (1.05, 0.25) -- (1.05, 2.95) node[above=2pt, font=\scriptsize]{$p = \ln v$};
+
+  % Closed Yoshida-4 orbit (solid ellipse)
+  \draw[black!85, line width=1.1pt] (3.65, 1.58) ellipse (1.72cm and 0.68cm);
+
+  % Spiral explicit Euler blowup (dashed outward curve, apex stays below y=2.62)
+  \draw[arr, black!55, dashed, line width=0.9pt] (5.37, 1.58) .. controls (5.72, 2.42) and (2.35, 2.68) .. (1.62, 1.72);
+  \node[font=\scriptsize, fill=white, inner sep=1.5pt] at (4.15, 3.06) {Yoshida-4: $\det(DF)=1$, bounded $H$};
+  \node[font=\scriptsize, align=center] at (3.65, 1.58) {Equilibrium\\$(q^*, p^*)$};
+  \node[font=\scriptsize] at (3.75, 0.02) {Euler: $\det(DF)=1+h^2 > 1$ (secular drift)};
+
+  % Divider (generous clearance from q = ln u)
+  \draw[black!25, dashed] (8.15, -0.22) -- (8.15, 3.92);
+
+  % Right Panel (B): Cusp Catastrophe Fold Bifurcation & Hysteresis Loop
+  \node[font=\footnotesize\bfseries] at (12.85, 3.72) {(B) Cusp Fold Bifurcation \& Hysteresis};
+  \draw[arr] (9.15, 1.60) -- (16.45, 1.60) node[right=2pt, font=\scriptsize]{$b$};
+  \draw[arr] (12.85, 0.28) -- (12.85, 2.95) node[above=2pt, font=\scriptsize]{$x$};
+
+  % Upper & lower stable branches and dashed unstable spinodal
+  \draw[black!85, line width=1.1pt] (9.50, 2.58) -- (14.25, 2.25);
+  \draw[black!85, line width=1.1pt] (11.45, 0.92) -- (16.15, 0.58);
+  \draw[black!50, dashed, line width=0.8pt] (11.45, 0.92) -- (14.25, 2.25);
+
+  % Forward & backward jump arrows (labels shifted cleanly above horizontal b-axis y=1.60)
+  \draw[arr, line width=0.95pt] (14.25, 2.25) -- node[pos=0.20, right=3pt, font=\scriptsize, fill=white, inner sep=1pt]{$+b_{\mathrm{fold}}$} (14.25, 0.76);
+  \draw[arr, line width=0.95pt] (11.45, 0.92) -- node[pos=0.80, left=3pt, font=\scriptsize, fill=white, inner sep=1pt]{$-b_{\mathrm{fold}}$} (11.45, 2.42);
+  \node[font=\scriptsize] at (12.85, 0.02) {$W_{\mathrm{hyst}} = 2b_{\mathrm{fold}} = \frac{4}{3\sqrt{3}}(-a)^{3/2}$, $\Delta = 4a^3 + 27b^2 = 0$};
+\end{tikzpicture}%
+}
+\caption{Geometric conservation and tipping mechanisms in Waves J and K: (A) fourth-order Yoshida symplectic flow preserves canonical area and shadow Hamiltonian in Darboux log-coordinates while explicit Euler spirals outward; (B) cusp-catastrophe fold manifold produces irreversible forward and backward tipping hysteresis.}
+\label{fig:mech_symplectic_cusp}
+\end{figure}

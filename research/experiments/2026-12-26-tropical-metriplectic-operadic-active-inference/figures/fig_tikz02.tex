@@ -1,0 +1,37 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=2.95cm, minimum height=1.08cm, inner sep=4pt, font=\footnotesize},
+  cir/.style={draw=black!80, circle, fill=white, minimum size=1.45cm, align=center, font=\footnotesize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left panel: GENERIC Reversible-Irreversible Degeneracy (generous 2.4cm horizontal gap)
+  \node[font=\footnotesize\bfseries] at (4.1, 3.65) {(A) GENERIC Degeneracy Bracket Structure};
+  \node[box] (ge) at (1.45, 2.35) {\textbf{Energy $E(x)$}\\$\nabla E(x)$};
+  \node[box] (gs) at (6.75, 2.35) {\textbf{Entropy $S(x)$}\\$\nabla S(x)$};
+  \node[box, fill=white, minimum width=5.0cm] (dyn) at (4.1, 0.20) {$\dot{x} = L(x)\nabla E + M(x)\nabla S$\\$\dot{E} = 0,\quad \dot{S} = \nabla S^\top M \nabla S \ge 0$};
+
+  \draw[arr] (ge.south) -- node[midway, left=5pt, font=\scriptsize, fill=white, inner sep=1pt]{$L^\top = -L$} ([xshift=-1.3cm]dyn.north);
+  \draw[arr] (gs.south) -- node[midway, right=5pt, font=\scriptsize, fill=white, inner sep=1pt]{$M^\top = M \succeq 0$} ([xshift=1.3cm]dyn.north);
+  \draw[black!65, dashed] (ge.east) -- node[above=3pt, font=\scriptsize, fill=white, inner sep=1pt]{$L\nabla S = 0$} node[below=3pt, font=\scriptsize, fill=white, inner sep=1pt]{$M\nabla E = 0$} (gs.west);
+
+  % Divider
+  \draw[black!25, dashed] (8.85, -0.45) -- (8.85, 3.85);
+
+  % Right panel: Open Port-Hamiltonian Dirac Structure (generous 1.15cm vertical port stem)
+  \node[font=\footnotesize\bfseries] at (13.6, 3.65) {(B) Open Port-Hamiltonian Passivity};
+  \node[cir] (dir) at (13.6, 2.25) {Dirac\\$J = -J^\top$};
+  \node[box, minimum width=2.45cm, minimum height=0.88cm] (sto) at (10.55, 2.25) {Storage $H(x)$\\$\dot{x}, \nabla H$};
+  \node[box, minimum width=2.45cm, minimum height=0.88cm] (dis) at (16.65, 2.25) {Dissipation\\$R \succeq 0$};
+  \node[box, minimum width=4.6cm, minimum height=0.78cm, fill=white] (prt) at (13.6, 0.20) {External Port $(u, y)$: $\dot{H} = y^\top u - D \le y^\top u$};
+
+  \draw[arr] (sto.east) -- (dir.west);
+  \draw[arr] (dir.east) -- (dis.west);
+  \draw[arr] (prt.north) -- node[right=4pt, font=\scriptsize]{power $(u, y)$} (dir.south);
+\end{tikzpicture}%
+}
+\caption{Thermodynamic bracket mechanisms in \texttt{klimax::metriplectic\_phs}: (A) GENERIC skew-symmetric Poisson tensor $L$ and symmetric PSD friction tensor $M$ obeying exact degeneracy laws; (B) open Port-Hamiltonian Dirac interconnection ensuring exact power balance and passivity.}
+\label{fig:generic_phs_mech}
+\end{figure}

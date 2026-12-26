@@ -1,0 +1,45 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbox/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+               text width=2.85cm, minimum height=0.92cm, inner sep=4pt, font=\scriptsize},
+  rbox/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+               text width=3.55cm, minimum height=0.84cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): x in [-0.3, 8.3], center = 4.0
+  \node[font=\footnotesize\bfseries] at (4.0, 4.35) {(A) Operational Fading Test ($g \to 0$)};
+
+  \node[lbox] (scaff) at (1.35, 2.45) {\textbf{Scaffolding Phase}\\External flux $g > 0$\\($0 \le t < t_{\mathrm{fade}}$)};
+  \node[rbox] (gift) at (6.30, 3.25) {\textbf{Genuine Gift ($a > 4d$)}\\Self-reproducing $r_\infty > 0.71$};
+  \node[rbox] (troj) at (6.30, 1.65) {\textbf{Trojan Aid ($a < 4d$)}\\Collapses $r_\infty \to 0$};
+
+  \draw[arr] (scaff.east) -- ++(0.60,0) |- (gift.west);
+  \draw[arr] (scaff.east) -- ++(0.60,0) |- (troj.west);
+
+  \node[align=center, font=\scriptsize] at (4.0, 0.25)
+    {Commodification tax $c > 0$ raises critical threshold $4(d+c) > a$,\\[3pt]
+     causing irreversible crowding out until scaffolding returns.};
+
+  % Vertical separator with wide clearance
+  \draw[black!35, dashed, line width=0.7pt] (8.85, -0.35) -- (8.85, 4.55);
+
+  % Right Panel (B): x in [9.3, 18.0], center = 13.65
+  \node[font=\footnotesize\bfseries] at (13.65, 4.35) {(B) 4D Standing Poset \& Injustice Audits};
+
+  \node[lbox] (poset) at (10.95, 2.45) {\textbf{4D Product Order}\\Subj., Recog.,\\Hist., Analogy};
+  \node[rbox] (inj) at (15.95, 3.25) {\textbf{Type I/III/IV Audits}\\Quotient flip \& $H_{\mathrm{judge}} < H_{\mathrm{proc}}$};
+  \node[rbox] (safe) at (15.95, 1.65) {\textbf{Constitutional Safety}\\Anti-cloning \& Sec.\ 3.6 Refusal};
+
+  \draw[arr] (poset.east) -- ++(0.60,0) |- (inj.west);
+  \draw[arr] (poset.east) -- ++(0.60,0) |- (safe.west);
+
+  \node[align=center, font=\scriptsize] at (13.65, 0.25)
+    {Binary status quotient reverses 4D Pareto dominance ($+0.63$ gap);\\[3pt]
+     principal splitting preserves exact Sybil invariance ($\sum_j w/k = w$).};
+\end{tikzpicture}%
+}
+\caption{Mechanism diagram for generative wealth scaffolding dynamics and partial-order epistemic standing. Panel~(A) illustrates how the operational fading test ($g \to 0$) separates self-reproducing developmental gifts from dependency-inducing interventions and shows the mechanism of commodification hysteresis. Panel~(B) displays the four-dimensional standing-to-judge poset alongside Type~I/III/IV epistemic injustice diagnostics, anti-cloning invariance, and the constitutional refusal firewall.}
+\label{fig:mech_gift_standing}
+\end{figure}

@@ -1,0 +1,36 @@
+\section{Simplicial One-Hodge Traffic Scattering and Myerson Auction Duality}
+\label{sec:hodge_myerson}
+
+We next analyze exact orthogonal edge-flow decomposition over simplicial urban street complexes and Bayesian optimality in municipal land auctions (Figure~\ref{fig:mech_hodge_myerson}).
+
+\subsection{Three-Way Orthogonal Parseval Scattering and Harmonic Filtering}
+
+\input{../figures/fig_tikz03}
+
+Consider a simplicial two-complex $K = (V, E, T)$ modeling directed urban street segments bounded by vertex intersections ($B_1$) and filled city blocks ($B_2$) surrounding a central ring-road hole ($\beta_1 = 1$) \citep{schaub2018flow,barbarossa2020topological}. Exact boundary annihilation $B_1 B_2 = 0$ induces the orthogonal Hodge decomposition of the edge-flow space $\mathbb{R}^{|E|} = \operatorname{im}(B_1^\top) \oplus \operatorname{im}(B_2) \oplus \ker(L_1)$, where $L_1 = B_1^\top B_1 + B_2 B_2^\top$ is the combinatorial one-Hodge Laplacian. Every composite traffic flow $f = f_{\mathrm{grad}} + f_{\mathrm{curl}} + f_{\mathrm{harm}}$ obeys exact pairwise orthogonality and the three-way Parseval energy conservation law $\|f\|_2^2 = \|f_{\mathrm{grad}}\|_2^2 + \|f_{\mathrm{curl}}\|_2^2 + \|f_{\mathrm{harm}}\|_2^2$ (Theorems~\texttt{Y01}--\texttt{Y17}). Applying the spectral heat filter $e^{-t L_1} f$ attenuates transient gradient and local parking-curl fluctuations exponentially while leaving global ring-road harmonic circulation strictly invariant ($e^{-t L_1} f_{\mathrm{harm}} = f_{\mathrm{harm}}$).
+
+\subsection{Bulow-Klemperer Competition Dominance and Myerson GCM Ironing}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig02_hodge_myerson.pdf}
+\caption{Empirical verification of urban street-segment one-Hodge scattering and municipal land auction design on the 120-module engine. Panel~(a) shows spectral heat filtering suppressing total energy toward the invariant beltway harmonic floor. Panel~(b) partitions squared street-flow energy across orthogonal gradient, curl, and harmonic components. Panel~(c) verifies universal Bulow-Klemperer dominance across $n = 1,\dots,10$. Panel~(d) plots Greatest-Convex-Minorant upper-concave-hull ironing over a non-regular bimodal developer bid curve.}
+\label{fig:plate_hodge_myerson}
+\end{figure}
+
+For symmetric independent private valuations $v_i \sim U[0, 1]$ across $n$ developers, First-Price ($b_1(v) = \tfrac{n-1}{n}v$), Second-Price Vickrey, and All-Pay ($b_{\mathrm{AP}}(v) = \tfrac{n-1}{n}v^n$) auctions yield identical expected revenue $(n - 1)/(n + 1)$ (Revenue Equivalence, Theorems~\texttt{Y18}--\texttt{Y19}). Setting the optimal Myerson reserve $r^* = 1/2$ lifts $n$-bidder revenue to $R_{\mathrm{Myerson}}(n) = \tfrac{n-1}{n+1} + \tfrac{1}{(n+1)2^n}$ \citep{myerson1981optimal}, yet recruiting a single additional bidder into a reserve-free auction strictly dominates monopoly optimization for every market size \citep{bulow1996auctions}:
+
+\begin{theorem}[Universal Bulow-Klemperer Dominance Across All Market Sizes]
+\label{thm:bulow_klemperer}
+For every integer $n \ge 1$ with i.i.d.\ uniform valuations on $[0, 1]$,
+\begin{equation}
+R_{\mathrm{VCG}}(n + 1) - R_{\mathrm{Myerson}}(n) = \frac{n}{n + 2} - \left(\frac{n - 1}{n + 1} + \frac{1}{(n + 1) 2^n}\right) = \frac{2 \cdot 2^n - (n + 2)}{(n + 1)(n + 2) 2^n} > 0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Clearing the strictly positive denominator $(n+1)(n+2) 2^n$ reduces the inequality directly to $2 \cdot 2^n > n + 2$. At $n = 1$, $4 > 3$ holds; assuming $2 \cdot 2^k > k + 2$ yields $2 \cdot 2^{k+1} = 2(2 \cdot 2^k) > 2k + 4 > (k + 1) + 2$, completing induction over all $n \ge 1$ (mechanized as Theorems~\texttt{Y20}--\texttt{Y25} in the companion scattering and auction proof library).
+\end{proof}
+
+When developer valuations follow a non-regular bimodal distribution (such as $\{1, 3, 4, 10\}$ with probabilities $\{0.15, 0.45, 0.15, 0.25\}$), raw virtual values dip non-monotonically between types $3$ and $4$. Replacing the quantile revenue curve $R(s)$ with its upper concave hull $\bar{R}(s)$ (equivalently the negative Greatest Convex Minorant of $-R(s)$) pools the non-regular dip onto a single linear chord of slope $1/12$, restoring monotone non-decreasing ironed virtual values $(-31/3, 1/12, 1/12, 10)$ while preserving the exact optimal monopoly revenue $2.55$ identically (Theorems~\texttt{Y28}--\texttt{Y34}).
+
+Figure~\ref{fig:plate_hodge_myerson} confirms both domain realizations: street-segment one-Hodge scattering certifies $B_1 B_2 = 0$, $\beta_1 = 1$, Parseval error $1.60\times 10^{-14}$, orthogonality $7.00\times 10^{-15}$, harmonic invariance $2.11\times 10^{-15}$, and $86.9\%$ transient noise rejection; municipal land auctions certify exact revenue equivalence ($1/3$), Bulow-Klemperer margin $+1/12$ at $n = 2$, exact monotonicity restoration under GCM ironing, and zero peak-revenue discrepancy at $2.55$.

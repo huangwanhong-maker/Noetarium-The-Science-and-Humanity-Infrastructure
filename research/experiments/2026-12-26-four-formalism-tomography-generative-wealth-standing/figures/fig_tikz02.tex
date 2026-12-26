@@ -1,0 +1,41 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              text width=2.55cm, minimum height=0.95cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): x in [-0.3, 8.3], center = 4.0
+  \node[font=\footnotesize\bfseries] at (4.0, 3.90) {(A) Constructive Phase \& Spectral Tomography};
+
+  \node[box] (obs) at (1.05, 2.40) {\textbf{Real Data}\\$P(S),\; I_k \ge 0$\\$\mathrm{Tr}(H P_v)$};
+  \node[box, fill=white] (rec) at (6.95, 2.40) {\textbf{Complex / Gauge}\\$h_i, J_{ij}, K_{012}$\\$H = K + iA$};
+  \draw[arr] (obs.east) -- node[above=3pt, font=\scriptsize, fill=white, inner sep=1.5pt] {Mobius / 4-Quad}
+                            node[below=3pt, font=\scriptsize, fill=white, inner sep=1.5pt] {Rank-1 Trace} (rec.west);
+
+  \node[align=center, font=\scriptsize] at (4.0, 0.35)
+    {$I_0 - I_2 = 4\,\mathrm{Re}(\psi),\quad I_1 - I_3 = 4\,\mathrm{Im}(\psi)$\\[3pt]
+     $2 K_{jk} = \tau(e_j{+}e_k) - d_j - d_k,\quad 2 A_{jk} = d_j + d_k - \tau(e_j{+}ie_k)$};
+
+  % Vertical dashed separator with generous margin
+  \draw[black!35, dashed, line width=0.7pt] (8.75, -0.25) -- (8.75, 4.10);
+
+  % Right Panel (B): x in [9.2, 17.8], center = 13.5
+  \node[font=\footnotesize\bfseries] at (13.5, 3.90) {(B) Dual-Place ATF Divergence \& Mod-210 CRT};
+
+  \node[box] (seq) at (10.75, 2.40) {\textbf{Integer Tower}\\$x_k = 7^{2^k} - 1$};
+  \node[box, fill=white, text width=3.15cm, minimum height=0.82cm] (arch) at (15.85, 3.00) {\textbf{Archimedean}\\$|x_k|_\infty \to +\infty$};
+  \node[box, fill=white, text width=3.15cm, minimum height=0.82cm] (pad) at (15.85, 1.80) {\textbf{2-Adic Ultrametric}\\$|x_k|_2 = 2^{-(k+3)} \to 0$};
+
+  \draw[arr] (seq.east) -- ++(0.65,0) |- (arch.west);
+  \draw[arr] (seq.east) -- ++(0.65,0) |- (pad.west);
+
+  \node[align=center, font=\scriptsize] at (13.5, 0.35)
+    {CRT bijection: $\mathbb{Z}/210\mathbb{Z} \cong \mathbb{Z}/2 \times \mathbb{Z}/3 \times \mathbb{Z}/5 \times \mathbb{Z}/7$\\[3pt]
+     Idempotents: $e_2=105,\; e_3=70,\; e_5=126,\; e_7=120$ (210/210)};
+\end{tikzpicture}%
+}
+\caption{Mechanism diagram for constructive four-formalism tomography and dual-place arithmetic tensor probes. Panel~(A) shows how real non-negative intensities and rank-one spectral traces invert complex $U(1)$ gauge links and Hermitian clearing operators identically. Panel~(B) contrasts simultaneous Archimedean divergence and two-adic contraction along the exact lifting-the-exponent tower alongside four-prime mod-210 Chinese Remainder Theorem reconstruction.}
+\label{fig:mech_tomo_atf}
+\end{figure}

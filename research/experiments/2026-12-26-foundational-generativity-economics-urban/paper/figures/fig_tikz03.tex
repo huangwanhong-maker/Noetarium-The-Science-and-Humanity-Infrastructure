@@ -1,0 +1,30 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black, line width=0.65pt, rounded corners=2pt, fill=white,
+              minimum width=34mm, minimum height=11.5mm, align=center, font=\footnotesize},
+  arr/.style={-{Latex[length=2.2mm,width=1.5mm]}, line width=0.65pt, draw=black},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.4pt}
+]
+  \node[box] (foam)  at ( 0.0, 2.2) {Street Spin Foam\\[-1pt]\scriptsize Junctions, Flows, Blocks};
+  \node[box] (regge) at ( 5.8, 3.9) {Regge--Dirac Curvature\\[-1pt]\scriptsize $\sum \kappa(v)=\chi$, $\mathcal{D}^2=L$};
+  \node[box] (sch)   at ( 5.8, 0.5) {Hodge--Schnakenberg\\[-1pt]\scriptsize $\sigma = \sum J_\gamma \mathcal{A}_\gamma$, TUR};
+  \node[box] (braid) at (11.8, 3.9) {Artin $B_3$ / $TL_3$ Braids\\[-1pt]\scriptsize $h_{\mathrm{top}} = 2\ln\phi$ Mixing};
+  \node[box] (oq)    at (11.8, 0.5) {GKSL Lindblad City\\[-1pt]\scriptsize $[H_A,H_B]\neq 0$, EP $\varepsilon^{1/2}$};
+
+  % Clean orthogonal routing on left branch
+  \draw[arr] (foam.east) -- ++(0.95,0) |- node[lbl, pos=0.75, above=2pt] {$B_1, B_2$} (regge.west);
+  \draw[arr] (foam.east) -- ++(0.95,0) |- node[lbl, pos=0.75, below=2pt] {$n_+, n_-$} (sch.west);
+
+  % Wide horizontal arrows with labels strictly above shafts
+  \draw[arr] (regge.east) -- node[lbl, above=2pt] {Encounters} (braid.west);
+  \draw[arr] (sch.east)   -- node[lbl, above=2pt] {Open Bath} (oq.west);
+
+  % Clean vertical arrow in open corridor
+  \draw[arr] (braid.south) -- node[lbl] {4-Lang Lift} (oq.north);
+\end{tikzpicture}%
+}
+\caption{Operational pipeline for urban spin-foam geometry, simplicial Hodge-Dirac operators, non-equilibrium Schnakenberg circulation, topological braid mixing, and open-quantum Lindblad dynamics.}
+\label{fig:tikz_urban_spinfoam}
+\end{figure}

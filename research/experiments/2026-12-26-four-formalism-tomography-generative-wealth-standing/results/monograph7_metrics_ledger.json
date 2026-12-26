@@ -1,0 +1,41 @@
+{
+  "epistemic_standing": {
+    "clone_err": 5.551115123125783e-17,
+    "commons_flux_err": 4.440892098500626e-16,
+    "commons_mobius_err": 4.440892098500626e-16,
+    "commons_spectral_err": 4.742874840267547e-16,
+    "fairness_gap": 0.63,
+    "true_horizon_v": 3.5,
+    "trunc_horizon_v": -2.5
+  },
+  "gift_urban_wealth": {
+    "capture_threshold": 0.8,
+    "crowd_baseline": 0.7165288341855514,
+    "crowd_restored": 0.7165115079422494,
+    "crowd_shocked": 0.0006011065061244141,
+    "crowd_unassisted": 9.06404559380347e-07,
+    "gift_final_r": 0.7165068208972476,
+    "hill2_s_crit": 0.02304420500216504,
+    "hill2_sub_x": 0.022602318004255193,
+    "hill2_super_x": 1.5628561277124955,
+    "reserve_max_land": 1,
+    "reserve_prot": 0.2520139330550622,
+    "reserve_unprot": 0.0011712290044962575,
+    "sorites_cum_djust": 0.32,
+    "trojan_final_r": 0.00021415425730079025
+  },
+  "tomography_atf": {
+    "crt_210_exact": 210,
+    "fp_rank_corrupted": 2,
+    "fp_rank_full": 3,
+    "lte_v2_n8": 6,
+    "mobius_err": 1.6653345369377348e-16,
+    "quad4_amp_err": 3.1401849173675503e-16,
+    "quad4_holonomy_err": 6.661338147750939e-16,
+    "spectral_entry_err": 2.482534153247273e-16,
+    "spectral_flux_err": 2.220446049250313e-16,
+    "spectral_probes": 16,
+    "two_adic_norm_n8": 0.015625,
+    "v6_cospectral_diff": 2
+  }
+}

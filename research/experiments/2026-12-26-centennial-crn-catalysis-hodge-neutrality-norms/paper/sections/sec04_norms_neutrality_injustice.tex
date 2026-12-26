@@ -1,0 +1,36 @@
+\section{Three-Register Norm Coformation and Dynamical Institutional Neutrality}
+\label{sec:norms_neutrality}
+
+The final four Wave~X meta-foundations and Wave~Y domain realizations mechanize the core mathematical theorems of \citet{huang2026manifesture}, \citet{huang2026neutrality}, and \citet{huang2026behavioral} inside strictly pure C++20 and pure-\texttt{Init} Lean~4.36.0 (Figure~\ref{fig:mech_norms_neutral}).
+
+\subsection{Three-Register Manifesture Thresholds and Relation-Seeded Coformation}
+
+\input{../figures/fig_tikz03}
+
+In the three-register operator formalism for initial manifesture norm formation \citep{huang2026manifesture}, retentive manifesture drift obeys the quintic potential law $F_M(m) = -\kappa_m m + c_m m^3 - b_m m^5$ ($c_m^2 > 4 b_m \kappa_m$), yielding four strictly ordered thresholds $0 < m_- < m_u < m_+ < m_s$ with positive crystallization forcing $F_{\mathrm{cryst}} = -F_M(m_-) > 0$, negative dissolution forcing $F_{\mathrm{diss}} = -F_M(m_+) < 0$, and locally stable crystallized norm $F_M'(m_s) < 0$. Simultaneously, coupled norm-activity ($u$) and civic-custody ($v$) coformation obeys
+\begin{equation}
+\dot{u} = (\eta(t) + \beta_n v + \sigma u)(1 - u) - \delta_n u, \qquad \dot{v} = \beta_c u (1 - v) - \delta_c v.
+\end{equation}
+With zero external relational seed ($\eta \equiv 0$), the closed symbolic vacuum $(0,0)$ remains strictly invariant forever (Theorem~\texttt{X01}). Applying a finite-duration relational seed $\eta > 0$ on $[0, T_0]$ separates three regimes controlled by the basic reproduction number $R_0 = (\beta_n \beta_c)/(\delta_n \delta_c)$: supercritical systems ($R_0 > 1$) persist self-sustainingly after seed withdrawal at the exact analytic equilibrium $u^*_0 = (\beta_n \beta_c - \delta_n \delta_c)/(\beta_c(\beta_n + \delta_n))$ (Theorems~\texttt{X02}--\texttt{X04}); subcritical systems ($R_0 < 1$) decay back to vacuum; and center-free distributed peer networks ($\beta_c = 0, \sigma > \delta_n$) sustain the exact equilibrium $u^*_{\mathrm{peer}} = 1 - \delta_n/\sigma$ (Theorems~\texttt{X06}--\texttt{X07}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig03_norms_neutrality_injustice.pdf}
+\caption{Empirical diagnostics for three-register manifesture coformation, dynamical neutrality maintenance floors, behavioral lock-in escape, and multilateral deterrence shields computed on the 104-module engine. Panel~(a) contrasts supercritical ($R_0=2.4$) and peer ($u^*=4/9$) norm persistence against subcritical collapse after seed withdrawal at $T_0=4$. Panel~(b) charts quadratic NESS stabilization power blowup as corridor tolerance $\delta$ tightens. Panel~(c) separates eternal endogenous lock-in from exact hitting-time custody escape ($T^*=2$). Panel~(d) confirms multilateral crash-shield deterrence and anti-capture sign reversal.}
+\label{fig:plate_norms_neutral}
+\end{figure}
+
+\subsection{Neutrality Maintenance Floors and Procedural Cycle Clearing}
+
+In multilateral conflict-of-interest networks \citep{huang2026neutrality}, passive neutrality fails structurally once symmetric $m$-anchor partisan pull exceeds the tight-frame pitchfork threshold $\kappa_c = \beta \ell^2 e^{1/(2\ell^2)} / (\frac{1}{q\ell^2} - 1)$. Active non-equilibrium stabilization requires strictly positive dissipation power bounded below by the exact AM-GM floor $E_{\mathrm{crit}}^{\mathrm{loose}} = c_u q \lambda_{\mathrm{inst}} \sigma^2$ at optimal variance $R^* = q \sigma^2 / (2\lambda_{\mathrm{inst}})$, rising quadratically for tighter corridors $\delta^2 < R^*$ (Theorems~\texttt{X14}--\texttt{X18}). Meanwhile, Leontief-Katz network propagation $s = (I - A)^{-1} b > 0$ proves that asymmetric coupling breaks relative-gain deterrence ($\Delta U_0 > 0$) even when every party suffers absolute harm, whereas balanced coupling or a shared viability-crash shield $K_{\mathrm{crash}}$ restores universal deterrence (Theorems~\texttt{X26}--\texttt{X32}). Attempting direct sovereign actuation under weak leverage $\varepsilon_{\mathrm{act}}$ incurs a quadratic Controllability-Gramian energy blowup $E_{\mathrm{ctrl}} \propto \varepsilon_{\mathrm{act}}^{-2}$ ($625\times$ as $\varepsilon_{\mathrm{act}}$ falls from $0.50$ to $0.02$), in sharp contrast to bounded input-to-state stable adaptive response (Theorem~\texttt{X33}).
+
+Complementary structural audits from \citet{huang2026behavioral} certify how locally symmetric rules generate systemic exclusion:
+\begin{proposition}[Procedural Noncommutativity, Cycle Clearing Repair, and Custody Escape]
+\label{prop:taxonomy}
+Across the eight Boolean states $(s_0, s_1, s_2) \in \{0,1\}^3$, the procedural operators $Q(s_0, s_1, s_2) = (s_0, s_1, s_0 s_1)$ and $D(s_0, s_1, s_2) = (0, s_1, s_2)$ satisfy $D(Q(s)) \neq Q(D(s))$ if and only if $s_0 = s_1 = 1$ (exact 2 of 8 states). In the three-actor skew-symmetric credit matrix $w_{12} = w_{13} = -1, w_{23} = +1$, every bilateral constraint $|w_{ij}| \le 1$ holds locally while actor~1 faces complete bilateral exclusion and actor~3 remains net balanced ($w_{31} + w_{32} = 0$); shifting unit circulation along the cycle $1 \to 2 \to 3 \to 1$ preserves every actor's net balance identically while reopening channel $(1,3)$. Finally, under the monotone threshold recurrence $r_{t+1} = 0.5 r_t + 0.5(\lambda r_t)$ with $\lambda = 0.80, r_0 = 0.40, \theta = 0.50$, maximal endogenous effort remains trapped below $\theta$ for all $t \ge 0$, whereas exogenous independent custody ($c_0 = 0.70, \lambda' = 0.90, \alpha = 0.50, r_0 = 0.20$) reaches $\theta$ at exact hitting time $T^* = 2$.
+\end{proposition}
+\begin{proof}
+Every claim is verified constructively and proved inductively over $\mathbb{N}$ and $\mathbb{Z}$ as Theorems~\texttt{Z01}--\texttt{Z35} in \texttt{Noetarium.\allowbreak BehavioralInjusticeClearing}.
+\end{proof}
+
+Figure~\ref{fig:plate_norms_neutral} confirms all four empirical signatures on the compiled engine: supercritical coformation matches exact $u^*_0 = 14/39$ and peer maintenance matches $4/9$ to $< 10^{-6}$; tight neutrality corridors raise dissipation power strictly above $0.05$; independent custody hits $\theta = 0.50$ at exact step $T^* = 2$ while the endogenous trap decays to $0.0319$ at step $24$; and both the multilateral crash shield ($\Delta U_0: +0.180 \to -0.175$) and non-appropriable anti-capture ($-0.318$ versus $+0.384$) invert predatory incentives cleanly.

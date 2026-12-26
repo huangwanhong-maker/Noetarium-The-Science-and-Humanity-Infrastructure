@@ -1,0 +1,55 @@
+\section{Lorentzian Polynomial Matroids and Exact Cole-Hopf Shock Linearization}
+\label{sec:lorentzian_kpz}
+
+Combinatorial spectrum auctions, municipal curb-space allocation, order-book liquidity shocks, and arterial urban congestion waves confront two foundational mathematical boundaries: the discrete convexity barrier separating tractable gross-substitutes markets from intractable complementarities, and the nonlinear hydrodynamic barrier governing steepening shock fronts. Composing \texttt{hermeneia::\allowbreak lorentzian\_\allowbreak matroids} with \texttt{klimax::\allowbreak cole\_\allowbreak hopf\_\allowbreak kpz} inside \texttt{economics::\allowbreak lorentzian\_\allowbreak auctions}, \texttt{urban::\allowbreak kpz\_\allowbreak urban\_\allowbreak fronts}, and \texttt{urban::\allowbreak signature\_\allowbreak mobility\_\allowbreak matroids} certifies both boundaries with exact spectral and differential-equation invariants.
+
+\subsection{Lorentzian Hessian Certification of Gross-Substitutes Matroids}
+
+In combinatorial auction theory \citep{kelso1982job} and discrete convex analysis \citep{murota2003discrete}, a set valuation $v : 2^{[n]} \to \mathbb{R}$ satisfies Gross Substitutes if and only if it is $M^\natural$-concave, obeying the symmetric exchange axiom across all subset pairs $(S, T)$ and guaranteeing Walrasian clearing as well as exact optimality of Edmonds' greedy polymatroid algorithm. Connecting discrete convexity to real algebraic geometry, \citet{branden2020lorentzian} establish that a homogeneous polynomial with $M$-convex support is \emph{Lorentzian} if and only if every quadratic reduction obtained by $(d - 2)$ partial derivatives possesses a Hessian with at most one positive eigenvalue, exhibiting signature $(+, -, \dots, -)$ ($\lambda_1 > 0 \ge \lambda_2$).
+
+\input{../figures/fig_tikz04}
+
+\begin{theorem}[Lorentzian Signature Separation and Complementarity Obstruction]
+\label{thm:lorentzian_comp}
+Every weighted $k$-demand uniform-matroid valuation $U_{k,n}$ and every weighted unit-demand valuation is globally $M^\natural$-concave, produces Lorentzian Hessians across all homogenized derivative slices ($\lambda_2 \le 0$), and achieves zero greedy optimality gap against exact combinatorial demand maximization. Conversely, introducing supermodular pair synergy $S > 0$ across disjoint complementary pairs $\{0, 1\}$ and $\{2, 3\}$ with pair weight $A = e^{\beta S} > 2w$ yields two orthogonal positive-cone directions $v_+ = (1, 1, 1, 1)^\top$ and $v_- = (1, 1, -1, -1)^\top$ with $v_-^\top H v_- = 4(A - 2w) > 0$, forcing at least two positive Hessian eigenvalues ($\lambda_2 > 0$), violating $M^\natural$-concavity, and inducing a strictly positive greedy welfare loss whenever individual marginal prices satisfy $b < p < b + S/2$.
+\end{theorem}
+
+\begin{proof}
+Direct evaluation of the $4 \times 4$ complementary pair-basis quadratic form $Q(x) = 2A(x_0 x_1 + x_2 x_3) + 2w(x_0 + x_1)(x_2 + x_3)$ yields $Q(v_+) = 4(A + 2w) > 0$ and $Q(v_-) = 4(A - 2w)$, strictly positive whenever $A > 2w$ while strictly negative ($-4w < 0$) at the uniform Lorentzian baseline $A = w$ (theorems \texttt{L01}--\texttt{L10} of \texttt{LorentzianColeHopf}). Exhaustive exchange verification confirms unit-demand diminishing marginals and $M^\natural$-concavity (\texttt{L11}--\texttt{L14}), while for $b < p$ and $2b + S > 2p$ greedy terminates at the empty bundle with surplus $0$, incurring exact optimality gap $2b + S - 2p > 0$ (\texttt{L15}--\texttt{L18}).
+\end{proof}
+
+Across both the four-lot spectrum auction (\texttt{economics::\allowbreak lorentzian\_\allowbreak auctions}, weighted uniform matroid $U_{2,4}$) and four-slot urban curb allocation (\texttt{urban::\allowbreak signature\_\allowbreak mobility\_\allowbreak matroids}, unit demand), all 11 homogenized derivative slices certify strict Lorentzianity ($\lambda_2 < 0$, greedy gap $0.00 \times 10^0$), whereas sweeping pair synergy $S \in [0, 3.5]$ drives $\lambda_2(S)$ across zero simultaneously as the Edmonds greedy welfare gap opens (Figure~\ref{fig:plate4_lorentzian}(a)--(d)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig04_lorentzian_matroids.pdf}
+\caption{Empirical evaluation of Lorentzian polynomial certification and combinatorial clearing: (a) second pair-Hessian eigenvalue $\lambda_2(S)$ crosses zero under complementary synergy $S$, breaking Lorentzian signature $(+,-,-,-)$; (b) Edmonds greedy demand welfare gap opens concurrently under complementarity while vanishing identically under Gross Substitutes; (c) urban curb-space bundling exhibits the same spectral phase transition; (d) exact sign separation of $\lambda_2$ between Gross-Substitutes matroids and complementary bundles.}
+\label{fig:plate4_lorentzian}
+\end{figure}
+
+\subsection{Exact Cole-Hopf Burgers/KPZ Linearization and Tropical Hopf-Lax Limit}
+
+Nonlinear liquidity shocks in limit order books and steepening traffic congestion fronts along urban arterials obey the viscous Burgers equation $\partial_t u + u \partial_x u = \nu \partial_{xx} u$ and its integrated Kardar-Parisi-Zhang (KPZ) interface height equation $\partial_t h = \nu \partial_{xx} h + \frac{1}{2}(\partial_x h)^2$ \citep{hopf1950partial,cole1951quasi,kardar1986dynamic}. Applying the exact logarithmic Cole-Hopf map $h(x, t) = 2\nu \ln \phi(x, t)$ and $u(x, t) = -\partial_x h = -2\nu (\partial_x \phi / \phi)$ linearizes both nonlinear PDEs identically into the classical heat equation $\partial_t \phi = \nu \partial_{xx} \phi$.
+
+\begin{theorem}[Universal Cole-Hopf Burgers/KPZ Linearization and Rankine-Hugoniot Speed]
+\label{thm:cole_hopf_exact}
+Let $\phi(x, t) = e^{k_L x + \nu k_L^2 t} + e^{k_R x + \nu k_R^2 t}$ be a two-exponential positive heat solution with $k_L = -u_L / (2\nu)$, $k_R = -u_R / (2\nu)$, and $u_L > u_R$. Then $h = 2\nu \ln \phi$ satisfies the nonlinear KPZ equation $\partial_t h = \nu \partial_{xx} h + \frac{1}{2}(\partial_x h)^2$ identically, $u = -\partial_x h$ satisfies the nonlinear viscous Burgers equation $\partial_t u + u \partial_x u = \nu \partial_{xx} u$ identically, and $u(x, t)$ coincides with the exact traveling-wave Rankine-Hugoniot shock profile
+\begin{equation}
+  u(x, t) = c - \frac{u_L - u_R}{2}\tanh\!\left(\frac{u_L - u_R}{4\nu}(x - c t)\right), \qquad c = \frac{u_L + u_R}{2}.
+  \label{eq:cole_hopf_shock}
+\end{equation}
+Moreover, the one-dimensional KPZ universality class satisfies exact Galilean invariance $\alpha + z = 2$ and dynamic scaling $\beta = \alpha / z$ at $(\alpha, z, \beta) = (1/2, 3/2, 1/3)$, strictly exceeding linear Edwards-Wilkinson interface growth $\beta_{\mathrm{EW}} = 1/4$.
+\end{theorem}
+
+\begin{proof}
+Clearing positive denominators $P = p_L + p_R$ converts the heat dispersion relation into the exact polynomial identities $2 P h_t = 2\nu h_{xx} + h_x^2$ and $P u_t + u u_x = \nu u_{xx}$ identically over all real parameters $(p_L, p_R, k_L, k_R, \nu)$ (theorems \texttt{L19}--\texttt{L26} of \texttt{LorentzianColeHopf}). Equating exponents $(k_L - k_R)x + \nu(k_L^2 - k_R^2)t = 0$ yields $x / t = -\nu(k_L + k_R) = (u_L + u_R)/2 = c$ (\texttt{L20}), while exact integer-scaled exponent arithmetic certifies $\alpha + z = 2$ and $\beta = 1/3 > 1/4$ (\texttt{L27}--\texttt{L35}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig05_cole_hopf_kpz.pdf}
+\caption{Empirical evaluation of exact Cole-Hopf shock linearization and tropical inviscid convergence: (a) exact two-exponential Cole-Hopf order-book shocks match closed-form Rankine-Hugoniot $\tanh$ profiles to machine precision across viscosities; (b) periodic spectral Cole-Hopf arterial traffic wave steepens sharply post-breaking while conserving total momentum identically; (c) viscous KPZ interface height $h(x, t)$ converges cleanly toward the tropical Legendre-Fenchel Hopf-Lax limit as $\nu \to 0^+$; (d) congestion shock gradient intensifies by more than $4\times$ as viscosity decreases while the Hopf-Lax $L_2$ gap shrinks monotonically.}
+\label{fig:plate5_cole_hopf}
+\end{figure}
+
+In periodic spectral Cole-Hopf evolution of an initial urban traffic wave $h_0(x) = 0.6 \cos x$ over $[0, 2\pi)$ at post-breaking time $t = 2.0$, linear Fourier decay $\hat{\phi}_k(t) = \hat{\phi}_k(0) e^{-\nu k^2 t}$ produces an exact nonlinear Burgers/KPZ solution with momentum conservation residual $< 10^{-15}$ and PDE residual $< 10^{-9}$ (Figure~\ref{fig:plate5_cole_hopf}(a)--(b)). As effective viscosity $\nu$ shrinks from $0.35$ down to $0.05$, the arterial shock front sharpens by more than $4\times$ while $h(x, t)$ converges monotonically onto the tropical inviscid Hopf-Lax envelope $h_{\mathrm{HL}}(x, t) = \max_y [h_0(y) - (x - y)^2 / (2t)]$ (Figure~\ref{fig:plate5_cole_hopf}(c)--(d)), unifying integrable continuum shock physics directly with tropical optimization.

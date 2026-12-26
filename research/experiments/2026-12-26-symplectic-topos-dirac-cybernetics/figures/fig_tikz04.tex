@@ -1,0 +1,33 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=2.75cm, minimum height=0.88cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Massive Topological Dirac Operator & Coupled Node-Edge Sync
+  \node[font=\footnotesize\bfseries] at (4.05, 3.35) {(A) Massive Topological Dirac Operator $\mathcal{H}_m$};
+  \node[box] (v0) at (1.75, 2.05) {\textbf{0-Chains (Nodes)}\\$\theta_v \in \mathbb{R}^{n_0}$\\Mass $+m I_{n_0}$};
+  \node[box] (e1) at (6.35, 2.05) {\textbf{1-Chains (Edges)}\\$\phi_e \in \mathbb{R}^{n_1}$\\Mass $-m I_{n_1}$};
+
+  \draw[arr] ([yshift=0.18cm]v0.east) -- node[above=2pt, font=\scriptsize]{$B_1^\top$ (grad)} ([yshift=0.18cm]e1.west);
+  \draw[arr] ([yshift=-0.18cm]e1.west) -- node[below=2pt, font=\scriptsize]{$B_1$ (div)} ([yshift=-0.18cm]v0.east);
+  \node[box, fill=white, minimum width=6.7cm, minimum height=0.68cm] (sq) at (4.05, 0.35) {$\mathcal{H}_m^2 = \mathrm{diag}(L_0 + m^2 I,\; L_1 + m^2 I),\quad E_{\pm} = \pm\sqrt{\lambda + m^2}$};
+
+  % Divider
+  \draw[black!25, dashed] (8.55, -0.15) -- (8.55, 3.55);
+
+  % Right Panel (B): Onsager-Hodge Pythagoras & Actegory Optic Pullback
+  \node[font=\footnotesize\bfseries] at (13.25, 3.35) {(B) Onsager-Hodge Split \& Parameterized Optics};
+  \node[box, minimum width=2.6cm] (opt1) at (10.35, 2.05) {\textbf{Optic $L_1(p_1)$}\\Fwd: $x \mapsto m$\\Bwd: $\partial m \mapsto \partial p_1$};
+  \node[box, fill=white, minimum width=2.6cm] (opt2) at (16.05, 2.05) {\textbf{Optic $L_2(p_2)$}\\Fwd: $m \mapsto y$\\Bwd: $\partial y \mapsto \partial p_2$};
+
+  \draw[arr] ([yshift=0.18cm]opt1.east) -- node[above=2pt, font=\scriptsize]{forward state $m$} ([yshift=0.18cm]opt2.west);
+  \draw[arr, dashed] ([yshift=-0.18cm]opt2.west) -- node[below=2pt, font=\scriptsize]{Bellman pullback $\partial m$} ([yshift=-0.18cm]opt1.east);
+  \node[box, fill=white, minimum width=6.9cm, minimum height=0.68cm] (pyth) at (13.25, 0.35) {$\dot{\Sigma}_{\mathrm{tot}} = \dot{\Sigma}_{\mathrm{ex}} + \dot{\Sigma}_{\mathrm{hk}},\quad \langle F^{\mathrm{ex}}, F^{\mathrm{hk}}\rangle_a = 0,\quad \dot{\Sigma}_{\mathrm{ex}} \ge \|\dot{p}\|_1^2 / (2A)$};
+\end{tikzpicture}%
+}
+\caption{Frontier spectral, thermodynamic, and cybernetic mechanisms in Waves L and M: (A) massive topological Dirac Hamiltonian couples node and edge oscillators across a relativistic mass gap $2|m|$; (B) composable bidirectional actegory optics execute Bellman value pullbacks alongside Yoshimura-Ito orthogonal excess-housekeeping entropy splitting.}
+\label{fig:mech_dirac_optics}
+\end{figure}

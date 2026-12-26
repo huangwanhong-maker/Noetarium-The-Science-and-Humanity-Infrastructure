@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noetarium · Meta-Foundations Workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <div class="eyebrow">NOETARIUM · META-FOUNDATIONAL ALGEBRAIC &amp; PHYSICS INSTRUMENT</div>
+      <h1>Generativity, Value Gauge &amp; Urban Physics Lab</h1>
+      <p class="subtitle">Native C++20 engine uniting the Four Universal Formalisms for Generativity (17-fiber Ind/Pro MCF-IR, L2^open, 8-tier Extended Chomsky), Non-Abelian Multi-Commodity Value Gauge Theory, Cellular Observer Sheaves, Street Spin Foam, Urban Laplacian Renormalization, McKean Pinning, and Open-Quantum Lindblad Cities.</p>
+    </div>
+    <div class="masthead-actions">
+      <button id="btn-theme" class="btn-ghost" title="Toggle porcelain day / velvet night">Night Mode</button>
+      <button id="btn-seal" class="btn-primary" title="SHA-256 seal active workbench state">Seal State (SHA-256)</button>
+    </div>
+  </header>
+
+  <nav class="room-tabs" role="tablist">
+    <button class="tab active" data-room="rosetta">1. Four Formalisms &amp; Chomsky</button>
+    <button class="tab" data-room="econ">2. Non-Abelian Value &amp; Wealth</button>
+    <button class="tab" data-room="market">3. Market Sheaf &amp; Reflexivity</button>
+    <button class="tab" data-room="spinfoam">4. Street Spin Foam &amp; Braids</button>
+    <button class="tab" data-room="urbanrg">5. Urban RG &amp; McKean Pinning</button>
+    <button class="tab" data-room="quantum">6. Open-Quantum Lindblad City</button>
+    <button class="tab" data-room="dowker">7. Dowker Multiplex &amp; Memory</button>
+    <button class="tab" data-room="metabolism">8. Power, Care &amp; Metabolism</button>
+    <button class="tab" data-room="ricci">9. Ricci Flow &amp; Value Vortices</button>
+    <button class="tab" data-room="otgames">10. Spatial OT &amp; Open Games</button>
+    <button class="tab" data-room="mfg">11. Urban MFG &amp; Disclinations</button>
+    <button class="tab" data-room="keldysh">12. Keldysh FDT &amp; Civic Justice</button>
+    <button class="tab" data-room="tropical">13. Tropical Auctions &amp; EWL</button>
+    <button class="tab" data-room="metriplectic">14. GENERIC Macro &amp; Crash TDA</button>
+    <button class="tab" data-room="metro">15. Max-Plus Metro &amp; Urban PHS</button>
+    <button class="tab" data-room="persistent">16. Persistent Hodge &amp; Pearl Do</button>
+    <button class="tab" data-room="activeinf">17. Amari Active-Inf Markets</button>
+    <button class="tab" data-room="tensorlqr">18. Tensor Contagion &amp; DARE LQR</button>
+    <button class="tab" data-room="operadic">19. Operadic VCG &amp; Condorcet</button>
+    <button class="tab" data-room="citylqr">20. Adaptive Active-Inf City</button>
+    <button class="tab" data-room="goodwin">21. Symplectic Goodwin &amp; RG</button>
+    <button class="tab" data-room="toposecon">22. Regulatory Topos &amp; Coalgebra</button>
+    <button class="tab" data-room="urbanscale">23. Urban Scaling &amp; Hysteresis</button>
+    <button class="tab" data-room="zoning">24. Zoning Topos &amp; RP10 Street</button>
+    <button class="tab" data-room="cyberprice">25. Cybernetic Optics &amp; Fitness</button>
+    <button class="tab" data-room="housekeep">26. Excess-Housekeeping &amp; Dirac</button>
+    <button class="tab" data-room="diraccity">27. Urban Dirac Sync &amp; Speed Limit</button>
+    <button class="tab" data-room="cityfit">28. City Fitness &amp; Bellman Tolling</button>
+    <button class="tab" data-room="aumann">29. Aumann Sheaf &amp; Koopman</button>
+    <button class="tab" data-room="ramanujan">30. Ihara Zeta &amp; Market MDL</button>
+    <button class="tab" data-room="koopcity">31. Urban Basins &amp; Quantum Walk</button>
+    <button class="tab" data-room="civicmdl">32. Civic Sheaf &amp; Morphology LZ76</button>
+    <button class="tab" data-room="sigrmt">33. Rough-Path &amp; BBP RMT Markets</button>
+    <button class="tab" data-room="lorauct">34. Lorentzian Auctions &amp; Shocks</button>
+    <button class="tab" data-room="kpzcity">35. Cole-Hopf KPZ Urban Fronts</button>
+    <button class="tab" data-room="sigcurb">36. Mobility Signatures &amp; Matroids</button>
+    <button class="tab" data-room="nhskin">37. Non-Hermitian Skin &amp; Bridge</button>
+    <button class="tab" data-room="simplicial">38. Simplicial Crisis &amp; Condorcet</button>
+    <button class="tab" data-room="sbcity">39. Schrodinger Urban Flows</button>
+    <button class="tab" data-room="gromov">40. Gromov Transit &amp; Adoption</button>
+    <button class="tab" data-room="gift">41. Gift Diplomacy &amp; Fading Test</button>
+    <button class="tab" data-room="urbgen">42. Urban Reserves &amp; Sorites Veto</button>
+    <button class="tab" data-room="tomo">43. Four-Formalism &amp; ATF Clearing</button>
+    <button class="tab" data-room="standing">44. 4D Standing &amp; Civic Commons</button>
+    <button class="tab" data-room="crnecon">45. CRN Production &amp; Catalysis</button>
+    <button class="tab" data-room="hodgegame">46. Game Hodge, OGDA &amp; Bochner</button>
+    <button class="tab" data-room="crnurban">47. Urban CRN &amp; Petz Recovery</button>
+    <button class="tab" data-room="yamabe">48. Yamabe City &amp; Routing Curl</button>
+    <button class="tab" data-room="neutral">49. Neutrality &amp; Deterrence</button>
+    <button class="tab" data-room="injust">50. Behavioral Credit Injustice</button>
+    <button class="tab" data-room="manif">51. Three-Register Norm Commons</button>
+    <button class="tab" data-room="corridor">52. Neutral Civic Corridors</button>
+    <button class="tab" data-room="hjbi">53. HJBI Ambiguity &amp; Hopf-Cole</button>
+    <button class="tab" data-room="sheafurb">54. O(2) Sheaf Urban Commons</button>
+    <button class="tab" data-room="submod">55. Submodular Facility Siting</button>
+    <button class="tab" data-room="bethe">56. Bethe-Hessian Trade Blocs</button>
+    <button class="tab" data-room="kikuchi">57. Bethe-Kikuchi Credit Loops</button>
+    <button class="tab" data-room="jarzynski">58. Jarzynski &amp; Harada-Sasa City</button>
+    <button class="tab" data-room="hodgeflow">59. 1-Hodge Traffic Scattering</button>
+    <button class="tab" data-room="myerson">60. Myerson &amp; Bulow-Klemperer</button>
+    <button class="tab" data-room="realopt">61. Real Options &amp; Snell</button>
+    <button class="tab" data-room="braess">62. Resistance &amp; Braess Tolls</button>
+    <button class="tab" data-room="cvar">63. Coherent CVaR vs VaR</button>
+    <button class="tab" data-room="matching">64. Matching Lattice &amp; RH</button>
+    <button class="tab" data-room="impact">65. Financial Second Law</button>
+    <button class="tab" data-room="hypercity">66. Hyperbolic City H2</button>
+    <button class="tab" data-room="bopgraph">67. BoP &amp; Hypergraph Risk</button>
+    <button class="tab" data-room="rochet">68. Rochet Zoning Design</button>
+    <button class="tab" data-room="hodgemob">69. OD Hodge Mobility</button>
+    <button class="tab" data-room="onsager">70. Onsager-Casimir Macro</button>
+    <button class="tab" data-room="ftap">71. FTAP &amp; Doob Pricing</button>
+    <button class="tab" data-room="nucleolus">72. Shapley, Core &amp; Nucleolus</button>
+    <button class="tab" data-room="relay">73. Stabilizer-Dissipative Relay</button>
+    <button class="tab" data-room="embodied">74. Embodied Participation P1-P4</button>
+    <button class="tab" data-room="cotrans">75. Cotranscriptional Zoning</button>
+    <button class="tab" data-room="metapop">76. Metapopulation Arenas</button>
+    <button class="tab" data-room="alignmd">77. AI Alignment Mechanism</button>
+    <button class="tab" data-room="leakage">78. Leakage-Proof Auctions</button>
+    <button class="tab" data-room="wealthcond">79. Wealth Condensation</button>
+    <button class="tab" data-room="lagrmob">80. Lagrange-d'Alembert City</button>
+    <button class="tab" data-room="uot">81. Unbalanced OT Migration</button>
+    <button class="tab" data-room="urbscale">82. Temporal vs Cross Scaling</button>
+    <button class="tab" data-room="fenchel">83. Fenchel-Rockafellar Market</button>
+    <button class="tab" data-room="tours">84. Zipf-Heaps Mobility Tours</button>
+    <button class="tab" data-room="dirsheaf">85. Directed Traffic Sheaf</button>
+    <button class="tab" data-room="pdmp">86. PDMP Crowd Evacuation</button>
+    <button class="tab" data-room="mot">87. Martingale OT Bounds</button>
+    <button class="tab" data-room="persuade">88. Bayesian Persuasion</button>
+    <button class="tab" data-room="lcpnash">89. Bimatrix LCP &amp; Index</button>
+    <button class="tab" data-room="pontryagin">90. Pontryagin Turnpike</button>
+    <button class="tab" data-room="bottleneck">91. Bottleneck Resilience</button>
+    <button class="tab" data-room="coreauct">92. Core-Selecting Auctions</button>
+    <button class="tab" data-room="fwescape">93. Freidlin-Wentzell Escapes</button>
+    <button class="tab" data-room="graphonmfg">94. Graphon MFG Commuting</button>
+    <button class="tab" data-room="cramer">95. Cramer-Sanov Tail Risk</button>
+    <button class="tab" data-room="arrow">96. Arrow, Sen &amp; Black Median</button>
+    <button class="tab" data-room="dec">97. DEC Urban Heat Island</button>
+    <button class="tab" data-room="hactfp">98. HACT Fokker-Planck PDE</button>
+    <button class="tab" data-room="percolate">99. Bethe Grid Percolation</button>
+    <button class="tab" data-room="votingpwr">100. Shapley-Shubik &amp; Banzhaf</button>
+    <button class="tab" data-room="ergodicity">101. Ergodicity &amp; Kelly</button>
+    <button class="tab" data-room="contracts">102. Algorithmic Contracts</button>
+    <button class="tab" data-room="clearing">103. Eisenberg-Noe Clearing</button>
+    <button class="tab" data-room="divisia">104. Divisia Price Gauge</button>
+    <button class="tab" data-room="tasep">105. TASEP Corridor Phases</button>
+    <button class="tab" data-room="hawkes">106. Hawkes Orderbook</button>
+    <button class="tab" data-room="contact">107. Contact Legendrian City</button>
+    <button class="tab" data-room="facloc">108. Facility Siting No Money</button>
+    <button class="tab" data-room="cluster">109. A2 Cluster &amp; LGV</button>
+    <button class="tab" data-room="sparsify">110. Spectral Sparsifier</button>
+    <button class="tab" data-room="zigzag">111. Zigzag Persistence</button>
+    <button class="tab" data-room="walras">112. Algebraic Walras Index</button>
+    <button class="tab" data-room="sshband">113. SSH Edge Transit Band</button>
+    <button class="tab" data-room="roughvol">114. Rough Heston Volterra</button>
+    <button class="tab" data-room="covercrp">115. Cover Universal CRP</button>
+    <button class="tab" data-room="ttcbarter">116. Gale TTC Housing Core</button>
+    <button class="tab" data-room="kppwave">117. Fisher-KPP Sprawl Wave</button>
+    <button class="tab" data-room="qot">118. Quantum Risk OT</button>
+    <button class="tab" data-room="clincher">119. Budget Clinching Auction</button>
+    <button class="tab" data-room="helmholtz">120. Torus Wind Helmholtz</button>
+    <button class="tab" data-room="blahut">121. Rational Inattention</button>
+    <button class="tab" data-room="curieweiss">122. Curie-Weiss Herding</button>
+    <button class="tab" data-room="cournot">123. Cournot-Bertrand Dual</button>
+    <button class="tab" data-room="siscontrol">124. Spectral SIS Transit</button>
+    <button class="tab" data-room="netcalc">125. Min-Plus Network Calc</button>
+    <button class="tab" data-room="noethergro">126. Sato-Noether Growth</button>
+    <button class="tab" data-room="cheeger">127. Cheeger District Cut</button>
+    <button class="tab" data-room="myersatt">128. Myerson-Satterthwaite</button>
+  </nav>
+
+  <div id="seal-banner" class="seal-banner hidden"></div>
+
+  <main class="workspace">
+    <aside class="control-deck" id="control-deck"></aside>
+    <section class="stage">
+      <div class="kpi-strip" id="kpi-strip"></div>
+      <div class="plot-grid" id="plot-grid"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Zero external CDNs · 256 pure C++20 algebraic-physics modules · Certified by 2,300 pure-Init Lean 4.36.0 theorems &amp; 1,265 SymPy parity checks</span>
+    <span id="status-line">Ready</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

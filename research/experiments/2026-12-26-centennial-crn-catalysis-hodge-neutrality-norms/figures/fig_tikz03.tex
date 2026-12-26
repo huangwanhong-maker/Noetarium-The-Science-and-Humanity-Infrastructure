@@ -1,0 +1,45 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbox/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+               text width=2.85cm, minimum height=0.92cm, inner sep=4pt, font=\scriptsize},
+  rbox/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+               text width=3.55cm, minimum height=0.84cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Three-Register Norm Coformation & Dynamical Neutrality
+  \node[font=\footnotesize\bfseries] at (4.15, 4.35) {(A) Coformation \& Neutrality Maintenance};
+
+  \node[lbox] (reg) at (1.40, 2.45) {\textbf{Relational Seed}\\Finite $\eta(t)$ on $[0, T_0]$};
+  \node[rbox] (sup) at (6.45, 3.25) {\textbf{Supercritical ($R_0 > 1$)}\\Persists at $(u^*, v^*)$ or Peer $4/9$};
+  \node[rbox] (neu) at (6.45, 1.65) {\textbf{NESS Neutrality Floor}\\$E_{\mathrm{crit}} = c_u q \lambda \sigma^2$, Crash Shield};
+
+  \draw[arr] (reg.east) -- ++(0.60,0) |- (sup.west);
+  \draw[arr] (reg.east) -- ++(0.60,0) |- (neu.west);
+
+  \node[align=center, font=\scriptsize] at (4.15, 0.25)
+    {Closed symbolic vacuum stays at $(0,0)$; tight neutrality\\[3pt]
+     corridors drive power blowup and $625\times$ Gramian asymmetry.};
+
+  % Vertical separator with generous symmetric clearance
+  \draw[black!35, dashed, line width=0.7pt] (9.15, -0.35) -- (9.15, 4.55);
+
+  % Right Panel (B): Behavioral Injustice & Multilateral Cycle Clearing
+  \node[font=\footnotesize\bfseries] at (14.15, 4.35) {(B) Procedural Noncommutativity \& Cycle Clearing};
+
+  \node[lbox] (bil) at (11.45, 2.45) {\textbf{Bilateral Deadlock}\\All $|w_{ij}| \le 1$, $a_1$ blocked};
+  \node[rbox] (cyc) at (16.45, 3.25) {\textbf{Multilateral Cycle Clear}\\Net-conserving $0 \to 1$ channel};
+  \node[rbox] (esc) at (16.45, 1.65) {\textbf{Independent Custody}\\Escapes lock-in at exact $T^* = 2$};
+
+  \draw[arr] (bil.east) -- ++(0.60,0) |- (cyc.west);
+  \draw[arr] (bil.east) -- ++(0.60,0) |- (esc.west);
+
+  \node[align=center, font=\scriptsize] at (14.15, 0.25)
+    {Exhaustive 8-state audit certifies $[D,Q]\ne 0$ on $\{(1,1,0),(1,1,1)\}$;\\[3pt]
+     conjunctive separability requires dual capacity-and-condition repair.};
+\end{tikzpicture}%
+}
+\caption{Mechanism diagram for three-register manifesture norm formation, dynamical institutional neutrality, and generative behavioral injustice. Panel~(A) links relation-seeded supercritical coformation and center-free peer maintenance with non-equilibrium neutrality dissipation floors and multilateral crash shields. Panel~(B) depicts compositional bilateral-credit deadlock repair by cycle clearing alongside exact custody escape from monotone threshold lock-in.}
+\label{fig:mech_norms_neutral}
+\end{figure}

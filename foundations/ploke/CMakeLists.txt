@@ -102,6 +102,81 @@ ploke_module(multilayer
 ploke_module(lean_field
   LIBRARIES calx::linalg morphe::topology)
 
+ploke_module(sheaf_gauge
+  LIBRARIES calx::linalg morphe::topology)
+
+ploke_module(higher_gauge
+  LIBRARIES ploke::sheaf_gauge)
+
+ploke_module(dowker_multiplex
+  LIBRARIES ploke::sheaf_gauge calx::linalg morphe::topology)
+
+ploke_module(discrete_ricci)
+
+ploke_module(tropical_geometry)
+
+ploke_module(persistent_hodge)
+
+ploke_module(tensor_networks)
+
+ploke_module(symplectic_integrators)
+
+ploke_module(topological_dirac_sync)
+
+ploke_module(quantum_walks_spectral_zeta)
+
+ploke_module(rough_path_signatures)
+
+ploke_module(non_hermitian_skin)
+
+ploke_module(gromov_hyperbolicity_gw)
+
+ploke_module(arithmetic_tensor_probes)
+
+ploke_module(yamabe_bochner_geometry)
+
+ploke_module(multilateral_clearing_operators)
+
+ploke_module(sheaf_diffusion_dynamics)
+
+ploke_module(bethe_kikuchi_variational)
+
+ploke_module(effective_resistance_braess)
+
+ploke_module(hyperbolic_city_embedding)
+
+ploke_module(hodge_potential_mobility)
+
+ploke_module(cotranscriptional_dual_field)
+
+ploke_module(lagrangian_dAlembert_mobility)
+
+ploke_module(tour_scaling_heaps_zipf)
+
+ploke_module(directed_sheaf_laplacian)
+
+ploke_module(tropical_lcp_lemke)
+
+ploke_module(graphon_mean_field_games)
+
+ploke_module(discrete_exterior_calculus)
+
+ploke_module(eisenberg_noe_lattice)
+
+ploke_module(contact_thermodynamics)
+
+ploke_module(cluster_algebra_positivity)
+
+ploke_module(zigzag_persistence_modules)
+
+ploke_module(berry_phase_ssh_band)
+
+ploke_module(hodge_magnetic_helmholtz)
+
+ploke_module(spectral_sis_epidemic_control)
+
+ploke_module(tropical_bellman_minplus)
+
 if(PLOKE_CHECKS AND TARGET ploke::lean_field AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/lean_field/tests/check_bv_dirac_invariants.cpp)
   calx_add_check(check_ploke_bv_dirac_invariants
     SOURCES lean_field/tests/check_bv_dirac_invariants.cpp

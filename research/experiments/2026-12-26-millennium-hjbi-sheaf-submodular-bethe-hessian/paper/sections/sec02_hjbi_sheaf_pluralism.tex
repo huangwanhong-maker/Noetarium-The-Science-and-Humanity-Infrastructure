@@ -1,0 +1,49 @@
+\section{Risk-Sensitive Differential Control and Cellular Sheaf Pluralism}
+\label{sec:hjbi_sheaf}
+
+We examine how nonlinear operator geometry governs both macroeconomic stabilization under adversarial ambiguity and cultural diversity preservation across polycentric urban networks (Figure~\ref{fig:mech_hjbi_sheaf}).
+
+\subsection{Stationary HJBI Riccati Games and Hopf-Cole Linearization}
+
+\input{../figures/fig_tikz02}
+
+Consider a scalar macro-financial state evolving under open-loop drift $a$, policy leverage $b > 0$, adversarial shock loading $d > 0$, quadratic penalties $q, r > 0$, and Knightian attenuation parameter $\gamma > 0$ (ambiguity aversion $\theta = 1/\gamma^2$) \citep{whittle1981risk,hansen2008robustness}. Defining effective control authority $\Gamma = b^2/r - d^2/\gamma^2$, the stationary Hamilton-Jacobi-Bellman-Isaacs (HJBI) algebraic Riccati equation for the quadratic value function $V(x) = \tfrac{1}{2} P x^2$ reads $q + 2 a P - \Gamma P^2 = 0$.
+
+\begin{theorem}[Precautionary Ambiguity Inflation, Breakdown, and Isaacs Saddle Exactness]
+\label{thm:hjbi}
+Let $b, d, q, r > 0$ and define the Whittle neurotic breakdown threshold $\gamma_{\mathrm{crit}} = d\sqrt{r}/b$.
+\begin{enumerate}
+\item Effective control authority $\Gamma > 0$ holds if and only if $\gamma > \gamma_{\mathrm{crit}}$, in which case the unique stabilizing Riccati root $P^* = \bigl(a + \sqrt{a^2 + q\Gamma}\bigr)/\Gamma$ yields strictly negative closed-loop drift $a_{\mathrm{cl}} = a - \Gamma P^* = -\sqrt{a^2 + q\Gamma} < 0$.
+\item Lowering $\gamma$ toward $\gamma_{\mathrm{crit}}^+$ strictly lowers effective authority ($\Gamma_{\mathrm{rob}} < \Gamma_{\mathrm{LQR}}$) and strictly inflates the stabilizing precautionary value ($P_{\mathrm{rob}} > P_{\mathrm{LQR}}$).
+\item Along any Riccati solution, the zero-sum Isaacs Hamiltonian admits the exact square completion
+\begin{equation}
+q x^2 + r u^2 - \gamma^2 w^2 + 2 P x (a x + b u + d w) = r\Bigl(u + \frac{b}{r} P x\Bigr)^2 - \gamma^2 \Bigl(w - \frac{d}{\gamma^2} P x\Bigr)^2,
+\end{equation}
+certifying simultaneous global optimality of feedback $u^* = -(b/r) P x$ and worst-case shift $w^* = (d/\gamma^2) P x$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Multiplying $\Gamma > 0$ by $r\gamma^2 > 0$ gives $b^2\gamma^2 > d^2 r$, establishing equivalence with $\gamma > \gamma_{\mathrm{crit}}$. For any root of $q + 2aP = \Gamma P^2$, expanding $(a - \Gamma P)^2$ yields $a^2 + q\Gamma > 0$ (Theorems~\texttt{H02}--\texttt{H04}). Given stabilizing roots satisfying $\Gamma_{\mathrm{rob}} P_{\mathrm{rob}} > a$ and $\Gamma_{\mathrm{LQR}} P_{\mathrm{LQR}} > a$ with $\Gamma_{\mathrm{rob}} < \Gamma_{\mathrm{LQR}}$, subtracting the two Riccati equations yields $(\Gamma_{\mathrm{LQR}} - \Gamma_{\mathrm{rob}}) P_{\mathrm{rob}}^2 = (P_{\mathrm{LQR}} - P_{\mathrm{rob}})\bigl(2a - \Gamma_{\mathrm{LQR}}(P_{\mathrm{LQR}} + P_{\mathrm{rob}})\bigr)$. Assuming $P_{\mathrm{rob}} \le P_{\mathrm{LQR}}$ implies $\Gamma_{\mathrm{LQR}}(P_{\mathrm{LQR}} + P_{\mathrm{rob}}) > 2a$, rendering the right-hand side non-positive against a strictly positive left-hand side, proving $P_{\mathrm{rob}} > P_{\mathrm{LQR}}$ (Theorem~\texttt{H07}). Expanding the right-hand side of the Isaacs Hamiltonian cancels all linear cross-terms directly via the Riccati identity (Theorems~\texttt{H08}--\texttt{H11} in \texttt{Noetarium.\allowbreak HjbiSheafDiffusion}).
+\end{proof}
+
+In discrete-time regime-switching liquidity management with passive Markov kernel $P_0(i,j)$, stage cost $\ell_i$, terminal cost $g_i$, and KL control temperature $\lambda > 0$, the nonlinear Bellman-KL equation $V_t(i) = \ell_i - \lambda \ln \sum_j P_0(i,j)\exp(-V_{t+1}(j)/\lambda)$ linearizes exactly under the Hopf-Cole desirability gauge $\psi_t(i) = \exp(-V_t(i)/\lambda)$ into the linear Feynman-Kac recursion $\psi_t(i) = e^{-\ell_i/\lambda}\sum_j P_0(i,j)\psi_{t+1}(j)$ \citep{kappen2005linear,todorov2009efficient}. The exponentially tilted optimal kernel $P_t^*(i,j) \propto P_0(i,j)\psi_{t+1}(j)$ attains exact Donsker-Varadhan variational free-energy duality identically.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig01_hjbi_sheaf_pluralism.pdf}
+\caption{Empirical verification of risk-sensitive HJBI control, Hopf-Cole liquidity duality, and orthogonal $O(2)$ cellular sheaf diffusion on the compiled engine. Panel~(a) traces Whittle neurotic breakdown of precautionary Riccati value $P^*(\gamma)$ above $\gamma_{\mathrm{crit}} = 1.0$. Panel~(b) compares Hopf-Cole optimal versus passive expected losses across three macro liquidity regimes. Panel~(c) separates diversity-preserving balanced $O(2)$ sheaf diffusion from scalar oversmoothing and frustrated collapse. Panel~(d) confirms exact frustrated $C_3$ holonomy spectral gaps $2(1-\cos(\phi/3))$ across $\phi \in [0.4, \pi]$.}
+\label{fig:plate_hjbi_sheaf}
+\end{figure}
+
+\subsection{Orthogonal Cellular Sheaf Diffusion and Urban Cultural Pluralism}
+
+Let $G = (V, E)$ represent a polycentric urban network where each district $v \in V$ holds a two-dimensional cultural or civic state $x_v \in \mathbb{R}^2$ and each corridor $e=(u,v)$ carries linear restriction maps $F_{u \trianglelefteq e}, F_{v \trianglelefteq e} \in \mathbb{R}^{2\times 2}$ \citep{hansen2021opinion,bodnar2022neural}. The cellular sheaf Laplacian $L_{\mathcal{F}} = \delta^\top \delta$ defines the nonnegative Dirichlet energy $E_{\mathcal{F}}(x) = \tfrac{1}{2}\sum_{e=(u,v)} \|F_{u \trianglelefteq e} x_u - F_{v \trianglelefteq e} x_v\|_2^2$ and governs the sheaf heat equation $\dot{x} = -L_{\mathcal{F}} x$.
+
+Three topological regimes emerge cleanly (Theorems~\texttt{H18}--\texttt{H35}):
+\begin{enumerate}
+\item \textbf{Trivial Scalar Oversmoothing ($F_{v \trianglelefteq e} = I_2$):} On any connected network, $\ker L_{\mathcal{F}}$ consists exclusively of globally constant sections ($x_u = x_v$ for all $u,v$), driving inter-district spatial variance exponentially to zero.
+\item \textbf{Balanced $O(2)$ Pluralistic Equilibrium:} Assigning compatible orthogonal inter-cluster translation maps $R(\phi) \in O(2)$ with trivial cycle holonomy preserves $\dim H^0(\mathcal{F}) = 2$ while lifting harmonic sections to non-constant pluralistic equilibria ($x_B^* = R(\phi) x_A^*$). Dirichlet energy relaxes monotonically to zero while inter-district variance stays strictly positive.
+\item \textbf{Frustrated Holonomy Stalemate:} Introducing incompatible cycle holonomy $H_\gamma = R(\phi) \neq I_2$ destroys global harmonic sections ($\dim H^0(\mathcal{F}) = 0$) and opens a strictly positive spectral gap, driving all local states exponentially to zero. On a frustrated $n$-cycle with holonomy angle $\phi$, the exact minimum eigenvalue equals $2(1 - \cos(\phi/n))$ (and on a frustrated signed triangle with $\phi = \pi$, $E_{\mathcal{F}}(x) = \|x\|_2^2 + (x_0 - x_1 + x_2)^2 \ge \|x\|_2^2$, attaining $\lambda_{\min} = 1$, Theorems~\texttt{H29}--\texttt{H32}).
+\end{enumerate}
+
+Figure~\ref{fig:plate_hjbi_sheaf} confirms every prediction on \texttt{economics::\allowbreak hjbi\_ambiguity\_\allowbreak stabilization} and \texttt{urban::\allowbreak sheaf\_multicultural\_\allowbreak commons}. At canonical parameters ($a = 0.50, b = d = r = 1.0, q = 2.0, \gamma = 1.50$), effective authority equals exact $5/9$, the stabilizing Riccati root matches exact $P^* = 3.0000$ ($1.5\times$ the risk-neutral LQR value $2.0$, closed-loop drift $-7/6$, residual $0.0$), and Hopf-Cole liquidity control matches both nonlinear KL-Bellman recursion and Donsker-Varadhan variational cost to $8.88\times 10^{-16}$ while cutting Calm-state expected loss from $7.19$ to $3.78$ (savings $3.41$). Across the six-district urban triad at $\phi = 2\pi/3$, trivial diffusion erases $100\%$ of spatial variance ($1.71\times 10^{-16}$), balanced $O(2)$ transport preserves $97.9\%$ diversity ($\mathrm{Var} = 0.8142$) at energy $1.63\times 10^{-16}$, and frustrated $C_3$ holonomy matches $2(1 - \cos(2\pi/9)) = 0.467911$ to $1.11\times 10^{-16}$.

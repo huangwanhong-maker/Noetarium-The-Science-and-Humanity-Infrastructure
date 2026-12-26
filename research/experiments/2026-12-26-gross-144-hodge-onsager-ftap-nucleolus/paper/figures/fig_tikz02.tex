@@ -1,0 +1,34 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, fill=white, line width=0.6pt, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!80}
+]
+% Total span x in [0.0, 15.6] (<= 16.84 cm textwidth), divider at x=7.80 (>= 10 mm clearance)
+\node[font=\footnotesize\bfseries] at (3.45, 3.30) {(A) Combinatorial OD Hodge Mobility};
+\node[box, minimum width=21mm] (preb) at (1.30, 2.05) {Pre-Shock City\\$\phi_{\mathrm{CBD}}=3.0$\\Grad $87.7\%$};
+\node[box, minimum width=21mm, fill=black!3] (postb) at (5.60, 2.05) {Telework Shift\\Var Ratio $0.09$\\Curl $61.0\%$};
+\node[box, minimum width=62mm] (pois) at (3.45, 0.35) {Exact $K_n$ Poisson Potential \& Parseval Law\\{\scriptsize $\phi_i = -\frac{1}{n}\mathrm{div}(F)_i \Rightarrow \|F\|^2 = \|F_{\mathrm{grad}}\|^2 + \|F_{\mathrm{curl}}\|^2$}};
+
+\draw[arr] (preb.east) -- node[above=2pt, font=\scriptsize] {shock} (postb.west);
+\draw[arr] (preb.south) -- (preb.south |- pois.north);
+\draw[arr] (postb.south) -- (postb.south |- pois.north);
+\node[font=\scriptsize] at (3.45, -0.58) {Exact divergence-free circular eddy separation};
+
+\draw[dashed, black!45, line width=0.6pt] (7.80, -0.85) -- (7.80, 3.55);
+
+\node[font=\footnotesize\bfseries] at (12.15, 3.30) {(B) Onsager--Casimir \& Prigogine Min-EP};
+\node[box, minimum width=22mm] (sym) at (10.05, 2.05) {Symmetric $L$\\$\det L = 39/4$\\$X_2^*=-1,\;\dot{\sigma}=13$};
+\node[box, minimum width=22mm, fill=black!3] (cas) at (14.25, 2.05) {Casimir Hall $B$\\$B^\top = -B$\\Zero Dissipation};
+\node[box, minimum width=62mm] (prig) at (12.15, 0.35) {Completing-the-Square Min-EP Identity\\$L_{22}\dot{\sigma}(X_1,X_2)=\det(L)X_1^2 + J_2(X_1,X_2)^2$};
+
+\draw[arr] (sym.east) -- node[above=2pt, font=\scriptsize] {$+ B$} (cas.west);
+\draw[arr] (sym.south) -- (sym.south |- prig.north);
+\draw[arr] (cas.south) -- (cas.south |- prig.north);
+\node[font=\scriptsize] at (12.15, -0.58) {Stationary $J_2=0$ saves $18.75\%$; Hall $B$ is lossless};
+\end{tikzpicture}
+\caption{Variational and geometric mechanisms across Wave~AH--AI mobility and transport laws. Panel~(A) illustrates complete-graph combinatorial Hodge potential extraction and gradient-to-curl inversion under telework decentralization. Panel~(B) depicts Onsager reciprocity, Prigogine's completing-the-square minimum entropy production theorem, and dissipationless Casimir antisymmetric Hall cross-fluxes.}
+\label{fig:mech_hodge_onsager}
+\end{figure}

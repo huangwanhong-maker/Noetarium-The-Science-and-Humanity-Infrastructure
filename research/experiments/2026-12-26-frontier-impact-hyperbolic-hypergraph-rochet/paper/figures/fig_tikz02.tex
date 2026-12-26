@@ -1,0 +1,34 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, fill=white, line width=0.6pt, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!80}
+]
+% Total span x in [0.0, 15.6] (strictly <= 16.84 cm textwidth!), divider at x=7.80 (>= 11 mm clearance)
+\node[font=\footnotesize\bfseries] at (3.45, 3.30) {(A) Financial Second Law of Price Impact};
+\node[box, minimum width=21mm] (bpd) at (1.30, 2.05) {Bochner Exp.\\$G(\tau)=e^{-\rho\tau}$\\$W_{\mathrm{diss}}>0$};
+\node[box, minimum width=21mm, fill=black!3] (npd) at (5.60, 2.05) {Non-PD Peak\\Delayed Kernel\\$W = -1.25 < 0$};
+\node[box, minimum width=62mm] (ac) at (3.45, 0.35) {Almgren--Chriss Optimal Liquidation\\$x^*(t)=X_0\frac{\sinh(\kappa(T-t))}{\sinh(\kappa T)} \Rightarrow J^* < J_{\mathrm{TWAP}}$};
+
+\draw[arr] (bpd.east) -- node[above=2pt, font=\scriptsize] {vs.} (npd.west);
+\draw[arr] (bpd.south) -- (bpd.south |- ac.north);
+\draw[arr] (npd.south) -- (npd.south |- ac.north);
+\node[font=\scriptsize] at (3.45, -0.58) {Bochner positivity blocks round-trip arbitrage};
+
+\draw[dashed, black!45, line width=0.6pt] (7.80, -0.85) -- (7.80, 3.55);
+
+\node[font=\footnotesize\bfseries] at (12.15, 3.30) {(B) Hyperbolic $\mathbb{H}^2$ Urban Hierarchy};
+\node[box, minimum width=23mm] (euc) at (10.10, 2.05) {Flat Euclidean $\mathbb{R}^2$\\Linear $2\pi r$ Area\\Distortion $3.46$};
+\node[box, minimum width=23mm, fill=black!3] (hyp) at (14.20, 2.05) {Poincar\'e $\mathbb{H}^2$\\Sarkar Cone $\alpha(r)$\\Distortion $1.09$};
+\node[box, minimum width=62mm] (gb) at (12.15, 0.35) {$SU(1,1)$ M\"obius Isometry \& Gauss--Bonnet\\$d_{\mathbb{H}}(Mz_1,Mz_2)=d_{\mathbb{H}}(z_1,z_2),\;\mathrm{Area}=\pi-3A>0$};
+
+\draw[arr] (euc.east) -- node[above=2pt, font=\scriptsize] {$3.17\times$} (hyp.west);
+\draw[arr] (euc.south) -- (euc.south |- gb.north);
+\draw[arr] (hyp.south) -- (hyp.south |- gb.north);
+\node[font=\scriptsize] at (12.15, -0.58) {Curvature $K=-1$ embeds urban trees cleanly};
+\end{tikzpicture}
+\caption{Physical and geometric mechanisms across Wave~AF--AG execution and urban mobility models. Panel~(A) contrasts Bochner positive-definite exponential dissipation against non-positive-definite manipulation arbitrage alongside Almgren--Chriss hyperbolic-sine execution. Panel~(B) contrasts flat Euclidean crowding against Sarkar hyperbolic $\mathbb{H}^2$ city-tree embeddings and exact M\"obius and Gauss--Bonnet invariants.}
+\label{fig:mech_impact_hyper}
+\end{figure}

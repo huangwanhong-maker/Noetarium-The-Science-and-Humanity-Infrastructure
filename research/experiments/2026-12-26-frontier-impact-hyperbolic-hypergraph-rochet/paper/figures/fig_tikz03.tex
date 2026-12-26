@@ -1,0 +1,34 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, fill=white, line width=0.6pt, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!80}
+]
+% Total span x in [0.0, 15.6] (strictly <= 16.84 cm textwidth!), divider at x=7.80 (>= 11 mm clearance)
+\node[font=\footnotesize\bfseries] at (3.45, 3.35) {(A) BoP Margin \& Hypergraph Spectra};
+\node[box, minimum width=21mm] (bop) at (1.30, 2.15) {BoP Operator $A$\\$\rho(A)=0.75 < 1$\\Margin $0.25$};
+\node[box, minimum width=21mm, fill=black!3] (siri) at (5.60, 2.15) {Neumann SIRI\\$\|(I-A)^{-1}\|_\infty$\\Exact $4.0$};
+\node[box, minimum width=62mm] (hg) at (3.45, 0.35) {Normalized Syndication Hypergraph $L_{\mathcal{H}}$\\$\lambda_2/2 \le h_{\mathcal{H}} = 1/17 \le \sqrt{2\lambda_2},\;\lambda_2=0.0952$};
+
+\draw[arr] (bop.east) -- node[above=2pt, font=\scriptsize] {invert} (siri.west);
+\draw[arr] (bop.south) -- (bop.south |- hg.north);
+\draw[arr] (siri.south) -- (siri.south |- hg.north);
+\node[font=\scriptsize] at (3.45, -0.68) {Consolidation raises $\rho(A)$ and shrinks margin};
+
+\draw[dashed, black!45, line width=0.6pt] (7.80, -0.95) -- (7.80, 3.60);
+
+\node[font=\footnotesize\bfseries] at (12.15, 3.35) {(B) Rochet Tropical Mechanism Design};
+\node[box, minimum width=22mm, fill=black!3] (eff) at (10.00, 2.15) {Efficient 2D Rule\\$C_{\min}=+4.0 \ge 0$\\Zero IC Regret};
+\node[box, minimum width=22mm] (tw) at (14.30, 2.15) {Twisted $\alpha=0.75$\\$C_{\min}=-4.0 < 0$\\Unimplementable};
+\node[box, minimum width=62mm] (bf) at (12.15, 0.35) {Min-Plus Floyd--Warshall Tropical Potential\\$\phi_j \le \phi_i + w_{ij} \iff p_i = -\phi_i\;\text{is DSIC}$};
+
+\draw[arr] (eff.east) -- node[above=2pt, font=\scriptsize] {$\alpha > 0.5$} (tw.west);
+\draw[arr] (eff.south) -- (eff.south |- bf.north);
+\draw[arr] (tw.south) -- (tw.south |- bf.north);
+\node[font=\scriptsize] at (12.15, -0.68) {Transition $C_{\min}(\alpha)=8(1-2\alpha)$ at $\alpha=0.50$};
+\end{tikzpicture}
+\caption{Macroprudential spectral topology and multidimensional mechanism geometry across Wave~AF--AG. Panel~(A) links directed Balance-of-Payments Perron--Frobenius stability margins and Leontief--Neumann amplification to normalized multi-bank hypergraph Cheeger conductance. Panel~(B) depicts Rochet's cyclical-monotonicity equivalence between zero negative cycles and tropical shortest-path DSIC zoning transfers.}
+\label{fig:mech_hypergraph_rochet}
+\end{figure}

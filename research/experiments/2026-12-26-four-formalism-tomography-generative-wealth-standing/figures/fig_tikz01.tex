@@ -1,0 +1,48 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              text width=4.45cm, minimum height=1.22cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Top row: 4 Meta-Foundations (5.25cm centers -> outer span = 20.48cm!)
+  \node[box] (m1) at (0.0, 3.25) {\textbf{Universality Tomography}\\Boolean Mobius 2-Simplex\\4-Quad $U(1)$ \& Rank-1 Probes};
+  \node[box] (m2) at (5.25, 3.25) {\textbf{Arithmetic Tensor Probes}\\2-Adic LTE Valuation Tower\\Mod-210 CRT \& $\mathbb{F}_p$ Rank};
+  \node[box] (m3) at (10.50, 3.25) {\textbf{Scaffolding Helix Dynamics}\\Equiv. Capture \& Sorites Veto\\Hill-2 $s_{\mathrm{crit}}$ \& Fading Test};
+  \node[box] (m4) at (15.75, 3.25) {\textbf{4D Standing Poset}\\Product Partial Order $\mathbb{R}^4$\\Type I/III/IV \& Anti-Cloning};
+
+  % Middle row: 4 Economics & Urban Realizations
+  \node[box, fill=white] (d1) at (0.0, 0.72) {\textbf{4-Formalism Market Audit}\\Order-Book $K_{012}$ \& FX Hol.\\Hermitian Clearing \& ATF};
+  \node[box, fill=white] (d2) at (5.25, 0.72) {\textbf{Urban Generative Design}\\Land-Conserving Reserves\\Sorites Veto \& Cadaster CRT};
+  \node[box, fill=white] (d3) at (10.50, 0.72) {\textbf{Gift Generative Diplomacy}\\Fading Test ($g \to 0$)\\Commodification Hysteresis};
+  \node[box, fill=white] (d4) at (15.75, 0.72) {\textbf{Epistemic Civic Commons}\\Human-AI 4D Standing\\Commons Mobius \& Flux Probe};
+
+  % Bottom certification bar flush with Columns 1 and 4 (exact 20.48cm outer span!)
+  \node[draw=black!85, rounded corners=2pt, fill=black!6, align=center,
+        text width=20.12cm, minimum height=0.92cm, inner sep=5pt, font=\scriptsize] (cert) at (7.875, -1.10)
+    {\textbf{88-Module Certified Stack:} 22 Pure-\texttt{Init} Lean 4.36.0 Proof Libraries (\textbf{770} Theorems, 0 \texttt{sorry})\\
+     \textbf{425} SymPy Exact Symbolic Parity Checks $\;\cdot\;$ \textbf{44} Zero-CDN Live Interactive Workbench Rooms};
+
+  % Direct vertical realization arrows
+  \draw[arr] (m1.south) -- (d1.north);
+  \draw[arr] (m2.south) -- (d2.north);
+  \draw[arr] (m3.south) -- (d3.north);
+  \draw[arr] (m4.south) -- (d4.north);
+
+  % Asymmetric non-overlapping cross-couplings
+  \draw[arr, black!55, dashed] ([xshift=1.10cm]m1.south) -- ++(0,-0.44) -| ([xshift=-1.10cm]d4.north);
+  \draw[arr, black!55, dashed] ([xshift=-0.55cm]m2.south) -- ++(0,-0.84) -| ([xshift=0.55cm]d1.north);
+  \draw[arr, black!55, dashed] ([xshift=-0.55cm]m3.south) -- ++(0,-0.84) -| ([xshift=0.55cm]d2.north);
+  \draw[arr, black!55, dashed] ([xshift=-0.95cm]m4.south) -- ++(0,-0.64) -| ([xshift=0.95cm]d3.north);
+
+  % Downward certification links
+  \draw[arr] (d1.south) -- (d1.south |- cert.north);
+  \draw[arr] (d2.south) -- (d2.south |- cert.north);
+  \draw[arr] (d3.south) -- (d3.south |- cert.north);
+  \draw[arr] (d4.south) -- (d4.south |- cert.north);
+\end{tikzpicture}%
+}
+\caption{Compositional architecture uniting constructive four-formalism tomography, dual-place arithmetic tensor probes, generative wealth scaffolding dynamics, and four-dimensional epistemic standing across economic and urban realizations, sealed by formal proofs, symbolic parity suites, and interactive instruments.}
+\label{fig:arch_m7}
+\end{figure}

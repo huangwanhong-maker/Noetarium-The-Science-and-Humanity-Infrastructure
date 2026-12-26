@@ -1,0 +1,59 @@
+{
+  "ricci": {
+    "k4_exact_orc": 0.6666666666666667,
+    "star_bridge_exact_orc": -0.6666666666666665,
+    "barbell_bridge_orc": -1,
+    "barbell_clique_orc": 0.6666666666666667,
+    "barbell_forman_graph": -2.6153846153846154,
+    "forman_2d_by_triangles": {
+      "0": -2.6153846153846154,
+      "1": -1.9230769230769231,
+      "2": -1.2307692307692308,
+      "3": -0.5384615384615384,
+      "4": 0.15384615384615385
+    },
+    "final_ricci_gap_ratio": 41.2284029316206,
+    "polar_total_charge": 0,
+    "nematic_total_charge": 0,
+    "polar_coulomb_energy": 1.6094379324341002
+  },
+  "ot_games": {
+    "baseline_cost": 0.38345037130000403,
+    "upgraded_cost_cut08": 0.23401210279224038,
+    "cost_reduction_cut08": 0.14943826850776365,
+    "duality_gap": 5.1646409371386426e-11,
+    "sinkhorn_self_div": 0,
+    "integrated_price": 9,
+    "integrated_profit": 36,
+    "nash_retail_price": 11,
+    "nash_total_profit": 32,
+    "double_marginalization_loss": 4,
+    "max_regret_at_delta02": 0
+  },
+  "urban_mfg": {
+    "monocentric_hhi": 0.7157701465908185,
+    "polycentric_hhi": 0.2185178265280287,
+    "monocentric_entropy": 0.6134696612400171,
+    "polycentric_entropy": 1.5624942647634092,
+    "w2_free_energy_drop": 0.015507678868657795,
+    "w2_max_mass_drift": 6.661338147750939e-16,
+    "nematic_plus_half": 1,
+    "nematic_minus_half": 1
+  },
+  "keldysh_civic": {
+    "eq_fdt_violation": 9.372012545537036e-18,
+    "neq_fdt_violation": 0.027603795941168487,
+    "neq_heat_flux": 0.8409123825895055,
+    "neq_entropy_production": 0.654042964236282,
+    "spectral_sum_rule": 0.9890875874792542,
+    "uhlmann_fidelity_r06": 0.8,
+    "bures_distance_r06": 0.4595058410947224,
+    "petri_invariant": 12,
+    "bitemporal_revision_delta": 25,
+    "balanced_jain": 1,
+    "monopoly_jain": 0.3333333333333333,
+    "balanced_max_wait": 4,
+    "monopoly_max_wait": 30,
+    "dead_escape_barrier": 1.4673171453737872
+  }
+}

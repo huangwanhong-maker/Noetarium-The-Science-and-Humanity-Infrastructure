@@ -1,0 +1,53 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  node/.style={draw=black!80, circle, fill=white, minimum size=0.52cm, inner sep=0pt, font=\scriptsize},
+  lbl/.style={font=\scriptsize, align=center},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left panel: Barbell with Ollivier-Ricci Curvature & Ricci Flow Surgery (x in [0.2, 5.8])
+  \node[lbl] at (3.0, 3.15) {\textbf{(A) Barbell Curvature and Ricci Flow}};
+  \node[node] (a0) at (0.4, 2.25) {0};
+  \node[node] (a1) at (1.6, 2.25) {1};
+  \node[node] (a2) at (0.4, 1.05) {2};
+  \node[node] (a3) at (1.6, 1.05) {3};
+
+  \node[node] (b0) at (4.4, 1.05) {4};
+  \node[node] (b1) at (5.6, 1.05) {5};
+  \node[node] (b2) at (4.4, 2.25) {6};
+  \node[node] (b3) at (5.6, 2.25) {7};
+
+  \draw[black!75, line width=0.8pt] (a0)--(a1)--(a3)--(a2)--(a0) (a0)--(a3) (a1)--(a2);
+  \draw[black!75, line width=0.8pt] (b0)--(b1)--(b3)--(b2)--(b0) (b0)--(b3) (b1)--(b2);
+  \draw[black, line width=1.6pt, dashed] (a3) -- node[above=2pt, fill=white, inner sep=1pt, font=\scriptsize]{$\kappa_{\mathrm{OR}}=-1$} node[below=2pt, fill=white, inner sep=1pt, font=\scriptsize]{$w_e \uparrow$ under flow} (b0);
+
+  \node[lbl] at (1.0, 0.25) {Clique $K_4$\\($\kappa > 0$, $w_e \downarrow$)};
+  \node[lbl] at (5.0, 0.25) {Clique $K_4$\\($\kappa > 0$, $w_e \downarrow$)};
+
+  % Generous vertical divider gutter
+  \draw[black!25, dashed] (7.1, -0.05) -- (7.1, 3.35);
+
+  % Right panel: Periodic Plaquette Cancellation (x in [8.4, 13.6])
+  \node[lbl] at (11.0, 3.15) {\textbf{(B) Plaquette Cancellation on $T^2$}};
+  \draw[black!75, line width=0.8pt] (8.6, 0.8) rectangle (11.0, 2.55);
+  \draw[black!75, line width=0.8pt] (11.0, 0.8) rectangle (13.4, 2.55);
+
+  \draw[arr] (9.1, 1.02) -- (10.5, 1.02);
+  \draw[arr] (10.76, 1.22) -- (10.76, 2.18);
+  \draw[arr] (10.5, 2.34) -- (9.1, 2.34);
+  \draw[arr] (8.84, 2.18) -- (8.84, 1.22);
+  \node[lbl] at (9.8, 1.68) {Plaquette $P_1$\\$q_1 = +1$};
+
+  \draw[arr] (11.5, 1.02) -- (12.9, 1.02);
+  \draw[arr] (13.16, 1.22) -- (13.16, 2.18);
+  \draw[arr] (12.9, 2.34) -- (11.5, 2.34);
+  \draw[arr] (11.24, 2.18) -- (11.24, 1.22);
+  \node[lbl] at (12.2, 1.68) {Plaquette $P_2$\\$q_2 = -1$};
+
+  \node[lbl] at (11.0, 0.25) {Shared edge traversed $\uparrow$ in $P_1$ and $\downarrow$ in $P_2$\\$\implies \sum_{P \in T^2} q_P = 0$};
+\end{tikzpicture}%
+}
+\caption{Geometric mechanisms in \texttt{ploke::discrete\_ricci}: (A) exact bipartite $W_1$ Ollivier-Ricci curvature separates positively curved cliques from negatively curved bridges stretched by Ricci flow; (B) opposite edge traversals on adjacent periodic plaquettes enforce exact discrete Poincare-Hopf topological charge conservation.}
+\label{fig:ricci_defect_mech}
+\end{figure}

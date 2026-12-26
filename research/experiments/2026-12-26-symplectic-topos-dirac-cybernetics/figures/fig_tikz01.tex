@@ -1,0 +1,45 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=4.65cm, minimum height=1.28cm, inner sep=5pt, font=\scriptsize},
+  dom/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+              minimum width=4.65cm, minimum height=1.28cm, inner sep=5pt, font=\scriptsize},
+  ver/.style={draw=black!80, dashed, rounded corners=2pt, fill=black!2, align=center,
+              minimum width=21.6cm, minimum height=0.88cm, inner sep=6pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!75, line width=0.8pt}
+]
+  % Row 1: Meta-Foundations (Waves J & L with >= 9mm inter-box gaps)
+  \node[box] (m1) at (0.0, 4.35)  {\textbf{\texttt{ploke::symplectic\_integrators}}\\\textbf{\texttt{klimax::nonlinear\_rg\_criticality}}\\Yoshida-4, Noether \& Cusp RG};
+  \node[box] (m2) at (5.65, 4.35) {\textbf{\texttt{hermeneia::sheaf\_logic\_topos}}\\\textbf{\texttt{phainein::coalgebra\_bisim}}\\Heyting $\Omega$, LT Modality \& $\nu X$};
+  \node[box] (m3) at (11.3, 4.35) {\textbf{\texttt{ploke::topological\_dirac\_sync}}\\\textbf{\texttt{klimax::geometric\_excess\_hk}}\\Dirac $\mathcal{H}_m$ \& Onsager TSL};
+  \node[box] (m4) at (16.95, 4.35){\textbf{\texttt{hermeneia::cat\_cybernetics}}\\\textbf{\texttt{phainein::fitness\_complexity}}\\Optics, Bellman \& NODF Map};
+
+  % Row 2: Domain Modules (Waves K & M with >= 9mm inter-box gaps)
+  \node[dom] (d1) at (0.0, 0.90)  {\textbf{Goodwin \& Urban Scaling}\\\texttt{economics::symplectic\_cycles}\\\texttt{urban::critical\_scaling\_cities}};
+  \node[dom] (d2) at (5.65, 0.90) {\textbf{Topos Law \& RP10 Streets}\\\texttt{economics::topos\_institutions}\\\texttt{urban::topos\_zoning\_coalgebra}};
+  \node[dom] (d3) at (11.3, 0.90) {\textbf{Payment TSL \& Metro Dirac}\\\texttt{economics::housekeeping\_mkts}\\\texttt{urban::dirac\_urban\_sync}};
+  \node[dom] (d4) at (16.95, 0.90){\textbf{Pricing Optics \& City Fitness}\\\texttt{economics::cybernetic\_pricing}\\\texttt{urban::urban\_fitness\_optics}};
+
+  % Bottom certification bar
+  \node[ver] (v0) at (8.475, -1.10) {\textbf{Unified Certification:} 56 Pure Header-Only C++20 Modules (\texttt{-Werror}) \quad$\longleftrightarrow$\quad 265 SymPy Exact Parity Checks \quad$\longleftrightarrow$\quad 490 Pure-\texttt{Init} Lean 4.36.0 Theorems};
+
+  % Clean non-overlapping vertical & bus arrows
+  \draw[arr] (m1.south) -- (d1.north);
+  \draw[arr] (m2.south) -- (d2.north);
+  \draw[arr] (m3.south) -- (d3.north);
+  \draw[arr] (m4.south) -- (d4.north);
+
+  \draw[arr] ([xshift=1.1cm]m1.south) -- ++(0,-0.55) -| ([xshift=-1.1cm]d3.north);
+  \draw[arr] ([xshift=-1.1cm]m4.south) -- ++(0,-1.15) -| ([xshift=1.1cm]d2.north);
+
+  \draw[arr] (d1.south) -- (d1.south |- v0.north);
+  \draw[arr] (d2.south) -- (d2.south |- v0.north);
+  \draw[arr] (d3.south) -- (d3.south |- v0.north);
+  \draw[arr] (d4.south) -- (d4.south |- v0.north);
+\end{tikzpicture}%
+}
+\caption{Compositional architecture integrating eight pure meta-foundation modules across Waves J and L (top row) into eight algebraic economics and urban physics modules across Waves K and M (middle row) under unified 56-module C++20, 265-check SymPy, and 490-theorem pure-\texttt{Init} Lean 4 certification (bottom bar).}
+\label{fig:arch_jklm}
+\end{figure}

@@ -1,0 +1,98 @@
+\section{Discrete Ricci Curvature and Soft-Matter Defect Conservation}
+\label{sec:ricci}
+
+Systemic risk in financial networks and congestion vulnerability in street networks depend sensitively on local neighborhood overlap and higher-order redundancy around individual links. Two edges connecting vertices of identical degree exhibit radically different structural resilience depending on whether their endpoints share redundant triangular clearing loops or act as sole bridges joining otherwise separated clusters. Discrete Ricci curvature captures this distinction directly on graphs and two-dimensional cell complexes \citep{ollivier2009ricci,forman2003bochner,sandhu2016ricci}.
+
+\subsection{Forman-Ricci Curvature on Graphs and Two-Complexes}
+
+Let $G = (V, E, w_V, w_E)$ denote an undirected weighted graph with positive vertex weights $w_v > 0$ and edge weights $w_e > 0$. Following the combinatorial Bochner-Weitzenbock discretization of \citet{forman2003bochner} and its network adaptation by \citet{samal2018comparative}, the graph Forman-Ricci curvature of an edge $e = \{u, v\}$ is defined by
+\begin{equation}
+  F_{\mathrm{graph}}(e) = w_e \left[ \frac{w_u}{w_e} + \frac{w_v}{w_e}
+    - \sum_{e_u \sim u,\, e_u \ne e} \frac{w_u}{\sqrt{w_e w_{e_u}}}
+    - \sum_{e_v \sim v,\, e_v \ne e} \frac{w_v}{\sqrt{w_e w_{e_v}}} \right].
+  \label{eq:forman_graph}
+\end{equation}
+On unweighted graphs ($w_v = w_e = 1$), Equation~\eqref{eq:forman_graph} simplifies to the exact combinatorial identity $F_{\mathrm{graph}}(e) = 4 - \deg(u) - \deg(v)$. Interior edges of a cycle or path ($\deg(u) = \deg(v) = 2$) remain Forman-flat ($F_{\mathrm{graph}} = 0$), whereas edges joining high-degree hubs carry strictly negative curvature ($F_{\mathrm{graph}} \le -2$ whenever $\deg(u), \deg(v) \ge 3$).
+
+When bilateral financial exposures are stabilized by multilateral clearing houses or triangular mutual-guarantee arrangements, the exposure network lifts naturally to a weighted two-dimensional cell complex $K = (V, E, F, w)$ equipped with two-faces $f \in F$ of positive weight $w_f$. Incorporating incident faces $f \supset e$ and parallel neighbor edges $e' \parallel e$ yields the augmented two-complex Forman-Ricci curvature
+\begin{equation}
+  F_{2\mathrm{D}}(e) = w_e \left[ \sum_{f \supset e} \frac{w_e}{w_f}
+    + \frac{w_u}{w_e} + \frac{w_v}{w_e}
+    - \sum_{e' \parallel e} \left|
+      \sum_{f \supset e, e'} \frac{\sqrt{w_e w_{e'}}}{w_f}
+      - \sum_{x \in e \cap e'} \frac{w_x}{\sqrt{w_e w_{e'}}}
+    \right| \right].
+  \label{eq:forman_2d}
+\end{equation}
+
+\begin{proposition}[Triangular Clearing Lift]
+\label{prop:forman_lift}
+On an unweighted simplicial two-complex, attaching $t \ge 1$ triangular two-faces incident to an edge $e = \{u, v\}$ increases its Forman-Ricci curvature by exactly $+3t$:
+\begin{equation}
+  F_{2\mathrm{D}}(e) = 4 - \deg(u) - \deg(v) + 3t.
+\end{equation}
+In particular, filling a hollow $K_3$ cycle shifts curvature from $0$ to $+3$, and filling all faces of a $K_4$ clique shifts every edge curvature from $-2$ to $+4$.
+\end{proposition}
+
+\begin{proof}
+Each triangle $f = \{u, v, z\}$ incident to $e = \{u, v\}$ contributes $+1$ directly to the face sum $\sum_{f \supset e} 1$. Simultaneously, the two other edges $e_1 = \{u, z\}$ and $e_2 = \{v, z\}$ of $f$ share both a common vertex and the common face $f$ with $e$, so their face and vertex contributions cancel identically inside $|1 - 1| = 0$ in the parallel-edge penalty sum. Each incident triangle therefore adds $+1$ directly and removes $-2$ from the negative penalty sum, yielding a net curvature lift of $+3$ per triangle. Machine-checked proofs appear in theorems \texttt{R05}--\texttt{R07} of \texttt{Noetarium.\allowbreak RicciOptimalTransport}.
+\end{proof}
+
+\input{../figures/fig_tikz02}
+
+\subsection{Exact Bipartite Ollivier-Ricci Curvature and Ricci Flow Surgery}
+
+Whereas Forman-Ricci curvature relies purely on incidence combinatorics, Ollivier-Ricci curvature couples graph metric geometry directly to optimal mass transport \citep{ollivier2009ricci}. Endow $G$ with its all-pairs shortest-path metric $d(x, y)$ derived from edge lengths $w_e > 0$. For idleness parameter $\alpha \in [0, 1)$, assign each vertex $x$ the lazy random-walk measure $\mu_x^\alpha(x) = \alpha$ and $\mu_x^\alpha(y) = (1 - \alpha) c_{xy} / \sum_{z \sim x} c_{xz}$ over neighbors $y \sim x$. The Ollivier-Ricci curvature of edge $e = \{u, v\}$ is
+\begin{equation}
+  \kappa_{\mathrm{OR}}(u, v) = 1 - \frac{W_1(\mu_u^\alpha, \mu_v^\alpha)}{d(u, v)},
+  \label{eq:orc}
+\end{equation}
+where $W_1(\mu_u^\alpha, \mu_v^\alpha) = \min_{\Pi \in \mathcal{U}(\mu_u^\alpha, \mu_v^\alpha)} \sum_{x,y} d(x, y) \Pi_{xy}$ is the exact Earth Mover's distance. Our C++20 implementation in \texttt{ploke::\allowbreak discrete\_ricci} computes $W_1$ exactly via continuous successive shortest augmenting paths on the local bipartite neighborhood support and independently constructs feasible Kantorovich dual potentials $(\phi, \psi)$ verifying strong duality $|\langle d, \Pi^*\rangle - (\langle \psi, \mu_v\rangle - \langle \phi, \mu_u\rangle)| < 10^{-15}$.
+
+\begin{proposition}[Analytical Ollivier-Ricci Benchmarks]
+\label{prop:orc_benchmarks}
+For unit edge weights and zero idleness ($\alpha = 0$), exact Ollivier-Ricci curvature obeys:
+\begin{enumerate}
+  \item On any complete graph $K_n$ ($n \ge 3$), every edge satisfies $\kappa_{\mathrm{OR}} = (n - 2)/(n - 1)$ (giving $\kappa_{\mathrm{OR}} = 2/3$ on $K_4$).
+  \item On a bridge connecting two degree-$3$ star centers (each attached to two leaf vertices), $W_1 = 5/3$ and $\kappa_{\mathrm{OR}} = -2/3$.
+  \item On a barbell graph joining two $K_4$ cliques by a single bridge edge $e_b = \{3, 4\}$, the bridge satisfies $\kappa_{\mathrm{OR}}(e_b) = -1$ whereas non-bridge intra-clique edges satisfy $\kappa_{\mathrm{OR}} = 2/3$.
+\end{enumerate}
+\end{proposition}
+
+Iterating the discrete Ollivier-Ricci flow \citep{ni2019community}
+\begin{equation}
+  w_e^{(t+1)} = \frac{W_{\mathrm{tot}}}{\sum_{e'} \tilde{w}_{e'}^{(t+1)}} \tilde{w}_e^{(t+1)}, \qquad
+  \tilde{w}_e^{(t+1)} = w_e^{(t)} \bigl(1 - \eta \kappa_{\mathrm{OR}}^{(t)}(e)\bigr),
+  \label{eq:ricci_flow}
+\end{equation}
+contracts positively curved intra-cluster edges ($\kappa_{\mathrm{OR}} > 0$) while stretching negatively curved inter-cluster bridges ($\kappa_{\mathrm{OR}} < 0$), automatically amplifying geometric community boundaries as illustrated in Figure~\ref{fig:ricci_defect_mech}(A).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig01_ricci_curvature_defects.pdf}
+\caption{Native engine diagnostics from \texttt{ploke::discrete\_ricci} and \texttt{economics::\allowbreak financial\_\allowbreak curvature}: (a) normalized edge weights along 16 Ricci flow iterations stretch the barbell bridge to $41.23\times$ clique length; (b) exact bipartite $W_1$ Ollivier-Ricci benchmarks match analytical values to machine precision; (c) adding clearing triangles lifts two-complex Forman curvature from $-2.615$ to $+0.154$; (d) a periodic $12 \times 12$ value-phase dipole obeys exact discrete Poincare-Hopf conservation ($\sum q = 0$).}
+\label{fig:plate1_ricci}
+\end{figure}
+
+\subsection{Soft-Matter Topological Defect Winding and Value Vortices}
+
+Spatial arbitrage cycles in economic exchange and orientation singularities in urban street grids carry quantized topological winding charges analogous to vortices in XY magnets and disclinations in nematic liquid crystals \citep{mermin1979topological}. On a periodic $L_x \times L_y$ toroidal lattice $T^2$ carrying a polar price-phase field $\theta_{x,y} \in [-\pi, \pi)$ (or a nematic street-orientation director $\phi_{x,y} \in [-\pi/2, \pi/2)$), the discrete winding charge of plaquette $(x, y)$ is
+\begin{equation}
+  q_{x,y} = \frac{1}{2\pi} \sum_{e \in \partial \square_{x,y}} \operatorname{wrap}(\theta_{\mathrm{head}(e)} - \theta_{\mathrm{tail}(e)}),
+  \label{eq:winding}
+\end{equation}
+taking integer values $q_{x,y} \in \mathbb{Z}$ for polar phases (with $\operatorname{wrap}_{(-\pi, \pi]}$) and half-integer values $q_{x,y} \in \tfrac{1}{2}\mathbb{Z}$ for nematic directors (with $\operatorname{wrap}_{(-\pi/2, \pi/2]}$).
+
+\begin{theorem}[Discrete Toroidal Poincare-Hopf Conservation]
+\label{thm:poincare_hopf}
+For any phase or director configuration on a periodic $L_x \times L_y$ torus $T^2$, the global sum of plaquette topological defect charges vanishes identically:
+\begin{equation}
+  \sum_{x=0}^{L_x - 1} \sum_{y=0}^{L_y - 1} q_{x,y} = 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Every horizontal and vertical lattice edge is shared by exactly two adjacent plaquettes on $T^2$ and traversed in opposite orientations along their respective boundaries, as depicted in Figure~\ref{fig:ricci_defect_mech}(B). Because $\operatorname{wrap}(-\Delta) = -\operatorname{wrap}(\Delta)$ away from the branch cut, each edge jump cancels identically with its opposite traversal in the global sum. Machine-checked toroidal proofs on $2\times 2$ and $3\times 3$ grids are formalized in theorems \texttt{R15}--\texttt{R16}.
+\end{proof}
+
+Figure~\ref{fig:plate1_ricci} displays the live native C++20 outputs across all four diagnostics of \texttt{economics::\allowbreak financial\_curvature}. On the 8-bank barbell network, exact bipartite $W_1$ Ollivier-Ricci identifies the inter-cluster bridge at $\kappa_{\mathrm{OR}} = -1.000$ (duality gap $5.55 \times 10^{-17}$), while 16 steps of Ricci flow widen the bridge-to-clique length ratio to $41.23\times$. Attaching four multilateral clearing triangles elevates mean two-complex Forman curvature linearly from $-34/13 \approx -2.615$ to $+0.154$, crossing into positive curvature. On the $12\times 12$ periodic value-phase lattice, the dipole solver locates one $+1$ vortex and one $-1$ antivortex separated by $5$ lattice units with Coulomb interaction energy $\ln 5 \approx 1.6094$ and exact total charge $0$.

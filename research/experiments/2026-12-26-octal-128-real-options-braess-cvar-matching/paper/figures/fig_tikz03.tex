@@ -1,0 +1,38 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, fill=white, line width=0.6pt, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!80}
+]
+% Panel (A): centered at x=3.40, right edge <= 6.80; divider at x=8.00 (>= 12 mm clearance)
+\node[font=\footnotesize\bfseries] at (3.40, 3.35) {(A) Primal--Dual Coherent CVaR};
+\node[box, minimum width=21mm] (varb) at (1.15, 2.15) {Quantile $\mathrm{VaR}_{0.95}$\\$2\times 0 \to 100$\\Penalizes Merging};
+\node[box, minimum width=21mm, fill=black!3] (cvarb) at (5.65, 2.15) {Coherent $\mathrm{CVaR}_{0.95}$\\$160 \to 103.2$\\Saves $56.8$ ($35.5\%$)};
+\node[box, minimum width=62mm] (dual) at (3.40, 0.35) {Exact Primal--Dual Representation\\$\min_z \bigl\{z + \frac{1}{1-\alpha}\mathbb{E}[(L-z)_+]\bigr\} = \max_{q \in \mathcal{Q}_\alpha}\mathbb{E}_q[L]$};
+
+\draw[arr] (varb.east) -- node[above=2pt, font=\scriptsize] {convexify} (cvarb.west);
+\draw[arr] (varb.south) -- (varb.south |- dual.north);
+\draw[arr] (cvarb.south) -- (cvarb.south |- dual.north);
+\node[font=\scriptsize] at (3.40, -0.68) {Four Artzner coherence axioms exact};
+
+% Vertical divider centered cleanly between Panel (A) and Panel (B)
+\draw[dashed, black!45, line width=0.6pt] (8.00, -0.95) -- (8.00, 3.60);
+
+% Panel (B): centered at x=12.25, left edge >= 9.20 (>= 12 mm clearance)
+\node[font=\footnotesize\bfseries] at (12.25, 3.35) {(B) Knuth--Conway Matching Lattice};
+\node[box, minimum width=27mm, fill=black!3] (dap) at (12.25, 2.50) {Top $\mu_P = \mathrm{DA}_P$\\Prop $1.0$ $\cdot$ Recv $4.0$};
+\node[box, minimum width=22mm] (midl) at (10.35, 1.35) {$\mu_a \vee_P \mu_b$\\Proposer Join};
+\node[box, minimum width=22mm] (midr) at (14.15, 1.35) {$\mu_a \wedge_P \mu_b$\\Receiver Meet};
+\node[box, minimum width=27mm] (dar) at (12.25, 0.20) {Bottom $\mu_R = \mathrm{DA}_R$\\Prop $4.0$ $\cdot$ Recv $1.0$};
+
+\draw[arr] (dap.south west) -- (midl.north);
+\draw[arr] (dap.south east) -- (midr.north);
+\draw[arr] (midl.south) -- (dar.north west);
+\draw[arr] (midr.south) -- (dar.north east);
+\node[font=\scriptsize] at (12.25, -0.68) {10 stables ($4\times 4$); Rural Hospitals $\#4$ ($5\times 4$)};
+\end{tikzpicture}
+\caption{Convex tail-risk duality and order-theoretic matching structure across Wave~AD foundations. Panel~(A) contrasts non-subadditive quantile Value-at-Risk against exact Rockafellar--Uryasev primal--dual Conditional Value-at-Risk satisfying all four Artzner coherence axioms. Panel~(B) depicts the Knuth--Conway distributive lattice spanned between proposer-optimal $\mathrm{DA}_P$ and receiver-optimal $\mathrm{DA}_R$ together with Rural Hospitals unmatched-applicant invariance.}
+\label{fig:mech_cvar_matching}
+\end{figure}

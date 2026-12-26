@@ -1,0 +1,45 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbox/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+               text width=2.80cm, minimum height=0.92cm, inner sep=4pt, font=\scriptsize},
+  rbox/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+               text width=3.55cm, minimum height=0.84cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): CRN Deficiency & Catalytic Majorization
+  \node[font=\footnotesize\bfseries] at (4.0, 4.35) {(A) Stoichiometric Deficiency \& Catalytic Trumping};
+
+  \node[lbox] (crn) at (1.35, 2.45) {\textbf{Reaction Topology}\\$\delta = n - \ell - s$};
+  \node[rbox] (d0) at (6.30, 3.25) {\textbf{Deficiency Zero ($\delta=0$)}\\Unique $c^*$, Energy $\dot{\mathcal{L}} \le 0$};
+  \node[rbox] (d1) at (6.30, 1.65) {\textbf{Deficiency One ($\delta=1$)}\\Schl\"ogl Bistability ($1 / 3 / 5$)};
+
+  \draw[arr] (crn.east) -- ++(0.60,0) |- (d0.west);
+  \draw[arr] (crn.east) -- ++(0.60,0) |- (d1.west);
+
+  \node[align=center, font=\scriptsize] at (4.0, 0.25)
+    {Catalytic majorization: $x \not\prec y$ directly, yet $x \otimes c \prec y \otimes c$ holds;\\[3pt]
+     Petz transpose equality: $\Delta D_{\mathrm{KL}} = D_{\mathrm{KL}}(\rho \,\|\, \mathcal{R}(T\rho))$ on block merges.};
+
+  % Clean vertical separator
+  \draw[black!35, dashed, line width=0.7pt] (8.85, -0.35) -- (8.85, 4.55);
+
+  % Right Panel (B): Game Hodge & Discrete Yamabe Geometry
+  \node[font=\footnotesize\bfseries] at (13.65, 4.35) {(B) Game Hodge Dynamics \& Yamabe Equalization};
+
+  \node[lbox] (gm) at (10.95, 2.45) {\textbf{Strategic Flow}\\$d = d_{\mathrm{pot}} \oplus d_{\mathrm{harm}}$};
+  \node[rbox] (symp) at (15.95, 3.25) {\textbf{Symplectic vs.\ OGDA}\\Exact $H_{\mathrm{mod}}$ vs.\ Nash $\rho < 1$};
+  \node[rbox] (yam) at (15.95, 1.65) {\textbf{Yamabe \& Bochner}\\Uniform $K_i$, Fiedler $+56\%$};
+
+  \draw[arr] (gm.east) -- ++(0.60,0) |- (symp.west);
+  \draw[arr] (gm.east) -- ++(0.60,0) |- (yam.west);
+
+  \node[align=center, font=\scriptsize] at (13.65, 0.25)
+    {Explicit GDA expands $r_{t+1}^2 = (1+\eta^2 a^2) r_t^2$; OGDA contracts;\\[3pt]
+     Bochner vanishing certifies $\Delta_1(K_4) = 4 I_6$ ($\beta_1 = 0$) vs.\ $\beta_1(C_4) = 1$.};
+\end{tikzpicture}%
+}
+\caption{Mechanism diagram for stoichiometric reaction thermodynamics, catalytic majorization, strategic Hodge decomposition, and discrete Yamabe geometry. Panel~(A) contrasts deficiency-zero Lyapunov stability against deficiency-one autocatalytic bistability alongside catalytic trumping and Petz coarse-graining recovery. Panel~(B) depicts orthogonal potential-harmonic splitting, symplectic versus optimistic saddle dynamics, and Bochner-Yamabe spatial equalization.}
+\label{fig:mech_crn_hodge}
+\end{figure}

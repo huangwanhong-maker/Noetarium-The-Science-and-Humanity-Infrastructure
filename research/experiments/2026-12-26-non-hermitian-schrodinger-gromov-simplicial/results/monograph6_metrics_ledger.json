@@ -1,0 +1,39 @@
+{
+  "gromov_gw": {
+    "c4_delta": 1,
+    "gw2_c4_p4_dist": 0.7071067811865476,
+    "gw2_c4_p4_sq": 0.5,
+    "gw2_ring6_cut": 1.1547005383792515,
+    "gw2_ring_vs_tree": 0.97182531580755,
+    "gw_isometry_err": 0,
+    "p4_delta": 0,
+    "ring6_delta": 1,
+    "tree6_delta": 0
+  },
+  "non_hermitian_bridges": {
+    "arterial_piling": 0.9468021075794092,
+    "boundary_skin_weight": 0.9914469605588236,
+    "liquidity_kl_bridge": 0.31457990561778,
+    "liquidity_kl_gain": 0.0003911738760761785,
+    "obc_eigen_err": 1.0436096431476471e-14,
+    "obc_radius": 2.0180646707702246,
+    "pbc_ellipse_area": 9.047786842338605,
+    "pbc_radius": 2.4,
+    "pt_discriminant": 0.64,
+    "similarity_err": 2.220446049250313e-16,
+    "urban_kl_bridge": 0.4994296367380428,
+    "urban_kl_gain": 0.0016082257644844389,
+    "urban_natural_kl": 0,
+    "winding": -1
+  },
+  "simplicial_condorcet": {
+    "adoption_jump_size": 0.4729537233052701,
+    "adoption_sn_beta1": 0.19473319220205498,
+    "condorcet_w1": 1,
+    "crisis_bistab_width": 1,
+    "crisis_jump_size": 0.5,
+    "crisis_ode_err": 1.1102230246251565e-16,
+    "crisis_sn_beta1": 0,
+    "double_cover_chi": 2
+  }
+}

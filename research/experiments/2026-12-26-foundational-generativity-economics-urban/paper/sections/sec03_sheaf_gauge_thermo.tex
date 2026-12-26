@@ -1,0 +1,51 @@
+\section{Domain-Neutral Foundations in Sheaf Cohomology and Non-Equilibrium Physics}
+
+Realizing algebraic and physical formalisms across economics, markets, and urban science requires three domain-neutral foundational engines below the domain tier: cellular sheaf cohomology paired with non-Abelian lattice gauge and Hodge-Dirac spectral operators (\texttt{ploke::sheaf\_gauge}), discrete two-gauge crossed modules paired with Temperley-Lieb and Artin braid functionals (\texttt{ploke::higher\_gauge}), and non-equilibrium Schnakenberg-TUR-MaxCal-PID thermodynamics (\texttt{klimax::stochastic\_thermo}).
+
+\subsection{Cellular Sheaf Cohomology and Robinson Consistency Radii}
+
+Let $G = (V, E)$ be an oriented graph or $1$-skeleton of a cellular $2$-complex. A cellular sheaf $\mathcal{F}$ assigns a real vector space stalk $\mathcal{F}(v) = \mathbb{R}^{d_v}$ to every vertex, a stalk $\mathcal{F}(e) = \mathbb{R}^{d_e}$ with positive weight $w_e > 0$ to every edge, and linear restriction maps $F_{u \triangleleft e} : \mathbb{R}^{d_u} \to \mathbb{R}^{d_e}$ and $F_{v \triangleleft e} : \mathbb{R}^{d_v} \to \mathbb{R}^{d_e}$ \citep{hansen2019}. The weighted $0$-coboundary operator $\delta_0 : \bigoplus_v \mathbb{R}^{d_v} \to \bigoplus_e \mathbb{R}^{d_e}$ acts on a $0$-cochain $x = (x_v)$ by
+\begin{equation}
+  (\delta_0 x)_e = \sqrt{w_e}\,\bigl(F_{v \triangleleft e} x_v - F_{u \triangleleft e} x_u\bigr), \qquad L_{\mathcal{F}} = \delta_0^\top \delta_0.
+\end{equation}
+The symmetric positive-semidefinite sheaf Laplacian $L_{\mathcal{F}}$ defines the Dirichlet disagreement energy $\mathcal{E}_{\mathcal{F}}(x) = x^\top L_{\mathcal{F}} x = \|\delta_0 x\|_2^2 \ge 0$. Its kernel $\ker L_{\mathcal{F}} = H^0(\mathcal{F})$ enumerates all globally consistent sections satisfying every local edge constraint simultaneously, while $\dim H^1(\mathcal{F}) = \sum_e d_e - \operatorname{rank}(\delta_0)$ quantifies irreconcilable cohomological frustration. Under harmonic sheaf diffusion $\dot{x} = -L_{\mathcal{F}} x$, disagreement decays monotonically toward the orthogonal projection $\Pi_{H^0}(x_0)$, whose Euclidean distance $r_{\mathrm{Rob}}(x_0) = \|x_0 - \Pi_{H^0}(x_0)\|_2$ defines the Robinson consistency radius \citep{robinson2014}. On a twisted $\mathbb{Z}_2$ three-cycle where one edge reverses sign ($x_1 = x_0$, $x_2 = x_1$, $-x_0 = x_2$), only the trivial section survives ($\dim H^0 = 0$, Theorem V25), establishing a rigorous algebraic obstruction to consensus even on a fully connected graph.
+
+\subsection{Non-Abelian Lattice Gauge Connections and Hodge-Dirac Spectral Operators}
+
+Assigning an invertible matrix link variable $U_e \in GL(k, \mathbb{R})$ to each oriented edge $e = (u, v)$ defines a discrete non-Abelian lattice gauge field. Under an arbitrary local basis or unit transformation $g_v \in GL(k, \mathbb{R})$ at every vertex, link variables transform covariantly via $U'_e = g_v U_e g_u^{-1}$. Along any closed oriented walk $\gamma = (e_1^{\sigma_1}, \dots, e_m^{\sigma_m})$ based at vertex $v_0$, the path-ordered holonomy $\mathcal{W}(\gamma) = U_{e_m}^{\sigma_m} \cdots U_{e_1}^{\sigma_1}$ transforms by basepoint conjugation $\mathcal{W}'(\gamma) = g_{v_0} \mathcal{W}(\gamma) g_{v_0}^{-1}$. Consequently, both the Wilson loop trace $\operatorname{Tr}(\mathcal{W}(\gamma))$ and the determinant $\det \mathcal{W}(\gamma)$ are exact $GL(k, \mathbb{R})$ gauge invariants (Theorems V04--V07), while the Frobenius curvature $\|\mathcal{W}(\gamma) - I_k\|_F$ is invariant under every orthogonal $SO(k)$ gauge transformation.
+
+Two exact spectral companions live alongside the gauge engine in \texttt{ploke::sheaf\_gauge}. First, on any cellular $2$-complex with incidence matrices $B_1 \in \mathbb{R}^{V \times E}$ and $B_2 \in \mathbb{R}^{E \times F}$ satisfying $B_1 B_2 = 0$, the symmetric simplicial Hodge-Dirac operator
+\begin{equation}
+  \mathcal{D} = \begin{pmatrix} 0 & B_1 & 0 \\ B_1^\top & 0 & B_2 \\ 0 & B_2^\top & 0 \end{pmatrix}
+  \quad\text{satisfies}\quad
+  \mathcal{D}^2 = \operatorname{diag}(L_0, L_1, L_2)
+\end{equation}
+identically, where $L_0 = B_1 B_1^\top$, $L_1 = B_1^\top B_1 + B_2 B_2^\top$, and $L_2 = B_2^\top B_2$ encode exact Betti numbers $\beta_k = \dim \ker L_k$. Second, dual-place Arithmetic Tensor Field auditing evaluates integer clearing or incidence matrices simultaneously over $\mathbb{R}$ and finite prime fields $\mathbb{F}_p$ ($p \in \{2,3,5,7,11,13\}$), exposing prime-place singularities where $\det_{\mathbb{R}}(A) \neq 0$ coexists with $\det_{\mathbb{F}_p}(A) \equiv 0 \pmod{p}$ (Theorems V28--V29).
+
+\subsection{Discrete Two-Gauge Crossed Modules and Temperley-Lieb Braid Functionals}
+
+Higher-dimensional interactions on $2$-complexes attach surface transport variables $h_f \in H$ to $2$-cells alongside edge variables $U_e \in G$ within a crossed module $(G, H, t, \alpha)$ \citep{baez2005}. In the matrix realization $G = H = GL(k, \mathbb{R})$ with $t(h) = h$ and conjugation action $\alpha_g(h) = g h g^{-1}$, both Peiffer identities hold exactly:
+\begin{equation}
+  t(\alpha_g(h)) = g\,t(h)\,g^{-1}, \qquad \alpha_{t(h)}(h') = h\,h'\,h^{-1}.
+\end{equation}
+The face fake curvature $\mathcal{F}_f = t(h_f)^{-1}\mathcal{W}(\partial f)$ measures mismatch between surface transport and boundary holonomy; vanishing fake curvature ($\mathcal{F}_f = I_k$) guarantees reparametrization-invariant surface composition, while vertex gauge transformations $h'_f = g_{v_0} h_f g_{v_0}^{-1}$ leave $\operatorname{Tr}(\mathcal{F}_f)$ exactly invariant (Theorems V11--V13).
+
+For ordered historical transitions on three strands, \texttt{ploke::higher\_gauge} realizes both the two-dimensional irreducible Temperley-Lieb algebra $TL_3(\delta)$ generated by
+\begin{equation}
+  U_1 = \begin{pmatrix} \delta & 1 \\ 0 & 0 \end{pmatrix}, \qquad
+  U_2 = \begin{pmatrix} 0 & 0 \\ 1 & \delta \end{pmatrix}, \qquad
+  \delta = -(A^2 + A^{-2}),
+\end{equation}
+satisfying $U_i^2 = \delta U_i$ and $U_1 U_2 U_1 = U_1$ (Theorems V18--V21), and the Kauffman bracket braid matrices $R_i = A I + A^{-1} U_i$ satisfying the Artin Yang-Baxter equation $R_1 R_2 R_1 = R_2 R_1 R_2$ \citep{kauffman1987}. Under the reduced homological representation $B_1 = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$, $B_2 = \bigl(\begin{smallmatrix} 1 & 0 \\ -1 & 1 \end{smallmatrix}\bigr)$ in $SL(2, \mathbb{Z})$, the pseudo-Anosov braid word $\sigma_1 \sigma_2^{-1}$ maps to $\bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$ with trace $3$, spectral radius $\rho = \phi^2 = (3+\sqrt{5})/2$, and exact topological mixing entropy $h_{\mathrm{top}} = \ln \rho = 2\ln\phi \approx 0.962424$ \citep{boyland2000}, whereas commuting parabolic words such as $\sigma_1^2$ have trace $2$ and zero topological entropy (Theorems V14--V17).
+
+\subsection{Schnakenberg Network Thermodynamics and Multivariate Information Decomposition}
+
+On an irreducible continuous-time Markov jump network with transition rates $W_{ij} \ge 0$ and stationary distribution $\pi$, directed probability fluxes $n_{ij} = \pi_i W_{ij}$ yield net currents $J_{ij} = n_{ij} - n_{ji}$ and total entropy production rate \citep{schnakenberg1976,seifert2012}
+\begin{equation}
+  \sigma = \frac{1}{2}\sum_{i \neq j} (n_{ij} - n_{ji}) \ln\frac{n_{ij}}{n_{ji}} = \sum_{\gamma} J_\gamma \mathcal{A}(\gamma) \ge 0,
+\end{equation}
+where the cycle affinity $\mathcal{A}(\gamma) = \ln\prod_{(u\to v)\in\gamma} (W_{uv}/W_{vu})$ is independent of $\pi$ and vanishes for all fundamental cycles if and only if detailed balance holds. On a homogeneous driven $N$-state ring with forward and backward rates $k_+, k_- > 0$, exact stationary current $\langle J \rangle = (k_+ - k_-)/N$, variance rate $V_J = (k_+ + k_-)/N^2$, and entropy production $\sigma = (k_+ - k_-)\ln(k_+/k_-)$ satisfy the Thermodynamic Uncertainty Relation \citep{barato2015,gingrich2016}
+\begin{equation}
+  \mathcal{Q} = \frac{V_J}{\langle J \rangle^2}\,\sigma = \frac{k_+ + k_-}{k_+ - k_-}\,\ln\frac{k_+}{k_-} \ge 2,
+\end{equation}
+providing a model-free lower bound $\Sigma_{\min} = 2\langle J \rangle^2 / V_J \le \sigma$ on unobserved dissipation directly from current fluctuations. Alongside Schnakenberg-TUR diagnostics, \texttt{klimax::stochastic\_thermo} implements numerically stable Jarzynski free-energy estimation $\Delta F = -\beta^{-1}\ln\langle e^{-\beta W}\rangle$ obeying $W_{\mathrm{diss}} = \langle W \rangle - \Delta F \ge 0$ \citep{jarzynski1997,crooks1999}, Maximum Caliber rate tilting, Fisher-Rao simplex geodesics $d_{\mathrm{FR}}(p, q) = 2\arccos\sum_i \sqrt{p_i q_i}$, Blahut-Arimoto rate-distortion optimization, and exact Williams-Beer Partial Information Decomposition $I(X_1, X_2; Y) = R + U_1 + U_2 + S$ \citep{williams2010}, cleanly separating pure XOR synergy ($S = 1$ bit, $R = 0$) from pure COPY redundancy ($R = 1$ bit, $S = 0$).

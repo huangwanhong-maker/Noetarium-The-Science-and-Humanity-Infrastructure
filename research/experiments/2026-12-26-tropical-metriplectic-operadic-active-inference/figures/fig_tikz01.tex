@@ -1,0 +1,46 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=4.65cm, minimum height=1.28cm, inner sep=5pt, font=\scriptsize},
+  dom/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+              minimum width=4.65cm, minimum height=1.28cm, inner sep=5pt, font=\scriptsize},
+  ver/.style={draw=black!80, dashed, rounded corners=2pt, fill=black!2, align=center,
+              minimum width=21.6cm, minimum height=0.88cm, inner sep=6pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!75, line width=0.8pt}
+]
+  % Row 1: Meta-Foundations (Waves F & H grouped into 4 pillars with >= 9mm inter-box gaps)
+  \node[box] (m1) at (0.0, 4.35)  {\textbf{\texttt{ploke::tropical\_geometry}}\\\textbf{\texttt{ploke::persistent\_hodge}}\\Max-Plus Karp \& $\Delta_1^{s,t}$};
+  \node[box] (m2) at (5.65, 4.35) {\textbf{\texttt{klimax::metriplectic\_phs}}\\\textbf{\texttt{klimax::stochastic\_control}}\\GENERIC, PHS \& DARE LQR};
+  \node[box] (m3) at (11.3, 4.35) {\textbf{\texttt{hermeneia::causal\_quantum}}\\\textbf{\texttt{hermeneia::operadic\_choice}}\\EWL, Pearl \texttt{do()} \& VCG};
+  \node[box] (m4) at (16.95, 4.35){\textbf{\texttt{phainein::info\_geometry}}\\\textbf{\texttt{ploke::tensor\_networks}}\\Amari VFE \& 1D MPS/Ising};
+
+  % Row 2: Domain Modules (Waves G & I with generous inter-box separation)
+  \node[dom] (d1) at (0.0, 0.90)  {\textbf{Tropical Auctions \& Metro}\\\texttt{economics::tropical\_auctions}\\\texttt{urban::tropical\_transit\_phs}};
+  \node[dom] (d2) at (5.65, 0.90) {\textbf{Metriplectic Macro \& PHS}\\\texttt{economics::metriplectic\_macro}\\\texttt{urban::active\_inference\_city}};
+  \node[dom] (d3) at (11.3, 0.90) {\textbf{Causal \& Operadic Cities}\\\texttt{urban::persistent\_urban\_causal}\\\texttt{urban::operadic\_governance}};
+  \node[dom] (d4) at (16.95, 0.90){\textbf{Active-Inf \& Tensor Markets}\\\texttt{economics::active\_inf\_markets}\\\texttt{economics::tensor\_contagion}};
+
+  % Bottom certification bar
+  \node[ver] (v0) at (8.475, -1.10) {\textbf{Unified Certification:} 40 Pure Header-Only C++20 Modules (\texttt{-Werror}) \quad$\longleftrightarrow$\quad 185 SymPy Exact Parity Checks \quad$\longleftrightarrow$\quad 350 Pure-\texttt{Init} Lean 4.36.0 Theorems};
+
+  % Clean non-colliding orthogonal arrows across y in [1.7, 3.6]
+  \draw[arr] ([xshift=-0.75cm]m1.south) -- ([xshift=-0.75cm]d1.north);
+  \draw[arr] ([xshift=0.75cm]m1.south) -- ++(0,-0.45) -| ([xshift=-0.85cm]d3.north);
+  \draw[arr] ([xshift=-0.75cm]m2.south) -- ([xshift=-0.75cm]d2.north);
+  \draw[arr] ([xshift=0.75cm]m2.south) -- ++(0,-0.90) -| ([xshift=-0.75cm]d4.north);
+  \draw[arr] ([xshift=0.0cm]m3.south) -- ([xshift=0.0cm]d3.north);
+  \draw[arr] ([xshift=-0.85cm]m3.south) -- ++(0,-1.35) -| ([xshift=0.75cm]d1.north);
+  \draw[arr] ([xshift=0.75cm]m4.south) -- ([xshift=0.75cm]d4.north);
+  \draw[arr] ([xshift=-0.75cm]m4.south) -- ++(0,-1.75) -| ([xshift=0.75cm]d2.north);
+
+  \draw[arr] (d1.south) -- (d1.south |- v0.north);
+  \draw[arr] (d2.south) -- (d2.south |- v0.north);
+  \draw[arr] (d3.south) -- (d3.south |- v0.north);
+  \draw[arr] (d4.south) -- (d4.south |- v0.north);
+\end{tikzpicture}%
+}
+\caption{Compositional architecture integrating eight pure meta-foundation modules (top row) into eight algebraic economics and urban physics modules (middle row) under unified 40-module C++20, 185-check SymPy, and 350-theorem pure-\texttt{Init} Lean 4 certification (bottom bar).}
+\label{fig:trilogy_arch}
+\end{figure}

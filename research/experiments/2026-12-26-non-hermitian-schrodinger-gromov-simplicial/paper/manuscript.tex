@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.08cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\definecolor{limf_pink}{HTML}{983765}
+\usepackage[colorlinks=true,citecolor=limf_pink,linkcolor=black,urlcolor=limf_pink]{hyperref}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{2}
+\setlength{\textfloatsep}{6.5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\bibsep}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\pagestyle{plain}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Non-Hermitian Skin Transport and Simplicial Network Geometry in Economic and Urban Systems}}
+\author{Wanhong Huang\\
+\small\texttt{huangwanhong@serendip.ngo}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Non-reciprocal supply chains, asymmetric metropolitan traffic corridors, dynamic spatial redistribution problems, hierarchical transit networks, collective voting cycles, and multi-party financial or behavioral contagions exhibit dramatic boundary localization, entropic path-space optimality, non-Euclidean hyperbolicity, non-orientable topological obstructions, and discontinuous first-order tipping transitions. Conventional equilibrium and diffusion models routinely rely on reciprocal symmetric Laplacians, static coordinate-dependent distance indices, orientable preference assumptions, and purely pairwise contagion dynamics that miss sudden explosive bifurcations. This study synthesizes four foundational mathematical-physics and algebraic-topology frameworks into a compositional, machine-verified computational architecture: non-Hermitian Hatano-Nelson asymmetric transport with imaginary-gauge similarity, bulk-boundary spectral winding, and parity-time exceptional points; discrete graph Schrodinger bridges solving minimum-relative-entropy dynamic interpolation via Fortet-Sinkhorn potentials and Chapman-Kolmogorov propagation; exact four-point Gromov hyperbolicity paired with coordinate-free Gromov-Wasserstein metric-measure distortion; and non-orientable Condorcet preference surface topology characterized by the first Stiefel-Whitney cocycle alongside higher-order simplicial contagion exhibiting exact saddle-node hysteresis below pairwise epidemic thresholds. Realizing these formalisms across asymmetric supply chains, interbank clearing hubs, explosive financial crises, diurnal urban mobility redistribution, one-way arterial corridors, metropolitan transit vulnerability, and neighborhood technology adoption reveals universal exact identities governing boundary accumulation, structural network criticality, and abrupt systemic collapse. Every core spectral, geometric, topological, and bifurcation theorem is proved analytically and independently certified through exact symbolic parity checks and machine-checked formal proofs.
+\end{abstract}
+
+\paragraph{License.}
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0; \url{https://creativecommons.org/licenses/by-nc/4.0/}).
+
+\paragraph{AI Disclosure Statement.}
+Autonomous multi-agent language-model engineering and formalization workflows assisted the software realization, proof mechanization, empirical plate preparation, and editorial drafting of this manuscript. Every mathematical claim, algebraic identity, and numerical value is bound directly to deterministic verification binaries, independent symbolic parity suites, and machine-checked proof libraries in the companion archive; sole scholarly and interpretive responsibility rests with the human author.
+
+\input{sections/sec01_introduction}
+\input{sections/sec02_nonhermitian_bridge}
+\input{sections/sec03_gromov_gw}
+\input{sections/sec04_condorcet_simplicial}
+\input{sections/sec05_verification_atlas}
+\input{sections/sec06_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

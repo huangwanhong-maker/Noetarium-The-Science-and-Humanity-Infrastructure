@@ -1,0 +1,37 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, fill=white, line width=0.6pt, inner sep=4pt, minimum height=9.5mm},
+  pillar/.style={box, minimum width=30mm, fill=black!3},
+  domnode/.style={box, minimum width=30mm},
+  cert/.style={box, minimum width=38mm, fill=black!2},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!80}
+]
+\node[pillar] (p1) at (0.0, 2.35) {\textbf{\texttt{ploke}}\\OD Hodge Mobility\\Potential Landscapes};
+\node[pillar] (p2) at (4.0, 2.35) {\textbf{\texttt{klimax}}\\Onsager--Casimir\\Prigogine Min-EP};
+\node[pillar] (p3) at (8.0, 2.35) {\textbf{\texttt{phainein}}\\Martingale FTAP\\Doob Stopping};
+\node[pillar] (p4) at (12.0, 2.35) {\textbf{\texttt{hermeneia}}\\Shapley \& Core\\Schmeidler Nucleolus};
+
+\node[domnode] (d1) at (0.0, 0.55) {\textbf{Tokyo OD}\\Hodge Shift\\Room 69};
+\node[domnode] (d2) at (4.0, 0.55) {\textbf{Macro}\\Onsager Flow\\Room 70};
+\node[domnode] (d3) at (8.0, 0.55) {\textbf{Asset}\\FTAP Pricing\\Room 71};
+\node[domnode] (d4) at (12.0, 0.55) {\textbf{Municipal}\\Cost Sharing\\Room 72};
+
+\node[cert] (c1) at (1.1, -1.25) {\textbf{Lean 4.36.0 Pure \texttt{Init}}\\38 Libs $\cdot$ 1,300 Theorems};
+\node[cert] (c2) at (6.0, -1.25) {\textbf{SymPy Exact Parity}\\705 Independent Checks};
+\node[cert] (c3) at (10.9, -1.25) {\textbf{Zero-CDN Workbench}\\72 Rooms $\cdot$ 144 Modules};
+
+\draw[arr] (p1) -- (d1);
+\draw[arr] (p2) -- (d2);
+\draw[arr] (p3) -- (d3);
+\draw[arr] (p4) -- (d4);
+
+\draw[arr] (d1.south) -- ++(0,-0.28) -| (c1.north);
+\draw[arr] (d2.south) -- ++(0,-0.28) -| (c2.north);
+\draw[arr] (d3.south) -- ++(0,-0.28) -| (c2.north);
+\draw[arr] (d4.south) -- ++(0,-0.28) -| (c3.north);
+\end{tikzpicture}
+\caption{Symmetric 144-module ($12^2$) compositional architecture crowning four Wave~AH domain-neutral meta-foundations (top row), four Wave~AI urban and economic realizations (middle row), and deterministic triple certification spanning 38 standalone pure-\texttt{Init} Lean~4.36.0 libraries (1,300 theorems), 705 SymPy parity checks, and 72 zero-CDN browser rooms (bottom row).}
+\label{fig:arch_gross144}
+\end{figure}

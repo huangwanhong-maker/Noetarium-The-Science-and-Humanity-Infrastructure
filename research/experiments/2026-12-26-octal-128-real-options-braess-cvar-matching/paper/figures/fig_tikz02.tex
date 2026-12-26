@@ -1,0 +1,36 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, fill=white, line width=0.6pt, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!80}
+]
+% Panel (A): centered at x=3.40, right edge <= 6.65; divider at x=7.85 (>= 12 mm clearance)
+\node[font=\footnotesize\bfseries] at (3.40, 3.35) {(A) Real Options \& Snell Envelope};
+\node[box, minimum width=21mm] (wait) at (1.20, 2.00) {Continuation\\$F(X)=A X^{\beta_1}$\\($X < X^*$)};
+\node[box, minimum width=21mm, fill=black!3] (stop) at (5.60, 2.00) {Exercise Region\\$F(X)=X-I$\\($X \ge X^*$)};
+\node[box, minimum width=62mm] (snell) at (3.40, 0.30) {Discrete Binomial Snell Envelope\\$U_t = \max\bigl(g(S_t),\,(1+r_f)^{-1}\mathbb{E}^{\mathbb{Q}}[U_{t+1}\mid\mathcal{F}_t]\bigr)$};
+
+\draw[arr] (wait.east) -- node[above=2pt, font=\scriptsize, align=center] {$X^*$\\$=\frac{\beta_1}{\beta_1-1}I$} (stop.west);
+\draw[arr] (wait.south) -- (wait.south |- snell.north);
+\draw[arr] (stop.south) -- (stop.south |- snell.north);
+\node[font=\scriptsize] at (3.40, -0.60) {Value matching \& smooth pasting ($X^*=2I$)};
+
+% Vertical divider centered cleanly between Panel (A) and Panel (B)
+\draw[dashed, black!45, line width=0.6pt] (7.85, -0.85) -- (7.85, 3.60);
+
+% Panel (B): centered at x=12.15, left edge >= 9.00 (>= 11 mm clearance)
+\node[font=\footnotesize\bfseries] at (12.15, 3.35) {(B) Rayleigh Gain vs. Braess Loss};
+\node[box, minimum width=23mm] (ray) at (10.15, 2.00) {Passive Resistor\\$\sum w_e R_{\mathrm{eff}}=n-1$\\$R_{st}: 0.75 \to 0.70$};
+\node[box, minimum width=23mm, fill=black!3] (bra) at (14.15, 2.00) {Selfish Wardrop\\Zero-Cost Shortcut\\$T: 1.50 \to 2.00$};
+\node[box, minimum width=62mm] (pig) at (12.15, 0.30) {Pigouvian Marginal-Cost Toll Cure\\$\tau_e(x) = x_e \ell_e'(x_e) \implies T_{\mathrm{Pigou}} = 1.50,\; x_{\mathrm{sc}} = 0$};
+
+\draw[arr] (ray.east) -- node[above=2pt, font=\scriptsize] {vs.} (bra.west);
+\draw[arr] (ray.south) -- (ray.south |- pig.north);
+\draw[arr] (bra.south) -- (bra.south |- pig.north);
+\node[font=\scriptsize] at (12.15, -0.60) {Adding capacity lowers $R_{\mathrm{eff}}$ yet gives $\mathrm{PoA}=4/3$};
+\end{tikzpicture}
+\caption{Mechanism contrast across Wave~AD dynamical and network transport laws. Panel~(A) illustrates the Dixit--Pindyck free boundary joining continuation and immediate exercise via value matching and smooth pasting alongside the discrete binomial Snell supermartingale envelope. Panel~(B) contrasts passive Rayleigh resistance reduction under link insertion against selfish Wardrop Braess degradation and its marginal-cost Pigouvian toll cure.}
+\label{fig:mech_realopt_braess}
+\end{figure}

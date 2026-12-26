@@ -1,0 +1,39 @@
+\section{Non-Hermitian Skin Transport and Graph Schrodinger Bridges}
+\label{sec:nonhermitian_bridge}
+
+Asymmetric value transport across tiered supply chains and one-way rush-hour flows along metropolitan arterials obey non-reciprocal linear operators, whereas optimal liquidity steering and diurnal urban density redistribution require minimizing path-space relative entropy relative to a reference Markov process. Composing {\small\texttt{ploke::\allowbreak non\_\allowbreak hermitian\_\allowbreak skin}} with {\small\texttt{klimax::\allowbreak schrodinger\_\allowbreak bridges}} inside {\small\texttt{economics::\allowbreak non\_\allowbreak hermitian\_\allowbreak supply\_\allowbreak chains}} and {\small\texttt{urban::\allowbreak schrodinger\_\allowbreak urban\_\allowbreak flows}} certifies both boundary accumulation and entropic bridge optimality to machine precision.
+
+\subsection{Hatano-Nelson Imaginary-Gauge Similarity and Spectral Winding}
+
+Consider an $N$-site open-boundary Hatano-Nelson chain $H_{\mathrm{OBC}}$ with rightward transfer rate $t_R > 0$ and leftward rate $t_L > 0$ ($H_{j+1, j} = t_R$, $H_{j, j+1} = t_L$) \citep{hatano1996localization}. Applying the diagonal imaginary-gauge similarity matrix $S = \mathrm{diag}(1, r, r^2, \dots, r^{N-1})$ with $r = \sqrt{t_R / t_L}$ maps $H_{\mathrm{OBC}}$ onto a strictly symmetric Hermitian tridiagonal chain with uniform off-diagonal coupling $\sqrt{t_R t_L}$, proving that all $N$ open-boundary eigenvalues remain purely real, $E_m^{\mathrm{OBC}} = 2\sqrt{t_R t_L}\cos(m\pi / (N + 1))$, while every right eigenvector collapses exponentially onto one open boundary as $\psi_m(j) \propto r^j \sin(m\pi(j+1)/(N+1))$.
+
+\begin{theorem}[Bulk-Boundary Spectral Winding Gap and PT Exceptional Points]
+\label{thm:hatano_nelson_pt}
+For every strictly positive hopping pair $(t_R, t_L)$, the periodic-boundary Bloch spectrum $E(k) = (t_R + t_L)\cos k + i(t_L - t_R)\sin k$ encloses ellipse area $\pi |t_R^2 - t_L^2|$ and exceeds the open-boundary spectral bound $2\sqrt{t_R t_L}$ by the exact algebraic identity
+\begin{equation}
+  (t_R + t_L)^2 - 4 t_R t_L = (t_R - t_L)^2 \ge 0,
+  \label{eq:obc_pbc_gap}
+\end{equation}
+strictly positive if and only if $t_R \neq t_L$, where the origin winding number $W(0) = -\mathrm{sgn}(t_R - t_L)$ certifies the non-Hermitian skin effect. For a two-node $\mathcal{PT}$-symmetric gain-loss dimer $H_{\mathrm{PT}} = \bigl(\begin{smallmatrix} i\gamma & g \\ g & -i\gamma \end{smallmatrix}\bigr)$, eigenvalues $\lambda_\pm = \pm\sqrt{g^2 - \gamma^2}$ remain real for $|\gamma| < g$, coalesce into a nilpotent exceptional point at $|\gamma| = g$, and split into conjugate growth-decay modes for $|\gamma| > g$.
+\end{theorem}
+
+\begin{proof}
+Direct expansion of $(t_R + t_L)^2 - 4t_R t_L$ produces $(t_R - t_L)^2$, vanishing strictly at reciprocity $t_R = t_L$ (theorems \texttt{N01}--\texttt{N14} of \texttt{Non\allowbreak Hermitian\allowbreak Bridge}). Writing $t_R = a^2$ and $t_L = b^2$ verifies exact imaginary-gauge symmetrization $(S^{-1} H_{\mathrm{OBC}} S)_{j+1, j} = (S^{-1} H_{\mathrm{OBC}} S)_{j, j+1} = ab$ (\texttt{N01}). For $H_{\mathrm{PT}}$, the discriminant $g^2 - \gamma^2 = (g - \gamma)(g + \gamma)$ changes sign strictly at $\gamma = g > 0$ (\texttt{N15}--\texttt{N23}).
+\end{proof}
+
+\input{../figures/fig_tikz02}
+
+On a 12-tier asymmetric supply chain ($t_R = 1.80, t_L = 0.60$) and a 10-segment one-way urban arterial ($1.60$ vs. $0.70$), imaginary-gauge similarity error and explicit eigenvector residuals vanish below $10^{-14}$, origin winding equals $W = -1$, and more than $95\%$ ($90\%$ urban) of fundamental mode weight piles onto the downstream boundary, whereas the reciprocal baseline splits weight symmetrically at $50\%$ (Figure~\ref{fig:plate1_skin_bridge}(a)--(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig01_nonhermitian_bridges.pdf}
+\caption{Empirical evaluation of non-Hermitian skin transport and dynamic graph Schrodinger bridges: (a) asymmetric supply-chain hopping concentrates $>95\%$ mode density on the downstream boundary versus symmetric reciprocal standing waves; (b) $\mathcal{PT}$-symmetric dimer transitions sharply from real unbroken splitting through the exceptional point $\gamma = g = 1$ into broken imaginary growth; (c) interbank clearing Schrodinger bridge transports liquidity smoothly from Hub 0 to Hub 2; (d) urban graph Schrodinger bridge interpolates morning suburb-to-CBD rush-hour density.}
+\label{fig:plate1_skin_bridge}
+\end{figure}
+
+\subsection{Fortet-Sinkhorn Graph Schrodinger Bridges and Chapman-Kolmogorov Mass Laws}
+
+Given a reversible graph Markov transition kernel $K_{\mathrm{step}} = (1 - \alpha)I + \alpha P_{\mathrm{rw}}$ over $M$ discrete steps ($K_M = K_{\mathrm{step}}^M$) and fixed endpoint distributions $(\mu_0, \mu_1)$, the discrete Schrodinger bridge finds the unique joint endpoint coupling $\Pi^*(i, j) = \hat{\varphi}_i K_M(i, j) \varphi_j$ minimizing relative entropy $D_{\mathrm{KL}}(\Pi \| \mathrm{diag}(\mu_0) K_M)$ subject to exact marginals $\Pi^* \mathbf{1} = \mu_0$ and $(\Pi^*)^\top \mathbf{1} = \mu_1$ \citep{leonard2014survey,chen2021stochastic}. Propagating potentials forward and backward yields intermediate path densities $\rho_s(x) = ((K_{\mathrm{step}}^s)^\top \hat{\varphi})_x (K_{\mathrm{step}}^{M-s} \varphi)_x$ conserving unit total mass identically at every step $s \in \{0, \dots, M\}$ (theorems \texttt{N24}--\texttt{N35}).
+
+Across both the 4-hub interbank clearing ring and the 4-district metropolitan transit network (Figure~\ref{fig:plate1_skin_bridge}(c)--(d)), Fortet-Sinkhorn iteration converges to marginal and intermediate-mass residuals below $10^{-11}$, strictly lowers KL divergence relative to the independent product coupling $\mu_0 \otimes \mu_1$, and recovers exact zero relative entropy ($0.00 \times 10^0$) whenever $\mu_1 = \mu_0^\top K_M$ equals the unconstrained natural Markov evolution.

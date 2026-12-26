@@ -1,0 +1,36 @@
+{
+  "hypergraph_rochet": {
+    "bop_consol_rho": 0.87,
+    "bop_inv_err": 1.1102230246251565e-16,
+    "bop_margin": 0.25,
+    "bop_rho": 0.75,
+    "bop_siri": 4.000000000000001,
+    "hg_conductance": 0.05882352941176471,
+    "hg_lam0": 6.145561985265256e-17,
+    "hg_lam2": 0.09523809523809529,
+    "rochet_eff_cyc": 4,
+    "rochet_eff_regret": 0,
+    "rochet_twist_cyc": -4,
+    "rochet_twist_regret": 1.3333333333333333
+  },
+  "impact_hyperbolic": {
+    "ac_el_err": 0,
+    "ac_kappa": 1,
+    "ac_opt_cost": 131.30352854993313,
+    "ac_savings": 2.0298047834001807,
+    "ac_twap_cost": 133.33333333333331,
+    "bad_round_trip_work": -1.2500000000000004,
+    "bochner_min_eig": 0.32975965565658105,
+    "distortion_ratio": 3.170595816567301,
+    "distortion_saved_pct": 0.6846018673289405,
+    "e2_distortion": 3.4641016151377557,
+    "exp_round_trip_work": 1.7811243240480357,
+    "gauss_bonnet_area": 0.7625758280109509,
+    "h2_distortion": 1.0925711807972496,
+    "mobius_err": 4.440892098500626e-16,
+    "non_pd_min_eig": -0.8403862020806666,
+    "perm_round_trip_work": -1.3877787807814457e-17,
+    "polar_poincare_err": 0,
+    "triangle_angle_sum": 2.379016825578842
+  }
+}

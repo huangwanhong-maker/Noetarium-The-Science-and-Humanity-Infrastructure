@@ -1,0 +1,67 @@
+\section{Street Spin Foams and Multiscale Urban Renormalization}
+
+Urban streets operate simultaneously as discrete topological $2$-complexes of junctions, footpaths, and city blocks, as far-from-equilibrium pedestrian transport circuits, and as multiscale hierarchical networks spanning individual holdings to metropolitan districts \citep{huang2026streets}. Figure~\ref{fig:tikz_urban_spinfoam} outlines the algebraic-physical bridge realized in \texttt{urban::spin\_foam}, \texttt{urban::event\_field}, and \texttt{urban::quantum\_relational}, while Figure~\ref{fig:tikz_urban_rg} displays the multiscale renormalization and metabolic pipeline in \texttt{urban::renormalization} and \texttt{urban::metabolic\_criticality}.
+
+\input{figures/fig_tikz03}
+
+\subsection{Discrete Regge-Euler Event Curvature and Hodge-Schnakenberg Street Circulation}
+
+On a Street Spin Foam $2$-complex $X = (V, E, F)$ whose $0$-cells represent junctions, $1$-cells represent directed footpaths carrying opposing counts $n^+_e, n^-_e > 0$ and valuation $1$-forms $a_e$, and $2$-cells represent urban blocks or event lenses of perimeter length $L_f$, the local Regge-Euler vertex curvature is
+\begin{equation}
+  \kappa(v) = 1 - \frac{1}{2}\,e(v) + \sum_{f \ni v} \frac{1}{L_f},
+\end{equation}
+where $e(v)$ denotes incident street degree. Summing over all vertices recovers the discrete Gauss-Bonnet identity $\sum_{v \in V} \kappa(v) = V - E + F = \chi(X)$ identically (Theorems U01--U02; verified to $0.00 \times 10^0$ alongside $\mathcal{D}^2 = \operatorname{diag}(L_0, L_1, L_2)$ in Figure~\ref{fig:spinfoam_braids}(d)). For two-gon event lenses ($L_f = 2$), $\kappa(v)$ reduces to $1 - \frac{1}{2}e(v) + \frac{1}{2}c(v)$, directly linking discrete street geometry to the closure curvature $\kappa_{\mathrm{closure}} = 1 - \chi(X)$.
+
+Decomposing net pedestrian current $J_e = n^+_e - n^-_e$ and valuation $1$-form $a_e$ via conductance-weighted Hodge projections \citep{jiang2011} proves exact power orthogonality
+\begin{equation}
+  \langle J, a \rangle = \langle J_{\mathrm{grad}}, a_{\mathrm{grad}} \rangle + \langle J_{\mathrm{curl}}, a_{\mathrm{curl}} \rangle + \langle J_{\mathrm{harm}}, a_{\mathrm{harm}} \rangle.
+\end{equation}
+For divergence-free plaza circulation ($n^+_e = 120$, $n^-_e = 40$ on all three segments of a triangular plaza), gradient flow share and potential power vanish identically ($< 10^{-14}$), every unit of circulation power resides in co-exact and harmonic valuation cohomology, and exact Schnakenberg street entropy production $\sigma = \sum_e (n^+_e - n^-_e)\ln(n^+_e/n^-_e) = 240 \ln 3 \approx 263.67\,k_B/\mathrm{hr}$ strictly dominates the TUR lower bound $\Sigma_{\min}$ across all flow asymmetries (Figure~\ref{fig:spinfoam_braids}(a)--(b)). Attaching an $SO(2)$ spin connection $\theta_e$ yields exact gauge-invariant plaquette action ($2.22 \times 10^{-16}$ invariance error), while lifting heterogeneous demographic street evaluations onto a cellular sheaf distinguishes unified dominance orders ($\dim H^0 = 1$) from cohomologically frustrated group preferences ($\dim H^0 = 0$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig04_street_spinfoam_braids.pdf}
+\caption{Algebraic and thermodynamic diagnostics for Street Spin Foams and civic braid mixing. (a) Exact Schnakenberg street entropy production $\sigma$ and model-free TUR lower bound $\Sigma_{\min}$ across pedestrian flow asymmetry $n_+/n_-$. (b) Gauge-invariant $SO(2)$ spin-foam plaquette action across link phase $\theta$. (c) Multicultural street mixing variance decay under pseudo-Anosov civic encounter braiding ($\sigma_1\sigma_2^{-1}$, $h_{\mathrm{top}} = 2\ln\phi$) versus integrable corridor flow ($\sigma_1^2$, $h_{\mathrm{top}} = 0$). (d) Exactness precision ($-\log_{10}$ residual) for Gauss-Bonnet, Hodge-Dirac squaring, Hodge power orthogonality, and Kauffman Yang-Baxter identities.}
+\label{fig:spinfoam_braids}
+\end{figure}
+
+\subsection{Braid-Topological Multicultural Street Mixing and Cyclic Floquet Monodromy}
+
+Spatial encounters among three cultural or functional urban streams form words in the Artin braid group $B_3$. Applying the topological stirring theorem of \citet{boyland2000} inside \texttt{urban::event\_field} demonstrates that pseudo-Anosov plaza encounter braiding ($\sigma_1 \sigma_2^{-1}$, topological entropy $h_{\mathrm{top}} = 2\ln\phi \approx 0.9624$) accelerates multicultural variance reduction substantially above commuting integrable street corridors ($\sigma_1^2$, $h_{\mathrm{top}} = 0$, Figure~\ref{fig:spinfoam_braids}(c)). In parallel, cyclic diurnal activity generators $Q_0, \dots, Q_{M-1}$ evaluated through exact matrix-exponential monodromy $\Phi(T) = \prod_m \exp(\Delta t_m Q_m)$ exhibit strictly positive Floquet-Magnus order curvature $\|\Phi(T) - \exp(\sum_m \Delta t_m Q_m)\|_F > 0$ and diurnal chirality asymmetry $\|\Phi_{\mathrm{fwd}} - \Phi_{\mathrm{rev}}\|_F > 0$ whenever morning and evening use transitions fail to commute. Coupled scalar-gauge urban field governance additionally enforces the Section~3.6 anti-manipulation safeguard, automatically refusing candidate policies targeting population value shift while preserving Pareto-undominated bridging designs across plural value attractors.
+
+\subsection{Urban Laplacian Renormalization and McKean Discrete Street Pinning}
+
+Applying the Laplacian Renormalization Group \citep{villegas2023} to modular urban holding graphs exposes characteristic spatial mesoscales directly from the heat-kernel spectral entropy $S(\tau)$ and specific heat $C(\tau) = -dS/d(\ln\tau)$. On a two-district six-holding street network with weak inter-district bridging, $C(\tau)$ resolves two distinct peaks separating holding-level diffusion ($\tau^* \approx 0.217$, $C_{\max} = 0.425$) from district-level equilibration (Figure~\ref{fig:urban_rg_mckean}(a)). Projecting empirical holding-by-use counts $N_{i,c}$ onto the discovered Kadanoff supernodes yields the exact multiscale Theil-Mutual-Information conservation identity
+\begin{equation}
+  M_{\mathrm{total}} = M_{\mathrm{between}} + \sum_{g} p_g\,M_{\mathrm{within}}(g),
+\end{equation}
+verified to residual $8.33 \times 10^{-17}$ with $97.9\%$ of use segregation residing between supernode districts (Figure~\ref{fig:urban_rg_mckean}(d); Theorem U21).
+
+\input{figures/fig_tikz04}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig05_urban_rg_mckean.pdf}
+\caption{Multiscale urban renormalization and discrete street front pinning. (a) Laplacian RG spectral entropy $S(\tau)$ and bimodal specific heat $C(\tau)$ revealing holding and district mesoscales. (b) Exact McKean discrete street front pinning phase transition across detuning parameters $a \in \{0.20, 0.25, 0.30\}$, matching analytical thresholds $d_{\mathrm{crit}}(a) = a(1-a)/(1-2a)^2$. (c) Conservative viscous LWR corridor density maintaining polycentric peaks and exact mass conservation. (d) Additive multiscale Theil mutual-information decomposition across Kadanoff supernodes.}
+\label{fig:urban_rg_mckean}
+\end{figure}
+
+Along continuous pedestrian corridors, conservative finite-volume Lax-Friedrichs integration of the viscous Lighthill-Whitham-Richards equation \citep{lighthill1955}
+\begin{equation}
+  \partial_t \rho + \partial_x\bigl(\rho v_{\max}(1 - \rho/\rho_{\max})\bigr) = D\,\partial_{xx}\rho
+\end{equation}
+conserves total pedestrian mass identically through periodic interface flux telescoping (residual $2.66 \times 10^{-15}$, Figure~\ref{fig:urban_rg_mckean}(c); Theorems U17--U18) while tracking monocentric versus polycentric peak morphology. On discrete parcel-by-parcel revitalization lattices governed by McKean bistable dynamics $\dot{u}_i = d(u_{i+1} - 2u_i + u_{i-1}) - u_i + H(u_i - a)$ with threshold $a \in (0, 1/2)$ \citep{fath1998}, revitalization fronts experience exact topological propagation failure below a sharp analytical critical coupling.
+
+\begin{theorem}[Exact McKean Discrete Street Front Pinning Threshold]
+\label{thm:mckean_pinning}
+A stationary revitalized-to-vacant interface ($u_i \ge a$ for $i \le 0$, $u_i < a$ for $i \ge 1$) exists on the infinite discrete street lattice if and only if the inter-holding coupling $d > 0$ satisfies
+\begin{equation}
+  d < d_{\mathrm{crit}}(a) = \frac{a(1 - a)}{(1 - 2a)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Stationarity requires $d(u_{i+1} - 2u_i + u_{i-1}) - u_i = 0$ for $i \ge 1$ and $-1$ for $i \le 0$. Decay as $i \to \pm\infty$ determines $u_i = C r^{i-1}$ ($i \ge 1$) and $u_i = 1 - C r^{-i}$ ($i \le 0$) where $r \in (0, 1)$ satisfies the characteristic equation $d r^2 - (2d + 1)r + d = 0$, or equivalently $d(1 - r)^2 = r$. Matching at $i = 0, 1$ yields $C = r / (1 + r)$. The pinning condition $u_1 = C < a$ translates via $r < a / (1 - a)$ directly into $d = r / (1 - r)^2 < a(1 - a)/(1 - 2a)^2$. Symbolic clearance of denominators is machine-checked for arbitrary rational $a = p/q$ in Theorems U19--U20.
+\end{proof}
+
+Figure~\ref{fig:urban_rg_mckean}(b) confirms Theorem~\ref{thm:mckean_pinning} across three detuning parameters: at $a = 0.25$, front velocity remains pinned at exactly zero for every $d < d_{\mathrm{crit}}(0.25) = 0.750$ and transitions cleanly to positive propagation velocity immediately above $d = 0.750$.

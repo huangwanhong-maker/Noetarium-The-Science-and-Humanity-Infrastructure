@@ -1,0 +1,47 @@
+\section{Irreversible Real Options and Spectral Resistance Paradoxes}
+\label{sec:real_options_braess}
+
+\subsection{Continuous Dixit--Pindyck Free Boundary and Binomial Snell Envelopes}
+
+Consider an irreversible urban land-parcel redevelopment project requiring sunk construction expenditure $I > 0$ whose stochastic rent flow $X_t$ evolves as geometric Brownian motion $dX_t = \mu X_t\,dt + \sigma X_t\,dW_t$ under discount rate $r > \mu$. On the continuation region $X < X^*$, the option value $F(X) = A X^{\beta_1}$ solves the Euler--Cauchy Bellman equation $\frac{1}{2}\sigma^2 X^2 F''(X) + \mu X F'(X) - r F(X) = 0$, where $\beta_1 > 1$ is the unique positive root of the characteristic quadratic
+\begin{equation}
+\frac{1}{2}\sigma^2 \beta_1(\beta_1 - 1) + \mu \beta_1 - r = 0.
+\label{eq:dp_char}
+\end{equation}
+Value matching $F(X^*) = X^* - I$ and smooth pasting $F'(X^*) = 1$ uniquely pin down the investment hysteresis trigger $X^* = \frac{\beta_1}{\beta_1 - 1} I$ and coefficient $A = (X^* - I)/(X^*)^{\beta_1}$ \citep{dixit1994investment}.
+
+\begin{theorem}[Universal Waiting Dominance and Snell Optimality]
+\label{thm:real_options}
+For any characteristic root $\beta_1 > 1$ and sunk cost $I > 0$, the optimal redevelopment trigger strictly exceeds Marshallian cost ($X^* > I$). At the canonical parameter point $(\sigma, \mu, r, I) = (0.40, 0, 0.16, 10)$, the positive root is exactly $\beta_1 = 2$, yielding $X^* = 2I = 20$ and a strictly non-negative waiting premium across every rent state:
+\begin{equation}
+F(X) - (X - I) = \frac{(X - 2I)^2}{4I} \ge 0,
+\label{eq:waiting_dom}
+\end{equation}
+with strict positivity for all $X \neq 2I$. In discrete time on a Cox--Ross--Rubinstein binomial tree $(u, d, r_f)$ with risk-neutral probability $p = (1 + r_f - d)/(u - d) \in (0, 1)$, the backward-inductive Snell envelope $U_t = \max\bigl(g(S_t),\, (1+r_f)^{-1}\mathbb{E}^{\mathbb{Q}}[U_{t+1} \mid \mathcal{F}_t]\bigr)$ is the smallest discounted supermartingale dominating the intrinsic conversion payoff $g(S_t)$ \citep{snell1952applications,cox1979option}.
+\end{theorem}
+
+\begin{proof}
+Clearing denominators at $\beta_1 = 2$ gives $F(X) = X^2/(4I)$, whence $4I\bigl(F(X) - (X - I)\bigr) = X^2 - 4IX + 4I^2 = (X - 2I)^2 \ge 0$, vanishing uniquely at the smooth-pasting tangency $X = 2I$. On the discrete tree, $U_t \ge g(S_t)$ and $U_t \ge (1+r_f)^{-1}\mathbb{E}^{\mathbb{Q}}[U_{t+1} \mid \mathcal{F}_t]$ hold directly by definition of the pointwise maximum, and any dominating supermartingale $Y_t$ satisfies $Y_t \ge \max(g(S_t), \text{cont}_t) = U_t$ by backward induction. All seventeen stopping identities are mechanized in \texttt{RealOptionsAndBraessLaws.lean} (\texttt{R01}--\texttt{R17}).
+\end{proof}
+
+\input{figures/fig_tikz02}
+
+At the canonical urban redevelopment probe $X = 12$ ($20\%$ above sunk cost $I = 10$), naive Marshallian valuation computes $\mathrm{NPV}(12) = 2.0$, whereas exact option valuation yields $F(12) = 144/40 = 3.6$, certifying a strict waiting premium of $+1.6$ (value-matching and smooth-pasting residuals $\le 1.11 \times 10^{-16}$). On the $6$-step binomial abandonment tree ($S_0 = 10, K = 11, u = 1.25, d = 0.80, r_f = 0.05$), the risk-neutral probability equals $p = 5/9$, raising American conversion value to $1.7378$ above the European value $1.1907$ (early-exercise premium $+0.5471$, zero supermartingale or dominance violation).
+
+\subsection{Foster Effective Resistance and the Pigouvian Braess Cure}
+
+For any connected undirected network $G = (V, E, w)$ with positive edge conductances $w_e > 0$ and combinatorial Laplacian $L$ having Moore--Penrose pseudoinverse $L^+$, the effective resistance across edge $e = (u, v)$ is $R_{\mathrm{eff}}(u, v) = L^+_{uu} + L^+_{vv} - 2 L^+_{uv}$. Because $\mathrm{tr}(L L^+) = |V| - 1$, Foster's Theorem enforces the exact topological conservation law
+\begin{equation}
+\sum_{e \in E} w_e R_{\mathrm{eff}}(e) = |V| - 1,
+\label{eq:foster_law}
+\end{equation}
+while Rayleigh's Monotonicity Law guarantees that increasing conductance on any link strictly lowers (or preserves) effective resistance between every terminal pair \citep{foster1949average}. On the asymmetric $4$-node Wheatstone network with base conductances $(s,a)=2, (a,t)=1, (s,b)=1, (b,t)=2$, inserting a cross-link $(a,b)$ of conductance $2$ preserves Foster's invariant identically at $3.0$ (error $\le 8.88 \times 10^{-16}$) while reducing physical resistance from $R_{\mathrm{eff}}(s,t) = 3/4 = 0.75$ down to $7/10 = 0.70$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig01_real_options_braess.pdf}
+\caption{Engine-certified Wave~AD--AE real-options and network-transport plates. Panel~(a) plots the Dixit--Pindyck redevelopment hysteresis trigger $X^*(\sigma)$ rising monotonically above Marshallian cost $I=10$. Panel~(b) contrasts positive Marshallian NPV ($2.0$) against the higher waiting option value ($3.6$) and binomial Snell early-exercise premium. Panel~(c) traces selfish Wardrop Braess travel time degrading to $2.0$ as shortcut latency $\varepsilon \to 0$ alongside the constant Pigouvian toll optimum $1.50$. Panel~(d) juxtaposes passive Rayleigh resistance improvement ($0.75 \to 0.70$) against selfish commuter degradation ($1.50 \to 2.00$).}
+\label{fig:plate_realopt_braess}
+\end{figure}
+
+In stark contrast, equipping the identical $4$-node Wheatstone topology with affine commuter latency functions $\ell_{sa}(x) = x$, $\ell_{at}(x) = 1$, $\ell_{sb}(x) = 1$, $\ell_{bt}(x) = x$, and unit total flow yields a pre-shortcut Wardrop equilibrium travel time of $T_{\mathrm{no}} = 3/2 = 1.50$. Adding a shortcut $(a, b)$ of latency $\varepsilon \in [0, 1/2)$ attracts selfish flow $x_{\mathrm{sc}} = 1 - 2\varepsilon$, degrading every commuter's equilibrium travel time to $T_{\mathrm{with}}(\varepsilon) = 2 - \varepsilon$ and driving the Price of Anarchy to its exact affine tight bound $\mathrm{PoA} = 4/3$ at $\varepsilon = 0$ \citep{braess1968paradoxon,roughgarden2002bad}. Imposing exact Pigouvian marginal-cost tolls $\tau_e(x) = x_e \ell_e'(x_e)$ aligns user equilibrium with the social potential, driving shortcut flow to zero and restoring $T_{\mathrm{Pigou}} = 3/2 = 1.50$ identically (mechanized in \texttt{R18}--\texttt{R35}, Figure~\ref{fig:mech_realopt_braess} and Figure~\ref{fig:plate_realopt_braess}).

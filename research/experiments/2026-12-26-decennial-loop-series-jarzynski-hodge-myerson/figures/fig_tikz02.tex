@@ -1,0 +1,44 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbox/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+               text width=2.95cm, minimum height=0.92cm, inner sep=4pt, font=\scriptsize},
+  rbox/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+               text width=3.55cm, minimum height=0.84cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Bethe-Peierls & Chertkov-Chernyak Loop Series
+  \node[font=\footnotesize\bfseries] at (4.15, 4.35) {(A) Bethe-Peierls Trees \& Loop-Series Corrections};
+
+  \node[lbox] (bp) at (1.40, 2.45) {\textbf{Ising Factor Graph}\\$F_{\mathrm{BP}}$ vs.\ $F_{\mathrm{exact}}$};
+  \node[rbox] (tr) at (6.45, 3.25) {\textbf{Acyclic Tree}\\Zero Error ($r_{\mathrm{loop}} = 0$)};
+  \node[rbox] (cy) at (6.45, 1.65) {\textbf{Single Cycle $C_n$}\\Exact $-\ln(1+\prod\tanh J_e)$};
+
+  \draw[arr] (bp.east) -- ++(0.60,0) |- (tr.west);
+  \draw[arr] (bp.east) -- ++(0.60,0) |- (cy.west);
+
+  \node[align=center, font=\scriptsize] at (4.15, 0.25)
+    {Ferromagnetic cycles yield $r > 0$ ($F_{\mathrm{exact}} < F_{\mathrm{BP}}$);\\[3pt]
+     odd-negative frustrated cycles yield $r < 0$ ($F_{\mathrm{exact}} > F_{\mathrm{BP}}$).};
+
+  \draw[black!35, dashed, line width=0.7pt] (9.15, -0.35) -- (9.15, 4.55);
+
+  % Right Panel (B): Jarzynski, Crooks & Harada-Sasa Active Matter
+  \node[font=\footnotesize\bfseries] at (14.15, 4.35) {(B) Fluctuation Theorems \& Active Dissipation};
+
+  \node[lbox] (ft) at (11.45, 2.45) {\textbf{Driven Dynamics}\\Shock \& Active Noise};
+  \node[rbox] (jc) at (16.45, 3.25) {\textbf{Jarzynski \& Crooks}\\$\beta W_{\mathrm{diss}} = D_{\mathrm{KL}}(P_F\|P_R^\dagger)$};
+  \node[rbox] (hs) at (16.45, 1.65) {\textbf{Harada-Sasa AOUP}\\$J_{\mathrm{HS}} = \gamma T_a / (\tau(\gamma+k\tau))$};
+
+  \draw[arr] (ft.east) -- ++(0.60,0) |- (jc.west);
+  \draw[arr] (ft.east) -- ++(0.60,0) |- (hs.west);
+
+  \node[align=center, font=\scriptsize] at (14.15, 0.25)
+    {Exact Crooks detailed balance certifies Jarzynski to $10^{-16}$;\\[3pt]
+     integrating FDT violation recovers active dissipation identically.};
+\end{tikzpicture}%
+}
+\caption{Mechanism diagram for variational loop-series contagion and stochastic non-equilibrium fluctuations. Panel~(A) contrasts exact tree belief propagation against ferromagnetic and frustrated Chertkov-Chernyak cycle corrections. Panel~(B) links exact Crooks-Jarzynski protocol irreversibility with the frequency-domain Harada-Sasa active dissipation equality.}
+\label{fig:mech_loop_fluct}
+\end{figure}

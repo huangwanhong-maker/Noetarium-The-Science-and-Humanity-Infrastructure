@@ -1,0 +1,66 @@
+\section{Triple-Layer Verification and Reproducible Synthesis}
+\label{sec:verification}
+
+Every mathematical mechanism developed across Sections~\ref{sec:ricci} through \ref{sec:keldysh_civic} is simultaneously realized as pure executable C++20 code, independently cross-checked against exact symbolic algebra in SymPy, and formally certified through pure-\texttt{Init} machine-checked proofs in Lean 4.36.0. Combining these Wave-D and Wave-E libraries with our companion foundation monograph \citep{huang2026algebraic} yields a unified twenty-four-module algebraic and physics infrastructure spanning four root foundations (\texttt{phainein}, \texttt{ploke}, \texttt{klimax}, \texttt{hermeneia}) and three domains (\texttt{economics}, \texttt{markets}, \texttt{urban-science}), wired into a single compiled native engine and a twelve-room zero-dependency interactive workbench.
+
+\begin{table}[t]
+\centering
+\caption{Summary of Wave-D meta-foundations and Wave-E domain modules wired cleanly under \texttt{-std=c++20 -O2 -Wall -Wextra -Werror} with zero input/output dependencies.}
+\label{tab:modules_overview}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Layer & Module Target & Core Mathematical Structures & Certified Invariants \\
+\midrule
+Meta & \texttt{ploke::discrete\_ricci} & Forman 1D/2D, exact $W_1$ ORC, Ricci flow, defects & $K_4 = 2/3$, bridge $= -2/3$, $\sum q = 0$ \\
+Meta & \texttt{klimax::optimal\_transport} & Log-Sinkhorn OT, Maas $W_2$ flow, Potential MFG & Duality $< 10^{-10}$, $\dot{\mathcal{F}} \le 0$, $\sum m_t = 1$ \\
+Meta & \texttt{hermeneia::open\_games} & Open-game lenses, Open Petri nets, Bitemporal DAG & Assoc., $2\delta$-Lipschitz, $c^\top M_k = c^\top M_0$ \\
+Meta & \texttt{phainein::keldysh\_gft} & Two-bath $G^R/G^A/G^K$, Uhlmann-Bures, Basins & Eq.\ FDT $= 0$, $\dot{S} \ge 0$, $F \in [0, 1]$ \\
+\midrule
+Domain & \texttt{economics::financial\_curvature} & Interbank Ricci surgery, value vortices, market FDT & Barbell $-1$, 2D lift $+3t$, bubble $\dot{S} > 0$ \\
+Domain & \texttt{economics::optimal\_transport\_spatial} & Commuting land-rent duality, supply-chain games & Rail gain $39.0\%$, exact DM loss $= 4$ \\
+Domain & \texttt{urban::spatial\_mfg} & City formation MFG, river-bridge surgery, nematics & HHI $0.716 \to 0.219$, $\pm 1/2$ sum $= 0$ \\
+Domain & \texttt{urban::bitemporal\_civic} & Permit Petri pipeline, trajectory justice, escape & $P$-inv $= 12$, Jain $1.0$ vs.\ $1/3$, $\Delta U = 1.47$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:modules_overview} inventories the eight pure header-only C++20 modules introduced in Waves D and E. Every header excludes filesystem, network, and console I/O completely and compiles cleanly with zero warnings under GCC 14 with \texttt{-std=c++20 -O2 -Wall -Wextra -Werror}. All standalone unit tests pass cleanly alongside full CTest regression suites across \texttt{phainein} (8/8), \texttt{hermeneia} (7/7), \texttt{ploke}, \texttt{klimax}, \texttt{economics}, and \texttt{urban-science}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig05_verification_synthesis.pdf}
+\caption{Integrated triple-layer certification across the combined infrastructure: (a) cumulative counts spanning Part 1 (Waves A--C) and Part 2 (Waves D--E) reach 24 pure C++20 modules, 210 pure-\texttt{Init} Lean 4.36.0 theorems, 105 SymPy exact parity checks, and 12 interactive workbench rooms; (b) representative Wave-D/E SymPy residuals exceed 15 matching decimal digits.}
+\label{fig:plate5_verification}
+\end{figure}
+
+Table~\ref{tab:parity_ledger} collects representative sealed numerical diagnostics produced directly by the compiled native C++20 engine (\texttt{results/\allowbreak companion\_metrics\_ledger.json}) and matched against exact closed-form SymPy expressions. Across the entire 105-check parity suite (\texttt{api/\allowbreak tests/\allowbreak check\_foundational\_econ\_urban.py}, expanding the initial 65 checks by 40 new Wave-D/E verifications), every check passes cleanly, with algebraic identities matching to $10^{-16}$ and entropic Sinkhorn residuals bounded below $10^{-10}$.
+
+\begin{table}[t]
+\centering
+\caption{Sealed C++20 engine metrics, exact SymPy analytical reference values, and corresponding pure-\texttt{Init} Lean 4 theorem certificates.}
+\label{tab:parity_ledger}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Diagnostic Quantity & C++20 Engine & Exact Analytical / SymPy & Residual & Lean 4 Cert. \\
+\midrule
+$K_4$ Ollivier-Ricci ($\alpha=0$) & $0.666666666667$ & $2/3$ & $1.11 \times 10^{-16}$ & \texttt{R09} \\
+3-Star bridge Ollivier-Ricci & $-0.666666666667$ & $-2/3$ & $1.11 \times 10^{-16}$ & \texttt{R10} \\
+Barbell graph Forman mean & $-2.615384615385$ & $-34/13$ & $0.00 \times 10^{0}$ & \texttt{R03}--\texttt{R05} \\
+Bipartite $W_1$ Kantorovich gap & $5.55 \times 10^{-17}$ & $0$ & $5.55 \times 10^{-17}$ & \texttt{R22} \\
+Toroidal defect sum (polar/nematic) & $0.000000000000$ & $0$ & $0.00 \times 10^{0}$ & \texttt{R15}--\texttt{R18} \\
+Sinkhorn self-divergence $S_\varepsilon(\mu,\mu)$ & $0.000000000000$ & $0$ & $0.00 \times 10^{0}$ & \texttt{R24} \\
+Open-Game double marginalization & $4.000000000000$ & $36 - 32 = 4$ & $0.00 \times 10^{0}$ & \texttt{S07}--\texttt{S09} \\
+Maas $W_2$ flow mass drift & $6.66 \times 10^{-16}$ & $0$ & $6.66 \times 10^{-16}$ & \texttt{R25}--\texttt{R26} \\
+Keldysh equilibrium FDT violation & $9.37 \times 10^{-18}$ & $0$ & $9.37 \times 10^{-18}$ & \texttt{R27}--\texttt{R29} \\
+Uhlmann fidelity $F(|0\rangle, r=0.6)$ & $0.800000000000$ & $4/5$ & $0.00 \times 10^{0}$ & \texttt{R30}--\texttt{R35} \\
+Civic Open Petri $P$-invariant & $12$ & $12$ & $0.00 \times 10^{0}$ & \texttt{S11}--\texttt{S15} \\
+Balanced vs.\ Monopoly Jain gap & $0.666666666667$ & $1 - 1/3 = 2/3$ & $1.11 \times 10^{-16}$ & \texttt{S31}--\texttt{S33} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Formal mechanization adds two dedicated pure-\texttt{Init} Lean 4.36.0 proof files containing 70 verified theorems with zero external library imports, zero \texttt{sorry} placeholders, zero custom axioms, and zero compiler warnings. First, \texttt{Noetarium.\allowbreak RicciOptimalTransport} proves theorems \texttt{R01}--\texttt{R35} covering graph and two-complex Forman curvature, Ollivier-Ricci signs, Ricci-flow community separation, $2\times 2$ and $3\times 3$ toroidal discrete Poincare-Hopf conservation, Kantorovich weak duality and gauge-shift invariance, Sinkhorn self-divergence cancellation, Maas $W_2$ conservation and non-negative dissipation, Keldysh equilibrium cancellation and Second-Law entropy production, and Bloch-sphere Uhlmann overlap laws. Second, \texttt{Noetarium.\allowbreak SpatialMFGBitemporal} proves theorems \texttt{S01}--\texttt{S35} covering open-game lens associativity and unit laws, metric $\epsilon$-Nash $2\delta$ Lipschitz stability, supply-chain monopoly optimality and double marginalization loss, inductive multi-step Petri $P$-semiflow invariance, spatial rent ordering, Herfindahl Cauchy-Schwarz lower bounds, FPK mass conservation, bitemporal revision additivity, trajectory-envy symmetry, Jain fairness bounds, and escape-barrier non-negativity. Combined with the 140 verified theorems of our companion libraries, Figure~\ref{fig:plate5_verification} documents 210 machine-checked pure-\texttt{Init} Lean 4 theorems certifying the integrated socio-physical architecture.

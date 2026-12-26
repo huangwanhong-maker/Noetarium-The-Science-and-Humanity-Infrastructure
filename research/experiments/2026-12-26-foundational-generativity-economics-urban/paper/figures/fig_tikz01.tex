@@ -1,0 +1,34 @@
+\begin{figure}[!t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black, line width=0.65pt, rounded corners=2pt, fill=white,
+              minimum width=31mm, minimum height=10mm, align=center, font=\footnotesize},
+  hub/.style={draw=black, line width=0.95pt, rounded corners=3pt, fill=white,
+              minimum width=56mm, minimum height=14mm, align=center, font=\footnotesize},
+  arr/.style={-{Latex[length=2.2mm,width=1.5mm]}, line width=0.65pt, draw=black},
+  bi/.style={{Latex[length=2.1mm,width=1.4mm]}-{Latex[length=2.1mm,width=1.4mm]}, line width=0.75pt, draw=black},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.4pt}
+]
+  % Four universal languages arranged symmetrically around the central Ind/Pro MCF-IR hub
+  \node[box] (l1) at (0.0, 4.4) {$\mathcal{L}_1$: Field \& Gauge\\[-1pt]\scriptsize $f_{\mathrm{hol}}, f_{\mathrm{deg}}, f_{\mathrm{dev}}, f_{\mathrm{alg}}, f_{\mathrm{cont}}$};
+  \node[box] (l2) at (11.2, 4.4) {$\mathcal{L}_2^{\mathrm{open}}$: Formal Language\\[-1pt]\scriptsize $f_{\mathrm{ord}}, f_{\mathrm{mem}}, f_{\mathrm{mod}}, f_{\mathrm{alg}}, f_{\mathrm{coind}}$};
+  \node[box] (l3) at (0.0, 0.0) {$\mathcal{L}_3$: Info \& Entropic\\[-1pt]\scriptsize $f_{\mathrm{syn}}, f_{\mathrm{fish}}, f_{\mathrm{mem}}, f_{\mathrm{prob}}, f_{\mathrm{coind}}$};
+  \node[box] (l4) at (11.2, 0.0) {$\mathcal{L}_4$: Spectral \& ATF\\[-1pt]\scriptsize $f_{\mathrm{pad}}, f_{\mathrm{fish}}, f_{\mathrm{dev}}, f_{\mathrm{cont}}, f_{\mathrm{coind}}$};
+
+  \node[hub] (mcf) at (5.6, 2.2) {\textbf{Ind/Pro Multi-Chart Fiber IR}\\[-1pt]\scriptsize 17 Orthogonal Fibers $\cdot$ CRT mod $30030$\\[-1pt]\scriptsize LossManifest $\cdot$ 17/17 Dynamic Sound};
+
+  % Exact lossless encode/decode channels
+  \draw[bi] (l1.south east) -- node[lbl] {Lossless $\Pi_1$} (mcf.north west);
+  \draw[bi] (l2.south west) -- node[lbl] {Lossless $\Pi_2$} (mcf.north east);
+  \draw[bi] (l3.north east) -- node[lbl] {Lossless $\Pi_3$} (mcf.south west);
+  \draw[bi] (l4.north west) -- node[lbl] {Lossless $\Pi_4$} (mcf.south east);
+
+  % Direct boundary transitions showing lossy star-hub cocycles
+  \draw[arr, dashed] (l1.east) -- node[lbl, above=2pt] {Direct $C_{1\to 2}$ (drops $f_{\mathrm{hol}}, f_{\mathrm{fish}}$)} (l2.west);
+  \draw[arr, dashed] (l3.east) -- node[lbl, below=2pt] {Direct $C_{3\to 4}$ (drops $f_{\mathrm{syn}}, f_{\mathrm{ent}}$)} (l4.west);
+\end{tikzpicture}%
+}
+\caption{Multi-chart compiler architecture uniting the four universal formalisms for generativity through a seventeen-fiber Ind/Pro intermediate representation. Bidirectional solid arrows denote lossless chart projections carrying explicit loss manifests; dashed boundary edges indicate direct pairwise compilations that incur strictly positive triangle cocycle defects when chained through any single-language star hub.}
+\label{fig:tikz_rosetta}
+\end{figure}

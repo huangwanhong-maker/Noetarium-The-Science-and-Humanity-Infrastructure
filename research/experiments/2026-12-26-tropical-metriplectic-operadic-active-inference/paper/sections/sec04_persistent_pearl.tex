@@ -1,0 +1,36 @@
+\section{Persistent Hodge Laplacians and Causal Policy Identification}
+\label{sec:persistent_pearl}
+
+Financial market panics and urban infrastructure disruptions alter multiscale network connectivity before single-scale summary indices register failure, while urban policy evaluations routinely misread confounded observational data when interventions concentrate in stressed districts. Combining \texttt{ploke::\allowbreak persistent\_\allowbreak hodge} with \texttt{hermeneia::\allowbreak causal\_\allowbreak quantum\_\allowbreak games} inside \texttt{economics::\allowbreak metriplectic\_\allowbreak macro} and \texttt{urban::\allowbreak persistent\_\allowbreak urban\_\allowbreak causal} delivers simultaneous topological-spectral and interventional causal diagnostics.
+
+\subsection{Vietoris-Rips Persistence and Persistent One-Hodge Laplacians}
+
+Given a finite symmetric metric or correlation distance matrix $D \in \mathbb{R}_{\ge 0}^{n \times n}$, the Vietoris-Rips filtration $\{K_r\}_{r \ge 0}$ admits an edge $\{i, j\}$ at scale $D_{ij}$ and a triangle $\{i, j, k\}$ at $\max(D_{ij}, D_{ik}, D_{jk})$. Performing left-to-right column reduction over $\mathbb{F}_2$ on the sorted boundary matrix extracts exact persistence pairs $(b_\alpha, d_\alpha)$ for $H_0$ and $H_1$ \citep{edelsbrunner2002topological}, obeying $\partial_1 \circ \partial_2 = 0 \pmod 2$ (theorems \texttt{P01}--\texttt{P05}).
+
+To capture geometric stiffening alongside topological hole persistence between two scales $s \le t$, \texttt{ploke::\allowbreak persistent\_\allowbreak hodge} constructs the exact persistent combinatorial 1-Hodge Laplacian $\Delta_1^{s, t}$ \citep{wang2020persistent,memoli2022persistent}:
+\begin{equation}
+  \Delta_1^{s, t} = B_1(s)^\top B_1(s) + B_{2,\mathrm{in}} P_{\ker(B_{2,\mathrm{out}})} B_{2,\mathrm{in}}^\top,
+  \label{eq:persistent_hodge}
+\end{equation}
+where $B_2(t)$ is partitioned into rows on edges in $K_s$ ($B_{2,\mathrm{in}}$) and new edges in $K_t \setminus K_s$ ($B_{2,\mathrm{out}}$), and $P_{\ker(B_{2,\mathrm{out}})}$ projects onto 2-chains in $K_t$ whose boundaries lie wholly inside $K_s$. By construction, $\Delta_1^{s, t}$ is symmetric positive-semidefinite (theorems \texttt{P08}--\texttt{P10}), its harmonic nullity $\dim \ker \Delta_1^{s, t}$ equals the exact persistent Betti number $\beta_1^{s, t} = |\{(b, d) \in \mathrm{Dgm}_1 : b \le s < t < d\}|$, and its smallest positive eigenvalue $\lambda_{\min}^+(s, t)$ records persistent spectral stiffness.
+
+\input{../figures/fig_tikz03}
+
+On the benchmark four-sector / urban-plaza unit square with edge length $1$ and diagonals $\sqrt{2}$, exact $\mathbb{F}_2$ reduction yields a single finite $H_1$ loop bar $(1, \sqrt{2})$ with exact lifetime $\sqrt{2} - 1 \approx 0.414214$ (error $1.11 \times 10^{-16}$, theorem \texttt{P06}). Across the upper-scale sweep $t \in [1.0, 1.8]$ at fixed $s = 1.0$, $\Delta_1^{1, t}$ transitions sharply at $t = \sqrt{2}$ from $\beta_1^{1, t} = 1$ to $\beta_1^{1, t} = 0$ while its persistent Fiedler eigenvalue jumps to exactly $\lambda_1^+ = 2.000$ (Figure~\ref{fig:plate3_persistent}(a)). Under financial correlation panic compression by factor $0.45$ (\texttt{economics::\allowbreak metriplectic\_\allowbreak macro}), $H_1$ persistence contracts linearly to $0.45(\sqrt{2} - 1) \approx 0.1864$ and $\beta_1^{1.0, 1.2}$ collapses from $1$ to $0$ (Figure~\ref{fig:plate2_generic}(c), theorem \texttt{P07}). Under urban street disaster stretching of one plaza edge to $1.85$, total $H_1$ loop persistence degrades cleanly from $0.414$ to $0.000$ (Figure~\ref{fig:plate3_persistent}(c)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig03_persistent_pearl.pdf}
+\caption{Empirical evaluation of persistent Hodge Laplacians and urban causal diagnostics: (a) $\Delta_1^{1,t}$ transitions cleanly from $\beta_1 = 1$ to $\beta_1 = 0$ with Fiedler jump to $2.0$ at $t = \sqrt{2}$; (b) Pearl $\mathrm{do}(X)$ backdoor adjustment recovers constant true lift $+0.10$ while naive observational differences invert sign across confounded district propensities; (c) disaster street stretch eliminates $H_1$ plaza loop persistence; (d) Schreiber transfer entropy isolates upstream-to-downstream arterial flow ($0.860$ vs.\ $0.172$ bits).}
+\label{fig:plate3_persistent}
+\end{figure}
+
+\subsection{Pearl Backdoor Graph Surgery and Directed Transfer Entropy}
+
+Urban traffic-calming and transit-priority interventions are often directed toward high-congestion dense districts ($Z = 0$) at far higher rates than sparse districts ($Z = 1$). Because dense districts exhibit lower baseline free-flow probability ($0.30$ vs.\ $0.70$), pooling observational outcomes confounds policy efficacy with underlying district congestion. Severing the confounder-to-treatment arrow $Z \to X$ via Pearl's $\operatorname{do}(X = x)$ graph surgery (Figure~\ref{fig:ewl_pearl_mech}(B)) yields the exact backdoor adjustment formula \citep{pearl2009causality}
+\begin{align}
+  \mathrm{ACE} &= P(Y = 1 \mid \operatorname{do}(X = 1)) - P(Y = 1 \mid \operatorname{do}(X = 0)) \nonumber\\
+    &= \sum_{z} \bigl(P(Y = 1 \mid X = 1, Z = z) - P(Y = 1 \mid X = 0, Z = z)\bigr) P(Z = z).
+  \label{eq:pearl_ace}
+\end{align}
+With uniform true policy lift $+0.10$ in both districts and assignment propensities $P(X=1 \mid Z=0) = 0.80$ vs.\ $P(X=1 \mid Z=1) = 0.20$, \texttt{urban::\allowbreak persistent\_\allowbreak urban\_\allowbreak causal} computes naive observational difference $0.48 - 0.62 = -0.14$ (reversing the true policy sign by confounding bias $-0.24$), while Pearl backdoor adjustment recovers exact $\mathrm{ACE} = +0.10$ (theorems \texttt{P21}--\texttt{P28}, Figure~\ref{fig:plate3_persistent}(b)). Under randomized equal assignment ($0.50 / 0.50$), confounding bias vanishes identically to $0.00 \times 10^0$ (theorem \texttt{P23}). On paired binary arterial traffic sensors, Schreiber directed transfer entropy \citep{schreiber2000measuring} $T_{X \to Y} = \sum P(y_{t+1}, y_t, x_t)\log_2 [P(y_{t+1} \mid y_t, x_t)/P(y_{t+1} \mid y_t)]$ recovers strong upstream-to-downstream information flow ($0.860$ vs.\ $0.172$ bits, Figure~\ref{fig:plate3_persistent}(d)).

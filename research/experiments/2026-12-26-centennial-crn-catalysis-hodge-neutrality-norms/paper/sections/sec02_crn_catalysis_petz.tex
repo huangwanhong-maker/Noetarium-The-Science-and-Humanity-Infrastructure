@@ -1,0 +1,42 @@
+\section{Stoichiometric Deficiency Thermodynamics and Catalytic Petz Recovery}
+\label{sec:crn_petz}
+
+\input{../figures/fig_tikz02}
+
+Economic production chains and circular urban resource networks transform multiple inputs into outputs under exact stoichiometric conservation laws. Chemical Reaction Network Theory (CRNT) classifies qualitative global stability strictly from the topological deficiency integer $\delta = n - \ell - s$, where $n$ counts distinct reaction complexes, $\ell$ counts linkage classes, and $s$ denotes the dimension of the stoichiometric subspace \citep{feinberg2019foundations} (Figure~\ref{fig:mech_crn_hodge}, Panel~A).
+
+\subsection{Deficiency-Zero Complex Balance and Deficiency-One Autocatalytic Bistability}
+
+Consider a weakly reversible three-species circular production or urban recycling cycle $A \rightleftharpoons B \rightleftharpoons C \rightleftharpoons A$ with forward rates $(k_1^+, k_2^+, k_3^+)$ and backward rates $(k_1^-, k_2^-, k_3^-)$ conserving total mass $c_A + c_B + c_C = M$. Here $n = 3$, $\ell = 1$, and $s = 2$, yielding exact Feinberg deficiency $\delta = 3 - 1 - 2 = 0$. Defining Kirchhoff spanning-tree weights
+\begin{equation}
+w_A = k_2^+ k_3^+ + k_1^- k_3^+ + k_1^- k_2^-, \qquad
+w_B = k_3^+ k_1^+ + k_2^- k_1^+ + k_2^- k_3^-, \qquad
+w_C = k_1^+ k_2^+ + k_3^- k_2^+ + k_3^- k_1^-,
+\end{equation}
+the unique steady state $c^* = M (w_A, w_B, w_C)/(w_A + w_B + w_C)$ satisfies exact nodal flux balance for all positive rate constants, reduces to exact Wegscheider detailed balance whenever $k_1^+ k_2^+ k_3^+ = k_1^- k_2^- k_3^-$ (Theorems~\texttt{M01}--\texttt{M07}), and admits the monotonically decreasing Horn-Jackson relative entropy Lyapunov functional $\mathcal{L}(c) = \sum_{i=1}^{3} \bigl(c_i \ln(c_i/c_i^*) - c_i + c_i^*\bigr)$ driving global convergence from every interior initial state.
+
+By contrast, introducing autocatalytic feedback via the Schl\"ogl network $A + 2X \rightleftharpoons 3X$ and $B \rightleftharpoons X$ yields $n = 4$, $\ell = 2$, and $s = 1$, raising topological deficiency to $\delta = 1$. Its deterministic mass-action drift $\dot{x} = -k_2 x^3 + a x^2 - k_4 x + b$ breaks global uniqueness: for canonical parameters $(k_2, a, k_4, b) = (1, 9, 23, 15)$, the drift factors identically as $-(x-1)(x-3)(x-5)$ with positive cubic discriminant $\Delta = 256$ (Theorems~\texttt{M08}--\texttt{M10}), producing two stable autocatalytic equilibria ($x^*_1 = 1, x^*_3 = 5$) separated by an unstable saddle barrier ($x^*_2 = 3$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig01_crn_catalysis_petz.pdf}
+\caption{Empirical verification of reaction-network deficiency thermodynamics, catalytic Lorenz majorization, and Petz coarse-graining recovery from the 104-module engine. Panel~(a) plots monotonic Horn-Jackson Lyapunov decay for the deficiency-zero cycle. Panel~(b) traces bistable deficiency-one Schl\"ogl hysteresis across drive $b$. Panel~(c) confirms exact catalytic Lorenz dominance ($x \otimes c \prec y \otimes c$) across all eight sorted tensor ranks. Panel~(d) compares exact deterministic and noisy Petz recovery bounds against the data-processing drop.}
+\label{fig:plate_crn_petz}
+\end{figure}
+
+\subsection{Catalytic Lorenz Majorization Trumping and Exact Petz Recovery}
+
+Resource redistribution across households and spatial coarse-graining across census tracts obey analogous order-theoretic and entropic laws. A wealth or probability vector $x$ is majorized by $y$ ($x \prec y$) when every descending partial sum of $x$ stays below that of $y$ with equal total mass.
+
+\begin{theorem}[Catalytic Majorization Trumping and Deterministic Petz Recovery Equality]
+\label{thm:cat_petz}
+Let $x = (0.40, 0.40, 0.10, 0.10)$ and $y = (0.50, 0.25, 0.25, 0.00)$. Directly, $x$ and $y$ are strictly incomparable under Lorenz majorization ($x_1 = 0.40 < 0.50 = y_1$ while $x_1 + x_2 = 0.80 > 0.75 = y_1 + y_2$). Tensoring both states with an untouched auxiliary catalyst $c = (0.60, 0.40)$ yields exact catalytic majorization $x \otimes c \prec y \otimes c$ across all eight sorted partial sums. Independently, for any deterministic block coarse-graining channel $T$ merging fine states into macro-blocks $B_i$ and any full-support reference prior $\sigma$, the Petz transpose recovery map $R_{ji} = \sigma_j T_{ij}/(T\sigma)_i$ preserves $\sigma$ identically and satisfies the exact recovery equality
+\begin{equation}
+D_{\mathrm{KL}}(\rho \,\|\, \sigma) - D_{\mathrm{KL}}(T\rho \,\|\, T\sigma) = D_{\mathrm{KL}}\bigl(\rho \,\|\, R(T\rho)\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Scaling $x$ and $y$ by $1000$ and $c$ by $100$ produces exact descending integer tensor products (in thousands) $x \otimes c = (24, 24, 16, 16, 6, 6, 4, 4)$ and $y \otimes c = (30, 20, 15, 15, 10, 10, 0, 0)$, whose eight cumulative sums obey $(24, 48, 64, 80, 86, 92, 96, 100) \le (30, 50, 65, 80, 90, 100, 100, 100)$ identically (mechanized as Theorems~\texttt{M11}--\texttt{M23} in \texttt{Noetarium.\allowbreak Crn\allowbreak CatalyticPetz}). For a deterministic block partition $T_{ij} = \mathbf{1}_{j \in B_i}$, the recovered distribution obeys $(R(T\rho))_j = \sigma_j \rho(B_i)/\sigma(B_i)$ on every block $B_i$, so expanding $D_{\mathrm{KL}}(\rho \,\|\, R(T\rho))$ term by term splits identically into $D_{\mathrm{KL}}(\rho \,\|\, \sigma) - D_{\mathrm{KL}}(T\rho \,\|\, T\sigma)$ (Theorems~\texttt{M24}--\texttt{M35}).
+\end{proof}
+
+Figure~\ref{fig:plate_crn_petz} reports live empirical verification from \texttt{economics::\allowbreak crn\_production\_\allowbreak cycles} and \texttt{urban::\allowbreak metabolic\_crn\_\allowbreak catalysis}. The deficiency-zero cycle relaxes monotonically to $\mathcal{L} < 10^{-15}$ with steady-state residual $2.22\times 10^{-16}$ and exact Wegscheider affinity $\ln(16/3)$; Schl\"ogl autocatalysis recovers all three roots $(1, 3, 5)$ to $1.75\times 10^{-14}$; catalytic majorization verifies $x \otimes c \prec y \otimes c$ with tight fourth-rank equality $0.80 = 0.80$; and deterministic urban census aggregation satisfies the Petz recovery equality to $0.00\times 10^{0}$ while noisy channels strictly obey the Fawzi-Renner recovery bound.

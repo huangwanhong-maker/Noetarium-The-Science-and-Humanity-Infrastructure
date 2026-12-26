@@ -1,0 +1,61 @@
+\section{Spatial Optimal Transport and Compositional Open Games}
+\label{sec:ot_games}
+
+Two central structural questions in economic theory share an underlying dual variational geometry: how spatial commuting flows induce competitive residential land-rent gradients across metropolitan zones, and how sequentially composed strategic firms generate vertical pricing distortions that remain robust to bounded regulatory perturbations. This section unifies entropic optimal transport \citep{cuturi2013sinkhorn,peyre2019computational,galichon2016optimal} in \texttt{klimax::\allowbreak optimal\_transport} with categorical open games \citep{ghani2018compositional} in \texttt{hermeneia::\allowbreak open\_games}, realized operationally inside \texttt{economics::\allowbreak optimal\_transport\_spatial}.
+
+\subsection{Log-Domain Sinkhorn Commuting and Kantorovich Land-Rent Duality}
+
+Consider $n$ residential districts with normalized worker supplies $\mu \in \Delta_n$, $m$ employment centers with job demands $\nu \in \Delta_m$, and pairwise commuting cost matrix $C \in \mathbb{R}_{\ge 0}^{n \times m}$. Under logit taste heterogeneity with entropic dispersion parameter $\varepsilon > 0$, the equilibrium commuting coupling $\Pi^* \in \mathbb{R}_{\ge 0}^{n \times m}$ solves the strictly convex program
+\begin{equation}
+  \mathrm{OT}_\varepsilon(\mu, \nu) = \min_{\Pi \mathbf{1} = \mu,\, \Pi^\top \mathbf{1} = \nu}
+    \sum_{i=1}^n \sum_{j=1}^m \Bigl[ C_{ij} \Pi_{ij} + \varepsilon \Pi_{ij} (\ln \Pi_{ij} - 1) \Bigr].
+  \label{eq:sinkhorn_primal}
+\end{equation}
+To ensure numerical stability even in the sharp-transport regime ($\varepsilon \ll 1$), \texttt{klimax::\allowbreak optimal\_\allowbreak transport} solves the Fenchel-Rockafellar dual problem directly in log-domain coordinates $(f, g) \in \mathbb{R}^n \times \mathbb{R}^m$:
+\begin{equation}
+  \max_{f, g} \;\langle f, \mu \rangle + \langle g, \nu \rangle
+    - \varepsilon \sum_{i,j} \exp\!\left(\frac{f_i + g_j - C_{ij}}{\varepsilon}\right),
+  \label{eq:sinkhorn_dual}
+\end{equation}
+iterating exact log-sum-exp Sinkhorn updates $f_i \leftarrow \varepsilon(\ln \mu_i - \operatorname{lse}_j((g_j - C_{ij})/\varepsilon))$ and $g_j \leftarrow \varepsilon(\ln \nu_j - \operatorname{lse}_i((f_i - C_{ij})/\varepsilon))$ with mean-zero gauge centering on $f$.
+
+\begin{theorem}[Kantorovich Weak Duality and Rent-Gradient Ordering]
+\label{thm:kantorovich_rents}
+For every feasible plan $\Pi$ matching $(\mu, \nu)$ and dual potentials satisfying $f_i + g_j \le C_{ij}$, the dual pairing bounds primal transport cost from below: $\langle f, \mu \rangle + \langle g, \nu \rangle \le \langle C, \Pi \rangle$. Moreover, shifting potentials by a constant gauge offset $(f_i - s, g_j + s)$ leaves the dual objective invariant, and defining residential land rents $r_i = \max_k f_k - f_i \ge 0$ guarantees that districts with strictly lower dual cost potential ($f_0 < f_2$) command strictly higher equilibrium land rent ($r_0 > r_2$).
+\end{theorem}
+
+The debiased Sinkhorn divergence $S_\varepsilon(\mu, \nu) = \mathrm{OT}_\varepsilon(\mu, \nu) - \tfrac{1}{2}\mathrm{OT}_\varepsilon(\mu, \mu) - \tfrac{1}{2}\mathrm{OT}_\varepsilon(\nu, \nu)$ removes entropic self-transport bias so that $S_\varepsilon(\mu, \mu) = 0$ identically (machine-checked in \texttt{R24}) while remaining strictly positive for distinct spatial distributions.
+
+\input{../figures/fig_tikz03}
+
+\subsection{Compositional Open-Game Lenses and Metric Perturbation Bounds}
+
+Following \citet{ghani2018compositional}, an open game $G : (X, S) \to (Y, R)$ over finite player action counts $\{A_p\}_{p=1}^P$ packages a forward play map $P_\sigma : X \to Y$, a contravariant backward coplay map $K_\sigma : X \times R \to S$, and player utility evaluations $u_p(\sigma; x, r)$ in context $(x \in X, k : Y \to R)$. Sequential composition $G_1 \,;\, G_2 : (X, S) \to (Z, Q)$ wires the output of $G_1$ into the input of $G_2$ while routing downstream payoffs backward through $K_2$ and $K_1$, as drawn in Figure~\ref{fig:opengame_petri_mech}(A). Parallel monoidal composition $G_1 \otimes G_2$ couples independent games horizontally with joint regret equal to the maximum of component regrets (theorems \texttt{S01}--\texttt{S03} and \texttt{S10}).
+
+Given a strategy profile $\sigma$, player $p$'s unilateral deviation regret is $\epsilon_p(\sigma) = \max_{a \in A_p} (u_p(a, \sigma_{-p}) - u_p(\sigma)) \ge 0$, and $\sigma$ forms an $\epsilon$-approximate Nash equilibrium whenever $\max_p \epsilon_p(\sigma) \le \epsilon$.
+
+\begin{theorem}[Metric $\epsilon$-Nash Lipschitz Stability]
+\label{thm:metric_nash}
+Let $\sigma^*$ be an $\epsilon$-Nash equilibrium of a composite open game under continuation payoff $k$, and let $k'$ be a perturbed continuation satisfying $|u'_p(\sigma) - u_p(\sigma)| \le \delta$ for every player $p$ and profile $\sigma$. Then $\sigma^*$ remains an $(\epsilon + 2\delta)$-Nash equilibrium under $k'$.
+\end{theorem}
+
+\begin{proof}
+For any player $p$ and unilateral deviation $\sigma'_p$, adding the baseline equilibrium bound $u_p(\sigma'_p, \sigma^*_{-p}) - u_p(\sigma^*) \le \epsilon$ to the two perturbation inequalities $u_p(\sigma^*) - u'_p(\sigma^*) \le \delta$ and $u'_p(\sigma'_p, \sigma^*_{-p}) - u_p(\sigma'_p, \sigma^*_{-p}) \le \delta$ yields
+\[
+  u'_p(\sigma'_p, \sigma^*_{-p}) - u'_p(\sigma^*) \le \epsilon + 2\delta.
+\]
+Machine-checked certification appears in theorem \texttt{S06}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig02_ot_kantorovich_open_games.pdf}
+\caption{Empirical results from \texttt{economics::optimal\_transport\_spatial}: (a) rapid-rail cost reductions decrease Sinkhorn commuting cost from $0.3835$ to $0.2340$ ($39.0\%$ reduction at $\Delta c = 0.8$); (b) improved outer-ring transit compresses the Kantorovich inner-to-outer residential rent gradient; (c) sequential supply-chain open-game composition reproduces exact vertical double marginalization ($p_{\mathrm{NE}}=11$ vs.\ $p^*=9$, loss $= 4.0$); (d) empirical perturbed regret remains strictly inside the theoretical $2\delta$ metric stability envelope.}
+\label{fig:plate2_ot_games}
+\end{figure}
+
+\subsection{Transit Welfare and Supply-Chain Double Marginalization}
+
+Figure~\ref{fig:plate2_ot_games} verifies both spatial transport duality and compositional supply-chain competition from the compiled native C++20 engine. In the three-ring metropolitan economy with residential supplies $\mu = (0.40, 0.35, 0.25)$ and CBD-concentrated employment $\nu = (0.75, 0.15, 0.10)$ at $\varepsilon = 0.04$, baseline Sinkhorn commuting solves to primal-dual gap $5.16 \times 10^{-11}$ and marginal clearing error $9.66 \times 10^{-11}$, with exact zero debiased self-divergence $S_\varepsilon(\mu, \mu) = 0$. Cutting outer-to-CBD rail cost from $1.50$ to $0.70$ lowers total commuting expenditure from $0.3835$ to $0.2340$ (a $39.0\%$ savings) while compressing the inner-ring residential rent premium relative to outer zones.
+
+In the vertical supply chain with linear demand $Q(p) = \max(0, 15 - p)$ and upstream marginal cost $c = 3$, a vertically integrated monopolist selects $p^* = (a + c)/2 = 9$ and attains maximal joint profit $\Pi^* = 36$ (theorem \texttt{S07}). Composing an upstream wholesale-price open game sequentially with a downstream retail-markup open game yields exact Nash retail price $p_{\mathrm{NE}} = 11$, quantity $Q_{\mathrm{NE}} = 4$, and joint profit $\Pi_{\mathrm{NE}} = 32$, recovering the classical Spengler double-marginalization efficiency loss of exactly $4.0$ units \citep{spengler1950vertical} (theorems \texttt{S08}--\texttt{S09}). Sweeping regulatory tax-subsidy perturbations $\delta \in [0, 0.8]$ confirms that empirical equilibrium regret stays strictly within the theoretical $2\delta$ envelope of Theorem~\ref{thm:metric_nash}.

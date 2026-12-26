@@ -1,0 +1,39 @@
+\section{Topological Dirac Synchronization and Geometric Stochastic Thermodynamics}
+\label{sec:dirac_hk}
+
+Network dynamics in interbank payment clearing and metropolitan mobility operate simultaneously on nodes (banks, urban plazas) and oriented links (credit lines, arterial corridors), dissipating entropy both to shift marginal densities and to sustain persistent circular circulation. Composing \texttt{ploke::\allowbreak topological\_\allowbreak dirac\_\allowbreak sync} with \texttt{klimax::\allowbreak geometric\_\allowbreak excess\_\allowbreak housekeeping} inside \texttt{economics::\allowbreak housekeeping\_\allowbreak markets} and \texttt{urban::\allowbreak dirac\_\allowbreak urban\_\allowbreak sync} directly operationalizes two major advances in 2023--2026 topological and non-equilibrium network physics \citep{carletti2025global,yoshimura2023housekeeping}.
+
+\subsection{Massive Topological Dirac Operators and Coupled Node-Edge Synchronization}
+
+On an oriented graph with $n_0$ vertices, $n_1$ edges, and incidence matrix $B_1 \in \{-1, 0, +1\}^{n_0 \times n_1}$, the massive Topological Dirac Hamiltonian \citep{bianconi2021topological} acts on the combined node-edge cochain space $\mathbb{R}^{n_0} \oplus \mathbb{R}^{n_1}$ as
+\begin{equation}
+  \mathcal{H}_m = \mathcal{D} + m \gamma_z = \begin{pmatrix} m I_{n_0} & B_1 \\ B_1^\top & -m I_{n_1} \end{pmatrix}.
+  \label{eq:massive_dirac}
+\end{equation}
+Because the off-diagonal blocks cancel identically ($m B_1 + B_1(-m) = 0$), squaring $\mathcal{H}_m$ recovers exact supersymmetric block decoupling $\mathcal{H}_m^2 = \operatorname{diag}(L_0 + m^2 I_{n_0}, L_1 + m^2 I_{n_1})$, giving exact relativistic dispersion $E_{\pm}(\lambda_k) = \pm\sqrt{\lambda_k + m^2}$, a clean mass gap $2|m|$ separating positive-energy node-aligned states from negative-energy edge-aligned states, and $\beta_0 + \beta_1$ harmonic zero modes of $\mathcal{D}$ (theorems \texttt{E01}--\texttt{E12} of \texttt{DiracStochasticGeo}).
+
+\input{../figures/fig_tikz04}
+
+Coupling vertex phases $\theta \in \mathbb{R}^{n_0}$ and oriented corridor phases $\phi \in \mathbb{R}^{n_1}$ through the boundary operator $B_1$ drives nonlinear higher-order Dirac-Kuramoto synchronization \citep{carletti2025global}. On the four-plaza, five-arterial metropolitan complex ($C_4$ with cross-town chord, $\beta_0 + \beta_1 = 3$ harmonic modes), \texttt{urban::\allowbreak dirac\_\allowbreak urban\_\allowbreak sync} certifies supersymmetric squaring to residual $0.00 \times 10^0$, exact mass gap $2m = 1.20$ at $m = 0.60$, and coupled synchronization lifting plaza order parameter $R(t)$ above $0.99$ while collapsing corridor phase mismatch below $0.01$ (Figure~\ref{fig:plate4_dirac}(a), (c)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig04_dirac_housekeeping.pdf}
+\caption{Empirical evaluation of massive topological Dirac dynamics and geometric excess-housekeeping thermodynamics: (a) coupled plaza-corridor Dirac-Kuramoto dynamics synchronize node order $R(t) \to 1$ while eliminating arterial edge mismatch; (b) payment-ring Onsager-Hodge splitting separates cyclic housekeeping circulation from transient excess rebalancing; (c) exact relativistic Dirac spectral gap $2|m|$; (d) payment and commuter excess dissipation satisfy discrete Wasserstein speed limits.}
+\label{fig:plate4_dirac}
+\end{figure}
+
+\subsection{Onsager-Hodge Excess-Housekeeping Pythagoras and Wasserstein Speed Limits}
+
+For any continuous-time Markov jump network with positive rates $W_{ij}$ and state distribution $p(t) > 0$, each reversible edge $e = (u, v)$ carries net probability current $J_e = W_{vu} p_u - W_{uv} p_v$, thermodynamic affinity $F_e = \ln\bigl((W_{vu} p_u)/(W_{uv} p_v)\bigr)$, dynamical activity $A_e = W_{vu} p_u + W_{uv} p_v$, and strictly positive Onsager conductance $a_e = J_e / F_e$ (the logarithmic mean of bidirectional fluxes). Solving the weighted graph Poisson system $L_a \phi = -\dot{p}$ projects $F$ orthogonally in the Onsager metric $\langle X, Y \rangle_a = \sum_e a_e X_e Y_e$ into a conservative gradient excess force $F_e^{\mathrm{ex}} = \phi_u - \phi_v$ and a divergence-free cyclic housekeeping force $F^{\mathrm{hk}} = F - F^{\mathrm{ex}}$ \citep{yoshimura2023housekeeping}.
+
+\begin{theorem}[Geometric Excess-Housekeeping Pythagoras and Discrete Speed Limit]
+\label{thm:onsager_pyth}
+With $L_a \phi = -\dot{p}$, the excess and housekeeping forces are strictly Onsager-orthogonal ($\langle F^{\mathrm{ex}}, F^{\mathrm{hk}} \rangle_a = 0$), yielding exact additive entropy-production splitting $\dot{\Sigma}_{\mathrm{tot}} = \dot{\Sigma}_{\mathrm{ex}} + \dot{\Sigma}_{\mathrm{hk}}$ with both terms non-negative. Moreover, excess dissipation obeys the discrete Wasserstein thermodynamic speed limit $\dot{\Sigma}_{\mathrm{ex}} \ge \|\dot{p}\|_1^2 / (2 A_{\mathrm{tot}})$, where $A_{\mathrm{tot}} = \sum_e A_e$ is total dynamical activity.
+\end{theorem}
+
+\begin{proof}
+Expanding $\sum_e a_e (F_e^{\mathrm{ex}} + F_e^{\mathrm{hk}})^2$ produces the cross term $2 \phi^\top B_1 \operatorname{diag}(a) F^{\mathrm{hk}} = 2\sum_e a_e (\phi_u - \phi_v) F_e^{\mathrm{hk}}$, which vanishes identically because $\operatorname{diag}(a) F^{\mathrm{ex}}$ matches the full nodal divergence $-\dot{p}$ (theorems \texttt{E13}--\texttt{E20}). Combining weighted Cauchy-Schwarz $(\sum_e a_e |F_e^{\mathrm{ex}}|)^2 \le (\sum_e a_e) \dot{\Sigma}_{\mathrm{ex}}$ (\texttt{E21}--\texttt{E23}) with the logarithmic-arithmetic mean inequality $a_e \le A_e / 2$ and nodal triangle inequality $\|\dot{p}\|_1 \le 2\sum_e |J_e^{\mathrm{ex}}|$ yields the lower bound.
+\end{proof}
+
+Inside \texttt{economics::\allowbreak housekeeping\_\allowbreak markets}, a uniform driven payment ring ($k_+ = 3, k_- = 1$) at steady state exhibits zero excess dissipation ($\dot{\Sigma}_{\mathrm{ex}} = 0$) and pure cyclic housekeeping velocity dissipation $\dot{\Sigma}_{\mathrm{hk}} = 2 \ln 3 \approx 2.1972$, matching SymPy to $10^{-15}$. Skewing liquidity away from steady state activates positive excess rebalancing dissipation while keeping Pythagorean residual and Onsager orthogonality at $0.00 \times 10^0$ and strictly satisfying the discrete speed limit across both payment networks and rush-hour urban commuter rings (Figure~\ref{fig:plate4_dirac}(b), (d)).

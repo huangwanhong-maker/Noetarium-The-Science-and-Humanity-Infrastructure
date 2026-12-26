@@ -1,0 +1,45 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbox/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+               text width=2.85cm, minimum height=0.92cm, inner sep=4pt, font=\scriptsize},
+  rbox/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+               text width=3.55cm, minimum height=0.84cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Risk-Sensitive HJBI & Hopf-Cole Path-Integral Duality
+  \node[font=\footnotesize\bfseries] at (4.15, 4.35) {(A) HJBI Ambiguity \& Hopf-Cole Linearization};
+
+  \node[lbox] (hj) at (1.40, 2.45) {\textbf{Knightian Game}\\$\Gamma = b^2/r - d^2/\gamma^2$};
+  \node[rbox] (st) at (6.45, 3.25) {\textbf{Safe ($\gamma > \gamma_{\mathrm{crit}}$)}\\$P^* > P_{\mathrm{LQR}}$, Drift $< 0$};
+  \node[rbox] (hc) at (6.45, 1.65) {\textbf{Hopf-Cole Gauge}\\$\psi = e^{-V/\lambda}$ Linear FK};
+
+  \draw[arr] (hj.east) -- ++(0.60,0) |- (st.west);
+  \draw[arr] (hj.east) -- ++(0.60,0) |- (hc.west);
+
+  \node[align=center, font=\scriptsize] at (4.15, 0.25)
+    {Whittle neurotic breakdown blows up $P^* \to \infty$ as $\gamma \to \gamma_{\mathrm{crit}}^+$;\\[3pt]
+     Donsker-Varadhan duality matches linear $\psi$ to $<10^{-15}$.};
+
+  % Vertical separator with generous symmetric clearance
+  \draw[black!35, dashed, line width=0.7pt] (9.15, -0.35) -- (9.15, 4.55);
+
+  % Right Panel (B): Cellular Sheaf Diffusion Triad
+  \node[font=\footnotesize\bfseries] at (14.15, 4.35) {(B) Cellular Sheaf Heat Diffusion Triad};
+
+  \node[lbox] (sh) at (11.45, 2.45) {\textbf{Sheaf Flow}\\$\dot{x} = -L_{\mathcal{F}} x$};
+  \node[rbox] (o2) at (16.45, 3.25) {\textbf{Balanced $O(2)$ Sheaf}\\$\dim H^0 = 2$, Var $> 0$};
+  \node[rbox] (fr) at (16.45, 1.65) {\textbf{Frustrated Holonomy}\\$\dim H^0 = 0$, $x(t) \to 0$};
+
+  \draw[arr] (sh.east) -- ++(0.60,0) |- (o2.west);
+  \draw[arr] (sh.east) -- ++(0.60,0) |- (fr.west);
+
+  \node[align=center, font=\scriptsize] at (14.15, 0.25)
+    {Trivial scalar diffusion oversmooths spatial variance to zero;\\[3pt]
+     balanced $O(2)$ transport preserves diversity at zero energy.};
+\end{tikzpicture}%
+}
+\caption{Mechanism diagram for risk-sensitive HJBI differential control and cellular sheaf heat diffusion. Panel~(A) pairs stabilizing Riccati ambiguity inflation ($\gamma > \gamma_{\mathrm{crit}}$) and Whittle breakdown with exact Hopf-Cole exponential linearization of nonlinear Bellman-KL control. Panel~(B) contrasts trivial scalar oversmoothing against diversity-preserving balanced $O(2)$ sheaf equilibria and holonomy-frustrated stalemates.}
+\label{fig:mech_hjbi_sheaf}
+\end{figure}

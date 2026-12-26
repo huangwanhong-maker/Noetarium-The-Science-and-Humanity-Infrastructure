@@ -1,0 +1,61 @@
+\section{Algebraic and Physical Formalisms for Economics and Markets}
+
+Building directly upon the foundational tier, five domain modules realize non-Abelian value geometry, coupled scalar-gauge generative wealth, multiscale input-output renormalization, power partial-order care accounting, and cellular-sheaf generative market foams \citep{huang2026value}. Figure~\ref{fig:tikz_econ_gauge} charts the algebraic and physical composition linking multi-commodity transfer networks to institutional firewalls and observer consensus obstructions.
+
+\input{figures/fig_tikz02}
+
+\subsection{Non-Abelian Multi-Commodity Value Gauge Theory and Value Circulation}
+
+Scalar transfer networks assign a positive exchange ratio $U_e \in \mathbb{R}_{>0}$ to each leg $e = (u, v)$, yielding an Abelian lattice gauge theory whose loop deficit $\delta(\gamma) = -\ln \prod_{e\in\gamma} U_e^{\pm 1}$ vanishes if and only if a consistent scalar price potential exists \citep{ilinski2001}. Multi-commodity economies with cross-good slippage, order-dependent market impact, and currency-bundle conversions require matrix-valued link transports $U_e \in GL^+(k, \mathbb{R})$ implemented in \texttt{economics::nonabelian\_gauge}.
+
+\begin{proposition}[Non-Abelian Commodity Curvature Invisible to Scalar Deficits]
+\label{prop:nonabelian_econ}
+When $k = 1$, the abelianized loop deficit $-\ln|\det \mathcal{W}(\gamma)|$ reduces identically to the scalar transfer deficit $\delta(\gamma)$. For $k \ge 2$, there exist $SL(k, \mathbb{R})$ multi-commodity transfer loops whose scalar determinant deficit vanishes identically ($\det \mathcal{W}(\gamma) = 1$, $\delta_{\mathrm{ab}}(\gamma) = 0$) while the matrix holonomy satisfies $\mathcal{W}(\gamma) \neq I_k$ and link matrices fail to commute ($[U_a, U_b] \neq 0$).
+\end{proposition}
+
+\begin{proof}
+Consider the triangular three-port two-commodity loop with upper and lower unitriangular conversion shears $U_{01} = \bigl(\begin{smallmatrix} 1 & \sigma \\ 0 & 1 \end{smallmatrix}\bigr)$, $U_{12} = \bigl(\begin{smallmatrix} 1 & 0 \\ \sigma & 1 \end{smallmatrix}\bigr)$, and $U_{20} = \bigl(\begin{smallmatrix} 1 & -\sigma \\ 0 & 1 \end{smallmatrix}\bigr)$ ($\sigma > 0$). Each leg has $\det U_e = 1$, so $\det \mathcal{W} = 1$ and $\delta_{\mathrm{ab}} = 0$. Explicit multiplication gives
+\begin{equation}
+  \mathcal{W} = U_{20} U_{12} U_{01} = \begin{pmatrix} 1 - \sigma^2 & -\sigma^3 \\ \sigma & 1 + \sigma^2 \end{pmatrix} \neq I_2,
+\end{equation}
+with strictly positive Frobenius curvature $\|\mathcal{W} - I_2\|_F = \sqrt{\sigma^2 + 2\sigma^4 + \sigma^6} > 0$ and pairwise order commutator $\|U_{01}U_{12} - U_{12}U_{01}\|_F = \sqrt{2}\sigma^2 > 0$. The integer specialization $\sigma = 1$ is machine-checked in Theorems V08--V09.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig02_nonabelian_econ_wealth.pdf}
+\caption{Empirical evaluation of non-Abelian value gauge economics and institutional governance. (a) $SL(2,\mathbb{R})$ multi-commodity Frobenius curvature and pairwise order commutator growing across conversion shear $\sigma$ while scalar Abelian deficit stays identically zero. (b) Unicyclic Thermodynamic Uncertainty Relation product $\mathcal{Q} \ge 2$ across payment asymmetry $k_+/k_-$. (c) Constraint-vs-Objective survival firewall aggregate output across boundary export drain $E_{\mathrm{exp}}$, marking the sovereignty collapse threshold. (d) Embedded-verifier capture regime diagram separating honest embedded equilibria, dual co-audit recovery, and blind-pool decoupling requirements.}
+\label{fig:econ_wealth}
+\end{figure}
+
+Coupling the multi-commodity network with conductance-weighted Hodge flow decomposition and Schnakenberg payment transition rates establishes that only divergence-free cyclic flows extract value around curved trading loops, bounded from below by the TUR precision floor $\Sigma_{\min} = 2\langle J \rangle^2 / V_J$ (Figure~\ref{fig:econ_wealth}(a)--(b)).
+
+\subsection{Coupled Scalar-Gauge Generative Wealth and Constitutional Governance Firewalls}
+
+In \texttt{economics::generative\_wealth}, productive capability is represented as a $K=2$ matter field $\phi_v$ on vertices coupled to a $U(1)$ price-framing connection $\theta_e$ on edges via a Ginzburg-Landau free energy functional with exact local gauge invariance (verified to $4.44 \times 10^{-16}$). Gradient relaxation lowers total free energy monotonically while decomposing the gauge-invariant Noether relational-wealth current orthogonally into gradient accumulation and circulating wealth.
+
+Three institutional governance theorems are realized in closed computational form alongside the field economy:
+\begin{enumerate}
+  \item \textbf{Constraint-vs-Objective (C--O) Survival Firewall:} Given subsystem marginal returns $r_1 > r_2 > \dots > r_n$, constitutional survival floors $f_i > 0$, total budget $B$, and external boundary export drain $E_{\mathrm{exp}}$, unconstrained scalar maximization allocates the entire net budget $B - E_{\mathrm{exp}}$ to subsystem $1$, violating $n - 1$ survival floors. Admissible allocation satisfies $x_i \ge f_i$ for every subsystem whenever $B - E_{\mathrm{exp}} \ge \sum_i f_i$, incurring an explicit constitutional shadow cost $\Delta U_{\mathrm{CO}} = \sum_{i \neq 1} (r_1 - r_i) f_i$ ($70.0$ units at $E_{\mathrm{exp}} = 10$ in Figure~\ref{fig:econ_wealth}(c); Theorem V30), and suffers sovereignty collapse once $E_{\mathrm{exp}} > B - \sum_i f_i$ ($E_{\mathrm{exp}} > 40$; Theorem V31).
+  \item \textbf{Political Economy of the Embedded Verifier:} An auditor funded through bilateral fee share $\alpha$ over client-switching rent $R_{\mathrm{sw}}$ faces capture temptation $\alpha R_{\mathrm{sw}}$ against expected external sanction $p_d P$. Whenever $\alpha R_{\mathrm{sw}} > p_d P$ (for instance $\alpha = 0.25$, $R_{\mathrm{sw}} = 100$, $p_d = 0.10$, $P = 120$, yielding $25 > 12$), soft-certification capture dominates. Fiscally decoupled blind-pool endowments set bilateral temptation to zero identically, while dual adversarial co-auditors with discrepancy bounty $B_{\mathrm{dual}}$ raise joint detection probability to $1 - (1 - p_d)^2$ ($0.19$) and restore honesty whenever $[1 - (1 - p_d)^2] P + B_{\mathrm{dual}} \ge \alpha R_{\mathrm{sw}}$ (Figure~\ref{fig:econ_wealth}(d); Theorems V32--V34).
+  \item \textbf{Stratified Relational Wealth:} Order-$1$ constitutive seed perturbation $\delta\mathcal{G}$, Order-$2$ receiver handle bridging $h_2$ (which collapses to zero under defensive closure), and Order-$3$ open-port triadic propagation $\kappa_{\mathrm{open}}$ multiply to $\mathcal{R}_{\mathrm{wealth}} = \delta\mathcal{G}\,h_2\,\kappa_{\mathrm{open}}$, vanishing whenever any generative order fails (Theorem V35).
+\end{enumerate}
+
+\subsection{Multiscale Input-Output Renormalization and Unweighed Care-Labor Accounting}
+
+Supply-chain aggregation frequently introduces silent distortion across macroeconomic scales. The library \texttt{economics::\allowbreak multiscale\_\allowbreak value} applies Laplacian Renormalization Group clustering \citep{villegas2023} to fine-scale Leontief technical matrices $A \in \mathbb{R}^{n \times n}$, forming Petrov-Galerkin macro matrices $\tilde{A} = P A R$ ($P R = I_M$) and computing the exact aggregation-renormalization commutator defect $\|P(I - A)^{-1} - (I - \tilde{A})^{-1} P\|_F$. On block-symmetric economies satisfying exact lumpability ($P A = \tilde{A} P$, Theorem U25), the commutator defect vanishes to $4.55 \times 10^{-16}$; breaking intra-block symmetry induces immediate macro multiplier distortion. Simultaneously, dual-place clearing ATF auditing flags indivisible-lot bottlenecks such as $\det M = 15$, which clears smoothly over $\mathbb{R}$ while turning singular modulo primes $p \in \{3, 5\}$.
+
+Complementing production scaling, \texttt{economics::\allowbreak power\_mediation} audits strict partial-order acyclicity on authority graphs, computes exit-option leverage asymmetry $1 - o_i / S_i$, quantifies unweighed care-labor omission inflation $(L_{\mathrm{mkt}} + w_{\mathrm{care}} L_{\mathrm{care}})/L_{\mathrm{mkt}}$ ($1.50\times$ at $L_{\mathrm{mkt}} = 100$, $L_{\mathrm{care}} = 50$, exposing hidden continuity-floor breaches even when gross market surplus is positive; Theorems D27--D28), and contrasts scalar proxy extraction against divergence-free circulatory value rings (Theorems D29--D31).
+
+\subsection{Market Foam Observer Sheaves and Reflexive Generative Cases}
+
+Closing the open algebraic frontiers of generative-relational market theory \citep{huang2026value}, the \texttt{markets::\allowbreak sheaf\_observers} module lifts valuation agreements onto a cellular sheaf over participating observers. When local framing ratios around a three-observer trading loop compose consistently ($2 \cdot 1.5 = 3$), $\dim H^0(\mathcal{F}) = 1$ and harmonic sheaf diffusion eliminates disagreement to $2.76 \times 10^{-30}$; perturbing the closing framing ratio to $4.0$ extinguishes global consensus ($\dim H^0 = 0$, Theorem V27) and opens a persistent Robinson consistency gap (Figure~\ref{fig:market_sheaf}(a)).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig03_market_sheaf_dynamics.pdf}
+\caption{Computational verification of generative-relational market foam extensions. (a) Cellular observer sheaf post-diffusion disagreement energy and Robinson consistency radius across cycle framing ratios, vanishing strictly at the flat consistent ratio $3.0$. (b) Reflexive observation-transition commutator $|[\mathcal{O},\mathcal{T}](p_0)|$ scaling with feedback strength $\kappa$. (c) Cobweb clearing-price bifurcation separating convergent ($b_s/b_d < 1$) and explosive ($b_s/b_d > 1$) trajectories. (d) Exact Price equation decomposition of market belief evolution into wealth-selection covariance and transmission components.}
+\label{fig:market_sheaf}
+\end{figure}
+
+Four companion mechanisms complete the market foam suite: reflexive observation-transition non-commutativity $|(\mathcal{T}\circ\mathcal{O} - \mathcal{O}\circ\mathcal{T})(p_0)| > 0$ (Figure~\ref{fig:market_sheaf}(b)), multi-step consent factorisation testing intermediate reservation floors, $2$-complex kind-creation moves distinguishing cycle-opening insertions ($\Delta \chi = -1, \Delta b_1 = +1$) from settled triangular insertions ($\Delta \chi = 0, \Delta b_1 = 0$, Theorems U04--U05), and three canonical generative cases: threshold deposit-run cascades \citep{diamond1983}, cobweb stability bifurcations (Figure~\ref{fig:market_sheaf}(c)), and the exact Price equation for market belief selection $\Delta \bar{z} = \mathrm{Cov}(w,z)/\bar{w} + \mathbb{E}[w\Delta z]/\bar{w}$ \citep{price1970} verified to residual $6.94 \times 10^{-17}$ (Figure~\ref{fig:market_sheaf}(d); Theorems U26--U27).

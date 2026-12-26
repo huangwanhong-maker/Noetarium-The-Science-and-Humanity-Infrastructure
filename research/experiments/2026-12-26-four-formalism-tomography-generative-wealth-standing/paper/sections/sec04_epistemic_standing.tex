@@ -1,0 +1,34 @@
+\section{Four-Dimensional Epistemic Standing and Constitutional Governance Firewalls}
+\label{sec:epistemic_standing}
+
+Economic clearing mechanisms and urban commons design depend on who holds legitimate standing to evaluate procedures, audit compliance, and invoke vetoes. Building on the formal framework of epistemic injustice \citep{fricker2007epistemic} and its multi-agent generalization to hybrid human-artificial communities \citep{huang2026standing}, we model standing to judge as an irreducible four-dimensional partial order that preserves structural distinctions collapsed by one-dimensional scalar rankings (Figure~\ref{fig:mech_gift_standing}, Panel~B).
+
+\subsection{The Four-Dimensional Standing Poset and Three Epistemic Obstructions}
+
+Let every candidate participant $u$ carry a standing vector $v(u) = (s_u, r_u, h_u, a_u) \in \mathbb{R}^4$, recording respectively subjection to the governing norm ($s_u$), recognition of active generative mechanisms ($r_u$), historical formation within the shared relational spacetime ($h_u$), and quotient-relative dynamical analogy ($a_u$). Define the coordinatewise product partial order $v \preceq w$ if and only if $v_k \le w_k$ for all $k \in \{1,2,3,4\}$, and strict Pareto dominance $v \prec w$ if $v \preceq w$ with strict inequality in at least one coordinate.
+
+\begin{proposition}[Partial-Order Axioms and Constructive Injustice Obstructions]
+\label{prop:standing}
+The relation \mbox{$(\mathbb{R}^4, \preceq)$} satisfies reflexivity, antisymmetry, and transitivity, while admitting genuinely incomparable standing profiles (for instance $(0.90, 0.20, 0.50, 0.50)$ and $(0.20, 0.90, 0.50, 0.50)$). Three distinct structural obstructions arise whenever governance institutions replace \mbox{$(\mathbb{R}^4, \preceq)$} with defective scalar evaluations:
+\begin{enumerate}
+\item \textbf{Type~I Injustice (Binary Status-Quotient Conscription):} Any one-bit status map $q: \mathcal{U} \to \{0,1\}$ that grants standing exclusively by membership label admits strict Pareto reversals where $v(u_{\mathrm{outsider}}) \prec v(u_{\mathrm{steward}})$ across all four coordinates while $q(u_{\mathrm{steward}}) = 0 < 1 = q(u_{\mathrm{outsider}})$.
+\item \textbf{Type~III Injustice (Criticality-Asymmetry Misappraisal):} An evaluator anchored inside a deep local basin ($D_{\mathrm{judge}} > D_{\mathrm{crit}}$) misclassifies exploratory adaptations performed by an agent traversing a near-critical multi-disciplinary ridge (spectral gap $\gamma_{\mathrm{subj}} < \gamma_{\mathrm{tol}}$).
+\item \textbf{Type~IV Injustice (Procedural-Horizon Truncation):} For any multi-stage generative procedure with cumulative upfront investment cost $C > 0$ over stages $t \le H_{\mathrm{judge}}$ and mature payoff $R > C$ realized over stages $H_{\mathrm{judge}} < t \le H_{\mathrm{proc}}$, truncating evaluation at $H_{\mathrm{judge}} < H_{\mathrm{proc}}$ reverses the sign of net value from $V_{\mathrm{true}} = R - C > 0$ to $V_{\mathrm{trunc}} = -C < 0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Reflexivity, antisymmetry, transitivity, strict Pareto irreflexivity, asymmetry, and transitivity follow directly from the coordinatewise order on $\mathbb{Z}$ and $\mathbb{R}$, and are mechanized as Theorems~\texttt{J21}--\texttt{J26} in \texttt{Noetarium.GenerativeWealthStanding}. Incomparability and constructive witnesses for Type~I, Type~III, and Type~IV obstructions are formally proved as Theorems~\texttt{J27}--\texttt{J31}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig03_epistemic_standing_sorites.pdf}
+\caption{Empirical diagnostics for partial-order epistemic standing, horizon truncation, Sorites enclosure vetoes, and multi-stratum equivalence capture computed from the compiled engine. Panel~(a) illustrates the Type~I binary status-quotient Pareto reversal across all four standing coordinates (mean gap $+0.63$). Panel~(b) plots the Type~IV procedural-horizon sign flip from $-2.5$ at $H_{\mathrm{judge}}=2$ to $+3.5$ at $H_{\mathrm{proc}}=5$. Panel~(c) shows baseline-anchored Sorites detection exceeding $\varepsilon=0.10$ after step three despite sub-tolerance increments. Panel~(d) charts multi-stratum equivalence capture crossing $p^*_{\mathrm{cap}} = 0.80$.}
+\label{fig:plate_standing_sorites}
+\end{figure}
+
+\subsection{Principal-Weighted Anti-Cloning Invariance and Constitutional Refusal}
+
+In hybrid human-artificial commons, unrestricted account or model instantiation creates a Sybil voting vulnerability: an actor holding influence weight $w$ could multiply its governance share by cloning $k$ artificial proxies. Principal-weighted standing eliminates this attack structurally by binding governance weight to accountable principals: splitting weight $w$ evenly across $k \ge 1$ identical clones assigns $w/k$ per instance so that aggregate principal influence satisfies $\sum_{j=1}^{k} (w/k) = w$ identically for all $k$ (inductively verified over $\mathbb{N}$ as Theorems~\texttt{J32}--\texttt{J34}). Simultaneously, the Section~3.6 constitutional anti-manipulation firewall enforces an unconditional refusal predicate whenever any mechanism attempts population-level preference steering (Theorem~\texttt{J35}).
+
+Figure~\ref{fig:plate_standing_sorites} displays the empirical verification outputs from \texttt{urban::epistemic\_standing\_commons} and \texttt{urban::generative\_wealth\_design}. Across the four standing dimensions, a disenfranchised long-forming steward $(0.92, 0.86, 0.88, 0.84)$ strictly Pareto-dominates an external binary-status arbiter $(0.22, 0.28, 0.18, 0.30)$ with exact mean fairness gap $63/100 = 0.63$, certifying Type~I conscription. Evaluating the six-stage civic procedure $(-1.0, -1.0, -0.5, +2.0, +2.0, +2.0)$ at truncated horizon $H_{\mathrm{judge}} = 2$ reports $-2.50$ while the full procedure yields $+3.50$, certifying Type~IV horizon truncation; extending $H_{\mathrm{judge}}$ to $5$ removes the distortion immediately. Splitting principal weight $0.40$ across $k=6$ artificial proxies achieves exact anti-cloning invariance with floating-point residual $5.55\times 10^{-17}$, while joint civic Boolean Mobius and rank-one spectral commons tomography recover three-way externalities and governance flux ($\Phi = 1.40\,\mathrm{rad}$) to $1.36\times 10^{-15}$.

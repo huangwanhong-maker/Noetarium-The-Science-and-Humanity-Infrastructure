@@ -1,0 +1,43 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  pt/.style={circle, fill=black!85, inner sep=1.7pt},
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=2.45cm, minimum height=0.80cm, inner sep=3pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left: Amari Dually Flat Generalized Pythagorean Projection (wide right margin to divider)
+  \node[font=\footnotesize\bfseries] at (3.6, 3.25) {(A) Amari Generalized Pythagorean Theorem};
+  \draw[black!75, line width=0.9pt] (0.5, 0.78) to[bend left=10] (7.2, 0.98);
+  \node[font=\scriptsize] at (6.45, 0.50) {$e$-flat model $\mathcal{M}_e$};
+
+  \node[pt, label=above:{\scriptsize $p$ (data belief)}] (p) at (2.1, 2.50) {};
+  \node[pt, label=below:{\scriptsize $q^*$ ($m$-proj.)}] (qs) at (2.3, 0.96) {};
+  \node[pt, label=above right:{\scriptsize $q$ (prior)}] (q) at (5.35, 1.04) {};
+
+  \draw[arr, dashed] (p) -- node[left=3pt, font=\scriptsize]{$m$-geod.} (qs);
+  \draw[arr] (qs) -- node[below=2pt, font=\scriptsize, fill=white, inner sep=1pt]{$e$-geod.} (q);
+  \draw[black!65, dotted, line width=0.85pt] (p) -- node[above right=2pt, font=\scriptsize]{$D_{\mathrm{KL}}(p\|q)$} (q);
+  % Orthogonal corner mark
+  \draw[black!80] (2.3, 1.21) -- (2.58, 1.21) -- (2.58, 0.97);
+  \node[font=\scriptsize] at (3.8, -0.05) {$D_{\mathrm{KL}}(p\|q) = D_{\mathrm{KL}}(p\|q^*) + D_{\mathrm{KL}}(q^*\|q)$};
+
+  % Divider (plenty of horizontal padding after panel A title)
+  \draw[black!25, dashed] (8.15, -0.25) -- (8.15, 3.45);
+
+  % Right: Operadic VCG Gluing (generous vertical clearance between VCG boxes)
+  \node[font=\footnotesize\bfseries] at (12.85, 3.25) {(B) Operadic VCG Mechanism Composition};
+  \node[box] (v1) at (10.15, 2.40) {Plaza VCG\\Cost $10$, DSIC};
+  \node[box] (v2) at (10.15, 1.25) {Greenway VCG\\Cost $12$, DSIC};
+  \node[box] (v3) at (10.15, 0.10) {Transit VCG\\Cost $18$, DSIC};
+  \node[box, fill=white, minimum width=3.15cm, minimum height=1.65cm] (op) at (15.35, 1.25) {\textbf{Citywide Operad}\\2/3 Funded\\Net Surplus $= 8$\\Clarke Rev. $= 7$\\Global DSIC Exact};
+
+  \draw[arr] (v1.east) -- ++(0.75,0) |- ([yshift=0.45cm]op.west);
+  \draw[arr] (v2.east) -- (op.west);
+  \draw[arr] (v3.east) -- ++(0.75,0) |- ([yshift=-0.45cm]op.west);
+\end{tikzpicture}%
+}
+\caption{Information-geometric and categorical governance mechanisms: (A) Amari orthogonal $m$-projection onto an $e$-flat submanifold yields exact KL additivity; (B) operadic composition of local Clarke-pivot VCG mechanisms preserves global strategy-proofness identically.}
+\label{fig:amari_operad_mech}
+\end{figure}

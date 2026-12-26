@@ -1,0 +1,33 @@
+\section{Gromov Hyperbolicity and Coordinate-Free Gromov-Wasserstein Criticality}
+\label{sec:gromov_gw}
+
+Comparing structural vulnerabilities across distinct urban transit grids or anonymized economic trade networks requires geometric invariants independent of ambient Euclidean coordinates or arbitrary vertex labeling. Composing {\small\texttt{ploke::\allowbreak gromov\_\allowbreak hyperbolicity\_\allowbreak gw}} across {\small\texttt{urban::\allowbreak gromov\_\allowbreak transit\_\allowbreak geometry}} and {\small\texttt{economics::\allowbreak simplicial\_\allowbreak systemic\_\allowbreak contagion}} delivers exact four-point hyperbolicity diagnostics alongside coordinate-free Gromov-Wasserstein-2 distortion metrics.
+
+For any finite metric space $(X, d)$ constructed via shortest-path distances over a transit or clearing graph, the exact four-point \citet{gromov1987hyperbolic} hyperbolicity evaluates every quadruple $\{x, y, z, w\} \subseteq X$ through the three sorted pairwise distance sums $S_{(1)} \ge S_{(2)} \ge S_{(3)}$ of $\{d(x,y)+d(z,w),\; d(x,z)+d(y,w),\; d(x,w)+d(y,z)\}$:
+\begin{equation}
+  \delta(X) = \max_{x, y, z, w \in X} \frac{1}{2}\bigl(S_{(1)} - S_{(2)}\bigr) \ge 0.
+  \label{eq:gromov_delta}
+\end{equation}
+To measure global structural distortion between two uniform $n$-node metric measure spaces $(X, d_X)$ and $(Y, d_Y)$ without shared coordinates, the exact permutation-minimized \citet{memoli2011gromov} Gromov-Wasserstein-2 distance evaluates
+\begin{equation}
+  \mathrm{GW}_2^2(X, Y) = \min_{\sigma \in S_n} \frac{1}{n^2} \sum_{i, k = 1}^{n} \bigl|d_X(i, k) - d_Y(\sigma(i), \sigma(k))\bigr|^2.
+  \label{eq:gw2_exact}
+\end{equation}
+
+\begin{theorem}[Tree Hyperbolicity Vanishing and Exact Link-Disruption Distortion]
+\label{thm:gromov_gw}
+Every finite tree metric $T$ (including hierarchical hub-and-spoke transit trees and pure path graphs $P_n$) satisfies exact zero hyperbolicity $\delta(T) = 0$, whereas even cycle rings satisfy $\delta(C_4) = \delta(C_6) = 1$ and $\delta(C_8) = 2$. Under arbitrary vertex relabeling $\sigma \in S_n$, $\mathrm{GW}_2(X, \sigma(X)) = 0$ identically; severing a single link of the 4-cycle clearing ring $C_4$ into the path $P_4$ induces exact squared Gromov-Wasserstein distortion $\mathrm{GW}_2^2(C_4, P_4) = 1/2$ ($\mathrm{GW}_2 = 1/\sqrt{2} \approx 0.7071$).
+\end{theorem}
+
+\begin{proof}
+In any tree metric, the two largest pairwise distance sums of every quadruple coincide identically ($S_{(1)} = S_{(2)}$), forcing $\delta(T) = 0$ (theorems \texttt{K01}--\texttt{K09} of \texttt{GromovSimplicial}). Evaluating antipodal quadruples yields $2\delta(C_4) = 4 - 2 = 2$, $2\delta(C_6) = 6 - 4 = 2$, and $2\delta(C_8) = 8 - 4 = 4$ (\texttt{K05}--\texttt{K07}). Under any relabeling $\sigma$, choosing $\sigma^{-1}$ in Equation~\eqref{eq:gw2_exact} sets every term $(d_X - d_X)^2 = 0$ (\texttt{K10}--\texttt{K12}). Aligning the three intact edges of $P_4$ with $C_4$ leaves only endpoints $(0, 3)$ and $(3, 0)$ altered from distance $1$ to $3$, yielding $\mathrm{GW}_2^2(C_4, P_4) = 2(1 - 3)^2 / 16 = 8/16 = 1/2$ (\texttt{K13}--\texttt{K14}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig02_gromov_gw_criticality.pdf}
+\caption{Empirical evaluation of Gromov hyperbolicity, coordinate-free $\mathrm{GW}_2$ criticality, and urban entropic transport: (a) exact 4-point Gromov $\delta$-hyperbolicity separates tree topologies ($\delta = 0$) from cyclic fabrics ($\delta \ge 1$); (b) $\mathrm{GW}_2$ vanishes identically under arbitrary relabeling while quantifying link-disruption vulnerability on $C_4 \to P_4$ and $C_6 \to P_6$; (c) dynamic Schrodinger bridges strictly reduce relative entropy below product couplings across both economic and urban networks; (d) one-way urban arterials exhibit exponential downstream boundary piling.}
+\label{fig:plate2_gromov}
+\end{figure}
+
+Figure~\ref{fig:plate2_gromov}(a)--(b) demonstrates sharp geometric separation across both clearing rings and 6-node metropolitan transit topologies: hierarchical hub-and-spoke transit trees exhibit exact $\delta = 0$ while ring grids exhibit $\delta = 1$, arbitrary relabeling preserves $\mathrm{GW}_2 = 0.00 \times 10^0$, and cutting a single arterial ring link generates substantial coordinate-free structural distortion ($\mathrm{GW}_2 = 0.707$ on $C_4 \to P_4$ and $1.155$ on $C_6 \to P_6$).

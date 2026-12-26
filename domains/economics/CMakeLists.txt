@@ -53,6 +53,18 @@ endif()
 if(NOT TARGET nomos::measurement)
   add_subdirectory(${SCIENCE_FOUNDATIONS}/nomos ${CMAKE_CURRENT_BINARY_DIR}/nomos)
 endif()
+if(NOT TARGET phainein::rosetta)
+  add_subdirectory(${SCIENCE_FOUNDATIONS}/phainein ${CMAKE_CURRENT_BINARY_DIR}/phainein)
+endif()
+if(NOT TARGET ploke::sheaf_gauge)
+  add_subdirectory(${SCIENCE_FOUNDATIONS}/ploke ${CMAKE_CURRENT_BINARY_DIR}/ploke)
+endif()
+if(NOT TARGET klimax::stochastic_thermo)
+  add_subdirectory(${SCIENCE_FOUNDATIONS}/klimax ${CMAKE_CURRENT_BINARY_DIR}/klimax)
+endif()
+if(NOT TARGET hermeneia::open_games)
+  add_subdirectory(${SCIENCE_FOUNDATIONS}/hermeneia ${CMAKE_CURRENT_BINARY_DIR}/hermeneia)
+endif()
 
 if(ECONOMICS_CHECKS)
   enable_testing()
@@ -238,6 +250,467 @@ add_library(economics::prices ALIAS economics_prices)
 target_include_directories(economics_prices INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/prices/include)
 target_compile_features(economics_prices INTERFACE cxx_std_20)
 
+# nonabelian_gauge: GL^+(k, R) multi-commodity lattice gauge theory, Wilson loops, Hodge-Schnakenberg value circulation & Rosetta lift.
+add_library(economics_nonabelian_gauge INTERFACE)
+add_library(economics::nonabelian_gauge ALIAS economics_nonabelian_gauge)
+target_include_directories(economics_nonabelian_gauge INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/nonabelian_gauge/include)
+target_compile_features(economics_nonabelian_gauge INTERFACE cxx_std_20)
+target_link_libraries(economics_nonabelian_gauge INTERFACE economics::circulation ploke::sheaf_gauge klimax::stochastic_thermo phainein::rosetta)
+
+# generative_wealth: coupled Ginzburg-Landau scalar-gauge value economy, C-O survival firewall, embedded verifier & stratified R_wealth.
+add_library(economics_generative_wealth INTERFACE)
+add_library(economics::generative_wealth ALIAS economics_generative_wealth)
+target_include_directories(economics_generative_wealth INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/generative_wealth/include)
+target_compile_features(economics_generative_wealth INTERFACE cxx_std_20)
+target_link_libraries(economics_generative_wealth INTERFACE phainein::field phainein::rosetta)
+
+# multiscale_value: Input-Output Laplacian RG (IO-LRG), dual-place clearing ATF & generative surplus vs extractive rent.
+add_library(economics_multiscale_value INTERFACE)
+add_library(economics::multiscale_value ALIAS economics_multiscale_value)
+target_include_directories(economics_multiscale_value INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/multiscale_value/include)
+target_compile_features(economics_multiscale_value INTERFACE cxx_std_20)
+target_link_libraries(economics_multiscale_value INTERFACE klimax::rg ploke::sheaf_gauge)
+
+# power_mediation: power partial orders, value-mediation chokepoints, unweighed care-labor accounting & circulatory alignment.
+add_library(economics_power_mediation INTERFACE)
+add_library(economics::power_mediation ALIAS economics_power_mediation)
+target_include_directories(economics_power_mediation INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/power_mediation/include)
+target_compile_features(economics_power_mediation INTERFACE cxx_std_20)
+
+# optimal_transport_spatial: Sinkhorn spatial commuting & Kantorovich land-rent duality + compositional Open-Game supply chains.
+add_library(economics_optimal_transport_spatial INTERFACE)
+add_library(economics::optimal_transport_spatial ALIAS economics_optimal_transport_spatial)
+target_include_directories(economics_optimal_transport_spatial INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/optimal_transport_spatial/include)
+target_compile_features(economics_optimal_transport_spatial INTERFACE cxx_std_20)
+target_link_libraries(economics_optimal_transport_spatial INTERFACE klimax::optimal_transport hermeneia::open_games)
+
+# financial_curvature: Ollivier/Forman-Ricci systemic interbank curvature, soft-matter value vortices & Keldysh market FDT.
+add_library(economics_financial_curvature INTERFACE)
+add_library(economics::financial_curvature ALIAS economics_financial_curvature)
+target_include_directories(economics_financial_curvature INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/financial_curvature/include)
+target_compile_features(economics_financial_curvature INTERFACE cxx_std_20)
+target_link_libraries(economics_financial_curvature INTERFACE ploke::discrete_ricci phainein::keldysh_gft)
+
+# tropical_auctions: Baldwin-Klemperer product-mix tropical demand hypersurfaces, Walrasian clearing & EWL quantum cooperation.
+add_library(economics_tropical_auctions INTERFACE)
+add_library(economics::tropical_auctions ALIAS economics_tropical_auctions)
+target_include_directories(economics_tropical_auctions INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/tropical_auctions/include)
+target_compile_features(economics_tropical_auctions INTERFACE cxx_std_20)
+target_link_libraries(economics_tropical_auctions INTERFACE ploke::tropical_geometry hermeneia::causal_quantum_games)
+
+# metriplectic_macro: GENERIC macro-thermal business cycles, Port-Hamiltonian fiscal-monetary passivity & persistent correlation crashes.
+add_library(economics_metriplectic_macro INTERFACE)
+add_library(economics::metriplectic_macro ALIAS economics_metriplectic_macro)
+target_include_directories(economics_metriplectic_macro INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/metriplectic_macro/include)
+target_compile_features(economics_metriplectic_macro INTERFACE cxx_std_20)
+target_link_libraries(economics_metriplectic_macro INTERFACE klimax::metriplectic_phs ploke::persistent_hodge)
+
+# active_inference_markets: Amari information geometry, active-inference trading beliefs & operadic VCG allocation.
+add_library(economics_active_inference_markets INTERFACE)
+add_library(economics::active_inference_markets ALIAS economics_active_inference_markets)
+target_include_directories(economics_active_inference_markets INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/active_inference_markets/include)
+target_compile_features(economics_active_inference_markets INTERFACE cxx_std_20)
+target_link_libraries(economics_active_inference_markets INTERFACE phainein::information_geometry hermeneia::operadic_social_choice)
+
+# tensor_network_contagion: 1D Ising transfer-matrix credit contagion, MPS entanglement area laws & DARE macro-prudential LQR.
+add_library(economics_tensor_network_contagion INTERFACE)
+add_library(economics::tensor_network_contagion ALIAS economics_tensor_network_contagion)
+target_include_directories(economics_tensor_network_contagion INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/tensor_network_contagion/include)
+target_compile_features(economics_tensor_network_contagion INTERFACE cxx_std_20)
+target_link_libraries(economics_tensor_network_contagion INTERFACE ploke::tensor_networks klimax::stochastic_control)
+
+# symplectic_cycles: Symplectic Goodwin wage-employment cycles, macro cusp-catastrophe hysteresis & Wilson-Kadanoff scaling.
+add_library(economics_symplectic_cycles INTERFACE)
+add_library(economics::symplectic_cycles ALIAS economics_symplectic_cycles)
+target_include_directories(economics_symplectic_cycles INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/symplectic_cycles/include)
+target_compile_features(economics_symplectic_cycles INTERFACE cxx_std_20)
+target_link_libraries(economics_symplectic_cycles INTERFACE ploke::symplectic_integrators klimax::nonlinear_rg_criticality)
+
+# topos_institutions: Heyting-topos multi-jurisdiction regulatory logic, Lawvere-Tierney harmonization & institutional bisimulation.
+add_library(economics_topos_institutions INTERFACE)
+add_library(economics::topos_institutions ALIAS economics_topos_institutions)
+target_include_directories(economics_topos_institutions INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/topos_institutions/include)
+target_compile_features(economics_topos_institutions INTERFACE cxx_std_20)
+target_link_libraries(economics_topos_institutions INTERFACE hermeneia::sheaf_logic_topos phainein::coalgebra_bisimulation)
+
+# cybernetic_pricing: Compositional optic dynamic pricing, algorithmic collusion & capability fitness-complexity.
+add_library(economics_cybernetic_pricing INTERFACE)
+add_library(economics::cybernetic_pricing ALIAS economics_cybernetic_pricing)
+target_include_directories(economics_cybernetic_pricing INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/cybernetic_pricing/include)
+target_compile_features(economics_cybernetic_pricing INTERFACE cxx_std_20)
+target_link_libraries(economics_cybernetic_pricing INTERFACE hermeneia::categorical_cybernetics phainein::fitness_complexity)
+
+# housekeeping_markets: Geometric excess-housekeeping payment thermodynamics, speed limits & interbank Dirac sync.
+add_library(economics_housekeeping_markets INTERFACE)
+add_library(economics::housekeeping_markets ALIAS economics_housekeeping_markets)
+target_include_directories(economics_housekeeping_markets INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/housekeeping_markets/include)
+target_compile_features(economics_housekeeping_markets INTERFACE cxx_std_20)
+target_link_libraries(economics_housekeeping_markets INTERFACE klimax::geometric_excess_housekeeping ploke::topological_dirac_sync)
+
+# aumann_sheaf_markets: Aumann common-knowledge no-trade agreement, sheaf H^0/H^1 consensus & Koopman EDMD.
+add_library(economics_aumann_sheaf_markets INTERFACE)
+add_library(economics::aumann_sheaf_markets ALIAS economics_aumann_sheaf_markets)
+target_include_directories(economics_aumann_sheaf_markets INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/aumann_sheaf_markets/include)
+target_compile_features(economics_aumann_sheaf_markets INTERFACE cxx_std_20)
+target_link_libraries(economics_aumann_sheaf_markets INTERFACE hermeneia::sheaf_cohomology_games klimax::koopman_edmd)
+
+# ramanujan_financial_expanders: Ihara graph zeta, Ramanujan optimal interbank expanders & Rissanen MDL.
+add_library(economics_ramanujan_financial_expanders INTERFACE)
+add_library(economics::ramanujan_financial_expanders ALIAS economics_ramanujan_financial_expanders)
+target_include_directories(economics_ramanujan_financial_expanders INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/ramanujan_financial_expanders/include)
+target_compile_features(economics_ramanujan_financial_expanders INTERFACE cxx_std_20)
+target_link_libraries(economics_ramanujan_financial_expanders INTERFACE ploke::quantum_walks_spectral_zeta phainein::algorithmic_kolmogorov_mdl)
+
+# signature_rmt_markets: Rough-path lead-lag market signatures, Marchenko-Pastur bulk & BBP systemic spikes.
+add_library(economics_signature_rmt_markets INTERFACE)
+add_library(economics::signature_rmt_markets ALIAS economics_signature_rmt_markets)
+target_include_directories(economics_signature_rmt_markets INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/signature_rmt_markets/include)
+target_compile_features(economics_signature_rmt_markets INTERFACE cxx_std_20)
+target_link_libraries(economics_signature_rmt_markets INTERFACE ploke::rough_path_signatures phainein::free_probability_rmt)
+
+# lorentzian_auctions: Lorentzian polynomial Gross-Substitutes auctions & Cole-Hopf order-book liquidity shocks.
+add_library(economics_lorentzian_auctions INTERFACE)
+add_library(economics::lorentzian_auctions ALIAS economics_lorentzian_auctions)
+target_include_directories(economics_lorentzian_auctions INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/lorentzian_auctions/include)
+target_compile_features(economics_lorentzian_auctions INTERFACE cxx_std_20)
+target_link_libraries(economics_lorentzian_auctions INTERFACE hermeneia::lorentzian_matroids klimax::cole_hopf_kpz)
+
+# non_hermitian_supply_chains: Hatano-Nelson asymmetric skin localization, PT-EP & Graph Schrodinger Bridge liquidity.
+add_library(economics_non_hermitian_supply_chains INTERFACE)
+add_library(economics::non_hermitian_supply_chains ALIAS economics_non_hermitian_supply_chains)
+target_include_directories(economics_non_hermitian_supply_chains INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/non_hermitian_supply_chains/include)
+target_compile_features(economics_non_hermitian_supply_chains INTERFACE cxx_std_20)
+target_link_libraries(economics_non_hermitian_supply_chains INTERFACE ploke::non_hermitian_skin klimax::schrodinger_bridges)
+
+# simplicial_systemic_contagion: Higher-order 2-simplex explosive crisis, Condorcet w_1 topology & GW vulnerability.
+add_library(economics_simplicial_systemic_contagion INTERFACE)
+add_library(economics::simplicial_systemic_contagion ALIAS economics_simplicial_systemic_contagion)
+target_include_directories(economics_simplicial_systemic_contagion INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/simplicial_systemic_contagion/include)
+target_compile_features(economics_simplicial_systemic_contagion INTERFACE cxx_std_20)
+target_link_libraries(economics_simplicial_systemic_contagion INTERFACE hermeneia::nonorientable_simplicial ploke::gromov_hyperbolicity_gw)
+
+# gift_generative_diplomacy: Huang Fading Test (g -> 0), commodification crowding-out hysteresis & anti-cloning firewall.
+add_library(economics_gift_generative_diplomacy INTERFACE)
+add_library(economics::gift_generative_diplomacy ALIAS economics_gift_generative_diplomacy)
+target_include_directories(economics_gift_generative_diplomacy INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/gift_generative_diplomacy/include)
+target_compile_features(economics_gift_generative_diplomacy INTERFACE cxx_std_20)
+target_link_libraries(economics_gift_generative_diplomacy INTERFACE klimax::scaffolding_helix hermeneia::standing_judgment_poset)
+
+# four_formalism_market_tomography: Boolean Mobius 2-simplex, 4-quadrature FX holonomy, rank-1 spectral probe & mod-210 ATF.
+add_library(economics_four_formalism_market_tomography INTERFACE)
+add_library(economics::four_formalism_market_tomography ALIAS economics_four_formalism_market_tomography)
+target_include_directories(economics_four_formalism_market_tomography INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/four_formalism_market_tomography/include)
+target_compile_features(economics_four_formalism_market_tomography INTERFACE cxx_std_20)
+target_link_libraries(economics_four_formalism_market_tomography INTERFACE phainein::universality_tomography ploke::arithmetic_tensor_probes)
+
+# crn_production_cycles: Feinberg deficiency-zero complex-balanced production, Schlogl autocatalysis & catalytic majorization.
+add_library(economics_crn_production_cycles INTERFACE)
+add_library(economics::crn_production_cycles ALIAS economics_crn_production_cycles)
+target_include_directories(economics_crn_production_cycles INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/crn_production_cycles/include)
+target_compile_features(economics_crn_production_cycles INTERFACE cxx_std_20)
+target_link_libraries(economics_crn_production_cycles INTERFACE klimax::crn_deficiency_thermo phainein::catalytic_resource_petz)
+
+# hodge_optimistic_markets: Candogan Potential-Harmonic game Hodge decomposition, symplectic/OGDA saddles & Bochner risk gaps.
+add_library(economics_hodge_optimistic_markets INTERFACE)
+add_library(economics::hodge_optimistic_markets ALIAS economics_hodge_optimistic_markets)
+target_include_directories(economics_hodge_optimistic_markets INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/hodge_optimistic_markets/include)
+target_compile_features(economics_hodge_optimistic_markets INTERFACE cxx_std_20)
+target_link_libraries(economics_hodge_optimistic_markets INTERFACE hermeneia::game_hodge_optimistic ploke::yamabe_bochner_geometry)
+
+# neutrality_clearing_deterrence: Dynamical neutrality stability, NESS dissipation floor, Leontief deterrence & Gramian asymmetry.
+add_library(economics_neutrality_clearing_deterrence INTERFACE)
+add_library(economics::neutrality_clearing_deterrence ALIAS economics_neutrality_clearing_deterrence)
+target_include_directories(economics_neutrality_clearing_deterrence INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/neutrality_clearing_deterrence/include)
+target_compile_features(economics_neutrality_clearing_deterrence INTERFACE cxx_std_20)
+target_link_libraries(economics_neutrality_clearing_deterrence INTERFACE phainein::neutrality_dynamical_stability ploke::multilateral_clearing_operators)
+
+# behavioral_credit_injustice: Compositional bilateral-credit deadlock, cycle clearing, procedural noncommutativity & escape T*.
+add_library(economics_behavioral_credit_injustice INTERFACE)
+add_library(economics::behavioral_credit_injustice ALIAS economics_behavioral_credit_injustice)
+target_include_directories(economics_behavioral_credit_injustice INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/behavioral_credit_injustice/include)
+target_compile_features(economics_behavioral_credit_injustice INTERFACE cxx_std_20)
+target_link_libraries(economics_behavioral_credit_injustice INTERFACE hermeneia::behavioral_injustice_taxonomy ploke::multilateral_clearing_operators)
+
+# hjbi_ambiguity_stabilization: Risk-sensitive HJBI macro-financial stabilization under Knightian ambiguity & Hopf-Cole liquidity control.
+add_library(economics_hjbi_ambiguity_stabilization INTERFACE)
+add_library(economics::hjbi_ambiguity_stabilization ALIAS economics_hjbi_ambiguity_stabilization)
+target_include_directories(economics_hjbi_ambiguity_stabilization INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/hjbi_ambiguity_stabilization/include)
+target_compile_features(economics_hjbi_ambiguity_stabilization INTERFACE cxx_std_20)
+target_link_libraries(economics_hjbi_ambiguity_stabilization INTERFACE klimax::hjbi_stochastic_duality)
+
+# bethe_trade_blocs: Kesten-Stigum trade-bloc detectability phase transitions & hub-robust Bethe-Hessian clustering.
+add_library(economics_bethe_trade_blocs INTERFACE)
+add_library(economics::bethe_trade_blocs ALIAS economics_bethe_trade_blocs)
+target_include_directories(economics_bethe_trade_blocs INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/bethe_trade_blocs/include)
+target_compile_features(economics_bethe_trade_blocs INTERFACE cxx_std_20)
+target_link_libraries(economics_bethe_trade_blocs INTERFACE phainein::graphon_bethe_hessian)
+
+# kikuchi_credit_loops: Exact Bethe-Peierls tree contagion vs Chertkov-Chernyak loop-series clearing cycles.
+add_library(economics_kikuchi_credit_loops INTERFACE)
+add_library(economics::kikuchi_credit_loops ALIAS economics_kikuchi_credit_loops)
+target_include_directories(economics_kikuchi_credit_loops INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/kikuchi_credit_loops/include)
+target_compile_features(economics_kikuchi_credit_loops INTERFACE cxx_std_20)
+target_link_libraries(economics_kikuchi_credit_loops INTERFACE ploke::bethe_kikuchi_variational)
+
+# myerson_land_auctions: Revenue equivalence, Bulow-Klemperer dominance & GCM Myerson ironing of developer bids.
+add_library(economics_myerson_land_auctions INTERFACE)
+add_library(economics::myerson_land_auctions ALIAS economics_myerson_land_auctions)
+target_include_directories(economics_myerson_land_auctions INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/myerson_land_auctions/include)
+target_compile_features(economics_myerson_land_auctions INTERFACE cxx_std_20)
+target_link_libraries(economics_myerson_land_auctions INTERFACE hermeneia::myerson_ironing_duality)
+
+# cvar_tail_coherence: Systemic banking VaR subadditivity failure vs Artzner-coherent Rockafellar-Uryasev CVaR.
+add_library(economics_cvar_tail_coherence INTERFACE)
+add_library(economics::cvar_tail_coherence ALIAS economics_cvar_tail_coherence)
+target_include_directories(economics_cvar_tail_coherence INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/cvar_tail_coherence/include)
+target_compile_features(economics_cvar_tail_coherence INTERFACE cxx_std_20)
+target_link_libraries(economics_cvar_tail_coherence INTERFACE phainein::coherent_cvar_duality)
+
+# matching_lattice_markets: Knuth-Conway distributive stable-matching lattice & Rural Hospitals invariance.
+add_library(economics_matching_lattice_markets INTERFACE)
+add_library(economics::matching_lattice_markets ALIAS economics_matching_lattice_markets)
+target_include_directories(economics_matching_lattice_markets INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/matching_lattice_markets/include)
+target_compile_features(economics_matching_lattice_markets INTERFACE cxx_std_20)
+target_link_libraries(economics_matching_lattice_markets INTERFACE hermeneia::stable_matching_lattice)
+
+# financial_second_law_impact: Financial Second Law no-arbitrage price impact & Almgren-Chriss execution.
+add_library(economics_financial_second_law_impact INTERFACE)
+add_library(economics::financial_second_law_impact ALIAS economics_financial_second_law_impact)
+target_include_directories(economics_financial_second_law_impact INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/financial_second_law_impact/include)
+target_compile_features(economics_financial_second_law_impact INTERFACE cxx_std_20)
+target_link_libraries(economics_financial_second_law_impact INTERFACE klimax::price_impact_second_law)
+
+# bop_hypergraph_systemic_risk: Global BoP spectral stability margin & syndication hypergraph Laplacian.
+add_library(economics_bop_hypergraph_systemic_risk INTERFACE)
+add_library(economics::bop_hypergraph_systemic_risk ALIAS economics_bop_hypergraph_systemic_risk)
+target_include_directories(economics_bop_hypergraph_systemic_risk INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/bop_hypergraph_systemic_risk/include)
+target_compile_features(economics_bop_hypergraph_systemic_risk INTERFACE cxx_std_20)
+target_link_libraries(economics_bop_hypergraph_systemic_risk INTERFACE phainein::hypergraph_spectral_stability)
+
+# onsager_macro_reciprocity: Onsager-Casimir macroeconomic reciprocity & Prigogine min-EP.
+add_library(economics_onsager_macro_reciprocity INTERFACE)
+add_library(economics::onsager_macro_reciprocity ALIAS economics_onsager_macro_reciprocity)
+target_include_directories(economics_onsager_macro_reciprocity INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/onsager_macro_reciprocity/include)
+target_compile_features(economics_onsager_macro_reciprocity INTERFACE cxx_std_20)
+target_link_libraries(economics_onsager_macro_reciprocity INTERFACE klimax::fluctuation_dissipation_onsager)
+
+# martingale_pricing_ftap: Complete/incomplete asset pricing FTAP I & II & Doob optional stopping.
+add_library(economics_martingale_pricing_ftap INTERFACE)
+add_library(economics::martingale_pricing_ftap ALIAS economics_martingale_pricing_ftap)
+target_include_directories(economics_martingale_pricing_ftap INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/martingale_pricing_ftap/include)
+target_compile_features(economics_martingale_pricing_ftap INTERFACE cxx_std_20)
+target_link_libraries(economics_martingale_pricing_ftap INTERFACE phainein::martingale_doob_optional)
+
+# embodied_market_participation: P1-P4 embodied optimization participation vs external GA.
+add_library(economics_embodied_market_participation INTERFACE)
+add_library(economics::embodied_market_participation ALIAS economics_embodied_market_participation)
+target_include_directories(economics_embodied_market_participation INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/embodied_market_participation/include)
+target_compile_features(economics_embodied_market_participation INTERFACE cxx_std_20)
+target_link_libraries(economics_embodied_market_participation INTERFACE hermeneia::embodied_participation_interfaces)
+
+# metapopulation_innovation_arenas: Metapopulation coupling window & kinetic SNR arenas.
+add_library(economics_metapopulation_innovation_arenas INTERFACE)
+add_library(economics::metapopulation_innovation_arenas ALIAS economics_metapopulation_innovation_arenas)
+target_include_directories(economics_metapopulation_innovation_arenas INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/metapopulation_innovation_arenas/include)
+target_compile_features(economics_metapopulation_innovation_arenas INTERFACE cxx_std_20)
+target_link_libraries(economics_metapopulation_innovation_arenas INTERFACE phainein::metapopulation_coupling_window)
+
+# ai_alignment_incentive_markets: Bergemann-Koh-Morris one-sided alignment mechanism design.
+add_library(economics_ai_alignment_incentive_markets INTERFACE)
+add_library(economics::ai_alignment_incentive_markets ALIAS economics_ai_alignment_incentive_markets)
+target_include_directories(economics_ai_alignment_incentive_markets INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/ai_alignment_incentive_markets/include)
+target_compile_features(economics_ai_alignment_incentive_markets INTERFACE cxx_std_20)
+target_link_libraries(economics_ai_alignment_incentive_markets INTERFACE hermeneia::alignment_capability_mechanism)
+
+# information_leakage_auctions: Hafner-Pycia-Zeng leakage-proof auctions.
+add_library(economics_information_leakage_auctions INTERFACE)
+add_library(economics::information_leakage_auctions ALIAS economics_information_leakage_auctions)
+target_include_directories(economics_information_leakage_auctions INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/information_leakage_auctions/include)
+target_compile_features(economics_information_leakage_auctions INTERFACE cxx_std_20)
+target_link_libraries(economics_information_leakage_auctions INTERFACE phainein::leakage_proof_mechanisms)
+
+# yard_sale_wealth_condensation: Bouchaud-Mezard / Boghosian wealth condensation & Pareto tails.
+add_library(economics_yard_sale_wealth_condensation INTERFACE)
+add_library(economics::yard_sale_wealth_condensation ALIAS economics_yard_sale_wealth_condensation)
+target_include_directories(economics_yard_sale_wealth_condensation INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/yard_sale_wealth_condensation/include)
+target_compile_features(economics_yard_sale_wealth_condensation INTERFACE cxx_std_20)
+target_link_libraries(economics_yard_sale_wealth_condensation INTERFACE klimax::nonequilibrium_wealth_condensation)
+
+# fenchel_rockafellar_market_clearing: Categorical convex duality & Fenchel-Rockafellar clearing.
+add_library(economics_fenchel_rockafellar_market_clearing INTERFACE)
+add_library(economics::fenchel_rockafellar_market_clearing ALIAS economics_fenchel_rockafellar_market_clearing)
+target_include_directories(economics_fenchel_rockafellar_market_clearing INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/fenchel_rockafellar_market_clearing/include)
+target_compile_features(economics_fenchel_rockafellar_market_clearing INTERFACE cxx_std_20)
+target_link_libraries(economics_fenchel_rockafellar_market_clearing INTERFACE hermeneia::categorical_convex_duality)
+
+# robust_option_mot_bounds: Model-free Martingale Optimal Transport option bounds.
+add_library(economics_robust_option_mot_bounds INTERFACE)
+add_library(economics::robust_option_mot_bounds ALIAS economics_robust_option_mot_bounds)
+target_include_directories(economics_robust_option_mot_bounds INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/robust_option_mot_bounds/include)
+target_compile_features(economics_robust_option_mot_bounds INTERFACE cxx_std_20)
+target_link_libraries(economics_robust_option_mot_bounds INTERFACE phainein::martingale_optimal_transport)
+
+# information_design_stress_tests: Kamenica-Gentzkow Bayesian persuasion stress tests.
+add_library(economics_information_design_stress_tests INTERFACE)
+add_library(economics::information_design_stress_tests ALIAS economics_information_design_stress_tests)
+target_include_directories(economics_information_design_stress_tests INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/information_design_stress_tests/include)
+target_compile_features(economics_information_design_stress_tests INTERFACE cxx_std_20)
+target_link_libraries(economics_information_design_stress_tests INTERFACE hermeneia::bayesian_persuasion_kamenica)
+
+# tropical_bimatrix_nash_equilibria: Bimatrix LCP & Lemke-Howson odd index parity.
+add_library(economics_tropical_bimatrix_nash_equilibria INTERFACE)
+add_library(economics::tropical_bimatrix_nash_equilibria ALIAS economics_tropical_bimatrix_nash_equilibria)
+target_include_directories(economics_tropical_bimatrix_nash_equilibria INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/tropical_bimatrix_nash_equilibria/include)
+target_compile_features(economics_tropical_bimatrix_nash_equilibria INTERFACE cxx_std_20)
+target_link_libraries(economics_tropical_bimatrix_nash_equilibria INTERFACE ploke::tropical_lcp_lemke)
+
+# hamiltonian_ramsey_turnpike: Pontryagin symplectic saddle-path Ramsey turnpike.
+add_library(economics_hamiltonian_ramsey_turnpike INTERFACE)
+add_library(economics::hamiltonian_ramsey_turnpike ALIAS economics_hamiltonian_ramsey_turnpike)
+target_include_directories(economics_hamiltonian_ramsey_turnpike INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/hamiltonian_ramsey_turnpike/include)
+target_compile_features(economics_hamiltonian_ramsey_turnpike INTERFACE cxx_std_20)
+target_link_libraries(economics_hamiltonian_ramsey_turnpike INTERFACE klimax::symplectic_pontryagin_control)
+
+# rare_crisis_escape_rates: Freidlin-Wentzell quasipotential & Kramers escape.
+add_library(economics_rare_crisis_escape_rates INTERFACE)
+add_library(economics::rare_crisis_escape_rates ALIAS economics_rare_crisis_escape_rates)
+target_include_directories(economics_rare_crisis_escape_rates INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/rare_crisis_escape_rates/include)
+target_compile_features(economics_rare_crisis_escape_rates INTERFACE cxx_std_20)
+target_link_libraries(economics_rare_crisis_escape_rates INTERFACE klimax::freidlin_wentzell_quasipotential)
+
+# cramer_sanov_tail_risk: Cramer Legendre rate, Sanov KL & Chernoff tail bounds.
+add_library(economics_cramer_sanov_tail_risk INTERFACE)
+add_library(economics::cramer_sanov_tail_risk ALIAS economics_cramer_sanov_tail_risk)
+target_include_directories(economics_cramer_sanov_tail_risk INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/cramer_sanov_tail_risk/include)
+target_compile_features(economics_cramer_sanov_tail_risk INTERFACE cxx_std_20)
+target_link_libraries(economics_cramer_sanov_tail_risk INTERFACE phainein::large_deviations_cramer)
+
+# fokker_planck_heterogeneous_agents: Scharfetter-Gummel HACT wealth Fokker-Planck PDE.
+add_library(economics_fokker_planck_heterogeneous_agents INTERFACE)
+add_library(economics::fokker_planck_heterogeneous_agents ALIAS economics_fokker_planck_heterogeneous_agents)
+target_include_directories(economics_fokker_planck_heterogeneous_agents INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/fokker_planck_heterogeneous_agents/include)
+target_compile_features(economics_fokker_planck_heterogeneous_agents INTERFACE cxx_std_20)
+target_link_libraries(economics_fokker_planck_heterogeneous_agents INTERFACE klimax::fokker_planck_scharfetter)
+
+# weighted_voting_governance_power: Shapley-Shubik & Banzhaf weighted governance power.
+add_library(economics_weighted_voting_governance_power INTERFACE)
+add_library(economics::weighted_voting_governance_power ALIAS economics_weighted_voting_governance_power)
+target_include_directories(economics_weighted_voting_governance_power INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/weighted_voting_governance_power/include)
+target_compile_features(economics_weighted_voting_governance_power INTERFACE cxx_std_20)
+target_link_libraries(economics_weighted_voting_governance_power INTERFACE hermeneia::shapley_shubik_banzhaf_power)
+
+# ergodicity_kelly_growth: Non-ergodic multiplicative gamble ruin & exact Kelly optimal leverage.
+add_library(economics_ergodicity_kelly_growth INTERFACE)
+add_library(economics::ergodicity_kelly_growth ALIAS economics_ergodicity_kelly_growth)
+target_include_directories(economics_ergodicity_kelly_growth INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/ergodicity_kelly_growth/include)
+target_compile_features(economics_ergodicity_kelly_growth INTERFACE cxx_std_20)
+target_link_libraries(economics_ergodicity_kelly_growth INTERFACE klimax::ergodicity_time_average)
+
+# linear_vs_optimal_contracts: Algorithmic limited-liability contract design & linear approximation gap.
+add_library(economics_linear_vs_optimal_contracts INTERFACE)
+add_library(economics::linear_vs_optimal_contracts ALIAS economics_linear_vs_optimal_contracts)
+target_include_directories(economics_linear_vs_optimal_contracts INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/linear_vs_optimal_contracts/include)
+target_compile_features(economics_linear_vs_optimal_contracts INTERFACE cxx_std_20)
+target_link_libraries(economics_linear_vs_optimal_contracts INTERFACE hermeneia::algorithmic_contract_design)
+
+# interbank_clearing_lattice: Eisenberg-Noe complete-lattice interbank clearing & contagion multiplier.
+add_library(economics_interbank_clearing_lattice INTERFACE)
+add_library(economics::interbank_clearing_lattice ALIAS economics_interbank_clearing_lattice)
+target_include_directories(economics_interbank_clearing_lattice INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/interbank_clearing_lattice/include)
+target_compile_features(economics_interbank_clearing_lattice INTERFACE cxx_std_20)
+target_link_libraries(economics_interbank_clearing_lattice INTERFACE ploke::eisenberg_noe_lattice)
+
+# malaney_weinstein_price_gauge: Malaney-Weinstein Divisia price-index gauge curvature & holonomy.
+add_library(economics_malaney_weinstein_price_gauge INTERFACE)
+add_library(economics::malaney_weinstein_price_gauge ALIAS economics_malaney_weinstein_price_gauge)
+target_include_directories(economics_malaney_weinstein_price_gauge INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/malaney_weinstein_price_gauge/include)
+target_compile_features(economics_malaney_weinstein_price_gauge INTERFACE cxx_std_20)
+target_link_libraries(economics_malaney_weinstein_price_gauge INTERFACE phainein::divisia_gauge_curvature)
+
+# hawkes_orderbook_branching: Self-exciting Hawkes orderbook branching & super-Poisson Fano factor.
+add_library(economics_hawkes_orderbook_branching INTERFACE)
+add_library(economics::hawkes_orderbook_branching ALIAS economics_hawkes_orderbook_branching)
+target_include_directories(economics_hawkes_orderbook_branching INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/hawkes_orderbook_branching/include)
+target_compile_features(economics_hawkes_orderbook_branching INTERFACE cxx_std_20)
+target_link_libraries(economics_hawkes_orderbook_branching INTERFACE phainein::hawkes_self_exciting)
+
+# total_positivity_supply_flows: Type A2 cluster algebra pentagon periodicity & LGV total positivity.
+add_library(economics_total_positivity_supply_flows INTERFACE)
+add_library(economics::total_positivity_supply_flows ALIAS economics_total_positivity_supply_flows)
+target_include_directories(economics_total_positivity_supply_flows INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/total_positivity_supply_flows/include)
+target_compile_features(economics_total_positivity_supply_flows INTERFACE cxx_std_20)
+target_link_libraries(economics_total_positivity_supply_flows INTERFACE ploke::cluster_algebra_positivity)
+
+# algebraic_walrasian_multiplicity: Debreu-Dierker index theorem & cubic Walrasian cusp bifurcation.
+add_library(economics_algebraic_walrasian_multiplicity INTERFACE)
+add_library(economics::algebraic_walrasian_multiplicity ALIAS economics_algebraic_walrasian_multiplicity)
+target_include_directories(economics_algebraic_walrasian_multiplicity INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/algebraic_walrasian_multiplicity/include)
+target_compile_features(economics_algebraic_walrasian_multiplicity INTERFACE cxx_std_20)
+target_link_libraries(economics_algebraic_walrasian_multiplicity INTERFACE hermeneia::bezout_nash_algebraic)
+
+# rough_heston_microstructure: Fractional Volterra rough volatility & power-law ATM skew explosion.
+add_library(economics_rough_heston_microstructure INTERFACE)
+add_library(economics::rough_heston_microstructure ALIAS economics_rough_heston_microstructure)
+target_include_directories(economics_rough_heston_microstructure INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/rough_heston_microstructure/include)
+target_compile_features(economics_rough_heston_microstructure INTERFACE cxx_std_20)
+target_link_libraries(economics_rough_heston_microstructure INTERFACE klimax::rough_volatility_volterra)
+
+# cover_universal_rebalancing: Cover universal portfolio & Shannon's Demon volatility pumping.
+add_library(economics_cover_universal_rebalancing INTERFACE)
+add_library(economics::cover_universal_rebalancing ALIAS economics_cover_universal_rebalancing)
+target_include_directories(economics_cover_universal_rebalancing INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/cover_universal_rebalancing/include)
+target_compile_features(economics_cover_universal_rebalancing INTERFACE cxx_std_20)
+target_link_libraries(economics_cover_universal_rebalancing INTERFACE phainein::universal_portfolio_cover)
+
+# noncommutative_quantum_risk_ot: 1-qubit trace distance, Uhlmann fidelity & Fuchs-van de Graaf bounds.
+add_library(economics_noncommutative_quantum_risk_ot INTERFACE)
+add_library(economics::noncommutative_quantum_risk_ot ALIAS economics_noncommutative_quantum_risk_ot)
+target_include_directories(economics_noncommutative_quantum_risk_ot INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/noncommutative_quantum_risk_ot/include)
+target_compile_features(economics_noncommutative_quantum_risk_ot INTERFACE cxx_std_20)
+target_link_libraries(economics_noncommutative_quantum_risk_ot INTERFACE phainein::quantum_wasserstein_ot)
+
+# ausubel_clinching_budget_auctions: Dobzinski-Lavi-Nisan budget-constrained clinching vs VCG failure.
+add_library(economics_ausubel_clinching_budget_auctions INTERFACE)
+add_library(economics::ausubel_clinching_budget_auctions ALIAS economics_ausubel_clinching_budget_auctions)
+target_include_directories(economics_ausubel_clinching_budget_auctions INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/ausubel_clinching_budget_auctions/include)
+target_compile_features(economics_ausubel_clinching_budget_auctions INTERFACE cxx_std_20)
+target_link_libraries(economics_ausubel_clinching_budget_auctions INTERFACE hermeneia::budget_constrained_clincher)
+
+# rational_inattention_capacity: Blahut-Arimoto discrete channel capacity & Gaussian water-filling.
+add_library(economics_rational_inattention_capacity INTERFACE)
+add_library(economics::rational_inattention_capacity ALIAS economics_rational_inattention_capacity)
+target_include_directories(economics_rational_inattention_capacity INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/rational_inattention_capacity/include)
+target_compile_features(economics_rational_inattention_capacity INTERFACE cxx_std_20)
+target_link_libraries(economics_rational_inattention_capacity INTERFACE phainein::blahut_arimoto_capacity)
+
+# herding_curie_weiss_magnetization: Curie-Weiss mean-field Ising herding & pitchfork symmetry breaking.
+add_library(economics_herding_curie_weiss_magnetization INTERFACE)
+add_library(economics::herding_curie_weiss_magnetization ALIAS economics_herding_curie_weiss_magnetization)
+target_include_directories(economics_herding_curie_weiss_magnetization INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/herding_curie_weiss_magnetization/include)
+target_compile_features(economics_herding_curie_weiss_magnetization INTERFACE cxx_std_20)
+target_link_libraries(economics_herding_curie_weiss_magnetization INTERFACE klimax::curie_weiss_mean_field)
+
+# differentiated_oligopoly_duality: Singh-Vives Cournot-Bertrand duality & substitutes/complements reversal.
+add_library(economics_differentiated_oligopoly_duality INTERFACE)
+add_library(economics::differentiated_oligopoly_duality ALIAS economics_differentiated_oligopoly_duality)
+target_include_directories(economics_differentiated_oligopoly_duality INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/differentiated_oligopoly_duality/include)
+target_compile_features(economics_differentiated_oligopoly_duality INTERFACE cxx_std_20)
+target_link_libraries(economics_differentiated_oligopoly_duality INTERFACE hermeneia::cournot_bertrand_duality)
+
+# sato_noether_growth_invariants: Sato Lie-symmetry & Weitzman Hamiltonian Green-NNP conservation.
+add_library(economics_sato_noether_growth_invariants INTERFACE)
+add_library(economics::sato_noether_growth_invariants ALIAS economics_sato_noether_growth_invariants)
+target_include_directories(economics_sato_noether_growth_invariants INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/sato_noether_growth_invariants/include)
+target_compile_features(economics_sato_noether_growth_invariants INTERFACE cxx_std_20)
+target_link_libraries(economics_sato_noether_growth_invariants INTERFACE klimax::noether_growth_conservation)
+
+# bilateral_trade_impossibility: Myerson-Satterthwaite impossibility & Chatterjee-Samuelson second-best.
+add_library(economics_bilateral_trade_impossibility INTERFACE)
+add_library(economics::bilateral_trade_impossibility ALIAS economics_bilateral_trade_impossibility)
+target_include_directories(economics_bilateral_trade_impossibility INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/bilateral_trade_impossibility/include)
+target_compile_features(economics_bilateral_trade_impossibility INTERFACE cxx_std_20)
+target_link_libraries(economics_bilateral_trade_impossibility INTERFACE hermeneia::myerson_satterthwaite_trade)
+
 add_subdirectory(targeting)
 add_subdirectory(principal)
 add_subdirectory(railchoice)
@@ -294,4 +767,70 @@ if(ECONOMICS_CHECKS)
   calx_add_check(check_economics_gravity SOURCES trade/tests/check_gravity.cpp LIBRARIES economics::trade calx::random)
   calx_add_check(check_economics_spacetime SOURCES spacetime/tests/check_spacetime.cpp LIBRARIES economics::spacetime economics::circulation calx::random)
   calx_add_check(check_economics_prices SOURCES prices/tests/check_prices.cpp LIBRARIES economics::prices)
+  calx_add_check(check_economics_nonabelian_gauge SOURCES nonabelian_gauge/tests/check_nonabelian_gauge.cpp LIBRARIES economics::nonabelian_gauge)
+  calx_add_check(check_economics_generative_wealth SOURCES generative_wealth/tests/check_generative_wealth.cpp LIBRARIES economics::generative_wealth)
+  calx_add_check(check_economics_multiscale_value SOURCES multiscale_value/tests/check_multiscale_value.cpp LIBRARIES economics::multiscale_value)
+  calx_add_check(check_economics_power_mediation SOURCES power_mediation/tests/check_power_mediation.cpp LIBRARIES economics::power_mediation)
+  calx_add_check(check_economics_optimal_transport_spatial SOURCES optimal_transport_spatial/tests/check_optimal_transport_spatial.cpp LIBRARIES economics::optimal_transport_spatial)
+  calx_add_check(check_economics_financial_curvature SOURCES financial_curvature/tests/check_financial_curvature.cpp LIBRARIES economics::financial_curvature)
+  calx_add_check(check_economics_tropical_auctions SOURCES tropical_auctions/tests/check_tropical_auctions.cpp LIBRARIES economics::tropical_auctions)
+  calx_add_check(check_economics_metriplectic_macro SOURCES metriplectic_macro/tests/check_metriplectic_macro.cpp LIBRARIES economics::metriplectic_macro)
+  calx_add_check(check_economics_active_inference_markets SOURCES active_inference_markets/tests/check_active_inference_markets.cpp LIBRARIES economics::active_inference_markets)
+  calx_add_check(check_economics_tensor_network_contagion SOURCES tensor_network_contagion/tests/check_tensor_network_contagion.cpp LIBRARIES economics::tensor_network_contagion)
+  calx_add_check(check_economics_symplectic_cycles SOURCES symplectic_cycles/tests/check_symplectic_cycles.cpp LIBRARIES economics::symplectic_cycles)
+  calx_add_check(check_economics_topos_institutions SOURCES topos_institutions/tests/check_topos_institutions.cpp LIBRARIES economics::topos_institutions)
+  calx_add_check(check_economics_cybernetic_pricing SOURCES cybernetic_pricing/tests/check_cybernetic_pricing.cpp LIBRARIES economics::cybernetic_pricing)
+  calx_add_check(check_economics_housekeeping_markets SOURCES housekeeping_markets/tests/check_housekeeping_markets.cpp LIBRARIES economics::housekeeping_markets)
+  calx_add_check(check_economics_aumann_sheaf_markets SOURCES aumann_sheaf_markets/tests/check_aumann_sheaf_markets.cpp LIBRARIES economics::aumann_sheaf_markets)
+  calx_add_check(check_economics_ramanujan_financial_expanders SOURCES ramanujan_financial_expanders/tests/check_ramanujan_financial_expanders.cpp LIBRARIES economics::ramanujan_financial_expanders)
+  calx_add_check(check_economics_signature_rmt_markets SOURCES signature_rmt_markets/tests/check_signature_rmt_markets.cpp LIBRARIES economics::signature_rmt_markets)
+  calx_add_check(check_economics_lorentzian_auctions SOURCES lorentzian_auctions/tests/check_lorentzian_auctions.cpp LIBRARIES economics::lorentzian_auctions)
+  calx_add_check(check_economics_non_hermitian_supply_chains SOURCES non_hermitian_supply_chains/tests/check_non_hermitian_supply_chains.cpp LIBRARIES economics::non_hermitian_supply_chains)
+  calx_add_check(check_economics_simplicial_systemic_contagion SOURCES simplicial_systemic_contagion/tests/check_simplicial_systemic_contagion.cpp LIBRARIES economics::simplicial_systemic_contagion)
+  calx_add_check(check_economics_gift_generative_diplomacy SOURCES gift_generative_diplomacy/tests/check_gift_generative_diplomacy.cpp LIBRARIES economics::gift_generative_diplomacy)
+  calx_add_check(check_economics_four_formalism_market_tomography SOURCES four_formalism_market_tomography/tests/check_four_formalism_market_tomography.cpp LIBRARIES economics::four_formalism_market_tomography)
+  calx_add_check(check_economics_crn_production_cycles SOURCES crn_production_cycles/tests/check_crn_production_cycles.cpp LIBRARIES economics::crn_production_cycles)
+  calx_add_check(check_economics_hodge_optimistic_markets SOURCES hodge_optimistic_markets/tests/check_hodge_optimistic_markets.cpp LIBRARIES economics::hodge_optimistic_markets)
+  calx_add_check(check_economics_neutrality_clearing_deterrence SOURCES neutrality_clearing_deterrence/tests/check_neutrality_clearing_deterrence.cpp LIBRARIES economics::neutrality_clearing_deterrence)
+  calx_add_check(check_economics_behavioral_credit_injustice SOURCES behavioral_credit_injustice/tests/check_behavioral_credit_injustice.cpp LIBRARIES economics::behavioral_credit_injustice)
+  calx_add_check(check_economics_hjbi_ambiguity_stabilization SOURCES hjbi_ambiguity_stabilization/tests/check_hjbi_ambiguity_stabilization.cpp LIBRARIES economics::hjbi_ambiguity_stabilization)
+  calx_add_check(check_economics_bethe_trade_blocs SOURCES bethe_trade_blocs/tests/check_bethe_trade_blocs.cpp LIBRARIES economics::bethe_trade_blocs)
+  calx_add_check(check_economics_kikuchi_credit_loops SOURCES kikuchi_credit_loops/tests/check_kikuchi_credit_loops.cpp LIBRARIES economics::kikuchi_credit_loops)
+  calx_add_check(check_economics_myerson_land_auctions SOURCES myerson_land_auctions/tests/check_myerson_land_auctions.cpp LIBRARIES economics::myerson_land_auctions)
+  calx_add_check(check_economics_cvar_tail_coherence SOURCES cvar_tail_coherence/tests/check_cvar_tail_coherence.cpp LIBRARIES economics::cvar_tail_coherence)
+  calx_add_check(check_economics_matching_lattice_markets SOURCES matching_lattice_markets/tests/check_matching_lattice_markets.cpp LIBRARIES economics::matching_lattice_markets)
+  calx_add_check(check_economics_financial_second_law_impact SOURCES financial_second_law_impact/tests/check_financial_second_law_impact.cpp LIBRARIES economics::financial_second_law_impact)
+  calx_add_check(check_economics_bop_hypergraph_systemic_risk SOURCES bop_hypergraph_systemic_risk/tests/check_bop_hypergraph_systemic_risk.cpp LIBRARIES economics::bop_hypergraph_systemic_risk)
+  calx_add_check(check_economics_onsager_macro_reciprocity SOURCES onsager_macro_reciprocity/tests/check_onsager_macro_reciprocity.cpp LIBRARIES economics::onsager_macro_reciprocity)
+  calx_add_check(check_economics_martingale_pricing_ftap SOURCES martingale_pricing_ftap/tests/check_martingale_pricing_ftap.cpp LIBRARIES economics::martingale_pricing_ftap)
+  calx_add_check(check_economics_embodied_market_participation SOURCES embodied_market_participation/tests/check_embodied_market_participation.cpp LIBRARIES economics::embodied_market_participation)
+  calx_add_check(check_economics_metapopulation_innovation_arenas SOURCES metapopulation_innovation_arenas/tests/check_metapopulation_innovation_arenas.cpp LIBRARIES economics::metapopulation_innovation_arenas)
+  calx_add_check(check_economics_ai_alignment_incentive_markets SOURCES ai_alignment_incentive_markets/tests/check_ai_alignment_incentive_markets.cpp LIBRARIES economics::ai_alignment_incentive_markets)
+  calx_add_check(check_economics_information_leakage_auctions SOURCES information_leakage_auctions/tests/check_information_leakage_auctions.cpp LIBRARIES economics::information_leakage_auctions)
+  calx_add_check(check_economics_yard_sale_wealth_condensation SOURCES yard_sale_wealth_condensation/tests/check_yard_sale_wealth_condensation.cpp LIBRARIES economics::yard_sale_wealth_condensation)
+  calx_add_check(check_economics_fenchel_rockafellar_market_clearing SOURCES fenchel_rockafellar_market_clearing/tests/check_fenchel_rockafellar_market_clearing.cpp LIBRARIES economics::fenchel_rockafellar_market_clearing)
+  calx_add_check(check_economics_robust_option_mot_bounds SOURCES robust_option_mot_bounds/tests/check_robust_option_mot_bounds.cpp LIBRARIES economics::robust_option_mot_bounds)
+  calx_add_check(check_economics_information_design_stress_tests SOURCES information_design_stress_tests/tests/check_information_design_stress_tests.cpp LIBRARIES economics::information_design_stress_tests)
+  calx_add_check(check_economics_tropical_bimatrix_nash_equilibria SOURCES tropical_bimatrix_nash_equilibria/tests/check_tropical_bimatrix_nash_equilibria.cpp LIBRARIES economics::tropical_bimatrix_nash_equilibria)
+  calx_add_check(check_economics_hamiltonian_ramsey_turnpike SOURCES hamiltonian_ramsey_turnpike/tests/check_hamiltonian_ramsey_turnpike.cpp LIBRARIES economics::hamiltonian_ramsey_turnpike)
+  calx_add_check(check_economics_rare_crisis_escape_rates SOURCES rare_crisis_escape_rates/tests/check_rare_crisis_escape_rates.cpp LIBRARIES economics::rare_crisis_escape_rates)
+  calx_add_check(check_economics_cramer_sanov_tail_risk SOURCES cramer_sanov_tail_risk/tests/check_cramer_sanov_tail_risk.cpp LIBRARIES economics::cramer_sanov_tail_risk)
+  calx_add_check(check_economics_fokker_planck_heterogeneous_agents SOURCES fokker_planck_heterogeneous_agents/tests/check_fokker_planck_heterogeneous_agents.cpp LIBRARIES economics::fokker_planck_heterogeneous_agents)
+  calx_add_check(check_economics_weighted_voting_governance_power SOURCES weighted_voting_governance_power/tests/check_weighted_voting_governance_power.cpp LIBRARIES economics::weighted_voting_governance_power)
+  calx_add_check(check_economics_ergodicity_kelly_growth SOURCES ergodicity_kelly_growth/tests/check_ergodicity_kelly_growth.cpp LIBRARIES economics::ergodicity_kelly_growth)
+  calx_add_check(check_economics_linear_vs_optimal_contracts SOURCES linear_vs_optimal_contracts/tests/check_linear_vs_optimal_contracts.cpp LIBRARIES economics::linear_vs_optimal_contracts)
+  calx_add_check(check_economics_interbank_clearing_lattice SOURCES interbank_clearing_lattice/tests/check_interbank_clearing_lattice.cpp LIBRARIES economics::interbank_clearing_lattice)
+  calx_add_check(check_economics_malaney_weinstein_price_gauge SOURCES malaney_weinstein_price_gauge/tests/check_malaney_weinstein_price_gauge.cpp LIBRARIES economics::malaney_weinstein_price_gauge)
+  calx_add_check(check_economics_hawkes_orderbook_branching SOURCES hawkes_orderbook_branching/tests/check_hawkes_orderbook_branching.cpp LIBRARIES economics::hawkes_orderbook_branching)
+  calx_add_check(check_economics_total_positivity_supply_flows SOURCES total_positivity_supply_flows/tests/check_total_positivity_supply_flows.cpp LIBRARIES economics::total_positivity_supply_flows)
+  calx_add_check(check_economics_algebraic_walrasian_multiplicity SOURCES algebraic_walrasian_multiplicity/tests/check_algebraic_walrasian_multiplicity.cpp LIBRARIES economics::algebraic_walrasian_multiplicity)
+  calx_add_check(check_economics_rough_heston_microstructure SOURCES rough_heston_microstructure/tests/check_rough_heston_microstructure.cpp LIBRARIES economics::rough_heston_microstructure)
+  calx_add_check(check_economics_cover_universal_rebalancing SOURCES cover_universal_rebalancing/tests/check_cover_universal_rebalancing.cpp LIBRARIES economics::cover_universal_rebalancing)
+  calx_add_check(check_economics_noncommutative_quantum_risk_ot SOURCES noncommutative_quantum_risk_ot/tests/check_noncommutative_quantum_risk_ot.cpp LIBRARIES economics::noncommutative_quantum_risk_ot)
+  calx_add_check(check_economics_ausubel_clinching_budget_auctions SOURCES ausubel_clinching_budget_auctions/tests/check_ausubel_clinching_budget_auctions.cpp LIBRARIES economics::ausubel_clinching_budget_auctions)
+  calx_add_check(check_economics_rational_inattention_capacity SOURCES rational_inattention_capacity/tests/check_rational_inattention_capacity.cpp LIBRARIES economics::rational_inattention_capacity)
+  calx_add_check(check_economics_herding_curie_weiss_magnetization SOURCES herding_curie_weiss_magnetization/tests/check_herding_curie_weiss_magnetization.cpp LIBRARIES economics::herding_curie_weiss_magnetization)
+  calx_add_check(check_economics_differentiated_oligopoly_duality SOURCES differentiated_oligopoly_duality/tests/check_differentiated_oligopoly_duality.cpp LIBRARIES economics::differentiated_oligopoly_duality)
+  calx_add_check(check_economics_sato_noether_growth_invariants SOURCES sato_noether_growth_invariants/tests/check_sato_noether_growth_invariants.cpp LIBRARIES economics::sato_noether_growth_invariants)
+  calx_add_check(check_economics_bilateral_trade_impossibility SOURCES bilateral_trade_impossibility/tests/check_bilateral_trade_impossibility.cpp LIBRARIES economics::bilateral_trade_impossibility)
 endif()

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.22cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\definecolor{limf_pink}{HTML}{983765}
+\usepackage[colorlinks=true,citecolor=limf_pink,linkcolor=black,urlcolor=limf_pink]{hyperref}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{2}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\bibsep}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\pagestyle{plain}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Symplectic Conservation and Topological Cybernetics in Economic and Urban Systems}}
+\author{Wanhong Huang\\
+\small\texttt{huangwanhong@serendip.ngo}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Socio-spatial institutions, macroeconomic oscillations, metropolitan growth scaling, and multi-agent market dynamics exhibit geometric conservation laws, irreversible tipping hysteresis, non-classical boundary logic, higher-order topological coupling, and compositional feedback learning. Standard analytical treatments frequently separate these mechanisms, introducing artificial numerical energy drift in cyclical macro-models, treating overlapping regulatory or zoning jurisdictions as classical Boolean sets, restricting network synchronization to isolated vertices, and detaching equilibrium pricing from bidirectional dynamic programming. This monograph unifies eight foundational algebraic and physical frameworks into a compositional, machine-verified computational architecture: high-order geometric symplectic integrators with discrete Noether invariants, Wilson-Kadanoff nonlinear renormalization-group scaling and cusp-catastrophe hysteresis, finite open-set Heyting topos logic with Lawvere-Tierney sheafification modalities, final-coalgebra probabilistic bisimulation and Kantorovich behavioral pseudometrics, massive topological Dirac operators driving coupled node-edge synchronization, Yoshimura-Ito geometric excess-housekeeping stochastic thermodynamics with discrete Wasserstein speed limits, parameterized actegory optics for categorical cybernetics and Bellman value iteration, and nonlinear economic fitness-complexity hierarchies. Realizing these formalisms across macroeconomic cycles, cross-border financial governance, metropolitan allometric scaling, urban transit lock-in, transitional parcel zoning, diurnal street grammars, algorithmic pricing collusion, circular payment thermodynamics, and dynamic congestion tolling exposes deep structural invariants uniting geometric physics and institutional science. Every core algebraic identity, conservation theorem, categorical law, and spectral bound is proved analytically and independently certified through symbolic parity checks and machine-checked formal proofs.
+\end{abstract}
+
+\paragraph{License.}
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0; \url{https://creativecommons.org/licenses/by-nc/4.0/}).
+
+\paragraph{AI Disclosure Statement.}
+Autonomous multi-agent language-model engineering and formalization workflows assisted the software realization, proof mechanization, empirical plate preparation, and editorial drafting of this manuscript. Every mathematical claim, conservation identity, and numerical value is bound directly to deterministic verification binaries, independent symbolic parity suites, and machine-checked proof libraries in the companion archive; sole scholarly and interpretive responsibility rests with the human author.
+
+\input{sections/sec01_introduction}
+\input{sections/sec02_symplectic_rg}
+\input{sections/sec03_topos_coalgebra}
+\input{sections/sec04_dirac_housekeeping}
+\input{sections/sec05_cybernetics_fitness}
+\input{sections/sec06_verification_atlas}
+\input{sections/sec07_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

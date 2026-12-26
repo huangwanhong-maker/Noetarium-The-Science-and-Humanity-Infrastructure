@@ -1,0 +1,36 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=3.15cm, minimum height=0.95cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Hatano-Nelson PBC Complex Loop vs OBC Real Skin Spectrum
+  \node[font=\footnotesize\bfseries] at (4.50, 3.85) {(A) Hatano-Nelson Bulk Winding \& Boundary Skin};
+  \draw[arr] (0.55, 2.05) -- (8.35, 2.05) node[right=2pt, font=\scriptsize]{$\mathrm{Re}\,E$};
+  \draw[arr] (4.45, 0.95) -- (4.45, 3.22) node[above=2pt, font=\scriptsize]{$\mathrm{Im}\,E$};
+
+  % PBC complex ellipse centered at (4.45, 2.05)
+  \draw[black!85, line width=1.05pt] (4.45, 2.05) ellipse (3.10cm and 0.82cm);
+  % OBC real line segment strictly inside PBC ellipse
+  \draw[black!90, line width=2.2pt] (2.10, 2.05) -- (6.80, 2.05);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (7.05, 3.00) {PBC loop ($W=-1$)};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (4.45, 0.66) {OBC real line: $[-2\sqrt{t_R t_L},\; 2\sqrt{t_R t_L}]$};
+  \node[font=\scriptsize, align=center] at (4.50, 0.14) {Gap $(t_R+t_L)^2 - 4t_R t_L = (t_R - t_L)^2 > 0 \implies$ boundary skin};
+
+  % Divider
+  \draw[black!25, dashed] (9.45, -0.15) -- (9.45, 4.05);
+
+  % Right Panel (B): Dynamic Graph Schrodinger Bridge (generous 2.80cm arrow gap!)
+  \node[font=\footnotesize\bfseries] at (14.65, 3.85) {(B) Fortet-Sinkhorn Graph Schrodinger Bridge};
+  \node[box, minimum width=3.05cm] (mu0) at (11.65, 2.08) {\textbf{Initial Density $\mu_0$}\\Left Potential $\hat{\varphi}_0$\\Suburb / Origin Hub};
+  \node[box, fill=white, minimum width=3.05cm] (mu1) at (17.65, 2.08) {\textbf{Target Density $\mu_1$}\\Right Potential $\varphi_M$\\CBD / Clearing Target};
+
+  \draw[arr] (mu0.east) -- node[above=3pt, font=\scriptsize]{$K^M = (K_{\mathrm{step}})^M$} node[below=3pt, font=\scriptsize]{$\min D_{\mathrm{KL}}(\Pi \| Q)$} (mu1.west);
+  \node[font=\scriptsize, align=center] at (14.65, 0.32) {Intermediate slice $\rho_s(x) = ((K^s)^\top \hat{\varphi}_0)_x (K^{M-s}\varphi_M)_x$ conserves\\unit mass identically and strictly beats product coupling $\mu_0 \otimes \mu_1$};
+\end{tikzpicture}%
+}
+\caption{Non-Hermitian transport and entropic path-bridge mechanisms: (A) asymmetric hopping $t_R \neq t_L$ opens a non-zero periodic Bloch ellipse winding $W \neq 0$ enclosing the purely real open-boundary spectrum and driving exponential boundary skin piling; (B) Fortet-Sinkhorn potentials steer a reversible graph Markov kernel from $\mu_0$ to $\mu_1$ with minimal relative entropy.}
+\label{fig:mech_skin_bridge}
+\end{figure}

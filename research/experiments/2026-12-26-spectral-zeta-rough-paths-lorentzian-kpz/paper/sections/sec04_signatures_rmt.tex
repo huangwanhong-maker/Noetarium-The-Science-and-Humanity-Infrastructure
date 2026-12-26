@@ -1,0 +1,45 @@
+\section{Rough-Path Signatures and Free-Probability Spectral Phase Transitions}
+\label{sec:signatures_rmt}
+
+High-frequency financial markets and multi-modal urban sensor networks produce non-uniformly sampled trajectories and high-dimensional empirical correlation matrices whose finite-sample noise masks true systemic structure. Composing {\small\texttt{ploke::\allowbreak rough\_\allowbreak path\_\allowbreak signatures}} with {\small\texttt{phainein::\allowbreak free\_\allowbreak probability\_\allowbreak rmt}} across {\small\texttt{economics::\allowbreak signature\_\allowbreak rmt\_\allowbreak markets}}, {\small\texttt{urban::\allowbreak signature\_\allowbreak mobility\_\allowbreak matroids}}, and {\small\texttt{urban::\allowbreak kpz\_\allowbreak urban\_\allowbreak fronts}} provides exact clock-invariant lead-lag invariants and sharp random-matrix signal-detection boundaries.
+
+\subsection{Chen Tensor Concatenation and Antisymmetric Levy Area}
+
+Given a piecewise-linear path $X : [0, T] \to \mathbb{R}^d$, its truncated level-2 rough-path signature $S^{(2)}(X) = (1, S^{(1)}, S^{(2)}) \in \mathbb{R} \oplus \mathbb{R}^d \oplus \mathbb{R}^{d \times d}$ encodes total increments $S^{(1)}_i = \int dX_i$ and iterated area integrals $S^{(2)}_{ij} = \iint_{u < v} dX_i(u) dX_j(v)$ \citep{chen1957integration,lyons1998differential}. Across any concatenated path $X * Y$, signatures multiply via the exact Chen tensor product
+\begin{equation}
+  S^{(1)}_i(X * Y) = S^{(1)}_i(X) + S^{(1)}_i(Y), \qquad
+  S^{(2)}_{ij}(X * Y) = S^{(2)}_{ij}(X) + S^{(2)}_{ij}(Y) + S^{(1)}_i(X) S^{(1)}_j(Y),
+  \label{eq:chen_prod}
+\end{equation}
+satisfy the shuffle-product identity $S^{(1)}_i S^{(1)}_j = S^{(2)}_{ij} + S^{(2)}_{ji}$, remain strictly invariant under arbitrary monotone time reparametrizations, and distill directional lead-lag order into the antisymmetric Levy signed area $A_{ij} = \frac{1}{2}(S^{(2)}_{ij} - S^{(2)}_{ji})$.
+
+\input{../figures/fig_tikz03}
+
+Across periodic two-asset lead-lag trajectories $(X(t), Y(t)) = (\cos 2\pi t, \cos(2\pi t - \phi))$ and closed elliptical urban commuter loops $(x(\theta), y(\theta)) = (\cos\theta, \eta \sin\theta)$, the compiled C++20 signature engine verifies Chen concatenation, shuffle product, collinear reparametrization invariance, and channel-swap antisymmetry $A_{01}(X^{\mathrm{swap}}) = -A_{01}(X)$ simultaneously to machine precision $< 10^{-14}$ (theorems \texttt{F01}--\texttt{F16} of \texttt{RoughPathFreeProb}). For closed commuter loops, level-1 displacement vanishes identically ($S^{(1)} = (0, 0)$) while the level-2 Levy area recovers the signed enclosed circulation $\pi \eta$ ($\approx 2.51$ at aspect $\eta = 0.80$, Figure~\ref{fig:plate3_sig_rmt}(a)--(b)), providing an exact clock-free measure of directional socio-spatial flow.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig03_rough_paths_free_rmt.pdf}
+\caption{Empirical evaluation of rough-path signatures and free-probability random matrix spectra: (a) signed Levy lead-lag area $A_{01}(\phi)$ varies antisymmetrically across phase lag $\phi \in [-\pi, \pi]$; (b) closed elliptical urban commute loop yields zero displacement and exact clock-invariant circulation area; (c) Marchenko-Pastur spectral density $\rho_{\mathrm{MP}}(\lambda)$ at aspect $q = 0.25$ sharply separates bulk noise ($\lambda_+ = 2.25$) from a supercritical BBP outlier ($2.577$); (d) largest covariance eigenvalue sticks to $\lambda_+$ below $\theta_c = \sqrt{q}$ and detaches smoothly above threshold.}
+\label{fig:plate3_sig_rmt}
+\end{figure}
+
+\subsection{Voiculescu Free Cumulants and Universal BBP Outlier Detachment}
+
+For an $N \times T$ empirical return or urban-sensor panel with finite aspect ratio $q = N / T \in (0, 1)$ and noise variance $\sigma^2$, the empirical covariance eigenvalues concentrate on the Marchenko-Pastur bulk interval $[\lambda_-, \lambda_+] = [\sigma^2(1 - \sqrt{q})^2,\; \sigma^2(1 + \sqrt{q})^2]$ \citep{marchenko1967distribution}. In Voiculescu's non-commutative free probability \citep{voiculescu1992free}, the Marchenko-Pastur $R$-transform $R_{\mathrm{MP}}(z) = \sigma^2 / (1 - q\sigma^2 z)$ generates geometric free cumulants $\kappa_n = q^{n-1} \sigma^{2n}$ that linearize free additive convolution ($R_{A \boxplus B} = R_A + R_B$) and reproduce exact moments through non-crossing partitions ($m_1 = \kappa_1$, $m_2 = \kappa_2 + \kappa_1^2$, $m_3 = \kappa_3 + 3\kappa_1\kappa_2 + \kappa_1^3$, theorems \texttt{F17}--\texttt{F26}).
+
+\begin{theorem}[Universal BBP Spiked Covariance Phase-Transition Identity]
+\label{thm:bbp_exact}
+Consider a unit-variance covariance matrix perturbed by a rank-one systemic market or urban-event factor of strength $\theta > 0$ at aspect ratio $q = r^2$ ($r = \sqrt{q} > 0$). The Baik-Ben Arous-Peche supercritical eigenvalue $\lambda_{\mathrm{BBP}}(\theta) = (1 + \theta)(1 + q / \theta)$ satisfies the exact algebraic excess identity
+\begin{equation}
+  \theta \bigl(\lambda_{\mathrm{BBP}}(\theta) - \lambda_+\bigr) = \bigl(\theta - \sqrt{q}\bigr)^2 \ge 0,
+  \label{eq:bbp_identity}
+\end{equation}
+vanishing if and only if $\theta = \sqrt{q}$ and remaining strictly positive for every supercritical spike $\theta > \sqrt{q}$, where the squared sample-to-true eigenvector alignment satisfies $c^2(\theta) = (1 - q / \theta^2) / (1 + q / \theta) > 0$.
+\end{theorem}
+
+\begin{proof}
+Expanding $(1 + \theta)(\theta + r^2) - \theta(1 + r)^2 = \theta + r^2 + \theta^2 + \theta r^2 - \theta - 2\theta r - \theta r^2 = \theta^2 - 2\theta r + r^2 = (\theta - r)^2$ yields Equation~\eqref{eq:bbp_identity} identically (theorems \texttt{F27}--\texttt{F35}). Whenever $\theta > r > 0$, $(\theta - r)^2 > 0$ forces $\lambda_{\mathrm{BBP}}(\theta) > \lambda_+$, while $\theta^2 - r^2 = (\theta - r)(\theta + r) > 0$ guarantees strictly positive factor recovery overlap $c^2(\theta) > 0$ \citep{baik2005phase}.
+\end{proof}
+
+At benchmark market aspect $q = 0.25$ ($\lambda_- = 0.25, \lambda_+ = 2.25, \theta_c = 0.50$), a systemic factor shock $\theta = 1.10$ detaches cleanly above the noise bulk to $\lambda_{\mathrm{BBP}} = 2.5773$ with eigenvector overlap $c^2 = 0.6468$, whereas subcritical fluctuations $\theta \le 0.50$ remain indistinguishable from pure Marchenko-Pastur noise (Figure~\ref{fig:plate3_sig_rmt}(c)--(d)). Across urban IoT sensor arrays at $q = 0.36$ ($\lambda_+ = 2.56, \theta_c = 0.60$), a metropolitan event spike $\theta = 1.20$ detaches cleanly to $\lambda_{\mathrm{BBP}} = 2.86$.

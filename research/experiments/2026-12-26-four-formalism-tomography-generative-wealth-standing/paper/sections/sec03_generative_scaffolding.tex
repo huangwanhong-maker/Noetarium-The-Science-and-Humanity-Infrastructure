@@ -1,0 +1,47 @@
+\section{Generative Wealth Scaffolding Dynamics and Operational Fading}
+\label{sec:generative_scaffolding}
+
+While Section~\ref{sec:tomography_atf} solves inverse identification of static and spectral structure, urban commons and cooperative gift economies evolve through nonlinear socio-spatial feedbacks capable of rapid regime collapse \citep{ostrom1990governing,scheffer2009early}. We formalize four interlocked dynamical mechanisms from \citet{huang2026urbanwealth} and \citet{huang2026giftwealth}: multi-stratum equivalence capture and Sorites vetoes, land-conserving protected civic reserves, Hill-two participation scaffolding, and the operational fading test separating genuine generative gifts from Trojan-horse dependency (Figure~\ref{fig:mech_gift_standing}, Panel~A).
+
+\subsection{Equivalence Capture and Baseline-Anchored Land Reserves}
+
+\input{../figures/fig_tikz03}
+
+Consider an urban territory partitioned into a dominant stratum of population weight $p_{\mathrm{dom}} \in (0,1)$ and a minority stratum of weight $1 - p_{\mathrm{dom}}$. Suppose a zoning or redevelopment policy leaves dominant utility unchanged while inflicting structural divergence $\Delta_{\mathrm{non\text{-}dom}} > \varepsilon$ upon the minority stratum, where $\varepsilon > 0$ denotes the institutional harm tolerance. Under population-weighted aggregate evaluation, the composite divergence is $(1 - p_{\mathrm{dom}})\Delta_{\mathrm{non\text{-}dom}}$. Whenever
+\begin{equation}
+p_{\mathrm{dom}} \ge p^*_{\mathrm{cap}} := 1 - \frac{\varepsilon}{\Delta_{\mathrm{non\text{-}dom}}},
+\end{equation}
+the weighted aggregate score remains below $\varepsilon$ despite severe localized harm exceeding $\varepsilon$ (Equivalence Capture; formally proved as Theorems~\texttt{J01}--\texttt{J04}). For canonical parameters $\varepsilon = 0.10$ and $\Delta_{\mathrm{non\text{-}dom}} = 0.50$, $p^*_{\mathrm{cap}} = 0.80$: at $p_{\mathrm{dom}} = 0.85$, aggregate divergence equals $0.075 \le 0.10$, masking five-fold local harm. Similarly, incremental enclosure sequences inflicting per-step loss $\delta_t = 0.04 < \varepsilon$ bypass every myopic single-step test, yet a baseline-anchored cumulative quasi-gauge $D_{\mathrm{just}}^{\mathrm{cum}}(T) = \sum_{t=1}^{T} \max(0, \delta_t)$ reaches $0.32 > 0.10$ after eight steps and triggers the Sorites veto (Theorems~\texttt{J05}--\texttt{J07}).
+
+To prevent competitive rent seeking from driving minority generative land uses $g_2(t)$ to extinction against higher-rent commercial activity $g_1(t)$ on conserved urban area $g_1(t) + g_2(t) \le 1$, we introduce a land-conserving protected reserve floor $R \in (0, 1)$ modulating the displacement flux:
+\begin{equation}
+\dot{g}_1 = r_1 g_1(1 - g_1 - g_2) + \beta g_1 (g_2 - R)_+, \qquad
+\dot{g}_2 = r_2 g_2(1 - g_1 - g_2) - \beta g_1 (g_2 - R)_+.
+\end{equation}
+Because $(g_2 - R)_+$ vanishes smoothly as $g_2 \downarrow R$ and the two displacement terms sum identically to zero, total land utilization satisfies $g_1(t) + g_2(t) \le 1$ at every instant while preserving $g_2(t) \ge R$ unconditionally (Theorems~\texttt{J08}--\texttt{J10}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig02_gift_urban_scaffolding.pdf}
+\caption{Empirical dynamics of gift diplomacy, commodification hysteresis, protected urban reserves, and Hill-two civic participation scaffolding computed from the 88-module engine. Panel~(a) contrasts post-fading equilibrium survival of genuine gifts ($r_\infty = 0.7165$) against Trojan-horse collapse ($r_\infty = 2.14\times 10^{-4}$). Panel~(b) demonstrates irreversible crowding out after a temporary monetization shock and restoration under scaffolding. Panel~(c) verifies land-conserving reserve protection ($g_2 \ge 0.25$) versus unprotected competitive exclusion ($g_2 \to 0.0012$). Panel~(d) traces the discontinuous Hill-two scaffolding transition across $s_{\mathrm{crit}} = 0.0230$.}
+\label{fig:plate_gift_urban}
+\end{figure}
+
+\subsection{Operational Fading Dichotomy and Commodification Hysteresis}
+
+In cooperative reciprocity and gift diplomacy \citep{mauss1925gift,huang2026giftwealth}, let $r(t) \in [0,1]$ denote endogenous reciprocal capacity driven by external scaffolding flux $g(t) \ge 0$, cooperative amplification $a > 0$, natural decay $d > 0$, and an exogenous commodification tax $c(t) \ge 0$:
+\begin{equation}
+\dot{r} = g(t) + a r^2(1 - r) - (d + c(t)) r.
+\end{equation}
+
+\begin{theorem}[Operational Fading Dichotomy and Commodification Crowding-Out Criterion]
+\label{thm:fading}
+When external scaffolding fades identically to zero ($g(t) = 0$ for $t \ge t_{\mathrm{fade}}$) and $c = 0$, the endogenous reciprocity manifold admits a strictly positive self-reproducing equilibrium $r^*_+ = \tfrac{1}{2}\bigl(1 + \sqrt{1 - 4d/a}\bigr)$ if and only if $a \ge 4d$. Whenever $a < 4d$, every initial state decays globally to $r = 0$. Furthermore, for a genuine gift system satisfying $a > 4d$, any temporary commodification shock $c_{\mathrm{shock}} > a/4 - d$ eliminates the positive attractor during the shock window, pushing $r(t)$ below the unstable saddle $r^*_- = \tfrac{1}{2}\bigl(1 - \sqrt{1 - 4d/a}\bigr)$ so that subsequent removal of the tax ($c \to 0, g = 0$) results in irreversible collapse to zero unless temporary scaffolding $g > 0$ lifts the system back above $r^*_-$.
+\end{theorem}
+\begin{proof}
+At $g = 0$, the non-trivial fixed points satisfy $a r(1 - r) = d + c$. By the elementary quadratic inequality $4r(1 - r) = 1 - (1 - 2r)^2 \le 1$, any positive root requires $a \ge 4(d + c)$ (formally verified over $\mathbb{Z}$ as Theorems~\texttt{J11}--\texttt{J17} in \texttt{Noetarium.GenerativeWealthStanding}). When $a < 4d$, $\dot{r} = r(a r(1 - r) - d) < 0$ strictly for all $r \in (0, 1]$, forcing global extinction under fading $g \to 0$. When $a > 4d$, the two positive roots $r^*_- < r^*_+$ bound the basin of attraction $(r^*_-, 1]$ of the stable upper state $r^*_+$; imposing $c_{\mathrm{shock}} > a/4 - d$ drives $r(t)$ monotonically downward into $(0, r^*_-)$, where $c \to 0$ still yields $\dot{r} < 0$ and complete collapse unless external flux $g$ shifts the vector field strictly upward.
+\end{proof}
+
+Analogously, relational-poverty civic participation governed by Hill-two cooperativity $\dot{x} = s + \alpha x^2/(K^2 + x^2) - \gamma x$ exhibits bistability whenever $\alpha > 2\gamma K$ (discriminant factorization $\alpha^2 - 4\gamma^2 K^2 = (\alpha - 2\gamma K)(\alpha + 2\gamma K) > 0$, Theorem~\texttt{J18}). Lifting a trapped community out of the low-participation attractor requires scaffolding flux strictly exceeding the exact fold height $s_{\mathrm{crit}} = \max_{x \in (0,K)}\bigl(\gamma x - \alpha x^2/(K^2 + x^2)\bigr)$.
+
+Figure~\ref{fig:plate_gift_urban} confirms all four dynamical regimes numerically on the compiled engine. Under Huang's operational fading test ($g = 0.30$ for $t < 6$, $g = 0$ for $t \in [6, 18]$, $d = 0.65$), a genuine developmental gift ($a = 3.20 > 4d = 2.60$) settles at $r_\infty = 0.716507$, matching the exact analytic fixed point $\tfrac{1}{2}(1 + \sqrt{1 - 2.6/3.2}) = 0.716506$ to $4.7\times 10^{-7}$, whereas Trojan-horse aid ($a = 0.30 < 2.60$) collapses to $r_\infty = 2.14\times 10^{-4}$. A temporary commodification shock ($c_{\mathrm{shock}} = 0.55$, satisfying $4(d+c)=4.80 > 3.20$) collapses baseline reciprocity from $0.7165$ to $9.06\times 10^{-7}$ after shock removal without assistance, while restorative scaffolding recovers $0.716512$. In urban land-use design, unprotected competitive rent seeking eliminates the minority civic niche ($g_2 \to 0.00117$), whereas a protected reserve ($R = 0.25$) preserves $g_2 = 0.2520$ while enforcing $g_1 + g_2 \le 1.0000$ at every step. Finally, Hill-two scaffolding ($\alpha = 1.0, K = 0.50, \gamma = 0.60$) identifies $s_{\mathrm{crit}} = 0.023044$, separating trapped sub-critical stasis ($x^* = 0.036$) from unlocked super-critical civic participation ($x^* = 1.564$).

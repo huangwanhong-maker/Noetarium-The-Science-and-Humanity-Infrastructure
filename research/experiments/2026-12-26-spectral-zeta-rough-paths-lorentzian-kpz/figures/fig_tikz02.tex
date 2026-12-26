@@ -1,0 +1,31 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=3.15cm, minimum height=0.95cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Bass-Hashimoto Ihara Zeta & Ramanujan Spectral Gap
+  \node[font=\footnotesize\bfseries] at (4.50, 3.60) {(A) Bass-Hashimoto Ihara Zeta \& Ramanujan Bound};
+  \node[box] (g) at (1.70, 2.08) {\textbf{$k$-Regular Graph $G$}\\Adjacency $A$, $2|E|$ Arcs\\Hashimoto $B$ ($12\times 12$)};
+  \node[box, fill=white] (z) at (7.30, 2.08) {\textbf{Ramanujan Core}\\$|\lambda_i| \le 2\sqrt{k-1}$\\$K_4$: $|-1| < 2\sqrt{2}$};
+
+  \draw[arr] (g.east) -- node[above=3pt, font=\scriptsize]{$\det(I-uB)$} node[below=3pt, font=\scriptsize]{Bass formula} (z.west);
+  \node[font=\scriptsize, text width=8.2cm, align=center] at (4.50, 0.35) {$\zeta_G(u)^{-1} = (1-u^2)^{|E|-|V|}\det(I - uA + u^2 Q)$ exact;\\optimal shock-mixing gap $k - \lambda_2 = 4$ on $K_4$};
+
+  % Divider
+  \draw[black!25, dashed] (9.45, -0.15) -- (9.45, 3.82);
+
+  % Right Panel (B): Finite-Dimensional Koopman EDMD & Perron-Frobenius Basins
+  \node[font=\footnotesize\bfseries] at (14.40, 3.60) {(B) Exact Koopman Lifting \& Metastable Basins};
+  \node[box] (nl) at (11.60, 2.08) {\textbf{Nonlinear Flow}\\$x_1' = \alpha x_1$\\$x_2' = \beta x_2 + \gamma x_1^2$};
+  \node[box, fill=white] (kl) at (17.20, 2.08) {\textbf{Linear Koopman $K$}\\$\psi=(x_1, x_2, x_1^2)^\top$\\Exact 3D Closure};
+
+  \draw[arr] (nl.east) -- node[above=3pt, font=\scriptsize]{Lift $\psi(x)$} node[below=3pt, font=\scriptsize]{EDMD} (kl.west);
+  \node[font=\scriptsize, text width=8.2cm, align=center] at (14.40, 0.35) {Perron-Frobenius two-basin commuting chain: $\lambda_2 = 1 - 2\epsilon$,\\coherence $\rho = 1 - \epsilon$, relaxation $\tau = -1/\ln(1-2\epsilon)$};
+\end{tikzpicture}%
+}
+\caption{Spectral network and operator-lifting mechanisms: (A) the Bass determinant collapses the non-backtracking Hashimoto spectrum into the vertex adjacency polynomial certifying Ramanujan optimal expansion; (B) polynomial observable lifting converts quadratic socio-spatial dynamics into exact finite-dimensional linear Koopman evolution alongside Perron-Frobenius metastable basins.}
+\label{fig:mech_zeta_koopman}
+\end{figure}

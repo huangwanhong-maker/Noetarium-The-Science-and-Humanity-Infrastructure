@@ -1,0 +1,38 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=3.15cm, minimum height=0.95cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Rough-Path Chen Concatenation & Levy Signed Area
+  \node[font=\footnotesize\bfseries] at (4.50, 3.85) {(A) Rough-Path Chen Algebra \& Levy Area};
+  \node[box] (p1) at (1.70, 2.15) {\textbf{Path Segments $X, Y$}\\Lead-Lag Market or\\Urban Commute Loop};
+  \node[box, fill=white] (p2) at (7.30, 2.15) {\textbf{Level-2 Signature}\\$S(X*Y) = S(X)\otimes S(Y)$\\Levy $A_{01} = \frac{1}{2}(S_{01}-S_{10})$};
+
+  \draw[arr] (p1.east) -- node[above=3pt, font=\scriptsize]{Iterated $\int$} node[below=3pt, font=\scriptsize]{Reparam inv.} (p2.west);
+  \node[font=\scriptsize, text width=8.2cm, align=center] at (4.50, 0.35) {Shuffle identity $S_i S_j = S_{ij} + S_{ji}$ preserved under Chen product;\\antisymmetry $A_{01}(X^{\mathrm{swap}}) = -A_{01}(X)$ detects causal lead-lag};
+
+  % Divider
+  \draw[black!25, dashed] (9.45, -0.15) -- (9.45, 4.05);
+
+  % Right Panel (B): Marchenko-Pastur Bulk & BBP Spiked Outlier Detachment
+  \node[font=\footnotesize\bfseries] at (14.45, 3.85) {(B) Marchenko-Pastur Bulk \& BBP Phase Transition};
+  \draw[arr] (10.35, 1.05) -- (18.45, 1.05) node[right=2pt, font=\scriptsize]{$\theta$};
+  \draw[arr] (10.65, 0.80) -- (10.65, 3.05) node[left=2pt, font=\scriptsize]{$\lambda_{\max}$};
+
+  % Flat bulk plateau up to theta_c = sqrt(q), then supercritical detachment curve
+  \draw[black!85, line width=1.15pt] (10.65, 1.68) -- (14.35, 1.68);
+  \draw[black!85, line width=1.25pt] (14.35, 1.68) .. controls (15.65, 1.88) and (16.90, 2.40) .. (18.15, 2.95);
+  \draw[black!50, dashed, line width=0.8pt] (14.35, 1.05) -- (14.35, 2.95);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (14.35, 0.72) {$\theta_c = \sqrt{q}$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (12.50, 2.18) {Bulk $\lambda_+ = (1+\sqrt{q})^2$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (16.65, 1.56) {$(1+\theta)(1+q/\theta)$};
+
+  \node[font=\scriptsize, text width=8.2cm, align=center] at (14.45, 0.12) {Exact excess identity $\theta(\lambda_{\mathrm{BBP}}-\lambda_+) = (\theta-\sqrt{q})^2 > 0$ for $\theta > \sqrt{q}$};
+\end{tikzpicture}%
+}
+\caption{Path-algebraic and non-commutative spectral mechanisms: (A) Chen tensor concatenation converts piecewise market or mobility trajectories into reparametrization-invariant signatures with exact antisymmetric Levy area; (B) a spiked covariance factor remains trapped inside the Marchenko-Pastur bulk until crossing $\theta_c = \sqrt{q}$, detaching quadratically into a detectable systemic outlier.}
+\label{fig:mech_signatures_rmt}
+\end{figure}

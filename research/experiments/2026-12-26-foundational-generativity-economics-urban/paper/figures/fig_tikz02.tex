@@ -1,0 +1,30 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black, line width=0.65pt, rounded corners=2pt, fill=white,
+              minimum width=34mm, minimum height=11.5mm, align=center, font=\footnotesize},
+  arr/.style={-{Latex[length=2.2mm,width=1.5mm]}, line width=0.65pt, draw=black},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.4pt}
+]
+  \node[box] (net) at ( 0.0, 2.2) {Multi-Commodity\\[-1pt]2-Complex $(V,E,F)$};
+  \node[box] (g1)  at ( 5.8, 3.9) {$GL^+(k,\mathbb{R})$ 1-Gauge\\[-1pt]\scriptsize Wilson $\mathrm{Tr}\,\mathcal{W}(\gamma)$, $S_{\mathrm{YM}}$};
+  \node[box] (g2)  at ( 5.8, 0.5) {Crossed Module $(G,H,t,\alpha)$\\[-1pt]\scriptsize Peiffer \& Fake $\mathcal{F}_f$};
+  \node[box] (sh)  at (11.8, 3.9) {Observer Sheaf $\mathcal{F}$\\[-1pt]\scriptsize $H^0$ Consensus vs.\ $H^1$ Frust.};
+  \node[box] (co)  at (11.8, 0.5) {C--O Firewall \& Verifier\\[-1pt]\scriptsize Survival Floor \& Blind-Pool};
+
+  % Clean orthogonal routing on left branch with generous clearance
+  \draw[arr] (net.east) -- ++(0.95,0) |- node[lbl, pos=0.75, above=2pt] {$U_e$} (g1.west);
+  \draw[arr] (net.east) -- ++(0.95,0) |- node[lbl, pos=0.75, below=2pt] {$(U_e, h_f)$} (g2.west);
+
+  % Wide horizontal arrows between Col 2 and Col 3 with labels strictly above shafts
+  \draw[arr] (g1.east) -- node[lbl, above=2pt] {Hodge / TUR} (sh.west);
+  \draw[arr] (g2.east) -- node[lbl, above=2pt] {Noether $J_e$} (co.west);
+
+  % Clean vertical arrow in open corridor
+  \draw[arr] (g1.south) -- node[lbl] {$t(h_f)^{-1}\mathcal{W}$} (g2.north);
+\end{tikzpicture}%
+}
+\caption{Algebraic and physical mechanism connecting multi-commodity transfer complexes to non-Abelian Wilson loop invariants, discrete crossed-module two-gauge curvature, cellular observer sheaf cohomology, and constitutional survival-floor governance.}
+\label{fig:tikz_econ_gauge}
+\end{figure}

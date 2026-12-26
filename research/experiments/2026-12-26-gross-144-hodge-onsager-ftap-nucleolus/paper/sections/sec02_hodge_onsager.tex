@@ -1,0 +1,40 @@
+\section{Combinatorial Hodge Mobility and Onsager--Casimir Transport}
+\label{sec:hodge_onsager}
+
+\subsection{Complete-Graph OD Hodge Potential Landscapes}
+
+Let $F \in \mathbb{R}^{n \times n}$ denote a skew-symmetric net origin--destination (OD) commuting matrix ($F_{ij} = -F_{ji}$) across $n$ metropolitan districts, with nodal net outflow divergence $\mathrm{div}(F)_i = \sum_{j=1}^n F_{ij}$. Combinatorial Hodge theory decomposes $F$ uniquely and orthogonally into a commuting attractiveness gradient $(F_{\mathrm{grad}})_{ij} = \phi_j - \phi_i$ and a divergence-free circular residual $F_{\mathrm{curl}} = F - F_{\mathrm{grad}}$ \citep{jiang2011statistical,du2025potential}. On the complete OD graph $K_n$, the zero-mean Poisson potential solves in exact closed form:
+\begin{equation}
+\phi_i = -\frac{1}{n}\sum_{j=1}^n F_{ij} = -\frac{1}{n}\,\mathrm{div}(F)_i, \qquad \|F\|^2 = \|F_{\mathrm{grad}}\|^2 + \|F_{\mathrm{curl}}\|^2.
+\label{eq:od_hodge}
+\end{equation}
+For a 4-district metropolitan network combining radial CBD commuting pull $p$ toward district $0$ with a triangular ring eddy of strength $c = 1.5$ across peripheral districts $(1 \to 2 \to 3 \to 1)$, Equation~\eqref{eq:od_hodge} extracts exact CBD potential $\phi_0 = 3p/4$ and suburb potentials $-p/4$, with gradient energy $3p^2$ and curl energy $3c^2 = 27/4 = 6.75$. Under a telework decentralization shock lowering CBD pull from $p = 4.0$ to $p = 1.2$, potential variance collapses by exact factor $(1.2/4.0)^2 = 9/100 = 0.09$ while circular curl share surges from $12.3\%$ to $61.0\%$ ($+48.6$ percentage points), with zero Parseval, orthogonality, and divergence-free residuals (mechanized in \texttt{O01}--\texttt{O17}).
+
+\input{figures/fig_tikz02}
+
+\subsection{Onsager Reciprocity and Prigogine Minimum Entropy Production}
+
+Consider coupled macroeconomic goods and capital transport driven by thermodynamic forces $X = (X_1, X_2)^\top$ via linear phenomenological response $J = (L + B) X$, where $L = L^\top$ is the symmetric Onsager matrix ($L_{12} = L_{21}$) satisfying Sylvester's Second-Law condition $L_{11} > 0, \det L = L_{11}L_{22} - L_{12}^2 > 0$ and $B = \bigl(\begin{smallmatrix} 0 & b \\ -b & 0 \end{smallmatrix}\bigr)$ is a non-reciprocal Casimir antisymmetric Hall field \citep{onsager1931reciprocal,casimir1945onsager}.
+
+\begin{theorem}[Prigogine Minimum Entropy Production and Dissipationless Casimir Hall Shift]
+\label{thm:onsager_prigogine}
+Total entropy production $\dot{\sigma}(X_1, X_2) = X^\top (L + B) X$ is strictly invariant under any antisymmetric Casimir field $B$ ($X^\top B X = 0$ identically) and satisfies the exact completing-the-square decomposition
+\begin{equation}
+L_{22}\,\dot{\sigma}(X_1, X_2) = \det(L)\,X_1^2 + \bigl(L_{12} X_1 + L_{22} X_2\bigr)^2 = \det(L)\,X_1^2 + J_2(X_1, X_2)^2.
+\label{eq:prigogine_sq}
+\end{equation}
+Holding $X_1$ fixed, the unique stationary state enforcing zero secondary flux $J_2 = 0$ at $X_2^* = -(L_{12}/L_{22}) X_1$ strictly minimizes entropy production to $\dot{\sigma}_{\min} = (\det L / L_{22}) X_1^2$ \citep{prigogine1967introduction}.
+\end{theorem}
+
+\begin{proof}
+Expanding $X^\top B X = X_1 (b X_2) + X_2 (-b X_1) = 0$ proves dissipationless Hall redirection identically. Expanding the right-hand side of \eqref{eq:prigogine_sq} yields $(L_{11}L_{22} - L_{12}^2)X_1^2 + L_{12}^2 X_1^2 + 2 L_{12} L_{22} X_1 X_2 + L_{22}^2 X_2^2 = L_{22}(L_{11}X_1^2 + 2 L_{12} X_1 X_2 + L_{22} X_2^2)$. Because $J_2^2 \ge 0$ vanishes uniquely at $X_2 = X_2^*$, any state with $J_2 \neq 0$ incurs strictly higher entropy production. All eighteen laws are mechanized in \texttt{HodgePotentialAndOnsagerLaws.lean} (\texttt{O18}--\texttt{O35}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig01_hodge_onsager.pdf}
+\caption{Engine-certified Wave~AH--AI mobility and irreversible-transport plates. Panel~(a) plots the Hodge gradient-to-curl crossover across telework shock intensity. Panel~(b) quantifies monocentric potential flattening ($0.09$) and circular curl share surge ($12.3\% \to 61.0\%$). Panel~(c) traces Prigogine's strictly convex entropy-production bowl minimizing at $X_2^* = -1$ ($\dot{\sigma}_{\min} = 13$). Panel~(d) reports exact Onsager determinant ($9.75$), minimum versus off-equilibrium dissipation ($13$ vs. $16$), and Casimir Hall cross-flux magnitude ($0.80$).}
+\label{fig:plate_hodge_onsager}
+\end{figure}
+
+At canonical macroeconomic conductances $(L_{11}, L_{22}, L_{12}, b, X_1) = (4.0, 3.0, 1.5, 0.8, 2.0)$, $\det L = 39/4 = 9.75$, stationary balance occurs at $X_2^* = -1.0$ with $\dot{\sigma}_{\min} = 13.0$ versus off-equilibrium $\dot{\sigma}(2, 0) = 16.0$ (an exact $3/16 = 18.75\%$ dissipation reduction), while Casimir Hall coupling $b = 0.8$ shifts cross-fluxes with exact zero extra dissipation (Figures~\ref{fig:mech_hodge_onsager} and~\ref{fig:plate_hodge_onsager}).

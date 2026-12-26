@@ -1,0 +1,50 @@
+\section{GENERIC Metriplectic Dynamics and Port-Hamiltonian Passivity}
+\label{sec:generic_phs}
+
+Macroeconomic capital cycles and interconnected urban electricity-heat infrastructures couple reversible conservative energy exchange with irreversible dissipation and external boundary forcing. Standard numerical integrators often accumulate spurious energy drift or violate thermodynamic positivity. The foundation \texttt{klimax::\allowbreak metriplectic\_\allowbreak phs} enforces exact First-Law, Second-Law, and passivity structures natively through GENERIC brackets \citep{grmela1997dynamics,morrison1986paradigm} and open port-Hamiltonian Dirac interconnections \citep{vanderschaft2014port}.
+
+\subsection{Exact Degeneracy Brackets and Discrete-Gradient Conservation}
+
+In the General Equation for Non-Equilibrium Reversible-Irreversible Coupling (GENERIC), state dynamics $x \in \mathbb{R}^n$ evolve under two potentials, total energy $E(x)$ and entropy $S(x)$, mediated by a skew-symmetric Poisson operator $L(x) = -L(x)^\top$ and a symmetric positive-semidefinite friction operator $M(x) = M(x)^\top \succeq 0$:
+\begin{equation}
+  \dot{x} = L(x)\nabla E(x) + M(x)\nabla S(x),
+  \qquad L(x)\nabla S(x) = 0,
+  \qquad M(x)\nabla E(x) = 0.
+  \label{eq:generic}
+\end{equation}
+
+\input{../figures/fig_tikz02}
+
+\begin{theorem}[GENERIC First and Second Thermodynamic Laws]
+\label{thm:generic_laws}
+Every trajectory of Equation~\eqref{eq:generic} obeying skew-symmetry of $L$, positive-semidefiniteness of $M$, and both degeneracy conditions conserves total energy identically ($\dot{E} = 0$) and produces non-negative entropy ($\dot{S} \ge 0$).
+\end{theorem}
+
+\begin{proof}
+Differentiating $E(x)$ gives $\dot{E} = \nabla E^\top L \nabla E + \nabla E^\top M \nabla S = 0 + (M\nabla E)^\top \nabla S = 0$ by skew-symmetry of $L$ and second degeneracy $M\nabla E = 0$. Differentiating $S(x)$ gives $\dot{S} = \nabla S^\top L \nabla E + \nabla S^\top M \nabla S = -(L\nabla S)^\top \nabla E + \nabla S^\top M \nabla S = \nabla S^\top M \nabla S \ge 0$ by first degeneracy $L\nabla S = 0$ and $M \succeq 0$. Complete algebraic proofs for the three-dimensional thermo-mechanical oscillator ($x = (q, p, s)$ with quadratic energy $E = \tfrac{1}{2} k q^2 + \tfrac{1}{2m} p^2 + T_0 s + \tfrac{1}{2} c s^2$ and $S = s$) appear in theorems \texttt{T17}--\texttt{T24}.
+\end{proof}
+
+Because $E(q, p, s)$ is strictly quadratic and $S(q, p, s) = s$ is linear, evaluating the implicit midpoint update $x_{k+1} - x_k = \Delta t \bigl(L(x_{\mathrm{mid}})\nabla E(x_{\mathrm{mid}}) + M(x_{\mathrm{mid}})\nabla S\bigr)$ constitutes an exact Gonzalez discrete-gradient integrator: the exact finite-step energy increment satisfies $E(x_{k+1}) - E(x_k) = \nabla E(x_{\mathrm{mid}})^\top (x_{k+1} - x_k) = 0$ identically at any finite step size $\Delta t$. Inside \texttt{economics::\allowbreak metriplectic\_\allowbreak macro}, simulating 160 macro-thermal capital-investment steps yields maximum energy drift $1.11 \times 10^{-15}$ while generating monotone thermal entropy $\Delta S = 1.4345$ (Figure~\ref{fig:plate2_generic}(a) and (d)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig02_generic_phs.pdf}
+\caption{Empirical evaluation of \texttt{klimax::metriplectic\_phs}, \texttt{economics::metriplectic\_macro}, and \texttt{urban::tropical\_transit\_phs}: (a) GENERIC reversible capital oscillation and monotone entropy rise conserve total energy to $1.11 \times 10^{-15}$; (b) three-vector urban electricity-heat PHS grid tracks diurnal solar storage passively; (c) correlation distance compression collapses financial $H_1$ persistence linearly; (d) conservation residuals across all four solvers exceed 13 matching decimal digits.}
+\label{fig:plate2_generic}
+\end{figure}
+
+\subsection{Open Port-Hamiltonian Power Balance Across Economy and City Grids}
+
+Open economic and infrastructure networks exchange work with external environments through conjugate port variables $(u(t), y(t))$:
+\begin{equation}
+  \dot{x} = (J - R) Q x + B u, \qquad y = B^\top Q x, \qquad H(x) = \tfrac{1}{2} x^\top Q x,
+  \label{eq:phs}
+\end{equation}
+where $J = -J^\top$ encodes lossless power-conserving Dirac interconnection (Figure~\ref{fig:generic_phs_mech}(B)), $R = R^\top \succeq 0$ captures resistive dissipation, and $Q = Q^\top \succ 0$ defines stored quadratic energy. Integrating Equation~\eqref{eq:phs} with the implicit midpoint rule preserves the exact discrete power-balance identity
+\begin{equation}
+  H(x_T) - H(x_0) = \sum_{t=0}^{T-1} \Delta t \, y_{t+1/2}^\top u_{t+1/2}
+    - \sum_{t=0}^{T-1} \Delta t \, (Q x_{t+1/2})^\top R (Q x_{t+1/2})
+    \le W_{\mathrm{supplied}},
+  \label{eq:phs_balance}
+\end{equation}
+guaranteeing strict passivity (theorems \texttt{T25}--\texttt{T30}). Realized across both a two-state fiscal-monetary economy (\texttt{economics::\allowbreak metriplectic\_\allowbreak macro}) and a three-vector urban battery, electric-flux, and district-thermal grid (\texttt{urban::\allowbreak tropical\_\allowbreak transit\_\allowbreak phs}, Figure~\ref{fig:plate2_generic}(b)), discrete power balance holds to $1.39 \times 10^{-16}$ and $1.48 \times 10^{-14}$ respectively.

@@ -1,0 +1,32 @@
+\section{Tensor-Network Credit Contagion and Operadic Governance}
+\label{sec:tensor_operadic}
+
+High-dimensional financial contagion chains and multi-neighborhood participatory governance systems both demand compositional representations whose complexity remains bounded as system size grows. Matrix product states (MPS) and transfer matrices achieve this scalability in statistical physics through entanglement area laws \citep{schollwock2011density}, while operadic Vickrey-Clarke-Groves (VCG) mechanisms \citep{clarke1971multipart} and discrete social-choice Hodge decompositions \citep{jiang2011statistical,black1948rationale} preserve incentive compatibility and measure cyclic preference obstructions across municipal jurisdictions.
+
+\subsection{Matrix Product State Area Laws and Transfer-Matrix Contagion}
+
+Inside \texttt{ploke::\allowbreak tensor\_\allowbreak networks}, a finite open-boundary $L$-site matrix product state represents a $2^L$-component joint credit or urban-state amplitude through local tensors $A^{[i]}_{s_i} \in \mathbb{R}^{\chi_{i-1} \times \chi_i}$ with maximum bond dimension $\chi$. Across any bipartition $A \mid B$, the reduced density matrix $\rho_A = \operatorname{Tr}_B(|\psi\rangle\langle\psi|)$ obeys the exact one-dimensional area-law entanglement bound $S_{\mathrm{vN}}(\rho_A) = -\operatorname{Tr}(\rho_A \ln \rho_A) \le \ln \chi$. Product states ($\chi = 1$) carry identically zero entanglement ($S_{\mathrm{vN}} = 0$), whereas $L$-site GHZ correlated default superpositions $(|0\dots 0\rangle + |1\dots 1\rangle)/\sqrt{2}$ maintain exact constant bond dimension $\chi = 2$ and exact bipartite entropy $S_{\mathrm{vN}} = \ln 2$ independent of chain length $L$ (theorems \texttt{I16}--\texttt{I19}, Figure~\ref{fig:plate5_tensor}(b)).
+
+Modeling a chain of $L$ interconnected banks with default coupling $J$, macro stress $\beta$, and external liquidity field $h$ via transfer matrix $T = \bigl(\begin{smallmatrix} e^{\beta(J+h)} & e^{-\beta J} \\ e^{-\beta J} & e^{\beta(J-h)} \end{smallmatrix}\bigr)$ yields closed-form eigenvalues $\lambda_{\pm} = e^{\beta J}\cosh(\beta h) \pm \sqrt{e^{2\beta J}\sinh^2(\beta h) + e^{-2\beta J}}$, exact partition function $Z = \lambda_+^L + \lambda_-^L$, correlation length $\xi = -1/\ln|\lambda_-/\lambda_+|$, and exact magnetization $m = \sinh(\beta h)/\sqrt{\sinh^2(\beta h) + e^{-4\beta J}}$ (theorems \texttt{I20}--\texttt{I26}). Inside \texttt{economics::\allowbreak tensor\_\allowbreak network\_\allowbreak contagion}, zero-field eigenvalues at $\beta J = 0.85$ match $2\cosh(0.85)$ and $2\sinh(0.85)$ to $4.44 \times 10^{-16}$, correlation length matches $-1/\ln(\tanh 0.85) = 2.757$ to $8.88 \times 10^{-16}$, and sweeping $J \in [0.2, 1.6]$ exhibits rapid exponential expansion of systemic contagion reach (Figure~\ref{fig:plate5_tensor}(a)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig05_tensor_operadic.pdf}
+\caption{Empirical evaluation of tensor-network contagion and operadic municipal governance: (a) 1D Ising transfer-matrix correlation length $\xi(J)$ and magnetization grow rapidly with interbank coupling $J$; (b) GHZ MPS maintains constant area-law entropy $S = \ln 2$ independent of chain length $L$; (c) $K_3$ social-choice Hodge curl separates Condorcet cycles ($100\%$) from Black single-peaked ($11.1\%$) and balanced additive profiles ($0\%$); (d) operadic citywide VCG budgeting yields exact net surplus $8.0$, Clarke revenue $7.0$, and zero misreport gain.}
+\label{fig:plate5_tensor}
+\end{figure}
+
+\subsection{Operadic VCG Truthfulness and Social-Choice Hodge Obstructions}
+
+A local public-project VCG mechanism funds a project of cost $C$ whenever reported resident valuations satisfy $\sum_i b_i \ge C$, charging agent $i$ the Clarke pivot tax $t_i(b) = \max(0, O_i - C) - \mathbf{1}_{\{O_i + b_i \ge C\}}(O_i - C) \ge 0$, where $O_i = \sum_{j \ne i} b_j$ \citep{clarke1971multipart}.
+
+\begin{theorem}[Universal VCG Truthfulness and Operadic Composition]
+\label{thm:operadic_vcg}
+For every true valuation $v_i$, aggregate opponent bid $O_i$, project cost $C$, and unilateral report $b_i$, Clarke-pivot VCG utility satisfies $u_i(v_i, O_i, C, b_i) \le u_i(v_i, O_i, C, v_i)$ with non-negative payment $t_i \ge 0$ and non-negative truthful utility (when $v_i \ge 0$). Moreover, operadic composition of independent local VCG mechanisms across $K$ neighborhoods preserves global Dominant-Strategy Incentive Compatibility (DSIC) identically.
+\end{theorem}
+
+\begin{proof}
+Splitting into the four cases determined by funding decisions under truthful report $v_i$ and misreport $b_i$: when both decisions agree, outcome and payment are identical; switching a funded project to unfunded forfeits non-negative pivot surplus $O_i + v_i - C \ge 0$; switching an unfunded project to funded incurs strictly positive pivot deficit $C - O_i - v_i > 0$. Summing inequalities across $K$ operadic components preserves non-positive unilateral deviation gain identically. Complete four-case universal machine-checked proofs appear in theorems \texttt{C01}--\texttt{C15} of \texttt{Noetarium.\allowbreak Operadic\allowbreak Social\allowbreak Choice}.
+\end{proof}
+
+Alongside budget allocation, \texttt{hermeneia::\allowbreak operadic\_\allowbreak social\_\allowbreak choice} decomposes pairwise majority tournament matrices $M_{ij}$ on $K_m$ orthogonally into transitive Borda gradient flow $G_{ij} = s_i - s_j$ (where $s_i = \tfrac{1}{m}\sum_k M_{ik}$) and cyclic Condorcet curl $C_{ij} = M_{ij} - G_{ij}$ \citep{jiang2011statistical}. Theorems \texttt{C17}--\texttt{C18} prove exact $K_3$ orthogonality $\langle G, C \rangle = 0$ and Pythagorean energy conservation $9\|M\|^2 = \|G\|^2 + \|C\|^2$ identically for every tournament. In \texttt{urban::\allowbreak operadic\_\allowbreak governance} (Figure~\ref{fig:plate5_tensor}(c)--(d)), the three-voter Condorcet Paradox carries $100\%$ Hodge curl energy and admits zero Condorcet winner, whereas restricting voters to Black's single-peaked transit corridor domain \citep{black1948rationale} restores an acyclic majority order with unique median winner $\#1$ and reduces cardinal clipping curl to $1/9 \approx 11.1\%$ (dropping to $0\%$ for balanced additive margins). Simultaneously, operadically composing Plaza (cost $10$), Greenway (cost $12$), and Transit (cost $18$) neighborhood budgets funds $2$ of $3$ projects with net surplus $8.0$, Clarke revenue $7.0$, and exact zero unilateral misreport gain.

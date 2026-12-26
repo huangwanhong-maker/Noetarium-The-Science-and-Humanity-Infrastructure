@@ -1,0 +1,37 @@
+\section{Epistemic Sheaf Frustration and Algorithmic Complexity}
+\label{sec:aumann_mdl}
+
+Speculative asset markets and participatory civic deliberation hinge on whether rational agents sharing evidence reach consensus or remain trapped in irreconcilable disagreement, while empirical governance requires objective measures of structural complexity that avoid both underfitting and overparameterization. Composing the sheaf-cohomology module {\small\texttt{hermeneia::\allowbreak sheaf\_\allowbreak cohomology\_\allowbreak games}} with the algorithmic-complexity engine {\small\texttt{phainein::\allowbreak algorithmic\_\allowbreak kolmogorov\_\allowbreak mdl}} yields exact diagnostics for belief agreement, coalition frustration, and shortest-description inference across three domain realizations: {\small\texttt{economics::\allowbreak aumann\_\allowbreak sheaf\_\allowbreak markets}}, {\small\texttt{economics::\allowbreak ramanujan\_\allowbreak financial\_\allowbreak expanders}}, and {\small\texttt{urban::\allowbreak epistemic\_\allowbreak civic\_\allowbreak mdl}}.
+
+\subsection{Aumann Common-Knowledge Agreement and Twisted Sheaf Obstructions}
+
+In \citet{aumann1976agreeing}, two Bayesian agents endowed with information partitions $\mathcal{P}_1, \mathcal{P}_2$ on a finite state space $\Omega$ and a shared common prior $\mu$ assign posteriors $q_i(\omega) = \mu(E \mid P_i(\omega))$ to an event $E \subseteq \Omega$. Whenever the posteriors $(q_1, q_2)$ become common knowledge on an element $M$ of the meet partition $\mathcal{P}_1 \wedge \mathcal{P}_2$, summing conditional expectations across each agent's cells inside $M$ forces $q_1 \mu(M) = \mu(E \cap M) = q_2 \mu(M)$, whence $q_1 = q_2$ identically.
+
+To capture institutional communication constraints and ideological framing shifts across multi-agent networks, we equip a graph $G = (V, E)$ with a cellular sheaf $\mathcal{F}$ assigning real belief stalks $\mathcal{F}(v) = \mathbb{R}$ and edge restriction maps $\mathcal{F}_{v \trianglelefteq e} : \mathbb{R} \to \mathbb{R}$ with coboundary $\delta : C^0(G; \mathcal{F}) \to C^1(G; \mathcal{F})$ and sheaf Laplacian $L_{\mathcal{F}} = \delta^\top \delta$ \citep{hansen2019toward}.
+
+\begin{theorem}[Aumann Agreement and Sheaf Cohomological Consensus Obstruction]
+\label{thm:aumann_sheaf}
+Under any strictly positive common prior $\mu$ on a finite state space, common knowledge of posteriors on a meet component $M$ implies exact zero disagreement $|q_1 - q_2| = 0$ (no-trade agreement), whereas symmetric heterogeneous prior polarization by shift $\delta$ opens exact speculative belief gap $2|\delta|$. Across a three-agent communication cycle $C_3$, the flat identity sheaf yields global consensus space $\dim H^0(C_3; \mathcal{F}_{\mathrm{flat}}) = 1$ and $\dim H^1 = 1$, whereas flipping a single edge restriction sign produces a twisted M\"obius sheaf with complete consensus obstruction $\dim H^0(C_3; \mathcal{F}_{\mathrm{twist}}) = 0$, $\dim H^1 = 0$, exact Euler-Poincar\'e balance $\dim H^0 - \dim H^1 = |V| - |E| = 0$, and strictly positive minimum frustration energy $\lambda_{\min}(L_{\mathcal{F}_{\mathrm{twist}}}) = 1$.
+\end{theorem}
+
+\begin{proof}
+Partitioning $M$ disjointly into $\mathcal{P}_1$-cells and $\mathcal{P}_2$-cells gives $q_1 \sum_a \mu(A_a) = \sum_a \mu(E \cap A_a) = \mu(E \cap M) = q_2 \sum_b \mu(B_b)$, yielding $(q_1 - q_2)\mu(M) = 0$ and thus $q_1 = q_2$ whenever $\mu(M) > 0$ (theorems \texttt{A01}--\texttt{A11} of \texttt{EpistemicSheafMDL}). For the twisted 3-cycle coboundary $\delta x = (x_1 - x_0,\; x_2 - x_1,\; -x_0 - x_2)^\top$, $\delta x = 0$ enforces $x_0 = x_1 = x_2 = -x_0$, forcing $x = 0$ identically (\texttt{A12}--\texttt{A22}). Computing $L_{\mathcal{F}_{\mathrm{twist}}} = \delta^\top \delta$ yields eigenvalues $\{1, 1, 4\}$, certifying minimum frustration energy $\lambda_{\min} = 1.0$ (\texttt{A23}--\texttt{A25}, Figure~\ref{fig:plate2_aumann_mdl}(a)--(b)).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig02_aumann_sheaf_mdl.pdf}
+\caption{Empirical evaluation of epistemic sheaves and algorithmic complexity: (a) common-prior Aumann posteriors agree identically ($0$) while heterogeneous prior polarization opens exact linear speculative gap $2|\delta|$; (b) flat 3-cycle sheaf supports a one-dimensional consensus line while a single sign flip annihilates $H^0$ and imposes unit frustration energy; (c) Lempel-Ziv 76 normalized complexity orders urban street fabrics strictly from uniform grids to organic cores; (d) Rissanen two-part MDL selects the exact quadratic data-generating degree $d^* = 2$.}
+\label{fig:plate2_aumann_mdl}
+\end{figure}
+
+\subsection{Algorithmic Urban Morphology Complexity and Rissanen Model Selection}
+
+To distinguish regular periodic fabrics from open-ended generative socio-spatial sequences without arbitrary tuning parameters, \texttt{phainein::\allowbreak algorithmic\_\allowbreak kolmogorov\_\allowbreak mdl} implements three exact algorithmic-information primitives: the exact \citet{lempel1976complexity} exhaustive production phrase count $c_{\mathrm{LZ}}(s)$ normalized by $n / \log_2 n$; the exact sequential \citet{krichevsky1981performance} universal predictor $P_{\mathrm{KT}}(x_{t+1} = 1 \mid k_t, t) = (k_t + 1/2)/(t + 1)$ obeying the minimax coding regret bound
+\begin{equation}
+  R_{\mathrm{KT}}(n) = -\log_2 P_{\mathrm{KT}}(x^n) - \min_{\theta \in [0, 1]} \bigl(-\log_2 P_\theta(x^n)\bigr) \le \frac{1}{2}\log_2 n + 1;
+  \label{eq:kt_minimax}
+\end{equation}
+and the two-part \citet{rissanen1978modeling} Minimum Description Length criterion $\mathrm{MDL}(d) = \frac{n}{2}\log_2 \mathrm{RSS}_d + \frac{d + 1}{2}\log_2 n$ balancing squared prediction residual against exact parametric code length (theorems \texttt{A26}--\texttt{A35}).
+
+Across benchmark financial volatility tapes and urban street-frontage symbol streams, exact LZ76 complexity yields strict monotone separation: uniform grid sequences require only $c_{\mathrm{LZ}} = 2$ phrases, rhythmic arterial corridors occupy an intermediate tier, and organic mixed-use urban cores achieve the highest production complexity (Figure~\ref{fig:plate2_aumann_mdl}(c)). At sequence length $n = 64$, KT universal coding regret stays strictly below its exact minimax ceiling $\frac{1}{2}\log_2 64 + 1 = 4.0$ bits across all hit counts, while Rissanen two-part MDL unambiguously selects the true quadratic model order $d^* = 2$ against both underfit ($d = 0, 1$) and overfit ($d = 3, 4$) polynomials (Figure~\ref{fig:plate2_aumann_mdl}(d)).

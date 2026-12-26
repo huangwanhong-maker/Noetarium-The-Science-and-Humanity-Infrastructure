@@ -1,0 +1,30 @@
+\section{Martingale Asset Pricing and Cooperative Core Duality}
+\label{sec:ftap_coop}
+
+\subsection{Complete versus Incomplete FTAP Pricing and Doob Optional Stopping}
+
+In a single-period complete two-state security market pairing a risk-free bond with gross return $R$ and a risky stock moving to $u$ or $d$ ($d < u$), the First and Second Fundamental Theorems of Asset Pricing (FTAP~I and~II) guarantee that absence of arbitrage holds if and only if $d < R < u$, pinning down a unique equivalent martingale probability $q = (R - d)/(u - d) \in (0, 1)$ and a unique self-financing replication price $C_0 = R^{-1}\bigl(q c_u + (1 - q) c_d\bigr)$ for every contingent claim \citep{harrison1979martingales}. At canonical $(R, u, d, K) = (1.05, 1.25, 0.85, 1.00)$, exact risk-neutral probability equals $q = 1/2$, unique call price equals $5/42 \approx 0.1190$ with zero replication residual, and lifting $R > u$ produces an explicit riskless arbitrage profit of $+0.10$.
+
+\input{figures/fig_tikz03}
+
+Adding a third middle state ($u = 1.30, m = 1.00, d = 0.70$) while retaining only two traded assets renders the market incomplete: the martingale equations leave middle-state weight $q_m \in (0, 5/6)$ free, spanning an exact open no-arbitrage bid--ask interval $C_0(q_m) \in (1/21,\, 1/6)$ of width $5/42$. Across multi-period trajectories, exhaustive enumeration of all $2^4 = 16$ paths of a 4-step fair random walk stopped at barrier $+2$ confirms exact Doob Optional Stopping invariance $\mathbb{E}[M_{\tau \wedge 4}] = M_0 = 0$ \citep{doob1953stochastic} (mechanized in \texttt{F01}--\texttt{F17}).
+
+\subsection{Shapley Core Inclusion and Schmeidler Nucleolus Minimax Duality}
+
+Consider an asymmetric 3-municipality joint transit-hub cooperative surplus game $v$ with standalone values $v(\{i\}) = 0$, pairwise synergies $v(\{0,1\}) = 6$, $v(\{0,2\}) = 4$, $v(\{1,2\}) = 0$, and grand coalition surplus $v(N) = 12$. Exhaustive verification across all $64$ coalition pairs certifies supermodular convexity ($v(S \cup T) + v(S \cap T) \ge v(S) + v(T)$ whenever $v(N) \ge 10$).
+
+\begin{theorem}[Convex Core Separation and Schmeidler Nucleolus Minimax Dominance]
+\label{thm:coop_nucleolus}
+On every 3-player game, the Shapley value $\phi$ satisfies efficiency, symmetry, null-player, and additivity axioms identically and lies inside the Core whenever $v$ is convex \citep{shapley1953value}. On the canonical municipal hub game ($v(N) = 12$), $\phi = (17/3, 11/3, 8/3)$ incurs worst-case coalition excess $\max_{S} (v(S) - \phi(S)) = -8/3$, whereas the unique Schmeidler Nucleolus $\nu = (5, 4, 3)$ achieves the universal minimax lower bound $\max_{S} (v(S) - x(S)) = -3$, strictly improving worst-case coalition fairness by $+1/3$ \citep{schmeidler1969nucleolus}. On the 3-player majority game ($v(\text{pairs}) = v(N) = 1$), Bondareva--Shapley balancedness fails with deficit $+1/2$, proving the Core is empty \citep{bondareva1963some}.
+\end{theorem}
+
+\begin{proof}
+For any efficient allocation $x_0 + x_1 + x_2 = 12$, complementary coalitions $\{2\}$ and $\{0, 1\}$ yield excesses $e(\{2\}, x) = -x_2$ and $e(\{0, 1\}, x) = 6 - (12 - x_2) = x_2 - 6$, forcing $\max(-x_2, x_2 - 6) \ge -3$ with unique equality at $x_2 = 3$. Equalizing the second-stage remaining excesses $e(\{1\}) = -x_1 = x_0 - 9$ and $e(\{0, 2\}) = 1 - x_0$ uniquely fixes $x_0 = 5, x_1 = 4$, giving $\nu = (5, 4, 3)$ with sorted coalition excesses $(-3, -3, -4, -4, -5, -7)$ strictly dominating $\phi$'s $-8/3$. For majority voting, summing $x_0 + x_1 \ge 1$, $x_0 + x_2 \ge 1$, $x_1 + x_2 \ge 1$ forces $2(x_0 + x_1 + x_2) \ge 3$, contradicting $x_0 + x_1 + x_2 = 1$. All eighteen cooperative laws are mechanized in \texttt{FtapAndCooperativeGameLaws.lean} (\texttt{F18}--\texttt{F35}, Figures~\ref{fig:mech_ftap_coop} and~\ref{fig:plate_ftap_coop}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig02_ftap_cooperative.pdf}
+\caption{Engine-certified Wave~AH--AI asset-pricing and cooperative cost-sharing plates. Panel~(a) plots the incomplete trinomial no-arbitrage call price band against the complete FTAP~II price ($5/42$). Panel~(b) summarizes complete versus incomplete pricing bounds. Panel~(c) tracks worst-case Core safety margin ($-\max e$) across grand coalition surplus $v(N)$, demonstrating strict Schmeidler Nucleolus dominance over the Shapley value. Panel~(d) compares Shapley and Nucleolus allocations across the three partner municipalities.}
+\label{fig:plate_ftap_coop}
+\end{figure}

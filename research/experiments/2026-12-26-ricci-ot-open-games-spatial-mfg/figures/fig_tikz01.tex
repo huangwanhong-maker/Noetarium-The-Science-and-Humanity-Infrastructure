@@ -1,0 +1,47 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=4.05cm, minimum height=1.25cm, inner sep=5pt, font=\footnotesize},
+  dom/.style={draw=black!80, rounded corners=2pt, fill=white, align=center,
+              minimum width=4.05cm, minimum height=1.35cm, inner sep=5pt, font=\footnotesize},
+  ver/.style={draw=black!80, dashed, rounded corners=2pt, fill=black!2, align=center,
+              minimum width=17.55cm, minimum height=0.88cm, inner sep=6pt, font=\footnotesize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!75, line width=0.75pt}
+]
+  % Top row: Wave-D Meta-Foundations (4.5 cm spacing, 0.45 cm clear horizontal gutter)
+  \node[box] (f1) at (0.0, 3.6)  {\textbf{\texttt{ploke::discrete\_ricci}}\\Ollivier/Forman Ricci\\Defect Poincare-Hopf};
+  \node[box] (f2) at (4.5, 3.6)  {\textbf{\texttt{klimax::optimal\_transport}}\\Sinkhorn OT \& Maas $W_2$\\Potential MFG (HJB-FPK)};
+  \node[box] (f3) at (9.0, 3.6)  {\textbf{\texttt{hermeneia::open\_games}}\\Compositional Lenses\\Open Petri \& Bitemporal};
+  \node[box] (f4) at (13.5, 3.6) {\textbf{\texttt{phainein::keldysh\_gft}}\\Keldysh $G^R,G^A,G^K$ FDT\\Uhlmann-Bures \& Basins};
+
+  % Middle row: Wave-E Economics & Urban Physics Domains (generous 2.6 cm vertical corridor)
+  \node[dom] (d1) at (0.0, 0.7)  {\textbf{\texttt{economics::}}\\\textbf{\texttt{financial\_curvature}}\\Interbank Crash Flow\\Value Vortices \& Bubble FDT};
+  \node[dom] (d2) at (4.5, 0.7)  {\textbf{\texttt{economics::}}\\\textbf{\texttt{optimal\_transport\_spatial}}\\Kantorovich Land Rents\\Supply-Chain Open Games};
+  \node[dom] (d3) at (9.0, 0.7)  {\textbf{\texttt{urban::spatial\_mfg}}\\City Formation Phase\\Street Bottleneck Surgery\\Nematic $\pm 1/2$ Disclinations};
+  \node[dom] (d4) at (13.5, 0.7) {\textbf{\texttt{urban::bitemporal\_civic}}\\Civic Permit $P$-Invariants\\Trajectory Turn Fairness\\Dead-Attractor Escape};
+
+  % Bottom bar: Triple-Layer Verification
+  \node[ver] (v0) at (6.75, -1.25) {\textbf{Triple-Layer Certification:} Pure Header-Only C++20 (\texttt{-Werror}) \quad$\longleftrightarrow$\quad 105 SymPy Exact Parity Checks \quad$\longleftrightarrow$\quad 210 Pure-\texttt{Init} Lean 4.36.0 Theorems};
+
+  % Orthogonal wiring strictly inside the open y in [1.5, 2.9] channel
+  \draw[arr] ([xshift=-0.5cm]f1.south) -- ([xshift=-0.5cm]d1.north);
+  \draw[arr] ([xshift=-0.5cm]f2.south) -- ([xshift=-0.5cm]d2.north);
+  \draw[arr] ([xshift=0.5cm]f4.south) -- ([xshift=0.5cm]d4.north);
+  \draw[arr] ([xshift=0.5cm]f2.south) -- ++(0,-0.45) -| ([xshift=-0.5cm]d3.north);
+  \draw[arr] ([xshift=0.5cm]f1.south) -- ++(0,-0.80) -| ([xshift=0.5cm]d3.north);
+  \draw[arr] ([xshift=-0.5cm]f3.south) -- ++(0,-0.28) -| ([xshift=0.5cm]d2.north);
+  \draw[arr] ([xshift=0.5cm]f3.south) -- ++(0,-0.62) -| ([xshift=-0.5cm]d4.north);
+  \draw[arr] ([xshift=-0.5cm]f4.south) -- ++(0,-1.05) -| ([xshift=0.5cm]d1.north);
+
+  % Downward verification arrows
+  \draw[arr] (d1.south) -- (d1.south |- v0.north);
+  \draw[arr] (d2.south) -- (d2.south |- v0.north);
+  \draw[arr] (d3.south) -- (d3.south |- v0.north);
+  \draw[arr] (d4.south) -- (d4.south |- v0.north);
+\end{tikzpicture}%
+}
+\caption{Compositional dependency architecture linking four pure header-only meta-foundations (top row) to four algebraic economics and urban physics modules (middle row) under unified C++20, SymPy, and pure-\texttt{Init} Lean 4 certification (bottom bar).}
+\label{fig:arch_stack}
+\end{figure}

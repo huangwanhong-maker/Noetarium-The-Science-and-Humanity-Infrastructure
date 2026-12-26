@@ -1,0 +1,41 @@
+\section{Non-Orientable Condorcet Surfaces and Higher-Order Simplicial Contagion}
+\label{sec:condorcet_simplicial}
+
+Collective governance preferences and multi-party contagion processes transcend pairwise graph edges whenever three-way majority cycles reverse global orientation or group reinforcement accelerates defaults and technology adoption. Composing {\small\texttt{hermeneia::\allowbreak nonorientable\_\allowbreak simplicial}} across {\small\texttt{economics::\allowbreak simplicial\_\allowbreak systemic\_\allowbreak contagion}} and {\small\texttt{urban::\allowbreak gromov\_\allowbreak transit\_\allowbreak geometry}} unifies the topological obstruction behind Condorcet's paradox with exact first-order explosive tipping laws.
+
+\subsection{Stiefel-Whitney Obstruction of Condorcet Preference Surfaces}
+
+In \citet{livson2026nonorientable}, a pairwise majority tournament on three alternatives $\{A, B, C\}$ constructs a preference complex whose global orientability is governed by the first Stiefel-Whitney cocycle $w_1 \in H^1(K; \mathbb{Z}_2)$. Transitive rankings form an orientable contractible disk with $w_1 = 0$, whereas a Condorcet cycle ($A \succ B \succ C \succ A$ or its reverse) induces an orientation-reversing holonomy around the boundary loop with $w_1 = 1$, topologically realizing a non-orientable M\"obius band or real projective plane $\mathbb{RP}^2$ ($\chi = 1$). Passing to the canonical two-sheeted orientation double cover lifts $\mathbb{RP}^2$ to the orientable sphere $S^2$, doubling Euler characteristic ($\tilde{\chi} = 2\chi = 2$) and annihilating the $\mathbb{Z}_2$ obstruction ($\tilde{w}_1 = (w_1 + w_1) \bmod 2 = 0$, theorems \texttt{K15}--\texttt{K22} of \texttt{GromovSimplicial}).
+
+\input{../figures/fig_tikz03}
+
+\subsection{Exact Saddle-Node Hysteresis in Higher-Order Simplicial Contagion}
+
+Following \citet{iacopini2019simplicial}, consider a population with recovery rate $\mu > 0$, pairwise transmission rate $\beta_1 = \lambda_1 \langle k_1 \rangle$, and 2-simplex (triangle/group) reinforcement rate $\beta_2 = \lambda_2 \langle k_2 \rangle$:
+\begin{equation}
+  \frac{d\rho}{dt} = -\mu \rho + \beta_1 \rho(1 - \rho) + \beta_2 \rho^2 (1 - \rho).
+  \label{eq:simplicial_sis}
+\end{equation}
+
+\begin{theorem}[Universal Higher-Order Simplicial Explosive Bifurcation]
+\label{thm:simplicial_explosive}
+Setting $\mu = m^2$ and $\beta_2 = b^2$ with $b, m > 0$, the simplicial contagion equation~\eqref{eq:simplicial_sis} undergoes a continuous second-order transition at $\beta_1^c = \mu$ whenever $\beta_2 \le \mu$, and a discontinuous first-order explosive transition whenever $\beta_2 > \mu$ ($b > m$) with exact saddle-node tipping point $\beta_1^{\mathrm{SN}} = 2\sqrt{\mu\beta_2} - \beta_2$. Its subcritical bistability width satisfies the exact quadratic identity
+\begin{equation}
+  \mu - \beta_1^{\mathrm{SN}} = \bigl(\sqrt{\beta_2} - \sqrt{\mu}\bigr)^2 = (b - m)^2 > 0,
+  \label{eq:simplicial_bistab}
+\end{equation}
+while the exact tipping height $\rho_{\mathrm{SN}} = 1 - \sqrt{\mu / \beta_2} = (b - m)/b \in (0, 1)$ simultaneously solves the full cubic equilibrium equation~\eqref{eq:simplicial_sis} and annihilates its tangent derivative identically.
+\end{theorem}
+
+\begin{proof}
+Expanding $m^2 - (2mb - b^2) = (b - m)^2$ proves Equation~\eqref{eq:simplicial_bistab} universally, while substituting $\beta_1^{\mathrm{SN}} = 2mb - b^2$ into the quadratic equilibrium discriminant $(\beta_1 + \beta_2)^2 - 4\mu\beta_2$ yields $(2mb)^2 - 4m^2 b^2 = 0$ identically (theorems \texttt{K23}--\texttt{K35}). Substituting $\rho_{\mathrm{SN}} = (b - m)/b$ with $1 - \rho_{\mathrm{SN}} = m/b$ into both Equation~\eqref{eq:simplicial_sis} and its derivative $\partial_\rho[-\mu + \beta_1(1 - \rho) + \beta_2 \rho(1 - \rho)]$ annihilates both polynomials identically over all $(m, b)$ (\texttt{K27}--\texttt{K28}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig03_simplicial_condorcet.pdf}
+\caption{Empirical evaluation of simplicial explosive contagion and non-orientable voting surfaces: (a) strong 2-simplex financial exposure ($\beta_2 = 4, \mu = 1$) creates a unit-width bistable hysteresis zone $\beta_1 \in (0, 1)$ with exact jump $\Delta\rho = 0.5$; (b) sub-tricritical regime ($\beta_2 = 0.6$) restores smooth second-order transition with zero hysteresis; (c) exact bistability width $(\sqrt{\beta_2}-1)^2$ and jump height $1 - 1/\sqrt{\beta_2}$ emerge sharply above tricriticality $\beta_2 = \mu$; (d) Stiefel-Whitney obstruction $w_1$ and double-cover Euler lifting across Condorcet and transitive complexes.}
+\label{fig:plate3_simplicial}
+\end{figure}
+
+At multi-party interbank exposure $\beta_2 = 4.0, \mu = 1.0$ (Figure~\ref{fig:plate3_simplicial}(a)--(c)), the saddle-node tipping threshold drops all the way to $\beta_1^{\mathrm{SN}} = 0.0$ with exact discontinuous crisis jump $\Delta\rho = 0.50$: small isolated defaults die out ($\rho \to 0$) while correlated multi-party shocks lock the banking network permanently onto the high-crisis endemic branch ($\rho > 0.5$) well below the pairwise epidemic threshold. In urban neighborhood green-technology adoption ($\beta_2 = 3.60$), the identical bifurcation reveals why targeted group subsidies exceeding the critical mass separatrix unlock permanent self-sustaining adoption.

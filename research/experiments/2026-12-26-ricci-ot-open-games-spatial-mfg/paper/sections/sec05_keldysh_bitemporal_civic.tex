@@ -1,0 +1,64 @@
+\section{Keldysh Field Diagnostics and Civic Trajectory Justice}
+\label{sec:keldysh_civic}
+
+Markets experiencing speculative liquidity surges and municipalities managing contested land-use permits operate persistently out of thermodynamic and administrative equilibrium. Equilibrium pricing theory treats fluctuations and dissipation as strictly proportional via the Fluctuation-Dissipation Theorem, while static administrative snapshots obscure retroactive ledger revisions, group starvation along multi-round turn-taking trajectories, and deep institutional traps. This section integrates \texttt{phainein::\allowbreak keldysh\_\allowbreak gft} and \texttt{hermeneia::\allowbreak open\_\allowbreak games} inside \texttt{economics::\allowbreak financial\_\allowbreak curvature} and \texttt{urban::\allowbreak bitemporal\_\allowbreak civic} to quantify each of these non-equilibrium structures exactly.
+
+\subsection{Two-Bath Keldysh Green's Functions and Exact Uhlmann-Bures Metrics}
+
+In the Schwinger-Keldysh real-time contour formalism \citep{keldysh1965diagram,kamenev2011field}, a dissipative oscillatory mode with frequency $\omega_0$ coupled simultaneously to a fast speculative liquidity reservoir $(\gamma_{\mathrm{hot}}, T_{\mathrm{hot}})$ and a slow real-economy fundamental reservoir $(\gamma_{\mathrm{cold}}, T_{\mathrm{cold}})$ with total linewidth $\Gamma = \gamma_{\mathrm{hot}} + \gamma_{\mathrm{cold}}$ obeys retarded, advanced, and Keldysh Green's functions
+\begin{equation}
+  G^R(\omega) = \frac{1}{\omega - \omega_0 + i\Gamma}, \qquad
+  G^A(\omega) = \bigl(G^R(\omega)\bigr)^*, \qquad
+  G^K(\omega) = F_{\mathrm{eff}}(\omega)\bigl(G^R(\omega) - G^A(\omega)\bigr),
+  \label{eq:keldysh_greens}
+\end{equation}
+where the spectral density $A(\omega) = -2\operatorname{Im} G^R(\omega) = 2\Gamma / ((\omega - \omega_0)^2 + \Gamma^2) > 0$ satisfies the exact sum rule $\int_{-\infty}^{\infty} \frac{d\omega}{2\pi} A(\omega) = 1$, and the non-equilibrium distribution function is the conductance-weighted mixture
+\begin{equation}
+  F_{\mathrm{eff}}(\omega) = \frac{\gamma_{\mathrm{hot}} \coth\!\bigl(\omega/(2 T_{\mathrm{hot}})\bigr) + \gamma_{\mathrm{cold}} \coth\!\bigl(\omega/(2 T_{\mathrm{cold}})\bigr)}{\gamma_{\mathrm{hot}} + \gamma_{\mathrm{cold}}}.
+  \label{eq:keldysh_feff}
+\end{equation}
+
+\begin{theorem}[Keldysh FDT Cancellation and Landauer Second Law]
+\label{thm:keldysh_fdt}
+At thermal equilibrium ($T_{\mathrm{hot}} = T_{\mathrm{cold}} = T$), Equation~\eqref{eq:keldysh_feff} reduces identically to $F_{\mathrm{eff}}(\omega) = \coth(\omega / 2T)$, yielding zero Fluctuation-Dissipation violation $\Xi(\omega) = |F_{\mathrm{eff}}(\omega)/\coth(\omega / 2T_{\mathrm{ref}}) - 1| = 0$ and zero steady-state heat flux $J_Q = 0$. Out of equilibrium ($T_{\mathrm{hot}} > T_{\mathrm{cold}}$), the Landauer-Keldysh spectral flux $J_Q = \int_0^\infty \frac{\omega\,d\omega}{2\pi} 4\gamma_{\mathrm{hot}}\gamma_{\mathrm{cold}}|G^R(\omega)|^2 (n_B(\omega, T_{\mathrm{hot}}) - n_B(\omega, T_{\mathrm{cold}}))$ flows strictly from hot to cold and produces non-negative entropy $\dot{S} = J_Q(T_{\mathrm{cold}}^{-1} - T_{\mathrm{hot}}^{-1}) \ge 0$.
+\end{theorem}
+
+To compare equilibrium and driven operator states geometrically, \texttt{phainein::\allowbreak keldysh\_gft} computes the exact closed-form two-by-two Uhlmann-Jozsa quantum fidelity \citep{uhlmann1976transition,jozsa1994fidelity}
+\begin{equation}
+  F(\rho, \sigma) = \operatorname{Tr}(\rho\sigma) + 2\sqrt{\det(\rho)\det(\sigma)}
+    = \frac{1}{2}\Bigl(1 + \vec{r}\cdot\vec{s} + \sqrt{(1 - \|\vec{r}\|^2)(1 - \|\vec{s}\|^2)}\Bigr)
+  \label{eq:uhlmann}
+\end{equation}
+and the associated Bures metric $d_B(\rho, \sigma) = \sqrt{2(1 - \sqrt{F(\rho, \sigma)})}$. Theorems \texttt{R30}--\texttt{R35} machine-check physical Bloch determinant non-negativity, vanishing pure-state determinant, trace-overlap symmetry, unit self-fidelity, and exact zero fidelity between antipodal orthogonal states.
+
+\input{../figures/fig_tikz04}
+
+\subsection{Open Petri-Net Permit Pipelines and Bitemporal Civic Audits}
+
+Urban permitting and budget allocation systems combine stateful resource routing with legally binding historical records. Following \citet{baez2020open} and \citet{murata1989petri}, an open Petri net $\mathcal{N} = (P, T, I, O, P_{\mathrm{in}}, P_{\mathrm{out}})$ specifies input and output stoichiometry matrices $I, O \in \mathbb{Z}_{\ge 0}^{|P|\times |T|}$ together with declared boundary ports that support horizontal gluing $\mathcal{N}_1 \circ \mathcal{N}_2$ along shared interface places (Figure~\ref{fig:opengame_petri_mech}(B)).
+
+\begin{proposition}[Inductive $P$-Semiflow Conservation Under Net Gluing]
+\label{prop:petri_pinv}
+Let $c \in \mathbb{Z}^{|P|}$ satisfy $c^\top (O - I) = 0$. For any valid transition firing sequence $M_0 \xrightarrow{t_1} M_1 \xrightarrow{t_2} \dots \xrightarrow{t_k} M_k$, the linear token invariant is conserved identically: $c^\top M_k = c^\top M_0$. Gluing the civic intake net (\texttt{Submitted} $\to$ \texttt{InReview}) with the approval net (\texttt{InReview} $\to$ \texttt{Approved}) produces a three-place pipeline conserving total active cases $m_0 + m_1 + m_2 = \mathrm{const}$.
+\end{proposition}
+
+Machine-checked inductive verification appears in theorems \texttt{S11}--\texttt{S17} of \texttt{Noetarium.\allowbreak SpatialMFG\allowbreak Bitemporal}. Alongside operational Petri state, \texttt{hermeneia::\allowbreak open\_\allowbreak games} tracks civic records inside a bitemporal event complex \citep{snodgrass2000developing} storing both valid-time validity windows $[v_{\mathrm{start}}, v_{\mathrm{end}})$ and transaction-time recording spans $[t_{\mathrm{rec}}, t_{\mathrm{sup}})$. As-of slicing $(t_v, t_{\mathrm{tx}})$ computes exact retroactive revision deltas $\Delta(t_v; t_1 \to t_2)$ that obey exact epoch additivity (theorem \texttt{S27}) while auditing valid-time causal monotonicity across parent-child event edges (theorem \texttt{S28}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig04_keldysh_uhlmann_civic_justice.pdf}
+\caption{Empirical evaluation of \texttt{phainein::keldysh\_gft} and \texttt{urban::bitemporal\_civic}: (a) Lorentzian Keldysh spectral density $A(\omega)$ and resonant FDT violation $\Xi(\omega)$ at $T_{\mathrm{spec}} = 4.5, T_{\mathrm{fund}} = 1.0$; (b) Landauer-Keldysh entropy production $\dot{S}$ and scaled FDT violation grow monotonically with thermal gradient; (c) exact Uhlmann-Jozsa fidelity $F(|0\rangle, \rho_r) = (1+r)/2$ and Bures metric across Bloch radius $r_z$; (d) participatory exploration impulse drives civic districts across the Kramers barrier ($\Delta U_{\mathrm{esc}} = 1.4673$) out of institutional fixation into plural justice basins.}
+\label{fig:plate4_keldysh_civic}
+\end{figure}
+
+\subsection{Trajectory-Justice Turn-Taking and Dead-Attractor Escape}
+
+Shared civic infrastructure such as pedestrian plazas, transit signal priority, and public hall access requires sequential allocation across heterogeneous community groups with target weights $\{w_g\}_{g=1}^G$. Auditing only terminal cumulative counts masks prolonged interim exclusion. The module \texttt{urban::\allowbreak bitemporal\_civic} evaluates every turn-taking sequence $\{a_t\}_{t=0}^{T-1}$ along its full prefix trajectory via maximum prefix proportionality gap, maximum trajectory envy $\max_{t, g, h} |S_g(t)/w_g - S_h(t)/w_h|$, longest consecutive starvation wait, and the normalized Jain fairness index \citep{jain1984quantitative}
+\begin{equation}
+  J = \frac{\bigl(\sum_{g=1}^G r_g\bigr)^2}{G \sum_{g=1}^G r_g^2} \in \left[\frac{1}{G}, 1\right], \qquad
+  r_g = \frac{S_g(T)}{T w_g}.
+  \label{eq:jain}
+\end{equation}
+On a 30-round schedule across three community groups with weights $(0.5, 0.3, 0.2)$, the quota-balanced turn-taking generator achieves exact terminal Jain fairness $J = 1.000$ with maximum wait of $4$ rounds, whereas monopolistic capture by group $0$ collapses fairness to $J = 1/3$ and imposes full-horizon starvation of $30$ rounds (theorems \texttt{S29}--\texttt{S33}).
+
+Finally, institutional fixation is modeled through a multi-well landscape $U(x)$ pairing a deep dead-attractor trap ($x = -2.0$, depth $2.1$) with two plural live civic basins (transit-oriented justice at $x = 0.4$ and commons-led neighborhoods at $x = 2.4$), as illustrated in Figure~\ref{fig:keldysh_basin_mech}(B) and measured in Figure~\ref{fig:plate4_keldysh_civic}(d). Zero exploration impulse leaves $100\%$ of trapped districts immobilized behind a Kramers escape barrier $\Delta U_{\mathrm{esc}} = 1.4673$ \citep{kramers1940brownian}. Raising the participatory exploration impulse above $2.2$ drives districts cleanly over the saddle barrier, reducing dead-attractor capture to $0\%$ and opening positive plural Shannon diversity across live basins. In the paired market diagnostic (Figure~\ref{fig:plate4_keldysh_civic}(a)--(c)), equilibrium thermal matching ($T_{\mathrm{spec}} = T_{\mathrm{fund}} = 1.5$) yields FDT violation $9.37 \times 10^{-18}$ and identically zero heat current, whereas driving $T_{\mathrm{spec}} = 4.5, T_{\mathrm{fund}} = 1.0$ yields spectral sum rule $0.9891$, mean FDT violation $0.0276$, heat flux $J_Q = 0.8409$, and positive entropy production $\dot{S} = 0.6540$. At Bloch polarization $r_z = 0.6$, Uhlmann fidelity matches exact rational $4/5 = 0.8000$ and Bures distance matches $\sqrt{2(1 - \sqrt{0.8})} = 0.4595$ to machine precision.

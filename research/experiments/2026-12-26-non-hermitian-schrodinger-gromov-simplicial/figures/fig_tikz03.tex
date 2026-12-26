@@ -1,0 +1,31 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=black!80, rounded corners=2pt, fill=black!3, align=center,
+              minimum width=3.15cm, minimum height=0.95cm, inner sep=4pt, font=\scriptsize},
+  arr/.style={-{Stealth[length=5pt]}, draw=black!80, line width=0.8pt}
+]
+  % Left Panel (A): Gromov 4-Point Delta-Hyperbolicity & GW_2 Distortion
+  \node[font=\footnotesize\bfseries] at (4.50, 3.60) {(A) Gromov $\delta$-Hyperbolicity \& $\mathrm{GW}_2$ Matching};
+  \node[box] (tree) at (1.70, 2.08) {\textbf{Hub-Spoke Tree $T$}\\Exact $\delta(T) = 0$\\Hierarchical Core};
+  \node[box, fill=white] (ring) at (7.30, 2.08) {\textbf{Ring Grid $C_n$}\\$\delta(C_4) = \delta(C_6) = 1$\\Cut $C_4 \to P_4$: $\mathrm{GW}_2^2 = \frac{1}{2}$};
+
+  \draw[arr] (tree.east) -- node[above=3pt, font=\scriptsize]{$\mathrm{GW}_2(X, Y)$} node[below=3pt, font=\scriptsize]{Coord-free} (ring.west);
+  \node[font=\scriptsize, align=center] at (4.50, 0.35) {Exact 4-point condition $2\delta = S_{(1)} - S_{(2)} \ge 0$;\\vertex relabeling satisfies $\mathrm{GW}_2(X, \sigma X) = 0$ identically};
+
+  % Divider
+  \draw[black!25, dashed] (9.45, -0.15) -- (9.45, 3.82);
+
+  % Right Panel (B): Non-Orientable Condorcet Surface & 2-Simplex Explosive Contagion
+  \node[font=\footnotesize\bfseries] at (14.40, 3.60) {(B) Condorcet $w_1 = 1$ \& Simplicial Explosive SIS};
+  \node[box] (cond) at (11.60, 2.08) {\textbf{Condorcet Cycle}\\Non-Orientable $\mathbb{RP}^2$\\$w_1 = 1,\; \chi = 1$};
+  \node[box, fill=white] (simp) at (17.20, 2.08) {\textbf{2-Simplex SIS}\\$\beta_2 > \mu$: First-Order\\Jump $1 - \sqrt{\mu/\beta_2}$};
+
+  \draw[arr] (cond.east) -- node[above=3pt, font=\scriptsize]{2-Cover $S^2$} node[below=3pt, font=\scriptsize]{$\tilde{\chi} = 2, \tilde{w}_1 = 0$} (simp.west);
+  \node[font=\scriptsize, align=center] at (14.40, 0.35) {Exact bistability gap $\mu - \beta_1^{\mathrm{SN}} = (\sqrt{\beta_2} - \sqrt{\mu})^2 > 0$;\\tangent bifurcation solves full cubic SIS equation identically};
+\end{tikzpicture}%
+}
+\caption{Metric-measure geometry and higher-order simplicial mechanisms: (A) four-point Gromov $\delta$-hyperbolicity separates tree-like cores ($\delta = 0$) from cyclic fabrics ($\delta \ge 1$) while coordinate-free Gromov-Wasserstein distortion measures link-cut criticality; (B) Condorcet cycles induce non-orientable $w_1 = 1$ preference surfaces while 2-simplex group contagion opens exact first-order explosive hysteresis below the pairwise threshold.}
+\label{fig:mech_gromov_simplicial}
+\end{figure}

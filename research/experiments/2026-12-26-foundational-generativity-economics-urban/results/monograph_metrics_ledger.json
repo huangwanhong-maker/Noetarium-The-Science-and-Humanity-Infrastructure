@@ -1,0 +1,202 @@
+{
+  "fig01_rosetta": {
+    "op": "rosetta-generativity",
+    "fibers": [
+      0.85,
+      0.9,
+      0.88,
+      0.78,
+      0.82,
+      0.72,
+      0.84,
+      0.76,
+      0.8,
+      0.75,
+      0.9,
+      0.92,
+      0.86,
+      0.74,
+      0.91,
+      0.87,
+      0.89
+    ],
+    "direct_fidelity_matrix": [
+      [
+        1,
+        0.6375163747821995,
+        0.661324990143335,
+        0.6316659671614077
+      ],
+      [
+        0.6441605839416058,
+        1,
+        0.7615785956615606,
+        0.5501567800966383
+      ],
+      [
+        0.7181746612709419,
+        0.8185158073560488,
+        1,
+        0.6110520282308745
+      ],
+      [
+        0.7101635781285747,
+        0.612145390070922,
+        0.6326069549302219,
+        1
+      ]
+    ],
+    "star_hubs": [
+      {
+        "hub": "L1_Field",
+        "mean_non_hub_amplification": 0.16204388309863696,
+        "max_non_hub_amplification": 0.197795671450078,
+        "mean_triangle_cocycle": 0.10014130814970272,
+        "dynamic_sound_of_17": 11,
+        "dynamic_broken_of_17": 6,
+        "dynamic_max_commutator_sq": 0.33466225000000016
+      },
+      {
+        "hub": "L2_Lang",
+        "mean_non_hub_amplification": 0.15611943361179456,
+        "max_non_hub_amplification": 0.2917095630290551,
+        "mean_triangle_cocycle": 0.09657362714235747,
+        "dynamic_sound_of_17": 11,
+        "dynamic_broken_of_17": 6,
+        "dynamic_max_commutator_sq": 0.3422250000000001
+      },
+      {
+        "hub": "L3_Info",
+        "mean_non_hub_amplification": 0.10763492604111419,
+        "max_non_hub_amplification": 0.19081731869137497,
+        "mean_triangle_cocycle": 0.06758726827562085,
+        "dynamic_sound_of_17": 10,
+        "dynamic_broken_of_17": 7,
+        "dynamic_max_commutator_sq": 0.3422250000000001
+      },
+      {
+        "hub": "L4_Spec",
+        "mean_non_hub_amplification": 0.256321956306849,
+        "max_non_hub_amplification": 0.30491830449014534,
+        "mean_triangle_cocycle": 0.1640153899965023,
+        "dynamic_sound_of_17": 10,
+        "dynamic_broken_of_17": 7,
+        "dynamic_max_commutator_sq": 0.34987225000000005
+      }
+    ],
+    "indpro_mcf": {
+      "max_decode_error": 0,
+      "dynamic_sound_of_17": 17,
+      "dynamic_max_commutator_sq": 0,
+      "crt_input": 27182,
+      "crt_reconstructed_mod_30030": 27182,
+      "crt_residues_2_3_5_7_11_13": [
+        0,
+        2,
+        2,
+        1,
+        1,
+        12
+      ]
+    },
+    "open_language": {
+      "mutated_components": 6,
+      "commutator_norm": 3.5443617196894563,
+      "clock_reparam_error": 0,
+      "clock_order_preserved": true
+    },
+    "trans_cardinality_rg": {
+      "initial_total_energy": 16,
+      "final_ir_energy": 2,
+      "final_uv_residual_energy": 8.344650268554688e-07,
+      "exported_env_energy": 13.999999165534973,
+      "max_conservation_error": 0,
+      "gft_condensate_growth": 20.085536923187668,
+      "curve_ir": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "curve_uv": [
+        14,
+        3.5,
+        0.875,
+        0.21875,
+        0.0546875,
+        0.013671875,
+        0.00341796875,
+        0.0008544921875,
+        0.000213623046875,
+        5.340576171875e-05,
+        1.33514404296875e-05,
+        3.337860107421875e-06,
+        8.344650268554688e-07
+      ],
+      "curve_env": [
+        0,
+        10.5,
+        13.125,
+        13.78125,
+        13.9453125,
+        13.986328125,
+        13.99658203125,
+        13.9991455078125,
+        13.999786376953125,
+        13.999946594238281,
+        13.99998664855957,
+        13.999996662139893,
+        13.999999165534973
+      ]
+    },
+    "pid_xor": {
+      "synergy_bits": 1,
+      "redundancy_bits": 0,
+      "total_bits": 1
+    },
+    "extended_chomsky": {
+      "rank": 7,
+      "tier_label": "E3(E) (Open Trans-Finite Multi-Chart Ind/Pro Tower)",
+      "separation_witness": "Post-omega Buchi liveness + open 17-fiber Ind/Pro multi-chart invariance separates E3(E) from finite-horizon E2(E)."
+    }
+  },
+  "fig02_econ": {
+    "max_curv_at_zero_abelian_def": 1.629,
+    "max_abelian_def_sl2": 2.2204460492503128e-16,
+    "min_tur_Q": 2.0003967309467123,
+    "max_tur_Q": 2.508463256919277
+  },
+  "fig03_market": {
+    "flat_twist3_final_E": 2.7610131682735413e-30,
+    "frustrated_twist4_final_E": 0.12948178306487768,
+    "price_residual": 6.938893903907228e-17
+  },
+  "fig04_spinfoam": {
+    "pseudo_anosov_htop": 0.9624236501192069,
+    "trivial_htop": 0,
+    "gauss_bonnet_err": 0,
+    "dirac_squaring_err": 0
+  },
+  "fig05_urban_rg": {
+    "characteristic_tau": 0.23856155481040586,
+    "max_specific_heat": 0.4208979786053341,
+    "theil_conservation_res": 8.326672684688674e-17,
+    "lwr_mass_err": 2.6645352591003757e-15,
+    "dcrit_025": 0.75
+  },
+  "fig06_quantum_multiplex": {
+    "lindblad_trace_drift": 6.661338147750939e-16,
+    "ep_puiseux_slope": 0.49999999999999994,
+    "cun_resilience_gain": 9.199052695552304,
+    "mz_max_mem_err": 0.14618153653453814
+  }
+}

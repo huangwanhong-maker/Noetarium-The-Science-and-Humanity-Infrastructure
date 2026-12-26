@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.22cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\definecolor{limf_pink}{HTML}{983765}
+\usepackage[colorlinks=true,citecolor=limf_pink,linkcolor=black,urlcolor=limf_pink]{hyperref}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{2}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\bibsep}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\pagestyle{plain}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Spectral Zeta Expansion and Lorentzian Shock Linearization in Economic and Urban Systems}}
+\author{Wanhong Huang\\
+\small\texttt{huangwanhong@serendip.ngo}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Complex financial networks, combinatorial allocation markets, civic deliberation coalitions, and nonlinear metropolitan traffic corridors exhibit deep structural invariants spanning spectral graph theory, operator-theoretic dynamics, epistemic cohomology, algorithmic information theory, non-commutative probability, discrete convexity, and exact integrable partial differential equations. Conventional analytical models routinely separate these structures, approximating non-backtracking network expansion heuristically, linearizing nonlinear state evolution locally without invariant lifting, treating market beliefs without cohomological obstruction diagnostics, separating time-series lead-lag structure from algebraic path signatures, and solving combinatorial auctions and nonlinear transport shocks without exact spectral certificates. This paper unifies eight foundational algebraic and physical frameworks into a compositional, machine-verified computational architecture: continuous-time quantum walks with exact Bass-Hashimoto Ihara graph zeta functions and Ramanujan optimal expander certification, exact finite-dimensional Koopman operator lifting with Perron-Frobenius metastable basin decomposition, Aumann common-knowledge agreement paired with cellular sheaf cohomology frustration, Lempel-Ziv algorithmic complexity paired with Krichevsky-Trofimov universal coding and Rissanen minimum description length selection, truncated rough-path signature algebras certifying Chen concatenation and reparametrization-invariant Levy signed area, Voiculescu free probability and Baik-Ben Arous-Peche spiked covariance phase transitions, Lorentzian polynomial Hessian certification of gross-substitutes valuated matroids against complementarity failure, and exact Cole-Hopf linearization of nonlinear viscous Burgers and Kardar-Parisi-Zhang shock fronts converging toward tropical inviscid Hopf-Lax limits. Realizing these eight formalisms across interbank clearing networks, combinatorial spectrum auctions, order-book liquidity shocks, metropolitan commuting basins, civic deliberation sheaves, urban morphology complexity, arterial traffic shocks, and curb-space matroid allocation reveals exact structural correspondences linking algebraic geometry, non-commutative spectral physics, and socio-spatial governance. Every governing identity, spectral threshold, and nonlinear partial differential equation is proved analytically and independently certified through exact symbolic parity checks and machine-checked formal proofs.
+\end{abstract}
+
+\paragraph{License.}
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0; \url{https://creativecommons.org/licenses/by-nc/4.0/}).
+
+\paragraph{AI Disclosure Statement.}
+Autonomous multi-agent language-model engineering and formalization workflows assisted the software realization, proof mechanization, empirical plate preparation, and editorial drafting of this manuscript. Every mathematical claim, algebraic identity, and numerical value is bound directly to deterministic verification binaries, independent symbolic parity suites, and machine-checked proof libraries in the companion archive; sole scholarly and interpretive responsibility rests with the human author.
+
+\input{sections/sec01_introduction}
+\input{sections/sec02_zeta_koopman}
+\input{sections/sec03_aumann_mdl}
+\input{sections/sec04_signatures_rmt}
+\input{sections/sec05_lorentzian_kpz}
+\input{sections/sec06_verification_atlas}
+\input{sections/sec07_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

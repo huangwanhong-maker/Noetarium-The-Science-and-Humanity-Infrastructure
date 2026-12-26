@@ -1,0 +1,37 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!80, rounded corners=2pt, align=center, fill=white, line width=0.6pt, inner sep=4pt, minimum height=9.5mm},
+  pillar/.style={box, minimum width=30mm, fill=black!3},
+  domnode/.style={box, minimum width=30mm},
+  cert/.style={box, minimum width=42mm, fill=black!2},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!80}
+]
+\node[pillar] (p1) at (0.0, 2.35) {\textbf{\texttt{klimax}}\\Snell Real Options\\Dixit--Pindyck $X^*$};
+\node[pillar] (p2) at (3.7, 2.35) {\textbf{\texttt{ploke}}\\Effective Resistance\\Foster \& Braess};
+\node[pillar] (p3) at (7.4, 2.35) {\textbf{\texttt{phainein}}\\Coherent CVaR\\Rockafellar--Uryasev};
+\node[pillar] (p4) at (11.1, 2.35) {\textbf{\texttt{hermeneia}}\\Matching Lattice\\Knuth--Conway \& RH};
+
+\node[domnode] (d1) at (0.0, 0.55) {\textbf{Urban Parcel}\\Redevelopment\\Room 61};
+\node[domnode] (d2) at (3.7, 0.55) {\textbf{Street Braess}\\Pigouvian Toll\\Room 62};
+\node[domnode] (d3) at (7.4, 0.55) {\textbf{Systemic Tail}\\Capital Coherence\\Room 63};
+\node[domnode] (d4) at (11.1, 0.55) {\textbf{Clearinghouse}\\Matching Markets\\Room 64};
+
+\node[cert] (c1) at (1.5, -1.25) {\textbf{Lean 4.36.0 Pure \texttt{Init}}\\33 Libraries $\cdot$ 1,140 Theorems};
+\node[cert] (c2) at (6.0, -1.25) {\textbf{SymPy Exact Parity}\\625 Independent Checks};
+\node[cert] (c3) at (10.5, -1.25) {\textbf{Zero-CDN Workbench}\\64 Rooms $\cdot$ 128 C++20 Modules};
+
+\draw[arr] (p1) -- (d1);
+\draw[arr] (p2) -- (d2);
+\draw[arr] (p3) -- (d3);
+\draw[arr] (p4) -- (d4);
+
+\draw[arr] (d1.south) -- ++(0,-0.28) -| (c1.north);
+\draw[arr] (d2.south) -- ++(0,-0.28) -| (c2.north);
+\draw[arr] (d3.south) -- ++(0,-0.28) -| (c2.north);
+\draw[arr] (d4.south) -- ++(0,-0.28) -| (c3.north);
+\end{tikzpicture}
+\caption{Compositional architecture completing the 128-module ($2^7$) algebraic-physics infrastructure across four domain-neutral meta-foundations (top row), four coupled urban and economic realizations (middle row), and deterministic triple certification spanning Lean~4.36.0 theorem proving, SymPy exact symbolic parity, and the 64-room zero-CDN browser workbench (bottom row).}
+\label{fig:arch_octal128}
+\end{figure}

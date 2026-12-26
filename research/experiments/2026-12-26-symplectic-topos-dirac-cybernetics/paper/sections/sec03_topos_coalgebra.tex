@@ -1,0 +1,44 @@
+\section{Intuitionistic Heyting Topoi and Final-Coalgebra Bisimulation}
+\label{sec:topos_coalgebra}
+
+Cross-border financial regulation, multi-layer urban parcel zoning, and evolving civic institutions operate across overlapping territories and redundant administrative tracks where truth values are inherently local and behavioral equivalence transcends syntactic state labels. Composing \texttt{hermeneia::\allowbreak sheaf\_\allowbreak logic\_\allowbreak topos} with \texttt{phainein::\allowbreak coalgebra\_\allowbreak bisimulation} inside \texttt{economics::\allowbreak topos\_\allowbreak institutions} and \texttt{urban::\allowbreak topos\_\allowbreak zoning\_\allowbreak coalgebra} equips socio-spatial governance with exact intuitionistic sheaf logic and coinductive compression.
+
+\subsection{Intuitionistic Heyting Residuation and Lawvere-Tierney Sheafification}
+
+Let $\Omega = \mathcal{O}(X)$ be the finite lattice of open subsets of a topological space $X$ representing overlapping regulatory territories or urban zoning overlays. Defining Heyting implication $U \Rightarrow V := \operatorname{int}((X \setminus U) \cup V)$ and pseudocomplement $\neg U := U \Rightarrow \emptyset = \operatorname{int}(X \setminus U)$ equips $\Omega$ with the exact internal intuitionistic logic of the sheaf topos $\mathrm{Sh}(X)$ \citep{maclane1992sheaves}. On a four-zone cross-border financial architecture or four-parcel urban block with interior cores $\{0\}, \{2\}$ and transitional boundary strips $\{1\}, \{3\}$, the seven-open topology $\Omega_7 = \{\emptyset, \{0\}, \{2\}, \{0,2\}, \{0,1,2\}, \{0,2,3\}, X\}$ obeys the universal residuation adjunction
+\begin{equation}
+  (a \wedge b \subseteq c) \iff (a \subseteq (b \Rightarrow c)), \qquad \forall a, b, c \in \Omega_7,
+  \label{eq:heyting_resid}
+\end{equation}
+with identically zero violations across all $7^3 = 343$ triples (theorems \texttt{H01}--\texttt{H04} of \texttt{Topos\allowbreak Four\allowbreak Formalisms}).
+
+\input{../figures/fig_tikz03}
+
+Because transitional boundary strips lack isolated open neighborhoods, classical Boolean logic breaks down constructively. For the cross-border or mixed-use permit $U = \{0, 1, 2\}$, its intuitionistic negation is empty ($\neg U = \emptyset$), so $U \vee \neg U = \{0, 1, 2\} \neq X$ and $\neg\neg U = X \neq U$; indeed, exactly five of the seven open jurisdictions violate classical Excluded Middle (theorems \texttt{H05}--\texttt{H07}, \texttt{H34}). Nonetheless, intuitionistic triple negation $\neg\neg\neg U = \neg U$ and Glivenko's double-negation Excluded Middle $\neg\neg(U \vee \neg U) = X$ hold universally (\texttt{H08}--\texttt{H12}).
+
+\begin{theorem}[Lawvere-Tierney Boolean Sheafification and Treaty Localization]
+\label{thm:lt_sheaf}
+On the seven-open regulatory and zoning topos $\Omega_7$, both the double-negation operator $j_{\neg\neg}(p) = \neg\neg p$ and every open-subspace localization $j_W(p) = (W \Rightarrow p)$ satisfy all three Lawvere-Tierney topology axioms: inflation ($p \subseteq j(p)$), idempotence ($j(j(p)) = j(p)$), and finite-meet preservation ($j(p \wedge q) = j(p) \wedge j(q)$). Passing to $j_{\neg\neg}$-sheaves collapses $\Omega_7$ to a four-element classical Boolean subalgebra $\Omega_{j_{\neg\neg}} = \{\emptyset, \{0\}, \{2\}, X\}$, while treaty localization on the core $W = \{0, 2\}$ harmonizes cross-border compliance $j_W(\{0, 1, 2\}) = X$ identically.
+\end{theorem}
+
+\begin{proof}
+Exhaustive kernel verification over $\Omega_7$ and $\Omega_7^2$ proves all three Lawvere-Tierney axioms for $j_{\neg\neg}$ (\texttt{H13}--\texttt{H16}) and $j_W$ (\texttt{H17}--\texttt{H20}), verifies Boolean complementation on every fixed point $p = \neg\neg p$ (\texttt{H21}), and evaluates $j_{\{0,2\}}(\{0,1,2\}) = \operatorname{int}(\{1,3\} \cup \{0,1,2\}) = X$ (\texttt{H22}).
+\end{proof}
+
+\subsection{Coalgebraic Probabilistic Bisimulation and Coinductive Hankel Compression}
+
+Modeling an institution or diurnal urban street as a probabilistic coalgebra $c : S \to \mathcal{D}(A \times S) \times O$ with transition kernels $P_a(s, s')$ and observable outputs $O(s)$, Larsen-Skou partition refinement extracts the coarsest exact probabilistic bisimulation quotient $q : S \twoheadrightarrow S/\!\sim$ satisfying exact lumpability $\sum_{u \in C} P_a(s, u) = \sum_{u \in C} P_a(t, u)$ for all equivalent states $s \sim t$ \citep{larsen1991bisimulation}. To quantify partial divergence continuously when enforcement offices or street blocks drift, \texttt{phainein::\allowbreak coalgebra\_\allowbreak bisimulation} computes the exact fixed point of the discounted Kantorovich-Wasserstein behavioral operator \citep{desharnais2004metrics}:
+\begin{equation}
+  d_{\mathrm{beh}}(s, t) = \max\Bigl(|O(s) - O(t)|,\; \gamma \max_{a \in A} W_1\bigl(P_a(s, \cdot), P_a(t, \cdot); d_{\mathrm{beh}}\bigr)\Bigr),
+  \label{eq:kantorovich_beh}
+\end{equation}
+solving every finite bipartite $W_1$ subproblem via exact successive shortest augmenting paths.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig03_topos_coalgebra.pdf}
+\caption{Empirical evaluation of Heyting topos logic and coalgebraic compression: (a) Kantorovich behavioral distance grows smoothly from exact zero bisimulation under enforcement drift $\delta$, bounding first-order $\gamma\delta$; (b) seven-open regulatory and zoning topos exhibits five LEM failures repaired into a four-state Boolean sheaf; (c) sharp rank-4 Hankel singular-value cliff on a length-20 diurnal pedestrian stream; (d) exact lossless quotient and coinductive compression ratios.}
+\label{fig:plate3_topos}
+\end{figure}
+
+Across both the six-state cross-border financial bureaucracy (\texttt{economics::\allowbreak topos\_\allowbreak institutions}) and the six-state diurnal street coalgebra (\texttt{urban::\allowbreak topos\_\allowbreak zoning\_\allowbreak coalgebra}), exact bisimulation achieves $2.0\times$ lossless state compression ($6 \to 3$ canonical classes, lumpability residual $0.00 \times 10^0$), with Kantorovich pseudometric kernel matching exact bisimulation identically ($d_{\mathrm{beh}}(s, t) = 0 \iff s \sim t$, theorems \texttt{H23}--\texttt{H30}). Introducing asymmetric enforcement drift $\delta \in [0, 0.40]$ splits redundant offices continuously with $d_{\mathrm{beh}} \ge \gamma\delta$ (Figure~\ref{fig:plate3_topos}(a)). On a length-20 coinductive period-4 diurnal street pedestrian stream, the prefix-suffix Hankel singular spectrum drops sharply after index 4 to numerical zero, certifying exact $5.0\times$ infinite-to-finite coinductive compression (\texttt{RP10}, theorems \texttt{H31}--\texttt{H33}, Figure~\ref{fig:plate3_topos}(c)--(d)).
