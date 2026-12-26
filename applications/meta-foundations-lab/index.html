@@ -19,6 +19,18 @@
     </div>
   </header>
 
+  <section class="filter-bar" aria-label="Filter instruments">
+    <input id="room-search" class="room-search" type="search" placeholder="Search 164 instruments (e.g. Hodge, Coase, Kuramoto, Shapley, Black-Scholes, #164)..." autocomplete="off">
+    <div class="filter-pills" id="filter-pills">
+      <button class="pill active" data-range="all">All (164)</button>
+      <button class="pill" data-range="1-72">1–72 Core</button>
+      <button class="pill" data-range="73-128">73–128 Octal-256</button>
+      <button class="pill" data-range="129-144">129–144 Dodeca</button>
+      <button class="pill" data-range="145-164">145–164 3,000-Thm</button>
+    </div>
+    <span class="filter-count" id="filter-count">164 / 164</span>
+  </section>
+
   <nav class="room-tabs" role="tablist">
     <button class="tab active" data-room="rosetta">1. Four Formalisms &amp; Chomsky</button>
     <button class="tab" data-room="econ">2. Non-Abelian Value &amp; Wealth</button>

@@ -119,6 +119,62 @@ code {
 }
 .btn-ghost:hover { border-color: var(--accent); }
 
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1.8rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.room-search {
+  flex: 1 1 280px;
+  min-width: 220px;
+  padding: 0.36rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+.room-search:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pill {
+  background: var(--surface-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.24rem 0.62rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pill:hover { color: var(--ink); border-color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.filter-count {
+  font-size: 0.75rem;
+  font-family: ui-monospace, monospace;
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
 .room-tabs {
   display: flex;
   flex-wrap: wrap;

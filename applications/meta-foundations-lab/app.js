@@ -6147,5 +6147,49 @@ if (urlParams.get("theme") === "night") {
   document.getElementById("btn-theme").textContent = "Day Mode";
 }
 
+const searchInput = document.getElementById("room-search");
+const filterCountEl = document.getElementById("filter-count");
+let activeRange = "all";
+
+function applyRoomFilter() {
+  const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+  const [lo, hi] = activeRange === "all" ? [1, 9999] : activeRange.split("-").map(Number);
+  let shown = 0;
+  document.querySelectorAll(".tab").forEach((t, idx) => {
+    const num = idx + 1;
+    const key = t.dataset.room || "";
+    const cfg = ROOMS[key] || {};
+    const hay = `${num} #${num} ${t.textContent} ${key} ${cfg.title || ""} ${cfg.note || ""}`.toLowerCase();
+    const match = (num >= lo && num <= hi) && (!q || hay.includes(q));
+    t.style.display = match ? "" : "none";
+    if (match) shown += 1;
+  });
+  if (filterCountEl) filterCountEl.textContent = `${shown} / 164`;
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", applyRoomFilter);
+  searchInput.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") {
+      const first = Array.from(document.querySelectorAll(".tab")).find((t) => t.style.display !== "none");
+      if (first) first.click();
+    }
+  });
+}
+
+document.querySelectorAll("#filter-pills .pill").forEach((p) => {
+  p.addEventListener("click", () => {
+    document.querySelectorAll("#filter-pills .pill").forEach((x) => x.classList.remove("active"));
+    p.classList.add("active");
+    activeRange = p.dataset.range || "all";
+    applyRoomFilter();
+  });
+});
+
+if (urlParams.get("q") && searchInput) {
+  searchInput.value = urlParams.get("q");
+  applyRoomFilter();
+}
+
 buildControls(activeRoom);
 runActiveRoom();
