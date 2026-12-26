@@ -208,6 +208,22 @@
 #include <urban/smart_grid_kuramoto_sync.hpp>
 #include <economics/distributional_js_regime_distance.hpp>
 #include <urban/pivotal_public_park_mechanism.hpp>
+#include <urban/alluvial_morphodynamic_reentry.hpp>
+#include <urban/cyclic_landscape_holonomy.hpp>
+#include <urban/landscape_pareto_frontier.hpp>
+#include <economics/abiotic_escape_counterflow.hpp>
+#include <economics/sheaf_nash_obstruction.hpp>
+#include <economics/hedonic_labor_housing_ot.hpp>
+#include <economics/finite_time_policy_jump_ot.hpp>
+#include <urban/street_branching_fusion_opt.hpp>
+#include <urban/turing_urban_zoning_spots.hpp>
+#include <economics/evolutionary_ess_market_shares.hpp>
+#include <economics/f_divergence_ambiguity_pricing.hpp>
+#include <urban/krugman_new_econ_geography.hpp>
+#include <urban/heat_kernel_district_signature.hpp>
+#include <economics/tullock_rent_seeking_dissipation.hpp>
+#include <economics/james_stein_portfolio_shrinkage.hpp>
+#include <urban/civic_jury_aggregation_bounds.hpp>
 #include <urban/cascading_grid_percolation.hpp>
 #include <urban/dec_urban_heat_island_flux.hpp>
 #include <ploke/topological_dirac_sync.hpp>
@@ -7590,6 +7606,588 @@ inline Json op_pivotal_public_park_mechanism(const Json& req) {
   });
 }
 
+// ============================================================================
+// Phase VI Hexa-360° Full-Circle Milestone (Ops 165–180)
+// ============================================================================
+
+inline Json op_alluvial_morphodynamic_reentry(const Json& req) {
+  urban::alluvial_morphodynamic_reentry::BasinReentryConfig p{};
+  p.sediment_retention = detail::num_or(req, "sediment_retention", 0.74);
+  p.levee_feedback_kappa = detail::num_or(req, "levee_feedback_kappa", 0.52);
+  p.scour_activation = detail::num_or(req, "scour_activation", 1.0);
+  p.flood_cycle_energy = detail::num_or(req, "flood_cycle_energy", 3.0);
+  p.avulsion_erasure = detail::num_or(req, "avulsion_erasure", 5.0);
+  p.annual_silt_info = detail::num_or(req, "annual_silt_info", 1.0);
+  p.initial_channel_order = detail::num_or(req, "initial_channel_order", 1.0);
+  p.flood_cycles = static_cast<std::size_t>(std::max(1.0, detail::num_or(req, "flood_cycles", 12.0)));
+  const auto rep = urban::alluvial_morphodynamic_reentry::evaluate(p);
+  const auto& c = rep.core;
+  Json::Array e_xs, g_ys, h_ys, a_ys, cyc_xs, cyc_h, cyc_a;
+  for (const auto& pt : c.energy_sweep) {
+    e_xs.emplace_back(pt.e_cyc);
+    g_ys.emplace_back(pt.goldilocks_factor);
+    h_ys.emplace_back(pt.helix_complexity);
+    a_ys.emplace_back(pt.archive_complexity);
+  }
+  for (std::size_t k = 0; k < c.cycle_helix.size(); ++k) {
+    cyc_xs.emplace_back(static_cast<double>(k));
+    cyc_h.emplace_back(c.cycle_helix[k]);
+    cyc_a.emplace_back(c.cycle_archive[k]);
+  }
+  return Json::object({
+      {"op", "alluvial-morphodynamic-reentry"},
+      {"structural_persistence_gain", rep.structural_persistence_gain},
+      {"optimal_flood_energy", rep.optimal_flood_energy},
+      {"flood_cycle_energy", p.flood_cycle_energy},
+      {"in_goldilocks_band", c.in_goldilocks_band},
+      {"anti_arrest_active", c.anti_arrest_active},
+      {"remelt_erased", c.remelt_erased},
+      {"goldilocks_factor", c.goldilocks_factor},
+      {"effective_coupling_g", c.effective_coupling_g},
+      {"growth_factor_lambda", c.growth_factor_lambda},
+      {"anti_arrest_margin", c.anti_arrest_margin},
+      {"passive_archive_ceiling", c.passive_archive_ceiling},
+      {"passive_archive_cn", c.passive_archive_cn},
+      {"helix_complexity_cn", c.helix_complexity_cn},
+      {"remelt_complexity_cn", c.remelt_complexity_cn},
+      {"expansion_ratio", c.expansion_ratio},
+      {"e_sweep", Json(std::move(e_xs))},
+      {"goldilocks_sweep", Json(std::move(g_ys))},
+      {"helix_sweep", Json(std::move(h_ys))},
+      {"archive_sweep", Json(std::move(a_ys))},
+      {"cycle_xs", Json(std::move(cyc_xs))},
+      {"cycle_helix", Json(std::move(cyc_h))},
+      {"cycle_archive", Json(std::move(cyc_a))},
+  });
+}
+
+inline Json op_cyclic_landscape_holonomy(const Json& req) {
+  urban::cyclic_landscape_holonomy::SeasonalHolonomyConfig p{};
+  p.thermal_forcing_amp = detail::num_or(req, "thermal_forcing_amp", 1.25);
+  p.moisture_forcing_amp = detail::num_or(req, "moisture_forcing_amp", 0.95);
+  p.monsoon_phase_lag_rad = detail::num_or(req, "monsoon_phase_lag_rad", 0.30);
+  p.soil_curvature_omega = detail::num_or(req, "soil_curvature_omega", 0.20);
+  p.geomorphic_backreaction = detail::num_or(req, "geomorphic_backreaction", 0.10);
+  p.wet_season_op = detail::num_or(req, "wet_season_op", 0.70);
+  p.freeze_season_op = detail::num_or(req, "freeze_season_op", 0.85);
+  p.years = static_cast<std::size_t>(std::max(1.0, detail::num_or(req, "years", 10.0)));
+  const auto rep = urban::cyclic_landscape_holonomy::evaluate(p);
+  const auto& c = rep.core;
+  Json::Array cyc_xs, lin_ys, back_ys, d_xs, area_ys, ph_ys;
+  for (std::size_t k = 0; k < c.cycle_psi_linear.size(); ++k) {
+    cyc_xs.emplace_back(static_cast<double>(k));
+    lin_ys.emplace_back(c.cycle_psi_linear[k]);
+    back_ys.emplace_back(c.cycle_psi_backreacted[k]);
+  }
+  for (const auto& pt : c.delta_sweep) {
+    d_xs.emplace_back(pt.delta_rad);
+    area_ys.emplace_back(pt.loop_area);
+    ph_ys.emplace_back(pt.single_cycle_phase);
+  }
+  return Json::object({
+      {"op", "cyclic-landscape-holonomy"},
+      {"monsoon_phase_lag_rad", p.monsoon_phase_lag_rad},
+      {"net_chiral_ratchet_drift", rep.net_chiral_ratchet_drift},
+      {"hysteresis_commutator", rep.hysteresis_commutator},
+      {"enclosed_area", c.enclosed_area},
+      {"chiral_reversed_area", c.chiral_reversed_area},
+      {"single_cycle_phase", c.single_cycle_phase},
+      {"linear_accumulated_phase", c.linear_accumulated_phase},
+      {"backreacted_psi_n", c.backreacted_psi_n},
+      {"backreaction_amplification", c.backreaction_amplification},
+      {"commutator_frobenius_norm", c.commutator_frobenius_norm},
+      {"scallop_trapped", c.scallop_trapped},
+      {"cycle_xs", Json(std::move(cyc_xs))},
+      {"cycle_psi_linear", Json(std::move(lin_ys))},
+      {"cycle_psi_backreacted", Json(std::move(back_ys))},
+      {"delta_xs", Json(std::move(d_xs))},
+      {"area_sweep", Json(std::move(area_ys))},
+      {"phase_sweep", Json(std::move(ph_ys))},
+  });
+}
+
+inline Json op_landscape_pareto_frontier(const Json& req) {
+  urban::landscape_pareto_frontier::LandscapePosetConfig p{};
+  p.bio_amplification = detail::num_or(req, "bio_amplification", 1.0);
+  p.tectonic_timescale = detail::num_or(req, "tectonic_timescale", 1.0);
+  p.dormancy_lift = detail::num_or(req, "dormancy_lift", 0.45);
+  p.weight_retention = detail::num_or(req, "weight_retention", 0.25);
+  p.weight_reentry = detail::num_or(req, "weight_reentry", 0.25);
+  p.weight_horizon = detail::num_or(req, "weight_horizon", 0.25);
+  p.weight_antiarrest = detail::num_or(req, "weight_antiarrest", 0.25);
+  const auto rep = urban::landscape_pareto_frontier::evaluate(p);
+  const auto& po = rep.poset;
+  Json::Array is_f, out_deg, in_deg, sc_arr;
+  for (std::size_t i = 0; i < po.item_count; ++i) {
+    is_f.emplace_back(static_cast<double>(po.is_frontier[i]));
+    out_deg.emplace_back(static_cast<double>(po.dominance_out_degree[i]));
+    in_deg.emplace_back(static_cast<double>(po.dominance_in_degree[i]));
+    sc_arr.emplace_back(po.linear_scalar_scores[i]);
+  }
+  return Json::object({
+      {"op", "landscape-pareto-frontier"},
+      {"item_count", static_cast<int>(po.item_count)},
+      {"frontier_count", static_cast<int>(po.frontier_count)},
+      {"dominated_count", static_cast<int>(po.dominated_count)},
+      {"strict_dominance_edges", static_cast<int>(po.strict_dominance_edges)},
+      {"hasse_cover_edges", static_cast<int>(po.hasse_cover_edges)},
+      {"incomparable_pairs", static_cast<int>(po.incomparable_pairs)},
+      {"frontier_internal_edges", static_cast<int>(po.frontier_internal_edges)},
+      {"mean_frontier_norm", po.mean_frontier_norm},
+      {"scalar_winner_index", static_cast<int>(rep.scalar_winner_index)},
+      {"scalar_winner_score", rep.scalar_winner_score},
+      {"pareto_missed_by_scalar", static_cast<int>(rep.pareto_missed_by_scalar)},
+      {"is_frontier", Json(std::move(is_f))},
+      {"dominance_out_degree", Json(std::move(out_deg))},
+      {"dominance_in_degree", Json(std::move(in_deg))},
+      {"linear_scalar_scores", Json(std::move(sc_arr))},
+  });
+}
+
+inline Json op_abiotic_escape_counterflow(const Json& req) {
+  economics::abiotic_escape_counterflow::SupplyCounterflowConfig p{};
+  p.macro_energy_throughput = detail::num_or(req, "macro_energy_throughput", 120.0);
+  p.tier_dissipation_alpha = detail::num_or(req, "tier_dissipation_alpha", 0.20);
+  p.supply_tiers = static_cast<std::size_t>(std::max(2.0, detail::num_or(req, "supply_tiers", 6.0)));
+  p.thermal_noise_scale = detail::num_or(req, "thermal_noise_scale", 1.0);
+  p.protocol_info_bits = detail::num_or(req, "protocol_info_bits", 5.0);
+  p.steering_efficiency = detail::num_or(req, "steering_efficiency", 0.30);
+  const auto rep = economics::abiotic_escape_counterflow::evaluate(p);
+  const auto& c = rep.core;
+  Json::Array tier_xs, ener_ys, lev_ys;
+  for (std::size_t k = 0; k < c.topdown_energy_cascade.size(); ++k) {
+    tier_xs.emplace_back(static_cast<double>(k));
+    ener_ys.emplace_back(c.topdown_energy_cascade[k]);
+    lev_ys.emplace_back(c.bottomup_leverage_profile[k]);
+  }
+  return Json::object({
+      {"op", "abiotic-escape-counterflow"},
+      {"thermodynamic_control_roi", rep.thermodynamic_control_roi},
+      {"landauer_cost", c.landauer_cost},
+      {"total_dissipated_energy", c.total_dissipated_energy},
+      {"residual_micro_energy", c.residual_micro_energy},
+      {"sagawa_ueda_work_bound", c.sagawa_ueda_work_bound},
+      {"generalized_entropy_prod", c.generalized_entropy_prod},
+      {"steered_macro_flux", c.steered_macro_flux},
+      {"causal_leverage_lambda", c.causal_leverage_lambda},
+      {"second_law_satisfied", c.second_law_satisfied},
+      {"counterflow_amplified", c.counterflow_amplified},
+      {"tier_xs", Json(std::move(tier_xs))},
+      {"topdown_energy_cascade", Json(std::move(ener_ys))},
+      {"bottomup_leverage_profile", Json(std::move(lev_ys))},
+  });
+}
+
+inline Json op_sheaf_nash_obstruction(const Json& req) {
+  economics::sheaf_nash_obstruction::CyclicMarketSheafConfig p{};
+  p.link_01 = detail::num_or(req, "link_01", 1.0);
+  p.link_12 = detail::num_or(req, "link_12", 1.0);
+  p.link_20 = detail::num_or(req, "link_20", -1.0);
+  p.stake_01 = detail::num_or(req, "stake_01", 1.2);
+  p.stake_12 = detail::num_or(req, "stake_12", 1.0);
+  p.stake_20 = detail::num_or(req, "stake_20", 1.5);
+  const auto rep = economics::sheaf_nash_obstruction::evaluate(p);
+  const auto& s = rep.sheaf;
+  Json::Array mu_xs, det_ys, lmin_ys, ev_arr;
+  for (const auto& pt : s.holonomy_sweep) {
+    mu_xs.emplace_back(pt.holonomy_mu);
+    det_ys.emplace_back(pt.det_laplacian);
+    lmin_ys.emplace_back(pt.lambda_min);
+  }
+  for (double e : s.eigenvalues) ev_arr.emplace_back(e);
+  return Json::object({
+      {"op", "sheaf-nash-obstruction"},
+      {"irreducible_frustration_energy", rep.irreducible_frustration_energy},
+      {"pure_nash_section_exists", rep.pure_nash_section_exists},
+      {"holonomy_mu", s.holonomy_mu},
+      {"det_laplacian", s.det_laplacian},
+      {"exact_det_formula", s.exact_det_formula},
+      {"trace_laplacian", s.trace_laplacian},
+      {"lambda_min", s.lambda_min},
+      {"lambda_mid", s.lambda_mid},
+      {"lambda_max", s.lambda_max},
+      {"h0_dim", s.h0_dim},
+      {"h1_obstruction", s.h1_obstruction},
+      {"eigenvalues", Json(std::move(ev_arr))},
+      {"mu_sweep", Json(std::move(mu_xs))},
+      {"det_sweep", Json(std::move(det_ys))},
+      {"lmin_sweep", Json(std::move(lmin_ys))},
+  });
+}
+
+inline Json op_hedonic_labor_housing_ot(const Json& req) {
+  economics::hedonic_labor_housing_ot::HedonicMarketConfig p{};
+  p.skill_low = detail::num_or(req, "skill_low", 1.0);
+  p.skill_mid = detail::num_or(req, "skill_mid", 2.0);
+  p.skill_high = detail::num_or(req, "skill_high", 3.5);
+  p.amenity_low = detail::num_or(req, "amenity_low", 1.0);
+  p.amenity_mid = detail::num_or(req, "amenity_mid", 2.2);
+  p.amenity_high = detail::num_or(req, "amenity_high", 4.0);
+  p.complementarity_gamma = detail::num_or(req, "complementarity_gamma", 1.5);
+  const auto rep = economics::hedonic_labor_housing_ot::evaluate(p);
+  const auto& o = rep.ot;
+  Json::Array u_arr, v_arr, perm_arr;
+  for (double x : o.dual_u) u_arr.emplace_back(x);
+  for (double x : o.dual_v) v_arr.emplace_back(x);
+  for (double x : o.permutation_surpluses) perm_arr.emplace_back(x);
+  return Json::object({
+      {"op", "hedonic-labor-housing-ot"},
+      {"sorting_efficiency_gain", rep.sorting_efficiency_gain},
+      {"pam_surplus", o.pam_surplus},
+      {"nam_surplus", o.nam_surplus},
+      {"random_surplus", o.random_surplus},
+      {"optimal_surplus", o.optimal_surplus},
+      {"exact_becker_spread", o.exact_becker_spread},
+      {"dual_surplus", o.dual_surplus},
+      {"duality_gap", o.duality_gap},
+      {"wage_spread_u3_u1", o.wage_spread_u3_u1},
+      {"dual_u", Json(std::move(u_arr))},
+      {"dual_v", Json(std::move(v_arr))},
+      {"permutation_surpluses", Json(std::move(perm_arr))},
+  });
+}
+
+inline Json op_finite_time_policy_jump_ot(const Json& req) {
+  economics::finite_time_policy_jump_ot::PolicyTransitionConfig p{};
+  p.adjustment_stiffness = detail::num_or(req, "adjustment_stiffness", 2.0);
+  p.market_friction = detail::num_or(req, "market_friction", 1.5);
+  p.policy_shift = detail::num_or(req, "policy_shift", 3.0);
+  p.transition_horizon = detail::num_or(req, "transition_horizon", 2.0);
+  const auto rep = economics::finite_time_policy_jump_ot::evaluate(p);
+  const auto& o = rep.ot;
+  Json::Array t_xs, wopt_ys, wlin_ys, wq_ys;
+  for (const auto& pt : o.tau_sweep) {
+    t_xs.emplace_back(pt.tau);
+    wopt_ys.emplace_back(pt.w_opt);
+    wlin_ys.emplace_back(pt.w_linear);
+    wq_ys.emplace_back(pt.w_quench);
+  }
+  return Json::object({
+      {"op", "finite-time-policy-jump-ot"},
+      {"initial_shock_fraction", rep.initial_shock_fraction},
+      {"transition_cost_reduction_pct", rep.transition_cost_reduction_pct},
+      {"relaxation_rate", o.relaxation_rate},
+      {"dimensionless_tau", o.dimensionless_tau},
+      {"endpoint_jump", o.endpoint_jump},
+      {"w_opt", o.w_opt},
+      {"w_linear", o.w_linear},
+      {"w_quench", o.w_quench},
+      {"w_asymptotic_bb", o.w_asymptotic_bb},
+      {"savings_vs_linear", o.savings_vs_linear},
+      {"tau_sweep", Json(std::move(t_xs))},
+      {"w_opt_sweep", Json(std::move(wopt_ys))},
+      {"w_linear_sweep", Json(std::move(wlin_ys))},
+      {"w_quench_sweep", Json(std::move(wq_ys))},
+  });
+}
+
+inline Json op_street_branching_fusion_opt(const Json& req) {
+  urban::street_branching_fusion_opt::StreetMorphoConfig p{};
+  p.district_spokes = static_cast<std::size_t>(std::max(4.0, detail::num_or(req, "district_spokes", 12.0)));
+  p.district_radius_km = detail::num_or(req, "district_radius_km", 5.0);
+  p.ring_fusion_ratio = detail::num_or(req, "ring_fusion_ratio", 0.5);
+  p.construction_cost_weight = detail::num_or(req, "construction_cost_weight", 0.45);
+  p.loop_resilience_value = detail::num_or(req, "loop_resilience_value", 0.22);
+  const auto rep = urban::street_branching_fusion_opt::evaluate(p);
+  const auto& m = rep.morpho;
+  Json::Array phi_xs, wire_ys, path_ys, cost_ys;
+  for (const auto& pt : m.phi_sweep) {
+    phi_xs.emplace_back(pt.phi);
+    wire_ys.emplace_back(pt.norm_wiring);
+    path_ys.emplace_back(pt.norm_path);
+    cost_ys.emplace_back(pt.composite_cost);
+  }
+  return Json::object({
+      {"op", "street-branching-fusion-opt"},
+      {"ring_fusion_ratio", p.ring_fusion_ratio},
+      {"detour_savings_pct", rep.detour_savings_pct},
+      {"chord_length", m.chord_length},
+      {"tree_wiring_length", m.tree_wiring_length},
+      {"fused_wiring_length", m.fused_wiring_length},
+      {"tree_mean_distance", m.tree_mean_distance},
+      {"wheel_mean_distance", m.wheel_mean_distance},
+      {"effective_mean_distance", m.effective_mean_distance},
+      {"norm_wiring_cost", m.norm_wiring_cost},
+      {"norm_transport_cost", m.norm_transport_cost},
+      {"fault_resilience", m.fault_resilience},
+      {"betti_1_loops", m.betti_1_loops},
+      {"composite_cost", m.composite_cost},
+      {"optimal_phi", m.optimal_phi},
+      {"phi_sweep", Json(std::move(phi_xs))},
+      {"wire_sweep", Json(std::move(wire_ys))},
+      {"path_sweep", Json(std::move(path_ys))},
+      {"cost_sweep", Json(std::move(cost_ys))},
+  });
+}
+
+inline Json op_turing_urban_zoning_spots(const Json& req) {
+  urban::turing_urban_zoning_spots::ZoningTuringConfig p{};
+  p.agglomeration_a = detail::num_or(req, "agglomeration_a", 1.0);
+  p.rent_crowding_b = detail::num_or(req, "rent_crowding_b", -2.0);
+  p.demand_pressure_c = detail::num_or(req, "demand_pressure_c", 1.5);
+  p.rent_decay_d = detail::num_or(req, "rent_decay_d", -2.2);
+  p.firm_mobility_du = detail::num_or(req, "firm_mobility_du", 1.0);
+  p.rent_spillover_dv = detail::num_or(req, "rent_spillover_dv", 12.0);
+  const auto rep = urban::turing_urban_zoning_spots::evaluate(p);
+  const auto& c = rep.core;
+  Json::Array k_xs, det_ys, re_ys;
+  for (const auto& pt : c.dispersion_curve) {
+    k_xs.emplace_back(pt.k);
+    det_ys.emplace_back(pt.det_jk);
+    re_ys.emplace_back(pt.max_growth_re);
+  }
+  return Json::object({
+      {"op", "turing-urban-zoning-spots"},
+      {"district_spacing_km", rep.district_spacing_km},
+      {"instability_margin", rep.instability_margin},
+      {"trace_j", c.trace_j},
+      {"det_j", c.det_j},
+      {"homogeneous_stable", c.homogeneous_stable},
+      {"diffusivity_ratio", c.diffusivity_ratio},
+      {"critical_ratio_dc", c.critical_ratio_dc},
+      {"turing_unstable", c.turing_unstable},
+      {"critical_k2", c.critical_k2},
+      {"critical_k", c.critical_k},
+      {"critical_wavelength", c.critical_wavelength},
+      {"min_det_jk", c.min_det_jk},
+      {"max_growth_rate", c.max_growth_rate},
+      {"k_sweep", Json(std::move(k_xs))},
+      {"det_jk_sweep", Json(std::move(det_ys))},
+      {"growth_re_sweep", Json(std::move(re_ys))},
+  });
+}
+
+inline Json op_evolutionary_ess_market_shares(const Json& req) {
+  economics::evolutionary_ess_market_shares::MarketESSConfig p{};
+  p.monopoly_prize_v = detail::num_or(req, "monopoly_prize_v", 4.0);
+  p.price_war_cost_c = detail::num_or(req, "price_war_cost_c", 10.0);
+  p.initial_aggressive_share = detail::num_or(req, "initial_aggressive_share", 0.15);
+  p.time_horizon = detail::num_or(req, "time_horizon", 6.0);
+  const auto rep = economics::evolutionary_ess_market_shares::evaluate(p);
+  const auto& c = rep.core;
+  Json::Array t_xs, p_ys, kl_ys;
+  for (const auto& pt : c.trajectory) {
+    t_xs.emplace_back(pt.t);
+    p_ys.emplace_back(pt.p_hawk);
+    kl_ys.emplace_back(pt.kl_lyapunov);
+  }
+  return Json::object({
+      {"op", "evolutionary-ess-market-shares"},
+      {"convergence_gap", rep.convergence_gap},
+      {"ess_hawk_share", c.ess_hawk_share},
+      {"ess_mean_payoff", c.ess_mean_payoff},
+      {"initial_kl", c.initial_kl},
+      {"final_kl", c.final_kl},
+      {"final_hawk_share", c.final_hawk_share},
+      {"exact_dkl_dt_0", c.exact_dkl_dt_0},
+      {"rps_conserved_volume", c.rps_conserved_volume},
+      {"interior_ess", c.interior_ess},
+      {"t_sweep", Json(std::move(t_xs))},
+      {"hawk_sweep", Json(std::move(p_ys))},
+      {"kl_sweep", Json(std::move(kl_ys))},
+  });
+}
+
+inline Json op_f_divergence_ambiguity_pricing(const Json& req) {
+  economics::f_divergence_ambiguity_pricing::AmbiguityPricingConfig p{};
+  p.stress_shift = detail::num_or(req, "stress_shift", 0.20);
+  p.risk_aversion_theta = detail::num_or(req, "risk_aversion_theta", 2.0);
+  p.crash_loss = detail::num_or(req, "crash_loss", 10.0);
+  const auto rep = economics::f_divergence_ambiguity_pricing::evaluate(p);
+  const auto& d = rep.div;
+  Json::Array a_xs, tv_ys, h2_ys, kl_ys, c2_ys;
+  for (const auto& pt : d.mixture_sweep) {
+    a_xs.emplace_back(pt.alpha);
+    tv_ys.emplace_back(pt.tv);
+    h2_ys.emplace_back(pt.hellinger_sq);
+    kl_ys.emplace_back(pt.kl);
+    c2_ys.emplace_back(pt.chi2);
+  }
+  return Json::object({
+      {"op", "f-divergence-ambiguity-pricing"},
+      {"robust_kl_penalty", rep.robust_kl_penalty},
+      {"robust_chi2_penalty", rep.robust_chi2_penalty},
+      {"tv", d.tv},
+      {"hellinger_sq", d.hellinger_sq},
+      {"kl_primal", d.kl_primal},
+      {"kl_variational_dual", d.kl_variational_dual},
+      {"chi2_primal", d.chi2_primal},
+      {"chi2_variational_dual", d.chi2_variational_dual},
+      {"pinsker_lower", d.pinsker_lower},
+      {"log_chi2_upper", d.log_chi2_upper},
+      {"lecam_upper_tv", d.lecam_upper_tv},
+      {"max_duality_gap", d.max_duality_gap},
+      {"all_inequalities_hold", d.all_inequalities_hold},
+      {"alpha_sweep", Json(std::move(a_xs))},
+      {"tv_sweep", Json(std::move(tv_ys))},
+      {"h2_sweep", Json(std::move(h2_ys))},
+      {"kl_sweep", Json(std::move(kl_ys))},
+      {"chi2_sweep", Json(std::move(c2_ys))},
+  });
+}
+
+inline Json op_krugman_new_econ_geography(const Json& req) {
+  urban::krugman_new_econ_geography::CorePeripheryCityConfig p{};
+  p.variety_elasticity_sigma = detail::num_or(req, "variety_elasticity_sigma", 5.0);
+  p.urban_mfg_share_mu = detail::num_or(req, "urban_mfg_share_mu", 0.40);
+  p.trade_freeness_phi = detail::num_or(req, "trade_freeness_phi", 0.65);
+  const auto rep = urban::krugman_new_econ_geography::evaluate(p);
+  const auto& c = rep.cp;
+  Json::Array phi_xs, rw_ys, sl_ys;
+  for (const auto& pt : c.tomahawk_sweep) {
+    phi_xs.emplace_back(pt.phi);
+    rw_ys.emplace_back(pt.real_wage_ratio_at_core);
+    sl_ys.emplace_back(pt.sym_slope_dlogw);
+  }
+  return Json::object({
+      {"op", "krugman-new-econ-geography"},
+      {"trade_freeness_phi", p.trade_freeness_phi},
+      {"regime_code", rep.regime_code},
+      {"no_black_hole_holds", c.no_black_hole_holds},
+      {"break_point_phi_b", c.break_point_phi_b},
+      {"sustain_point_phi_s", c.sustain_point_phi_s},
+      {"hysteresis_width", c.hysteresis_width},
+      {"real_wage_ratio_at_core", c.real_wage_ratio_at_core},
+      {"sym_stability_slope", c.sym_stability_slope},
+      {"core_sustainable", c.core_sustainable},
+      {"dispersion_stable", c.dispersion_stable},
+      {"in_tomahawk_hysteresis", c.in_tomahawk_hysteresis},
+      {"implied_iceberg_tau", c.implied_iceberg_tau},
+      {"phi_sweep", Json(std::move(phi_xs))},
+      {"core_wage_sweep", Json(std::move(rw_ys))},
+      {"sym_slope_sweep", Json(std::move(sl_ys))},
+  });
+}
+
+inline Json op_heat_kernel_district_signature(const Json& req) {
+  urban::heat_kernel_district_signature::DistrictHKSConfig p{};
+  p.stations_n = static_cast<std::size_t>(std::max(4.0, detail::num_or(req, "stations_n", 12.0)));
+  p.diffusion_scale_t = detail::num_or(req, "diffusion_scale_t", 0.45);
+  const auto rep = urban::heat_kernel_district_signature::evaluate(p);
+  const auto& h = rep.hks;
+  Json::Array t_xs, hub_ys, leaf_ys, cyc_ys;
+  for (const auto& pt : h.time_sweep) {
+    t_xs.emplace_back(pt.t);
+    hub_ys.emplace_back(pt.hks_hub);
+    leaf_ys.emplace_back(pt.hks_leaf);
+    cyc_ys.emplace_back(pt.hks_cycle);
+  }
+  return Json::object({
+      {"op", "heat-kernel-district-signature"},
+      {"diffusion_scale_t", p.diffusion_scale_t},
+      {"hub_centrality_contrast", rep.hub_centrality_contrast},
+      {"hks_star_hub", h.hks_star_hub},
+      {"hks_star_leaf", h.hks_star_leaf},
+      {"hks_cycle_node", h.hks_cycle_node},
+      {"star_heat_trace", h.star_heat_trace},
+      {"cycle_heat_trace", h.cycle_heat_trace},
+      {"trace_identity_error", h.trace_identity_error},
+      {"diffusion_dist_sq_hub_leaf", h.diffusion_dist_sq_hub_leaf},
+      {"hub_diffusion_advantage", h.hub_diffusion_advantage},
+      {"t_sweep", Json(std::move(t_xs))},
+      {"hub_sweep", Json(std::move(hub_ys))},
+      {"leaf_sweep", Json(std::move(leaf_ys))},
+      {"cycle_sweep", Json(std::move(cyc_ys))},
+  });
+}
+
+inline Json op_tullock_rent_seeking_dissipation(const Json& req) {
+  economics::tullock_rent_seeking_dissipation::LobbyingContestConfig p{};
+  p.lobby_firms = static_cast<std::size_t>(std::max(2.0, detail::num_or(req, "lobby_firms", 5.0)));
+  p.license_rent = detail::num_or(req, "license_rent", 100.0);
+  p.lobbying_sensitivity_r = detail::num_or(req, "lobbying_sensitivity_r", 1.0);
+  p.incumbent_val = detail::num_or(req, "incumbent_val", 140.0);
+  p.entrant_val = detail::num_or(req, "entrant_val", 70.0);
+  const auto rep = economics::tullock_rent_seeking_dissipation::evaluate(p);
+  const auto& c = rep.contest;
+  Json::Array r_xs, dr_ys, sp_ys;
+  for (const auto& pt : c.r_sweep) {
+    r_xs.emplace_back(pt.r);
+    dr_ys.emplace_back(pt.dissipation_ratio);
+    sp_ys.emplace_back(pt.net_player_surplus);
+  }
+  return Json::object({
+      {"op", "tullock-rent-seeking-dissipation"},
+      {"social_waste_pct", rep.social_waste_pct},
+      {"r_max_pure_nash", c.r_max_pure_nash},
+      {"effective_r", c.effective_r},
+      {"individual_effort", c.individual_effort},
+      {"total_dissipation", c.total_dissipation},
+      {"dissipation_ratio", c.dissipation_ratio},
+      {"per_player_surplus", c.per_player_surplus},
+      {"total_net_surplus", c.total_net_surplus},
+      {"asym_x1", c.asym_x1},
+      {"asym_x2", c.asym_x2},
+      {"asym_p1", c.asym_p1},
+      {"asym_total_dissipation", c.asym_total_dissipation},
+      {"r_sweep", Json(std::move(r_xs))},
+      {"dissipation_sweep", Json(std::move(dr_ys))},
+      {"surplus_sweep", Json(std::move(sp_ys))},
+  });
+}
+
+inline Json op_james_stein_portfolio_shrinkage(const Json& req) {
+  economics::james_stein_portfolio_shrinkage::PortfolioShrinkageConfig p{};
+  p.num_assets_p = static_cast<std::size_t>(std::max(3.0, detail::num_or(req, "num_assets_p", 10.0)));
+  p.estimation_sigma = detail::num_or(req, "estimation_sigma", 1.0);
+  p.true_alpha_norm = detail::num_or(req, "true_alpha_norm", 2.0);
+  p.sample_alpha_norm = detail::num_or(req, "sample_alpha_norm", 3.5);
+  const auto rep = economics::james_stein_portfolio_shrinkage::evaluate(p);
+  const auto& s = rep.stein;
+  Json::Array tn_xs, mle_ys, js_ys;
+  for (const auto& pt : s.risk_curve) {
+    tn_xs.emplace_back(pt.theta_norm);
+    mle_ys.emplace_back(pt.risk_mle);
+    js_ys.emplace_back(pt.risk_js);
+  }
+  return Json::object({
+      {"op", "james-stein-portfolio-shrinkage"},
+      {"true_alpha_norm", p.true_alpha_norm},
+      {"mse_reduction_pct", rep.mse_reduction_pct},
+      {"risk_mle", s.risk_mle},
+      {"risk_js_exact", s.risk_js_exact},
+      {"risk_js_at_zero", s.risk_js_at_zero},
+      {"risk_saving", s.risk_saving},
+      {"shrinkage_factor", s.shrinkage_factor},
+      {"positive_part_factor", s.positive_part_factor},
+      {"sure_estimate", s.sure_estimate},
+      {"strictly_dominates_mle", s.strictly_dominates_mle},
+      {"theta_sweep", Json(std::move(tn_xs))},
+      {"risk_mle_sweep", Json(std::move(mle_ys))},
+      {"risk_js_sweep", Json(std::move(js_ys))},
+  });
+}
+
+inline Json op_civic_jury_aggregation_bounds(const Json& req) {
+  urban::civic_jury_aggregation_bounds::CivicJuryConfig p{};
+  p.assembly_half_m = static_cast<std::size_t>(std::max(1.0, detail::num_or(req, "assembly_half_m", 6.0)));
+  p.citizen_signal_p = detail::num_or(req, "citizen_signal_p", 0.62);
+  p.media_correlation_rho = detail::num_or(req, "media_correlation_rho", 0.18);
+  const auto rep = urban::civic_jury_aggregation_bounds::evaluate(p);
+  const auto& j = rep.jury;
+  Json::Array n_xs, ind_ys, cor_ys;
+  for (const auto& pt : j.jury_curve) {
+    n_xs.emplace_back(static_cast<double>(pt.n_voters));
+    ind_ys.emplace_back(pt.indep_accuracy);
+    cor_ys.emplace_back(pt.corr_accuracy);
+  }
+  return Json::object({
+      {"op", "civic-jury-aggregation-bounds"},
+      {"correlation_accuracy_loss", rep.correlation_accuracy_loss},
+      {"jury_size_n", static_cast<int>(j.jury_size_n)},
+      {"indep_majority_accuracy", j.indep_majority_accuracy},
+      {"complement_accuracy", j.complement_accuracy},
+      {"next_step_increment", j.next_step_increment},
+      {"exact_increment_formula", j.exact_increment_formula},
+      {"correlated_accuracy", j.correlated_accuracy},
+      {"correlation_ceiling", j.correlation_ceiling},
+      {"wisdom_of_crowds_active", j.wisdom_of_crowds_active},
+      {"n_sweep", Json(std::move(n_xs))},
+      {"indep_sweep", Json(std::move(ind_ys))},
+      {"corr_sweep", Json(std::move(cor_ys))},
+  });
+}
+
 inline Json answer(const Json& req) {
   const std::string op = detail::str_or(req, "op", "");
   if (op == "rosetta-generativity") return op_rosetta_generativity(req);
@@ -7756,6 +8354,22 @@ inline Json answer(const Json& req) {
   if (op == "smart-grid-kuramoto-sync") return op_smart_grid_kuramoto_sync(req);
   if (op == "distributional-js-regime-distance") return op_distributional_js_regime_distance(req);
   if (op == "pivotal-public-park-mechanism") return op_pivotal_public_park_mechanism(req);
+  if (op == "alluvial-morphodynamic-reentry") return op_alluvial_morphodynamic_reentry(req);
+  if (op == "cyclic-landscape-holonomy") return op_cyclic_landscape_holonomy(req);
+  if (op == "landscape-pareto-frontier") return op_landscape_pareto_frontier(req);
+  if (op == "abiotic-escape-counterflow") return op_abiotic_escape_counterflow(req);
+  if (op == "sheaf-nash-obstruction") return op_sheaf_nash_obstruction(req);
+  if (op == "hedonic-labor-housing-ot") return op_hedonic_labor_housing_ot(req);
+  if (op == "finite-time-policy-jump-ot") return op_finite_time_policy_jump_ot(req);
+  if (op == "street-branching-fusion-opt") return op_street_branching_fusion_opt(req);
+  if (op == "turing-urban-zoning-spots") return op_turing_urban_zoning_spots(req);
+  if (op == "evolutionary-ess-market-shares") return op_evolutionary_ess_market_shares(req);
+  if (op == "f-divergence-ambiguity-pricing") return op_f_divergence_ambiguity_pricing(req);
+  if (op == "krugman-new-econ-geography") return op_krugman_new_econ_geography(req);
+  if (op == "heat-kernel-district-signature") return op_heat_kernel_district_signature(req);
+  if (op == "tullock-rent-seeking-dissipation") return op_tullock_rent_seeking_dissipation(req);
+  if (op == "james-stein-portfolio-shrinkage") return op_james_stein_portfolio_shrinkage(req);
+  if (op == "civic-jury-aggregation-bounds") return op_civic_jury_aggregation_bounds(req);
   throw std::invalid_argument("science::meta_foundations: unknown op '" + op + "'");
 }
 

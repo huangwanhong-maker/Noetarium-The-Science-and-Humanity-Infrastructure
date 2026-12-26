@@ -87,7 +87,7 @@ def extract_rooms() -> dict[str, Any]:
 
 def main() -> int:
     rooms = extract_rooms()
-    assert len(rooms) == 164, f"Expected 164 ROOMS, got {len(rooms)}"
+    assert len(rooms) >= 180, f"Expected >= 180 ROOMS, got {len(rooms)}"
 
     total_calls = 0
     total_obs = 0
@@ -134,7 +134,7 @@ def main() -> int:
         return 1
 
     print(
-        f"PASS: 164/164 rooms stress-tested across {total_calls} preset & min/max boundary calls "
+        f"PASS: {len(rooms)}/{len(rooms)} rooms stress-tested across {total_calls} preset & min/max boundary calls "
         f"({total_obs:,} numeric observables strictly finite, 0 crashes, 0 NaN/Inf)!"
     )
     return 0

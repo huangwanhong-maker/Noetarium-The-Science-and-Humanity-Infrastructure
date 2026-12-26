@@ -195,6 +195,22 @@ def main() -> int:
             ("/api/smart-grid-kuramoto-sync", {"line_susceptance_K": 3.0, "power_imbalance_omega": 1.0}),
             ("/api/distributional-js-regime-distance", {"regime_shift_lam": 0.80}),
             ("/api/pivotal-public-park-mechanism", {"park_cost_C": 100.0, "district0_val": 45.0, "district1_val": 30.0, "district2_val": 20.0, "district3_val": 15.0}),
+            ("/api/alluvial-morphodynamic-reentry", {"sediment_retention": 0.74, "levee_feedback_kappa": 0.52, "flood_cycle_energy": 3.0}),
+            ("/api/cyclic-landscape-holonomy", {"thermal_forcing_amp": 1.25, "moisture_forcing_amp": 0.95, "monsoon_phase_lag_rad": 0.30}),
+            ("/api/landscape-pareto-frontier", {"bio_amplification": 1.0, "tectonic_timescale": 1.0, "dormancy_lift": 0.45}),
+            ("/api/abiotic-escape-counterflow", {"macro_energy_throughput": 120.0, "tier_dissipation_alpha": 0.20, "protocol_info_bits": 5.0}),
+            ("/api/sheaf-nash-obstruction", {"link_01": 1.0, "link_12": 1.0, "link_20": -1.0}),
+            ("/api/hedonic-labor-housing-ot", {"complementarity_gamma": 1.5}),
+            ("/api/finite-time-policy-jump-ot", {"adjustment_stiffness": 2.0, "market_friction": 1.5, "policy_shift": 3.0, "transition_horizon": 2.0}),
+            ("/api/street-branching-fusion-opt", {"district_spokes": 12, "ring_fusion_ratio": 0.5}),
+            ("/api/turing-urban-zoning-spots", {"firm_mobility_du": 1.0, "rent_spillover_dv": 12.0}),
+            ("/api/evolutionary-ess-market-shares", {"monopoly_prize_v": 4.0, "price_war_cost_c": 10.0, "initial_aggressive_share": 0.15}),
+            ("/api/f-divergence-ambiguity-pricing", {"stress_shift": 0.20, "risk_aversion_theta": 2.0}),
+            ("/api/krugman-new-econ-geography", {"variety_elasticity_sigma": 5.0, "urban_mfg_share_mu": 0.40, "trade_freeness_phi": 0.65}),
+            ("/api/heat-kernel-district-signature", {"stations_n": 12, "diffusion_scale_t": 0.45}),
+            ("/api/tullock-rent-seeking-dissipation", {"lobby_firms": 5, "license_rent": 100.0, "lobbying_sensitivity_r": 1.0}),
+            ("/api/james-stein-portfolio-shrinkage", {"num_assets_p": 10, "estimation_sigma": 1.0, "true_alpha_norm": 2.0}),
+            ("/api/civic-jury-aggregation-bounds", {"assembly_half_m": 6, "citizen_signal_p": 0.62, "media_correlation_rho": 0.18}),
         ]:
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}{ep}",
@@ -213,7 +229,7 @@ def main() -> int:
         )
         seal = json.loads(urllib.request.urlopen(seal_req).read())
         assert seal["ok"] is True and len(seal["sha256"]) == 64
-        print("Meta-Foundations Workbench E2E verification PASSED (164 endpoints + zero-CDN + SHA-256 seal).")
+        print("Meta-Foundations Workbench E2E verification PASSED (180 endpoints + zero-CDN + SHA-256 seal).")
         return 0
     finally:
         srv.terminate()

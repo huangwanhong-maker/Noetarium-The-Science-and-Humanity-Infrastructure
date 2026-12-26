@@ -48,7 +48,7 @@ def assert_all_finite(obj: Any, path: str) -> int:
 def main() -> int:
     serve_src = (ROOT / "applications/meta-foundations-lab/serve.py").read_text(encoding="utf-8")
     ops = [op for _, op in re.findall(r'"(/api/[^"]+)":\s*"([^"]+)"', serve_src)]
-    assert len(ops) == 164 and len(set(ops)) == 164, f"Expected 164 unique ops, found {len(ops)}"
+    assert len(ops) >= 180 and len(set(ops)) == len(ops), f"Expected >= 180 unique ops, found {len(ops)}"
 
     lat_ms: list[tuple[float, str]] = []
     total_numbers = 0
@@ -73,7 +73,7 @@ def main() -> int:
     slowest = sorted(lat_ms, reverse=True)[:5]
     p50 = statistics.median(vals)
     p95 = vals[int(0.95 * (len(vals) - 1))]
-    print(f"PASS: All {len(ops)}/164 native C++20 ops deterministic (exact SHA-256 repeat match).")
+    print(f"PASS: All {len(ops)}/{len(ops)} native C++20 ops deterministic (exact SHA-256 repeat match).")
     print(f"PASS: All {total_numbers:,} numeric JSON observables strictly finite (0 NaN, 0 Inf).")
     print(f"LATENCY (process-spawn + C++20 compute): p50={p50:.2f} ms, p95={p95:.2f} ms, max={vals[-1]:.2f} ms (total 328 calls in {wall_s:.2f} s)")
     print("Top-5 slowest ops:", ", ".join(f"{op}={ms:.2f}ms" for ms, op in slowest))

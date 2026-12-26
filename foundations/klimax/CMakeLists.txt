@@ -227,3 +227,11 @@ klimax_module(brusselator_hopf_bifurcation)
 klimax_module(swift_hohenberg_pattern)
 
 klimax_module(feynman_kac_black_scholes)
+
+klimax_module(constitutive_reentry_helix)
+
+klimax_module(schmiedl_seifert_jump_ot)
+
+klimax_module(turing_reaction_diffusion)
+
+klimax_module(krugman_core_periphery)

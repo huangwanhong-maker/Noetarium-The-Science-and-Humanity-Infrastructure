@@ -2480,6 +2480,244 @@ const ROOMS = {
       { key: "district0_val", label: "District 0 Valuation v0", min: 10.0, max: 70.0, step: 5.0 },
     ],
   },
+  reentryhelix: {
+    title: "165. Life-Morphic Constitutive Re-Entry Helix & Anti-Arrest",
+    note: "Models non-erasing constitutive re-entry (Dn -> Sn -> Dn+1) inside the Goldilocks energy band E_act < E_cyc < E_erase, contrasting super-critical helical state-space expansion against passive crystalline archives and thermal remelt erasure.",
+    endpoint: "/api/alluvial-morphodynamic-reentry",
+    defaults: { sediment_retention: 0.74, levee_feedback_kappa: 0.52, flood_cycle_energy: 3.0, flood_cycles: 12 },
+    presets: [
+      { label: "Goldilocks Anti-Arrest Helix (E=3.0)", values: { sediment_retention: 0.74, levee_feedback_kappa: 0.52, flood_cycle_energy: 3.0, flood_cycles: 12 } },
+      { label: "Remelt Avulsion Erasure (E=5.4)", values: { sediment_retention: 0.74, levee_feedback_kappa: 0.52, flood_cycle_energy: 5.4, flood_cycles: 12 } },
+    ],
+    controls: [
+      { key: "flood_cycle_energy", label: "Cyclic Driving Energy E_cyc", min: 0.5, max: 6.0, step: 0.1 },
+      { key: "levee_feedback_kappa", label: "Constitutive Coupling kappa", min: 0.0, max: 0.9, step: 0.04 },
+      { key: "sediment_retention", label: "Memory Retention rho", min: 0.3, max: 0.9, step: 0.02 },
+    ],
+  },
+  cyclicholonomy: {
+    title: "166. Geo-Scallop Cyclic Holonomy & State-Dependent Connection",
+    note: "Computes exact enclosed driving-loop area A = pi*A1*A2*cos(delta), chiral orientation reversal, state-dependent back-reacting holonomy Psi_n, and non-Abelian seasonal commutator norm ||[X,Y]||_F defeating Fourier triviality traps.",
+    endpoint: "/api/cyclic-landscape-holonomy",
+    defaults: { thermal_forcing_amp: 1.25, moisture_forcing_amp: 0.95, monsoon_phase_lag_rad: 0.30, geomorphic_backreaction: 0.10, years: 10 },
+    presets: [
+      { label: "Back-Reacting Seasonal Holonomy", values: { thermal_forcing_amp: 1.25, moisture_forcing_amp: 0.95, monsoon_phase_lag_rad: 0.30, geomorphic_backreaction: 0.10, years: 10 } },
+      { label: "Geo-Scallop Degenerate Trap (delta=pi/2)", values: { thermal_forcing_amp: 1.25, moisture_forcing_amp: 0.95, monsoon_phase_lag_rad: 1.57, geomorphic_backreaction: 0.10, years: 10 } },
+    ],
+    controls: [
+      { key: "monsoon_phase_lag_rad", label: "Phase Lag delta (rad)", min: -3.14, max: 3.14, step: 0.07 },
+      { key: "geomorphic_backreaction", label: "Back-Reaction beta", min: -0.15, max: 0.25, step: 0.02 },
+      { key: "moisture_forcing_amp", label: "Second Drive Amp A2", min: 0.0, max: 2.0, step: 0.05 },
+    ],
+  },
+  paretohasse: {
+    title: "167. Multi-Criteria Pareto Hasse Poset & Scalarization Gap",
+    note: "Computes exact 4-objective Pareto dominance, Hasse cover reduction, incomparable pair count, and antichain certification across 8 geographical regimes (B0, M1-M6, M8), showing why single linear weights miss frontier diversity.",
+    endpoint: "/api/landscape-pareto-frontier",
+    defaults: { bio_amplification: 1.0, tectonic_timescale: 1.0, dormancy_lift: 0.45, weight_retention: 0.25, weight_reentry: 0.25 },
+    presets: [
+      { label: "Canonical 4-Axis Landscape Poset", values: { bio_amplification: 1.0, tectonic_timescale: 1.0, dormancy_lift: 0.45, weight_retention: 0.25, weight_reentry: 0.25 } },
+      { label: "Salt Dormancy Frontier Lift (M5)", values: { bio_amplification: 1.0, tectonic_timescale: 1.0, dormancy_lift: 1.05, weight_retention: 0.45, weight_reentry: 0.15 } },
+    ],
+    controls: [
+      { key: "bio_amplification", label: "Bio-Amplification (M8)", min: 0.5, max: 1.2, step: 0.05 },
+      { key: "dormancy_lift", label: "Dormancy Lift (M5)", min: 0.2, max: 1.2, step: 0.05 },
+      { key: "weight_retention", label: "Scalar Weight Retention", min: 0.05, max: 0.70, step: 0.05 },
+    ],
+  },
+  counterflow: {
+    title: "168. Energy-Information Counter-Flow & Sagawa-Ueda Steering",
+    note: "Couples top-down thermodynamic free-energy dissipation across hierarchical scales with bottom-up structural information feedback bits, verifying the Sagawa-Ueda generalized second law and causal steering leverage Lambda >> 1.",
+    endpoint: "/api/abiotic-escape-counterflow",
+    defaults: { macro_energy_throughput: 120.0, tier_dissipation_alpha: 0.20, supply_tiers: 6, protocol_info_bits: 5.0, steering_efficiency: 0.30 },
+    presets: [
+      { label: "High-Leverage Steering (Lambda > 10)", values: { macro_energy_throughput: 120.0, tier_dissipation_alpha: 0.20, supply_tiers: 6, protocol_info_bits: 5.0, steering_efficiency: 0.30 } },
+      { label: "Deep 10-Tier Cascade", values: { macro_energy_throughput: 180.0, tier_dissipation_alpha: 0.28, supply_tiers: 10, protocol_info_bits: 4.0, steering_efficiency: 0.40 } },
+    ],
+    controls: [
+      { key: "macro_energy_throughput", label: "Top-Down Free Energy F_in", min: 20.0, max: 300.0, step: 10.0 },
+      { key: "tier_dissipation_alpha", label: "Per-Tier Loss alpha", min: 0.05, max: 0.60, step: 0.05 },
+      { key: "protocol_info_bits", label: "Feedback Info Bits I_fb", min: 1.0, max: 16.0, step: 0.5 },
+    ],
+  },
+  gamesheaf: {
+    title: "169. Game Sheaf Cohomology & H1 Cyclic Nash Obstruction",
+    note: "Constructs the exact 3-player game sheaf Laplacian L_F = B^T B on a cyclic market triangle: certifies det(L_F) = w01*w12*w20*(1 - mu)^2 so global pure Nash sections exist (H0=1) if and only if holonomy mu = +1.",
+    endpoint: "/api/sheaf-nash-obstruction",
+    defaults: { link_01: 1.0, link_12: 1.0, link_20: -1.0, stake_01: 1.2, stake_12: 1.0, stake_20: 1.5 },
+    presets: [
+      { label: "Frustrated 3-Cycle (mu=-1, H1=1)", values: { link_01: 1.0, link_12: 1.0, link_20: -1.0, stake_01: 1.2, stake_12: 1.0, stake_20: 1.5 } },
+      { label: "Harmonious Nash Section (mu=+1, H0=1)", values: { link_01: 1.0, link_12: 1.0, link_20: 1.0, stake_01: 1.2, stake_12: 1.0, stake_20: 1.5 } },
+    ],
+    controls: [
+      { key: "link_20", label: "Closing Restriction alpha_20", min: -1.5, max: 1.5, step: 0.1 },
+      { key: "stake_01", label: "Edge Stake w01", min: 0.4, max: 3.0, step: 0.2 },
+      { key: "stake_20", label: "Edge Stake w20", min: 0.4, max: 3.0, step: 0.2 },
+    ],
+  },
+  hedonicot: {
+    title: "170. Galichon Hedonic Matching OT & Becker Supermodularity",
+    note: "Solves the exact 3x3 primal-dual Kantorovich hedonic matching problem across all 6 Monge assignments, certifying zero duality gap, Becker positive assortative spread (gamma/3)*(x3-x1)*(y3-y1), and equilibrium wage dispersion.",
+    endpoint: "/api/hedonic-labor-housing-ot",
+    defaults: { skill_low: 1.0, skill_mid: 2.0, skill_high: 3.5, amenity_low: 1.0, amenity_mid: 2.2, amenity_high: 4.0, complementarity_gamma: 1.5 },
+    presets: [
+      { label: "Supermodular Positive Assortative (gamma=+1.5)", values: { skill_low: 1.0, skill_mid: 2.0, skill_high: 3.5, amenity_low: 1.0, amenity_mid: 2.2, amenity_high: 4.0, complementarity_gamma: 1.5 } },
+      { label: "Submodular Negative Assortative (gamma=-1.2)", values: { skill_low: 1.0, skill_mid: 2.0, skill_high: 3.5, amenity_low: 1.0, amenity_mid: 2.2, amenity_high: 4.0, complementarity_gamma: -1.2 } },
+    ],
+    controls: [
+      { key: "complementarity_gamma", label: "Complementarity gamma", min: -2.0, max: 3.0, step: 0.1 },
+      { key: "skill_high", label: "Top Worker Skill x3", min: 2.5, max: 6.0, step: 0.25 },
+      { key: "amenity_high", label: "Top Firm Amenity y3", min: 2.5, max: 6.0, step: 0.25 },
+    ],
+  },
+  jumpot: {
+    title: "171. Schmiedl-Seifert Finite-Time OT Policy Jump Shortcuts",
+    note: "Proves that discontinuous policy jumps Delta_lambda = lambda_f/(tau+2) at t=0+ and t=tf- achieve exact minimal dissipation W_opt = k*lambda_f^2/(tau+2), strictly beating continuous linear ramps and instantaneous quenches for every finite horizon.",
+    endpoint: "/api/finite-time-policy-jump-ot",
+    defaults: { adjustment_stiffness: 2.0, market_friction: 1.5, policy_shift: 3.0, transition_horizon: 2.0 },
+    presets: [
+      { label: "Moderate Finite Horizon (tf=2.0)", values: { adjustment_stiffness: 2.0, market_friction: 1.5, policy_shift: 3.0, transition_horizon: 2.0 } },
+      { label: "Fast Transition Regime (tf=0.8)", values: { adjustment_stiffness: 2.0, market_friction: 1.5, policy_shift: 3.0, transition_horizon: 0.8 } },
+    ],
+    controls: [
+      { key: "transition_horizon", label: "Finite Horizon tf", min: 0.2, max: 8.0, step: 0.2 },
+      { key: "adjustment_stiffness", label: "Trap Stiffness k", min: 0.5, max: 5.0, step: 0.25 },
+      { key: "policy_shift", label: "Target Shift lambda_f", min: 1.0, max: 6.0, step: 0.25 },
+    ],
+  },
+  branchfusion: {
+    title: "172. Minimal Branching-and-Fusion Spatial Network Morphogenesis",
+    note: "Traces the continuous urban morphogenesis from radial Steiner tree (phi=0, Betti_1=0) to fused ring-radial mesh (phi=1, Betti_1=N), optimizing wiring cost, pairwise detour shortcuts, and 2-edge-cut loop fault resilience.",
+    endpoint: "/api/street-branching-fusion-opt",
+    defaults: { district_spokes: 12, district_radius_km: 5.0, ring_fusion_ratio: 0.50, construction_cost_weight: 0.45, loop_resilience_value: 0.22 },
+    presets: [
+      { label: "Balanced Hybrid Fusion (phi=0.50)", values: { district_spokes: 12, district_radius_km: 5.0, ring_fusion_ratio: 0.50, construction_cost_weight: 0.45, loop_resilience_value: 0.22 } },
+      { label: "Full Fused Wheel Mesh (phi=1.00)", values: { district_spokes: 12, district_radius_km: 5.0, ring_fusion_ratio: 1.00, construction_cost_weight: 0.45, loop_resilience_value: 0.22 } },
+    ],
+    controls: [
+      { key: "ring_fusion_ratio", label: "Ring Fusion Fraction phi", min: 0.0, max: 1.0, step: 0.05 },
+      { key: "district_spokes", label: "Peripheral Spokes N", min: 6, max: 24, step: 2 },
+      { key: "construction_cost_weight", label: "Wiring Weight alpha", min: 0.1, max: 0.9, step: 0.05 },
+    ],
+  },
+  turingspots: {
+    title: "173. Turing Reaction-Diffusion Urban Zoning Morphogenesis",
+    note: "Diagnoses exact activator-inhibitor diffusion-driven symmetry breaking: a homogeneously stable city (tr J < 0, det J > 0) spontaneously forms polycentric zoning spots once rent spillover ratio Dv/Du exceeds critical threshold dc.",
+    endpoint: "/api/turing-urban-zoning-spots",
+    defaults: { agglomeration_a: 1.0, rent_crowding_b: -2.0, demand_pressure_c: 1.5, rent_decay_d: -2.2, firm_mobility_du: 1.0, rent_spillover_dv: 12.0 },
+    presets: [
+      { label: "Supercritical Turing Spots (Dv/Du=12)", values: { agglomeration_a: 1.0, rent_crowding_b: -2.0, demand_pressure_c: 1.5, rent_decay_d: -2.2, firm_mobility_du: 1.0, rent_spillover_dv: 12.0 } },
+      { label: "Subcritical Uniform City (Dv/Du=3)", values: { agglomeration_a: 1.0, rent_crowding_b: -2.0, demand_pressure_c: 1.5, rent_decay_d: -2.2, firm_mobility_du: 1.0, rent_spillover_dv: 3.0 } },
+    ],
+    controls: [
+      { key: "rent_spillover_dv", label: "Inhibitor Diffusivity Dv", min: 1.0, max: 24.0, step: 0.5 },
+      { key: "firm_mobility_du", label: "Activator Diffusivity Du", min: 0.5, max: 3.0, step: 0.25 },
+      { key: "agglomeration_a", label: "Self-Activation a", min: 0.5, max: 1.8, step: 0.1 },
+    ],
+  },
+  replicatoress: {
+    title: "174. Maynard Smith Replicator ESS & Shahshahani KL Lyapunov",
+    note: "Integrates the exact Hawk-Dove market replicator ODE dp/dt = (1/2)p(1-p)(V - Cp), certifying global convergence to ESS p* = V/C via monotone Shahshahani KL Lyapunov decay dD_KL/dt = -(C/2)(p - p*)^2 <= 0.",
+    endpoint: "/api/evolutionary-ess-market-shares",
+    defaults: { monopoly_prize_v: 4.0, price_war_cost_c: 10.0, initial_aggressive_share: 0.15, time_horizon: 6.0 },
+    presets: [
+      { label: "Interior Mixed ESS (p*=0.40)", values: { monopoly_prize_v: 4.0, price_war_cost_c: 10.0, initial_aggressive_share: 0.15, time_horizon: 6.0 } },
+      { label: "High-Stakes Aggressive Entry (p0=0.85)", values: { monopoly_prize_v: 5.0, price_war_cost_c: 12.0, initial_aggressive_share: 0.85, time_horizon: 6.0 } },
+    ],
+    controls: [
+      { key: "monopoly_prize_v", label: "Prize Value V", min: 1.0, max: 9.0, step: 0.5 },
+      { key: "price_war_cost_c", label: "Conflict Cost C", min: 4.0, max: 20.0, step: 0.5 },
+      { key: "initial_aggressive_share", label: "Initial Hawk Share p0", min: 0.05, max: 0.95, step: 0.05 },
+    ],
+  },
+  fdivergedual: {
+    title: "175. Csiszar f-Divergence Legendre Duality & Ambiguity Pricing",
+    note: "Evaluates TV, squared Hellinger, KL, and Pearson chi-square divergences alongside exact Legendre-Fenchel variational dual witnesses (zero duality gap) and certifies the complete Pinsker / Le Cam / log(1+chi2) inequality chain.",
+    endpoint: "/api/f-divergence-ambiguity-pricing",
+    defaults: { stress_shift: 0.20, risk_aversion_theta: 2.0, crash_loss: 10.0 },
+    presets: [
+      { label: "Moderate Crash Ambiguity (shift=0.20)", values: { stress_shift: 0.20, risk_aversion_theta: 2.0, crash_loss: 10.0 } },
+      { label: "Extreme Tail Stress (shift=0.50)", values: { stress_shift: 0.50, risk_aversion_theta: 3.0, crash_loss: 10.0 } },
+    ],
+    controls: [
+      { key: "stress_shift", label: "Crash Mass Shift s", min: 0.02, max: 0.60, step: 0.02 },
+      { key: "risk_aversion_theta", label: "Ambiguity Multiplier theta", min: 0.5, max: 5.0, step: 0.25 },
+    ],
+  },
+  krugmancp: {
+    title: "176. Krugman Core-Periphery Tomahawk Bifurcation (NEG)",
+    note: "Computes exact Forslid-Ottaviano-Krugman break point phi_B, sustain point phi_S, and hysteresis width separating symmetric urban dispersion from full core agglomeration under iceberg transport costs.",
+    endpoint: "/api/krugman-new-econ-geography",
+    defaults: { variety_elasticity_sigma: 3.0, urban_mfg_share_mu: 0.60, trade_freeness_phi: 0.35 },
+    presets: [
+      { label: "Tomahawk Hysteresis Overlap (phi=0.35)", values: { variety_elasticity_sigma: 3.0, urban_mfg_share_mu: 0.60, trade_freeness_phi: 0.35 } },
+      { label: "High-Freeness Core Lock-In (phi=0.68)", values: { variety_elasticity_sigma: 3.0, urban_mfg_share_mu: 0.60, trade_freeness_phi: 0.68 } },
+    ],
+    controls: [
+      { key: "trade_freeness_phi", label: "Trade Freeness phi", min: 0.10, max: 0.95, step: 0.02 },
+      { key: "variety_elasticity_sigma", label: "Elasticity sigma", min: 2.5, max: 9.0, step: 0.5 },
+      { key: "urban_mfg_share_mu", label: "Mfg Share mu", min: 0.15, max: 0.70, step: 0.05 },
+    ],
+  },
+  heatkernel: {
+    title: "177. Spectral Heat Kernel Signature & Urban Diffusion Distance",
+    note: "Evaluates closed-form Graph Laplacian heat kernels H_t = exp(-tL) across Star Hub vs Ring Cycle districts, certifying exact trace sum identity, strict hub diffusion advantage HKS_hub < HKS_leaf, and diffusion distance squared.",
+    endpoint: "/api/heat-kernel-district-signature",
+    defaults: { stations_n: 12, diffusion_scale_t: 0.45 },
+    presets: [
+      { label: "12-Station Metro Hub (t=0.45)", values: { stations_n: 12, diffusion_scale_t: 0.45 } },
+      { label: "24-Station High-Degree Hub (t=0.25)", values: { stations_n: 24, diffusion_scale_t: 0.25 } },
+    ],
+    controls: [
+      { key: "diffusion_scale_t", label: "Diffusion Time Scale t", min: 0.05, max: 2.0, step: 0.05 },
+      { key: "stations_n", label: "District Nodes n", min: 4, max: 32, step: 2 },
+    ],
+  },
+  tullockrent: {
+    title: "178. All-Pay Tullock Contest & Rent-Seeking Dissipation",
+    note: "Computes exact symmetric n-player Nash effort x* = r(n-1)V/n^2, rent dissipation ratio r(n-1)/n reaching 100% full waste at r_max = n/(n-1), and exact 2-player asymmetric contest dissipation V1*V2/(V1+V2).",
+    endpoint: "/api/tullock-rent-seeking-dissipation",
+    defaults: { lobby_firms: 5, license_rent: 100.0, lobbying_sensitivity_r: 1.0, incumbent_val: 140.0, entrant_val: 70.0 },
+    presets: [
+      { label: "5-Firm Lottery Contest (r=1.0, 80% Waste)", values: { lobby_firms: 5, license_rent: 100.0, lobbying_sensitivity_r: 1.0, incumbent_val: 140.0, entrant_val: 70.0 } },
+      { label: "Full Dissipation Limit (r=1.25, 100% Waste)", values: { lobby_firms: 5, license_rent: 100.0, lobbying_sensitivity_r: 1.25, incumbent_val: 140.0, entrant_val: 70.0 } },
+    ],
+    controls: [
+      { key: "lobbying_sensitivity_r", label: "Decisiveness Exponent r", min: 0.1, max: 1.25, step: 0.05 },
+      { key: "lobby_firms", label: "Contestants n", min: 2, max: 16, step: 1 },
+      { key: "license_rent", label: "Prize Rent V", min: 40.0, max: 200.0, step: 10.0 },
+    ],
+  },
+  jamesstein: {
+    title: "179. James-Stein Shrinkage Dominance & Exact SURE Risk",
+    note: "Proves via exact Poisson-weighted noncentral chi-square series and analytical SURE that James-Stein shrinkage strictly dominates MLE everywhere in p >= 3 dimensions, collapsing risk from p*sigma^2 to 2*sigma^2 at the origin.",
+    endpoint: "/api/james-stein-portfolio-shrinkage",
+    defaults: { num_assets_p: 10, estimation_sigma: 1.0, true_alpha_norm: 2.0, sample_alpha_norm: 3.5 },
+    presets: [
+      { label: "10-Asset Portfolio Shrinkage (||theta||=2)", values: { num_assets_p: 10, estimation_sigma: 1.0, true_alpha_norm: 2.0, sample_alpha_norm: 3.5 } },
+      { label: "High-Dimensional 24-Asset Origin Gain", values: { num_assets_p: 24, estimation_sigma: 1.0, true_alpha_norm: 0.5, sample_alpha_norm: 4.5 } },
+    ],
+    controls: [
+      { key: "num_assets_p", label: "Portfolio Dimension p", min: 3, max: 32, step: 1 },
+      { key: "true_alpha_norm", label: "True Signal Norm ||theta||", min: 0.0, max: 8.0, step: 0.25 },
+      { key: "sample_alpha_norm", label: "Observed Norm ||y||", min: 1.5, max: 10.0, step: 0.25 },
+    ],
+  },
+  condorcetjury: {
+    title: "180. Condorcet Epistemic Jury & Correlated Ceiling (360° Seal)",
+    note: "Seals the 360-module / 180-room / 3,300-theorem milestone: computes exact odd-jury majority accuracy P_n(p), exact binomial marginal increment, anti-wisdom reversal for p < 0.5, and the common-shock correlation ceiling 1 - rho(1-p).",
+    endpoint: "/api/civic-jury-aggregation-bounds",
+    defaults: { assembly_half_m: 6, citizen_signal_p: 0.62, media_correlation_rho: 0.18 },
+    presets: [
+      { label: "Competent Civic Assembly (p=0.62, rho=0.18)", values: { assembly_half_m: 6, citizen_signal_p: 0.62, media_correlation_rho: 0.18 } },
+      { label: "Anti-Wisdom Reversal (p=0.38)", values: { assembly_half_m: 6, citizen_signal_p: 0.38, media_correlation_rho: 0.18 } },
+    ],
+    controls: [
+      { key: "citizen_signal_p", label: "Individual Competence p", min: 0.20, max: 0.85, step: 0.02 },
+      { key: "media_correlation_rho", label: "Common-Shock Correlation rho", min: 0.0, max: 0.75, step: 0.03 },
+      { key: "assembly_half_m", label: "Half Jury m (n=2m+1)", min: 1, max: 15, step: 1 },
+    ],
+  },
 };
 
 const FIBER_LABELS = ["grad","hol","ord","syn","pad","deg","fish","dev","mem","mod","prob","coh","ent","ep","alg","cont","coind"];
@@ -6025,6 +6263,321 @@ function renderRoomResult(room, data) {
           null, "--accent-warm"),
         `<span>Only pivotal districts whose presence flips the civic decision pay the exact external harm.</span>`),
     ].join("");
+  } else if (room === "reentryhelix") {
+    kpi.innerHTML = [
+      kpiHTML("Growth Factor lambda", fmt(data.growth_factor_lambda, 3), data.anti_arrest_active ? `Anti-arrest ACTIVE (+${fmt(data.anti_arrest_margin, 3)})` : (data.remelt_erased ? "REMELT ERASED" : "Sub-critical archive")),
+      kpiHTML("Goldilocks Factor G", fmt(data.goldilocks_factor, 3), `Peak at E* = ${fmt(data.optimal_flood_energy, 2)}`),
+      kpiHTML("Helix vs Archive C_N", `${fmt(data.helix_complexity_cn, 1)} vs ${fmt(data.passive_archive_cn, 1)}`, `Expansion = ${fmt(data.expansion_ratio, 2)}x`),
+      kpiHTML("Passive Archive Ceiling", fmt(data.passive_archive_ceiling, 2), `Remelt reset = ${fmt(data.remelt_complexity_cn, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Constitutive Re-Entry Helix vs Passive Archive Across Cycles", "klimax::constitutive_reentry_helix",
+        renderLineSVG(data.cycle_xs, [
+          { ys: data.cycle_helix, color: "--accent-forest" },
+          { ys: data.cycle_archive, color: "--accent-warm" },
+        ], { xLabel: "Cycle n (Green=Constitutive Re-Entry Helix, Warm=Passive Archive B0)" }),
+        `<span class="badge ok">Goldilocks Band: ${data.in_goldilocks_band}</span>`),
+      cardHTML("Goldilocks Dome & Final Complexity Across Driving Energy E_cyc", "urban::alluvial_morphodynamic_reentry",
+        renderLineSVG(data.e_sweep, [
+          { ys: data.helix_sweep, color: "--accent-forest" },
+          { ys: data.archive_sweep, color: "--accent-rose" },
+        ], { vline: data.flood_cycle_energy, xLabel: "Cyclic Energy E_cyc (Green=Helix C_N, Rose=Archive Ceiling)" }),
+        `<span>Non-erasing constitutive re-entry defeats equilibrium arrest inside E_act < E_cyc < E_erase.</span>`),
+    ].join("");
+  } else if (room === "cyclicholonomy") {
+    kpi.innerHTML = [
+      kpiHTML("Enclosed Loop Area A", fmt(data.enclosed_area, 3), data.scallop_trapped ? "SCALLOP TRAPPED (A=0)" : `Chiral flip = ${fmt(data.chiral_reversed_area, 3)}`),
+      kpiHTML("Back-Reacted Psi_N", fmt(data.backreacted_psi_n, 3), `Linear = ${fmt(data.linear_accumulated_phase, 3)} (${fmt(data.backreaction_amplification, 2)}x)`),
+      kpiHTML("Single-Cycle Phase", fmt(data.single_cycle_phase, 4), `Non-Abelian ||[X,Y]||_F = ${fmt(data.commutator_frobenius_norm, 3)}`),
+      kpiHTML("Chiral Ratchet Drift", fmt(data.net_chiral_ratchet_drift, 3), `State-dependent A(lambda; Psi_n)`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Back-Reacting State-Dependent vs Linear Geometric Phase", "ploke::cyclic_holonomy_geometric_phase",
+        renderLineSVG(data.cycle_xs, [
+          { ys: data.cycle_psi_backreacted, color: "--accent-forest" },
+          { ys: data.cycle_psi_linear, color: "--accent-warm" },
+        ], { xLabel: "Seasonal Cycle n (Green=Back-Reacted Psi_n, Warm=Abelian Linear)" }),
+        `<span class="badge ok">Geo-Scallop Escaped: ${!data.scallop_trapped}</span>`),
+      cardHTML("Enclosed Driving Loop Area Across Phase Lag delta", "urban::cyclic_landscape_holonomy",
+        renderLineSVG(data.delta_xs, [
+          { ys: data.area_sweep, color: "--accent-forest" },
+          { ys: data.phase_sweep, color: "--accent-rose" },
+        ], { vline: data.monsoon_phase_lag_rad, xLabel: "Phase Lag delta rad (Green=Loop Area A, Rose=Single-Cycle Phase)" }),
+        `<span>Phase lag delta = +/-pi/2 collapses enclosed area to zero (Geo-Scallop trap).</span>`),
+    ].join("");
+  } else if (room === "paretohasse") {
+    kpi.innerHTML = [
+      kpiHTML("Pareto Frontier |F|", `${data.frontier_count} / ${data.item_count}`, `${data.dominated_count} dominated · ${data.pareto_missed_by_scalar} missed by scalar`),
+      kpiHTML("Hasse Cover vs Dom", `${data.hasse_cover_edges} / ${data.strict_dominance_edges}`, `Antichain internal edges = ${data.frontier_internal_edges}`),
+      kpiHTML("Incomparable Pairs", `${data.incomparable_pairs}`, `True partial order (non-total)`),
+      kpiHTML("Scalar Winner Index", `Regime #${data.scalar_winner_index}`, `Score = ${fmt(data.scalar_winner_score, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Linear Scalar Score Across 8 Landscape Regimes (B0, M1-M6, M8)", "hermeneia::pareto_hasse_poset",
+        renderBarSVG(["B0", "M1", "M2", "M3", "M4", "M5", "M6", "M8"], data.linear_scalar_scores, null, "--accent-forest"),
+        `<span class="badge ok">Antichain Certified (0 frontier edges): ${data.frontier_internal_edges === 0}</span>`),
+      cardHTML("Dominance Out-Degree Across 8 Landscape Regimes", "urban::landscape_pareto_frontier",
+        renderBarSVG(["B0", "M1", "M2", "M3", "M4", "M5", "M6", "M8"], data.dominance_out_degree, null, "--accent-warm"),
+        `<span>Exact Hasse reduction preserves irreducibly incomparable Pareto regimes.</span>`),
+    ].join("");
+  } else if (room === "counterflow") {
+    kpi.innerHTML = [
+      kpiHTML("Causal Leverage Lambda", `${fmt(data.causal_leverage_lambda, 2)}x`, data.counterflow_amplified ? "Bottom-up steering >> Landauer" : "Sub-unity"),
+      kpiHTML("Generalized Entropy Prod", fmt(data.generalized_entropy_prod, 2), `2nd Law OK: ${data.second_law_satisfied}`),
+      kpiHTML("Dissipated / Residual", `${fmt(data.total_dissipated_energy, 1)} / ${fmt(data.residual_micro_energy, 1)}`, `Sagawa-Ueda UB = ${fmt(data.sagawa_ueda_work_bound, 1)}`),
+      kpiHTML("Landauer Bit Floor", fmt(data.landauer_cost, 3), `Steered flux = ${fmt(data.steered_macro_flux, 1)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Top-Down Free-Energy Cascade Across Hierarchical Scales", "phainein::energy_info_counterflow",
+        renderLineSVG(data.tier_xs, [
+          { ys: data.topdown_energy_cascade, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "Hierarchical Scale ell (Available Free Energy F_ell)" }),
+        `<span class="badge ok">Sagawa-Ueda 2nd Law Certified: ${data.second_law_satisfied}</span>`),
+      cardHTML("Bottom-Up Informational Causal Steering Leverage Lambda(ell)", "economics::abiotic_escape_counterflow",
+        renderLineSVG(data.tier_xs, [
+          { ys: data.bottomup_leverage_profile, color: "--accent-forest" },
+        ], { ymin: 0, xLabel: "Hierarchical Scale ell (Causal Steering Leverage Ratio Lambda)" }),
+        `<span>Tiny bottom-up Landauer bit costs steer macroscopic top-down free-energy flows.</span>`),
+    ].join("");
+  } else if (room === "gamesheaf") {
+    kpi.innerHTML = [
+      kpiHTML("Cohomology (H0, H1)", `H0=${data.h0_dim}, H1=${data.h1_obstruction}`, data.pure_nash_section_exists ? "Global Nash Section Exists" : "Cyclic Nash Obstruction!"),
+      kpiHTML("det(L_F) Exact Formula", fmt(data.det_laplacian, 4), `Formula err = ${fmtSci(Math.abs(data.det_laplacian - data.exact_det_formula))}`),
+      kpiHTML("Min Frustration lambda_min", fmt(data.lambda_min, 4), `Holonomy mu = ${fmt(data.holonomy_mu, 3)}`),
+      kpiHTML("Trace(L_F)", fmt(data.trace_laplacian, 3), `Spectrum [${data.eigenvalues.map((x) => fmt(x, 2)).join(", ")}]`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Sheaf Laplacian Determinant & Min Eigenvalue Across Holonomy mu", "ploke::game_sheaf_nash_cohomology",
+        renderLineSVG(data.mu_sweep, [
+          { ys: data.det_sweep, color: "--accent-rose" },
+          { ys: data.lmin_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: data.holonomy_mu, xLabel: "Cycle Holonomy mu (Rose=det(L_F), Green=Frustration lambda_min)" }),
+        `<span class="badge ok">det(L_F) = w01*w12*w20*(1-mu)^2 Exact</span>`),
+      cardHTML("Sheaf Laplacian Spectrum (Eigenvalues of L_F = B^T B)", "economics::sheaf_nash_obstruction",
+        renderBarSVG(["lam_0", "lam_1", "lam_2", "det(L_F)", "tr(L_F)"],
+          [data.lambda_min, data.lambda_mid, data.lambda_max, data.det_laplacian, data.trace_laplacian],
+          null, "--accent-forest"),
+        `<span>Zero kernel mode appears exclusively at exact harmony mu = +1.</span>`),
+    ].join("");
+  } else if (room === "hedonicot") {
+    kpi.innerHTML = [
+      kpiHTML("Optimal OT Surplus", fmt(data.optimal_surplus, 3), `Duality gap = ${fmtSci(data.duality_gap)}`),
+      kpiHTML("PAM vs NAM Spread", fmt(data.pam_surplus - data.nam_surplus, 3), `Becker exact = ${fmt(data.exact_becker_spread, 3)}`),
+      kpiHTML("Sorting Gain vs Random", `+${fmt(data.sorting_efficiency_gain, 3)}`, `Random = ${fmt(data.random_surplus, 3)}`),
+      kpiHTML("Equilibrium Wage Spread", fmt(data.wage_spread_u3_u1, 3), `u = [${data.dual_u.map((x) => fmt(x, 1)).join(", ")}]`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Surplus Across All 6 Monge Permutations (PAM to NAM)", "phainein::galichon_hedonic_matching_ot",
+        renderBarSVG(["012 PAM", "021", "102", "120", "201", "210 NAM"], data.permutation_surpluses, null, "--accent-forest"),
+        `<span class="badge ok">Zero Kantorovich Duality Gap: ${fmtSci(data.duality_gap)}</span>`),
+      cardHTML("Kantorovich Dual Equilibrium Potentials (Worker u & Firm v)", "economics::hedonic_labor_housing_ot",
+        renderBarSVG(["u1", "u2", "u3", "v1", "v2", "v3"],
+          [data.dual_u[0], data.dual_u[1], data.dual_u[2], data.dual_v[0], data.dual_v[1], data.dual_v[2]],
+          null, "--accent-warm"),
+        `<span>Dual potentials satisfy u_i + v_j >= Phi_ij with exact complementary slackness.</span>`),
+    ].join("");
+  } else if (room === "jumpot") {
+    kpi.innerHTML = [
+      kpiHTML("Optimal Jump Work W_opt", fmt(data.w_opt, 3), `vs Linear = ${fmt(data.w_linear, 3)} (${fmt(data.transition_cost_reduction_pct, 1)}% saved)`),
+      kpiHTML("Endpoint Jump Delta_lam", fmt(data.endpoint_jump, 3), `${fmt(100 * data.initial_shock_fraction, 1)}% at t=0+ & t=tf-`),
+      kpiHTML("Quench / BB Asymptotic", `${fmt(data.w_quench, 2)} / ${fmt(data.w_asymptotic_bb, 2)}`, `tau = ${fmt(data.dimensionless_tau, 2)}`),
+      kpiHTML("Relaxation Rate omega", fmt(data.relaxation_rate, 3), `W_opt < W_lin < W_quench`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Dissipated Work vs Dimensionless Horizon tau (Jump OT vs Linear vs Quench)", "klimax::schmiedl_seifert_jump_ot",
+        renderLineSVG(data.tau_sweep, [
+          { ys: data.w_opt_sweep, color: "--accent-forest" },
+          { ys: data.w_linear_sweep, color: "--accent-warm" },
+          { ys: data.w_quench_sweep, color: "--accent-rose" },
+        ], { ymin: 0, vline: data.dimensionless_tau, xLabel: "Dimensionless Horizon tau (Green=Jump OT, Warm=Linear Ramp, Rose=Quench)" }),
+        `<span class="badge ok">Strict Dominance W_opt < W_lin < W_quench</span>`),
+      cardHTML("Protocol Work Comparison at Active Horizon", "economics::finite_time_policy_jump_ot",
+        renderBarSVG(["Jump OT", "Linear", "Quench", "BB Limit"],
+          [data.w_opt, data.w_linear, data.w_quench, data.w_asymptotic_bb],
+          null, "--accent-forest"),
+        `<span>Discontinuous endpoint jumps strictly beat every continuous linear policy ramp.</span>`),
+    ].join("");
+  } else if (room === "branchfusion") {
+    kpi.innerHTML = [
+      kpiHTML("Loop Topology Betti_1", `${data.betti_1_loops} loops`, `Resilience = ${fmt(100 * data.fault_resilience, 1)}%`),
+      kpiHTML("Detour Savings vs Tree", `${fmt(data.detour_savings_pct, 1)}%`, `Mean dist = ${fmt(data.effective_mean_distance, 2)} km`),
+      kpiHTML("Normalized Wiring Cost", `${fmt(data.norm_wiring_cost, 3)}x`, `Length = ${fmt(data.fused_wiring_length, 1)} km`),
+      kpiHTML("Optimal Fusion phi*", fmt(data.optimal_phi, 2), `Composite J = ${fmt(data.composite_cost, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Wiring Cost, Transport Distance & Composite J Across Fusion phi", "ploke::branching_fusion_morphogenesis",
+        renderLineSVG(data.phi_sweep, [
+          { ys: data.wire_sweep, color: "--accent-rose" },
+          { ys: data.path_sweep, color: "--accent-forest" },
+          { ys: data.cost_sweep, color: "--accent-warm" },
+        ], { vline: data.ring_fusion_ratio, xLabel: "Ring Fusion Fraction phi (Rose=Wiring, Green=Path, Warm=Composite J)" }),
+        `<span class="badge ok">Optimal Morphogenesis phi* = ${fmt(data.optimal_phi, 2)}</span>`),
+      cardHTML("Tree vs Fused Mesh Structural Metrics", "urban::street_branching_fusion_opt",
+        renderBarSVG(["Norm Wire", "Norm Path", "Resilience", "Composite J"],
+          [data.norm_wiring_cost, data.norm_transport_cost, data.fault_resilience, data.composite_cost],
+          null, "--accent-forest"),
+        `<span>Minimal ring fusion captures most detour reduction and loop resilience before wiring saturates.</span>`),
+    ].join("");
+  } else if (room === "turingspots") {
+    kpi.innerHTML = [
+      kpiHTML("Turing Instability", data.turing_unstable ? "SPOTS ACTIVE" : "HOMOGENEOUS", `Dv/Du = ${fmt(data.diffusivity_ratio, 2)} vs dc = ${fmt(data.critical_ratio_dc, 2)}`),
+      kpiHTML("District Spacing lambda_c", `${fmt(data.district_spacing_km, 2)} km`, `Critical k_c = ${fmt(data.critical_k, 3)}`),
+      kpiHTML("Peak Mode Growth Re(s)", fmt(data.max_growth_rate, 4), `min det(J_k) = ${fmt(data.min_det_jk, 3)}`),
+      kpiHTML("Homogeneous Stability", data.homogeneous_stable ? "STABLE" : "UNSTABLE", `tr(J)=${fmt(data.trace_j, 2)}, det(J)=${fmt(data.det_j, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Turing Dispersion Relation Re(sigma(k))", "klimax::turing_reaction_diffusion",
+        renderLineSVG(data.k_sweep, [
+          { ys: data.growth_re_sweep, color: "--accent-forest" },
+        ], { vline: data.critical_k, xLabel: "Spatial Wavenumber k (Peak Growth Rate Re(sigma(k)); >0 => Turing Band)" }),
+        `<span class="badge ok">Turing Symmetry Breaking: ${data.turing_unstable}</span>`),
+      cardHTML("Mode Determinant det(J_k) Across Wavenumber k", "urban::turing_urban_zoning_spots",
+        renderLineSVG(data.k_sweep, [
+          { ys: data.det_jk_sweep, color: "--accent-rose" },
+        ], { vline: data.critical_k, xLabel: "Spatial Wavenumber k (det(J_k) < 0 Drives Polycentric Zoning)" }),
+        `<span>Fast rent spillover Dv > dc*Du destabilizes homogeneous equilibrium into finite-wavelength districts.</span>`),
+    ].join("");
+  } else if (room === "replicatoress") {
+    kpi.innerHTML = [
+      kpiHTML("Mixed ESS Hawk Share p*", fmt(data.ess_hawk_share, 3), `Final p(T) = ${fmt(data.final_hawk_share, 3)}`),
+      kpiHTML("ESS Equilibrium Payoff", fmt(data.ess_mean_payoff, 3), `Interior ESS: ${data.interior_ess}`),
+      kpiHTML("Shahshahani KL Decay", `${fmt(data.initial_kl, 3)} -> ${fmt(data.final_kl, 4)}`, `dKL/dt(0) = ${fmt(data.exact_dkl_dt_0, 3)}`),
+      kpiHTML("RPS Conserved Volume", fmt(data.rps_conserved_volume, 4), `Exact 1/27 = 0.0370`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Replicator Hawk Share Trajectory p(t) Toward ESS p*", "hermeneia::replicator_ess_evolution",
+        renderLineSVG(data.t_sweep, [
+          { ys: data.hawk_sweep, color: "--accent-forest" },
+        ], { ymin: 0, ymax: 1, xLabel: "Time t (Aggressive Market Share p(t) -> V/C)" }),
+        `<span class="badge ok">Convergence Gap = ${fmt(data.convergence_gap, 4)}</span>`),
+      cardHTML("Shahshahani KL-Divergence Lyapunov Function D_KL(p* || p(t))", "economics::evolutionary_ess_market_shares",
+        renderLineSVG(data.t_sweep, [
+          { ys: data.kl_sweep, color: "--accent-rose" },
+        ], { ymin: 0, xLabel: "Time t (Strict Monotone Lyapunov Dissipation dD_KL/dt = -(C/2)(p-p*)^2)" }),
+        `<span>Information-geometric KL divergence acts as exact global Lyapunov function for ESS.</span>`),
+    ].join("");
+  } else if (room === "fdivergedual") {
+    kpi.innerHTML = [
+      kpiHTML("KL / Chi2 Primal", `${fmt(data.kl_primal, 4)} / ${fmt(data.chi2_primal, 4)}`, `Max duality gap = ${fmtSci(data.max_duality_gap)}`),
+      kpiHTML("TV / Hellinger^2", `${fmt(data.tv, 4)} / ${fmt(data.hellinger_sq, 4)}`, `Le Cam UB = ${fmt(data.lecam_upper_tv, 4)}`),
+      kpiHTML("Inequality Chain", data.all_inequalities_hold ? "ALL 5 HOLD" : "FAIL", `Pinsker LB = ${fmt(data.pinsker_lower, 4)}`),
+      kpiHTML("Robust Ambiguity Penalty", `${fmt(data.robust_kl_penalty, 2)} / ${fmt(data.robust_chi2_penalty, 2)}`, `KL vs Chi2 penalty`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Csiszar f-Divergence Hierarchy Across Mixture Stress alpha", "phainein::f_divergence_variational_dual",
+        renderLineSVG(data.alpha_sweep, [
+          { ys: data.chi2_sweep, color: "--accent-rose" },
+          { ys: data.kl_sweep, color: "--accent-warm" },
+          { ys: data.tv_sweep, color: "--accent-forest" },
+          { ys: data.h2_sweep, color: "--accent-ink" },
+        ], { ymin: 0, xLabel: "Stress Mixture alpha (Rose=Chi2, Warm=KL, Green=TV, Ink=Hellinger^2)" }),
+        `<span class="badge ok">Zero Legendre Dual Gap: ${fmtSci(data.max_duality_gap)}</span>`),
+      cardHTML("Universal Divergence Bounds Comparison", "economics::f_divergence_ambiguity_pricing",
+        renderBarSVG(["H^2", "TV", "2*TV^2", "KL", "ln(1+X2)", "Chi2"],
+          [data.hellinger_sq, data.tv, data.pinsker_lower, data.kl_primal, data.log_chi2_upper, data.chi2_primal],
+          null, "--accent-forest"),
+        `<span>Exact ordering H^2 <= TV and 2*TV^2 <= KL <= ln(1+Chi2) <= Chi2 certified.</span>`),
+    ].join("");
+  } else if (room === "krugmancp") {
+    const regNames = ["Symmetric Dispersion", "Tomahawk Hysteresis", "Core Agglomeration"];
+    kpi.innerHTML = [
+      kpiHTML("Active Spatial Regime", regNames[data.regime_code] || "Mixed", `Iceberg T = ${fmt(data.implied_iceberg_tau, 3)}`),
+      kpiHTML("Sustain / Break (phi_S, phi_B)", `${fmt(data.sustain_point_phi_s, 3)} / ${fmt(data.break_point_phi_b, 3)}`, `Hysteresis width = ${fmt(data.hysteresis_width, 3)}`),
+      kpiHTML("Core Real Wage omega2/omega1", fmt(data.real_wage_ratio_at_core, 3), data.core_sustainable ? "<= 1 (Core sustainable)" : "> 1 (Core breaks)"),
+      kpiHTML("Dispersion Slope d(ln w)/dlam", fmt(data.sym_stability_slope, 3), data.dispersion_stable ? "<= 0 (Dispersion stable)" : "> 0 (Symmetry breaks)"),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Core-Periphery Real Wage Ratio omega2/omega1 Across Trade Freeness phi", "klimax::krugman_core_periphery",
+        renderLineSVG(data.phi_sweep, [
+          { ys: data.core_wage_sweep, color: "--accent-forest" },
+        ], { vline: data.trade_freeness_phi, xLabel: "Trade Freeness phi (Below 1.0 => Core Agglomeration Sustainable)" }),
+        `<span class="badge ok">No-Black-Hole Holds: ${data.no_black_hole_holds}</span>`),
+      cardHTML("Symmetric Equilibrium Stability Slope d(ln omega)/d(lambda)", "urban::krugman_new_econ_geography",
+        renderLineSVG(data.phi_sweep, [
+          { ys: data.sym_slope_sweep, color: "--accent-rose" },
+        ], { vline: data.trade_freeness_phi, xLabel: "Trade Freeness phi (Crosses 0 at Exact Break Point phi_B)" }),
+        `<span>Between phi_S and phi_B, both dispersion and core agglomeration coexist (tomahawk hysteresis).</span>`),
+    ].join("");
+  } else if (room === "heatkernel") {
+    kpi.innerHTML = [
+      kpiHTML("Hub vs Leaf HKS(v, t)", `${fmt(data.hks_star_hub, 4)} vs ${fmt(data.hks_star_leaf, 4)}`, `Contrast = ${fmt(data.hub_centrality_contrast, 2)}x`),
+      kpiHTML("Cycle Node HKS(t)", fmt(data.hks_cycle_node, 4), `Cycle trace = ${fmt(data.cycle_heat_trace, 3)}`),
+      kpiHTML("Star Trace Identity Err", fmtSci(data.trace_identity_error), `Z_star = ${fmt(data.star_heat_trace, 3)}`),
+      kpiHTML("Diffusion Dist^2 (Hub, Leaf)", fmt(data.diffusion_dist_sq_hub_leaf, 4), `Hub advantage = +${fmt(data.hub_diffusion_advantage, 4)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Spectral Heat Kernel Signatures Across Diffusion Scale t", "ploke::spectral_heat_kernel_signature",
+        renderLineSVG(data.t_sweep, [
+          { ys: data.leaf_sweep, color: "--accent-warm" },
+          { ys: data.cycle_sweep, color: "--accent-rose" },
+          { ys: data.hub_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: data.diffusion_scale_t, xLabel: "Diffusion Scale t (Warm=Star Leaf, Rose=Ring Cycle, Green=Star Hub)" }),
+        `<span class="badge ok">Exact Trace Error = ${fmtSci(data.trace_identity_error)}</span>`),
+      cardHTML("Topological Self-Return & Diffusion Metrics at Active t", "urban::heat_kernel_district_signature",
+        renderBarSVG(["HKS Hub", "HKS Cycle", "HKS Leaf", "Dist^2"],
+          [data.hks_star_hub, data.hks_cycle_node, data.hks_star_leaf, data.diffusion_dist_sq_hub_leaf],
+          null, "--accent-forest"),
+        `<span>Central hubs dissipate heat strictly faster into the periphery (HKS_hub < HKS_leaf).</span>`),
+    ].join("");
+  } else if (room === "tullockrent") {
+    kpi.innerHTML = [
+      kpiHTML("Rent Dissipation Ratio", `${fmt(data.social_waste_pct, 1)}%`, `Total waste = ${fmt(data.total_dissipation, 2)}`),
+      kpiHTML("Nash Effort x* & Surplus", `${fmt(data.individual_effort, 2)} / ${fmt(data.per_player_surplus, 2)}`, `r_max = ${fmt(data.r_max_pure_nash, 3)}`),
+      kpiHTML("Asymmetric Total Waste", fmt(data.asym_total_dissipation, 2), `x1=${fmt(data.asym_x1, 1)}, x2=${fmt(data.asym_x2, 1)}`),
+      kpiHTML("Asymmetric Win Prob p1", `${fmt(100 * data.asym_p1, 1)}%`, `Net social rent = ${fmt(data.total_net_surplus, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Rent Dissipation Ratio D(r) vs Decisiveness r", "hermeneia::all_pay_tullock_contest",
+        renderLineSVG(data.r_sweep, [
+          { ys: data.dissipation_sweep, color: "--accent-rose" },
+        ], { ymin: 0, ymax: 1.05, vline: data.effective_r, xLabel: "Decisiveness r (Hits 100% Full Rent Dissipation at r = n/(n-1))" }),
+        `<span class="badge ok">Exact Tullock Nash Certified</span>`),
+      cardHTML("Per-Player Net Rent Surplus Across Decisiveness r", "economics::tullock_rent_seeking_dissipation",
+        renderLineSVG(data.r_sweep, [
+          { ys: data.surplus_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: data.effective_r, xLabel: "Decisiveness r (Vanishes at Full Dissipation Boundary)" }),
+        `<span>Symmetric pure Nash equilibrium collapses rents linearly to zero as r -> n/(n-1).</span>`),
+    ].join("");
+  } else if (room === "jamesstein") {
+    kpi.innerHTML = [
+      kpiHTML("Exact JS Risk vs MLE", `${fmt(data.risk_js_exact, 3)} vs ${fmt(data.risk_mle, 2)}`, `MSE reduction = ${fmt(data.mse_reduction_pct, 1)}%`),
+      kpiHTML("Analytical SURE Risk", fmt(data.sure_estimate, 3), `Global dominance: ${data.strictly_dominates_mle}`),
+      kpiHTML("Origin Risk (theta=0)", fmt(data.risk_js_at_zero, 2), `Exact 2*sigma^2 (saving = ${fmt(data.risk_mle - data.risk_js_at_zero, 1)})`),
+      kpiHTML("Shrinkage Multiplier", fmt(data.shrinkage_factor, 3), `Positive-part = ${fmt(data.positive_part_factor, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Exact James-Stein MSE Risk vs MLE Across Signal Norm ||theta||", "phainein::stein_shrinkage_james_stein",
+        renderLineSVG(data.theta_sweep, [
+          { ys: data.risk_mle_sweep, color: "--accent-rose" },
+          { ys: data.risk_js_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: data.true_alpha_norm, xLabel: "True Signal Norm ||theta|| (Rose=Constant MLE p*s^2, Green=Exact JS Risk)" }),
+        `<span class="badge ok">Strict Global MSE Dominance (p >= 3)</span>`),
+      cardHTML("Risk Decomposition at Active Portfolio Dimension", "economics::james_stein_portfolio_shrinkage",
+        renderBarSVG(["MLE Risk", "JS Exact", "SURE", "Origin 2s^2", "Saving"],
+          [data.risk_mle, data.risk_js_exact, data.sure_estimate, data.risk_js_at_zero, data.risk_saving],
+          null, "--accent-forest"),
+        `<span>In p >= 3 dimensions, MLE is strictly inadmissible everywhere in R^p.</span>`),
+    ].join("");
+  } else if (room === "condorcetjury") {
+    kpi.innerHTML = [
+      kpiHTML("Indep Majority P_n(p)", `${fmt(100 * data.indep_majority_accuracy, 2)}%`, `n = ${data.jury_size_n} voters · Wisdom: ${data.wisdom_of_crowds_active}`),
+      kpiHTML("Correlated Jury Accuracy", `${fmt(100 * data.correlated_accuracy, 2)}%`, `Ceiling = ${fmt(100 * data.correlation_ceiling, 1)}%`),
+      kpiHTML("Marginal Step P_{n+2}-P_n", `${data.next_step_increment >= 0 ? "+" : ""}${fmt(data.next_step_increment, 4)}`, `Exact err = ${fmtSci(Math.abs(data.next_step_increment - data.exact_increment_formula))}`),
+      kpiHTML("Complement Symmetry", fmt(data.indep_majority_accuracy + data.complement_accuracy, 6), `Loss from rho = ${fmt(100 * data.correlation_accuracy_loss, 2)}%`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Condorcet Jury Accuracy vs Odd Assembly Size n (Indep vs Correlated)", "hermeneia::condorcet_jury_epistemic",
+        renderLineSVG(data.n_sweep, [
+          { ys: data.indep_sweep, color: "--accent-forest" },
+          { ys: data.corr_sweep, color: "--accent-warm" },
+        ], { ymin: 0, ymax: 1.02, vline: data.jury_size_n, xLabel: "Odd Jury Size n (Green=Independent P_n(p), Warm=Correlated Common-Shock)" }),
+        `<span class="badge ok">360° Full-Circle Seal (180 Rooms / 3,300 Thms)</span>`),
+      cardHTML("Epistemic Aggregation Bounds & Correlation Penalty", "urban::civic_jury_aggregation_bounds",
+        renderBarSVG(["Indep P_n", "Corr P_n", "Ceiling", "1-P_n(1-p)", "Corr Loss"],
+          [data.indep_majority_accuracy, data.correlated_accuracy, data.correlation_ceiling, 1.0 - data.complement_accuracy, Math.abs(data.correlation_accuracy_loss)],
+          null, "--accent-forest"),
+        `<span>Common-shock media correlation caps asymptotic collective accuracy strictly below 1.</span>`),
+    ].join("");
   }
 }
 
@@ -6164,7 +6717,7 @@ function applyRoomFilter() {
     t.style.display = match ? "" : "none";
     if (match) shown += 1;
   });
-  if (filterCountEl) filterCountEl.textContent = `${shown} / 164`;
+  if (filterCountEl) filterCountEl.textContent = `${shown} / 180`;
 }
 
 if (searchInput) {

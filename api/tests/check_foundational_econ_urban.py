@@ -36,7 +36,7 @@ def check_true(label: str, cond: bool) -> None:
 
 
 def main() -> int:
-    print("=== Meta-Foundations C++20 <-> SymPy 1,625-Check Exact Parity Suite ===")
+    print("=== Meta-Foundations C++20 <-> SymPy 1,785-Check Exact Parity Suite ===")
 
     # ------------------------------------------------------------------
     # Room 1: Four Universal Formalisms for Generativity & Extended Chomsky
@@ -2933,6 +2933,312 @@ def main() -> int:
     check_true("DSIC strictly certified under default build regime", cg["dsic_verified"] is True)
     check_true("At C=120 > 110, park is rejected & District 3 pays exact pivotal tax 5.0", cg_no["project_built"] is False and abs(cg_no["pivot_taxes"][3] - 5.0) < 1e-14 and cg_no["dsic_verified"] is True)
     check_close("Pivotal District 0 net utility equals exact total social surplus 10.0", cg["net_utilities"][0], 10.0, 1e-14)
+
+
+    # ------------------------------------------------------------------
+    # Room 165 (Wave CD): Constitutive Re-Entry Helix & Anti-Arrest (10 checks)
+    # ------------------------------------------------------------------
+    re_res = feu.alluvial_morphodynamic_reentry(sediment_retention=0.75, levee_feedback_kappa=0.60, scour_activation=1.0, flood_cycle_energy=3.0, avulsion_erasure=5.0, annual_silt_info=1.0, initial_channel_order=1.0, flood_cycles=10)
+    re_rem = feu.alluvial_morphodynamic_reentry(sediment_retention=0.75, levee_feedback_kappa=0.60, scour_activation=1.0, flood_cycle_energy=5.5, avulsion_erasure=5.0, annual_silt_info=1.0, initial_channel_order=1.0, flood_cycles=10)
+    lam_re = sp.Rational(3, 4) + sp.Rational(3, 5) * sp.Rational(3, 4)
+    cn_hx = lam_re**10 + (lam_re**10 - 1) / (lam_re - 1)
+    cn_ar = sp.Rational(3, 4)**10 + (sp.Rational(3, 4)**10 - 1) / (sp.Rational(3, 4) - 1)
+    check_true("Re-entry Goldilocks band active at E=3.0 in (1, 5)", re_res["in_goldilocks_band"] is True and re_res["remelt_erased"] is False)
+    check_close("Goldilocks dome peaks at exact 1.0 at midpoint E*=3.0", re_res["goldilocks_factor"], 1.0, 1e-13)
+    check_close("Optimal flood energy midpoint (E_act+E_erase)/2 == 3.0", re_res["optimal_flood_energy"], 3.0, 1e-13)
+    check_close("Growth factor lambda = rho + kappa*rho == 6/5 matches SymPy", re_res["growth_factor_lambda"], float(lam_re), 1e-13)
+    check_true("Anti-arrest escape strictly active (lambda > 1)", re_res["anti_arrest_active"] is True and abs(re_res["anti_arrest_margin"] - 0.2) < 1e-13)
+    check_close("Passive archive ceiling I0/(1-rho) == 4.0 matches SymPy", re_res["passive_archive_ceiling"], 4.0, 1e-13)
+    check_close("Exact helix complexity C_10 matches SymPy closed form", re_res["helix_complexity_cn"], float(cn_hx), 1e-11)
+    check_close("Exact passive archive C_10 matches SymPy closed form", re_res["passive_archive_cn"], float(cn_ar), 1e-12)
+    check_close("Structural persistence gain C_10(helix) - C_10(archive) exact", re_res["structural_persistence_gain"], float(cn_hx - cn_ar), 1e-11)
+    check_true("Remelt erasure at E=5.5 >= 5.0 resets complexity to I0=1.0", re_rem["remelt_erased"] is True and abs(re_rem["helix_complexity_cn"] - 1.0) < 1e-13)
+
+    # ------------------------------------------------------------------
+    # Room 166 (Wave CD): Cyclic Holonomy Geometric Phase (10 checks)
+    # ------------------------------------------------------------------
+    ch_res = feu.cyclic_landscape_holonomy(thermal_forcing_amp=1.2, moisture_forcing_amp=0.8, monsoon_phase_lag_rad=0.0, soil_curvature_omega=0.25, geomorphic_backreaction=0.10, wet_season_op=0.6, freeze_season_op=0.8, years=8)
+    ch_tr = feu.cyclic_landscape_holonomy(thermal_forcing_amp=1.2, moisture_forcing_amp=0.0, monsoon_phase_lag_rad=0.0, soil_curvature_omega=0.25, geomorphic_backreaction=0.10, wet_season_op=0.6, freeze_season_op=0.8, years=8)
+    area_ex = sp.pi * sp.Rational(6, 5) * sp.Rational(4, 5)
+    gam_ex = sp.Rational(1, 4) * area_ex
+    psi8_ex = ((1 + sp.Rational(1, 10) * gam_ex)**8 - 1) / sp.Rational(1, 10)
+    comm_ex = 2 * sp.sqrt(2) * sp.Rational(3, 5) * sp.Rational(4, 5)
+    check_true("Cyclic holonomy escapes Geo-Scallop trap", ch_res["scallop_trapped"] is False)
+    check_close("Enclosed loop area pi*A1*A2*cos(0) matches SymPy", ch_res["enclosed_area"], float(area_ex), 1e-12)
+    check_close("Chiral reversal flips area sign exactly (A + A_rev == 0)", ch_res["enclosed_area"] + ch_res["chiral_reversed_area"], 0.0, 1e-12)
+    check_close("Single-cycle geometric phase Omega0*A matches SymPy", ch_res["single_cycle_phase"], float(gam_ex), 1e-12)
+    check_close("Linear accumulated 8-cycle phase 8*gamma matches SymPy", ch_res["linear_accumulated_phase"], float(8 * gam_ex), 1e-11)
+    check_close("Back-reacted state-dependent Psi_8 matches exact SymPy closed form", ch_res["backreacted_psi_n"], float(psi8_ex), 1e-10)
+    check_true("Positive back-reaction amplifies drift strictly above linear", ch_res["backreaction_amplification"] > 1.0)
+    check_close("Non-Abelian seasonal commutator norm 2*sqrt(2)*|ab| matches SymPy", ch_res["commutator_frobenius_norm"], float(comm_ex), 1e-12)
+    check_true("1D drive (A2=0) triggers Geo-Scallop triviality trap with 0 drift", ch_tr["scallop_trapped"] is True and abs(ch_tr["backreacted_psi_n"]) < 1e-13)
+    check_true("Delta sweep spans [-pi, +pi] cleanly with 33 points", len(ch_res["delta_xs"]) == 33 and abs(ch_res["area_sweep"][0] + ch_res["enclosed_area"]) < 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 167 (Wave CE): Multi-Criteria Pareto Hasse Poset (10 checks)
+    # ------------------------------------------------------------------
+    ph_res = feu.landscape_pareto_frontier(bio_amplification=1.0, tectonic_timescale=1.0, dormancy_lift=0.45, weight_retention=0.25, weight_reentry=0.25, weight_horizon=0.25, weight_antiarrest=0.25)
+    ph_lift = feu.landscape_pareto_frontier(bio_amplification=1.0, tectonic_timescale=1.0, dormancy_lift=1.05, weight_retention=0.25, weight_reentry=0.25, weight_horizon=0.25, weight_antiarrest=0.25)
+    check_true("Landscape poset contains 8 canonical regimes", ph_res["item_count"] == 8)
+    check_true("Canonical 4-axis Pareto frontier has exact size 4 (M1, M2, M3, M8)", ph_res["frontier_count"] == 4)
+    check_true("Partition count frontier + dominated == 8", ph_res["frontier_count"] + ph_res["dominated_count"] == 8)
+    check_true("Pareto frontier forms a strict antichain (0 internal edges)", ph_res["frontier_internal_edges"] == 0)
+    check_true("Hasse cover graph is a strict/weak subset of dominance graph", 0 < ph_res["hasse_cover_edges"] <= ph_res["strict_dominance_edges"])
+    check_true("Multiple irreducible incomparable regime pairs exist (>= 10)", ph_res["incomparable_pairs"] >= 10)
+    check_true("Linear scalarization misses exact |F|-1 = 3 frontier regimes", ph_res["pareto_missed_by_scalar"] == ph_res["frontier_count"] - 1)
+    check_true("M1, M2, M3, M8 are all frontier elements (is_frontier == 1)", all(ph_res["is_frontier"][k] == 1 for k in [1, 2, 3, 7]))
+    check_true("B0, M4, M6 are dominated (is_frontier == 0)", all(ph_res["is_frontier"][k] == 0 for k in [0, 4, 6]))
+    check_true("Salt dormancy lift (1.05) promotes M5 onto Pareto frontier (|F|=5)", ph_lift["frontier_count"] == 5 and ph_lift["is_frontier"][5] == 1)
+
+    # ------------------------------------------------------------------
+    # Room 168 (Wave CE): Energy-Info Counter-Flow & Sagawa-Ueda (10 checks)
+    # ------------------------------------------------------------------
+    cf_res = feu.abiotic_escape_counterflow(macro_energy_throughput=100.0, tier_dissipation_alpha=0.20, supply_tiers=5, thermal_noise_scale=1.0, protocol_info_bits=4.0, steering_efficiency=0.35)
+    land_ex = 4 * sp.log(2)
+    res_ex = 100 * sp.Rational(4, 5)**5
+    diss_ex = 100 - res_ex
+    lev_ex = 35 / land_ex
+    check_close("Landauer bit floor kBT*ln(2)*I_fb matches SymPy", cf_res["landauer_cost"], float(land_ex), 1e-12)
+    check_close("Residual micro energy F_in*(1-alpha)^L matches SymPy", cf_res["residual_micro_energy"], float(res_ex), 1e-11)
+    check_close("Total dissipated energy F_in*(1-(1-alpha)^L) matches SymPy", cf_res["total_dissipated_energy"], float(diss_ex), 1e-11)
+    check_close("Exact cascade energy conservation W_diss + F_res == F_in", cf_res["total_dissipated_energy"] + cf_res["residual_micro_energy"], 100.0, 1e-11)
+    check_close("Sagawa-Ueda work upper bound W_diss + Landauer matches SymPy", cf_res["sagawa_ueda_work_bound"], float(diss_ex + land_ex), 1e-11)
+    check_close("Generalized entropy production W_diss/kBT - I_fb*ln2 matches SymPy", cf_res["generalized_entropy_prod"], float(diss_ex - land_ex), 1e-11)
+    check_true("Generalized Second Law satisfied (>= 0)", cf_res["second_law_satisfied"] is True)
+    check_close("Causal steering leverage Lambda = eta*F_in / Landauer matches SymPy", cf_res["causal_leverage_lambda"], float(lev_ex), 1e-11)
+    check_true("Counter-flow causal amplification strictly > 1 (Lambda > 10)", cf_res["counterflow_amplified"] is True and cf_res["causal_leverage_lambda"] > 10.0)
+    check_true("Top-down energy cascade decays monotonically across 6 scale nodes", len(cf_res["topdown_energy_cascade"]) == 6 and cf_res["topdown_energy_cascade"][0] > cf_res["topdown_energy_cascade"][-1])
+
+    # ------------------------------------------------------------------
+    # Room 169 (Wave CF): Game Sheaf H1 Nash Obstruction (10 checks)
+    # ------------------------------------------------------------------
+    gs_fr = feu.sheaf_nash_obstruction(link_01=1.0, link_12=1.0, link_20=-1.0, stake_01=1.2, stake_12=1.0, stake_20=1.5)
+    gs_hm = feu.sheaf_nash_obstruction(link_01=1.0, link_12=1.0, link_20=1.0, stake_01=1.2, stake_12=1.0, stake_20=1.5)
+    det_fr_ex = sp.Rational(6, 5) * 1 * sp.Rational(3, 2) * (1 - (-1))**2
+    tr_fr_ex = 2 * (sp.Rational(6, 5) + 1 + sp.Rational(3, 2))
+    check_close("Frustrated 3-cycle holonomy mu == -1.0", gs_fr["holonomy_mu"], -1.0, 1e-13)
+    check_close("Exact sheaf Laplacian determinant det(L_F) == w01*w12*w20*(1-mu)^2", gs_fr["det_laplacian"], float(det_fr_ex), 1e-12)
+    check_close("Exact closed-form det matches numerical 3x3 determinant", gs_fr["det_laplacian"], gs_fr["exact_det_formula"], 1e-12)
+    check_close("Trace of unit-signed sheaf Laplacian equals 2*(w01+w12+w20)", gs_fr["trace_laplacian"], float(tr_fr_ex), 1e-12)
+    check_close("Sum of Cardano eigenvalues equals exact trace(L_F)", sum(gs_fr["eigenvalues"]), gs_fr["trace_laplacian"], 1e-11)
+    check_close("Product of Cardano eigenvalues equals exact det(L_F)", gs_fr["eigenvalues"][0] * gs_fr["eigenvalues"][1] * gs_fr["eigenvalues"][2], gs_fr["det_laplacian"], 1e-11)
+    check_true("Frustrated cycle has H0=0, H1=1, and lambda_min > 0", gs_fr["h0_dim"] == 0 and gs_fr["h1_obstruction"] == 1 and gs_fr["lambda_min"] > 0.5)
+    check_true("Harmonious cycle (mu=+1) has H0=1, H1=0, and exact 0 kernel mode", gs_hm["h0_dim"] == 1 and gs_hm["h1_obstruction"] == 0 and abs(gs_hm["lambda_min"]) < 1e-12)
+    check_close("Harmonious cycle determinant vanishes identically", gs_hm["det_laplacian"], 0.0, 1e-12)
+    check_true("Pure Nash global section boolean matches H0 > 0", gs_fr["pure_nash_section_exists"] is False and gs_hm["pure_nash_section_exists"] is True)
+
+    # ------------------------------------------------------------------
+    # Room 170 (Wave CF): Galichon Hedonic Matching OT (10 checks)
+    # ------------------------------------------------------------------
+    ho_pos = feu.hedonic_labor_housing_ot(skill_low=1.0, skill_mid=2.0, skill_high=3.5, amenity_low=1.0, amenity_mid=2.2, amenity_high=4.0, complementarity_gamma=1.5)
+    ho_neg = feu.hedonic_labor_housing_ot(skill_low=1.0, skill_mid=2.0, skill_high=3.5, amenity_low=1.0, amenity_mid=2.2, amenity_high=4.0, complementarity_gamma=-1.2)
+    xs_h = [sp.Rational(1), sp.Rational(2), sp.Rational(7, 2)]
+    ys_h = [sp.Rational(1), sp.Rational(11, 5), sp.Rational(4)]
+    pam_ex = sum(2 + sp.Rational(3, 2) * xs_h[i] * ys_h[i] + sp.Rational(1, 2) * xs_h[i] + sp.Rational(2, 5) * ys_h[i] for i in range(3)) / 3
+    nam_ex = sum(2 + sp.Rational(3, 2) * xs_h[i] * ys_h[2 - i] + sp.Rational(1, 2) * xs_h[i] + sp.Rational(2, 5) * ys_h[2 - i] for i in range(3)) / 3
+    spr_ex = sp.Rational(3, 2) * (xs_h[2] - xs_h[0]) * (ys_h[2] - ys_h[0]) / 3
+    check_close("Positive assortative surplus matches exact SymPy", ho_pos["pam_surplus"], float(pam_ex), 1e-12)
+    check_close("Negative assortative surplus matches exact SymPy", ho_pos["nam_surplus"], float(nam_ex), 1e-12)
+    check_close("Becker exact spread (gamma/3)*(x3-x1)*(y3-y1) matches PAM - NAM", ho_pos["pam_surplus"] - ho_pos["nam_surplus"], float(spr_ex), 1e-12)
+    check_close("Supermodular optimal matching equals PAM surplus", ho_pos["optimal_surplus"], ho_pos["pam_surplus"], 1e-12)
+    check_true("Strict ordering PAM > Random > NAM for gamma > 0", ho_pos["pam_surplus"] > ho_pos["random_surplus"] > ho_pos["nam_surplus"])
+    check_close("Kantorovich primal-dual duality gap vanishes (<1e-12)", ho_pos["duality_gap"], 0.0, 1e-12)
+    check_close("Dual surplus equals primal optimal surplus", ho_pos["dual_surplus"], ho_pos["optimal_surplus"], 1e-12)
+    check_true("Sorting efficiency gain > 0 over random matching", ho_pos["sorting_efficiency_gain"] > 0.0)
+    check_true("Submodular (gamma < 0) flips optimum to NAM with zero duality gap", abs(ho_neg["optimal_surplus"] - ho_neg["nam_surplus"]) < 1e-12 and ho_neg["duality_gap"] < 1e-12)
+    check_true("Monotone increasing equilibrium dual wages u1 < u2 < u3", ho_pos["dual_u"][0] < ho_pos["dual_u"][1] < ho_pos["dual_u"][2])
+
+    # ------------------------------------------------------------------
+    # Room 171 (Wave CG): Schmiedl-Seifert Finite-Time Jump OT (10 checks)
+    # ------------------------------------------------------------------
+    jo_res = feu.finite_time_policy_jump_ot(adjustment_stiffness=2.0, market_friction=1.5, policy_shift=3.0, transition_horizon=2.0)
+    tau_j = sp.Rational(2) / sp.Rational(3, 2) * 2
+    wopt_j = 2 * 9 / (tau_j + 2)
+    wlin_j = (2 * 9 / tau_j) * (1 - (1 - sp.exp(-tau_j)) / tau_j)
+    wq_j = sp.Rational(1, 2) * 2 * 9
+    wbb_j = 2 * 9 / tau_j
+    check_close("Relaxation rate omega = k/gamma == 4/3 matches SymPy", jo_res["relaxation_rate"], float(sp.Rational(4, 3)), 1e-12)
+    check_close("Dimensionless horizon tau = (k/gamma)*tf == 8/3 matches SymPy", jo_res["dimensionless_tau"], float(tau_j), 1e-12)
+    check_close("Discontinuous endpoint jump lambda_f/(tau+2) matches SymPy", jo_res["endpoint_jump"], float(3 / (tau_j + 2)), 1e-12)
+    check_close("Optimal jump OT work k*lf^2/(tau+2) matches SymPy", jo_res["w_opt"], float(wopt_j), 1e-12)
+    check_close("Continuous linear ramp work matches exact SymPy closed form", jo_res["w_linear"], float(wlin_j), 1e-12)
+    check_close("Instantaneous quench work (1/2)*k*lf^2 == 9.0 matches SymPy", jo_res["w_quench"], float(wq_j), 1e-12)
+    check_close("Benamou-Brenier asymptotic limit gamma*lf^2/tf matches SymPy", jo_res["w_asymptotic_bb"], float(wbb_j), 1e-12)
+    check_true("Strict universal hierarchy 0 < W_opt < W_linear < W_quench", 0.0 < jo_res["w_opt"] < jo_res["w_linear"] < jo_res["w_quench"])
+    check_close("Transition cost reduction pct matches (W_lin-W_opt)/W_lin*100", jo_res["transition_cost_reduction_pct"], float(100 * (wlin_j - wopt_j) / wlin_j), 1e-10)
+    check_true("Tau sweep maintains W_opt < W_linear at all 32 horizon samples", all(jo_res["w_opt_sweep"][i] < jo_res["w_linear_sweep"][i] for i in range(32)))
+
+    # ------------------------------------------------------------------
+    # Room 172 (Wave CG): Minimal Branching-and-Fusion Morphogenesis (10 checks)
+    # ------------------------------------------------------------------
+    bf_mid = feu.street_branching_fusion_opt(district_spokes=12, district_radius_km=5.0, ring_fusion_ratio=0.5, construction_cost_weight=0.45, loop_resilience_value=0.22)
+    bf_tree = feu.street_branching_fusion_opt(district_spokes=12, district_radius_km=5.0, ring_fusion_ratio=0.0, construction_cost_weight=0.45, loop_resilience_value=0.22)
+    bf_wheel = feu.street_branching_fusion_opt(district_spokes=12, district_radius_km=5.0, ring_fusion_ratio=1.0, construction_cost_weight=0.45, loop_resilience_value=0.22)
+    chord_ex = 10 * sp.sin(sp.pi / 12)
+    check_close("Peripheral chord length 2*R*sin(pi/12) matches SymPy", bf_mid["chord_length"], float(chord_ex), 1e-12)
+    check_close("Pure radial tree wiring N*R == 60.0 km matches SymPy", bf_mid["tree_wiring_length"], 60.0, 1e-12)
+    check_close("Half-fused wiring N*R + 0.5*N*chord matches SymPy", bf_mid["fused_wiring_length"], float(60 + 6 * chord_ex), 1e-11)
+    check_close("Pure tree mean peripheral distance 2*R == 10.0 km", bf_tree["effective_mean_distance"], 10.0, 1e-12)
+    check_true("Fused wheel strictly shrinks pairwise transport distance", bf_wheel["wheel_mean_distance"] < bf_wheel["tree_mean_distance"])
+    check_true("First Betti number beta_1 == 0 (tree), 6 (half), 12 (wheel)", bf_tree["betti_1_loops"] == 0 and bf_mid["betti_1_loops"] == 6 and bf_wheel["betti_1_loops"] == 12)
+    check_close("Concave resilience at phi=0.5 equals exact 3/4", bf_mid["fault_resilience"], 0.75, 1e-12)
+    check_close("Fault resilience boundaries 0 at tree & 1 at full wheel", bf_tree["fault_resilience"] + (1.0 - bf_wheel["fault_resilience"]), 0.0, 1e-12)
+    check_true("Detour savings strictly positive for phi=0.5", bf_mid["detour_savings_pct"] > 0.0)
+    check_true("Phi sweep has 25 points with interior/valid optimal phi*", len(bf_mid["phi_sweep"]) == 25 and 0.0 <= bf_mid["optimal_phi"] <= 1.0)
+
+    # ------------------------------------------------------------------
+    # Room 173 (Wave CH): Turing Reaction-Diffusion Zoning Spots (10 checks)
+    # ------------------------------------------------------------------
+    tu_sup = feu.turing_urban_zoning_spots(agglomeration_a=1.0, rent_crowding_b=-2.0, demand_pressure_c=1.5, rent_decay_d=-2.2, firm_mobility_du=1.0, rent_spillover_dv=12.0)
+    tu_sub = feu.turing_urban_zoning_spots(agglomeration_a=1.0, rent_crowding_b=-2.0, demand_pressure_c=1.5, rent_decay_d=-2.2, firm_mobility_du=1.0, rent_spillover_dv=3.0)
+    det_j_ex = sp.Rational(1) * sp.Rational(-11, 5) - (-2) * sp.Rational(3, 2)
+    dc_ex = (sp.sqrt(det_j_ex) + sp.sqrt(3))**2
+    kc2_ex = (12 * 1 + 1 * sp.Rational(-11, 5)) / 24
+    min_det_ex = 12 * kc2_ex**2 - (12 - sp.Rational(11, 5)) * kc2_ex + det_j_ex
+    check_close("Homogeneous trace a+d == -1.2 matches SymPy", tu_sup["trace_j"], -1.2, 1e-12)
+    check_close("Homogeneous determinant ad-bc == 0.8 matches SymPy", tu_sup["det_j"], float(det_j_ex), 1e-12)
+    check_true("Homogeneous equilibrium is strictly stable (tr<0, det>0)", tu_sup["homogeneous_stable"] is True)
+    check_close("Exact critical diffusivity ratio dc = (sqrt(det)+sqrt(-bc))^2/a^2 matches SymPy", tu_sup["critical_ratio_dc"], float(dc_ex), 1e-11)
+    check_close("Critical wavenumber squared kc^2 = (Dv*a+Du*d)/(2*Du*Dv) matches SymPy", tu_sup["critical_k2"], float(kc2_ex), 1e-12)
+    check_close("Dominant zoning wavelength 2*pi/kc matches SymPy", tu_sup["district_spacing_km"], float(2 * sp.pi / sp.sqrt(kc2_ex)), 1e-11)
+    check_close("Minimum mode determinant min det(J_k) matches SymPy (< 0)", tu_sup["min_det_jk"], float(min_det_ex), 1e-12)
+    check_true("Supercritical Dv/Du=12 > dc triggers Turing spots with Re(sigma)>0", tu_sup["turing_unstable"] is True and tu_sup["max_growth_rate"] > 0.0)
+    check_true("Subcritical Dv/Du=3 < dc suppresses Turing instability", tu_sub["turing_unstable"] is False and tu_sub["max_growth_rate"] <= 1e-12)
+    check_true("Instability margin Dv/Du - dc > 0 supercritical, < 0 subcritical", tu_sup["instability_margin"] > 0.0 and tu_sub["instability_margin"] < 0.0)
+
+    # ------------------------------------------------------------------
+    # Room 174 (Wave CH): Replicator ESS & Shahshahani KL Lyapunov (10 checks)
+    # ------------------------------------------------------------------
+    es_res = feu.evolutionary_ess_market_shares(monopoly_prize_v=4.0, price_war_cost_c=10.0, initial_aggressive_share=0.15, time_horizon=6.0)
+    pstar_e = sp.Rational(4, 10)
+    pay_e = sp.Rational(4) * (10 - 4) / (2 * 10)
+    kl0_e = pstar_e * sp.log(pstar_e / sp.Rational(3, 20)) + (1 - pstar_e) * sp.log((1 - pstar_e) / sp.Rational(17, 20))
+    dkl0_e = -5 * (sp.Rational(3, 20) - pstar_e)**2
+    check_true("Interior mixed ESS active for C=10 > V=4", es_res["interior_ess"] is True)
+    check_close("Exact mixed ESS hawk share p* = V/C == 2/5 matches SymPy", es_res["ess_hawk_share"], float(pstar_e), 1e-13)
+    check_close("Exact ESS equilibrium payoff V(C-V)/(2C) == 6/5 matches SymPy", es_res["ess_mean_payoff"], float(pay_e), 1e-13)
+    check_close("Initial Shahshahani KL divergence D_KL(p*||p0) matches SymPy", es_res["initial_kl"], float(kl0_e), 1e-12)
+    check_close("Initial Lyapunov time derivative -(C/2)(p0-p*)^2 matches SymPy", es_res["exact_dkl_dt_0"], float(dkl0_e), 1e-12)
+    check_close("RPS conserved simplex volume x1*x2*x3 == 1/27 matches SymPy", es_res["rps_conserved_volume"], float(sp.Rational(1, 27)), 1e-14)
+    check_true("KL Lyapunov decays strictly along entire RK4 trajectory", all(es_res["kl_sweep"][i] <= es_res["kl_sweep"][i - 1] + 1e-12 for i in range(1, len(es_res["kl_sweep"]))))
+    check_true("Final KL Lyapunov shrinks by > 99% over T=6", es_res["final_kl"] < 0.01 * es_res["initial_kl"])
+    check_true("Trajectory converges within 0.05 of ESS p*=0.40", es_res["convergence_gap"] < 0.05)
+    check_true("Final hawk share rises monotonically from 0.15 toward 0.40", es_res["final_hawk_share"] > 0.35 and es_res["final_hawk_share"] <= 0.40 + 1e-9)
+
+    # ------------------------------------------------------------------
+    # Room 175 (Wave CI): Csiszar f-Divergence Legendre Duals (10 checks)
+    # ------------------------------------------------------------------
+    fd_res = feu.f_divergence_ambiguity_pricing(stress_shift=0.30, risk_aversion_theta=2.0, crash_loss=10.0)
+    P_f = [sp.Rational(55, 100), sp.Rational(15, 100), sp.Rational(15, 100), sp.Rational(15, 100)]
+    Q_f = [sp.Rational(1, 4)] * 4
+    tv_f = sum(sp.Abs(P_f[i] - Q_f[i]) for i in range(4)) / 2
+    h2_f = sum((sp.sqrt(P_f[i]) - sp.sqrt(Q_f[i]))**2 for i in range(4)) / 2
+    kl_f = sum(P_f[i] * sp.log(P_f[i] / Q_f[i]) for i in range(4))
+    c2_f = sum((P_f[i] - Q_f[i])**2 / Q_f[i] for i in range(4))
+    check_close("Total variation TV(P, Q) == 3/10 matches SymPy", fd_res["tv"], float(tv_f), 1e-12)
+    check_close("Squared Hellinger H^2(P, Q) matches exact SymPy", fd_res["hellinger_sq"], float(h2_f), 1e-12)
+    check_close("KL divergence primal matches exact SymPy", fd_res["kl_primal"], float(kl_f), 1e-12)
+    check_close("Pearson chi-square primal matches exact SymPy 12/25", fd_res["chi2_primal"], float(c2_f), 1e-12)
+    check_close("KL Legendre variational dual matches primal (<1e-12 gap)", fd_res["kl_variational_dual"], fd_res["kl_primal"], 1e-12)
+    check_close("Chi2 Legendre variational dual matches primal (<1e-12 gap)", fd_res["chi2_variational_dual"], fd_res["chi2_primal"], 1e-12)
+    check_close("Maximum variational duality gap vanishes identically", fd_res["max_duality_gap"], 0.0, 1e-12)
+    check_true("All 5 Csiszar/Pinsker/Le Cam inequalities hold simultaneously", fd_res["all_inequalities_hold"] is True)
+    check_close("Robust KL ambiguity penalty theta*KL*L matches SymPy", fd_res["robust_kl_penalty"], float(20 * kl_f), 1e-11)
+    check_true("Chi2 robust ambiguity penalty dominates KL penalty", fd_res["robust_chi2_penalty"] > fd_res["robust_kl_penalty"])
+
+    # ------------------------------------------------------------------
+    # Room 176 (Wave CI): Krugman Core-Periphery Tomahawk Bifurcation (10 checks)
+    # ------------------------------------------------------------------
+    kg_res = feu.krugman_new_econ_geography(variety_elasticity_sigma=3.0, urban_mfg_share_mu=0.60, trade_freeness_phi=0.35)
+    kg_hi = feu.krugman_new_econ_geography(variety_elasticity_sigma=3.0, urban_mfg_share_mu=0.60, trade_freeness_phi=0.65)
+    sig_k, mu_k, phi_k = sp.Rational(3), sp.Rational(3, 5), sp.Rational(7, 20)
+    phib_ex = (sig_k - mu_k) * (sig_k - 1 - mu_k) / ((sig_k + mu_k) * (sig_k - 1 + mu_k))
+    rw_ex = phi_k**(mu_k / (sig_k - 1)) * ((sig_k + mu_k) * phi_k**2 + (sig_k - mu_k)) / (2 * sig_k * phi_k)
+    check_true("No-Black-Hole condition mu < sigma - 1 holds", kg_res["no_black_hole_holds"] is True)
+    check_close("Exact Forslid-Ottaviano-Krugman break point phi_B matches SymPy", kg_res["break_point_phi_b"], float(phib_ex), 1e-12)
+    check_true("Sustain point strictly precedes break point (0 < phi_S < phi_B < 1)", 0.0 < kg_res["sustain_point_phi_s"] < kg_res["break_point_phi_b"] < 1.0)
+    check_close("Hysteresis width equals phi_B - phi_S > 0", kg_res["hysteresis_width"], kg_res["break_point_phi_b"] - kg_res["sustain_point_phi_s"], 1e-12)
+    check_close("Core real wage ratio omega2/omega1 at phi=0.35 matches exact SymPy", kg_res["real_wage_ratio_at_core"], float(rw_ex), 1e-12)
+    check_true("phi=0.35 lies inside Tomahawk hysteresis overlap (both stable)", kg_res["in_tomahawk_hysteresis"] is True and kg_res["regime_code"] == 1)
+    check_true("phi=0.65 > phi_B breaks dispersion into pure core agglomeration", kg_hi["core_sustainable"] is True and kg_hi["dispersion_stable"] is False and kg_hi["regime_code"] == 2)
+    check_close("Implied iceberg transport cost T = phi^(-1/(sigma-1)) matches SymPy", kg_res["implied_iceberg_tau"], float(phi_k**(-sp.Rational(1, 2))), 1e-12)
+    check_true("Symmetric slope negative below phi_B, positive above phi_B", kg_res["sym_stability_slope"] < 0.0 and kg_hi["sym_stability_slope"] > 0.0)
+    check_true("Tomahawk sweep covers 33 trade-freeness points cleanly", len(kg_res["phi_sweep"]) == 33)
+
+    # ------------------------------------------------------------------
+    # Room 177 (Wave CJ): Spectral Heat Kernel District Signature (10 checks)
+    # ------------------------------------------------------------------
+    hk_res = feu.heat_kernel_district_signature(stations_n=10, diffusion_scale_t=0.50)
+    n_h, t_h = sp.Integer(10), sp.Rational(1, 2)
+    hh_ex = (1 + 9 * sp.exp(-5)) / 10
+    hl_ex = sp.Rational(1, 10) + sp.Rational(8, 9) * sp.exp(-t_h) + sp.exp(-5) / 90
+    zstar_ex = 1 + 8 * sp.exp(-t_h) + sp.exp(-5)
+    d2_ex = sp.Rational(10, 9) * sp.exp(-10) + sp.Rational(8, 9) * sp.exp(-1)
+    check_close("Star hub HKS_hub(0.5) matches exact SymPy", hk_res["hks_star_hub"], float(hh_ex), 1e-13)
+    check_close("Star leaf HKS_leaf(0.5) matches exact SymPy", hk_res["hks_star_leaf"], float(hl_ex), 1e-13)
+    check_close("Star heat trace Z_star(0.5) matches exact SymPy", hk_res["star_heat_trace"], float(zstar_ex), 1e-12)
+    check_close("Exact trace identity HKS_hub + (n-1)*HKS_leaf == Z_star (<1e-12)", hk_res["trace_identity_error"], 0.0, 1e-12)
+    check_close("Diffusion distance squared D_t^2(hub, leaf) matches exact SymPy", hk_res["diffusion_dist_sq_hub_leaf"], float(d2_ex), 1e-13)
+    check_true("Central hub diffuses strictly faster (HKS_hub < HKS_leaf)", hk_res["hks_star_hub"] < hk_res["hks_star_leaf"] and hk_res["hub_diffusion_advantage"] > 0.0)
+    check_close("Hub centrality contrast HKS_leaf / HKS_hub matches SymPy", hk_res["hub_centrality_contrast"], float(hl_ex / hh_ex), 1e-11)
+    check_close("Cycle heat trace equals n * HKS_cycle_node", hk_res["cycle_heat_trace"], 10.0 * hk_res["hks_cycle_node"], 1e-12)
+    check_true("Diffusion distance squared strictly inside (0, 2)", 0.0 < hk_res["diffusion_dist_sq_hub_leaf"] < 2.0)
+    check_true("Time sweep shows monotone decay of HKS_hub toward 1/n=0.1", hk_res["hub_sweep"][0] > hk_res["hub_sweep"][-1] > 0.0999)
+
+    # ------------------------------------------------------------------
+    # Room 178 (Wave CJ): All-Pay Tullock Rent-Seeking Contest (10 checks)
+    # ------------------------------------------------------------------
+    tu_c = feu.tullock_rent_seeking_dissipation(lobby_firms=5, license_rent=100.0, lobbying_sensitivity_r=1.0, incumbent_val=140.0, entrant_val=70.0)
+    tu_full = feu.tullock_rent_seeking_dissipation(lobby_firms=5, license_rent=100.0, lobbying_sensitivity_r=1.25, incumbent_val=140.0, entrant_val=70.0)
+    check_close("Pure Nash boundary r_max = n/(n-1) == 5/4 matches SymPy", tu_c["r_max_pure_nash"], 1.25, 1e-13)
+    check_close("Symmetric Nash effort r(n-1)V/n^2 == 16.0 matches SymPy", tu_c["individual_effort"], 16.0, 1e-12)
+    check_close("Total symmetric rent dissipation r(n-1)V/n == 80.0 matches SymPy", tu_c["total_dissipation"], 80.0, 1e-12)
+    check_close("Dissipation ratio r(n-1)/n == 4/5 matches SymPy", tu_c["dissipation_ratio"], 0.80, 1e-13)
+    check_close("Per-player net surplus V/n - x* == 4.0 matches SymPy", tu_c["per_player_surplus"], 4.0, 1e-12)
+    check_close("Total dissipation + net social rent == V == 100.0", tu_c["total_dissipation"] + tu_c["total_net_surplus"], 100.0, 1e-12)
+    check_close("Asymmetric 2-player effort x1 = V1^2*V2/(V1+V2)^2 matches SymPy 280/9", tu_c["asym_x1"], float(sp.Rational(280, 9)), 1e-12)
+    check_close("Asymmetric 2-player total waste V1*V2/(V1+V2) matches SymPy 140/3", tu_c["asym_total_dissipation"], float(sp.Rational(140, 3)), 1e-12)
+    check_close("Asymmetric win prob p1 = V1/(V1+V2) == 2/3 matches SymPy", tu_c["asym_p1"], float(sp.Rational(2, 3)), 1e-13)
+    check_true("At r = n/(n-1) = 1.25, exact 100% rent dissipation & 0 surplus", abs(tu_full["dissipation_ratio"] - 1.0) < 1e-12 and abs(tu_full["per_player_surplus"]) < 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 179 (Wave CK): James-Stein Shrinkage Dominance (10 checks)
+    # ------------------------------------------------------------------
+    js0 = feu.james_stein_portfolio_shrinkage(num_assets_p=10, estimation_sigma=1.0, true_alpha_norm=0.0, sample_alpha_norm=4.0)
+    js2 = feu.james_stein_portfolio_shrinkage(num_assets_p=10, estimation_sigma=1.0, true_alpha_norm=2.0, sample_alpha_norm=4.0)
+    sure_ex = 10 - sp.Rational(64, 16)
+    shrk_ex = 1 - sp.Rational(8, 16)
+    check_close("MLE constant MSE risk p*sigma^2 == 10.0 matches SymPy", js0["risk_mle"], 10.0, 1e-13)
+    check_close("Exact James-Stein origin risk at theta=0 equals exact 2*sigma^2 == 2.0", js0["risk_js_exact"], 2.0, 1e-12)
+    check_close("Origin risk saving equals exact (p-2)*sigma^2 == 8.0 (80% MSE drop)", js0["risk_saving"], 8.0, 1e-12)
+    check_close("Origin MSE reduction pct equals exact 80.0%", js0["mse_reduction_pct"], 80.0, 1e-11)
+    check_close("Analytical SURE risk p*s^2 - (p-2)^2*s^4/||y||^2 == 6.0 matches SymPy", js2["sure_estimate"], float(sure_ex), 1e-12)
+    check_close("Shrinkage factor 1 - (p-2)*s^2/||y||^2 == 0.5 matches SymPy", js2["shrinkage_factor"], float(shrk_ex), 1e-12)
+    check_true("Strict global MSE dominance holds at both theta=0 and theta=2", js0["strictly_dominates_mle"] is True and js2["strictly_dominates_mle"] is True)
+    check_true("Exact Poisson-series risk at ||theta||=2 lies strictly in (2, 10)", 2.0 < js2["risk_js_exact"] < 10.0)
+    check_true("Positive-part factor dominates raw shrinkage factor >= 0", js2["positive_part_factor"] >= max(0.0, js2["shrinkage_factor"]) - 1e-14)
+    check_true("Risk curve R(theta, JS) < R_MLE strictly across all 32 norms", all(js2["risk_js_sweep"][i] < js2["risk_mle_sweep"][i] for i in range(32)))
+
+    # ------------------------------------------------------------------
+    # Room 180 (Wave CK — 360° SEAL!): Condorcet Epistemic Jury (10 checks)
+    # ------------------------------------------------------------------
+    cj_pos = feu.civic_jury_aggregation_bounds(assembly_half_m=2, citizen_signal_p=0.60, media_correlation_rho=0.20)
+    cj_neg = feu.civic_jury_aggregation_bounds(assembly_half_m=2, citizen_signal_p=0.40, media_correlation_rho=0.20)
+    p_c = sp.Rational(3, 5)
+    p5_ex = p_c**3 * (10 - 15 * p_c + 6 * p_c**2)
+    inc57_ex = sp.binomial(5, 2) * p_c**3 * (1 - p_c)**3 * (2 * p_c - 1)
+    corr5_ex = sp.Rational(1, 5) * p_c + sp.Rational(4, 5) * p5_ex
+    ceil_ex = 1 - sp.Rational(1, 5) * (1 - p_c)
+    check_true("Odd jury size n = 2*m + 1 == 5", cj_pos["jury_size_n"] == 5 and cj_pos["wisdom_of_crowds_active"] is True)
+    check_close("Exact 5-voter Condorcet majority P_5(0.6) matches SymPy", cj_pos["indep_majority_accuracy"], float(p5_ex), 1e-13)
+    check_close("Exact complement symmetry P_5(p) + P_5(1-p) == 1.0", cj_pos["indep_majority_accuracy"] + cj_pos["complement_accuracy"], 1.0, 1e-13)
+    check_close("Exact recurrence increment P_7(0.6) - P_5(0.6) matches SymPy", cj_pos["next_step_increment"], float(inc57_ex), 1e-13)
+    check_close("Closed-form increment formula matches numerical step difference", cj_pos["next_step_increment"], cj_pos["exact_increment_formula"], 1e-13)
+    check_close("Correlated common-shock accuracy rho*p + (1-rho)*P_5 matches SymPy", cj_pos["correlated_accuracy"], float(corr5_ex), 1e-13)
+    check_close("Asymptotic correlation ceiling 1 - rho*(1-p) == 0.92 matches SymPy", cj_pos["correlation_ceiling"], float(ceil_ex), 1e-13)
+    check_close("Correlation accuracy loss P_5 - P_5^corr matches SymPy", cj_pos["correlation_accuracy_loss"], float(p5_ex - corr5_ex), 1e-13)
+    check_true("Anti-wisdom reversal for p=0.40 < 0.50 (step increment < 0)", cj_neg["wisdom_of_crowds_active"] is False and cj_neg["next_step_increment"] < 0.0)
+    check_true("Independent accuracy climbs monotonically while correlated stays below ceiling", cj_pos["indep_sweep"][-1] > cj_pos["indep_sweep"][0] and cj_pos["corr_sweep"][-1] < cj_pos["correlation_ceiling"])
 
     print(f"\nALL {COUNT} SYMPY EXACT SYMBOLIC PARITY CHECKS PASSED!")
     return 0

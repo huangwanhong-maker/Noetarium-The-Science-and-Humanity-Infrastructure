@@ -692,3 +692,66 @@ def distributional_js_regime_distance(**kwargs: Any) -> dict[str, Any]:
 
 def pivotal_public_park_mechanism(**kwargs: Any) -> dict[str, Any]:
     return invoke({"op": "pivotal-public-park-mechanism", **kwargs})
+
+def alluvial_morphodynamic_reentry(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "alluvial-morphodynamic-reentry", **kwargs})
+
+
+def cyclic_landscape_holonomy(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "cyclic-landscape-holonomy", **kwargs})
+
+
+def landscape_pareto_frontier(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "landscape-pareto-frontier", **kwargs})
+
+
+def abiotic_escape_counterflow(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "abiotic-escape-counterflow", **kwargs})
+
+
+def sheaf_nash_obstruction(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "sheaf-nash-obstruction", **kwargs})
+
+
+def hedonic_labor_housing_ot(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "hedonic-labor-housing-ot", **kwargs})
+
+
+def finite_time_policy_jump_ot(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "finite-time-policy-jump-ot", **kwargs})
+
+
+def street_branching_fusion_opt(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "street-branching-fusion-opt", **kwargs})
+
+
+def turing_urban_zoning_spots(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "turing-urban-zoning-spots", **kwargs})
+
+
+def evolutionary_ess_market_shares(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "evolutionary-ess-market-shares", **kwargs})
+
+
+def f_divergence_ambiguity_pricing(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "f-divergence-ambiguity-pricing", **kwargs})
+
+
+def krugman_new_econ_geography(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "krugman-new-econ-geography", **kwargs})
+
+
+def heat_kernel_district_signature(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "heat-kernel-district-signature", **kwargs})
+
+
+def tullock_rent_seeking_dissipation(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "tullock-rent-seeking-dissipation", **kwargs})
+
+
+def james_stein_portfolio_shrinkage(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "james-stein-portfolio-shrinkage", **kwargs})
+
+
+def civic_jury_aggregation_bounds(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "civic-jury-aggregation-bounds", **kwargs})

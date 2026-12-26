@@ -192,6 +192,22 @@ API_OPS = {
     "/api/smart-grid-kuramoto-sync": "smart-grid-kuramoto-sync",
     "/api/distributional-js-regime-distance": "distributional-js-regime-distance",
     "/api/pivotal-public-park-mechanism": "pivotal-public-park-mechanism",
+    "/api/alluvial-morphodynamic-reentry": "alluvial-morphodynamic-reentry",
+    "/api/cyclic-landscape-holonomy": "cyclic-landscape-holonomy",
+    "/api/landscape-pareto-frontier": "landscape-pareto-frontier",
+    "/api/abiotic-escape-counterflow": "abiotic-escape-counterflow",
+    "/api/sheaf-nash-obstruction": "sheaf-nash-obstruction",
+    "/api/hedonic-labor-housing-ot": "hedonic-labor-housing-ot",
+    "/api/finite-time-policy-jump-ot": "finite-time-policy-jump-ot",
+    "/api/street-branching-fusion-opt": "street-branching-fusion-opt",
+    "/api/turing-urban-zoning-spots": "turing-urban-zoning-spots",
+    "/api/evolutionary-ess-market-shares": "evolutionary-ess-market-shares",
+    "/api/f-divergence-ambiguity-pricing": "f-divergence-ambiguity-pricing",
+    "/api/krugman-new-econ-geography": "krugman-new-econ-geography",
+    "/api/heat-kernel-district-signature": "heat-kernel-district-signature",
+    "/api/tullock-rent-seeking-dissipation": "tullock-rent-seeking-dissipation",
+    "/api/james-stein-portfolio-shrinkage": "james-stein-portfolio-shrinkage",
+    "/api/civic-jury-aggregation-bounds": "civic-jury-aggregation-bounds",
 }
 
 
