@@ -1,0 +1,36 @@
+# Sources and Audit Manifest — Research News #10 (26 December 2026)
+
+- **Reviewed Commit:** `a31cfb06ee365b841bfe70b6b54911d704d09ac0` (branch `main`, parent `5c2e1e0a`)
+- **Modules Added (24 pure zero-I/O C++20 modules -> 400 total):**
+  - `foundations/klimax/merton_icapm_hjb` & `domains/economics/merton_consumption_portfolio`
+  - `foundations/ploke/kramers_kronig_causal_response` & `domains/economics/causal_macro_impulse_response`
+  - `foundations/hermeneia/shapley_folkman_convexification` & `domains/economics/nonconvex_market_convexification`
+  - `foundations/klimax/fourier_green_heat_kernel` & `domains/urban-science/urban_heat_green_diffusion`
+  - `foundations/phainein/arrow_pratt_risk_aversion` & `domains/economics/certainty_equivalent_crra`
+  - `foundations/klimax/gibrat_kesten_zipf_tail` & `domains/urban-science/city_size_zipf_law`
+  - `foundations/phainein/kraft_mcmillan_source_coding` & `domains/urban-science/civic_telemetry_kraft_coding`
+  - `foundations/hermeneia/borda_condorcet_voting_paradox` & `domains/urban-science/ranked_choice_transit_vote`
+  - `foundations/klimax/gibbs_helmholtz_partition` & `domains/economics/logit_gibbs_discrete_choice`
+  - `foundations/ploke/leontief_perron_frobenius` & `domains/economics/leontief_input_output_multiplier`
+  - `foundations/hermeneia/banach_bellman_contraction` & `domains/urban-science/infrastructure_bellman_renewal`
+  - `foundations/ploke/discrete_noether_lagrangian` & `domains/urban-science/noether_corridor_conservation`
+- **Lean 4.36.0 Libraries Added (`#104`–`#110`, `+500` -> `4,000` total theorems across `110` pure-Init libraries):**
+  - `formal/lean/Noetarium/MertonKramersKronig/MertonHjbAndKramersKronigLaws.lean` (70 theorems)
+  - `formal/lean/Noetarium/ShapleyFolkmanGreen/ShapleyFolkmanAndGreenKernelLaws.lean` (70 theorems)
+  - `formal/lean/Noetarium/ArrowPrattZipf/ArrowPrattAndZipfTailLaws.lean` (70 theorems)
+  - `formal/lean/Noetarium/KraftBorda/KraftSourceCodingAndBordaVotingLaws.lean` (70 theorems)
+  - `formal/lean/Noetarium/GibbsLeontief/GibbsPartitionAndLeontiefIoLaws.lean` (70 theorems)
+  - `formal/lean/Noetarium/BellmanNoether/BellmanContractionAndDiscreteNoetherLaws.lean` (70 theorems)
+  - `formal/lean/Noetarium/TetraMillennium4000Capstone/FourThousandTheoremSynthesisLaws.lean` (80 theorems)
+- **ADRs Added:** `development/decisions/0389` through `development/decisions/0394` (101 continuous ADRs `0294–0394`).
+- **Verification Results:**
+  - Release CMake/CTest: `559/559` passed (`24/24` new Phase VIII targets)
+  - SymPy Symbolic Parity: `2,000/2,000` passed (`api/tests/check_foundational_econ_urban.py`)
+  - Workbench E2E & SHA-256 Seal: `200/200` rooms passed (`applications/meta-foundations-lab/tests/test_workbench.py`)
+  - Determinism & Boundary Stress: `200/200` deterministic & strictly finite across all presets and min/max bounds
+  - Integrity Audit: `api/tests/audit_foundations_integrity.py` 100% passed (`200`-way bijection, `402` zero-I/O headers)
+  - Chrome Visual QA: `12/12` PASS (`Rooms 189–200` across Porcelain Day & Velvet Night themes)
+- **Cover Plate Asset:** `docs/news/assets/2026-12-26-tetra4000-merton-kk-gibbs-noether.png`
+  - Bytes: `637685`
+  - SHA-256: `8a7d30e62b85e6dcb9366d0b79c2a10d540b3739e4ac5372bccab63ced38d654`
+  - Commit-pinned URL (HTTP 200 verified): `https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/a31cfb06ee365b841bfe70b6b54911d704d09ac0/docs/news/assets/2026-12-26-tetra4000-merton-kk-gibbs-noether.png`
