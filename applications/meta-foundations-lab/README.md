@@ -1,8 +1,8 @@
 # Noetarium Meta-Foundations Workbench (Port 9310)
 
-Zero-CDN interactive scientific instrument powered directly by the compiled native C++20 Meta-Foundations engine (`build/meta-foundations-lab/meta_engine`), spanning **320 (`10 × 32`) pure header-only C++20 modules** across `phainein`, `ploke`, `klimax`, `hermeneia`, `economics`, `markets`, and `urban-science`, certified by **2,900 pure-Init Lean 4.36.0 theorems** (86 standalone proof libraries) and **1,585 SymPy exact symbolic parity checks**.
+Zero-CDN interactive scientific instrument powered directly by the compiled native C++20 Meta-Foundations engine (`build/meta-foundations-lab/meta_engine`), spanning **328 pure header-only C++20 modules** across `phainein`, `ploke`, `klimax`, `hermeneia`, `economics`, `markets`, and `urban-science`, certified by **3,000 pure-Init Lean 4.36.0 theorems** (89 standalone proof libraries) and **1,625 SymPy exact symbolic parity checks**.
 
-## One Hundred Sixty (`160`) Interactive Rooms
+## One Hundred Sixty-Four (`164`) Interactive Rooms
 
 ### Waves A–C (Rooms 1–8): Four Universal Formalisms, Value Gauge & Urban Field Physics
 1. **Four Formalisms & Chomsky (`/api/rosetta-generativity`)**: 17-fiber `IndProMCFState`, 4×4 direct compilation matrix, star-hub amplification & triangle 2-cocycles, `L2^open` non-Abelian parse commutators & clock-reparametrization invariance, UV$\to$IR RG energy-export conservation, CRT mod-30030, and strict 8-tier Extended Chomsky classification.
@@ -202,6 +202,12 @@ Zero-CDN interactive scientific instrument powered directly by the compiled nati
 159. **Markowitz Two-Fund (`/api/markowitz-two-fund-separation`)**: Exact 2-asset Merton hyperbola $(A,B,C,\Delta)$, GMV asset dominance, Max-Sharpe Tangency KKT solution, Two-Fund Separation, and Capital Market Line risk reduction.
 160. **Coase Property Rights (`/api/coase-externality-property-rights`)**: Exact Coase Theorem output invariance ($q_P=q_V=q^*=q_{\mathrm{Pigou}}$ at $\kappa=0$), 50/50 Nash transfers, and exact transaction-cost invariance wedge $2\kappa/b$.
 
+### Tri-Millennium Capstone Waves CB–CC (Rooms 161–164, 3,000-Theorem / 328-Module Milestone): Black-Scholes PDE, Kuramoto Smart Grid, Jensen-Shannon Metric & Clarke Pivotal Park
+161. **Black–Scholes PDE (`/api/black-scholes-greeks-pde`)**: Exact Feynman–Kac option pricing and analytical Greeks certifying zero Black–Scholes PDE residual and exact Put–Call parity.
+162. **Kuramoto Smart Grid (`/api/smart-grid-kuramoto-sync`)**: Exact 4-bus bimodal microgrid synchronization onset $K_c = 2\omega$, order parameter $r(K)$, and live 1,200-step 4-oscillator RK4 locking.
+163. **Jensen–Shannon Metric (`/api/distributional-js-regime-distance`)**: Symmetric bounded Jensen–Shannon divergence, Endres–Schindelin Hilbertian metric triangle slack, and exact Pinsker–Lin TV sandwich.
+164. **Clarke Pivotal Park (`/api/pivotal-public-park-mechanism`)**: 4-district Clarke–Groves pivotal public-good mechanism certifying efficient build decisions, zero budget deficit, and exhaustive unilateral-misreport DSIC.
+
 ## Quick Start & Full Verification
 
 ```bash
@@ -209,12 +215,12 @@ Zero-CDN interactive scientific instrument powered directly by the compiled nati
 python3 applications/meta-foundations-lab/serve.py --port 9310
 # Open http://127.0.0.1:9310
 
-# Run full Phase IV 320-module verification gate (86 Lean libs / 2,900 thms + header purity + 1,585 SymPy + 160 E2E)
-python3 api/tests/verify_phase4_320.py
+# Run full Tri-Millennium 3,000-theorem verification gate (89 Lean libs / 3,000 thms + header purity + 1,625 SymPy + 164 E2E)
+python3 api/tests/verify_trimillennium_3000.py
 
-# Run full 1,585-check SymPy exact symbolic parity suite
+# Run full 1,625-check SymPy exact symbolic parity suite
 python3 api/tests/check_foundational_econ_urban.py
 
-# Run 160-room end-to-end HTTP + zero-CDN + SHA-256 seal test
+# Run 164-room end-to-end HTTP + zero-CDN + SHA-256 seal test
 python3 applications/meta-foundations-lab/tests/test_workbench.py
 ```

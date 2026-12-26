@@ -676,3 +676,19 @@ def markowitz_two_fund_separation(**kwargs: Any) -> dict[str, Any]:
 
 def coase_externality_property_rights(**kwargs: Any) -> dict[str, Any]:
     return invoke({"op": "coase-externality-property-rights", **kwargs})
+
+
+def black_scholes_greeks_pde(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "black-scholes-greeks-pde", **kwargs})
+
+
+def smart_grid_kuramoto_sync(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "smart-grid-kuramoto-sync", **kwargs})
+
+
+def distributional_js_regime_distance(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "distributional-js-regime-distance", **kwargs})
+
+
+def pivotal_public_park_mechanism(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "pivotal-public-park-mechanism", **kwargs})

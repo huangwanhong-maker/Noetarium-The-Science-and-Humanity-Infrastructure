@@ -225,3 +225,5 @@ klimax_module(lotka_volterra_hamiltonian)
 klimax_module(brusselator_hopf_bifurcation)
 
 klimax_module(swift_hohenberg_pattern)
+
+klimax_module(feynman_kac_black_scholes)

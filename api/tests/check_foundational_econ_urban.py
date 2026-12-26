@@ -36,7 +36,7 @@ def check_true(label: str, cond: bool) -> None:
 
 
 def main() -> int:
-    print("=== Meta-Foundations C++20 <-> SymPy 1,585-Check Exact Parity Suite ===")
+    print("=== Meta-Foundations C++20 <-> SymPy 1,625-Check Exact Parity Suite ===")
 
     # ------------------------------------------------------------------
     # Room 1: Four Universal Formalisms for Generativity & Extended Chomsky
@@ -2855,6 +2855,84 @@ def main() -> int:
     check_true("Zero transaction cost (kappa=0) certifies EXACT Coase invariance (qP==qV==25)", co0["coase_invariance_holds"] is True and abs(co0["invariance_wedge"]) < 1e-14)
     check_close("Zero-friction Nash 50/50 polluter-rights transfer matches exact SymPy 675/2", co0["nash_transfer_polluter_rights"], 337.5, 1e-14)
     check_close("Zero-friction Nash 50/50 victim-rights transfer matches exact SymPy 2125/2", co0["nash_transfer_victim_rights"], 1062.5, 1e-14)
+
+    # ------------------------------------------------------------------
+    # Room 161 (Wave CB): Feynman-Kac Black-Scholes PDE & Greeks (10 checks)
+    # ------------------------------------------------------------------
+    bs_res = feu.black_scholes_greeks_pde(spot_S=100.0, strike_K=100.0, rate_r=0.05, vol_sigma=0.20, maturity_T=1.0)
+    bs = bs_res["bs"]
+    d1_ex = sp.Rational(7, 20)
+    d2_ex = sp.Rational(3, 20)
+    Phi = lambda x: (1 + sp.erf(x / sp.sqrt(2))) / 2
+    phi_ex = sp.exp(-d1_ex**2 / 2) / sp.sqrt(2 * sp.pi)
+    disc_ex = sp.exp(-sp.Rational(1, 20))
+    C_ex = 100 * Phi(d1_ex) - 100 * disc_ex * Phi(d2_ex)
+    P_ex = 100 * disc_ex * Phi(-d2_ex) - 100 * Phi(-d1_ex)
+    check_true("Feynman-Kac Black-Scholes PDE & Greeks certified", bs_res["bs_pde_certified"] is True)
+    check_close("ATM d1 = (r + sigma^2/2)/sigma matches exact SymPy 7/20", bs["d1"], float(d1_ex), 1e-14)
+    check_close("ATM d2 = d1 - sigma matches exact SymPy 3/20", bs["d2"], float(d2_ex), 1e-14)
+    check_close("Black-Scholes call price matches exact SymPy closed form", bs["call_price"], float(C_ex), 1e-12)
+    check_close("Black-Scholes put price matches exact SymPy closed form", bs["put_price"], float(P_ex), 1e-12)
+    check_close("Exact Put-Call Parity residual |(C-P)-(S-K*e^-rT)| vanishes", bs["put_call_parity_err"], 0.0, 1e-12)
+    check_close("Exact Black-Scholes parabolic PDE residual vanishes (<1e-12)", bs["pde_residual"], 0.0, 1e-12)
+    check_close("Call & put delta match Phi(d1) and Phi(d1) - 1 identically", abs(bs["delta_call"] - float(Phi(d1_ex))) + abs(bs["delta_put"] - (float(Phi(d1_ex)) - 1.0)), 0.0, 1e-13)
+    check_close("Exact option Gamma phi(d1)/(S*sigma*sqrt(T)) matches SymPy", bs["gamma"], float(phi_ex / 20), 1e-14)
+    check_close("Exact option Vega S*phi(d1)*sqrt(T) matches SymPy", bs["vega"], float(100 * phi_ex), 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 162 (Wave CB): Kuramoto Smart-Grid Bimodal Synchronization (10 checks)
+    # ------------------------------------------------------------------
+    kr_res = feu.smart_grid_kuramoto_sync(line_susceptance_K=3.0, power_imbalance_omega=1.0)
+    kr = kr_res["kuramoto"]
+    kr_sub = feu.smart_grid_kuramoto_sync(line_susceptance_K=1.5, power_imbalance_omega=1.0)["kuramoto"]
+    check_true("Kuramoto smart-grid bimodal synchronization certified", kr_res["grid_sync_certified"] is True)
+    check_close("Exact critical coupling Kc = 2*omega matches SymPy 2.0", kr["critical_Kc"], 2.0, 1e-14)
+    check_close("Stability margin K/Kc matches exact SymPy 3/2", kr_res["sync_stability_margin"], 1.5, 1e-14)
+    check_close("Locked phase lag asin(2/3) matches exact SymPy", kr["locked_phase_lag"], float(sp.asin(sp.Rational(2, 3))), 1e-14)
+    check_close("Exact Kuramoto order parameter r(3) matches SymPy sqrt((1+sqrt(5)/3)/2)", kr["order_param_r"], float(sp.sqrt((1 + sp.sqrt(5) / 3) / 2)), 1e-14)
+    check_close("Exact locked stability eigenvalue -sqrt(K^2-Kc^2) matches -sqrt(5)", kr["stability_eig"], float(-sp.sqrt(5)), 1e-14)
+    check_true("1,200-step 4-oscillator RK4 converges to exact analytic order param (<1e-5)", kr["rk4_lock_err"] < 1e-5)
+    check_true("Supercritical K=3 > Kc=2 is strictly phase-locked", kr["phase_locked"] is True)
+    check_true("Subcritical K=1.5 < Kc=2 desynchronizes with analytic r == 0", kr_sub["phase_locked"] is False and kr_sub["order_param_r"] == 0.0)
+    check_true("Sweep r(K) jumps at K >= Kc and climbs monotonically toward 1.0", kr["r_sweep"][0] == 0.0 and kr["r_sweep"][2] > 0.70 and kr["r_sweep"][-1] > kr["r_sweep"][4])
+
+    # ------------------------------------------------------------------
+    # Room 163 (Wave CC): Jensen-Shannon Bounded Metric & TV Sandwich (10 checks)
+    # ------------------------------------------------------------------
+    js_res = feu.distributional_js_regime_distance(regime_shift_lam=0.80)
+    js = js_res["js"]
+    P_js = [sp.Rational(5, 10), sp.Rational(25, 100), sp.Rational(15, 100), sp.Rational(1, 10)]
+    Q1_js = [sp.Rational(1, 10), sp.Rational(15, 100), sp.Rational(25, 100), sp.Rational(5, 10)]
+    Q_js = [sp.Rational(1, 5) * P_js[i] + sp.Rational(4, 5) * Q1_js[i] for i in range(4)]
+    M_js = [(P_js[i] + Q_js[i]) / 2 for i in range(4)]
+    js_ex_nats = sum(P_js[i] * sp.log(P_js[i] / M_js[i]) + Q_js[i] * sp.log(Q_js[i] / M_js[i]) for i in range(4)) / 2
+    check_true("Jensen-Shannon bounded metric & TV sandwich certified", js_res["regime_metric_certified"] is True)
+    check_close("Total variation distance TV(P, Q(0.8)) matches exact SymPy 2/5", js["tv_distance"], 0.4, 1e-14)
+    check_close("Jensen-Shannon divergence D_JS(P||Q) nats matches exact SymPy", js["js_nats"], float(js_ex_nats), 1e-14)
+    check_close("Jensen-Shannon divergence bits D_JS/ln(2) matches exact SymPy", js["js_bits"], float(js_ex_nats / sp.log(2)), 1e-14)
+    check_close("Endres-Schindelin metric d_JS = sqrt(D_JS_bits) matches SymPy", js["js_distance_bits"], float(sp.sqrt(js_ex_nats / sp.log(2))), 1e-14)
+    check_close("Pinsker lower bound (1/2)*TV^2 matches exact SymPy 2/25", js["pinsker_lower_nats"], 0.08, 1e-14)
+    check_close("Lin upper bound TV*ln(2) matches exact SymPy (2/5)*ln(2)", js["lin_upper_nats"], float(sp.Rational(2, 5) * sp.log(2)), 1e-14)
+    check_true("Strict Pinsker-Lin sandwich (1/2)TV^2 <= D_JS <= TV*ln(2) & D_JS <= 1 bit", js["sandwich_holds"] is True and js["pinsker_lower_nats"] < js["js_nats"] < js["lin_upper_nats"])
+    check_close("Exact symmetry & entropy-difference residuals vanish (<1e-13)", js["symmetry_err"] + js["entropy_identity_err"], 0.0, 1e-13)
+    check_true("Endres-Schindelin metric triangle inequality holds with positive slack", js["triangle_slack"] > 0.0)
+
+    # ------------------------------------------------------------------
+    # Room 164 (3,000-THEOREM SEAL!): Clarke-Groves Pivotal Park (10 checks)
+    # ------------------------------------------------------------------
+    cg_res = feu.pivotal_public_park_mechanism(park_cost_C=100.0, district0_val=45.0, district1_val=30.0, district2_val=20.0, district3_val=15.0)
+    cg = cg_res["clarke"]
+    cg_no = feu.pivotal_public_park_mechanism(park_cost_C=120.0, district0_val=45.0, district1_val=30.0, district2_val=20.0, district3_val=15.0)["clarke"]
+    check_true("Clarke-Groves pivotal public park mechanism certified", cg_res["park_mechanism_certified"] is True)
+    check_true("Park efficiently built when sum(v)=110 >= C=100", cg["project_built"] is True and abs(cg["total_valuation"] - 110.0) < 1e-14)
+    check_close("Net social surplus sum(v) - C matches exact SymPy 10.0", cg["total_net_surplus"], 10.0, 1e-14)
+    check_close("District 0 pivotal Clarke tax matches exact SymPy 10.0", cg["pivot_taxes"][0], 10.0, 1e-14)
+    check_close("Non-pivotal districts 1, 2, 3 pay exact zero Clarke tax", sum(cg["pivot_taxes"][1:]), 0.0, 1e-14)
+    check_true("Exactly 1 pivotal district & non-negative Green-Laffont tax burn == 10", cg["pivotal_count"] == 1 and abs(cg["total_pivot_revenue"] - 10.0) < 1e-14 and cg["no_deficit_verified"] is True)
+    check_close("Exhaustive unilateral misreport audit confirms exact 0.0 DSIC gain", cg["max_misreport_gain"], 0.0, 1e-12)
+    check_true("DSIC strictly certified under default build regime", cg["dsic_verified"] is True)
+    check_true("At C=120 > 110, park is rejected & District 3 pays exact pivotal tax 5.0", cg_no["project_built"] is False and abs(cg_no["pivot_taxes"][3] - 5.0) < 1e-14 and cg_no["dsic_verified"] is True)
+    check_close("Pivotal District 0 net utility equals exact total social surplus 10.0", cg["net_utilities"][0], 10.0, 1e-14)
 
     print(f"\nALL {COUNT} SYMPY EXACT SYMBOLIC PARITY CHECKS PASSED!")
     return 0

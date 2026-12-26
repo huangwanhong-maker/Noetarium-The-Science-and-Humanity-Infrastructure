@@ -2424,6 +2424,62 @@ const ROOMS = {
       { key: "marginal_damage_d", label: "Marginal Damage d", min: 10.0, max: 50.0, step: 5.0 },
     ],
   },
+  blackscholes: {
+    title: "161. Feynman-Kac Black-Scholes PDE & Exact Greeks",
+    note: "Solves the exact analytical Black-Scholes-Merton call/put pricing equations and Greeks (Delta, Gamma, Vega, Theta, Rho), certifying zero parabolic PDE residual and exact Put-Call parity C - P == S - K*exp(-rT).",
+    endpoint: "/api/black-scholes-greeks-pde",
+    defaults: { spot_S: 100.0, strike_K: 100.0, rate_r: 0.05, vol_sigma: 0.20, maturity_T: 1.0 },
+    presets: [
+      { label: "ATM Benchmark (S=K=100, sig=20%)", values: { spot_S: 100.0, strike_K: 100.0, rate_r: 0.05, vol_sigma: 0.20, maturity_T: 1.0 } },
+      { label: "High-Vol ITM Call (S=120, sig=40%)", values: { spot_S: 120.0, strike_K: 100.0, rate_r: 0.05, vol_sigma: 0.40, maturity_T: 1.0 } },
+    ],
+    controls: [
+      { key: "spot_S", label: "Spot Price S", min: 60.0, max: 140.0, step: 5.0 },
+      { key: "vol_sigma", label: "Volatility sigma", min: 0.05, max: 0.60, step: 0.05 },
+      { key: "rate_r", label: "Risk-Free Rate r", min: 0.00, max: 0.12, step: 0.01 },
+    ],
+  },
+  kuramotosync: {
+    title: "162. Kuramoto Smart-Grid Bimodal Phase Synchronization",
+    note: "Certifies exact 4-bus bimodal microgrid synchronization onset at Kc = 2*omega, phase-locked lag asin(Kc/K), exact order parameter r(K) = sqrt((1 + sqrt(1-(Kc/K)^2))/2), and 1,200-step 4-oscillator RK4 convergence.",
+    endpoint: "/api/smart-grid-kuramoto-sync",
+    defaults: { line_susceptance_K: 3.0, power_imbalance_omega: 1.0 },
+    presets: [
+      { label: "Supercritical Locked Grid (K=3 > Kc=2)", values: { line_susceptance_K: 3.0, power_imbalance_omega: 1.0 } },
+      { label: "Subcritical Desync Collapse (K=1.5 < 2)", values: { line_susceptance_K: 1.5, power_imbalance_omega: 1.0 } },
+    ],
+    controls: [
+      { key: "line_susceptance_K", label: "Line Coupling K", min: 0.5, max: 6.0, step: 0.25 },
+      { key: "power_imbalance_omega", label: "Generator-Load Detuning w", min: 0.5, max: 2.5, step: 0.25 },
+    ],
+  },
+  jsmetric: {
+    title: "163. Jensen-Shannon Bounded Metric & Pinsker-Lin Sandwich",
+    note: "Computes exact symmetric Jensen-Shannon divergence and Endres-Schindelin Hilbertian metric sqrt(D_JS) across 4-state macro regime shifts, certifying zero symmetry/entropy error, triangle inequality slack >= 0, and TV sandwich (1/2)TV^2 <= D_JS <= TV*ln(2).",
+    endpoint: "/api/distributional-js-regime-distance",
+    defaults: { regime_shift_lam: 0.80 },
+    presets: [
+      { label: "Strong Regime Shift (lam=0.80)", values: { regime_shift_lam: 0.80 } },
+      { label: "Full Expansion-Recession Flip (lam=1.00)", values: { regime_shift_lam: 1.00 } },
+    ],
+    controls: [
+      { key: "regime_shift_lam", label: "Regime Shift Weight lambda", min: 0.00, max: 1.00, step: 0.05 },
+    ],
+  },
+  clarkepivot: {
+    title: "164. Clarke-Groves Pivotal Public Park Mechanism (3,000-Thm Seal)",
+    note: "Runs the exact 4-district Groves-Clarke pivotal public-good mechanism deciding whether to fund a metropolitan park: certifies efficient build decisions, zero budget deficit, Green-Laffont pivot tax burn, and 0.0000 unilateral misreport gain (DSIC).",
+    endpoint: "/api/pivotal-public-park-mechanism",
+    defaults: { park_cost_C: 100.0, district0_val: 45.0, district1_val: 30.0, district2_val: 20.0, district3_val: 15.0 },
+    presets: [
+      { label: "Park Built — District 0 Pivotal (C=100)", values: { park_cost_C: 100.0, district0_val: 45.0, district1_val: 30.0, district2_val: 20.0, district3_val: 15.0 } },
+      { label: "Park Rejected — District 3 Pivotal (C=120)", values: { park_cost_C: 120.0, district0_val: 45.0, district1_val: 30.0, district2_val: 20.0, district3_val: 15.0 } },
+    ],
+    controls: [
+      { key: "park_cost_C", label: "Public Park Cost C", min: 60.0, max: 140.0, step: 5.0 },
+      { key: "district0_val", label: "District 0 Valuation v0", min: 10.0, max: 70.0, step: 5.0 },
+    ],
+  },
 };
 
 const FIBER_LABELS = ["grad","hol","ord","syn","pad","deg","fish","dev","mem","mod","prob","coh","ent","ep","alg","cont","coind"];
@@ -5885,6 +5941,89 @@ function renderRoomResult(room, data) {
           [cs.q_laissez_faire, cs.q_polluter_rights, cs.q_first_best, cs.q_pigouvian_tax, cs.q_victim_rights],
           null, "--accent-warm"),
         `<span>Zero transaction costs collapse Polluter and Victim regimes onto first-best q* = ${fmt(cs.q_first_best, 1)}.</span>`),
+    ].join("");
+  } else if (room === "blackscholes") {
+    const bs = data.bs;
+    kpi.innerHTML = [
+      kpiHTML("Call / Put Price", `${fmt(bs.call_price, 3)} / ${fmt(bs.put_price, 3)}`, `Time val = ${fmt(data.time_value_call, 3)}`),
+      kpiHTML("Delta (C / P)", `${fmt(bs.delta_call, 4)} / ${fmt(bs.delta_put, 4)}`, `Gamma = ${fmt(bs.gamma, 4)} > 0`),
+      kpiHTML("Vega / Theta", `${fmt(bs.vega, 2)} / ${fmt(bs.theta_call, 2)}`, `Rho = ${fmt(bs.rho_call, 2)}`),
+      kpiHTML("PDE & Parity Residual", fmtSci(bs.pde_residual + bs.put_call_parity_err), `d1=${fmt(bs.d1, 2)}, d2=${fmt(bs.d2, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Black-Scholes Call Value C(S) Across Spot Price S", "klimax::feynman_kac_black_scholes",
+        renderLineSVG(bs.S_sweep, [
+          { ys: bs.call_sweep, color: "--accent-forest" },
+        ], { ymin: 0, vline: bs.spot_S, xLabel: "Spot Price S (Convex Feynman-Kac Pricing Profile)" }),
+        `<span class="badge ok">Black-Scholes PDE Certified: ${data.bs_pde_certified}</span>`),
+      cardHTML("Option Prices & Analytical Greeks Profile", "economics::black_scholes_greeks_pde",
+        renderBarSVG(["Call C", "Put P", "Vega", "Theta", "Delta*10"],
+          [bs.call_price, bs.put_price, bs.vega, bs.theta_call, bs.delta_call * 10.0],
+          null, "--accent-forest"),
+        `<span>Exact Feynman-Kac PDE and Put-Call parity hold identically to machine precision.</span>`),
+    ].join("");
+  } else if (room === "kuramotosync") {
+    const km = data.kuramoto;
+    kpi.innerHTML = [
+      kpiHTML("Order Parameter r(K)", fmt(km.order_param_r, 4), km.phase_locked ? "PHASE LOCKED" : "DESYNCHRONIZED"),
+      kpiHTML("Stability Margin K/Kc", `${fmt(data.sync_stability_margin, 2)}x`, `Kc = 2*w = ${fmt(km.critical_Kc, 2)}`),
+      kpiHTML("Locked Lag / Eigenval", `${fmt(km.locked_phase_lag, 3)} rad / ${fmt(km.stability_eig, 3)}`, `Coherence = ${fmt(data.phase_coherence_pct, 1)}%`),
+      kpiHTML("RK4 Lock Residual", fmtSci(km.rk4_lock_err), `RK4 final r = ${fmt(km.rk4_final_r, 4)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Kuramoto Synchronization Order Parameter r(K) & Phase Lag", "ploke::kuramoto_spectral_sync",
+        renderLineSVG(km.K_sweep, [
+          { ys: km.r_sweep, color: "--accent-forest" },
+          { ys: km.lag_sweep, color: "--accent-warm" },
+        ], { ymin: 0, vline: km.critical_Kc, xLabel: "Coupling K (Green=Order r(K) jumps at Kc, Warm=Phase Lag psi)" }),
+        `<span class="badge ok">Kuramoto Sync Certified: ${data.grid_sync_certified}</span>`),
+      cardHTML("Bimodal Microgrid Coupling, Coherence & Stability Eigenvalue", "urban::smart_grid_kuramoto_sync",
+        renderBarSVG(["K / Kc", "Order r", "RK4 r", "Lag psi", "Eig lam"],
+          [data.sync_stability_margin, km.order_param_r, km.rk4_final_r, km.locked_phase_lag, km.stability_eig],
+          null, "--accent"),
+        `<span>Live 1,200-step 4-oscillator RK4 locks onto exact bimodal order parameter r = ${fmt(km.order_param_r, 4)}.</span>`),
+    ].join("");
+  } else if (room === "jsmetric") {
+    const js = data.js;
+    kpi.innerHTML = [
+      kpiHTML("JS Metric d_JS (Bits)", fmt(js.js_distance_bits, 4), `D_JS = ${fmt(js.js_bits, 4)} bits <= 1.0`),
+      kpiHTML("Pinsker-Lin Sandwich", js.sandwich_holds ? "HOLDS STRICTLY" : "FAIL", `LB=${fmt(js.pinsker_lower_nats, 3)} <= ${fmt(js.js_nats, 3)} <= ${fmt(js.lin_upper_nats, 3)}`),
+      kpiHTML("Triangle Slack (dPR+dRQ-dPQ)", `+${fmt(js.triangle_slack, 4)}`, `Endres-Schindelin Metric OK`),
+      kpiHTML("Symm & Ent Identity Err", fmtSci(js.symmetry_err + js.entropy_identity_err), `TV(P, Q) = ${fmt(js.tv_distance, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Jensen-Shannon Metric d_JS & Total Variation across Shift lambda", "phainein::jensen_shannon_metric",
+        renderLineSVG(js.lam_sweep, [
+          { ys: js.djs_sweep, color: "--accent-forest" },
+          { ys: js.tv_sweep, color: "--accent-warm" },
+        ], { ymin: 0, ymax: 0.75, vline: js.regime_shift_lam, xLabel: "Regime Shift lambda (Green=JS Metric Bits, Warm=Total Variation)" }),
+        `<span class="badge ok">JS Metric Certified: ${data.regime_metric_certified}</span>`),
+      cardHTML("Pinsker-Lin Divergence Bounds & Endres-Schindelin Triangle Slack", "economics::distributional_js_regime_distance",
+        renderBarSVG(["Pinsker LB", "D_JS nats", "Lin UB", "TV(P,Q)", "Tri Slack"],
+          [js.pinsker_lower_nats, js.js_nats, js.lin_upper_nats, js.tv_distance, js.triangle_slack],
+          null, "--accent-forest"),
+        `<span>Square root of Jensen-Shannon divergence satisfies exact Hilbertian metric axioms.</span>`),
+    ].join("");
+  } else if (room === "clarkepivot") {
+    const cl = data.clarke;
+    kpi.innerHTML = [
+      kpiHTML("Park Decision & Surplus", cl.project_built ? `BUILT (+${fmt(cl.total_net_surplus, 1)})` : `REJECT (${fmt(cl.total_net_surplus, 1)})`, `Sum v = ${fmt(cl.total_valuation, 1)} vs C = ${fmt(cl.project_cost_C, 1)}`),
+      kpiHTML("Clarke Pivot Tax Burn", fmt(cl.total_pivot_revenue, 2), `${cl.pivotal_count} pivotal district(s) · No deficit`),
+      kpiHTML("Exhaustive DSIC Gain", fmtSci(cl.max_misreport_gain), `Truthful dominant: ${cl.dsic_verified}`),
+      kpiHTML("District Pivot Taxes", `[${cl.pivot_taxes.map((x) => fmt(x, 0)).join(", ")}]`, `Share ci = ${fmt(cl.cost_share_ci, 1)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Net Social Surplus & Clarke Pivot Tax Burn across Park Cost C", "hermeneia::clarke_groves_public_goods",
+        renderLineSVG(cl.cost_sweep, [
+          { ys: cl.surplus_sweep, color: "--accent-forest" },
+          { ys: cl.tax_sweep, color: "--accent-rose" },
+        ], { vline: cl.project_cost_C, xLabel: "Park Cost C (Green=Net Surplus Sum v - C, Rose=Clarke Pivot Tax Burn)" }),
+        `<span class="badge ok">Clarke-Groves DSIC Certified: ${data.park_mechanism_certified}</span>`),
+      cardHTML("District Net Valuations vs Clarke Pivot Taxes", "urban::pivotal_public_park_mechanism",
+        renderBarSVG(["n0", "n1", "n2", "n3", "Tax Sum"],
+          [cl.net_vals[0], cl.net_vals[1], cl.net_vals[2], cl.net_vals[3], cl.total_pivot_revenue],
+          null, "--accent-warm"),
+        `<span>Only pivotal districts whose presence flips the civic decision pay the exact external harm.</span>`),
     ].join("");
   }
 }

@@ -188,6 +188,7 @@ ploke_module(laplacian_kirchhoff_spanning)
 ploke_module(pagerank_perron_frobenius)
 ploke_module(voronoi_power_laguerre)
 ploke_module(menger_connectivity_paths)
+ploke_module(kuramoto_spectral_sync)
 
 if(PLOKE_CHECKS AND TARGET ploke::lean_field AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/lean_field/tests/check_bv_dirac_invariants.cpp)
   calx_add_check(check_ploke_bv_dirac_invariants

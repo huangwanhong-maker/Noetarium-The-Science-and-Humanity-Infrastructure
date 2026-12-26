@@ -188,6 +188,10 @@ API_OPS = {
     "/api/urban-polycentric-pattern-scale": "urban-polycentric-pattern-scale",
     "/api/markowitz-two-fund-separation": "markowitz-two-fund-separation",
     "/api/coase-externality-property-rights": "coase-externality-property-rights",
+    "/api/black-scholes-greeks-pde": "black-scholes-greeks-pde",
+    "/api/smart-grid-kuramoto-sync": "smart-grid-kuramoto-sync",
+    "/api/distributional-js-regime-distance": "distributional-js-regime-distance",
+    "/api/pivotal-public-park-mechanism": "pivotal-public-park-mechanism",
 }
 
 

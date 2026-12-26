@@ -204,6 +204,10 @@
 #include <urban/urban_polycentric_pattern_scale.hpp>
 #include <economics/markowitz_two_fund_separation.hpp>
 #include <urban/coase_externality_property_rights.hpp>
+#include <economics/black_scholes_greeks_pde.hpp>
+#include <urban/smart_grid_kuramoto_sync.hpp>
+#include <economics/distributional_js_regime_distance.hpp>
+#include <urban/pivotal_public_park_mechanism.hpp>
 #include <urban/cascading_grid_percolation.hpp>
 #include <urban/dec_urban_heat_island_flux.hpp>
 #include <ploke/topological_dirac_sync.hpp>
@@ -7416,6 +7420,176 @@ inline Json op_coase_externality_property_rights(const Json& req) {
   });
 }
 
+// ============================================================================
+// 161. Feynman-Kac Black-Scholes PDE & Exact Greeks (Wave CB)
+// ============================================================================
+inline Json op_black_scholes_greeks_pde(const Json& req) {
+  economics::black_scholes_greeks_pde::OptionPdeParams p{};
+  p.spot_S = detail::num_or(req, "spot_S", 100.0);
+  p.strike_K = detail::num_or(req, "strike_K", 100.0);
+  p.rate_r = detail::num_or(req, "rate_r", 0.05);
+  p.vol_sigma = detail::num_or(req, "vol_sigma", 0.20);
+  p.maturity_T = detail::num_or(req, "maturity_T", 1.0);
+  const auto rep = economics::black_scholes_greeks_pde::analyze_option_pde(p);
+  auto to_arr9 = [](const std::array<double, 9>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& bs = rep.bs;
+  return Json::object({
+      {"op", "black-scholes-greeks-pde"},
+      {"bs_pde_certified", rep.bs_pde_certified},
+      {"intrinsic_call", rep.intrinsic_call},
+      {"time_value_call", rep.time_value_call},
+      {"bs", Json::object({
+          {"spot_S", bs.spot_S},
+          {"strike_K", bs.strike_K},
+          {"rate_r", bs.rate_r},
+          {"vol_sigma", bs.vol_sigma},
+          {"maturity_T", bs.maturity_T},
+          {"d1", bs.d1},
+          {"d2", bs.d2},
+          {"call_price", bs.call_price},
+          {"put_price", bs.put_price},
+          {"delta_call", bs.delta_call},
+          {"delta_put", bs.delta_put},
+          {"gamma", bs.gamma},
+          {"vega", bs.vega},
+          {"theta_call", bs.theta_call},
+          {"rho_call", bs.rho_call},
+          {"put_call_parity_err", bs.put_call_parity_err},
+          {"pde_residual", bs.pde_residual},
+          {"S_sweep", to_arr9(bs.S_sweep)},
+          {"call_sweep", to_arr9(bs.call_sweep)},
+          {"delta_sweep", to_arr9(bs.delta_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 162. Kuramoto Smart-Grid Bimodal Synchronization (Wave CB)
+// ============================================================================
+inline Json op_smart_grid_kuramoto_sync(const Json& req) {
+  urban::smart_grid_kuramoto_sync::SmartGridSyncParams p{};
+  p.line_susceptance_K = detail::num_or(req, "line_susceptance_K", 3.0);
+  p.power_imbalance_omega = detail::num_or(req, "power_imbalance_omega", 1.0);
+  const auto rep = urban::smart_grid_kuramoto_sync::analyze_smart_grid_sync(p);
+  auto to_arr9 = [](const std::array<double, 9>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& km = rep.kuramoto;
+  return Json::object({
+      {"op", "smart-grid-kuramoto-sync"},
+      {"grid_sync_certified", rep.grid_sync_certified},
+      {"sync_stability_margin", rep.sync_stability_margin},
+      {"phase_coherence_pct", rep.phase_coherence_pct},
+      {"kuramoto", Json::object({
+          {"coupling_K", km.coupling_K},
+          {"detuning_omega", km.detuning_omega},
+          {"critical_Kc", km.critical_Kc},
+          {"locked_phase_lag", km.locked_phase_lag},
+          {"order_param_r", km.order_param_r},
+          {"stability_eig", km.stability_eig},
+          {"rk4_final_r", km.rk4_final_r},
+          {"rk4_lock_err", km.rk4_lock_err},
+          {"phase_locked", km.phase_locked},
+          {"K_sweep", to_arr9(km.K_sweep)},
+          {"r_sweep", to_arr9(km.r_sweep)},
+          {"lag_sweep", to_arr9(km.lag_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 163. Distributional Jensen-Shannon Regime Distance Metric (Wave CC)
+// ============================================================================
+inline Json op_distributional_js_regime_distance(const Json& req) {
+  economics::distributional_js_regime_distance::RegimeDistanceParams p{};
+  p.regime_shift_lam = detail::num_or(req, "regime_shift_lam", 0.80);
+  const auto rep = economics::distributional_js_regime_distance::analyze_regime_distance(p);
+  auto to_arr9 = [](const std::array<double, 9>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& js = rep.js;
+  return Json::object({
+      {"op", "distributional-js-regime-distance"},
+      {"regime_metric_certified", rep.regime_metric_certified},
+      {"metric_distance_bits", rep.metric_distance_bits},
+      {"tv_divergence", rep.tv_divergence},
+      {"js", Json::object({
+          {"regime_shift_lam", js.regime_shift_lam},
+          {"js_nats", js.js_nats},
+          {"js_bits", js.js_bits},
+          {"js_distance_nats", js.js_distance_nats},
+          {"js_distance_bits", js.js_distance_bits},
+          {"tv_distance", js.tv_distance},
+          {"pinsker_lower_nats", js.pinsker_lower_nats},
+          {"lin_upper_nats", js.lin_upper_nats},
+          {"symmetry_err", js.symmetry_err},
+          {"entropy_identity_err", js.entropy_identity_err},
+          {"triangle_slack", js.triangle_slack},
+          {"sandwich_holds", js.sandwich_holds},
+          {"lam_sweep", to_arr9(js.lam_sweep)},
+          {"djs_sweep", to_arr9(js.djs_sweep)},
+          {"tv_sweep", to_arr9(js.tv_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 164. Clarke-Groves Pivotal Public Park Mechanism (3,000-THEOREM FINALE!)
+// ============================================================================
+inline Json op_pivotal_public_park_mechanism(const Json& req) {
+  urban::pivotal_public_park_mechanism::PublicParkParams p{};
+  p.park_cost_C = detail::num_or(req, "park_cost_C", 100.0);
+  p.district0_val = detail::num_or(req, "district0_val", 45.0);
+  p.district1_val = detail::num_or(req, "district1_val", 30.0);
+  p.district2_val = detail::num_or(req, "district2_val", 20.0);
+  p.district3_val = detail::num_or(req, "district3_val", 15.0);
+  const auto rep = urban::pivotal_public_park_mechanism::analyze_public_park(p);
+  auto to_arr4 = [](const std::array<double, 4>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  auto to_arr9 = [](const std::array<double, 9>& a) {
+    Json::Array arr;
+    for (double x : a) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& cl = rep.clarke;
+  return Json::object({
+      {"op", "pivotal-public-park-mechanism"},
+      {"park_mechanism_certified", rep.park_mechanism_certified},
+      {"social_surplus", rep.social_surplus},
+      {"clarke_tax_burn", rep.clarke_tax_burn},
+      {"clarke", Json::object({
+          {"project_cost_C", cl.project_cost_C},
+          {"cost_share_ci", cl.cost_share_ci},
+          {"vals", to_arr4(cl.vals)},
+          {"net_vals", to_arr4(cl.net_vals)},
+          {"pivot_taxes", to_arr4(cl.pivot_taxes)},
+          {"net_utilities", to_arr4(cl.net_utilities)},
+          {"total_valuation", cl.total_valuation},
+          {"total_net_surplus", cl.total_net_surplus},
+          {"total_pivot_revenue", cl.total_pivot_revenue},
+          {"pivotal_count", cl.pivotal_count},
+          {"max_misreport_gain", cl.max_misreport_gain},
+          {"project_built", cl.project_built},
+          {"dsic_verified", cl.dsic_verified},
+          {"no_deficit_verified", cl.no_deficit_verified},
+          {"cost_sweep", to_arr9(cl.cost_sweep)},
+          {"surplus_sweep", to_arr9(cl.surplus_sweep)},
+          {"tax_sweep", to_arr9(cl.tax_sweep)},
+      })},
+  });
+}
+
 inline Json answer(const Json& req) {
   const std::string op = detail::str_or(req, "op", "");
   if (op == "rosetta-generativity") return op_rosetta_generativity(req);
@@ -7578,6 +7752,10 @@ inline Json answer(const Json& req) {
   if (op == "urban-polycentric-pattern-scale") return op_urban_polycentric_pattern_scale(req);
   if (op == "markowitz-two-fund-separation") return op_markowitz_two_fund_separation(req);
   if (op == "coase-externality-property-rights") return op_coase_externality_property_rights(req);
+  if (op == "black-scholes-greeks-pde") return op_black_scholes_greeks_pde(req);
+  if (op == "smart-grid-kuramoto-sync") return op_smart_grid_kuramoto_sync(req);
+  if (op == "distributional-js-regime-distance") return op_distributional_js_regime_distance(req);
+  if (op == "pivotal-public-park-mechanism") return op_pivotal_public_park_mechanism(req);
   throw std::invalid_argument("science::meta_foundations: unknown op '" + op + "'");
 }
 

@@ -191,6 +191,10 @@ def main() -> int:
             ("/api/urban-polycentric-pattern-scale", {"agglomeration_drive_r": 0.36, "preferred_wavenumber_k0": 1.5, "corridor_length_km": 30.0, "probe_wavenumber_k": 1.6}),
             ("/api/markowitz-two-fund-separation", {"mu1": 0.08, "mu2": 0.14, "sigma1": 0.12, "sigma2": 0.24, "rho": 0.20, "risk_free_rate": 0.03, "target_return": 0.11}),
             ("/api/coase-externality-property-rights", {"benefit_intercept_a": 100.0, "benefit_slope_b": 2.0, "private_cost_c": 20.0, "marginal_damage_d": 30.0, "transaction_cost_kappa": 6.0}),
+            ("/api/black-scholes-greeks-pde", {"spot_S": 100.0, "strike_K": 100.0, "rate_r": 0.05, "vol_sigma": 0.20, "maturity_T": 1.0}),
+            ("/api/smart-grid-kuramoto-sync", {"line_susceptance_K": 3.0, "power_imbalance_omega": 1.0}),
+            ("/api/distributional-js-regime-distance", {"regime_shift_lam": 0.80}),
+            ("/api/pivotal-public-park-mechanism", {"park_cost_C": 100.0, "district0_val": 45.0, "district1_val": 30.0, "district2_val": 20.0, "district3_val": 15.0}),
         ]:
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}{ep}",
@@ -209,7 +213,7 @@ def main() -> int:
         )
         seal = json.loads(urllib.request.urlopen(seal_req).read())
         assert seal["ok"] is True and len(seal["sha256"]) == 64
-        print("Meta-Foundations Workbench E2E verification PASSED (160 endpoints + zero-CDN + SHA-256 seal).")
+        print("Meta-Foundations Workbench E2E verification PASSED (164 endpoints + zero-CDN + SHA-256 seal).")
         return 0
     finally:
         srv.terminate()

@@ -224,6 +224,8 @@ urban_module(airport_runway_cost_sharing LIBRARIES hermeneia::shapley_airport_co
 urban_module(k_disjoint_corridor_redundancy LIBRARIES ploke::menger_connectivity_paths)
 urban_module(urban_polycentric_pattern_scale LIBRARIES klimax::swift_hohenberg_pattern)
 urban_module(coase_externality_property_rights LIBRARIES hermeneia::coase_theorem_bargaining)
+urban_module(smart_grid_kuramoto_sync LIBRARIES ploke::kuramoto_spectral_sync)
+urban_module(pivotal_public_park_mechanism LIBRARIES hermeneia::clarke_groves_public_goods)
 if(URBAN_SCIENCE_CHECKS)
   target_link_libraries(check_urban_reliability PRIVATE urban::transit)
   add_executable(example_urban_utrecht EXCLUDE_FROM_ALL reliability/examples/utrecht.cpp)
