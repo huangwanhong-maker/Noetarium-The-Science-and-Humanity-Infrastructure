@@ -20,17 +20,18 @@
   </header>
 
   <section class="filter-bar" aria-label="Filter instruments">
-    <input id="room-search" class="room-search" type="search" placeholder="Search 188 instruments (e.g. Similitude, Expander, Vickrey, Ramsey, Fisher, Landau, #188)..." autocomplete="off">
+    <input id="room-search" class="room-search" type="search" placeholder="Search 200 instruments (e.g. Merton, Kramers, Shapley, Zipf, Kraft, Borda, Leontief, Noether, #200)..." autocomplete="off">
     <div class="filter-pills" id="filter-pills">
-      <button class="pill active" data-range="all">All (188)</button>
+      <button class="pill active" data-range="all">All (200)</button>
       <button class="pill" data-range="1-72">1–72 Core</button>
       <button class="pill" data-range="73-128">73–128 Octal-256</button>
       <button class="pill" data-range="129-144">129–144 Dodeca</button>
       <button class="pill" data-range="145-164">145–164 3,000-Thm</button>
       <button class="pill" data-range="165-180">165–180 360° Seal</button>
       <button class="pill" data-range="181-188">181–188 3,500-Thm</button>
+      <button class="pill" data-range="189-200">189–200 400-Mod</button>
     </div>
-    <span class="filter-count" id="filter-count">188 / 188</span>
+    <span class="filter-count" id="filter-count">200 / 200</span>
   </section>
 
   <nav class="room-tabs" role="tablist">
@@ -222,6 +223,18 @@
     <button class="tab" data-room="councilpower">186. Shapley-Banzhaf Power</button>
     <button class="tab" data-room="landauphase">187. Landau-Ginzburg Phase</button>
     <button class="tab" data-room="waterfillrd">188. Gaussian Water-Fill RD</button>
+    <button class="tab" data-room="mertonport">189. Merton ICAPM HJB</button>
+    <button class="tab" data-room="kramerskronig">190. Kramers-Kronig Causal</button>
+    <button class="tab" data-room="shapleyfolkman">191. Shapley-Folkman Starr</button>
+    <button class="tab" data-room="heatisland2d">192. Fourier Green Heat</button>
+    <button class="tab" data-room="arrowpratt">193. Arrow-Pratt CRRA</button>
+    <button class="tab" data-room="zipfgibrat">194. Gabaix-Gibrat Zipf</button>
+    <button class="tab" data-room="kraftentropy">195. Kraft-Huffman Coding</button>
+    <button class="tab" data-room="bordavoting">196. Borda-Condorcet Vote</button>
+    <button class="tab" data-room="gibbsfree">197. Gibbs-Logit Partition</button>
+    <button class="tab" data-room="leontiefio">198. Leontief Perron-Frob</button>
+    <button class="tab" data-room="bellmanval">199. Banach-Bellman Renew</button>
+    <button class="tab" data-room="noethercorridor">200. Veselov-Noether 4000</button>
   </nav>
 
   <div id="seal-banner" class="seal-banner hidden"></div>
@@ -235,7 +248,7 @@
   </main>
 
   <footer class="foot">
-    <span>Zero external CDNs · 376 pure C++20 algebraic-physics modules (188 rooms) · Certified by 3,500 pure-Init Lean 4.36.0 theorems &amp; 1,865 SymPy parity checks</span>
+    <span>Zero external CDNs · 400 pure C++20 algebraic-physics modules (200 rooms) · Certified by 4,000 pure-Init Lean 4.36.0 theorems &amp; 2,000 SymPy parity checks</span>
     <span id="status-line">Ready</span>
   </footer>
 

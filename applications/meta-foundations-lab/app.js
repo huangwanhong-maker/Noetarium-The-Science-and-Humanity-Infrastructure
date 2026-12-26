@@ -2836,6 +2836,208 @@ const ROOMS = {
       { key: "var_macro", label: "Macro Mode Variance s1^2", min: 1.0, max: 8.0, step: 0.5 },
     ],
   },
+  mertonport: {
+    endpoint: "/api/merton-consumption-portfolio",
+    title: "189. Merton Continuous-Time ICAPM HJB",
+    note: "Exact CRRA portfolio allocation pi*=(mu-r)/(gamma*sigma^2) and consumption rate nu with machine-zero HJB cancellation.",
+    defaults: { equity_return: 0.09, bond_yield: 0.03, equity_vol: 0.20, risk_aversion_gamma: 2.5, discount_rho: 0.04 },
+    presets: [
+      { label: "Balanced CRRA (g=2.5)", values: { equity_return: 0.09, bond_yield: 0.03, equity_vol: 0.20, risk_aversion_gamma: 2.5, discount_rho: 0.04 } },
+      { label: "Log Myopic (g=1.0)", values: { equity_return: 0.09, bond_yield: 0.03, equity_vol: 0.20, risk_aversion_gamma: 1.0, discount_rho: 0.04 } },
+      { label: "Conservative (g=6.0)", values: { equity_return: 0.08, bond_yield: 0.04, equity_vol: 0.25, risk_aversion_gamma: 6.0, discount_rho: 0.03 } },
+    ],
+    controls: [
+      { key: "equity_return", label: "Equity Return mu", min: 0.04, max: 0.16, step: 0.005 },
+      { key: "bond_yield", label: "Risk-Free Yield r", min: 0.005, max: 0.07, step: 0.005 },
+      { key: "equity_vol", label: "Volatility sigma", min: 0.10, max: 0.45, step: 0.01 },
+      { key: "risk_aversion_gamma", label: "CRRA gamma", min: 0.75, max: 8.0, step: 0.25 },
+      { key: "discount_rho", label: "Impatience rho", min: 0.01, max: 0.10, step: 0.005 },
+    ],
+  },
+  kramerskronig: {
+    endpoint: "/api/causal-macro-impulse-response",
+    title: "190. Kramers-Kronig Causal Dispersion",
+    note: "Causal Lorentzian impulse susceptibility certifying exact Hilbert sum rule (2/pi)*int(Im chi/w)dw = chi(0).",
+    defaults: { static_multiplier: 2.0, cycle_freq_w0: 2.0, friction_gamma: 0.8, shock_freq_w: 2.0 },
+    presets: [
+      { label: "Resonant Peak (w=w0)", values: { static_multiplier: 2.0, cycle_freq_w0: 2.0, friction_gamma: 0.8, shock_freq_w: 2.0 } },
+      { label: "Low-Freq Static", values: { static_multiplier: 2.5, cycle_freq_w0: 2.0, friction_gamma: 0.8, shock_freq_w: 0.4 } },
+      { label: "High-Q Sharp Cycle", values: { static_multiplier: 2.0, cycle_freq_w0: 3.0, friction_gamma: 0.4, shock_freq_w: 3.0 } },
+    ],
+    controls: [
+      { key: "static_multiplier", label: "Static chi(0)", min: 0.5, max: 5.0, step: 0.1 },
+      { key: "cycle_freq_w0", label: "Resonance w0", min: 0.5, max: 4.0, step: 0.1 },
+      { key: "friction_gamma", label: "Damping gamma", min: 0.2, max: 2.5, step: 0.1 },
+      { key: "shock_freq_w", label: "Probe Freq w", min: 0.0, max: 6.0, step: 0.1 },
+    ],
+  },
+  shapleyfolkman: {
+    endpoint: "/api/nonconvex-market-convexification",
+    title: "191. Shapley-Folkman Starr Convexification",
+    note: "Aggregate non-convexity radius sqrt(min(N,d))*L/N vanishes as O(1/N) across lumpy market economies.",
+    defaults: { lumpy_firms_n: 20, commodity_dim_d: 4, plant_lumpiness: 2.0 },
+    presets: [
+      { label: "20 Firms / 4 Goods", values: { lumpy_firms_n: 20, commodity_dim_d: 4, plant_lumpiness: 2.0 } },
+      { label: "Small Oligopoly (N=4)", values: { lumpy_firms_n: 4, commodity_dim_d: 4, plant_lumpiness: 2.0 } },
+      { label: "Large Market (N=80)", values: { lumpy_firms_n: 80, commodity_dim_d: 4, plant_lumpiness: 2.0 } },
+    ],
+    controls: [
+      { key: "lumpy_firms_n", label: "Lumpy Firms N", min: 1, max: 100, step: 1 },
+      { key: "commodity_dim_d", label: "Commodity Dim d", min: 1, max: 12, step: 1 },
+      { key: "plant_lumpiness", label: "Lumpiness Radius L", min: 0.5, max: 5.0, step: 0.25 },
+    ],
+  },
+  heatisland2d: {
+    endpoint: "/api/urban-heat-green-diffusion",
+    title: "192. Fourier Green Heat-Island Kernel",
+    note: "Exact 1D/2D Gaussian heat kernel, MSD=2dDt, FWHM radius, and conserved thermal plume integral.",
+    defaults: { thermal_diffusivity: 1.5, elapsed_hours: 2.0, probe_km: 2.0, plume_energy: 100.0 },
+    presets: [
+      { label: "Evening Plume (t=2h)", values: { thermal_diffusivity: 1.5, elapsed_hours: 2.0, probe_km: 2.0, plume_energy: 100.0 } },
+      { label: "Sharp Peak (t=0.5h)", values: { thermal_diffusivity: 1.5, elapsed_hours: 0.5, probe_km: 1.0, plume_energy: 100.0 } },
+      { label: "Dispersed (t=6h)", values: { thermal_diffusivity: 2.5, elapsed_hours: 6.0, probe_km: 4.0, plume_energy: 120.0 } },
+    ],
+    controls: [
+      { key: "thermal_diffusivity", label: "Diffusivity D", min: 0.2, max: 4.0, step: 0.1 },
+      { key: "elapsed_hours", label: "Elapsed Time t", min: 0.2, max: 8.0, step: 0.2 },
+      { key: "probe_km", label: "Probe Radius r (km)", min: 0.0, max: 8.0, step: 0.2 },
+      { key: "plume_energy", label: "Plume Energy Q", min: 20.0, max: 200.0, step: 10.0 },
+    ],
+  },
+  arrowpratt: {
+    endpoint: "/api/certainty-equivalent-crra",
+    title: "193. Arrow-Pratt CRRA Risk Premium",
+    note: "Exact CRRA certainty equivalent vs local Arrow-Pratt quadratic approximation (1/2)*(gamma/W)*sigma^2.",
+    defaults: { wealth_w: 100.0, shock_sigma: 30.0, crra_gamma: 3.0 },
+    presets: [
+      { label: "Standard (g=3, s=30)", values: { wealth_w: 100.0, shock_sigma: 30.0, crra_gamma: 3.0 } },
+      { label: "Harmonic Exact (g=2, s=20)", values: { wealth_w: 100.0, shock_sigma: 20.0, crra_gamma: 2.0 } },
+      { label: "Log Exact (g=1, s=20)", values: { wealth_w: 100.0, shock_sigma: 20.0, crra_gamma: 1.0 } },
+      { label: "Tail Shock (g=4, s=45)", values: { wealth_w: 100.0, shock_sigma: 45.0, crra_gamma: 4.0 } },
+    ],
+    controls: [
+      { key: "wealth_w", label: "Wealth W", min: 40.0, max: 200.0, step: 5.0 },
+      { key: "shock_sigma", label: "Gamble Shock sigma", min: 2.0, max: 60.0, step: 2.0 },
+      { key: "crra_gamma", label: "CRRA gamma", min: 0.5, max: 6.0, step: 0.25 },
+    ],
+  },
+  zipfgibrat: {
+    endpoint: "/api/city-size-zipf-law",
+    title: "194. Gabaix-Gibrat Zipf City-Size Law",
+    note: "Reflecting-floor Gibrat diffusion yields Pareto tail zeta=1/(1-s_min), exact Zipf limit as s_min->0, and Gini=1/(2*zeta-1).",
+    defaults: { floor_share_smin: 0.05, primate_pop_m: 10.0, city_count: 16 },
+    presets: [
+      { label: "Near-Zipf (s_min=0.05)", values: { floor_share_smin: 0.05, primate_pop_m: 10.0, city_count: 16 } },
+      { label: "Moderate Floor (0.20)", values: { floor_share_smin: 0.20, primate_pop_m: 10.0, city_count: 16 } },
+      { label: "Flat Polycentric (0.40)", values: { floor_share_smin: 0.40, primate_pop_m: 12.0, city_count: 20 } },
+    ],
+    controls: [
+      { key: "floor_share_smin", label: "Min Share Floor s_min", min: 0.01, max: 0.45, step: 0.01 },
+      { key: "primate_pop_m", label: "Primate City (M)", min: 2.0, max: 30.0, step: 1.0 },
+      { key: "city_count", label: "Ranked Cities K", min: 6, max: 32, step: 2 },
+    ],
+  },
+  kraftentropy: {
+    endpoint: "/api/civic-telemetry-kraft-coding",
+    title: "195. Kraft-McMillan Optimal Source Coding",
+    note: "Exact 4-symbol prefix-free Huffman vs Shannon coding certifying Kraft sum <= 1 and H <= L_huff < H+1.",
+    defaults: { p_normal: 0.50, p_advisory: 0.25, p_warning: 0.125, p_emergency: 0.125 },
+    presets: [
+      { label: "Dyadic Tight (0 redundancy)", values: { p_normal: 0.50, p_advisory: 0.25, p_warning: 0.125, p_emergency: 0.125 } },
+      { label: "Uniform Balanced [2,2,2,2]", values: { p_normal: 0.25, p_advisory: 0.25, p_warning: 0.25, p_emergency: 0.25 } },
+      { label: "Heavy Calm Skew [1,2,3,3]", values: { p_normal: 0.70, p_advisory: 0.15, p_warning: 0.10, p_emergency: 0.05 } },
+    ],
+    controls: [
+      { key: "p_normal", label: "Weight Normal", min: 0.05, max: 0.85, step: 0.025 },
+      { key: "p_advisory", label: "Weight Advisory", min: 0.05, max: 0.50, step: 0.025 },
+      { key: "p_warning", label: "Weight Warning", min: 0.025, max: 0.40, step: 0.025 },
+      { key: "p_emergency", label: "Weight Emergency", min: 0.025, max: 0.40, step: 0.025 },
+    ],
+  },
+  bordavoting: {
+    endpoint: "/api/ranked-choice-transit-vote",
+    title: "196. Borda-Condorcet Voting Paradox",
+    note: "Exact 3-alternative plurality, Borda count, and pairwise majority margins witnessing Condorcet cycles and Borda flips.",
+    defaults: { rail_first: 40, bus_first: 35, bike_first: 25, compromise_bus: 0 },
+    presets: [
+      { label: "Condorcet Cycle + Flip", values: { rail_first: 40, bus_first: 35, bike_first: 25, compromise_bus: 0 } },
+      { label: "Compromise Bus Winner", values: { rail_first: 30, bus_first: 25, bike_first: 15, compromise_bus: 30 } },
+      { label: "Symmetric Tie (33/33/33)", values: { rail_first: 33, bus_first: 33, bike_first: 33, compromise_bus: 0 } },
+    ],
+    controls: [
+      { key: "rail_first", label: "Bloc ABC (Rail>Bus>Bike)", min: 0, max: 80, step: 1 },
+      { key: "bus_first", label: "Bloc BCA (Bus>Bike>Rail)", min: 0, max: 80, step: 1 },
+      { key: "bike_first", label: "Bloc CAB (Bike>Rail>Bus)", min: 0, max: 80, step: 1 },
+      { key: "compromise_bus", label: "Bloc BAC (Bus>Rail>Bike)", min: 0, max: 80, step: 1 },
+    ],
+  },
+  gibbsfree: {
+    endpoint: "/api/logit-gibbs-discrete-choice",
+    title: "197. Gibbs-Helmholtz Logit Partition",
+    note: "Exact McFadden log-sum consumer surplus F = E[u] + H/beta, zero Legendre duality gap, and variance heat capacity.",
+    defaults: { u_rail: 3.0, u_car: 2.2, u_bus: 1.4, u_walk: 0.5, rationality_beta: 1.5 },
+    presets: [
+      { label: "Moderate Rationality (b=1.5)", values: { u_rail: 3.0, u_car: 2.2, u_bus: 1.4, u_walk: 0.5, rationality_beta: 1.5 } },
+      { label: "High-Noise Limit (b=0.25)", values: { u_rail: 3.0, u_car: 2.2, u_bus: 1.4, u_walk: 0.5, rationality_beta: 0.25 } },
+      { label: "Sharp Argmax (b=5.0)", values: { u_rail: 3.0, u_car: 2.2, u_bus: 1.4, u_walk: 0.5, rationality_beta: 5.0 } },
+    ],
+    controls: [
+      { key: "u_rail", label: "Utility Rail", min: 0.0, max: 5.0, step: 0.1 },
+      { key: "u_car", label: "Utility Car", min: 0.0, max: 5.0, step: 0.1 },
+      { key: "u_bus", label: "Utility Bus", min: 0.0, max: 5.0, step: 0.1 },
+      { key: "rationality_beta", label: "Inverse Temp beta", min: 0.15, max: 6.0, step: 0.15 },
+    ],
+  },
+  leontiefio: {
+    endpoint: "/api/leontief-input-output-multiplier",
+    title: "198. Leontief Perron-Frobenius IO",
+    note: "Closed-form Hawkins-Simon Leontief inverse (I-A)^(-1) verified against exact 40-term Neumann series and Perron root rho(A).",
+    defaults: { intra_sector_a: 0.20, cross_sector_a: 0.15, demand_energy: 100.0, demand_mfg: 80.0, demand_services: 60.0 },
+    presets: [
+      { label: "Balanced 2x Multiplier", values: { intra_sector_a: 0.20, cross_sector_a: 0.15, demand_energy: 100.0, demand_mfg: 80.0, demand_services: 60.0 } },
+      { label: "High Interdependence", values: { intra_sector_a: 0.30, cross_sector_a: 0.22, demand_energy: 100.0, demand_mfg: 90.0, demand_services: 70.0 } },
+      { label: "Decoupled Light IO", values: { intra_sector_a: 0.10, cross_sector_a: 0.05, demand_energy: 100.0, demand_mfg: 80.0, demand_services: 60.0 } },
+    ],
+    controls: [
+      { key: "intra_sector_a", label: "Intra-Sector a_diag", min: 0.02, max: 0.42, step: 0.02 },
+      { key: "cross_sector_a", label: "Cross-Sector a_off", min: 0.02, max: 0.24, step: 0.01 },
+      { key: "demand_energy", label: "Demand Energy", min: 20.0, max: 200.0, step: 10.0 },
+      { key: "demand_mfg", label: "Demand Mfg", min: 20.0, max: 200.0, step: 10.0 },
+    ],
+  },
+  bellmanval: {
+    endpoint: "/api/infrastructure-bellman-renewal",
+    title: "199. Banach-Bellman Renewal Contraction",
+    note: "Blackwell-Banach sup-norm contraction value iteration certifying geometric decay <= beta and optimal replacement threshold.",
+    defaults: { discount_beta: 0.85, decay_cost_slope: 3.0, rebuild_capex: 18.0 },
+    presets: [
+      { label: "Standard Asset (b=0.85)", values: { discount_beta: 0.85, decay_cost_slope: 3.0, rebuild_capex: 18.0 } },
+      { label: "Cheap Capex Rebuild", values: { discount_beta: 0.85, decay_cost_slope: 4.5, rebuild_capex: 10.0 } },
+      { label: "Patient Horizon (b=0.94)", values: { discount_beta: 0.94, decay_cost_slope: 3.0, rebuild_capex: 22.0 } },
+    ],
+    controls: [
+      { key: "discount_beta", label: "Discount Factor beta", min: 0.30, max: 0.96, step: 0.02 },
+      { key: "decay_cost_slope", label: "Decay Cost Slope", min: 1.0, max: 8.0, step: 0.5 },
+      { key: "rebuild_capex", label: "Rebuild Capex R", min: 6.0, max: 40.0, step: 2.0 },
+    ],
+  },
+  noethercorridor: {
+    endpoint: "/api/noether-corridor-conservation",
+    title: "200. Discrete Veselov-Noether (4,000-Thm Seal)",
+    note: "SO(2)-invariant symplectic Stormer-Verlet variational orbit conserving discrete angular momentum to machine precision (<1e-13).",
+    defaults: { traffic_inertia: 1.0, cbd_attraction_k: 1.0, step_dt: 0.12, start_radius: 2.0, tangential_speed: 1.2 },
+    presets: [
+      { label: "Elliptic Corridor (dt=0.12)", values: { traffic_inertia: 1.0, cbd_attraction_k: 1.0, step_dt: 0.12, start_radius: 2.0, tangential_speed: 1.2 } },
+      { label: "Circular Orbit (v=2.0)", values: { traffic_inertia: 1.0, cbd_attraction_k: 1.0, step_dt: 0.15, start_radius: 2.0, tangential_speed: 2.0 } },
+      { label: "Large Step Symplectic", values: { traffic_inertia: 1.0, cbd_attraction_k: 1.5, step_dt: 0.28, start_radius: 2.4, tangential_speed: 1.4 } },
+    ],
+    controls: [
+      { key: "cbd_attraction_k", label: "Central Stiffness k", min: 0.25, max: 3.0, step: 0.25 },
+      { key: "step_dt", label: "Symplectic Step dt", min: 0.04, max: 0.32, step: 0.02 },
+      { key: "start_radius", label: "Initial Radius r0", min: 0.8, max: 3.5, step: 0.2 },
+      { key: "tangential_speed", label: "Tangential Speed v0", min: 0.4, max: 3.0, step: 0.2 },
+    ],
+  },
 };
 
 const FIBER_LABELS = ["grad","hol","ord","syn","pad","deg","fish","dev","mem","mod","prob","coh","ent","ep","alg","cont","coind"];
@@ -6846,6 +7048,235 @@ function renderRoomResult(room, data) {
       cardHTML("Reverse Water-Filling Distortion Allocation Across 4 Factor Modes", "economics::gaussian_rate_distortion_pricing",
         renderBarSVG(["Macro", "Sector", "Credit", "Idio"], data.mode_distortions, null, "--accent-forest"),
         `<span>Small-variance modes below theta* receive zero bits while large modes cap distortion at theta*.</span>`),
+    ].join("");
+  } else if (room === "mertonport") {
+    kpi.innerHTML = [
+      kpiHTML("Optimal Risky Share pi*", `${fmt(data.optimal_risky_share * 100, 1)}%`, `Bond share = ${fmt(data.bond_share * 100, 1)}%`),
+      kpiHTML("Consumption Rate nu", `${fmt(data.optimal_cons_rate * 100, 2)}%`, `Cons = ${fmt(data.optimal_consumption, 2)} / yr`),
+      kpiHTML("Sharpe / Certainty g", `${fmt(data.sharpe_ratio, 3)} / ${fmt(data.certainty_growth_g * 100, 2)}%`, `Well-posed: ${data.well_posed}`),
+      kpiHTML("Exact HJB Residual", fmtSci(data.hjb_residual), `Analytical cancellation = 0`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Merton Risky Share pi*(gamma) Across CRRA Risk Aversion", "klimax::merton_icapm_hjb",
+        renderLineSVG(data.gamma_sweep, [{ ys: data.risky_share_sweep, color: "--accent-forest" }],
+          { ymin: 0, vline: data.risk_aversion_gamma, xLabel: "CRRA gamma (pi* decays inversely with risk aversion)" }),
+        `<span class="badge ok">Exact HJB Cancellation: ${fmtSci(data.hjb_residual)}</span>`),
+      cardHTML("Optimal Consumption Propensity nu(gamma) Across CRRA", "economics::merton_consumption_portfolio",
+        renderLineSVG(data.gamma_sweep, [{ ys: data.cons_rate_sweep, color: "--accent-warm" }],
+          { ymin: 0, vline: data.risk_aversion_gamma, xLabel: "CRRA gamma (Myopic log utility gamma=1 fixes nu = rho)" }),
+        `<span>At log utility gamma = 1, income and substitution effects cancel so nu equals impatience rho exactly.</span>`),
+    ].join("");
+  } else if (room === "kramerskronig") {
+    kpi.innerHTML = [
+      kpiHTML("Real / Imag Susceptibility", `${fmt(data.re_chi, 3)} / ${fmt(data.im_chi, 3)}`, `|chi| = ${fmt(data.modulus_chi, 3)}`),
+      kpiHTML("KK f-Sum Rule Integral", fmt(data.kk_zero_freq_identity, 4), `Err = ${fmtSci(data.numerical_kk_error)}`),
+      kpiHTML("Quality Factor Q", fmt(data.quality_factor_q, 2), `Peak Im chi(w0) = ${fmt(data.peak_absorption_at_w0, 2)}`),
+      kpiHTML("Phase Lag & Passivity", `${fmt(data.phase_lag_rad, 3)} rad`, `Dissipative: ${data.strictly_dissipative}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Causal Susceptibility: Real Dispersion Re chi & Absorption Im chi", "ploke::kramers_kronig_causal_response",
+        renderLineSVG(data.omega_sweep, [
+          { ys: data.re_sweep, color: "--accent-forest" },
+          { ys: data.im_sweep, color: "--accent-rose" },
+        ], { vline: data.shock_freq_w, xLabel: "Shock Frequency omega (Green=Re chi dispersion, Rose=Im chi absorption)" }),
+        `<span class="badge ok">Kramers-Kronig Sum Rule Error = ${fmtSci(data.numerical_kk_error)}</span>`),
+      cardHTML("Dispersion, Absorption & Static Sum-Rule Comparison", "economics::causal_macro_impulse_response",
+        renderBarSVG(["|chi|", "Im chi", "Peak w0", "KK chi0", "Q Factor"],
+          [data.modulus_chi, data.im_chi, data.peak_absorption_at_w0, data.kk_zero_freq_identity, data.quality_factor_q],
+          null, "--accent-warm"),
+        `<span>Causality rigidly binds static macro response chi(0) to the full frequency absorption integral.</span>`),
+    ].join("");
+  } else if (room === "shapleyfolkman") {
+    kpi.innerHTML = [
+      kpiHTML("Max Non-Convex Terms", `${Math.round(data.max_nonconvex_terms)}`, `Bounded by min(N, d) always`),
+      kpiHTML("Starr Per-Firm Bound", fmt(data.avg_starr_bound, 4), `Sum bound = ${fmt(data.sum_starr_bound, 3)}`),
+      kpiHTML("Clearing Error %", `${fmt(data.clearing_error_pct, 2)}%`, `Binary gap = ${fmt(data.binary_avg_gap, 4)}`),
+      kpiHTML("Convexification Ratio", fmt(data.convexification_factor, 4), `Vanishes as sqrt(d) / N`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Starr Per-Firm Non-Convexity Bound vs Binary Gap Across Firms N", "hermeneia::shapley_folkman_convexification",
+        renderLineSVG(data.n_sweep, [
+          { ys: data.starr_sweep, color: "--accent-forest" },
+          { ys: data.binary_sweep, color: "--accent-rose" },
+        ], { ymin: 0, vline: Math.min(data.firms_n, 30), xLabel: "Market Size N (Green=Starr sqrt(min(N,d))L/N, Rose=1D Binary Gap)" }),
+        `<span class="badge ok">At Most ${Math.round(data.max_nonconvex_terms)} Lumpy Terms Active</span>`),
+      cardHTML("Sum vs Per-Firm Non-Convexity Bounds", "economics::nonconvex_market_convexification",
+        renderBarSVG(["Sum Bound", "Avg Starr", "Binary Gap", "Ratio x10"],
+          [data.sum_starr_bound, data.avg_starr_bound, data.binary_avg_gap, data.convexification_factor * 10],
+          null, "--accent-forest"),
+        `<span>Large markets automatically smooth individual plant lumpiness into near-Walrasian equilibria.</span>`),
+    ].join("");
+  } else if (room === "heatisland2d") {
+    kpi.innerHTML = [
+      kpiHTML("Peak Temp (1D / 2D)", `${fmt(data.peak_temp_1d, 2)} / ${fmt(data.peak_temp_2d, 2)}`, `Decay = ${fmt(data.plume_decay_fraction * 100, 1)}%`),
+      kpiHTML("Probe Temp (1D / 2D)", `${fmt(data.probe_temp_1d, 2)} / ${fmt(data.probe_temp_2d, 2)}`, `At r = ${fmt(data.probe_km, 1)} km`),
+      kpiHTML("MSD (1D / 2D)", `${fmt(data.mean_sq_disp_1d, 2)} / ${fmt(data.mean_sq_disp_2d, 2)}`, `FWHM = ${fmt(data.fwhm_radius, 2)} km`),
+      kpiHTML("Conserved Mass Q", fmt(data.mass_integral_1d, 3), `Exact Gaussian conservation`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Fourier Green Radial Thermal Profile (1D Corridor vs 2D Basin)", "klimax::fourier_green_heat_kernel",
+        renderLineSVG(data.r_sweep, [
+          { ys: data.temp_1d_sweep, color: "--accent-forest" },
+          { ys: data.temp_2d_sweep, color: "--accent-warm" },
+        ], { ymin: 0, vline: data.probe_km, xLabel: "Distance r (km) (Green=1D Corridor Kernel, Warm=2D Urban Plume)" }),
+        `<span class="badge ok">Heat Integral Conserved: ${fmt(data.mass_integral_1d, 2)}</span>`),
+      cardHTML("Diffusive Spread & Thermal Peak Summary", "urban::urban_heat_green_diffusion",
+        renderBarSVG(["Peak 1D", "Peak 2D", "Probe 1D", "MSD 2D", "FWHM"],
+          [data.peak_temp_1d, data.peak_temp_2d, data.probe_temp_1d, data.mean_sq_disp_2d, data.fwhm_radius],
+          null, "--accent-rose"),
+        `<span>Two-dimensional heat islands dilute inversely with time 1/(4*pi*D*t) while conserving total energy.</span>`),
+    ].join("");
+  } else if (room === "arrowpratt") {
+    kpi.innerHTML = [
+      kpiHTML("Exact CRRA Cert. Equiv.", fmt(data.certainty_equiv_crra, 3), `Risk-averse: ${data.strictly_risk_averse}`),
+      kpiHTML("Exact vs Pratt Premium", `${fmt(data.exact_risk_premium, 3)} / ${fmt(data.pratt_local_approx, 3)}`, `${fmt(data.premium_pct_wealth, 2)}% of wealth`),
+      kpiHTML("CARA Gaussian CE", fmt(data.cara_gaussian_ce, 3), `Quadratic benchmark`),
+      kpiHTML("Arrow-Pratt (ARA / RRA)", `${fmt(data.ara_coef, 4)} / ${fmt(data.rra_coef, 2)}`, `A(W) = gamma / W`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Exact CRRA Risk Premium vs Local Arrow-Pratt Quadratic Bound", "phainein::arrow_pratt_risk_aversion",
+        renderLineSVG(data.sigma_frac_sweep, [
+          { ys: data.exact_prem_sweep, color: "--accent-forest" },
+          { ys: data.pratt_prem_sweep, color: "--accent-rose" },
+        ], { ymin: 0, vline: data.sigma_frac_active, xLabel: "Relative Shock sigma/W (Green=Exact CRRA, Rose=Arrow-Pratt 0.5*A*sigma^2)" }),
+        `<span class="badge ok">Strict Jensen Risk Aversion Certified</span>`),
+      cardHTML("Certainty Equivalent & Risk Premium Breakdown", "economics::certainty_equivalent_crra",
+        renderBarSVG(["CRRA CE", "CARA CE", "Exact Prem", "Pratt App"],
+          [data.certainty_equiv_crra, data.cara_gaussian_ce, data.exact_risk_premium, data.pratt_local_approx],
+          null, "--accent-forest"),
+        `<span>Large wealth shocks visibly separate exact CRRA risk premia from the local quadratic Pratt approximation.</span>`),
+    ].join("");
+  } else if (room === "zipfgibrat") {
+    kpi.innerHTML = [
+      kpiHTML("Gabaix Exponent zeta", fmt(data.gabaix_exponent_zeta, 4), `Zipf dev = +${fmt(data.zipf_deviation, 4)}`),
+      kpiHTML("Pareto Gini Index", fmt(data.gini_pareto, 4), `Exact 1 / (2*zeta - 1)`),
+      kpiHTML("Rank-2 / Rank-1 Ratio", fmt(data.top2_ratio, 3), `Top-3 share = ${fmt(data.top3_share * 100, 1)}%`),
+      kpiHTML("Mean / Min Floor", fmt(data.mean_over_min, 2), `Exact zeta / (zeta - 1)`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Metropolitan Rank-Size Curve: Gabaix Reflecting Barrier vs Pure Zipf", "klimax::gibrat_kesten_zipf_tail",
+        renderLineSVG(data.rank_sweep, [
+          { ys: data.size_gabaix_sweep, color: "--accent-forest" },
+          { ys: data.size_zipf_sweep, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "City Rank r (Green=Gabaix zeta=1/(1-s_min), Warm=Pure Zipf s1/r)" }),
+        `<span class="badge ok">Pareto Gini = ${fmt(data.gini_pareto, 3)}</span>`),
+      cardHTML("Top-5 City Sizes Under Gabaix-Gibrat Steady State (Millions)", "urban::city_size_zipf_law",
+        renderBarSVG(["Rank 1", "Rank 2", "Rank 3", "Rank 4", "Rank 5"],
+          data.size_gabaix_sweep.slice(0, 5), null, "--accent-warm"),
+        `<span>As the reflecting minimum-city share s_min approaches zero, Gibrat growth converges to exact Zipf zeta = 1.</span>`),
+    ].join("");
+  } else if (room === "kraftentropy") {
+    kpi.innerHTML = [
+      kpiHTML("Shannon Entropy H(p)", `${fmt(data.shannon_entropy_bits, 4)} bits`, `Sandwich certified: ${data.sandwich_certified}`),
+      kpiHTML("Huffman / Shannon Len", `${fmt(data.avg_huffman_len, 4)} / ${fmt(data.avg_shannon_len, 4)}`, `Redundancy = ${fmt(data.coding_redundancy, 4)} bits`),
+      kpiHTML("Kraft Sums (Huff / Shan)", `${fmt(data.kraft_sum_huffman, 3)} / ${fmt(data.kraft_sum_shannon, 3)}`, `Strictly <= 1.000`),
+      kpiHTML("Gain vs Fixed 2-Bit", `${fmt(data.compression_ratio_vs_fixed, 3)}x`, `Lengths [${data.huffman_lengths.map((x) => Math.round(x)).join(",")}]`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Optimal Huffman vs Shannon Codeword Lengths by Alert Tier", "phainein::kraft_mcmillan_source_coding",
+        renderBarSVG(["Huff 1", "Huff 2", "Huff 3", "Huff 4", "Shan 1", "Shan 4"],
+          [data.huffman_lengths[0], data.huffman_lengths[1], data.huffman_lengths[2], data.huffman_lengths[3], data.shannon_lengths[0], data.shannon_lengths[3]],
+          null, "--accent-forest"),
+        `<span class="badge ok">H(p) <= L_huff < H(p) + 1 Certified</span>`),
+      cardHTML("Entropy, Expected Lengths & Kraft Sum Comparison", "urban::civic_telemetry_kraft_coding",
+        renderBarSVG(["Entropy H", "L_Huffman", "L_Shannon", "Fixed 2b", "Kraft Sum"],
+          [data.shannon_entropy_bits, data.avg_huffman_len, data.avg_shannon_len, 2.0, data.kraft_sum_huffman],
+          null, "--accent-warm"),
+        `<span>Dyadic distributions [1/2, 1/4, 1/8, 1/8] achieve exact zero coding redundancy L_huff = H = 1.75 bits.</span>`),
+    ].join("");
+  } else if (room === "bordavoting") {
+    const names = ["Rail (A)", "Bus (B)", "Bike (C)"];
+    const cw = data.condorcet_winner < 0 ? "NONE (CYCLE)" : names[Math.round(data.condorcet_winner)];
+    kpi.innerHTML = [
+      kpiHTML("Condorcet Winner", cw, `Cycle detected: ${data.condorcet_cycle}`),
+      kpiHTML("Plurality vs Borda", `${names[Math.round(data.plurality_winner)]} / ${names[Math.round(data.borda_winner)]}`, `Disagree: ${data.borda_plurality_disagree}`),
+      kpiHTML("Pairwise Margins", `AB:${Math.round(data.margin_ab)} BC:${Math.round(data.margin_bc)} CA:${Math.round(data.margin_ca)}`, `Voters = ${Math.round(data.total_voters)}`),
+      kpiHTML("Total Borda Points", `${Math.round(data.total_borda_points)}`, `Exact 3 * N invariant`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Borda Count Scores Across Three Metropolitan Transit Modes", "hermeneia::borda_condorcet_voting_paradox",
+        renderBarSVG(["Rail (A)", "Bus (B)", "Bike (C)"], data.borda_scores, null, "--accent-forest"),
+        `<span class="badge ${data.condorcet_cycle ? "warn" : "ok"}">${data.condorcet_cycle ? "Condorcet Majority Cycle Active" : "Transitive Condorcet Winner"}</span>`),
+      cardHTML("Plurality First-Place Votes vs Pairwise Margins", "urban::ranked_choice_transit_vote",
+        renderBarSVG(["Pl A", "Pl B", "Pl C", "A-B", "B-C", "C-A"],
+          [data.plurality_scores[0], data.plurality_scores[1], data.plurality_scores[2], data.margin_ab, data.margin_bc, data.margin_ca],
+          null, "--accent-rose"),
+        `<span>Under [40, 35, 25], Rail wins Plurality, Bus wins Borda, and pairwise majorities cycle A > B > C > A.</span>`),
+    ].join("");
+  } else if (room === "gibbsfree") {
+    kpi.innerHTML = [
+      kpiHTML("Consumer Surplus F", fmt(data.free_energy, 4), `Exact (1/beta)*ln Z`),
+      kpiHTML("Mean Util & Entropy", `${fmt(data.mean_utility, 3)} / ${fmt(data.entropy_nats, 3)}`, `F = E[u] + H/beta`),
+      kpiHTML("Utility Variance", fmt(data.var_utility, 4), `d^2(ln Z) / d(beta)^2`),
+      kpiHTML("Legendre Duality Gap", fmtSci(data.legendre_error), `Machine-zero Gibbs identity`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Gibbs Free Energy F(beta), Mean Utility E[u] & Entropy H(beta)", "klimax::gibbs_helmholtz_partition",
+        renderLineSVG(data.beta_sweep, [
+          { ys: data.free_energy_sweep, color: "--accent-forest" },
+          { ys: data.mean_util_sweep, color: "--accent-warm" },
+          { ys: data.entropy_sweep, color: "--ink" },
+        ], { ymin: 0, vline: data.rationality_beta, xLabel: "Inverse Temp beta (Green=Surplus F, Warm=Mean u, Ink=Entropy H)" }),
+        `<span class="badge ok">Legendre Gap = ${fmtSci(data.legendre_error)}</span>`),
+      cardHTML("McFadden Logit Mode Choice Shares Across 4 Transit Alternatives", "economics::logit_gibbs_discrete_choice",
+        renderBarSVG(["Rail", "Car", "Bus", "Walk"], data.probs, 1.0, "--accent-forest"),
+        `<span>Log-sum surplus strictly dominates mean utility by the entropy bonus H(p)/beta for all finite beta.</span>`),
+    ].join("");
+  } else if (room === "leontiefio") {
+    kpi.innerHTML = [
+      kpiHTML("Perron Root rho(A)", fmt(data.perron_root, 3), `Hawkins-Simon: ${data.hawkins_simon_holds}`),
+      kpiHTML("Aggregate Multiplier", `${fmt(data.aggregate_multiplier, 3)}x`, `Exact 1 / (1 - rho)`),
+      kpiHTML("Total Gross Output", fmt(data.total_gross_output, 1), `Demand = ${fmt(data.total_demand, 1)}`),
+      kpiHTML("Neumann 40-Term Err", fmtSci(data.neumann_series_error), `Interm share = ${fmt(data.intermediate_output_share * 100, 1)}%`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Gross Sector Output (I - A)^(-1) d vs Final Demand", "ploke::leontief_perron_frobenius",
+        renderBarSVG(["Eng Out", "Mfg Out", "Srv Out", "Eng Dem", "Mfg Dem", "Srv Dem"],
+          [data.gross_output[0], data.gross_output[1], data.gross_output[2], data.final_demand[0], data.final_demand[1], data.final_demand[2]],
+          null, "--accent-forest"),
+        `<span class="badge ok">Hawkins-Simon Certified (det = ${fmt(data.det_i_minus_a, 3)})</span>`),
+      cardHTML("Sector Multipliers & Spectral Margin Diagnostics", "economics::leontief_input_output_multiplier",
+        renderBarSVG(["Mult Eng", "Mult Mfg", "Mult Srv", "Perron rho", "1 - rho"],
+          [data.sector_multipliers[0], data.sector_multipliers[1], data.sector_multipliers[2], data.perron_root, 1.0 - data.perron_root],
+          null, "--accent-warm"),
+        `<span>Exact circulant inverse matches the 40-term Neumann series expansion to ${fmtSci(data.neumann_series_error)}.</span>`),
+    ].join("");
+  } else if (room === "bellmanval") {
+    kpi.innerHTML = [
+      kpiHTML("Contraction Ratio", fmt(data.observed_contraction_ratio, 4), `Bound <= beta = ${fmt(data.discount_beta, 2)}`),
+      kpiHTML("Optimal Renew State", `s* = ${Math.round(data.optimal_threshold_state)}`, `Steady V(0) = ${fmt(data.steady_asset_cost, 2)}`),
+      kpiHTML("Bellman Residual", fmtSci(data.max_bellman_residual), `Certified: ${data.contraction_certified}`),
+      kpiHTML("Replace Policy", `[${data.replace_policy.map((x) => Math.round(x)).join(",")}]`, `0=Keep · 1=Rebuild`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Geometric Banach Sup-Norm Residual Convergence ||T(V) - V||", "hermeneia::banach_bellman_contraction",
+        renderLineSVG(data.iter_idx, [{ ys: data.residual_history, color: "--accent-forest" }],
+          { ymin: 0, xLabel: "Value Iteration Step k (Monotone Contraction <= beta^k)" }),
+        `<span class="badge ok">Blackwell-Banach Contraction Certified: ${data.contraction_certified}</span>`),
+      cardHTML("Optimal Infinite-Horizon Asset Cost V*(s) Across Decay States", "urban::infrastructure_bellman_renewal",
+        renderBarSVG(["State 0", "State 1", "State 2", "State 3", "State 4"], data.value_fn, null, "--accent-warm"),
+        `<span>Monotone threshold renewal caps operating cost at R + beta*V*(0) for degraded states s >= s*.</span>`),
+    ].join("");
+  } else if (room === "noethercorridor") {
+    kpi.innerHTML = [
+      kpiHTML("Noether Angular Flux J", fmt(data.initial_angular_momentum, 4), `Conserved: ${data.noether_conserved}`),
+      kpiHTML("Max Noether Drift", fmtSci(data.max_noether_drift), `Exact SO(2) discrete symmetry`),
+      kpiHTML("Energy & Oscillation", fmt(data.initial_energy, 3), `Bounded dE = ${fmt(data.max_energy_oscillation, 4)}`),
+      kpiHTML("Tetra-Millennium Seal", "400 / 200 / 4,000", `400 mods · 200 rooms · 4,000 thms`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Symplectic Orbit Coordinates x(t) & y(t) Under Central Stiffness", "ploke::discrete_noether_lagrangian",
+        renderLineSVG(data.step_sweep, [
+          { ys: data.x_orbit, color: "--accent-forest" },
+          { ys: data.y_orbit, color: "--accent-warm" },
+        ], { xLabel: "Variational Step n (Green=x_n, Warm=y_n under Stormer-Verlet)" }),
+        `<span class="badge ok">4,000-Theorem / 400-Module / 200-Room Master Seal</span>`),
+      cardHTML("Discrete Noether Angular Momentum J_n vs Symplectic Energy E_n", "urban::noether_corridor_conservation",
+        renderLineSVG(data.step_sweep, [
+          { ys: data.angmom_sweep, color: "--accent-rose" },
+          { ys: data.energy_sweep, color: "--ink" },
+        ], { ymin: 0, xLabel: "Variational Step n (Rose=Exact Noether J_n, Ink=Bounded Energy E_n)" }),
+        `<span>Veselov variational symmetry preserves discrete angular momentum to ${fmtSci(data.max_noether_drift)} with zero secular drift.</span>`),
     ].join("");
   }
 }

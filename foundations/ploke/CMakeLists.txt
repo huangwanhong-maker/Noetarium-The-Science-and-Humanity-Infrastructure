@@ -194,6 +194,9 @@ ploke_module(game_sheaf_nash_cohomology)
 ploke_module(branching_fusion_morphogenesis)
 ploke_module(spectral_heat_kernel_signature)
 ploke_module(spectral_cheeger_expander)
+ploke_module(kramers_kronig_causal_response)
+ploke_module(leontief_perron_frobenius)
+ploke_module(discrete_noether_lagrangian)
 
 if(PLOKE_CHECKS AND TARGET ploke::lean_field AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/lean_field/tests/check_bv_dirac_invariants.cpp)
   calx_add_check(check_ploke_bv_dirac_invariants

@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "api/tests"))
 import verify_octal256  # noqa: E402
-import verify_3500  # noqa: E402
+import verify_4000  # noqa: E402
 
 
 def audit_workbench_bijection() -> None:
@@ -37,8 +37,8 @@ def audit_workbench_bijection() -> None:
         assert "https://" not in txt and "http://" not in txt, f"External URL found in {name}"
 
     html_rooms = re.findall(r'data-room="([^"]+)"', html)
-    assert len(html_rooms) == 188 and len(set(html_rooms)) == 188, (
-        f"Expected 188 unique HTML rooms, got {len(html_rooms)}/{len(set(html_rooms))}"
+    assert len(html_rooms) == 200 and len(set(html_rooms)) == 200, (
+        f"Expected 200 unique HTML rooms, got {len(html_rooms)}/{len(set(html_rooms))}"
     )
 
     js_render = set(re.findall(r'room === "([^"]+)"', app_js))
@@ -46,8 +46,8 @@ def audit_workbench_bijection() -> None:
     assert not missing_render, f"Missing renderRoomResult branches: {sorted(missing_render)}"
 
     js_endpoints = re.findall(r'endpoint:\s*"(/api/[^"]+)"', app_js)
-    assert len(js_endpoints) == 188 and len(set(js_endpoints)) == 188, (
-        f"Expected 188 unique ROOMS endpoints in app.js, got {len(js_endpoints)}/{len(set(js_endpoints))}"
+    assert len(js_endpoints) == 200 and len(set(js_endpoints)) == 200, (
+        f"Expected 200 unique ROOMS endpoints in app.js, got {len(js_endpoints)}/{len(set(js_endpoints))}"
     )
 
     serve_eps = dict(re.findall(r'"(/api/[^"]+)":\s*"([^"]+)"', serve_py))
@@ -64,7 +64,7 @@ def audit_workbench_bijection() -> None:
     assert set(serve_eps.values()).issubset(py_ops), (
         f"Missing Python API wrappers: {set(serve_eps.values()) - py_ops}"
     )
-    print("PASS [1/5]: Exact 188-way bijection across HTML, JS, serve.py, Python API & C++20 dispatch (zero CDNs).")
+    print("PASS [1/5]: Exact 200-way bijection across HTML, JS, serve.py, Python API & C++20 dispatch (zero CDNs).")
 
 
 def audit_adr_continuity() -> None:
@@ -74,14 +74,14 @@ def audit_adr_continuity() -> None:
         m = re.match(r"^(\d{4})-", p.name)
         if m:
             nums.add(int(m.group(1)))
-    missing = [n for n in range(294, 389) if n not in nums]
-    assert not missing, f"Missing ADR numbers in 0294..0388: {missing}"
-    print("PASS [2/5]: Exact ADR continuity verified across all 95 ADRs (0294–0388, zero gaps).")
+    missing = [n for n in range(294, 395) if n not in nums]
+    assert not missing, f"Missing ADR numbers in 0294..0394: {missing}"
+    print("PASS [2/5]: Exact ADR continuity verified across all 101 ADRs (0294–0394, zero gaps).")
 
 
 def audit_lean_tokens_and_counts() -> None:
-    all_lean = verify_3500.ALL_LEAN
-    assert len(all_lean) == 103
+    all_lean = verify_4000.ALL_LEAN
+    assert len(all_lean) == 110
     total = 0
     for rel, expected in all_lean:
         p = ROOT / rel
@@ -94,12 +94,12 @@ def audit_lean_tokens_and_counts() -> None:
         thms = verify_octal256.THEOREM_RE.findall(clean)
         assert len(thms) == expected, f"{rel}: expected {expected}, found {len(thms)}"
         total += len(thms)
-    assert total == 3500
-    print("PASS [3/5]: All 103 pure-Init Lean libraries audited structurally (exact 3,500 theorems, 0 forbidden tokens).")
+    assert total == 4000
+    print("PASS [3/5]: All 110 pure-Init Lean libraries audited structurally (exact 4,000 theorems, 0 forbidden tokens).")
 
 
 def audit_header_purity() -> None:
-    verify_3500.audit_header_purity()
+    verify_4000.audit_header_purity()
 
 
 def audit_dec26_news_packages() -> None:

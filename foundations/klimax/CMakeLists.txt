@@ -241,3 +241,11 @@ klimax_module(buckingham_pi_similitude)
 klimax_module(ramsey_cass_koopmans_saddle)
 
 klimax_module(landau_ginzburg_phase_order)
+
+klimax_module(merton_icapm_hjb)
+
+klimax_module(fourier_green_heat_kernel)
+
+klimax_module(gibrat_kesten_zipf_tail)
+
+klimax_module(gibbs_helmholtz_partition)

@@ -216,6 +216,18 @@ API_OPS = {
     "/api/metropolitan-council-power": "metropolitan-council-power",
     "/api/landau-urban-segregation-phase": "landau-urban-segregation-phase",
     "/api/gaussian-rate-distortion-pricing": "gaussian-rate-distortion-pricing",
+    "/api/merton-consumption-portfolio": "merton-consumption-portfolio",
+    "/api/causal-macro-impulse-response": "causal-macro-impulse-response",
+    "/api/nonconvex-market-convexification": "nonconvex-market-convexification",
+    "/api/urban-heat-green-diffusion": "urban-heat-green-diffusion",
+    "/api/certainty-equivalent-crra": "certainty-equivalent-crra",
+    "/api/city-size-zipf-law": "city-size-zipf-law",
+    "/api/civic-telemetry-kraft-coding": "civic-telemetry-kraft-coding",
+    "/api/ranked-choice-transit-vote": "ranked-choice-transit-vote",
+    "/api/logit-gibbs-discrete-choice": "logit-gibbs-discrete-choice",
+    "/api/leontief-input-output-multiplier": "leontief-input-output-multiplier",
+    "/api/infrastructure-bellman-renewal": "infrastructure-bellman-renewal",
+    "/api/noether-corridor-conservation": "noether-corridor-conservation",
 }
 
 

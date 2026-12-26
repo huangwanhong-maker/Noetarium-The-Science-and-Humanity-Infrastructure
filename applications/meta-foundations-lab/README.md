@@ -1,8 +1,8 @@
 # Noetarium Meta-Foundations Workbench (Port 9310)
 
-Zero-CDN interactive scientific instrument powered directly by the compiled native C++20 Meta-Foundations engine (`build/meta-foundations-lab/meta_engine`), spanning **328 pure header-only C++20 modules** across `phainein`, `ploke`, `klimax`, `hermeneia`, `economics`, `markets`, and `urban-science`, certified by **3,000 pure-Init Lean 4.36.0 theorems** (89 standalone proof libraries) and **1,625 SymPy exact symbolic parity checks**.
+Zero-CDN interactive scientific instrument powered directly by the compiled native C++20 Meta-Foundations engine (`build/meta-foundations-lab/meta_engine`), spanning **400 pure header-only C++20 modules** across `phainein`, `ploke`, `klimax`, `hermeneia`, `economics`, `markets`, and `urban-science`, certified by **4,000 pure-Init Lean 4.36.0 theorems** (110 standalone proof libraries) and **2,000 SymPy exact symbolic parity checks**.
 
-## One Hundred Sixty-Four (`164`) Interactive Rooms
+## Two Hundred (`200`) Interactive Rooms
 
 ### Waves A–C (Rooms 1–8): Four Universal Formalisms, Value Gauge & Urban Field Physics
 1. **Four Formalisms & Chomsky (`/api/rosetta-generativity`)**: 17-fiber `IndProMCFState`, 4×4 direct compilation matrix, star-hub amplification & triangle 2-cocycles, `L2^open` non-Abelian parse commutators & clock-reparametrization invariance, UV$\to$IR RG energy-export conservation, CRT mod-30030, and strict 8-tier Extended Chomsky classification.

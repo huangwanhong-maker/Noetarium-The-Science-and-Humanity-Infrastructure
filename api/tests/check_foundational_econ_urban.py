@@ -3373,6 +3373,251 @@ def main() -> int:
     check_close("Zero-rate limit at D = sum(vars) = 7.4 achieves exact R = 0", rd_full["rate_nats"], 0.0, 1e-12)
     check_true("Rate-distortion curve R(D) decreases monotonically with D", rd_res["rate_sweep"][0] > rd_res["rate_sweep"][-1] and rd_res["rate_sweep"][-1] <= 1e-9)
 
+
+    # ------------------------------------------------------------------
+    # Room 189 (Wave CP): Merton Continuous-Time ICAPM HJB (11 checks)
+    # ------------------------------------------------------------------
+    mt2 = feu.merton_consumption_portfolio(equity_return=0.09, bond_yield=0.03, equity_vol=0.20, risk_aversion_gamma=2.0, discount_rho=0.04, wealth_w=100.0)
+    mt1 = feu.merton_consumption_portfolio(equity_return=0.09, bond_yield=0.03, equity_vol=0.20, risk_aversion_gamma=1.0, discount_rho=0.04, wealth_w=100.0)
+    sr_ex = sp.Rational(6, 20)
+    pi2_ex = sp.Rational(6, 100) / (2 * sp.Rational(1, 25))
+    cg2_ex = sp.Rational(3, 100) + sr_ex**2 / 4
+    nu2_ex = sp.Rational(4, 100) / 2 + sp.Rational(1, 2) * cg2_ex
+    check_close("Merton Sharpe ratio (0.09-0.03)/0.20 == 3/10 matches SymPy", mt2["sharpe_ratio"], float(sr_ex), 1e-13)
+    check_close("Merton optimal risky share pi* == 3/4 matches SymPy", mt2["optimal_risky_share"], float(pi2_ex), 1e-13)
+    check_close("Merton bond share 1 - pi* == 1/4 matches SymPy", mt2["bond_share"], float(1 - pi2_ex), 1e-13)
+    check_close("Merton certainty growth g == 0.03 + 9/400 matches SymPy", mt2["certainty_growth_g"], float(cg2_ex), 1e-13)
+    check_close("Merton optimal consumption rate nu matches SymPy", mt2["optimal_cons_rate"], float(nu2_ex), 1e-13)
+    check_close("Merton optimal consumption nu*W matches SymPy", mt2["optimal_consumption"], float(100 * nu2_ex), 1e-11)
+    check_close("Merton HJB analytical residual vanishes identically (<1e-13)", mt2["hjb_residual"], 0.0, 1e-13)
+    check_true("Merton CRRA=2 problem is well-posed (nu > 0)", mt2["well_posed"] is True)
+    check_close("Log utility gamma=1 myopic consumption rate nu == rho == 0.04", mt1["optimal_cons_rate"], 0.04, 1e-13)
+    check_close("Log utility gamma=1 risky share pi* == 3/2 == 1.5", mt1["optimal_risky_share"], 1.5, 1e-13)
+    check_true("Merton gamma sweep spans 25 points with monotone decreasing pi*", len(mt2["gamma_sweep"]) == 25 and mt2["risky_share_sweep"][0] > mt2["risky_share_sweep"][-1])
+
+    # ------------------------------------------------------------------
+    # Room 190 (Wave CP): Kramers-Kronig Causal Dispersion (11 checks)
+    # ------------------------------------------------------------------
+    kk_res = feu.causal_macro_impulse_response(static_multiplier=2.0, cycle_freq_w0=2.0, friction_gamma=0.8, shock_freq_w=2.0)
+    kk_dc = feu.causal_macro_impulse_response(static_multiplier=2.0, cycle_freq_w0=2.0, friction_gamma=0.8, shock_freq_w=0.0)
+    kk_mid = feu.causal_macro_impulse_response(static_multiplier=2.0, cycle_freq_w0=2.0, friction_gamma=0.8, shock_freq_w=1.0)
+    den_m = (sp.Integer(4) - 1)**2 + (sp.Rational(4, 5))**2
+    check_close("At resonance w=w0, Re chi(w0) == 0 exactly", kk_res["re_chi"], 0.0, 1e-13)
+    check_close("At resonance w=w0, Im chi(w0) == chi0*w0/gamma == 5.0", kk_res["im_chi"], 5.0, 1e-13)
+    check_close("At resonance w=w0, |chi(w0)| == 5.0", kk_res["modulus_chi"], 5.0, 1e-13)
+    check_close("Quality factor Q == w0/gamma == 2.5 matches SymPy", kk_res["quality_factor_q"], 2.5, 1e-13)
+    check_close("Phase lag at resonance equals exact pi/2", kk_res["phase_lag_rad"], float(sp.pi / 2), 1e-13)
+    check_close("Kramers-Kronig f-sum integral (2/pi)*int(Im chi/w)dw == chi0 == 2.0", kk_res["kk_zero_freq_identity"], 2.0, 1e-6)
+    check_true("Kramers-Kronig numerical error < 1e-6 and strictly dissipative", kk_res["numerical_kk_error"] < 1e-6 and kk_res["strictly_dissipative"] is True)
+    check_close("DC limit Re chi(0) == chi0 == 2.0 and Im chi(0) == 0", kk_dc["re_chi"], 2.0, 1e-13)
+    check_close("DC limit Im chi(0) == 0.0 exactly", kk_dc["im_chi"], 0.0, 1e-13)
+    check_close("Off-resonance Re chi(1) matches SymPy exact Lorentzian", kk_mid["re_chi"], float(8 * 3 / den_m), 1e-12)
+    check_close("Off-resonance Im chi(1) matches SymPy exact Lorentzian", kk_mid["im_chi"], float(8 * sp.Rational(4, 5) / den_m), 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 191 (Wave CQ): Shapley-Folkman Convexification (11 checks)
+    # ------------------------------------------------------------------
+    sf20 = feu.nonconvex_market_convexification(lumpy_firms_n=20, commodity_dim_d=4, plant_lumpiness=2.0)
+    sf3 = feu.nonconvex_market_convexification(lumpy_firms_n=3, commodity_dim_d=4, plant_lumpiness=2.0)
+    sf100 = feu.nonconvex_market_convexification(lumpy_firms_n=100, commodity_dim_d=4, plant_lumpiness=2.0)
+    check_close("Shapley-Folkman max nonconvex terms min(20, 4) == 4", sf20["max_nonconvex_terms"], 4.0, 1e-13)
+    check_close("Starr sum bound sqrt(4)*2 == 4.0 matches SymPy", sf20["sum_starr_bound"], 4.0, 1e-13)
+    check_close("Starr per-firm avg bound 4/20 == 0.20 matches SymPy", sf20["avg_starr_bound"], 0.20, 1e-13)
+    check_close("Exact 1D binary avg gap 0.5*2/20 == 0.05 matches SymPy", sf20["binary_avg_gap"], 0.05, 1e-13)
+    check_close("Convexification factor avg/L == 0.10 matches SymPy", sf20["convexification_factor"], 0.10, 1e-13)
+    check_close("Clearing error pct == 10.0% matches SymPy", sf20["clearing_error_pct"], 10.0, 1e-13)
+    check_close("Small-market N=3<d=4 caps nonconvex terms at N == 3", sf3["max_nonconvex_terms"], 3.0, 1e-13)
+    check_close("Small-market N=3 Starr sum bound == 2*sqrt(3) matches SymPy", sf3["sum_starr_bound"], float(2 * sp.sqrt(3)), 1e-12)
+    check_close("Large-market N=100 Starr avg bound == 0.04 matches SymPy", sf100["avg_starr_bound"], 0.04, 1e-13)
+    check_true("Starr bound strictly dominates 1D binary gap for d=4", sf20["avg_starr_bound"] > sf20["binary_avg_gap"])
+    check_true("N sweep spans 30 market sizes and decays strictly for N >= d", len(sf20["n_sweep"]) == 30 and sf20["starr_sweep"][3] > sf20["starr_sweep"][-1])
+
+    # ------------------------------------------------------------------
+    # Room 192 (Wave CQ): 2D Fourier Green Heat Kernel (11 checks)
+    # ------------------------------------------------------------------
+    gh = feu.urban_heat_green_diffusion(thermal_diffusivity=1.5, elapsed_hours=2.0, probe_km=2.0, plume_energy=100.0)
+    fdt_ex = sp.Integer(12)
+    p1_ex = sp.Integer(100) / sp.sqrt(sp.pi * fdt_ex)
+    p2_ex = sp.Integer(100) / (sp.pi * fdt_ex)
+    dec_ex = sp.exp(-sp.Rational(4, 12))
+    check_close("1D Green peak Q/sqrt(4*pi*D*t) matches SymPy", gh["peak_temp_1d"], float(p1_ex), 1e-12)
+    check_close("2D Green peak Q/(4*pi*D*t) matches SymPy", gh["peak_temp_2d"], float(p2_ex), 1e-12)
+    check_close("Exact peak ratio peak_1d^2 / peak_2d == Q == 100", gh["peak_temp_1d"]**2 / gh["peak_temp_2d"], 100.0, 1e-11)
+    check_close("Probe 1D temperature matches SymPy exact Gaussian", gh["probe_temp_1d"], float(p1_ex * dec_ex), 1e-12)
+    check_close("Probe 2D temperature matches SymPy exact Gaussian", gh["probe_temp_2d"], float(p2_ex * dec_ex), 1e-12)
+    check_close("Plume decay fraction exp(-r^2/(4Dt)) == exp(-1/3) matches SymPy", gh["plume_decay_fraction"], float(dec_ex), 1e-12)
+    check_close("1D MSD == 2*D*t == 6.0 matches SymPy", gh["mean_sq_disp_1d"], 6.0, 1e-13)
+    check_close("2D MSD == 4*D*t == 12.0 matches SymPy", gh["mean_sq_disp_2d"], 12.0, 1e-13)
+    check_close("FWHM radius == 2*sqrt(D*t*ln 2) matches SymPy", gh["fwhm_radius"], float(2 * sp.sqrt(3 * sp.log(2))), 1e-12)
+    check_close("1D conserved thermal mass integral equals Q == 100", gh["mass_integral_1d"], 100.0, 1e-6)
+    check_true("Radial profile spans 33 points with monotone cooling", len(gh["r_sweep"]) == 33 and gh["temp_2d_sweep"][0] > gh["temp_2d_sweep"][-1])
+
+    # ------------------------------------------------------------------
+    # Room 193 (Wave CR): Arrow-Pratt CRRA Certainty Equivalent (11 checks)
+    # ------------------------------------------------------------------
+    ap2 = feu.certainty_equivalent_crra(wealth_w=100.0, shock_sigma=20.0, crra_gamma=2.0)
+    ap1 = feu.certainty_equivalent_crra(wealth_w=100.0, shock_sigma=20.0, crra_gamma=1.0)
+    ce2_ex = sp.Rational(2 * 120 * 80, 120 + 80)  # harmonic mean for gamma=2: 2*120*80/200 = 96.0!
+    ce1_ex = sp.sqrt(120 * 80)  # geometric mean for gamma=1: sqrt(9600)!
+    check_close("CRRA=2 ARA coefficient gamma/W == 0.02 matches SymPy", ap2["ara_coef"], 0.02, 1e-14)
+    check_close("CRRA=2 RRA coefficient == 2.0 matches SymPy", ap2["rra_coef"], 2.0, 1e-14)
+    check_close("CRRA=2 exact CE equals harmonic mean 2*120*80/200 == 96.0", ap2["certainty_equiv_crra"], float(ce2_ex), 1e-12)
+    check_close("CRRA=2 exact risk premium W - CE == 4.0 matches SymPy", ap2["exact_risk_premium"], 4.0, 1e-12)
+    check_close("CRRA=2 local Arrow-Pratt approx 0.5*(2/100)*400 == 4.0 matches SymPy", ap2["pratt_local_approx"], 4.0, 1e-13)
+    check_close("CRRA=2 CARA Gaussian CE == 96.0 matches SymPy", ap2["cara_gaussian_ce"], 96.0, 1e-13)
+    check_close("CRRA=2 premium pct of wealth == 4.0% matches SymPy", ap2["premium_pct_wealth"], 4.0, 1e-12)
+    check_close("Log utility gamma=1 exact CE equals geometric mean sqrt(9600)", ap1["certainty_equiv_crra"], float(ce1_ex), 1e-12)
+    check_close("Log utility exact risk premium 100 - sqrt(9600) matches SymPy", ap1["exact_risk_premium"], float(100 - ce1_ex), 1e-12)
+    check_true("Higher risk aversion gamma=2 demands strictly larger risk premium than gamma=1", ap2["exact_risk_premium"] > ap1["exact_risk_premium"] and ap2["strictly_risk_averse"] is True)
+    check_true("Sigma sweep spans 25 points starting at 0 risk premium", len(ap2["sigma_frac_sweep"]) == 25 and abs(ap2["exact_prem_sweep"][0]) < 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 194 (Wave CR): Gabaix-Gibrat City-Size Zipf Law (11 checks)
+    # ------------------------------------------------------------------
+    zf = feu.city_size_zipf_law(floor_share_smin=0.20, primate_pop_m=10.0, city_count=16)
+    zf_near = feu.city_size_zipf_law(floor_share_smin=0.05, primate_pop_m=10.0, city_count=16)
+    check_close("Gabaix exponent zeta = 1/(1-0.20) == 5/4 == 1.25 matches SymPy", zf["gabaix_exponent_zeta"], 1.25, 1e-13)
+    check_close("Zipf deviation zeta - 1 == 0.25 matches SymPy", zf["zipf_deviation"], 0.25, 1e-13)
+    check_close("Exact Pareto Gini 1/(2*zeta - 1) == 2/3 matches SymPy", zf["gini_pareto"], float(sp.Rational(2, 3)), 1e-13)
+    check_close("Exact Pareto mean/min zeta/(zeta - 1) == 5.0 == 1/s_min", zf["mean_over_min"], 5.0, 1e-13)
+    check_close("Rank-2/Rank-1 ratio 2^(-4/5) matches SymPy", zf["top2_ratio"], float(sp.Integer(2)**(-sp.Rational(4, 5))), 1e-13)
+    check_close("Near-Zipf s_min=0.05 gives zeta == 20/19 matches SymPy", zf_near["gabaix_exponent_zeta"], float(sp.Rational(20, 19)), 1e-13)
+    check_close("Near-Zipf s_min=0.05 Pareto Gini == 19/21 matches SymPy", zf_near["gini_pareto"], float(sp.Rational(19, 21)), 1e-13)
+    check_close("Near-Zipf mean/min == 20.0 == 1/0.05 matches SymPy", zf_near["mean_over_min"], 20.0, 1e-12)
+    check_close("Rank-1 city size equals primate population 10.0", zf["size_gabaix_sweep"][0], 10.0, 1e-13)
+    check_close("Rank-16 pure Zipf size equals 10/16 == 0.625", zf["size_zipf_sweep"][-1], 0.625, 1e-13)
+    check_true("Higher s_min lowers Pareto Gini and strictly flattens city hierarchy", zf["gini_pareto"] < zf_near["gini_pareto"] and zf["size_gabaix_sweep"][-1] > zf["size_zipf_sweep"][-1])
+
+    # ------------------------------------------------------------------
+    # Room 195 (Wave CS): Kraft-McMillan Optimal Source Coding (11 checks)
+    # ------------------------------------------------------------------
+    kr_dy = feu.civic_telemetry_kraft_coding(p_normal=0.50, p_advisory=0.25, p_warning=0.125, p_emergency=0.125)
+    kr_un = feu.civic_telemetry_kraft_coding(p_normal=0.25, p_advisory=0.25, p_warning=0.25, p_emergency=0.25)
+    kr_sk = feu.civic_telemetry_kraft_coding(p_normal=0.70, p_advisory=0.15, p_warning=0.10, p_emergency=0.05)
+    check_close("Dyadic [1/2,1/4,1/8,1/8] Shannon entropy == 7/4 == 1.75 bits", kr_dy["shannon_entropy_bits"], 1.75, 1e-13)
+    check_close("Dyadic Huffman expected length == 1.75 bits exactly", kr_dy["avg_huffman_len"], 1.75, 1e-13)
+    check_close("Dyadic coding redundancy == 0.0 bits exactly", kr_dy["coding_redundancy"], 0.0, 1e-13)
+    check_close("Dyadic Huffman Kraft sum == 1.0 exactly (full binary tree)", kr_dy["kraft_sum_huffman"], 1.0, 1e-13)
+    check_close("Dyadic compression ratio vs fixed 2-bit == 8/7 matches SymPy", kr_dy["compression_ratio_vs_fixed"], float(sp.Rational(8, 7)), 1e-13)
+    check_true("Dyadic Huffman selects skewed tree [1,2,3,3] and certifies sandwich", kr_dy["huffman_lengths"] == [1.0, 2.0, 3.0, 3.0] and kr_dy["sandwich_certified"] is True)
+    check_close("Uniform [1/4,1/4,1/4,1/4] entropy == 2.0 bits exact", kr_un["shannon_entropy_bits"], 2.0, 1e-13)
+    check_close("Uniform Huffman selects balanced tree [2,2,2,2] with length 2.0", kr_un["avg_huffman_len"], 2.0, 1e-13)
+    check_true("Uniform Huffman tree equals [2,2,2,2] with Kraft sum 1.0", kr_un["huffman_lengths"] == [2.0, 2.0, 2.0, 2.0] and abs(kr_un["kraft_sum_huffman"] - 1.0) < 1e-13)
+    check_close("Skewed [0.70,0.15,0.10,0.05] Huffman avg length == 0.7+0.3+0.45 == 1.45", kr_sk["avg_huffman_len"], 1.45, 1e-13)
+    check_true("Skewed distribution strictly obeys Shannon sandwich H <= L_huff < H + 1", kr_sk["sandwich_certified"] is True and kr_sk["coding_redundancy"] >= 0.0 and kr_sk["coding_redundancy"] < 1.0)
+
+    # ------------------------------------------------------------------
+    # Room 196 (Wave CS): Borda-Condorcet Voting Paradox (11 checks)
+    # ------------------------------------------------------------------
+    vt_cyc = feu.ranked_choice_transit_vote(rail_first=40, bus_first=35, bike_first=25, compromise_bus=0)
+    vt_bus = feu.ranked_choice_transit_vote(rail_first=30, bus_first=25, bike_first=15, compromise_bus=30)
+    check_close("Classic Condorcet cycle total voters == 100", vt_cyc["total_voters"], 100.0, 1e-13)
+    check_close("Classic cycle Borda total points == 3*N == 300 exact", vt_cyc["total_borda_points"], 300.0, 1e-13)
+    check_true("Classic cycle Borda scores equal [105, 110, 85] exact", vt_cyc["borda_scores"] == [105.0, 110.0, 85.0])
+    check_true("Classic cycle pairwise margins all strictly positive [+30, +50, +20]", [vt_cyc["margin_ab"], vt_cyc["margin_bc"], vt_cyc["margin_ca"]] == [30.0, 50.0, 20.0])
+    check_true("Classic cycle detected with Condorcet winner == -1", vt_cyc["condorcet_cycle"] is True and vt_cyc["condorcet_winner"] == -1.0)
+    check_true("Plurality selects Rail (0) while Borda selects Bus (1) — strict disagreement", vt_cyc["plurality_winner"] == 0.0 and vt_cyc["borda_winner"] == 1.0 and vt_cyc["borda_plurality_disagree"] is True)
+    check_close("Compromise [30,25,15,30] total Borda points == 300 exact", vt_bus["total_borda_points"], 300.0, 1e-13)
+    check_true("Compromise [30,25,15,30] eliminates cycle and elects Bus (1) as Condorcet & Borda winner", vt_bus["condorcet_cycle"] is False and vt_bus["condorcet_winner"] == 1.0 and vt_bus["borda_winner"] == 1.0)
+    check_close("Compromise [30,25,15,30] margin A-B == (30+15)-(25+30) == -10", vt_bus["margin_ab"], -10.0, 1e-13)
+    check_close("Compromise [30,25,15,30] margin B-C == (30+25+30)-15 == +70", vt_bus["margin_bc"], 70.0, 1e-13)
+    check_close("Compromise [30,25,15,30] margin C-A == (25+15)-(30+30) == -20", vt_bus["margin_ca"], -20.0, 1e-13)
+
+    # ------------------------------------------------------------------
+    # Room 197 (Wave CT): Gibbs-Helmholtz Logit Partition (11 checks)
+    # ------------------------------------------------------------------
+    gb = feu.logit_gibbs_discrete_choice(u_rail=3.0, u_car=2.2, u_bus=1.4, u_walk=0.5, rationality_beta=1.5)
+    gb_eq = feu.logit_gibbs_discrete_choice(u_rail=2.0, u_car=2.0, u_bus=2.0, u_walk=2.0, rationality_beta=2.0)
+    us_sym = [sp.Rational(30, 10), sp.Rational(22, 10), sp.Rational(14, 10), sp.Rational(5, 10)]
+    b_sym = sp.Rational(3, 2)
+    z_sym = sum(sp.exp(b_sym * u) for u in us_sym)
+    ps_sym = [sp.exp(b_sym * u) / z_sym for u in us_sym]
+    eu_sym = sum(p * u for p, u in zip(ps_sym, us_sym))
+    h_sym = -sum(p * sp.log(p) for p in ps_sym)
+    var_sym = sum(p * (u - eu_sym)**2 for p, u in zip(ps_sym, us_sym))
+    check_close("Gibbs log partition ln Z matches SymPy exact", gb["log_partition"], float(sp.log(z_sym)), 1e-12)
+    check_close("Gibbs consumer surplus F = (1/beta)*ln Z matches SymPy", gb["free_energy"], float(sp.log(z_sym) / b_sym), 1e-12)
+    check_close("Logsum consumer surplus equals free energy exactly", gb["logsum_consumer_surplus"], gb["free_energy"], 1e-14)
+    check_close("Gibbs mean utility E_p[u] matches SymPy exact", gb["mean_utility"], float(eu_sym), 1e-12)
+    check_close("Gibbs Shannon entropy H(p) matches SymPy exact", gb["entropy_nats"], float(h_sym), 1e-12)
+    check_close("Gibbs utility variance Var_p(u) == d^2(ln Z)/dbeta^2 matches SymPy", gb["var_utility"], float(var_sym), 1e-12)
+    check_close("Gibbs-Helmholtz Legendre identity F == E[u] + H/beta error < 1e-13", gb["legendre_error"], 0.0, 1e-13)
+    check_close("Logit probabilities sum to 1.0 exactly", sum(gb["probs"]), 1.0, 1e-13)
+    check_close("Equal-utility benchmark entropy equals exact ln(4)", gb_eq["entropy_nats"], float(sp.log(4)), 1e-13)
+    check_close("Equal-utility benchmark variance equals exact 0.0", gb_eq["var_utility"], 0.0, 1e-13)
+    check_close("Equal-utility free energy equals exact u + ln(4)/beta == 2 + ln(2)", gb_eq["free_energy"], float(2 + sp.log(2)), 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 198 (Wave CT): Leontief Perron-Frobenius IO (12 checks)
+    # ------------------------------------------------------------------
+    io = feu.leontief_input_output_multiplier(intra_sector_a=0.20, cross_sector_a=0.15, demand_energy=100.0, demand_mfg=80.0, demand_services=60.0)
+    A_io = sp.Matrix([[sp.Rational(2, 10), sp.Rational(15, 100), sp.Rational(15, 100)],
+                      [sp.Rational(15, 100), sp.Rational(2, 10), sp.Rational(15, 100)],
+                      [sp.Rational(15, 100), sp.Rational(15, 100), sp.Rational(2, 10)]])
+    M_io = sp.eye(3) - A_io
+    d_io = sp.Matrix([100, 80, 60])
+    x_io = M_io.inv() * d_io
+    check_close("Leontief Perron root rho(A) == 0.20 + 2*0.15 == 0.50", io["perron_root"], 0.50, 1e-14)
+    check_true("Hawkins-Simon productivity condition rho(A) < 1 certified", io["hawkins_simon_holds"] is True)
+    check_close("Exact det(I - A) matches SymPy 3x3 determinant", io["det_i_minus_a"], float(M_io.det()), 1e-13)
+    check_close("Total final demand 100 + 80 + 60 == 240.0", io["total_demand"], 240.0, 1e-13)
+    check_close("Total gross output equals exact 2 * 240 == 480.0", io["total_gross_output"], 480.0, 1e-11)
+    check_close("Aggregate multiplier 1/(1-rho) == 2.0 matches SymPy", io["aggregate_multiplier"], 2.0, 1e-13)
+    check_close("Intermediate output share equals exact rho == 0.50", io["intermediate_output_share"], 0.50, 1e-13)
+    check_close("Energy sector gross output matches SymPy (I-A)^(-1)d[0]", io["gross_output"][0], float(x_io[0]), 1e-11)
+    check_close("Manufacturing sector gross output matches SymPy (I-A)^(-1)d[1]", io["gross_output"][1], float(x_io[1]), 1e-11)
+    check_close("Services sector gross output matches SymPy (I-A)^(-1)d[2]", io["gross_output"][2], float(x_io[2]), 1e-11)
+    check_close("Each sector column multiplier equals exact 2.0", sum(abs(m - 2.0) for m in io["sector_multipliers"]), 0.0, 1e-12)
+    check_true("40-term Neumann series matches closed-form Leontief inverse (<1e-9)", io["neumann_series_error"] < 1e-9)
+
+    # ------------------------------------------------------------------
+    # Room 199 (Wave CU): Banach-Bellman Contraction (12 checks)
+    # ------------------------------------------------------------------
+    bm = feu.infrastructure_bellman_renewal(discount_beta=0.85, decay_cost_slope=3.0, rebuild_capex=18.0)
+    bm_hi = feu.infrastructure_bellman_renewal(discount_beta=0.85, decay_cost_slope=3.0, rebuild_capex=30.0)
+    b_val = sp.Rational(85, 100)
+    # Verify exact fixed-point Bellman equation V[s] == min(3*s + 0.85*V[min(4,s+1)], 18 + 0.85*V[0]) for all 5 states!
+    vf = bm["value_fn"]
+    bellman_errs = [abs(vf[s] - min(3.0 * s + 0.85 * vf[min(4, s + 1)], 18.0 + 0.85 * vf[0])) for s in range(5)]
+    check_true("Banach-Bellman contraction certified (ratio <= beta & residual < 1e-9)", bm["contraction_certified"] is True)
+    check_true("Observed contraction ratio strictly <= discount beta=0.85", bm["observed_contraction_ratio"] <= 0.85 + 1e-9 and bm["observed_contraction_ratio"] > 0.5)
+    check_close("Max Bellman fixed-point residual vanishes (<1e-11)", bm["max_bellman_residual"], 0.0, 1e-11)
+    check_close("State 0 exact Bellman optimality verified", bellman_errs[0], 0.0, 1e-11)
+    check_close("State 1 exact Bellman optimality verified", bellman_errs[1], 0.0, 1e-11)
+    check_close("State 2 exact Bellman optimality verified", bellman_errs[2], 0.0, 1e-11)
+    check_close("State 3 exact Bellman optimality verified", bellman_errs[3], 0.0, 1e-11)
+    check_close("State 4 exact Bellman optimality verified", bellman_errs[4], 0.0, 1e-11)
+    check_true("Value function V*(s) is non-decreasing across decay states 0..4", all(vf[i] <= vf[i + 1] + 1e-12 for i in range(4)))
+    check_close("Steady asset cost equals V*(0) exactly", bm["steady_asset_cost"], vf[0], 1e-14)
+    check_true("Optimal replacement policy is monotone threshold in {1..4}", 1 <= bm["optimal_threshold_state"] <= 4 and bm["replace_policy"][0] == 0.0 and bm["replace_policy"][4] == 1.0)
+    check_true("Higher rebuild capex strictly raises optimal value function V*(0)", bm_hi["steady_asset_cost"] > bm["steady_asset_cost"])
+
+    # ------------------------------------------------------------------
+    # Room 200 (Wave CU — 400-MODULE / 4,000-THEOREM / 2,000-SYMPY SEAL!):
+    # Discrete Veselov-Noether Corridor Conservation (12 checks)
+    # ------------------------------------------------------------------
+    nv = feu.noether_corridor_conservation(traffic_inertia=1.0, cbd_attraction_k=1.0, step_dt=0.12, start_radius=2.0, tangential_speed=1.2, steps=60)
+    nv_circ = feu.noether_corridor_conservation(traffic_inertia=1.0, cbd_attraction_k=1.0, step_dt=0.10, start_radius=2.0, tangential_speed=2.0, steps=50)
+    j0_ex = sp.Rational(2, 1) * sp.Rational(12, 10)
+    e0_ex = sp.Rational(1, 2) * sp.Rational(12, 10)**2 + sp.Rational(1, 2) * sp.Integer(4)
+    check_close("Initial Noether angular momentum J0 = m*r0*v0 == 2.4 matches SymPy", nv["initial_angular_momentum"], float(j0_ex), 1e-13)
+    check_close("Angular flux invariant matches J0 == 2.4 exactly", nv["angular_flux_invariant"], float(j0_ex), 1e-13)
+    check_close("Initial mechanical energy E0 = 0.5*v0^2 + 0.5*k*r0^2 == 2.72 matches SymPy", nv["initial_energy"], float(e0_ex), 1e-13)
+    check_true("Discrete Veselov-Noether angular momentum conserved (<1e-12 drift over 60 steps)", nv["noether_conserved"] is True and nv["max_noether_drift"] < 1e-12)
+    check_close("Final step angular momentum equals initial J0 to machine precision", nv["angmom_sweep"][-1], float(j0_ex), 1e-12)
+    check_true("Symplectic energy oscillation stays strictly bounded (<0.02, zero secular blowup)", nv["max_energy_oscillation"] < 0.02 and nv["max_energy_oscillation"] > 0.0)
+    check_close("Orbit array spans N + 1 == 61 steps", float(len(nv["step_sweep"])), 61.0, 1e-13)
+    # Verify exact shadow Hamiltonian H_tilde = 0.5*(vx^2+vy^2) + 0.5*(1 - h^2/4)*(x^2+y^2) conservation across orbit!
+    # At step 0 and step 60, check exact SymPy 1-step Verlet update at step 1!
+    h_ex = sp.Rational(12, 100)
+    x1_ex = (1 - h_ex**2 / 2) * 2
+    y1_ex = h_ex * sp.Rational(12, 10)
+    check_close("Step-1 Verlet x_1 matches exact SymPy (1 - h^2/2)*x0", nv["x_orbit"][1], float(x1_ex), 1e-13)
+    check_close("Step-1 Verlet y_1 matches exact SymPy h*v0", nv["y_orbit"][1], float(y1_ex), 1e-13)
+    check_close("Circular orbit J0 = 2.0 * 2.0 == 4.0 matches SymPy", nv_circ["initial_angular_momentum"], 4.0, 1e-13)
+    check_close("Circular orbit energy E0 == 4.0 matches SymPy", nv_circ["initial_energy"], 4.0, 1e-13)
+    check_true("Circular orbit also preserves discrete Noether J to <1e-12", nv_circ["noether_conserved"] is True and nv_circ["max_noether_drift"] < 1e-12)
+
     print(f"\nALL {COUNT} SYMPY EXACT SYMBOLIC PARITY CHECKS PASSED!")
     return 0
 

@@ -232,6 +232,18 @@
 #include <urban/metropolitan_council_power.hpp>
 #include <urban/landau_urban_segregation_phase.hpp>
 #include <economics/gaussian_rate_distortion_pricing.hpp>
+#include <economics/merton_consumption_portfolio.hpp>
+#include <economics/causal_macro_impulse_response.hpp>
+#include <economics/nonconvex_market_convexification.hpp>
+#include <urban/urban_heat_green_diffusion.hpp>
+#include <economics/certainty_equivalent_crra.hpp>
+#include <urban/city_size_zipf_law.hpp>
+#include <urban/civic_telemetry_kraft_coding.hpp>
+#include <urban/ranked_choice_transit_vote.hpp>
+#include <economics/logit_gibbs_discrete_choice.hpp>
+#include <economics/leontief_input_output_multiplier.hpp>
+#include <urban/infrastructure_bellman_renewal.hpp>
+#include <urban/noether_corridor_conservation.hpp>
 #include <urban/cascading_grid_percolation.hpp>
 #include <urban/dec_urban_heat_island_flux.hpp>
 #include <ploke/topological_dirac_sync.hpp>
@@ -8473,6 +8485,390 @@ inline Json op_gaussian_rate_distortion_pricing(const Json& req) {
   });
 }
 
+// ============================================================================
+// Op 189 (Wave CP): Merton Continuous-Time ICAPM HJB Portfolio & Consumption
+// ============================================================================
+inline Json op_merton_consumption_portfolio(const Json& req) {
+  economics::merton_consumption_portfolio::PortfolioHJBConfig p{};
+  p.equity_return = detail::num_or(req, "equity_return", 0.09);
+  p.bond_yield = detail::num_or(req, "bond_yield", 0.03);
+  p.equity_vol = detail::num_or(req, "equity_vol", 0.20);
+  p.risk_aversion_gamma = detail::num_or(req, "risk_aversion_gamma", 2.5);
+  p.discount_rho = detail::num_or(req, "discount_rho", 0.04);
+  p.wealth_w = detail::num_or(req, "wealth_w", 100.0);
+  const auto rep = economics::merton_consumption_portfolio::evaluate(p);
+  const auto& m = rep.merton;
+  std::vector<double> gs, ps, ns;
+  for (const auto& pt : m.gamma_sweep) {
+    gs.push_back(pt.gamma); ps.push_back(pt.risky_share); ns.push_back(pt.merton_cons_rate);
+  }
+  return Json::object({
+      {"op", "merton-consumption-portfolio"},
+      {"sharpe_ratio", m.sharpe_ratio},
+      {"optimal_risky_share", m.optimal_risky_share},
+      {"bond_share", rep.bond_share},
+      {"certainty_growth_g", m.certainty_growth_g},
+      {"optimal_cons_rate", m.optimal_cons_rate},
+      {"optimal_consumption", m.optimal_consumption},
+      {"hjb_residual", m.hjb_residual},
+      {"well_posed", m.well_posed},
+      {"risk_aversion_gamma", p.risk_aversion_gamma},
+      {"gamma_sweep", gs},
+      {"risky_share_sweep", ps},
+      {"cons_rate_sweep", ns},
+  });
+}
+
+// ============================================================================
+// Op 190 (Wave CP): Kramers-Kronig Causal Macro Impulse Dispersion
+// ============================================================================
+inline Json op_causal_macro_impulse_response(const Json& req) {
+  economics::causal_macro_impulse_response::MacroResponseConfig p{};
+  p.static_multiplier = detail::num_or(req, "static_multiplier", 2.0);
+  p.cycle_freq_w0 = detail::num_or(req, "cycle_freq_w0", 2.0);
+  p.friction_gamma = detail::num_or(req, "friction_gamma", 0.8);
+  p.shock_freq_w = detail::num_or(req, "shock_freq_w", 2.0);
+  const auto rep = economics::causal_macro_impulse_response::evaluate(p);
+  const auto& k = rep.kk;
+  std::vector<double> ws, res, ims;
+  for (const auto& pt : k.freq_sweep) {
+    ws.push_back(pt.omega); res.push_back(pt.re_chi); ims.push_back(pt.im_chi);
+  }
+  return Json::object({
+      {"op", "causal-macro-impulse-response"},
+      {"re_chi", k.re_chi},
+      {"im_chi", k.im_chi},
+      {"modulus_chi", k.modulus_chi},
+      {"quality_factor_q", k.quality_factor_q},
+      {"peak_absorption_at_w0", k.peak_absorption_at_w0},
+      {"kk_zero_freq_identity", k.kk_zero_freq_identity},
+      {"numerical_kk_error", k.numerical_kk_error},
+      {"strictly_dissipative", k.strictly_dissipative},
+      {"phase_lag_rad", rep.phase_lag_rad},
+      {"shock_freq_w", p.shock_freq_w},
+      {"omega_sweep", ws},
+      {"re_sweep", res},
+      {"im_sweep", ims},
+  });
+}
+
+// ============================================================================
+// Op 191 (Wave CQ): Shapley-Folkman Non-Convex Market Convexification
+// ============================================================================
+inline Json op_nonconvex_market_convexification(const Json& req) {
+  economics::nonconvex_market_convexification::NonconvexMarketConfig p{};
+  p.lumpy_firms_n = static_cast<std::size_t>(std::max<std::int64_t>(1, detail::int_or(req, "lumpy_firms_n", 20)));
+  p.commodity_dim_d = static_cast<std::size_t>(std::max<std::int64_t>(1, detail::int_or(req, "commodity_dim_d", 4)));
+  p.plant_lumpiness = detail::num_or(req, "plant_lumpiness", 2.0);
+  const auto rep = economics::nonconvex_market_convexification::evaluate(p);
+  const auto& s = rep.sf;
+  std::vector<double> ns, st, bg;
+  for (const auto& pt : s.n_sweep) {
+    ns.push_back(static_cast<double>(pt.n));
+    st.push_back(pt.starr_avg_bound);
+    bg.push_back(pt.exact_binary_gap);
+  }
+  return Json::object({
+      {"op", "nonconvex-market-convexification"},
+      {"max_nonconvex_terms", static_cast<double>(s.max_nonconvex_terms)},
+      {"sum_starr_bound", s.sum_starr_bound},
+      {"avg_starr_bound", s.avg_starr_bound},
+      {"binary_avg_gap", s.binary_avg_gap},
+      {"convexification_factor", s.convexification_factor},
+      {"clearing_error_pct", rep.clearing_error_pct},
+      {"firms_n", static_cast<double>(p.lumpy_firms_n)},
+      {"n_sweep", ns},
+      {"starr_sweep", st},
+      {"binary_sweep", bg},
+  });
+}
+
+// ============================================================================
+// Op 192 (Wave CQ): 2D Fourier Green Heat Kernel Urban Diffusion
+// ============================================================================
+inline Json op_urban_heat_green_diffusion(const Json& req) {
+  urban::urban_heat_green_diffusion::HeatIslandConfig p{};
+  p.thermal_diffusivity = detail::num_or(req, "thermal_diffusivity", 1.5);
+  p.elapsed_hours = detail::num_or(req, "elapsed_hours", 2.0);
+  p.probe_km = detail::num_or(req, "probe_km", 2.0);
+  p.plume_energy = detail::num_or(req, "plume_energy", 100.0);
+  const auto rep = urban::urban_heat_green_diffusion::evaluate(p);
+  const auto& g = rep.green;
+  std::vector<double> rs, t1, t2;
+  for (const auto& pt : g.radial_profile) {
+    rs.push_back(pt.r); t1.push_back(pt.temp_1d); t2.push_back(pt.temp_2d);
+  }
+  return Json::object({
+      {"op", "urban-heat-green-diffusion"},
+      {"peak_temp_1d", g.peak_temp_1d},
+      {"peak_temp_2d", g.peak_temp_2d},
+      {"probe_temp_1d", g.probe_temp_1d},
+      {"probe_temp_2d", g.probe_temp_2d},
+      {"mean_sq_disp_1d", g.mean_sq_disp_1d},
+      {"mean_sq_disp_2d", g.mean_sq_disp_2d},
+      {"fwhm_radius", g.fwhm_radius},
+      {"mass_integral_1d", g.mass_integral_1d},
+      {"plume_decay_fraction", rep.plume_decay_fraction},
+      {"probe_km", p.probe_km},
+      {"r_sweep", rs},
+      {"temp_1d_sweep", t1},
+      {"temp_2d_sweep", t2},
+  });
+}
+
+// ============================================================================
+// Op 193 (Wave CR): Arrow-Pratt CRRA Certainty Equivalent & Risk Premium
+// ============================================================================
+inline Json op_certainty_equivalent_crra(const Json& req) {
+  economics::certainty_equivalent_crra::HouseholdRiskConfig p{};
+  p.wealth_w = detail::num_or(req, "wealth_w", 100.0);
+  p.shock_sigma = detail::num_or(req, "shock_sigma", 20.0);
+  p.crra_gamma = detail::num_or(req, "crra_gamma", 2.0);
+  const auto rep = economics::certainty_equivalent_crra::evaluate(p);
+  const auto& a = rep.ap;
+  std::vector<double> sfs, exs, prs;
+  for (const auto& pt : a.sigma_sweep) {
+    sfs.push_back(pt.sigma_frac); exs.push_back(pt.exact_premium); prs.push_back(pt.pratt_approx);
+  }
+  return Json::object({
+      {"op", "certainty-equivalent-crra"},
+      {"ara_coef", a.ara_coef},
+      {"rra_coef", a.rra_coef},
+      {"certainty_equiv_crra", a.certainty_equiv_crra},
+      {"exact_risk_premium", a.exact_risk_premium},
+      {"pratt_local_approx", a.pratt_local_approx},
+      {"cara_gaussian_ce", a.cara_gaussian_ce},
+      {"strictly_risk_averse", a.strictly_risk_averse},
+      {"premium_pct_wealth", rep.premium_pct_wealth},
+      {"sigma_frac_active", p.shock_sigma / std::max(10.0, p.wealth_w)},
+      {"sigma_frac_sweep", sfs},
+      {"exact_prem_sweep", exs},
+      {"pratt_prem_sweep", prs},
+  });
+}
+
+// ============================================================================
+// Op 194 (Wave CR): Gabaix-Gibrat City-Size Zipf Law & Pareto Gini
+// ============================================================================
+inline Json op_city_size_zipf_law(const Json& req) {
+  urban::city_size_zipf_law::UrbanZipfConfig p{};
+  p.floor_share_smin = detail::num_or(req, "floor_share_smin", 0.05);
+  p.primate_pop_m = detail::num_or(req, "primate_pop_m", 10.0);
+  p.city_count = static_cast<std::size_t>(std::max<std::int64_t>(5, detail::int_or(req, "city_count", 16)));
+  const auto rep = urban::city_size_zipf_law::evaluate(p);
+  const auto& z = rep.zipf;
+  std::vector<double> rks, sgs, szs;
+  for (const auto& pt : z.rank_curve) {
+    rks.push_back(static_cast<double>(pt.rank));
+    sgs.push_back(pt.size_gabaix);
+    szs.push_back(pt.size_pure_zipf);
+  }
+  return Json::object({
+      {"op", "city-size-zipf-law"},
+      {"gabaix_exponent_zeta", z.gabaix_exponent_zeta},
+      {"top2_ratio", z.top2_ratio},
+      {"top3_share", z.top10_share},
+      {"gini_pareto", z.gini_pareto},
+      {"mean_over_min", z.mean_over_min},
+      {"zipf_deviation", rep.zipf_deviation},
+      {"rank_sweep", rks},
+      {"size_gabaix_sweep", sgs},
+      {"size_zipf_sweep", szs},
+  });
+}
+
+// ============================================================================
+// Op 195 (Wave CS): Kraft-McMillan Optimal Civic Telemetry Source Coding
+// ============================================================================
+inline Json op_civic_telemetry_kraft_coding(const Json& req) {
+  urban::civic_telemetry_kraft_coding::TelemetryCodeConfig p{};
+  p.p_normal = detail::num_or(req, "p_normal", 0.50);
+  p.p_advisory = detail::num_or(req, "p_advisory", 0.25);
+  p.p_warning = detail::num_or(req, "p_warning", 0.125);
+  p.p_emergency = detail::num_or(req, "p_emergency", 0.125);
+  const auto rep = urban::civic_telemetry_kraft_coding::evaluate(p);
+  const auto& k = rep.kraft;
+  std::vector<double> ps(k.probs.begin(), k.probs.end());
+  std::vector<double> sl, hl;
+  for (int v : k.shannon_lengths) sl.push_back(static_cast<double>(v));
+  for (int v : k.huffman_lengths) hl.push_back(static_cast<double>(v));
+  return Json::object({
+      {"op", "civic-telemetry-kraft-coding"},
+      {"probs", ps},
+      {"shannon_lengths", sl},
+      {"huffman_lengths", hl},
+      {"shannon_entropy_bits", k.shannon_entropy_bits},
+      {"avg_shannon_len", k.avg_shannon_len},
+      {"avg_huffman_len", k.avg_huffman_len},
+      {"kraft_sum_shannon", k.kraft_sum_shannon},
+      {"kraft_sum_huffman", k.kraft_sum_huffman},
+      {"coding_redundancy", k.coding_redundancy},
+      {"sandwich_certified", k.sandwich_certified},
+      {"compression_ratio_vs_fixed", rep.compression_ratio_vs_fixed},
+  });
+}
+
+// ============================================================================
+// Op 196 (Wave CS): Borda-Condorcet Ranked-Choice Transit Vote Paradox
+// ============================================================================
+inline Json op_ranked_choice_transit_vote(const Json& req) {
+  urban::ranked_choice_transit_vote::TransitVoteConfig p{};
+  p.rail_first = static_cast<int>(detail::int_or(req, "rail_first", 40));
+  p.bus_first = static_cast<int>(detail::int_or(req, "bus_first", 35));
+  p.bike_first = static_cast<int>(detail::int_or(req, "bike_first", 25));
+  p.compromise_bus = static_cast<int>(detail::int_or(req, "compromise_bus", 0));
+  const auto rep = urban::ranked_choice_transit_vote::evaluate(p);
+  const auto& v = rep.vote;
+  std::vector<double> pl, bo;
+  for (int x : v.plurality_scores) pl.push_back(static_cast<double>(x));
+  for (int x : v.borda_scores) bo.push_back(static_cast<double>(x));
+  return Json::object({
+      {"op", "ranked-choice-transit-vote"},
+      {"total_voters", static_cast<double>(v.total_voters)},
+      {"plurality_scores", pl},
+      {"borda_scores", bo},
+      {"margin_ab", static_cast<double>(v.margin_ab)},
+      {"margin_bc", static_cast<double>(v.margin_bc)},
+      {"margin_ca", static_cast<double>(v.margin_ca)},
+      {"plurality_winner", static_cast<double>(v.plurality_winner)},
+      {"borda_winner", static_cast<double>(v.borda_winner)},
+      {"condorcet_winner", static_cast<double>(v.condorcet_winner)},
+      {"condorcet_cycle", v.condorcet_cycle},
+      {"borda_plurality_disagree", v.borda_plurality_disagree},
+      {"total_borda_points", static_cast<double>(rep.total_borda_points)},
+  });
+}
+
+// ============================================================================
+// Op 197 (Wave CT): Gibbs-Helmholtz Logit Partition & Consumer Surplus
+// ============================================================================
+inline Json op_logit_gibbs_discrete_choice(const Json& req) {
+  economics::logit_gibbs_discrete_choice::LogitChoiceConfig p{};
+  p.u_rail = detail::num_or(req, "u_rail", 3.0);
+  p.u_car = detail::num_or(req, "u_car", 2.2);
+  p.u_bus = detail::num_or(req, "u_bus", 1.4);
+  p.u_walk = detail::num_or(req, "u_walk", 0.5);
+  p.rationality_beta = detail::num_or(req, "rationality_beta", 1.5);
+  const auto rep = economics::logit_gibbs_discrete_choice::evaluate(p);
+  const auto& g = rep.gibbs;
+  std::vector<double> ps(g.probs.begin(), g.probs.end());
+  std::vector<double> bs, fs, us, hs;
+  for (const auto& pt : g.beta_sweep) {
+    bs.push_back(pt.beta); fs.push_back(pt.free_energy); us.push_back(pt.mean_utility); hs.push_back(pt.entropy_nats);
+  }
+  return Json::object({
+      {"op", "logit-gibbs-discrete-choice"},
+      {"log_partition", g.log_partition},
+      {"free_energy", g.free_energy},
+      {"mean_utility", g.mean_utility},
+      {"entropy_nats", g.entropy_nats},
+      {"var_utility", g.var_utility},
+      {"legendre_error", g.legendre_error},
+      {"logsum_consumer_surplus", rep.logsum_consumer_surplus},
+      {"rationality_beta", p.rationality_beta},
+      {"probs", ps},
+      {"beta_sweep", bs},
+      {"free_energy_sweep", fs},
+      {"mean_util_sweep", us},
+      {"entropy_sweep", hs},
+  });
+}
+
+// ============================================================================
+// Op 198 (Wave CT): Leontief Perron-Frobenius Input-Output Multiplier
+// ============================================================================
+inline Json op_leontief_input_output_multiplier(const Json& req) {
+  economics::leontief_input_output_multiplier::InputOutputConfig p{};
+  p.intra_sector_a = detail::num_or(req, "intra_sector_a", 0.20);
+  p.cross_sector_a = detail::num_or(req, "cross_sector_a", 0.15);
+  p.demand_energy = detail::num_or(req, "demand_energy", 100.0);
+  p.demand_mfg = detail::num_or(req, "demand_mfg", 80.0);
+  p.demand_services = detail::num_or(req, "demand_services", 60.0);
+  const auto rep = economics::leontief_input_output_multiplier::evaluate(p);
+  const auto& io = rep.io;
+  std::vector<double> go(io.gross_output.begin(), io.gross_output.end());
+  std::vector<double> sm(io.sector_multipliers.begin(), io.sector_multipliers.end());
+  std::vector<double> dm{p.demand_energy, p.demand_mfg, p.demand_services};
+  return Json::object({
+      {"op", "leontief-input-output-multiplier"},
+      {"perron_root", io.perron_root},
+      {"hawkins_simon_holds", io.hawkins_simon_holds},
+      {"det_i_minus_a", io.det_i_minus_a},
+      {"total_demand", io.total_demand},
+      {"total_gross_output", io.total_gross_output},
+      {"aggregate_multiplier", io.aggregate_multiplier},
+      {"neumann_series_error", io.neumann_series_error},
+      {"intermediate_output_share", rep.intermediate_output_share},
+      {"final_demand", dm},
+      {"gross_output", go},
+      {"sector_multipliers", sm},
+  });
+}
+
+// ============================================================================
+// Op 199 (Wave CU): Banach-Bellman Infrastructure Renewal Contraction
+// ============================================================================
+inline Json op_infrastructure_bellman_renewal(const Json& req) {
+  urban::infrastructure_bellman_renewal::AssetRenewalConfig p{};
+  p.discount_beta = detail::num_or(req, "discount_beta", 0.85);
+  p.decay_cost_slope = detail::num_or(req, "decay_cost_slope", 3.0);
+  p.rebuild_capex = detail::num_or(req, "rebuild_capex", 18.0);
+  const auto rep = urban::infrastructure_bellman_renewal::evaluate(p);
+  const auto& b = rep.bellman;
+  std::vector<double> vf(b.value_fn.begin(), b.value_fn.end());
+  std::vector<double> pol, iters;
+  for (int x : b.replace_policy) pol.push_back(static_cast<double>(x));
+  for (std::size_t i = 0; i < b.residual_history.size(); ++i) iters.push_back(static_cast<double>(i + 1));
+  return Json::object({
+      {"op", "infrastructure-bellman-renewal"},
+      {"value_fn", vf},
+      {"replace_policy", pol},
+      {"optimal_threshold_state", static_cast<double>(b.optimal_threshold_state)},
+      {"max_bellman_residual", b.max_bellman_residual},
+      {"observed_contraction_ratio", b.observed_contraction_ratio},
+      {"contraction_certified", b.contraction_certified},
+      {"steady_asset_cost", rep.steady_asset_cost},
+      {"discount_beta", p.discount_beta},
+      {"iter_idx", iters},
+      {"residual_history", b.residual_history},
+  });
+}
+
+// ============================================================================
+// Op 200 (Wave CU — 400-MODULE / 4,000-THEOREM SEAL!): Discrete Veselov-Noether
+// ============================================================================
+inline Json op_noether_corridor_conservation(const Json& req) {
+  urban::noether_corridor_conservation::OrbitalCorridorConfig p{};
+  p.traffic_inertia = detail::num_or(req, "traffic_inertia", 1.0);
+  p.cbd_attraction_k = detail::num_or(req, "cbd_attraction_k", 1.0);
+  p.step_dt = detail::num_or(req, "step_dt", 0.12);
+  p.start_radius = detail::num_or(req, "start_radius", 2.0);
+  p.tangential_speed = detail::num_or(req, "tangential_speed", 1.2);
+  p.steps = static_cast<std::size_t>(std::max<std::int64_t>(10, detail::int_or(req, "steps", 40)));
+  const auto rep = urban::noether_corridor_conservation::evaluate(p);
+  const auto& n = rep.noether;
+  std::vector<double> st, xs, ys, js, es;
+  for (const auto& pt : n.orbit) {
+    st.push_back(static_cast<double>(pt.step));
+    xs.push_back(pt.x); ys.push_back(pt.y);
+    js.push_back(pt.angular_momentum); es.push_back(pt.discrete_energy);
+  }
+  return Json::object({
+      {"op", "noether-corridor-conservation"},
+      {"initial_angular_momentum", n.initial_angular_momentum},
+      {"max_noether_drift", n.max_noether_drift},
+      {"initial_energy", n.initial_energy},
+      {"max_energy_oscillation", n.max_energy_oscillation},
+      {"noether_conserved", n.noether_conserved},
+      {"angular_flux_invariant", rep.angular_flux_invariant},
+      {"step_sweep", st},
+      {"x_orbit", xs},
+      {"y_orbit", ys},
+      {"angmom_sweep", js},
+      {"energy_sweep", es},
+  });
+}
+
 inline Json answer(const Json& req) {
   const std::string op = detail::str_or(req, "op", "");
   if (op == "rosetta-generativity") return op_rosetta_generativity(req);
@@ -8663,6 +9059,18 @@ inline Json answer(const Json& req) {
   if (op == "metropolitan-council-power") return op_metropolitan_council_power(req);
   if (op == "landau-urban-segregation-phase") return op_landau_urban_segregation_phase(req);
   if (op == "gaussian-rate-distortion-pricing") return op_gaussian_rate_distortion_pricing(req);
+  if (op == "merton-consumption-portfolio") return op_merton_consumption_portfolio(req);
+  if (op == "causal-macro-impulse-response") return op_causal_macro_impulse_response(req);
+  if (op == "nonconvex-market-convexification") return op_nonconvex_market_convexification(req);
+  if (op == "urban-heat-green-diffusion") return op_urban_heat_green_diffusion(req);
+  if (op == "certainty-equivalent-crra") return op_certainty_equivalent_crra(req);
+  if (op == "city-size-zipf-law") return op_city_size_zipf_law(req);
+  if (op == "civic-telemetry-kraft-coding") return op_civic_telemetry_kraft_coding(req);
+  if (op == "ranked-choice-transit-vote") return op_ranked_choice_transit_vote(req);
+  if (op == "logit-gibbs-discrete-choice") return op_logit_gibbs_discrete_choice(req);
+  if (op == "leontief-input-output-multiplier") return op_leontief_input_output_multiplier(req);
+  if (op == "infrastructure-bellman-renewal") return op_infrastructure_bellman_renewal(req);
+  if (op == "noether-corridor-conservation") return op_noether_corridor_conservation(req);
   throw std::invalid_argument("science::meta_foundations: unknown op '" + op + "'");
 }
 

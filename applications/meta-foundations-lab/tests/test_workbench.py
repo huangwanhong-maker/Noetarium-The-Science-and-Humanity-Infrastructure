@@ -219,6 +219,18 @@ def main() -> int:
             ("/api/metropolitan-council-power", {"seat_core": 4, "seat_north": 3, "seat_south": 2, "seat_port": 1, "quota": 6}),
             ("/api/landau-urban-segregation-phase", {"mixing_temp_r": -0.8, "congestion_u": 1.0, "zoning_bias_h": 0.0}),
             ("/api/gaussian-rate-distortion-pricing", {"var_macro": 4.0, "var_sector": 2.0, "var_credit": 1.0, "var_idiosyncratic": 0.4, "target_tracking_mse": 2.8}),
+            ("/api/merton-consumption-portfolio", {"equity_return": 0.09, "bond_yield": 0.03, "equity_vol": 0.20, "risk_aversion_gamma": 2.5, "discount_rho": 0.04}),
+            ("/api/causal-macro-impulse-response", {"static_multiplier": 2.0, "cycle_freq_w0": 2.0, "friction_gamma": 0.8, "shock_freq_w": 2.0}),
+            ("/api/nonconvex-market-convexification", {"lumpy_firms_n": 20, "commodity_dim_d": 4, "plant_lumpiness": 2.0}),
+            ("/api/urban-heat-green-diffusion", {"thermal_diffusivity": 1.5, "elapsed_hours": 2.0, "probe_km": 2.0, "plume_energy": 100.0}),
+            ("/api/certainty-equivalent-crra", {"wealth_w": 100.0, "shock_sigma": 20.0, "crra_gamma": 2.0}),
+            ("/api/city-size-zipf-law", {"floor_share_smin": 0.05, "primate_pop_m": 10.0, "city_count": 16}),
+            ("/api/civic-telemetry-kraft-coding", {"p_normal": 0.50, "p_advisory": 0.25, "p_warning": 0.125, "p_emergency": 0.125}),
+            ("/api/ranked-choice-transit-vote", {"rail_first": 40, "bus_first": 35, "bike_first": 25, "compromise_bus": 0}),
+            ("/api/logit-gibbs-discrete-choice", {"u_rail": 3.0, "u_car": 2.2, "u_bus": 1.4, "u_walk": 0.5, "rationality_beta": 1.5}),
+            ("/api/leontief-input-output-multiplier", {"intra_sector_a": 0.20, "cross_sector_a": 0.15, "demand_energy": 100.0, "demand_mfg": 80.0, "demand_services": 60.0}),
+            ("/api/infrastructure-bellman-renewal", {"discount_beta": 0.85, "decay_cost_slope": 3.0, "rebuild_capex": 18.0}),
+            ("/api/noether-corridor-conservation", {"traffic_inertia": 1.0, "cbd_attraction_k": 1.0, "step_dt": 0.12, "start_radius": 2.0, "tangential_speed": 1.2}),
         ]:
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}{ep}",
@@ -237,7 +249,7 @@ def main() -> int:
         )
         seal = json.loads(urllib.request.urlopen(seal_req).read())
         assert seal["ok"] is True and len(seal["sha256"]) == 64
-        print("Meta-Foundations Workbench E2E verification PASSED (188 endpoints + zero-CDN + SHA-256 seal).")
+        print("Meta-Foundations Workbench E2E verification PASSED (200 endpoints + zero-CDN + SHA-256 seal).")
         return 0
     finally:
         srv.terminate()

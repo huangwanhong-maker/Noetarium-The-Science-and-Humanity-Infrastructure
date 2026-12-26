@@ -1,11 +1,11 @@
 # Noetarium Foundational Algebraic-Physics & Generativity Atlas
 
-**Scale (Waves A–CO Pentacontad 3,500-Theorem / 376-Module / 188-Room Milestone, December 2026):**
-- **376 newly authored strictly pure, zero-I/O, header-only C++20 modules** (`-std=c++20 -O2 -DNDEBUG -Wall -Wextra -Werror -Wpedantic` clean): **186** newly authored domain-neutral meta-foundations across `phainein` (44), `ploke` (50), `klimax` (47), and `hermeneia` (45) — integrating with pre-existing `phainein::field` and `klimax::rg` for **188** meta-foundation targets — composed into **190** newly authored algebraic economics, markets, and urban-physics modules across `domains/economics` (96), `domains/markets` (1), and `domains/urban-science` (93).
-- **103 standalone pure-`Init` Lean 4.36.0 proof libraries — `3,500` machine-checked theorems** (`0` Mathlib imports, `0` `sorry`, `0` `axiom`, `0` warnings, `0` errors).
-- **1,865 independent SymPy exact symbolic parity checks** (`api/tests/check_foundational_econ_urban.py`) against the unified compiled native engine (`build/meta-foundations-lab/meta_engine`).
-- **188 live interactive zero-CDN workbench rooms** (`applications/meta-foundations-lab/`, port `9310`) with instant keyword search, milestone filter pills, Porcelain Day / Velvet Night themes, and canonical SHA-256 state sealing.
-- **95 formal Architecture Decision Records** (`development/decisions/0294-*.md` through `0388-*.md`) and **13 Gate-7 visually certified technical monographs**.
+**Scale (Waves A–CU Tetra-Millennium 4,000-Theorem / 400-Module / 200-Room / 2,000-SymPy Milestone, December 2026):**
+- **400 newly authored strictly pure, zero-I/O, header-only C++20 modules** (`-std=c++20 -O2 -DNDEBUG -Wall -Wextra -Werror -Wpedantic` clean): **198** newly authored domain-neutral meta-foundations across `phainein` (46), `ploke` (53), `klimax` (51), and `hermeneia` (48) — integrating with pre-existing `phainein::field` and `klimax::rg` for **200** meta-foundation targets — composed into **202** newly authored algebraic economics, markets, and urban-physics modules across `domains/economics` (102), `domains/markets` (1), and `domains/urban-science` (99).
+- **110 standalone pure-`Init` Lean 4.36.0 proof libraries — `4,000` machine-checked theorems** (`0` Mathlib imports, `0` `sorry`, `0` `axiom`, `0` warnings, `0` errors).
+- **2,000 independent SymPy exact symbolic parity checks** (`api/tests/check_foundational_econ_urban.py`) against the unified compiled native engine (`build/meta-foundations-lab/meta_engine`).
+- **200 live interactive zero-CDN workbench rooms** (`applications/meta-foundations-lab/`, port `9310`) with instant keyword search, milestone filter pills, Porcelain Day / Velvet Night themes, and canonical SHA-256 state sealing.
+- **101 formal Architecture Decision Records** (`development/decisions/0294-*.md` through `0394-*.md`) and **13 Gate-7 visually certified technical monographs**.
 
 ---
 
@@ -199,6 +199,18 @@
 | `hermeneia` | CN | `hermeneia::banzhaf_shapley_power_index` | Exact 4-voter Shapley–Shubik (24 permutations) & Banzhaf (16 coalitions) voting power indices, dummy-voter paradox & L1 divergence |
 | `klimax` | CO | `klimax::landau_ginzburg_phase_order` | Exact Landau–Ginzburg $\phi^4$ spontaneous $\mathbb{Z}_2$ symmetry breaking, barrier height $r^2/(4u)$ & universal factor-of-2 susceptibility ratio |
 | `phainein` | CO | `phainein::rate_distortion_gaussian_waterfill` | Exact Shannon Gaussian reverse water-filling Rate–Distortion across 4 heterogeneous factor modes with zero KKT distortion residual |
+| `klimax` | CP | `klimax::merton_icapm_hjb` | Exact Merton continuous-time CRRA portfolio share $\pi^*=(\mu-r)/(\gamma\sigma^2)$, myopic log consumption $\nu=\rho$ & exact HJB cancellation |
+| `ploke` | CP | `ploke::kramers_kronig_causal_response` | Exact causal Lorentzian dispersion $\chi(\omega)$, Hilbert Kramers–Kronig $f$-sum rule $\frac{2}{\pi}\int\frac{\Im\chi}{\omega}d\omega=\chi(0)$ & passivity |
+| `hermeneia` | CQ | `hermeneia::shapley_folkman_convexification` | Starr–Shapley–Folkman aggregate non-convexity bound $\sqrt{\min(N,d)}L/N$ vanishing as $O(1/N)$ for lumpy markets |
+| `klimax` | CQ | `klimax::fourier_green_heat_kernel` | Exact 1D/2D Gaussian Fourier heat-kernel Green function, $\mathrm{MSD}=2dDt$, FWHM radius & exact thermal mass conservation |
+| `phainein` | CR | `phainein::arrow_pratt_risk_aversion` | Exact CRRA certainty equivalent (harmonic/geometric mean exact cases) vs local Arrow–Pratt quadratic risk premium $\frac{1}{2}A(W)\sigma^2$ |
+| `klimax` | CR | `klimax::gibrat_kesten_zipf_tail` | Gabaix reflecting-floor Gibrat steady state $\zeta=1/(1-s_{\min})$, exact Zipf limit $s_{\min}\to 0$ & Pareto Gini $1/(2\zeta-1)$ |
+| `phainein` | CS | `phainein::kraft_mcmillan_source_coding` | Exact 4-symbol prefix-free Huffman vs Shannon coding certifying Kraft tightness $\sum 2^{-l_i}\le 1$ & sandwich $H\le L<H+1$ |
+| `hermeneia` | CS | `hermeneia::borda_condorcet_voting_paradox` | Exact 3-alternative plurality, Borda count ($3N$ invariant) & pairwise majority margins witnessing Condorcet cycles & Borda flips |
+| `klimax` | CT | `klimax::gibbs_helmholtz_partition` | Exact McFadden–Gibbs log-sum consumer surplus $F=\mathbb{E}[u]+H/\beta$, zero Legendre gap & variance heat-capacity identity |
+| `ploke` | CT | `ploke::leontief_perron_frobenius` | Exact Hawkins–Simon Leontief inverse $(I-A)^{-1}$, Perron–Frobenius spectral radius $\rho(A)$ & 40-term Neumann series convergence |
+| `hermeneia` | CU | `hermeneia::banach_bellman_contraction` | Blackwell–Banach sup-norm contraction value iteration ($\le\beta^k$) certifying unique fixed point & optimal threshold asset renewal |
+| `ploke` | CU | `ploke::discrete_noether_lagrangian` | $SO(2)$-invariant Störmer–Verlet / Veselov discrete variational orbit conserving exact angular momentum to machine precision (`<1e-12`) |
 
 *(Note: Core pre-existing `phainein::field` and `klimax::rg` complete the 188 meta-foundation targets integrated across Waves A–CO.)*
 

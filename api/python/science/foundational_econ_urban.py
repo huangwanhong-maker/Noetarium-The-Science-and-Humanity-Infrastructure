@@ -786,3 +786,51 @@ def landau_urban_segregation_phase(**kwargs: Any) -> dict[str, Any]:
 
 def gaussian_rate_distortion_pricing(**kwargs: Any) -> dict[str, Any]:
     return invoke({"op": "gaussian-rate-distortion-pricing", **kwargs})
+
+
+def merton_consumption_portfolio(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "merton-consumption-portfolio", **kwargs})
+
+
+def causal_macro_impulse_response(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "causal-macro-impulse-response", **kwargs})
+
+
+def nonconvex_market_convexification(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "nonconvex-market-convexification", **kwargs})
+
+
+def urban_heat_green_diffusion(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "urban-heat-green-diffusion", **kwargs})
+
+
+def certainty_equivalent_crra(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "certainty-equivalent-crra", **kwargs})
+
+
+def city_size_zipf_law(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "city-size-zipf-law", **kwargs})
+
+
+def civic_telemetry_kraft_coding(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "civic-telemetry-kraft-coding", **kwargs})
+
+
+def ranked_choice_transit_vote(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "ranked-choice-transit-vote", **kwargs})
+
+
+def logit_gibbs_discrete_choice(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "logit-gibbs-discrete-choice", **kwargs})
+
+
+def leontief_input_output_multiplier(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "leontief-input-output-multiplier", **kwargs})
+
+
+def infrastructure_bellman_renewal(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "infrastructure-bellman-renewal", **kwargs})
+
+
+def noether_corridor_conservation(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "noether-corridor-conservation", **kwargs})
