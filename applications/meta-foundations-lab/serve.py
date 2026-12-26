@@ -156,6 +156,22 @@ API_OPS = {
     "/api/sato-noether-growth-invariants": "sato-noether-growth-invariants",
     "/api/spectral-district-partitioning": "spectral-district-partitioning",
     "/api/bilateral-trade-impossibility": "bilateral-trade-impossibility",
+    "/api/first-passage-default-barrier": "first-passage-default-barrier",
+    "/api/morse-terrain-watershed-flow": "morse-terrain-watershed-flow",
+    "/api/renyi-tail-risk-aggregation": "renyi-tail-risk-aggregation",
+    "/api/school-choice-boston-vs-da": "school-choice-boston-vs-da",
+    "/api/maxplus-rail-buffer-propagation": "maxplus-rail-buffer-propagation",
+    "/api/kinetic-wealth-boltzmann-h": "kinetic-wealth-boltzmann-h",
+    "/api/wasserstein-multimodal-barycenter": "wasserstein-multimodal-barycenter",
+    "/api/rubinstein-subgame-bargaining": "rubinstein-subgame-bargaining",
+    "/api/urban-evacuation-maxflow-mincut": "urban-evacuation-maxflow-mincut",
+    "/api/stochastic-resonance-policy-signal": "stochastic-resonance-policy-signal",
+    "/api/hedge-regret-zero-sum-nash": "hedge-regret-zero-sum-nash",
+    "/api/spence-labor-credential-signaling": "spence-labor-credential-signaling",
+    "/api/nagel-schreckenberg-fundamental-diagram": "nagel-schreckenberg-fundamental-diagram",
+    "/api/irreversible-transition-cost-bounds": "irreversible-transition-cost-bounds",
+    "/api/sparse-urban-sensor-l1-recovery": "sparse-urban-sensor-l1-recovery",
+    "/api/hotelling-linear-city-pricing": "hotelling-linear-city-pricing",
 }
 
 

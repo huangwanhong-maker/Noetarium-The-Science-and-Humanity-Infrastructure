@@ -1,8 +1,8 @@
 # Noetarium Meta-Foundations Workbench (Port 9310)
 
-Zero-CDN interactive scientific instrument powered directly by the compiled native C++20 Meta-Foundations engine (`build/meta-foundations-lab/meta_engine`), spanning **256 (`2^8`) pure header-only C++20 modules** across `phainein`, `ploke`, `klimax`, `hermeneia`, `economics`, `markets`, and `urban-science`, certified by **2,300 pure-Init Lean 4.36.0 theorems** (68 standalone proof libraries) and **1,265 SymPy exact symbolic parity checks**.
+Zero-CDN interactive scientific instrument powered directly by the compiled native C++20 Meta-Foundations engine (`build/meta-foundations-lab/meta_engine`), spanning **288 (`2 × 12^2`) pure header-only C++20 modules** across `phainein`, `ploke`, `klimax`, `hermeneia`, `economics`, `markets`, and `urban-science`, certified by **2,600 pure-Init Lean 4.36.0 theorems** (77 standalone proof libraries) and **1,425 SymPy exact symbolic parity checks**.
 
-## One Hundred Twenty-Eight (`2^7`) Interactive Rooms
+## One Hundred Forty-Four (`12^2`) Interactive Rooms
 
 ### Waves A–C (Rooms 1–8): Four Universal Formalisms, Value Gauge & Urban Field Physics
 1. **Four Formalisms & Chomsky (`/api/rosetta-generativity`)**: 17-fiber `IndProMCFState`, 4×4 direct compilation matrix, star-hub amplification & triangle 2-cocycles, `L2^open` non-Abelian parse commutators & clock-reparametrization invariance, UV$\to$IR RG energy-export conservation, CRT mod-30030, and strict 8-tier Extended Chomsky classification.
@@ -166,6 +166,24 @@ Zero-CDN interactive scientific instrument powered directly by the compiled nati
 127. **Cheeger District Partition (`/api/spectral-district-partitioning`)**: Exact 6-node barbell Fiedler eigenvalue $(11-\sqrt{73})/12$, sign-cut bisection, and Alon–Milman–Chung Cheeger sandwich.
 128. **Myerson–Satterthwaite Trade (`/api/bilateral-trade-impossibility`)**: Exact VCG `-1/6` budget impossibility, virtual-surplus factorization, and Chatterjee–Samuelson `27/32` second-best optimum.
 
+### Phase III Waves BL–BS (Rooms 129–144, Dodeca-144 / 288-Module Milestone): First-Passage, Discrete Morse, Rényi, School Choice, Max-Plus, Boltzmann H, Wasserstein Barycenters, Rubinstein, Max-Flow, Stochastic Resonance, Hedge, Spence, Traffic CA, Jarzynski, Compressed Sensing & Hotelling
+129. **First-Passage Default Barrier (`/api/first-passage-default-barrier`)**: Inverse Gaussian (Wald) hitting-time density, Kolmogorov backward ODE Laplace transform, and two-sided corridor splitting probability.
+130. **Forman Morse Watershed (`/api/morse-terrain-watershed-flow`)**: Acyclic Forman discrete gradient fields on 3×3 urban disk ($\chi=1$) and torus ($\chi=0$) complexes, weak/strong Morse inequalities, and pair-cancellation persistence.
+131. **Rényi Tail Divergence (`/api/renyi-tail-risk-aggregation`)**: Rényi $\alpha$-divergence order monotonicity ($D_{1/2} \le D_{\mathrm{KL}} \le D_2 \le D_\infty$), Bhattacharyya/$\chi^2$ bridges, skew symmetry, and coarse-graining DPI contraction.
+132. **Boston vs DA School Choice (`/api/school-choice-boston-vs-da`)**: Abdulkadiroğlu–Sönmez Boston justified envy & manipulability vs Gale–Shapley Deferred Acceptance stability, exhaustive strategyproofness, and Knuth–Conway lattice polarization.
+133. **Max-Plus Rail Sync (`/api/maxplus-rail-buffer-propagation`)**: Karp critical circuit mean $\lambda$, idempotent normalized Kleene star $B^*$, exact eigenvector $A \otimes v = \lambda + v$, and buffer-absorbed knock-on delays.
+134. **Boltzmann Wealth H-Theorem (`/api/kinetic-wealth-boltzmann-h`)**: Mass/energy-conserving discrete binary Boltzmann collisions, analytical $dH/dt \le 0$, KL-Lyapunov identity, and geometric Gibbs detailed balance `(8,4,2,1)/15`.
+135. **W2 Multimodal Barycenter (`/api/wasserstein-multimodal-barycenter`)**: Agueh–Carlier Bures–Wasserstein barycenter vs Euclidean mixtures proving exact variance inflation equals Fréchet transport objective $\lambda(1-\lambda)W_2^2$.
+136. **Rubinstein Bargaining (`/api/rubinstein-subgame-bargaining`)**: Unique alternating-offers SPE, Shaked–Sutton indifference, zero-delay Pareto efficiency, 40-round backward induction, and BRW asymmetric Nash limit.
+137. **Evacuation Max-Flow Cut (`/api/urban-evacuation-maxflow-mincut`)**: Edmonds–Karp BFS augmenting paths certifying Ford–Fulkerson strong duality, Kirchhoff conservation, complementary slackness, and bridge shadow-price kink.
+138. **Stochastic Resonance (`/api/stochastic-resonance-policy-signal`)**: Benzi–McNamara–Wiesenfeld bistable Kramers escape and adiabatic SNR peaking uniquely at optimal noise $D^* = \Delta V / 2$ with universal $e^6/16$ gain.
+139. **Hedge Minimax Nash (`/api/hedge-regret-zero-sum-nash`)**: Coupled Freund–Schapire MWU learning on asymmetric zero-sum games certifying exact minimax saddle $V^* = r/(1+r)$ and duality-gap regret equality.
+140. **Spence Labor Signaling (`/api/spence-labor-credential-signaling`)**: Spence single-crossing separating continuum, Cho–Kreps Intuitive Criterion selection of Riley equilibrium, and exact Pareto-paradox threshold $\lambda^* = 1 - \theta_L/\theta_H$.
+141. **Nagel–Schreckenberg CA (`/api/nagel-schreckenberg-fundamental-diagram`)**: Periodic-ring cellular automaton certifying vehicle conservation, zero collisions, triangular diagram $J(\rho) = \min(v_{\max}\rho, 1-\rho)$, and Rule-184 symmetry.
+142. **Jarzynski Thermo Length (`/api/irreversible-transition-cost-bounds`)**: Gaussian Jarzynski–Crooks fluctuation identities and Sivak–Crooks geodesic lower bound $L^2/\tau$ beating linear ramps (`45/32` ratio / `28.89%` saved).
+143. **Compressed Sensing L1 (`/api/sparse-urban-sensor-l1-recovery`)**: Mercedes-Benz Equiangular Tight Frame achieving Welch coherence $\mu = 1/2$, Nullspace Property, and zero-error $\ell_1$ Basis Pursuit vs $\ell_2$ leakage.
+144. **Hotelling Linear City (`/api/hotelling-linear-city-pricing`)**: d'Aspremont–Gabszewicz–Thisse quadratic-transport maximal differentiation SPE ($a^*=0$) with exact $4.0\times$ consumer transport Price of Anarchy over $a_{\mathrm{soc}} = 1/4$.
+
 ## Quick Start & Full Verification
 
 ```bash
@@ -173,12 +191,12 @@ Zero-CDN interactive scientific instrument powered directly by the compiled nati
 python3 applications/meta-foundations-lab/serve.py --port 9310
 # Open http://127.0.0.1:9310
 
-# Run full Octal-256 verification gate (68 Lean libs / 2,300 thms + header purity + 1,265 SymPy + 128 E2E)
-python3 api/tests/verify_octal256.py
+# Run full Dodeca-144 verification gate (77 Lean libs / 2,600 thms + header purity + 1,425 SymPy + 144 E2E)
+python3 api/tests/verify_dodeca144.py
 
-# Run full 1,265-check SymPy exact symbolic parity suite
+# Run full 1,425-check SymPy exact symbolic parity suite
 python3 api/tests/check_foundational_econ_urban.py
 
-# Run 128-room end-to-end HTTP + zero-CDN + SHA-256 seal test
+# Run 144-room end-to-end HTTP + zero-CDN + SHA-256 seal test
 python3 applications/meta-foundations-lab/tests/test_workbench.py
 ```

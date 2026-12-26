@@ -159,6 +159,22 @@ def main() -> int:
             ("/api/sato-noether-growth-invariants", {"productivity_A": 0.08, "discount_rho": 0.04, "init_k0": 10.0}),
             ("/api/spectral-district-partitioning", {"bridge_weight_w": 1.0}),
             ("/api/bilateral-trade-impossibility", {"scale_L": 1.0, "threshold_delta": 0.25}),
+            ("/api/first-passage-default-barrier", {"equity_cushion_a": 4.0, "erosion_drift_mu": 1.0, "asset_vol_sigma": 2.0, "risk_free_r": 0.25}),
+            ("/api/morse-terrain-watershed-flow", {"catchment_topology": 0, "retention_depth": 2.5, "levee_saddle_height": 1.5}),
+            ("/api/renyi-tail-risk-aggregation", {"aversion_alpha": 2.0, "stressed_crisis_prob": 0.4, "baseline_crisis_prob": 0.1}),
+            ("/api/school-choice-boston-vs-da", {"district_mode": 0}),
+            ("/api/maxplus-rail-buffer-propagation", {"leg_ca_min": 6.0, "initial_delay_min": 3.0, "recovery_buffer_min": 1.5}),
+            ("/api/kinetic-wealth-boltzmann-h", {"wealth_polarization": 0.6, "trade_horizon_T": 6.0}),
+            ("/api/wasserstein-multimodal-barycenter", {"bus_mode_share": 0.5, "bus_mean_min": 8.0, "bus_std_min": 3.0}),
+            ("/api/rubinstein-subgame-bargaining", {"match_surplus_S": 10.0, "firm_discount_d1": 0.8, "worker_discount_d2": 0.6}),
+            ("/api/urban-evacuation-maxflow-mincut", {"primary_bridge_cap": 4.0, "north_arterial_cap": 10.0}),
+            ("/api/stochastic-resonance-policy-signal", {"regime_barrier_dV": 2.0, "market_noise_D": 1.0}),
+            ("/api/hedge-regret-zero-sum-nash", {"inspection_penalty_r": 3.0, "trading_rounds_T": 400}),
+            ("/api/spence-labor-credential-signaling", {"high_productivity": 10.0, "low_productivity": 4.0, "high_worker_share": 0.7}),
+            ("/api/nagel-schreckenberg-fundamental-diagram", {"road_cells_L": 60, "vehicle_count_N": 15, "speed_limit_vmax": 3}),
+            ("/api/irreversible-transition-cost-bounds", {"init_tax_stiffness": 1.0, "target_tax_stiffness": 4.0, "transition_years_tau": 2.0}),
+            ("/api/sparse-urban-sensor-l1-recovery", {"frame_coherence_c": 0.5, "leak_magnitude_s": 6.0}),
+            ("/api/hotelling-linear-city-pricing", {"quadratic_transport_t": 12.0, "retail_cost_c": 2.0, "store_inward_a": 0.0}),
         ]:
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}{ep}",
@@ -177,7 +193,7 @@ def main() -> int:
         )
         seal = json.loads(urllib.request.urlopen(seal_req).read())
         assert seal["ok"] is True and len(seal["sha256"]) == 64
-        print("Meta-Foundations Workbench E2E verification PASSED (128 endpoints + zero-CDN + SHA-256 seal).")
+        print("Meta-Foundations Workbench E2E verification PASSED (144 endpoints + zero-CDN + SHA-256 seal).")
         return 0
     finally:
         srv.terminate()

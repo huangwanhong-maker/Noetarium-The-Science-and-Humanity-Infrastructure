@@ -172,6 +172,22 @@
 #include <economics/sato_noether_growth_invariants.hpp>
 #include <urban/spectral_district_partitioning.hpp>
 #include <economics/bilateral_trade_impossibility.hpp>
+#include <economics/first_passage_default_barrier.hpp>
+#include <urban/morse_terrain_watershed_flow.hpp>
+#include <economics/renyi_tail_risk_aggregation.hpp>
+#include <urban/school_choice_boston_vs_da.hpp>
+#include <urban/maxplus_rail_buffer_propagation.hpp>
+#include <economics/kinetic_wealth_boltzmann_h.hpp>
+#include <urban/wasserstein_multimodal_barycenter.hpp>
+#include <economics/rubinstein_subgame_bargaining.hpp>
+#include <urban/urban_evacuation_maxflow_mincut.hpp>
+#include <economics/stochastic_resonance_policy_signal.hpp>
+#include <economics/hedge_regret_zero_sum_nash.hpp>
+#include <economics/spence_labor_credential_signaling.hpp>
+#include <urban/nagel_schreckenberg_fundamental_diagram.hpp>
+#include <economics/irreversible_transition_cost_bounds.hpp>
+#include <urban/sparse_urban_sensor_l1_recovery.hpp>
+#include <urban/hotelling_linear_city_pricing.hpp>
 #include <urban/cascading_grid_percolation.hpp>
 #include <urban/dec_urban_heat_island_flux.hpp>
 #include <ploke/topological_dirac_sync.hpp>
@@ -6083,6 +6099,636 @@ inline Json op_bilateral_trade_impossibility(const Json& req) {
   });
 }
 
+// ============================================================================
+// 129. Kramers-Moyal Inverse Gaussian First-Passage Default Barrier (Wave BL)
+// ============================================================================
+inline Json op_first_passage_default_barrier(const Json& req) {
+  economics::first_passage_default_barrier::DefaultBarrierParams p{};
+  p.equity_cushion_a = detail::num_or(req, "equity_cushion_a", 4.0);
+  p.erosion_drift_mu = detail::num_or(req, "erosion_drift_mu", 1.0);
+  p.asset_vol_sigma = detail::num_or(req, "asset_vol_sigma", 2.0);
+  p.risk_free_r = detail::num_or(req, "risk_free_r", 0.25);
+  p.recap_ceiling_L = detail::num_or(req, "recap_ceiling_L", 8.0);
+  const auto rep = economics::first_passage_default_barrier::analyze_default_barrier(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& f = rep.fpt;
+  return Json::object({
+      {"op", "first-passage-default-barrier"},
+      {"default_barrier_certified", rep.default_barrier_certified},
+      {"fpt", Json::object({
+          {"barrier_a", f.barrier_a},
+          {"drift_mu", f.drift_mu},
+          {"sigma", f.sigma},
+          {"discount_s", f.discount_s},
+          {"peclet_number", f.peclet_number},
+          {"mean_tau", f.mean_tau},
+          {"var_tau", f.var_tau},
+          {"cv_squared", f.cv_squared},
+          {"skewness", f.skewness},
+          {"mode_tau", f.mode_tau},
+          {"laplace_transform", f.laplace_transform},
+          {"backward_ode_err", f.backward_ode_err},
+          {"splitting_prob_upper", f.splitting_prob_upper},
+          {"splitting_ode_err", f.splitting_ode_err},
+          {"cdf_at_mean", f.cdf_at_mean},
+          {"integral_mass_err", f.integral_mass_err},
+          {"t_sweep", to_arr(f.t_sweep)},
+          {"pdf_sweep", to_arr(f.pdf_sweep)},
+          {"cdf_sweep", to_arr(f.cdf_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 130. Forman Discrete Morse Urban Terrain Watershed Flow (Wave BL)
+// ============================================================================
+inline Json op_morse_terrain_watershed_flow(const Json& req) {
+  urban::morse_terrain_watershed_flow::WatershedMorseParams p{};
+  p.catchment_topology = static_cast<int>(std::lround(detail::num_or(req, "catchment_topology", 0.0)));
+  p.retention_depth = detail::num_or(req, "retention_depth", 2.5);
+  p.levee_saddle_height = detail::num_or(req, "levee_saddle_height", 1.5);
+  const auto rep = urban::morse_terrain_watershed_flow::analyze_watershed_morse(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& m = rep.morse;
+  return Json::object({
+      {"op", "morse-terrain-watershed-flow"},
+      {"watershed_morse_certified", rep.watershed_morse_certified},
+      {"morse", Json::object({
+          {"topology_mode", m.topology_mode},
+          {"V", m.V}, {"E", m.E}, {"F", m.F},
+          {"euler_chi", m.euler_chi},
+          {"beta0", m.beta0}, {"beta1", m.beta1}, {"beta2", m.beta2},
+          {"c0", m.c0}, {"c1", m.c1}, {"c2", m.c2},
+          {"matched_01", m.matched_01}, {"matched_12", m.matched_12},
+          {"morse_euler_sum", m.morse_euler_sum},
+          {"euler_morse_err", m.euler_morse_err},
+          {"cancellation_persistence", m.cancellation_persistence},
+          {"weak_morse_holds", m.weak_morse_holds},
+          {"strong_morse_holds", m.strong_morse_holds},
+          {"gradient_acyclic", m.gradient_acyclic},
+          {"d_sweep", to_arr(m.d_sweep)},
+          {"persistence_sweep", to_arr(m.persistence_sweep)},
+          {"crit_total_sweep", to_arr(m.crit_total_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 131. Renyi Alpha-Divergence Tail-Risk Aggregation (Wave BM)
+// ============================================================================
+inline Json op_renyi_tail_risk_aggregation(const Json& req) {
+  economics::renyi_tail_risk_aggregation::TailRiskParams p{};
+  p.aversion_alpha = detail::num_or(req, "aversion_alpha", 2.0);
+  p.stressed_crisis_prob = detail::num_or(req, "stressed_crisis_prob", 0.4);
+  p.baseline_crisis_prob = detail::num_or(req, "baseline_crisis_prob", 0.1);
+  const auto rep = economics::renyi_tail_risk_aggregation::analyze_tail_risk(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& ry = rep.renyi;
+  return Json::object({
+      {"op", "renyi-tail-risk-aggregation"},
+      {"tail_risk_certified", rep.tail_risk_certified},
+      {"renyi", Json::object({
+          {"alpha", ry.alpha},
+          {"d_alpha", ry.d_alpha},
+          {"d_half", ry.d_half},
+          {"d_kl", ry.d_kl},
+          {"d_chi2_renyi", ry.d_chi2_renyi},
+          {"d_infty", ry.d_infty},
+          {"hellinger_sq", ry.hellinger_sq},
+          {"bhattacharyya_err", ry.bhattacharyya_err},
+          {"chi2_identity_err", ry.chi2_identity_err},
+          {"skew_symmetry_err", ry.skew_symmetry_err},
+          {"dpi_coarse_d_alpha", ry.dpi_coarse_d_alpha},
+          {"dpi_contraction", ry.dpi_contraction},
+          {"additivity_err", ry.additivity_err},
+          {"tail_amplification_ratio", rep.tail_amplification_ratio},
+          {"alpha_sweep", to_arr(ry.alpha_sweep)},
+          {"d_alpha_sweep", to_arr(ry.d_alpha_sweep)},
+          {"coarse_sweep", to_arr(ry.coarse_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 132. Gale-Shapley School Choice vs Boston Mechanism (Wave BM)
+// ============================================================================
+inline Json op_school_choice_boston_vs_da(const Json& req) {
+  urban::school_choice_boston_vs_da::DistrictChoiceParams p{};
+  p.district_mode = static_cast<int>(std::lround(detail::num_or(req, "district_mode", 0.0)));
+  const auto rep = urban::school_choice_boston_vs_da::analyze_district_choice(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& ch = rep.choice;
+  return Json::object({
+      {"op", "school-choice-boston-vs-da"},
+      {"school_choice_certified", rep.school_choice_certified},
+      {"choice", Json::object({
+          {"instance_mode", ch.instance_mode},
+          {"boston_blocking_pairs", ch.boston_blocking_pairs},
+          {"student_da_blocking_pairs", ch.student_da_blocking_pairs},
+          {"school_da_blocking_pairs", ch.school_da_blocking_pairs},
+          {"boston_max_manip_gain", ch.boston_max_manip_gain},
+          {"student_da_max_manip_gain", ch.student_da_max_manip_gain},
+          {"da_rounds", ch.da_rounds},
+          {"lattice_student_advantage", ch.lattice_student_advantage},
+          {"lattice_school_advantage", ch.lattice_school_advantage},
+          {"boston_unstable_or_manip", ch.boston_unstable_or_manip},
+          {"da_stable_and_strategyproof", ch.da_stable_and_strategyproof},
+          {"student_axis", to_arr(ch.student_axis)},
+          {"boston_rank_curve", to_arr(ch.boston_rank_curve)},
+          {"da_rank_curve", to_arr(ch.da_rank_curve)},
+          {"school_da_rank_curve", to_arr(ch.school_da_rank_curve)},
+      })},
+  });
+}
+
+// ============================================================================
+// 133. Max-Plus Rail Synchronization & Buffer Propagation (Wave BN)
+// ============================================================================
+inline Json op_maxplus_rail_buffer_propagation(const Json& req) {
+  urban::maxplus_rail_buffer_propagation::RailSyncParams p{};
+  p.turnaround_min = detail::num_or(req, "turnaround_min", 2.0);
+  p.leg_ab_min = detail::num_or(req, "leg_ab_min", 5.0);
+  p.leg_ba_min = detail::num_or(req, "leg_ba_min", 3.0);
+  p.leg_bc_min = detail::num_or(req, "leg_bc_min", 4.0);
+  p.leg_ca_min = detail::num_or(req, "leg_ca_min", 6.0);
+  p.initial_delay_min = detail::num_or(req, "initial_delay_min", 3.0);
+  p.recovery_buffer_min = detail::num_or(req, "recovery_buffer_min", 1.5);
+  const auto rep = urban::maxplus_rail_buffer_propagation::analyze_rail_sync(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& sy = rep.sync;
+  return Json::object({
+      {"op", "maxplus-rail-buffer-propagation"},
+      {"rail_sync_certified", rep.rail_sync_certified},
+      {"sync", Json::object({
+          {"self_dwell", sy.self_dwell},
+          {"cycle2_mean", sy.cycle2_mean},
+          {"cycle3_mean", sy.cycle3_mean},
+          {"maxplus_eigenvalue", sy.maxplus_eigenvalue},
+          {"critical_circuit_len", sy.critical_circuit_len},
+          {"eigen_residual", sy.eigen_residual},
+          {"kleene_idempotent_err", sy.kleene_idempotent_err},
+          {"shock_delay", sy.shock_delay},
+          {"buffer_slack", sy.buffer_slack},
+          {"buffered_residual_delay", sy.buffered_residual_delay},
+          {"unbuffered_asymptotic_delay", sy.unbuffered_asymptotic_delay},
+          {"w20_sweep", to_arr(sy.w20_sweep)},
+          {"lambda_sweep", to_arr(sy.lambda_sweep)},
+          {"residual_delay_sweep", to_arr(sy.residual_delay_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 134. Kinetic Wealth Exchange Boltzmann H-Theorem (Wave BN)
+// ============================================================================
+inline Json op_kinetic_wealth_boltzmann_h(const Json& req) {
+  economics::kinetic_wealth_boltzmann_h::WealthKineticParams p{};
+  p.wealth_polarization = detail::num_or(req, "wealth_polarization", 0.6);
+  p.trade_horizon_T = detail::num_or(req, "trade_horizon_T", 6.0);
+  const auto rep = economics::kinetic_wealth_boltzmann_h::analyze_kinetic_wealth(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& b = rep.boltzmann;
+  return Json::object({
+      {"op", "kinetic-wealth-boltzmann-h"},
+      {"kinetic_wealth_certified", rep.kinetic_wealth_certified},
+      {"boltzmann", Json::object({
+          {"mean_energy_U", b.mean_energy_U},
+          {"gibbs_ratio_r", b.gibbs_ratio_r},
+          {"H_init", b.H_init},
+          {"H_final", b.H_final},
+          {"H_gibbs", b.H_gibbs},
+          {"dH_dt_init", b.dH_dt_init},
+          {"kl_init", b.kl_init},
+          {"kl_final", b.kl_final},
+          {"kl_lyapunov_err", b.kl_lyapunov_err},
+          {"mass_conservation_err", b.mass_conservation_err},
+          {"energy_conservation_err", b.energy_conservation_err},
+          {"gibbs_detailed_balance_err", b.gibbs_detailed_balance_err},
+          {"entropy_production_gain", rep.entropy_production_gain},
+          {"t_sweep", to_arr(b.t_sweep)},
+          {"H_sweep", to_arr(b.H_sweep)},
+          {"kl_sweep", to_arr(b.kl_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 135. 2-Wasserstein Multimodal Travel-Time Barycenter (Wave BO)
+// ============================================================================
+inline Json op_wasserstein_multimodal_barycenter(const Json& req) {
+  urban::wasserstein_multimodal_barycenter::MultimodalBaryParams p{};
+  p.rail_mean_min = detail::num_or(req, "rail_mean_min", 2.0);
+  p.rail_std_min = detail::num_or(req, "rail_std_min", 1.0);
+  p.bus_mean_min = detail::num_or(req, "bus_mean_min", 8.0);
+  p.bus_std_min = detail::num_or(req, "bus_std_min", 3.0);
+  p.bus_mode_share = detail::num_or(req, "bus_mode_share", 0.5);
+  const auto rep = urban::wasserstein_multimodal_barycenter::analyze_multimodal_barycenter(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& by = rep.bary;
+  return Json::object({
+      {"op", "wasserstein-multimodal-barycenter"},
+      {"multimodal_barycenter_certified", rep.multimodal_barycenter_certified},
+      {"bary", Json::object({
+          {"weight_lambda", by.weight_lambda},
+          {"w2_distance", by.w2_distance},
+          {"w2_sq", by.w2_sq},
+          {"bary_mean", by.bary_mean},
+          {"bary_std", by.bary_std},
+          {"bary_var", by.bary_var},
+          {"mixture_var", by.mixture_var},
+          {"mixture_std", by.mixture_std},
+          {"variance_inflation", by.variance_inflation},
+          {"frechet_objective", by.frechet_objective},
+          {"inflation_identity_err", by.inflation_identity_err},
+          {"geodesic_speed_err", by.geodesic_speed_err},
+          {"bures_fp_err", by.bures_fp_err},
+          {"lam_sweep", to_arr(by.lam_sweep)},
+          {"bary_std_sweep", to_arr(by.bary_std_sweep)},
+          {"mix_std_sweep", to_arr(by.mix_std_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 136. Rubinstein Alternating-Offers Subgame Bargaining (Wave BO)
+// ============================================================================
+inline Json op_rubinstein_subgame_bargaining(const Json& req) {
+  economics::rubinstein_subgame_bargaining::WageBargainingParams p{};
+  p.match_surplus_S = detail::num_or(req, "match_surplus_S", 10.0);
+  p.firm_discount_d1 = detail::num_or(req, "firm_discount_d1", 0.8);
+  p.worker_discount_d2 = detail::num_or(req, "worker_discount_d2", 0.6);
+  const auto rep = economics::rubinstein_subgame_bargaining::analyze_wage_bargaining(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& bg = rep.barg;
+  return Json::object({
+      {"op", "rubinstein-subgame-bargaining"},
+      {"bargaining_certified", rep.bargaining_certified},
+      {"barg", Json::object({
+          {"surplus_S", bg.surplus_S},
+          {"delta1", bg.delta1},
+          {"delta2", bg.delta2},
+          {"spe_x1", bg.spe_x1},
+          {"spe_x2", bg.spe_x2},
+          {"odd_y1", bg.odd_y1},
+          {"odd_y2", bg.odd_y2},
+          {"first_mover_gap", bg.first_mover_gap},
+          {"efficiency_err", bg.efficiency_err},
+          {"p1_indiff_err", bg.p1_indiff_err},
+          {"p2_indiff_err", bg.p2_indiff_err},
+          {"brw_nash_x1", bg.brw_nash_x1},
+          {"finite_T40_x1", bg.finite_T40_x1},
+          {"finite_conv_err", bg.finite_conv_err},
+          {"d1_sweep", to_arr(bg.d1_sweep)},
+          {"x1_sweep", to_arr(bg.x1_sweep)},
+          {"nash_sweep", to_arr(bg.nash_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 137. Urban Evacuation Edmonds-Karp Max-Flow = Min-Cut (Wave BP)
+// ============================================================================
+inline Json op_urban_evacuation_maxflow_mincut(const Json& req) {
+  urban::urban_evacuation_maxflow_mincut::EvacuationParams p{};
+  p.primary_bridge_cap = detail::num_or(req, "primary_bridge_cap", 4.0);
+  p.north_arterial_cap = detail::num_or(req, "north_arterial_cap", 10.0);
+  p.south_arterial_cap = detail::num_or(req, "south_arterial_cap", 10.0);
+  const auto rep = urban::urban_evacuation_maxflow_mincut::analyze_evacuation(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& nw = rep.network;
+  return Json::object({
+      {"op", "urban-evacuation-maxflow-mincut"},
+      {"evacuation_certified", rep.evacuation_certified},
+      {"network", Json::object({
+          {"bridge_cb", nw.bridge_cb},
+          {"max_flow", nw.max_flow},
+          {"min_cut_cap", nw.min_cut_cap},
+          {"duality_gap", nw.duality_gap},
+          {"max_conservation_err", nw.max_conservation_err},
+          {"comp_slackness_err", nw.comp_slackness_err},
+          {"augmenting_paths", nw.augmenting_paths},
+          {"cut_size_S", nw.cut_size_S},
+          {"analytic_formula", nw.analytic_formula},
+          {"bridge_shadow_price", nw.bridge_shadow_price},
+          {"bridge_is_binding", rep.bridge_is_binding},
+          {"cb_sweep", to_arr(nw.cb_sweep)},
+          {"flow_sweep", to_arr(nw.flow_sweep)},
+          {"cut_sweep", to_arr(nw.cut_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 138. Stochastic Resonance Policy Signal Amplification (Wave BP)
+// ============================================================================
+inline Json op_stochastic_resonance_policy_signal(const Json& req) {
+  economics::stochastic_resonance_policy_signal::PolicySignalParams p{};
+  p.regime_barrier_dV = detail::num_or(req, "regime_barrier_dV", 2.0);
+  p.policy_signal_A = detail::num_or(req, "policy_signal_A", 0.2);
+  p.market_noise_D = detail::num_or(req, "market_noise_D", 1.0);
+  p.business_cycle_omega = detail::num_or(req, "business_cycle_omega", 0.1);
+  const auto rep = economics::stochastic_resonance_policy_signal::analyze_policy_resonance(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& sr = rep.sr;
+  return Json::object({
+      {"op", "stochastic-resonance-policy-signal"},
+      {"policy_resonance_certified", rep.policy_resonance_certified},
+      {"sr", Json::object({
+          {"barrier_dV", sr.barrier_dV},
+          {"active_noise_D", sr.active_noise_D},
+          {"optimal_noise_D_star", sr.optimal_noise_D_star},
+          {"kramers_rate_active", sr.kramers_rate_active},
+          {"snr_active", sr.snr_active},
+          {"snr_peak", sr.snr_peak},
+          {"snr_low_noise", sr.snr_low_noise},
+          {"snr_high_noise", sr.snr_high_noise},
+          {"resonance_gain_vs_low", sr.resonance_gain_vs_low},
+          {"resonance_gain_vs_high", sr.resonance_gain_vs_high},
+          {"stationarity_err", sr.stationarity_err},
+          {"log_concavity_at_peak", sr.log_concavity_at_peak},
+          {"snr_efficiency_ratio", rep.snr_efficiency_ratio},
+          {"D_sweep", to_arr(sr.D_sweep)},
+          {"snr_sweep", to_arr(sr.snr_sweep)},
+          {"kramers_sweep", to_arr(sr.kramers_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 139. Freund-Schapire Hedge Minimax Zero-Sum Learning (Wave BQ)
+// ============================================================================
+inline Json op_hedge_regret_zero_sum_nash(const Json& req) {
+  economics::hedge_regret_zero_sum_nash::ZeroSumLearningParams p{};
+  p.inspection_penalty_r = detail::num_or(req, "inspection_penalty_r", 3.0);
+  p.trading_rounds_T = static_cast<int>(std::lround(detail::num_or(req, "trading_rounds_T", 400.0)));
+  const auto rep = economics::hedge_regret_zero_sum_nash::analyze_hedge_nash(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& m = rep.mwu;
+  return Json::object({
+      {"op", "hedge-regret-zero-sum-nash"},
+      {"hedge_nash_certified", rep.hedge_nash_certified},
+      {"mwu", Json::object({
+          {"payoff_ratio_r", m.payoff_ratio_r},
+          {"horizon_T", m.horizon_T},
+          {"minimax_value", m.minimax_value},
+          {"nash_p0_star", m.nash_p0_star},
+          {"saddle_err", m.saddle_err},
+          {"emp_p0_bar", m.emp_p0_bar},
+          {"emp_q0_bar", m.emp_q0_bar},
+          {"emp_game_val", m.emp_game_val},
+          {"avg_regret_row", m.avg_regret_row},
+          {"avg_regret_col", m.avg_regret_col},
+          {"theoretical_regret_bound", m.theoretical_regret_bound},
+          {"nash_duality_gap", m.nash_duality_gap},
+          {"gap_regret_slack", m.gap_regret_slack},
+          {"t_sweep", to_arr(m.t_sweep)},
+          {"gap_sweep", to_arr(m.gap_sweep)},
+          {"bound_sweep", to_arr(m.bound_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 140. Spence Labor Credential Signaling & Cho-Kreps Refinement (Wave BQ)
+// ============================================================================
+inline Json op_spence_labor_credential_signaling(const Json& req) {
+  economics::spence_labor_credential_signaling::CredentialSignalingParams p{};
+  p.high_productivity = detail::num_or(req, "high_productivity", 10.0);
+  p.low_productivity = detail::num_or(req, "low_productivity", 4.0);
+  p.high_worker_share = detail::num_or(req, "high_worker_share", 0.7);
+  const auto rep = economics::spence_labor_credential_signaling::analyze_credential_signaling(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& sp = rep.spence;
+  return Json::object({
+      {"op", "spence-labor-credential-signaling"},
+      {"signaling_certified", rep.signaling_certified},
+      {"spence", Json::object({
+          {"theta_H", sp.theta_H},
+          {"theta_L", sp.theta_L},
+          {"high_share_lam", sp.high_share_lam},
+          {"e_min_riley", sp.e_min_riley},
+          {"e_max_sep", sp.e_max_sep},
+          {"sep_interval_width", sp.sep_interval_width},
+          {"u_H_riley", sp.u_H_riley},
+          {"u_L_riley", sp.u_L_riley},
+          {"w_pool", sp.w_pool},
+          {"pareto_threshold_lam", sp.pareto_threshold_lam},
+          {"high_type_pool_gain", sp.high_type_pool_gain},
+          {"pareto_factor_err", sp.pareto_factor_err},
+          {"signaling_dwl", sp.signaling_dwl},
+          {"low_ic_binding_err", sp.low_ic_binding_err},
+          {"pooling_pareto_dominates", sp.pooling_pareto_dominates},
+          {"cho_kreps_breaks_pooling", sp.cho_kreps_breaks_pooling},
+          {"lam_sweep", to_arr(sp.lam_sweep)},
+          {"w_pool_sweep", to_arr(sp.w_pool_sweep)},
+          {"u_riley_sweep", to_arr(sp.u_riley_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 141. Nagel-Schreckenberg / Rule-184 Traffic Fundamental Diagram (Wave BR)
+// ============================================================================
+inline Json op_nagel_schreckenberg_fundamental_diagram(const Json& req) {
+  urban::nagel_schreckenberg_fundamental_diagram::TrafficDiagramParams p{};
+  p.road_cells_L = static_cast<int>(std::lround(detail::num_or(req, "road_cells_L", 60.0)));
+  p.vehicle_count_N = static_cast<int>(std::lround(detail::num_or(req, "vehicle_count_N", 15.0)));
+  p.speed_limit_vmax = static_cast<int>(std::lround(detail::num_or(req, "speed_limit_vmax", 3.0)));
+  const auto rep = urban::nagel_schreckenberg_fundamental_diagram::analyze_traffic_diagram(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& ca = rep.ca;
+  return Json::object({
+      {"op", "nagel-schreckenberg-fundamental-diagram"},
+      {"traffic_ca_certified", rep.traffic_ca_certified},
+      {"ca", Json::object({
+          {"ring_length_L", ca.ring_length_L},
+          {"num_vehicles_N", ca.num_vehicles_N},
+          {"v_max", ca.v_max},
+          {"density_rho", ca.density_rho},
+          {"critical_rho_c", ca.critical_rho_c},
+          {"max_capacity_J", ca.max_capacity_J},
+          {"analytic_flux_J", ca.analytic_flux_J},
+          {"simulated_flux_J", ca.simulated_flux_J},
+          {"flux_diagram_err", ca.flux_diagram_err},
+          {"mean_velocity", ca.mean_velocity},
+          {"wave_speed", ca.wave_speed},
+          {"mass_conservation_err", ca.mass_conservation_err},
+          {"jammed_phase", ca.jammed_phase},
+          {"capacity_utilization", rep.capacity_utilization},
+          {"rho_sweep", to_arr(ca.rho_sweep)},
+          {"flux_sweep", to_arr(ca.flux_sweep)},
+          {"velocity_sweep", to_arr(ca.velocity_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 142. Jarzynski-Crooks Thermodynamic Length Transition Bounds (Wave BR)
+// ============================================================================
+inline Json op_irreversible_transition_cost_bounds(const Json& req) {
+  economics::irreversible_transition_cost_bounds::TransitionCostParams p{};
+  p.init_tax_stiffness = detail::num_or(req, "init_tax_stiffness", 1.0);
+  p.target_tax_stiffness = detail::num_or(req, "target_tax_stiffness", 4.0);
+  p.transition_years_tau = detail::num_or(req, "transition_years_tau", 2.0);
+  p.precision_beta = detail::num_or(req, "precision_beta", 1.0);
+  p.equilibrium_shift_dF = detail::num_or(req, "equilibrium_shift_dF", 3.0);
+  const auto rep = economics::irreversible_transition_cost_bounds::analyze_transition_bounds(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& jc = rep.jc;
+  return Json::object({
+      {"op", "irreversible-transition-cost-bounds"},
+      {"transition_bounds_certified", rep.transition_bounds_certified},
+      {"jc", Json::object({
+          {"lam0", jc.lam0},
+          {"lam1", jc.lam1},
+          {"duration_tau", jc.duration_tau},
+          {"thermo_length_L", jc.thermo_length_L},
+          {"w_diss_optimal", jc.w_diss_optimal},
+          {"w_diss_linear", jc.w_diss_linear},
+          {"geodesic_savings_frac", jc.geodesic_savings_frac},
+          {"linear_over_opt_ratio", jc.linear_over_opt_ratio},
+          {"work_variance_opt", jc.work_variance_opt},
+          {"jarzynski_lhs_err", jc.jarzynski_lhs_err},
+          {"crooks_symmetry_err", jc.crooks_symmetry_err},
+          {"second_law_viol_prob", jc.second_law_viol_prob},
+          {"tau_sweep", to_arr(jc.tau_sweep)},
+          {"w_opt_sweep", to_arr(jc.w_opt_sweep)},
+          {"w_lin_sweep", to_arr(jc.w_lin_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 143. Sparse Urban Sensor Compressed Sensing l1 Recovery (Wave BS)
+// ============================================================================
+inline Json op_sparse_urban_sensor_l1_recovery(const Json& req) {
+  urban::sparse_urban_sensor_l1_recovery::SensorRecoveryParams p{};
+  p.frame_coherence_c = detail::num_or(req, "frame_coherence_c", 0.5);
+  p.leak_magnitude_s = detail::num_or(req, "leak_magnitude_s", 6.0);
+  const auto rep = urban::sparse_urban_sensor_l1_recovery::analyze_sensor_recovery(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& cs = rep.cs;
+  return Json::object({
+      {"op", "sparse-urban-sensor-l1-recovery"},
+      {"sensor_recovery_certified", rep.sensor_recovery_certified},
+      {"cs", Json::object({
+          {"frame_cosine_c", cs.frame_cosine_c},
+          {"signal_amp_s", cs.signal_amp_s},
+          {"mutual_coherence_mu", cs.mutual_coherence_mu},
+          {"welch_lower_bound", cs.welch_lower_bound},
+          {"tight_frame_err", cs.tight_frame_err},
+          {"l1_recovery_err", cs.l1_recovery_err},
+          {"l2_recovery_err", cs.l2_recovery_err},
+          {"l1_vertex_margin", cs.l1_vertex_margin},
+          {"nullspace_ratio", cs.nullspace_ratio},
+          {"l2_false_alarm_leakage", rep.l2_false_alarm_leakage},
+          {"nsp_certified", cs.nsp_certified},
+          {"c_sweep", to_arr(cs.c_sweep)},
+          {"l2_err_sweep", to_arr(cs.l2_err_sweep)},
+          {"mu_sweep", to_arr(cs.mu_sweep)},
+      })},
+  });
+}
+
+// ============================================================================
+// 144. Hotelling Linear-City Spatial Differentiation (DODECA-144 / 288!)
+// ============================================================================
+inline Json op_hotelling_linear_city_pricing(const Json& req) {
+  urban::hotelling_linear_city_pricing::LinearCityParams p{};
+  p.quadratic_transport_t = detail::num_or(req, "quadratic_transport_t", 12.0);
+  p.retail_cost_c = detail::num_or(req, "retail_cost_c", 2.0);
+  p.store_inward_a = detail::num_or(req, "store_inward_a", 0.0);
+  const auto rep = urban::hotelling_linear_city_pricing::analyze_linear_city(p);
+  auto to_arr = [](const std::vector<double>& vec) {
+    Json::Array arr;
+    for (double x : vec) arr.emplace_back(x);
+    return Json(std::move(arr));
+  };
+  const auto& h = rep.hotelling;
+  return Json::object({
+      {"op", "hotelling-linear-city-pricing"},
+      {"hotelling_city_certified", rep.hotelling_city_certified},
+      {"hotelling", Json::object({
+          {"transport_t", h.transport_t},
+          {"marginal_cost_c", h.marginal_cost_c},
+          {"active_loc_a", h.active_loc_a},
+          {"active_price", h.active_price},
+          {"active_profit", h.active_profit},
+          {"active_transport_cost", h.active_transport_cost},
+          {"spe_price", h.spe_price},
+          {"spe_profit", h.spe_profit},
+          {"spe_transport_cost", h.spe_transport_cost},
+          {"social_min_transport", h.social_min_transport},
+          {"transport_poa_ratio", h.transport_poa_ratio},
+          {"strategic_loc_deriv", h.strategic_loc_deriv},
+          {"transport_quad_err", h.transport_quad_err},
+          {"a_sweep", to_arr(h.a_sweep)},
+          {"profit_sweep", to_arr(h.profit_sweep)},
+          {"transport_sweep", to_arr(h.transport_sweep)},
+      })},
+  });
+}
+
 inline Json answer(const Json& req) {
   const std::string op = detail::str_or(req, "op", "");
   if (op == "rosetta-generativity") return op_rosetta_generativity(req);
@@ -6213,6 +6859,22 @@ inline Json answer(const Json& req) {
   if (op == "sato-noether-growth-invariants") return op_sato_noether_growth_invariants(req);
   if (op == "spectral-district-partitioning") return op_spectral_district_partitioning(req);
   if (op == "bilateral-trade-impossibility") return op_bilateral_trade_impossibility(req);
+  if (op == "first-passage-default-barrier") return op_first_passage_default_barrier(req);
+  if (op == "morse-terrain-watershed-flow") return op_morse_terrain_watershed_flow(req);
+  if (op == "renyi-tail-risk-aggregation") return op_renyi_tail_risk_aggregation(req);
+  if (op == "school-choice-boston-vs-da") return op_school_choice_boston_vs_da(req);
+  if (op == "maxplus-rail-buffer-propagation") return op_maxplus_rail_buffer_propagation(req);
+  if (op == "kinetic-wealth-boltzmann-h") return op_kinetic_wealth_boltzmann_h(req);
+  if (op == "wasserstein-multimodal-barycenter") return op_wasserstein_multimodal_barycenter(req);
+  if (op == "rubinstein-subgame-bargaining") return op_rubinstein_subgame_bargaining(req);
+  if (op == "urban-evacuation-maxflow-mincut") return op_urban_evacuation_maxflow_mincut(req);
+  if (op == "stochastic-resonance-policy-signal") return op_stochastic_resonance_policy_signal(req);
+  if (op == "hedge-regret-zero-sum-nash") return op_hedge_regret_zero_sum_nash(req);
+  if (op == "spence-labor-credential-signaling") return op_spence_labor_credential_signaling(req);
+  if (op == "nagel-schreckenberg-fundamental-diagram") return op_nagel_schreckenberg_fundamental_diagram(req);
+  if (op == "irreversible-transition-cost-bounds") return op_irreversible_transition_cost_bounds(req);
+  if (op == "sparse-urban-sensor-l1-recovery") return op_sparse_urban_sensor_l1_recovery(req);
+  if (op == "hotelling-linear-city-pricing") return op_hotelling_linear_city_pricing(req);
   throw std::invalid_argument("science::meta_foundations: unknown op '" + op + "'");
 }
 

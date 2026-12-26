@@ -1962,6 +1962,237 @@ const ROOMS = {
       { key: "scale_L", label: "Valuation Support Scale L", min: 1.0, max: 10.0, step: 1.0 },
     ],
   },
+  fptdefault: {
+    title: "129. Kramers-Moyal First-Passage Structural Default Barrier",
+    note: "Computes exact Inverse Gaussian (Wald) hitting-time density, mean a/mu, variance a*sigma^2/mu^3, Péclet number Pe = a*mu/sigma^2, exact Laplace transform solving the Kolmogorov backward ODE, and two-sided corridor splitting probability.",
+    endpoint: "/api/first-passage-default-barrier",
+    defaults: { equity_cushion_a: 4.0, erosion_drift_mu: 1.0, asset_vol_sigma: 2.0, risk_free_r: 0.25 },
+    presets: [
+      { label: "Unit Péclet Default (a=4, mu=1, sig=2)", values: { equity_cushion_a: 4.0, erosion_drift_mu: 1.0, asset_vol_sigma: 2.0, risk_free_r: 0.25 } },
+      { label: "High-Péclet Drift (a=6, mu=2, sig=1)", values: { equity_cushion_a: 6.0, erosion_drift_mu: 2.0, asset_vol_sigma: 1.0, risk_free_r: 0.50 } },
+    ],
+    controls: [
+      { key: "equity_cushion_a", label: "Barrier Distance a", min: 1.0, max: 7.0, step: 0.5 },
+      { key: "erosion_drift_mu", label: "Distress Drift mu", min: 0.25, max: 2.5, step: 0.25 },
+      { key: "asset_vol_sigma", label: "Volatility sigma", min: 0.5, max: 3.0, step: 0.25 },
+      { key: "risk_free_r", label: "Discount Rate r", min: 0.05, max: 1.0, step: 0.05 },
+    ],
+  },
+  morseflow: {
+    title: "130. Forman Discrete Morse Urban Terrain Watershed Flow",
+    note: "Constructs an explicit acyclic Forman discrete gradient vector field on 3x3 urban disk (chi=1) and periodic torus (chi=0) complexes, certifying weak & strong Morse inequalities, exact cell-matching accounting, and levee-breach cancellation persistence.",
+    endpoint: "/api/morse-terrain-watershed-flow",
+    defaults: { catchment_topology: 0, retention_depth: 2.5, levee_saddle_height: 1.5 },
+    presets: [
+      { label: "Twin-Basin Disk (c=(2,1,0), chi=1)", values: { catchment_topology: 0, retention_depth: 2.5, levee_saddle_height: 1.5 } },
+      { label: "Twin-Basin Torus (c=(2,3,1), chi=0)", values: { catchment_topology: 1, retention_depth: 2.5, levee_saddle_height: 1.5 } },
+    ],
+    controls: [
+      { key: "catchment_topology", label: "Topology (0=Disk, 1=Torus)", min: 0, max: 1, step: 1 },
+      { key: "retention_depth", label: "Basin Depth d", min: 0.25, max: 4.0, step: 0.25 },
+      { key: "levee_saddle_height", label: "Saddle Wall Height b", min: 0.5, max: 3.5, step: 0.25 },
+    ],
+  },
+  renyirisk: {
+    title: "131. Rényi Alpha-Divergence Tail-Risk Aggregation",
+    note: "Certifies exact order monotonicity D_{1/2} <= D_KL <= D_2 <= D_infty, Bhattacharyya-Hellinger and ln(1+chi^2) bridges, skew symmetry, tensor-product additivity, and strict coarse-graining Data Processing Inequality contraction.",
+    endpoint: "/api/renyi-tail-risk-aggregation",
+    defaults: { aversion_alpha: 2.0, stressed_crisis_prob: 0.4, baseline_crisis_prob: 0.1 },
+    presets: [
+      { label: "Chi-Squared Stress (a=2, D2=ln2)", values: { aversion_alpha: 2.0, stressed_crisis_prob: 0.4, baseline_crisis_prob: 0.1 } },
+      { label: "Extreme Tail Aversion (a=5.0)", values: { aversion_alpha: 5.0, stressed_crisis_prob: 0.5, baseline_crisis_prob: 0.1 } },
+    ],
+    controls: [
+      { key: "aversion_alpha", label: "Rényi Order alpha", min: 0.5, max: 6.0, step: 0.25 },
+      { key: "stressed_crisis_prob", label: "Stressed Crisis p", min: 0.10, max: 0.75, step: 0.05 },
+      { key: "baseline_crisis_prob", label: "Baseline Crisis q", min: 0.05, max: 0.40, step: 0.05 },
+    ],
+  },
+  schoolchoice: {
+    title: "132. Gale-Shapley Deferred Acceptance vs Boston School Choice",
+    note: "Contrasts Boston immediate acceptance (justified envy + strategic manipulability) against Student-Proposing and School-Proposing Deferred Acceptance (0 blocking pairs, 0 unilateral manipulation gain across all 24 misreports, and Knuth-Conway lattice polarization).",
+    endpoint: "/api/school-choice-boston-vs-da",
+    defaults: { district_mode: 0 },
+    presets: [
+      { label: "Abdulkadiroglu-Sonmez Boston Failure", values: { district_mode: 0 } },
+      { label: "Knuth-Conway Lattice Polarization", values: { district_mode: 1 } },
+    ],
+    controls: [
+      { key: "district_mode", label: "Instance Mode (0=Boston Fail, 1=Lattice)", min: 0, max: 1, step: 1 },
+    ],
+  },
+  maxplussync: {
+    title: "133. Max-Plus Tropical Eigen-Synchronization & Rail Buffers",
+    note: "Computes Karp's exact critical circuit mean lambda, idempotent normalized Kleene star B*, exact max-plus eigenvector A (x) v = lambda + v, and knock-on delay propagation across a coupled 3-station rail loop.",
+    endpoint: "/api/maxplus-rail-buffer-propagation",
+    defaults: { leg_ca_min: 6.0, initial_delay_min: 3.0, recovery_buffer_min: 1.5 },
+    presets: [
+      { label: "3-Cycle Critical (lam=5.0, residual=1.5)", values: { leg_ca_min: 6.0, initial_delay_min: 3.0, recovery_buffer_min: 1.5 } },
+      { label: "2-Cycle Express Critical (lam=4.0)", values: { leg_ca_min: 1.5, initial_delay_min: 3.0, recovery_buffer_min: 1.5 } },
+    ],
+    controls: [
+      { key: "leg_ca_min", label: "Return Leg w20 (min)", min: 1.0, max: 9.0, step: 0.5 },
+      { key: "initial_delay_min", label: "Initial Shock Delay", min: 0.5, max: 6.0, step: 0.5 },
+      { key: "recovery_buffer_min", label: "Recovery Buffer Slack", min: 0.0, max: 4.0, step: 0.5 },
+    ],
+  },
+  boltzmannh: {
+    title: "134. Kinetic Wealth Exchange Boltzmann H-Theorem",
+    note: "Integrates exact mass- and wealth-conserving discrete binary Boltzmann collisions, certifying analytical dH/dt <= 0, exact relative-entropy Lyapunov identity H(f) - H(f_eq) == D_KL(f || f_eq), and relaxation to geometric Gibbs equilibrium (8,4,2,1)/15.",
+    endpoint: "/api/kinetic-wealth-boltzmann-h",
+    defaults: { wealth_polarization: 0.6, trade_horizon_T: 6.0 },
+    presets: [
+      { label: "Polarized Relaxation (p=0.6, T=6)", values: { wealth_polarization: 0.6, trade_horizon_T: 6.0 } },
+      { label: "Strong Polarization (p=0.8, T=10)", values: { wealth_polarization: 0.8, trade_horizon_T: 10.0 } },
+    ],
+    controls: [
+      { key: "wealth_polarization", label: "Initial Polarization p", min: 0.05, max: 0.85, step: 0.05 },
+      { key: "trade_horizon_T", label: "Relaxation Horizon T", min: 1.0, max: 14.0, step: 1.0 },
+    ],
+  },
+  w2bary: {
+    title: "135. 2-Wasserstein Multimodal Travel-Time Fréchet Barycenter",
+    note: "Certifies Agueh-Carlier Bures-Wasserstein barycenter fusion vs naive Euclidean mixtures, proving the exact identity Var_mix - (sigma_bary)^2 == lambda*(1-lambda)*W2^2 == Fréchet optimal transport objective along a constant-speed geodesic.",
+    endpoint: "/api/wasserstein-multimodal-barycenter",
+    defaults: { bus_mode_share: 0.5, bus_mean_min: 8.0, bus_std_min: 3.0 },
+    presets: [
+      { label: "Midpoint Fusion (W2^2=40, Infl=10)", values: { bus_mode_share: 0.5, bus_mean_min: 8.0, bus_std_min: 3.0 } },
+      { label: "Quarter Share (lam=0.25, Infl=7.5)", values: { bus_mode_share: 0.25, bus_mean_min: 8.0, bus_std_min: 3.0 } },
+    ],
+    controls: [
+      { key: "bus_mode_share", label: "Mode Share lambda", min: 0.05, max: 0.95, step: 0.05 },
+      { key: "bus_mean_min", label: "Bus Mean Travel Time", min: 4.0, max: 14.0, step: 1.0 },
+      { key: "bus_std_min", label: "Bus Std Dispersion", min: 1.0, max: 5.0, step: 0.5 },
+    ],
+  },
+  rubinstein: {
+    title: "136. Rubinstein Alternating-Offers Subgame-Perfect Bargaining",
+    note: "Computes exact Rubinstein unique SPE shares x1* = (1-d2)/(1-d1*d2), Shaked-Sutton indifference residuals, zero-delay Pareto efficiency, 40-round backward induction convergence, and Binmore-Rubinstein-Wolinsky continuous-time asymmetric Nash limit.",
+    endpoint: "/api/rubinstein-subgame-bargaining",
+    defaults: { match_surplus_S: 10.0, firm_discount_d1: 0.8, worker_discount_d2: 0.6 },
+    presets: [
+      { label: "Asymmetric Patience (d1=0.8, d2=0.6)", values: { match_surplus_S: 10.0, firm_discount_d1: 0.8, worker_discount_d2: 0.6 } },
+      { label: "Symmetric First-Mover (d1=d2=0.8)", values: { match_surplus_S: 10.0, firm_discount_d1: 0.8, worker_discount_d2: 0.8 } },
+    ],
+    controls: [
+      { key: "firm_discount_d1", label: "Firm Patience d1", min: 0.15, max: 0.95, step: 0.05 },
+      { key: "worker_discount_d2", label: "Worker Patience d2", min: 0.15, max: 0.95, step: 0.05 },
+      { key: "match_surplus_S", label: "Total Surplus S", min: 5.0, max: 25.0, step: 5.0 },
+    ],
+  },
+  evacflow: {
+    title: "137. Urban Evacuation Edmonds-Karp Max-Flow = Min-Cut",
+    note: "Executes genuine Edmonds-Karp BFS augmenting paths on a 6-node directed evacuation corridor, certifying Ford-Fulkerson strong duality (duality gap = 0), Kirchhoff conservation, complementary slackness across the residual cut, and bridge shadow-price saturation.",
+    endpoint: "/api/urban-evacuation-maxflow-mincut",
+    defaults: { primary_bridge_cap: 4.0, north_arterial_cap: 10.0 },
+    presets: [
+      { label: "Bridge Bottleneck (cb=4 -> Cut=13)", values: { primary_bridge_cap: 4.0, north_arterial_cap: 10.0 } },
+      { label: "Saturated Upstream Cut (cb=10 -> Cut=17)", values: { primary_bridge_cap: 10.0, north_arterial_cap: 10.0 } },
+    ],
+    controls: [
+      { key: "primary_bridge_cap", label: "Primary Bridge Cap cb", min: 0.0, max: 12.0, step: 1.0 },
+      { key: "north_arterial_cap", label: "North Arterial Cap s1", min: 4.0, max: 14.0, step: 1.0 },
+    ],
+  },
+  stochres: {
+    title: "138. Benzi-McNamara-Wiesenfeld Stochastic Resonance Policy Signal",
+    note: "Audits bistable double-well Kramers escape and two-state adiabatic SNR(D), proving strict non-monotonicity peaking uniquely at exact optimal noise intensity D* = dV / 2 with universal low-noise amplification e^6 / 16 ~ 25.21x.",
+    endpoint: "/api/stochastic-resonance-policy-signal",
+    defaults: { regime_barrier_dV: 2.0, market_noise_D: 1.0 },
+    presets: [
+      { label: "Exact Optimal Resonance (D = dV/2 = 1.0)", values: { regime_barrier_dV: 2.0, market_noise_D: 1.0 } },
+      { label: "Frozen Low-Noise Regime (D = 0.30)", values: { regime_barrier_dV: 2.0, market_noise_D: 0.3 } },
+    ],
+    controls: [
+      { key: "regime_barrier_dV", label: "Barrier Height dV", min: 1.0, max: 4.0, step: 0.5 },
+      { key: "market_noise_D", label: "Ambient Noise D", min: 0.2, max: 4.0, step: 0.1 },
+    ],
+  },
+  hedgenash: {
+    title: "139. Freund-Schapire Hedge MWU & Zero-Sum Minimax Equilibrium",
+    note: "Runs coupled Multiplicative Weights Update learning on asymmetric zero-sum inspection games L = diag(1, r), certifying exact minimax saddle value V* = r/(1+r), Hoeffding O(1/sqrt(T)) regret bounds, and exact zero-sum duality gap equality.",
+    endpoint: "/api/hedge-regret-zero-sum-nash",
+    defaults: { inspection_penalty_r: 3.0, trading_rounds_T: 400 },
+    presets: [
+      { label: "Asymmetric Inspection (r=3, V*=0.75)", values: { inspection_penalty_r: 3.0, trading_rounds_T: 400 } },
+      { label: "Matching Pennies (r=1, V*=0.50)", values: { inspection_penalty_r: 1.0, trading_rounds_T: 400 } },
+    ],
+    controls: [
+      { key: "inspection_penalty_r", label: "Asymmetric Penalty r", min: 0.5, max: 4.0, step: 0.25 },
+      { key: "trading_rounds_T", label: "Learning Horizon T", min: 100, max: 1600, step: 100 },
+    ],
+  },
+  spencesig: {
+    title: "140. Spence Labor Credential Signaling & Cho-Kreps Refinement",
+    note: "Certifies Spence single-crossing separating continuum [e_min, e_max], Cho-Kreps Intuitive Criterion elimination of pooling, and the exact Pareto-inefficiency paradox threshold lambda* = 1 - theta_L/theta_H where zero-credential pooling beats Riley separation for both types.",
+    endpoint: "/api/spence-labor-credential-signaling",
+    defaults: { high_productivity: 10.0, low_productivity: 4.0, high_worker_share: 0.7 },
+    presets: [
+      { label: "Pareto Paradox (lam=0.7 > lam*=0.6)", values: { high_productivity: 10.0, low_productivity: 4.0, high_worker_share: 0.7 } },
+      { label: "Efficient Separation (lam=0.4 < 0.6)", values: { high_productivity: 10.0, low_productivity: 4.0, high_worker_share: 0.4 } },
+    ],
+    controls: [
+      { key: "high_worker_share", label: "High-Type Share lambda", min: 0.15, max: 0.90, step: 0.05 },
+      { key: "high_productivity", label: "High Productivity tH", min: 6.0, max: 16.0, step: 1.0 },
+      { key: "low_productivity", label: "Low Productivity tL", min: 2.0, max: 5.0, step: 1.0 },
+    ],
+  },
+  trafficca: {
+    title: "141. Nagel-Schreckenberg / Rule-184 Traffic Fundamental Diagram",
+    note: "Simulates exact periodic-ring cellular automaton traffic dynamics, certifying microscopic vehicle conservation, zero collisions, sharp triangular fundamental diagram J(rho) = min(v_max*rho, 1-rho), and backward jam shockwave speed -1.",
+    endpoint: "/api/nagel-schreckenberg-fundamental-diagram",
+    defaults: { road_cells_L: 60, vehicle_count_N: 15, speed_limit_vmax: 3 },
+    presets: [
+      { label: "Exact Critical Peak (N=15, vmax=3 -> J=0.75)", values: { road_cells_L: 60, vehicle_count_N: 15, speed_limit_vmax: 3 } },
+      { label: "Jammed Shockwave (N=36 -> J=0.40)", values: { road_cells_L: 60, vehicle_count_N: 36, speed_limit_vmax: 3 } },
+    ],
+    controls: [
+      { key: "vehicle_count_N", label: "Vehicles N (of 60 cells)", min: 3, max: 54, step: 3 },
+      { key: "speed_limit_vmax", label: "Speed Limit v_max", min: 1, max: 5, step: 1 },
+    ],
+  },
+  thermolen: {
+    title: "142. Jarzynski-Crooks Work Bounds & Thermodynamic Length",
+    note: "Certifies exact Gaussian Jarzynski equality, Crooks fluctuation ratio, and Sivak-Crooks geodesic lower bound W_opt = L^2 / tau vs naive linear-ramp dissipation (exact 45/32 excess work / 28.89% geodesic savings for stiffness 1 -> 4).",
+    endpoint: "/api/irreversible-transition-cost-bounds",
+    defaults: { init_tax_stiffness: 1.0, target_tax_stiffness: 4.0, transition_years_tau: 2.0 },
+    presets: [
+      { label: "Canonical Stiffness 1 -> 4 (28.9% Saved)", values: { init_tax_stiffness: 1.0, target_tax_stiffness: 4.0, transition_years_tau: 2.0 } },
+      { label: "Steep Transition 1 -> 9 (49.4% Saved)", values: { init_tax_stiffness: 1.0, target_tax_stiffness: 9.0, transition_years_tau: 2.0 } },
+    ],
+    controls: [
+      { key: "target_tax_stiffness", label: "Target Stiffness lam1", min: 2.0, max: 12.0, step: 0.5 },
+      { key: "transition_years_tau", label: "Transition Horizon tau", min: 0.5, max: 6.0, step: 0.5 },
+    ],
+  },
+  csensor: {
+    title: "143. Compressed Sensing Welch Bound & L1 Sparse Sensor Recovery",
+    note: "Contrasts exact l1 Basis Pursuit localization (0.0000 error!) against minimum-l2 pseudoinverse leakage on the 2x3 Mercedes-Benz Equiangular Tight Frame achieving the exact Welch mutual coherence bound mu = 1/2.",
+    endpoint: "/api/sparse-urban-sensor-l1-recovery",
+    defaults: { frame_coherence_c: 0.5, leak_magnitude_s: 6.0 },
+    presets: [
+      { label: "Mercedes-Benz ETF (c=0.5, Welch Tight)", values: { frame_coherence_c: 0.5, leak_magnitude_s: 6.0 } },
+      { label: "High-Coherence Deformed Frame (c=0.8)", values: { frame_coherence_c: 0.8, leak_magnitude_s: 6.0 } },
+    ],
+    controls: [
+      { key: "frame_coherence_c", label: "Frame Cosine c", min: 0.25, max: 0.85, step: 0.05 },
+      { key: "leak_magnitude_s", label: "Sparse Leak Source s", min: 2.0, max: 14.0, step: 1.0 },
+    ],
+  },
+  hotelling: {
+    title: "144. Hotelling Quadratic-Transport Linear City Differentiation",
+    note: "Certifies d'Aspremont-Gabszewicz-Thisse maximal spatial differentiation SPE (a*=0, p*=c+t, pi*=t/2) driven by strictly negative strategic derivative d(pi1)/da = -(t/6)(1+4a) < 0, yielding an exact 4.0x consumer transport Price of Anarchy over social optimum a=1/4.",
+    endpoint: "/api/hotelling-linear-city-pricing",
+    defaults: { quadratic_transport_t: 12.0, retail_cost_c: 2.0, store_inward_a: 0.0 },
+    presets: [
+      { label: "SPE Maximal Differentiation (a=0, PoA=4x)", values: { quadratic_transport_t: 12.0, retail_cost_c: 2.0, store_inward_a: 0.0 } },
+      { label: "Social Planner Optimum (a=0.25)", values: { quadratic_transport_t: 12.0, retail_cost_c: 2.0, store_inward_a: 0.25 } },
+    ],
+    controls: [
+      { key: "store_inward_a", label: "Store Inward Shift a", min: 0.0, max: 0.45, step: 0.05 },
+      { key: "quadratic_transport_t", label: "Transport Coefficient t", min: 4.0, max: 36.0, step: 4.0 },
+    ],
+  },
 };
 
 const FIBER_LABELS = ["grad","hol","ord","syn","pad","deg","fish","dev","mem","mod","prob","coh","ent","ep","alg","cont","coind"];
@@ -4756,6 +4987,343 @@ function renderRoomResult(room, data) {
           [tr.first_best_welfare, tr.second_best_welfare, tr.active_welfare, tr.info_deadweight_loss, Math.abs(tr.vcg_budget_balance)],
           Math.max(0.22, tr.first_best_welfare * 1.3), "--accent-warm"),
         `<span>Private information forces an unavoidable 5/32 efficiency loss to restore BIC/IR budget balance at delta* = 1/4.</span>`),
+    ].join("");
+  } else if (room === "fptdefault") {
+    const f = data.fpt;
+    kpi.innerHTML = [
+      kpiHTML("Mean / Mode Time", `${fmt(f.mean_tau, 2)} / ${fmt(f.mode_tau, 2)}`, `Var = ${fmt(f.var_tau, 2)}`),
+      kpiHTML("Péclet Number Pe", fmt(f.peclet_number, 3), `CV^2 = ${fmt(f.cv_squared, 3)}, Skew = ${fmt(f.skewness, 2)}`),
+      kpiHTML("Laplace Price E[e^-rT]", fmt(f.laplace_transform, 4), `Backward ODE err = ${fmtSci(f.backward_ode_err)}`),
+      kpiHTML("Early Default P(T<=E)", fmt(f.cdf_at_mean, 4), `Split p_up = ${fmt(f.splitting_prob_upper, 4)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Inverse Gaussian Hitting-Time Density f(t) & Reflection CDF", "klimax::kramers_moyal_fpt",
+        renderLineSVG(f.t_sweep, [
+          { ys: f.cdf_sweep, color: "--accent-forest" },
+          { ys: f.pdf_sweep, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "Time t (Green=Reflection CDF P(tau<=t), Warm=Wald Density f(t))" }),
+        `<span class="badge ok">First-Passage Default Certified: ${data.default_barrier_certified}</span>`),
+      cardHTML("Default Timing & Martingale Pricing Observables", "economics::first_passage_default_barrier",
+        renderBarSVG(["Mode", "Mean", "Pe", "Price", "CDF(Mean)"],
+          [f.mode_tau, f.mean_tau, f.peclet_number, f.laplace_transform, f.cdf_at_mean],
+          null, "--accent-warm"),
+        `<span>Exact Kolmogorov backward ODE & splitting residuals verified to ${fmtSci(f.backward_ode_err + f.splitting_ode_err)}.</span>`),
+    ].join("");
+  } else if (room === "morseflow") {
+    const m = data.morse;
+    kpi.innerHTML = [
+      kpiHTML("Critical Cells (c0,c1,c2)", `(${m.c0}, ${m.c1}, ${m.c2})`, `Betti = (${m.beta0}, ${m.beta1}, ${m.beta2})`),
+      kpiHTML("Euler-Morse Sum", `${m.morse_euler_sum} == ${m.euler_chi}`, `Err = ${m.euler_morse_err}`),
+      kpiHTML("Levee Breach Margin", fmt(m.cancellation_persistence, 3), m.cancellation_persistence > 0 ? "TWIN BASIN" : "SINGLE BASIN"),
+      kpiHTML("Forman Gradient", m.gradient_acyclic ? "ACYCLIC EXACT" : "CYCLE", `Matched: ${m.matched_01} + ${m.matched_12}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Morse Pair Creation & Cancellation Persistence vs Basin Depth d", "ploke::discrete_morse_forman",
+        renderLineSVG(m.d_sweep, [
+          { ys: m.crit_total_sweep, color: "--accent-forest" },
+          { ys: m.persistence_sweep, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "Basin Depth d (Green=Total Critical Cells, Warm=Cancellation Margin)" }),
+        `<span class="badge ok">Forman Morse Certified: ${data.watershed_morse_certified}</span>`),
+      cardHTML("Weak & Strong Morse Cell Decomposition", "urban::morse_terrain_watershed_flow",
+        renderBarSVG(["c0 Sinks", "c1 Saddles", "c2 Peaks", "beta0", "beta1", "beta2"],
+          [m.c0, m.c1, m.c2, m.beta0, m.beta1, m.beta2],
+          null, "--accent-forest"),
+        `<span>Exact alternating sum c0 - c1 + c2 = chi = ${m.euler_chi} preserved across all basin creations.</span>`),
+    ].join("");
+  } else if (room === "renyirisk") {
+    const ry = data.renyi;
+    kpi.innerHTML = [
+      kpiHTML("Active D_alpha(P||Q)", fmt(ry.d_alpha, 4), `alpha = ${fmt(ry.alpha, 2)}`),
+      kpiHTML("KL / Chi2 / Max Div", `${fmt(ry.d_kl, 3)} / ${fmt(ry.d_chi2_renyi, 3)} / ${fmt(ry.d_infty, 3)}`, `Monotone order holds`),
+      kpiHTML("DPI Contraction", fmt(ry.dpi_contraction, 4), `Coarse = ${fmt(ry.dpi_coarse_d_alpha, 4)}`),
+      kpiHTML("Tail Amp D_a / D_KL", `${fmt(ry.tail_amplification_ratio, 3)}x`, `Add err = ${fmtSci(ry.additivity_err)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Rényi Divergence Monotonicity & Coarse-Graining DPI across alpha", "phainein::renyi_divergence_sandwiched",
+        renderLineSVG(ry.alpha_sweep, [
+          { ys: ry.d_alpha_sweep, color: "--accent-rose" },
+          { ys: ry.coarse_sweep, color: "--accent-forest" },
+        ], { ymin: 0, xLabel: "Order alpha (Rose=Fine 3-State D_alpha, Green=Coarse DPI Bound)" }),
+        `<span class="badge ok">Rényi Tail-Risk Certified: ${data.tail_risk_certified}</span>`),
+      cardHTML("Ordered Divergence Ladder (Hellinger -> Max-Div)", "economics::renyi_tail_risk_aggregation",
+        renderBarSVG(["D_1/2", "D_KL", "D_2", "D_alpha", "D_inf"],
+          [ry.d_half, ry.d_kl, ry.d_chi2_renyi, ry.d_alpha, ry.d_infty],
+          null, "--accent-rose"),
+        `<span>Bhattacharyya, chi^2, skew-symmetry and tensor additivity errors all < 1e-12.</span>`),
+    ].join("");
+  } else if (room === "schoolchoice") {
+    const ch = data.choice;
+    kpi.innerHTML = [
+      kpiHTML("Boston Blocking Pairs", String(ch.boston_blocking_pairs), ch.boston_blocking_pairs > 0 ? "JUSTIFIED ENVY" : "None"),
+      kpiHTML("DA Blocking Pairs", `${ch.student_da_blocking_pairs} / ${ch.school_da_blocking_pairs}`, `EXACT STABLE (${ch.da_rounds} rounds)`),
+      kpiHTML("Max Manip Gain (Bos/DA)", `${ch.boston_max_manip_gain} / ${ch.student_da_max_manip_gain}`, `DA = STRATEGYPROOF`),
+      kpiHTML("Lattice Polarization", `+${ch.lattice_student_advantage} / +${ch.lattice_school_advantage}`, `Student vs School DA`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Assigned Preference Rank per Student (1 = Best Choice)", "hermeneia::gale_shapley_deferred_choice",
+        renderLineSVG(ch.student_axis, [
+          { ys: ch.boston_rank_curve, color: "--accent-rose" },
+          { ys: ch.da_rank_curve, color: "--accent-forest" },
+          { ys: ch.school_da_rank_curve, color: "--accent-slate" },
+        ], { ymin: 0.5, ymax: 3.5, xLabel: "Student ID (Rose=Boston, Green=Student-DA, Slate=School-DA)" }),
+        `<span class="badge ok">School Choice Certified: ${data.school_choice_certified}</span>`),
+      cardHTML("Stability, Manipulation & Lattice Polarization Audit", "urban::school_choice_boston_vs_da",
+        renderBarSVG(["Bos Envy", "Bos Manip", "DA Envy", "DA Manip", "Lat Adv"],
+          [ch.boston_blocking_pairs, ch.boston_max_manip_gain, ch.student_da_blocking_pairs, ch.student_da_max_manip_gain, ch.lattice_student_advantage],
+          3.0, "--accent-forest"),
+        `<span>Deferred Acceptance eliminates justified envy & strategic gaming across all 24 unilateral misreports.</span>`),
+    ].join("");
+  } else if (room === "maxplussync") {
+    const sy = data.sync;
+    kpi.innerHTML = [
+      kpiHTML("Critical Headway lam", fmt(sy.maxplus_eigenvalue, 3), `Critical ${sy.critical_circuit_len}-cycle`),
+      kpiHTML("2-Cycle / 3-Cycle Mean", `${fmt(sy.cycle2_mean, 2)} / ${fmt(sy.cycle3_mean, 2)}`, `Self dwell = ${fmt(sy.self_dwell, 1)}`),
+      kpiHTML("Buffered Knock-On", fmt(sy.buffered_residual_delay, 2), `Shock ${fmt(sy.shock_delay, 1)} - Buf ${fmt(sy.buffer_slack, 1)}`),
+      kpiHTML("Eigen & Kleene Err", fmtSci(sy.eigen_residual + sy.kleene_idempotent_err), `A (x) v == lam + v`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Tropical Eigenvalue Kink & Residual Delay vs Leg w20", "ploke::tropical_eigen_maxplus_sync",
+        renderLineSVG(sy.w20_sweep, [
+          { ys: sy.lambda_sweep, color: "--accent-forest" },
+          { ys: sy.residual_delay_sweep, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "Return Leg w20 (Green=Critical Headway lam, Warm=Residual Delay)" }),
+        `<span class="badge ok">Max-Plus Sync Certified: ${data.rail_sync_certified}</span>`),
+      cardHTML("Cycle Bottlenecks & Buffer Absorption (min)", "urban::maxplus_rail_buffer_propagation",
+        renderBarSVG(["Self", "2-Cycle", "3-Cycle", "Headway", "Residual"],
+          [sy.self_dwell, sy.cycle2_mean, sy.cycle3_mean, sy.maxplus_eigenvalue, sy.buffered_residual_delay],
+          null, "--accent-forest"),
+        `<span>Kleene star B* idempotency & eigenvector residual verified to machine zero.</span>`),
+    ].join("");
+  } else if (room === "boltzmannh") {
+    const b = data.boltzmann;
+    kpi.innerHTML = [
+      kpiHTML("H(0) -> H(T) -> H_eq", `${fmt(b.H_init, 3)} -> ${fmt(b.H_final, 3)}`, `H_gibbs = ${fmt(b.H_gibbs, 3)}`),
+      kpiHTML("Initial Dissipation dH/dt", fmt(b.dH_dt_init, 4), `Strict <= 0 H-Theorem`),
+      kpiHTML("KL Decay D_KL(f||eq)", `${fmt(b.kl_init, 4)} -> ${fmt(b.kl_final, 4)}`, `Lyapunov err = ${fmtSci(b.kl_lyapunov_err)}`),
+      kpiHTML("Mass / Wealth Drift", fmtSci(b.mass_conservation_err + b.energy_conservation_err), `U = ${fmt(b.mean_energy_U, 4)} (11/15)`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Boltzmann H(t) & Relative Entropy D_KL(f(t) || f_gibbs) Decay", "klimax::boltzmann_kinetic_h_theorem",
+        renderLineSVG(b.t_sweep, [
+          { ys: b.kl_sweep, color: "--accent-warm" },
+          { ys: b.H_sweep, color: "--accent-forest" },
+        ], { xLabel: "Time t (Warm=KL Lyapunov Distance >= 0, Green=Boltzmann H(t))" }),
+        `<span class="badge ok">Boltzmann H-Theorem Certified: ${data.kinetic_wealth_certified}</span>`),
+      cardHTML("Entropy Production & Conservation Audit", "economics::kinetic_wealth_boltzmann_h",
+        renderBarSVG(["KL(0)", "KL(T)", "Entropy Gain", "|dH/dt(0)|"],
+          [b.kl_init, b.kl_final, b.entropy_production_gain, Math.abs(b.dH_dt_init)],
+          null, "--accent-warm"),
+        `<span>Detailed balance holds identically at geometric Gibbs wealth (8,4,2,1)/15.</span>`),
+    ].join("");
+  } else if (room === "w2bary") {
+    const by = data.bary;
+    kpi.innerHTML = [
+      kpiHTML("W2 Barycenter (m*, s*)", `(${fmt(by.bary_mean, 2)}, ${fmt(by.bary_std, 2)})`, `Var = ${fmt(by.bary_var, 2)}`),
+      kpiHTML("Mixture Std vs Bary Std", `${fmt(by.mixture_std, 2)} vs ${fmt(by.bary_std, 2)}`, `Mix Var = ${fmt(by.mixture_var, 2)}`),
+      kpiHTML("Variance Inflation == F", fmt(by.variance_inflation, 3), `Fréchet = ${fmt(by.frechet_objective, 3)}`),
+      kpiHTML("Identity & Geodesic Err", fmtSci(by.inflation_identity_err + by.geodesic_speed_err), `W2 = ${fmt(by.w2_distance, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Sharp W2 Barycenter Std vs Blurred Mixture Std across lambda", "phainein::sinkhorn_barycenter_wasserstein",
+        renderLineSVG(by.lam_sweep, [
+          { ys: by.mix_std_sweep, color: "--accent-rose" },
+          { ys: by.bary_std_sweep, color: "--accent-forest" },
+        ], { ymin: 0, xLabel: "Mode Share lambda (Rose=Blurred Mixture Std, Green=W2 Geodesic Std)" }),
+        `<span class="badge ok">W2 Barycenter Certified: ${data.multimodal_barycenter_certified}</span>`),
+      cardHTML("Variance Blurring vs Exact Fréchet Transport Objective", "urban::wasserstein_multimodal_barycenter",
+        renderBarSVG(["Bary Var", "Mix Var", "Inflation", "Fréchet Obj"],
+          [by.bary_var, by.mixture_var, by.variance_inflation, by.frechet_objective],
+          null, "--accent-rose"),
+        `<span>Exact identity: Var_mix - (s*)^2 == lam*(1-lam)*W2^2 == Fréchet objective.</span>`),
+    ].join("");
+  } else if (room === "rubinstein") {
+    const bg = data.barg;
+    kpi.innerHTML = [
+      kpiHTML("SPE Split (x1*, x2*)", `${fmt(bg.spe_x1, 3)} / ${fmt(bg.spe_x2, 3)}`, `S = ${fmt(bg.surplus_S, 1)}, 0 delay`),
+      kpiHTML("BRW Nash Limit x1", fmt(bg.brw_nash_x1, 3), `d1=${fmt(bg.delta1, 2)}, d2=${fmt(bg.delta2, 2)}`),
+      kpiHTML("First-Mover Premium", fmt(bg.first_mover_gap, 3), `Odd y1 = ${fmt(bg.odd_y1, 3)}`),
+      kpiHTML("Indiff & T=40 Conv Err", fmtSci(bg.p1_indiff_err + bg.p2_indiff_err + bg.finite_conv_err), `Eff err = ${fmtSci(bg.efficiency_err)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Rubinstein SPE Share x1* vs BRW Nash Limit across Patience d1", "hermeneia::rubinstein_alternating_bargaining",
+        renderLineSVG(bg.d1_sweep, [
+          { ys: bg.x1_sweep, color: "--accent-forest" },
+          { ys: bg.nash_sweep, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "Firm Discount d1 (Green=Discrete SPE x1*, Warm=Continuous Nash)" }),
+        `<span class="badge ok">Rubinstein SPE Certified: ${data.bargaining_certified}</span>`),
+      cardHTML("Equilibrium Shares, Odd-Round Proposals & Nash Benchmark", "economics::rubinstein_subgame_bargaining",
+        renderBarSVG(["SPE x1*", "SPE x2*", "Odd y1*", "Odd y2*", "BRW x1"],
+          [bg.spe_x1, bg.spe_x2, bg.odd_y1, bg.odd_y2, bg.brw_nash_x1],
+          null, "--accent-forest"),
+        `<span>Shaked-Sutton indifference & immediate t=0 efficiency hold to machine precision.</span>`),
+    ].join("");
+  } else if (room === "evacflow") {
+    const nw = data.network;
+    kpi.innerHTML = [
+      kpiHTML("Max-Flow == Min-Cut", `${fmt(nw.max_flow, 2)} == ${fmt(nw.min_cut_cap, 2)}`, `Gap = ${fmtSci(nw.duality_gap)}`),
+      kpiHTML("Bridge Shadow Price", fmt(nw.bridge_shadow_price, 2), nw.bridge_is_binding ? "BRIDGE BINDING" : "UPSTREAM SATURATED"),
+      kpiHTML("Residual Cut Size |S|", `${nw.cut_size_S} / 6 nodes`, `${nw.augmenting_paths} EK BFS paths`),
+      kpiHTML("Kirchhoff & Slack Err", fmtSci(nw.max_conservation_err + nw.comp_slackness_err), `Exact analytic = ${fmt(nw.analytic_formula, 1)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Max-Flow = Min-Cut Saturation Kink across Bridge Capacity cb", "ploke::graph_cut_maxflow_mincut",
+        renderLineSVG(nw.cb_sweep, [
+          { ys: nw.flow_sweep, color: "--accent-forest" },
+          { ys: nw.cut_sweep, color: "--accent-warm" },
+        ], { ymin: 0, xLabel: "Bridge Capacity cb (Coincident Max-Flow & Min-Cut saturate at cb*=s1-2)" }),
+        `<span class="badge ok">Max-Flow Min-Cut Certified: ${data.evacuation_certified}</span>`),
+      cardHTML("Active Evacuation Capacity & Cut Regime", "urban::urban_evacuation_maxflow_mincut",
+        renderBarSVG(["Bridge cb", "Max-Flow", "Min-Cut", "Analytic", "Shadow*10"],
+          [nw.bridge_cb, nw.max_flow, nw.min_cut_cap, nw.analytic_formula, nw.bridge_shadow_price * 10.0],
+          null, "--accent-forest"),
+        `<span>Ford-Fulkerson strong duality and complementary slackness certified across residual cut (S, T).</span>`),
+    ].join("");
+  } else if (room === "stochres") {
+    const sr = data.sr;
+    kpi.innerHTML = [
+      kpiHTML("Optimal Noise D* = dV/2", fmt(sr.optimal_noise_D_star, 3), `Active D = ${fmt(sr.active_noise_D, 2)}`),
+      kpiHTML("Active vs Peak SNR", `${fmt(sr.snr_active, 4)} / ${fmt(sr.snr_peak, 4)}`, `Eff = ${fmt(sr.snr_efficiency_ratio * 100, 1)}%`),
+      kpiHTML("Low / High Noise Gain", `${fmt(sr.resonance_gain_vs_low, 2)}x / ${fmt(sr.resonance_gain_vs_high, 2)}x`, `Universal e^6/16`),
+      kpiHTML("Peak Stationarity Err", fmtSci(sr.stationarity_err), `d2 ln SNR = ${fmt(sr.log_concavity_at_peak, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Stochastic Resonance Bell Curve SNR(D) & Kramers Rate r_K(D)", "klimax::stochastic_resonance_kramers",
+        renderLineSVG(sr.D_sweep, [
+          { ys: sr.snr_sweep, color: "--accent-rose" },
+          { ys: sr.kramers_sweep, color: "--accent-slate" },
+        ], { ymin: 0, vline: sr.optimal_noise_D_star, xLabel: "Noise D (Rose=SNR peaks at exact D*=dV/2, Slate=Kramers Rate)" }),
+        `<span class="badge ok">Stochastic Resonance Certified: ${data.policy_resonance_certified}</span>`),
+      cardHTML("Resonance SNR Across Noise Regimes (Low / Opt / Active / High)", "economics::stochastic_resonance_policy_signal",
+        renderBarSVG(["Low D*/4", "Peak D*", "Active D", "High 4D*"],
+          [sr.snr_low_noise, sr.snr_peak, sr.snr_active, sr.snr_high_noise],
+          null, "--accent-rose"),
+        `<span>Both too little and too much noise suppress detection; intermediate D* = dV/2 maximizes SNR.</span>`),
+    ].join("");
+  } else if (room === "hedgenash") {
+    const m = data.mwu;
+    kpi.innerHTML = [
+      kpiHTML("Exact Minimax V*", fmt(m.minimax_value, 4), `p* = ${fmt(m.nash_p0_star, 4)}, Saddle err = ${fmtSci(m.saddle_err)}`),
+      kpiHTML("Empirical Nash Gap", fmt(m.nash_duality_gap, 4), `Bound = ${fmt(2 * m.theoretical_regret_bound, 4)}`),
+      kpiHTML("Avg Regret (Row / Col)", `${fmt(m.avg_regret_row, 4)} / ${fmt(m.avg_regret_col, 4)}`, `T = ${m.horizon_T}`),
+      kpiHTML("Gap-Regret Identity Err", fmtSci(m.gap_regret_slack), `p_bar = ${fmt(m.emp_p0_bar, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Hedge MWU Zero-Sum Duality Gap Decay vs O(1/sqrt(T)) Bound", "phainein::matrix_multiplicative_weights",
+        renderLineSVG(m.t_sweep, [
+          { ys: m.bound_sweep, color: "--accent-slate" },
+          { ys: m.gap_sweep, color: "--accent-forest" },
+        ], { ymin: 0, xLabel: "Round t (Slate=Theoretical 2*Regret Bound, Green=Empirical Nash Gap)" }),
+        `<span class="badge ok">Hedge Minimax Certified: ${data.hedge_nash_certified}</span>`),
+      cardHTML("Minimax Payoff, Empirical Play & Regret Decomposition", "economics::hedge_regret_zero_sum_nash",
+        renderBarSVG(["V* Exact", "Emp Val", "Nash Gap", "Row Reg", "Col Reg"],
+          [m.minimax_value, m.emp_game_val, m.nash_duality_gap, m.avg_regret_row, m.avg_regret_col],
+          null, "--accent-forest"),
+        `<span>Freund-Schapire theorem certified: empirical duality gap equals exact sum of average regrets.</span>`),
+    ].join("");
+  } else if (room === "spencesig") {
+    const sp = data.spence;
+    kpi.innerHTML = [
+      kpiHTML("Riley Band [e_min, e_max]", `[${fmt(sp.e_min_riley, 1)}, ${fmt(sp.e_max_sep, 1)}]`, `Width = ${fmt(sp.sep_interval_width, 1)}`),
+      kpiHTML("Pooling vs Riley u_H", `${fmt(sp.w_pool, 2)} vs ${fmt(sp.u_H_riley, 2)}`, sp.pooling_pareto_dominates ? "PARETO PARADOX!" : "Sep Preferred"),
+      kpiHTML("Threshold lam* = 1-tL/tH", fmt(sp.pareto_threshold_lam, 3), `Active lam = ${fmt(sp.high_share_lam, 2)}`),
+      kpiHTML("Signaling DWL Waste", fmt(sp.signaling_dwl, 3), `Cho-Kreps breaks pool: ${sp.cho_kreps_breaks_pooling}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Pooling Wage vs Riley Separating Utility across High-Type Share", "hermeneia::spence_signaling_separating",
+        renderLineSVG(sp.lam_sweep, [
+          { ys: sp.w_pool_sweep, color: "--accent-warm" },
+          { ys: sp.u_riley_sweep, color: "--accent-forest" },
+        ], { vline: sp.pareto_threshold_lam, xLabel: "High Share lambda (Warm=Pooling Wage crosses Green=Riley u_H at lam*)" }),
+        `<span class="badge ok">Spence Cho-Kreps Certified: ${data.signaling_certified}</span>`),
+      cardHTML("Equilibrium Wages, Net Utilities & Deadweight Waste", "economics::spence_labor_credential_signaling",
+        renderBarSVG(["w_pool", "u_H Riley", "u_L Riley", "DWL Waste"],
+          [sp.w_pool, sp.u_H_riley, sp.u_L_riley, sp.signaling_dwl],
+          null, "--accent-warm"),
+        `<span>Above lam* = ${fmt(sp.pareto_threshold_lam, 2)}, Cho-Kreps destroys pooling even though both types strictly prefer it.</span>`),
+    ].join("");
+  } else if (room === "trafficca") {
+    const ca = data.ca;
+    kpi.innerHTML = [
+      kpiHTML("Density vs Critical rho_c", `${fmt(ca.density_rho, 3)} / ${fmt(ca.critical_rho_c, 3)}`, ca.jammed_phase ? "JAMMED PHASE" : "FREE FLOW"),
+      kpiHTML("Sim vs Exact Flux J", `${fmt(ca.simulated_flux_J, 4)} / ${fmt(ca.analytic_flux_J, 4)}`, `Err = ${fmtSci(ca.flux_diagram_err)}`),
+      kpiHTML("Peak Capacity J_max", fmt(ca.max_capacity_J, 4), `Util = ${fmt(ca.capacity_utilization * 100, 1)}%`),
+      kpiHTML("Mean Speed / Wave c", `${fmt(ca.mean_velocity, 2)} / ${fmt(ca.wave_speed, 1)}`, `Mass err = ${ca.mass_conservation_err}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Triangular Traffic Fundamental Diagram J(rho) & Velocity v(rho)", "ploke::cellular_automata_conservation",
+        renderLineSVG(ca.rho_sweep, [
+          { ys: ca.flux_sweep, color: "--accent-forest" },
+          { ys: ca.velocity_sweep, color: "--accent-warm" },
+        ], { ymin: 0, vline: ca.critical_rho_c, xLabel: "Density rho (Green=Triangular Flux J(rho), Warm=Speed v(rho))" }),
+        `<span class="badge ok">Traffic CA Certified: ${data.traffic_ca_certified}</span>`),
+      cardHTML("Microscopic CA Observables & Shockwave Sign", "urban::nagel_schreckenberg_fundamental_diagram",
+        renderBarSVG(["Flux J", "J_max", "Speed v", "Wave c"],
+          [ca.simulated_flux_J, ca.max_capacity_J, ca.mean_velocity, ca.wave_speed],
+          null, "--accent-forest"),
+        `<span>Discrete cellular automaton matches exact triangular diagram min(v_max*rho, 1-rho) to 0.0000.</span>`),
+    ].join("");
+  } else if (room === "thermolen") {
+    const jc = data.jc;
+    kpi.innerHTML = [
+      kpiHTML("Thermo Length L", fmt(jc.thermo_length_L, 4), `lam: ${fmt(jc.lam0, 1)} -> ${fmt(jc.lam1, 1)}`),
+      kpiHTML("Optimal vs Linear Work", `${fmt(jc.w_diss_optimal, 4)} / ${fmt(jc.w_diss_linear, 4)}`, `Ratio = ${fmt(jc.linear_over_opt_ratio, 3)}x`),
+      kpiHTML("Geodesic Cost Saved", `${fmt(jc.geodesic_savings_frac * 100, 2)}%`, `P(W < dF) = ${fmt(jc.second_law_viol_prob, 3)}`),
+      kpiHTML("Jarz & Crooks Err", fmtSci(jc.jarzynski_lhs_err + jc.crooks_symmetry_err), `Var(W) = ${fmt(jc.work_variance_opt, 3)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Geodesic Optimal vs Linear-Ramp Dissipation across Duration tau", "klimax::jarzynski_crooks_work_bounds",
+        renderLineSVG(jc.tau_sweep, [
+          { ys: jc.w_lin_sweep, color: "--accent-rose" },
+          { ys: jc.w_opt_sweep, color: "--accent-forest" },
+        ], { ymin: 0, xLabel: "Transition Duration tau (Rose=Naive Linear Ramp, Green=Geodesic L^2/tau)" }),
+        `<span class="badge ok">Jarzynski Length Certified: ${data.transition_bounds_certified}</span>`),
+      cardHTML("Work Dissipation Bounds & Variance (FDT)", "economics::irreversible_transition_cost_bounds",
+        renderBarSVG(["W_opt", "W_linear", "Saved", "Var(W)"],
+          [jc.w_diss_optimal, jc.w_diss_linear, jc.w_diss_linear - jc.w_diss_optimal, jc.work_variance_opt],
+          null, "--accent-rose"),
+        `<span>Sivak-Crooks geodesic pacing strictly beats linear ramps for every transition lam1 > lam0.</span>`),
+    ].join("");
+  } else if (room === "csensor") {
+    const cs = data.cs;
+    kpi.innerHTML = [
+      kpiHTML("L1 vs L2 Recovery Err", `${fmtSci(cs.l1_recovery_err)} / ${fmt(cs.l2_recovery_err, 3)}`, `EXACT L1 RECOVERY`),
+      kpiHTML("Coherence mu vs Welch", `${fmt(cs.mutual_coherence_mu, 3)} / ${fmt(cs.welch_lower_bound, 3)}`, `ETF err = ${fmtSci(cs.tight_frame_err)}`),
+      kpiHTML("Nullspace Ratio (NSP)", fmt(cs.nullspace_ratio, 3), cs.nsp_certified ? "STRICT < 1 (EXACT)" : "FAIL"),
+      kpiHTML("L2 False-Alarm Leakage", fmt(cs.l2_false_alarm_leakage, 3), `L1 margin = ${fmt(cs.l1_vertex_margin, 2)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("L2 Leakage Error & Mutual Coherence across Frame Cosine c", "phainein::compressed_sensing_rip_l1",
+        renderLineSVG(cs.c_sweep, [
+          { ys: cs.l2_err_sweep, color: "--accent-rose" },
+          { ys: cs.mu_sweep, color: "--accent-slate" },
+        ], { ymin: 0, vline: 0.5, xLabel: "Frame Cosine c (Rose=L2 Leakage Err, Slate=Coherence hits Welch 0.5)" }),
+        `<span class="badge ok">Compressed Sensing Certified: ${data.sensor_recovery_certified}</span>`),
+      cardHTML("Exact L1 Basis Pursuit vs Naive L2 Pseudoinverse Error", "urban::sparse_urban_sensor_l1_recovery",
+        renderBarSVG(["L1 Err", "L2 Err", "False Leak", "L1 Margin"],
+          [cs.l1_recovery_err, cs.l2_recovery_err, cs.l2_false_alarm_leakage, cs.l1_vertex_margin],
+          null, "--accent-forest"),
+        `<span>2 sensors recover 3-district sparse leaks with 0.0000 L1 error while L2 smears false alarms.</span>`),
+    ].join("");
+  } else if (room === "hotelling") {
+    const h = data.hotelling;
+    kpi.innerHTML = [
+      kpiHTML("Active Price / Profit", `${fmt(h.active_price, 2)} / ${fmt(h.active_profit, 2)}`, `SPE: p=${fmt(h.spe_price, 1)}, pi=${fmt(h.spe_profit, 1)}`),
+      kpiHTML("Strategic d(pi1)/da", fmt(h.strategic_loc_deriv, 3), `STRICT < 0 => MAX DIFF`),
+      kpiHTML("Transport PoA Ratio", `${fmt(h.transport_poa_ratio, 2)}x`, `T(0)/T(1/4) == EXACT 4.0`),
+      kpiHTML("Active vs Social T(a)", `${fmt(h.active_transport_cost, 3)} / ${fmt(h.social_min_transport, 3)}`, `Quad err = ${fmtSci(h.transport_quad_err)}`),
+    ].join("");
+    grid.innerHTML = [
+      cardHTML("Firm Profit pi(a) vs Consumer Transport Cost T(a) across Shift a", "hermeneia::hotelling_spatial_differentiation",
+        renderLineSVG(h.a_sweep, [
+          { ys: h.profit_sweep, color: "--accent-forest" },
+          { ys: h.transport_sweep, color: "--accent-warm" },
+        ], { ymin: 0, vline: 0.25, xLabel: "Inward Shift a (Green=Profit peaks at a=0, Warm=Transport min at a=0.25)" }),
+        `<span class="badge ok">Hotelling Spatial Certified: ${data.hotelling_city_certified}</span>`),
+      cardHTML("Maximal Differentiation SPE vs Social Planner Cost & Derivative", "urban::hotelling_linear_city_pricing",
+        renderBarSVG(["SPE pi*", "Act pi", "T_eq", "T_soc", "d(pi)/da"],
+          [h.spe_profit, h.active_profit, h.spe_transport_cost, h.social_min_transport, h.strategic_loc_deriv],
+          null, "--accent-warm"),
+        `<span>Quadratic transport drives stores to endpoints (0, 1), quadrupling social travel costs.</span>`),
     ].join("");
   }
 }

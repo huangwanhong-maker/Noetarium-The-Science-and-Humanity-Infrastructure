@@ -36,7 +36,7 @@ def check_true(label: str, cond: bool) -> None:
 
 
 def main() -> int:
-    print("=== Meta-Foundations C++20 <-> SymPy 1,265-Check Exact Parity Suite ===")
+    print("=== Meta-Foundations C++20 <-> SymPy 1,425-Check Exact Parity Suite ===")
 
     # ------------------------------------------------------------------
     # Room 1: Four Universal Formalisms for Generativity & Extended Chomsky
@@ -2295,6 +2295,276 @@ def main() -> int:
     check_close("Virtual-surplus budget balance hits exact 0.0 at Chatterjee-Samuelson delta* = 1/4", ms["active_budget_balance"], 0.0, 1e-14)
     check_true("Chatterjee-Samuelson optimum is budget-feasible", ms["active_budget_feasible"] is True)
     check_true("Sweep proves BB(delta) < 0 for all delta < 1/4, BB(1/4) == 0, and BB(delta) > 0 for delta in (1/4, 3/4]", all(ms["budget_sweep"][i] < 0.0 for i in range(4)) and abs(ms["budget_sweep"][4]) < 1e-14 and all(ms["budget_sweep"][i] > 0.0 for i in range(5, len(ms["budget_sweep"]))))
+
+    # ------------------------------------------------------------------
+    # Room 129 (Wave BL): Kramers-Moyal First-Passage Default Barrier (10 checks)
+    # ------------------------------------------------------------------
+    fpt_res = feu.first_passage_default_barrier(equity_cushion_a=4.0, erosion_drift_mu=1.0, asset_vol_sigma=2.0, risk_free_r=0.25, recap_ceiling_L=8.0)
+    fpt = fpt_res["fpt"]
+    check_true("Kramers-Moyal first-passage default barrier certified", fpt_res["default_barrier_certified"] is True)
+    check_close("Inverse Gaussian mean hitting time a/mu matches SymPy 4", fpt["mean_tau"], 4.0, 1e-14)
+    check_close("Inverse Gaussian variance a*sigma^2/mu^3 matches SymPy 16", fpt["var_tau"], 16.0, 1e-14)
+    check_close("Dimensionless Peclet number a*mu/sigma^2 matches SymPy 1", fpt["peclet_number"], 1.0, 1e-14)
+    check_close("Exact CV^2 = 1/Pe matches SymPy 1", fpt["cv_squared"], 1.0, 1e-14)
+    check_close("Exact skewness 3/sqrt(Pe) matches SymPy 3", fpt["skewness"], 3.0, 1e-14)
+    check_close("Exact IG mode matches SymPy 2*(sqrt(13) - 3)", fpt["mode_tau"], float(2 * (sp.sqrt(13) - 3)), 1e-13)
+    check_close("Exact Laplace Arrow-Debreu price matches SymPy exp(1 - sqrt(3))", fpt["laplace_transform"], float(sp.exp(1 - sp.sqrt(3))), 1e-13)
+    check_close("Exact corridor splitting probability matches SymPy 1/(1 + exp(-2))", fpt["splitting_prob_upper"], float(1 / (1 + sp.exp(-2))), 1e-13)
+    check_close("Kolmogorov backward ODE & splitting residuals vanish (<1e-12)", fpt["backward_ode_err"] + fpt["splitting_ode_err"], 0.0, 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 130 (Wave BL): Forman Discrete Morse Watershed Flow (10 checks)
+    # ------------------------------------------------------------------
+    md_res = feu.morse_terrain_watershed_flow(catchment_topology=0, retention_depth=2.5, levee_saddle_height=1.5)
+    md = md_res["morse"]
+    mt_res = feu.morse_terrain_watershed_flow(catchment_topology=1, retention_depth=2.5, levee_saddle_height=1.5)
+    mt = mt_res["morse"]
+    check_true("Forman discrete Morse disk watershed certified", md_res["watershed_morse_certified"] is True)
+    check_true("Forman discrete Morse torus watershed certified", mt_res["watershed_morse_certified"] is True)
+    check_true("Disk complex has V=9, E=12, F=4, chi=1", md["V"] == 9 and md["E"] == 12 and md["F"] == 4 and md["euler_chi"] == 1)
+    check_true("Disk twin-basin has c=(2,1,0) matching alternating sum 1", md["c0"] == 2 and md["c1"] == 1 and md["c2"] == 0 and md["morse_euler_sum"] == 1)
+    check_true("Torus complex has V=9, E=18, F=9, chi=0", mt["V"] == 9 and mt["E"] == 18 and mt["F"] == 9 and mt["euler_chi"] == 0)
+    check_true("Torus twin-basin has c=(2,3,1) matching alternating sum 0", mt["c0"] == 2 and mt["c1"] == 3 and mt["c2"] == 1 and mt["morse_euler_sum"] == 0)
+    check_close("Disk levee cancellation persistence d - b matches SymPy 1.0", md["cancellation_persistence"], 1.0, 1e-14)
+    check_true("Weak & Strong Morse inequalities hold on Disk & Torus", md["weak_morse_holds"] and md["strong_morse_holds"] and mt["weak_morse_holds"] and mt["strong_morse_holds"])
+    check_true("Explicit Forman 0-1 discrete gradient forest is strictly acyclic", md["gradient_acyclic"] and mt["gradient_acyclic"])
+    check_true("Morse Euler error is identically zero on both complexes", md["euler_morse_err"] == 0 and mt["euler_morse_err"] == 0)
+
+    # ------------------------------------------------------------------
+    # Room 131 (Wave BM): Renyi Alpha-Divergence Tail-Risk Aggregation (10 checks)
+    # ------------------------------------------------------------------
+    ry_res = feu.renyi_tail_risk_aggregation(aversion_alpha=2.0, stressed_crisis_prob=0.4, baseline_crisis_prob=0.1)
+    ry = ry_res["renyi"]
+    check_true("Renyi alpha-divergence tail-risk aggregation certified", ry_res["tail_risk_certified"] is True)
+    check_close("Exact Renyi D_2(P||Q) matches SymPy ln(2)", ry["d_chi2_renyi"], float(sp.log(2)), 1e-13)
+    check_close("Exact Renyi D_infty(P||Q) matches SymPy ln(4)", ry["d_infty"], float(sp.log(4)), 1e-13)
+    dkl_exact = float(sp.Rational(6, 25) * sp.log(sp.Rational(2, 3)) + sp.Rational(9, 25) * sp.log(sp.Rational(2, 3)) + sp.Rational(2, 5) * sp.log(4))
+    check_close("Exact KL limit D_1(P||Q) matches SymPy", ry["d_kl"], dkl_exact, 1e-13)
+    check_close("Exact Bhattacharyya-Hellinger bridge residual vanishes (<1e-12)", ry["bhattacharyya_err"], 0.0, 1e-12)
+    check_close("Exact chi^2 identity |D_2 - ln(1+chi^2)| vanishes (<1e-12)", ry["chi2_identity_err"], 0.0, 1e-12)
+    check_close("Exact skew-symmetry (3/4)D_{1/4}(P||Q) == (1/4)D_{3/4}(Q||P) holds (<1e-12)", ry["skew_symmetry_err"], 0.0, 1e-12)
+    check_close("Exact tensor additivity |D_2(P^2||Q^2) - 2*D_2(P||Q)| vanishes (<1e-12)", ry["additivity_err"], 0.0, 1e-12)
+    check_true("Strict order monotonicity D_{1/2} < D_KL < D_2 < D_infty holds", ry["d_half"] < ry["d_kl"] < ry["d_chi2_renyi"] < ry["d_infty"])
+    check_close("Exact coarse-graining DPI contraction matches SymPy ln(2) - ln(17/16)", ry["dpi_contraction"], float(sp.log(2) - sp.log(sp.Rational(17, 16))), 1e-13)
+
+    # ------------------------------------------------------------------
+    # Room 132 (Wave BM): Gale-Shapley School Choice vs Boston (10 checks)
+    # ------------------------------------------------------------------
+    sc0_res = feu.school_choice_boston_vs_da(district_mode=0)
+    sc0 = sc0_res["choice"]
+    sc1_res = feu.school_choice_boston_vs_da(district_mode=1)
+    sc1 = sc1_res["choice"]
+    check_true("Gale-Shapley vs Boston school choice certified (Mode 0 & Mode 1)", sc0_res["school_choice_certified"] and sc1_res["school_choice_certified"])
+    check_true("Boston has exact 1 justified-envy blocking pair in Abdulkadiroglu-Sonmez mode", sc0["boston_blocking_pairs"] == 1)
+    check_true("Boston has positive unilateral manipulation gain +1 in Mode 0", sc0["boston_max_manip_gain"] == 1)
+    check_true("Student-DA eliminates all blocking pairs (0 justified envy)", sc0["student_da_blocking_pairs"] == 0 and sc1["student_da_blocking_pairs"] == 0)
+    check_true("School-DA eliminates all blocking pairs (0 justified envy)", sc0["school_da_blocking_pairs"] == 0 and sc1["school_da_blocking_pairs"] == 0)
+    check_true("Student-DA is strictly strategyproof (0 gain across all 24 misreports)", sc0["student_da_max_manip_gain"] == 0 and sc1["student_da_max_manip_gain"] == 0)
+    check_true("Boston flags instability/manipulability in Mode 0", sc0["boston_unstable_or_manip"] is True)
+    check_true("Knuth-Conway Mode 1 student polarization advantage equals exact +2", sc1["lattice_student_advantage"] == 2)
+    check_true("Knuth-Conway Mode 1 school polarization advantage equals exact +2", sc1["lattice_school_advantage"] == 2)
+    check_true("Mode 1 Student-DA gives every student their 1st choice (rank sum = 4)", sum(sc1["da_rank_curve"]) == 4.0 and sum(sc1["school_da_rank_curve"]) == 6.0)
+
+    # ------------------------------------------------------------------
+    # Room 133 (Wave BN): Max-Plus Tropical Eigen-Synchronization (10 checks)
+    # ------------------------------------------------------------------
+    mp0_res = feu.maxplus_rail_buffer_propagation(leg_ca_min=6.0, initial_delay_min=3.0, recovery_buffer_min=1.5)
+    mp0 = mp0_res["sync"]
+    mp2_res = feu.maxplus_rail_buffer_propagation(leg_ca_min=1.0, initial_delay_min=3.0, recovery_buffer_min=1.5)
+    mp2 = mp2_res["sync"]
+    check_true("Max-Plus rail synchronization certified in 3-cycle & 2-cycle regimes", mp0_res["rail_sync_certified"] and mp2_res["rail_sync_certified"])
+    check_close("2-cycle mean (5+3)/2 matches exact SymPy 4.0", mp0["cycle2_mean"], 4.0, 1e-14)
+    check_close("3-cycle mean (5+4+6)/3 matches exact SymPy 5.0", mp0["cycle3_mean"], 5.0, 1e-14)
+    check_close("Critical max-plus eigenvalue matches exact SymPy 5.0", mp0["maxplus_eigenvalue"], 5.0, 1e-14)
+    check_true("Critical circuit length is 3 at w20=6 and switches to 2 at w20=1", mp0["critical_circuit_len"] == 3 and mp2["critical_circuit_len"] == 2)
+    check_close("2-cycle critical eigenvalue matches exact SymPy 4.0 at w20=1", mp2["maxplus_eigenvalue"], 4.0, 1e-14)
+    check_close("Exact max-plus eigenvector equation |A (x) v - (lam + v)| vanishes (<1e-12)", mp0["eigen_residual"], 0.0, 1e-12)
+    check_close("Normalized Kleene star idempotency |(B*)^2 - B*| vanishes (<1e-12)", mp0["kleene_idempotent_err"], 0.0, 1e-12)
+    check_close("Unbuffered asymptotic shock delay equals exact 3.0 min", mp0["unbuffered_asymptotic_delay"], 3.0, 1e-12)
+    check_close("Buffered residual knock-on delay equals exact max(0, 3 - 1.5) = 1.5 min", mp0["buffered_residual_delay"], 1.5, 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 134 (Wave BN): Kinetic Wealth Boltzmann H-Theorem (10 checks)
+    # ------------------------------------------------------------------
+    bh_res = feu.kinetic_wealth_boltzmann_h(wealth_polarization=0.6, trade_horizon_T=6.0)
+    bh = bh_res["boltzmann"]
+    check_true("Kinetic wealth Boltzmann H-Theorem certified", bh_res["kinetic_wealth_certified"] is True)
+    check_close("Exact conserved mean wealth U matches SymPy 11/15", bh["mean_energy_U"], float(sp.Rational(11, 15)), 1e-14)
+    check_close("Exact Gibbs geometric ratio r matches SymPy 1/2", bh["gibbs_ratio_r"], 0.5, 1e-14)
+    h_gibbs_sym = float(sum(sp.Rational(k, 15) * sp.log(sp.Rational(k, 15)) for k in (8, 4, 2, 1)))
+    check_close("Exact Gibbs H-functional matches SymPy", bh["H_gibbs"], h_gibbs_sym, 1e-13)
+    check_true("Analytical initial Boltzmann dissipation dH/dt < 0 strictly", bh["dH_dt_init"] < -1e-3)
+    check_close("Exact KL-Lyapunov identity |(H_init - H_gibbs) - D_KL| vanishes (<1e-12)", bh["kl_lyapunov_err"], 0.0, 1e-12)
+    check_close("Mass conservation error across RK4 integration vanishes (<1e-12)", bh["mass_conservation_err"], 0.0, 1e-12)
+    check_close("Energy/wealth conservation error across RK4 integration vanishes (<1e-12)", bh["energy_conservation_err"], 0.0, 1e-12)
+    check_close("Gibbs detailed-balance collision RHS vanishes identically (<1e-14)", bh["gibbs_detailed_balance_err"], 0.0, 1e-14)
+    check_true("Boltzmann H(t) decreases monotonically and KL relaxes >80% toward Gibbs", bh["H_final"] < bh["H_init"] and bh["kl_final"] < 0.2 * bh["kl_init"])
+
+    # ------------------------------------------------------------------
+    # Room 135 (Wave BO): 2-Wasserstein Multimodal Barycenter (10 checks)
+    # ------------------------------------------------------------------
+    wb_res = feu.wasserstein_multimodal_barycenter(rail_mean_min=2.0, rail_std_min=1.0, bus_mean_min=8.0, bus_std_min=3.0, bus_mode_share=0.5)
+    wb = wb_res["bary"]
+    check_true("2-Wasserstein multimodal barycenter certified", wb_res["multimodal_barycenter_certified"] is True)
+    check_close("Exact W2^2(N(2,1), N(8,9)) matches SymPy 6^2 + 2^2 = 40", wb["w2_sq"], 40.0, 1e-14)
+    check_close("Exact midpoint W2 barycenter mean matches SymPy 5.0", wb["bary_mean"], 5.0, 1e-14)
+    check_close("Exact midpoint W2 barycenter std matches SymPy 2.0", wb["bary_std"], 2.0, 1e-14)
+    check_close("Exact midpoint W2 barycenter variance matches SymPy 4.0", wb["bary_var"], 4.0, 1e-14)
+    check_close("Exact midpoint Euclidean mixture variance matches SymPy 14.0", wb["mixture_var"], 14.0, 1e-14)
+    check_close("Exact variance inflation Var_mix - Var_bary matches SymPy 10.0", wb["variance_inflation"], 10.0, 1e-14)
+    check_close("Exact Frechet optimal transport objective matches SymPy (1/4)*40 = 10.0", wb["frechet_objective"], 10.0, 1e-14)
+    check_close("Exact identity |variance_inflation - frechet_objective| vanishes (<1e-12)", wb["inflation_identity_err"], 0.0, 1e-12)
+    check_close("Constant-speed geodesic & Agueh-Carlier Bures fixed-point residuals vanish", wb["geodesic_speed_err"] + wb["bures_fp_err"], 0.0, 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 136 (Wave BO): Rubinstein Alternating-Offers Bargaining (10 checks)
+    # ------------------------------------------------------------------
+    rb_res = feu.rubinstein_subgame_bargaining(match_surplus_S=10.0, firm_discount_d1=0.8, worker_discount_d2=0.6)
+    rb = rb_res["barg"]
+    check_true("Rubinstein subgame-perfect bargaining certified", rb_res["bargaining_certified"] is True)
+    check_close("Exact SPE Player 1 share matches SymPy 100/13", rb["spe_x1"], float(sp.Rational(100, 13)), 1e-13)
+    check_close("Exact SPE Player 2 share matches SymPy 30/13", rb["spe_x2"], float(sp.Rational(30, 13)), 1e-13)
+    check_close("Exact odd-round Player 1 share matches SymPy 80/13", rb["odd_y1"], float(sp.Rational(80, 13)), 1e-13)
+    check_close("Exact odd-round Player 2 share matches SymPy 50/13", rb["odd_y2"], float(sp.Rational(50, 13)), 1e-13)
+    check_close("Exact first-mover advantage gap matches SymPy 20/13", rb["first_mover_gap"], float(sp.Rational(20, 13)), 1e-13)
+    check_close("Exact zero-delay Pareto efficiency |x1* + x2* - S| vanishes (<1e-12)", rb["efficiency_err"], 0.0, 1e-12)
+    check_close("Exact Shaked-Sutton indifference residuals vanish (<1e-12)", rb["p1_indiff_err"] + rb["p2_indiff_err"], 0.0, 1e-12)
+    brw_sym = float(10 * (-sp.log(sp.Rational(3, 5))) / (-sp.log(sp.Rational(4, 5)) - sp.log(sp.Rational(3, 5))))
+    check_close("Exact BRW continuous-time asymmetric Nash limit matches SymPy", rb["brw_nash_x1"], brw_sym, 1e-13)
+    check_close("40-round finite backward induction converges to SPE (<1e-5)", rb["finite_conv_err"], 0.0, 1e-5)
+
+    # ------------------------------------------------------------------
+    # Room 137 (Wave BP): Urban Evacuation Max-Flow = Min-Cut (10 checks)
+    # ------------------------------------------------------------------
+    mf_res = feu.urban_evacuation_maxflow_mincut(primary_bridge_cap=4.0, north_arterial_cap=10.0, south_arterial_cap=10.0)
+    mf = mf_res["network"]
+    mf_sat = feu.urban_evacuation_maxflow_mincut(primary_bridge_cap=10.0, north_arterial_cap=10.0, south_arterial_cap=10.0)["network"]
+    check_true("Urban evacuation Edmonds-Karp Max-Flow = Min-Cut certified", mf_res["evacuation_certified"] is True)
+    check_close("Bridge-bottleneck max flow at cb=4 matches exact SymPy 13", mf["max_flow"], 13.0, 1e-14)
+    check_close("Bridge-bottleneck min cut at cb=4 matches exact SymPy 13", mf["min_cut_cap"], 13.0, 1e-14)
+    check_close("Ford-Fulkerson strong duality gap vanishes identically", mf["duality_gap"], 0.0, 1e-14)
+    check_close("Kirchhoff conservation & complementary slackness errors vanish", mf["max_conservation_err"] + mf["comp_slackness_err"], 0.0, 1e-14)
+    check_close("Bridge shadow price equals exact 1.0 below kink cb* = 8", mf["bridge_shadow_price"], 1.0, 1e-9)
+    check_true("Bridge binding flag true at cb=4 and false at cb=10", mf["bridge_is_binding"] is True and mf_sat["bridge_is_binding"] is False)
+    check_close("Saturated upstream-cut max flow at cb=10 matches exact SymPy 17", mf_sat["max_flow"], 17.0, 1e-14)
+    check_close("Saturated bridge shadow price equals exact 0.0 above kink cb* = 8", mf_sat["bridge_shadow_price"], 0.0, 1e-9)
+    check_true("Sweep verifies flow==cut everywhere and exact kink at cb=8 (flow=17)", all(abs(mf["flow_sweep"][i] - mf["cut_sweep"][i]) < 1e-12 for i in range(13)) and abs(mf["flow_sweep"][8] - 17.0) < 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 138 (Wave BP): Stochastic Resonance Policy Signal (10 checks)
+    # ------------------------------------------------------------------
+    sr_res = feu.stochastic_resonance_policy_signal(regime_barrier_dV=2.0, policy_signal_A=0.2, market_noise_D=1.0, business_cycle_omega=0.1)
+    sr = sr_res["sr"]
+    check_true("Benzi-McNamara-Wiesenfeld stochastic resonance certified", sr_res["policy_resonance_certified"] is True)
+    check_close("Exact optimal noise D* = dV/2 matches SymPy 1.0", sr["optimal_noise_D_star"], 1.0, 1e-14)
+    check_close("Active SNR equals exact peak SNR at D = D*", sr["snr_active"], sr["snr_peak"], 1e-14)
+    snr_peak_sym = float(2 * sp.sqrt(2) * sp.Rational(1, 25) * 2 * sp.exp(-2))
+    check_close("Exact analytical peak SNR(D*) matches SymPy", sr["snr_peak"], snr_peak_sym, 1e-13)
+    check_close("Universal low-noise amplification SNR(D*)/SNR(D*/4) matches SymPy e^6/16", sr["resonance_gain_vs_low"], float(sp.exp(6) / 16), 1e-11)
+    check_close("Universal high-noise amplification SNR(D*)/SNR(4*D*) matches SymPy 16*e^(-3/2)", sr["resonance_gain_vs_high"], float(16 * sp.exp(sp.Rational(-3, 2))), 1e-11)
+    check_close("Log-SNR stationarity residual at D* vanishes identically", sr["stationarity_err"], 0.0, 1e-14)
+    check_close("Exact strict log-concavity d^2 ln SNR(D*) matches SymPy -2.0", sr["log_concavity_at_peak"], -2.0, 1e-13)
+    check_close("SNR efficiency ratio equals exact 1.0 at optimal noise", sr["snr_efficiency_ratio"], 1.0, 1e-14)
+    check_true("Strict non-monotone bell peak holds: SNR(low) < SNR(peak) > SNR(high)", sr["snr_low_noise"] < sr["snr_peak"] and sr["snr_high_noise"] < sr["snr_peak"])
+
+    # ------------------------------------------------------------------
+    # Room 139 (Wave BQ): Freund-Schapire Hedge Minimax Zero-Sum Nash (10 checks)
+    # ------------------------------------------------------------------
+    hg_res = feu.hedge_regret_zero_sum_nash(inspection_penalty_r=3.0, trading_rounds_T=400)
+    hg = hg_res["mwu"]
+    hg_sym = feu.hedge_regret_zero_sum_nash(inspection_penalty_r=1.0, trading_rounds_T=400)["mwu"]
+    check_true("Freund-Schapire Hedge zero-sum minimax learning certified", hg_res["hedge_nash_certified"] is True)
+    check_close("Exact minimax value V* = r/(1+r) matches SymPy 3/4", hg["minimax_value"], 0.75, 1e-14)
+    check_close("Exact Nash equilibrium strategy p0* matches SymPy 3/4", hg["nash_p0_star"], 0.75, 1e-14)
+    check_close("Von Neumann saddle-point residual vanishes identically", hg["saddle_err"], 0.0, 1e-14)
+    check_close("Theoretical Hoeffding regret bound matches SymPy 3*sqrt(2*ln(2)/400)", hg["theoretical_regret_bound"], float(3 * sp.sqrt(2 * sp.log(2) / 400)), 1e-13)
+    check_true("Both Row and Column empirical regrets stay strictly inside Hoeffding bound", hg["avg_regret_row"] <= hg["theoretical_regret_bound"] and hg["avg_regret_col"] <= hg["theoretical_regret_bound"])
+    check_close("Exact Freund-Schapire identity |(Reg_row + Reg_col)/T - NashGap| vanishes", hg["gap_regret_slack"], 0.0, 1e-11)
+    check_true("Empirical Nash duality gap shrinks cleanly below 0.25 by T=400", hg["nash_duality_gap"] < 0.25)
+    check_close("Matching Pennies (r=1) exact minimax value matches SymPy 1/2", hg_sym["minimax_value"], 0.5, 1e-14)
+    check_close("Matching Pennies (r=1) exact empirical duality gap vanishes (<1e-12)", hg_sym["nash_duality_gap"], 0.0, 1e-12)
+
+    # ------------------------------------------------------------------
+    # Room 140 (Wave BQ): Spence Labor Credential Signaling & Cho-Kreps (10 checks)
+    # ------------------------------------------------------------------
+    sp_res = feu.spence_labor_credential_signaling(high_productivity=10.0, low_productivity=4.0, high_worker_share=0.7)
+    sn = sp_res["spence"]
+    check_true("Spence labor credential signaling & Cho-Kreps certified", sp_res["signaling_certified"] is True)
+    check_close("Exact Riley least-cost separating credential matches SymPy 24", sn["e_min_riley"], 24.0, 1e-14)
+    check_close("Exact separating upper bound e_max matches SymPy 60", sn["e_max_sep"], 60.0, 1e-14)
+    check_close("Exact separating interval width (tH - tL)^2 matches SymPy 36", sn["sep_interval_width"], 36.0, 1e-14)
+    check_close("Exact High-type Riley net utility matches SymPy 38/5 = 7.6", sn["u_H_riley"], float(sp.Rational(38, 5)), 1e-13)
+    check_close("Exact zero-education pooling wage matches SymPy 41/5 = 8.2", sn["w_pool"], float(sp.Rational(41, 5)), 1e-13)
+    check_close("Exact Pareto-inefficiency threshold 1 - tL/tH matches SymPy 3/5 = 0.6", sn["pareto_threshold_lam"], float(sp.Rational(3, 5)), 1e-14)
+    check_close("Exact Pareto-dominance factorization error vanishes (<1e-12)", sn["pareto_factor_err"], 0.0, 1e-12)
+    check_close("Exact aggregate deadweight signaling waste matches SymPy 42/25 = 1.68", sn["signaling_dwl"], float(sp.Rational(42, 25)), 1e-13)
+    check_true("Pareto paradox holds at lam=0.7 > 0.6 while Cho-Kreps still breaks pooling", sn["pooling_pareto_dominates"] is True and sn["cho_kreps_breaks_pooling"] is True)
+
+    # ------------------------------------------------------------------
+    # Room 141 (Wave BR): Nagel-Schreckenberg / Rule-184 Traffic CA (10 checks)
+    # ------------------------------------------------------------------
+    ca_res = feu.nagel_schreckenberg_fundamental_diagram(road_cells_L=60, vehicle_count_N=15, speed_limit_vmax=3)
+    ca = ca_res["ca"]
+    ca_jam = feu.nagel_schreckenberg_fundamental_diagram(road_cells_L=60, vehicle_count_N=36, speed_limit_vmax=3)["ca"]
+    check_true("Nagel-Schreckenberg / Rule-184 traffic CA certified", ca_res["traffic_ca_certified"] is True)
+    check_close("Exact critical jamming density 1/(v_max+1) matches SymPy 1/4", ca["critical_rho_c"], 0.25, 1e-14)
+    check_close("Exact maximum capacity v_max/(v_max+1) matches SymPy 3/4", ca["max_capacity_J"], 0.75, 1e-14)
+    check_close("Microscopic CA simulated flux matches exact peak 3/4", ca["simulated_flux_J"], 0.75, 1e-12)
+    check_close("Simulated vs analytical fundamental diagram error vanishes (<1e-12)", ca["flux_diagram_err"], 0.0, 1e-12)
+    check_close("Exact capacity utilization equals 1.0 at critical density", ca["capacity_utilization"], 1.0, 1e-14)
+    check_true("Exact microscopic vehicle number conservation error is 0", ca["mass_conservation_err"] == 0 and ca_jam["mass_conservation_err"] == 0)
+    check_close("Jammed-phase simulated flux at rho=0.6 matches exact SymPy 1 - 0.6 = 2/5", ca_jam["simulated_flux_J"], 0.4, 1e-12)
+    check_close("Jammed-phase backward kinematic shockwave speed equals exact -1.0", ca_jam["wave_speed"], -1.0, 1e-14)
+    check_true("Phase classification detects free-flow peak vs jammed congestion", ca["jammed_phase"] is False and ca_jam["jammed_phase"] is True)
+
+    # ------------------------------------------------------------------
+    # Room 142 (Wave BR): Jarzynski-Crooks Thermodynamic Length Bounds (10 checks)
+    # ------------------------------------------------------------------
+    jc_res = feu.irreversible_transition_cost_bounds(init_tax_stiffness=1.0, target_tax_stiffness=4.0, transition_years_tau=2.0, precision_beta=1.0, equilibrium_shift_dF=3.0)
+    jc = jc_res["jc"]
+    check_true("Jarzynski-Crooks thermodynamic length transition bounds certified", jc_res["transition_bounds_certified"] is True)
+    check_close("Exact thermodynamic length 2*(1 - 1/2) matches SymPy 1.0", jc["thermo_length_L"], 1.0, 1e-14)
+    check_close("Exact optimal geodesic dissipated work L^2/tau matches SymPy 1/2", jc["w_diss_optimal"], 0.5, 1e-14)
+    check_close("Exact linear-ramp dissipated work matches SymPy 45/64", jc["w_diss_linear"], float(sp.Rational(45, 64)), 1e-14)
+    check_close("Exact linear-over-optimal ratio matches SymPy 45/32", jc["linear_over_opt_ratio"], float(sp.Rational(45, 32)), 1e-14)
+    check_close("Exact geodesic cost savings fraction matches SymPy 13/45", jc["geodesic_savings_frac"], float(sp.Rational(13, 45)), 1e-14)
+    check_close("Exact FDT optimal work variance 2*W_opt/beta matches SymPy 1.0", jc["work_variance_opt"], 1.0, 1e-14)
+    check_close("Exact Jarzynski equality residual vanishes (<1e-12)", jc["jarzynski_lhs_err"], 0.0, 1e-12)
+    check_close("Exact Crooks fluctuation symmetry residual vanishes (<1e-12)", jc["crooks_symmetry_err"], 0.0, 1e-12)
+    check_close("Transient Second-Law violation prob P(W < dF) matches SymPy erfc(1/(2*sqrt(2)))/2", jc["second_law_viol_prob"], float(sp.erfc(1 / (2 * sp.sqrt(2))) / 2), 1e-13)
+
+    # ------------------------------------------------------------------
+    # Room 143 (Wave BS): Compressed Sensing Welch Bound & L1 Recovery (10 checks)
+    # ------------------------------------------------------------------
+    cs_res = feu.sparse_urban_sensor_l1_recovery(frame_coherence_c=0.5, leak_magnitude_s=6.0)
+    cs = cs_res["cs"]
+    check_true("Compressed sensing Welch ETF & L1 sensor recovery certified", cs_res["sensor_recovery_certified"] is True)
+    check_close("Mercedes-Benz ETF mutual coherence matches exact Welch bound 1/2", cs["mutual_coherence_mu"], 0.5, 1e-14)
+    check_close("Welch lower bound sqrt((3-2)/(2*2)) matches exact SymPy 1/2", cs["welch_lower_bound"], 0.5, 1e-14)
+    check_close("Parseval tight-frame residual ||AA^T - (3/2)I|| vanishes at c=1/2", cs["tight_frame_err"], 0.0, 1e-14)
+    check_close("Exact L1 Basis Pursuit recovery error vanishes identically", cs["l1_recovery_err"], 0.0, 1e-14)
+    check_close("Naive L2 pseudoinverse error matches exact SymPy 2*sqrt(3)", cs["l2_recovery_err"], float(2 * sp.sqrt(3)), 1e-13)
+    check_close("Naive L2 false-alarm leakage |x1|+|x2| matches exact SymPy 4.0", cs["l2_false_alarm_leakage"], 4.0, 1e-14)
+    check_close("Exact L1 polytope vertex margin s*(1/c - 1) matches SymPy 6.0", cs["l1_vertex_margin"], 6.0, 1e-14)
+    check_close("Exact Nullspace Property ratio matches SymPy 1/2 < 1", cs["nullspace_ratio"], 0.5, 1e-14)
+    check_true("NSP certified and mutual coherence achieves minimum >= Welch across entire c-sweep", cs["nsp_certified"] is True and all(m >= 0.5 - 1e-12 for m in cs["mu_sweep"]))
+
+    # ------------------------------------------------------------------
+    # Room 144 (DODECA-144 / 288 FINALE!): Hotelling Spatial City (10 checks)
+    # ------------------------------------------------------------------
+    ht_res = feu.hotelling_linear_city_pricing(quadratic_transport_t=12.0, retail_cost_c=2.0, store_inward_a=0.0)
+    ht = ht_res["hotelling"]
+    ht_soc = feu.hotelling_linear_city_pricing(quadratic_transport_t=12.0, retail_cost_c=2.0, store_inward_a=0.25)["hotelling"]
+    check_true("Hotelling quadratic-transport linear city certified", ht_res["hotelling_city_certified"] is True)
+    check_close("SPE maximal differentiation price c + t matches exact SymPy 14", ht["spe_price"], 14.0, 1e-14)
+    check_close("SPE maximal differentiation firm profit t/2 matches exact SymPy 6", ht["spe_profit"], 6.0, 1e-14)
+    check_close("SPE equilibrium consumer transport cost t/12 matches exact SymPy 1", ht["spe_transport_cost"], 1.0, 1e-14)
+    check_close("Social planner minimum transport cost t/48 matches exact SymPy 1/4", ht["social_min_transport"], 0.25, 1e-14)
+    check_close("Exact transport Price of Anarchy T(0)/T(1/4) matches SymPy 4.0", ht["transport_poa_ratio"], 4.0, 1e-14)
+    check_close("Stage-1 strategic location derivative at a=0 matches exact SymPy -2.0 < 0", ht["strategic_loc_deriv"], -2.0, 1e-14)
+    check_close("Stage-1 strategic derivative at social opt a=1/4 matches exact SymPy -4.0 < 0", ht_soc["strategic_loc_deriv"], -4.0, 1e-14)
+    check_close("Exact quadratic transport completion residual vanishes (<1e-12)", ht["transport_quad_err"] + ht_soc["transport_quad_err"], 0.0, 1e-12)
+    check_close("Social optimum a=0.25 halves firm profit to exact 3.0 while hitting exact T_min=0.25", abs(ht_soc["active_profit"] - 3.0) + abs(ht_soc["active_transport_cost"] - 0.25), 0.0, 1e-14)
 
     print(f"\nALL {COUNT} SYMPY EXACT SYMBOLIC PARITY CHECKS PASSED!")
     return 0

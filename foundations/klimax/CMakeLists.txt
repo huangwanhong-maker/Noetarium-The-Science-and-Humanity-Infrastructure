@@ -209,3 +209,11 @@ klimax_module(fisher_kpp_traveling_wave)
 klimax_module(curie_weiss_mean_field)
 
 klimax_module(noether_growth_conservation)
+
+klimax_module(kramers_moyal_fpt)
+
+klimax_module(boltzmann_kinetic_h_theorem)
+
+klimax_module(stochastic_resonance_kramers)
+
+klimax_module(jarzynski_crooks_work_bounds)

@@ -548,3 +548,67 @@ def spectral_district_partitioning(**kwargs: Any) -> dict[str, Any]:
 
 def bilateral_trade_impossibility(**kwargs: Any) -> dict[str, Any]:
     return invoke({"op": "bilateral-trade-impossibility", **kwargs})
+
+
+def first_passage_default_barrier(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "first-passage-default-barrier", **kwargs})
+
+
+def morse_terrain_watershed_flow(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "morse-terrain-watershed-flow", **kwargs})
+
+
+def renyi_tail_risk_aggregation(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "renyi-tail-risk-aggregation", **kwargs})
+
+
+def school_choice_boston_vs_da(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "school-choice-boston-vs-da", **kwargs})
+
+
+def maxplus_rail_buffer_propagation(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "maxplus-rail-buffer-propagation", **kwargs})
+
+
+def kinetic_wealth_boltzmann_h(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "kinetic-wealth-boltzmann-h", **kwargs})
+
+
+def wasserstein_multimodal_barycenter(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "wasserstein-multimodal-barycenter", **kwargs})
+
+
+def rubinstein_subgame_bargaining(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "rubinstein-subgame-bargaining", **kwargs})
+
+
+def urban_evacuation_maxflow_mincut(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "urban-evacuation-maxflow-mincut", **kwargs})
+
+
+def stochastic_resonance_policy_signal(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "stochastic-resonance-policy-signal", **kwargs})
+
+
+def hedge_regret_zero_sum_nash(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "hedge-regret-zero-sum-nash", **kwargs})
+
+
+def spence_labor_credential_signaling(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "spence-labor-credential-signaling", **kwargs})
+
+
+def nagel_schreckenberg_fundamental_diagram(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "nagel-schreckenberg-fundamental-diagram", **kwargs})
+
+
+def irreversible_transition_cost_bounds(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "irreversible-transition-cost-bounds", **kwargs})
+
+
+def sparse_urban_sensor_l1_recovery(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "sparse-urban-sensor-l1-recovery", **kwargs})
+
+
+def hotelling_linear_city_pricing(**kwargs: Any) -> dict[str, Any]:
+    return invoke({"op": "hotelling-linear-city-pricing", **kwargs})
