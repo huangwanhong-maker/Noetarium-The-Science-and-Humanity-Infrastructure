@@ -16,7 +16,7 @@ Moreover, in context-sensitive-cost TSP, external route searchers return multipl
 
 ## 2. Decision
 
-1. **New domain `domains/optimization/`** (field at height 0 on the foundations `calx`, `morphe`, `physis`, `tyche`, and `heuresis`; zero domain dependencies; strictly pure—no network I/O or UI rendering).
+1. **New domain `domains/optimization/`** (core `problem` and `event-scheduling` stand on the foundations `calx`, `morphe`, `physis`, `tyche`, and `heuresis` alone; spatial `travel-route` associates with `domains/geodesy` and ADR 0079 GIS SpaceTime records; strictly pure—no network I/O or UI rendering).
    - **Core module `problem/` (`optimization::problem`):** `ObjectiveSense`, `ObjectiveSpec`, `ObjectiveRegistry`, tolerance-aware Pareto dominance (delegating exact checks to `heuresis::multiobjective`), antichain verification, normalized utopia distance, balanced knee and extreme selectors, `ParetoFront<Decision>`, and `MultiObjectiveProblem`.
 2. **Subdomain `domains/optimization/event-scheduling/` (`optimization::event_scheduling`):**
    - Domain-agnostic `StaticContextBase × ScheduleState → ExecutionContext` with canonical typed `TagMap`.

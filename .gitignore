@@ -38,3 +38,28 @@ data/cache/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Lean 4 Lake build cache and third-party packages (e.g. Mathlib)
+.lake/
+
+# LaTeX build intermediates in paper directories and root scratch
+**/paper/*.aux
+**/paper/*.bbl
+**/paper/*.blg
+**/paper/*.log
+**/paper/*.out
+**/paper/*.fls
+**/paper/*.fdb_latexmk
+**/paper/*.synctex.gz
+/texput.aux
+/texput.log
+/texput.pdf
+/lualatex_pass.out 2
+/page
+
+# Local scratch workspaces and explicit do-not-commit notes
+.tmp-*/
+*[DONT COMMIT]*
+
+# Oversized simulation dumps exceeding GitHub's 100 MB blob limit
+research/experiments/2026-11-26-koinonia-book/book-run/data/behaviour.jsonl
