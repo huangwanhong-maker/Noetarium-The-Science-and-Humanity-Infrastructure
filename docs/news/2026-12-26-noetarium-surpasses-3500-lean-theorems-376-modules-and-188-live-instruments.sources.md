@@ -1,0 +1,30 @@
+# Sources and Audit Manifest — Research News #9 (26 December 2026)
+
+- **Reviewed Commit:** `f0a3aaee8ce4fa9370fd98f0f1f459cf74284366` (branch `main`, parent `399a9a13`)
+- **Modules Added (16 pure zero-I/O C++20 modules -> 376 total):**
+  - `foundations/klimax/buckingham_pi_similitude` & `domains/urban-science/landscape_similitude_wall`
+  - `foundations/ploke/spectral_cheeger_expander` & `domains/urban-science/expander_transit_mixing`
+  - `foundations/hermeneia/vickrey_revenue_equivalence` & `domains/economics/auction_revenue_equivalence`
+  - `foundations/klimax/ramsey_cass_koopmans_saddle` & `domains/economics/ramsey_saddle_path_capital`
+  - `foundations/phainein/fisher_rao_cramer_rao_bound` & `domains/economics/fisher_efficiency_macro_est`
+  - `foundations/hermeneia/banzhaf_shapley_power_index` & `domains/urban-science/metropolitan_council_power`
+  - `foundations/klimax/landau_ginzburg_phase_order` & `domains/urban-science/landau_urban_segregation_phase`
+  - `foundations/phainein/rate_distortion_gaussian_waterfill` & `domains/economics/gaussian_rate_distortion_pricing`
+- **Lean 4.36.0 Libraries Added (`#99`–`#103`, `+200` -> `3,500` total theorems across `103` pure-Init libraries):**
+  - `formal/lean/Noetarium/SimilitudeExpander/BuckinghamSimilitudeAndExpanderLaws.lean` (35 theorems)
+  - `formal/lean/Noetarium/VickreyRamsey/RevenueEquivalenceAndRamseySaddleLaws.lean` (35 theorems)
+  - `formal/lean/Noetarium/FisherBanzhaf/FisherRaoCrlbAndVotingPowerLaws.lean` (35 theorems)
+  - `formal/lean/Noetarium/LandauWaterfill/LandauPhaseAndRateDistortionLaws.lean` (35 theorems)
+  - `formal/lean/Noetarium/Pentacontad3500Capstone/ThreeThousandFiveHundredSynthesisLaws.lean` (60 theorems)
+- **ADRs Added:** `development/decisions/0385` through `development/decisions/0388` (95 continuous ADRs `0294–0388`).
+- **Verification Results:**
+  - Release CMake/CTest: `535/535` passed (`16/16` new Phase VII targets in `0.34 s`)
+  - SymPy Symbolic Parity: `1,865/1,865` passed (`api/tests/check_foundational_econ_urban.py`)
+  - Workbench E2E & SHA-256 Seal: `188/188` rooms passed (`applications/meta-foundations-lab/tests/test_workbench.py`)
+  - Determinism & Boundary Stress: `188/188` deterministic (`11,890` finite observables), `979` boundary calls (`62,932` finite observables)
+  - Integrity Audit: `api/tests/audit_foundations_integrity.py` 100% passed (`188`-way bijection, `378` zero-I/O headers)
+  - Chrome Visual QA: `10/10` PASS (`Room 175` Day/Night re-verified + `Rooms 181–188`)
+- **Cover Plate Asset:** `docs/news/assets/2026-12-26-pentacontad-3500-similitude-ramsey-landau-waterfill.png`
+  - Bytes: `625095`
+  - SHA-256: `8cb029fb6f90b2522172dd0acca5ff87bd70d4654afedda3a9f8f1f941cdb3db`
+  - Commit-pinned URL (HTTP 200 verified): `https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/f0a3aaee8ce4fa9370fd98f0f1f459cf74284366/docs/news/assets/2026-12-26-pentacontad-3500-similitude-ramsey-landau-waterfill.png`
