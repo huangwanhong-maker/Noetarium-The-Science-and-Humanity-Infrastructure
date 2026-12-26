@@ -1,0 +1,42 @@
+{
+  "title": "Noetarium Reaches 320 Pure C++20 Modules, 2,900 Lean Theorems and 160 Live Instruments",
+  "slug": "noetarium-reaches-320-modules-2900-lean-theorems-and-160-live-instruments",
+  "date": "2026-12-26",
+  "summary": "When bargaining over an urban externality is frictionless, assigning legal rights to either the polluter or the affected residents yields the exact same efficient output as a Pigouvian tax, but any positive transaction cost opens a linear property-rights wedge of 2 kappa / b. Noetarium’s Phase IV release adds 32 pure C++20 modules and 300 machine-checked Lean theorems spanning Vasicek yield curves, Kirchhoff matrix-tree grids, symplectic Goodwin growth cycles, Markowitz two-fund separation and Coasean bargaining.",
+  "category": "Research News",
+  "author": "Wanhong Huang",
+  "editor": "Wanhong Huang",
+  "contact_email": "huangwanhong@serendip.ngo",
+  "cover_image_url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/10c352bb227ffff08d341dcb99f9b2259e4d2304/docs/news/assets/2026-12-26-phase4-320-vasicek-goodwin-markowitz-coase.png",
+  "cover_image_local_path": "assets/2026-12-26-phase4-320-vasicek-goodwin-markowitz-coase.png",
+  "source_type": "commit_scoped_news",
+  "coverage_scope": "Phase IV 320-module expansion (320 modules, 160 rooms, 86 Lean libraries = 2,900 theorems, 1,585 SymPy checks): Vasicek OU yield curves, Kirchhoff Matrix-Tree grid redundancy, steady-state Kalman Riccati macro nowcasting, Akerlof lemons unraveling, Perron-Frobenius PageRank transit hubs, symplectic Goodwin-Lotka-Volterra growth cycles, Blackwell garbling order, Tiebout KL fiscal sorting, Laguerre power-diagram catchments, Kaldor-Brusselator Hopf business cycles, Kelly-Shannon side information, Littlechild-Owen airport Shapley core, Menger k-disjoint corridor cuts, Swift-Hohenberg polycentric urban morphogenesis, Markowitz two-fund separation and Coase theorem property-rights bargaining.",
+  "source_branch": "main",
+  "previous_reviewed_commit": "f8c53512ebb2fe27fbe75da1efaa2e3af1f1de37",
+  "reviewed_commit": "10c352bb227ffff08d341dcb99f9b2259e4d2304",
+  "covered_commits": [
+    "10c352bb227ffff08d341dcb99f9b2259e4d2304"
+  ],
+  "publication_status": "prepared_unpublished",
+  "images": [
+    {
+      "source_path": "docs/news/assets/2026-12-26-phase4-320-vasicek-goodwin-markowitz-coase.png",
+      "source_revision": "10c352bb227ffff08d341dcb99f9b2259e4d2304",
+      "sha256": "cfbcfcabe612512eb9dade050b561f2c67858de66c7b5fd4ed341ee7472082b7",
+      "url": "https://raw.githubusercontent.com/huangwanhong-maker/Noetarium-The-Science-and-Humanity-Infrastructure/10c352bb227ffff08d341dcb99f9b2259e4d2304/docs/news/assets/2026-12-26-phase4-320-vasicek-goodwin-markowitz-coase.png",
+      "http_status": 200,
+      "content_type": "image/png",
+      "bytes": 560941,
+      "url_verified_on": "2026-12-26",
+      "width": 2970,
+      "height": 1804,
+      "local_path": "assets/2026-12-26-phase4-320-vasicek-goodwin-markowitz-coase.png",
+      "alt": "Noetarium Phase IV live native C++20 outputs showing Vasicek affine yield curves, symplectic Goodwin-Lotka-Volterra growth cycles, Markowitz two-fund separation with the Capital Market Line, and Coase theorem invariance vs transaction-cost wedge",
+      "caption": "Live native C++20 outputs across four Phase IV instruments: Vasicek affine term-structure curves and convexity discount R_inf = 5.68%, canonical Stormer-Verlet Goodwin growth cycles conserving H(u,v) to 6.61e-8, Markowitz Merton hyperbola and Capital Market Line tangency, and the Coasean 2 kappa / b friction wedge. Noetarium calculation.",
+      "placement": "Article"
+    }
+  ],
+  "image_delivery": "public_commit_pinned_https_urls",
+  "offline_html": "assets/2026-12-26-noetarium-reaches-320-modules-2900-lean-theorems-and-160-live-instruments.html",
+  "notes": "Public PNG returned HTTP 200 on 26 December 2026 and matches local archived asset byte for byte."
+}
